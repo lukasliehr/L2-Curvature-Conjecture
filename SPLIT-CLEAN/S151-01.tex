@@ -1,0 +1,1600 @@
+%% SPLIT-CLEAN S151-01 | file 1 of 1 of section 125 "Sublevel estimates for the phase" (Part 8) | holds the whole section | begins at the beginning of the section
+%% SPLIT-CLEAN results: 17 statements, definitions and remarks (16 below the main theorem); 2 of them are cited from other files, by this many files: st:curved:alignment (8), st:curved:sublevel (1)
+%% SPLIT-CLEAN text: lines 5-1068 of this file = work/chunks/S151.tex lines 1-1064
+%% SPLIT-CLEAN context: lines 1074-1600 of this file, after \endinput (not part of the text): 17 statements and definitions cited above from other files, copied without proofs | generated 2026-12-13 19:04 by work/splitclean.py | do not edit here
+% [origin: written for this document; curvature.tex lines 77681--77869]
+\section{Sublevel estimates for the phase}
+\label{repair:curved:section}
+
+This section proves a sublevel estimate for the two-point phase difference
+of a phase family whose normals are uniformly aligned with angle-independent
+isometries (Proposition~\ref{st:curved:sublevel}).
+
+\subsection{Initial alignment follows quantitatively from the PI bound}
+\label{repair:curved:initial-alignment}
+
+\begin{lemma}[Unit-speed round arcs]\label{st:fm151-1:great-circle}
+Let $\xi\in\mathbb S^2$ and let $a\in T_\xi\mathbb S^2$ be unit.
+For $r\in\mathbb R$ put $c(r)=\cos r\,\xi+\sin r\,a$.
+Then $c$ is a smooth sphere-valued curve and
+\[
+ c(0)=\xi,\qquad c'(r)=-\sin r\,\xi+\cos r\,a,\qquad
+ |c'(r)|=1,\qquad c''(r)=-c(r).
+\]
+If $F\colon\mathbb S^2\to E$ is $C^2$, with $E$ a finite-dimensional
+real inner product space, then for every $r\in\mathbb R$,
+\[
+ (F\circ c)''(r)=(\nabla^\sigma dF)_{c(r)}[c'(r),c'(r)] .
+\]
+The Hessian here uses the round connection on the domain and
+the constant connection on $E$.
+\end{lemma}
+\uses{Definition~\ref{st:dispersive:setting}(S2) (tangent spaces);
+Definition~\ref{st:geometry:tensor-derivative} (Hessian formula);
+Lemma~\ref{st:fm057-2:round-connection} (orthogonal projection
+formula for the round connection).}
+\begin{proof}
+The sine and cosine derivatives
+(\mathlib{Real.hasDerivAt_sin} and \mathlib{Real.hasDerivAt_cos})
+give the two derivatives. The coordinate formula at zero gives
+$c(0)=\xi$. The vectors $\xi,a$ are orthonormal, so
+$|c|^2=|c'|^2=\sin^2 r+\cos^2 r=1$
+by \mathlib{Real.sin_sq_add_cos_sq}, and $c\cdot c'=0$.
+The map is smooth as a sphere-valued curve since its smooth ambient
+components give smooth coordinates in the sphere charts obtained by
+deleting a nonzero coordinate. The inverse chart on the open unit
+disk inserts the square root of one minus the squared disk radius,
+with the sign of the deleted coordinate.
+
+The smooth field $V(p)=-(p\cdot a)\xi+(p\cdot\xi)a$ for
+$p\in\mathbb S^2$ is tangent since $V(p)\cdot p=0$.
+Along the curve $V(c(r))=c'(r)$ by substituting the formula for $c$.
+By the round connection formula
+of Lemma~\ref{st:fm057-2:round-connection},
+$\nabla^\sigma_V V(c(r))=P_{c(r)}c''(r)=0$, where $P_{c(r)}$
+projects onto $c(r)^\perp$.
+By \mathlib{HasMFDerivAt.comp}, $(F\circ c)'=dF(V)\circ c$.
+For each fixed linear coordinate $f$ of $F$, use the Hessian
+convention of Definition~\ref{st:geometry:tensor-derivative}(2).
+In a smooth sphere chart with round connection coefficients
+$\Gamma^k_{ij}$, the product rule gives
+\[
+\begin{aligned}
+ V(df(V))-df(\nabla^\sigma_V V)
+ &= V^i\partial_i(V^j\partial_j f)
+   -(V^i\partial_i V^k+\Gamma^k_{ij}V^i V^j)\partial_k f\\
+ &= V^i V^j(\partial_i\partial_j f-\Gamma^k_{ij}\partial_k f)
+  =(\nabla^\sigma df)(V,V).
+\end{aligned}
+\]
+All terms exist for $f\in C^2$. The connection term here acts on
+the inner derivative slot. Differentiating $dF(V)\circ c$ along
+$c'=V\circ c$ now gives, coordinate by coordinate,
+\[
+ (F\circ c)''(r)
+  =\bigl(V(dF(V))\bigr)(c(r))
+  =(\nabla^\sigma dF)_{c(r)}[c'(r),c'(r)]
+     +dF(c(r))[\nabla^\sigma_V V(c(r))].
+\]
+The last term vanishes by the projection computation.
+\end{proof}
+
+\begin{remark}[Background results]
+\begin{enumerate}
+\item Let $F\colon\mathbb S^2\to E$ be $C^2$ with values in a fixed
+finite-dimensional real vector space $E$. Its round covariant Hessian is a
+symmetric bilinear form with values in $E$. At a point $\omega$ and a
+unit tangent $w$, its value on $(w,w)$ is $(F\circ c)''(0)$ for the
+unit-speed round geodesic $c(r)=\cos(r)\omega+\sin(r)w$.
+\end{enumerate}
+\end{remark}
+
+\subsection{A complete sublevel proof from uniform propagated alignment}
+\label{repair:curved:alignment-to-sublevels}
+
+\begin{definition}[$\delta$-alignment]\label{st:curved:alignment}
+Let $(\mathcal M,\mathbf g,t)$ be a time slab over $I$ and $u$ a
+phase family on it, both in the sense of
+Definition~\ref{st:dispersive:setting}(S1)--(S3). Let $J\subset I$ be
+an interval and $\delta\in(0,1/10]$.
+The family $u$ is \emph{$\delta$-aligned on $\mathcal M_J$} if for
+each $p\in t^{-1}(J)$ there exists a linear isometry
+$Q_p\colon(\mathbb R^3,\cdot)\to(T_p\Sigma_{t(p)},g_p)$ such that
+for every $\omega\in\mathbb S^2$,
+\begin{equation}\label{repair:curved:alignment-input}
+ |N(p,\omega)-Q_p\omega|_{g_p}
+ +\bigl\|d_\omega N(p,\omega)-Q_p|_{T_\omega\mathbb S^2}
+       \bigr\|_{{\rm op},g_p}\le\delta .
+\end{equation}
+The operator norm uses the Euclidean tangent norm in the domain and
+$g_p$ in the target. The existential quantifier is pointwise in $p$.
+The condition is vacuous for $J=\varnothing$ and applies on the
+single slice when $J$ is a singleton.
+\end{definition}
+\uses{Definition~\ref{st:dispersive:setting}(S1)--(S3) (including the
+induced metric on an included endpoint slice).}
+
+\begin{lemma}[Chords under alignment]\label{st:curved:arc}
+Let $u$ be a phase family on a time slab over $I$ as in
+Definition~\ref{st:dispersive:setting}(S1)--(S3). Let $J\subset I$
+be an interval, $0<\delta\le1/10$, and assume $u$ is $\delta$-aligned
+on $\mathcal M_J$. Fix $p\in\mathcal M_J$ and any isometry $Q_p$
+satisfying \eqref{repair:curved:alignment-input} for all $\omega$.
+For all $\omega,\nu\in\mathbb S^2$ and $v,w\in T_\omega\mathbb S^2$:
+\begin{enumerate}
+\item[(a)]
+$|N(p,\omega)-N(p,\nu)-Q_p(\omega-\nu)|\le
+(\pi/2)\delta|\omega-\nu|$.
+\item[(b)]
+\[
+\begin{aligned}
+ (1-2\delta)|\omega-\nu|
+  &\le |N(p,\omega)-N(p,\nu)|\le(1+2\delta)|\omega-\nu|,\\
+ |\mathsf G(p,\omega)(v,w)-v\cdot w|&\le3\delta|v||w|.
+\end{aligned}
+\]
+In particular the inequalities (D3) and (D4) of
+Definition~\ref{st:dispersive:setting}(S4) hold at $p$ with
+$3\delta$ in place of $\varepsilon$.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:curved:alignment} (the isometry and derivative
+bounds); Definition~\ref{st:dispersive:setting}(S1)--(S4) (slice metric,
+angular Gram form and pointwise bounds);
+Lemma~\ref{st:fm151-1:great-circle} (unit-speed arc).}
+\begin{proof}
+\textit{Step 1. Arc and chord.}
+All angular derivatives at $p$ have fixed target $T_p\Sigma_{t(p)}$.
+In particular (S1)--(S3) give a smooth angular map there even for
+$p$ on an included endpoint slice.
+For $\omega=\nu$, (a) holds with both sides zero. Otherwise set
+$\theta=\arccos(\omega\cdot\nu)$. The inner product lies in $[-1,1]$
+by \mathlib{abs_real_inner_le_norm}, so
+$\cos\theta=\omega\cdot\nu$ and $\theta\in[0,\pi]$ by
+\mathlib{Real.cos_arccos}, \mathlib{Real.arccos_nonneg} and
+\mathlib{Real.arccos_le_pi}.
+Since $|\omega-\nu|^2=2-2\cos\theta>0$, $\theta>0$.
+If $\omega=-\nu$, then $\theta=\pi$ and choose a unit vector $a$
+perpendicular to $\nu$ by normalizing the orthogonal projection of
+a coordinate vector outside $\mathbb R\nu$. Otherwise
+$|\omega+\nu|^2=2+2\cos\theta>0$, so $\theta<\pi$ and
+$\sin\theta>0$ by \mathlib{Real.sin_pos_of_pos_of_lt_pi}. In this case take
+$a=(\omega-\cos\theta\,\nu)/\sin\theta$. It is perpendicular to
+$\nu$ and the squared numerator norm is $1-\cos^2\theta=\sin^2\theta$.
+In both cases apply Lemma~\ref{st:fm151-1:great-circle} with
+$\xi=\nu$ and the specified unit tangent $a$ to obtain the
+unit-speed arc $c(r)=\cos r\,\nu+\sin r\,a$. It has $c(0)=\nu$.
+When $\theta=\pi$, $c(\theta)=-\nu=\omega$ by \mathlib{Real.cos_pi}
+and \mathlib{Real.sin_pi}. In the other case substituting the
+formula for $a$ gives $c(\theta)=\omega$. On $[0,\theta]$ the map
+$r\mapsto N(p,c(r))-Q_pc(r)$ has derivative
+$(d_\omega N(p,c(r))-Q_p)c'(r)$ by \mathlib{HasMFDerivAt.comp}, with norm at
+most $\delta$ by \eqref{repair:curved:alignment-input}.
+Its smoothness gives the within-interval derivative everywhere on
+$[0,\theta]$. The bound
+\mathlib{norm_image_sub_le_of_norm_deriv_le_segment'}
+therefore bounds the difference of its endpoint values by $\delta\theta$.
+Since $\sin(\theta/2)\ge0$,
+\[
+ |\omega-\nu|^2=2-2\cos\theta=4\sin^2(\theta/2),\qquad
+ |\omega-\nu|=2\sin(\theta/2)\ge 2\theta/\pi .
+\]
+Use \mathlib{Real.cos_two_mul_eq_one_sub} for the first equality
+and \mathlib{Real.mul_le_sin} on $[0,\pi/2]$ for the inequality.
+This proves (a).
+
+\textit{Step 2. Norm and Gram comparisons.}
+The reverse triangle inequality, $|Q_p(\omega-\nu)|=|\omega-\nu|$
+and $\pi/2\le2$ by \mathlib{Real.pi_le_four} give the two chord bounds.
+Write $r_v=d_\omega N(p,\omega)[v]-Q_pv$ and
+$r_w=d_\omega N(p,\omega)[w]-Q_pw$. Their norms are at most
+$\delta|v|$ and $\delta|w|$ by \eqref{repair:curved:alignment-input},
+including when either vector is zero. Using the Gram definition
+and the fact that a real linear isometry preserves inner products,
+\[
+ \mathsf G(p,\omega)(v,w)-v\cdot w
+ =g_p(Q_pv,r_w)+g_p(r_v,Q_pw)+g_p(r_v,r_w).
+\]
+Cauchy--Schwarz (\mathlib{abs_real_inner_le_norm}) bounds the absolute value by
+$(2\delta+\delta^2)|v||w|\le3\delta|v||w|$ since $\delta\le1$.
+Finally $2\delta\le3\delta$ gives (D4) with the same bound as (D3).
+\end{proof}
+
+\begin{lemma}[Weighted interval error]\label{st:fd151-1:interval-error}
+Let $a,b,q,K\in\mathbb R$ with $a\le b$ and $K\ge0$. Let
+$f,w,H:\mathbb R\to\mathbb R$ be continuous on $[a,b]$. Assume
+$w(r)\ge0$ and $|H(r)-q|\le K$ for every $r\in[a,b]$, and
+assume that $f$ has ordinary derivative $w(r)H(r)$ at every
+$r\in(a,b)$. For interval integrals with respect to Lebesgue measure,
+\[
+ \left|f(b)-f(a)-q\int_a^b w(r)\,dr\right|
+ \le K\int_a^b w(r)\,dr .
+\]
+\end{lemma}
+\uses{Ordered interval calculus on $\mathbb R$.}
+\begin{proof}
+Put $E=w(H-q)$. The functions $wH,qw,E,|E|,Kw$ are continuous on
+$[a,b]$ by continuity of $w,H$ and the real operations. Each is
+interval integrable by \mathlib{ContinuousOn.intervalIntegrable_of_Icc}
+for $a\le b$ and locally finite Lebesgue measure on $\mathbb R$.
+Since the target $\mathbb R$ is complete, the stated continuity
+of $f$, its derivative on $(a,b)$ and integrability of $wH$ give
+the identity below by the ordered interval fundamental theorem.
+\par\noindent{\footnotesize
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le}.}\par
+\[
+ f(b)-f(a)=\int_a^b w(r)H(r)\,dr
+\]
+Using $E=wH-qw$, apply \mathlib{intervalIntegral.integral_sub}
+to the two interval-integrable terms and
+\mathlib{intervalIntegral.integral_const_mul} with factors $q,K$ to get
+\[
+ f(b)-f(a)-q\int_a^b w(r)\,dr=\int_a^b E(r)\,dr,\qquad
+ \int_a^b Kw(r)\,dr=K\int_a^b w(r)\,dr .
+\]
+For $r\in[a,b]$, $|E(r)|=w(r)|H(r)-q|\le Kw(r)$.
+The order $a\le b$ gives the first inequality below by
+\mathlib{intervalIntegral.abs_integral_le_integral_abs}. The
+pointwise order and integrability give the second by
+\mathlib{intervalIntegral.integral_mono_on}.
+\[
+ \left|\int_a^b E(r)\,dr\right|\le\int_a^b |E(r)|\,dr
+ \le\int_a^b Kw(r)\,dr.
+\]
+\end{proof}
+
+\begin{lemma}[Angular derivative at fixed direction]\label{st:fd151-1:angular-trace}
+Let $(\mathcal M,\mathbf g,\mathfrak t)$ be a time slab over an
+interval $I\subset\mathbb R$ and let $u$ be a phase family on it as in
+Definition~\ref{st:dispersive:setting}(S1)--(S3). For
+$\omega\in\mathbb S^2$ and $v\in T_\omega\mathbb S^2$ define
+$F:\mathcal M\to\mathbb R$ by $F(p)=d_\omega u(p,\omega)[v]$.
+Then $F$ is smooth. For every $p,p'\in\mathcal M$,
+\[
+ d_\omega[\eta\mapsto u(p,\eta)-u(p',\eta)](\omega)[v]=F(p)-F(p').
+\]
+\end{lemma}
+\uses{Definition~\ref{st:dispersive:setting}(S1)--(S3)
+(boundary smoothness and angular differential).}
+\begin{proof}
+Choose an angular coordinate chart $\varphi$ at $\omega$ and set
+$\eta_0=\varphi(\omega)$ and $V=d\varphi_\omega[v]\in\mathbb R^2$.
+In a slab chart write $\widetilde u(\xi,\eta)$ for the local
+smooth extension of $u$ in the two charts, where $\xi$ is the
+slab coordinate. Such extensions at the slab boundary are part of
+(S1) and (S3). The coordinate formula for $F$ is
+\[
+ F(p)=D_\eta\widetilde u(\xi,\eta_0)[V].
+\]
+The derivative is smooth in $\xi$ by \mathlib{ContDiffAt.fderiv}
+applied to the jointly smooth extension, with constant angular
+argument $\eta_0$ and both orders $\infty$. Apply
+\mathlib{ContDiffAt.clm_apply} with the smooth constant $V$.
+This supplies a smooth local extension of $F$ in each slab chart.
+At the two fixed points $p,p'$, both
+angular functions in the statement are smooth in the same angular
+chart. Apply \mathlib{HasFDerivAt.sub} to their derivatives there
+and evaluate the difference on $V$.
+\end{proof}
+
+\begin{lemma}[Pairing with the aligned angular derivative]
+\label{st:fd151-1:aligned-pairing}
+Let $(\mathcal M,\mathbf g,\mathfrak t)$ be a time slab over an
+interval $I\subset\mathbb R$ and let $u$ be a phase family on it as in
+Definition~\ref{st:dispersive:setting}(S1)--(S3).
+Let $p\in\mathcal M$, $0<\delta\le1/10$ and let
+$Q:\mathbb R^3\to T_p\Sigma_{\mathfrak t(p)}$ be a linear isometry for
+the Euclidean and slice metrics. Assume that $Q$ satisfies
+\eqref{repair:curved:alignment-input} at $p$ for all angles.
+Let $\omega\in\mathbb S^2$ and let $v\in T_\omega\mathbb S^2$ be unit.
+Put $A=d_\omega N(p,\omega)[v]$. Then $|A|\le1+\delta$, and for every
+$X\in T_p\Sigma_{\mathfrak t(p)}$ and $h\in\mathbb R^3$,
+\[
+ |g_p(A,X)-v\cdot h|\le\delta|X|+|X-Qh|.
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:dispersive:setting}(S1)--(S3) (metrics)
+and \ref{st:curved:alignment} (operator norm bound).}
+\begin{proof}
+By \mathlib{ContinuousLinearMap.le_opNorm} for
+$d_\omega N(p,\omega)-Q|_{T_\omega\mathbb S^2}$ and $|v|=1$,
+the second summand of \eqref{repair:curved:alignment-input} gives
+$|A-Qv|\le\delta$. Since $|Qv|=1$, the triangle inequality gives
+$|A|\le1+\delta$. The linear isometry preserves the real inner
+product by \mathlib{LinearIsometry.inner_map_map}, so
+\[
+ g_p(A,X)-v\cdot h=g_p(A-Qv,X)+g_p(Qv,X-Qh).
+\]
+Apply \mathlib{abs_real_inner_le_norm} to these two real pairings
+and the absolute-value triangle inequality to their sum.
+\end{proof}
+
+\begin{lemma}[Pointwise ray derivative]\label{st:fd151-1:ray-tangent}
+Let $(\mathcal M,\mathbf g,\mathfrak t)$ be a time slab over an
+interval $I\subset\mathbb R$ and let $u$ be a phase family on it as in
+Definition~\ref{st:dispersive:setting}(S1)--(S3).
+Let $J\subset I$ be an interval, $p\in\mathcal M_J$ and
+$0<\varepsilon\le1/20$, $0<\delta\le1/10$. Assume (D2) and (D4)
+of Definition~\ref{st:dispersive:setting}(S4) at $p$ with constant
+$\varepsilon$, and $\delta$-alignment on $\mathcal M_J$.
+For $\omega,\omega_0\in\mathbb S^2$ and a unit
+$v\in T_\omega\mathbb S^2$ set $F=d_\omega u(\cdot,\omega)[v]$.
+Then the ambient differential satisfies
+\[
+ \left|dF_p[L(p,\omega_0)]-v\cdot\omega_0\right|
+ \le 4(\delta+\varepsilon)|\omega-\omega_0|.
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:dispersive:setting}, \ref{st:curved:alignment}.
+Lemmas~\ref{st:fd151-1:angular-trace} (smoothness),
+\ref{st:dispersive:null}(a),(b) (unit normals and spacetime gradient),
+\ref{st:curved:arc}(a) (chord error) and
+\ref{st:fd151-1:aligned-pairing} (pairing estimate).}
+\begin{proof}
+Write $b=b(p,\omega)$, $\beta=d_\omega b(p,\omega)[v]$,
+$A=d_\omega N(p,\omega)[v]$, $N=N(p,\omega)$,
+$N_0=N(p,\omega_0)$, $\Delta=N-N_0$, $d=|\omega-\omega_0|$ and
+$q=v\cdot\omega_0$. Lemma~\ref{st:fd151-1:angular-trace} gives
+smooth $F$ for $u,\omega,v$. Lemma~\ref{st:dispersive:null}(a),(b)
+applies to $u$ at $\omega,\omega_0$, with $v$ at $\omega$.
+Both normals are unit, $g_p(A,N)=0$, and $A,N,N_0$ are slice tangent
+and therefore orthogonal to $T$. Since $\mathbf g(T,T)=-1$,
+\[
+ \mathbf g_p(L(p,\omega),L(p,\omega_0))
+   =-1+g_p(N,N_0)=-\tfrac12|\Delta|^2,\qquad
+ \mathbf g_p(A,L(p,\omega_0))=-g_p(A,\Delta).
+\]
+The square expansion is \mathlib{norm_sub_sq_real} in the slice.
+Pair the spacetime gradient in part (b) with $L(p,\omega_0)$ to get
+\[
+ dF_p[L(p,\omega_0)]=-b^{-1}g_p(A,\Delta)
+                         +\tfrac{\beta}{2b^2}|\Delta|^2 .
+\]
+Choose $Q$ at $p$ by alignment. Lemma~\ref{st:curved:arc}(a)
+applies at $p\in\mathcal M_J$ with this $Q$ and the two angles, giving
+$|\Delta-Q(\omega-\omega_0)|\le2\delta d$ by \mathlib{Real.pi_le_four}.
+By (D4), $|\Delta|\le(21/20)d$. Apply
+Lemma~\ref{st:fd151-1:aligned-pairing} to this $Q$ and $v$
+with $X=\Delta$, $h=\omega-\omega_0$. Since $v\cdot\omega=0$,
+it gives $|g_p(A,\Delta)+q|\le(61/20)\delta d$.
+Also $|q|=|v\cdot(\omega_0-\omega)|\le d$ by
+\mathlib{abs_real_inner_le_norm}, and $d\le2$ by the triangle inequality.
+By (D2), $b\ge19/20$, $|b^{-1}-1|=|b-1|/b\le(20/19)\varepsilon$,
+and $|\beta|\le\varepsilon$ by \mathlib{ContinuousLinearMap.le_opNorm}.
+Thus the displayed derivative minus $q$ is bounded in absolute value by
+\[
+ \frac{|g_p(A,\Delta)+q|}{b}+|b^{-1}-1|\,|q|
+       +\frac{|\beta|}{2b^2}|\Delta|^2
+ \le \frac{61}{19}\delta d
+       +\left(\frac{20}{19}+\frac{441}{361}\right)\varepsilon d
+ \le 4(\delta+\varepsilon)d .
+\]
+\end{proof}
+
+\begin{lemma}[Angular difference along the ray]\label{st:fd151-1:ray-difference}
+Take two-point data $(u,t,s,x)$ from
+Definition~\ref{st:dispersive:two-point} on a time slab
+$(\mathcal M,\mathbf g,\mathfrak t)$ over $I\subset\mathbb R$.
+Assume (D1), (D2) and (D4) of Definition~\ref{st:dispersive:setting}(S4)
+on $\mathcal M_{[t,s]}$ with $0<\varepsilon\le1/20$ and assume
+$\delta$-alignment there with $0<\delta\le1/10$.
+Fix $\omega_0\in\mathbb S^2$. Use $z=z_{\omega_0}$,
+$\ell=\ell_{\omega_0}$ and $R=s-t$ of
+Definition~\ref{st:dispersive:two-point}, and the slice inclusions
+$\iota_t,\iota_s$ of Definition~\ref{st:dispersive:ray-def}. Then
+$R/2\le\ell\le2R$. For every $\omega\in\mathbb S^2$ and unit
+$v\in T_\omega\mathbb S^2$, put $F=d_\omega u(\cdot,\omega)[v]$.
+One has
+\[
+ |F(\iota_s(z))-F(\iota_t(x))-\ell\,v\cdot\omega_0|
+     \le4(\delta+\varepsilon)\ell|\omega-\omega_0|.
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:dispersive:setting}, \ref{st:curved:alignment},
+\ref{st:dispersive:two-point} and \ref{st:dispersive:ray-def}.
+Lemmas~\ref{st:dispersive:ray-lemma} (ray transport and regularity),
+\ref{st:fd151-1:angular-trace} (smoothness),
+\ref{st:fd151-1:ray-tangent} (pointwise error) and
+\ref{st:fd151-1:interval-error} (weighted integration).}
+\begin{proof}
+\textit{Step 1. Endpoints and weight.}
+The two-point data give $t<s$ in $I$, $x\in\Sigma_t$ and (D5) on
+$J=[t,s]$. Apply Lemma~\ref{st:dispersive:ray-lemma} with this
+initial point and the fixed angle $\omega_0$. Write $\zeta,\gamma$
+for the section and ambient curve of Definition~\ref{st:dispersive:ray-def}.
+For $\tau\in J$ we have
+\[
+ \zeta(\tau)\in\Sigma_\tau,\quad \gamma(\tau)=\iota_\tau(\zeta(\tau)),
+ \quad \mathfrak t(\gamma(\tau))=\tau,\quad
+ \zeta(t)=x,\quad \zeta(s)=z .
+\]
+For real $\tau$ put $c(\tau)=\min\{s,\max\{t,\tau\}\}\in J$,
+$p_\tau=\gamma(c(\tau))$ and $w(\tau)=n(p_\tau)$. On $J$
+we have $c(\tau)=\tau$ and $p_\tau=\gamma(\tau)$,
+so $p_t=\iota_t(x)$ and $p_s=\iota_s(z)$. By
+Definition~\ref{st:dispersive:two-point} the lapse along $\gamma$
+is continuous on $J$. Use $w$ as its extension to $\mathbb R$ in
+the integral defining $\ell$. Any two extensions agree on the
+closed interval with endpoints $t,s$, so they give the same integral
+by \mathlib{intervalIntegral.integral_congr}.
+By (D1), $1/2\le w(\tau)\le2$ on $J$. The functions $w,1/2,2$ are
+interval integrable by \mathlib{ContinuousOn.intervalIntegrable_of_Icc}
+with $t\le s$ and Lebesgue measure. Apply
+\mathlib{intervalIntegral.integral_mono_on} to both bounds and
+\mathlib{intervalIntegral.integral_const} to the constants.
+\[
+ R/2\le\int_t^s w(\tau)\,d\tau=\ell\le2R .
+\]
+
+\textit{Step 2. Derivative along the fixed ray.}
+Fix $\omega$ and unit $v$ as in the statement and set
+\[
+ f(\tau)=F(p_\tau),\qquad H(\tau)=dF_{p_\tau}[L(p_\tau,\omega_0)].
+\]
+Lemma~\ref{st:fd151-1:angular-trace} gives smooth $F$.
+On $J$ the local smooth extensions from the ray lemma give
+continuity of $\gamma$ and, in each chart, of its velocity,
+including the one-sided velocities at $t,s$. Thus $f$ is continuous
+on $J$. By the velocity formula and $w\ge1/2$ there,
+\[
+ H(\tau)=\frac{dF_{\gamma(\tau)}[\gamma'(\tau)]}{w(\tau)}
+ \qquad(\tau\in J).
+\]
+The numerator is a sum of products of continuous chart components,
+so $H$ is continuous on $J$ as well.
+For $\tau\in(t,s)$ the extension agrees locally with $\gamma$, giving
+$p'_\tau=w(\tau)L(p_\tau,\omega_0)$.
+The smooth ray and $F$ have the manifold derivatives for
+\mathlib{HasMFDerivAt.comp}. With the ordinary real models at source
+and target, \mathlib{hasMFDerivAt_iff_hasFDerivAt} and
+\mathlib{HasFDerivAt.hasDerivAt} evaluate the composition on $1$.
+\[
+ f'(\tau)=dF_{p_\tau}[w(\tau)L(p_\tau,\omega_0)]=w(\tau)H(\tau).
+\]
+For each $\tau\in[t,s]$, Lemma~\ref{st:fd151-1:ray-tangent} at
+$p_\tau\in\mathcal M_{[t,s]}$ uses (D2), (D4), alignment and unit $v$.
+It bounds $|H(\tau)-q|$ by $K$, with $q=v\cdot\omega_0$ and
+$K=4(\delta+\varepsilon)|\omega-\omega_0|\ge0$.
+Apply Lemma~\ref{st:fd151-1:interval-error} to $f,w,H$ with
+these $q,K$ on $[t,s]$, using the endpoint values of $p_\tau$
+and the displayed integral for $\ell$.
+\end{proof}
+
+\begin{lemma}[Pointwise slice derivative]\label{st:fd151-1:slice-tangent}
+Let $(\mathcal M,\mathbf g,\mathfrak t)$ be a time slab over an
+interval $I\subset\mathbb R$ and let $u$ be a phase family on it as in
+Definition~\ref{st:dispersive:setting}(S1)--(S3).
+Let $J\subset I$ be an interval, $p\in\mathcal M_J$ and
+$0<\varepsilon\le1/20$, $0<\delta\le1/10$. Assume (D2) of
+Definition~\ref{st:dispersive:setting}(S4) at $p$ with constant
+$\varepsilon$, and $\delta$-alignment on $\mathcal M_J$.
+For $\omega,\omega_0\in\mathbb S^2$ and a unit
+$v\in T_\omega\mathbb S^2$, put $F=d_\omega u(\cdot,\omega)[v]$ and
+$\Sigma=\Sigma_{\mathfrak t(p)}$. For every $W\in T_p\Sigma$ with
+$|W|\le\varepsilon/\sqrt{1-\varepsilon}$, the vector
+$V=b(p,\omega_0)N(p,\omega_0)+W$ satisfies
+\[
+ \left|d(F|_\Sigma)_p[V]-v\cdot\omega_0\right|\le5(\delta+\varepsilon).
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:dispersive:setting}, \ref{st:curved:alignment}.
+Lemmas~\ref{st:fd151-1:angular-trace} (smoothness),
+\ref{st:dispersive:null}(a),(b) (unit normals and slice gradient),
+and \ref{st:fd151-1:aligned-pairing} (pairing estimate).}
+\begin{proof}
+Write $b=b(p,\omega)$, $b_0=b(p,\omega_0)$,
+$\beta=d_\omega b(p,\omega)[v]$, $A=d_\omega N(p,\omega)[v]$,
+$N=N(p,\omega)$, $N_0=N(p,\omega_0)$ and $q=v\cdot\omega_0$.
+The angular derivative is smooth by Lemma~\ref{st:fd151-1:angular-trace}.
+Apply Lemma~\ref{st:dispersive:null}(a),(b) at the two angles
+for this phase, using $v$ at $\omega$. Then $|N|=|N_0|=1$ and
+\[
+ d(F|_\Sigma)_p[V]=b^{-1}g_p(A,V)-b^{-2}\beta g_p(N,V).
+\]
+Choose $Q$ at $p$ by alignment and apply
+Lemma~\ref{st:fd151-1:aligned-pairing} to $Q,\omega,v$ with
+$X=N_0$, $h=\omega_0$. The alignment bound at $\omega_0$ gives
+$|N_0-Q\omega_0|\le\delta$. Thus
+$|g_p(A,N_0)-q|\le2\delta$ and $|A|\le11/10$.
+By (D2) at the two angles, $b,b_0\in[19/20,21/20]$,
+$b_0/b\le21/19$, and
+$|b_0/b-1|=|b_0-b|/b\le(40/19)\varepsilon$.
+Also $|\beta|\le\varepsilon$ by \mathlib{ContinuousLinearMap.le_opNorm}.
+Since $(1-\varepsilon)^2\le1-\varepsilon$,
+\mathlib{Real.le_sqrt_of_sq_le} gives
+$\sqrt{1-\varepsilon}\ge1-\varepsilon\ge19/20$.
+Hence $|W|\le(20/19)\varepsilon$, and the triangle inequality gives
+$|V|\le b_0+|W|\le21/20+1/19\le6/5$.
+Expanding $V=b_0N_0+W$ in the first pairing gives
+\[
+\begin{aligned}
+ d(F|_\Sigma)_p[V]-q
+ &=\tfrac{b_0}{b}(g_p(A,N_0)-q)+(\tfrac{b_0}{b}-1)q\\
+ &\quad+b^{-1}g_p(A,W)-b^{-2}\beta g_p(N,V).
+\end{aligned}
+\]
+Use \mathlib{abs_real_inner_le_norm} to bound $|q|\le1$ and the
+last two pairings by $|A||W|$ and $|V|$, respectively. The resulting
+absolute value is at most
+\[
+ \frac{42}{19}\delta
+  +\left(\frac{40}{19}+\left(\frac{20}{19}\right)^2
+                  \left(\frac{11}{10}+\frac65\right)\right)\varepsilon
+ \le5(\delta+\varepsilon).
+\]
+\end{proof}
+
+\begin{lemma}[Angular difference on the terminal slice]
+\label{st:fd151-1:slice-difference}
+Take two-point data $(u,t,s,x)$ from
+Definition~\ref{st:dispersive:two-point} on a time slab
+$(\mathcal M,\mathbf g,\mathfrak t)$ over $I\subset\mathbb R$.
+Assume (D2) and (D3) of Definition~\ref{st:dispersive:setting}(S4)
+on $\Sigma_s$ with $0<\varepsilon\le1/20$ and assume
+$\delta$-alignment on $\mathcal M_{[t,s]}$ with $0<\delta\le1/10$.
+Let $y\in\Sigma_s$ and let $\omega_0\in\mathbb S^2$ maximize $G_y$
+of Definition~\ref{st:dispersive:two-point}, with $m=m(y)>0$.
+For $\omega\in\mathbb S^2$ and a unit $v\in T_\omega\mathbb S^2$,
+put $F=d_\omega u(\cdot,\omega)[v]$. Writing $z=z_{\omega_0}$
+for the ray endpoint and $\iota_s:\Sigma_s\to\mathcal M$ for
+the slice inclusion, one has
+\[
+ |F(\iota_s(y))-F(\iota_s(z))-m\,v\cdot\omega_0|
+ \le5(\delta+\varepsilon)m .
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:dispersive:setting}, \ref{st:curved:alignment},
+\ref{st:dispersive:two-point}, \ref{st:dispersive:ray-def} and
+\ref{st:coarea:temporal-slab} (smooth embedded slices).
+Lemmas~\ref{st:dispersive:normal-path-lemma} (path on $\Sigma_s$),
+\ref{st:fd151-1:angular-trace} (smoothness),
+\ref{st:fd151-1:slice-tangent} (pointwise error) and
+\ref{st:fd151-1:interval-error} (integration).}
+\begin{proof}
+Apply Lemma~\ref{st:dispersive:normal-path-lemma} to the two-point
+data, (D2),(D3) on $\Sigma_s$ with $0<\varepsilon\le1/20$, and the
+given $y$ and maximizing direction $\omega_0$. It gives a smooth
+$\mu:\mathbb R\to\Sigma_s$ with $\mu(0)=z=\zeta_{\omega_0}(s)$
+and $\mu(m)=y$. For $a\in\mathbb R$ put $r_a=\mu(a)$ and
+$p_a=\iota_s(r_a)$. Identify $T_{r_a}\Sigma_s$ with its image under
+$d(\iota_s)_{r_a}$, with the same norm by the induced metric in (S1).
+In this space the path lemma gives
+\[
+ \mu'(a)=b(p_a,\omega_0)N(p_a,\omega_0)+W_a,\qquad
+ W_a\in T_{r_a}\Sigma_s,\qquad |W_a|\le\varepsilon/\sqrt{1-\varepsilon}.
+\]
+Let $F_s=F\circ\iota_s$. It is smooth by
+Lemma~\ref{st:fd151-1:angular-trace} for $u,\omega,v$ and
+the embedded slice in Definition~\ref{st:coarea:temporal-slab}.
+Define the real functions
+$f=F_s\circ\mu$ and $H(a)=d(F_s)_{\mu(a)}[\mu'(a)]$.
+They are continuous on $\mathbb R$ since the smooth functions
+and curve have continuous derivatives in each slice chart.
+By \mathlib{HasMFDerivAt.comp} for $F_s,\mu$, the composition has
+manifold derivative $d(F_s)_{\mu(a)}\circ d\mu_a$ at each $a$.
+For the real source and target,
+\mathlib{hasMFDerivAt_iff_hasFDerivAt} and
+\mathlib{HasFDerivAt.hasDerivAt} give $f'(a)=H(a)$ on evaluating at $1$.
+For $a\in[0,m]$ we have $\mathfrak t(p_a)=s$, so $p_a\in\mathcal M_{[t,s]}$,
+and (D2) holds there. Use the alignment on $J=[t,s]$.
+Apply Lemma~\ref{st:fd151-1:slice-tangent} at $p_a$ with the two angles,
+unit $v$ and $W_a$. Its $V$ is $\mu'(a)$ and $F|_{\Sigma_s}=F_s$.
+It gives $|H(a)-v\cdot\omega_0|\le5(\delta+\varepsilon)$.
+Use Lemma~\ref{st:fd151-1:interval-error} on $[0,m]$ with these
+$f,H$, $w=1$, $q=v\cdot\omega_0$, and $K=5(\delta+\varepsilon)\ge0$.
+By \mathlib{intervalIntegral.integral_const} the weight integrates
+to $m$. The endpoint identities of $\mu$ give the claimed bound.
+\end{proof}
+
+\begin{lemma}[Angular gradient of the phase difference]\label{st:curved:gradient}
+Let $I\subset\mathbb R$ be an interval,
+$(\mathcal M,\mathbf g,\mathfrak t)$ a time slab over $I$, and
+$u:\mathcal M\times\mathbb S^2\to\mathbb R$ a phase family on it as in
+Definition~\ref{st:dispersive:setting}(S1)--(S3).
+Let $t,s\in I$ with $t<s$ and $x\in\Sigma_t$. Assume the dispersive
+hypotheses of Definition~\ref{st:dispersive:setting}(S4)
+with $0<\varepsilon\le1/20$ on $\mathcal M_{[t,s]}$ and assume
+$\delta$-alignment there as in Definition~\ref{st:curved:alignment}
+with $0<\delta\le1/10$.
+Use $G_y,m(y),\ell_\omega$ and $R=s-t$ of
+Definition~\ref{st:dispersive:two-point} for $(u,t,s,x)$.
+Let $y\in\Sigma_s$ with $m=m(y)>0$, and let $\omega_0\in\mathbb S^2$
+satisfy $G_y(\omega_0)=m$. Then for $\ell=\ell_{\omega_0}$ one has
+$R/2\le\ell\le2R$, and for each $\omega\in\mathbb S^2$ and
+each unit $v\in T_\omega\mathbb S^2$,
+\begin{equation}\label{repair:curved:phase-gradient}
+ \bigl|d_\omega G_y(\omega)[v]-(\ell+m)\,v\cdot\omega_0\bigr|
+ \le6(\delta+\varepsilon)\bigl(\ell\,|\omega-\omega_0|+m\bigr).
+\end{equation}
+\end{lemma}
+\uses{Definitions~\ref{st:dispersive:setting}, \ref{st:curved:alignment},
+\ref{st:dispersive:two-point} and \ref{st:dispersive:ray-def}.
+Lemmas~\ref{st:fd151-1:angular-trace} (differentiating a difference),
+\ref{st:fd151-1:ray-difference} (length and ray estimate) and
+\ref{st:fd151-1:slice-difference} (terminal slice estimate).}
+\begin{proof}
+The phase, time order, $x\in\Sigma_t$ and (D5) give the two-point
+data $(u,t,s,x)$. Lemma~\ref{st:fd151-1:ray-difference} with
+$\omega_0$ applies by (D1),(D2),(D4) and alignment on $[t,s]$.
+It gives $R/2\le\ell\le2R$. Fix $\omega$ and unit $v$.
+Put $F=d_\omega u(\cdot,\omega)[v]$, $z=z_{\omega_0}$,
+$q=v\cdot\omega_0$ and $d=|\omega-\omega_0|$. The angular estimate
+of that lemma for this $\omega,v$ bounds
+$|F(\iota_s(z))-F(\iota_t(x))-\ell q|$ by $4(\delta+\varepsilon)\ell d$.
+Since (D2),(D3) hold on $\Sigma_s$, and $y,\omega_0$ give a positive
+maximum, Lemma~\ref{st:fd151-1:slice-difference} with the same
+two-point data, alignment, $\omega$ and $v$ bounds
+$|F(\iota_s(y))-F(\iota_s(z))-mq|$ by $5(\delta+\varepsilon)m$.
+Lemma~\ref{st:fd151-1:angular-trace} with $p=\iota_s(y)$ and
+$p'=\iota_t(x)$ gives $d_\omega G_y(\omega)[v]=F(p)-F(p')$ by
+the definition of $G_y$. Therefore the absolute-value triangle
+inequality gives
+\[
+\begin{aligned}
+ |d_\omega G_y(\omega)[v]-(\ell+m)q|
+ &\le |F(\iota_s(z))-F(\iota_t(x))-\ell q|
+      +|F(\iota_s(y))-F(\iota_s(z))-mq|\\
+ &\le(\delta+\varepsilon)(4\ell d+5m)
+ \le6(\delta+\varepsilon)(\ell d+m).
+\end{aligned}
+\]
+The final inequality uses $\ell d\ge0$ from $R/2\le\ell$ and $t<s$,
+and $m>0$.
+\end{proof}
+
+\begin{definition}[Transition annulus]\label{st:fm151-1:transition-data}
+Let $0<\varepsilon\le1/800$, $m>0$ and $\ell>0$ be real numbers,
+and let $\omega_0\in\mathbb S^2$. Set $\kappa=8\varepsilon$,
+$c_0=1/4$ and
+\[
+ x_-=\frac{m(1-\kappa)-c_0m}{m+\ell(1+\kappa)},\qquad
+ x_+=\frac{m(1+\kappa)+c_0m}{m+\ell(1-\kappa)}.
+\]
+Both denominators are positive since $\kappa\le1/100$.
+The transition annulus is the closed set
+\[
+ \mathcal A=\{\omega\in\mathbb S^2:x_-\le1-\omega\cdot\omega_0\le x_+\}.
+\]
+\end{definition}
+\uses{Definition~\ref{st:dispersive:setting}(S2) (Euclidean unit sphere
+and its scalar product).}
+
+\begin{lemma}[Transition annulus]\label{st:curved:annulus}
+Let $u$ be a phase family on a time slab over $I$ in the sense of
+Definition~\ref{st:dispersive:setting}. Let $t,s\in I$ with $t<s$
+and let $x\in\Sigma_t$. Assume the dispersive hypotheses of
+Definition~\ref{st:dispersive:setting}(S4) with $0<\varepsilon\le1/800$
+on $\mathcal M_{[t,s]}$. Use $G_y,m(y),\ell_\omega$ and $R=s-t$
+of Definition~\ref{st:dispersive:two-point} for $(u,t,s,x)$.
+Let $y\in\Sigma_s$ with $m=m(y)>0$ and let $\omega_0\in\mathbb S^2$
+satisfy $G_y(\omega_0)=m$. Then $R/2\le\ell=\ell_{\omega_0}\le2R$.
+For $(\varepsilon,m,\ell,\omega_0)$ let $x_-,x_+,\mathcal A$
+be those of Definition~\ref{st:fm151-1:transition-data}. Then
+$0<x_-<x_+<2$ and $\{\omega:|G_y(\omega)|\le m/4\}\subset\mathcal A$.
+For every $\omega\in\mathcal A$, set
+$\theta=\arccos(\omega\cdot\omega_0)\in[0,\pi]$. Then
+\begin{equation}\label{repair:curved:transition-annulus}
+\begin{gathered}
+ \frac7{10}\frac m{\ell+m}\le1-\cos\theta
+     \le\frac{13}{10}\frac m{\ell+m},\qquad \theta<\frac{2\pi}3,\\
+ \frac7{10}\sqrt{\frac m{\ell+m}}\le\sin\theta
+     \le\frac{17}{10}\sqrt{\frac m{\ell+m}},\qquad
+ |\omega-\omega_0|\le\frac{17}{10}\sqrt{\frac m{\ell+m}} .
+\end{gathered}
+\end{equation}
+\end{lemma}
+\uses{Definitions~\ref{st:dispersive:setting}, \ref{st:dispersive:two-point},
+and \ref{st:fm151-1:transition-data};
+Lemmas~\ref{st:dispersive:coarse} (ray length) and
+\ref{st:dispersive:band} (comparison band with $h=m/4$).}
+\begin{proof}
+\textit{Step 1. Inclusion and endpoints.}
+Take the two-point data $(u,t,s,x)$, which exist because $t<s$,
+$x\in\Sigma_t$ and (D5) holds on $\mathcal M_{[t,s]}$.
+Apply Lemma~\ref{st:dispersive:coarse} to these data, $y\in\Sigma_s$
+and its maximizing direction $\omega_0$. The separate conditions
+(D1)--(D4) hold with $0<\varepsilon\le1/800\le1/20$. Its length
+bound gives $R/2\le\ell_{\omega_0}\le2R$, with $R>0$. This gives
+the positive $\ell=\ell_{\omega_0}$ required by
+Definition~\ref{st:fm151-1:transition-data}.
+For $\omega\in\mathbb S^2$ with $|G_y(\omega)|\le m/4$,
+apply Lemma~\ref{st:dispersive:band} with the same data,
+(D1)--(D4), $m>0$, $0<\varepsilon\le1/800$ and $h=m/4>0$.
+Substituting this $h$ and $\kappa=8\varepsilon$ into
+\eqref{repair:dispersive:band-annulus} gives the bounds $x_-$
+and $x_+$ for $1-\omega\cdot\omega_0$.
+Both denominators are positive, the numerator of $x_-$ is
+$m(3/4-\kappa)>0$, and the numerator of $x_+$ is strictly larger
+while its denominator is at most that of $x_-$. So $0<x_-<x_+$.
+With $r=m/(\ell+m)\in(0,1)$, the denominator of $x_-$ is at most
+$(1+\kappa)(\ell+m)$ and the denominator of $x_+$ is at least
+$(1-\kappa)(\ell+m)$. Consequently
+\[
+ x_-\ge\frac{3/4-\kappa}{1+\kappa}r\ge\frac{74}{101}r
+       \ge\frac7{10}r,\qquad
+ x_+\le\frac{5/4+\kappa}{1-\kappa}r\le\frac{126}{99}r
+       \le\frac{13}{10}r<2 .
+\]
+
+\textit{Step 2. Angular bounds.}
+Fix $\omega\in\mathcal A$. By \mathlib{abs_real_inner_le_norm}
+the dot product of the two unit vectors lies in $[-1,1]$.
+The inverse cosine on this interval takes values in $[0,\pi]$
+and satisfies $\cos\theta=\omega\cdot\omega_0$ by
+\mathlib{Real.arccos_nonneg}, \mathlib{Real.arccos_le_pi}
+and \mathlib{Real.cos_arccos}.
+Thus $X=1-\cos\theta$ satisfies $(7/10)r\le X\le(13/10)r$ on
+$\mathcal A$. Since $r<1$, $\cos\theta>-3/10>-1/2$.
+The identities \mathlib{Real.cos_pi_sub} and \mathlib{Real.cos_pi_div_three}
+give $\cos(2\pi/3)=-1/2$. By \mathlib{Real.strictAntiOn_cos} on
+$[0,\pi]$, $\theta<2\pi/3$. Now
+\[
+ \sin^2\theta=1-\cos^2\theta=X(2-X),\qquad
+ |\omega-\omega_0|^2=2-2\omega\cdot\omega_0=2X.
+\]
+Use \mathlib{Real.sin_sq_add_cos_sq} for the first identity
+and \mathlib{norm_sub_sq_real} for the second.
+Here $7/10\le2-X\le2$, so
+$(49/100)r\le\sin^2\theta\le (26/10)r$ and the squared chord is
+at most $(26/10)r$. Since $\sin\theta\ge0$ on $[0,\pi]$ by
+\mathlib{Real.sin_nonneg_of_mem_Icc} and
+$26/10\le(17/10)^2$, comparing nonnegative quantities by their
+squares gives the remaining bounds, using
+\mathlib{Real.sq_sqrt} for $r>0$.
+\end{proof}
+
+\begin{lemma}[Radial monotonicity]\label{st:curved:monotone}
+Let $u$ be a phase family on a time slab over $I$ in the sense of
+Definition~\ref{st:dispersive:setting}. Let $t,s\in I$ with $t<s$
+and let $x\in\Sigma_t$. Assume the dispersive hypotheses of
+Definition~\ref{st:dispersive:setting}(S4) with $0<\varepsilon\le1/800$
+on $\mathcal M_{[t,s]}$ and assume $u$ is $\delta$-aligned there
+with $0<\delta\le1/50$.
+Use $G_y,m(y),\ell_\omega$ of Definition~\ref{st:dispersive:two-point}
+for $(u,t,s,x)$. Let $y\in\Sigma_s$ with $m=m(y)>0$ and let
+$\omega_0\in\mathbb S^2$ satisfy $G_y(\omega_0)=m$.
+Put $\ell=\ell_{\omega_0}$ and use $\mathcal A$ of
+Definition~\ref{st:fm151-1:transition-data} for
+$(\varepsilon,m,\ell,\omega_0)$.
+Let $(e_1,e_2)$ be any orthonormal basis of $\omega_0^\perp$
+and put, for real $(\theta,\phi)$,
+\[
+ \Omega(\theta,\phi)=\cos\theta\,\omega_0
+    +\sin\theta(\cos\phi\,e_1+\sin\phi\,e_2)\in\mathbb S^2 .
+\]
+Then for every $\theta\in[0,\pi]$ and $\phi\in\mathbb R$ with
+$\Omega(\theta,\phi)\in\mathcal A$,
+\begin{equation}\label{repair:curved:radial-monotonicity}
+ \partial_\theta[G_y(\Omega(\theta,\phi))]
+      \le-\frac14\sqrt{m(\ell+m)} .
+\end{equation}
+\end{lemma}
+\uses{Definitions~\ref{st:dispersive:setting}, \ref{st:dispersive:two-point},
+\ref{st:curved:alignment}, and \ref{st:fm151-1:transition-data};
+Lemmas~\ref{st:fm151-1:great-circle} (derivative of a polar meridian),
+\ref{st:curved:gradient} (phase derivative), and
+\ref{st:curved:annulus} (positive ray length and angular bounds).}
+\begin{proof}
+The phase, $t<s$ in $I$, $x\in\Sigma_t$ and (D5) give two-point
+data $(u,t,s,x)$. Fix $\theta,\phi$ as in the statement.
+By orthonormality in $\omega_0^\perp$, the vector
+$a=\cos\phi\,e_1+\sin\phi\,e_2$ lies in $T_{\omega_0}\mathbb S^2$
+and $|a|^2=\cos^2\phi+\sin^2\phi=1$ by \mathlib{Real.sin_sq_add_cos_sq}.
+Apply Lemma~\ref{st:fm151-1:great-circle} with
+$\xi=\omega_0$ and this $a$. With $\omega=\Omega(\theta,\phi)$ the vector
+$v=\partial_\theta\Omega=-\sin\theta\,\omega_0+\cos\theta\,a$
+satisfies
+\[
+ |v|^2=\sin^2\theta+\cos^2\theta=1,\quad
+ v\cdot\omega=0,\quad v\cdot\omega_0=-\sin\theta,\quad
+ \omega\cdot\omega_0=\cos\theta .
+\]
+Since $\theta\in[0,\pi]$, it equals $\arccos(\omega\cdot\omega_0)$
+by \mathlib{Real.arccos_cos}. The meridian and $G_y$ are smooth.
+Apply \mathlib{HasMFDerivAt.comp} to their composition and evaluate
+at $1$ using \mathlib{hasMFDerivAt_iff_hasFDerivAt} and
+\mathlib{HasFDerivAt.hasDerivAt}. Its derivative is
+$d_\omega G_y(\omega)[v]$. Apply Lemma~\ref{st:curved:gradient}
+to the same data, $y$ and maximizing direction $\omega_0$ with
+$m>0$, using (D1)--(D5), alignment,
+$\varepsilon\le1/800\le1/20$, $\delta\le1/50\le1/10$ and unit $v$.
+Substituting $v\cdot\omega_0=-\sin\theta$ gives
+\[
+ \partial_\theta[G_y(\Omega(\theta,\phi))]
+ \le-(\ell+m)\sin\theta
+       +6(\delta+\varepsilon)(\ell|\omega-\omega_0|+m).
+\]
+Lemma~\ref{st:curved:annulus} applies since the dispersion
+hypotheses and the maximizing direction are the same and $m>0$.
+It gives $\ell\ge(s-t)/2>0$. Thus
+$(\ell+m)\sqrt{m/(\ell+m)}=\sqrt{m(\ell+m)}$ since both sides
+are nonnegative with equal squares by \mathlib{Real.sq_sqrt}.
+The sine and chord bounds for $\omega\in\mathcal A$ give
+\[
+\begin{aligned}
+ (\ell+m)\sin\theta&\ge \tfrac7{10}\sqrt{m(\ell+m)},\\
+ \ell|\omega-\omega_0|&\le\tfrac{17}{10}
+        \frac{\ell}{\ell+m}\sqrt{m(\ell+m)}
+       \le\tfrac{17}{10}\sqrt{m(\ell+m)} .
+\end{aligned}
+\]
+As $\ell>0$, also $m\le\sqrt{m(\ell+m)}$. Therefore the upper bound
+for the derivative is
+\[
+ \left(-\tfrac7{10}+6\cdot\tfrac{17}{800}\cdot\tfrac{27}{10}\right)
+   \sqrt{m(\ell+m)}
+ \le-\tfrac14\sqrt{m(\ell+m)},
+\]
+where $\delta+\varepsilon\le17/800$.
+\end{proof}
+
+\begin{lemma}[Narrow bands]\label{st:curved:narrow}
+Let $u$ be a phase family on a time slab over $I$ in the sense of
+Definition~\ref{st:dispersive:setting}. Let $t,s\in I$ with $t<s$
+and let $x\in\Sigma_t$. Assume the dispersive hypotheses of
+Definition~\ref{st:dispersive:setting}(S4) with $0<\varepsilon\le1/800$
+on $\mathcal M_{[t,s]}$ and assume $u$ is $\delta$-aligned there
+with $0<\delta\le1/50$.
+Use $G_y,m(y),\ell_\omega,H_y(h)$ and $R=s-t$ of
+Definition~\ref{st:dispersive:two-point} for $(u,t,s,x)$, with $H_y(h)$
+the induced round area of the closed sublevel set.
+Let $y\in\Sigma_s$ with $m=m(y)>0$ and let $\omega_0\in\mathbb S^2$
+satisfy $G_y(\omega_0)=m$. Then for $\ell=\ell_{\omega_0}$ and
+every real $h$ with $0<h\le m/4$,
+\begin{equation}\label{repair:curved:narrow-sublevel}
+ H_y(h)\le\frac{28\pi h}{\ell+m}\le\frac{56\pi h}{R}.
+\end{equation}
+\end{lemma}
+\uses{Definitions~\ref{st:dispersive:setting}, \ref{st:dispersive:two-point},
+\ref{st:curved:alignment}, and \ref{st:fm151-1:transition-data}.
+Lemmas~\ref{st:curved:annulus} (annulus inclusion, endpoint and
+sine bounds), \ref{st:fm151-1:great-circle} (smooth meridians)
+and \ref{st:curved:monotone} (radial derivative).
+Definition~\ref{st:sphere-a:setting}(1),(6),(7) (sphere, measure
+and orientation), Lemma~\ref{st:sphere-a:measure}(i),(iii),(v)
+(real integrals, rotations and covering), Lemmas~\ref{st:fm011-1:polar}
+and \ref{st:x3-015:sphere-area-toSphere} (two descriptions of the
+same area), and Lemma~\ref{st:fm004-1:product-volume} (planar volume).}
+\begin{proof}
+\textit{Step 1. Closed band in polar coordinates.}
+The time order, $x\in\Sigma_t$ and (D5) give the two-point data
+$(u,t,s,x)$ on the smooth slab of (S1). With these data, the
+assumed (D1)--(D4), $0<\varepsilon\le1/800$, $y\in\Sigma_s$,
+$m>0$ and its maximizing direction $\omega_0$,
+Lemma~\ref{st:curved:annulus} gives $\ell\ge R/2>0$ and
+$0<x_-<x_+<2$ for the annulus parameters of
+Definition~\ref{st:fm151-1:transition-data}.
+The set $B=\{\omega\in\mathbb S^2:|G_y(\omega)|\le h\}$ is closed
+since $G_y$ is smooth, hence Borel and of finite area at most $4\pi$.
+Since $h\le m/4$, the inclusion of that lemma gives $B\subset\mathcal A$.
+
+Use $\Phi,Q$ of Definition~\ref{st:sphere-a:setting}(6).
+By Lemma~\ref{st:sphere-a:measure}(v) choose $U\in SO(3)$ and
+$(a,b)\in Q$ with $U\Phi(a,b)=\omega_0$. At $(a,b)$ take
+$\tau_1=\partial_\theta\Phi$ and
+$\tau_2=(\sin a)^{-1}\partial_\varphi\Phi$, using $\sin a>0$ by
+\mathlib{Real.sin_pos_of_mem_Ioo} for $0<a<\pi$.
+They are an oriented orthonormal tangent basis by
+Definition~\ref{st:sphere-a:setting}(7). Thus $e_i=U\tau_i$
+for $i=1,2$ give an orthonormal basis of $\omega_0^\perp$.
+For the matrix $O$ with columns $e_1,e_2,\omega_0$ we have
+\[
+ O^TO=I_3,\qquad
+ \det O=\det U\,\det(\tau_1,\tau_2,\Phi(a,b))=1
+\]
+by \mathlib{Matrix.det_mul} and cyclic permutation of the columns
+in \mathlib{Matrix.det_fin_three}. Thus $O\in SO(3)$.
+With this basis the formula in
+Lemma~\ref{st:curved:monotone} gives $\Omega=O\Phi$ and
+$\Omega(\theta,\phi)\cdot\omega_0=\cos\theta$.
+Set $\theta_\pm=\arccos(1-x_\pm)$. Since
+$-1<1-x_+<1-x_-<1$, these angles lie in $[0,\pi]$ with cosines
+$1-x_\pm$ by \mathlib{Real.arccos_nonneg}, \mathlib{Real.arccos_le_pi}
+and \mathlib{Real.cos_arccos}. Using \mathlib{Real.cos_zero} and
+\mathlib{Real.cos_pi} at the endpoints, \mathlib{Real.strictAntiOn_cos}
+on $[0,\pi]$ gives
+\[
+ 0<\theta_-<\theta_+<\pi,\qquad
+ \Omega(\theta,\phi)\in\mathcal A\ \Longleftrightarrow\
+ \theta\in[\theta_-,\theta_+]\qquad (0\le\theta\le\pi).
+\]
+
+\textit{Step 2. Each radial slice.}
+Write $\lambda_{\mathbb R}$ for Borel Lebesgue measure on $\mathbb R$
+and $|A|_1$ for its value as a real number on a finite-measure Borel set.
+For a real $\phi$, put $g_\phi(\theta)=G_y(\Omega(\theta,\phi))$
+on $\mathbb R$ and $B_\phi=\{\theta\in[0,\pi]:|g_\phi(\theta)|\le h\}$.
+The vector $\cos\phi\,e_1+\sin\phi\,e_2$ is a unit tangent at
+$\omega_0$ by orthonormality and \mathlib{Real.sin_sq_add_cos_sq}.
+Hence Lemma~\ref{st:fm151-1:great-circle} gives a smooth meridian.
+The phase difference is smooth, so $g_\phi$ is smooth on $\mathbb R$.
+The slice is closed and contained in $[\theta_-,\theta_+]$ by Step~1.
+If $B_\phi$ is empty its Lebesgue measure is zero. Otherwise it is
+compact and has a least and greatest element
+$\alpha,\beta$ by \mathlib{IsCompact.exists_isLeast}
+and \mathlib{IsCompact.exists_isGreatest}.
+On $[\alpha,\beta]\subset[\theta_-,\theta_+]$, each $\theta$ has
+$\Omega(\theta,\phi)\in\mathcal A$. Lemma~\ref{st:curved:monotone}
+applies with the data of Step~1, alignment on $\mathcal M_{[t,s]}$
+with $0<\delta\le1/50$, this basis and $\theta\in[0,\pi]$.
+It gives $g_\phi'\le-\lambda$ there
+for $\lambda=\tfrac14\sqrt{m(\ell+m)}>0$.
+If $\alpha<\beta$, apply \mathlib{exists_deriv_eq_slope} using
+continuity on $[\alpha,\beta]$ and differentiability on
+$(\alpha,\beta)$. The slope equals the derivative at an interior
+point and is at most $-\lambda$, so multiplication by
+$\beta-\alpha>0$ and the two endpoint bounds give
+\[
+ \lambda(\beta-\alpha)\le g_\phi(\alpha)-g_\phi(\beta)\le2h .
+\]
+If $\alpha=\beta$, the same inequalities hold with the left
+side and the middle difference both zero. The containing interval
+has finite measure, so \mathlib{MeasureTheory.measureReal_mono}
+and \mathlib{Real.volume_real_Icc_of_le} give
+$|B_\phi|_1\le\beta-\alpha$ in the nonempty case. In all cases,
+\[
+ |B_\phi|_1\le \frac{8h}{\sqrt{m(\ell+m)}} .
+\]
+
+\textit{Step 3. The real area integral.}
+Let $\sigma_{\rm surf}$ be the Borel measure of
+Definition~\ref{st:sphere-a:setting}(6). On the Euclidean unit
+sphere in $\mathbb R^3$, Lemma~\ref{st:fm011-1:polar} identifies
+the induced Riemannian area $d\omega$ of (S2) with
+$(dx).\mathrm{toSphere}$ for Borel Lebesgue measure $dx$.
+Lemma~\ref{st:x3-015:sphere-area-toSphere} identifies
+$\sigma_{\rm surf}$ with this same measure.
+Write $f=\mathbf 1_B$ with values in $\mathbb R$. On a finite
+measure space a bounded real Borel function is integrable by
+\mathlib{Measurable.stronglyMeasurable} and
+\mathlib{MeasureTheory.Integrable.mono'} with an integrable constant
+norm bound (\mathlib{MeasureTheory.integrable_const}). This applies to
+$f$ by Step~1 and $\sigma_{\rm surf}(\mathbb S^2)=4\pi$ in
+Lemma~\ref{st:sphere-a:measure}(i).
+Part (iii) for $O\in SO(3)$ gives integrability of $f\circ O$
+and preserves its integral. The real formula of part (i) for
+$f\circ O$ gives integrability of
+$K(\theta,\phi)=f(\Omega(\theta,\phi))\sin\theta$ for planar Borel
+volume $m_Q$ restricted to $Q=(0,\pi)\times(0,2\pi)$. Thus, using
+\mathlib{MeasureTheory.integral_indicator_one} for the Borel set $B$,
+\[
+ H_y(h)=\int f\,d\sigma_{\rm surf}
+       =\int f\circ O\,d\sigma_{\rm surf}=\int K\,dm_Q .
+\]
+
+By Lemma~\ref{st:fm004-1:product-volume} with $a=b=1$ and
+\mathlib{MeasureTheory.Measure.prod_restrict},
+$m_Q=\lambda_\theta\otimes\lambda_\phi$, where $\lambda_\theta$
+and $\lambda_\phi$ are the respective restrictions of
+$\lambda_{\mathbb R}$ to $(0,\pi)$ and $(0,2\pi)$.
+These restrictions are finite by \mathlib{Real.volume_Ioo}.
+Fubini in the order $\phi$ outside
+(\mathlib{MeasureTheory.integral_prod_symm}) gives the iterated
+integral for this integrable $K$.
+The inner integral $J(\phi)=\int K(\theta,\phi)\,d\lambda_\theta$
+is $\lambda_\phi$-integrable by
+\mathlib{MeasureTheory.Integrable.integral_prod_right} applied
+to $K$ on $\lambda_\theta\otimes\lambda_\phi$.
+
+\textit{Step 4. Bound the inner integral.}
+Fix $\phi\in\mathbb R$. For $\theta\in(0,\pi)$ we have
+$f(\Omega(\theta,\phi))=\mathbf 1_{B_\phi}(\theta)$. On $B_\phi$
+the angle is $\arccos(\Omega(\theta,\phi)\cdot\omega_0)$ by
+\mathlib{Real.arccos_cos}. The sine bound in
+Lemma~\ref{st:curved:annulus} applies there by Step~1. Hence
+\[
+ K(\theta,\phi)\le C\mathbf 1_{B_\phi}(\theta)\quad(0<\theta<\pi),
+ \qquad C=\tfrac{17}{10}\sqrt{m/(\ell+m)} .
+\]
+Both functions of $\theta$ are Borel. Their absolute values are at
+most $1$ and $C$, respectively, by \mathlib{Real.abs_sin_le_one}
+and the indicator bounds. Thus both are $\lambda_\theta$-integrable.
+On the Borel interval $(0,\pi)$ apply
+\mathlib{MeasureTheory.setIntegral_mono_on}. Evaluate the upper
+integral by \mathlib{MeasureTheory.integral_indicator_const}
+with the Borel set $B_\phi$ and measure $\lambda_\theta$.
+By \mathlib{MeasureTheory.Measure.restrict_apply} its measure equals
+$\lambda_{\mathbb R}(B_\phi\cap(0,\pi))=\lambda_{\mathbb R}(B_\phi)$
+since Step~1 excludes both poles. Thus Step~2 gives
+\[
+ J(\phi)\le C |B_\phi|_1\le C\,\frac{8h}{\sqrt{m(\ell+m)}}.
+\]
+The last bound is constant and $\lambda_\phi$-integrable. Apply
+\mathlib{MeasureTheory.integral_mono} and use
+\mathlib{MeasureTheory.setIntegral_const} with
+\mathlib{Real.volume_real_Ioo_of_le} for $0\le2\pi$. This gives
+\[
+\begin{aligned}
+ H_y(h)
+ &=\int_{(0,2\pi)}\int_{(0,\pi)}
+       \mathbf 1_B(\Omega(\theta,\phi))\sin\theta\,d\theta\,d\phi\\
+ &\le2\pi\cdot\tfrac{17}{10}\sqrt{\frac{m}{\ell+m}}
+         \cdot\frac{8h}{\sqrt{m(\ell+m)}}
+   =\frac{136\pi h}{5(\ell+m)}
+   \le\frac{28\pi h}{\ell+m}.
+\end{aligned}
+\]
+Here $(\ell+m)\sqrt{m/(\ell+m)}=\sqrt{m(\ell+m)}>0$
+by \mathlib{Real.sq_sqrt} on both positive radicands.
+Finally $\ell+m\ge R/2$ by Step~1, which proves
+\eqref{repair:curved:narrow-sublevel}.
+\end{proof}
+
+\subsection{Conclusion for the actual phase}
+\label{repair:curved:status}
+
+\begin{proposition}[Sublevel estimate]\label{st:curved:sublevel}
+Let $I\subset\mathbb R$ be an interval, let
+$(\mathcal M,\mathbf g,\mathfrak t)$ be a smooth time slab over $I$
+and let $u\colon\mathcal M\times\mathbb S^2\to\mathbb R$ be a phase
+family in the sense of Definition~\ref{st:dispersive:setting}(S1)--(S3).
+Let $t,s\in I$ with $t<s$. Assume (D1)--(D5) of (S4) on
+$\mathcal M_{[t,s]}=\mathfrak t^{-1}([t,s])$ with
+$0<\varepsilon\le1/800$. Assume $u$ is $\delta$-aligned on this
+slab in the sense of Definition~\ref{st:curved:alignment}, with
+$0<\delta\le1/50$. For every $x\in\Sigma_t$, take the two-point
+data $(u,t,s,x)$ and the quantities $R=s-t$ and $H_y(h)$ of
+Definition~\ref{st:dispersive:two-point}. Then for every
+$y\in\Sigma_s$ and real $h>0$, using induced round Borel area,
+\[
+ H_y(h)=\bigl|\{\omega\in\mathbb S^2:
+ |u(s,y,\omega)-u(t,x,\omega)|\le h\}\bigr|
+ \le56\pi\min\{1,h/R\}.
+\]
+\end{proposition}
+\uses{Definitions~\ref{st:dispersive:setting}, \ref{st:dispersive:two-point},
+and \ref{st:curved:alignment}.
+Lemmas~\ref{st:dispersive:sublevel-cases} (total area, nonpositive
+maxima and bands of width at least one quarter of a positive maximum)
+and \ref{st:curved:narrow} (narrow bands).}
+\begin{proof}
+Fix $x,y,h$ as in the statement. The two-point data $(u,t,s,x)$ of
+Definition~\ref{st:dispersive:two-point} are defined because
+$t<s$ in $I$, $x\in\Sigma_t$ and (D5) holds on $[t,s]$.
+Write $m=m(y)$ for the attained maximum. Apply
+Lemma~\ref{st:dispersive:sublevel-cases} to these data with
+(D1)--(D4), $0<\varepsilon\le1/800$, $y\in\Sigma_s$ and $h>0$.
+It gives $H_y(h)\le4\pi$ in all cases. For $m\le0$, part (a) gives
+$H_y(h)\le16\pi h/R$. For $m>0$ and $h\ge m/4$, the fixed threshold
+$c_*=1/4$ in part (b) gives $H_y(h)\le104h/R$.
+If $m>0$ and $h<m/4$, choose $\omega_0\in\mathbb S^2$ realizing
+$m(y)$. Apply Lemma~\ref{st:curved:narrow} with the same slab,
+$(u,t,s,x)$, $y$, $\omega_0$, the given (D1)--(D5) and alignment
+bounds, and $0<h\le m/4$. It gives $H_y(h)\le56\pi h/R$.
+Since $104\le112\le56\pi$ by \mathlib{Real.two_le_pi} and
+$h/R>0$ by $s>t$, each case gives
+$H_y(h)\le56\pi h/R$. Together with $H_y(h)\le4\pi\le56\pi$,
+this is the asserted bound.
+\end{proof}
+\endinput
+%% ====================================================================================================
+%% CONTEXT of S151-01. Nothing below is part of the text (TeX stops at \endinput). It makes the file readable on its own:
+%% every statement, definition or remark that the text above cites from another file is copied here in full, without its proof,
+%% in the order of the document; \label is written \citedlabel in the copies. What the copies cite in turn is not copied: see labels.tsv.
+%% PREAMBLE: theorem environments and macros of the text (from main.tex)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Operators tangential to two-dimensional surfaces are written with a slash.
+\newcommand{\snabla}{{\nabla\mkern-13mu/\,}}
+\newcommand{\slap}{{\Delta\mkern-13mu/\,}}
+\newcommand{\sdiv}{{\operatorname{div}\mkern-17mu/\,}}
+\newcommand{\scurl}{{\operatorname{curl}\mkern-20mu/\,}}
+\newcommand{\srho}{{\rho\mkern-7mu/\mkern2mu}}
+\newcommand{\ssigma}{{\sigma\mkern-9mu/\mkern2mu}}
+\newcommand{\ssigmaN}{{\sigma_N\mkern-11mu/\mkern2mu}}
+\newcommand{\sD}{{\mathcal{D}\mkern-11mu/\mkern3mu}}
+\newcommand{\sLie}{{\mathcal{L}\mkern-9mu/\mkern2mu}}
+\newcommand{\seps}{{\in\mkern-16mu/\mkern4mu}}
+\newcommand{\str}{{\operatorname{tr}\mkern-12mu/\mkern4mu}}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator*{\Curl}{curl}
+\newcommand{\sDiv}{{\Div\mkern-17mu/\mkern4mu}}
+\newcommand{\sCurl}{{\Curl\mkern-17mu/\mkern4mu}}
+% Annotations of the skeleton pass: dependencies, location of the proof text, open points.
+\newcommand{\uses}[1]{\par\smallskip\noindent\textit{Uses.} #1\par}
+\newcommand{\proofsource}[1]{\par\smallskip\noindent\textit{Proof text.} #1\par}
+% a declaration or module of mathlib (Lean 4), printed verbatim: \mathlib{MeasureTheory.integral_add}
+\newcommand{\mathlib}[1]{\texttt{\detokenize{#1}}}
+\newcounter{openpoint}
+\newcommand{\openpoint}[1]{\par\smallskip\noindent\refstepcounter{openpoint}\textbf{Open point~\theopenpoint.} #1\par\smallskip}
+% a reference to a statement that was moved to the folder Removed/ because the proof of the main theorem does not use it
+\newcommand{\removedref}[1]{\textup{(moved to \texttt{Removed})}}
+
+%% CITED st:fm004-1:product-volume | lemma "Lebesgue products and representatives" | S004-01.tex lines 923-933 | below the main theorem: yes
+\begin{lemma}[Lebesgue products and representatives]
+\citedlabel{st:fm004-1:product-volume}
+For finite Euclidean dimensions $a,b\ge1$, the concatenation
+map identifies Borel volume on $\mathbb R^{a+b}$ with
+the product of Borel volumes on $\mathbb R^a\times\mathbb R^b$.
+For a Borel set $I\subset\mathbb R$ the corresponding identity on
+$I\times\mathbb R^b$ uses $dx|_I$ in the first factor.
+For any measure $\mu$, a map into a separable Banach space,
+measurable for the completion of $\mu$, is a.e.\ equal to a
+map measurable for the original measure.
+\end{lemma}
+
+%% CITED st:geometry:tensor-derivative | definition "Covariant derivative of tensor fields; Hessian" | S010-01.tex lines 2327-2365 | below the main theorem: yes
+\begin{definition}[Covariant derivative of tensor fields; Hessian]
+\citedlabel{st:geometry:tensor-derivative}
+Let $g$ be a smooth metric on $M$ and $D$ its Levi-Civita connection.
+The definitions apply on every open subset, with smooth fields there.
+\begin{enumerate}
+\item For $X\in\mathfrak X(U)$ define $D_Xf=Xf$ for smooth functions,
+use the connection on vector fields, and set
+$(D_X\alpha)(Y)=X(\alpha(Y))-\alpha(D_XY)$ for a smooth one-form
+$\alpha$ and $Y\in\mathfrak X(U)$.
+On fields of type $(r,s)$, $D_X$ is real-linear, follows
+$D_X(fF)=(Xf)F+fD_XF$, and on products has the rule
+$D_X(F\otimes G)=(D_XF)\otimes G+F\otimes D_XG$.
+In a chart write $D_i=D_{\partial_i}$. For a type $(0,s)$ field,
+\begin{equation}
+ (D_iF)_{j_1\cdots j_s}
+  =\partial_iF_{j_1\cdots j_s}
+    -\sum_{a=1}^s\Gamma^k_{ij_a}
+     F_{j_1\cdots j_{a-1}kj_{a+1}\cdots j_s},
+ \citedlabel{sc:geometry:covariant-tensor}
+\end{equation}
+and for type $(r,s)$ the right side has in addition
+$+\Gamma^{i_b}_{ik}F^{i_1\cdots i_{b-1}ki_{b+1}\cdots i_r}{}_{j_1\cdots j_s}$
+for each upper index $i_b$, with the upper indices held
+fixed in the displayed terms.
+\item For a type $(r,s)$ field $F$, $DF$ is the type $(r,s+1)$
+field with a new first lower slot. Inserting a vector field $X$
+there gives $D_XF$. Thus $(DF)^I{}_{iJ}=(D_iF)^I{}_J$.
+Put $D^2F=D(DF)$. Inserting $X,Y$ in its first two lower slots,
+in that order, gives
+\[
+ D^2F(X,Y)=D_X(D_YF)-D_{D_XY}F .
+\]
+The component notation $D_iD_jF^I{}_J$ means
+$(D^2F)^I{}_{ijJ}$, including the connection term on the index $j$.
+The Hessian of a function $f$ is $D^2f(X,Y)=X(Yf)-(D_XY)f$.
+The notation $D^a$ means raising the first lower derivative
+index, namely $g^{ab}D_b$ in components.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:fm011-1:polar | lemma "Euclidean sphere measure" | S011-01.tex lines 523-536 | below the main theorem: yes
+\begin{lemma}[Euclidean sphere measure]\citedlabel{st:fm011-1:polar}
+Let $\sigma$ be the area measure of the induced Riemannian metric on
+$S^2\subset\mathbb R^3$. For nonnegative Borel functions $F$ and for
+complex integrable Borel functions $F$,
+\[
+ \int_{\mathbb R^3}F(x)\,dx
+ =\int_0^\infty\int_{S^2}F(r\omega)\,d\sigma(\omega)\,r^2\,dr .
+\]
+Moreover $\sigma(S^2)=4\pi$, and for each Borel $A\subset S^2$,
+$\sigma(A)=3|\{r\omega:0<r<1,\ \omega\in A\}|$.
+This equals the sphere measure induced from Lebesgue measure by
+\mathlib{MeasureTheory.Measure.toSphere}. For each orthogonal
+$3\times3$ matrix $U$, $\sigma(UA)=\sigma(A)$.
+\end{lemma}
+
+%% CITED st:sphere-a:setting | definition "Unit sphere, tangent tensors, connection, measure, orientation" | S015-01.tex lines 441-502 | below the main theorem: yes
+\begin{definition}[Unit sphere, tangent tensors, connection, measure, orientation]\citedlabel{st:sphere-a:setting}
+\begin{enumerate}
+\item[(1)] $S^2:=\{x\in\mathbb R^3:|x|=1\}$. $\langle\cdot,\cdot\rangle$, $\times$ and $\det$ are the Euclidean scalar product, the cross product and the determinant of $\mathbb R^3$, and $e_1,e_2,e_3$ is its standard basis.
+Write $O(3)=\{R\in\mathbb R^{3\times3}:R^TR=I\}$ and
+$SO(3)=\{R\in O(3):\det R=1\}$. For $x\in S^2$, $T_xS^2:=x^\perp$ and $P_x:=I-x\otimes x$ is the orthogonal projection onto $T_xS^2$. All functions, tensors and vector spaces are real.
+\item[(2)] Tangent tensors. For $q\in\mathbb N_0$ and $x\in S^2$, $\mathcal T^q_x$ is the space of $q$-linear forms $U$ on $\mathbb R^3$ with $U(v_1,\dots,v_q)=U(P_xv_1,\dots,P_xv_q)$ ($\mathcal T^0_x:=\mathbb R$), with
+\[
+ \langle U,W\rangle:=\sum_{i_1,\dots,i_q=1}^3U(e_{i_1},\dots,e_{i_q})\,W(e_{i_1},\dots,e_{i_q}),
+ \qquad |U|:=\langle U,U\rangle^{1/2}.
+\]
+For an orthonormal basis $(\tau_1,\tau_2)$ of $T_xS^2$ write $U_{a_1\cdots a_q}:=U(\tau_{a_1},\dots,\tau_{a_q})$, $a_i\in\{1,2\}$; then $\langle U,W\rangle=\sum_{a_1,\dots,a_q}U_{a_1\cdots a_q}W_{a_1\cdots a_q}$ (full contraction with $g_{ab}=\delta_{ab}$). In all component formulas the indices refer to such a basis, upper and lower indices coincide, and repeated indices are summed unless a sum over those indices
+is displayed explicitly. $\mathcal T^2_{0,x}$ is the space of $V\in\mathcal T^2_x$ with $V_{ab}=V_{ba}$ and $V_{aa}=0$; if $V_{11}=-V_{22}=a$ and $V_{12}=V_{21}=b$, then $|V|^2=2a^2+2b^2$ (each off-diagonal component is counted twice). A one-form $u\in\mathcal T^1_x$ is identified with the vector $u^\sharp\in T_xS^2$, $u(v)=\langle u^\sharp,v\rangle$. $g_x(v,w):=\langle P_xv,P_xw\rangle$.
+\item[(3)] Smooth fields. A $q$-tensor field is a map $U:x\mapsto U_x\in\mathcal T^q_x$ on $S^2$.
+For $k\in\mathbb N_0\cup\{\infty\}$ it is $C^k$ if it has a $C^k$
+extension $\widetilde U$ to an open $O\supset S^2$ with values in the
+ambient space of $q$-linear forms. Smooth means $C^\infty$. $C^\infty(\mathcal T^q)$ and $C^\infty(\mathcal T^2_0)$ are the smooth fields with values in $\mathcal T^q_x$, resp.\ $\mathcal T^2_{0,x}$; $C^\infty(S^2):=C^\infty(\mathcal T^0)$; smooth tangent vector fields are identified with $C^\infty(\mathcal T^1)$. For a $C^1$ field, $x\in S^2$ and $v\in T_xS^2$, $D_vU:=D\widetilde U(x)v$; it equals $\frac{d}{dt}\big|_{t=0}U_{\gamma(t)}$ for $\gamma(t):=\cos(t|v|)x+\sin(t|v|)v/|v|$ for $v\ne0$, and $\gamma(t)=x$ for $v=0$. In each case
+$|\gamma(t)|=1$ and $\gamma'(0)=v$, so the derivative does not
+depend on $\widetilde U$. For a relatively open set $W\subset S^2$, fields on $W$, the $C^k$ condition on $W$ (with an open $O\subset\mathbb R^3$, $O\cap S^2=W$) and the operators of (4), (5), (8), (9) on $W$ are defined in the same way.
+\item[(4)] Connection. For a $C^1$ field $U$ of rank $q$,
+\[
+ (\nabla U)_x(v_0,v_1,\dots,v_q):=(D_{P_xv_0}U)(P_xv_1,\dots,P_xv_q),
+\]
+Set $\nabla_vU=(\nabla U)(v,\cdot,\dots,\cdot)$ and
+$\nabla^0U=U$. For $k\in\mathbb N_0$ and $U$ of class $C^{k+1}$,
+set $\nabla^{k+1}U=\nabla(\nabla^kU)$.
+In this recursion the connection formula applied to a $C^{k+1}$
+extension and the polynomial $P$ yields a $C^k$ extension of $\nabla U$.
+For $U$ of class $C^2$ write
+$\nabla_a\nabla_bU_{c_1\cdots c_q}=(\nabla^2U)_{abc_1\cdots c_q}$.
+For $C^1$ scalars $f$ put $df=\nabla f$. For $C^1$ tangent vector
+fields, $\nabla_XY=P_xD_XY$.
+\item[(5)] Trace, divergence, Laplacian. For $T\in\mathcal T^{q+2}_x$, $(\operatorname{tr}T)(v_1,\dots,v_q):=T(\tau_a,\tau_a,v_1,\dots,v_q)=\sum_{i=1}^3T(e_i,e_i,v_1,\dots,v_q)$. For $q\ge1$ and a $C^1$ field $U$ of rank $q$, $\operatorname{div}U:=\operatorname{tr}\nabla U$, i.e.\ $(\operatorname{div}U)_{b_2\cdots b_q}=\nabla_aU_{ab_2\cdots b_q}$; for a $C^2$ field $U$ of any rank, $\Delta U:=\operatorname{tr}\nabla^2U=\nabla_a\nabla_aU$ (scalar and rough Laplacian, with the same sign).
+\item[(6)] Measure and norms. Give $S^2$ the subspace topology and its
+Borel $\sigma$-algebra. Let
+$\Phi(\theta,\varphi)=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,
+\cos\theta)$, so $|\Phi|^2=1$ by the two trigonometric square identities.
+Let $Q=(0,\pi)\times(0,2\pi)$ and $m_Q$ be Borel planar volume
+restricted to $Q$, considered as a measure on $\mathbb R^2$.
+Put $w(\theta,\varphi)=\max(0,\sin\theta)$ and define
+$\sigma=\Phi_* (w m_Q)$, with $w m_Q$ the measure with density
+$w$ relative to $m_Q$.
+For $1\le p<\infty$, $L^p(\mathcal T^q)$ is the subspace of
+Bochner $L^p(\sigma)$ with values in the ambient space of
+$q$-linear forms for which the value belongs to $\mathcal T^q_x$
+for $\sigma$-a.e.\ $x$. Use Borel representatives modulo
+$\sigma$-a.e.\ equality. Define $L^p(\mathcal T^2_0)$ by replacing
+the fibre by $\mathcal T^2_{0,x}$. In both spaces the norm is
+$(\int_{S^2}|U|^p\,d\sigma)^{1/p}$, using the full contraction
+from (2). Write $L^p(S^2)=L^p(\mathcal T^0)$.
+For $p=2$, $(U,W)=\int_{S^2}\langle U,W\rangle\,d\sigma$ and
+$\|U\|_2^2=(U,U)$. On pairs of scalars the pairing is
+$((f_1,g_1),(f_2,g_2))=(f_1,f_2)+(g_1,g_2)$, with its induced norm.
+\item[(7)] Orientation. $\epsilon_x(u,v):=\det(x,u,v)=\langle x,u\times v\rangle$ for $u,v\in\mathbb R^3$, i.e.\ $\epsilon_x(u,v)=\det(N,u,v)$ with the outward unit normal $N(x)=x$; $\epsilon\in C^\infty(\mathcal T^2)$. An orthonormal basis $(\tau_1,\tau_2)$ of $T_xS^2$ is oriented if $\epsilon_{12}=1$, equivalently $\tau_1\times\tau_2=x$; for example $(\partial_\theta\Phi,(\sin\theta)^{-1}\partial_\varphi\Phi)$ at $\Phi(\theta,\varphi)$, $(\theta,\varphi)\in Q$.
+\item[(8)] For $u\in\mathcal T^1_x$ and $V\in\mathcal T^2_{0,x}$: $(Ju)(v):=u(x\times v)$ and $(JV)(v,w):=V(x\times v,w)$; in an oriented orthonormal basis $(Ju)_a=\epsilon_{ab}u_b$ and $(JV)_{ab}=\epsilon_{ac}V_{cb}$.
+\item[(9)] Hodge operators. For $X\in C^\infty(\mathcal T^1)$ and $V\in C^\infty(\mathcal T^2_0)$:
+\[
+ \operatorname{curl}X:=\epsilon_{ab}\nabla_aX_b,\qquad
+ D_1X:=(\operatorname{div}X,\operatorname{curl}X),\qquad
+ (D_2V)_b:=(\operatorname{div}V)_b=\nabla_aV_{ab}.
+\]
+\end{enumerate}
+\end{definition}
+
+%% CITED st:sphere-a:measure | lemma "The surface measure" | S015-01.tex lines 896-942 | below the main theorem: yes
+\begin{lemma}[The surface measure]\citedlabel{st:sphere-a:measure}
+Use the measure, metric and angular parametrization of
+Definition~\ref{st:sphere-a:setting}(1),(2),(6). Write $\int^-$ for
+the extended nonnegative integral and $\operatorname{ofReal}$ for
+the coercion from nonnegative reals to $[0,\infty]$.
+\begin{enumerate}
+\item[(i)] $\sigma(S^2)=4\pi$, $\sigma(S^2\setminus\Phi(Q))=0$,
+and for each Borel $A\subset S^2$,
+$\sigma(A)=\int_Q\mathbf 1_A(\Phi(\theta,\varphi))\sin\theta\,d\theta\,d\varphi$.
+For Borel $f:S^2\to[0,\infty]$,
+\[
+ \int_{S^2}^- f\,d\sigma=\int_Q^- (f\circ\Phi)(\theta,\varphi)
+                \operatorname{ofReal}(\sin\theta)\,d\theta\,d\varphi .
+\]
+For a real $\sigma$-integrable $f:S^2\to\mathbb R$, the weighted
+integrand is $m_Q$-integrable and the real integral identity is
+\[
+ \int_{S^2}f\,d\sigma=\int_Q(f\circ\Phi)(\theta,\varphi)
+                                   \sin\theta\,d\theta\,d\varphi .
+\]
+On $Q$: $\langle\partial_\theta\Phi,\partial_\theta\Phi\rangle=1$, $\langle\partial_\theta\Phi,\partial_\varphi\Phi\rangle=0$, $\langle\partial_\varphi\Phi,\partial_\varphi\Phi\rangle=\sin^2\theta$, i.e.\ $\Phi^*g=d\theta^2+\sin^2\theta\,d\varphi^2$ and $\sqrt{\det\Phi^*g}=\sin\theta$.
+\item[(ii)] Let $k\in\mathbb N_{\ge1}\cup\{\infty\}$, let
+$G\subset\mathbb R^2$ be open and let
+$\psi:G\to S^2$ be injective with $C^k$ ambient components and injective
+derivative. Its image is relatively open, and its inverse
+is locally the restriction of a $C^k$ ambient map. Call such a
+parametrization a $C^k$ chart. Write
+$g^\psi_{ab}:=\langle\partial_a\psi,\partial_b\psi\rangle$.
+For every Borel $f:S^2\to[0,\infty]$ with $f=0$ outside $\psi(G)$,
+\[
+ \int_{S^2}^-f\,d\sigma
+   =\int_G^-f(\psi(y))\operatorname{ofReal}\sqrt{\det g^\psi(y)}\,dy .
+\]
+\item[(iii)] For $R\in SO(3)$, $R_*\sigma=\sigma$. For each
+Borel $f:S^2\to[0,\infty]$ the extended integrals of $f\circ R$ and
+$f$ agree. For each $\sigma$-integrable $f:S^2\to\mathbb R$,
+$f\circ R$ is $\sigma$-integrable with the same integral as $f$.
+\item[(iv)] $\Phi(Q)$ is dense in $S^2$ and every nonempty relatively
+open subset of $S^2$ has positive $\sigma$-measure. For any
+finite-dimensional real normed space $E$, two continuous maps
+$S^2\to E$ that agree $\sigma$-a.e.\ agree everywhere.
+\item[(v)] The smooth charts $R\Phi|_Q$, $R\in SO(3)$, cover $S^2$.
+For any finite-dimensional real normed space $E$, $U:S^2\to E$ is
+ambiently smooth as in Definition~\ref{st:sphere-a:setting}(3) if and
+only if every $U\circ(R\Phi|_Q)$ is smooth.
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:x3-015:sphere-area-toSphere | lemma "The chart area is the Euclidean cone measure" | S015-04.tex lines 594-602 | below the main theorem: yes
+\begin{lemma}[The chart area is the Euclidean cone measure]
+\citedlabel{st:x3-015:sphere-area-toSphere}
+Let $\sigma$ be the Borel measure of Definition
+~\ref{st:sphere-a:setting}(6). On the unit sphere of the
+Euclidean space $\mathbb R^3$,
+$\sigma=(dx).\mathrm{toSphere}$, where $dx$ is Borel Lebesgue
+measure and $\mathrm{toSphere}$ is
+\mathlib{MeasureTheory.Measure.toSphere}.
+\end{lemma}
+
+%% CITED st:coarea:temporal-slab | definition "Temporal slab" | S032-02.tex lines 8-31 | below the main theorem: yes
+\begin{definition}[Temporal slab]\citedlabel{st:coarea:temporal-slab}
+A temporal slab consists of a smooth four-manifold $M$, possibly
+with boundary in the sense of Definition~\ref{st:coarea:conventions},
+a smooth Lorentzian metric $\mathbf g$ of signature $(-,+,+,+)$,
+an interval $I\subset\mathbb R$ with nonempty interior, and a real
+$C^1$ function $t$ up to the boundary with values in $I$ and
+$\mathbf g^{-1}(dt,dt)<0$ everywhere. Assume each nonempty
+$\Sigma_r=t^{-1}(r)$ is smooth and embedded, a hypersurface of
+the interior for $r\in\operatorname{int}I$, or a smooth boundary
+slice for an included endpoint $r$.
+Assume $\partial M=\bigcup_{r\in I\setminus\operatorname{int} I}\Sigma_r$.
+For $t_1<t_2$ in $I$ put $M[t_1,t_2]=t^{-1}([t_1,t_2])$.
+Define the lapse, time normal and slice metric by
+\[
+ n=(-\mathbf g^{-1}(dt,dt))^{-1/2},\qquad
+ T=-n\operatorname{grad}_{\mathbf g}t,\qquad
+ g_r=\mathbf g|_{T\Sigma_r}.
+\]
+Use the induced Riemannian volume $\mu_{\Sigma_r}$ on $\Sigma_r$
+and the zero measure on an empty slice.
+For a Borel set $A\subset M$ the absolute spacetime volume is
+$dV_{\mathbf g}(A)=\mu_{\mathbf g|_{M^\circ}}(A\cap M^\circ)$,
+where $M^\circ$ is the interior.
+\end{definition}
+
+%% CITED st:fm057-2:round-connection | lemma "Round connection in ambient coordinates" | S057-01.tex lines 1679-1686 | below the main theorem: yes
+\begin{lemma}[Round connection in ambient coordinates]
+\citedlabel{st:fm057-2:round-connection}
+For smooth tangent vector fields $X,Y$ on an open subset of the unit
+sphere, put $P_\omega=I-\omega\otimes\omega$ and let $dY$ be the
+differential of the Cartesian-component map to $\mathbb R^3$.
+Then the round Levi-Civita connection is
+$\nabla_XY=P_\omega dY[X]$.
+\end{lemma}
+
+%% CITED st:dispersive:setting | definition "Time slabs, phase families, dispersive hypotheses" | S150-01.tex lines 498-588 | below the main theorem: yes
+\begin{definition}[Time slabs, phase families, dispersive hypotheses]\citedlabel{st:dispersive:setting}
+\begin{enumerate}
+\item[(S1)] A \emph{time slab} $(\mathcal M,\mathbf g,t)$ over an interval
+$I\subset\mathbb R$ is a temporal slab in the sense of
+Definition~\ref{st:coarea:temporal-slab}, with $\mathcal M$ nonempty,
+$\mathbf g$ time oriented and $t$ smooth, surjective and with past-directed
+gradient. In particular $I$ has nonempty interior, and the manifold
+boundary consists of the included endpoint slices. Smoothness at the
+boundary means smooth local extension of coordinate components as in
+Definition~\ref{st:coarea:conventions}(C1). Use its Borel structures and
+the convention of (C3) for complex iterated integrals. The actual
+time function is real valued with image $I$.
+Lemma~\ref{st:fm150-1:maximal-slab} verifies the
+convention for positive-length maximal slabs.
+
+Write $\Sigma_\tau=t^{-1}(\tau)$ for $\tau\in I$ and
+$\mathcal M_J=t^{-1}(J)$ for $J\subset I$. Each $T_p\Sigma_{t(p)}$
+equals $\ker dt_p$: differentiation on the slice gives inclusion and
+both spaces have dimension three. Put
+\[
+ n=(-\mathbf g(\mathbf Dt,\mathbf Dt))^{-1/2},\qquad T=-n\mathbf Dt,
+ \qquad \mathbf g(T,T)=-1,\qquad dt(T)=n^{-1}.
+\]
+Here $\mathbf D f$ for a scalar $f$ denotes the gradient defined by
+$\mathbf g(\mathbf Df,X)=df(X)$, and $\mathbf D_XY$ for vector fields
+denotes the Levi-Civita connection, using its coordinate formula at a
+boundary point. On each slice use its induced Riemannian metric $g$,
+gradient $\nabla$, Levi-Civita connection $\nabla_XY$, and intrinsic
+Borel volume $\mu_\tau$ of Proposition~\ref{sc:coarea:volume}(i),
+applied to the smooth boundaryless Riemannian manifold $\Sigma_\tau$.
+The continuous inclusion pushes this measure forward to
+$A\mapsto\mu_\tau(A\cap\Sigma_\tau)$ for Borel $A\subset\mathcal M$,
+using preimages under the inclusion as in item (v).
+Use the norm $|X|=g(X,X)^{1/2}$ for slice vectors and induced operator
+norms for linear maps. For $z\in\Sigma_\tau$ write
+$f(\tau,z,\omega)=f(z,\omega)$.
+\item[(S2)] $\mathbb S^2$ is the Euclidean unit sphere in $\mathbb R^3$
+with round metric $\sigma$, inner product $\cdot$, and chord distance
+$|\omega-\nu|$. Its tangent plane at $\omega$ is $\omega^\perp$.
+Write $d\omega$ for the Borel area induced by the Euclidean metric on
+this embedded sphere, as in Proposition~\ref{sc:coarea:polar}, and
+$|A|$ for the area of a Borel set $A$. In particular that proposition
+gives $|\mathbb S^2|=4\pi$. For a smooth angular map at fixed $p$
+into $\mathbb R$ or $T_p\Sigma_{t(p)}$, $d_\omega f(p,\omega)$ is its
+differential on $T_\omega\mathbb S^2$ and $|d_\omega f|$ its operator
+norm. The symbol $\nabla^\sigma d_\omega f$ means the covariant
+Hessian in the angular variables, with the fixed vector target given
+its constant connection. With $\omega$ and $w\in T_\omega\mathbb S^2$
+fixed, $d_\omega f[w]$ denotes the function
+$p\mapsto d_\omega f(p,\omega)[w]$. In an orthonormal basis
+$(e_1,e_2)$ of $T_\omega\mathbb S^2$ put $\partial_i f=d_\omega f[e_i]$.
+\item[(S3)] A \emph{phase family} is
+$u\in C^\infty(\mathcal M\times\mathbb S^2;\mathbb R)$ with
+$\mathbf g(\mathbf Du,\mathbf Du)=0$ and $Tu<0$ at every $(p,\omega)$,
+where the spacetime derivatives hold $\omega$ fixed. Define
+\[
+ b=-(Tu)^{-1},\qquad N=b\nabla u,\qquad L=T+N,\qquad
+ \mathsf G(v,w)=g(d_\omega N[v],d_\omega N[w]).
+\]
+Here $\nabla u$ is the gradient of $u(\cdot,\omega)|_{\Sigma_{t(p)}}$,
+and $v,w\in T_\omega\mathbb S^2$. Let $\mathsf G_{ij}=\mathsf G(e_i,e_j)$.
+For $\tau\in I$ and $\omega\in\mathbb S^2$ the \emph{optical map} is
+\[
+ \Phi_{\tau,\omega}:\Sigma_\tau\longrightarrow\mathbb R\times T_\omega\mathbb S^2,
+ \qquad \Phi_{\tau,\omega}(z)=
+ \bigl(u(\tau,z,\omega),\nabla^\sigma_\omega u(\tau,z,\omega)\bigr).
+\]
+The round gradient is the vector dual to $d_\omega u$ under $\sigma$.
+Use the product Euclidean norm on the target, whose coordinates in the
+basis above are $(u,\partial_1u,\partial_2u)$.
+\item[(S4)] For an interval $J\subset I$ and $\varepsilon\ge0$, use the
+following named conditions. The pointwise
+conditions range over $p\in\mathcal M_J$, $\omega,\nu\in\mathbb S^2$
+and $v,w\in T_\omega\mathbb S^2$. The bounds are
+\begin{equation}\citedlabel{repair:dispersive:hypotheses}
+\begin{aligned}
+ &\text{(D1)}\quad \tfrac12\le n(p)\le2,\\
+ &\text{(D2)}\quad |b(p,\omega)-1|+|d_\omega b(p,\omega)|\le\varepsilon,\\
+ &\text{(D3)}\quad |\mathsf G(p,\omega)(v,w)-v\cdot w|\le\varepsilon|v||w|,\\
+ &\text{(D4)}\quad (1-\varepsilon)|\omega-\nu|
+      \le|N(p,\omega)-N(p,\nu)|\le(1+\varepsilon)|\omega-\nu|.
+\end{aligned}
+\end{equation}
+Condition (D5) says that for every $\tau\in J$ and $\omega\in\mathbb S^2$
+the map $\Phi_{\tau,\omega}$ is a diffeomorphism onto its whole target.
+The \emph{dispersive hypotheses with constant $\varepsilon$ on
+$\mathcal M_J$} mean (D1)--(D5) with $0<\varepsilon\le1/20$.
+The conditions are vacuous on an empty $J$ and pointwise on a singleton
+$J$.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:dispersive:null | lemma "Null identities" | S150-01.tex lines 595-614 | below the main theorem: yes
+\begin{lemma}[Null identities]\citedlabel{st:dispersive:null}
+Let $u$ be a phase family on a time slab as in
+Definition~\ref{st:dispersive:setting}. Fix $\omega\in\mathbb S^2$
+and evaluate $u,b,N,L$ at this angle.
+The following identities hold on $\mathcal M$.
+\begin{enumerate}
+\item[(a)] $|N|=1$, $\mathbf Du=b^{-1}L$, $\mathbf g(L,L)=0$,
+$L(u)=0$ and $nL(t)=1$.
+\item[(b)] For each $v\in T_\omega\mathbb S^2$, put
+$f_v=d_\omega u[v]\colon\mathcal M\to\mathbb R$. Then
+\[
+\begin{aligned}
+ g(N,d_\omega N[v])&=0, & Tf_v&=b^{-2}d_\omega b[v],\\
+ \nabla f_v&=-b^{-2}d_\omega b[v]N+b^{-1}d_\omega N[v],\\
+ \mathbf Df_v&=-b^{-2}d_\omega b[v]L+b^{-1}d_\omega N[v],
+ & L(f_v)&=0 .
+\end{aligned}
+\]
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:dispersive:ray-def | definition "Rays" | S150-01.tex lines 734-750 | below the main theorem: yes
+\begin{definition}[Rays]\citedlabel{st:dispersive:ray-def}
+Let $u$ be a phase family on a time slab over $I$, and let $J\subset I$
+be an interval with (D5) from Definition~\ref{st:dispersive:setting}.
+For $t\in J$, $x\in\Sigma_t$ and $\omega\in\mathbb S^2$ define a
+dependent function $\zeta^{t,x}_\omega$ on the subtype $J$ with
+value in $\Sigma_\tau$ at $\tau\in J$. Write
+$\iota_\tau:\Sigma_\tau\to\mathcal M$ for slice inclusion. Define the
+ambient curve $\gamma^{t,x}_\omega:J\to\mathcal M$ by
+\begin{equation}\citedlabel{repair:dispersive:ray-definition}
+ \zeta^{t,x}_\omega(\tau)=\Phi_{\tau,\omega}^{-1}(\Phi_{t,\omega}(x)),
+ \qquad
+ \gamma^{t,x}_\omega(\tau)=\iota_\tau(\zeta^{t,x}_\omega(\tau)).
+\end{equation}
+The optical targets at both times are $\mathbb R\times T_\omega\mathbb S^2$,
+and (D5) defines the inverse on this entire target. For $J=\{t\}$ the
+slice value is $x$ and the ambient value is $\iota_t(x)$.
+\end{definition}
+
+%% CITED st:dispersive:ray-lemma | lemma "Fixed rays are time-normalized null generators" | S150-01.tex lines 754-777 | below the main theorem: yes
+\begin{lemma}[Fixed rays are time-normalized null generators]
+\citedlabel{st:dispersive:ray-lemma}
+Let $u$ be a phase family on a time slab over $I$, and write
+$\mathfrak t$ for the slab clock. Take $t<s$ in $I$, assume (D5)
+on $J=[t,s]$, and fix $x\in\Sigma_t$ and $\omega\in\mathbb S^2$.
+Use $\zeta_\omega,\gamma_\omega,\iota_\tau$ of
+Definition~\ref{st:dispersive:ray-def} with these data.
+For each $\tau\in J$ the ambient curve in a chart at
+$p=\gamma_\omega(\tau)$ has a smooth local extension to an open real
+interval containing $\tau$. For all $\tau\in J$,
+\[
+ \zeta_\omega(t)=x,\qquad
+ \mathfrak t(\gamma_\omega(\tau))=\tau,\qquad
+ \Phi_{\tau,\omega}(\zeta_\omega(\tau))=\Phi_{t,\omega}(x).
+\]
+Thus $u(\gamma_\omega(\tau),\omega)=u(\iota_t(x),\omega)$ and
+$d_\omega u(\gamma_\omega(\tau),\omega)=d_\omega u(\iota_t(x),\omega)$
+as covectors on $T_\omega\mathbb S^2$. The velocity in
+$T_{\gamma_\omega(\tau)}\mathcal M$, using the one-sided derivative
+at $t,s$, is
+\begin{equation}\citedlabel{repair:dispersive:ray-transport}
+ \gamma_\omega'(\tau)=(nL)(\gamma_\omega(\tau),\omega).
+\end{equation}
+\end{lemma}
+
+%% CITED st:dispersive:two-point | definition "Two-point phase difference" | S150-01.tex lines 890-926 | below the main theorem: yes
+\begin{definition}[Two-point phase difference]\citedlabel{st:dispersive:two-point}
+Let $u$ be a phase family on a time slab over $I$, take $t<s$ in $I$
+with (D5) on $\mathcal M_{[t,s]}$, and take $x\in\Sigma_t$. The
+two-point data are $(u,t,s,x)$ with these conditions. Set $R=s-t$ and
+use the slice-valued ray section $\zeta_\omega$ and the ambient
+curve $\gamma_\omega$ of Definition~\ref{st:dispersive:ray-def} on
+$[t,s]$. For
+$y\in\Sigma_s$, $\omega\in\mathbb S^2$ and $h>0$ set
+\[
+\begin{gathered}
+ G_y(\omega)=u(s,y,\omega)-u(t,x,\omega),\qquad
+ m(y)=\max_{\omega\in\mathbb S^2}G_y(\omega),\qquad
+ z_\omega=\zeta_\omega(s)\in\Sigma_s,\\
+ H_y(h)=\bigl|\{\omega\in\mathbb S^2:|G_y(\omega)|\le h\}\bigr|,
+ \qquad \ell_\omega=\int_t^s n(\gamma_\omega(\tau))\,d\tau .
+\end{gathered}
+\]
+A \emph{maximizing direction} of $y$ is any $\omega_0$ with
+$G_y(\omega_0)=m(y)$. By (S3), $G_y$ is a difference of smooth
+angular functions, so the sublevel is the closed Borel preimage of
+$[-h,h]$. The sphere contains $(1,0,0)$ and is compact as the
+unit sphere in the proper space $\mathbb R^3$. Thus item 2 of
+Remark~\ref{st:fm150-1:background} applied to $G_y$ on the entire
+sphere gives the maximum.
+
+Fix $\omega$. With the given $t<s$, (D5) on $[t,s]$ and $x\in\Sigma_t$,
+Lemma~\ref{st:dispersive:ray-lemma} gives continuity of $\gamma_\omega$
+on $[t,s]$, including at its endpoints. The lapse in (S1) is continuous
+and positive since the clock gradient is timelike. Set
+$d(\tau)=n(\gamma_\omega(\tau))$ on $[t,s]$ and extend $d$ by zero
+elsewhere for the Lebesgue interval integral. Item 2 applied to
+$-d$ on the nonempty compact interval $[t,s]$ gives a point
+$\tau_*\in[t,s]$ with $d(\tau)\ge d(\tau_*)>0$ throughout the interval.
+Both $d$ and the constant $d(\tau_*)$ are continuous there, hence
+interval integrable. Comparison in item 4 gives
+$\ell_\omega\ge(s-t)d(\tau_*)>0$ and integrability gives finiteness.
+\end{definition}
+
+%% CITED st:dispersive:normal-path-lemma | lemma "Normal coordinate path" | S150-01.tex lines 1011-1028 | below the main theorem: yes
+\begin{lemma}[Normal coordinate path]\citedlabel{st:dispersive:normal-path-lemma}
+Take two-point data $(u,t,s,x)$ from
+Definition~\ref{st:dispersive:two-point}. Assume (D2) and (D3)
+on $\Sigma_s$ with $0\le\varepsilon\le1/20$. Take $y\in\Sigma_s$,
+a maximizing direction $\omega_0$ of $y$, and set $m=m(y)$ and
+$z=z_{\omega_0}$. Define $\mu:\mathbb R\to\Sigma_s$ by
+\[
+ \mu(a)=\Phi_{s,\omega_0}^{-1}
+       \bigl(u(t,x,\omega_0)+a,\nabla^\sigma_\omega u(t,x,\omega_0)\bigr).
+\]
+Then $\mu$ is smooth, $\mu(0)=z$, and $\mu(m)=y$. At each $a\in\mathbb R$
+write $p=\mu(a)$, $b_0=b(p,\omega_0)$ and $N_0=N(p,\omega_0)$.
+There is a vector $W_0\in T_p\Sigma_s$ such that
+\begin{equation}\citedlabel{repair:dispersive:normal-path}
+ \mu'(a)=b_0N_0+W_0,\qquad
+ g(W_0,N_0)=0,\qquad |W_0|\le\frac{\varepsilon}{\sqrt{1-\varepsilon}}.
+\end{equation}
+\end{lemma}
+
+%% CITED st:dispersive:coarse | lemma "Value comparison" | S150-01.tex lines 1091-1101 | below the main theorem: yes
+\begin{lemma}[Value comparison]\citedlabel{st:dispersive:coarse}
+Take two-point data $(u,t,s,x)$ from
+Definition~\ref{st:dispersive:two-point}. Assume (D1)--(D4)
+on $\mathcal M_{[t,s]}$ with $0<\varepsilon\le1/20$. For $y\in\Sigma_s$
+choose a maximizing direction $\omega_0$ and put $m=m(y)$,
+$\ell=\ell_{\omega_0}$. Then $R/2\le\ell\le2R$. For every
+$\omega\in\mathbb S^2$, with $c=\omega\cdot\omega_0$ and $q=1-c$,
+\begin{equation}\citedlabel{repair:dispersive:coarse-comparison}
+ |G_y(\omega)+\ell q-mc|\le 4\varepsilon\ell q+8\varepsilon|m|.
+\end{equation}
+\end{lemma}
+
+%% CITED st:dispersive:band (cited here through its label repair:dispersive:band-annulus) | lemma "Transition band" | S150-01.tex lines 1267-1279 | below the main theorem: yes
+\begin{lemma}[Transition band]\citedlabel{st:dispersive:band}
+Take two-point data $(u,t,s,x)$ from
+Definition~\ref{st:dispersive:two-point} and assume (D1)--(D4) on
+$\mathcal M_{[t,s]}$ with $0<\varepsilon\le1/800$. Set
+$\kappa=8\varepsilon$. Let $y\in\Sigma_s$ with $m=m(y)>0$, let
+$\omega_0$ be a maximizing direction, and put $\ell=\ell_{\omega_0}$
+and $h=m/4$. For every $\omega\in\mathbb S^2$ with $|G_y(\omega)|\le h$,
+\begin{equation}\citedlabel{repair:dispersive:band-annulus}
+ \frac{m(1-\kappa)-h}{m+\ell(1+\kappa)}
+ \le 1-\omega\cdot\omega_0
+ \le\frac{m(1+\kappa)+h}{m+\ell(1-\kappa)} .
+\end{equation}
+\end{lemma}
+
+%% CITED st:dispersive:sublevel-cases | lemma "Sublevel bound for interior points, cone points and wide bands" | S150-01.tex lines 1304-1315 | below the main theorem: yes
+\begin{lemma}[Sublevel bound for interior points, cone points and wide bands]
+\citedlabel{st:dispersive:sublevel-cases}
+Take two-point data $(u,t,s,x)$ from
+Definition~\ref{st:dispersive:two-point} and assume (D1)--(D4) on
+$\mathcal M_{[t,s]}$ with $0<\varepsilon\le1/800$. For every
+$y\in\Sigma_s$ and $h>0$, $H_y(h)\le4\pi$. The following sharper bounds hold.
+\begin{enumerate}
+\item[(a)] If $m(y)\le0$, then $H_y(h)\le16\pi h/R$.
+\item[(b)] Put $c_*=1/4$. If $m(y)>0$ and $h\ge c_*m(y)$, then
+$H_y(h)\le104h/R$.
+\end{enumerate}
+\end{lemma}

@@ -1,0 +1,391 @@
+\subsection{The derivative of the optical chart is close to the identity}
+\label{repair:common-chart:derivative}
+
+\begin{remark}[Background results]\label{st:common-chart:background}
+\begin{enumerate}
+\item Let $(A,\mu)$ be a measure space, $K=\mathbb R$ or
+$\mathbb C$, and $f,h\colon A\to K$. Write $E_p(f)$ for
+the extended seminorm \mathlib{MeasureTheory.eLpNorm} for $\mu$.
+For $p,q,r\in[0,\infty]$ with $p^{-1}+q^{-1}=r^{-1}$ in
+the extended nonnegative reals, where $0^{-1}=\infty$ and
+$\infty^{-1}=0$, use
+\mathlib{ENNReal.holderTriple_iff} to supply the H\"older triple.
+If both functions are a.e.\ strongly measurable, then
+\[
+ E_r(fh)\le E_p(f)E_q(h).
+\]
+This is \mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm}.
+If $f$ satisfies $\mathrm{MemLp}$ at $p$ and $h$ at $q$
+for $\mu$, then $fh$ satisfies $\mathrm{MemLp}$ at $r$
+for $\mu$, by \mathlib{MeasureTheory.MemLp.smul}.
+Here scalar multiplication in $K$ is multiplication.
+The real-valued norm inequality for $1\le p,q,r\le\infty$ and
+the bound $\|f\|_4^4\le\|f\|_2\|f\|_6^3$ for
+$f\in L^2(\mu)\cap L^6(\mu)$ are proved in
+Lemma~\ref{st:xb-077:holder}.
+
+\item Let $E,F,G,W$ be real normed spaces. If $f\colon E\to F$
+has Fr\'echet derivative $L_f$ at $x\in E$ and $g\colon F\to G$
+has Fr\'echet derivative $L_g$ at $f(x)$, then $g\circ f$
+has derivative $L_g\circ L_f$ at $x$, by \mathlib{HasFDerivAt.comp}.
+For the product rule take $B\colon F\to\mathcal L(F',G)$
+continuous and linear, where $F'$ is a real normed space and
+$\mathcal L(F',G)$ is the space of continuous real linear maps
+with the operator norm. Suppose $f\colon W\to F$ and $h\colon W\to F'$ have
+Fr\'echet derivatives $L_f,L_h$ at $z\in W$. The derivative
+of $w\mapsto B(f(w),h(w))$ at $z$ sends $X\in W$ to
+\[
+ B(L_f X,h(z))+B(f(z),L_h X).
+\]
+This is \mathlib{ContinuousLinearMap.hasFDerivAt_of_bilinear}.
+For a bilinear operation on finite-dimensional $F,F'$, use
+\mathlib{LinearMap.toContinuousLinearMap} first on each linear
+map in the second variable, then on the resulting linear map
+from $F$ to $\mathcal L(F',G)$. This gives the required $B$
+with the same evaluations.
+The segment formula for $C^1$ maps is proved in
+Lemma~\ref{st:xb-077:segment}.
+
+\item Let $E$ be a real Banach space, $a,b\in\mathbb R$, and put
+$I=[\min(a,b),\max(a,b)]$. For a locally finite Borel measure
+$\mu$ on $\mathbb R$, a function $J\colon\mathbb R\to E$
+continuous on $I$ is interval integrable for $\mu$ from $a$ to $b$,
+by \mathlib{ContinuousOn.intervalIntegrable}.
+Lebesgue measure has the required instance
+\mathlib{Real.locallyFinite_volume}.
+For $G,J\colon\mathbb R\to E$, if $G$ has derivative $J(t)$
+at every $t\in I$ and $J$ is interval integrable for Lebesgue
+measure from $a$ to $b$, then
+\[
+ \int_a^b J(t)\,dt=G(b)-G(a).
+\]
+This is \mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt}.
+Integrals written with endpoints are oriented.
+For $a\le b$, the oriented interval integral equals the set integral
+over $(a,b]$ by \mathlib{intervalIntegral.integral_of_le}.
+On any measure space $(A,\mu)$, for $H\colon A\to E$, the
+total Bochner integration convention gives zero outside the
+integrable domain. In this convention,
+\[
+ \Big\|\int H\,d\mu\Big\|\le\int\|H\|\,d\mu.
+\]
+This is \mathlib{MeasureTheory.norm_integral_le_integral_norm}.
+For $a\le b$, if $J\colon\mathbb R\to E$ and
+$k\colon\mathbb R\to\mathbb R$ satisfy
+$t\in(a,b]\ \Rightarrow\ \|J(t)\|\le k(t)$ for
+$\mu$-a.e.\ $t\in\mathbb R$, and $k$ is interval integrable for
+$\mu$ from $a$ to $b$, then the norm of the oriented integral
+of $J$ is bounded by the oriented integral of $k$, by
+\mathlib{intervalIntegral.norm_integral_le_of_norm_le}.
+
+\item Let $T$ be a linear endomorphism of Euclidean $\mathbb R^3$
+with $\langle TX,Y\rangle=\langle X,TY\rangle$ for all $X,Y$.
+For a symmetric matrix $M$ in the Cartesian basis, its action
+$T= M$ satisfies this hypothesis since
+$(MX)\cdot Y=X\cdot(M^{\mathsf T}Y)=X\cdot(MY)$.
+Use \mathlib{finrank_euclideanSpace_fin} with dimension $3$.
+\par\noindent
+\mathlib{LinearMap.IsSymmetric.eigenvectorBasis} gives an orthonormal
+basis $(e_i)_{i\in\operatorname{Fin}(3)}$, and
+\mathlib{LinearMap.IsSymmetric.eigenvalues} gives real numbers
+$(\lambda_i)_{i\in\operatorname{Fin}(3)}$.
+For each $i$, $Te_i=\lambda_i e_i$ by
+\mathlib{LinearMap.IsSymmetric.apply_eigenvectorBasis}.
+For any basis $b$ of $\mathbb R^3$ indexed by $\operatorname{Fin}(3)$,
+the determinant of the matrix $[T]_b$ is $\det T$ by
+\mathlib{LinearMap.det_toMatrix}. In particular
+\[
+ \det[T]_b=\det T=\prod_{i\in\operatorname{Fin}(3)}\lambda_i,
+\]
+where the second equality is
+\mathlib{LinearMap.IsSymmetric.det_eq_prod_eigenvalues}.
+For real square matrices $M,N$ on a common finite index type
+with decidable equality,
+$\det(MN)=\det M\det N$ by \mathlib{Matrix.det_mul},
+and $\det(M^{\mathsf T})=\det M$ by \mathlib{Matrix.det_transpose}.
+For a real diagonal entry function $d$ on that type,
+$\det(\operatorname{diag}d)=\prod_i d_i$ by
+\mathlib{Matrix.det_diagonal}.
+
+\item Let $E$ be a real normed space and $f\colon E\to\mathbb R$
+be $C^n$ at $x\in E$, where $n$ is a mathlib smoothness order
+(a natural number, $C^\infty$, or analytic).
+If $f(x)\ne0$, both $y\mapsto f(y)^{-1}$ and
+$y\mapsto\sqrt{f(y)}$ are $C^n$ at $x$ by \mathlib{ContDiffAt.inv}
+and \mathlib{ContDiffAt.sqrt}, respectively. The operations are
+the total real reciprocal and square root. A positive value
+supplies the nonzero hypothesis in the square-root applications.
+For real normed spaces $E,F$, if $f\colon E\to F$ is $C^n$
+at $x$ and $2\le n$, then
+\[
+   (D(Df)(x)X)Y=(D(Df)(x)Y)X \qquad(X,Y\in E)
+\]
+by \mathlib{ContDiffAt.isSymmSndFDerivAt}, evaluated using
+\mathlib{IsSymmSndFDerivAt}. The order condition over $\mathbb R$
+uses \mathlib{minSmoothness_of_isRCLikeNormedField}.
+For every $t\in\mathbb R$, the derivatives at $t$ of $\sin$
+and $\cos$ are $\cos t$ and $-\sin t$ by
+\mathlib{Real.hasDerivAt_sin} and \mathlib{Real.hasDerivAt_cos}.
+For every $t\in\mathbb R$,
+$\sin^2 t+\cos^2 t=1$ and $\cos(2t)=1-2\sin^2 t$ by
+\mathlib{Real.sin_sq_add_cos_sq} and \mathlib{Real.cos_two_mul_eq_one_sub}.
+The bound $2\le\pi$ is \mathlib{Real.two_le_pi}.
+For every $c\in\mathbb R$, $0\le\arccos c\le\pi$ by
+\mathlib{Real.arccos_nonneg} and \mathlib{Real.arccos_le_pi}.
+If $-1\le c\le1$, then $\cos(\arccos c)=c$ by
+\mathlib{Real.cos_arccos}. The endpoint identities are
+$\arccos 1=0$ and $\arccos(-1)=\pi$ by \mathlib{Real.arccos_one}
+and \mathlib{Real.arccos_neg_one}, and $\sin\pi=0$ and $\cos\pi=-1$
+by \mathlib{Real.sin_pi} and \mathlib{Real.cos_pi}.
+For $0<t<\pi$ one has $0<\sin t$ by
+\mathlib{Real.sin_pos_of_pos_of_lt_pi}.
+For $0\le t\le\pi/2$ one has $(2/\pi)t\le\sin t$ by
+\mathlib{Real.mul_le_sin}.
+
+\item For $a,b\in\mathbb R$ and a constant $c$ in a real
+Banach space, the oriented Lebesgue integral of $c$ from $a$ to $b$
+is $(b-a)c$ by \mathlib{intervalIntegral.integral_const}.
+For $r>0$, item (3) identifies the set integral of $1$ over
+$(0,r]$ with that oriented integral from $0$ to $r$, hence
+$\int_{(0,r]}1\,dt=r$.
+For real $s<-1$ and $r>0$, $t\mapsto t^s$ with real power is
+Lebesgue integrable on $(r,\infty)$ by
+\mathlib{integrableOn_Ioi_rpow_of_lt}, and its set integral is
+$-r^{s+1}/(s+1)$ by \mathlib{integral_Ioi_rpow_of_lt}.
+At $s=-2$ this gives $-r^{-1}/(-1)=1/r$, using
+\mathlib{Real.rpow_neg_one}.
+For a real function $H$ integrable on $(A,\mu)$ and
+nonnegative at every point, $\int H\,d\mu=0$ if and only if
+$H=0$ $\mu$-a.e., by
+\mathlib{MeasureTheory.integral_eq_zero_iff_of_nonneg}.
+For a compact set $K$ in Euclidean $\mathbb R^3$,
+$\operatorname{vol}(K)<\infty$ by \mathlib{IsCompact.measure_lt_top}.
+For $x\in\mathbb R^3$ and $r>0$,
+$0<\operatorname{vol}(B(x,r))$ by \mathlib{Metric.measure_ball_pos}.
+Lebesgue volume has the required finite-on-compacts and
+positive-on-open-sets instances from \mathlib{instIsAddHaarMeasureVolume}.
+For a normed additive commutative group $E$, a measure space
+$(A,\mu)$ and $1\le p\le\infty$, the space of $L^p$ classes
+with values in $E$ is a normed additive commutative group by
+\mathlib{MeasureTheory.Lp.instNormedAddCommGroup}.
+Apply \mathlib{norm_add_le} to its classes for the triangle inequality.
+\end{enumerate}
+\end{remark}
+\uses{The mathlib declarations named in the items.
+Lemmas~\ref{st:xb-077:holder} and \ref{st:xb-077:segment}
+(real-valued norm estimates and segment integration).}
+
+\begin{lemma}[H\"older in real-valued norms and fourth-power interpolation]
+\label{st:xb-077:holder}
+Let $(A,\mu)$ be a measure space and $K=\mathbb R$ or $\mathbb C$.
+For $p\in[1,\infty]$, $f\in L^p(\mu;K)$ means the
+a.e.\ class of a representative $f\colon A\to K$ satisfying
+$\mathrm{MemLp}$ at $p$ for $\mu$. Use the norm
+$\|f\|_p=E_p(f).\mathrm{toReal}$, where
+$E_p(f)=\mathrm{eLpNorm}(f,p,\mu)$.
+\begin{enumerate}
+\item[(a)] If $p,q,r\in[1,\infty]$ satisfy $p^{-1}+q^{-1}=r^{-1}$
+in the extended nonnegative reals and $f\in L^p(\mu;K)$,
+$h\in L^q(\mu;K)$, then $fh\in L^r(\mu;K)$ and
+$\|fh\|_r\le\|f\|_p\|h\|_q$.
+\item[(b)] If $f\in L^2(\mu;K)\cap L^6(\mu;K)$, then
+$f\in L^4(\mu;K)$ and $\|f\|_4^4\le\|f\|_2\|f\|_6^3$.
+\end{enumerate}
+\end{lemma}
+% S077-01.tex, lines 487--558, in st:xb-077:holder.
+\uses{Lemma~\ref{st:xb-009:holder}(a),(b) (products).
+\mathlib{MeasureTheory.MemLp} and
+\mathlib{MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal}
+(membership and finite exponents).}
+\begin{proof}
+For (a) take the normed $K$-space $E=K$ in the product lemma.
+For (b) the functions $u=|f|$ and $v=|f|^3$ are a.e.\ strongly
+measurable by continuity of the scalar maps, since $f$ is
+a.e.\ strongly measurable. They belong to $L^2$ by
+$u^2=|f|^2$ and $v^2=|f|^6$, with norms $\|f\|_2$ and
+$\|f\|_6^3$ respectively. Part (b) of the cited lemma gives
+\[
+ \int |f|^4\,d\mu=\int uv\,d\mu
+ \le\|u\|_2\|v\|_2=\|f\|_2\|f\|_6^3 .
+\]
+This finite fourth moment and the given a.e.\ strong measurability
+give $f\in L^4$ and the claimed inequality.
+\end{proof}
+
+\begin{lemma}[Integration of a derivative along a segment]
+\label{st:xb-077:segment}
+Let $E,F$ be finite-dimensional real normed spaces,
+$y,v\in E$, and $U\subset E$ open with
+$\{y+sv:0\le s\le1\}\subset U$. If $w\colon E\to F$
+is $C^1$ on $U$, then $s\mapsto Dw(y+sv)v$ is interval
+integrable for Lebesgue measure from $0$ to $1$, and
+\[
+ w(y+v)-w(y)=\int_0^1 Dw(y+sv)v\,ds .
+\]
+\end{lemma}
+\uses{\mathlib{ContinuousLinearMap.hasFDerivAt} and
+\mathlib{HasFDerivAt.const_add} (affine path).
+\par\noindent
+\mathlib{HasFDerivAt.comp} and \mathlib{HasFDerivAt.hasDerivAt}
+(derivative of the composition).
+\par\noindent
+\mathlib{IsOpen.mem_nhds},
+\mathlib{ContDiffOn.differentiableOn}, and
+\mathlib{DifferentiableOn.hasFDerivAt} (derivative on an open set).
+\par\noindent
+\mathlib{ContDiffOn.continuousOn_fderiv_of_isOpen}
+(continuity of the derivative).
+\par\noindent
+\mathlib{FiniteDimensional.complete} and
+\mathlib{ContinuousOn.intervalIntegrable} (completeness and integration).
+\par\noindent
+\mathlib{ContinuousLinearMap.le_opNorm} (continuity of evaluation)
+and \mathlib{Real.locallyFinite_volume} (Lebesgue measure).
+\par\noindent
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt}
+(integration on a closed interval).}
+\begin{proof}
+For a map initially defined only on $U$, take its zero extension
+to $E$. Each point of $U$ has a neighborhood contained in $U$,
+so the extension has the given $C^1$ regularity there.
+Put $\gamma(s)=y+sv$ for all $s\in\mathbb R$.
+The map $L\colon\mathbb R\to E$ given by $L(t)=tv$ is linear
+and continuous since $\|L(t)\|=|t|\|v\|$.
+By \mathlib{ContinuousLinearMap.hasFDerivAt} and
+\mathlib{HasFDerivAt.const_add}, $\gamma$ has derivative $L$ everywhere.
+For $s\in[0,1]$, the segment inclusion and openness give
+$U\in\mathcal N(\gamma(s))$ by \mathlib{IsOpen.mem_nhds}, where
+$\mathcal N(z)$ is the neighborhood filter at $z$.
+Since $1\ne0$, \mathlib{ContDiffOn.differentiableOn} gives
+differentiability on $U$ and \mathlib{DifferentiableOn.hasFDerivAt}
+gives the derivative $Dw(\gamma(s))$ at $\gamma(s)$.
+By \mathlib{HasFDerivAt.comp}, $w\circ\gamma$ has derivative
+$Dw(\gamma(s))\circ L$ there in its real variable. Applying
+\mathlib{HasFDerivAt.hasDerivAt} evaluates this map at $1$
+and gives the time derivative $J(s)=Dw(\gamma(s))v$.
+Define $J$ by this formula on $\mathbb R$, using the total
+Fr\'echet derivative off $U$.
+
+Because $1\le1$, \mathlib{ContDiffOn.continuousOn_fderiv_of_isOpen}
+makes $Dw$ continuous on $U$.
+The continuous path $\gamma$ maps $[0,1]$ into $U$.
+Evaluation at $v$ is continuous since
+$\|Av-A'v\|\le\|A-A'\|\|v\|$ by
+\mathlib{ContinuousLinearMap.le_opNorm} with the map $A-A'$.
+Thus $J$ is continuous on $[0,1]$ and
+\mathlib{ContinuousOn.intervalIntegrable} gives interval
+integrability using \mathlib{Real.locallyFinite_volume}.
+The target $F$ is complete by \mathlib{FiniteDimensional.complete},
+since $\mathbb R$ is complete and $F$ is finite-dimensional.
+\par\noindent
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt} applies
+with $G=w\circ\gamma$, $J$ as above and endpoints $0,1$.
+Then $G(1)-G(0)=w(y+v)-w(y)$, which gives the formula.
+The same proof allows $v=0$, since then $L$ and $J$ are zero.
+\end{proof}
+
+\begin{lemma}[Christoffel symbols]\label{st:common-chart:christoffel}
+For each datum of Definition~\ref{st:common-chart:setting},
+the smooth Cartesian arrays $(\Gamma^k_{ij})$ and
+$(\partial_m\Gamma^k_{ij})$ satisfy, with the array norms of (S1),
+\[
+\|\Gamma\|_{L^2(dx)}+\|\Gamma\|_{L^4(dx)}
+ +\|\partial\Gamma\|_{L^2(dx)}\le C_\Gamma\varepsilon .
+\]
+One may take $C_\Gamma=(6+3S_3^{3/4}+6S_3^{3/2})C_*$, where
+$S_3=4/\sqrt3$.
+\end{lemma}
+\uses{Definition~\ref{st:common-chart:setting}(S1) and proof of (S3)
+(metric, support, Christoffel formula and smooth inverse).
+Theorem~\ref{sc:fourier:sobolev-three}(a) (compactly supported
+vector-valued Sobolev inequality).
+Lemma~\ref{st:fe077-1:scalar-norms} (finite scalar norms) and
+Lemma~\ref{st:xb-077:holder}(b) (fourth-power interpolation).
+Remark~\ref{st:common-chart:background}(2), (5), (6)
+(bilinear derivative, smooth reciprocal and triangle inequality).}
+\begin{proof}
+\emph{1. Pointwise bounds.}
+Write $A_{ijl}=\partial_i g_{jl}+\partial_j g_{il}-\partial_l g_{ij}$
+and $M=g^{-1}$. In this proof $|\cdot|$ on a component array is the
+square root of the sum of the squares of all entries.
+The three summands in $A$ are permutations, with signs, of the entries
+of $\partial g$. With $m$ fixed they permute the entries of
+$\partial_m\partial g$, yielding the bound for $\partial A$
+after squaring and summing in $m$. Thus
+\[
+ |A|\le3|\partial g|,\qquad |\partial A|\le3|\partial^2g|.
+\]
+By (S1), $|gv||v|\ge v\cdot gv\ge|v|^2/2$. This gives
+$|v|\le2|gv|$ also for $v=0$, so $\|M\|\le2$ by taking $v=Mw$.
+The determinant is positive as shown in the proof of (S3), so $M$
+is smooth by the cofactor formula and item (5). For fixed $i,j$ write $A_{ij}$
+for the vector with entries $A_{ijl}$. For $H=g$ or $H=A_{ij}$,
+let $F$ be respectively the real matrix space $\mathbb R^{3\times3}$
+or $\mathbb R^3$. Matrix multiplication or action gives
+\[
+ B\colon\mathbb R^{3\times3}\to\mathcal L(F,F),\qquad B(P)(Q)=PQ .
+\]
+The entries are bilinear sums of products, so both linear maps
+in the curried form are continuous by finite dimensionality as
+in Remark~\ref{st:common-chart:background}(2). At each $x$ the
+smooth maps $M,H$ have Fr\'echet derivatives $DM(x),DH(x)$.
+Apply item (2) to these maps and evaluate at the $m$th coordinate
+vector. Since $Mg=I$ and $2\Gamma_{ij}=MA_{ij}$, this gives
+\[
+\begin{aligned}
+ 0&=(\partial_m M)g+M(\partial_m g),
+ &\partial_m M&=-M(\partial_m g)M,\\
+ 2\partial_m\Gamma_{ij}
+   &=(\partial_m M)A_{ij}+M(\partial_m A_{ij}).
+\end{aligned}
+\]
+By Cauchy--Schwarz, the matrix operator norm is bounded by the
+Euclidean norm of its entries. Hence $\|\partial_m M\|\le4|\partial_mg|$.
+For each fixed $i,j$, (S1) gives $\Gamma_{ij}=MA_{ij}/2$ as a vector
+in the upper index. Taking the Euclidean norms over $i,j$ and over
+$m,i,j$ in the derivative yields
+\[
+ \begin{aligned}
+ |\Gamma|&\le \tfrac12\|M\||A|\le3|\partial g|,\\
+ |\partial\Gamma|&
+ \le \tfrac12\left(\sum_m\|\partial_mM\|^2\right)^{1/2}|A|
+      +\tfrac12\|M\||\partial A|\\
+ &\le 6|\partial g|^2+3|\partial^2g|.
+ \end{aligned}
+\]
+\emph{2. Integration.}
+The arrays $\partial g,\partial^2g,\Gamma,\partial\Gamma$ are smooth
+and vanish for $|x|>R_0$. Their Euclidean lengths are continuous
+with compact support, so Lemma~\ref{st:fe077-1:scalar-norms}
+gives $\mathrm{MemLp}$ for $dx$ at $2,4,6$ and identifies the
+real norms with (S1). Put $f=|\partial g|$. By (S1),
+$\|f\|_2,\|\partial^2g\|_2\le C_*\varepsilon$.
+Apply Theorem~\ref{sc:fourier:sobolev-three}(a) to
+$\partial g\in C^1_c(\mathbb R^3;\mathbb R^{27})$, whose gradient
+contains both orders of the mixed partials. Then apply
+Lemma~\ref{st:xb-077:holder}(b) to the real scalar
+$f\in L^2(dx)\cap L^6(dx)$. This gives
+\[
+ \begin{aligned}
+ \|f\|_6
+ &\le S_3\|\partial^2g\|_2\le S_3 C_*\varepsilon,\\
+ \|f\|_4^4
+ &\le\|f\|_2\|f\|_6^3\le S_3^3(C_*\varepsilon)^4 .
+ \end{aligned}
+\]
+Taking the nonnegative fourth root gives
+$\|f\|_4\le S_3^{3/4}C_*\varepsilon$. Also
+$\|f^2\|_2^2=\int f^4\,dx=\|f\|_4^4$ since $f^2$ too is continuous
+with compact support. Apply the pointwise bounds and the scalar
+$L^2$ triangle inequality of item (6) to obtain
+\[
+ \begin{aligned}
+ \|\Gamma\|_2&\le 3 C_*\varepsilon,\\
+ \|\Gamma\|_4&\le 3 S_3^{3/4} C_*\varepsilon,\\
+ \|\partial\Gamma\|_2
+ &\le 6S_3^{3/2}(C_*\varepsilon)^2+3 C_*\varepsilon
+ \le (6S_3^{3/2}+3) C_*\varepsilon ,
+ \end{aligned}
+\]
+where the last step uses $C_*\varepsilon\le1$.
+\end{proof}

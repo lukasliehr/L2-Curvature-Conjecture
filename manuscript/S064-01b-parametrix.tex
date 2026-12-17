@@ -1,0 +1,520 @@
+\begin{definition}[Half-wave parametrix]\label{st:PI-intro:parametrix}
+Let $t_-\le t_+$ be real, $J=[t_-,t_+]$, $\Sigma$ a smooth
+three-manifold without boundary, and $\mathcal M=J\times\Sigma$.
+Let $u:\mathcal M\times\mathbb S^2\to\mathbb R$ have Borel angular
+sections at each $(t,x)$. For $\xi\ne0$ write $\lambda=|\xi|$
+and $\omega=\xi/\lambda$. Use $\nu$ and $d\xi$ of
+Remark~\ref{st:PI-intro:background}(2). The map
+$S_u:L^1(d\xi;\mathbb C)\to(\mathcal M\to\mathbb C)$ is defined by
+\begin{equation}
+ S_u f(t,x)=\int_{\mathbb S^2}\int_0^\infty
+ e^{i\lambda u(t,x,\omega)}f(\lambda\omega)
+                               \lambda^2\,d\lambda\,d\omega .
+ \label{PI:param}
+\end{equation}
+Use any Borel representative of $f$ in the integrals, with the
+inner integral set to zero on directions where its integrand is
+not integrable.
+Write $\Sigma_s=\{(t,x)\in\mathcal M:t=s\}$ for real $s$.
+For any $s\in J$, the restriction to $\Sigma_s$ is
+\begin{equation}
+ S_u f(s,x)=\int_{\mathbb S^2}\int_0^\infty
+ e^{i\lambda u(s,x,\omega)}f(\lambda\omega)
+                               \lambda^2\,d\lambda\,d\omega .
+ \label{PI:parami}
+\end{equation}
+In particular $s=0$ gives the initial integral when $0\in J$.
+Where the phase is bound, write $S=S_u$. Let $\mathcal D$ be the
+subtype of $L^1(d\xi;\mathbb C)$ whose Borel representatives satisfy
+$(1+|\xi|)^2 f\in L^1(d\xi;\mathbb C)$.
+\end{definition}
+\uses{Remark~\ref{st:PI-intro:background}(2), (4), (9) (Borel
+ representatives, polar product, Fubini, exponential modulus,
+ strong measurability and integrability under pushforward).
+ \mathlib{MeasureTheory.integrable_congr} and
+ \mathlib{MeasureTheory.ae_of_ae_map} (a.e.\ equality).
+ \mathlib{MeasureTheory.Integrable.integral_prod_right}
+ (integrability of the outer integrand).}
+\begin{proof}
+\textit{1. Representatives.}
+For $f\in L^1(d\xi;\mathbb C)$ its function representative is
+integrable by \mathlib{MeasureTheory.Lp.memLp} and
+\mathlib{MeasureTheory.memLp_one_iff_integrable}.
+It is thus a.e.\ measurable and has a Borel version by
+Remark~\ref{st:PI-intro:background}(2).
+By \mathlib{MeasureTheory.integrable_congr}, every Borel version
+$f_0$ is integrable. The same rule applies to the products with
+$(1+|\xi|)^2$, since these agree wherever the versions agree.
+Hence membership in $\mathcal D$ is independent of the version.
+
+\textit{2. Product integrability.}
+Fix $p=(t,x)\in\mathcal M$. Use the Borel factors
+$R=(0,\infty)$ and $\mathbb S^2$ of item (2), in this order, with
+$\nu=\mu_r\otimes d\omega$. On their product put
+\[
+ F=f_0\circ P,\qquad
+ G(\lambda,\omega)=e^{i\lambda u(p,\omega)},\qquad H=GF .
+\]
+By item (2), $P_*\nu=d\xi$ and $P$ is measurable.
+By \mathlib{Measurable.aemeasurable} it is a.e.\ measurable for $\nu$.
+Since $f_0$ is integrable for $P_*\nu$, it is a.e.\ strongly
+measurable for that measure by item (2). The integrability
+equivalence in item (9) gives $F\in L^1(\nu)$.
+
+The real radial coordinate, $u(p,\cdot)$ on the second projection
+and $F$ are measurable by \mathlib{measurable_fst},
+\mathlib{measurable_subtype_coe}, \mathlib{measurable_snd}
+and \mathlib{Measurable.comp}, using the assumed Borel section.
+Apply \mathlib{Continuous.measurable2} first to
+$(r,s)\mapsto e^{i r s}$ on $\mathbb R^2$ and then to complex
+multiplication on $(G,F)$. These operations are continuous by
+\mathlib{Continuous.mul}, \mathlib{Complex.continuous_ofReal}
+and \mathlib{Complex.continuous_exp}. Both scalar spaces are
+second countable with their Borel structures.
+Thus $H$ is measurable. Both $H$ and $F$ are a.e.\ strongly
+measurable by item (9) since $\mathbb C$ is second countable.
+By \mathlib{Complex.norm_mul} and item (4) at the real number
+$\lambda u(p,\omega)$,
+\[
+ |H|=|G|\,|F|=|F|.
+\]
+By the norm criterion in item (9), $|F|$ is integrable, hence
+$|H|$ is integrable and so is $H$. Also $|f_0|$ is Borel by
+\mathlib{Measurable.norm}, hence a.e.\ strongly measurable for
+$P_*\nu$ by item (9). Its pushforward integral formula gives
+\[
+ \int |H|\,d\nu=\int |f_0\circ P|\,d\nu
+    =\int_{\mathbb R^3}|f_0|\,d\xi .
+\]
+
+\textit{3. Order of integration.}
+Both factors are $\sigma$-finite and hence s-finite by item (2).
+Apply that item's Fubini rules to $H$ with $\mathbb C$ viewed
+as a real Banach space. The radial section is $\mu_r$-integrable
+for $d\omega$-a.e.\ $\omega$. Set
+$I(\omega)=\int_R H(\lambda,\omega)\,d\mu_r(\lambda)$, zero on
+nonintegrable sections. By
+\mathlib{MeasureTheory.Integrable.integral_prod_right},
+$I$ is integrable for $d\omega$. With the radial variable
+integrated first, \mathlib{MeasureTheory.integral_prod_symm}
+of item (2) gives
+\[
+ \int_{R\times\mathbb S^2}H\,d\nu
+   =\int_{\mathbb S^2} I(\omega)\,d\omega .
+\]
+Here $d\mu_r$ is precisely the measure denoted by
+$\lambda^2\,d\lambda$ in \eqref{PI:param}.
+For another Borel version $f_1$, the equality $f_0=f_1$ holds
+$P_*\nu$-a.e. By \mathlib{MeasureTheory.ae_of_ae_map} for $P$,
+$G(f_0\circ P)=G(f_1\circ P)$ $\nu$-a.e. Item (2) gives equal
+product integrals, hence equal iterated integrals at this $p$.
+Evaluation at $p=(s,x)$ gives \eqref{PI:parami} for each $s\in J$,
+including $J=\{s\}$.
+\end{proof}
+
+\begin{definition}[Derivatives on a closed slab]
+\label{st:fm064-1:slab-calculus}
+Let $t_-<t_+$ be real, $J=[t_-,t_+]$, and let $\Sigma$ be a smooth
+three-manifold without boundary. Use Definition~\ref{st:geometry:tensors-def}(1)
+for $\Sigma$ and the usual smooth $\mathbb S^2$, with charts from
+their smooth maximal atlases in the real identity models on the
+Euclidean spaces $E_3$ and $E_2$, respectively.
+For each spatial chart $\chi:U_\chi\to O\subset E_3$ write
+$x(t,p)=(t,\chi(p))$ on $J\times U_\chi$ and $K=J\times O$.
+For $m\in\mathbb N$, a real or complex function $v$ on $J\times\Sigma$
+is $C^m$ on the slab if $v_x=v\circ x^{-1}$ is
+$\operatorname{ContDiffOn}_{\mathbb R}(m)$ on $K$ for every $\chi$.
+For joint regularity with $\omega\in\mathbb S^2$ use every such $x$
+paired with every sphere chart, on $K$ times its open coordinate image.
+Chart functions may be extended by zero off the set on which
+their within regularity is evaluated.
+Smooth means $C^m$ for every $m\in\mathbb N$. The spacetime
+partials use the real Fr\'echet derivative $D_K$ within $K$,
+at fixed $\omega$ if present. In $\mathbb R\times E_3$ write
+$e_0=(1,0)$ and $e_i=(0,u_i)$ for the standard vectors $u_i$ of
+$E_3$, $1\le i\le3$. With $x^0=t$ and indices $a,b,c$ from $0$ to
+$3$, write in this chart
+\[
+ \partial_a v=D_Kv_x[e_a],\qquad
+ \partial_b\partial_a v=D_K(D_Kv_x)[e_b][e_a].
+\]
+
+At $(t,p)$, including the caps, use the real vector space
+$V_p=\mathbb R\times T_p\Sigma$. For $p\in U_\chi$ put
+$C_\chi:V_p\to\mathbb R\times E_3$, $C_\chi(s,Y)=(s,d\chi_pY)$,
+and use the basis $C_\chi^{-1}e_a$.
+A smooth Lorentzian metric $\mathbf g$ on the slab assigns to each
+$(t,p)$ a symmetric bilinear form on $V_p$ of signature $(-,+,+,+)$
+with smooth components $\mathbf g_{ab}$ in these bases. Write
+$(\mathbf g^{ab})=(\mathbf g_{ab})^{-1}$. Let $\Gamma^c_{ab}$
+be the real coefficients given by the coordinate
+Christoffel formula \eqref{sc:geometry:christoffel}, with the same
+within-set derivatives. For $C^2$ functions define the wave operator
+by the complex-linear extension of the real covariant Hessian trace,
+\[
+ \Box_{\mathbf g}v
+  =\sum_{a,b}\mathbf g^{ab}
+       \left(\partial_a\partial_bv-\sum_c\Gamma^c_{ab}\partial_cv\right).
+\]
+\end{definition}
+\uses{Definitions~\ref{st:geometry:tensors-def}(1)--(3) and
+ \ref{st:geometry:metric-def}(1),(2) (coordinate bases, metric
+ and inverse). Items~\ref{st:geometry:bg-bundle} and
+ \ref{st:geometry:bg-chain} (smooth transitions and their derivatives).
+ \mathlib{isManifold_of_contDiffOn} (smooth product atlas on the
+ interior) and \mathlib{IsManifold.subset_maximalAtlas} (inclusion).
+ Lemma~\ref{st:xb-010:chart-differential} (tangent coordinates).
+ Theorem~\ref{sc:geometry:levi-civita} (local Christoffel formula
+ and change of charts on the interior).
+ Definition~\ref{st:geometry:tensor-derivative}(2) (new first lower
+ slot and smooth scalar Hessian).
+ Remark~\ref{st:PI-intro:background}(7) (unique within derivatives,
+ restriction, regularity of the derivative and chain rule).
+ \mathlib{HasFDerivWithinAt.clm_comp} (differentiating composition
+ of linear maps). \mathlib{Set.EqOn.of_subset_closure}
+ (extension of equality to the caps).}
+\begin{proof}
+\textit{1. Within derivatives.}
+Write $v$ also for its expression in the chart in use.
+By Remark~\ref{st:PI-intro:background}(7),
+$J$ has unique within derivatives since $t_-<t_+$, and $O$ and
+any sphere chart image $W\subset\mathbb R^2$ do by openness.
+The product rule for this property gives it on $K$ and $K\times W$.
+Extensions agreeing on the chart set give the same regularity by
+\mathlib{ContDiffOn.congr} in both directions. They give the same
+within derivatives there by \mathlib{fderivWithin_congr'}, first
+for the functions and then for their derivative fields.
+For $w\in W$ the map $p\mapsto(p,w)$ on $K$ is $C^m$ by
+\mathlib{contDiffOn_id}, \mathlib{contDiffOn_const} and
+\mathlib{ContDiffOn.prodMk}. It maps into $K\times W$, so
+\mathlib{ContDiffOn.comp} gives the claimed regularity at fixed angle.
+
+For $v$ of class $C^2$ on $K$, item (7) with $n=1,0$ gives
+within differentiability of $v$ and $D_Kv$, with
+$D_Kv\in C^1(K)$ and $D_K(D_Kv)\in C^0(K)$.
+Both fields are continuous by \mathlib{ContDiffOn.continuousOn}.
+Evaluation at a coordinate vector preserves continuity since
+$\|(L-N)e_a\|\le\|L-N\|\|e_a\|$ by
+\mathlib{ContinuousLinearMap.le_opNorm}.
+The constant map $p\mapsto e_b$ has zero derivative by
+\mathlib{hasFDerivWithinAt_const}. Applying
+\mathlib{HasFDerivWithinAt.clm_apply} to the derivative field
+$D_Kv$ and this constant map gives, by uniqueness,
+\[
+ D_K(\partial_b v)(p)[e_a]
+   =D_K(D_Kv)(p)[e_a][e_b]+D_Kv(p)[0]
+   =\partial_a\partial_b v(p).
+\]
+
+Use \mathlib{DifferentiableWithinAt.hasFDerivWithinAt} for each
+of $F=v$ and $F=D_Kv$. At a cap point $p$ take $0<|h|<t_+-t_-$ with
+$h>0$ at $t_-$ and $h<0$ at $t_+$. Then $p+h e_0\in K$, so
+\mathlib{hasFDerivWithinAt_iff_isLittleO} gives
+\[
+ \begin{aligned}
+ &\left\|\frac{F(p+h e_0)-F(p)}{h}-D_KF(p)[e_0]\right\|\\
+ &\qquad=\frac{\|F(p+h e_0)-F(p)-D_KF(p)[h e_0]\|}{|h|}
+ \longrightarrow0
+ \end{aligned}
+\]
+on that side, since $\|h e_0\|=|h|$. For $F=D_Kv$ the quotient
+uses real scalar multiplication by $1/h$. Evaluation at $e_a$
+gives the outer time derivative of $\partial_a v$.
+
+Let $U\subset K$ be any ambient open subset. For $p\in U$,
+$U$ is a neighborhood of $p$ within $K$. Both $v$ and $D_Kv$
+are differentiable within $U$ by restriction in item (7).
+Hence $D_Kv=D_Uv$ on $U$ and there
+\[
+ D_K(D_Kv)=D_U(D_Kv)=D_U(D_Uv)
+\]
+by the neighborhood rule of (7) and \mathlib{fderivWithin_congr'}.
+On the open set $U$ these are ordinary derivatives by
+\mathlib{fderivWithin_of_mem_nhds}. This also applies to the metric
+components. Each smooth component restricts to a $C^\infty$
+function on $U$ by (7) at every finite order and
+\mathlib{contDiffOn_infty}.
+
+\textit{2. Composition at order two.}
+Take real normed spaces $F_1,F_2,F_3$
+and maps $q:F_1\to F_2$, $f:F_2\to F_3$ of class $C^2$ on
+$U_1\subset F_1$, $U_2\subset F_2$, respectively. Assume unique
+within derivatives on both sets and $q(U_1)\subset U_2$.
+Write $D$ for the respective
+within derivatives. At $z\in U_1$ put $A=Dq(z)$ and evaluate
+derivatives of $f$ at $q(z)$. Item (7) gives
+$D(f\circ q)(z)=Df(q(z))\circ A$ and, since $Df$ is $C^1$,
+$D(Df\circ q)(z)[h]=D(Df)(q(z))[Ah]$.
+Thus $Df\circ q$ and $Dq$ are differentiable within $U_1$.
+The first derivative identity holds throughout $U_1$, so
+\mathlib{fderivWithin_congr'} allows us to differentiate it there.
+Differentiating the pointwise composition by
+\mathlib{HasFDerivWithinAt.clm_comp} gives
+\[
+ D(D(f\circ q))[h][k]
+ =D(Df)[Ah][Ak]+Df[D(Dq)[h][k]] .
+\]
+Here we use uniqueness on $U_1$ to identify each derivative
+by \mathlib{HasFDerivWithinAt.fderivWithin}.
+
+For a continuous real linear map $P$, \mathlib{ContinuousLinearMap.contDiff}
+gives smoothness, hence smoothness on any set by
+\mathlib{ContDiff.contDiffOn}. On a set with unique within derivatives,
+\mathlib{ContinuousLinearMap.hasFDerivWithinAt} gives $DP=P$.
+This derivative field is constant there, so $D(DP)=0$ by
+\mathlib{fderivWithin_congr'} and \mathlib{hasFDerivWithinAt_const}.
+Take $q=v$ on $K$ with complex values and $f$ one of
+\mathlib{Complex.reCLM}, \mathlib{Complex.imCLM} on all of
+$\mathbb C$. This open target set has unique within derivatives.
+Then $f\circ v$ is $C^2$ on $K$ by \mathlib{ContDiffOn.comp},
+and the two derivative formulas show that both orders of partials
+commute with either projection. Since all metric and connection
+coefficients are real, the formula acts on the two parts separately.
+
+\textit{3. Product charts and their bases.}
+For spatial charts $\chi,\eta$ at $p$,
+Lemma~\ref{st:xb-010:chart-differential} applies in the identity
+model of $\Sigma$. Thus $d\chi_p$ is invertible and
+\[
+ C_\chi^{-1}e_0=(1,0),\qquad C_\chi^{-1}e_i=(0,(d\chi_p)^{-1}u_i),
+ \qquad D(\chi\circ\eta^{-1})(\eta(p))=d\chi_p(d\eta_p)^{-1}.
+\]
+The last equality uses the lemma for the identity of $\Sigma$.
+This gives the spatial basis of Definition~\ref{st:geometry:tensors-def}(2)
+at every time.
+
+Put $I=(t_-,t_+)$ and $N=I\times\Sigma$. It is Hausdorff and
+second countable since subspaces and binary products preserve
+these properties (\mathlib{Mathlib.Topology.Separation.Hausdorff}
+and \mathlib{Mathlib.Topology.Bases}).
+Use the linear bijection $L:\mathbb R\times E_3\to E_4$ appending
+the three spatial entries after time. Thus $Le_a$ is standard
+vector number $a+1$ in the numbering of
+Definition~\ref{st:geometry:tensors-def}(2).
+Both $L$ and its inverse are continuous by
+\mathlib{LinearMap.continuous_of_finiteDimensional} over $\mathbb R$.
+Thus even on the closed slab, step~2 and \mathlib{ContDiffOn.comp}
+give
+\[
+ v_x\in C^m(K)\quad\Longleftrightarrow\quad
+ v_x\circ L^{-1}\in C^m(L(K)),
+\]
+by composing with $L^{-1}$ into $K$ and with $L$ into $L(K)$,
+respectively.
+Take as atlas on $N$ the maps $X=L\circ x$ on $I\times U_\chi$.
+Each is a homeomorphism onto the open set $L(I\times O)$, with
+inverse $(\operatorname{id}_I\times\chi^{-1})\circ L^{-1}$.
+For \mathlib{ChartedSpace} at $(t,p)$ take $\chi$ to be the
+preferred spatial chart at $p$. It contains $p$ in its domain
+and belongs to the smooth maximal atlas by
+\mathlib{IsManifold.subset_maximalAtlas}.
+
+For $y=(t,\eta)$ and $Y=L\circ y$ the transition from $Y$ to $X$
+is $L\circ\phi\circ L^{-1}$, where
+\[
+ \phi(t,z)=(t,(\chi\circ\eta^{-1})(z)),\qquad
+ (t,z)\in I\times\eta(U_\chi\cap U_\eta).
+\]
+The spatial transition is smooth on this spatial image by
+item~\ref{st:geometry:bg-bundle}. The projections are continuous
+linear and the second maps the displayed domain into that image.
+Thus step~2, \mathlib{ContDiffOn.comp} and \mathlib{ContDiffOn.prodMk}
+give smoothness of $\phi$ and of the conjugate on their open
+domains. This holds for every ordered pair. By
+\mathlib{isManifold_of_contDiffOn} with the identity model on $E_4$
+at order $\infty$ and \mathlib{IsManifold.subset_maximalAtlas},
+$N$ is smooth and every $X$ belongs to its smooth maximal atlas.
+
+At $r=(t,p)\in N$ in the overlap, the chain rule of
+item~\ref{st:geometry:bg-chain} and \mathlib{HasFDerivAt.prodMk}
+give
+\[
+ A=D\phi(y(r))=\operatorname{diag}(1,d\chi_p(d\eta_p)^{-1})
+   =C_\chi C_\eta^{-1},\qquad
+ B=D(\phi^{-1})(x(r))=C_\eta C_\chi^{-1}.
+\]
+In particular $BA=AB=1$. Apply
+Lemma~\ref{st:xb-010:chart-differential} to the identity of $N$
+in $Y,X$. Differentiating the conjugate gives
+\[
+ dX_r(dY_r)^{-1}=LAL^{-1},\qquad
+ (dX_r)^{-1}LC_\chi=(dY_r)^{-1}LC_\eta .
+\]
+The common isomorphism $V_p\to T_rN$ takes $C_\chi^{-1}e_a$ to
+$(dX_r)^{-1}Le_a=\partial_{X^a}$, where $X^0$ denotes time.
+
+\textit{4. The interior metric.}
+Transport $\mathbf g$ by this isomorphism. In what follows all
+spacetime indices run from $0$ to $3$. The matrix $M_X$ in $X$
+has entries $(M_X)_{ab}=\mathbf g_{ab}\circ L^{-1}$ on $L(I\times O)$,
+where $\mathbf g_{ab}$ is read in $x$. These are smooth by step~1
+and \mathlib{ContDiffOn.comp} with the smooth linear map $L^{-1}$
+into $I\times O$. In an arbitrary smooth maximal-atlas chart $Z$ of
+$N$, set $\psi=X\circ Z^{-1}$ on the open overlap in $Z$ coordinates.
+By Definition~\ref{st:geometry:tensors-def}(2),(3),
+\[
+ (M_Z)_{ab}
+   =\sum_{i,j}(\partial_a\psi^i)(\partial_b\psi^j)
+                     ((M_X)_{ij}\circ\psi).
+\]
+Indeed $(dZ_r)^{-1}Le_a$ has $X$ components $\partial_a\psi^i$.
+Both $\psi$ and its first partials are smooth there by
+items~\ref{st:geometry:bg-bundle} and~\ref{st:geometry:bg-chain}.
+Thus the entries are smooth by \mathlib{ContDiffOn.comp},
+\mathlib{ContDiffOn.mul} and \mathlib{ContDiffOn.sum}.
+The overlaps cover the $Z$ image, so (7) gives smoothness there
+at every finite order. For a smooth real scalar this follows from
+$v_Z=(v_x\circ L^{-1})\circ\psi$ on each overlap by composition
+and the same locality criterion. The coordinate field $\partial_{X^a}$
+is smooth on its domain since its $Z$ components are the $a$-th
+partials of $Z\circ X^{-1}$ composed with $\psi$.
+
+The transported form is symmetric and nondegenerate by its
+signature. This verifies Definition~\ref{st:geometry:metric-def}(1)
+on $N$. Theorem~\ref{sc:geometry:levi-civita} now supplies the
+connection $\nabla$ and its transition law on the interior.
+The partials in $X$ of any $C^2$ component $w\circ L^{-1}$ evaluated
+on $Le_a$, or on $Le_a,Le_b$ in order, are the corresponding
+partials of $w$ in $x$ by step~2, since $L^{-1}Le_a=e_a$ and
+$D(DL^{-1})=0$. Hence \eqref{sc:geometry:christoffel} gives
+exactly the coefficients of the slab formula. For smooth real $v$,
+Definition~\ref{st:geometry:tensor-derivative}(2) gives, with
+the first lower slot occupied by $\partial_{X^a}$,
+\[
+ H_{ab}=\partial_{X^a}(\partial_{X^b}v)
+       -(\nabla_{\partial_{X^a}}\partial_{X^b})v
+       =\partial_a\partial_bv-\Gamma^c_{ab}\partial_cv .
+\]
+
+\textit{5. Chart independence in the interior.}
+For real or complex $C^2$ functions use the last expression for $H$.
+Take $q=\phi$ from step~3 and $f=v_x$ restricted to the open
+$x$-overlap as in step~1. Both open sets have unique within
+derivatives by (7). The map $\phi$ takes the $y$-overlap onto the
+$x$-overlap and $v_y=v_x\circ\phi$ on the $y$-overlap.
+The coordinate entries of $L\circ\phi\circ L^{-1}$ have the same
+first and second partials in the transported basis as $\phi$ by
+step~2. Taking $h=e_a$, $k=e_b$ in that step and using
+\eqref{sc:geometry:connection-transition} gives, with repeated
+indices summed,
+\[
+ \begin{aligned}
+ \partial_{y^a}\partial_{y^b}v_y
+   &= A^i_a A^j_b\,\partial_{x^i}\partial_{x^j}v_x
+        +(\partial_{y^a}\partial_{y^b}x^k)\partial_{x^k}v_x,\\
+ \widetilde\Gamma^c_{ab}\partial_{y^c}v_y
+   &= B^c_k\bigl(A^i_a A^j_b\,\Gamma^k_{ij}
+        +\partial_{y^a}\partial_{y^b}x^k\bigr)A^\ell_c
+          \partial_{x^\ell}v_x .
+ \end{aligned}
+\]
+Since $A^\ell_c B^c_k=\delta^\ell_k$, subtraction gives
+$\widetilde H_{ab}=A^i_aA^j_bH_{ij}$. At corresponding points the
+metric matrices $M=M_X$ and $\widetilde M=M_Y$ satisfy
+$\widetilde M=A^{\mathsf T} M A$ by step~4 with $Z=Y$.
+Multiplying by $BM^{-1}B^{\mathsf T}$ on either side gives
+the identity, so by Definition~\ref{st:geometry:metric-def}(2)
+\[
+ \widetilde{\mathbf g}^{ab}\widetilde H_{ab}
+   =(A\widetilde M^{-1}A^{\mathsf T})^{ij} H_{ij}
+   =\mathbf g^{ij}H_{ij}.
+\]
+
+\textit{6. Time caps.}
+In either product chart take $M=(\mathbf g_{ab})$ on the whole
+of $K$. It is invertible there by the signature assumption. Thus
+$\det(M^{-1})\det M=1$ by \mathlib{Matrix.det_mul} and
+\mathlib{Matrix.det_one}. Multiplying
+$M\operatorname{adj}M=(\det M)I_4$ from \mathlib{Matrix.mul_adjugate}
+on the left by $M^{-1}$ gives
+$(M^{-1})_{ij}=(\operatorname{adj}M)_{ij}/\det M$.
+By \mathlib{Matrix.adjugate_apply} the numerator is the determinant
+with row $j$ replaced by the $i$-th coordinate row. Both determinants
+are continuous by the finite expansion \mathlib{Matrix.det_apply},
+\mathlib{continuousOn_finsetProd} and \mathlib{continuousOn_finsetSum}.
+The denominator never vanishes, so \mathlib{ContinuousOn.div} gives
+continuity of the inverse entries. Now \eqref{sc:geometry:christoffel}
+and the trace formula are finite sums of products of continuous
+entries and the continuous partials from step~1.
+Fix a spatial point common to both charts. In each chart the map
+$t\mapsto(t,z)$ for its fixed spatial coordinates $z$ is continuous by
+\mathlib{Continuous.prodMk_left} and sends $J$ into $K$.
+By \mathlib{ContinuousOn.comp} both traces are continuous functions
+of time on $J$. They agree on $I$ by step~5.
+Since $t_-<t_+$, \mathlib{closure_Ioo} gives
+$I\subset J=\overline I$. The target $\mathbb R$ or
+$\mathbb C$ is Hausdorff, so \mathlib{Set.EqOn.of_subset_closure}
+gives equality on $J$.
+\end{proof}
+
+\begin{lemma}[Differentiation under an integral on a convex set]
+\label{st:fm064-1:closed-integral}
+Let $d\ge1$, let $K\subset\mathbb R^d$ be convex with nonempty
+interior, and let $(A,\mathcal B,\mu)$ be a measure space. Fix
+$m\in\mathbb N$ and a real Banach space $E_0$. Recursively set
+$E_{j+1}=\mathcal L_{\mathbb R}(\mathbb R^d,E_j)$, the space of
+continuous real linear maps with operator norm. For $0\le j\le m$
+let $F_j:K\times A\to E_j$. Assume for all $j$ and $p\in K$ that
+$F_j(p,\cdot)$ is a.e. strongly measurable. For all $a\in A$ and
+$j$, $F_j(\cdot,a)$ is continuous on $K$ and, for $j<m$, has within
+Fr\'echet derivative $F_{j+1}(p,a)$ at every $p\in K$. Assume
+$\|F_j(p,a)\|\le G(a)$ for all $p,a,j$, where $G:A\to[0,\infty)$
+is real integrable. Then each $I_j(p)=\int_A F_j(p,a)\,d\mu(a)$
+is well-defined and continuous on $K$, and its within Fr\'echet
+derivative is $I_{j+1}(p)$ for $j<m$. In particular $I_0$ is
+$\operatorname{ContDiffOn}_{\mathbb R}(m)$ on $K$.
+\end{lemma}
+\uses{Remark~\ref{st:PI-intro:background}(3), (7)--(10)
+ (dominated convergence, within differentiation, integral operations
+ and completeness).}
+\begin{proof}
+\emph{1. Integrability and continuity.}
+Each $E_{j+1}$ is Banach by (10), since $E_j$ is Banach and the
+$E_0$ hypothesis starts the induction. For fixed
+$p,j$, apply \mathlib{MeasureTheory.Integrable.mono'} from (3)
+to the a.e. strongly measurable map $F_j(p,\cdot)$, dominated by
+the integrable real function $G$. For any sequence $p_n\to p$ in
+$K$, all the sections $F_j(p_n,\cdot)$ are a.e. strongly measurable
+and satisfy the same bound $G$. Continuity in $p$ gives convergence
+to $F_j(p,\cdot)$ at every $a$. Hence (3) applies in $E_j$ and
+gives $I_j(p_n)\to I_j(p)$.
+The metric topology on $K$ is determined by sequences. Indeed, if
+continuity at $p$ fails, some ball about the proposed limit misses
+an image from each ball of radius $1/(n+1)$ about $p$ in $K$,
+contradicting sequential continuity.
+
+\emph{2. Fr\'echet remainder.}
+Fix $p,q\in K$ with $q\ne p$ and $j<m$. For each $a$ apply the
+cited convex mean-value inequality to $F_j(\cdot,a)$, its derivative
+$F_{j+1}(\cdot,a)$ and the fixed linear map $F_{j+1}(p,a)$. Their
+operator-norm difference is at most $2G(a)$ throughout $K$. Thus
+\[
+ R_q(a)=\frac{F_j(q,a)-F_j(p,a)-F_{j+1}(p,a)[q-p]}{\|q-p\|}
+ \qquad\text{satisfies}\qquad \|R_q(a)\|\le 2G(a).
+\]
+Evaluation at $q-p$ is continuous linear with operator norm at most
+$\|q-p\|$, so each term of $R_q$ is a.e. strongly measurable by
+the sectional hypotheses and continuity of evaluation and the
+vector-space operations. The bound by $2G$ makes $R_q$ integrable
+by (3). The assumed within derivative
+makes $R_q(a)\to 0$ at every $a$ as $q\to p$ in $K\setminus\{p\}$.
+By linearity of the integral and its commutation with this evaluation,
+\[
+ \frac{\|I_j(q)-I_j(p)-I_{j+1}(p)[q-p]\|}{\|q-p\|}
+ \le\int_A\|R_q(a)\|\,d\mu(a).
+\]
+Along each sequence of such $q$ tending to $p$, the norms are
+a.e. strongly measurable by continuity of the norm, bounded by the
+integrable real function $2G$ and converge pointwise to zero.
+Item (3) in the real Banach space $\mathbb R$ sends the right hand
+side to zero. The ball argument in step 1 gives the defining within
+Fr\'echet remainder limit.
+
+\emph{3. Order of regularity.}
+The convex set $K$ has nonempty interior, so its derivatives are
+unique by (7). By step 2 the within
+derivative of $I_j$ equals $I_{j+1}$ on $K$. Start with the
+continuity of $I_m$ and apply the cited $C^{n+1}$ criterion with
+$n=m-j-1$ for $j=m-1$ down to zero. This proves the claimed finite
+regularity, including the case $m=0$ from step 1 alone.
+\end{proof}

@@ -1,0 +1,537 @@
+\subsection{High input frequency: an explicit Hilbert--Schmidt estimate}
+\label{repair:derivative-amplitude:high}
+
+\begin{lemma}[Graph restriction]\label{st:derivative-amplitude:graph-lemma}
+Let $\omega\in\mathbb S^2$, $L\ge0$, and
+$F\in C^1(\omega^\perp;\mathbb R)$ with $\sup_y|DF(y)|\le L$.
+Set $X(y)=y+F(y)\omega$, $P=X(\omega^\perp)$ and take
+$\sigma_P$ to be the pushforward by $X$ of
+$J(y)\,dy$, $J=(1+|DF|^2)^{1/2}$, where $dy$ is Euclidean
+volume on $\omega^\perp$. For every complex
+$f\in L^1(P,\sigma_P)\cap L^2(P,\sigma_P)$ and $r\ge0$,
+\begin{equation}
+ \int_{|\eta|\le r}\left|\int_P e^{-i\eta\cdot x}f(x)\,d\sigma_P(x)\right|^2
+     d\eta\le8\pi^2(1+L^2)^{1/2}r\|f\|_{L^2(P,\sigma_P)}^2 .
+ \label{repair:derivative-amplitude:graph}
+\end{equation}
+For a smooth $F$, $\sigma_P$ equals the measure induced by the
+Euclidean metric on $P$.
+\end{lemma}
+\uses{Remark~\ref{st:derivative-amplitude:background}(2),(3),(5)
+(Plancherel, section integrals, Tonelli and graph area),
+item~\ref{st:fourier:bg-integration}(f) (pushforward integrals),
+Lemmas~\ref{st:fm004-1:product-volume} (product volume and representatives)
+and \ref{st:xb-032:coordinate-volume} (finite volume of balls),
+\mathlib{Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace}
+(orthonormal coordinates preserve volume).}
+\begin{proof}
+In an orthonormal basis of $\omega^\perp$ the derivatives of $X$
+are $e_i+(\partial_iF)\omega$ for $i=1,2$.
+Writing $a=\partial_1F$, $b=\partial_2F$, the Gram determinant is
+$(1+a^2)(1+b^2)-(ab)^2=1+a^2+b^2$. The smooth area formula
+therefore gives $J\,dy$ when $F$ is smooth.
+
+Write $\eta=\eta'+t\omega$ with $\eta'\in\omega^\perp$, $t\in\mathbb R$.
+Orthogonal coordinates and the product formula in dimensions $2,1$
+give $d\eta=d\eta'\,dt$. The base, frequency plane and line volumes are
+$\sigma$-finite by exhaustion by finite-volume balls in these coordinates.
+Choose a Borel representative of $f$ on $P$ (the representative
+assertion applies to the separable target $\mathbb C$). The map
+$X$ and the density $J$ are continuous. Thus
+$g_t(y)=e^{-itF(y)}f(X(y))J(y)$ is Borel in $(t,y)$.
+By pushforward for $|f|$ and $|f|^2$,
+$\|g_t\|_1=\|f\|_{L^1(\sigma_P)}$ and
+\[
+ \|g_t\|_2^2=\int |f(X(y))|^2J(y)^2\,dy
+       \le (1+L^2)^{1/2}\|f\|_{L^2(\sigma_P)}^2.
+\]
+The graph Fourier integral is absolute since $f\in L^1(\sigma_P)$.
+By pushforward and $\eta\cdot X(y)=\eta'\cdot y+tF(y)$ it equals
+the integral of $e^{-i\eta'\cdot y}g_t(y)$. This product is Borel
+in $(\eta',t,y)$ with integrable majorant $|f(X(y))|J(y)$ in $dy$.
+Thus item (3) gives a Borel integral in $(\eta',t)$.
+By two-dimensional Plancherel in the
+$\omega^\perp$ coordinates and the integral formula on $L^1\cap L^2$,
+\[
+ \int_{\omega^\perp}
+       \left|\int_P e^{-i(\eta'+t\omega)\cdot x}f(x)\,d\sigma_P(x)\right|^2
+       d\eta'
+  =(2\pi)^2\|g_t\|_2^2 .
+\]
+Enlarge the ball to $|t|\le r$ since $|t|\le|\eta|$. Apply Tonelli
+to the Borel squared modulus times $\mathbf1_{[-r,r]}(t)$, integrating
+in $d\eta'$ first. The resulting bound is
+$2r(2\pi)^2(1+L^2)^{1/2}\|f\|_{L^2(\sigma_P)}^2$, also for $r=0$.
+\end{proof}
+
+\begin{lemma}[Coarea and Plancherel in $\lambda$]
+\label{st:derivative-amplitude:coarea-lemma}
+Use the phase and $C_V$ of Definition~\ref{st:derivative-amplitude:setting}.
+Fix $\omega\in\mathbb S^2$ for which (D2),(D3) hold. For every
+$B\in L^1(dx)\cap L^2(dx)$ and $r\ge0$,
+\begin{equation}
+ \begin{split}
+ \int_{|\eta|\le r}\int_{\mathbb R}
+  \left|\int_{\mathbb R^3}e^{i\lambda p(x,\omega)-i\eta\cdot x}B(x)\,dx
+  \right|^2\,d\lambda\,d\eta
+ &\le16\pi^3(1+C_V^2)^{1/2}C_Vr\|B\|_2^2 .
+ \end{split}
+ \label{repair:derivative-amplitude:coarea}
+\end{equation}
+\end{lemma}
+\uses{Definition~\ref{st:derivative-amplitude:setting} (measures, D2 and D3),
+Remark~\ref{st:derivative-amplitude:background}(2),(3),(5)
+(Plancherel, section integrals, Tonelli, local inversion and regular coarea),
+Lemma~\ref{st:derivative-amplitude:graph-lemma} (restriction on each leaf).}
+\begin{proof}
+Step 1. Put $p_\omega=p(\cdot,\omega)$, let $\pi_\omega$ be
+orthogonal projection to $\omega^\perp$, and set
+$q(x)=\omega\cdot\partial_x p_\omega(x)$.
+The map $x\mapsto(p_\omega(x),\pi_\omega x)$ is a bijection by
+(D3): the unique preimage of $(s,y)$ is
+$X(s,y)=y+F_{s,\omega}(y)\omega$.
+On each fixed $s$, differentiating $p_\omega(X(s,y))=s$ in $y$
+gives $\pi_\omega\partial_xp_\omega(X)=-q(X)\nabla_yF_{s,\omega}$,
+so $q$ is everywhere nonzero by (D2). In an orthonormal frame
+$(e_1,e_2,\omega)$ the derivative of the bijection in rows
+$(p_\omega,y_1,y_2)$ has first row
+$(\partial_{e_1}p_\omega,\partial_{e_2}p_\omega,q)$ and last
+two rows $(1,0,0)$ and $(0,1,0)$. Its determinant is $q$.
+The smooth local inverses from item (5) equal $X$ wherever
+defined by uniqueness, so $X$ is smooth in $(s,y)$.
+In particular its restrictions to fixed $s$ are smooth graph charts.
+
+Step 2. Write $a=|\partial_x p_\omega|^{-1}$ and
+$\sigma_s=\sigma_{P_{s,\omega}}$ as in the graph lemma. It is the
+induced area by Step 1 and that lemma. The regular coarea theorem
+applies since $p_\omega$ is smooth and $|\partial_xp_\omega|\ge C_V^{-1}$.
+For a Borel representative of $B$ use the nonnegative Borel inputs
+$|B|$ and $a|B|^2$, with $0<a\le C_V$. It gives Borel inner integrals and
+\[
+ \int ds\int_{P_{s,\omega}} |B|a\,d\sigma_s=\|B\|_1,\qquad
+ \int ds\int_{P_{s,\omega}} |B|^2a^2\,d\sigma_s
+            =\int |B|^2a\,dx\le C_V\|B\|_2^2.
+\]
+Let $W$ be the conull Borel set of $s$ where both inner integrals
+are finite. Thus $aB$ has $L^1$ and $L^2$ sections there. Define
+$G(s,\eta)=\int_{P_{s,\omega}}e^{-i\eta\cdot x}a(x)B(x)\,d\sigma_s(x)$
+on $W$ and zero elsewhere. Its integrand in $dy$ is
+\[
+ \mathbf1_W(s)e^{-i\eta\cdot X(s,y)}(aB)(X(s,y))
+            (1+|D_y(X(s,y)\cdot\omega)|^2)^{1/2}.
+\]
+This is product Borel by Step 1, and absolutely integrable in $dy$
+for each $(s,\eta)$ by the first leaf integral on $W$ and the zero
+factor off $W$. Apply item (3) with the $\sigma$-finite plane volume
+in orthonormal coordinates to get jointly Borel $G$.
+Its $L^1(ds)$ norm is bounded by
+$\|B\|_1$ for every $\eta$. Coarea on
+$e^{i\lambda p_\omega-i\eta\cdot x}B(x)$ applies with majorant
+$|B|$ and gives $\int_{\mathbb R}e^{i\lambda s}G(s,\eta)\,ds$ for
+the inner integral of \eqref{repair:derivative-amplitude:coarea}.
+
+Step 3. The integral in $dx$ on the left of
+\eqref{repair:derivative-amplitude:coarea} is Borel in $(\lambda,\eta)$
+by item (3), since its Borel integrand has integrable modulus $|B|$.
+For $\mathbf1_{|\eta|\le r}|G(s,\eta)|^2$ use Tonelli with the two
+$\sigma$-finite volumes $ds,d\eta$ to integrate in $d\eta$ first.
+The graph lemma for $f=aB$ on $W$ with $L=C_V$ by (D3), and the
+zero value off $W$, give
+\[
+ \int_{|\eta|\le r}\int_{\mathbb R}|G(s,\eta)|^2\,ds\,d\eta
+ \le 8\pi^2(1+C_V^2)^{1/2}r
+       \int ds\int_{P_{s,\omega}} |B|^2a^2\,d\sigma_s .
+\]
+The last integral is finite by Step 2. For a.e.\ $\eta$ in the
+ball use one-dimensional Plancherel on
+$G(\cdot,\eta)\in L^1(ds)\cap L^2(ds)$. The unnormalized
+positive sign integral has squared norm $2\pi\|G(\cdot,\eta)\|_2^2$.
+Integration over the ball and the bound in Step 2 prove the result.
+\end{proof}
+
+\begin{lemma}[One integration along $V$]\label{st:derivative-amplitude:ibp-lemma}
+Use the phase, $V$, and kernel of Definition~\ref{st:derivative-amplitude:setting}.
+Assume (D2) at $\omega\in\mathbb S^2$ and let
+$A(\cdot,\omega)\in C^\infty_c(\mathbb R^3;\mathbb C)$.
+For $\lambda>0$ and $\eta\in\mathbb R^3$ with
+$|\eta\cdot V(x,\omega)|\le\lambda/2$ at every $x$,
+\begin{equation}
+ \lambda K_A(\eta,\lambda,\omega)=
+ i\int e^{i\lambda p-i\eta\cdot x}
+ \left(\frac{\operatorname{div}(AV)}{1-\eta\cdot V/\lambda}
+ +\frac{A\,V(\eta\cdot V)/\lambda}{(1-\eta\cdot V/\lambda)^2}\right)dx ,
+ \label{repair:derivative-amplitude:IBP}
+\end{equation}
+where $\operatorname{div}W=\sum_j\partial_j W^j$ and
+$V(\eta\cdot V)=\sum_{j,m}\eta_jV^m\partial_mV^j$.
+\end{lemma}
+\uses{Definition~\ref{st:derivative-amplitude:setting} (the vector field)
+and Remark~\ref{st:derivative-amplitude:background}(5)
+(chain rule and compact-support integration by parts).}
+\begin{proof}
+At the fixed $\omega$ set $\Phi=\lambda p-\eta\cdot x$,
+$g=\lambda-\eta\cdot V$. By the definition of $V$,
+$V\cdot\partial p=1$, so $V(e^{i\Phi})=ig e^{i\Phi}$ and
+$g\ge\lambda/2>0$. Each $(A/g)V^j$ is smooth and compactly
+supported. Apply integration by parts from item (5) with
+$f=(A/g)V^j$, $h=e^{i\Phi}$, $X=\partial_j$ and sum in $j$:
+\[
+ K_A=\frac1i\int (A/g)V(e^{i\Phi})\,dx
+     =i\int e^{i\Phi}\operatorname{div}(AV/g)\,dx .
+\]
+The product rule and $\partial_j(g^{-1})=g^{-2}\partial_j(\eta\cdot V)$
+give $\operatorname{div}(AV/g)=g^{-1}\operatorname{div}(AV)+
+g^{-2}A V(\eta\cdot V)$. Multiply by $\lambda$ and substitute
+$g=\lambda(1-\eta\cdot V/\lambda)$.
+\end{proof}
+
+\begin{lemma}[Hilbert--Schmidt bound for high input frequency]\label{st:derivative-amplitude:HS-lemma}
+Use Definition~\ref{st:derivative-amplitude:setting} and assume
+(D2)--(D4). Put $K=12C_V$. Let $A$ belong to the amplitude class,
+with compact smooth spatial sections for a.e.\ $\omega$ and
+essentially bounded angular $L^1(dx)$ section norms.
+Then for every $\rho>0$,
+\begin{equation}
+ \int_{\{|\eta|\le2\rho\}}\int_{\mathbb S^2}\int_{\{\lambda>K\rho\}}\lambda^2|K_A(\eta,\lambda,\omega)|^2\,d\lambda\,d\omega\,d\eta\le\bigl(C_2C_V(2+4S_3)\bigr)^2\rho\,D_A^2 ,
+ \label{repair:derivative-amplitude:HS}
+\end{equation}
+For $k\in\mathbb Z$, $\rho=2^k$, and every bounded-support
+$h\in L^2(d\xi)$, the block $P_kT_A(h_{>K\rho})$ is in $L^2(dx)$ and
+\[
+ \|P_kT_A(h_{>K\rho})\|_2
+ \le (2\pi)^{-3}C_2C_V(2+4S_3)\rho^{1/2}D_A\|h\|_2 .
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:derivative-amplitude:ibp-lemma} (identity for $\lambda K_A$),
+Lemma~\ref{st:derivative-amplitude:coarea-lemma} (with $r=2\rho$),
+(D4) (joint bound on $V$ and $\partial V$),
+\eqref{repair:derivative-amplitude:input} and the $L^6$ bound for $A$,
+Definition~\ref{st:derivative-amplitude:setting} (measures and kernel),
+Lemmas~\ref{st:fourier:test-separation} (weak derivative uniqueness)
+and \ref{st:fm092-1:fourier} ($L^1$ and $L^2$ transforms),
+Remark~\ref{st:derivative-amplitude:background}(3),(5),(6)
+(section integrals, Tonelli, Fubini, dominated convergence, Fatou,
+integration by parts and H\"older).}
+\begin{proof}
+Step 1. Let $L_A=\operatorname{ess\,sup}_\omega\|A(\cdot,\omega)\|_1$.
+Fix a direction in a conull Borel set on which the section has
+bounds $L_A,D_A$ and is smooth of compact support. We may use its
+smooth representative since equality a.e.\ in $dx$ preserves $K_A$
+for every $(\eta,\lambda)$ at this direction. Its classical derivatives
+are the weak ones by item (5) with real compact smooth tests
+and test separation for their locally integrable differences.
+On $\Omega=\{(\eta,\lambda):|\eta|\le2\rho,\ \lambda>K\rho\}$, put
+$t=\eta\cdot V/\lambda$. By (D4) even the sum
+$\sum_{\ell=1}^3|\eta_\ell V^\ell|/\lambda$ is at most
+$|\eta||V|/\lambda\le1/6$. Thus the integration by parts lemma
+applies at every point of $\Omega$ with the smooth compact
+section of $A$. In \eqref{repair:derivative-amplitude:IBP}
+expand the denominators as $\sum_{n\ge0}t^n$ and
+$\sum_{n\ge0}(n+1)t^n$. The second series is the square of the
+first, since $n+1$ pairs of nonnegative indices add to $n$.
+Expand each $(\eta\cdot V)^n$ by the multinomial formula.
+For fixed $\omega,\eta,\lambda$ the sum of absolute values
+inside the $x$ integral is bounded by the sum of
+\[
+ (1-1/6)^{-1}|\operatorname{div}(AV)|,\qquad
+ (1-1/6)^{-2}|A|\sum_{l=1}^3
+              |\eta_l|\,|V\cdot\partial V^l|/\lambda .
+\]
+These are integrable since $V$ is smooth by (D2) and both terms
+are continuous and supported in the compact support of $A(\cdot,\omega)$.
+The partial sums including the phase are continuous in $x$ and hence
+strongly measurable. Dominated convergence in $dx$ by item (3) gives
+\[
+ \lambda K_A
+ =i\sum_{n\ge0}\sum_{|\alpha|=n}\frac{n!}{\alpha!}
+      \frac{\eta^\alpha}{\lambda^n}
+      \left(I(B_\alpha)+(n+1)\sum_{l=1}^3
+             \frac{\eta_l}{\lambda}I(B'_{\alpha,l})\right),
+\]
+where $I(B)=\int_{\mathbb R^3}e^{i\lambda p-i\eta\cdot x}B\,dx$ and
+\[
+ B_\alpha=V^\alpha\operatorname{div}(AV),\qquad
+ B'_{\alpha,l}=V^\alpha A\,\sum_{m=1}^3 V^m\partial_m V^l .
+\]
+Both amplitudes are in $L^1\cap L^2$ by smoothness and compact support.
+For each such $B$, the phase times $B$ is Borel in $(\eta,\lambda,x)$
+with modulus $|B(x)|$, so $I(B)$ is Borel in $(\eta,\lambda)$ by
+item (3) in the $\sigma$-finite volume $dx$.
+
+Step 2. At this direction let $d=\sup_x|V(x,\omega)|$ and
+$e=\|\partial V(\cdot,\omega)\|_3$. The Frobenius norm convention gives
+$|\operatorname{div} V|\le\sqrt3|\partial V|$ by Cauchy--Schwarz on the
+diagonal. The product rule, H\"older and the amplitude bound give
+\[
+ \|B_\alpha\|_2\le d^n(d+\sqrt3\,e S_3)D_A,\qquad
+ \|B'_{\alpha,l}\|_2\le d^{n+1}e S_3D_A .
+\]
+The $L^2$ product estimate uses
+$|V\cdot\partial A|\le d|\partial A|$ and
+$|V\cdot\partial V^l|\le d|\partial V|$, with
+$1/6+1/3=1/2$ for the factors $A$ and $\partial V$.
+Apply the coarea estimate with $r=2\rho$, the fixed direction
+satisfying (D2),(D3) and each compact smooth $B=B_\alpha$ or
+$B'_{\alpha,l}$ in $L^1\cap L^2$. Restricting its left integral
+to $\Omega$ gives
+$\|I(B)\|_{L^2(\Omega)}\le C_2(4\pi)^{-1/2}\rho^{1/2}\|B\|_2$.
+The bounds $|\eta^\alpha|/\lambda^n\le(2/K)^n$ and
+$|\eta_l|/\lambda\le2/K$, with
+$\sum_{|\alpha|=n}n!/\alpha!=3^n$, therefore bound the $L^2(\Omega)$ norm
+of each partial sum by $C_2(4\pi)^{-1/2}\rho^{1/2}D_A$ times
+\[
+\begin{aligned}
+ &\sum_{n\ge0}(6d/K)^n
+      \bigl(d+\sqrt3\,e S_3+(n+1)6de S_3/K\bigr)\\
+ &\qquad\le 2d+2\sqrt3\,e S_3+2de S_3/C_V
+ \le C_V\bigl(2+(2\sqrt3+\tfrac12)S_3\bigr)
+ \le C_V(2+4S_3).
+\end{aligned}
+\]
+The first inequality uses $6d/K\le1/2$ and the geometric sums $2$ and
+$4$ for the unweighted and $(n+1)$-weighted series. The second uses
+$d+e\le C_V$ and $de\le C_V^2/4$ from (D4). On $\Omega$ the squared
+moduli of the Borel partial sums converge pointwise to
+$\lambda^2|K_A|^2$. Fatou in $d\eta\,d\lambda$ gives
+\[
+ \int_\Omega \lambda^2|K_A|^2\,d\eta\,d\lambda
+ \le (4\pi)^{-1}\bigl(C_2C_V(2+4S_3)\bigr)^2\rho D_A^2 .
+\]
+This holds for a.e.\ $\omega$. The original $K_A$ is jointly Borel
+by the definition. Thus Tonelli on
+$\mathbf1_\Omega\lambda^2|K_A|^2$ for the $\sigma$-finite measures
+$d\eta,d\lambda,d\omega$ permits integration of this bound in
+$d\omega$ and reordering as in \eqref{repair:derivative-amplitude:HS}.
+The sphere mass $4\pi$ cancels $(4\pi)^{-1}$.
+
+Step 3. Use a Borel representative of $h'=h_{>K\rho}$ vanishing
+for $|\xi|\le K\rho$. It belongs to $L^1$ by item (6) on a
+finite-volume ball containing its essential support. The product
+$A(x,\omega(\xi))h'(\xi)$ is Borel and hence strongly measurable.
+Tonelli in $dx,d\xi$ and the polar pullback of the exceptional
+directions give
+\[
+ \int\!\int |A(x,\omega(\xi))h'(\xi)|\,dx\,d\xi
+ \le L_A\|h'\|_1<\infty .
+\]
+This bound is unchanged by either phase factor. Hence the joint
+integrands are Bochner integrable, $T_Ah'$ is absolutely defined
+a.e.\ and in $L^1(dx)$, and Fubini for each fixed $\eta$ gives
+\[
+ \widehat{T_Ah'}(\eta)
+  =(2\pi)^{-3}\int_{\mathbb R^3}
+             K_A(\eta,|\xi|,\omega(\xi))h'(\xi)\,d\xi .
+\]
+By item (3) the nonnegative Borel section integral
+\[
+ J(\eta)=\int_{|\xi|>K\rho}|K_A(\eta,|\xi|,\omega(\xi))|^2\,d\xi
+\]
+is measurable. Polar substitution, integrating in $\lambda$ first,
+identifies $\int_{|\eta|\le2\rho}J\,d\eta$ with the left side of
+\eqref{repair:derivative-amplitude:HS}. Thus $J$ is finite a.e.\ on
+the ball. There Cauchy--Schwarz gives
+$|\widehat{T_Ah'}|^2\le (2\pi)^{-6}J\|h\|_2^2$ a.e.
+Multiply by $|\psi(\eta/\rho)|^2\le\mathbf1_{|\eta|\le2\rho}$ and
+integrate. By the $L^1$ transform formula in $\mathcal S'$ and
+unitarity on $L^2$ the inverse transform of
+$\psi(\cdot/\rho)\widehat{T_Ah'}$ represents $P_kT_Ah'$ with the
+asserted norm bound.
+\end{proof}
+
+\begin{lemma}[A smooth cutoff with controlled gradient]
+\label{st:fd092-1:cutoff}
+There exists $\chi\in C^\infty_c(\mathbb R^3;\mathbb R)$ with
+$0\le\chi\le1$, equal to one on $\{|x|\le1\}$ and zero on
+$\{|x|\ge2\}$, and $|\partial\chi(x)|\le4/3$ for all $x$.
+The gradient has the Euclidean norm and integration uses $dx$.
+\end{lemma}
+\uses{Lemma~\ref{st:xb-092:radial-cutoff} (normalized positive kernel),
+Lemma~\ref{sc:fourier:density}(c) (smoothing),
+Definition~\ref{st:fourier:conventions}(6) (mollifier),
+Lemma~\ref{st:xb-004:affine-volume} (reflection and translation),
+Remark~\ref{st:derivative-amplitude:background}(3) (integral inequality).}
+\begin{proof}
+Put $q(r)=\max(0,\min(1,\tfrac43(15/8-r)))$ and $f(x)=q(|x|)$.
+For $a\ge b$ the difference of the clipped values at $a,b$ is
+$\max(0,\min(1,a)-\max(0,b))\in[0,a-b]$. Thus
+$|f(x)-f(x')|\le\tfrac43\big||x|-|x'|\big|\le\tfrac43|x-x'|$.
+Also $0\le f\le1$, with $f=1$ on $\{|x|\le9/8\}$ and
+$f=0$ on $\{|x|\ge15/8\}$. Take $\kappa=\kappa_{1/8}$ in
+Lemma~\ref{st:xb-092:radial-cutoff} with $d=3$. The pair
+$(\kappa,1/8)$ is a mollifier, $f$ is locally integrable by
+boundedness, and part (c) of Lemma~\ref{sc:fourier:density} with
+$d=3$, $E=\mathbb R$, $\delta=1$ gives smoothness of
+$\chi=\kappa*f$. The convolution integrand is integrable for every
+$x$ by boundedness of $f$ and compact support of $\kappa(x-\cdot)$.
+Lemma~\ref{st:xb-004:affine-volume} with $A=-I$ and $b=x$ gives
+$\chi(x)=\int\kappa(y)f(x-y)\,dy$, since $|\det(-I)|=1$.
+For $|y|\le1/8$, $|x|\le1$ implies $|x-y|\le9/8$, and
+$|x|\ge2$ implies $|x-y|\ge15/8$. Integrating these endpoint values
+and the pointwise bounds against $\kappa\ge0$ of mass one gives
+$0\le\chi\le1$ and the asserted values. The ball $\overline B_2$
+is compact by \mathlib{ProperSpace.isCompact_closedBall} with the
+real finite-dimensional instance \mathlib{FiniteDimensional.proper_real}.
+Then \mathlib{IsCompact.of_isClosed_subset} applies to the closed
+support, which is contained in $\overline B_2$. Also
+\[
+ |\chi(x)-\chi(x')|
+ \le\int\kappa(y)|f(x-y)-f(x'-y)|\,dy\le\tfrac43 |x-x'|.
+\]
+For any unit vector $v$ and $t\ne0$ this bounds the difference
+quotient along $x+tv$ by $4/3$ in absolute value. By differentiability,
+its limit is $D\chi(x)v=\sum_{j=1}^3v_j\partial_j\chi(x)$, using
+$v=\sum_j v_je_j$. If $\partial\chi(x)\ne0$, take
+$v=\partial\chi(x)/|\partial\chi(x)|$ to get the gradient bound.
+If it is zero the bound holds directly.
+\end{proof}
+
+\begin{lemma}[Cutoff and mollification of one spatial section]
+\label{st:fd092-1:smooth-section}
+Let $f:\mathbb R^3\to\mathbb C$ be Borel, with $f\in L^6(dx)$ and
+weak gradient $\partial f\in L^2(dx;\mathbb C^3)$ as in
+Definition~\ref{st:fourier:conventions}(5). Let
+$\chi\in C^\infty_c(\mathbb R^3;\mathbb R)$ take values in $[0,1]$, be
+one on $|x|\le1$ and zero on $|x|\ge2$, and satisfy
+$|\partial\chi|\le4/3$. Fix a mollifier $(\varrho,1)$ as in part (6)
+of that definition. For $R,\delta>0$ put
+$\chi_R(x)=\chi(x/R)$ and $f_{R,\delta}=\varrho_\delta*(\chi_R f)$.
+Then $f_{R,\delta}\in C^\infty_c(\mathbb R^3;\mathbb C)$, supported
+in $\overline B_{2R+\delta}$, and, for $E_R=\{R\le |x|\le2R\}$,
+\[
+ \begin{aligned}
+ \|f_{R,\delta}\|_1&\le |B_{2R}|^{5/6}\|f\|_6,&
+ \|f_{R,\delta}\|_6&\le\|f\|_6,\\
+ \|\partial f_{R,\delta}\|_2&\le \|\partial f\|_2
+                               +\tfrac{16}{3}\|f\|_{L^6(E_R)} .
+ \end{aligned}
+\]
+For integers $n\ge1$, $f_{n,1/n}\to f$ in $L^6$.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions}(1),(2),(5),(6)
+(representatives, support, weak derivatives and mollifiers),
+Lemma~\ref{sc:fourier:density}(c)--(e) (smooth convolution and
+weak derivatives), Lemmas~\ref{st:fm092-1:convolution} (Young bounds),
+\ref{st:xb-004:affine-volume} (dilation and reflection)
+and \ref{st:fm004-1:product-volume} (cube volume),
+Lemma~\ref{st:xb-029:integral-norms}(2),(3) (restrictions and exhaustion),
+Remark~\ref{st:derivative-amplitude:background}(1),(3),(5)
+(convolution conventions, coordinate projections, chain rule and
+integration by parts).}
+\begin{proof}
+Step 1. Regard $\varrho_\delta$ as a complex Borel kernel by the real
+inclusion. Its $L^1$ norm is one by nonnegativity and the substitution
+$y=\delta z$ with determinant $\delta^3$ in
+Lemma~\ref{st:xb-004:affine-volume}. For Borel locally integrable $u$
+with values in $\mathbb C$ or $\mathbb C^3$,
+\[
+ \int\varrho_\delta(x-y)u(y)\,dy
+       =\int\varrho_\delta(z)u(x-z)\,dz .
+\]
+Indeed the first integrand is Bochner integrable for every $x$ by
+boundedness of the kernel and local integrability on the compact ball
+$|x-y|\le\delta$. Apply the affine lemma with $-I$ and translation $x$
+on the underlying real Banach space. Thus the a.e.\ convolution in
+item (1) agrees with the pointwise mollification of the definition.
+
+The Borel product $\chi_R f$ vanishes outside $B_{2R}$. By
+Lemma~\ref{st:xb-029:integral-norms}(2) on this finite-volume ball and
+$0\le\chi_R\le1$, it has $L^1$ norm at most $|B_{2R}|^{5/6}\|f\|_6$
+and $L^6$ norm at most $\|f\|_6$. The first Young bound with $d=3$,
+$E=\mathbb C$, $k=\varrho_\delta$, $q=1,6$ gives the two scalar estimates.
+Lemma~\ref{sc:fourier:density}(c) for this locally integrable input
+and $(\varrho,1)$ at $\delta>0$ gives smoothness and support in
+$\overline B_{2R+\delta}$ since its essential support is in $\overline B_{2R}$.
+
+Step 2. Choose a Borel representative of $\partial f$. Both $f$ and
+its weak derivatives are locally integrable by the restriction bound
+with exponents $6$ and $2$ respectively.
+The chain rule gives $\partial\chi_R(x)=R^{-1}\partial\chi(x/R)$,
+which vanishes off $E_R$. The cube $[-2R,2R]^3$ contains $E_R$,
+and has volume $(4R)^3$ by the product formula for three intervals.
+Thus $|E_R|^{1/2-1/6}\le4R$ and the restriction estimate gives
+$\|f\|_{L^2(E_R)}\le4R\|f\|_{L^6(E_R)}$.
+Apply parts (e) and (d) of Lemma~\ref{sc:fourier:density} in order,
+with the factor $\chi_R$, each weak gradient coordinate, and
+$\Omega=\mathbb R^3$. Distance to its empty complement is infinite
+by Definition~\ref{st:fourier:conventions}(2), so $\Omega_\delta=\Omega$.
+The weak product gradient $u=\chi_R\partial f+f\partial\chi_R$ is
+Borel and in $L^2$ by the restriction bound. The coordinate identities
+give the classical gradient $\varrho_\delta*u$, since the three
+continuous linear projections commute with the integrable vector
+integral of Step 1 by item (3). Item (5) with $h=f_{R,\delta}$,
+$f$ there a real compact smooth test, and $X=\partial_j$ identifies
+this derivative with the weak derivative. Applying the first Young
+bound with the Hilbert product $E=\mathbb C^3$, $q=2$, gives
+\[
+ \|\partial f_{R,\delta}\|_2
+ \le\|\chi_R\partial f\|_2+\|f\partial\chi_R\|_2
+ \le\|\partial f\|_2+\tfrac{4}{3R}\|f\|_{L^2(E_R)}.
+\]
+Step 3. Apply the first Young bound to the Borel $L^6$ input
+$(\chi_n-1)f$ with kernel $\varrho_{1/n}$ and $E=\mathbb C$.
+Linearity of the absolute integrals in Step 1 gives
+\[
+ \|f_{n,1/n}-f\|_6\le\|(\chi_n-1)f\|_6+\|\varrho_{1/n}*f-f\|_6.
+\]
+The sixth power of the first term is at most
+$\|f\|_6^6-\int_{B_n}|f|^6\,dx$, which tends to zero by
+Lemma~\ref{st:xb-029:integral-norms}(3), since $B_n\uparrow\mathbb R^3$.
+Part (c) of Lemma~\ref{sc:fourier:density} at $p=6$ gives the
+second limit since $1/n>0$ tends to zero.
+\end{proof}
+
+\begin{lemma}[Borel approximation of an amplitude]
+\label{st:fd092-1:smooth-amplitude}
+Let $A:\mathbb R^3\times\mathbb S^2\to\mathbb C$ be in the amplitude
+class of Definition~\ref{st:derivative-amplitude:setting}, with
+constants $D_A,S_3$ there. There exists a sequence $(A_n)_{n\ge1}$
+in that class, each Borel with all spatial sections smooth and
+supported in $\overline B_{2n+1/n}$, such that for every $n\ge1$,
+\[
+ \begin{aligned}
+ \sup_\omega\|A_n(\cdot,\omega)\|_1&\le |B_{2n}|^{5/6}S_3D_A,&
+ \sup_\omega\|A_n(\cdot,\omega)\|_6&\le S_3D_A,\\
+ D_{A_n}&\le(1+7S_3)D_A .
+ \end{aligned}
+\]
+For $d\omega$-almost every $\omega$, $A_n(\cdot,\omega)$ converges to
+$A(\cdot,\omega)$ in $L^6(dx)$.
+\end{lemma}
+\uses{Definition~\ref{st:derivative-amplitude:setting} (conull section
+bounds), Lemmas~\ref{st:fd092-1:cutoff} and
+\ref{st:xb-092:radial-cutoff} (cutoff and normalized kernel),
+Lemma~\ref{st:fd092-1:smooth-section} (section estimates and limit),
+Lemma~\ref{st:xb-082:section-integrals} (Borel parameter integral),
+Lemma~\ref{st:xb-029:integral-norms}(2) (finite-volume restriction),
+Remark~\ref{st:derivative-amplitude:background} (product Borel structure),
+Theorem~\ref{sc:fourier:homogeneous-completion}(c) (amplitude class).}
+\begin{proof}
+Take a full-measure Borel set $W\subset\mathbb S^2$ from the definition
+on which the weak gradient and section $L^6$ norms of $A$ are at most
+$D_A$ and $S_3D_A$ respectively. Put $A^0(x,\omega)=\mathbf1_W(\omega)A(x,\omega)$.
+The bounds now hold at every direction because the zero section has
+zero weak gradient. Fix $\chi$ from Lemma~\ref{st:fd092-1:cutoff}
+and $\varrho=\kappa_1$ from Lemma~\ref{st:xb-092:radial-cutoff}
+with $d=3$, so $(\varrho,1)$ is a mollifier. Put
+\[
+ A_n(x,\omega)=\int \varrho_{1/n}(x-y)\chi(y/n)A^0(y,\omega)\,dy.
+\]
+The two smooth factors are continuous after composition with the
+indicated continuous maps. The third factor is Borel after projection
+to $(y,\omega)$. Their product is Borel for the product measurable
+structure by the background remark. For each $\omega$,
+$\chi(\cdot/n) A^0(\cdot,\omega)$ vanishes off $B_{2n}$. Its $L^1$
+norm is at most $|B_{2n}|^{5/6}S_3D_A$ by the restriction bound
+with $p=6,r=1$ on this finite-volume ball. The kernel is therefore
+absolutely integrable at every $(x,\omega)$ by boundedness of $\varrho_{1/n}$.
+Apply Lemma~\ref{st:xb-082:section-integrals} with $X=\mathbb R^3\times
+\mathbb S^2$, $Y=\mathbb R^3$, $\nu=dy$ ($\sigma$-finite), and
+$d=1$ in the target $\mathbb C^d$. This proves joint Borel measurability.
+At each direction apply Lemma~\ref{st:fd092-1:smooth-section} with
+$f=A^0(\cdot,\omega)$, $R=n$, $\delta=1/n$. This gives the
+support and norm bounds and, since $16/3\le7$, a gradient bound
+$D_A+7S_3D_A$. Theorem~\ref{sc:fourier:homogeneous-completion}(c)
+with $E=\mathbb C$ puts these $L^6$ sections with weak $L^2$ gradient
+in $\dot H^1$, so the gradient bound gives the claimed $D_{A_n}$.
+The section limit holds on $W$ since $A^0=A$ there.
+\end{proof}

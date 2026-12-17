@@ -1,0 +1,376 @@
+\begin{lemma}[Weyl projection of a tensor with opposite diagonal blocks]
+\label{st:fd185-1:project-blocks}
+Let $V$ be a real vector space with symmetric bilinear form $g$ and
+diagonal Lorentz basis $e$ as in Definition~\ref{st:fd185-1:components}.
+Let $B\in\mathcal T_2(\mathbb R)$ on $V$ have pair symmetry. Suppose
+$A=E(B)$ and $F=H(B)$ are symmetric and $D(B)=-A$. Then
+\[
+ E(\mathfrak W_g(B))=A-\tfrac{\operatorname{tr}A}{3}I_3,\qquad
+ H(\mathfrak W_g(B))=F-\tfrac{\operatorname{tr}F}{3}I_3 .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:cartan-wave:conventions} (projection formula).
+Lemma~\ref{st:cartan-wave:projection} (1) (alternation and curvature symmetry).
+Lemma~\ref{st:fd185-1:block-traces} (cyclic and trace formulas).}
+\begin{proof}
+In the projection definition $S=B$ by pair symmetry, and
+the array of components of $\Sigma$ is $\sigma(B)$.
+Lemma~\ref{st:cartan-wave:projection} (1) applies
+to the signature given by $e$ and the real two-pair-skew input $B$.
+It makes $\Sigma$ alternating, so $\Sigma_{0i0j}=0$ and
+$\Sigma_{ijk\ell}=0$, the latter because four spatial indices
+range over three values. By Lemma~\ref{st:fd185-1:block-traces}
+applied to $B$, $\Sigma_{0i\,\bar j}=\delta_{ij}\operatorname{tr}F$.
+The curvature tensor $Y=B-\Sigma/3$ thus has blocks
+$A,F-\tfrac13(\operatorname{tr}F)I_3,-A$. These blocks are symmetric.
+Apply Lemma~\ref{st:fd185-1:block-traces} to $Y$, which has pair
+symmetry by the projection lemma. With $t=\operatorname{tr}A$,
+\[
+ \rho(Y)_{00}=t,\qquad \rho(Y)_{0k}=\rho(Y)_{k0}=0,\qquad
+ \rho(Y)_{j\ell}=-A_{j\ell}-t\delta_{j\ell}+A_{\ell j}=-t\delta_{j\ell}.
+\]
+Hence $r_{bd}=-tg_{bd}$ and $r=-4t$. Substituting these into
+\eqref{repair:cartan-wave:Weyl-projection} gives
+\[
+ \mathfrak W_g(B)_{abcd}-Y_{abcd}
+ =\left(t-\tfrac{2t}{3}\right)(g_{ac}g_{bd}-g_{ad}g_{bc}).
+\]
+The indicated metric expression is $-\delta_{ij}$ in the
+$0i0j$ slots and zero in $0i\,\bar j$. This gives both formulas.
+\end{proof}
+
+\begin{lemma}[Double epsilon contraction]\label{st:fd185-1:double-epsilon}
+Let $A,F$ be symmetric trace-free real $J_3\times J_3$ matrices.
+Use $J_3$, $I_3$ and $\epsilon$ from
+Definition~\ref{st:fd185-1:components}, and put
+\[
+ K(A,F)_{ij}=\sum_{p,q,m,n\in J_3}\epsilon_{ipm}\epsilon_{jqn}A_{pq}F_{mn}.
+\]
+Then $K(A,F)=AF+FA-(\operatorname{tr}(AF))I_3$.
+\end{lemma}
+\uses{Lemma~\ref{st:fd185-1:epsilon} (six delta products).
+Remark~\ref{st:fd185-1:background} (1) (matrix products and trace).}
+\begin{proof}
+Use the first formula of Lemma~\ref{st:fd185-1:epsilon} with exactly
+$i,p,m,j,q,n$ as in the sum. For each of its six products,
+the constraints from the deltas and the resulting signed term are
+\[
+\begin{array}{ll}
+ p=q,\ m=n
+   & \delta_{ij}\operatorname{tr}A\operatorname{tr}F,\\
+ p=n,\ m=q
+   & -\delta_{ij}\sum_{p,q\in J_3} A_{pq}F_{qp},\\
+ q=i,\ p=j,\ m=n
+   & -A_{ji}\operatorname{tr}F,\\
+ q=i,\ p=n,\ m=j
+   & \sum_{p\in J_3} A_{pi}F_{jp},\\
+ n=i,\ p=j,\ m=q
+   & \sum_{q\in J_3} A_{jq}F_{qi},\\
+ n=i,\ p=q,\ m=j
+   & -F_{ji}\operatorname{tr}A .
+\end{array}
+\]
+Use symmetry of $A,F$ to put the fourth sum in the order
+$\sum_p A_{ip}F_{pj}$ and the fifth in the order
+$\sum_q F_{iq}A_{qj}$. By \mathlib{Matrix.mul_apply} these are
+$(AF)_{ij},(FA)_{ij}$, and the second sum is the sum of the
+diagonal entries of $AF$. The first, third and sixth terms vanish
+by the two trace hypotheses.
+\end{proof}
+
+\begin{lemma}[Antisymmetrization in a signed pair contraction]
+\label{st:fd185-1:antisymmetrize}
+For real $J_4\times J_4$ arrays $f,h$, with $J_4$ and $[\cdot,\cdot]_s$
+from Definition~\ref{st:fd185-1:components}, one has
+\[
+ [f,h]_s=[h,f]_s,\qquad [f^{\mathrm t},h^{\mathrm t}]_s=[f,h]_s.
+\]
+If $h^{\mathrm t}=-h$, then $[f,h]_s=\tfrac12[f-f^{\mathrm t},h]_s$.
+\end{lemma}
+\uses{Definition~\ref{st:fd185-1:components} (signed sum).
+Remark~\ref{st:fd185-1:background} (2) (interchanging two sums).}
+\begin{proof}
+The first identity is commutativity of scalar multiplication in every
+summand. For the second, exchange the $p,q$ sums by \mathlib{Finset.sum_comm}
+with both sets $J_4$. This gives
+\[
+ \sum_{p,q\in J_4}s_ps_q f_{qp}h_{qp}
+ =\sum_{p,q\in J_4}s_qs_p f_{pq}h_{pq}=[f,h]_s.
+\]
+When $h^{\mathrm t}=-h$, this yields
+$[f^{\mathrm t},h]_s=[f,h^{\mathrm t}]_s=-[f,h]_s$.
+Distributing the finite sum gives the formula with the factor $1/2$.
+\end{proof}
+
+\begin{lemma}[Bianchi identity in two contraction slots]
+\label{st:fd185-1:bianchi}
+Let $V$ be a real vector space with symmetric bilinear form $g$ and
+diagonal Lorentz basis $e$ as in Definition~\ref{st:fd185-1:components}.
+For an algebraic curvature tensor $R$ on $V$ and all $a,c\in J_4$,
+let $F^{ac},P^{ac}$ be the real $J_4\times J_4$ arrays with
+$F^{ac}_{pq}=R_{apcq}$ and $P^{ac}_{pq}=R_{acpq}$. Then
+\[
+ F^{ca}=(F^{ac})^{\mathrm t},\qquad
+ F^{ac}-(F^{ac})^{\mathrm t}=P^{ac},\qquad (P^{ac})^{\mathrm t}=-P^{ac}.
+\]
+\end{lemma}
+\uses{Definition~\ref{st:cartan-wave:conventions} (3) (pair symmetry,
+pair skewness and cyclic identity).}
+\begin{proof}
+Pair exchange gives $R_{cpaq}=R_{aqcp}$. The cyclic identity gives
+\[
+ 0=R_{acpq}+R_{apqc}+R_{aqcp}
+   =R_{acpq}-R_{apcq}+R_{aqcp}.
+\]
+The last array identity is skewness in the last pair of $R$.
+\end{proof}
+
+\begin{lemma}[Pair symmetries and cyclic sum of the second contraction]
+\label{st:fd185-1:cyclic}
+Let $V$ be a real vector space with symmetric bilinear form $g$ and
+diagonal Lorentz basis $e$ as in Definition~\ref{st:fd185-1:components}.
+Let $R$ be an algebraic curvature tensor on $V$ and put $B=R\circ R$,
+$C=C(R)$. Then $B,C\in\mathcal T_2(\mathbb R)$ have pair symmetry, and
+$\sigma(C)=-\tfrac12\sigma(B)$.
+\end{lemma}
+\uses{Definition~\ref{st:fd185-1:components} (signed contraction and
+cyclic sum). Lemmas~\ref{st:fd185-1:antisymmetrize} (signed pair identities)
+and \ref{st:fd185-1:bianchi} (Bianchi in the contraction slots).
+Lemma~\ref{st:fd185-1:basis-identities} (testing pair symmetries).}
+\begin{proof}
+Use the arrays of Lemma~\ref{st:fd185-1:bianchi} for this $R$, which
+has the curvature symmetries. The defining sums and pair exchange of
+$R$ give
+\[
+ B_{abcd}=[P^{ab},P^{cd}]_s,\qquad
+ C_{abcd}=[F^{ac},F^{bd}]_s-[F^{ad},F^{bc}]_s.
+\]
+Skewness of $R$ gives the two pair skews of $B$. Exchanging $c,d$
+in the formula for $C$ negates it, and exchanging $a,b$ also negates
+it by symmetry of $[\cdot,\cdot]_s$ from
+Lemma~\ref{st:fd185-1:antisymmetrize}. That symmetry gives pair
+exchange of $B$. For $C$ use both pairing identities from that lemma
+with the real arrays just defined and $F^{ca}=(F^{ac})^{\mathrm t}$:
+\[
+ C_{cdab}=[(F^{ac})^{\mathrm t},(F^{bd})^{\mathrm t}]_s
+          -[(F^{bc})^{\mathrm t},(F^{ad})^{\mathrm t}]_s=C_{abcd}.
+\]
+These component identities give the claimed pair symmetries of
+$B,C$ by Lemma~\ref{st:fd185-1:basis-identities} in the given basis.
+Expanding the cyclic sum of $C$ gives
+\[
+ \sigma(C)_{abcd}=[F^{ac},F^{bd}-F^{db}]_s
+                  +[F^{ad},F^{cb}-F^{bc}]_s
+                  +[F^{ab},F^{dc}-F^{cd}]_s.
+\]
+By Lemma~\ref{st:fd185-1:bianchi}, the three differences are
+$P^{bd},P^{cb},P^{dc}$, all skew. Apply
+Lemma~\ref{st:fd185-1:antisymmetrize} to each pairing with these skew
+second factors. The first factors become
+$\tfrac12 P^{ac},\tfrac12 P^{ad},\tfrac12 P^{ab}$ by Bianchi.
+The result is $\tfrac12(B_{acbd}+B_{adcb}+B_{abdc})$,
+which equals $-\tfrac12\sigma(B)_{abcd}$ by last-pair skewness.
+\end{proof}
+
+\begin{lemma}[Metric trace of the second contraction]
+\label{st:fd185-1:ricci}
+Let $V$ be a real vector space with symmetric bilinear form $g$ and
+diagonal Lorentz basis $e$ as in Definition~\ref{st:fd185-1:components}.
+For every algebraic Weyl tensor $R$ on $(V,g)$, one has
+$\rho(C(R))=-\tfrac12\rho(R\circ R)$.
+\end{lemma}
+\uses{Definition~\ref{st:fd185-1:components} (signed contraction and
+metric trace). Lemmas~\ref{st:fd185-1:antisymmetrize} (signed pair identities)
+and \ref{st:fd185-1:bianchi} (contracted Bianchi difference).
+Remark~\ref{st:fd185-1:background} (2) (switching sums).}
+\begin{proof}
+Let $B=R\circ R$ and $C=C(R)$. In $\rho(C)_{bd}$ the contribution
+from the first product in $C_{abad}$ is
+\[
+\begin{aligned}
+ \sum_{a,p,q\in J_4}s_as_ps_q R_{apaq}R_{bpdq}
+ &=\sum_{p,q\in J_4}s_ps_q R_{bpdq}
+          \left(\sum_{a\in J_4}s_aR_{apaq}\right)=0 .
+\end{aligned}
+\]
+The equality reorders the finite sums and uses
+$\rho(R)_{pq}=0$ from the Weyl assumption.
+In the other contribution use $R_{apdq}=R_{dqap}$ and
+exchange $a,p$. All sums are over $J_4$, so
+\mathlib{Finset.sum_comm} applies to these exchanges. With the
+arrays from Lemma~\ref{st:fd185-1:bianchi} for the algebraic
+curvature tensor $R$, this yields
+\[
+\begin{aligned}
+ \rho(C)_{bd}
+ &=-\sum_{a,p,q\in J_4}s_as_ps_q R_{apdq}R_{bpaq}\\
+ &=-\sum_{a,p,q\in J_4}s_as_ps_q R_{dqpa}R_{bapq}
+   =\sum_{a\in J_4}s_a[P^{ba},(F^{da})^{\mathrm t}]_s .
+\end{aligned}
+\]
+Here $R_{dqpa}=-R_{dqap}$ by last-pair skewness. As $P^{ba}$ is
+skew, the transpose identity of Lemma~\ref{st:fd185-1:antisymmetrize}
+changes each pairing to $-[P^{ba},F^{da}]_s$. Symmetry and
+antisymmetrization of the signed pairing with skew factor $P^{ba}$
+make this $-\tfrac12[P^{ba},P^{da}]_s$ by the second Bianchi formula.
+Finally $R_{abpq}R_{pqad}=R_{bapq}R_{dapq}$ by pair exchange and
+two first-pair reversals, so
+$\sum_{a\in J_4}s_a[P^{ba},P^{da}]_s=\rho(B)_{bd}$.
+\end{proof}
+
+\begin{lemma}[Time-time block of the second contraction]
+\label{st:fd185-1:time-block}
+Let $V$ be a real vector space with symmetric bilinear form $g$ and
+diagonal Lorentz basis $e$ as in Definition~\ref{st:fd185-1:components},
+and let $R$ be algebraic Weyl for $g$. With
+$E=E(R)$, $H=H(R)$ and $X=E^2-H^2$, one has
+\[
+ E(C(R))=-2X+(\operatorname{tr}X)I_3.
+\]
+\end{lemma}
+\uses{Definition~\ref{st:fd185-1:components} (second contraction).
+Lemmas~\ref{st:fd185-1:weyl-blocks} (Weyl blocks),
+\ref{st:fd185-1:reconstruct} (component formulas) and
+\ref{st:fd185-1:double-epsilon} (matrix formula for $K$).
+Remark~\ref{st:fd185-1:background} (2) (finite sums).}
+\begin{proof}
+Write $C=C(R)$. Split $p,q$ into time and spatial indices by
+\mathlib{Fin.sum_univ_succ}. In $C_{0i0j}$ both products vanish
+when $p=0$ by first-pair skewness, or when $q=0$ by last-pair
+skewness. Apply Lemmas~\ref{st:fd185-1:reconstruct}
+and \ref{st:fd185-1:weyl-blocks} to the two-pair-skew Weyl input $R$
+in the given basis. For spatial $p,q$ this gives
+\[
+ R_{0p0q}=E_{pq},\qquad
+ R_{ipjq}=-\sum_{m,n\in J_3}\epsilon_{ipm}\epsilon_{jqn}E_{mn},
+ \qquad R_{0pjq}=\sum_{n\in J_3}\epsilon_{jqn}H_{pn},
+ \qquad R_{ip0q}=\sum_{m\in J_3}\epsilon_{ipm}H_{qm}.
+\]
+The last identity uses pair exchange. Consequently
+\[
+ C_{0i0j}=-\sum_{p,q,m,n\in J_3}\epsilon_{ipm}\epsilon_{jqn}
+                   (E_{pq}E_{mn}+H_{pn}H_{qm}).
+\]
+Fix $p,m$ and exchange $q,n$ in the second product by
+\mathlib{Finset.sum_comm} on $J_3$. The summand becomes
+$-\epsilon_{ipm}\epsilon_{jqn}H_{pq}H_{mn}$ before the outer minus
+sign by skewness of epsilon and symmetry of $H$.
+This yields $-K(E,E)+K(H,H)$ for the block, where $K$ is the sum
+of Lemma~\ref{st:fd185-1:double-epsilon}. The matrices $E,H$ are real,
+symmetric and trace free by the Weyl block lemma, so that lemma
+makes the block $-2(E^2-H^2)+\operatorname{tr}(E^2-H^2)I_3$.
+\end{proof}
+
+\begin{lemma}[Mixed block of the second contraction]
+\label{st:fd185-1:mixed-block}
+Let $V$ be a real vector space with symmetric bilinear form $g$ and
+diagonal Lorentz basis $e$ as in Definition~\ref{st:fd185-1:components},
+and let $R$ be algebraic Weyl for $g$. With
+$E=E(R)$, $H=H(R)$ and $Y=EH+HE$, one has
+\[
+ H(C(R))=-2Y+(\operatorname{tr}Y)I_3.
+\]
+\end{lemma}
+\uses{Definition~\ref{st:fd185-1:components} (second contraction).
+Lemmas~\ref{st:fd185-1:cyclic} (pair skewness of $C(R)$),
+\ref{st:fd185-1:reconstruct} (block and component formulas),
+\ref{st:fd185-1:weyl-blocks} (Weyl blocks),
+\ref{st:fd185-1:epsilon} (single epsilon contraction) and
+\ref{st:fd185-1:double-epsilon} (matrix formula for $K$).
+Remark~\ref{st:fd185-1:background} (2) (finite sums).}
+\begin{proof}
+Write $C=C(R)$. The curvature symmetries of $R$ give
+$C\in\mathcal T_2(\mathbb R)$ by Lemma~\ref{st:fd185-1:cyclic}, so
+the first formula of Lemma~\ref{st:fd185-1:reconstruct} applies.
+Interchanging $j,k$ using \mathlib{Finset.sum_comm} in the second
+term and using $\epsilon_{\ell kj}=-\epsilon_{\ell jk}$ gives
+\[
+ H(C)_{i\ell}=\sum_{j,k\in J_3}\sum_{p,q\in J_4}
+        \epsilon_{\ell jk}s_ps_q R_{0pjq}R_{ipkq}.
+\]
+Split $p,q$ at zero by \mathlib{Fin.sum_univ_succ}. The $p=0$ term
+vanishes by first-pair skewness. For $p\in J_3$ and $q=0$,
+$R_{0pj0}=-E_{pj}$ and
+$R_{ipk0}=-\sum_{m\in J_3}\epsilon_{ipm}H_{km}$,
+the latter by pair exchange, skewness and reconstruction of $R$.
+Using $s_0=-1$, this part is
+\[
+ -\sum_{j,k,p,m\in J_3}\epsilon_{\ell jk}\epsilon_{ipm}E_{pj}H_{km}
+ =-K(E,H)_{i\ell}
+\]
+by the symmetry $H_{km}=H_{mk}$ and the substitutions $q=j$, $n=k$
+in the sum defining $K$.
+For spatial $q$, reconstruction of the given Weyl input and
+$D(R)=-E$ by Lemma~\ref{st:fd185-1:weyl-blocks} give the other part as
+\[
+ -\sum_{j,k,p,q,m,n,r\in J_3}
+    \epsilon_{\ell jk}\epsilon_{jqn}\epsilon_{kqr}
+    \epsilon_{ipm}H_{pn}E_{mr}.
+\]
+Bring the $q$ sum inside by \mathlib{Finset.sum_comm} on $J_3$ and
+apply Lemma~\ref{st:fd185-1:epsilon} with free indices $j,k,n,r$.
+Contracting
+$\delta_{jk}\delta_{nr}-\delta_{jr}\delta_{nk}$ with
+$\epsilon_{\ell jk}$ gives $-\epsilon_{\ell rn}=\epsilon_{\ell nr}$.
+Thus this part is $-K(H,E)_{i\ell}$ by the symmetry of $E$. Each $K$
+is the sum from Lemma~\ref{st:fd185-1:double-epsilon}.
+Apply its formula to $(E,H)$ and $(H,E)$ using the symmetry
+and zero traces from the Weyl block lemma. This gives
+$-2Y+(\operatorname{tr}(EH)+\operatorname{tr}(HE))I_3$.
+The sum of traces is $\operatorname{tr}Y$ by summing the diagonals.
+\end{proof}
+
+\begin{lemma}[The factor three]\label{st:cartan-wave:factor-three}
+Let $V$ be a real four-dimensional vector space and $g$ a symmetric
+bilinear form on $V$ of signature $(-,+,+,+)$. Let
+$R\in\mathcal T_2(\mathbb R)$ be algebraic Weyl for $g$ in the sense
+of Definition~\ref{st:cartan-wave:conventions} (3).
+With $\mathcal Q$, $\circ$ and $\mathfrak W_g$ as in that definition,
+\begin{equation}
+ \boxed{\quad \mathcal Q(R,R)=-3\,\mathfrak W_g(R\circ R).\quad}
+ \label{repair:cartan-wave:factor-three}
+\end{equation}
+\end{lemma}
+\uses{Definition~\ref{st:cartan-wave:conventions} (fibre maps).
+Lemma~\ref{st:cartan-wave:projection} (2) (Weyl output).
+Lemmas~\ref{st:fd185-1:basis-identities} (basis tests),
+\ref{st:fd185-1:cyclic} (pair and cyclic identities),
+\ref{st:fd185-1:ricci} (trace), \ref{st:fd185-1:square}
+(contracted square), \ref{st:fd185-1:project-blocks} (projection),
+\ref{st:fd185-1:time-block} and \ref{st:fd185-1:mixed-block}
+(second contraction), and \ref{st:fd185-1:weyl-blocks} (uniqueness).}
+\begin{proof}
+Choose a diagonal Lorentz basis as in
+Definition~\ref{st:fd185-1:components}, which exists by the signature
+assumption. Put $B=R\circ R$, $C=C(R)$ and $Q=\mathcal Q(R,R)=-B-2C$.
+The curvature symmetries and vanishing trace of $R$ verify the
+hypotheses of Lemmas~\ref{st:fd185-1:cyclic} and \ref{st:fd185-1:ricci}.
+Thus $Q$ has pair skewness and pair symmetry, and
+\[
+ \sigma(Q)=-\sigma(B)-2(-\tfrac12\sigma(B))=0,\qquad
+ \rho(Q)=-\rho(B)-2(-\tfrac12\rho(B))=0.
+\]
+By Lemma~\ref{st:fd185-1:basis-identities} in this basis, these
+identities make $Q$ algebraic Weyl. With $E=E(R)$, $H=H(R)$,
+$X=E^2-H^2$, $Y=EH+HE$, the Weyl input $R$ gives
+$E(B)=-2X$, $H(B)=-2Y$ and $D(B)=-E(B)$ by Lemma~\ref{st:fd185-1:square}.
+The tensor $B$ is skew in both pairs and pair symmetric by
+Lemma~\ref{st:fd185-1:cyclic}, and has symmetric $E,H$ blocks
+by Lemma~\ref{st:fd185-1:square}. It therefore satisfies
+Lemma~\ref{st:fd185-1:project-blocks} and
+Lemma~\ref{st:cartan-wave:projection} (2). The projection is Weyl, and
+\[
+ E(-3\mathfrak W_g(B))=6X-2(\operatorname{tr}X)I_3,\qquad
+ H(-3\mathfrak W_g(B))=6Y-2(\operatorname{tr}Y)I_3.
+\]
+Lemmas~\ref{st:fd185-1:time-block} and \ref{st:fd185-1:mixed-block}
+apply to the same Weyl input $R$ in this basis. Using their outputs,
+\[
+ E(Q)=2X-2(-2X+(\operatorname{tr}X)I_3),\qquad
+ H(Q)=2Y-2(-2Y+(\operatorname{tr}Y)I_3).
+\]
+The right sides equal the projected blocks just displayed.
+Multiplication by $-3$ preserves each linear Weyl identity, so
+Lemma~\ref{st:fd185-1:weyl-blocks} for the two Weyl tensors
+$Q,-3\mathfrak W_g(B)$ gives their equality.
+\end{proof}

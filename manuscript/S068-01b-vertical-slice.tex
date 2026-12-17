@@ -1,0 +1,453 @@
+\begin{lemma}[Time slices at fixed spatial point]\label{st:fm068-1:vertical-slice}
+Let $d\ge1$ be an integer, $J=(a,b)$ with finite $a<b$, and
+let $w,h\in L^2(J\times\mathbb R^d;\mathbb R)$ satisfy
+$\partial_s w=h$ as distributions for Lebesgue measure.
+For a.e.\ $y$, $w(\cdot,y)\in W^{1,2}(J)$ and its derivative
+is $h(\cdot,y)$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm068-1:tests} (countable time tests);
+Lemma~\ref{st:fourier:test-separation} (real spatial test separation);
+Lemma~\ref{st:fm004-1:product-volume} (product measure and Borel representatives);
+Remark~\ref{st:heat-a:background}, item~\ref{st:heat-a:bg-measure}(b),(d)
+(H\"older, Fubini, Tonelli and the integral norm bound).}
+\begin{proof}
+1. Use Lemma~\ref{st:fm004-1:product-volume} with $I=J$, second
+factor $\mathbb R^d$ and scalar target $\mathbb R$ to take jointly
+Borel representatives of $w,h$ for the Borel product measures.
+Both factors are $\sigma$-finite. By Tonelli in item
+(\ref{st:heat-a:bg-measure})(b), the slice integrals of
+$|w|^2$ and $|h|^2$ are measurable and have finite integrals in $y$,
+so both time slices are in real $L^2(J)$ on a common Borel conull
+set. For any other Borel representatives, Tonelli applied to
+the squared differences gives equality of the slice classes for
+a.e.\ $y$.
+
+2. For $n\ge1$, the closed interval
+$[a+(b-a)/(n+2),b-(b-a)/(n+2)]$ is compact with nonempty interior.
+Take the countable $C^1$-dense family of time tests of
+Lemma~\ref{st:fm068-1:tests} on each such interval.
+For any $\varphi$ in their union put
+$I_\varphi(y)=\int_J(w(s,y)\varphi'(s)+h(s,y)\varphi(s))\,ds$
+on the full-measure set, with value zero elsewhere. The two
+time factors $\varphi',\varphi$ are bounded with compact support,
+hence in $L^2(J)$. Part (b) with exponents $2,2$ thus gives
+absolute integrability in $s$ on that set. Applying Tonelli to
+the Borel positive and negative parts gives measurable integrals
+there, so $I_\varphi$ is measurable. For a compact $D\subset\mathbb R^d$,
+the integral norm bound in part (d), Tonelli for the absolute
+values and H\"older on the product give
+\[
+ \int_D |I_\varphi|\,dy
+ \le |D|^{1/2}
+ \bigl(\|w\|_2\|\varphi'\|_{L^2(J)}+\|h\|_2\|\varphi\|_{L^2(J)}\bigr).
+\]
+Indeed, for $u=\varphi',\varphi$ the squared product norm of
+$u(s)\mathbf1_D(y)$ is $|D|\|u\|_{L^2(J)}^2$ by Tonelli.
+For each real $\psi\in C^\infty_c(\mathbb R^d)$ the product
+$\varphi(s)\psi(y)$ is a real compact smooth test on the open
+product. Each product of $w$ or $h$ with its corresponding test
+factor is integrable by Cauchy--Schwarz on the product. In fact
+the two squared norms of the test factors are
+$\|\varphi'\|_2^2\|\psi\|_2^2$ and $\|\varphi\|_2^2\|\psi\|_2^2$
+by Tonelli. Fubini from the same item now applies to the signed
+integrands. The distributional identity tested with
+$\varphi(s)\psi(y)$ gives
+\[
+ \int_{\mathbb R^d} I_\varphi(y)\psi(y)\,dy=0.
+\]
+Thus the locally integrable real $I_\varphi$ vanishes a.e.\ by
+Lemma~\ref{st:fourier:test-separation} on $\mathbb R^d$.
+
+3. Discard the countable union of the zero-identity exceptional sets
+and the set of nonintegrable slices. For every remaining $y$ and
+any time test, Cauchy--Schwarz bounds the testing functional by
+\[
+ \sqrt{b-a}\bigl(\|w(\cdot,y)\|_2\|\varphi'\|_\infty
+                  +\|h(\cdot,y)\|_2\|\varphi\|_\infty\bigr).
+\]
+The interiors of the prescribed intervals increase to $J$,
+so one interval contains the compact support of any time test.
+The test extends smoothly by zero across $a,b$ since it vanishes
+near both endpoints. Approximate that extension by the interval's
+test family in the $C^1$ norm. Applying the bound to the differences
+gives the weak identity for the original test. This proves
+$w(\cdot,y)\in W^{1,2}(J)$ with derivative $h(\cdot,y)$.
+\end{proof}
+
+\begin{lemma}[Primitive and quadratic rule over the reals]\label{st:fm068-1:real-time}
+Let $X$ be a real Banach space, let $a<b$ be finite, and let $v,g\in L^1((a,b),du;X)$ satisfy $\int_a^b v\varphi'=-\int_a^b g\varphi$ in $X$ for every real $\varphi\in C_c^\infty((a,b))$. There is a unique representative $V\in C([a,b];X)$, and $V(t)=V(a)+\int_a^t g(u)\,du$ for all $a\le t\le b$. If $X$ is a real Hilbert space, then $t\mapsto\|V(t)\|^2$ is absolutely continuous with a.e.\ derivative $2\langle g(t),V(t)\rangle$.
+\end{lemma}
+\uses{Lemma~\ref{st:heat-a:time-product} (primitive and quadratic identity);
+Remark~\ref{st:heat-a:background}, items~\ref{st:heat-a:bg-duality} and
+\ref{st:heat-a:bg-measure}(b),(d),(f) (scalar primitive, products, Bochner integration and chain rule);
+\par\noindent\mathlib{MeasureTheory.measurePreserving_add_left}
+and\par\noindent\mathlib{intervalIntegral.integral_comp_add_right}
+(translation of time).}
+\begin{proof}
+Put $L=b-a$ and $T(s)=a+s$. Translation preserves Lebesgue
+measure and carries its restriction to $(0,L)$ to the restriction
+to $(a,b)$. The pullbacks $\widetilde v=v\circ T$ and
+$\widetilde g=g\circ T$ are Bochner integrable with unchanged
+norms, since simple approximants pull back and null sets have
+null preimages. For a real smooth test $\psi$ compactly supported
+in $(0,L)$, use $\varphi(u)=\psi(u-a)$ on $(a,b)$. Translation
+of the integrals of the products with the bounded tests gives
+\[
+ \int_0^L\widetilde v\psi'
+ =\int_a^b v\varphi'=-\int_a^b g\varphi
+ =-\int_0^L\widetilde g\psi .
+\]
+Apply Lemma~\ref{st:heat-a:time-product} to these classes,
+using the zero form for general $X$. Its continuous representative
+$\widetilde V$ gives $V(t)=\widetilde V(t-a)$, with the claimed
+integral formula by translation. Uniqueness follows by translating
+any other continuous representative back to $[0,L]$.
+
+When $X$ is Hilbert take instead
+$b_0(x,y)=\langle x,y\rangle\in\mathbb R\subset\mathbb C$.
+It is symmetric real bilinear and bounded by Cauchy--Schwarz.
+The quadratic formula in the same lemma, translated and with
+the real part brought inside the integral, gives
+\[
+ \|V(t)\|^2-\|V(a)\|^2
+  =2\int_a^t\langle g(u),V(u)\rangle\,du .
+\]
+The real integrand is measurable up to a null set by continuity
+of the pairing and strong measurability of the representatives.
+Its absolute value is bounded by
+$\sup_{[a,b]}\|V\|\,\|g(u)\|$, which is integrable. The scalar
+primitive result in item~\ref{st:heat-a:bg-duality} gives absolute
+continuity and the asserted derivative a.e.
+\end{proof}
+
+\begin{definition}[Heat flow on a leaf]\label{st:PI-LP:heat}
+On a comparable plane of Definition~\ref{st:fm068-1:leaf}, fix a coefficient field and $m\in\mathbb N_0$ and use $\mathcal H_m,A$ from that definition. Write $\mathcal V$ for its form domain. For $\tau\in[0,\infty)$ set $U(\tau)=S_\tau\in\mathcal L(\mathcal H_m,\mathcal H_m)$, using the semigroup over the chosen field of Definition~\ref{st:heat-b:setting}(3). For $F\in\mathcal H_m$ its orbit is continuous on $[0,\infty)$, takes values in $D(A)$ at $\tau>0$, and satisfies
+\[
+\partial_\tau U(\tau)F-\slap U(\tau)F=0\quad(\tau>0),\qquad U(0)F=F .
+\]
+For $0<L<\infty$ and a forcing $F\in L^2((0,L),d\sigma;\mathcal H_m)$, let
+\[
+ V_F(\tau)=\int_0^\tau U(\tau-\sigma)F(\sigma)\,d\sigma
+ \qquad(0\le\tau\le L).
+\]
+Use Lebesgue heat time and the Bochner integral in $\mathcal H_m$,
+with value $0$ at $\tau=0$. Energy integrals from $0$ to $\tau$
+use the integrand at positive times in $(0,\tau)$ and are zero
+when $\tau=0$. The forced solution is continuous into $\mathcal V$
+on $[0,L]$ and $V_F(\tau)\in D(A)$ for a.e.\ $\tau\in(0,L)$.
+The map $AV_F$ on this set, set equal to zero on the exceptional
+set, is a Bochner $L^2((0,L);\mathcal H_m)$ class. There is a
+weak derivative $G=\partial_\tau V_F$ in the same Bochner space,
+defined by
+\[
+ \int_0^L V_F(\tau)\varphi'(\tau)\,d\tau
+ =-\int_0^L G(\tau)\varphi(\tau)\,d\tau
+ \qquad(\varphi\in C^\infty_c((0,L);\mathbb R)).
+\]
+Then $G-\slap V_F=F$ in $\mathcal H_m$ for a.e.\ time. These
+conditions and the initial value specify the unique admissible
+solution. In forced-flow formulas $V(\tau)$ abbreviates $V_F(\tau)$.
+\end{definition}
+\uses{Definitions~\ref{st:fm068-1:leaf}, \ref{st:heat-b:setting} (closed form and semigroup);
+Theorem~\ref{sc:heat:resolvent}(1) and Lemma~\ref{st:heat-a:calculus}
+(positive contraction and restriction of symbols to its real spectrum);
+Definition~\ref{st:heat-a:heat-def} (complex heat multipliers);
+Theorems~\ref{sc:heat:semigroup}, \ref{sc:heat:forced} (orbit and admissible solution);
+item~\ref{st:heat-a:bg-measure}(b),(d) (test products and bounded real-linear maps).}
+\begin{proof}
+1. Use the chart $y$ and complexified tensor bundle of
+Definition~\ref{st:fm068-1:leaf}. They supply the complex Hilbert
+space $H_{\mathbb C}$ and its densely defined closed nonnegative
+connection form. Write $V_{\mathbb C},A_{\mathbb C}$ for the
+corresponding domain of the form and generator, with
+$A_{\mathbb C}=-\slap$. For this form,
+Theorem~\ref{sc:heat:resolvent}(1) gives a self-adjoint resolvent
+$R$ on $H_{\mathbb C}$ with $\langle Rh,h\rangle\ge0$ for every
+$h$ and $\|R\|\le1$. Thus Lemma~\ref{st:heat-a:calculus} gives
+$\sigma_{\mathbb R}(R)\subset[0,1]$. For $\tau>0$ the two
+Definitions~\ref{st:heat-a:heat-def} and \ref{st:heat-b:setting}(3)
+use the same real continuous $f_\tau$ on $[0,1]$, including
+$f_\tau(0)=0$. Both evaluate its restriction to the compact real
+spectrum in $B(H_{\mathbb C})$, with
+\[
+ \|S_\tau\|\le\sup_{r\in[0,1]}|f_\tau(r)|\le1 .
+\]
+Theorem~\ref{sc:heat:semigroup}(2)--(4) gives continuity in $H_{\mathbb C}$,
+membership in $D(A_{\mathbb C})$ at positive time (take $k=1$) and
+the strong derivative $-A_{\mathbb C}S_\tau F$. At $\tau=0$ the
+definition gives the identity. The real spaces, operators and norms
+are the restrictions to the conjugation-fixed parts by
+Definition~\ref{st:fm068-1:leaf} and Definition~\ref{st:heat-b:setting}(2),(3).
+In particular the real orbit and the complex derivative at positive
+time take values in the real subspace, where convergence in the
+inherited norm gives the real strong derivative.
+
+2. The form and multipliers just identified, the given $L>0$ and
+the Bochner $L^2$ forcing verify the hypotheses of
+Theorem~\ref{sc:heat:forced}(1). For real forcing use
+$F_{\mathbb C}=\iota F$ where $\iota$ includes the real Hilbert
+space isometrically in $H_{\mathbb C}$. This composition preserves
+a.e.\ strong measurability and the $L^2$ norm. For complex forcing
+take $F_{\mathbb C}=F$. The theorem supplies the complex time
+integral $W$ on $[0,L]$, with continuous form-domain values,
+$A_{\mathbb C}W$ and $G_{\mathbb C}=\partial_\tau W$ in Bochner
+$L^2$, and the weak identity and uniqueness. This gives all the
+claims in the complex case.
+
+3. For real forcing, let $J$ be conjugation on $H_{\mathbb C}$ and
+let $\Pi=(I+J)/2$ take values in its real fixed subspace. Conjugation
+is a real-linear isometry because it preserves the fibre lengths.
+The fixed space is closed as the kernel of $I-J$. Hence it and
+the underlying real space of $H_{\mathbb C}$ are Banach spaces,
+and $\Pi,\iota,\iota\Pi$ are real linear of norm at most one. The heat
+operators preserve the fixed subspace, including at time zero,
+so $\iota\Pi S_{\tau-\sigma}F_{\mathbb C}(\sigma)=
+S_{\tau-\sigma}F_{\mathbb C}(\sigma)$ for a.e.\ $\sigma\in(0,\tau)$.
+The complex integrand is Bochner integrable by the forced theorem.
+By item~\ref{st:heat-a:bg-measure}(d),
+\[
+ \iota\Pi W(\tau)=W(\tau),\qquad
+ \Pi W(\tau)=\int_0^\tau U(\tau-\sigma)F(\sigma)\,d\sigma.
+\]
+At $\tau=0$ both integrals are zero. Since $W$ is fixed for every
+$\tau$, $\Pi W$ is continuous in the real form domain with its
+inherited norm. Where $W$ lies in $D(A_{\mathbb C})$ it is also in
+the real generator domain, and $AV_F=\Pi A_{\mathbb C}W$ there by
+restriction. The time class of $AV_F$ is in Bochner $L^2$ by
+boundedness of $\Pi$, with the same zero convention on exceptional
+times. For each real test $\varphi$, both $\varphi,\varphi'$ are
+in $L^2(0,L)$ by boundedness and finite length. Continuity in the
+form norm bounds $W$ in $H_{\mathbb C}$ on $[0,L]$, so $W$ and
+$G_{\mathbb C}$ are in time $L^2$. Thus $W\varphi'$ and
+$G_{\mathbb C}\varphi$ are Bochner integrable by
+item~\ref{st:heat-a:bg-measure}(b) with exponents $2,2$.
+Applying $\Pi$ to the weak test identity and commuting it with
+the two integrals by part (d) yields the real weak identity with
+$G=\Pi G_{\mathbb C}$. Projecting $G_{\mathbb C}+A_{\mathbb C}W
+=F_{\mathbb C}$ gives $G-\slap V_F=F$ a.e.
+
+4. Let $Z$ be any real admissible solution with weak derivative $D$.
+The inclusion $\iota Z$ has the required continuity and zero initial
+value by the inherited norms. Almost everywhere it lies in the
+complex generator domain with $A_{\mathbb C}\iota Z=\iota AZ$.
+The two classes $\iota AZ,\iota D$ are in time $L^2$ by isometry.
+The test-product bound of step 3 applies to $Z,D$, so
+item~\ref{st:heat-a:bg-measure}(d) for $\iota$ gives weak derivative
+$\iota D$ for $\iota Z$. Since
+$\iota D+A_{\mathbb C}\iota Z=\iota(D+AZ)=\iota F$ a.e.,
+complex uniqueness
+in Theorem~\ref{sc:heat:forced}(1) and injectivity of $\iota$ give
+uniqueness in the real case.
+\end{proof}
+
+\begin{definition}[Geometric Littlewood--Paley projections]\label{PI:defLP}
+Choose $N=64$ and one real $\mathsf n\in C^\infty_c((1,2))$
+with $\int_0^\infty\mathsf n(\tau)\,d\tau=1$ and Laurent moments
+$\int_0^\infty\tau^k\mathsf n(\tau)\,d\tau=0$ for all integers
+$0<|k|\le N$. Existence is Lemma~\ref{st:heat-b:profile-existence}
+at $N=64\ge2$. For a leaf family choose this pair before the leaf
+parameter and use it throughout, including the profile of (A7)
+when that field is used. On a comparable plane of
+Definition~\ref{st:fm068-1:leaf}, fix a coefficient field and
+$m_0\in\mathbb N_0$ as tensor order and use $U(\tau)$ of
+Definition~\ref{st:PI-LP:heat} on $\mathcal H_{m_0}$. All profile
+integrals use Lebesgue measure on $(0,\infty)$ and the profiles
+are extended by zero to that interval. Put
+\[
+m(\tau)=\mathsf n(\tau)-\tfrac14\mathsf n(\tau/4),\quad
+m_j(\tau)=4^jm(4^j\tau),\quad \mathsf n_j(\tau)=4^j\mathsf n(4^j\tau)
+\qquad(j\in\mathbb Z).
+\]
+These data instantiate Definition~\ref{st:heat-b:profiles} with
+$n=\mathsf n$ and $N=64$, using the connection calculus over the
+chosen field, including the real restrictions when applicable.
+Lemma~\ref{st:heat-b:moments}(a) gives $m=\mathsf n-\frac14\mathsf n(\cdot/4)
+\in C^\infty_c((1,8))$ and $m_j=\mathsf n_j-\mathsf n_{j-1}$, as well as
+\begin{equation}\label{PI:eq:moments}
+\int_0^\infty \tau^{k_1}\partial_\tau^{k_2} m(\tau)d\tau=0
+\qquad(k_1\in\mathbb Z,\ k_2\in\mathbb N_0,\ |k_1|+k_2\le N).
+\end{equation}
+For $F\in\mathcal H_{m_0}$ and $j\in\mathbb Z$ set
+\begin{equation}\label{PI:eq:LP}
+ P_jF=\int_0^\infty m_j(\tau)U(\tau)F\,d\tau.
+\end{equation}
+For an integer $k$ set $P_{\le k}F=\int_0^\infty\mathsf n_k(\tau)U(\tau)F\,d\tau$, $P_{<k}=P_{\le k-1}$, $P_{>k}=I-P_{\le k}$ and $P_{\ge k}=I-P_{<k}$; $I$ here denotes the identity operator. For a finite interval $J\subset\mathbb Z$ set $P_J=\sum_{j\in J}P_j$ (zero for the empty interval). For $J=\{j:j\le k\}$ or $J=\{j:j\ge k\}$ use $P_J=P_{\le k}$ or $P_{\ge k}$ respectively. These are integrals in $\mathcal H_{m_0}$ after application to an input. For $\rho\in C^\infty_c((1,8);\mathbb R)$ set $\rho_j(\tau)=4^j\rho(4^j\tau)$ and $P^\rho_jF=\int_0^\infty\rho_j(\tau)U(\tau)F\,d\tau$, so $P^m_j=P_j$.
+
+On leaf $L^p$, for $1\le p<\infty$ use the Bochner integrals
+of $\rho_j(\tau)S^{(p)}_\tau F$ for each of the real compact
+profiles $\rho,\mathsf n,m$. Here $S^{(p)}_\tau$ is from
+Definition~\ref{st:heat-b:setting}(6), and
+Lemma~\ref{st:heat-b:profile-operators}(b) gives integrability on
+$(0,\infty)$ and agreement on $L^2\cap L^p$.
+On $L^\infty$, for each such profile $\rho$ use
+\[
+ \langle P^{\rho,(\infty)}_j F,G\rangle
+ =\int_0^\infty\rho_j(\tau)\langle F,S^{(1)}_\tau G\rangle\,d\tau
+ \qquad(G\in L^1).
+\]
+The integrated fibre pairing uses $\mu$ and is linear in
+$F$. Part (b) gives the unique $L^\infty$ class and its agreement
+on $L^2\cap L^\infty$. Use the same finite sums and differences
+for intervals in $L^p$, with the identity on the corresponding
+$L^p$ space. On a family of comparable leaves these operators
+act on each specified section in their domain.
+\end{definition}
+\uses{Definitions~\ref{st:PI-LP:heat} and \ref{st:heat-b:setting}
+(semigroup and field conventions);
+Definition~\ref{st:heat-b:profiles} (operators with the supplied pair);
+Lemmas~\ref{st:heat-b:profile-existence}, \ref{st:heat-b:moments}(a), \ref{st:heat-b:profile-operators}(b)
+(existence, mixed moments and endpoint realization).}
+
+\begin{theorem}[Properties of the projections]\label{PI:thm:LP}
+Let $c\ge1$ and let $(P,\gamma)$ be a comparable plane of
+Definition~\ref{st:fm068-1:leaf} with constant $c$. Fix the pair
+$(N,\mathsf n)$ of Definition~\ref{PI:defLP}, with $N=64$.
+There is a constant $C_{LP}$ depending only on $(N,\mathsf n)$,
+and for each $2\le p\le\infty$ there is $C_{LP}(p)$ depending
+only on $p,c,\mathsf n$, such that the following hold for both
+coefficient fields, every tensor order and every $j,k\in\mathbb Z$.
+All spaces and norms are on $P$ with the measure and fibre norms of
+Definition~\ref{st:fm068-1:leaf}.
+\begin{enumerate}
+\item[(0)] $P_j$ and $P_{\le k}$ are self-adjoint on $L^2$. The finite partial sums for $\{i:i\le k\}$ converge strongly to $P_{\le k}$ on $L^2$, and
+\begin{equation}\label{PI:eq:partition}
+\sum_{j\in\mathbb Z}P_j=I\qquad\text{strongly on }L^2
+\end{equation}
+by exhaustion by finite intervals.
+\item[(i)] For $1\le p\le\infty$, an integer interval $J$ as in
+Definition~\ref{PI:defLP} (including the empty interval), and $F\in L^p$,
+\begin{equation}\label{PI:eq:pdf1}
+\|P_JF\|_{L^p}\le C_{LP}\|F\|_{L^p}.
+\end{equation}
+\item[(ii)] $\sum_{j\in\mathbb Z}\|P_jF\|_{L^2}^2\le C_{LP}\|F\|_{L^2}^2$ for every $F\in L^2$, with counting measure in the sum.
+\item[(iii)] $P_jL^2\subset D(A)$. For $1\le p\le\infty$,
+\[
+\begin{aligned}
+\|\slap P_jF\|_{L^p}&\le C_{LP}4^j\|F\|_{L^p} &&(F\in L^p\cap L^2),\\
+\|P_jF\|_{L^p}&\le C_{LP}4^{-j}\|\slap F\|_{L^p} &&(F\in D(A),\ F,\slap F\in L^p).
+\end{aligned}
+\]
+For $F\in L^2$ both $\|\snabla P_jF\|_{L^2}$ and $\|P_j\snabla F\|_{L^2}$ are at most $C_{LP}2^j\|F\|_{L^2}$. The latter uses the filtered weak derivative of Lemma~\ref{st:heat-b:profile-operators}(f), acting on the induced tensor bundle. For $F\in V$, $\|P_jF\|_{L^2}\le C_{LP}2^{-j}\|\snabla F\|_{L^2}$.
+\item[(iv)] For $2\le p\le\infty$ let $p'$ be the conjugate exponent, with $\infty'=1$ and $1/\infty=0$. For $F\in L^2$,
+\[
+\|P_jF\|_{L^p}\le C_{LP}(p)(2^{(1-2/p)j}+1)\|F\|_{L^2},
+\qquad \|P_{<0}F\|_{L^p}\le C_{LP}(p)\|F\|_{L^2}.
+\]
+For $F\in L^{p'}$, using the realization of Definition~\ref{PI:defLP},
+\[
+\|P_jF\|_{L^2}\le C_{LP}(p)(2^{(1-2/p)j}+1)\|F\|_{L^{p'}},
+\qquad \|P_{<0}F\|_{L^2}\le C_{LP}(p)\|F\|_{L^{p'}}.
+\]
+\end{enumerate}
+\end{theorem}
+\uses{Definitions~\ref{st:fm068-1:leaf}, \ref{st:heat-b:setting},
+\ref{PI:defLP}, \ref{st:heat-b:profiles} and \ref{st:zp-s024:Lp-intervals}
+(plane, form, profile and interval realizations);
+Theorems~\ref{sc:heat:LP-partition}, \ref{sc:heat:LP-finite-band} (fixed-leaf bounds);
+Lemma~\ref{st:heat-b:moments}(c),(d) (partition constants and the endpoint);
+Lemma~\ref{st:heat-b:profile-operators}(b),(f) (realizations and weak derivative);
+Remark~\ref{st:PI-LP:background}(8) (H\"older and convergence).}
+\begin{proof}
+1. Use the chart, metric and connection of
+Definition~\ref{st:fm068-1:leaf} in Definition~\ref{st:heat-b:setting},
+with $C_\gamma=c$ and $\mathcal V=E_{m_0}$ for the chosen tensor
+order $m_0$. Thus $H=\mathcal H_{m_0}$, $\mathsf H_1=\mathcal H_{m_0+1}$,
+and both use $\mu$ and their induced fibre metrics. In the real
+case the spaces, heat operators and generator use the fixed
+subspaces of Definition~\ref{st:heat-b:setting}(2),(3).
+By Definition~\ref{PI:defLP}, the same real $n=\mathsf n$ is
+compactly supported in $(1,2)$, has integral one and has the
+prescribed Laurent moments through $N=64\ge2$.
+In Definition~\ref{st:heat-b:profiles}(4) it gives exactly
+these $P_j$ and $Q_k=P_{\le k}$, including $Q_{-1}=P_{<0}$,
+because the positive-time Bochner integrals use the same heat
+and rescaled profiles. The $L^p$ interval realizations agree
+with Definition~\ref{st:zp-s024:Lp-intervals} by the common
+profile realizations and the same finite sums and differences.
+
+2. Theorem~\ref{sc:heat:LP-partition}(a) gives self-adjointness.
+For $F\in H$ and integers $l\le k$ the telescoping identity is
+\[
+ \sum_{i=l}^{k}P_i F=Q_kF-Q_{l-1}F.
+\]
+By part (b), $Q_{l-1}F\to0$ as $l\to-\infty$. Keeping $k$ fixed
+gives the low sum, and also letting $k\to+\infty$ gives $F$ since
+$Q_kF\to F$ in $H$. These are the interval limits in (0).
+Part (c) gives (i) with
+$1+2\|\mathsf n\|_1$ for each of the stated intervals, including
+the zero operator for the empty interval. It gives (ii) with
+$C_B=2C_N^2+\|\mathsf n\|_1^2$ from
+Lemma~\ref{st:heat-b:moments}(c),(d) for $(N,\mathsf n)$.
+The scalar estimate used there includes spectral parameter zero,
+with $\widehat m(0)=q_0(0)-q_0(0)=0$ for the profile symbol.
+Its Hilbert sum uses counting measure and the $\mu$-norm.
+
+3. Theorem~\ref{sc:heat:LP-finite-band}(i) gives $P_jH\subset D(A)$.
+For the first estimate in (iii), apply its part (ii) to
+$F\in H\cap L^p$ and use $\slap P_jF=-AP_jF$. For the inverse
+estimate, $F\in D(A)$ gives $AF\in H$, and the hypothesis
+$\slap F\in L^p$ gives $AF\in L^p$. In part (i) the formula for
+$AP_jF$ is the $H$ integral of $m_j'(\tau)U(\tau)F$
+and the inverse-band formula for $P_jF$ is the $H$ integral of
+$\overline m_j(\tau)U(\tau)(AF)$, with
+$\overline m_j(\tau)=\int_0^\tau m_j(v)\,dv$. Part (ii) applies
+to these inputs and the metric-measure $L^p$ norms. For the
+gradient estimates apply part (iii) with $F\in H$ for the two
+direct bounds and $F\in V$ for the inverse bound. The dual
+operator in Lemma~\ref{st:heat-b:profile-operators}(f) uses
+$\rho=m$ and the induced-bundle filter, so
+\[
+ \langle P_j\snabla F,G\rangle_{\mathsf H_1}
+ =\langle F,\snabla^* P_j^{m,1}G\rangle_H
+ \qquad(G\in\mathsf H_1).
+\]
+Here $P_j^{m,1}$ acts on $E_{m_0+1}$, and for $F\in V$
+that lemma identifies the dual value with $P_j^{m,1}(\snabla F)$.
+The maximum of $1+2\|\mathsf n\|_1$, $C_B$, $\|m'\|_1$,
+$\|\overline m\|_1$ and $8\|m\|_1$ is an admissible $C_{LP}$,
+where $\overline m(\tau)=\int_0^\tau m(v)\,dv$.
+
+4. For (iv), use Theorem~\ref{sc:heat:LP-finite-band}(iv) at the
+chosen $p$ and $C_\gamma=c$. One can take
+$C_{LP}(p)=C_p\max(\|m\|_1,\|\mathsf n\|_1)$ with $C_p$ from
+Definition~\ref{st:heat-b:setting}(7), using
+$2^{(1-2/p)j}\le 2^{(1-2/p)j}+1$. The two estimates with
+$L^{p'}$ input first apply to $F\in H\cap L^{p'}$.
+
+5. For $F\in L^{p'}$ take a measurable representative. For positive
+integers $\ell$ put $B_\ell=\{|y|\le\ell\}$ in the leaf chart and
+$F_\ell=\mathbf 1_{B_\ell\cap\{|F|\le\ell\}}F$. The fibre length
+is measurable, and $\mu(B_\ell)$ lies between $c^{-1}$ and $c$
+times the finite positive Euclidean area of the chart ball by
+Definition~\ref{st:heat-b:setting}(1). Thus
+$\|F_\ell\|_2^2\le\ell^2\mu(B_\ell)$ and $|F_\ell|\le|F|$.
+Since $1\le p'\le2$, the measurable real functions
+$|F_\ell-F|^{p'}$ converge to zero a.e.\ and are bounded by
+$|F|^{p'}\in L^1(\mu)$. Dominated convergence in
+Remark~\ref{st:PI-LP:background}(8) gives $\|F_\ell-F\|_{p'}\to0$.
+
+Take $(T,\rho,i)=(P_j,m,j)$ or $(P_{<0},\mathsf n,-1)$, and let
+$D_T$ be the corresponding bound in step 4, including the scale
+factor. Both profiles are real and smooth with compact support in
+$(0,\infty)$. On $F_\ell\in H\cap L^{p'}$ the two realizations
+of $T$ agree a.e.\ by Lemma~\ref{st:heat-b:profile-operators}(b)
+at index $i$. Step 4 on differences and part (b) on $L^{p'}$ give
+\[
+ \|TF_\ell-TF_{\ell'}\|_2\le D_T\|F_\ell-F_{\ell'}\|_{p'},\qquad
+ \|TF_\ell-TF\|_{p'}\le\|\rho\|_1\|F_\ell-F\|_{p'} .
+\]
+By completeness the first images converge to some $G\in H$.
+On $B_n$ of finite positive area $M$, apply
+Remark~\ref{st:PI-LP:background}(8) to the fibre lengths of the
+errors and $\mathbf1_{B_n}$, with pairs $(2,2)$ and $(p',p)$.
+The indicator has $L^p$ norm $M^{1/p}$, equal to one for $p=\infty$.
+Thus
+\[
+ \|G-TF\|_{L^1(B_n)}
+ \le M^{1/2}\|G-TF_\ell\|_2+
+     M^{1/p}\|TF_\ell-TF\|_{p'}\longrightarrow0 .
+\]
+Hence $G=TF$ a.e.\ on the countable union of these balls, which
+is $P$. Passing to the limit in $\|TF_\ell\|_2\le D_T\|F_\ell\|_{p'}$
+by norm continuity gives both asserted bounds.
+\end{proof}

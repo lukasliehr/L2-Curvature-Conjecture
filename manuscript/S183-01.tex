@@ -1,0 +1,663 @@
+\section{Initial curvature data and comparison of observers}
+\label{repair:higher-transfer:section}
+
+\subsection{The local product estimates and the observer norm}
+
+\begin{definition}[Spatial balls and extended norms]
+\label{st:fm183-1:spatial-norms}
+Let $(\Sigma,g)$ be a smooth Riemannian three-manifold without
+boundary. Use the length distance $d_g$ of
+Proposition~\ref{st:geometry:riemannian-distance} on each connected
+component, and set $d_g(x,y)=+\infty$ on pairs from distinct
+components. For $x\in\Sigma$ and $\rho>0$ put
+$B_g(x,\rho)=\{y\in\Sigma:d_g(x,y)<\rho\}$. Write $B(x,\rho)$
+when the metric is understood. Write $\mu_g$ for the completion of
+the Borel Riemannian volume of Proposition~\ref{sc:coarea:volume}.
+
+For a $\mu_g$-measurable set $A\subseteq\Sigma$, let $\mu_{g,A}$
+be $\mu_g$ restricted to $A$. For a measurable real function $f$ on
+$A$ and $1\le p\le\infty$ set
+\[
+ \|f\|_{p,A}=
+ \begin{cases}
+  \left(\displaystyle\int_A |f|^p\,d\mu_g\right)^{1/p},& p<\infty,\\
+  \operatorname*{ess\,sup}_{\mu_{g,A}}|f|,& p=\infty .
+ \end{cases}
+\]
+The integrals of nonnegative functions, the essential supremum and
+the values of both norms are in $[0,\infty]$. Use $\|f\|_p$ for
+$A=\Sigma$. For a tensor field $F$ with measurable pointwise norm
+$|F|$, use $\|F\|_{p,A}=\bigl\|\,|F|\,\bigr\|_{p,A}$ and
+$\|F\|_p=\|F\|_{p,\Sigma}$, including for fields given almost everywhere
+by extending their norm by zero on the exceptional null set. Finite
+values give the usual real norm on almost-everywhere classes.
+\end{definition}
+\uses{Proposition~\ref{st:geometry:riemannian-distance} (length
+distance on a component) and Proposition~\ref{sc:coarea:volume}(i)
+(intrinsic Borel volume).}
+\begin{proof}[Verification of the conventions]
+On a connected component, the restricted atlas and the smooth
+positive definite restriction of $g$ meet the hypotheses of
+Proposition~\ref{st:geometry:riemannian-distance}. Its distance uses
+finite piecewise-$C^1$ paths in that component with Lebesgue length
+and speed zero at the subdivision points. Since $\rho$ is finite,
+each ball lies in the component of its center. The proposition gives
+openness of the ball in the component and openness of the component
+in $\Sigma$, so the ball is Borel in $\Sigma$.
+
+Apply Proposition~\ref{sc:coarea:volume}(i) to the smooth
+three-manifold $\Sigma$ with its own nondegenerate metric $g$. In
+each spatial chart the density is $\sqrt{\det(g_{ij})}$ since $g$
+is positive definite. The Borel measure is zero on the empty
+manifold. Its completion has a sigma-algebra containing the Borel
+sets and agrees with it on those sets by
+\mathlib{MeasureTheory.Measure.completion_apply}.
+To integrate a function on measurable $A$, extend it by zero to
+$\Sigma$ and use $\mu_{g,A}=\mu_g\!\restriction_A$
+(\mathlib{MeasureTheory.Measure.restrict_apply}). The extension
+is measurable because $A$ is measurable and the original function
+is measurable for the trace sigma-algebra.
+The extension is almost everywhere strongly measurable by
+\mathlib{Measurable.aestronglyMeasurable}, with target $\mathbb R$.
+The displayed branches are \mathlib{MeasureTheory.eLpNorm} for
+$0<p<\infty$ and $p=\infty$, respectively, applied to this function
+with the restricted measure. When $A$ is null, the integral is zero
+and $0$ is an almost-everywhere upper bound for $|f|$, so even the
+essential supremum is zero. Zero extension across an exceptional
+null set changes neither branch. For a measurable real function of
+finite extended norm, \mathlib{MeasureTheory.MemLp.toLp} gives
+its class in $L^p$ and \mathlib{MeasureTheory.Lp.norm_def} gives the
+real value of the displayed norm. For a tensor field the same scalar
+formula is applied to its nonnegative pointwise norm.
+\end{proof}
+
+\begin{lemma}[Extension of the metric in a boundary chart]
+\label{st:fb183-1:boundary-metric}
+Let $(\mathcal M,\mathbf g)$ be a smooth Lorentzian four-manifold
+with smooth boundary in the sense of
+Definition~\ref{st:curvature-sign:conventions}. In a boundary chart
+$z$, let $z_0$ be a point of its image with $(z_0)_1=0$.
+There is an open Euclidean neighbourhood $W$ of $z_0$ with
+$W\cap\{z_1\ge0\}$ contained in the chart image and a smooth
+Lorentzian metric $\widetilde{\mathbf g}$ on $W$ agreeing with the
+chart metric there. At each point of $W\cap\{z_1\ge0\}$ the
+Christoffel symbols and curvature components of
+$\widetilde{\mathbf g}$ agree with those for $\mathbf g$.
+\end{lemma}
+\uses{Definitions~\ref{st:curvature-sign:conventions} and
+\ref{st:coarea:conventions}(C1) (boundary charts and metric).
+Lemma~\ref{st:zp-s208:cap-jets} (extension and independence at the face).
+Theorem~\ref{sc:geometry:levi-civita} and
+Lemma~\ref{st:geometry:curvature-tensor} (interior formulas).}
+\begin{proof}
+Put $P=\{z_1\ge0\}\subset\mathbb R^4$ and $p=z^{-1}(z_0)$.
+The boundary convention of Definition~\ref{st:curvature-sign:conventions}
+uses relatively open chart images in $P$, smooth local extensions
+of the components and the full four tangent coordinates. Thus we
+have Definition~\ref{st:coarea:conventions}(C1) with $m=4$, and
+the symmetric metric is invertible with one negative and three
+positive directions. Apply Lemma~\ref{st:zp-s208:cap-jets} at the
+boundary point $p$ in this chart. It gives a smooth Lorentzian
+extension on an open neighbourhood of $z_0$. Intersect it with
+an open neighbourhood whose intersection with $P$ lies in the
+chart image and in the region of agreement. This gives $W$.
+
+At each point of $W$ on the face, this same extension is a local
+extension there, so the independence assertion of the lemma at
+that point gives the required coefficients and curvature.
+On $W\cap\{z_1>0\}$ use the identity chart of this open subset
+of $\mathbb R^4$. Both matrices there are equal, smooth and
+nondegenerate, so their inverses
+and first metric partials agree in \eqref{sc:geometry:christoffel}.
+The resulting Christoffel functions agree on that open set, hence
+so do their first partials in \eqref{sc:geometry:curvature-components}.
+In both cases the vector curvature components $R^e{}_{d ab}$
+give the covariant components $\mathbf g_{ce}R^e{}_{d ab}$ by
+Definition~\ref{st:curvature-sign:conventions}(1).
+\end{proof}
+
+\begin{definition}[Setting and notation]\label{st:higher-transfer:setting}
+\begin{enumerate}
+\item[(1)] Let $(\mathcal M,\mathbf g)$ be a smooth time-oriented
+Lorentzian four-manifold of signature $(-,+,+,+)$, allowing smooth
+boundary as in Definition~\ref{st:curvature-sign:conventions}.
+Assume $\operatorname{Ric}(\mathbf g)=0$ on $\mathcal M$.
+Write $\mathbf D$ for its Levi-Civita connection and $\mathbf R$ for
+its covariant curvature four-tensor. In a smooth local frame
+$(e_a)_{a=0}^3$ its components are
+\[
+ \mathbf R_{abcd}
+ =\mathbf g\bigl(
+  (\mathbf D_{e_a}\mathbf D_{e_b}-\mathbf D_{e_b}\mathbf D_{e_a}
+    -\mathbf D_{[e_a,e_b]})e_d,e_c\bigr).
+\]
+\item[(2)] Let $\iota:\Sigma\hookrightarrow\mathcal M$ be a smooth
+embedding of a three-manifold $\Sigma$ without boundary, with
+positive definite induced metric $g=\iota^*\mathbf g$. Let $T$ be
+a smooth section of $\iota^*T\mathcal M$ in the future timelike cone
+at each point, with $\mathbf g(T,T)=-1$ and
+$\mathbf g(T,d\iota(X))=0$ for every $X\in T\Sigma$. Identify
+$T\Sigma$ with its image under $d\iota$. Use the smooth symmetric
+covariant two-tensor $k$ and its trace $H$ given by
+\[
+ k(X,Y)=-\mathbf g(\mathbf D_XT,Y),\qquad H=\operatorname{tr}_g k,
+ \qquad H=0\ \text{on }\Sigma ,
+\]
+where the last equality is an assumption. Write $\nabla$ for the
+Levi-Civita connection of $g$, $\operatorname{Ric}=\operatorname{Ric}(g)$
+for its covariant Ricci two-tensor and
+$\operatorname{Scal}=\operatorname{Scal}(g)$ for its scalar curvature.
+\item[(3)] For $x\in\mathcal M$ and a future unit timelike
+$V\in T_x\mathcal M$, let $V^\flat=\mathbf g_x(V,\cdot)$ and
+$h_V=\mathbf g_x+2V^\flat\otimes V^\flat$. Use the tensor norm of
+Definition~\ref{st:geometry:observer-def} for $h_V$ and the norm of
+Definition~\ref{st:geometry:metric-def} for $g$. Their squares are
+the sums of the squared components in the respective orthonormal
+bases, including all ordered slot choices. For fields on $\Sigma$,
+write $|U|=|U|_{h_T}$ on tensors of $\iota^*T\mathcal M$ and its dual,
+and $|F|=|F|_g$ on tensors of $T\Sigma$ and its dual.
+\item[(4)] For $j\in\mathbb N$, the ambient covariant tensor
+$\mathbf D^j\mathbf R$ of rank $j+4$ is defined by
+$\mathbf D^0\mathbf R=\mathbf R$ and
+$\mathbf D^{j+1}\mathbf R=\mathbf D(\mathbf D^j\mathbf R)$ with new
+derivative slot first. In a norm or identity on $\Sigma$ the same
+notation means its restriction, a section of
+$(\iota^*T^*\mathcal M)^{\otimes(j+4)}$ with all its ambient slots.
+\item[(5)] Use the measure $\mu_g$, balls $B(x,\rho)$ and
+norms $\|\cdot\|_{p,A}$ of Definition~\ref{st:fm183-1:spatial-norms}
+with the two pointwise tensor norms of item (3).
+\end{enumerate}
+\end{definition}
+\uses{Definitions~\ref{st:curvature-sign:conventions} and
+\ref{st:geometry:tensors-def}(1)--(3) (charts, bases and tensor slots).
+Lemmas~\ref{st:fb183-1:boundary-metric} and~\ref{st:zp-s208:cap-jets}
+(extension and boundary jets).
+Items~\ref{st:geometry:bg-bundle}, \ref{st:geometry:bg-chain},
+\ref{st:geometry:bg-jacobi} and~\ref{st:geometry:bg-product-rule}
+(charts and calculus).
+Lemmas~\ref{st:xb-010:chart-differential} and~\ref{st:xb-010:chart-bracket}
+(tangent maps, Riemannian metrics and brackets).
+Item~\ref{st:geometry:bg-inverse-function} and
+Lemma~\ref{st:xb-010:smooth-local-inverse} (a smooth inverse on an
+open neighbourhood).
+Theorem~\ref{sc:geometry:levi-civita} (connections) and
+Lemmas~\ref{st:geometry:curvature-tensor}, \ref{st:geometry:splitting}
+and~\ref{st:geometry:inverse-metric} (curvature, symmetry of the
+second form and smooth metric inversion).
+Definitions~\ref{st:geometry:hypersurface-def}, \ref{st:geometry:ricci-def}
+and~\ref{st:geometry:tensor-derivative} (second form, traces and slots).
+Definitions~\ref{st:geometry:metric-def}, \ref{st:geometry:observer-def}
+and~\ref{st:fm183-1:spatial-norms} (orientation and norms).
+Lemma~\ref{st:fm208-1:chart-cover} (countable chart cover).}
+\begin{proof}[Verification of the conventions]
+\emph{1. Ambient formulas.}
+Use the real identity models on $E_3$ for the slice and $E_4$
+for the ambient interior, with charts of the smooth maximal
+atlases as in Definition~\ref{st:geometry:tensors-def}(1).
+At an interior point let $W\subset E_4$ be the image of an
+interior chart $y$. At a boundary point take $y$ to be a
+half-space chart and use the open $W\subset E_4$ of
+Lemma~\ref{st:fb183-1:boundary-metric} for the given smooth
+Lorentzian metric. Write $B$ for the coordinate metric on $W$,
+using the extension in the second case. Compute in the identity
+chart on $W$ with Greek coordinate indices $1,\ldots,4$, distinct
+from the frame indices $0,\ldots,3$. The metric $B$ is smooth,
+symmetric and nondegenerate, so
+Theorem~\ref{sc:geometry:levi-civita} and
+Lemma~\ref{st:geometry:curvature-tensor} give its connection and
+smooth curvature tensors.
+
+In the boundary case extend the finitely many frame components
+smoothly near the point by Definition~\ref{st:curvature-sign:conventions}.
+The determinant is continuous and nonzero at the point, so they
+remain a frame after shrinking. For both choices of $W$ the frame
+fields in these coordinates are $C^1$ tangent sections on an
+open subset of $E_4$. In its identity chart
+Lemma~\ref{st:xb-010:chart-bracket} of
+item~\ref{st:geometry:bg-jacobi} gives
+\[
+ [e_a,e_b]^\gamma
+ =e_a^\alpha\partial_\alpha e_b^\gamma
+  -e_b^\alpha\partial_\alpha e_a^\gamma .
+\]
+By Definition~\ref{st:curvature-sign:conventions}(1) the vector
+curvature acts on $e_d$ and pairs with $e_c$. At the face
+Lemma~\ref{st:zp-s208:cap-jets} applies in the same boundary
+convention as in the preceding lemma. It gives independence and
+the chart laws for the connection coefficients and curvature.
+The traces in Definition~\ref{st:geometry:ricci-def} therefore
+restrict as well. Vacuum is assumed only on $\mathcal M$.
+
+\emph{2. Induced metric.}
+Restrict a slice chart $x$ to the preimage under $\iota$ of
+the portion of the chart $y$ over $W$. Write $O\subset E_3$
+for the resulting open image and
+$F=y\circ\iota\circ x^{-1}:O\to W$. This map is smooth and a
+homeomorphism onto its image by the embedding assumption. In
+the boundary case we used the inclusion of the half-space
+portion into $W$, which preserves the subspace topology and
+the four tangent coordinates.
+
+Let $p=x^{-1}(u)$, $u\in O$, and let $\epsilon_i$ be the
+standard vectors of $E_3$. By Definition~\ref{st:geometry:tensors-def}(2)
+and Lemma~\ref{st:xb-010:chart-differential} of
+item~\ref{st:geometry:bg-bundle},
+\[
+ \partial_{x^i}|_p=(dx_p)^{-1}\epsilon_i,\qquad
+ dy_{\iota(p)}\,d\iota_p\bigl((dx_p)^{-1}\epsilon_i\bigr)
+       =DF(u)\epsilon_i=\partial_i F(u).
+\]
+Here the chart lemma applies on the slice and the ambient
+interior. At the face $dy$ denotes the full tangent coordinates
+of Definition~\ref{st:curvature-sign:conventions}, so the second
+identity there uses the differential of $F$ into the open $W$.
+Pairing the two coordinate vectors in the induced metric gives
+\[
+ g_{ij}(u)=B_{\alpha\beta}(F(u))
+                    \partial_iF^\alpha(u)\partial_jF^\beta(u).
+\]
+The entries of $B$ are smooth at $F(u)\in W$ and $F$ is smooth
+at $u\in O$. Item~\ref{st:geometry:bg-chain} gives smoothness
+of the composites and of the first partials of $F$ on $O$.
+The displayed finite sums of products are therefore smooth by
+item~\ref{st:geometry:bg-product-rule}. The resulting matrix is
+symmetric and positive definite by the pullback and item (2).
+The metric assertion of
+Lemma~\ref{st:xb-010:chart-differential} on $\Sigma$ now gives
+the smooth section of continuous bilinear forms and the von
+Neumann boundedness of $\{v\in T_p\Sigma:g_p(v,v)<1\}$ for each
+$p$. Thus $g$ is Riemannian in Definition~\ref{st:geometry:metric-def}(1).
+Theorem~\ref{sc:geometry:levi-civita} gives $\nabla$ for $g$,
+and Definition~\ref{st:geometry:ricci-def} gives its two traces.
+
+\emph{3. Second form.}
+Fix $u_0\in O$. Write $J=DF(u_0)$ and $B_0=B(F(u_0))$.
+The positive definite matrix $J^{\mathsf T}B_0J=g(u_0)$ gives a
+constant left inverse
+\[
+ Q=g(u_0)^{-1}J^{\mathsf T}B_0,\qquad QJ=I_3 .
+\]
+Since $u_0$ was arbitrary, $F$ has rank three everywhere and
+Step 2 makes it a smooth embedding into $W$. With $Q$ fixed
+at $u_0$, each component of $P=Q\circ F:O\to E_3$ is a
+constant linear combination of smooth components of $F$.
+Thus $P$ is smooth and $DP(u_0)=QJ=I_3$ by
+item~\ref{st:geometry:bg-product-rule}. Apply the open-set case of
+item~\ref{st:geometry:bg-inverse-function},
+Lemma~\ref{st:xb-010:smooth-local-inverse}, with $q=3$.
+It gives open $U\subset O$ about $u_0$ and $V\subset E_3$ about
+$P(u_0)$ with $P|_U$ bijective onto $V$ and inverse $s:V\to U$.
+Here $U$ is taken in the regular set of $P$, so the same $s$
+is smooth at every $P(u)$ for $u\in U$.
+
+As $F(U)$ is relatively open in $F(O)$, choose open $W'\subset W$
+with $W'\cap F(O)=F(U)$. For a smooth vector field $Z$ along $F$ put
+\[
+ \widehat Z^\alpha(z)=Z^\alpha(s(Qz))
+       \quad(z\in W'\cap Q^{-1}(V)),\qquad
+ \widehat Z^\alpha(F(u))=Z^\alpha(u)\quad(u\in U).
+\]
+This defines a smooth local extension by composition, since
+$Q$ is linear and $s(P(u))=u$.
+
+For any smooth local extension of $Z$ the chain rule in
+item~\ref{st:geometry:bg-chain} on the two open domains gives
+$\partial_i Z^\alpha=(\partial_\beta\widehat Z^\alpha)(F)
+\partial_iF^\beta$. For $X=X^i\partial_{x^i}$ at $p=x^{-1}(u)$,
+apply \eqref{sc:geometry:covariant-vector} to $\widehat Z$ at $F(u)$
+in the direction $DF(u)(dx_p X)=X^i\partial_i F(u)$. This gives
+\[
+ (\mathbf D_X Z)^\alpha
+ =X^i\bigl(\partial_i Z^\alpha+
+       \Gamma^\alpha_{\beta\gamma}(F)\partial_i F^\beta Z^\gamma\bigr).
+\]
+The formula is independent of the extension. At the face the
+coefficients agree by Lemma~\ref{st:fb183-1:boundary-metric}.
+On overlaps restrict the extension to $\mathcal M$ and use the
+connection chart law of Step 1. Thus this derivative agrees with
+that of Definition~\ref{st:geometry:hypersurface-def} for $F$.
+The open four-manifold $(W,B)$ is Lorentzian, $F^*B$ is the
+Riemannian metric of Step 2 and the components of $T$ along $F$
+are smooth with $B(T,T)=-1$ and $B(T,\partial_i F)=0$ by item (2).
+Lemma~\ref{st:geometry:splitting} for this embedded hypersurface
+therefore gives smoothness and symmetry of
+$k_{ij}=-B(\mathbf D_{\partial_i}T,\partial_j F)$.
+The future convention is $\mathbf g(T,S)<0$ for a future timelike
+reference vector $S$ by Definition~\ref{st:geometry:metric-def}(3).
+The trace $g^{ij}k_{ij}$ is smooth
+by Lemma~\ref{st:geometry:inverse-metric} for $g$.
+
+\emph{4. Norms and slots.}
+At an ambient point the metric is Lorentzian and $V$ has
+squared length $-1$. Items (1)--(2) of
+Definition~\ref{st:geometry:observer-def} give positivity of
+$h_V$ and the paired-slot norm, using $B$ at a boundary point.
+In an orthonormal basis both the form and its inverse have
+identity matrices, for $h_V$ and also for $g$ in
+Definition~\ref{st:geometry:metric-def}(2). Thus only equal
+ordered tuples survive in the paired contraction. At $p\in\Sigma$
+for $X,Y\in T_p\Sigma$ and $a,b\in\mathbb R$,
+\[
+ h_T\bigl(aT+d\iota(X),bT+d\iota(Y)\bigr)
+   =-ab+g(X,Y)+2(-a)(-b)=ab+g(X,Y).
+\]
+Thus $T$ followed by the images of a $g$-orthonormal basis
+is $h_T$-orthonormal.
+
+Starting with the smooth covariant four-tensor $\mathbf R$,
+each application of Definition~\ref{st:geometry:tensor-derivative}(1)--(2)
+differentiates smooth entries, adds smooth connection terms
+for every existing slot and prepends one lower slot.
+Induction gives smooth tensors of rank $4+j$ on the open models.
+At the face use Lemma~\ref{st:zp-s208:cap-jets} with
+$A=\mathbf R$ of type $(0,4)$ for each $j$. Evaluation at
+$\iota(p)$ retains every ambient slot in the pullback bundle.
+
+\emph{5. Integration.}
+Let $A\subseteq\Sigma$ be $\mu_g$-measurable, and let $U$ along
+$\iota$ have measurable tensor components on $A$ in ambient charts.
+Smooth fields, including the restricted jets, have this property
+by continuity. The bijection $\varphi=\iota|_A:A\to E=\iota(A)$
+transports the trace sigma-algebra to
+$\{D\subseteq E:\varphi^{-1}(D)\text{ is measurable in }A\}$.
+This contains the relative Borel sets by continuity of $\varphi$.
+Give $E$ the pushforward $\varphi_*\nu$ of the measure $\nu$ on the
+subspace $A$ induced by $\mu_g$. The transported $T,U$ have
+measurable components and $T$ is unit timelike. As in
+Definition~\ref{st:geometry:observer-def}(3), the squared
+observer length $w$ on $E$ is measurable. Indeed the chart
+contractions use continuous metric entries, measurable components
+and inversion on positive definite matrices. These local formulas
+agree and cover $E$ countably by Lemma~\ref{st:fm208-1:chart-cover}
+on the Hausdorff second-countable smooth $\mathcal M$, including
+boundary charts. For the measurable $\varphi$ and nonnegative measurable
+$w$ viewed in $[0,\infty]$, \mathlib{MeasureTheory.lintegral_map}
+and \mathlib{MeasureTheory.lintegral_subtype_comap} give
+\[
+ \int_E w\,d(\varphi_*\nu)
+ =\int_A w(\varphi(p))\,d\nu(p)
+ =\int_A |U|_{h_T}^2\,d\mu_g
+ =\|U\|_{2,A}^2 .
+\]
+Here $\nu$ is the comap of $\mu_g$ by the subtype inclusion.
+The subtype identity uses measurability of $A$ and the zero
+extension of the integrand in Definition~\ref{st:fm183-1:spatial-norms}.
+For fields defined on a measurable conull subset, its image is
+conull by the pushforward formula and the zero extensions of the
+norm correspond. The norm is real when the integral is finite.
+For smooth intrinsic tensors smooth inversion and contraction
+give continuous squared norms, hence measurable lengths after
+taking the nonnegative square root.
+\end{proof}
+
+\begin{lemma}[Weak differential of a metric Lipschitz function]
+\label{st:fm183-1:metric-lipschitz}
+Use Definition~\ref{st:fm183-1:spatial-norms} for a smooth
+Riemannian three-manifold $(\Sigma,g)$ without boundary. Let
+$A\subseteq\Sigma$ be open, let $L\in[0,\infty)$ and let
+$f:A\to\mathbb R$ satisfy
+\[
+ |f(x)-f(y)|\le Ld_g(x,y)
+\]
+for every $x,y\in A$ in the same component of $\Sigma$. Then $f$
+is continuous and has a measurable weak differential, a covector
+field $df$ defined $\mu_{g,A}$-almost everywhere by the weak chart
+partials. It satisfies $|df|_g\le L$ almost everywhere and
+$df=0$ almost everywhere on any open subset of $A$ where $f=0$.
+\end{lemma}
+\uses{Definitions~\ref{st:fm183-1:spatial-norms}
+and \ref{st:green:conventions}(1)--(3),(5)
+(chart norms, volume and comparison of lengths),
+Propositions~\ref{st:geometry:riemannian-distance} (components and distance)
+and \ref{sc:coarea:volume}(i) (chart densities),
+Lemmas~\ref{st:green:distance-cutoff}(1) (weak differential)
+and \ref{st:fd006-1:chart-volume} (chart null sets).}
+\begin{proof}
+Work on a connected component $X$ of $\Sigma$, with
+$O=A\cap X$. The components are open by local connectedness,
+so $X$ is a connected Hausdorff second-countable smooth
+three-manifold without boundary. Its length distance is precisely
+$d_g$ on $X$. Its volume is the restriction of the given volume
+by the identical chart densities, also after completion since $X$
+is open.
+
+For any point of $O$ choose a coordinate ball about it with
+closure in the chart image of $O$. On this closure the positive
+metric has bounds $H^{-1}I\le g\le HI$ for some $H\ge1$ by
+compactness and continuity of the metric and its inverse.
+For $x,y$ in the ball the straight coordinate segment lies
+in it, so its metric length is at most $\sqrt H$ times the
+Euclidean coordinate displacement by
+Definition~\ref{st:green:conventions}(5). The distance is
+bounded by this length. Hence $f$ in the ball is
+$L\sqrt H$-Lipschitz in coordinates, and $f$ is continuous.
+
+Lemma~\ref{st:green:distance-cutoff}(1) applies on $O$ with
+the original bound $L$ for the distance on $X$. It identifies the
+a.e.\ differential with the weak chart partials and gives
+$|df|_g\le L$ a.e. Its chart components are measurable for the
+completed volume by Lemma~\ref{st:fd006-1:chart-volume}.
+On an open set where $f=0$ the ordinary differential vanishes
+by local constancy. The componentwise assertions combine since
+each nonempty component contains a distinct member of a countable
+base. In particular the exceptional sets have null union.
+Each chart test has compact support and thus meets only finitely
+many components, so its weak identity follows by summing their
+identities. This includes $A=\varnothing$ with the empty field.
+\end{proof}
+
+\begin{definition}[Controlled cover]\label{st:higher-transfer:cover}
+Let $(\Sigma,g)$ be a smooth Riemannian three-manifold without
+boundary with complete connected components. Fix
+$r,S,N\in\mathbb R$ with $0<r\le1$, $S\ge1$ and $N\ge1$.
+Use Definition~\ref{st:fm183-1:spatial-norms} for $B_g$, $\mu_g$
+and the scalar and covector norms (using $g$ on covectors).
+A real function on a subset of $\Sigma$ is Lipschitz if it has
+one finite Lipschitz constant for $d_g$ on pairs in that subset
+in the same component of $\Sigma$. For Lipschitz functions on
+open sets, $dw$ and $du$ are the almost-everywhere covectors of
+Lemma~\ref{st:fm183-1:metric-lipschitz}.
+
+An \emph{$(r,S,N)$-cover} is an indexed family of centers
+$p:\mathcal I\to\Sigma$ satisfying these four conditions.
+\begin{enumerate}
+\item[(C1)] For every $x\in\Sigma$, there is $i\in\mathcal I$
+with $x\in B_g(p_i,r)$.
+\item[(C2)] For every $x\in\Sigma$, the set
+$I_x=\{i\in\mathcal I:x\in B_g(p_i,4r)\}$ is finite with
+cardinality at most $N$. For every $i\in\mathcal I$,
+$\mu_g(B_g(p_i,4r))\le Nr^3$.
+\item[(C3)] For every $i\in\mathcal I$ and every Lipschitz
+$w:\Sigma\to\mathbb R$ whose support, the closure in $\Sigma$
+of $\{x:w(x)\ne0\}$, is contained in $B_g(p_i,4r)$,
+\[
+ \|w\|_6\le S\|dw\|_2.
+\]
+\item[(C4)] For every $i\in\mathcal I$ and every Lipschitz
+$u:B_g(p_i,2r)\to\mathbb R$, writing $B_i=B_g(p_i,r)$ and
+$A_i=B_g(p_i,2r)$, require
+\[
+ \sup_{x\in B_i}|u(x)|
+ \le S\left(r^{-1/2}\|u\|_{6,A_i}
+     +\|u\|_{6,A_i}^{1/2}\|du\|_{6,A_i}^{1/2}\right).
+\]
+\end{enumerate}
+The supremum in (C4) is the pointwise supremum. Both sides of
+(C3) and (C4) are finite. Every such index set is at most countable.
+\end{definition}
+\uses{Definition~\ref{st:fm183-1:spatial-norms} (balls and norms)
+and Lemma~\ref{st:fm183-1:metric-lipschitz} (bounded weak
+differential). Use monotonicity of the integral
+(\mathlib{MeasureTheory.lintegral_mono_ae}) and integration of
+constants (\mathlib{MeasureTheory.lintegral_const}).}
+\begin{proof}[Verification of finiteness and overlap]
+For fixed $i$ and $s\in\{2r,4r\}$, let $f$ be an $L$-Lipschitz
+real function on $A=B_g(p_i,s)$. The center belongs to $A$,
+and each point is at distance less than $s$ from it. Hence
+$|f(x)|\le |f(p_i)|+sL=:M_f$ on $A$. The preceding lemma gives
+$|df|_g\le L$ almost everywhere on $A$. For $1\le q<\infty$,
+by monotonicity of the nonnegative integral and integration
+of a constant with the restricted measure,
+\[
+ \int_A |f|^q\,d\mu_g\le M_f^q \mu_g(A),\qquad
+ \int_A |df|_g^q\,d\mu_g\le L^q \mu_g(A),\qquad
+ \mu_g(A)\le Nr^3 .
+\]
+This proves finiteness in (C4), including the pointwise
+supremum bounded by $M_f$. For (C3) apply these estimates to
+the restriction of $w$ to $B_g(p_i,4r)$. The weak differential there
+is the restriction of $dw$, by its local chart definition. On
+the open complement of the support of $w$, both $w$ and its
+weak differential vanish, the latter by
+Lemma~\ref{st:fm183-1:metric-lipschitz}. Thus both global norms
+in (C3) equal their finite ball norms.
+
+For each $x$, the indicator sum of $B_g(p_i,4r)$ over all
+$i$ equals $\#I_x$ by (C2). Conversely, a bound by the finite
+number $N$ on the sum, defined as a supremum of finite subsums,
+forces finiteness of $I_x$ and bounds its cardinality. The
+index type is at most countable. In fact, second countability
+gives separability by
+\mathlib{TopologicalSpace.SecondCountableTopology.to_separableSpace},
+and \mathlib{TopologicalSpace.exists_countable_dense} gives a
+countable dense set $D\subseteq\Sigma$. Each $B_g(p_i,4r)$ is
+open and contains $p_i$, so
+\mathlib{Dense.inter_open_nonempty} gives $x\in D$ in this
+ball. Thus $\mathcal I=\bigcup_{x\in D}I_x$, a countable union
+of finite sets by \mathlib{Set.Countable.biUnion}. When
+$\Sigma=\varnothing$ the center map has empty domain and all
+four conditions are vacuous.
+\end{proof}
+
+\begin{lemma}[Constraints on a maximal slice]\label{st:higher-transfer:constraint}
+Let $(\mathcal M,\mathbf g)$ be a smooth time-oriented Lorentzian
+four-manifold of signature $(-,+,+,+)$, allowing smooth boundary,
+with $\operatorname{Ric}(\mathbf g)=0$. Let
+$\iota:\Sigma\hookrightarrow\mathcal M$ be a smooth embedded
+three-manifold without boundary with positive induced metric
+$g=\iota^*\mathbf g$. Let $T$ be a smooth future unit timelike
+normal along $\iota$ and let $k(X,Y)=-\mathbf g(\mathbf D_XT,Y)$
+on tangent vectors, with $H=\operatorname{tr}_g k=0$ on $\Sigma$.
+Use the spatial norms of Definition~\ref{st:higher-transfer:setting}.
+Then, pointwise on $\Sigma$,
+\[
+ \operatorname{Scal}(g)=|k|_g^2,\qquad
+ \operatorname{div}_g k=0 .
+\]
+Here $\operatorname{div}_g k$ is the one-form obtained by contracting
+the derivative and first tensor slots of $\nabla k$ with $g^{-1}$.
+For every $\mu_g$-measurable $A\subseteq\Sigma$ one has
+\[
+ \|k\|_{4,A}^2\le\sqrt3\,\|\operatorname{Ric}(g)\|_{2,A}
+ \quad\text{in }[0,\infty].
+\]
+In particular $\|k\|_{4,A}$ is finite whenever
+$\|\operatorname{Ric}(g)\|_{2,A}$ is finite.
+\end{lemma}
+\uses{Proposition~\ref{sc:geometry:gauss-codazzi},
+\eqref{sc:geometry:hamiltonian} and \eqref{sc:geometry:momentum}
+(contracted constraints).
+Definition~\ref{st:curvature-sign:conventions} (ambient curvature
+and boundary charts) and Lemma~\ref{st:fb183-1:boundary-metric}
+(local Lorentzian extension).
+Definition~\ref{st:geometry:ricci-def} and
+Lemma~\ref{st:geometry:ricci-frames} (traces and smooth Ricci).
+Definitions~\ref{st:higher-transfer:setting} (induced fields)
+and~\ref{st:fm183-1:spatial-norms} (completed-volume norms).}
+\begin{proof}
+\emph{1. Constraints.}
+Fix $p\in\Sigma$. At an interior ambient point use an open
+neighbourhood of $\iota(p)$ with metric $\mathbf g$.
+At a boundary point use the half-space chart of
+Definition~\ref{st:curvature-sign:conventions} and the open
+Euclidean neighbourhood $W$ with metric $\widetilde{\mathbf g}$
+from Lemma~\ref{st:fb183-1:boundary-metric}. Restrict the slice to
+the inverse image of the chart portion in $W$ and compose $\iota$
+with the chart and the inclusion into $W$. The resulting map
+into $W$ is smooth and has rank three in the $\mathbb R^4$ tangent
+coordinates. The chart and half-space inclusion are homeomorphisms
+onto their images, so the resulting map is a smooth embedding.
+Its induced metric is $g$ on the restricted slice
+because $\widetilde{\mathbf g}$ agrees with $\mathbf g$ there.
+The same coordinate components of $T$ are smooth along this
+embedding, with squared length $-1$ and orthogonal to its tangent
+spaces for $\widetilde{\mathbf g}$.
+
+On the resulting boundaryless ambient open manifold apply
+Proposition~\ref{sc:geometry:gauss-codazzi} to this local
+embedding, its positive definite metric $g$ and its smooth
+unit timelike normal. The definition of $k$ has the stated sign,
+and in the boundary chart the along-slice derivative formula of
+Definition~\ref{st:higher-transfer:setting} gives the same $k$
+because the Christoffel symbols and the derivatives along the
+slice agree. Hence $H$, its differential, and the intrinsic
+metric and divergence of $k$ also agree locally. For the ambient
+curvature, item (1) of Definition~\ref{st:curvature-sign:conventions}
+pairs the curvature acting on the fourth slot against the third,
+as in the Gauss--Codazzi proposition. At $\iota(p)$ the ambient
+curvatures agree by Lemma~\ref{st:fb183-1:boundary-metric}, so the
+ambient Ricci and scalar traces agree there.
+
+The vacuum assumption at $\iota(p)$ gives
+$\operatorname{Ric}(\mathbf g)(T,T)=0$ and
+$\operatorname{Ric}(\mathbf g)(T,Y)=0$ for every tangent $Y$.
+Its contraction gives $\operatorname{Scal}(\mathbf g)=0$ by
+Definition~\ref{st:geometry:ricci-def}. Since $H$ is identically
+zero on the slice neighbourhood, $H^2(p)=0$ and $dH(p)=0$.
+Substituting these values into
+\eqref{sc:geometry:hamiltonian} and \eqref{sc:geometry:momentum} gives
+\[
+ \operatorname{Scal}(g)+0-|k|_g^2=0+2\cdot0,\qquad
+ \operatorname{div}_g k-0=-0.
+\]
+
+\emph{2. Integral bound.}
+At any $x\in\Sigma$ choose a $g$-orthonormal basis
+$(e_1,e_2,e_3)$, and put $a_i=\operatorname{Ric}(g)(e_i,e_i)$.
+Lemma~\ref{st:geometry:ricci-frames} for the smooth Riemannian
+$g$ gives the scalar trace $a_1+a_2+a_3$. The identity
+\[
+ 3\sum_{i=1}^3 a_i^2-(a_1+a_2+a_3)^2
+   =(a_1-a_2)^2+(a_1-a_3)^2+(a_2-a_3)^2
+\]
+and $\sum_i a_i^2\le\sum_{i,j=1}^3
+|\operatorname{Ric}(g)(e_i,e_j)|^2=|\operatorname{Ric}(g)|_g^2$
+give the pointwise estimate
+$|k|_g^4=\operatorname{Scal}(g)^2\le3|\operatorname{Ric}(g)|_g^2$.
+The fields $k$ and $\operatorname{Ric}(g)$ are smooth by
+Definition~\ref{st:higher-transfer:setting} and
+Lemma~\ref{st:geometry:ricci-frames}, respectively. Their
+nonnegative powers here are continuous by the pointwise norm
+formula, hence measurable on the given $\mu_g$-measurable
+$A$. Define the extended integrals
+\[
+ K_A=\int_A |k|_g^4\,d\mu_g,\qquad
+ R_A=\int_A |\operatorname{Ric}(g)|_g^2\,d\mu_g .
+\]
+Integrate the pointwise bound against the restricted measure
+using \mathlib{MeasureTheory.lintegral_mono}. Pull the finite
+constant $3$ out of the last integral by
+\mathlib{MeasureTheory.lintegral_const_mul'} with $3\ne+\infty$
+to get $K_A\le3R_A$.
+By the norm convention and
+\mathlib{ENNReal.rpow_natCast} and \mathlib{ENNReal.rpow_mul},
+$(K_A^{1/4})^2=K_A^{1/2}$. Monotonicity and the product rule for
+the nonnegative exponent $1/2$
+(\mathlib{ENNReal.rpow_le_rpow} and
+\mathlib{ENNReal.mul_rpow_of_nonneg}) now give
+\[
+ \|k\|_{4,A}^2=K_A^{1/2}\le(3R_A)^{1/2}
+     =\sqrt3\,R_A^{1/2}
+     =\sqrt3\,\|\operatorname{Ric}(g)\|_{2,A}.
+\]
+The root of the finite constant is the real square root by
+\mathlib{ENNReal.ofReal_rpow_of_nonneg} and
+\mathlib{Real.sqrt_eq_rpow}. If $\|\operatorname{Ric}(g)\|_{2,A}$
+is finite, the right side is finite, and the identity
+$\|k\|_{4,A}^2=K_A^{1/2}$ together with
+\mathlib{ENNReal.top_rpow_of_pos} gives $K_A<\infty$.
+Since $1/4>0$, its fourth root is finite by
+\mathlib{ENNReal.rpow_lt_top_iff_of_pos}.
+For null $A$ both integrals are zero. When $R_A=0$ the integrated
+inequality forces $K_A=0$.
+\end{proof}

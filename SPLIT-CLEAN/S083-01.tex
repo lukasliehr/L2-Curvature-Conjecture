@@ -1,0 +1,3808 @@
+%% SPLIT-CLEAN S083-01 | file 1 of 1 of section 73 "The antipodal angular sector" (Part 5) | holds the whole section | begins at the beginning of the section
+%% SPLIT-CLEAN results: 32 statements, definitions and remarks (29 below the main theorem); 14 of them are cited from other files, by this many files: st:initial-antipodal:background (5), st:initial-antipodal:setting (3), st:fm083-1:kernel-hs (2), st:xb-083:holder (1), st:xb-083:phase-exp (1), st:fm083-1:graph (1), st:initial-antipodal:leaves (1), st:initial-antipodal:signed (1) and 6 more
+%% SPLIT-CLEAN text: lines 5-2999 of this file = work/chunks/S083.tex lines 1-2995
+%% SPLIT-CLEAN context: lines 3005-3808 of this file, after \endinput (not part of the text): 21 statements and definitions cited above from other files, copied without proofs | generated 2026-12-13 19:04 by work/splitclean.py | do not edit here
+% [origin: written for this document; curvature.tex lines 50102--50486]
+\section{The antipodal angular sector}
+\label{repair:initial-antipodal:section}
+
+For a phase and amplitude satisfying the standing hypotheses, the
+angularly misaligned part of $T_A$ has $L^2$ norm at most $C_T L_A$
+under the angular-dependent size restriction in
+Theorem~\ref{st:initial-antipodal:theorem}. This estimate requires no
+$L^2$ bound on the full operator. Proposition~\ref{st:initial-antipodal:sum-prop}
+uses it to bound the same-branch Gram form over separated coarse pairs
+by a constant times $L_A$ and the actual operator norm on bounded
+spectral annuli.
+
+\subsection{The precise coefficient packet}
+\label{repair:initial-antipodal:packet}
+
+\begin{remark}[Background results]\label{st:initial-antipodal:background}
+Use Borel Lebesgue measure and complex scalar spaces unless a measure
+or scalar field is specified explicitly.
+\begin{enumerate}
+\item Let $S:\mathbb R\to\mathbb R$ be \mathlib{Real.smoothTransition}.
+It is $C^\infty$ by \mathlib{Real.smoothTransition.contDiff}.
+It is nondecreasing by \mathlib{Real.smoothTransition.monotone}.
+Its values lie in $[0,1]$ by
+\newline\mathlib{Real.smoothTransition.nonneg} and
+\newline\mathlib{Real.smoothTransition.le_one}.
+It equals zero for $x\le0$ by
+\newline\mathlib{Real.smoothTransition.zero_of_nonpos}
+and one for $1\le x$ by
+\newline\mathlib{Real.smoothTransition.one_of_one_le}.
+For $a<b$, the function $Z_{a,b}(x)=1-S((x-a)/(b-a))$
+is $C^\infty$ and nonincreasing, has values in $[0,1]$,
+equals one on $(-\infty,a]$ and zero on $[b,\infty)$
+by Lemma~\ref{st:xb-083:cutoff}.
+\item There is a countable dense subset of $H^1(\mathbb R^2)$
+consisting of nonzero compactly supported smooth functions. The
+norm squared is $\|f\|_2^2+\sum_{i=1}^2\|\partial_i f\|_2^2$.
+Proved in Lemma~\ref{st:fm074-1:countable-tests} and
+Proposition~\ref{sc:fourier:hilbert-spaces}(e).
+\item Let $a,b\ge1$ be integers and let
+$k:\mathbb R^a\times\mathbb R^b\to\mathbb C$ be measurable for the
+product of the two Euclidean volume spaces. Write
+$\mu=dy\otimes dz$ and assume $\int |k|^2\,d\mu<\infty$.
+Each factor can use Borel volume or its completion and is
+$\sigma$-finite by bounded-box exhaustion.
+For $v\in L^2(dz)$ the slice integral
+$Sv(y)=\int k(y,z)v(z)\,dz$ converges absolutely for a.e.\ $y$ and
+defines the map $S:L^2(dz)\to L^2(dy)$ of Theorem~\ref{sc:operator:hs}(i).
+By Lemma~\ref{st:fm083-1:kernel-hs}, for every Hilbert basis
+$(e_l)_{l\in J}$ of the input space,
+$\|S\|_{\mathrm{HS}}^2=\sum_{l\in J}\|Se_l\|_{L^2(dy)}^2
+=\int |k|^2\,d\mu$.
+\item Let $(X,\mu)$ and $(Y,\nu)$ be measurable spaces with
+$s$-finite measures, and use the product measurable structure.
+For a measurable $f:X\times Y\to[0,\infty]$, both section
+integrals are measurable. For a $\mu\otimes\nu$-a.e.\ measurable
+$f$ into the same target, the extended nonnegative product
+integral equals either iterated integral. These are the section
+and Tonelli identities of Remark~\ref{st:coarea:background},
+item~\ref{bg:029:3}. For $f:X\times Y\to\mathbb C$ Bochner
+integrable for $\mu\otimes\nu$, the sections in either order are
+integrable for a.e.\ outer variable, and the product integral is
+equal to either iterated Bochner integral by
+Remark~\ref{st:coarea:background}, item~\ref{bg:029:4}.
+
+On any measure space $(X,\mu)$ and for a countable index set $J$,
+if $f_j:X\to[0,\infty]$ is $\mu$-a.e.\ measurable for every $j$,
+then \mathlib{MeasureTheory.lintegral_tsum} gives
+\[
+ \int_X\sum_{j\in J} f_j\,d\mu=\sum_{j\in J}\int_X f_j\,d\mu.
+\]
+If $(f_n)_{n\in\mathbb N}$ consists of measurable functions
+$X\to[0,\infty]$ and $f_n(x)\le f_{n+1}(x)$ for all $n,x$,
+then \mathlib{MeasureTheory.lintegral_iSup} gives
+\[
+ \int_X\sup_n f_n\,d\mu=\sup_n\int_X f_n\,d\mu .
+\]
+These two identities use extended nonnegative integrals and sums.
+\item On a measure space $(X,\mu)$ let $F_n:X\to G$ for
+$n\in\mathbb N$, where $G=\mathbb R$ or $\mathbb C$ with its real
+normed-space structure. Suppose each $F_n$ is $\mu$-a.e.\
+strongly measurable, $b:X\to\mathbb R$ is integrable, for each
+$n$ one has $\|F_n(x)\|\le b(x)$ for $\mu$-a.e.\ $x$, and
+$F_n(x)\to F(x)$ for $\mu$-a.e.\ $x$, with $F:X\to G$.
+Then $\int F_n\,d\mu\to\int F\,d\mu$ for Bochner integrals by
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+For a first-countable parameter space $P$, if
+$F_t:X\to G$, $t\in P$, satisfies the same measurability and
+domination conditions for each $t$, and $t\mapsto F_t(x)$ is
+continuous for $\mu$-a.e.\ $x$, then $t\mapsto\int F_t\,d\mu$
+is continuous by \mathlib{MeasureTheory.continuous_of_dominated}.
+\item On a measure space $(X,\mu)$, take $p,q,r\in[0,\infty]$
+with $p^{-1}+q^{-1}=r^{-1}$
+in the extended nonnegative reals, and $\mu$-a.e.\ strongly
+measurable fields $\phi:X\to\mathbb K$, $f:X\to E$,
+\[
+ \operatorname{eLpNorm}(\phi f,r,\mu)
+ \le\operatorname{eLpNorm}(\phi,p,\mu)
+       \operatorname{eLpNorm}(f,q,\mu).
+\]
+Here $\mathbb K=\mathbb R$ or $\mathbb C$, $E$ is a normed
+$\mathbb K$-space and $\phi f$ is pointwise scalar multiplication.
+This is \mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm}
+with the $\mathbb K$-action satisfying the bounded scalar
+multiplication inequality. Lemma~\ref{st:xb-083:holder} gives
+the real norm inequality for finite input norms, including
+products bounded by the product of pointwise lengths and
+the integral Cauchy--Schwarz bound.
+\item Write $e^{it}=\exp((t:\mathbb C)i)$ for $t\in\mathbb R$,
+where $\exp$ is \mathlib{Complex.exp}. Its modulus is one by
+\newline\mathlib{Complex.norm_exp_ofReal_mul_I}.
+The complex derivative of $\exp$ at $z\in\mathbb C$ is $\exp(z)$
+by \mathlib{Complex.hasDerivAt_exp}.
+The real derivative of $t\mapsto e^{it}$ is $i e^{it}$, and
+$|e^{ia}-e^{ib}|\le |a-b|$ for all $a,b\in\mathbb R$,
+by Lemma~\ref{st:xb-083:phase-exp}.
+\item Let $I,J$ be index sets and use unconditional sums. For
+$\mathbb K=\mathbb R$ or $\mathbb C$ and $f:I\to\mathbb K$,
+summability of $(|f(i)|)_{i\in I}$ implies summability of
+$f$ by \mathlib{Summable.of_norm}, using completeness of
+$\mathbb K$. If $f$ has sum $s\in\mathbb K$ and $g:I\to J$, then
+\[
+ \left(\sum_{i\in g^{-1}(\{j\})} f(i)\right)_{j\in J}
+ \quad\text{has sum }s
+\]
+by \mathlib{HasSum.tsum_fiberwise}. Under absolute summability
+each fiber sum exists, by restriction of summability
+(\mathlib{Summable.subtype}). If $f:I\to\mathbb K$ and
+$h:J\to\mathbb K$ are absolutely summable, the product family
+$(f(i)h(j))_{(i,j)\in I\times J}$ is absolutely summable by
+\mathlib{Summable.mul_norm} and has sum $(\sum_i f(i))(\sum_j h(j))$
+by \mathlib{tsum_mul_tsum_of_summable_norm}. For $x\in\mathbb K$
+with $|x|<1$, the sequence $(x^n)_{n\in\mathbb N}$ has sum
+$(1-x)^{-1}$ by \mathlib{hasSum_geometric_of_norm_lt_one}.
+For a family of extended nonnegative reals indexed by $I\times J$,
+both orders of summation equal the product sum by
+\mathlib{ENNReal.tsum_prod} and \mathlib{ENNReal.tsum_comm}.
+The corresponding real interchange for a finite extended total is in
+Lemma~\ref{st:xb-083:nonnegative-series}.
+\end{enumerate}
+\end{remark}
+\uses{Lemmas~\ref{st:xb-083:cutoff} (affine cutoff),
+\ref{st:fm074-1:countable-tests} (smooth core),
+\ref{st:fm083-1:kernel-hs} (kernel norm),
+\ref{st:xb-083:holder} (product norms),
+\ref{st:xb-083:phase-exp} (real derivative and difference estimate),
+and \ref{st:xb-083:nonnegative-series} (finite nonnegative sums);
+Proposition~\ref{sc:fourier:hilbert-spaces}(e) (first derivative norm);
+Theorem~\ref{sc:operator:hs}(i) (slice map);
+Remark~\ref{st:coarea:background}, items~\ref{bg:029:3}
+and~\ref{bg:029:4} (product integrals).}
+
+\begin{lemma}[Decreasing smooth interval cutoff]
+\label{st:xb-083:cutoff}
+For real $a<b$ define $Z_{a,b}:\mathbb R\to\mathbb R$ by
+$Z_{a,b}(x)=1-\mathrm{Real.smoothTransition}((x-a)/(b-a))$.
+It is $C^\infty$, nonincreasing, and valued in $[0,1]$.
+It equals one for $x\le a$ and zero for $b\le x$.
+\end{lemma}
+\uses{\mathlib{Mathlib.Analysis.SpecialFunctions.SmoothTransition}
+(transition regularity, monotonicity and values);
+\mathlib{Mathlib.Analysis.Calculus.ContDiff.Operations}
+(smooth arithmetic); \mathlib{ContDiff.comp} (composition).}
+\begin{proof}
+Put $d=b-a>0$ and $U(x)=(x-a)/d$. The identity and constant
+functions are $C^\infty$ by \mathlib{contDiff_id} and
+\mathlib{contDiff_const}. Subtraction and division by the constant
+$d$ preserve this regularity by \mathlib{ContDiff.sub} and
+\mathlib{ContDiff.div_const}, so $U$ is $C^\infty$.
+At order $\infty$, \mathlib{Real.smoothTransition.contDiff}
+and \mathlib{ContDiff.comp} make $S\circ U$ smooth for
+$S=\mathrm{Real.smoothTransition}$. Subtract it from the
+constant one using \mathlib{ContDiff.sub}.
+
+If $x\le y$, then $U(y)-U(x)=(y-x)/d\ge0$. Monotonicity
+of $S$ gives $S(U(x))\le S(U(y))$ and therefore
+$Z_{a,b}(y)\le Z_{a,b}(x)$. The bounds $0\le S(U(x))\le1$
+give $0\le 1-S(U(x))\le1$. If $x\le a$, then $U(x)\le0$,
+so $S(U(x))=0$. If $x\ge b$, then
+$U(x)-1=(x-b)/d\ge0$, so $S(U(x))=1$. The order and value
+facts for $S$ are
+\newline\mathlib{Real.smoothTransition.monotone},
+\newline\mathlib{Real.smoothTransition.nonneg},
+\newline\mathlib{Real.smoothTransition.le_one},
+\newline\mathlib{Real.smoothTransition.zero_of_nonpos} and
+\newline\mathlib{Real.smoothTransition.one_of_one_le}.
+\end{proof}
+
+\begin{lemma}[H\"older for products bounded by pointwise lengths]
+\label{st:xb-083:holder}
+Let $(X,\mu)$ be a measure space and $E,F,G$ be real normed spaces,
+where a complex normed space may be regarded as real.
+Let $1\le p,q,r\le\infty$ with $p^{-1}+q^{-1}=r^{-1}$ in
+$[0,\infty]$, where $\infty^{-1}=0$. Let $f:X\to E$, $g:X\to F$
+and $h:X\to G$ be $\mu$-a.e.\ strongly measurable. For any field
+$u$ and exponent $s$ with $\operatorname{eLpNorm}(u,s,\mu)<\infty$,
+write $\|u\|_{s,\mu}$ for its finite real value. This uses the
+norm of the target inside the integral, with the essential
+supremum for $s=\infty$. Suppose the extended norms of $f$ at $p$
+and $g$ at $q$ are finite and
+$\|h(x)\|\le\|f(x)\|\|g(x)\|$ for $\mu$-a.e.\ $x$.
+Then the extended norm of $h$ at $r$ is finite and
+\[
+ \|h\|_{r,\mu}\le\|f\|_{p,\mu}\|g\|_{q,\mu}.
+\]
+For $r=1$ and complete $G$, $h$ is Bochner integrable and
+$\|\int_X h\,d\mu\|\le\|f\|_{p,\mu}\|g\|_{q,\mu}$.
+In particular $p=q=2$, $r=1$ gives the integral
+Cauchy--Schwarz bound for scalar products of functions.
+\end{lemma}
+\uses{\newline
+\mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm} (scalar H\"older);
+\newline\mathlib{Mathlib.MeasureTheory.Function.LpSeminorm.Basic}
+\newline (monotonicity and length);
+\newline\mathlib{Mathlib.Basic.ENNReal.Real} (finite real values);
+\newline\mathlib{Mathlib.MeasureTheory.Integral.Bochner.Basic}
+(integral norm).}
+\begin{proof}
+Put $u(x)=\|f(x)\|$ and $v(x)=\|g(x)\|$. They are
+$\mu$-a.e.\ strongly measurable by
+\newline\mathlib{MeasureTheory.AEStronglyMeasurable.norm}.
+The reciprocal equality gives the H\"older triple instance by
+\mathlib{ENNReal.holderTriple_iff}. For real scalars multiplying
+real scalars, the bounded scalar action condition holds by
+$|ab|=|a||b|$. Put $N_s(w)=\operatorname{eLpNorm}(w,s,\mu)$.
+Since $|u(x)v(x)|=u(x)v(x)$, the a.e.\ bound and the
+measurability of $h$ give the first inequality below by
+\newline\mathlib{MeasureTheory.eLpNorm_mono_ae}.
+Scalar H\"older for $u,v$ and the length identity
+\newline\mathlib{MeasureTheory.eLpNorm_norm} give the next steps:
+\[
+ N_r(h)\le N_r(uv)\le N_p(u)N_q(v)=N_p(f)N_q(g)<\infty.
+\]
+The product is finite by \mathlib{ENNReal.mul_lt_top} and the two
+input bounds. Apply \mathlib{ENNReal.toReal_mono} with this
+finite upper bound and \mathlib{ENNReal.toReal_mul} to obtain the
+real norm inequality. This argument also applies when an input
+norm is zero, since there is no division by an input norm.
+
+When $r=1$ and $G$ is complete, combine a.e.\ strong measurability of $h$ and
+$N_1(h)<\infty$ to obtain \mathlib{MeasureTheory.MemLp} at
+exponent one. Thus $h$ is integrable by
+\newline\mathlib{MeasureTheory.memLp_one_iff_integrable}. The identity
+\[
+ N_1(h)=\int_X^{\!-}\|h(x)\|_{\mathrm{e}}\,d\mu(x)
+\]
+uses \mathlib{MeasureTheory.eLpNorm_one_eq_lintegral_eNorm},
+where $\|\cdot\|_{\mathrm{e}}$ is the norm viewed in $[0,\infty]$.
+Its real value is $\int_X\|h(x)\|\,d\mu(x)$ by
+\newline\mathlib{MeasureTheory.integral_norm_eq_lintegral_eNorm}.
+The Bochner norm bound
+\newline\mathlib{MeasureTheory.norm_integral_le_integral_norm} gives
+the asserted bound for $\int_X h\,d\mu$.
+For scalar products take $h=fg$ or $h=f\overline{g}$.
+Multiplication and complex conjugation preserve a.e.\ strong
+measurability by
+\newline\mathlib{MeasureTheory.AEStronglyMeasurable.fun_mul} and
+\newline\mathlib{MeasureTheory.AEStronglyMeasurable.star}.
+Both products have modulus $|f||g|$ by multiplicativity of
+the scalar norm and $|\overline{g}|^2=(\Re g)^2+(\Im g)^2=|g|^2$.
+For leaf fields one may apply the norm inequality to the measurable
+real length functions, computed in the leaf metric.
+\end{proof}
+
+\begin{lemma}[Real phase exponential]\label{st:xb-083:phase-exp}
+For $t\in\mathbb R$ set $e(t)=\mathrm{Complex.exp}((t:\mathbb C)i)$.
+The map $e:\mathbb R\to\mathbb C$ has real derivative $i e(t)$
+at each $t$. For all $a,b\in\mathbb R$,
+$|e(a)-e(b)|\le |a-b|$.
+\end{lemma}
+\uses{\mathlib{Complex.hasDerivAt_exp} (complex derivative);
+\mathlib{Complex.norm_exp_ofReal_mul_I} (modulus);
+\mathlib{HasDerivAt.comp} (scalar chain rule);
+\mathlib{Convex.norm_image_sub_le_of_norm_hasDerivWithin_le}
+(mean-value inequality).}
+\begin{proof}
+By \mathlib{hasDerivAt_id} and \mathlib{HasDerivAt.ofReal_comp},
+the function $t\mapsto(t:\mathbb C)$ has real derivative $1$.
+Apply \mathlib{HasDerivAt.mul_const} with constant $i$ to get the
+derivative $i$ of $t\mapsto(t:\mathbb C)i$. The complex
+derivative of $\mathrm{Complex.exp}$ at $(t:\mathbb C)i$ is
+$e(t)$. With these inner and outer derivatives
+\mathlib{HasDerivAt.comp} gives the real derivative
+$e(t)i=i e(t)$.
+By \mathlib{Complex.norm_mul}, \mathlib{Complex.norm_I}
+and \mathlib{Complex.norm_exp_ofReal_mul_I},
+\[
+ |i e(t)|=|i|\,|e(t)|=1\cdot1=1 .
+\]
+The at-point derivative restricts to a within-set derivative
+by \mathlib{HasDerivAt.hasDerivWithinAt}. Apply
+\mathlib{Convex.norm_image_sub_le_of_norm_hasDerivWithin_le}
+over $\mathbb R$ with target $\mathbb C$ as a real normed space,
+set $\mathbb R$ (convex by \mathlib{convex_univ}), base point $b$,
+end point $a$ and derivative bound one. Both points belong to
+the set and the bound holds there by the display. This gives
+$|e(a)-e(b)|\le 1\cdot|a-b|$.
+\end{proof}
+
+\begin{lemma}[Finite nonnegative sums in either order]
+\label{st:xb-083:nonnegative-series}
+Let $I,J$ be index sets and $c:I\times J\to[0,\infty]$.
+Suppose one iterated extended nonnegative sum of $c$ is finite.
+Then the real family $d(i,j)=c(i,j).\mathrm{toReal}$ is summable
+on $I\times J$, every row and column of $d$ is summable, and
+both families of real row and column sums are summable. They satisfy
+\[
+ \sum_{(i,j)\in I\times J}d(i,j)
+ =\sum_{i\in I}\sum_{j\in J}d(i,j)
+ =\sum_{j\in J}\sum_{i\in I}d(i,j).
+\]
+\end{lemma}
+\uses{\mathlib{Mathlib.Topology.Algebra.InfiniteSum.ENNReal}
+(extended sums, finiteness of terms and real conversion).}
+\begin{proof}
+Let $M$ be the finite iterated extended sum. By
+\mathlib{ENNReal.tsum_comm} and \mathlib{ENNReal.tsum_prod},
+both iterated sums and the product sum equal $M$.
+By \mathlib{ENNReal.lt_top_of_tsum_ne_top} applied to each
+family with total $M$, every entry and each extended row and
+column sum is finite. Thus every row, column, product family
+and outer family of extended row or column sums has finite
+total. Apply \mathlib{ENNReal.summable_toReal} to those families.
+For the product family \mathlib{ENNReal.tsum_toReal_eq} identifies
+the sum of $d$ with $M.\mathrm{toReal}$. For the row and
+column families the same identity identifies each real sum
+with the real value of its extended sum. Apply the identity
+again to each outer family, using finiteness of its terms,
+so each iterated real sum equals $M.\mathrm{toReal}$.
+\end{proof}
+
+\begin{lemma}[Square norm of a Euclidean kernel]
+\label{st:fm083-1:kernel-hs}
+Let $a,b\ge1$ be integers and let $k$ be a complex function
+on $\mathbb R^a\times\mathbb R^b$ with $\int|k|^2<\infty$.
+Use Euclidean volume in both factors and suppose $k$ is measurable
+for their product, allowing the completion of the volume measures.
+Let $S:L^2(dz)\to L^2(dy)$ be the kernel map of
+Theorem~\ref{sc:operator:hs}(i), using the slice integral a.e.
+For every orthonormal Hilbert basis $(e_l)_{l\in J}$ of $L^2(dz)$,
+\[
+ \sum_{l\in J}\|Se_l\|_2^2=\int_{\mathbb R^a\times\mathbb R^b}|k|^2.
+\]
+Thus the square root of the basis sum defines its Hilbert--Schmidt
+norm and bounds its operator norm.
+\end{lemma}
+\uses{Theorem~\ref{sc:operator:hs}(i) (slice map);
+Lemma~\ref{st:fm004-1:product-volume} (Borel representatives);
+Lemma~\ref{sc:fourier:density}(a) (smooth $L^2$ density);
+Remark~\ref{st:fourier:cutoff-choices} (mollifier existence);
+Remark~\ref{st:coarea:background}, items~\ref{bg:029:3}
+and~\ref{st:coarea:bg-spherical-compactness} (Tonelli and Euclidean volume);
+\mathlib{exists_hilbertBasis} (existence);
+\mathlib{HilbertBasis.tsum_eNorm_inner_sq} (Parseval);
+\mathlib{MeasureTheory.lintegral_tsum} (nonnegative sum).}
+\begin{proof}
+Use the chosen measures $dy,dz$ throughout. Each is $\sigma$-finite
+since the integer boxes have finite volume by
+item~\ref{st:coarea:bg-spherical-compactness} and completion preserves
+their measures. The hypothesis gives a representative measurable for
+the product of these factors and square integrable there.
+Thus Theorem~\ref{sc:operator:hs}(i) with $X=\mathbb R^a$,
+$Y=\mathbb R^b$ and kernel $k$ gives the a.e.\ absolutely convergent
+slice formula and $\|S\|\le\|k\|_2$.
+
+For separability of the input it suffices to approximate Borel
+representatives. Indeed, if $dz$ is completed, use
+Lemma~\ref{st:fm004-1:product-volume} with target $\mathbb C$ on
+a measurable representative. Distances between Borel functions
+are unchanged since the measures agree on Borel sets.
+Finite dyadic subdivisions of integer boxes with
+coefficients in $\mathbb Q+i\mathbb Q$, extended by zero, form a
+countable set. For a compact smooth function choose an integer box
+containing its support in the interior. On each cell of mesh $2^{-n}$
+approximate its value at a point of the cell with error $2^{-n}$.
+Uniform continuity on the box bounds the uniform cell error by
+$2^{-n}$ plus its modulus of continuity at $\sqrt b\,2^{-n}$. Its
+$L^2$ error is bounded by the same quantity times the square root
+of the box volume. Given an $L^2$ class, first approximate it by a
+compact smooth function using Lemma~\ref{sc:fourier:density}(a) with
+$d=b$, $p=2$, and the finite-dimensional complex target $\mathbb C$.
+For its convolution parameters take the radius-one mollifier of
+Remark~\ref{st:fourier:cutoff-choices} in dimension $b$ and $\delta=1$.
+Then approximate the compact smooth function by the cell functions
+just constructed.
+Every orthonormal family in this space is countable: the balls of
+radius $1/3$ about its members are disjoint, since distinct members
+have distance $\sqrt2$, and each ball meets the countable dense set.
+
+An orthonormal Hilbert basis exists by \mathlib{exists_hilbertBasis}.
+For any such basis choose measurable representatives of $Se_l$.
+Since $J$ is countable, Theorem~\ref{sc:operator:hs}(i) gives a common
+conull set where $k(y,\cdot)\in L^2(dz)$ and
+$\overline{Se_l(y)}=\langle\overline{k(y,\cdot)},e_l\rangle$ for
+all $l$, with the text's inner product linear in its first slot.
+The coefficient moduli are therefore the moduli in
+\mathlib{HilbertBasis.tsum_eNorm_inner_sq} for the vector
+$\overline{k(y,\cdot)}$. The squares $|Se_l|^2$ are measurable
+and nonnegative. Use \mathlib{MeasureTheory.lintegral_tsum},
+then Parseval on the common conull set, and then
+item~\ref{bg:029:3} for the nonnegative product-measurable $|k|^2$
+and the two $\sigma$-finite factors. This gives
+\[
+ \sum_{l\in J}\|Se_l\|_2^2
+  =\int_{\mathbb R^a}\sum_l|Se_l(y)|^2\,dy
+  =\int_{\mathbb R^a}\int_{\mathbb R^b}|k(y,z)|^2\,dz\,dy
+  =\|k\|_2^2 .
+\]
+The equalities are for nonnegative integrals and sums, with finite
+right side, so they also give the stated real norm identity.
+\end{proof}
+
+\begin{lemma}[Graph coordinates for a phase close to a linear phase]
+\label{st:fm083-1:graph}
+Let $\omega\in\mathbb S^2$ and $U\in C^\infty(\mathbb R^3;\mathbb R)$.
+Suppose $0\le a\le1/4$ and, for all $x$,
+$|U(x)-x\cdot\omega|\le a$ and $|\nabla U(x)-\omega|\le a$.
+For any Euclidean orthonormal basis $(e_1,e_2)$ of $\omega^\perp$
+there is a smooth $F:\mathbb R\times\mathbb R^2\to\mathbb R$ such that
+\[
+ \Psi(s,y)=y_1e_1+y_2e_2+F(s,y)\omega
+\]
+is a diffeomorphism onto $\mathbb R^3$ with $U(\Psi(s,y))=s$.
+Put $p=\nabla U$, $m=|p|$, and evaluate $p,m$ at $\Psi(s,y)$ in
+the following identities:
+\[
+ \begin{gathered}
+ |F(s,y)-s|\le a,\qquad
+ |\nabla_yF|\le \frac{a}{1-a}\le\frac13,\\
+ \partial_{y_i}F=-\frac{p\cdot e_i}{p\cdot\omega}\quad(i=1,2),\qquad
+ \partial_sF=\frac1{p\cdot\omega},\\
+ (1+|\nabla_y F|^2)^{1/2}=\frac{m}{p\cdot\omega}.
+ \end{gathered}
+\]
+\end{lemma}
+\uses{Remark~\ref{st:coarea:background},
+items~\ref{st:coarea:bg-inverse} and~\ref{st:coarea:bg-spherical-calculus}
+(local inverse, chain rule and interval calculus).}
+\begin{proof}
+Write $y'=y_1e_1+y_2e_2$. The derivative of $r\mapsto U(y'+r\omega)$
+is $p(y'+r\omega)\cdot\omega\ge1-a\ge3/4$ by the chain rule.
+On any $[r_1,r_2]$ with $r_1<r_2$, the phase is continuous and
+this continuous derivative restricts to the derivative within
+the interval. Thus the interval fundamental theorem gives
+\[
+ U(y'+r_2\omega)-U(y'+r_1\omega)
+ =\int_{r_1}^{r_2}p(y'+r\omega)\cdot\omega\,dr
+ \ge(1-a)(r_2-r_1)>0 .
+\]
+At $r_-=s-a-1$ and $r_+=s+a+1$ the phase bound gives
+$U(y'+r_-\omega)<s<U(y'+r_+\omega)$. Apply
+\mathlib{intermediate_value_Icc} on this closed interval.
+The strict increment gives uniqueness of $r=F(s,y)$, and
+the phase bound at this point gives $|F-s|\le a$.
+The map $x\mapsto (U(x),x\cdot e_1,x\cdot e_2)$ is smooth,
+and the existence and uniqueness on each line give its bijectivity.
+In the orthonormal coordinates $(r,y_1,y_2)$ its derivative has first
+row $(p\cdot\omega,p\cdot e_1,p\cdot e_2)$ and last two rows those
+of $(y_1,y_2)$. Its determinant is $p\cdot\omega>0$. Apply
+item~\ref{st:coarea:bg-inverse} on the whole open Euclidean domain
+with $k=\infty$ at every $x$. Each local inverse agrees with the global
+inverse $\Psi$ on its open image by injectivity, so $\Psi$ is smooth
+and $F=\Psi\cdot\omega$ is smooth. Differentiating $U(\Psi)=s$ in $s$ and $y_i$
+gives the displayed formulas. The vector of the two perpendicular
+components of $p$ has length at most $|p-\omega|\le a$.
+Finally $m^2=(p\cdot\omega)^2+\sum_i(p\cdot e_i)^2$, which gives
+the last identity after taking positive square roots.
+\end{proof}
+
+\begin{definition}[Standing assumptions and notation]\label{st:initial-antipodal:setting}
+All ambient $L^p$ spaces are complex or real Lebesgue spaces with
+Borel volume, using the Euclidean square-sum length for arrays.
+At fixed $\omega$ unadorned $\|\cdot\|_p$ is the spatial norm in
+$dx$, with the pointwise supremum for continuous bounded functions
+when $p=\infty$. Let $d\omega$ be the Borel area induced by the
+Euclidean metric on $\mathbb S^2$ in Proposition~\ref{sc:coarea:polar}.
+For $\xi\ne0$ write $\lambda=|\xi|$, $\omega=\widehat\xi=\xi/|\xi|$.
+Extend direction at zero by a fixed unit vector. Polar integration
+uses $d\xi=\lambda^2d\lambda\,d\omega$ on $\lambda>0$ in both orders
+for nonnegative Borel functions and absolutely integrable Borel functions.
+Write $\widehat f=\mathcal A_{-1}f$ in the convention of
+Lemma~\ref{st:fm074-1:angular-frequency}, so on $L^1\cap L^2$
+$\widehat f(\eta)=\int e^{-i\eta\cdot x}f(x)\,dx$ and
+$\|f\|_2=(2\pi)^{-3/2}\|\widehat f\|_2$ in dimension three.
+The inner product is $\langle f,g\rangle=\int f\overline g\,dx$.
+For a bounded Borel $\theta:\mathbb S^2\to\mathbb C$, define
+$\theta(D)$ on $L^2(dx)$ by the multiplier $\theta(\widehat\eta)$
+in this Fourier convention. The direction map is continuous off zero.
+Its extension at the Borel singleton $\{0\}$ is Borel, so the symbol
+is a bounded Borel function and multiplication preserves the Fourier
+$L^2$ class.
+
+The phase data consist of the following fields and estimates.
+\begin{enumerate}
+\item[(S1)] $u\in C^\infty(\mathbb R^3\times\mathbb S^2;\mathbb R)$
+and a smooth Riemannian metric $g$ on $\mathbb R^3$ with
+$\tfrac12\delta\le g\le2\delta$ as quadratic forms.
+\item[(S2)] A compact $\mathcal K\subset\mathbb R^3$ with
+$u(x,\omega)=x\cdot\omega$ for every $x\notin\mathcal K$ and $\omega$.
+\item[(S3)] Numbers $0<\varepsilon\le1$ and $C_0\ge1$ with
+$C_0\varepsilon\le1/4$.
+\end{enumerate}
+Set $p=\nabla_xu$ and $d=p-\omega$ using Euclidean derivatives.
+Before defining $n$ or the leaves impose the individual bounds
+$|u-x\cdot\omega|,|d|\le C_0\varepsilon$ from the first line of (S4)
+at every $(x,\omega)$.
+They give $m=|p|\ge1-C_0\varepsilon>0$. Put
+\[
+ n=p/m,\qquad q=n\cdot\nabla_xm,\qquad
+ P=I-n\otimes n,\qquad w=P\nabla_xm .
+\]
+For each $s\in\mathbb R$ and $\omega\in\mathbb S^2$, put
+$P_{s,\omega}=\{x:u(x,\omega)=s\}$. Choose any Euclidean orthonormal
+basis $(e_1,e_2)$ of $\omega^\perp$ for each fixed $\omega$ and use the graph of
+Lemma~\ref{st:fm083-1:graph} with $U=u(\cdot,\omega)$ and
+$a=C_0\varepsilon$. Write $\pi_\omega x=(x\cdot e_1,x\cdot e_2)$.
+The map $\psi_s=\Psi(s,\cdot)$ is a diffeomorphism of $\mathbb R^2$
+onto $P_{s,\omega}$ with inverse $\pi_\omega|_{P_{s,\omega}}$.
+Denote the induced Euclidean
+and $g$ areas by $\sigma_{s,\omega}$ and $\mu_{s,\omega}$.
+The notation $\varpi$ denotes the
+pointwise ratio of Euclidean area to $g$ area on $n^\perp$.
+For a Euclidean orthonormal basis $(E_1,E_2)$ of $n^\perp$,
+\[
+ \varpi(x,\omega)=\bigl(\det[g_x(E_i,E_j)]_{i,j=1}^2\bigr)^{-1/2}.
+\]
+Changing the basis conjugates the matrix by an orthogonal matrix,
+so the ratio is independent of that choice. Equivalently
+$\varpi=(\det g\ n^\top g^{-1}n)^{-1/2}$. Indeed, in the orthonormal basis
+$(E_1,E_2,n)$ write $M$ for the matrix of $g$. Replacing its last
+column by the third coordinate vector gives determinant
+$\det[g_x(E_i,E_j)]$. The new column is the linear combination
+of the old columns with coefficients from the last column of
+$M^{-1}$. Only the last term survives in the determinant, giving
+$\det M\,(M^{-1})_{33}=\det g\, n^\top g^{-1}n$.
+This is positive by (S1) and smooth since $m>0$ and $\det g>0$.
+
+At fixed $\omega$ set $\gamma_s=g|_{TP_{s,\omega}}$,
+$b_s=\psi_s^*\gamma_s$ and $\rho_s=\sqrt{\det b_s}$.
+Under (S1)--(S3) and the two initial bounds from (S4), for all $s$
+\[
+ D=20/9,\qquad D^{-1}I\le\tfrac12 I\le b_s\le DI,\qquad
+ \tfrac12\le\rho_s\le D .
+\]
+Use Definition~\ref{st:fm074-1:leaf-scale} with chart inverse $\psi_s$,
+this $D$, Borel measure $\mu_{s,\omega}=(\psi_s)_*(\rho_s\,dy)$
+and complex pivot $H_s=L^2(P_{s,\omega},\mu_{s,\omega};\mathbb C)$.
+Write $\snabla$ for the scalar differential on the leaf, measured
+with the inverse metric, and for its closed extension from
+$C_c^\infty(P_{s,\omega};\mathbb C)$ to the scalar form domain $V_s$.
+Write $A_s$ for the nonnegative generator of the form and
+$R_s=(1+A_s)^{-1}$ for its resolvent. The form, $R_s$ and the powers
+of $R_s$ are independent of $(e_1,e_2)$. For $\beta=1/2,1$ use
+\[
+ H^\beta(P_{s,\omega})=\operatorname{ran}R_s^{\beta/2},
+ \qquad \|R_s^{\beta/2}h\|_{H^\beta(P_{s,\omega})}=\|h\|_{H_s}
+ \quad(h\in H_s).
+\]
+The preimage is unique and $H^1(P_{s,\omega})=V_s$ with its form norm.
+In chart comparisons set the leaf norm to $+\infty$ on
+$H_s\setminus H^\beta(P_{s,\omega})$ and the plane norm to
+$+\infty$ on $L^2(dy)\setminus H^\beta(\mathbb R^2)$.
+For $G\in H_s$ and
+$B\in C_c(\mathbb R^3;\mathbb C)$ define
+\[
+ \begin{aligned}
+ \|G\|_{H^{-1/2}(P_{s,\omega})}
+   &=\|R_s^{1/4}G\|_{H_s},\\
+ \|B\|_{X_\omega}^2
+   &=\int_{\mathbb R}\|B|_{P_{s,\omega}}\|_{H^{-1/2}(P_{s,\omega})}^2\,ds .
+ \end{aligned}
+\]
+Use the respective completions of $H_s$ and $C_c(\mathbb R^3;\mathbb C)$
+for $H^{-1/2}(P_{s,\omega})$ and $X_\omega$.
+For bounded $c\in C^1(\mathbb R^3;\mathbb C)$ restrict $c$ to the leaf
+before taking its differential. When the indicated gradient norm is finite, put
+$[c]_{s,\omega}=\|c\|_{L^\infty(P_{s,\omega},\mu_{s,\omega})}
++\|\snabla c\|_{L^4(P_{s,\omega},\mu_{s,\omega})}$.
+Use $[c]_\omega=\sup_s[c]_{s,\omega}$ when this supremum is finite.
+The remaining fields in the phase data are the estimates
+\begin{enumerate}
+\item[(S4)] For every $\omega\in\mathbb S^2$,
+\begin{gather}
+ \|u-x\cdot\omega\|_\infty+\|p-\omega\|_\infty+\|n-\omega\|_\infty
+ \le C_0\varepsilon,\qquad C_0^{-1}\le m\le C_0,\notag\\
+ \|\nabla p\|_4+\|\nabla n\|_4+\|\nabla^2n\|_2
+       +\|q\|_2+\|q\|_4+\|P\nabla q\|_2
+       +\|\nabla w\|_2\le C_0\varepsilon,\notag\\
+ \|n\cdot\nabla q\|_{X_\omega}\le C_0\varepsilon .
+ \label{repair:initial-antipodal:geometry}
+\end{gather}
+The initial bounds on $u-x\cdot\omega$ and $p-\omega$
+used in the constructions are the corresponding consequences
+of the first line. By (S2) the differentiated fields in (S4)
+vanish on the open complement of $\mathcal K$.
+\item[(S5)] For every $\omega$, $[c]_\omega\le C_0$ for
+$c=m,m^{-1},n_i,p_i,\varpi,\varpi^{-1}$, $i\in\{1,2,3\}$.
+\end{enumerate}
+\end{definition}
+\uses{Lemma~\ref{st:fm083-1:graph} (global charts);
+Proposition~\ref{sc:coarea:polar} (round area and polar integration);
+Lemma~\ref{st:fm074-1:angular-frequency} (Fourier convention);
+Definition~\ref{st:coarea:conventions}(C2) (slice charts);
+Proposition~\ref{sc:coarea:volume}(i)--(iii),(v) (induced Borel area);
+Definition~\ref{st:fm074-1:leaf-scale} (closed scalar form and power norms);
+Theorem~\ref{sc:heat:resolvent}(1),(2) (unique resolvent and generator);
+Lemmas~\ref{st:backward-tails:leaf-measurability} (Borel leaf norm)
+and \ref{st:backward-tails:form-interpolation} (power norm and contraction);
+Remark~\ref{st:coarea:background},
+items~\ref{st:coarea:bg-spherical-compactness}
+and~\ref{st:coarea:bg-spherical-calculus} (volume and differentiation);
+Remark~\ref{st:initial-antipodal:background}(4) (product measure);
+Lemmas~\ref{st:xb-083:holder} (integral Cauchy--Schwarz)
+and \ref{st:fourier:background-completion}(a) (completion).}
+\begin{proof}
+(1) With the induced area on the unit sphere,
+Proposition~\ref{sc:coarea:polar} gives both orders of polar
+integration for the stated classes. For the Fourier multipliers use
+Lemma~\ref{st:fm074-1:angular-frequency} with $d=3$ and sign $-1$.
+It gives the continuous integral representative on $L^1\cap L^2$.
+On the full complex $L^2$ spaces, bijectivity gives the unique class
+\[
+ \theta(D)f=\mathcal A_{-1}^{-1}
+       [\eta\mapsto\theta(\widehat\eta)\widehat f(\eta)] .
+\]
+The inverse has norm factor $(2\pi)^{-3/2}$, so the two factors
+cancel and $\|\theta(D)f\|_2\le\sup|\theta|\,\|f\|_2$.
+
+(2) Fix $\omega$. By (S1), $U=u(\cdot,\omega)$ is smooth.
+By (S3) and the two initial bounds from (S4), $a=C_0\varepsilon$
+lies in $[0,1/4]$ and bounds both $|U-x\cdot\omega|$ and
+$|\nabla U-\omega|$. Lemma~\ref{st:fm083-1:graph} gives a smooth
+diffeomorphism $\Psi$ onto $\mathbb R^3$. Its formula gives
+\[
+ (U,\pi_\omega)\Psi(s,y)=(s,y),\qquad
+ \Psi(U(x),\pi_\omega x)=x ,
+\]
+where the second identity follows by surjectivity. Thus
+$(U,\pi_\omega)$ carries $P_{s,\omega}$ exactly onto
+$\{s\}\times\mathbb R^2$. This is a slice chart in
+Definition~\ref{st:coarea:conventions}(C2), so the leaf is an
+embedded surface and $\psi_s$ is a diffeomorphism onto the whole
+leaf. Differentiating $U\circ\psi_s=s$ puts its two independent
+tangent columns in $p^\perp=n^\perp$, hence they span that plane.
+For $z\in\mathbb R^2$, orthonormality and the graph bound give
+\[
+ |z|^2\le |\mathrm d\psi_s(y)z|^2=|z|^2+|\nabla_y F(s,y)\cdot z|^2
+ \le \tfrac{10}{9}|z|^2 .
+\]
+By (S1) the induced metric is smooth Riemannian and
+$D^{-1}I\le\tfrac12 I\le b_s\le\tfrac{20}{9}I=DI$ for every $s$.
+For $b=b_s(y)$, $b_{11},b_{22}\in[1/2,D]$ and with $t=-b_{12}/b_{11}$
+\[
+ \tfrac14\le b_{11}(t,1)b(t,1)^\top=\det b\le b_{11}b_{22}\le D^2 .
+\]
+Proposition~\ref{sc:coarea:volume}(v),(i),(ii) identifies the
+induced Borel area with $(\psi_s)_*(\rho_s\,dy)$ in this chart.
+
+(3) These data satisfy Definition~\ref{st:fm074-1:leaf-scale}
+for $(P_{s,\omega},\gamma_s)$ and the trivial Hermitian line with
+connection $\mathrm d$. Its closed nonnegative form on $H_s$ has
+dense domain $V_s$ and norm
+$\|v\|_{V_s}^2=\|v\|_{H_s}^2+\|\snabla v\|_{L^2(\mu_{s,\omega})}^2$.
+Changing the basis replaces $\pi_\omega$ by $O^\top\pi_\omega$
+and hence $\psi_s$ by $\psi_s\circ O$ for an orthogonal $O$.
+The area is unchanged by uniqueness in the volume proposition.
+The metric becomes $O^\top(b_s\circ O)O$, and a derivative column
+$a_v$ of $v\circ\psi_s$ becomes $O^\top(a_v\circ O)$ by the chain
+rule. Since $OO^\top=I$, the contraction
+$a_v^\top b_s^{-1}\overline{a_w}$ for two smooth core functions
+is just composed with $O$, giving the same function on the leaf.
+Its area integral is finite by compact support and part (iii)
+of the volume proposition. Thus the core forms agree. Their
+form-norm Cauchy sequences and pivot limits coincide, giving the
+same closed form. Theorem~\ref{sc:heat:resolvent}(1),(2) gives
+the same unique $R_s$ and generator $A_s$, hence the same powers
+of $R_s$. Lemma~\ref{st:backward-tails:form-interpolation} on this
+form gives the asserted range norms, including $V_s$ at $\beta=1$.
+
+(4) Since $p\cdot\omega\ge1-a\ge3/4$, $U$ is a submersion.
+For $B\in C_c(\mathbb R^3;\mathbb C)$, the set
+$\Psi^{-1}(\operatorname{supp}B)$ is compact by continuity of the
+inverse. Each fixed-$s$ section is compact, so $\rho_s\le D$
+gives $B_s=B|_{P_{s,\omega}}\in H_s$ for every $s$.
+Lemma~\ref{st:backward-tails:leaf-measurability} with $g,U,Y=\Psi$
+and the common $D$ of (2) makes $N_B(s)=\|R_s^{1/4}B_s\|_{H_s}$
+Borel since $U(\Psi(s,y))=s$. By the contraction in the
+interpolation lemma at $\theta=1/2$,
+\[
+ N_B(s)^2\le\|B_s\|_{H_s}^2
+ =\int |B(\Psi(s,y))|^2\rho_s(y)\,dy
+ \le D\int |B(\Psi(s,y))|^2\,dy .
+\]
+The last function has finite $ds$ integral by background item (4)
+on the $\sigma$-finite Borel factors, since the continuous integrand
+is bounded and supported in a bounded box. Linearity of restriction
+and $R_s^{1/4}$ and the norm axioms in $H_s$ give
+$N_{\alpha B}=|\alpha|N_B$ for $\alpha\in\mathbb C$ and
+$N_{B+C}\le N_B+N_C$ for a second such function $C$. Squaring
+and integrating the latter gives
+\[
+ \|B+C\|_{X_\omega}^2\le
+ \|B\|_{X_\omega}^2+2\int N_BN_C\,ds+\|C\|_{X_\omega}^2
+ \le(\|B\|_{X_\omega}+\|C\|_{X_\omega})^2
+\]
+by Lemma~\ref{st:xb-083:holder} at $(2,2,1)$ for the two Borel
+$L^2(ds)$ functions. If $\|B\|_{X_\omega}=0$, then for a.e.\ $s$
+we have $R_s^{1/4}B_s=0$. The unique preimage of zero is zero,
+so $B_s=0$ in $H_s$ for those $s$.
+The chart density is positive, so
+$B(\Psi(s,\cdot))=0$ a.e.\ in $dy$ on those leaves. Applying
+Tonelli again to $|B\circ\Psi|^2$ gives
+$B\circ\Psi=0$ a.e.\ for $ds\,dy$. Continuity and positivity of
+volume on open boxes (item~\ref{st:coarea:bg-spherical-compactness})
+imply $B\circ\Psi=0$ everywhere,
+and surjectivity of $\Psi$ gives $B=0$.
+Thus the norm and its complex completion by
+Lemma~\ref{st:fourier:background-completion}(a) are defined
+using only (S1)--(S3) and the two initial bounds from (S4).
+\end{proof}
+
+\begin{lemma}[Leaves, graph charts and coarea]\label{st:initial-antipodal:leaves}
+Let $u,g,\mathcal K,\varepsilon,C_0$ satisfy (S1)--(S3) of
+Definition~\ref{st:initial-antipodal:setting}, and assume the first
+line of \eqref{repair:initial-antipodal:geometry}. Fix
+$\omega\in\mathbb S^2$ and a Euclidean orthonormal basis $(e_1,e_2)$
+of $\omega^\perp$. Use the leaves, metrics and spectral norms
+of that definition, with $H_s=L^2(P_{s,\omega},\mu_{s,\omega};\mathbb C)$
+for $s\in\mathbb R$. All leafwise assertions hold for every $s$.
+\begin{enumerate}
+\item[(a)] The graph function $F_{s,\omega}(y)=F(s,y)$ of
+Lemma~\ref{st:fm083-1:graph} satisfies $|F_{s,\omega}-s|\le C_0\varepsilon$
+and $|\nabla_y F_{s,\omega}|\le1/3$. The restriction
+$\psi_{s,\omega}=\Psi(s,\cdot)$ is a smooth diffeomorphism
+$\mathbb R^2\to P_{s,\omega}$.
+\item[(b)] The pullback metric obeys
+$\frac14\delta\le\psi_{s,\omega}^*g\le4\delta$.
+The two pulled-back area densities are
+$J_s=(1+|\nabla_yF_{s,\omega}|^2)^{1/2}\in[1,2]$ for $\sigma_{s,\omega}$
+and $\rho=\sqrt{\det(\psi_{s,\omega}^*g)}\in[1/4,4]$ for
+$\mu_{s,\omega}$. On the leaf $d\sigma_{s,\omega}=\varpi\,d\mu_{s,\omega}$
+and $1/4\le\varpi\le4$.
+\item[(c)] $\|v\|_{L^4(P_{s,\omega},\mu_{s,\omega})}
+ \le4\|v\|_{H^1(P_{s,\omega})}$ for $v\in H^1(P_{s,\omega})$.
+\item[(d)] For $v\in H_s$ let $h\in L^2(\mathbb R^2,dy;\mathbb C)$
+be the class of $v_0\circ\psi_{s,\omega}$ for any Borel representative
+$v_0$ of $v$. Then $v\in H^{1/2}(P_{s,\omega})$ if and only if
+$h\in H^{1/2}(\mathbb R^2)$. Assigning $+\infty$ to each norm
+outside its respective domain gives
+\[
+ \tfrac14\|v\|_{H^{1/2}(P_{s,\omega})}
+ \le\|h\|_{H^{1/2}(\mathbb R^2)}
+ \le4\|v\|_{H^{1/2}(P_{s,\omega})}.
+\]
+For every $h\in L^2(\mathbb R^2,dy;\mathbb C)$, with
+$\widehat h=\mathcal A_{-1}h$ in dimension two,
+\[
+ \|h\|_{H^{1/2}(\mathbb R^2)}^2
+  =(2\pi)^{-2}\int(1+|\zeta|^2)^{1/2}|\widehat h(\zeta)|^2\,d\zeta.
+\]
+\item[(e)] For $f\in C_c(\mathbb R^3;\mathbb C)$,
+\[
+ \begin{aligned}
+ \int_{\mathbb R^3}f\,dx
+ &=\int_{\mathbb R}\int_{P_{s,\omega}} f\,m^{-1}\,d\sigma_{s,\omega}\,ds\\
+ &=\int_{\mathbb R}\int_{\mathbb R^2}
+                   (fm^{-1})(\psi_{s,\omega}(y))J_s(y)\,dy\,ds.
+ \end{aligned}
+\]
+\item[(f)] For $G\in H_s$,
+\[
+ \|G\|_{H^{-1/2}(P_{s,\omega})}=
+ \sup_{\substack{v\in H^{1/2}(P_{s,\omega})\\
+                          \|v\|_{H^{1/2}(P_{s,\omega})}\le1}}
+        \left|\int_{P_{s,\omega}}Gv\,d\mu_{s,\omega}\right|
+ \le\|G\|_{H_s}.
+\]
+For $B\in C_c(\mathbb R^3;\mathbb C)$ the negative norm of its
+restriction is finite on every leaf and is Borel as a function of $s$.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:initial-antipodal:setting} (slice chart and metric bounds);
+Lemma~\ref{st:fm083-1:graph} (global diffeomorphism and Jacobian);
+Proposition~\ref{sc:coarea:volume}(ii),(iii),(v) (induced area);
+Remark~\ref{st:coarea:background}, items~\ref{bg:029:1}, \ref{bg:029:2},
+\ref{bg:029:4} and~\ref{st:coarea:bg-spherical-calculus}
+(Euclidean substitution and product integration);
+Lemma~\ref{st:fm004-1:product-volume} (split coordinates);
+Lemma~\ref{st:backward-tails:leaf-bounds} (chart norms);
+Definition~\ref{st:fm074-1:leaf-scale} (scalar form and extended norms);
+Lemma~\ref{st:fg074-1:plane-classes} (Euclidean domain and norm);
+Lemma~\ref{st:fm074-1:angular-frequency} (frequency change);
+Lemma~\ref{st:xb-083:holder} (integrability of the pairing);
+Lemmas~\ref{st:backward-tails:form-interpolation} (dual norm and
+variational formula), \ref{st:backward-tails:leaf-measurability}
+(Borel leaf norm).}
+\begin{proof}
+(a) The first line of (S4) gives the two initial bounds of
+Definition~\ref{st:initial-antipodal:setting} since the three
+summands are nonnegative. Thus its chart and metric bounds apply.
+Lemma~\ref{st:fm083-1:graph} at $a=C_0\varepsilon\le1/4$ gives
+$|F(s,y)-s|\le a$ and $|\nabla_y F(s,y)|\le a/(1-a)\le1/3$.
+The slice chart of the definition gives $\psi_{s,\omega}=\psi_s$ with
+$\pi_\omega\psi_s(y)=y$ for all $y$ and $\psi_s(\pi_\omega x)=x$
+for every $x\in P_{s,\omega}$, with both maps smooth.
+
+(b) The coordinate tangent vectors are $e_i+(\partial_{y_i}F)\omega$.
+For $r_i=\partial_{y_i}F$ the Euclidean Gram determinant is
+$(1+r_1^2)(1+r_2^2)-r_1^2r_2^2=1+|\nabla_yF|^2$.
+The metric bounds give $\tfrac12 I\le b_s\le\tfrac{20}{9}I$ and
+$1/2\le\rho_s\le20/9$. The Euclidean and induced
+$g$ metrics restricted to this embedded surface are smooth and
+positive definite. For each of them Proposition~\ref{sc:coarea:volume}(v)
+gives the Borel area measure, taken on the leaf and pushed forward
+by the inclusion when viewed in the ambient space. Part (ii) in the
+global chart gives densities $J=J_s\in[1,\sqrt{10/9}]\subset[1,2]$
+and $\rho=\rho_s$. In a Euclidean orthonormal tangent basis $(E_1,E_2)$ the
+coordinate tangent vectors form an invertible matrix $M$.
+The Euclidean Gram determinant is $(\det M)^2$ and the induced
+one is $(\det M)^2\det[g(E_i,E_j)]$, so $J/\rho=\varpi\circ\psi_s$.
+Thus pushing $J\,dy=(\varpi\circ\psi_s)\rho\,dy$ forward by
+$\psi_s$ gives the area identity. The density bounds give
+$9/20\le J/\rho\le4$ everywhere in the global chart.
+
+(c) By (a), (b), the smooth Riemannian surface
+$(P_{s,\omega},\gamma_s)$, global chart inverse $\psi_s$ and
+$D=20/9$ satisfy Definition~\ref{st:fm074-1:leaf-scale}.
+The measure is $(\psi_s)_*(\rho\,dy)=\mu_{s,\omega}$ and the
+scalar energy uses precisely $\snabla$ on the complex pivot $H_s$.
+For $v\in V_s=H^1(P_{s,\omega})$,
+Lemma~\ref{st:backward-tails:leaf-bounds} gives
+\[
+ \|v\|_{L^4(\mu_{s,\omega})}^4
+ \le 2D^4\|v\|_{H_s}^2\|\snabla v\|_{L^2(\mu_{s,\omega})}^2
+ \le 2D^4\|v\|_{V_s}^4 ,
+\]
+since the sum of the two squared norms is $\|v\|_{V_s}^2$.
+Take fourth roots and use $2^{1/4}D<4$.
+
+(d) For $v\in H_s$ the chart integral and $\rho\ge1/2$ give
+\[
+ \int |v_0\circ\psi_s|^2\,dy
+ \le 2\int |v_0\circ\psi_s|^2\rho\,dy=2\|v\|_{H_s}^2.
+\]
+The composition is Borel. Applying this bound to the difference
+of two representatives gives the same $L^2(dy)$ class $h$.
+Apply Lemma~\ref{st:backward-tails:leaf-bounds} with the data
+of (c) and $\beta=1/2$. It identifies the two domains under
+pullback and gives the comparison with constants $D^{-1},D$.
+On the domain the leaf norm is $\|k\|_{H_s}$ for the unique
+$k\in H_s$ with $v=R_s^{1/4}k$, and $1/4\le D^{-1}$, $D\le4$.
+Outside the domain both norms are $+\infty$ and all the
+comparison factors are strictly positive.
+
+For arbitrary $h\in L^2(dy;\mathbb C)$ choose a Borel representative
+$g_h$ of its Fourier class $\mathcal Fh$ in the $2\pi$ convention.
+Lemma~\ref{st:fg074-1:plane-classes} for complex scalars on
+$\mathbb R^2$ at order $1/2$ identifies membership with
+$(1+4\pi^2|\xi|^2)^{1/4}g_h\in L^2(d\xi)$ and gives its
+$L^2$ norm as the plane norm. Thus the first equality below
+also holds when the integral is infinite.
+Lemma~\ref{st:fm074-1:angular-frequency} with $d=2$ and sign $-1$
+gives $\widehat h=[\zeta\mapsto g_h(\zeta/(2\pi))]$ on $L^2$.
+Apply item~\ref{bg:029:1} on $\mathbb R^2$ with Borel Lebesgue
+measure to $\zeta\mapsto\zeta/(2\pi)$. The source is the Borel
+whole space, the map is bijective and its derivative within that
+source is $(2\pi)^{-1}I$ everywhere. The absolute determinant is
+$(2\pi)^{-2}$. The nonnegative identity gives
+\[
+ \begin{aligned}
+ \|h\|_{H^{1/2}}^2
+ &=\int (1+4\pi^2|\xi|^2)^{1/2}|g_h(\xi)|^2\,d\xi\\
+ &=(2\pi)^{-2}\int(1+|\zeta|^2)^{1/2}
+                            |g_h(\zeta/(2\pi))|^2\,d\zeta .
+ \end{aligned}
+\]
+
+(e) The columns of $\mathrm d\Psi$ are $(\partial_sF)\omega$ and
+$e_i+(\partial_{y_i}F)\omega$, $i=1,2$. By determinant multilinearity
+and orthonormality, $|\det\mathrm d\Psi|=\partial_sF=1/(p\cdot\omega)$.
+The graph lemma also gives $J_s=m/(p\cdot\omega)$ with $p,m$ evaluated
+at the graph point. Identify the source $(s,y_1,y_2)$ and target
+with the same Euclidean space and its fixed additive Haar measure,
+Borel Lebesgue volume. The source set is the whole space, hence Borel,
+and the smooth $\Psi$ supplies the derivative within it at every point.
+It is a bijection. The compactly supported continuous $f$ is a Borel
+integrable function into the real Banach space $\mathbb C$.
+Item~\ref{bg:029:2} gives integrability of $(f\circ\Psi)|\det\mathrm d\Psi|$
+on the source and equality of its integral with that of $f$ on
+the image, both restrictions being to the whole space. The
+determinant factor acts by real scalar multiplication.
+Lemma~\ref{st:fm004-1:product-volume} with dimensions $1,2$
+identifies source volume with $ds\otimes dy$ in these coordinates.
+The product integrand is Borel. Apply
+item~\ref{bg:029:4} to the two $\sigma$-finite Lebesgue factors
+$ds$ and $dy$ and substitute $|\det\mathrm d\Psi|=J_s/(m\circ\Psi)$.
+For each fixed $s$ the section has compact support in $y$, since
+$\Psi^{-1}(\operatorname{supp}f)$ is compact. Apply the chart
+formula in (b) to the positive and negative parts of the real
+and imaginary components of $fm^{-1}$ on that leaf. Their chart
+integrals are finite by compact support, continuity and $J_s\le2$.
+Recombining gives the leaf integral with measure $\sigma_{s,\omega}$.
+
+(f) Use Lemma~\ref{st:backward-tails:form-interpolation} at
+$\theta=1/2$ for the closed nonnegative scalar form of (c)
+with dense domain $V_s$ in $H_s$ and resolvent $R_s$.
+On the smooth compactly supported scalar core of
+Definition~\ref{st:fm074-1:leaf-scale}, conjugation commutes with the
+coordinate derivatives and preserves their squared length because
+the inverse metric is real. It preserves the pivot norm as well.
+For a form-norm Cauchy sequence of core functions representing
+$w\in V_s$, the conjugate sequence is form-norm Cauchy with the same
+norms and its pivot limit is $\overline w$. Thus conjugation is an
+isometry of $V_s$ and of $H_s$, with inverse itself. For $v\in H_s$
+and $t>0$ the substitution $w\mapsto\overline w$ therefore gives
+\[
+ \inf_{w\in V_s}\bigl(\|\overline v-w\|_{H_s}^2+t^2\|w\|_{V_s}^2\bigr)
+ =\inf_{w\in V_s}\bigl(\|v-w\|_{H_s}^2+t^2\|w\|_{V_s}^2\bigr).
+\]
+Both infima are Borel in $t$ by the interpolation lemma.
+Integrating against $t^{-2}\,dt$ on $(0,\infty)$ gives
+\[
+ \kappa_{1/2}\|\overline v\|_{H^{1/2}}^2
+ =\kappa_{1/2}\|v\|_{H^{1/2}}^2
+\]
+in the extended nonnegative reals, with $0<\kappa_{1/2}<\infty$
+and the norm of the unique $R_s^{1/4}$ preimage on its range.
+Consequently conjugation preserves finiteness and the finite
+norm, hence maps the unit ball onto itself. For $G\in H_s$
+and $v$ in this ball, both factors belong to $H_s$, so their
+product is absolutely integrable by Lemma~\ref{st:xb-083:holder}
+at $(2,2,1)$ for Borel representatives with measure $\mu_{s,\omega}$.
+In the dual formula use the test $\overline v$. Then
+$\langle G,\overline v\rangle_{H_s}=\int Gv\,d\mu_{s,\omega}$
+and the supremum is $\|R_s^{1/4}G\|_{H_s}\le\|G\|_{H_s}$.
+The Borel claim follows from Lemma~\ref{st:backward-tails:leaf-measurability}
+with $Y=\Psi$, $u=u(\cdot,\omega)$, and $D=20/9$ from (b).
+Its submersion hypothesis holds since $p\cdot\omega\ge3/4$.
+For each fixed $s$, the restriction of $B$ has compact support
+because the leaf is closed, and hence finite $L^2$ norm by (b).
+\end{proof}
+
+\begin{lemma}[Leaf multipliers]\label{st:initial-antipodal:multipliers}
+Let the phase data be as in Definition~\ref{st:initial-antipodal:setting}.
+Fix $\omega\in\mathbb S^2$ and $s\in\mathbb R$. In (a) and (c) let
+$c,c'\in C^1(\mathbb R^3;\mathbb C)$ be bounded, with $[c]_{s,\omega}$
+and $[c']_{s,\omega}$ finite. Then:
+\begin{enumerate}
+\item[(a)] $[cc']_{s,\omega}\le[c]_{s,\omega}[c']_{s,\omega}$;
+\item[(b)] for $\alpha\in\mathbb N^3$, $|\alpha|=r\ge1$: $\|d^\alpha\|_\infty\le(C_0\varepsilon)^r$ and $[d^\alpha]_\omega\le(r+1)C_0(C_0\varepsilon)^{r-1}$;
+\item[(c)] $\|cv\|_{H^{1/2}(P_{s,\omega})}\le4[c]_{s,\omega}\|v\|_{H^{1/2}(P_{s,\omega})}$ and $\|cF\|_{H^{-1/2}(P_{s,\omega})}\le4[c]_{s,\omega}\|F\|_{H^{-1/2}(P_{s,\omega})}$ for $v\in H^{1/2}(P_{s,\omega})$, $F\in L^2(P_{s,\omega})$; if $[c]_\omega<\infty$, then $\|cB\|_{X_\omega}\le4[c]_\omega\|B\|_{X_\omega}$ for $B\in C_c(\mathbb R^3;\mathbb C)$;
+\item[(d)] $\|B\|_{X_\omega}\le2C_0^{1/2}\|B\|_{L^2(\mathbb R^3)}$ for $B\in C_c(\mathbb R^3;\mathbb C)$.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:initial-antipodal:setting} (induced area,
+scalar form, brackets and (S4), (S5));
+Lemmas~\ref{st:initial-antipodal:leaves}(a),(b),(e),(f) (graph,
+area, coarea and dual norm), \ref{st:backward-tails:leaf-bounds}
+(complex leaf multiplier);
+Remark~\ref{st:coarea:background},
+item~\ref{st:coarea:bg-spherical-calculus} (product rule);
+Remark~\ref{st:initial-antipodal:background}(4),(6)
+(section measurability and product norms).}
+\begin{proof}
+(a) Fix an orthonormal basis of $\omega^\perp$. The phase data
+include (S1)--(S3) and the first line of (S4), so
+Lemma~\ref{st:initial-antipodal:leaves} applies for every $s$.
+Write $\|\,\cdot\,\|_{p,s}$ for the $L^p$ norm on $P_{s,\omega}$
+with Borel area $\mu_{s,\omega}=(\psi_s)_*(\rho_s\,dy)$, using
+the essential supremum for $p=\infty$. Restrict ambient functions
+before taking these norms.
+Differentiate the two $C^1$ restrictions in the leaf chart
+using complex multiplication as a real bilinear map. Taking lengths
+in the inverse metric gives
+$|\snabla(cc')|\le |c||\snabla c'|+|c'||\snabla c|$.
+These scalar lengths are continuous, hence measurable. Apply
+background item (6) to them for $\mu_{s,\omega}$ with exponents
+$(\infty,4,4)$, using finiteness of both brackets. Together with
+the essential supremum bound this gives
+\[
+ [cc']_{s,\omega}
+ \le\|c\|_{\infty,s}\|c'\|_{\infty,s}+
+      \|c\|_{\infty,s}\|\snabla c'\|_{4,s}+
+      \|c'\|_{\infty,s}\|\snabla c\|_{4,s}
+ \le[c]_{s,\omega}[c']_{s,\omega}.
+\]
+This also proves finiteness of the product bracket.
+
+(b) Write $d^\alpha$ as a product of $r$ factors, with
+$d_i$ occurring $\alpha_i$ times. The sup bound follows by
+$|d_i|\le C_0\varepsilon$. Differentiating the product inserts
+one factor $\snabla d_i=\snabla p_i$ in each of $r$ terms.
+The other $r-1$ factors are bounded by $C_0\varepsilon$.
+Using (S5) and $\varepsilon\le1$ gives
+\[
+ [d^\alpha]_{s,\omega}\le(C_0\varepsilon)^r+
+       r(C_0\varepsilon)^{r-1}C_0
+ \le (r+1)C_0(C_0\varepsilon)^{r-1}.
+\]
+The bound is independent of $s$, so it also bounds $[d^\alpha]_\omega$.
+
+(c) Use Lemma~\ref{st:backward-tails:leaf-bounds} on the smooth
+surface $(P_{s,\omega},\gamma_s)$ with global chart inverse $\psi_s$
+from part (a) of the leaves lemma. By
+Definition~\ref{st:initial-antipodal:setting},
+$D^{-1}I\le b_s\le DI$ with $D=20/9$. The scalar form uses the
+same inverse metric on differentials and the same complex space
+$H_s=L^2(P_{s,\omega},\mu_{s,\omega};\mathbb C)$, hence the same
+resolvent $R_s$. In particular the positive half-order space in
+the lemma is $\operatorname{ran}R_s^{1/4}$, with norm
+$\|h\|_{H_s}$ for the unique $h$ such that $v=R_s^{1/4}h$.
+The restriction of $c$ is $C^1$ on the smooth leaf and its
+$L^\infty$ norm and induced
+gradient $L^4$ norm are finite by the bracket hypothesis. For both
+$\sigma=1/2$ and $\sigma=-1/2$ the multiplier norm is bounded by
+\[
+ \|c\|_{\infty,s}+2^{1/4}D\|\snabla c\|_{4,s}
+ \le 4[c]_{s,\omega}.
+\]
+In particular $cv$ belongs to the positive domain whenever $v$ does.
+At negative order the continuous extension agrees on $F\in H_s$
+with $cF\in H_s$ since $c$ is bounded. Its estimate there reads
+\[
+ \|R_s^{1/4}(cF)\|_{H_s}
+ \le4[c]_{s,\omega}\|R_s^{1/4}F\|_{H_s}.
+\]
+For $B\in C_c(\mathbb R^3;\mathbb C)$ both $B$ and $cB$ are
+continuous with compact support. Their restrictions to the closed
+leaf pull back by $\psi_s$ to continuous functions of compact
+support, hence lie in $H_s$ since $\rho_s\le D$. Their negative
+norms are Borel in $s$ by part (f) of the leaves lemma.
+When $[c]_\omega$ is finite, apply the last display
+to $F=B|_{P_{s,\omega}}$, replace $[c]_{s,\omega}$ by $[c]_\omega$,
+square and integrate in $ds$ to get the $X_\omega$ estimate.
+
+(d) Part (f) of the leaves lemma bounds the squared integrand
+by $\|B\|_{2,s}^2$. By part (b) of that lemma,
+$d\mu_{s,\omega}=\varpi^{-1}d\sigma_{s,\omega}$.
+Apply part (e) to $f=|B|^2m\varpi^{-1}$, viewed as complex valued.
+It is continuous and supported in $\operatorname{supp}B$ since
+$m,\varpi$ are smooth and positive. The chart integrand in (e)
+is continuous and nonnegative with support in the compact set
+$\Psi^{-1}(\operatorname{supp}B)$. Background item (4) on the
+$\sigma$-finite Borel factors $ds,dy$ thus makes the inner
+integral measurable and integrable in $s$.
+Using $\varpi^{-1}\le4$ and $m\le C_0$ gives
+\[
+ \begin{aligned}
+ \|B\|_{X_\omega}^2
+  &\le\int_{\mathbb R}\int_{P_{s,\omega}}
+                      |B|^2\varpi^{-1}\,d\sigma_{s,\omega}\,ds\\
+  &=\int_{\mathbb R^3}|B|^2m\varpi^{-1}\,dx
+   \le4C_0\|B\|_2^2 .
+ \end{aligned}
+\]
+\end{proof}
+
+\begin{lemma}[Third derivatives of the phase]\label{st:initial-antipodal:third}
+Assume Definition~\ref{st:initial-antipodal:setting}. For each $\omega\in\mathbb S^2$, the array
+$G(\cdot,\omega)\in C_c(\mathbb R^3;\mathbb R^{3\times3\times3})$
+given below satisfies, for all $i,j,k\in\{1,2,3\}$ pointwise on
+$\mathbb R^3$,
+\begin{equation}
+ \partial_i\partial_jp_k=n_in_jn_k\,(n\cdot\nabla q)+G_{ijk},\qquad
+ \|G\|_2\le6C_0^2\varepsilon,
+ \label{repair:initial-antipodal:second-p}
+\end{equation}
+where $G_{ijk}=n_k\bigl(n_j(P\nabla q)_i+q\,\partial_in_j+\partial_iw_j\bigr)+\partial_jm\,\partial_in_k+\partial_im\,\partial_jn_k+m\,\partial_i\partial_jn_k$; $G$ vanishes outside $\mathcal K$.
+\end{lemma}
+\uses{Definition~\ref{st:initial-antipodal:setting}(S2)--(S4)
+(support and sizes); Remark~\ref{st:initial-antipodal:background}(6)
+(H\"older); Remark~\ref{st:coarea:background},
+item~\ref{st:coarea:bg-spherical-calculus} (product and chain rules).}
+\begin{proof}
+From the definitions,
+$\nabla m=qn+w$ and $\nabla q=(n\cdot\nabla q)n+P\nabla q$.
+At fixed $\omega$, $p$ is smooth and $p\cdot p>0$ by (S3)--(S4).
+The positive-real power rule of item~\ref{st:coarea:bg-spherical-calculus}
+applied at exponent $1/2$ gives smoothness of $m=(p\cdot p)^{1/2}$.
+The same rule with exponent $-1$ gives smoothness of $m^{-1}$ and
+hence of $n,q,P,w$ by differentiation and products. In particular
+the product rule of that item applied to $q n_j$ is legitimate.
+Differentiating $\partial_jm=q n_j+w_j$ in $x_i$ gives
+\[
+ \begin{aligned}
+ \partial_i\partial_jm
+   &=(\partial_iq)n_j+q\partial_in_j+\partial_iw_j\\
+   &=n_in_j(n\cdot\nabla q)+n_j(P\nabla q)_i+q\partial_in_j+\partial_iw_j .
+ \end{aligned}
+\]
+Differentiating $p_k=mn_k$ twice,
+\[
+ \partial_i\partial_jp_k=(\partial_i\partial_jm)\,n_k+\partial_jm\,\partial_in_k+\partial_im\,\partial_jn_k+m\,\partial_i\partial_jn_k ,
+\]
+which is \eqref{repair:initial-antipodal:second-p} with the stated $G$. Differentiating $m^2=p\cdot p$ and dividing by $2m>0$ gives
+$\partial_jm=n\cdot\partial_jp$, so
+$\sum_j|\partial_jm|^2\le\sum_j|\partial_jp|^2$ by finite
+Cauchy--Schwarz. With the square-sum convention, the length of a
+tensor product is the product of lengths because the sums of
+squares factor. Thus $|n|=1$, the triangle inequality and
+H\"older with exponents $4,4,2$ give
+\[
+ \begin{aligned}
+ \|G\|_2&\le\|P\nabla q\|_2+\|q\|_4\|\nabla n\|_4+\|\nabla w\|_2\\
+   &\quad+2\|\nabla p\|_4\|\nabla n\|_4+\|m\|_\infty\|\nabla^2n\|_2\\
+ &\le 2C_0\varepsilon+3C_0^2\varepsilon^2+C_0^2\varepsilon
+ \le6C_0^2\varepsilon .
+ \end{aligned}
+\]
+The second line uses (S4), and the last uses (S3).
+Outside $\mathcal K$, $p=\omega$, $m=1$ and $n=\omega$; there
+$q=w=0$ and all spatial derivatives of these fields vanish.
+The formula for $G$ is smooth everywhere and vanishes on that
+open complement.
+\end{proof}
+
+\begin{remark}[Reversed phase]\label{st:initial-antipodal:signed}
+Let $u^-(x,\omega)=-u(x,-\omega)$. Then $p^-(x,\omega)=-p(x,-\omega)$, $m^-(x,\omega)=m(x,-\omega)$, $n^-(x,\omega)=-n(x,-\omega)$, $q^-(x,\omega)=-q(x,-\omega)$, $(n^-\cdot\nabla q^-)(x,\omega)=(n\cdot\nabla q)(x,-\omega)$, $P^-=P(\cdot,-\omega)$, $w^-(x,\omega)=w(x,-\omega)$, $d^-(x,\omega)=-d(x,-\omega)$, $\varpi^-(x,\omega)=\varpi(x,-\omega)$, $P^-_{s,\omega}=P_{-s,-\omega}$, and $u^-(x,\omega)=x\cdot\omega$ for $x\notin\mathcal K$. Hence (S1)--(S5) hold for $u^-$ with the same $g,\mathcal K,\varepsilon,C_0$, and all statements of this section apply to $u^-$.
+\end{remark}
+
+\subsection{A direct misaligned-output theorem}
+\label{repair:initial-antipodal:misaligned}
+
+\begin{definition}[Amplitudes]\label{st:initial-antipodal:amplitude}
+Fix the phase data of Definition~\ref{st:initial-antipodal:setting}.
+A scalar amplitude consists of a function $A\colon\mathbb R^3\times\mathbb S^2\to\mathbb C$ whose $x$-derivatives of order $\le2$ are continuous on $\mathbb R^3\times\mathbb S^2$, together with a bounded Borel function $A_\infty\colon\mathbb S^2\to\mathbb C$ with $A(x,\omega)=A_\infty(\omega)$ for $x\notin\mathcal K$, and numbers $D_A,E_A\ge0$ with
+\begin{gather}
+ \sup_{x,\omega}|A-A_\infty|\le E_A,\qquad
+ \sup_{x,\omega}|A|+\sup_{s,\omega}\|\snabla A(\cdot,\omega)\|_{L^4(P_{s,\omega})}\le D_A,\notag\\
+ \sup_\omega\Bigl(\|\nabla A(\cdot,\omega)\|_4+\max_{i,j}\|\partial_i\partial_jA(\cdot,\omega)\|_{X_\omega}\Bigr)\le E_A,
+ \qquad L_A=E_A+\varepsilon D_A .
+ \label{repair:initial-antipodal:amplitude-packet}
+\end{gather}
+The norms in the packet are in $dx$, in the indicated leaf area
+$\mu_{s,\omega}$, and in $X_\omega$ of the phase data. Every
+positive-order spatial derivative in the packet is continuous
+and vanishes outside $\mathcal K$. The exterior value is uniquely
+defined and continuous, since $A_\infty=A(x_*,\cdot)$ at any one
+$x_*\notin\mathcal K$. In particular $\|A_\infty\|_\infty\le D_A$
+and $[A(\cdot,\omega)]_\omega\le D_A$.
+For an amplitude with values in $\mathbb C^M$, $M\ge1$ an integer,
+require $M$ scalar amplitudes with the same phase data and take
+$D_A,E_A$ to be the maxima of their sizes. The operator claims
+for such data are read on each scalar component.
+\end{definition}
+\uses{Definition~\ref{st:initial-antipodal:setting} (measures and
+coefficient norms).}
+
+\begin{lemma}[Examples and algebra of amplitudes]\label{st:initial-antipodal:examples}
+Let the phase data be as in Definition~\ref{st:initial-antipodal:setting}.
+All amplitudes below are scalar and use these data.
+\begin{enumerate}
+\item[(a)] $A=1$ is an amplitude with $A_\infty=1$, $E_A=0$, $D_A=1$, $L_A=\varepsilon$.
+\item[(b)] For $i\in\{1,2,3\}$, $A=n_i$ is an amplitude with $A_\infty(\omega)=\omega_i$, $D_A=2C_0$, $E_A=3C_0^{3/2}\varepsilon$, so $L_A\le5C_0^{3/2}\varepsilon$.
+\item[(c)] Let $C_b\ge0$, let $b=b_0(\omega)+r(x,\omega)$ have
+continuous spatial derivatives of orders $0,1,2$ jointly in
+$(x,\omega)$. Let $b_0:\mathbb S^2\to\mathbb C$ be bounded Borel,
+and let $r$ vanish outside $\mathcal K$. Assume that the joint
+pointwise suprema obey $\|r\|_\infty\le C_b\varepsilon$ and
+$\|b\|_\infty\le C_b$, and
+\[
+ \sup_\omega\Bigl(\|\nabla b\|_4+
+       \sup_s\|\snabla b\|_{L^4(P_{s,\omega})}
+       +\sum_{i,j=1}^3\|\partial_i\partial_jb\|_{X_\omega}\Bigr)
+ \le C_b\varepsilon .
+\]
+Then $b$ is an amplitude with $A_\infty=b_0$, $E_A=C_b\varepsilon$,
+$D_A=C_b(1+\varepsilon)$. If $b_0=0$ and
+$\|b\|_\infty\le C_b\varepsilon$, one may take
+$D_A=2C_b\varepsilon$, $L_A\le3C_b\varepsilon$.
+\item[(d)] If $A,B$ are amplitudes, then $AB$ is an amplitude with $(AB)_\infty=A_\infty B_\infty$, $D_{AB}=D_AD_B$, $E_{AB}=5(D_AE_B+D_BE_A)+4C_0^{1/2}E_AE_B$.
+\item[(e)] If $A$ is an amplitude with $|A|\ge a_0>0$ on $\mathbb R^3\times\mathbb S^2$, then $A^{-1}$ is an amplitude with $(A^{-1})_\infty=A_\infty^{-1}$, $D_{A^{-1}}=a_0^{-1}+a_0^{-2}D_A$, $E_{A^{-1}}=a_0^{-2}E_A+4(a_0^{-1}+a_0^{-2}D_A)^2E_A+4C_0^{1/2}a_0^{-3}E_A^2$.
+\end{enumerate}
+\end{lemma}
+\uses{Definitions~\ref{st:initial-antipodal:setting} (leaf norms and
+(S2)--(S5)) and \ref{st:initial-antipodal:amplitude} (size bounds);
+Lemma~\ref{st:initial-antipodal:multipliers}
+(a), (c), (d) (products, weak multiplication and ambient $L^2$ control);
+Remark~\ref{st:initial-antipodal:background}(6) (H\"older);
+Remark~\ref{st:coarea:background},
+item~\ref{st:coarea:bg-spherical-calculus} (product and chain rules).}
+\begin{proof}
+For bounded $F:\mathbb R^3\times\mathbb S^2\to\mathbb C$ of
+class $C^1$ in space write
+\[
+ U(F)=\sup_{x,\omega}|F(x,\omega)|,\qquad
+ V(F)=\sup_{s,\omega}
+   \|\snabla F(\cdot,\omega)\|_{L^4(P_{s,\omega},\mu_{s,\omega})}.
+\]
+Here the differential is taken after restriction and measured
+with the inverse induced metric. The essential supremum on each
+leaf is at most $U(F)$, so when $V(F)<\infty$ we have
+$[F(\cdot,\omega)]_\omega\le U(F)+V(F)$.
+The packet bounds this sum by $D_F$ for an amplitude $F$.
+
+(a) The background is $1$ and both spatial derivatives vanish, which
+gives the claimed sizes in \eqref{repair:initial-antipodal:amplitude-packet}.
+
+(b) By (S2), $n_i=\omega_i$ outside $\mathcal K$, so its spatial
+derivatives vanish there. They are jointly continuous since
+$n=p/m$ is smooth with $m>0$. The defect supremum is at most
+$C_0\varepsilon$ by (S4). The pointwise bound $|n_i|\le1$ and
+the leaf gradient bound of (S5) give $U(n_i)+V(n_i)\le1+C_0\le2C_0$.
+At each $\omega$ regard the real second derivatives as complex
+$C_c$ functions. Each has $L^2(dx)$ norm at most $\|\nabla^2 n\|_2$
+by the square-sum convention. By (S4) and
+Lemma~\ref{st:initial-antipodal:multipliers}~(d),
+\[
+ \|\nabla n_i\|_4+\max_{j,l}\|\partial_j\partial_l n_i\|_{X_\omega}
+ \le C_0\varepsilon+2C_0^{1/2}\|\nabla^2n\|_2
+ \le 3C_0^{3/2}\varepsilon .
+\]
+Thus $D_A=2C_0$ and $E_A=3C_0^{3/2}\varepsilon$ suffice, and
+$E_A+\varepsilon D_A\le5C_0^{3/2}\varepsilon$.
+
+(c) Each left side in the packet is bounded by the stated hypothesis
+using $\max_{i,j}a_{ij}\le\sum_{i,j}a_{ij}$ for $a_{ij}\ge0$ and
+$V(b)\le C_b\varepsilon$.
+If $U(b)\le C_b\varepsilon$, then
+$U(b)+V(b)\le2C_b\varepsilon$ and
+$L_A\le C_b\varepsilon+2C_b\varepsilon^2\le3C_b\varepsilon$ by (S3).
+
+(d) Use the product rule of item~\ref{st:coarea:bg-spherical-calculus}
+for multiplication in $\mathbb C$, a continuous real bilinear map.
+At each fixed $\omega$ both factors are $C^2$ in $x$, with
+jointly continuous derivatives. In a smooth leaf chart their
+restrictions are $C^2$ as well. The product has the stated exterior
+value, and its derivatives of orders at most two are jointly continuous
+by the product rule. Use background item (6) with $(\infty,4,4)$
+on the continuous scalar lengths of the factors and their induced
+gradients for $\mu_{s,\omega}$. The packet gives finite norms
+uniformly. Taking the two suprema separately gives
+\[
+ \begin{aligned}
+ U(AB)+V(AB)
+  &\le U(A)U(B)+U(A)V(B)+U(B)V(A)\\
+  &\le (U(A)+V(A))(U(B)+V(B))\le D_A D_B .
+ \end{aligned}
+\]
+The second inequality adds the nonnegative product $V(A)V(B)$.
+View exterior values as constant in $x$. Since $U(A_\infty)\le D_A$
+from the exterior identity,
+\[
+ U(AB-A_\infty B_\infty)
+ =U((A-A_\infty)B+A_\infty(B-B_\infty))
+ \le E_AD_B+D_AE_B .
+\]
+The ambient gradient is bounded in $L^4$ by
+$D_A\|\nabla B\|_4+D_B\|\nabla A\|_4$. By the second product rule,
+\[
+ \partial_i\partial_j(AB)=A\partial_i\partial_jB+B\partial_i\partial_jA+
+                       \partial_iA\,\partial_jB+\partial_jA\,\partial_iB .
+\]
+All differentiated factors vanish outside $\mathcal K$. The first two
+terms are bounded in $X_\omega$ by
+$4D_A\|\partial_i\partial_jB\|_{X_\omega}
++4D_B\|\partial_i\partial_jA\|_{X_\omega}$ by
+Lemma~\ref{st:initial-antipodal:multipliers}~(c). For each remaining term use part (d) of that lemma, followed
+by H\"older at exponents $4,4,2$. Its norm is at most
+$2C_0^{1/2}\|\nabla A\|_4\|\nabla B\|_4$, giving total at most
+$4C_0^{1/2}E_AE_B$. Adding the gradient uses
+$\|\nabla A\|_4+4\max_{i,j}\|\partial_i\partial_jA\|_{X_\omega}\le4E_A$
+and its counterpart for $B$. The claimed $E_{AB}$ bounds both
+requirements of the packet.
+
+(e) The exterior value satisfies $|A_\infty|\ge a_0$. At each fixed
+$\omega$, write $A^{-1}=\overline A(|A|^2)^{-1}$. Conjugation is real
+linear, and $|A|^2=A\overline A\ge a_0^2$. The product and
+positive-real power rules of item~\ref{st:coarea:bg-spherical-calculus}
+give the two spatial derivatives of the inverse with joint continuity.
+The inverse has the stated exterior value and the difference-of-inverses
+identity gives
+\[
+ U(A^{-1}-A_\infty^{-1})\le a_0^{-2}E_A .
+\]
+Differentiating $AA^{-1}=1$ gives $\partial A^{-1}=-A^{-2}\partial A$
+in each ambient or leaf coordinate. Thus $U(A^{-1})\le a_0^{-1}$
+and $V(A^{-1})\le a_0^{-2}V(A)\le a_0^{-2}D_A$, giving
+the asserted $D_{A^{-1}}$. The ambient bound is
+$\|\nabla A^{-1}\|_4\le a_0^{-2}E_A$. A second derivative gives
+\[
+ \partial_i\partial_j A^{-1}
+    =-A^{-2}\partial_i\partial_j A+2A^{-3}\partial_iA\,\partial_jA .
+\]
+By Lemma~\ref{st:initial-antipodal:multipliers}(a) on each leaf,
+$[A^{-2}]_\omega\le [A^{-1}]_\omega^2\le D_{A^{-1}}^2$.
+Apply part (c) to the bounded $C^1$ multiplier $A^{-2}$ and
+$\partial_i\partial_j A\in C_c$ at fixed $\omega$.
+The first term in $X_\omega$ has norm at most $4D_{A^{-1}}^2E_A$.
+For the second, the differentiated factors are continuous and
+supported in $\mathcal K$. Part (d) and item (6) with $(4,4,2)$
+in $dx$ bound its norm by
+\[
+ 4C_0^{1/2}a_0^{-3}\|\partial_i A\|_4\|\partial_j A\|_4
+ \le 4C_0^{1/2}a_0^{-3}E_A^2 .
+\]
+The sum with the gradient bound is
+$E_{A^{-1}}$ in the statement.
+\end{proof}
+
+\begin{lemma}[Fourier transform of a compact spatial defect]
+\label{st:fm083-1:compact-kernel}
+Let $\mathcal K\subset\mathbb R^3$ be compact and
+$R:\mathbb R^3\times(0,\infty)\times\mathbb S^2\to\mathbb C$
+be continuous, zero off $\mathcal K$ in $x$, and satisfy
+$|R(x,\lambda,\omega)|\le M_H$ for $0<\lambda\le H$, where
+$H>0$ and $0\le M_H<\infty$. Put
+$K(\eta,\lambda,\omega)=\int e^{-i\eta\cdot x}R(x,\lambda,\omega)\,dx$.
+On $0<\lambda\le H$ it is continuous in all its variables. For
+bounded Borel $b:\mathbb R^3\times\mathbb R^3\to\mathbb C$
+vanishing when $|\xi|>H$, the function
+$k_b(\eta,\xi)=b(\eta,\xi)K(\eta,|\xi|,\widehat\xi)$, set to zero
+at $\xi=0$ and outside the input ball, satisfies
+\[
+ \begin{aligned}
+ \|k_b\|_{L^2(d\eta\,d\xi)}^2
+ &\le (2\pi)^3\sup|b|^2
+    \int_{|\xi|\le H}\|R(\cdot,|\xi|,\widehat\xi)\|_{L^2(dx)}^2\,d\xi\\
+ &\le (2\pi)^3\sup|b|^2\tfrac43\pi H^3 |\mathcal K|M_H^2 .
+ \end{aligned}
+\]
+The integrand in the right-hand integral is set to zero at $\xi=0$.
+Here $|\mathcal K|$ is Lebesgue volume. The operator with
+Fourier transform $\int k_b(\eta,\xi)h(\xi)\,d\xi$ for
+$h\in L^2(d\xi)$ is Hilbert--Schmidt from $L^2(d\xi)$ to
+$L^2(dx)$ with norm $(2\pi)^{-3/2}\|k_b\|_2$.
+\end{lemma}
+\uses{Remark~\ref{st:initial-antipodal:background}(4),(5),(7)
+(product integration, dominated convergence and unit modulus);
+Proposition~\ref{sc:coarea:polar} (ball volume);
+Lemma~\ref{st:fm074-1:angular-frequency} (integral representative,
+bijectivity and Plancherel);
+Remark~\ref{st:initial-antipodal:background}(3) (kernel norm).}
+\begin{proof}
+For every $(\lambda,\omega)$ the spatial slice is continuous with
+compact support, hence in $L^1\cap L^2$. Apply
+Lemma~\ref{st:fm074-1:angular-frequency} in dimension three with
+sign $-1$. The defining integral for $K$ converges absolutely
+everywhere and represents the transform of this slice. In particular
+\[
+ \int |K(\eta,\lambda,\omega)|^2\,d\eta
+       =(2\pi)^3\|R(\cdot,\lambda,\omega)\|_{L^2(dx)}^2 .
+\]
+The integrand defining $K$ is Borel in $x$, continuous in the
+parameters at each $x$ and bounded by the integrable function
+$M_H\mathbf1_{\mathcal K}(x)$ on the restricted range.
+This parameter space is metrizable, so background item (5)
+gives joint continuity there.
+The direction and radius maps are continuous on $0<|\xi|\le H$.
+The product with $b$ there and the zero extension give a
+product-Borel representative $k_b$. By item (4) applied to
+$|R(x,|\xi|,\widehat\xi)|^2$ extended by zero off this punctured
+ball, the squared spatial norm is Borel in $\xi$. Apply Tonelli
+to $|k_b|^2$ on the $\sigma$-finite Borel volume factors, bound
+$|b|$ by its supremum and insert the displayed identity in the
+inner $d\eta$ integral. This proves the first inequality. For the second,
+apply Proposition~\ref{sc:coarea:polar} to the Borel indicator
+of $\{0<|\xi|\le H\}$ with the Euclidean induced area on $\mathbb S^2$.
+The inner integral is measurable in the remaining variable, and
+the two orders give $4\pi\int_0^H r^2\,dr=4\pi H^3/3$.
+The compact bound gives $\|R\|_2^2\le |\mathcal K|M_H^2$ at each
+such $\xi$. Thus $k_b\in L^2(d\eta\otimes d\xi)$.
+
+Apply item (3) of Remark~\ref{st:initial-antipodal:background}
+with dimensions $3,3$ and kernel $k_b$. For $h\in L^2(d\xi)$
+write $Sh$ for the $L^2(d\eta)$ class of its a.e.\ absolutely
+convergent slice integral against $h$. By the complex-linear
+bijection in the angular-frequency lemma, the desired operator is
+$T=\mathcal A_{-1}^{-1}S$ with output in $L^2(dx)$.
+For every Hilbert basis $(e_l)$ of $L^2(d\xi)$, Plancherel and
+the basis identity of item (3) give
+\[
+ \sum_l\|Te_l\|_{L^2(dx)}^2
+ =(2\pi)^{-3}\sum_l\|Se_l\|_{L^2(d\eta)}^2
+ =(2\pi)^{-3}\|k_b\|_{L^2(d\eta\otimes d\xi)}^2 .
+\]
+Taking the square root gives the stated Hilbert--Schmidt norm.
+\end{proof}
+
+\begin{definition}[Operators, kernels, dyadic cutoffs]\label{st:initial-antipodal:operators}
+Fix the phase data of Definition~\ref{st:initial-antipodal:setting}
+and a scalar amplitude of Definition~\ref{st:initial-antipodal:amplitude}.
+\begin{enumerate}
+\item $L^2_c$ is the complex linear subspace of $L^2(d\xi)$ of
+classes vanishing a.e. outside some centered ball of finite
+radius. For a bounded interval $I\subset[0,\infty)$, $L^2_I$
+is the subspace of classes vanishing a.e. outside
+$\{\xi:|\xi|\in I\}$. This includes the zero space for an empty
+or singleton interval by polar substitution. For bounded Borel
+$\alpha:\mathbb S^2\to\mathbb C$ and $\chi:[0,\infty)\to\mathbb C$
+write $(\alpha h)(\xi)=\alpha(\widehat\xi)h(\xi)$ and
+$(\chi h)(\xi)=\chi(|\xi|)h(\xi)$.
+\item For $h\in L^2_c$ put
+\[
+ T_Ah(x)=\int_{\mathbb S^2}\int_0^\infty
+      e^{i\lambda u(x,\omega)}A(x,\omega)
+      h(\lambda\omega)\lambda^2\,d\lambda\,d\omega .
+\]
+Use a Borel representative of $h$. In product notation the
+integrand is integrable for each $x$ by polar substitution and
+$\|h\|_1\le (4\pi H^3/3)^{1/2}\|h\|_2$ when the support is
+in the ball of radius $H>0$. Use the complex polar convention
+of Proposition~\ref{sc:coarea:polar} for the inner integral,
+assigning zero where the inner absolute integral is infinite.
+\item For $x,\eta\in\mathbb R^3$, $\lambda>0$ and $\omega\in\mathbb S^2$
+put
+\[
+ \begin{aligned}
+ R_A(x,\lambda,\omega)
+   &=e^{i\lambda u(x,\omega)}A(x,\omega)-
+               e^{i\lambda x\cdot\omega}A_\infty(\omega),\\
+ K_A(\eta,\lambda,\omega)
+   &=\int_{\mathbb R^3}e^{-i\eta\cdot x}R_A(x,\lambda,\omega)\,dx .
+ \end{aligned}
+\]
+The spatial defect satisfies Lemma~\ref{st:fm083-1:compact-kernel}
+with $M_H=2D_A$ for every $H>0$, by (S2), the exterior
+amplitude condition and continuity of $A$ and $A_\infty$.
+\item For $0<\tau\le2$, set $\delta_\tau=(\tau/2)^{1/2}$ and
+\[
+ \mathcal U_\tau=\{(t,v,\omega)\in[0,1]\times\mathbb S^2\times\mathbb S^2:
+                             v\cdot\omega\le1-\tau\}.
+\]
+A misalignment cutoff for $\tau$ is a complex
+$\zeta\in C^\infty(\mathbb S^2\times\mathbb S^2)$ with support in
+$\{(v,\omega):v\cdot\omega\le1-\tau\}$. For $h\in L^2_c$ let
+$T_A^\zeta h\in L^2(dx)$ be the inverse Fourier image of
+\[
+ \eta\longmapsto
+ \int_{\mathbb R^3}\zeta(\widehat\eta,\widehat\xi)
+                 K_A(\eta,|\xi|,\widehat\xi)h(\xi)\,d\xi .
+\]
+Use zero at $\xi=0$ in the kernel. For $h$ supported in a ball
+of radius $H>0$, this is the $L^2$ output of the compact kernel
+lemma with $b=\zeta(\widehat\eta,\widehat\xi)\mathbf1_{|\xi|\le H}$.
+Increasing $H$ leaves the integral unchanged a.e. since $h$
+vanishes a.e. outside the smaller input ball.
+\item Let $\chi_0$ be a smooth nonincreasing function on
+$[0,\infty)$ with values in $[0,1]$, equal to $1$ on $[0,1]$
+and $0$ on $[2,\infty)$. For example take $Z_{1,2}$ from
+Remark~\ref{st:initial-antipodal:background}(1) restricted to this
+half-line. Set $\psi(r)=\chi_0(r)-\chi_0(2r)$,
+$\chi_j(\lambda)=\psi(2^{-j}\lambda)$ for integers $j\ge1$
+and $\psi_k(\eta)=\psi(2^{-k}|\eta|)$ for $k\in\mathbb Z$.
+The input partition $\sum_{j\ge0}\chi_j=1$ holds on $[0,\infty)$.
+The output partition $\sum_{k\in\mathbb Z}\psi_k(\eta)=1$ holds
+for $\eta\ne0$. All factors lie in $[0,1]$.
+For $j\ge1$, $\chi_j$ vanishes outside $[2^{j-1},2^{j+1}]$
+and at its endpoints. The corresponding bounds for $\psi_k$
+hold with $j$ replaced by $k$ and $\lambda$ by $|\eta|$.
+For each positive radius at most two output factors are nonzero.
+Write $\rho=2^k$, $\Lambda=2^j$ and define
+$\mathcal G:(0,\infty)\to(0,\infty)$ by $\mathcal G(\rho)=\rho$
+for $\rho\ge1$ and $\mathcal G(\rho)=\rho^{1/2}$ for $\rho<1$.
+\item For $k\in\mathbb Z$, let $\psi_k(D)$ be the Fourier multiplier
+with symbol $\eta\mapsto\psi_k(\eta)$. For each integer $j\ge0$
+the map $h\mapsto T^\zeta_A(\chi_jh)$ is defined on all $L^2(d\xi)$
+since $\chi_j$ is bounded with bounded radial support. For
+$B=\psi_k(D)T^\zeta_A\chi_j$ its Hilbert--Schmidt norm is
+\[
+ \|B\|_{\mathrm{HS}}=(2\pi)^{-3/2}
+ \left(\int\!\!\int
+  |\psi_k(\eta)\zeta(\widehat\eta,\widehat\xi)
+                      K_A(\eta,|\xi|,\widehat\xi)\chi_j(|\xi|)|^2
+                     \,d\eta\,d\xi\right)^{1/2}.
+\]
+Use the zero assignment at $\xi=0$ from (4) in this kernel.
+For $B=T^\zeta_A\chi_j$ omit $\psi_k$ in this formula.
+In either case $\|Bh\|_2\le\|B\|_{\mathrm{HS}}\|h\|_2$.
+\end{enumerate}
+\end{definition}
+\uses{Lemma~\ref{st:fm004-1:product-volume} (Borel representatives);
+Proposition~\ref{sc:coarea:polar} (polar integration);
+Remark~\ref{st:initial-antipodal:background}(1),(3),(5)--(7) (cutoff,
+slice map, dominated convergence, Cauchy--Schwarz and exponential);
+Lemma~\ref{st:fm074-1:angular-frequency} (inverse norm factor);
+Lemma~\ref{st:fm083-1:compact-kernel}
+(defect kernels); Lemma~\ref{st:fm083-1:kernel-hs} (operator bound).}
+\begin{proof}
+For (1), the indicator of $\{\xi:|\xi|\in I\}$ is Borel. The
+polar formula with the induced round area gives its volume as
+$4\pi\int_{I\cap(0,\infty)}\lambda^2\,d\lambda$, which is zero
+when $I$ is empty or a singleton. The angular and radial symbols
+are bounded Borel by composition with the extended direction and
+radius maps, so they act on the indicated $L^2$ classes.
+
+For (2), take a Borel representative of $h$ and put it equal to
+zero outside the supporting ball of radius $H>0$. Its $L^1$
+bound follows from Cauchy--Schwarz and the volume
+$4\pi\int_0^H\lambda^2\,d\lambda=4\pi H^3/3$ by the polar formula.
+For each fixed $x$, the Borel function
+\[
+ f_x(\xi)=e^{i|\xi|u(x,\widehat\xi)}A(x,\widehat\xi)h(\xi)
+\]
+is bounded in modulus by $D_A|h(\xi)|$ and is therefore absolutely
+integrable. The polar proposition for $|f_x|$ gives a Borel inner
+absolute integral in $\omega$ and finiteness for a.e.\ $\omega$.
+Its complex identity for $f_x$ gives the integral defining $T_Ah$
+as $\int f_x\,d\xi$ with the stated zero assignment. A change of
+representative of $h$ changes $f_x$ only on a $d\xi$-null set for
+each $x$, so this integral stays the same. Continuity in $x$ follows
+by dominated convergence with the majorant $D_A|h|$.
+
+For (3) and (4), joint continuity of $u,A,A_\infty$ gives that
+of $R_A$. The exponential factors have modulus one, so
+$|R_A|\le |A|+|A_\infty|\le2D_A$. Outside $\mathcal K$ the phases
+agree by (S2) and $A=A_\infty$, hence $R_A=0$.
+Smoothness on the compact product of spheres
+makes $\zeta$ bounded Borel. The multiplier $b$ of (4) is therefore
+bounded Borel by (1). For $H>0$ the compact kernel lemma applies
+with these data. The slice integral for the resulting square
+integrable kernel is absolutely convergent for a.e.\ $\eta$ by
+background item (3). For two admissible radii take the intersection
+of these conull sets. The integrands agree a.e.\ in $\xi$ there
+since $h$ vanishes a.e.\ outside the smaller ball. This gives
+independence of the radius in $L^2$, and using a common ball for
+two inputs also gives linearity.
+
+For item (5), $1<2$ makes the decreasing cutoff in background
+item (1) applicable. Monotonicity and the two plateaus give
+$0\le\psi\le1$ and $\psi(r)=0$ for $r\le1/2$ or $r\ge2$.
+For $m\le n$ in $\mathbb Z$ and $r>0$ the difference telescopes:
+\[
+ \sum_{k=m}^n\psi(2^{-k}r)
+       =\chi_0(2^{-n}r)-\chi_0(2^{1-m}r).
+\]
+Whenever $2^m\le r\le2^n$ the two values are $1$ and $0$,
+respectively, since $2^{-n}r\le1$ and $2^{1-m}r\ge2$.
+Taking $m=1$ and adding $\chi_0(r)$ gives the input identity
+for positive radii, and the values at zero give it there.
+Nonzero terms require $\log_2r-1<k<\log_2r+1$, an open interval
+of length two.
+
+For (6) take $H=2^{j+1}$, including $H=2$ for $j=0$. Both choices
+$b=\psi_k(\eta)\zeta(\widehat\eta,\widehat\xi)\chi_j(|\xi|)$
+and $b=\zeta(\widehat\eta,\widehat\xi)\chi_j(|\xi|)$ are bounded
+Borel and vanish for $|\xi|>H$ by (5). In the slice formula of (4)
+for $\chi_jh$, move the output factor inside the integral where
+it converges absolutely. Thus $\widehat{Bh}=Sh$ for the kernel
+map $S$ of $k_b$ on $d\eta\otimes d\xi$. The compact kernel
+lemma gives the displayed norm. Lemma~\ref{st:fm083-1:kernel-hs}
+applies to $S$, so by the angular-frequency lemma with $d=3$
+and sign $-1$,
+\[
+ \|Bh\|_2=(2\pi)^{-3/2}\|Sh\|_2
+ \le(2\pi)^{-3/2}\|k_b\|_2\|h\|_2=\|B\|_{\mathrm{HS}}\|h\|_2 .
+\]
+\end{proof}
+
+\begin{lemma}[Output kernel of $T_A$ and finiteness on bounded spectral sets]\label{st:initial-antipodal:kernel}
+Fix the phase data of Definition~\ref{st:initial-antipodal:setting}
+and a scalar amplitude $A$. Let $R\ge1$ and let $h\in L^2_c$
+vanish a.e. for $|\xi|>R$.
+\begin{enumerate}
+\item[(a)] The integral defining $T_Ah(x)$ converges absolutely, $T_Ah\in C(\mathbb R^3)\cap L^\infty\cap L^2$, and for a.e.\ $\eta$
+\[
+ \widehat{T_Ah}(\eta)=(2\pi)^3A_\infty(\widehat\eta)h(\eta)+\int_{\mathbb R^3}K_A(\eta,|\xi|,\widehat\xi)h(\xi)\,d\xi .
+\]
+\item[(b)] For every $x\in\mathbb R^3$, $\lambda>0$ and $\omega\in\mathbb S^2$,
+$|R_A(x,\lambda,\omega)|\le(\lambda C_0\varepsilon D_A+E_A)\mathbf 1_{\mathcal K}(x)$, and
+\[
+ \|T_Ah\|_2\le\Bigl((2\pi)^{3/2}D_A+|\mathcal K|^{1/2}(RC_0\varepsilon D_A+E_A)(\tfrac43\pi R^3)^{1/2}\Bigr)\|h\|_2 .
+\]
+In particular $C_{I,A}=\sup\{\|T_Ah\|_2: h\in L^2_I,\ \|h\|_2\le1\}<\infty$ for every bounded interval $I$.
+\item[(c)] For bounded Borel $\zeta:\mathbb S^2\times\mathbb S^2\to\mathbb C$,
+the function $\eta\mapsto\int\zeta(\widehat\eta,\widehat\xi)
+K_A(\eta,|\xi|,\widehat\xi)h(\xi)\,d\xi$ is in $L^2(d\eta)$
+with norm at most
+\[
+ (2\pi)^{3/2}\sup|\zeta|
+ \left(\int_{|\xi|\le R}\|R_A(\cdot,|\xi|,\widehat\xi)\|_2^2\,d\xi\right)^{1/2}
+ \|h\|_2 .
+\]
+\item[(d)] If $\theta,\alpha\colon\mathbb S^2\to\mathbb C$ are bounded Borel with $\theta(v)\alpha(v)=0$ for all $v$, then for a.e.\ $\eta$
+\[
+ \widehat{\theta(D)T_A(\alpha h)}(\eta)=\theta(\widehat\eta)\int_{\mathbb R^3}K_A(\eta,|\xi|,\widehat\xi)\alpha(\widehat\xi)h(\xi)\,d\xi .
+\]
+\end{enumerate}
+\end{lemma}
+\uses{Definitions~\ref{st:initial-antipodal:amplitude} and
+\ref{st:initial-antipodal:operators} (amplitude and Fourier kernel);
+(S2), (S4) (exterior phase and defect);
+Remark~\ref{st:initial-antipodal:background}(3)--(7) (slice map,
+integration rules and exponential);
+Lemmas~\ref{st:fm074-1:angular-frequency} (both signs and pairing),
+\ref{st:fm083-1:compact-kernel} (square integral),
+\ref{st:fm083-1:kernel-hs} (kernel operator bound).}
+\begin{proof}
+(a) Take a Borel representative of $h$ zero outside the input
+ball, and give the defect and its kernel value zero at $\xi=0$.
+In $d\xi$ coordinates the integrand in $T_Ah$ is bounded by $D_A|h|$,
+which is integrable by item (2) of
+Definition~\ref{st:initial-antipodal:operators}. Its dependence
+on $x$ is continuous at each input, so it defines a continuous
+function bounded by $D_A\|h\|_1$ by dominated convergence.
+Split it into the flat contribution and the defect:
+\[
+ \begin{aligned}
+ T^0h(x)&=\int e^{ix\cdot\xi}A_\infty(\widehat\xi)h(\xi)\,d\xi,\qquad
+ T^Rh(x)=\int R_A(x,|\xi|,\widehat\xi)h(\xi)\,d\xi .
+ \end{aligned}
+\]
+Put $a(\xi)=A_\infty(\widehat\xi)h(\xi)$. Since $|a|\le D_A|h|$,
+$a\in L^1\cap L^2$. Lemma~\ref{st:fm074-1:angular-frequency}
+with $d=3$ and sign $+1$ gives $T^0h=\mathcal A_1a$ with its
+continuous representative and
+$\|T^0h\|_2=(2\pi)^{3/2}\|a\|_2\le(2\pi)^{3/2}D_A\|h\|_2$.
+By bijectivity for sign $-1$ let
+$f=\mathcal A_{-1}^{-1}((2\pi)^3a)\in L^2(dx)$.
+For $w\in L^1(dx)\cap L^2(dx)$ choose a Borel representative.
+The product integrand $e^{ix\cdot\xi}a(\xi)\overline{w(x)}$
+is Borel with absolute integral $\|a\|_1\|w\|_1$ by Tonelli.
+Fubini on the two $\sigma$-finite volume factors, the integral
+representative for sign $-1$ and the first-slot-linear pairing give
+\[
+ \langle T^0h,w\rangle=\langle a,\widehat w\rangle
+   =(2\pi)^{-3}\langle\widehat f,\widehat w\rangle
+   =\langle f,w\rangle .
+\]
+Take $w=\mathbf1_{|x|\le n}(T^0h-f)$ for each integer $n\ge1$.
+This is in $L^2$ and in $L^1$ by Cauchy--Schwarz on the finite
+volume ball. Hence $\int_{|x|\le n}|T^0h-f|^2\,dx=0$ for all $n$.
+The balls cover the space, proving $\widehat{T^0h}=(2\pi)^3a$
+as $L^2$ classes.
+
+The difference $T^Rh=T_Ah-T^0h$ is continuous, supported in
+$\mathcal K$ and bounded by $2D_A\|h\|_1$, hence in $L^1\cap L^2$.
+For each $\eta$, its Fourier integral with sign $-1$ has a
+product-Borel integrand in $x,\xi$ bounded in modulus by
+$2D_A\mathbf1_{\mathcal K}(x)|h(\xi)|$, of integral
+$2D_A|\mathcal K|\|h\|_1$. Item (4) and the angular-frequency lemma
+give the continuous representative
+\[
+ \widehat{T^Rh}(\eta)
+   =\int K_A(\eta,|\xi|,\widehat\xi)h(\xi)\,d\xi .
+\]
+Adding the two Fourier classes gives (a) a.e.
+
+(b) The exterior identities of the phase and amplitude give
+$R_A=0$ on $\mathcal K^c$. On $\mathcal K$, the exponential
+bound in Remark~\ref{st:initial-antipodal:background}(7) and (S4)
+give
+\[
+ |R_A|\le |A|\,|e^{i\lambda u}-e^{i\lambda x\cdot\omega}|
+                         +|A-A_\infty|
+ \le \lambda C_0\varepsilon D_A+E_A .
+\]
+At each $x$ apply Cauchy--Schwarz in the ball of radius $R$,
+then integrate the squared inequality in $x$ and use Tonelli:
+\[
+ \begin{aligned}
+ \|T^Rh\|_2
+ &\le\left(\int_{|\xi|\le R}
+       \|R_A(\cdot,|\xi|,\widehat\xi)\|_2^2\,d\xi\right)^{1/2}\|h\|_2\\
+ &\le (\tfrac43\pi R^3|\mathcal K|)^{1/2}
+                      (RC_0\varepsilon D_A+E_A)\|h\|_2 .
+ \end{aligned}
+\]
+Adding the estimate from (a) proves the bound. A bounded interval
+$I$ lies in $[0,R]$ for some $R\ge1$, so the bound is uniform
+on the unit ball of $L^2_I$. This unit ball contains zero even
+when $I$ is empty or a singleton.
+
+(c) Use Lemma~\ref{st:fm083-1:compact-kernel} with $R_A$ and
+$b(\eta,\xi)=\zeta(\widehat\eta,\widehat\xi)\mathbf1_{|\xi|\le R}$.
+Here $H=R>0$, $b$ is bounded Borel with the required support and
+the continuous compact defect has $M_H=RC_0\varepsilon D_A+E_A$
+by (b). The first square-integral bound gives $k_b$ in
+$L^2(d\eta\otimes d\xi)$. Its slice integral against $h$ agrees
+with the one in (c) since $h$ is zero off the ball. In fact it
+converges absolutely at every $\eta$ by
+$|K_A|\le 2D_A|\mathcal K|$ and $h\in L^1$.
+Apply Lemma~\ref{st:fm083-1:kernel-hs} to this product-Borel
+kernel in dimensions $3,3$. Its $L^2(d\eta)$ output has norm
+at most $\|k_b\|_2\|h\|_2$, giving (c).
+
+(d) The bounded multiplier $\alpha$ preserves the input support and
+$L^2$. Apply (a) to $\alpha h$, multiply the result by
+$\theta(\widehat\eta)$, and use $\theta(\widehat\eta)
+\alpha(\widehat\eta)=0$ for the flat contribution.
+\end{proof}
+
+\begin{remark}[Angular cutoff and radial partitions]\label{st:initial-antipodal:kernel-conventions}
+Under Definition~\ref{st:initial-antipodal:setting}, let $A$ be an
+amplitude, $\zeta$ a misalignment cutoff and $g\in L^2_c$.
+Multiplication of the output Fourier kernel of $T_A$ by
+$\zeta(\widehat\eta,\widehat\xi)$ away from the zero frequencies
+gives $T^\zeta_A$ in Definition~\ref{st:initial-antipodal:operators}.
+The radial cutoffs in item (5) of that definition form partitions
+of unity with the stated supports and overlap.
+\end{remark}
+\uses{Definition~\ref{st:initial-antipodal:operators} (3)--(5);
+Lemma~\ref{st:initial-antipodal:kernel} (a), (c) (diagonal and integrable kernels).}
+\begin{proof}
+The diagonal term in the Fourier formula of
+Lemma~\ref{st:initial-antipodal:kernel}~(a) is carried by
+$\eta=\xi$ and is multiplied by $\zeta(\widehat\xi,\widehat\xi)=0$
+since $\tau>0$. The remaining term is precisely the integral in
+item (4), in $L^2$ by Lemma~\ref{st:initial-antipodal:kernel}~(c).
+The value at $\eta=0$ is irrelevant to its $L^2$ class.
+By monotonicity of $\chi_0$ the difference
+$\psi(r)=\chi_0(r)-\chi_0(2r)$ is in $[0,1]$.
+It vanishes for $r\le1/2$ and $r\ge2$ by the plateau values of $\chi_0$.
+For integers $m\le n$ and $r>0$, telescoping gives
+\[
+ \sum_{k=m}^n\psi(2^{-k}r)
+       =\chi_0(2^{-n}r)-\chi_0(2^{1-m}r).
+\]
+The two-sided limit is $1$. Taking $m=1$ and adding $\chi_0(r)$
+gives the input partition, also at $r=0$ by its values there.
+The nonzero indices for a fixed $r>0$ lie in
+$(\log_2r-1,\log_2r+1)$, an open interval of length two.
+This gives the support and overlap assertions.
+\end{proof}
+
+\begin{lemma}[Double integration by parts]\label{st:initial-antipodal:ibp}
+Fix the phase data of Definition~\ref{st:initial-antipodal:setting},
+a scalar amplitude $A$, $0<\tau\le2$ and
+$C_0\varepsilon\le\delta_\tau/16$, with $\delta_\tau,\mathcal U_\tau$
+as in Definition~\ref{st:initial-antipodal:operators}(4).
+For any $(t,v,\omega)\in\mathcal U_\tau$ put
+$Y_0=t\omega-(1-t)v$, $Y=tp(\cdot,\omega)-(1-t)v$ and
+$W=Y/|Y|^2$. The positive lower bound in (a) ensures this field
+is defined. Put $\mathcal N_A=\operatorname{div}(W\operatorname{div}(WA))$,
+with Euclidean spatial divergence. In the frequency identities
+take $\lambda>0$, $\eta\in\mathbb R^3\setminus\{0\}$, and
+$\omega\in\mathbb S^2$ with $\widehat\eta\cdot\omega\le1-\tau$, and set
+\[
+ \kappa=\lambda+|\eta|,\qquad t=\lambda/\kappa,\qquad
+ v=\widehat\eta,\qquad \Phi(x)=\lambda u(x,\omega)-\eta\cdot x.
+\]
+\begin{enumerate}
+\item[(a)]
+\[
+ |Y_0|^2=(2t-1)^2+2t(1-t)(1-v\cdot\omega)\ge\delta_\tau^2 .
+\]
+Also $|Y_0|\le1$ and $|Y(x)|\ge\frac{15}{16}|Y_0|$ for all $x$.
+The field $W$ belongs to $C^\infty(\mathbb R^3;\mathbb R^3)$.
+For the frequency parameters it satisfies
+$W\cdot\nabla\Phi=\kappa$.
+\item[(b)] $\mathcal N_A$ is continuous, vanishes outside
+$\mathcal K$, and for the frequency parameters satisfies
+\begin{equation}
+ K_A(\eta,\lambda,\omega)=-\kappa^{-2}\int_{\mathcal K}e^{i\Phi}\,\mathcal N_A\,dx ;
+ \label{repair:initial-antipodal:twice}
+\end{equation}
+\item[(c)] For every $(t,v,\omega)\in\mathcal U_\tau$, with $\Pi_{il}(Y)=\delta_{il}-2Y_iY_l|Y|^{-2}$, all functions evaluated at $Y=Y(x)$ and summation over repeated indices,
+\[
+ \begin{aligned}
+ \mathcal N_A={}&A\bigl(t\,c^{(2)}_{ijl}\partial_i\partial_jp_l+
+            t^2 c^{(1)}_{iljk}\partial_ip_l\,\partial_jp_k\bigr)\\
+       &+t\,c^{(3)}_{ijl}\partial_ip_l\,\partial_jA+
+                    c^{(4)}_{ij}\partial_i\partial_jA,\\
+ c^{(1)}_{iljk}={}&\frac{\Pi_{il}\Pi_{jk}}{|Y|^4}
+       +\frac{Y_j}{|Y|^2}\partial_{Y_k}\left(\frac{\Pi_{il}}{|Y|^2}\right),
+   & c^{(2)}_{ijl}={}&\frac{\Pi_{il}Y_j}{|Y|^4},\\
+ c^{(3)}_{ijl}={}&\frac{2\Pi_{il}Y_j+\Pi_{jl}Y_i}{|Y|^4},
+   & c^{(4)}_{ij}={}&\frac{Y_iY_j}{|Y|^4}.
+ \end{aligned}
+\]
+
+All repeated coordinate indices range over $\{1,2,3\}$.
+Each coefficient is a real function on $\mathbb R^3\setminus\{0\}$
+of the form $Q(Y)|Y|^{-2\ell}$ for a real polynomial $Q$
+and integer $1\le\ell\le4$.
+\end{enumerate}
+\end{lemma}
+\uses{(S2), (S4) ($|d|\le C_0\varepsilon$);
+Definition~\ref{st:initial-antipodal:operators}(3),(4) (compact defect
+and angular domain);
+Remark~\ref{st:initial-antipodal:background}(7) (exponential derivative);
+Lemma~\ref{st:geometry:divergence-lemma} (compact integration by
+parts); Remark~\ref{st:coarea:background},
+item~\ref{st:coarea:bg-spherical-calculus} (chain, product and power rules);
+\mathlib{ContDiffAt.isSymmSndFDerivAt} (commutation of mixed partials).}
+\begin{proof}
+(a) With $|v|=|\omega|=1$, $v\cdot\omega\le1-\tau$, $\tau\le2$:
+\[
+ \begin{aligned}
+ |Y_0|^2 &=t^2+(1-t)^2-2t(1-t)v\cdot\omega\\
+         &=(2t-1)^2+2t(1-t)(1-v\cdot\omega)\\
+         &\ge \tfrac\tau2+(2t-1)^2(1-\tfrac\tau2)\ge\tfrac\tau2 .
+ \end{aligned}
+\]
+$|Y_0|\le t+(1-t)=1$. $Y-Y_0=td$ and $|td|\le C_0\varepsilon\le\delta_\tau/16\le|Y_0|/16$.
+Subtracting the perturbation bound from $|Y_0|$ proves the
+claimed lower bound. The square length $|Y|^2=\sum_i Y_i^2$ is
+smooth and positive, so item~\ref{st:coarea:bg-spherical-calculus}
+applied at exponent $-1$ makes its reciprocal smooth. The product
+rule gives smoothness of $W$. For the frequency parameters,
+$\lambda=\kappa t$ and $\eta=\kappa(1-t)v$ give
+$\nabla\Phi=\lambda p-\eta=\kappa Y$, and hence
+$W\cdot\nabla\Phi=\kappa$. The chain rule and the exponential
+derivative in background item (7) give
+$W\cdot\nabla e^{i\Phi}=i\kappa e^{i\Phi}$.
+
+(b) For all parameters in $\mathcal U_\tau$ put
+$b=\operatorname{div}(WA)$. Since $W$ is smooth and $A$ is $C^2$
+in space, $b$ is $C^1$ and $\mathcal N_A=\operatorname{div}(Wb)$
+is continuous. On the open complement of $\mathcal K$,
+$p=\omega$ and $A=A_\infty$, so $W=W_0=Y_0/|Y_0|^2$ and $A$
+are spatially constant there. Thus $b$ and $\mathcal N_A$ vanish
+there.
+
+Now take the frequency parameters and put
+$\Phi_0(x)=\kappa Y_0\cdot x=(\lambda\omega-\eta)\cdot x$.
+Then $W_0\cdot\nabla\Phi_0=\kappa$ and $\Phi_0=\Phi$ off
+$\mathcal K$ by (S2). Consider the two complex vector fields
+\[
+ V_1=e^{i\Phi}WA-e^{i\Phi_0}W_0A_\infty,\qquad
+ V_2=e^{i\Phi}Wb .
+\]
+Both are $C^1$ and supported in $\mathcal K$ by the exterior
+equalities. Apply Lemma~\ref{st:geometry:divergence-lemma} on
+Euclidean $\mathbb R^3$ in the full Cartesian chart to the real
+and imaginary parts of each field with test function $1$.
+The support intersections are compact, the density is one and
+the test derivative vanishes. Hence both divergences are
+integrable and have integral zero. By (a) and the product rule,
+\[
+ \begin{aligned}
+ \operatorname{div} V_1
+   &=i\kappa e^{-i\eta\cdot x}R_A(x,\lambda,\omega)+e^{i\Phi}b,\\
+ \operatorname{div} V_2
+   &=i\kappa e^{i\Phi}b+e^{i\Phi}\mathcal N_A .
+ \end{aligned}
+\]
+All terms are continuous with compact support. Integrating gives
+$i\kappa K_A=-\int e^{i\Phi}b\,dx$ and
+$i\kappa\int e^{i\Phi}b\,dx=-\int_{\mathcal K} e^{i\Phi}\mathcal N_A\,dx$.
+Since $(i\kappa)^2=-\kappa^2\ne0$, these imply
+\eqref{repair:initial-antipodal:twice}.
+
+(c) $\partial_jY=t\,\partial_jp$ and $\partial_{Y_l}(Y_i|Y|^{-2})=|Y|^{-2}\Pi_{il}$ give $\partial_jW_i=t|Y|^{-2}\Pi_{il}\partial_jp_l$ and $\operatorname{div}W=t|Y|^{-2}\Pi_{il}\partial_ip_l$. With $\operatorname{div}(WA)=A\operatorname{div}W+W\cdot\nabla A$,
+\[
+ \begin{aligned}
+ \mathcal N_A={}&A\bigl((\operatorname{div}W)^2
+                    +W\cdot\nabla\operatorname{div}W\bigr)
+                  +2(\operatorname{div}W)(W\cdot\nabla A)\\
+                &+W_iW_j\partial_i\partial_jA
+                  +W_j(\partial_jW_i)\partial_iA ,\\
+ W\cdot\nabla\operatorname{div}W={}&
+ t|Y|^{-2}\Pi_{il}W_j\partial_i\partial_jp_l
+ +t^2W_j\partial_{Y_k}(|Y|^{-2}\Pi_{il})\partial_jp_k\partial_ip_l .
+ \end{aligned}
+\]
+The square of $\operatorname{div}W$ gives the first term of
+$c^{(1)}$. The two terms in $W\cdot\nabla\operatorname{div}W$
+give $c^{(2)}$ and the remaining term of $c^{(1)}$.
+In the Hessian of $p_l$ the partials commute because $p_l$ is
+$C^2$, by \mathlib{ContDiffAt.isSymmSndFDerivAt}.
+In $W_j(\partial_j W_i)\partial_i A$ exchange the dummy indices
+$i,j$. Combining with $2(\operatorname{div}W)(W\cdot\nabla A)$
+gives $c^{(3)}$. The Hessian term gives $c^{(4)}$. Finally,
+\[
+ \partial_{Y_k}(|Y|^{-2}\Pi_{il})
+  =-\frac{2\delta_{il}Y_k+2\delta_{ik}Y_l+2Y_i\delta_{lk}}{|Y|^4}
+    +\frac{8Y_iY_lY_k}{|Y|^6}.
+\]
+This follows by differentiating
+$|Y|^{-2}\Pi_{il}=\delta_{il}|Y|^{-2}-2Y_iY_l|Y|^{-4}$.
+In $c^{(1)}$ the product of the two $\Pi$ factors divided by
+$|Y|^4$ can be written over $|Y|^8$. The two differentiated terms
+above multiplied by $Y_j|Y|^{-2}$ have denominators $|Y|^6$
+and $|Y|^8$. Inserting $\Pi$ in $c^{(2)},c^{(3)}$ gives
+denominators $|Y|^4$ and $|Y|^6$, and $c^{(4)}$ already
+has denominator $|Y|^4$. In each coefficient put the summands
+over a common denominator by multiplying by the appropriate
+integer powers of $|Y|^2=\sum_i Y_i^2$.
+\end{proof}
+\begin{lemma}[Expansion of the rational coefficients about $p=\omega$]\label{st:initial-antipodal:separation}
+Let $0<\tau\le2$, $\ell\ge1$ an integer, and
+$Q:\mathbb R^3\to\mathbb R$ a polynomial with finitely supported
+coefficients $(q_\beta)_{\beta\in\mathbb N^3}$.
+For $Y\ne0$ let $c(Y)=Q(Y)|Y|^{-2\ell}$. Put $M_c=2^\ell\delta_\tau^{-2\ell}\sum_\beta|q_\beta|(\frac98)^{|\beta|}$. There are real continuous functions $c_\alpha$ on $\mathcal U_\tau$,
+indexed by $\alpha\in\mathbb N^3$, such that for $(t,v,\omega)\in\mathcal U_\tau$, $Y_0=t\omega-(1-t)v$ and $z\in\mathbb R^3$ with $|z|\le|Y_0|/16$:
+\[
+ \begin{aligned}
+ c(Y_0+z)&=\sum_{\alpha}c_\alpha(t,v,\omega)z^\alpha
+                  &&\text{(absolutely convergent)},\\
+ |c_\alpha(t,v,\omega)|&\le\sum_{|\beta|=|\alpha|}|c_\beta(t,v,\omega)|
+                  \le M_c(8/\delta_\tau)^{|\alpha|}.
+ \end{aligned}
+\]
+For each $r\in\mathbb N$, the sum of the suprema of $|c_\alpha|$
+over $|\alpha|=r$ is at most $\tfrac12(r+1)(r+2)M_c(8/\delta_\tau)^r$.
+\end{lemma}
+\uses{Definition~\ref{st:initial-antipodal:operators}(4)
+(angular parameter set and $\delta_\tau$);
+Remark~\ref{st:initial-antipodal:background}(8)
+(geometric sum and absolute regrouping).}
+\begin{proof}
+Fix $(t,v,\omega)\in\mathcal U_\tau$. Since $0\le t\le1$ and
+$v,\omega$ are unit vectors, $|Y_0|\le1$. Also
+\[
+ |Y_0|^2=(2t-1)^2+2t(1-t)(1-v\cdot\omega)
+ \ge \tau/2+(1-\tau/2)(2t-1)^2\ge\delta_\tau^2>0 .
+\]
+Thus $|Y_0+z|\ge15|Y_0|/16$ in the asserted range.
+Set $s_*=|Y_0|/8>0$. For a polynomial or
+formal series $f(z)=\sum_\alpha f_\alpha z^\alpha$ write
+$f^\sharp=\sum_\alpha|f_\alpha|s_*^{|\alpha|}$.
+The product coefficients are finite convolutions in each
+multi-index. For finite $f^\sharp,g^\sharp$, group by
+$(\alpha,\beta)\mapsto\alpha+\beta$ in background item (8) to obtain
+\[
+ (fg)^\sharp
+ \le\sum_{\alpha,\beta}|f_\alpha|s_*^{|\alpha|}
+                          |g_\beta|s_*^{|\beta|}
+ =f^\sharp g^\sharp .
+\]
+The product sum is absolutely summable by finiteness of both
+factors. For a countable sum of polynomials with summable
+majorants, summing the coefficient triangle inequalities and
+interchanging the nonnegative sums by item (8) bounds the
+majorant of the sum by the sum of the majorants.
+Put
+\[
+ |Y_0+z|^2=|Y_0|^2(1+D(z)),\qquad
+ D(z)=\frac{2Y_0\cdot z+\sum_i z_i^2}{|Y_0|^2}.
+\]
+The absence of a constant term means only $n\le|\alpha|$
+can contribute to the coefficient of index $\alpha$ in
+$G(z)=\sum_{n\ge0}(-D(z))^n$. Finite Cauchy--Schwarz gives
+\[
+ D^\sharp\le
+ \frac{2\sqrt3|Y_0|s_*+3s_*^2}{|Y_0|^2}
+ =\frac{\sqrt3}{4}+\frac3{64}<\tfrac12,\qquad
+ G^\sharp\le\sum_{n\ge0}(D^\sharp)^n\le2 .
+\]
+Define $c_\alpha$ by taking the coefficients of
+$|Y_0|^{-2\ell}Q(Y_0+z)G(z)^\ell$. Each is obtained from
+finitely many arithmetic operations in the coordinates of $Y_0$
+and $|Y_0|^{-2}$, so it is continuous on the parameter set.
+For $|z|\le|Y_0|/16$ each $|z_i|\le s_*/2$. At this point
+the sum of absolute values over all powers of $D$ and all
+their monomials is bounded by $\sum_n(D^\sharp)^n$.
+Group the summands indexed by $(n,\alpha)$ first by $\alpha$
+to get the evaluation of $G$, and instead by $n$ to get the
+geometric sum of $(-D(z))^n$. Since $|D(z)|\le D^\sharp<1$,
+item (8) gives $G(z)=(1+D(z))^{-1}$. Multiplying and grouping
+the absolutely convergent products by total multi-index now
+gives $c(Y_0+z)$.
+Since $|Y_{0,i}|\le1$ and $s_*\le1/8$, the coefficient norm is
+\[
+ \sum_\alpha |c_\alpha|s_*^{|\alpha|}
+  \le |Y_0|^{-2\ell}\sum_\beta|q_\beta|(1+s_*)^{|\beta|}2^\ell
+  \le M_c .
+\]
+In degree $r$ divide by $s_*^r$ and use $s_*\ge\delta_\tau/8$.
+The number of triples with sum $r$ is
+$\sum_{j=0}^r(r-j+1)=(r+1)(r+2)/2$, by choosing the first
+and then the second component. This gives the supremum bound.
+\end{proof}
+
+\begin{lemma}[Separated weak coefficients]\label{st:initial-antipodal:coefficients}
+Fix the phase data of Definition~\ref{st:initial-antipodal:setting},
+a scalar amplitude $A$, $0<\tau\le2$ and
+$C_0\varepsilon\le\delta_\tau/16$. There is $C_1>0$ depending
+only on $\tau,C_0$ with the following properties. There exist
+a countable index set $\mathcal I$, real continuous functions
+$\gamma_\iota,\gamma^A_\iota$ on $\mathcal U_\tau$ and complex
+continuous functions $B_\iota,B^A_\iota$ on
+$\mathbb R^3\times\mathbb S^2$, vanishing for $x\notin\mathcal K$.
+For $(t,v,\omega)\in\mathcal U_\tau$ and $x\in\mathbb R^3$,
+with $\mathcal N_A$ defined in Lemma~\ref{st:initial-antipodal:ibp},
+\[
+ \mathcal N_1(x)=t\sum_\iota\gamma_\iota(t,v,\omega)B_\iota(x,\omega),\qquad
+ \mathcal N_A(x)=\sum_\iota\gamma^A_\iota(t,v,\omega)B^A_\iota(x,\omega),
+\]
+where in each family $\sum_\iota\sup|\gamma_\iota|\sup|B_\iota|$
+is finite, using the suprema on $\mathcal U_\tau$ and
+$\mathbb R^3\times\mathbb S^2$ respectively, and
+\[
+ \begin{aligned}
+ \sum_\iota\sup_{\mathcal U_\tau}|\gamma_\iota|\,
+             \sup_\omega\|B_\iota(\cdot,\omega)\|_{X_\omega}
+ &\le C_1\varepsilon,\\
+ \sum_\iota\sup_{\mathcal U_\tau}|\gamma^A_\iota|\,
+             \sup_\omega\|B^A_\iota(\cdot,\omega)\|_{X_\omega}
+ &\le C_1L_A .
+ \end{aligned}
+\]
+Here one may take
+\[
+ C_1=200C_0^4 M\bigl(4(1+496 C_0/\delta_\tau)+96\bigr),
+\]
+where $M$ is the maximum of the $M_c$ in
+Lemma~\ref{st:initial-antipodal:separation} for the coefficients of
+Lemma~\ref{st:initial-antipodal:ibp}~(c), using denominator exponent $4$
+after multiplication of numerators by powers of $|Y|^2$.
+\end{lemma}
+\uses{Lemma~\ref{st:initial-antipodal:ibp}~(a), (c); Lemma~\ref{st:initial-antipodal:separation} with $z=td$; Lemma~\ref{st:initial-antipodal:third} (phase derivative split);
+Lemma~\ref{st:initial-antipodal:multipliers}(a)--(d) (leaf estimates);
+Lemma~\ref{st:initial-antipodal:examples}(a) (constant amplitude);
+Definition~\ref{st:initial-antipodal:setting} (brackets, support
+and sizes in (S2), (S4), (S5)); the amplitude packet
+\eqref{repair:initial-antipodal:amplitude-packet};
+Remark~\ref{st:initial-antipodal:background}(6),(8)
+(H\"older and sums).}
+\begin{proof}
+Step 1. The smallness hypothesis allows
+Lemma~\ref{st:initial-antipodal:ibp}~(a), (c) for both $A$ and
+the amplitude $1$ of Lemma~\ref{st:initial-antipodal:examples}(a).
+For $1$ the last two groups vanish and
+\[
+ \mathcal N_1=t(c^{(2)}_{ijl}\partial_i\partial_jp_l+
+               tc^{(1)}_{iljk}\partial_ip_l\partial_jp_k).
+\]
+
+Step 2. $Y=Y_0+td$ with $|td|\le C_0\varepsilon\le|Y_0|/16$.
+Write each component $c$ over $|Y|^8$ as in the statement.
+Lemma~\ref{st:initial-antipodal:separation} gives
+\[
+ c(Y)=\sum_\alpha c_\alpha(t,v,\omega)t^{|\alpha|}d^\alpha,\qquad
+ \sum_{|\alpha|=r}\sup|c_\alpha|
+ \le\tfrac{(r+1)(r+2)}2 M(8/\delta_\tau)^r .
+\]
+The finitely many numerators are fixed polynomials, so $M$
+depends only on $\tau$ and is positive since $c^{(4)}_{11}$
+is nonzero at $Y=(1,0,0)$.
+
+Step 3. Insert \eqref{repair:initial-antipodal:second-p}. The index $\iota$ runs over the group, the component indices, $\alpha\in\mathbb N^3$ and a two-valued piece index in the second-phase-derivative group.
+Here $d^\alpha=\prod_{i=1}^3 d_i^{\alpha_i}$ with $d^0=1$.
+For each choice of group, coordinate indices and $\alpha$,
+the pairs (coefficient, function) are
+\[
+\begin{array}{ll}
+ t^{|\alpha|+1}c^{(2)}_{ijl,\alpha}, & A\,d^\alpha n_in_jn_l\,(n\cdot\nabla q),\\
+ t^{|\alpha|+1}c^{(2)}_{ijl,\alpha}, & A\,d^\alpha G_{ijl},\\
+ t^2t^{|\alpha|}c^{(1)}_{iljk,\alpha}, & A\,d^\alpha\,\partial_ip_l\,\partial_jp_k,\\
+ t\,t^{|\alpha|}c^{(3)}_{ijl,\alpha}, & d^\alpha\,\partial_ip_l\,\partial_jA,\\
+ t^{|\alpha|}c^{(4)}_{ij,\alpha}, & d^\alpha\,\partial_i\partial_jA .
+\end{array}
+\]
+For $A=1$, use the first three rows with $A$ replaced by $1$ and
+remove one explicit factor $t$ in each coefficient, which
+defines the coefficients also at $t=0$. Pad the other two
+rows with zeros. Each spatial factor is jointly continuous:
+phase quantities are smooth and the amplitude derivatives
+through order two are continuous by definition. Every product
+has a differentiated phase or amplitude factor that vanishes
+on the open complement of $\mathcal K$, including the two
+terms from the phase derivative split. Thus all slices belong
+to $C_c$.
+
+Step 4. Fix $\omega$ and put $r=|\alpha|$. Use the brackets of
+Definition~\ref{st:initial-antipodal:setting}, taking the supremum
+over $s$ after the two norms for $\mu_{s,\omega}$ are added.
+For $r=0$, $d^0=1$ has zero leaf differential and
+$[d^0]_\omega\le1$. For $r\ge1$,
+Lemma~\ref{st:initial-antipodal:multipliers}(b) gives
+$[d^\alpha]_\omega\le(r+1)C_0(C_0\varepsilon)^{r-1}$.
+In both cases $\|d^\alpha\|_\infty\le(C_0\varepsilon)^r$.
+The multipliers $A,d^\alpha,n_i$ are bounded and $C^1$ in space,
+with $[A]_\omega\le D_A$ by the amplitude packet and
+$[n_i]_\omega\le C_0$ by (S5). The functions $n\cdot\nabla q$
+and $\partial_i\partial_j A$ are continuous and vanish off
+$\mathcal K$ by (S2) and the exterior amplitude identity.
+Thus they belong to the complex $C_c$ domain of the $X_\omega$
+estimate, viewing real fields as complex. We obtain
+\[
+ \begin{aligned}
+ \|A d^\alpha n_in_jn_l(n\cdot\nabla q)\|_{X_\omega}
+    &\le4D_A[d^\alpha]_\omega C_0^4\varepsilon,\\
+ \|A d^\alpha G_{ijl}\|_{X_\omega}
+    &\le 2C_0^{1/2} D_A (C_0\varepsilon)^r\,6C_0^2\varepsilon,\\
+ \|A d^\alpha\partial_ip_l\partial_jp_k\|_{X_\omega}
+    &\le2C_0^{1/2}D_A(C_0\varepsilon)^r(C_0\varepsilon)^2,\\
+ \|d^\alpha\partial_ip_l\partial_jA\|_{X_\omega}
+    &\le2C_0^{1/2}(C_0\varepsilon)^r C_0\varepsilon E_A,\\
+ \|d^\alpha\partial_i\partial_jA\|_{X_\omega}
+    &\le4[d^\alpha]_\omega E_A .
+ \end{aligned}
+\]
+In the first line the multiplier $A d^\alpha n_in_jn_l$
+has bracket at most $D_A[d^\alpha]_\omega C_0^3$ by
+part (a) of the multiplier lemma and (S5), and then part (c)
+acts on $n\cdot\nabla q$, of $X_\omega$ norm at most
+$C_0\varepsilon$ by \eqref{repair:initial-antipodal:geometry}.
+In lines two through four apply part (d) to the entire $C_c$
+product and take the undifferentiated factors out of the
+$L^2(dx)$ bound by their pointwise suprema. In line two use
+$\|G_{ijl}\|_2\le\|G\|_2$ and \eqref{repair:initial-antipodal:second-p}.
+In lines three and four apply item (6) with $(4,4,2)$ on $dx$ to $\partial_i p_l$
+and respectively $\partial_j p_k$ or $\partial_j A$.
+Both factors are continuous, with $L^4$ bounds $C_0\varepsilon$
+for phase derivatives and $E_A$ for amplitude derivatives.
+In the last line use part (c) with
+multiplier $d^\alpha$ and the amplitude Hessian bound.
+
+Step 5. All the preceding bounds are uniform in $\omega$.
+Use extended nonnegative sums in item (8) for the regroupings
+below, passing to real values once finite. Put $N_r=(r+1)(r+2)/2$.
+The sum
+$\sum_r N_r 2^{-r}$ equals $(\sum_{n\ge0}2^{-n})^3=8$ by
+grouping triples by total degree. Also
+$\sum_{n\ge0}n2^{-n}=\sum_{m\ge1}\sum_{n\ge m}2^{-n}
+=\sum_{m\ge1}2^{1-m}=2$.
+Hence $\sum_rN_r(r+1)2^{-r}=8+3\cdot2\cdot2^2=32$,
+and removing $r=0$ and multiplying by $2$ gives $62$.
+Since $8C_0\varepsilon/\delta_\tau\le1/2$, the coefficient
+bounds and the bracket bound in Step 4 give
+\[
+ \begin{aligned}
+ \sum_{r\ge0}N_rM(8/\delta_\tau)^r
+            \sup_{|\alpha|=r,\,\omega}[d^\alpha]_\omega
+   &\le M(1+496C_0/\delta_\tau),\\
+ \sum_{r\ge0}N_rM(8/\delta_\tau)^r(C_0\varepsilon)^r
+   &\le 8M .
+ \end{aligned}
+\]
+Indeed the terms of positive degree in the first sum are bounded by
+$M(8C_0/\delta_\tau)N_r(r+1)2^{1-r}$, whose sum is
+$M(8C_0/\delta_\tau)62$. Every coefficient in Step 3 has
+supremum at most that of its $c_\alpha$ since $0\le t\le1$.
+In Step 4 the five per-component factors after summation in
+$\alpha$, with $S_d=M(1+496C_0/\delta_\tau)$ and $S_x=8M$, are
+bounded by
+\[
+ \begin{gathered}
+ 4C_0^4 S_d\varepsilon D_A,\quad 12C_0^{5/2}S_x\varepsilon D_A,\quad
+ 2 C_0^{5/2}S_x\varepsilon^2 D_A,\\
+ 2C_0^{3/2}S_x\varepsilon E_A,\quad 4S_d E_A .
+ \end{gathered}
+\]
+Each is at most $C_0^4(4S_d+12S_x)L_A$ since $C_0\ge1$ and
+$\varepsilon\le1$. There are at most $2\cdot3^3+3^4+3^3+3^2=171$
+terms before summing in $\alpha$, which proves the bound for $A$.
+For $A=1$ the same estimate on the first three rows of Step 3
+applies after removing a factor of $t$, and $L_1=\varepsilon$.
+To verify the absolute supremum bounds, every factor besides
+$d^\alpha$ in each spatial product of Step 3 has a common
+bound for that product on $\mathcal K\times\mathbb S^2$ by
+continuity and compactness. If $\mathcal K$ is empty then all
+spatial products vanish. The second sum of Step 5, with
+$\|d^\alpha\|_\infty\le(C_0\varepsilon)^{|\alpha|}$, then gives
+absolute summability for each row, and there are finitely many
+rows and component indices. This verifies absolute uniform
+convergence for both families and justifies the substitutions
+in the pointwise identities.
+\end{proof}
+
+\begin{lemma}[Graph restriction at every output scale]\label{st:initial-antipodal:restriction}
+Fix $\omega\in\mathbb S^2$ and the phase data of
+Definition~\ref{st:initial-antipodal:setting}. For $C_1'\ge1$
+let $C_R=2^{10}(2\pi)^3(C_1')^2 C_0^4$. For every
+$\rho>0$ and $B\in C_c(\mathbb R^3;\mathbb C)$, with Lebesgue
+measures $dx,d\lambda,d\eta$,
+\begin{equation}
+ \int_{|\eta|\le C_1'\rho}\int_{\mathbb R}
+   \Bigl|\int_{\mathbb R^3}e^{i\lambda u(x,\omega)-i\eta\cdot x}B(x)\,dx\Bigr|^2
+                 d\lambda\,d\eta
+       \le C_R\,\rho(1+\rho)\,\|B\|_{X_\omega}^2 .
+ \label{repair:initial-antipodal:weak-allscales}
+\end{equation}
+\end{lemma}
+\uses{Definition~\ref{st:initial-antipodal:setting} (phase data and
+spectral norms);
+Lemmas~\ref{st:initial-antipodal:leaves} (a), (b), (f) (graph,
+areas and restrictions), \ref{st:backward-tails:leaf-bounds} (multiplier
+norms), \ref{st:backward-tails:coarea-allscales} (restriction on the
+graph foliation); Definition~\ref{st:fm074-1:graph-norm}
+(Euclidean area pairing);
+Remark~\ref{st:initial-antipodal:background}(4),(5),(7)
+(product measure, continuity and unit modulus).}
+\begin{proof}
+In Lemma~\ref{st:backward-tails:coarea-allscales} take the phase
+$u(\cdot,\omega)$ and metric $g$ of (S1), both smooth with
+$\tfrac12\delta\le g\le2\delta$. The first line of (S4)
+and (S3) give $p\cdot\omega\ge3/4$, so the phase is a submersion.
+Complete $\omega$ to the orthonormal basis $(e_1,e_2,\omega)$
+used for the charts. With (S1)--(S3) and the first line of (S4)
+we can supply the entire family
+$F_s(y)=F_{s,\omega}(y)$ of Lemma~\ref{st:initial-antipodal:leaves}(a).
+For every real $s$ this is smooth, hence $C^1$, with Euclidean
+gradient length at most $L=1/3$. The image of
+$\psi_s(y)=y_1e_1+y_2e_2+F_s(y)\omega$ is exactly the level
+$P_{s,\omega}$. For a chart vector $z$ one has
+$|D\psi_s z|^2=|z|^2+|\nabla F_s\cdot z|^2$, so (S1)
+gives metric eigenvalues in $[1/2,20/9]\subset[D^{-1},D]$ with
+$D=2(1+L^2)=20/9$. By part (b) of the leaves lemma the Borel
+areas in this chart satisfy
+\[
+ \sigma_{s,\omega}=(\psi_s)_*(J_s\,dy),\qquad
+ \mu_{s,\omega}=(\psi_s)_*(\rho_s\,dy),\qquad
+ \varpi\circ\psi_s=J_s/\rho_s .
+\]
+Indeed, the two chart tangent vectors form a basis of
+$p^\perp=n^\perp$ since they are independent and
+$u(\psi_s(y),\omega)=s$. Their Euclidean area is $J_s$ and
+their $g$ area is $\rho_s$, so the pointwise area ratio of
+Definition~\ref{st:initial-antipodal:setting} is $J_s/\rho_s$.
+Both leaf estimates from
+Lemmas~\ref{st:backward-tails:coarea-allscales}
+and~\ref{st:backward-tails:leaf-bounds} use the scalar form of
+this induced metric on the same complex space
+$H_s=L^2(P_{s,\omega},\mu_{s,\omega};\mathbb C)$ as
+Definition~\ref{st:initial-antipodal:setting}. Thus the resolvent
+is $R_s$ in both. The multiplier hypothesis concerns precisely
+$v=R_s^{1/4}h$ with $h\in H_s$, with norm $\|h\|_{H_s}$ for
+this unique preimage.
+The coefficients $m^{-1},\varpi$ restrict to $C^1$ functions
+on each smooth leaf and (S5) supplies the required $L^\infty$
+and induced leaf-gradient $L^4$ bounds. Apply
+Lemma~\ref{st:backward-tails:leaf-bounds} at $\sigma=1/2$, in that
+same metric and with chart bound $D=20/9$. For either $c=m^{-1}$
+or $c=\varpi$ on any $P_{s,\omega}$ its multiplication norm is
+at most
+\[
+ \|c\|_{L^\infty(\mu_{s,\omega})}
+   +2^{1/4}D\|\snabla c\|_{L^4(\mu_{s,\omega})}
+ \le 2^{1/4}D[c]_{s,\omega}\le 2^{1/4}DC_0 .
+\]
+Use $M_m=M_\varpi=2^{1/4}D C_0>0$ in
+Lemma~\ref{st:backward-tails:coarea-allscales}.
+For $B\in C_c(\mathbb R^3;\mathbb C)$, both $B$ and $m^{-1}B$
+restrict to continuous functions of compact support on each closed
+leaf. Their pullbacks have compact support under the diffeomorphism
+$\psi_s$, so $J_s\le2$ and $\rho_s\le D$ give square integrability
+for either area. The intermediate norm of $m^{-1}B$ uses the chart
+pairing against $J_s\,dy$ of Definition~\ref{st:fm074-1:graph-norm}.
+For $B_s=B|_{P_{s,\omega}}\in H_s$ the final norm uses the
+negative order on the pivot, giving
+\[
+ \|B\|_{\mathcal X}^2
+   =\int_{\mathbb R}\|R_s^{1/4}B_s\|_{H_s}^2\,ds
+   =\|B\|_{X_\omega}^2 .
+\]
+Part (f) of the leaves lemma gives Borel measurability of this
+integrand. The coarea restriction lemma gives integrability of
+both squared leaf norms and Borel measurability also for the
+intermediate one.
+
+Take $r=C_1'\rho>0$. The transform $\mathcal T B$ of that lemma
+is continuous in $(\lambda,\eta)$ by item (5) with majorant
+$|B|\in L^1(dx)$ and continuous integrand. Its squared modulus is
+nonnegative Borel. Item (4) identifies its integral for
+$d\lambda\otimes(d\eta|_{\{|\eta|\le r\}})$ with the iterated
+integral below, since both Borel factors are $\sigma$-finite.
+Use the two inequalities of the lemma on $B$ itself with
+$D^2 M_\varpi^2 M_m^2=2D^6 C_0^4$ to get
+\[
+ \begin{aligned}
+ \int_{|\eta|\le r}\int_{\mathbb R}|\mathcal T B(\lambda,\eta)|^2
+       \,d\lambda\,d\eta
+ &\le16\pi^3 r(1+\tfrac43r)\,2D^6 C_0^4\,\|B\|_{X_\omega}^2\\
+ &\le32\pi^3\tfrac43 D^6 C_1'^2C_0^4\,
+                    \rho(1+\rho)\,\|B\|_{X_\omega}^2 .
+ \end{aligned}
+\]
+Here $\mathcal T B$ is the inner integral in the statement, and
+the last bound uses $C_1'\ge1$. Since
+$32\cdot(4/3)(20/9)^6<8192=2^{10}\cdot8$, this is
+\eqref{repair:initial-antipodal:weak-allscales} with the stated constant.
+\end{proof}
+
+\begin{proposition}[Dyadic blocks]\label{st:initial-antipodal:blocks}
+Fix the phase data of Definition~\ref{st:initial-antipodal:setting},
+a scalar amplitude $A$, $0<\tau\le2$, and a misalignment cutoff
+$\zeta$ for $\tau$ with $C_0\varepsilon\le\delta_\tau/16$.
+Take $C_R$ from Lemma~\ref{st:initial-antipodal:restriction} at
+$C_1'=2$, $C_1$ from Lemma~\ref{st:initial-antipodal:coefficients},
+and put $C_2=32(2\pi)^{-3/2}(8\pi C_R)^{1/2}C_1\sup|\zeta|$.
+For every $k\in\mathbb Z$, integer $j\ge1$, $\rho=2^k$ and $\Lambda=2^j$,
+\begin{align}
+ \|\psi_k(D)T^\zeta_1\chi_j\|_{\mathrm{HS}}
+       &\le C_2\,\varepsilon\,\mathcal G(\rho)
+                                   \frac{\Lambda^2}{(\Lambda+\rho)^3},
+ \notag\\
+ \|\psi_k(D)T^\zeta_A\chi_j\|_{\mathrm{HS}}
+       &\le C_2\,L_A\,\mathcal G(\rho)
+                                   \frac{\Lambda}{(\Lambda+\rho)^2}.
+ \label{repair:initial-antipodal:misaligned-block}
+\end{align}
+For $A=n_i$, $i\in\{1,2,3\}$, one may replace $L_A$ by
+$5 C_0^{3/2}\varepsilon$ in the second estimate.
+\end{proposition}
+\uses{Definition~\ref{st:initial-antipodal:operators}(5),(6)
+(partitions and kernel norm);
+Lemmas~\ref{st:initial-antipodal:ibp}(b) (integrated kernel),
+\ref{st:initial-antipodal:coefficients} (separated factors),
+\ref{st:initial-antipodal:multipliers}(d) (finite mixed norms),
+\ref{st:initial-antipodal:restriction} (ball of radius $2\rho$),
+\ref{st:initial-antipodal:examples}(a),(b) (amplitude sizes);
+Remark~\ref{st:initial-antipodal:background}(4),(5),(7)
+(product integrals, limits and unit modulus);
+Proposition~\ref{sc:coarea:polar} (polar integration).}
+\begin{proof}
+When $\psi_k(\eta)\zeta(\widehat\eta,\omega)\chi_j(\lambda)\ne0$,
+the parameters satisfy the angular condition of
+Lemma~\ref{st:initial-antipodal:ibp}, $\Lambda/2\le\lambda\le2\Lambda$,
+$\rho/2\le|\eta|\le2\rho$, and $\kappa\ge(\Lambda+\rho)/2$.
+Therefore
+\[
+ \lambda\kappa^{-2}\le\frac{8\Lambda}{(\Lambda+\rho)^2},
+ \qquad
+ \lambda\kappa^{-2}t=\lambda^2\kappa^{-3}
+                  \le\frac{32\Lambda^2}{(\Lambda+\rho)^3}.
+\]
+Treat both estimates with $a\in\{0,1\}$. In
+Lemma~\ref{st:initial-antipodal:coefficients} take the family
+$(g_\iota,b_\iota)$ indicated below, with the corresponding
+amplitude $C$, size $L$ and upper bound $P_a$ for
+$\lambda\kappa^{-2}t^a$ given by the two rows
+\[
+ \begin{array}{c|c|c|c|c}
+ a & C & L & (g_\iota,b_\iota) & P_a\\ \hline
+ 0&A&L_A&(\gamma_\iota^A,B_\iota^A)&8\Lambda/(\Lambda+\rho)^2\\
+ 1&1&\varepsilon&(\gamma_\iota,B_\iota)&32\Lambda^2/(\Lambda+\rho)^3
+ \end{array}
+\]
+The constant amplitude is allowed by
+Lemma~\ref{st:initial-antipodal:examples}(a). The smallness
+hypothesis is the one required for both the expansion and the
+integration by parts. For all real $\lambda$ put
+\[
+ I_\iota(\eta,\lambda,\omega)=
+       \int e^{i\lambda u(x,\omega)-i\eta\cdot x}
+                                     b_\iota(x,\omega)\,dx .
+\]
+The integrand is jointly continuous and dominated by
+$\sup|b_\iota|\mathbf1_{\mathcal K}$ in $L^1(dx)$.
+Item (5) gives continuity in the metrizable parameter space.
+Choose an increasing exhaustion of the countable index set by
+finite sets $J_n$. At each parameter with nonzero cutoffs,
+$\mathcal N_C=t^a\sum_\iota g_\iota b_\iota$ and
+\[
+ \left|e^{i\Phi}t^a\sum_{\iota\in J_n}g_\iota b_\iota\right|
+ \le\mathbf1_{\mathcal K}\sum_\iota\sup|g_\iota|\sup|b_\iota| .
+\]
+The right side is integrable by the coefficients lemma. The
+partial sums are measurable and converge pointwise, so item (5)
+applied inside the integral of
+Lemma~\ref{st:initial-antipodal:ibp}(b) gives
+\[
+ \lambda|K_C|\le\lambda\kappa^{-2}t^a
+                         \sum_\iota\sup|g_\iota|\,|I_\iota| .
+\]
+This sum is finite at each parameter since
+$|I_\iota|\le|\mathcal K|\sup|b_\iota|$.
+
+Put $B_k=\psi_k(D)T^\zeta_C\chi_j$. Its Fourier kernel in
+Definition~\ref{st:initial-antipodal:operators}(6) is product-Borel
+by the continuity of $K_C$ at positive input radii, the zero
+extension at $\xi=0$ and the Borel cutoffs. Apply item (4) to
+its squared modulus on the $\sigma$-finite volume factors to
+integrate in $\xi$ first. At each $\eta$ use the nonnegative
+Borel polar formula in $\xi$, absorbing the radial density
+$\lambda^2$ into the square. For $\lambda>0$ put
+\[
+ H(\eta,\lambda,\omega)=
+ \psi_k(\eta)\zeta(\widehat\eta,\omega)\chi_j(\lambda)
+                \lambda K_C(\eta,\lambda,\omega)
+\]
+and set $H=0$ for $\lambda\le0$. Use the Borel product
+$E=\{|\eta|\le2\rho\}\times\mathbb R\times\mathbb S^2$ with
+restricted $d\eta$, $d\lambda$ and induced area $d\omega$.
+All factors are $\sigma$-finite, the last of mass $4\pi$.
+Since $H$ vanishes for $|\eta|>2\rho$, Tonelli gives
+\[
+ (2\pi)^3\|B_k\|_{\mathrm{HS}}^2=\int_E|H|^2,\qquad
+ |H|\le P_a\sup|\zeta|\sum_\iota\sup|g_\iota|\,|I_\iota| .
+\]
+The inequality holds also at zero cutoffs and uses no values
+of $g_\iota$ outside $\mathcal U_\tau$.
+
+For each fixed $\omega$, apply
+Lemma~\ref{st:initial-antipodal:restriction} at $C_1'=2$ to the
+continuous compactly supported slice $b_\iota(\cdot,\omega)$.
+The section integral of $|I_\iota|^2$ in $(\lambda,\eta)$
+is Borel in $\omega$ by item (4). Bound it by the restriction
+estimate with the supremum over $\omega$ before integrating
+in $d\omega$. Thus
+\[
+ \|I_\iota\|_{L^2(E)}
+ \le (4\pi C_R\rho(1+\rho))^{1/2}
+                                \sup_\omega\|b_\iota\|_{X_\omega}.
+\]
+Each supremum is finite, since
+Lemma~\ref{st:initial-antipodal:multipliers}(d) bounds it by
+$2C_0^{1/2}|\mathcal K|^{1/2}\sup|b_\iota|$ and the continuous
+$b_\iota$ vanishes outside $\mathcal K\times\mathbb S^2$.
+For the measurable nonnegative sums
+$S_n=\sum_{\iota\in J_n}\sup|g_\iota|\,|I_\iota|$ the triangle
+inequality and the coefficient bound give
+\[
+ \|S_n\|_{L^2(E)}\le
+ (4\pi C_R\rho(1+\rho))^{1/2} C_1 L .
+\]
+Since $S_n^2$ increases to the square of the full sum, item (4)
+gives this bound for the full sum as well. Using
+$\rho(1+\rho)\le2\rho^2$ for $\rho\ge1$ and
+$\rho(1+\rho)\le2\rho$ for $\rho<1$ yields
+\[
+ \|B_k\|_{\mathrm{HS}}\le
+ (2\pi)^{-3/2}P_a\sup|\zeta|(8\pi C_R)^{1/2} C_1 L\mathcal G(\rho).
+\]
+Substituting the two rows and using $8\le32$ proves both
+inequalities. The $n_i$ assertion uses
+Lemma~\ref{st:initial-antipodal:examples}(b).
+\end{proof}
+
+\begin{lemma}[Low input frequencies]\label{st:initial-antipodal:low}
+Fix the phase data of Definition~\ref{st:initial-antipodal:setting},
+a scalar amplitude $A$, $0<\tau\le2$ and a misalignment cutoff
+$\zeta$ for $\tau$. Then
+\[
+ \|T^\zeta_A\chi_0\|_{\mathrm{HS}}\le C_3L_A,\qquad
+ C_3=2C_0(32\pi/3)^{1/2}|\mathcal K|^{1/2}\sup|\zeta|.
+\]
+\end{lemma}
+\uses{Definition~\ref{st:initial-antipodal:setting} (Borel directions
+and (S3));
+Definition~\ref{st:initial-antipodal:operators}(3)--(6)
+(defect, cutoff, low input support and norm);
+Lemma~\ref{st:initial-antipodal:kernel}(b) (defect bound);
+Lemma~\ref{st:fm083-1:compact-kernel} (kernel square integral).}
+\begin{proof}
+Use Lemma~\ref{st:initial-antipodal:kernel}(b) with radius $2$
+and zero input for its pointwise defect estimate. For
+$0<\lambda\le2$, the continuous defect, zero off $\mathcal K$,
+satisfies
+\[
+ |R_A|\le 2C_0\varepsilon D_A+E_A\le 2C_0L_A
+\]
+since $C_0\ge1$. The extended direction is Borel, so
+$b(\eta,\xi)=\zeta(\widehat\eta,\widehat\xi)\chi_0(|\xi|)$
+is Borel, bounded by $\sup|\zeta|$ in modulus and zero for
+$|\xi|>2$. Apply the compact kernel lemma with $H=2$, $R=R_A$
+and $M_H=2C_0L_A$. Its kernel $k_b$, zero at $\xi=0$, is the
+one in item (6) of the operator definition without $\psi_k$.
+Hence
+\[
+ \|T^\zeta_A\chi_0\|_{\mathrm{HS}}^2
+ =(2\pi)^{-3}\|k_b\|_{L^2(d\eta\,d\xi)}^2
+ \le \sup|\zeta|^2\,\tfrac{32\pi}3|\mathcal K|(2C_0L_A)^2
+ = C_3^2L_A^2 .
+\]
+\end{proof}
+
+\begin{lemma}[Schur sums]\label{st:initial-antipodal:schur}
+For $k\in\mathbb Z$, integer $j\ge1$, $\rho=2^k$ and $\Lambda=2^j$,
+let $m_{kj}=\mathcal G(\rho)\Lambda(\Lambda+\rho)^{-2}$ with
+$\mathcal G$ as in Definition~\ref{st:initial-antipodal:operators}(5).
+Then $0\le \mathcal G(\rho)\Lambda^2(\Lambda+\rho)^{-3}\le m_{kj}$.
+For $k\ge0$,
+\[
+ \begin{aligned}
+ m_{kj}&\le\min\{\Lambda/\rho,\rho/\Lambda\},\\
+ \mathcal G(\rho)\frac{\Lambda^2}{(\Lambda+\rho)^3}
+     &\le\min\{(\Lambda/\rho)^2,\rho/\Lambda\}.
+ \end{aligned}
+\]
+For $k<0$, $m_{kj}\le\rho^{1/2}\Lambda^{-1}$. The row sums
+are at most $3$ and the column sums at most $5$. For
+$a\in\ell^2(\{j\in\mathbb N:j\ge1\};\mathbb R)$, each row sum
+against $a$ is absolutely convergent and
+\[
+ \sum_k\left(\sum_{j\ge1}m_{kj}a_j\right)^2\le15\sum_{j\ge1}a_j^2 .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:initial-antipodal:operators}(5) (the two ranges);
+Remark~\ref{st:initial-antipodal:background}(8)
+(nonnegative sums and geometric series).}
+\begin{proof}
+The first comparison is multiplication by
+$\Lambda/(\Lambda+\rho)\le1$. For $k\ge0$ replace the
+denominator $\Lambda+\rho$ by $\max\{\Lambda,\rho\}$ in
+$m_{kj}$, giving $\min\{\Lambda/\rho,\rho/\Lambda\}=2^{-|j-k|}$.
+In the cubic denominator bound it separately by $\Lambda$
+and by $\rho$, giving the second comparison.
+For $k<0$ use $\mathcal G(\rho)=\sqrt\rho$ and
+$(\Lambda+\rho)^2\ge\Lambda^2$.
+For each nonnegative $k$ the row is bounded by the geometric
+sum over all differences $j-k\in\mathbb Z$, which is
+$1+2\sum_{r\ge1}2^{-r}=3$. For negative $k$ the row is
+bounded by $2^{k/2}\sum_{j\ge1}2^{-j}=2^{k/2}\le1$.
+Each column is bounded by
+\[
+ \sum_{k\ge0}2^{-|j-k|}+2^{-j}\sum_{k<0}2^{k/2}
+ \le3+\frac{1}{2(\sqrt2-1)}\le5 .
+\]
+Here the geometric ratios $1/2$ and $1/\sqrt2$ have modulus
+less than one. Since $|a_j|\le\|a\|_{\ell^2}$, the series
+with terms $m_{kj}a_j$ and $m_{kj}a_j^2$ in each row converge
+absolutely by comparison with the row sum times $\|a\|_{\ell^2}$
+and $\|a\|_{\ell^2}^2$, respectively. For every $N\ge1$ finite
+Cauchy--Schwarz gives
+\[
+ \left(\sum_{j=1}^N\sqrt{m_{kj}}\,(\sqrt{m_{kj}}a_j)\right)^2
+ \le\left(\sum_{j=1}^N m_{kj}\right)\sum_{j=1}^N m_{kj}a_j^2
+ \le3\sum_{j=1}^N m_{kj}a_j^2 .
+\]
+Pass to the limit by continuity of squaring. For the nonnegative
+family $m_{kj}a_j^2$ the extended sum with $j$ outer is at most
+$5\sum_j a_j^2<\infty$ by the column bound. Item (8) thus gives
+the interchange with finite real values and
+\[
+ \sum_k\left(\sum_j m_{kj}a_j\right)^2
+ \le3\sum_k\sum_jm_{kj}a_j^2
+ =3\sum_j a_j^2\sum_k m_{kj}\le15\sum_j a_j^2 .
+\]
+\end{proof}
+
+\begin{theorem}[Misaligned output]\label{st:initial-antipodal:theorem}
+Fix the phase data of Definition~\ref{st:initial-antipodal:setting},
+a scalar amplitude $A$, $0<\tau\le2$ and a misalignment cutoff
+$\zeta$ for $\tau$. Assume $C_0\varepsilon\le\delta_\tau/16$.
+Put $C_T=C_3+8C_2$ with the constants from
+Lemma~\ref{st:initial-antipodal:low} and
+Proposition~\ref{st:initial-antipodal:blocks}; it depends only on
+$\tau,\sup|\zeta|,C_0,|\mathcal K|$.
+\begin{enumerate}
+\item[(a)] Every $h\in L^2_c$ satisfies
+\begin{equation}
+ \begin{aligned}
+ \|T_A^\zeta h\|_{L^2(dx)} &\le C_TL_A\|h\|_{L^2(d\xi)},\\
+ \|T_1^\zeta h\|_{L^2(dx)} &\le C_T\varepsilon\|h\|_{L^2(d\xi)},\\
+ \|T_{n_i}^\zeta h\|_{L^2(dx)}
+    &\le5C_0^{3/2}C_T\varepsilon\|h\|_{L^2(d\xi)}\quad(1\le i\le3).
+ \end{aligned}
+ \label{repair:initial-antipodal:misaligned-L2}
+\end{equation}
+\item[(b)] $T^\zeta_A$ extends uniquely to a bounded linear map
+$L^2(d\xi)\to L^2(dx)$ with the same bound. Each map
+$h\mapsto T^\zeta_A(\chi_jh)$ on $L^2(d\xi)$, $j\ge0$, is
+Hilbert--Schmidt. For every $h\in L^2(d\xi)$ the series
+$\sum_{j\ge0}T^\zeta_A(\chi_jh)$ converges to $T^\zeta_Ah$ in $L^2(dx)$.
+\end{enumerate}
+\end{theorem}
+\uses{Lemma~\ref{st:initial-antipodal:low} (low input),
+Proposition~\ref{st:initial-antipodal:blocks} (high input),
+Lemma~\ref{st:initial-antipodal:schur} (matrix bound),
+Lemma~\ref{st:initial-antipodal:examples}(a),(b) (scalar sizes);
+Definition~\ref{st:initial-antipodal:operators}(1),(4)--(6)
+(null radii, operator and partitions);
+Lemma~\ref{st:fm074-1:angular-frequency} (Plancherel);
+Remark~\ref{st:initial-antipodal:background}(4),(5) (integral limits);
+Lemma~\ref{st:fourier:background-completion} (bounded extension).}
+\begin{proof}
+(a) Choose an integer $J\ge0$ with $h=0$ a.e. for $|\xi|>2^J$.
+The input partition gives $h=\sum_{j=0}^{J+1}\chi_jh$ in $L^2$.
+Linearity of the kernel integral and of Fourier inversion gives
+$T_A^\zeta h=T_A^\zeta(\chi_0h)+F$, where
+$F=\sum_{j=1}^{J+1}T_A^\zeta(\chi_jh)\in L^2(dx)$ by the
+definition of each summand. The low-input lemma and the operator
+bound in item (6) give $\|T_A^\zeta(\chi_0h)\|_2\le C_3L_A\|h\|_2$.
+Take a Borel representative $f$ of $\widehat F$. For each
+$\eta\ne0$, item (5) writes $f(\eta)$ as the sum of at most two
+nonzero terms $\psi_k(\eta)f(\eta)$. Thus
+$|f(\eta)|^2\le2\sum_k|\psi_k(\eta)f(\eta)|^2$ by finite
+Cauchy--Schwarz. This holds a.e.\ since the origin is null
+by item (1). Apply the nonnegative series identity of background
+item (4) to these Borel squares, and
+Lemma~\ref{st:fm074-1:angular-frequency} with $d=3$, sign $-1$,
+to $F$ and each $\psi_k(D)F$ in $L^2(dx)$. This gives
+\[
+ \|F\|_2^2=(2\pi)^{-3}\int |f|^2\,d\eta
+ \le2(2\pi)^{-3}\sum_k\int|\psi_k f|^2\,d\eta
+ =2\sum_k\|\psi_k(D)F\|_2^2 .
+\]
+Write $h_j=\mathbf1_{(2^{j-1},2^{j+1})}(|\xi|)h$ and
+$a_j=\|h_j\|_2$. The support and endpoint values give
+$\chi_jh_j=\chi_jh$. For a positive radius the indices of
+the annuli that contain it are in an open interval of length two
+after taking the base-two logarithm. At zero none contains it.
+Taking a Borel representative of $h$, apply background item (4)
+to the nonnegative Borel squares $|h_j|^2$. The pointwise overlap
+gives $\sum_{j\ge1}a_j^2\le2\|h\|_2^2$, so $a$ is in real $\ell^2$.
+The operator bound of item (6) and the general estimate of
+Proposition~\ref{st:initial-antipodal:blocks} now yield
+\[
+ \|\psi_k(D)F\|_2
+   \le \sum_{j=1}^{J+1}\|\psi_k(D)T_A^\zeta\chi_j\|_{\mathrm{HS}}\,a_j
+   \le C_2L_A\sum_{j\ge1}m_{kj}a_j .
+\]
+The matrix bound and the output estimate give
+$\|F\|_2^2\le 2\cdot15 C_2^2 L_A^2\sum_ja_j^2
+\le60 C_2^2 L_A^2\|h\|_2^2$.
+Adding the low-input bound gives (a) since $\sqrt{60}\le8$.
+Evaluate this result at the two amplitudes and their sizes in
+Lemma~\ref{st:initial-antipodal:examples}(a),(b).
+
+(b) Take a Borel representative of any $h\in L^2(d\xi)$.
+The partial sums $u_N=\sum_{j=0}^N\chi_j h$ belong to $L^2_c$
+by the finite supports in radius. By the input partition their
+multipliers increase to one and lie in $[0,1]$. Thus the Borel
+functions $|u_N-h|^2$ tend to zero pointwise and are dominated
+by the integrable $|h|^2$. Background item (5) gives
+$\|u_N-h\|_2^2\to0$. This proves density of the complex linear
+domain with its inherited norm. Part (a) gives continuity there
+and $L^2(dx)$ is complete, so
+Lemma~\ref{st:fourier:background-completion}(b) gives the unique
+complex-linear continuous extension with unchanged norm.
+Each $\chi_jh$ belongs to the original domain, and the map on
+all inputs is Hilbert--Schmidt by
+Definition~\ref{st:initial-antipodal:operators}(6).
+By linearity and continuity of the extension,
+$\sum_{j=0}^N T_A^\zeta(\chi_j h)=T_A^\zeta u_N\to T_A^\zeta h$
+in $L^2(dx)$.
+\end{proof}
+
+\begin{remark}[An obstruction without angular-dependent smallness]\label{st:initial-antipodal:phase-obstruction}
+There are data satisfying (S1)--(S5), with a smooth compactly
+supported amplitude and a misalignment cutoff for some $0<\tau<2$,
+for which $T^\zeta_A$ is unbounded on $L^2_c$ in the $L^2$ norm.
+The vector $Y$ of Lemma~\ref{st:initial-antipodal:ibp} can vanish
+on the support of such a cutoff. The construction permits
+arbitrarily small $\varepsilon$ by varying $\tau$.
+\end{remark}
+\uses{Remark~\ref{st:initial-antipodal:background}~(1) (smooth cutoffs);
+Lemma~\ref{st:initial-antipodal:leaves} (a), (b), (e), (f) (leaf area,
+change of variables and negative norm bound);
+Definition~\ref{st:initial-antipodal:operators} (3), (4) (kernel);
+Plancherel and the mean-value formula.}
+\begin{proof}
+Take $g=\delta$, $\mathcal K=\{|x|\le2\}$, and choose a smooth
+$\chi:\mathbb R^3\to[0,1]$ equal to one on $|x|\le1$ and zero on
+$|x|\ge2$ by applying the cutoff in
+Remark~\ref{st:initial-antipodal:background}~(1) to $|x|^2$.
+For constant vectors $b$ consider
+\[
+ U_b(x,\omega)=x\cdot\omega+\chi(x)x\cdot b,\qquad
+ b_*=(4\sup_x\|D_x(\chi(x)x)\|)^{-1}.
+\]
+The supremum is finite and at least one. If $|b|\le b_*$,
+the Euclidean gradient $p_b$ satisfies
+$|p_b-\omega|\le1/4$, so $3/4\le m_b\le5/4$.
+All the quantities defining (S4) are smooth in $(x,\omega,b)$
+on this parameter set because $m_b>0$. In the tuple
+\[
+ \begin{gathered}
+ U_b-x\cdot\omega,\quad p_b-\omega,\quad n_b-\omega,\quad
+ \nabla p_b,\quad\nabla n_b,\quad\nabla^2 n_b,\quad q_b,\\
+ P_b\nabla q_b,\quad \nabla w_b,\quad n_b\cdot\nabla q_b
+ \end{gathered}
+\]
+each entry vanishes at $b=0$ and outside $\mathcal K$.
+Let $M\ge1$ bound on the compact parameter set
+$\mathcal K\times\mathbb S^2\times\{|b|\le b_*\}$ the operator norms
+of the $b$-differentials of the entries and the Euclidean norms of
+the spatial gradients of $m_b^{\pm1},n_{b,i},p_{b,i}$. These finite
+bounds exist by smoothness. The mean-value formula along the line
+from $0$ to $b$ bounds every entry in the tuple by $M|b|$.
+
+Put $V=|\mathcal K|$ and fix
+\[
+ C_0=\max\bigl\{2,\,6M,\,
+        2M(3V^{1/4}+4V^{1/2}),\,2M(5V/4)^{1/2},\,
+        2+M(8\pi)^{1/4}\bigr\}.
+\]
+Let $0<h\le\min\{1/4,b_*/2,(4C_0)^{-1}\}$ and
+$\varepsilon=h$. Choose unit vectors $v,\omega_0$ with
+$|v-\omega_0|=h$. For example take $\omega_0$ with dot product
+$1-h^2/2$ with $v$ and a perpendicular component of the remaining
+unit length. Choose $\alpha\in C^\infty(\mathbb S^2;[0,1])$ equal
+to one on $|\omega-\omega_0|\le h/8$ and zero on
+$|\omega-\omega_0|\ge h/4$, by applying the same smooth cutoff to
+$|\omega-\omega_0|^2$. Set
+\[
+ b(\omega)=\alpha(\omega)(v-\omega),\qquad u(x,\omega)=U_{b(\omega)}(x,\omega).
+\]
+Then $|b(\omega)|\le 5h/4\le2h\le b_*$. The preceding pointwise
+estimates and (S3) verify (S1), (S2) and the first line of (S4).
+The second line of (S4) follows by bounding each compactly
+supported term by $2Mh$ times $V^{1/4}$ for its $L^4$ norm or
+$V^{1/2}$ for its $L^2$ norm. For any compactly supported continuous
+$F$, Lemma~\ref{st:initial-antipodal:leaves} (e), (f) and
+$\varpi=1$ give
+\[
+ \|F\|_{X_\omega}^2\le
+ \int\!\int_{P_{s,\omega}}|F|^2\,d\sigma_{s,\omega}\,ds
+       =\int_{\mathbb R^3}m|F|^2dx\le \tfrac54\|F\|_2^2 .
+\]
+With $F=n\cdot\nabla q$, the tuple bound gives the last line of
+(S4). The area of $\mathcal K\cap P_{s,\omega}$ is at most
+$8\pi$, by the graph formula in parts (a), (b) and projection into
+the disk of radius $2$. The leaf gradients in (S5) are bounded
+pointwise by $M$ and vanish outside $\mathcal K$. The coefficients
+have absolute values at most $2$, including the two area ratios
+which both equal one. This proves (S5) with the displayed $C_0$.
+
+Let $E=\{\omega:|\omega-\omega_0|<h/8\}$. Then $u=x\cdot v$ on
+$|x|\le1$, $\omega\in E$. Take a nonnegative, nonzero
+$A\in C^\infty_c(\{|x|<1\})$, independent of $\omega$, with
+$A_\infty=0$. Its amplitude sizes are finite by the leaf area bound
+and the preceding estimate of $X_\omega$ by ambient $L^2$. For
+$\tau=h^2/32$, Definition~\ref{st:initial-antipodal:operators}~(4) gives
+\[
+ \delta_\tau/16=h/128<C_0h=C_0\varepsilon\le\tfrac14 .
+\]
+Choose a smooth misalignment cutoff $\zeta(v',\omega)$
+depending on $|v'-\omega|^2$, equal to one for $|v'-\omega|\ge h/2$ and
+zero for $|v'-\omega|\le h/4$, using the complementary cutoff from
+the background remark. Its support is contained in
+$v'\cdot\omega\le1-h^2/32$ by the chord identity on the sphere.
+On the patch where $p=v$, $\omega\in E$ and $v'=v$, $\zeta=1$.
+At $t=1/2$ and $v'=v$ one has $Y=0$ on this patch.
+
+For $R\ge1$, set $\ell=1/8$ and let $g_R$ be the indicator of
+$\{\xi=\lambda\omega:\omega\in E,\ R\le\lambda\le R+\ell\}$ divided
+by the square root of the measure of that set. Hence
+\[
+ \|g_R\|_2=1,\qquad
+ \int g_R\,d\xi=\Bigl(|E|\int_R^{R+\ell}\lambda^2\,d\lambda\Bigr)^{1/2}
+                  \ge R\sqrt{|E|\ell}.
+\]
+Here $|E|$ is the strictly positive sphere area of an open cap.
+For $|\eta-Rv|\le\ell$, the triangle inequality gives
+$|\widehat\eta-v|\le2\ell/R$. For $R\ge16\ell/h$ and $\omega\in E$,
+\[
+ |\widehat\eta-\omega|\ge
+       h-|\omega-\omega_0|-|\widehat\eta-v|\ge3h/4.
+\]
+Thus $\zeta(\widehat\eta,\omega)=1$. On the input support,
+$K_A(\eta,\lambda,\omega)=\widehat A(\eta-\lambda v)$ by the flat
+phase on $\operatorname{supp}A$ and $A_\infty=0$. In this output ball
+$|\eta-\lambda v|\le2\ell$, so
+$\operatorname{Re}\widehat A(\eta-\lambda v)
+ \ge\cos(2\ell)\int A\,dx\ge\frac12\int A\,dx$.
+Substitution in the Fourier integral of $T_A^\zeta$ gives
+\[
+ \|T_A^\zeta g_R\|_2\ge
+ (2\pi)^{-3/2}|B_\ell|^{1/2}\Bigl(\tfrac12\int A\,dx\Bigr)
+ R\sqrt{|E|\ell}.
+\]
+Here $|B_\ell|$ is the volume of the Euclidean ball of radius $\ell$.
+This follows by integrating the squared pointwise bound over
+$|\eta-Rv|\le\ell$ and applying Plancherel. The bound diverges with
+$R$, for each fixed $h>0$ chosen above.
+\end{proof}
+
+\subsection{Summing the same-branch antipodal Gram interactions}
+\label{repair:initial-antipodal:Gram}
+
+\begin{definition}[Coarse partition, separated pairs, antipodal Gram form]\label{st:initial-antipodal:coarse}
+Fix the phase data of Definition~\ref{st:initial-antipodal:setting},
+a scalar amplitude $A$ and $0<r_0\le1$.
+\begin{enumerate}
+\item A coarse partition is a finite family
+$(\alpha_\sigma)_{\sigma\in\mathfrak S}$ of smooth functions
+$\mathbb S^2\to[0,1]$ summing to one. For $E\subset\mathbb S^2$
+put $E^{r_0}=\{v:\exists\omega\in E,\ |v-\omega|<r_0\}$.
+\item A family of $r_0$-separated pairs consists of a subset
+$\mathcal A\subset\mathfrak S\times\mathfrak S$ and, for each
+$(\sigma,\sigma')\in\mathcal A$, two smooth functions
+$\theta_\sigma,\theta_{\sigma'}:\mathbb S^2\to[0,1]$ recorded
+for that ordered pair. Require
+\[
+ \theta_\sigma=1\ \text{on }(\operatorname{supp}\alpha_\sigma)^{r_0},
+ \qquad
+ \theta_{\sigma'}=1\ \text{on }(\operatorname{supp}\alpha_{\sigma'})^{r_0},
+ \qquad \theta_\sigma\theta_{\sigma'}=0.
+\]
+There are two witness functions even if both indices coincide,
+and the notation for them always refers to the current pair.
+\item For every bounded interval $I\subset[0,\infty)$ put
+\[
+ C_{I,A}=\sup\{\|T_Ah\|_{L^2(dx)}:h\in L^2_I,\ \|h\|_{L^2(d\xi)}\le1\}.
+\]
+It is finite by Lemma~\ref{st:initial-antipodal:kernel}(b);
+it is zero when $L^2_I=\{0\}$ by linearity.
+\item Fix $R_0\in\mathbb N$, a finite set $\mathcal J\subset\mathbb Z$,
+and for each $j\in\mathcal J$ a bounded interval
+$I_j\subset[0,\infty)$ and $h_j\in L^2_{I_j}$. Define
+\[
+ \mathfrak G_{\mathrm{antipodal}}
+ =\sum_{(\sigma,\sigma')\in\mathcal A}
+   \ \sum_{\substack{j,l\in\mathcal J\\ |j-l|\le R_0}}
+      \big\langle T_A(\alpha_\sigma h_j),
+                   T_A(\alpha_{\sigma'}h_l)\big\rangle_{L^2(dx)} .
+\]
+Both factors use the phase $u$ from the fixed data.
+When $h_j=\mathbf1_{I'_j}(|\xi|)h$ for bounded Borel radial sets
+$I'_j$ and one $h\in L^2_c$, and these restrictions belong to
+$L^2_{I_j}$, also write $\mathfrak G_{\mathrm{antipodal}}(h)$
+with this index and set data fixed. A maximum of nonnegative
+numbers over an empty family is zero.
+\end{enumerate}
+\end{definition}
+\uses{Definition~\ref{st:initial-antipodal:operators}(1),(2)
+(input subspaces, multipliers and operator);
+Lemma~\ref{st:initial-antipodal:kernel}(a),(b) (output in $L^2$
+and finiteness of the bounded-band norm).}
+
+\begin{lemma}[Wrong-output leakage]\label{st:initial-antipodal:leakage}
+Fix the phase data of Definition~\ref{st:initial-antipodal:setting},
+$0<r_0\le1$ and $C_0\varepsilon\le r_0/(32\sqrt2)$.
+There is a constant $C_4$ depending only on $r_0,C_0,|\mathcal K|$
+such that for every scalar amplitude $A$ and coarse partition
+with a family $\mathcal A$ of $r_0$-separated pairs from
+Definition~\ref{st:initial-antipodal:coarse}, the following
+holds. For each pair in $\mathcal A$ and either of its associated
+cutoff and multiplier choices $(\alpha,\theta)$, every $h\in L^2_c$
+satisfies
+\[
+ \|(1-\theta(D))T_A(\alpha h)\|_{L^2(dx)}
+                       \le C_4L_A\|\alpha h\|_{L^2(d\xi)} .
+\]
+For $A=1$ the factor $L_A$ can be taken to be $\varepsilon$,
+and for $A=n_i$, $1\le i\le3$, it can be bounded by
+$5C_0^{3/2}\varepsilon$. One may take
+$C_4=C_T(r_0^2/4,1,C_0,|\mathcal K|)$ in the dependence
+of Theorem~\ref{st:initial-antipodal:theorem}.
+\end{lemma}
+\uses{Definition~\ref{st:initial-antipodal:coarse}(1),(2)
+(plateaus and angular supports);
+Definition~\ref{st:initial-antipodal:operators}(4)
+(misalignment cutoff and output class);
+Theorem~\ref{st:initial-antipodal:theorem}(a) (misaligned bound);
+Remark~\ref{st:initial-antipodal:background}(1) (cutoff);
+Lemma~\ref{st:initial-antipodal:kernel}(a),(d) ($L^2$ output and Fourier kernel);
+Lemma~\ref{st:initial-antipodal:examples}(a),(b) (amplitude sizes);
+Lemma~\ref{st:fm074-1:angular-frequency} (multiplier contraction).}
+\begin{proof}
+Fix either associated $(\alpha,\theta)$, so $\theta=1$ on
+$(\operatorname{supp}\alpha)^{r_0}$. Set $a=1-r_0^2/2$ and
+$b=1-r_0^2/4$. Since $b-a=r_0^2/4>0$, item (1) of
+Remark~\ref{st:initial-antipodal:background} gives the decreasing
+cutoff $Z_{a,b}$, one on $(-\infty,a]$ and zero on $[b,\infty)$.
+Put $\zeta_0(v,\omega)=Z_{a,b}(v\cdot\omega)$. This is smooth with
+support where $v\cdot\omega\le1-r_0^2/4$, since on the open
+complement it is identically zero. Its supremum is one,
+attained for $v=-\omega$ because $r_0\le1$.
+If $(1-\theta(v))\alpha(\omega)\ne0$, then
+$\omega\in\operatorname{supp}\alpha$ and
+$v\notin(\operatorname{supp}\alpha)^{r_0}$. Thus
+\[
+ |v-\omega|\ge r_0,\qquad
+ v\cdot\omega=1-\tfrac12|v-\omega|^2\le1-r_0^2/2 .
+\]
+Hence $(1-\theta(v))\alpha(\omega)$ equals that same product
+times $\zeta_0(v,\omega)$ for every $v,\omega$.
+Taking $v=\omega$ gives $(1-\theta)\alpha=0$ since
+$\zeta_0(v,v)=0$. Both multipliers are bounded Borel,
+and $\alpha h$ is still supported in the same input ball
+a.e. as $h$. Choose a common radius $R\ge1$ for these classes.
+Lemma~\ref{st:initial-antipodal:kernel}(d)
+with output multiplier $1-\theta$ gives the first equality
+below a.e. in $\eta$, after insertion of $\zeta_0$ by the
+product identity. The second uses the definition of the output class.
+\[
+ \begin{aligned}
+ \widehat{(1-\theta(D))T_A(\alpha h)}(\eta)
+ &= (1-\theta(\widehat\eta))
+       \int \zeta_0(\widehat\eta,\widehat\xi)K_A(\eta,|\xi|,\widehat\xi)
+                          \alpha(\widehat\xi)h(\xi)\,d\xi\\
+ &= (1-\theta(\widehat\eta))\widehat{T_A^{\zeta_0}(\alpha h)}(\eta).
+ \end{aligned}
+\]
+For $\tau=r_0^2/4\in(0,2]$ we have
+$\delta_\tau/16=r_0/(32\sqrt2)\ge C_0\varepsilon$.
+Put $F=(1-\theta(D))T_A(\alpha h)$ and $G=T_A^{\zeta_0}(\alpha h)$.
+These are in $L^2(dx)$ by the kernel lemma and the operator
+definition. Use Lemma~\ref{st:fm074-1:angular-frequency}
+with $d=3$ and sign $-1$. Since $|1-\theta|\le1$,
+\[
+ \|F\|_2=(2\pi)^{-3/2}\|\widehat F\|_2
+ \le(2\pi)^{-3/2}\|\widehat G\|_2
+ =\|G\|_2\le C_4L_A\|\alpha h\|_2 .
+\]
+The last step is Theorem~\ref{st:initial-antipodal:theorem}(a)
+at $\sup|\zeta_0|=1$. The two special sizes are those of
+Lemma~\ref{st:initial-antipodal:examples}(a),(b).
+\end{proof}
+
+\begin{lemma}[Pair bound]\label{st:initial-antipodal:pair-lemma}
+Fix the phase data of Definition~\ref{st:initial-antipodal:setting},
+a scalar amplitude $A$, $0<r_0\le1$ and
+$C_0\varepsilon\le r_0/(32\sqrt2)$. Let $\mathcal A$ be a
+family of $r_0$-separated pairs for a coarse partition of
+Definition~\ref{st:initial-antipodal:coarse}, and let $C_4$
+be the specified constant of Lemma~\ref{st:initial-antipodal:leakage}.
+For every $(\sigma,\sigma')\in\mathcal A$ and bounded intervals
+$I,I'\subset[0,\infty)$, $h\in L^2_I$, $h'\in L^2_{I'}$,
+\[
+ \begin{aligned}
+ |\langle T_A(\alpha_\sigma h),T_A(\alpha_{\sigma'}h')\rangle|
+ &\le C_4L_A(C_{I,A}+C_{I',A})
+                        \|\alpha_\sigma h\|_2\|\alpha_{\sigma'}h'\|_2 .
+ \end{aligned}
+\]
+In particular, for $h_j,h_l\in L^2_I$,
+\begin{equation}
+ |\langle T_A(\alpha_\sigma h_j),T_A(\alpha_{\sigma'}h_l)\rangle|
+    \le 2C_4L_A C_{I,A}\|\alpha_\sigma h_j\|_2\|\alpha_{\sigma'}h_l\|_2 .
+ \label{repair:initial-antipodal:pair}
+\end{equation}
+\end{lemma}
+\uses{Lemma~\ref{st:initial-antipodal:leakage} (two wrong-output bounds);
+Lemma~\ref{st:initial-antipodal:kernel}(a),(b) (bounded-band outputs);
+Definition~\ref{st:initial-antipodal:coarse}(2),(3)
+(orthogonal supports and bounded-band norm);
+Lemma~\ref{st:fm074-1:angular-frequency} (Fourier pairing).}
+\begin{proof}
+Let $F=T_A(\alpha_\sigma h)$, $G=T_A(\alpha_{\sigma'}h')$,
+with input multiplications preserving membership in $L^2_I$
+and $L^2_{I'}$, respectively. Both intervals lie in $[0,R]$ for
+some $R\ge1$, so by Lemma~\ref{st:initial-antipodal:kernel}(a),(b)
+both outputs belong to $L^2(dx)$ and both band norms are finite.
+For any $v\in L^2_I$ we have $\|T_Av\|_2\le C_{I,A}\|v\|_2$.
+If $\|v\|_2=0$, use linearity. Otherwise normalize $v$ by
+$\|v\|_2$ in the supremum. This
+proves the bounds for $F,G$ with their respective intervals.
+Set $M=\theta_\sigma(D)$ and $M'=\theta_{\sigma'}(D)$ for the
+two recorded cutoffs. They are real with values in $[0,1]$,
+so both multipliers preserve $L^2$. Apply
+Lemma~\ref{st:fm074-1:angular-frequency} to $MF,M'G$ with $d=3$
+and sign $-1$. The first-slot-linear pairing and the pointwise
+zero product of the cutoffs give
+\[
+ \langle MF,M'G\rangle=(2\pi)^{-3}
+  \int\theta_\sigma(\widehat\eta)\theta_{\sigma'}(\widehat\eta)
+                   \widehat F(\eta)\overline{\widehat G(\eta)}\,d\eta=0.
+\]
+The integrand is integrable by Cauchy--Schwarz and boundedness
+of the cutoffs. Consequently
+$\langle F,G\rangle=\langle(1-M)F,G\rangle+
+\langle MF,(1-M')G\rangle$. By the same norm identity,
+$\|MF\|_2=(2\pi)^{-3/2}\|\theta_\sigma(\widehat\eta)\widehat F\|_2
+\le(2\pi)^{-3/2}\|\widehat F\|_2=\|F\|_2$.
+Since both input classes belong to $L^2_c$, the leakage lemma
+applies with the chosen ordered pair and each of its cutoffs.
+Thus Cauchy--Schwarz and the interval norms give
+\[
+ \begin{aligned}
+ |\langle F,G\rangle|
+ &\le \|(1-M)F\|_2\|G\|_2+\|MF\|_2\|(1-M')G\|_2\\
+ &\le C_4L_A\|\alpha_\sigma h\|_2 C_{I',A}\|\alpha_{\sigma'}h'\|_2\\
+ &\quad + C_{I,A}\|\alpha_\sigma h\|_2 C_4L_A\|\alpha_{\sigma'}h'\|_2 .
+ \end{aligned}
+\]
+Adding and setting $I'=I$ gives the two estimates.
+\end{proof}
+
+\begin{proposition}[Antipodal Gram sum]\label{st:initial-antipodal:sum-prop}
+Fix the phase data of Definition~\ref{st:initial-antipodal:setting},
+a scalar amplitude $A$, $0<r_0\le1$ and
+$C_0\varepsilon\le r_0/(32\sqrt2)$. Let a coarse partition,
+a family of $r_0$-separated pairs $\mathcal A$ and the data
+$R_0,\mathcal J,(I_j,h_j)_{j\in\mathcal J}$ be as in
+Definition~\ref{st:initial-antipodal:coarse}.
+Use the specified constant $C_4$ from
+Lemma~\ref{st:initial-antipodal:leakage} and put
+$C_5=2(2R_0+1)|\mathcal A|C_4$. Then
+\[
+ |\mathfrak G_{\mathrm{antipodal}}|
+   \le C_5 L_A\left(\max_{j\in\mathcal J} C_{I_j,A}\right)
+                               \sum_{j\in\mathcal J}\|h_j\|_2^2 .
+\]
+If $I$ is a bounded interval in $[0,\infty)$, $I_j=I$ for every
+$j$, and $h_j=\mathbf1_{I'_j}(|\xi|)h$ for $h\in L^2_I$ and
+pairwise disjoint Borel radial sets $I'_j\subset I$, then
+\begin{equation}
+ |\mathfrak G_{\mathrm{antipodal}}(h)|\le C_5L_A C_{I,A}\|h\|_2^2 .
+ \label{repair:initial-antipodal:sum}
+\end{equation}
+\end{proposition}
+\uses{Definition~\ref{st:initial-antipodal:coarse}(1),(4)
+(angular contraction and finite sum);
+Lemma~\ref{st:initial-antipodal:pair-lemma} (pairing estimate).}
+\begin{proof}
+If $\mathcal J$ or $\mathcal A$ is empty, the Gram sum and right
+sides vanish. Otherwise put $M=\max_{j\in\mathcal J} C_{I_j,A}$.
+For a fixed ordered pair, apply the pair bound to $h_j,h_l$
+with intervals $I_j,I_l$; all these inputs meet the support
+conditions by the definition of the Gram sum. Since
+$0\le\alpha_\sigma,\alpha_{\sigma'}\le1$, the angularly
+multiplied norms are at most the unmultiplied ones. Each
+summand has absolute value at most $2C_4L_A M\|h_j\|_2\|h_l\|_2$.
+For each fixed $j$, the admissible $l$ lie in
+$\{j-R_0,\dots,j+R_0\}$, with at most $2R_0+1$ choices.
+The same count holds for fixed $l$ because $|j-l|=|l-j|$. Hence
+\[
+ \sum_{\substack{j,l\in\mathcal J\\|j-l|\le R_0}}\|h_j\|_2\|h_l\|_2
+ \le \sum_{\substack{j,l\in\mathcal J\\|j-l|\le R_0}}
+                       \frac{\|h_j\|_2^2+\|h_l\|_2^2}{2}
+ \le (2R_0+1)\sum_{j\in\mathcal J}\|h_j\|_2^2 .
+\]
+Summing over $\mathcal A$ gives the first estimate. Under the
+special hypotheses $M=C_{I,A}$ and
+$\sum_j\mathbf1_{I'_j}(|\xi|)\le1$ pointwise by disjointness.
+Integrating this inequality against $|h|^2$ proves
+$\sum_j\|h_j\|_2^2\le\|h\|_2^2$ and the second estimate.
+\end{proof}
+
+\begin{remark}[Fine caps inside the coarse sector]\label{st:initial-antipodal:fine}
+If $(\beta_\nu)_{\nu\in N}$, $(\beta'_{\nu'})_{\nu'\in N'}$ are finite families of bounded Borel functions on $\mathbb S^2$ with $\sum_\nu\beta_\nu=1=\sum_{\nu'}\beta'_{\nu'}$, then by linearity of $T_A$ on $L^2_c$, for $h,h'\in L^2_c$,
+\[
+ \sum_{\nu\in N,\ \nu'\in N'}\langle T_A(\beta_\nu\alpha_\sigma h),T_A(\beta'_{\nu'}\alpha_{\sigma'}h')\rangle=\langle T_A(\alpha_\sigma h),T_A(\alpha_{\sigma'}h')\rangle .
+\]
+Thus the sum of all fine-cap pairings inside the coarse pieces of the pairs in $\mathcal A$ equals $\mathfrak G_{\mathrm{antipodal}}$; no absolute values of fine-cap pairings and no count of fine caps enter \eqref{repair:initial-antipodal:sum}.
+\end{remark}
+
+\endinput
+%% ====================================================================================================
+%% CONTEXT of S083-01. Nothing below is part of the text (TeX stops at \endinput). It makes the file readable on its own:
+%% every statement, definition or remark that the text above cites from another file is copied here in full, without its proof,
+%% in the order of the document; \label is written \citedlabel in the copies. What the copies cite in turn is not copied: see labels.tsv.
+%% PREAMBLE: theorem environments and macros of the text (from main.tex)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Operators tangential to two-dimensional surfaces are written with a slash.
+\newcommand{\snabla}{{\nabla\mkern-13mu/\,}}
+\newcommand{\slap}{{\Delta\mkern-13mu/\,}}
+\newcommand{\sdiv}{{\operatorname{div}\mkern-17mu/\,}}
+\newcommand{\scurl}{{\operatorname{curl}\mkern-20mu/\,}}
+\newcommand{\srho}{{\rho\mkern-7mu/\mkern2mu}}
+\newcommand{\ssigma}{{\sigma\mkern-9mu/\mkern2mu}}
+\newcommand{\ssigmaN}{{\sigma_N\mkern-11mu/\mkern2mu}}
+\newcommand{\sD}{{\mathcal{D}\mkern-11mu/\mkern3mu}}
+\newcommand{\sLie}{{\mathcal{L}\mkern-9mu/\mkern2mu}}
+\newcommand{\seps}{{\in\mkern-16mu/\mkern4mu}}
+\newcommand{\str}{{\operatorname{tr}\mkern-12mu/\mkern4mu}}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator*{\Curl}{curl}
+\newcommand{\sDiv}{{\Div\mkern-17mu/\mkern4mu}}
+\newcommand{\sCurl}{{\Curl\mkern-17mu/\mkern4mu}}
+% Annotations of the skeleton pass: dependencies, location of the proof text, open points.
+\newcommand{\uses}[1]{\par\smallskip\noindent\textit{Uses.} #1\par}
+\newcommand{\proofsource}[1]{\par\smallskip\noindent\textit{Proof text.} #1\par}
+% a declaration or module of mathlib (Lean 4), printed verbatim: \mathlib{MeasureTheory.integral_add}
+\newcommand{\mathlib}[1]{\texttt{\detokenize{#1}}}
+\newcounter{openpoint}
+\newcommand{\openpoint}[1]{\par\smallskip\noindent\refstepcounter{openpoint}\textbf{Open point~\theopenpoint.} #1\par\smallskip}
+% a reference to a statement that was moved to the folder Removed/ because the proof of the main theorem does not use it
+\newcommand{\removedref}[1]{\textup{(moved to \texttt{Removed})}}
+
+%% CITED st:fourier:cutoff-choices | remark "Cutoff and test conventions" | S004-01.tex lines 92-107 | below the main theorem: yes
+\begin{remark}[Cutoff and test conventions]
+\citedlabel{st:fourier:cutoff-choices}
+Let $d\ge1$ and $E$ be as in Definition~\ref{st:fourier:conventions}.
+The cutoff given there satisfies its required properties. For any
+$\psi\in C^\infty_c(\mathbb R^d)$ equal to one on $B_1$ and zero off
+$\overline B_2$, and any map $f:\mathbb R^d\to E$, one has pointwise
+\[
+ |(1-\psi(x/R))f(x)|\le (1+\|\psi\|_\infty)|f(x)|
+ \qquad(R>0).
+\]
+Every compactly supported smooth mollifier has a finite support radius,
+and a nonnegative mollifier with radius $1$ exists. If $E$ is complex,
+$\Omega\subset\mathbb R^d$ is open, $f,g\in L^1_{\mathrm{loc}}(\Omega;E)$
+and $\alpha\in\mathbb N_0^d$, the weak identity $D^\alpha f=g$ with real
+tests is equivalent to the identity with complex scalar tests.
+\end{remark}
+
+%% CITED st:fm004-1:product-volume | lemma "Lebesgue products and representatives" | S004-01.tex lines 923-933 | below the main theorem: yes
+\begin{lemma}[Lebesgue products and representatives]
+\citedlabel{st:fm004-1:product-volume}
+For finite Euclidean dimensions $a,b\ge1$, the concatenation
+map identifies Borel volume on $\mathbb R^{a+b}$ with
+the product of Borel volumes on $\mathbb R^a\times\mathbb R^b$.
+For a Borel set $I\subset\mathbb R$ the corresponding identity on
+$I\times\mathbb R^b$ uses $dx|_I$ in the first factor.
+For any measure $\mu$, a map into a separable Banach space,
+measurable for the completion of $\mu$, is a.e.\ equal to a
+map measurable for the original measure.
+\end{lemma}
+
+%% CITED st:fourier:background-completion | lemma "Completion and extension" | S004-01.tex lines 1044-1062 | below the main theorem: yes
+\begin{lemma}[Completion and extension]
+\citedlabel{st:fourier:background-completion}
+Fix $\mathbb K\in\{\mathbb R,\mathbb C\}$.
+\begin{enumerate}
+\item[(a)] For every normed $\mathbb K$-space $N$ there are a Banach
+$\mathbb K$-space $\overline N$ and a $\mathbb K$-linear isometry
+$\iota:N\to\overline N$ with dense range. If $N$ is equipped with
+a $\mathbb K$-inner product inducing its norm, $\overline N$ has a
+Hilbert inner product inducing its norm, with
+$\langle\iota u,\iota v\rangle_{\overline N}=\langle u,v\rangle_N$
+for all $u,v\in N$.
+\item[(b)] Let $X$ be a normed $\mathbb K$-space, $D\subset X$ a
+dense $\mathbb K$-linear subspace with the inherited norm, and $Y$
+a Banach $\mathbb K$-space. For every continuous $\mathbb K$-linear
+map $T:D\to Y$ there is exactly one continuous $\mathbb K$-linear
+map $\overline T:X\to Y$ with $\overline T|_D=T$. Their operator
+norms satisfy $\|\overline T\|=\|T\|$.
+\end{enumerate}
+\end{lemma}
+
+%% CITED sc:fourier:density | lemma "Test functions, translations and mollifiers" | S004-02.tex lines 62-75 | below the main theorem: yes
+\begin{lemma}[Test functions, translations and mollifiers]
+\citedlabel{sc:fourier:density}
+Let $d\ge1$, $1\le p<\infty$ and $E$ be as in
+Definition~\ref{st:fourier:conventions}. For convolution fix any
+mollifier $(\rho,r_\rho)$, and take $\delta>0$.
+\begin{enumerate}
+\item[(a)] $C^\infty_c(\mathbb R^d;E)$ is dense in $L^p(\mathbb R^d;E)$.
+\item[(b)] For $f\in L^p(\mathbb R^d;E)$: $\|f(\cdot-y)-f\|_p\to0$ as $y\to0$.
+\item[(c)] Let $\rho$ be a mollifier and $f\in L^1_{\mathrm{loc}}(\mathbb R^d;E)$. Then $\rho_\delta*f\in C^\infty(\mathbb R^d;E)$ with $D^\alpha(\rho_\delta*f)=(D^\alpha\rho_\delta)*f$, and $\rho_\delta*f=0$ outside $\{x:\operatorname{dist}(x,\operatorname{supp}f)\le r_\rho\delta\}$. If $f\in L^p(\mathbb R^d;E)$, then $\|\rho_\delta*f-f\|_p\to0$ as $\delta\to0$.
+\item[(d)] Let $\Omega\subset\mathbb R^d$ be open, $\Omega_\delta:=\{x\in\Omega:\operatorname{dist}(x,\mathbb R^d\setminus\Omega)>r_\rho\delta\}$, $f,g\in L^1_{\mathrm{loc}}(\Omega;E)$ and $\partial_jf=g$ weakly in $\Omega$. Then $\rho_\delta*f$, $\rho_\delta*g$ are defined on $\Omega_\delta$, $\rho_\delta*f\in C^\infty(\Omega_\delta;E)$, and $\partial_j(\rho_\delta*f)=\rho_\delta*g$ on $\Omega_\delta$ (classical derivative).
+\item[(e)] (Weak product rule.) If $\Omega,f,g$ are as in (d) and $\eta\in C^\infty(\Omega)$ is real, then $\partial_j(\eta f)=\eta g+(\partial_j\eta)f$ weakly in $\Omega$.
+\item[(f)] For $f\in L^1_{\mathrm{loc}}(\mathbb R^d;E)$ and compact $K\subset\mathbb R^d$: $\int_K|\rho_\delta*f-f|\,dx\to0$ as $\delta\to0$.
+\end{enumerate}
+\end{lemma}
+
+%% CITED sc:fourier:hilbert-spaces | proposition "Completeness, density and integer derivatives" | S004-02.tex lines 629-653 | below the main theorem: yes
+\begin{proposition}[Completeness, density and integer derivatives]
+\citedlabel{sc:fourier:hilbert-spaces}
+Let $d\ge1$, $s\in\mathbb R$ and $E$ be a finite-dimensional complex
+inner-product space. Use the spaces and weighted norms of
+Definition~\ref{st:fourier:Hs-def}.
+\begin{enumerate}
+\item[(a)] $C^\infty_c(\mathbb R^d;E)$ is dense in $L^2_s(\mathbb R^d;E)$, and $\Phi_s$ is an isometric linear bijection of $H^s(\mathbb R^d;E)$ onto $L^2_s(\mathbb R^d;E)$. $H^s(\mathbb R^d;E)$ is a Hilbert space with $\langle f,g\rangle_{H^s}=\int a_d^{2s}\langle\widehat f,\widehat g\rangle_E\,d\xi$.
+\item[(b)] $C^\infty_c(\mathbb R^d;E)$ is dense in $H^s(\mathbb R^d;E)$.
+\item[(c)] For $f\in H^{-s}(\mathbb R^d;E)$ and $\varphi\in\mathcal S(\mathbb R^d)$ the integral \eqref{sc:fourier:negative-action} converges absolutely and
+\[
+ |\langle f,\varphi\rangle|\le\|f\|_{H^{-s}}\|\varphi\|_{H^s};\qquad
+ \|\varphi\|_{H^s}\le(d+1)^{k/2}c_d\sum_{|\alpha|\le k}\sup_x(1+|x|)^d|D^\alpha\varphi(x)|
+\]
+for every integer $k\ge\max\{s,0\}$, where $c_d:=(\int(1+|x|)^{-2d}\,dx)^{1/2}<\infty$. If $\langle f,\varphi\rangle=0$ for all $\varphi\in\mathcal S(\mathbb R^d)$, then $f=0$.
+\item[(d)] If $s\ge r$, then $\|\varphi\|_{H^r}\le\|\varphi\|_{H^s}$ for $\varphi\in\mathcal S$, and the identity of $\mathcal S$ extends to an injective bounded linear map $H^s\to H^r$ of norm at most one, with $\Phi_r f=\Phi_s f$; $H^s$ is regarded as a subspace of $H^r$.
+\item[(e)] Let $m\in\mathbb N_0$. Under the identification of Definition~\ref{st:fourier:Hs-def}~(3),
+\[
+ H^m(\mathbb R^d;E)=\{f\in L^2(\mathbb R^d;E):D^\alpha f\in L^2\text{ weakly for all }|\alpha|\le m\},
+\]
+\[
+ \sum_{|\alpha|\le m}\|D^\alpha f\|_2^2\le\|f\|_{H^m}^2\le(d+1)^m\sum_{|\alpha|\le m}\|D^\alpha f\|_2^2,\qquad
+ \|f\|_{H^1}^2=\|f\|_2^2+\|\nabla f\|_2^2 .
+\]
+\end{enumerate}
+\end{proposition}
+
+%% CITED sc:operator:hs | theorem "Square-integrable kernels" | S009-01.tex lines 936-951 | below the main theorem: yes
+\begin{theorem}[Square-integrable kernels]\citedlabel{sc:operator:hs}
+Let $(X,\mathcal A,\mu),(Y,\mathcal B,\nu)$ be $\sigma$-finite
+measure spaces and $K\in L^2(X\times Y,\mu\otimes\nu)$, with a
+product-measurable representative as in
+Definition~\ref{st:operator-a:conventions}(3).
+\begin{enumerate}
+\item[(i)] For $\mu$-a.e.\ $x$, $K(x,\cdot)\in L^2(Y,\nu)$. For $f\in L^2(Y,\nu)$ and $\mu$-a.e.\ $x$ the integral $T_Kf(x)=\int_YK(x,y)f(y)\,d\nu(y)$ converges absolutely; $T_Kf$ (set $0$ elsewhere) is measurable; $T_K:L^2(Y,\nu)\to L^2(X,\mu)$ is linear and
+\[
+ \|T_K\|_{L^2(Y)\to L^2(X)}\le\|K\|_{L^2(X\times Y)}.
+\]
+$T_K$ depends only on the class of $K$, and $T_{K+\alpha K'}=T_K+\alpha T_{K'}$ for $K'\in L^2(X\times Y)$, $\alpha\in\mathbb C$.
+\item[(ii)] If $K_n\to K$ in $L^2(X\times Y,\mu\otimes\nu)$, then $\|T_{K_n}-T_K\|\to0$.
+\item[(iii)] The finite linear combinations of indicators $1_{E\times F}$ with $E\subset X$, $F\subset Y$ measurable, $\mu(E)<\infty$, $\nu(F)<\infty$, are dense in $L^2(X\times Y,\mu\otimes\nu)$.
+\item[(iv)] $T_K$ is an operator-norm limit of finite-rank operators in $L(L^2(Y),L^2(X))$, and $T_K$ is compact.
+\end{enumerate}
+\end{theorem}
+
+%% CITED st:geometry:divergence-lemma | lemma "Coordinate divergence formula" | S010-03.tex lines 45-67 | below the main theorem: yes
+\begin{lemma}[Coordinate divergence formula]\citedlabel{st:geometry:divergence-lemma}
+Let $M$ be a smooth manifold without boundary, with a smooth
+Riemannian or Lorentzian metric $g$. For a $C^1$ vector field
+$V$ on $M$ let $\operatorname{Div}_gV=\operatorname{tr}(DV)$
+using the coordinate connection of $g$. For every chart $x$ with
+domain $U$, put $|g|=|\det(g_{ij})|$ in that chart. Then
+$\Gamma^a_{ab}=\partial_b\log\sqrt{|g|}$ and
+\begin{equation}
+ \operatorname{Div}_gV
+   =\frac1{\sqrt{|g|}}
+                      \partial_a\bigl(\sqrt{|g|}\,V^a\bigr)
+   \qquad\text{on }U.
+ \citedlabel{sc:geometry:divergence}
+\end{equation}
+If $\varphi\in C^1(M;\mathbb R)$ and
+$K=\operatorname{supp}\varphi\cap\operatorname{supp}V$ is a compact
+subset of $U$, then both integrands below are absolutely
+integrable for Lebesgue measure $dx$ and
+\[
+ \int_{x(U)}\varphi\operatorname{Div}_gV\sqrt{|g|}\,dx=-\int_{x(U)}d\varphi(V)\sqrt{|g|}\,dx ,
+\]
+and both integrals are unchanged if $x$ is replaced by another chart whose domain contains $K$.
+\end{lemma}
+
+%% CITED sc:heat:resolvent | theorem "The resolvent and its differential generator" | S024-02.tex lines 365-389 | below the main theorem: yes
+\begin{theorem}[The resolvent and its differential generator]\citedlabel{sc:heat:resolvent}
+Let $(H,V,q)$ be a closed nonnegative form
+(Definition~\ref{st:heat-a:closed-form}). Treat operators with image
+in $V$ as operators into $H$ using the inclusion when taking Hilbert
+adjoints or operator norms on $H$. For an unbounded operator with
+domain $D\subset H$, closedness means closedness of its graph in
+$H\times H$ and self-adjointness includes equality of domains
+with the Hilbert adjoint.
+\begin{enumerate}
+\item There is a unique map $R\colon H\to V$ such that
+\begin{equation}
+ \langle Rh,v\rangle+q(Rh,v)=\langle h,v\rangle\qquad(h\in H,\ v\in V).
+ \citedlabel{sc:heat:resolvent-form}
+\end{equation}
+$R$ is complex-linear, $\|Rh\|_V^2=\langle h,Rh\rangle$ and $\|Rh\|_V\le\|h\|$. As an operator on $H$: $R^*=R$, $0\le\langle Rh,h\rangle\le\|h\|^2$, $\|R\|\le1$, $R$ is injective, and $\operatorname{ran}R$ is dense in $H$ and in $(V,\|\cdot\|_V)$.
+\item Put $D(A)=\operatorname{ran}R$ and $A(Rh)=h-Rh$. Then $A\colon D(A)\to H$ is well defined, linear, closed and self-adjoint, $\langle Au,u\rangle\ge0$ for $u\in D(A)$, and
+\begin{equation}
+ q(u,v)=\langle Au,v\rangle\quad(u\in D(A),\ v\in V),
+ \qquad
+ q(Rh,Rk)=\langle h,(R-R^2)k\rangle\quad(h,k\in H).
+ \citedlabel{sc:heat:resolvent-energy}
+\end{equation}
+\item If $(H,V,q)$ is the connection energy of a Hermitian bundle with metric connection over a uniformly comparable plane (Lemma~\ref{st:heat-a:form-domain}(4)), then $\Gamma_c(E)\subset D(A)$ and $AF=\nabla^*\nabla F=-\Delta_\nabla F$ for $F\in\Gamma_c(E)$; for $u\in D(A)$ and $v\in\Gamma_c(E)$, $\langle Au,v\rangle=\langle\nabla u,\nabla v\rangle=\langle u,\nabla^*\nabla v\rangle$.
+\end{enumerate}
+\end{theorem}
+
+%% CITED st:coarea:background (cited here through its labels bg:029:3, bg:029:4, st:coarea:bg-spherical-compactness, st:coarea:bg-inverse, st:coarea:bg-spherical-calculus, bg:029:1, bg:029:2) | remark "Background results" | S032-01.tex lines 11-245 | below the main theorem: yes
+\begin{remark}[Background results]\citedlabel{st:coarea:background}
+\begin{enumerate}
+\item\citedlabel{bg:029:1}
+Let $E$ be a finite-dimensional real normed space with its Borel
+structure and an additive Haar measure $\mu$. Let $S\subset E$
+be Borel, let $\Phi:E\to E$ be injective on $S$, and let
+$A:E\to\mathcal L_{\mathbb R}(E,E)$ be a family of continuous
+linear maps with $\operatorname{HasFDerivWithinAt}(\Phi,A(x),S,x)$
+at each $x\in S$. The image $\Phi(S)$ is Borel by
+\par\noindent\mathlib{MeasureTheory.measurable_image_of_fderivWithin}.
+The function $J(x)=\operatorname{ofReal}|\det A(x)|$ with values in
+$[0,\infty]$ is a.e.\ measurable for $\mu|_S$ by
+\par\noindent
+\mathlib{MeasureTheory.aemeasurable_ofReal_abs_det_fderivWithin}.
+For every $h:E\to[0,\infty]$ the nonnegative integrals satisfy
+\[
+ \int_{\Phi(S)}^{\!-} h(y)\,d\mu(y)
+   =\int_S^{\!-} J(x)h(\Phi(x))\,d\mu(x)
+\]
+by \mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul}.
+The superscript minus denotes the extended nonnegative integral,
+which is defined for arbitrary functions.
+\item\citedlabel{bg:029:2}
+With the same $E,\mu,S,\Phi,A$, let $F$ be a real normed space and
+$h:E\to F$. Integrability of $h$ for $\mu|_{\Phi(S)}$ is equivalent
+to integrability of $x\mapsto|\det A(x)|\,h(\Phi(x))$ for $\mu|_S$.
+The factor acts by real scalar multiplication. This is
+\par\noindent
+{\small\mathlib{MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul}}.
+The Bochner integrals satisfy
+\[
+ \int_{\Phi(S)} h(y)\,d\mu(y)
+   =\int_S |\det A(x)|\,h(\Phi(x))\,d\mu(x)
+\]
+by \mathlib{MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul}.
+Here and in item~\ref{bg:029:4} the total Bochner integral takes
+the value zero for a nonintegrable function or an incomplete target,
+by \mathlib{MeasureTheory.integral_undef} and
+\par\noindent\mathlib{MeasureTheory.integral_of_not_completeSpace}. For the classical
+Bochner integral the applications use complete targets and integrable
+functions.
+\item\citedlabel{bg:029:3}
+Let $X,Y$ be measurable spaces, let $\mu,\nu$ be measures on
+$X,Y$ and use the product measurable structure. An $s$-finite
+measure is a countable sum of finite measures
+(\mathlib{MeasureTheory.SFinite}). Every $\sigma$-finite measure
+is $s$-finite (\mathlib{MeasureTheory.instSFiniteOfSigmaFinite}).
+For a measurable $f:X\times Y\to[0,\infty]$ the section integral
+$x\mapsto\int_Y f(x,y)\,d\nu(y)$ is measurable when $\nu$ is
+$s$-finite, by \mathlib{Measurable.lintegral_prod_right'}.
+The section integral with $y$ as parameter is measurable when $\mu$
+is $s$-finite, by \mathlib{Measurable.lintegral_prod_left'}.
+For $f$ a.e.\ measurable for $\mu\times\nu$ and $\nu$ $s$-finite,
+\[
+ \int_{X\times Y} f\,d(\mu\times\nu)
+    =\int_X\int_Y f(x,y)\,d\nu(y)\,d\mu(x)
+\]
+by \mathlib{MeasureTheory.lintegral_prod}. If $\mu$ is also $s$-finite,
+the same product integral equals the iterated integral with $y$ outer
+by \mathlib{MeasureTheory.lintegral_prod_symm}. All integrals in this
+item are extended nonnegative integrals.
+\item\citedlabel{bg:029:4}
+For measurable spaces $X,Y$, $s$-finite measures $\mu,\nu$ on them
+and a real normed space $F$, let $f:X\times Y\to F$ be integrable
+for $\mu\times\nu$. For $\mu$-a.e.\ $x$ the section $f(x,\cdot)$ is
+$\nu$-integrable by \mathlib{MeasureTheory.Integrable.prod_right_ae}.
+For $\nu$-a.e.\ $y$ the section $f(\cdot,y)$ is $\mu$-integrable by
+\mathlib{MeasureTheory.Integrable.prod_left_ae}. The section assertions
+only require a normed additive commutative group as target.
+The Bochner integral equals either iterated integral by
+\mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm}.
+\item\citedlabel{st:coarea:bg-inverse}
+The mathlib regularity orders are the natural orders, $\infty$
+for smoothness and $\omega$ for analyticity.
+Let $E,F$ be normed spaces over $\mathbb R$ or $\mathbb C$, with
+$E$ complete. For a total map $\Phi:E\to F$ of class $C^k$ at $p$,
+$k\ne0$, with Fr\'echet derivative given by a continuous linear
+equivalence $E\simeq F$, the construction
+\mathlib{ContDiffAt.toOpenPartialHomeomorph} gives an open partial
+homeomorphism. Its forward map is $\Phi$ and its source contains
+$p$, by \mathlib{ContDiffAt.toOpenPartialHomeomorph_coe} and
+\par\noindent\mathlib{ContDiffAt.mem_toOpenPartialHomeomorph_source}.
+Its local inverse is $C^k$ at $\Phi(p)$ by
+\mathlib{ContDiffAt.to_localInverse}. The open-neighbourhood
+$C^k$ diffeomorphism for a $C^k$ map on an open Euclidean domain,
+$1\le k\le\infty$, is proved in Lemma~\ref{st:xb-032:open-inverse}.
+\item\citedlabel{st:coarea:bg-spherical-compactness}
+Closed bounded sets in a proper metric space are compact by
+\par\noindent\mathlib{Metric.isCompact_of_isClosed_isBounded}.
+Finite-dimensional real normed spaces are proper by
+\mathlib{FiniteDimensional.proper}. A real function continuous on
+a nonempty compact set attains its maximum and minimum on it by
+\mathlib{IsCompact.exists_isMaxOn} and \mathlib{IsCompact.exists_isMinOn}.
+For a finite index set $I$ and $a,b\in\mathbb R^I$ in the product
+coordinate model, both the order interval $[a,b]$ and the box
+$\prod_{i\in I}(a_i,b_i)$ have volume
+$\prod_{i\in I}\operatorname{ofReal}(b_i-a_i)$, by
+\mathlib{Real.volume_Icc_pi} and \mathlib{Real.volume_pi_Ioo}.
+The coordinate equivalence from the Euclidean norm model to
+$\mathbb R^I$ with this product measure is measure preserving by
+\mathlib{PiLp.volume_preserving_ofLp}. In the opposite direction
+use \mathlib{PiLp.volume_preserving_toLp}.
+The volume on the product of two measure spaces with their volume
+measures is their product measure by
+\mathlib{MeasureTheory.Measure.volume_eq_prod}.
+The identification with concatenated Euclidean coordinates is proved
+in Lemma~\ref{st:xb-032:coordinate-volume}, including zero-dimensional
+factors. The same lemma gives null singletons in positive dimension,
+finite volume of bounded Borel sets and positive volume of nonempty
+open sets. A continuous map from a topological measurable space
+with measurable open sets to a space with its Borel structure is
+measurable by \mathlib{Continuous.measurable}.
+The induced measurable structure on a subspace of a Borel space
+is its Borel structure by \mathlib{Subtype.borelSpace}.
+Measurable maps on a measurable subspace extend measurably by a
+constant by Lemma~\ref{st:xb-032:constant-extension}.
+\item\citedlabel{st:coarea:bg-spherical-calculus}
+For maps of real normed spaces, the derivative of $g\circ f$
+at $x$ is $Dg(f(x))\circ Df(x)$ when the respective Fr\'echet
+derivatives at $f(x)$ and $x$ exist
+(\mathlib{HasFDerivAt.comp}). For a bounded bilinear map $B:E\times F\to G$
+of real normed spaces, its derivative at $(u,v)$ sends $(h,k)$
+to $B(u,k)+B(h,v)$, by \mathlib{IsBoundedBilinearMap.hasFDerivAt}
+and \mathlib{IsBoundedBilinearMap.deriv_apply}. For differentiable
+maps $f,g$ with a common source, combine
+\mathlib{HasFDerivAt.prodMk} with the chain rule to differentiate
+$x\mapsto B(f(x),g(x))$:
+\[
+ h\longmapsto B(f(x),Dg(x)h)+B(Df(x)h,g(x)).
+\]
+The composition of total $C^k$ maps is $C^k$ by \mathlib{ContDiff.comp}.
+On domains $S,T$ the composition is $C^k$ on $S$ if the inner map
+is $C^k$ on $S$ and maps it into $T$, and the outer map is $C^k$
+on $T$ (\mathlib{ContDiffOn.comp}). Sums of $C^k$ maps into a normed
+space and products into a real normed algebra are $C^k$ on the
+common domain by \mathlib{ContDiffOn.add} and \mathlib{ContDiffOn.mul}.
+For real $\alpha$ use mathlib's real power \mathlib{Real.rpow},
+which agrees with $\exp(\alpha\log t)$ for $t>0$. The map
+$t\mapsto t^\alpha$ is $C^k$ at every $t\ne0$ by
+\mathlib{Real.contDiffAt_rpow_const_of_ne}. Its derivative is
+$\alpha t^{\alpha-1}$ at $t\ne0$ or when $\alpha\ge1$ by
+\mathlib{Real.hasDerivAt_rpow_const}.
+The closed interval rule with a continuous within-interval derivative
+and the real mean-value consequences used below are in
+Lemma~\ref{st:xb-032:interval-calculus}.
+For square real matrices on a finite index set use
+\mathlib{Matrix.det_mul} and \mathlib{Matrix.det_transpose}.
+Linearity in a specified column is
+\mathlib{Matrix.det_updateCol_add} and \mathlib{Matrix.det_updateCol_smul}.
+A real symmetric matrix with strictly positive quadratic form on
+nonzero vectors has positive determinant by \mathlib{Matrix.PosDef.det_pos}.
+The mixed real--complex Euclidean dot-product bound is proved in
+Lemma~\ref{st:xb-032:mixed-dot}.
+\item\citedlabel{st:coarea:bg-spherical-convergence}
+For a measurable space $X$ and $f:X\to[0,\infty]$ let $f_j$ be
+the simple functions given by
+\par\noindent\mathlib{MeasureTheory.SimpleFunc.eapprox}.
+Each $f_j$ is measurable by
+\par\noindent\mathlib{MeasureTheory.SimpleFunc.measurable}.
+The sequence is increasing by
+\par\noindent\mathlib{MeasureTheory.SimpleFunc.monotone_eapprox}.
+If $f$ is measurable, its pointwise value is the supremum of the $f_j$ by
+\par\noindent\mathlib{MeasureTheory.SimpleFunc.iSup_eapprox_apply}.
+For an increasing sequence of measurable $[0,\infty]$-valued
+functions, the integral of the supremum is the supremum of the
+integrals by \mathlib{MeasureTheory.lintegral_iSup}.
+For a countable index set and a family of $[0,\infty]$-valued
+functions a.e.\ measurable for $\mu$, the integral of their sum is
+the sum of their integrals by \mathlib{MeasureTheory.lintegral_tsum}.
+These are extended nonnegative integrals.
+
+Let $F$ be a real normed space, let $\mu$ be a measure on $X$ and
+let $f_j,f:X\to F$. If each $f_j$ is a.e.\ strongly measurable,
+$\|f_j\|\le b$ a.e.\ for every $j$ for some real $b$ integrable
+for $\mu$, and $f_j(x)\to f(x)$ for a.e.\ $x$, then the Bochner
+integrals of $f_j$ tend to the Bochner integral of $f$ by
+\par\noindent\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+For Borel maps into $\mathbb R$ or $\mathbb C$, a.e.\ strong measurability
+follows from \mathlib{Measurable.aestronglyMeasurable}, since these
+targets are second-countable metrizable spaces with Borel structures.
+For $g:X\to F$, the total Bochner integrals satisfy
+$\|\int g\,d\mu\|\le\int\|g\|\,d\mu$ by
+\mathlib{MeasureTheory.norm_integral_le_integral_norm}.
+\item\citedlabel{st:coarea:bg-localization}
+The real exponential is $C^k$ for every $k$ by
+\mathlib{Real.contDiff_exp}. For $j\in\mathbb N$, the function
+$r^j\exp(-r)$ tends to zero as $r\to+\infty$ by
+\par\noindent\mathlib{Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero}.
+In a second-countable topological space every subset is
+Lindel\"of by \mathlib{SecondCountableTopology.toHereditarilyLindelof}
+and \mathlib{HereditarilyLindelofSpace.isLindelof}.
+For a Lindel\"of set $S$, an indexed family of open sets
+whose union contains $S$ has a countable subfamily whose union
+contains $S$, by \mathlib{IsLindelof.elim_countable_subcover}.
+For relatively compact balls in open Euclidean sets use
+Lemma~\ref{st:xb-032:ball-cover}.
+The function $\vartheta=\mathlib{Real.smoothTransition}$ is smooth,
+takes values in $[0,1]$, is zero for $r\le0$ and one for $r\ge1$ by
+\par\noindent\mathlib{Real.smoothTransition.contDiff},
+\mathlib{Real.smoothTransition.nonneg},
+\par\noindent\mathlib{Real.smoothTransition.le_one},
+\mathlib{Real.smoothTransition.zero_of_nonpos} and
+\par\noindent\mathlib{Real.smoothTransition.one_of_one_le}.
+\item\citedlabel{st:coarea:bg-parameter-integral}
+For topological spaces with Borel measurable structures and at
+least one second-countable factor, the product measurable space
+has the Borel structure of the product topology
+(\mathlib{Prod.borelSpace}). The projections are measurable for
+the product measurable structure by \mathlib{measurable_fst}
+and \mathlib{measurable_snd}.
+Use Lemma~\ref{st:xb-032:generated-class} for induction from
+measurable rectangles and Lemma~\ref{st:fm032-1:compact-parameter}
+for differentiation of a compact Euclidean parameter integral.
+In the latter lemma the integrand and candidate derivative are jointly
+continuous on $I\times K$, with $I$ a real interval and $K$ compact,
+and the derivative in $I$ is supplied at each accumulation point of $I$
+that belongs to $I$, for every $y\in K$.
+\item\citedlabel{st:coarea:bg-density-calculus}
+Use item~\ref{st:coarea:bg-inverse} with $k=1$ for $C^1$ coordinates.
+Let $G:U\to\mathbb R^{m\times m}$, with $U$ open in $\mathbb R$, be
+differentiable at $r_0\in U$ and $G(r_0)$ invertible. Then
+\[
+ (\log|\det G|)'(r_0)=\operatorname{tr}\bigl(G(r_0)^{-1}G'(r_0)\bigr).
+\]
+This is proved in Lemma~\ref{st:fm032-1:log-det}.
+\item\citedlabel{st:coarea:bg-logarithm}
+The real logarithm \mathlib{Real.log} uses $\log |z|$ at $z<0$
+and value zero at $z=0$. For every $k$ it is $C^k$ at $z$ if and
+only if $z\ne0$ (\mathlib{Real.contDiffAt_log}).
+At $z\ne0$ its derivative is $z^{-1}$ by
+\mathlib{Real.hasDerivAt_log}. In particular these facts apply
+on the positive ray. The value $\log 1=0$ is \mathlib{Real.log_one}.
+\end{enumerate}
+\end{remark}
+
+%% CITED st:coarea:conventions | definition "Conventions" | S032-01.tex lines 601-665 | below the main theorem: yes
+\begin{definition}[Conventions]\citedlabel{st:coarea:conventions}
+\begin{enumerate}
+\item[(C1)] A smooth manifold of dimension $m\ge1$ has a Hausdorff
+second-countable topology and a maximal atlas of homeomorphisms
+$x:U\to x(U)$ from open subsets onto open subsets of $\mathbb R^m$,
+with $C^\infty$ transition maps. Where a manifold with boundary is
+allowed, use relatively open subsets of a closed half-space as
+chart images, with $C^k$ maps defined by local $C^k$ extension.
+The Borel $\sigma$-algebra is used on the manifold and on each
+subspace. The tangent space in a chart has basis $(\partial_i)_{i=1}^m$,
+with transition the differential of the coordinate change. Tensor
+fields are sections of the finite tensor powers of these spaces and
+their duals, with $C^k$ coordinate components for fields of class $C^k$.
+A metric $g$ is a smooth symmetric $(0,2)$ tensor with each matrix
+$(g_{ij})=(g(\partial_i,\partial_j))$ invertible. It is Riemannian
+if these matrices are positive definite. Write $(g^{ij})=(g_{ij})^{-1}$.
+For real $C^1$ functions $f,h$ the gradient is the unique vector
+field satisfying $g(\operatorname{grad}_gf,X)=df(X)$. Multiplication
+of the matrix equation by $(g^{ij})$ gives
+$\operatorname{grad}_gf=g^{ij}\partial_j f\,\partial_i$ and
+\begin{equation}\citedlabel{st:coarea:gradient-pairing}
+ g(\operatorname{grad}_gf,\operatorname{grad}_gh)
+     =g^{ij}\partial_if\,\partial_jh .
+\end{equation}
+For Riemannian $g$ write $\nabla f=\operatorname{grad}_gf$ and
+$|X|_g=\sqrt{g(X,X)}$. For complex tensors use the Hermitian pairing
+linear in the first entry, contracting $F\otimes\overline G$ with
+$g$ in vector slots and $g^{-1}$ in covector slots. For Riemannian
+$g$ the tensor norm is the square root of the self-pairing, equivalently
+the square root of the sum of squared component moduli in a real
+$g$-orthonormal basis.
+The symbols $\nabla_XY$ for Riemannian $g$ and $\mathbf D_XY$ for a
+Lorentzian spacetime metric denote the Levi-Civita connection of
+Theorem~\ref{sc:geometry:levi-civita}, applied up to the boundary
+by its coordinate formula when there is a boundary. For a $C^1$
+field $V$, write $\operatorname{Div}_gV$ for $\operatorname{tr}(DV)$,
+also $\operatorname{div}_gV$ in the Riemannian case.
+Its chart expression is \eqref{sc:geometry:divergence}.
+\item[(C2)] For a manifold $M$ without boundary, an embedded
+$k$-dimensional submanifold $S\subset M$, $1\le k\le m$, is a
+subspace with a slice chart at every $p\in S$. In such a chart
+$z:V\to z(V)$, $z(V\cap S)=z(V)\cap(\{c\}\times\mathbb R^k)$
+for some $c\in\mathbb R^{m-k}$. Use the last $k$ coordinates
+as charts on $S$. On overlaps their transition maps are obtained
+by inserting the constant coordinates, applying the smooth
+ambient transition, and projecting. Their inverse maps come
+from the reverse ambient transitions by the same construction.
+The induced tensor $g_S$ has the entries
+$g(\partial_{z^a},\partial_{z^b})$ for $a,b>m-k$.
+\item[(C3)] Measures are positive Borel measures. Nonnegative
+integrals take values in $[0,\infty]$ with $0\cdot\infty=0$.
+Lebesgue measure is normalized by Euclidean box volume. For complex
+integrals we require an absolutely integrable Borel representative.
+For an iterated integral of such a function, take the inner
+Bochner integral on the Borel set of parameters with finite
+absolute integral and assign zero elsewhere. The nonnegative
+disintegration assertions include Borel measurability of the
+inner integrals and imply that this assignment is on an outer
+null set.
+\item[(C4)] For a measure $\nu$, a real $C^1$ field $X$ and a real
+Borel function $\delta$, the notation $X^*_\nu=-X-\delta$ means
+$\int fXh\,d\nu=-\int h(Xf+\delta f)\,d\nu$ for all test pairs
+in the specified class, with both integrands integrable.
+\end{enumerate}
+\end{definition}
+
+%% CITED sc:coarea:volume | proposition "Riemannian and absolute Lorentzian volume densities" | S032-01.tex lines 866-881 | below the main theorem: yes
+\begin{proposition}[Riemannian and absolute Lorentzian volume densities]
+\citedlabel{sc:coarea:volume}
+Let $M$ be a smooth manifold of dimension $m$ with a metric $g$, and $\rho_x$ as in Lemma~\ref{st:coarea:overlap}.
+\begin{enumerate}
+\item[(i)] There is exactly one Borel measure $\mu_g$ on $M$ such that for every chart $(U,x)$ and every Borel set $A\subset U$
+\begin{equation}\citedlabel{st:coarea:chart-measure}
+ \mu_g(A)=\int_{x(A)}\rho_x(\xi)\,d\xi ,\qquad\text{in short}\qquad d\mu_g=\sqrt{|\det(g_{ij})|}\,dx .
+\end{equation}
+\item[(ii)] For every chart $(U,x)$ and every Borel $F\colon M\to[0,\infty]$ with $F=0$ outside $U$: $\int_MF\,d\mu_g=\int_{x(U)}F(x^{-1}(\xi))\rho_x(\xi)\,d\xi$. If $(U_j,x_j)_{j\ge1}$ are charts with $\bigcup_jU_j=M$ and $E_j=U_j\setminus\bigcup_{i<j}U_i$, then $\int_MF\,d\mu_g=\sum_j\int_{x_j(E_j)}F(x_j^{-1}(\xi))\rho_{x_j}(\xi)\,d\xi$ for every Borel $F\ge0$.
+\item[(iii)] $\mu_g(K)<\infty$ for every compact $K\subset M$, and $\mu_g$ is $\sigma$-finite.
+\item[(iv)] If $M=\mathbb R^m$ with the identity chart and $g_{ij}=\delta_{ij}$, then $\mu_g$ is Lebesgue measure.
+\item[(v)] Let $S\subset M$ be an embedded submanifold of dimension $k\ge1$ such that $g_S$ (Definition~\ref{st:coarea:conventions}~(C2)) is nondegenerate at every point of $S$; this holds if $g$ is Riemannian. Then (i)--(iii) hold for $(S,g_S)$. Its measure $\mu_S=\mu_{g_S}$ can be pushed forward to $M$ by
+the continuous inclusion, giving $A\mapsto\mu_S(A\cap S)$
+for Borel $A\subset M$. The empty submanifold has the zero measure.
+\end{enumerate}
+\end{proposition}
+
+%% CITED sc:coarea:polar | proposition "Polar substitution with its actual sphere measure" | S032-01.tex lines 1135-1148 | below the main theorem: yes
+\begin{proposition}[Polar substitution with its actual sphere measure]
+\citedlabel{sc:coarea:polar}
+Let $\mathbb S^2=\{\xi\in\mathbb R^3:|\xi|=1\}$ with the measure $d\omega=\mu_{\mathbb S^2}$ of the metric induced by the Euclidean metric (Proposition~\ref{sc:coarea:volume}(v)). Then $|\mathbb S^2|:=\mu_{\mathbb S^2}(\mathbb S^2)=4\pi$, and for every Borel $f\colon\mathbb R^3\to[0,\infty]$
+\begin{equation}
+ \int_{\mathbb R^3}f(\xi)\,d\xi
+   =\int_0^\infty\int_{\mathbb S^2}
+                       f(\lambda\omega)\lambda^2\,d\omega\,d\lambda
+   =\int_{\mathbb S^2}\int_0^\infty
+                       f(\lambda\omega)\lambda^2\,d\lambda\,d\omega .
+ \citedlabel{sc:coarea:polar-formula}
+\end{equation}
+Both inner integrals are Borel in the remaining variable.
+The same identities hold for Borel $f\colon\mathbb R^3\to\mathbb C$ with $\int|f|\,d\xi<\infty$ in the sense of Definition~\ref{st:coarea:conventions}~(C3).
+\end{proposition}
+
+%% CITED st:fm074-1:angular-frequency | lemma "Plancherel in angular frequency" | S074-01.tex lines 429-461 | below the main theorem: yes
+\begin{lemma}[Plancherel in angular frequency]
+\citedlabel{st:fm074-1:angular-frequency}
+Let $d\in\mathbb N$, $d\ge1$, and let $\epsilon\in\{-1,1\}$ be a real
+sign. For $p=1,2$ write $L^p(dx)$, $L^p(d\zeta)$ and $L^p(d\eta)$ for
+the complex Bochner spaces on copies of $\mathbb R^d$ with Borel
+Lebesgue measure, using the first-slot-linear convention of
+Definition~\ref{st:fourier:conventions}.
+Let $\mathcal U_{-1}=\mathcal F$ and $\mathcal U_1=\mathcal F^{-1}$
+from Theorem~\ref{sc:fourier:plancherel}(a), with input variable $x$
+and output variable $\zeta$. For $h\in L^2(dx)$ and a representative
+$g$ of $\mathcal U_\epsilon h$, set
+$\mathcal A_\epsilon h=[\eta\mapsto g(\eta/(2\pi))]$ in $L^2(d\eta)$.
+This gives a well-defined complex-linear bijection
+$\mathcal A_\epsilon:L^2(dx)\to L^2(d\eta)$. For all
+$h,k\in L^2(dx)$,
+\[
+ \begin{aligned}
+  \langle\mathcal A_\epsilon h,\mathcal A_\epsilon k\rangle_{L^2(d\eta)}
+     &=(2\pi)^d\langle h,k\rangle_{L^2(dx)},\\
+  \|\mathcal A_\epsilon h\|_{L^2(d\eta)}
+     &=(2\pi)^{d/2}\|h\|_{L^2(dx)} .
+ \end{aligned}
+\]
+Here $d/2$ is a real exponent. For every $h\in L^1(dx)\cap L^2(dx)$,
+the function
+\[
+ R_{\epsilon,h}(\eta):=\int_{\mathbb R^d}e^{\epsilon i x\cdot\eta}h(x)\,dx
+ \qquad(\eta\in\mathbb R^d)
+\]
+is a continuous representative of $\mathcal A_\epsilon h$. Its Bochner
+integral is absolutely convergent at every $\eta$, and
+$\sup_{\eta\in\mathbb R^d}|R_{\epsilon,h}(\eta)|\le\|h\|_{L^1(dx)}$.
+\end{lemma}
+
+%% CITED st:backward-tails:form-interpolation | lemma "Interpolation for a closed form" | S074-01.tex lines 942-984 | below the main theorem: yes
+\begin{lemma}[Interpolation for a closed form]
+\citedlabel{st:backward-tails:form-interpolation}
+Let $(H,V,q)$ be a closed nonnegative form in the sense of
+Definition~\ref{st:heat-a:closed-form}, with complex Hilbert space
+$H$, dense form domain $V$ and norm $\|v\|_V^2=\|v\|_H^2+q(v,v)$.
+Use the resolvent $R=(1+A)^{-1}$ of Theorem~\ref{sc:heat:resolvent}
+on $H$ and the continuous calculus of Lemma~\ref{st:heat-a:calculus} for
+$R^a=(r\mapsto r^a)(R)$, $a>0$.
+Set $H^0_A=H$, $H^1_A=V$ and, for real $0<\theta<1$,
+$H^\theta_A=\operatorname{ran}R^{\theta/2}$, normed by the unique
+preimage: $\|R^{\theta/2}h\|_{H^\theta_A}=\|h\|_H$ for $h\in H$.
+For $v\in H$ and real $t>0$
+put
+\[
+ J(t,v)=\inf_{w\in V}\bigl(\|v-w\|_H^2+t^2\|w\|_V^2\bigr).
+\]
+Then $H^1_A=\operatorname{ran}R^{1/2}$ with the same power norm,
+and $J(\cdot,v)$ is Borel on $(0,\infty)$ for each $v\in H$.
+For every $0<\theta<1$ and $v\in H$ the following identity holds
+in the extended nonnegative reals with Borel Lebesgue measure on $(0,\infty)$:
+\[
+ \int_0^\infty J(t,v)t^{-1-2\theta}\,dt
+   =\kappa_\theta\|v\|_{H^\theta_A}^2,\qquad
+ \kappa_\theta=\int_0^\infty\frac{z^{1-2\theta}}{1+z^2}\,dz
+               \in(0,\infty).
+\]
+Here the squared norm off $H^\theta_A$ is $+\infty$.
+For each $0<\theta<1$ the inclusion $V\hookrightarrow H^\theta_A$
+is contractive and has dense image. Fix $0<\theta<1$ and let
+$(H',V',q')$ be a second such form with
+operator $A'$ and scales defined with its own resolvent. Let $T:H\to H'$
+be bounded complex-linear with $T(V)\subset V'$. If for some real
+$M\ge0$ both $\|T\|_{H\to H'}$
+and $\|T|_V\|_{V\to V'}$ are at most $M$, then $T$ maps $H^\theta_A$
+into $H^\theta_{A'}$ with norm at most $M$.
+For $0<\theta\le1$ and $f\in H$,
+\[
+ \|R^{\theta/2}f\|_H
+   =\sup_{v\in H^\theta_A,\ \|v\|_{H^\theta_A}\le1}
+          |\langle f,v\rangle_H|
+   \le\|f\|_H .
+\]
+\end{lemma}
+
+%% CITED st:fm074-1:leaf-scale | definition "Scalar norms in a leaf chart" | S074-01.tex lines 1031-1059 | below the main theorem: yes
+\begin{definition}[Scalar norms in a leaf chart]
+\citedlabel{st:fm074-1:leaf-scale}
+Let $(P,\gamma)$ be a smooth Riemannian surface with a global
+chart inverse $\psi:\mathbb R^2\to P$, a diffeomorphism satisfying
+$D^{-1}\delta\le\psi^*\gamma\le D\delta$, $D\ge1$. Set
+$b=\psi^*\gamma$ and $d(y)=\sqrt{\det b(y)}$. Use the Borel area
+measure $\mu=\psi_*(d(y)\,dy)$ and the complex classes
+$H=L^2(P,\mu,\mathbb C)$. For $C^1$ functions write
+$\nabla_Pv=\mathrm d v$ for the complex covector field of first
+derivatives, with squared length in the chart
+$\sum_{a,b'=1}^2 (b^{-1})_{ab'}\partial_a(v\circ\psi)
+\overline{\partial_{b'}(v\circ\psi)}$.
+Take the connection energy of Definition~\ref{st:heat-a:plane}(2)--(5)
+for the trivial Hermitian line with connection $\mathrm d$, using this
+measure and gradient. Write $V$ for its form domain and $R$ for its
+resolvent on $H$. On $V$ use the closed extension of the gradient
+from the smooth compactly supported core.
+Use $H^0(P)=H$, $H^1(P)=V$ and, for $0<\beta<1$,
+$H^\beta(P)=H^\beta_A$ of Lemma~\ref{st:backward-tails:form-interpolation}.
+Thus for $0<\beta\le1$ the norm of $v=R^{\beta/2}h$ in
+$H^\beta(P)$ is $\|h\|_H$ for its unique preimage $h\in H$.
+For $0<\beta\le1$, $H^{-\beta}(P)$ is the completion of $H$ in
+$\|F\|_{H^{-\beta}(P)}=\|R^{\beta/2}F\|_H$ for $F\in H$.
+For $0<\beta\le1$, use $\|v\|_{H^\beta(P)}=+\infty$ for
+$v\in H\setminus H^\beta(P)$ in a domain comparison. The spaces
+$H^\sigma(\mathbb R^2)$ use the Lebesgue and Fourier conventions
+of Definition~\ref{st:fourier:Hs-def}, with the same $+\infty$
+convention outside positive-order domains in $L^2(dy)$.
+\end{definition}
+
+%% CITED st:fg074-1:plane-classes | lemma "Fourier Sobolev classes on the plane" | S074-01.tex lines 1092-1121 | below the main theorem: yes
+\begin{lemma}[Fourier Sobolev classes on the plane]
+\citedlabel{st:fg074-1:plane-classes}
+Use complex scalars, Borel volumes $dy,d\xi$ on $\mathbb R^2$,
+$a_2(\xi)=(1+4\pi^2|\xi|^2)^{1/2}$, the $L^2$ transforms of
+Theorem~\ref{sc:fourier:plancherel}(a) and the Fourier realizations
+$\Phi_s$ of Definition~\ref{st:fourier:Hs-def}.
+For $s\in\{0,1/2,1\}$ the map
+$\iota_s=\mathcal F^{-1}\Phi_s:H^s(\mathbb R^2)\to L^2(dy)$
+is a complex-linear injection with
+\[
+ \begin{aligned}
+ \operatorname{ran}\iota_s
+   &=\{u\in L^2(dy):a_2^s\mathcal Fu\in L^2(d\xi)\},\\
+ \mathcal F\iota_s v&=\Phi_s v,\qquad
+ \|\iota_s v\|_2\le\|v\|_{H^s}=\|a_2^s\mathcal F\iota_s v\|_2
+ \quad(v\in H^s).
+ \end{aligned}
+\]
+It sends each $\varphi\in C_c^\infty(\mathbb R^2;\mathbb C)$ to
+$[\varphi]$, and $\iota_0$ is an onto isometry. On these tests
+the first weak derivatives are the classical ones and
+$\|\varphi\|_{H^1}^2=\|\varphi\|_2^2+\sum_{j=1}^2\|\partial_j\varphi\|_2^2$.
+Composing $\iota_0^{-1}$ with the Sobolev inclusion
+$H^0\hookrightarrow H^{-1/2}$ defines a complex-linear injection
+$\jmath_-:L^2(dy)\to H^{-1/2}(\mathbb R^2)$ with dense image and
+\[
+ \|\jmath_-u\|_{H^{-1/2}}=\|a_2^{-1/2}\mathcal Fu\|_2\le\|u\|_2
+ \qquad(u\in L^2(dy)).
+\]
+\end{lemma}
+
+%% CITED st:backward-tails:leaf-bounds | lemma "Bounds in a leaf chart" | S074-01.tex lines 1305-1327 | below the main theorem: yes
+\begin{lemma}[Bounds in a leaf chart]\citedlabel{st:backward-tails:leaf-bounds}
+Let $(P,\gamma)$, $\psi$, $D\ge1$, $\mu$, $\nabla_P$ and the scalar
+scale be as in Definition~\ref{st:fm074-1:leaf-scale}. Put
+$E_D=2^{1/4}D$. For $v\in L^2(P,\mu,\mathbb C)$ and
+$\beta\in\{0,1/2,1\}$,
+\[
+ D^{-1}\|v\|_{H^\beta(P)}
+  \le\|v\circ\psi\|_{H^\beta(\mathbb R^2)}
+  \le D\|v\|_{H^\beta(P)} .
+\]
+For $\beta=1/2,1$ this includes equivalence of the two domains
+in $L^2$. Every $v\in H^1(P)$ is in $L^4(P,\mu)$ and satisfies
+\[
+ \|v\|_{L^4(P,\mu)}^4\le E_D^4\|v\|_{L^2(P,\mu)}^2
+                          \|\nabla_P v\|_{L^2(P,\mu)}^2 .
+\]
+If $c\in C^1(P,\mathbb C)\cap L^\infty(P,\mu)$ and
+$\nabla_Pc\in L^4(P,\mu)$, then for every $-1\le\sigma\le1$
+multiplication by $c$ acts on $H^\sigma(P)$ with norm at most
+$\|c\|_{L^\infty(P,\mu)}+E_D\|\nabla_Pc\|_{L^4(P,\mu)}$.
+At negative orders this is the continuous extension of
+multiplication on the dense pivot $L^2(P,\mu,\mathbb C)$.
+\end{lemma}
+
+%% CITED st:fm074-1:countable-tests | lemma "A common countable set of tests" | S074-01.tex lines 1500-1505 | below the main theorem: yes
+\begin{lemma}[A common countable set of tests]
+\citedlabel{st:fm074-1:countable-tests}
+There is a countable subset $\mathcal E$ of nonzero
+$C_c^\infty(\mathbb R^2,\mathbb C)$ functions dense in both
+$H^1(\mathbb R^2)$ and $H^{1/2}(\mathbb R^2)$.
+\end{lemma}
+
+%% CITED st:backward-tails:leaf-measurability | lemma "Measurability of leaf norms" | S074-01.tex lines 1532-1543 | below the main theorem: yes
+\begin{lemma}[Measurability of leaf norms]\citedlabel{st:backward-tails:leaf-measurability}
+Let $g$ be a smooth Riemannian metric on $\mathbb R^3$, let
+$u:\mathbb R^3\to\mathbb R$ be a smooth submersion, and let
+$Y:\mathbb R\times\mathbb R^2\to\mathbb R^3$ be a smooth
+diffeomorphism with $u(Y(s,y))=s$ for all $(s,y)$.
+Put $P_s=u^{-1}(s)$, $Y_s=Y(s,\cdot)$ and $b_s=Y_s^*g$.
+Assume $D^{-1}\delta\le b_s\le D\delta$ for a common $D\ge1$.
+Use Definition~\ref{st:fm074-1:leaf-scale} for the leaf metric
+$g|_{TP_s}$ and chart inverse $Y_s$. For every
+$B\in C_c(\mathbb R^3,\mathbb C)$ the finite norm function
+$s\mapsto\|B|_{P_s}\|_{H^{-1/2}(P_s)}$ is Borel on $\mathbb R$.
+\end{lemma}
+
+%% CITED st:fm074-1:graph-norm | definition "Graph dual norm" | S074-01.tex lines 1642-1662 | below the main theorem: yes
+\begin{definition}[Graph dual norm]\citedlabel{st:fm074-1:graph-norm}
+Let $(e_1,e_2,\omega)$ be an orthonormal basis of $\mathbb R^3$
+and let $F\in C^1(\mathbb R^2,\mathbb R)$ with $|\partial F|\le L$
+for some $L\ge0$, with $|\partial F|^2=|\partial_1F|^2+|\partial_2F|^2$.
+Put $\psi(y)=y_1e_1+y_2e_2+F(y)\omega$, $P=\psi(\mathbb R^2)$ and
+$J(y)=\sqrt{1+|\partial F(y)|^2}$. The Euclidean area is
+$\sigma=\psi_*(J\,dy)$. The induced metric matrix is
+$I+\partial F(\partial F)^T$, of determinant
+$(1+|\partial_1 F|^2)(1+|\partial_2 F|^2)-|\partial_1 F\partial_2 F|^2
+=1+|\partial F|^2$.
+For $f\in L^2(P,\sigma,\mathbb C)$ define
+\[
+ \|f\|_{H^{-1/2}_\psi(P)}
+  =\sup_{w\in H^{1/2}(\mathbb R^2),\ \|w\|_{H^{1/2}}\le1}
+        \left|\int_{\mathbb R^2}(f\circ\psi)(y)\overline{w(y)}J(y)\,dy\right| .
+\]
+The norm in the constraint is from Definition~\ref{st:fourier:Hs-def}.
+Since $1\le J\le\sqrt{1+L^2}$, $(f\circ\psi)J\in L^2(dy)$ and the
+pairing is absolutely integrable by Cauchy--Schwarz. This supremum is
+finite since $\|w\|_2\le\|w\|_{H^{1/2}}$.
+\end{definition}
+
+%% CITED st:backward-tails:coarea-allscales | lemma "Coarea restriction at every scale" | S074-01.tex lines 2282-2331 | below the main theorem: yes
+\begin{lemma}[Coarea restriction at every scale]
+\citedlabel{st:backward-tails:coarea-allscales}
+Let $g$ be a smooth Riemannian metric on $\mathbb R^3$ with
+$\tfrac12\delta\le g\le2\delta$, let $u:\mathbb R^3\to\mathbb R$
+be a smooth submersion, and write $m=|\partial u|$ for the Euclidean
+gradient length. Fix an orthonormal basis $(e_1,e_2,\omega)$ of
+$\mathbb R^3$. Fix a real $L\ge0$ and a family $(F_s)_{s\in\mathbb R}$ in
+$C^1(\mathbb R^2,\mathbb R)$. For every $s$ assume $|\partial F_s|\le L$
+and that the level $P_s=u^{-1}(s)$ is the graph of $F_s$.
+Let $\psi_s(y)=y_1e_1+y_2e_2+F_s(y)\omega$ and $Y(s,y)=\psi_s(y)$.
+Use area $\sigma_s$ for the Euclidean metric on $P_s$ and $\mu_s$
+for $g|_{TP_s}$, put $\varpi|_{P_s}=d\sigma_s/d\mu_s$, using the
+ratio of the continuous positive area densities. On each leaf take
+the scalar closed energy form of the induced metric and the spectral
+norms of Definition~\ref{st:fm074-1:leaf-scale}. Use the chart dual norm
+of Definition~\ref{st:fm074-1:graph-norm}. Suppose $M_m,M_\varpi>0$
+and that on every $H^{1/2}(P_s)$ multiplication by $m^{-1}|_{P_s}$
+and by $\varpi|_{P_s}$ has operator norm at most $M_m$ and $M_\varpi$,
+respectively. Put $D=2(1+L^2)$ and $A(r)=16\pi^3 r(1+(L+1)r)$
+for $r>0$. For $B\in C_c(\mathbb R^3,\mathbb C)$ define
+\[
+ \begin{aligned}
+ \|B\|_{\mathcal X}^2&=\int_{\mathbb R}\|B|_{P_s}\|_{H^{-1/2}(P_s)}^2\,ds,\\
+ \mathcal T B(\lambda,\eta)&=\int_{\mathbb R^3}
+               e^{i\lambda u(x)-i\eta\cdot x}B(x)\,dx
+                    \quad ((\lambda,\eta)\in\mathbb R\times\mathbb R^3).
+ \end{aligned}
+\]
+Both squared leaf norms in the integrals are Borel and integrable
+in $s$, and $\|\cdot\|_{\mathcal X}$ is a norm. For every $r>0$,
+with Borel Lebesgue measures $dx,ds,d\lambda,d\eta$ and extended
+nonnegative integrals in the bound,
+\[
+ \begin{aligned}
+ \int_{|\eta|\le r}\int_{\mathbb R}|\mathcal T B(\lambda,\eta)|^2
+       \,d\lambda\,d\eta
+ &\le A(r)\int_{\mathbb R}\|(m^{-1}B)|_{P_s}\|_{H^{-1/2}_{\psi_s}(P_s)}^2\,ds\\
+ &\le A(r)D^2 M_\varpi^2 M_m^2\|B\|_{\mathcal X}^2 .
+ \end{aligned}
+\]
+The last bound holds on the completion of $C_c(\mathbb R^3,\mathbb C)$
+in $\|\cdot\|_{\mathcal X}$, via a unique continuous linear extension
+into the complex $L^2$ space of $d\lambda$ times $d\eta$ restricted to
+$\{\eta\in\mathbb R^3:|\eta|\le r\}$, for each $r$.
+The extensions are consistent as $r$ varies, by restriction of
+$L^2$ classes. Writing $\rho_s(y)=\sqrt{\det((\psi_s^*g)(y))}$,
+the map $B\mapsto[s\mapsto\rho_s(B\circ\psi_s)]$ extends to a
+linear isomorphism of the completion onto the Bochner space
+$L^2(ds,H^{-1/2}(\mathbb R^2))$, with norm and inverse norm at most $D$.
+\end{lemma}

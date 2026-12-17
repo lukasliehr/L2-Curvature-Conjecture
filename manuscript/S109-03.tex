@@ -1,0 +1,533 @@
+\subsection{Ordinary Ricci and mass-aspect closure}
+\label{repair:first-optical:ricci-energy}
+
+\begin{definition}[First screen energy on a transported plane]
+\label{st:fm109-3:plane-energy}
+Let $0<s\le1$, $K\ge1$, and $H=[0,s]\times\mathbb R^2$.
+Give $H$ a smooth family of section metrics
+$K^{-1}e\le\gamma_t\le Ke$, with $e$ the Euclidean metric,
+and a smooth function $n$ with $1/2\le n\le1$. Put
+$P_t=\{t\}\times\mathbb R^2$, $J_t=\sqrt{\det\gamma_t}$,
+$dA_t=J_t\,dy$, $d\nu=n\,dt\,dA_t$ and $L=n^{-1}\partial_t$.
+For any smooth real covariant section tensor $F$ of rank $r\ge0$,
+use the induced Levi-Civita connection $\nabla_P$ in the section
+directions and a smooth metric connection $\nabla^P$ on the bundle
+of section vectors in the time direction. The tensor extension is
+given by
+\[
+ (\nabla_L^P F)(Y_1,\ldots,Y_r)
+ =L(F(Y_1,\ldots,Y_r))
+ -\sum_{i=1}^r F(Y_1,\ldots,\nabla_L^P Y_i,\ldots,Y_r)
+\]
+for smooth section vector fields $Y_i$. On a face in an optical
+spacetime, use $\nabla_L^P Y_i=\Pi_P D_LY_i$ for the screen
+projection $\Pi_P$. The displayed rule agrees with restricting the
+derivative of $F(\Pi_P\cdot,\ldots,\Pi_P\cdot)$ to the screen:
+the projected extension kills the normal part in each differentiated
+slot.
+Use the section metric in all tensor slots, including the derivative
+slot of $\nabla_PF$. Define
+\[
+ E(F)=\|F\|_{L^2(d\nu)}+\|\nabla_PF\|_{L^2(d\nu)}
+       +\|\nabla_L^P F\|_{L^2(d\nu)}
+       +\|F(0)\|_{L^2(dA_0)}+\|F(0)\|_{L^4(dA_0)}.
+\]
+Define $E_0(F)$ by the same five terms, with $dt\,dA_t$
+in the three bulk norms. Rank zero uses ordinary derivatives.
+Smoothness includes smooth local extensions at the time endpoints.
+Norms may be infinite.
+For $1\le p<\infty$ the notation $\|F\|_{L^p_yL^\infty_t}$
+means $\|\sup_{t\in[0,s]}|F(t,\cdot)|_{\gamma_t}\|_{L^p(dy)}$.
+The time supremum is measurable, since the continuous time
+function has the same supremum over a countable dense set.
+\end{definition}
+\uses{Definition~\ref{st:geometry:optical-def}(3) (projected extension
+for the optical instance).}
+
+\begin{lemma}[First-energy bounds on a transported plane]
+\label{st:first-optical:fixed-ordinary:plane}
+For every $K\ge1$ there is $C(K)>0$ with the following property.
+For data of Definition~\ref{st:fm109-3:plane-energy}, if
+$\|F(0)\|_{L^2(dA_0)}+\|\nabla_L^P F\|_{L^2(d\nu)}<\infty$, then
+\[
+ \|F\|_{L^2_yL^\infty_t}\le C(K)
+        \bigl(\|F(0)\|_{L^2(dA_0)}+\|\nabla_L^P F\|_{L^2(d\nu)}\bigr).
+\]
+If $E(F)<\infty$, then
+\[
+ \|F\|_{L^4_yL^\infty_t}+\|F\|_{L^4(d\nu)}\le C(K)E(F).
+\]
+\end{lemma}
+\uses{Definition~\ref{st:fm109-3:plane-energy} (weighted cylinder),
+Lemma~\ref{st:fm096-1:ray-sup} (first ray estimate),
+Lemma~\ref{st:fm109-2:mixed-magnitudes} (quartic estimate).}
+\begin{proof}
+Combine the section and time connections by linearity in the
+direction. They give a smooth metric connection on the real
+covariant tensor bundle, also on the scalar line. In the transported
+labels $D_t F=n\nabla_L^P F$ and $K^{-1}\le J_t\le K$. Thus
+\[
+ \|D_tF\|_{L^2(dt\,dy)}\le\sqrt K\|\nabla_L^P F\|_{L^2(d\nu)},
+ \qquad
+ \|F(0)\|_{L^2(dy)}\le\sqrt K\|F(0)\|_{L^2(dA_0)} ,
+\]
+using $n/J_t\le K$ in the first estimate. Apply the first
+ray estimate with these finite terms and $\sqrt s\le1$.
+If $E(F)<\infty$, the mixed magnitudes lemma applies to the
+same bundle with the given weight $n$ and all five terms of
+$E(F)$. Its fourth-power bound and bulk consequence give the
+remaining assertion by $2\sqrt{ab}\le a+b$. Along every ray
+ordinary and essential time suprema agree by continuity and $s>0$.
+\end{proof}
+
+\begin{remark}[Basic library facts for the ordinary optical rows]
+\label{st:fd109-2:background}
+\begin{enumerate}
+\item A smooth map between finite-dimensional real normed spaces
+with invertible derivative at an interior point gives a local
+homeomorphism near that point, with smooth inverse on a neighborhood
+of its image. Use the local homeomorphism and inverse smoothness
+in \linebreak[4]{\small\mathlib{Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff}}.
+\item A smooth real function on an open real normed space has
+smooth square root and logarithm wherever its value is positive,
+by \mathlib{ContDiffAt.sqrt} and \mathlib{ContDiffAt.log}.
+At such a point a derivative \(d b\) of \(b\) gives derivative
+\(b^{-1}d b\) for the logarithm by \mathlib{HasFDerivAt.log}.
+\item A real symmetric matrix on a finite index set with nonnegative
+quadratic form has nonnegative determinant by
+\mathlib{Matrix.PosSemidef.det_nonneg}.
+\item For a measurable space with measure \(\lambda\), the extended
+\(L^2(\lambda)\) norms of a.e.\ strongly measurable real functions satisfy the triangle inequality
+by \mathlib{MeasureTheory.eLpNorm_add_le} with exponent \(2\).
+\item For a positive integer \(m\), let \(u,\varphi:\mathbb R^m\to\mathbb R\).
+Assume \(u\) is differentiable on the topological support of \(\varphi\),
+and \(\varphi\) is differentiable on the topological support of \(u\).
+Take a fixed direction \(X\in\mathbb R^m\) and denote by \(\partial_X\)
+evaluation of the Fr\'echet derivative on \(X\). If the three products
+\(u\varphi,(\partial_Xu)\varphi,u\partial_X\varphi\) are
+integrable for Borel Lebesgue measure, then
+\(\int u\partial_X\varphi=-\int(\partial_Xu)\varphi\).
+Use \linebreak[4]{\small\mathlib{integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable}}.
+\end{enumerate}
+\end{remark}
+
+\begin{lemma}[Section connection and a frame at an optical point]
+\label{st:fd109-2:screen-frame}
+For oriented normal optical data of
+Definition~\ref{st:fm098-1:normal-optical-data}, each nonempty
+section \(\{t=t_0,\ U=u_0\}\) in \(\mathcal O\), for real
+\(t_0,u_0\), is a smooth surface with tangent bundle \(P\).
+The connection \(\nabla^P\) is metric and restricts there to
+the Levi-Civita connection of \(\gamma\). For each \(p\in\mathcal O\)
+there is a smooth screen orthonormal frame \((e_1,e_2)\) near \(p\)
+with \((T,V,e_1,e_2)\) positive and \(\nabla_X^Pe_A(p)=0\) for
+every \(X\in T_p\mathcal O\) and \(A\in\{1,2\}\).
+\end{lemma}
+\uses{Definition~\ref{st:fm098-1:normal-optical-data} (screen and
+projection); Theorem~\ref{sc:geometry:levi-civita} (metricity and torsion);
+Remark~\ref{st:fd109-2:background}(1),(2) (smooth local inverse
+and square roots).}
+\begin{proof}
+In slice coordinates at \(p\), reorder the three spatial coordinates
+so that \(\partial_3U(p)\ne0\), possible since \(|\nabla U|=-TU>0\).
+The chart map \((t,x)\mapsto(t,x^1,x^2,U(t,x))\)
+has determinant \(\partial_3U(p)\) and thus an invertible linear
+derivative. The smooth inverse theorem in the cited module applies
+to this map near \(p\) on the real Banach space \(\mathbb R^4\) at
+smoothness order \(\infty\), extending its coordinate formula
+arbitrarily outside the open chart for the theorem at \(p\).
+The two coordinate equations for the section give tangent space
+\(\ker dt\cap\ker dU=P\). For smooth screen vectors \(Y,Z\),
+metricity of \(D\) gives
+\[
+ X\gamma(Y,Z)
+ =g_4(D_XY,Z)+g_4(Y,D_XZ)
+ =\gamma(\nabla_X^PY,Z)+\gamma(Y,\nabla_X^PZ).
+\]
+On a section, projection of \(D_YZ-D_ZY=[Y,Z]\) preserves
+\([Y,Z]\), which is tangent. The Levi-Civita uniqueness theorem
+applies on the smooth section with metric \(\gamma\).
+Project two chart vector fields whose projections are independent
+at \(p\), shrink to preserve independence, and normalize the first
+and then the part of the second orthogonal to the first. The square
+root in item (2) applies to their positive squared lengths. Change the
+second sign to obtain a positive frame \((f_1,f_2)\) near \(p\).
+Metricity gives \(\nabla^P f_1=\omega f_2\) and
+\(\nabla^P f_2=-\omega f_1\) for a smooth real one-form \(\omega\).
+Choose a linear function \(\vartheta\) in centered coordinates
+with \(\vartheta(p)=0\) and \(d\vartheta(p)=-\omega(p)\). Set
+\[
+ m=(1+\vartheta^2)^{-1/2},\qquad
+ e_1=m(f_1+\vartheta f_2),\qquad e_2=m(f_2-\vartheta f_1).
+\]
+These vectors are orthonormal with positive transition determinant.
+Differentiating \(m^2(1+\vartheta^2)=1\) gives \(dm(p)=0\).
+At \(p\) the derivatives are \((\omega+d\vartheta)f_2\) and
+\(-(\omega+d\vartheta)f_1\), which vanish by the choice of \(\vartheta\).
+\end{proof}
+
+\begin{lemma}[Outgoing torsion transport]
+\label{st:fd109-2:outgoing-torsion}
+For oriented normal optical data of
+Definition~\ref{st:fm098-1:normal-optical-data}, let the smooth
+screen covector \(\beta\) be given by
+\(\beta(X)=\mathbf R(X,L,B,L)/2\) on \(P\), with the curvature
+convention of Definition~\ref{st:geometry:curvature-def}.
+On \(\mathcal O\), \(\nabla_L^P\zeta=-\beta-\chi\cdot
+(\zeta-\underline\zeta)\), where the dot contracts the second
+slot of \(\chi\) with the \(\gamma\)-dual covector.
+\end{lemma}
+\uses{Lemma~\ref{st:fd109-2:screen-frame} (projected frame);
+Lemma~\ref{st:mainresultpres:retained-null:frame} (null connection);
+Theorem~\ref{sc:geometry:levi-civita} (torsion);
+Proposition~\ref{sc:geometry:algebraic-bianchi} (alternation);
+Remark~\ref{st:fd109-2:background}(2) (positive optical lapse derivative).}
+\begin{proof}
+At any \(p\in\mathcal O\) use the positive frame of
+Lemma~\ref{st:fd109-2:screen-frame} for these optical data.
+Use \(D_A=D_{e_A}\) and sum repeated screen indices.
+The null connection lemma on the same data and zero torsion give
+\([L,e_A]=-\chi_{AJ}e_J+v_A L\) at \(p\), since
+\(\underline\zeta+\kappa=v\). In the order of the curvature
+definition the three \(B\)-pairings at \(p\) are
+\[
+ \begin{aligned}
+ g_4(D_LD_A L,B)&=2(\nabla_L^P\kappa)_A
+                                -2\chi_{AJ}\underline\zeta_J-2d\kappa_A,\\
+ g_4(D_AD_L L,B)&=2e_A d-2d\kappa_A,\\
+ g_4(D_{[L,e_A]}L,B)&=-2\chi_{AJ}\kappa_J+2v_A d .
+ \end{aligned}
+\]
+Indeed \(D_A L=\chi_{AJ}e_J-\kappa_A L\), \(D_LL=-dL\),
+\(g_4(D_Le_J,B)=-2\underline\zeta_J\) and
+\(g_4(L,B)=-2\). At \(p\) ordinary frame-component
+derivatives of \(\kappa\) are projected derivatives.
+The first-pair alternation gives \(\mathbf R(L,e_A,B,L)=-2\beta_A\),
+so subtraction and division by two give
+\[
+ (\nabla_L^P\kappa)_A=-\beta_A+e_A d
+                 -\chi_{AJ}(\kappa_J-\underline\zeta_J)+d v_A.
+\]
+For \(f\in C^\infty(\mathcal O;\mathbb R)\), the same bracket gives
+\((\nabla_L^P d_Pf)_A=e_A(Lf)-\chi_{AJ}e_Jf+v_A Lf\) at \(p\).
+Take \(f=\log b\). In local real coordinates the derivative
+rule applies since \(b\) is smooth and positive, and
+\(Lf=(Lb)/b=-d\) by the frame lemma. Adding the two covector
+identities cancels \(e_A d\) and \(d v_A\). The definition
+\(\zeta=\kappa+d_P\log b\) gives the result at \(p\).
+\end{proof}
+
+\begin{lemma}[Incoming commutator before projection]
+\label{st:fd109-2:incoming-full}
+For oriented normal optical data of
+Definition~\ref{st:fm098-1:normal-optical-data}, take the scalar
+fields \(\rho,\varsigma\) in the convention of
+Lemma~\ref{st:mainresultpres:retained-null:algebra} and the
+screen area form \(\epsilon\) oriented by \((T,V,\cdot,\cdot)\).
+On \(\mathcal O\) the following is an identity of smooth
+covariant screen two-tensors:
+\[
+ \nabla_B^P\chi=\nu\chi+2(\nabla_P\zeta+\zeta\otimes\zeta)
+                     -\underline\chi\chi+\rho\gamma-\varsigma\epsilon .
+\]
+Here \((\nabla_P\zeta)(X,Y)=(\nabla_X^P\zeta)(Y)\) and in an
+orthonormal screen basis \((\underline\chi\chi)_{AC}
+=\sum_{J=1}^2\underline\chi_{AJ}\chi_{JC}\).
+\end{lemma}
+\uses{Lemma~\ref{st:fd109-2:screen-frame} (projected frame);
+Lemmas~\ref{st:mainresultpres:retained-null:frame}
+and~\ref{st:mainresultpres:retained-null:algebra} (connection and curvature);
+Theorem~\ref{sc:geometry:levi-civita} (torsion);
+Definition~\ref{st:geometry:curvature-def} (commutator).}
+\begin{proof}
+At any point take the frame of Lemma~\ref{st:fd109-2:screen-frame}.
+The connection lemma for the given data and torsion give
+\([B,e_A]=-\underline\chi_{AJ}e_J+\xi_A L+(\zeta_A-\kappa_A)B\)
+there. Use \(D_A=D_{e_A}\) and sum \(J\). The component
+in direction \(e_C\) of each term in \(R(B,e_A)L\) is
+\[
+ \begin{aligned}
+ g_4(D_BD_A L,e_C)&=(\nabla_B^P\chi)_{AC}-2\kappa_A\zeta_C,\\
+ g_4(D_AD_B L,e_C)&=\nu\chi_{AC}+2(\nabla_P\zeta)_{AC},\\
+ g_4(D_{[B,e_A]}L,e_C)
+   &=-\underline\chi_{AJ}\chi_{JC}+2(\zeta_A-\kappa_A)\zeta_C .
+ \end{aligned}
+\]
+The first expansion uses \(D_A L=\chi_{AJ}e_J-\kappa_A L\)
+and \(\Pi_P D_BL=2\zeta^\sharp\). The second differentiates
+\(D_BL=\nu L+2\zeta^\sharp\) using metricity. The third uses
+the bracket and \(\Pi_P D_LL=0\).
+The frame is positively oriented and the given metric is
+four-dimensional and vacuum, so
+\(\mathbf R(B,e_A,e_C,L)=\rho\delta_{AC}-\varsigma\epsilon_{AC}\)
+by the curvature lemma. Equate this to the first displayed
+component minus the second and third and isolate
+\((\nabla^P_B\chi)_{AC}\).
+\end{proof}
+
+\begin{lemma}[Trace and shear of the incoming commutator]
+\label{st:fd109-2:incoming-parts}
+For oriented normal optical data of
+Definition~\ref{st:fm098-1:normal-optical-data}, write
+\(\mu=B\tau-\nu\tau\), \(\rho=\mathbf R(B,L,B,L)/4\),
+\(\widehat F=F-\tfrac12\operatorname{tr}_\gamma(F)\gamma\)
+for a symmetric screen two-tensor \(F\), and \([A]_{\mathrm{stf}}\)
+for the hat of \((A+A^\top)/2\) for any covariant screen
+two-tensor \(A\), where \(A^\top(X,Y)=A(Y,X)\).
+With \(\operatorname{div}_P\zeta=\operatorname{tr}_\gamma\nabla_P\zeta\)
+and the full contraction denoted by a colon, on \(\mathcal O\)
+\[
+ \begin{aligned}
+ \operatorname{div}_P\zeta
+    &=\tfrac12\mu-\rho+\tfrac12\chi:\underline\chi-|\zeta|^2,\\
+ \nabla_B^P\widehat\chi
+    &=\nu\widehat\chi-\tfrac12\underline\tau\widehat\chi
+         -\tfrac12\tau\widehat{\underline\chi}
+             +2[\nabla_P\zeta+\zeta\otimes\zeta]_{\mathrm{stf}} .
+ \end{aligned}
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd109-2:incoming-full} (incoming tensor),
+\ref{st:fd109-2:screen-frame} (metricity) and
+\ref{st:mainresultpres:retained-null:frame} (symmetry).}
+\begin{proof}
+All three lemmas apply to the given normal optical data.
+The metric connection commutes with trace and transpose
+by differentiating \(\gamma^{-1}\gamma=I\) and evaluating
+in the projected frame at a point. The trace of the skew
+area form is zero, while \(\operatorname{tr}_\gamma\gamma=2\)
+and \(\operatorname{tr}_\gamma(\underline\chi\chi)=\chi:\underline\chi\)
+by symmetry. The trace therefore gives
+\[
+ B\tau=\nu\tau+2\operatorname{div}_P\zeta
+                  +2|\zeta|^2-\chi:\underline\chi+2\rho .
+\]
+For two symmetric trace-free matrices
+\(M=\left(\begin{smallmatrix}a&b\\ b&-a\end{smallmatrix}\right)\),
+\(N=\left(\begin{smallmatrix}c&d\\ d&-c\end{smallmatrix}\right)\),
+\[
+ MN=\begin{pmatrix}ac+bd&ad-bc\\bc-ad&ac+bd\end{pmatrix}.
+\]
+Thus \([MN]_{\mathrm{stf}}=0\). Expanding the hats and traces
+gives \([\underline\chi\chi]_{\mathrm{stf}}
+=(\underline\tau\widehat\chi+\tau\widehat{\underline\chi})/2\).
+The symmetric trace-free projection of the two curvature terms
+is zero since one is a multiple of the metric and the other is
+skew. Projecting the incoming commutator now gives the second row.
+\end{proof}
+
+\begin{lemma}[Tangential Codazzi and exterior derivative]
+\label{st:fd109-2:section-commutator}
+For oriented normal optical data of
+Definition~\ref{st:fm098-1:normal-optical-data}, use the screen
+curvature fields \(\beta,\varsigma\) and area form \(\epsilon\)
+of Lemma~\ref{st:mainresultpres:retained-null:algebra}.
+Write \(\widehat\chi=\chi-\tau\gamma/2\), with divergence
+contracting the derivative and first tensor slots, and use
+\(d_P\zeta\) for the exterior derivative on the sections.
+In any oriented orthonormal screen basis, with \(A,C,J\in\{1,2\}\),
+\[
+ \begin{aligned}
+ \operatorname{div}_P\widehat\chi
+    &=\tfrac12 d_P\tau-\beta+\tau\kappa-\chi\cdot\kappa,\\
+ 2(d_P\zeta)_{CA}
+    &=2\epsilon_{CA}\varsigma
+       +\sum_J(\chi_{AJ}\underline\chi_{CJ}-\chi_{CJ}\underline\chi_{AJ}).
+ \end{aligned}
+\]
+The dot contracts the second slot of \(\chi\) with \(\kappa^\sharp\).
+\end{lemma}
+\uses{Lemma~\ref{st:fd109-2:screen-frame} (frame and section connection);
+Lemmas~\ref{st:mainresultpres:retained-null:frame}
+and~\ref{st:mainresultpres:retained-null:algebra} (connection and curvature);
+Definition~\ref{st:geometry:curvature-def} (commutator);
+Lemma~\ref{st:geometry:tensor-derivative-props} (symmetric scalar Hessian);
+Remark~\ref{st:fd109-2:background}(2) (smooth logarithm).}
+\begin{proof}
+In the frame from Lemma~\ref{st:fd109-2:screen-frame} at
+an arbitrary point, \([e_C,e_A]=0\) there by section torsion.
+Write \(D_C=D_{e_C}\), and sum repeated \(J\) within a product.
+The connection lemma on these data and the product rule give
+\[
+ \begin{aligned}
+ g_4(D_C D_A L,e_J)&=(\nabla^P_{e_C}\chi)_{AJ}
+                                                  -\kappa_A\chi_{CJ},\\
+ g_4(D_C D_A L,B)&=-\chi_{AJ}\underline\chi_{CJ}
+                                      +2e_C\kappa_A-2\kappa_A\kappa_C.
+ \end{aligned}
+\]
+These terms come from differentiating
+\(D_A L=\chi_{AJ}e_J-\kappa_A L\) with
+\(\Pi D_Ce_J=0\) at the point,
+\(g_4(D_Ce_J,B)=-\underline\chi_{CJ}\) and
+\(g_4(D_CL,B)=2\kappa_C\). The formulas with \(A,C\)
+interchanged give the other iterated derivative. Contract the
+difference of the screen components at \(J=C\) and sum \(C\).
+The curvature lemma applies to the positive frame in vacuum, giving
+\[
+ \sum_C \mathbf R(e_C,e_A,e_C,L)
+   =\sum_C(\delta_{AC}\beta_C-\beta_A)
+   =-\beta_A
+   =(\operatorname{div}_P\chi)_A-e_A\tau-\kappa_A\tau
+                                                      +(\chi\cdot\kappa)_A .
+\]
+Metricity gives \(\operatorname{div}_P(\tau\gamma/2)=d_P\tau/2\).
+For the other pairing, the difference equals
+\(2(e_C\kappa_A-e_A\kappa_C)
+-\chi_{AJ}\underline\chi_{CJ}+\chi_{CJ}\underline\chi_{AJ}\).
+The torsion-free section connection gives
+\((d_P\kappa)_{CA}=e_C\kappa_A-e_A\kappa_C\) at the point.
+The scalar \(\log b\) is smooth by the cited rule at each point
+since \(b>0\). Its symmetric section Hessian implies
+\(d_P(\zeta-\kappa)=0\).
+The same curvature lemma gives
+\(\mathbf R(e_C,e_A,B,L)=2\epsilon_{CA}\varsigma\),
+which proves the second row.
+\end{proof}
+
+\begin{lemma}[Gauss curvature of an optical section]
+\label{st:fd109-2:gauss}
+For oriented normal optical data of
+Definition~\ref{st:fm098-1:normal-optical-data}, let
+\(\mathcal K\) be half the scalar curvature of the smooth
+section metric \(\gamma\), interpreted as a field on \(\mathcal O\).
+Use the curvature \(\mathbf R\) of
+Definition~\ref{st:geometry:curvature-def}, put
+\(\rho=\mathbf R(B,L,B,L)/4\), and use hats for symmetric
+trace-free parts and a colon for full metric contraction. Then
+\[
+ \mathcal K=-\rho-\tfrac14\tau\underline\tau+
+                  \tfrac12\widehat\chi:\widehat{\underline\chi}.
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:fd109-2:screen-frame} (section connection);
+Lemmas~\ref{st:mainresultpres:retained-null:frame}
+and~\ref{st:mainresultpres:retained-null:algebra} (connection and curvature);
+Definitions~\ref{st:geometry:curvature-def} and~\ref{st:geometry:ricci-def}
+(curvature and trace);
+Proposition~\ref{sc:geometry:algebraic-bianchi} (symmetries).}
+\begin{proof}
+Use a positive local orthonormal screen frame from
+Lemma~\ref{st:fd109-2:screen-frame} with these data.
+For indices \(i,j,k,\ell\in\{1,2\}\) write \(D_i=D_{e_i}\).
+The null connection
+lemma and the section connection give
+\[
+ g_4(D_iD_j e_k,e_\ell)
+ =\gamma(\nabla^P_{e_i}\nabla^P_{e_j}e_k,e_\ell)
+         +\tfrac12(\underline\chi_{jk}\chi_{i\ell}
+                                     +\chi_{jk}\underline\chi_{i\ell}).
+\]
+Derivatives of normal coefficients pair to zero in the
+screen slot, and \([e_i,e_j]\) is tangent to the section.
+The section Ricci trace has just two potentially nonzero
+scalar-curvature summands, \(\mathbf R^\gamma_{1212}\) and
+\(\mathbf R^\gamma_{2121}\), equal by the two alternations.
+Thus \(\mathbf R^\gamma_{1212}=\mathcal K\). Subtracting the
+iterated rows and the bracket in the curvature definition gives
+\[
+ \mathbf R_{1212}=\mathcal K+
+ \tfrac12(\underline\chi_{22}\chi_{11}+\chi_{22}\underline\chi_{11}
+                          -2\underline\chi_{12}\chi_{12})
+ =\mathcal K+\tfrac12(\tau\underline\tau-\chi:\underline\chi).
+\]
+Here \(\chi,\underline\chi\) are symmetric by the connection lemma.
+In the frame \((L,B,e_1,e_2)\), the null block of the metric
+has off-diagonal entries \(-2\) and zero diagonal, so its
+inverse has off-diagonal entries \(-1/2\) and zero diagonal.
+Vacuum and the Ricci trace give
+\[
+ 0=\mathbf R_{2121}
+       -\tfrac12(\mathbf R_{L1B1}+\mathbf R_{B1L1}).
+\]
+The two mixed terms are equal by pair exchange and both are
+\(-\rho\) by last-pair alternation and the curvature lemma
+for this positive frame and vacuum metric. Thus
+\(\mathbf R_{1212}=-\rho\). Substitution of
+\(\chi:\underline\chi=\widehat\chi:\widehat{\underline\chi}
++\tau\underline\tau/2\) gives the claim.
+\end{proof}
+
+\begin{lemma}[Riccati with a negative-time optical phase]
+\label{st:fd109-2:signed-riccati}
+For any normal optical data of
+Definition~\ref{st:fm098-1:normal-optical-data}, use the curvature
+\(\mathbf R\) of Definition~\ref{st:geometry:curvature-def}. Define
+\(\alpha(X,Y)=\mathbf R(L,X,L,Y)\) for \(X,Y\in P\) and
+\(\widehat\chi=\chi-\tau\gamma/2\).
+On \(\mathcal O\) the following identities hold:
+\[
+ \nabla_L^P\chi=-\chi^2-d\chi-\alpha,\qquad
+ L\tau=-\tau^2/2-|\widehat\chi|^2-d\tau.
+\]
+Here \(\chi^2\) contracts the adjacent slots of the two copies of
+\(\chi\) with \(\gamma^{-1}\).
+\end{lemma}
+\uses{Definition~\ref{st:geometry:optical-def} (positive-time sign);
+Proposition~\ref{sc:geometry:null-riccati} (Riccati and its trace).}
+\begin{proof}
+Set \(u=-U\). Then \(g_4^{-1}(du,du)=g_4^{-1}(dU,dU)=0\)
+and \(Tu=-TU>0\), so \(du\ne0\). Its optical lapse is
+\((Tu)^{-1}=b\) and its spatial normal is
+\(-b\nabla u=b\nabla U=V\). Consequently the positive-time
+definition gives the same \(L,d,P,\nabla^P,\chi,\alpha\).
+The given normal metric meets the normal foliation assumption
+of the Riccati proposition. The Riccati identity follows from
+\eqref{sc:geometry:null-riccati-equation}. The metric is vacuum
+and of dimension four, so \eqref{sc:geometry:raychaudhuri}
+gives the second identity.
+\end{proof}
+
+\begin{lemma}[Mass transport in the signed normalization]
+\label{st:fd109-2:mass-identity}
+For normal optical data of
+Definition~\ref{st:fm098-1:normal-optical-data}, use the curvature
+\(\mathbf R\) of Definition~\ref{st:geometry:curvature-def}. Put
+\(\mu=B\tau-\nu\tau\), \(\widehat\chi=\chi-\tau\gamma/2\),
+\(\rho=\mathbf R(B,L,B,L)/4\), and
+\(\mathcal Q=2|\kappa|^2+4\kappa\cdot\zeta-2(\kappa+\zeta)\cdot v\).
+Then on \(\mathcal O\),
+\[
+ L\mu+\tau\mu
+ =2(\underline\zeta-\zeta)\cdot d_P\tau
+ -2\widehat\chi:\nabla_B^P\widehat\chi
+ +2\nu|\widehat\chi|^2-\tau(2\rho+\mathcal Q).
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:fd109-2:signed-riccati} (trace);
+Lemmas~\ref{st:mainresultpres:retained-null:frame} (scalar bracket)
+and~\ref{st:mainresultpres:retained-null:lapse} (scalar derivative);
+Lemma~\ref{st:xb-109:metric-pairings} (metric differentiation).}
+\begin{proof}
+The signed Riccati and null frame lemmas apply to the given
+datum and the latter to the scalar \(\tau\).
+The screen is a smooth positive subbundle of the metric tangent
+bundle and \(\nabla^P\) is its orthogonally projected connection.
+Apply the metric pairing rule on its covariant two-tensor bundle
+to the smooth \(\widehat\chi\) along \(B\), and use the signed trace:
+\[
+ \begin{aligned}
+ L\mu
+   &=[L,B]\tau+B(L\tau)-(L\nu)\tau-\nu L\tau,\\
+ B(L\tau)
+   &=-(\tau+d)B\tau-2\widehat\chi:\nabla_B^P\widehat\chi-(Bd)\tau,\\
+ [L,B]\tau&=d B\tau-\nu L\tau+2(\underline\zeta-\zeta)\cdot d_P\tau .
+ \end{aligned}
+\]
+Substitute, and use \(-\tau B\tau+\tau\mu=-\nu\tau^2\) to get
+\[
+ \begin{aligned}
+ L\mu+\tau\mu
+ &=2(\underline\zeta-\zeta)\cdot d_P\tau
+      -2\widehat\chi:\nabla_B^P\widehat\chi
+                  -2\nu(L\tau+\tau^2/2)-\tau(Bd+L\nu)\\
+ &=2(\underline\zeta-\zeta)\cdot d_P\tau
+      -2\widehat\chi:\nabla_B^P\widehat\chi
+                  +2\nu|\widehat\chi|^2-\tau(Bd+L\nu-2d\nu).
+ \end{aligned}
+\]
+The first corrected derivative identity of
+Lemma~\ref{st:mainresultpres:retained-null:lapse} uses this datum
+and these \(\rho,\mathcal Q\), so the last parentheses equal
+\(2\rho+\mathcal Q\).
+\end{proof}

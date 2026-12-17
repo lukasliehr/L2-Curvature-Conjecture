@@ -1,0 +1,3031 @@
+%% SPLIT-CLEAN S029-07 | file 7 of 9 of section 28 "Local existence for the reduced Einstein equations" (Part 1) | holds subsection 28.20 "Smooth geometric uniqueness across a common past boundary" (part 2 of 2) | begins at a seam inside subsection 28.20: the statements just before are not used again at once
+%% SPLIT-CLEAN results: 26 statements, definitions and remarks (26 below the main theorem); 2 of them are cited from other files, by this many files: st:fd029-5:clock-increase (1), st:einstein-b:past-overlap:crossing (1)
+%% SPLIT-CLEAN text: lines 5-1621 of this file = work/chunks/S029.tex lines 11762-13378
+%% SPLIT-CLEAN context: lines 1627-3031 of this file, after \endinput (not part of the text): 32 statements and definitions cited above from other files, copied without proofs | generated 2026-12-13 19:04 by work/splitclean.py | do not edit here
+\begin{lemma}[Compact fibres of a closed relation]
+\label{st:fd029-5:compact-fibres}
+Let $X,Y$ be topological spaces, $K\subset X$ compact,
+$R\subset X\times Y$ closed and $A\subset X$ open. For $y\in Y$
+set $K_y=\{x\in K:(x,y)\in R\}$. If $K_{y_0}\subset A$ for
+some $y_0\in Y$, there is an open $N\subset Y$ containing $y_0$
+such that $K_y\subset A$ for every $y\in N$.
+\end{lemma}
+\uses{\mathlib{IsCompact.diff} and
+\mathlib{IsCompact.elim_finite_subcover} (compact complement and cover).}
+\begin{proof}
+The set $K\setminus A$ is compact by \mathlib{IsCompact.diff}.
+By the fibre hypothesis, $(x,y_0)\notin R$ for each $x\in K\setminus A$.
+For each $x\in K\setminus A$, take open sets $V_x\ni x$ and
+$N_x\ni y_0$ with $V_x\times N_x\subset (X\times Y)\setminus R$,
+using the product topology. The $V_x$ cover $K\setminus A$.
+By \mathlib{IsCompact.elim_finite_subcover}, finitely many
+$V_{x_j}$ cover it. Take $N=\bigcap_j N_{x_j}$ (the empty
+intersection is $Y$). If $x\in K\setminus A$ and $y\in N$,
+some $j$ has $(x,y)\in V_{x_j}\times N_{x_j}$, so $(x,y)\notin R$.
+\end{proof}
+
+\begin{lemma}[Strict increase of a temporal clock along causal curves]
+\label{st:fd029-5:clock-increase}
+Let $(M,g)$ be a smooth time-oriented Lorentzian manifold of
+dimension $m\ge2$ and signature $(-,+,\ldots,+)$, with or without
+boundary. Let $t:M\to\mathbb R$ be smooth with past timelike
+gradient. For every $p\in M$, the plane $\ker dt_p$ is
+spacelike and $dt_p(V)>0$ for every nonzero future causal
+vector $V\in T_pM$. In particular $t$ is
+strictly increasing along every future causal piecewise smooth
+curve. Use just the curve convention of
+Definition~\ref{st:fd034-5:curves} here. The parameter interval
+has a finite subdivision into positive-length closed intervals,
+with smooth pieces and nonzero future causal tangents including
+both one-sided tangents of each piece. No boundary condition
+on the clock is required.
+\end{lemma}
+\uses{Definitions~\ref{st:coarea:conventions}(C1) (gradient)
+and~\ref{st:fd034-5:curves} (causal cone and smooth pieces),
+Remark~\ref{st:geometry:background}, item~\ref{st:geometry:bg-chain}
+(curve derivative),
+Lemma~\ref{st:fm010-1:observer-frame} (Lorentz frame);
+\mathlib{strictMonoOn_of_deriv_pos} (strict increase on each piece).}
+\begin{proof}
+Put $c=\sqrt{-g(\operatorname{grad}_g t,\operatorname{grad}_g t)}>0$
+and $T=-c^{-1}\operatorname{grad}_g t$. This is future unit
+timelike, so in the frame of Lemma~\ref{st:fm010-1:observer-frame}
+with time vector $T$, a nonzero future causal $V$ satisfies
+$-V^0=g(T,V)\le0$ and $|V^{\rm sp}|^2\le(V^0)^2$.
+Thus $V^0>0$ since equality to zero forces $V=0$.
+For every vector the gradient definition yields
+\[
+ dt(V)=g(\operatorname{grad}_g t,V)=-c\,g(T,V)=cV^0.
+\]
+The kernel therefore equals the positive definite spatial
+plane in that frame. On a closed parameter piece $I$ of the
+curve $\gamma$, $t\circ\gamma$ is continuous. At any $u\in I$
+take a chart $x$ about $\gamma(u)$ and a smooth local extension
+$P$ of $t\circ x^{-1}$ to an open Euclidean neighbourhood,
+as in Definition~\ref{st:coarea:conventions}(C1) at a face.
+The chart curve is defined near $u$ within $I$ by continuity
+and has the specified within derivative. By
+Remark~\ref{st:geometry:background}, item~\ref{st:geometry:bg-chain},
+\[
+ (t\circ\gamma)'_I(u)
+ =DP(x(\gamma(u)))(x\circ\gamma)'_I(u)
+ =dt_{\gamma(u)}(\dot\gamma_I(u))>0.
+\]
+In the interior of $I$ this is the ordinary derivative.
+The piece is a convex real interval, so
+\mathlib{strictMonoOn_of_deriv_pos} gives strict increase on it.
+Concatenating the inequalities over the finite subdivision
+gives strict increase between any two distinct parameters.
+\end{proof}
+
+\begin{lemma}[A timelike image approaching the matched endpoint]
+\label{st:fd029-5:endpoint}
+For $i=1,2$ let $(M_i,g_i,t_i)$ be four-dimensional temporal
+manifolds of Definition~\ref{st:fd034-5:curves}. In particular
+any boundary is spacelike with constant clock and all nonzero
+future causal vectors pointing inward. Use the relations of
+that definition, with $J_i^-(u)=\{v:v\le_i u\}$ including $u$
+and $I_i^-(u)=\{v:v\ll_i u\}$.
+Let $U_i\subset M_i$ be relatively open with $J_i^-(u)\subset U_i$
+for $u\in U_i$, and $F:U_1\to U_2$ a smooth time-oriented
+isometric diffeomorphism. Let $p_i\in M_i^\circ$ with
+$I_i^-(p_i)\subset U_i$ and $F(I_1^-(p_1))=I_2^-(p_2)$.
+Assume $J_2^-(p_2)$ is compact and $\le_2$ is closed.
+If $c:[-e,0]\to M_1$ is continuous, $e>0$, $c(0)=p_1$ and
+$c([-e,0))\subset I_1^-(p_1)$, then
+$\lim_{s\uparrow0} F(c(s))=p_2$.
+\end{lemma}
+\uses{Definition~\ref{st:fd034-5:curves} (temporal manifolds and relations),
+Lemma~\ref{st:registration:smooth-causality:local}
+(chronological openness and convex charts);
+Definition~\ref{st:fd034-5:geodesic-data} (initial vectors),
+Lemmas~\ref{st:fd034-5:radial-direction} (timelike segment),
+\ref{st:fd029-5:compact-fibres} (compact past) and
+\ref{st:fd029-5:clock-increase} (strict clock).}
+\begin{proof}
+Fix an open neighbourhood $A\ni p_2$. Apply
+Lemma~\ref{st:fd029-5:compact-fibres} with $X=Y=M_2$,
+$K=J_2^-(p_2)$ and $R=\{(x,w):w\le_2 x\}$. The latter
+is closed by hypothesis and interchange of factors.
+The fibre at $p_2$ contains $p_2$ by the diagonal convention.
+If $x\le_2 p_2\le_2 x$
+with $x\ne p_2$, Lemma~\ref{st:fd029-5:clock-increase}
+applied to the two directed curves and the past-gradient
+clock $t_2$ gives $t_2(x)<t_2(p_2)<t_2(x)$.
+Thus there is an open $N\ni p_2$
+with $J_2^+(w)\cap K\subset A$ for every $w\in N$,
+where $J_2^+(w)=\{x:w\le_2 x\}$. Apply
+Lemma~\ref{st:registration:smooth-causality:local} on the two
+given temporal manifolds. Take a convex chart at $p_2$ in
+$N\cap M_2^\circ$. Its initial data set is open about $(p_2,0)$,
+so it admits a small positive multiple of $\nabla t_2(p_2)$.
+The corresponding past timelike segment stays in the chart and
+has nonzero past timelike velocity even at the ends by
+Lemma~\ref{st:fd034-5:radial-direction} for the chart metric
+and clock. Reversing it gives an endpoint $w\in N\cap I_2^-(p_2)$.
+Take $v\in I_1^-(p_1)$ with $F(v)=w$. Relative openness of
+$\ll_1$ at $(v,p_1)$ and continuity give $v\ll_1 c(s)$
+for $s<0$ close to zero. A witnessing curve stays in
+$J_1^-(c(s))\subset U_1$ since $c(s)\in I_1^-(p_1)\subset U_1$.
+Indeed every point before the end has a positive-length
+timelike tail after dropping any empty pieces, and the final
+point uses the diagonal. Applying $F$ preserves the smooth
+pieces and all nonzero future timelike tangents, including the
+one-sided ones, by the differential of the time-oriented
+isometry. Thus $w\ll_2 F(c(s))$, hence $w\le_2 F(c(s))$.
+Since $F(c(s))\in K$ by the matched pasts, it belongs to $A$.
+\end{proof}
+
+\begin{lemma}[Completing a convergent geodesic]
+\label{st:fd029-5:geodesic-end}
+Let $(M,g,t)$ be a smooth Hausdorff second-countable
+time-oriented Lorentzian four-manifold without boundary, of
+signature $(-,+,+,+)$, with smooth real clock of past timelike
+gradient. Let $e>0$ and let
+$c:(-e,0)\to M$ be a smooth affine geodesic with future unit
+timelike velocity and with $\lim_{s\uparrow0}c(s)=p\in M$.
+There are $0<d<e$ and a smooth affine geodesic
+$\widehat c:(-d,d)\to M$ with future unit timelike velocity,
+$\widehat c(0)=p$ and $\widehat c=c$ on $(-d,0)$.
+\end{lemma}
+\uses{Definition~\ref{st:fd034-5:curves} (temporal manifold),
+Lemmas~\ref{st:registration:smooth-causality:local}
+(convex chart), \ref{st:fd034-5:affine} (affine rescaling)
+and \ref{st:optical:maximal-flow} (open flow domain);
+Theorem~\ref{sc:geometry:levi-civita} (metric compatibility).}
+\begin{proof}
+The dimension, signature, orientation and clock give a temporal
+manifold of Definition~\ref{st:fd034-5:curves}, with no boundary
+conditions to check. Choose an interior convex chart $V$ about
+$p$ by Lemma~\ref{st:registration:smooth-causality:local} and
+take $-e<s_0<0$
+with $c([s_0,0))\subset V$. For $s_0<s<0$ the unique
+affine segment in $V$ from $c(s_0)$ to $c(s)$ is
+$\lambda\mapsto c(s_0+\lambda(s-s_0))$ on $[0,1]$ by
+Lemma~\ref{st:fd034-5:affine} in these open coordinates.
+Its initial vector is $(s-s_0)\dot c(s_0)$. Smooth dependence
+of the inverse exponential on the endpoint in $V$ gives
+\[
+ \log_{c(s_0)}p=(-s_0)\dot c(s_0).
+\]
+The affine segment from $c(s_0)$ to $p$ thus has this initial
+velocity on $[0,1]$. Its position and velocity solve the smooth
+field $(v,-\Gamma(x)[v,v])$ on the open chart state space,
+using the smooth connection coefficients and all real flow times.
+Lemma~\ref{st:optical:maximal-flow} with $N=8$, $k=\ell=\infty$
+includes this closed segment in the open maximal time domain.
+Rescale its parameter by
+$\lambda=(s-s_0)/(-s_0)$. The position and velocity at
+$s_0$ coincide with those of $c$. The maximal-flow restriction
+and uniqueness give equality through all the negative parameters
+in the chart tail. Restrict the rescaled curve $\widehat c$
+about $s=0$ to $(-d,d)$ with $0<d<-s_0$. Its velocity $Z$ has
+$\frac d{ds}g(Z,Z)=2g(\nabla_Z Z,Z)=0$, so the squared speed
+is $-1$ and the future sign persists by continuity.
+\end{proof}
+
+\begin{lemma}[Isometries on the interior and transported geodesic data]
+\label{st:fd029-5:isometry-jets}
+Let $F:U_1\to U_2$ be a smooth isometric diffeomorphism of
+relatively open subsets of smooth time-oriented Lorentzian
+four-manifolds $M_i$ with boundary, with ambient smooth chart
+germs. Then it and its inverse send interior points to
+interior points. If $c:I\to U_1\cap M_1^\circ$ is a smooth affine
+geodesic on an open interval $I\subset\mathbb R$, then $F\circ c$
+is an affine geodesic. If $E$ is a smooth parallel vector field
+along $c$, then $dF(E)$ is parallel along $F\circ c$.
+The same assertions hold with $F^{-1}$ and the indices interchanged.
+\end{lemma}
+\uses{Lemma~\ref{st:einstein-b:rigidity}(1) (coordinate identity);
+Theorem~\ref{sc:geometry:levi-civita} (covariant derivative);
+\newline\mathlib{IsLocalMin.hasFDerivAt_eq_zero} (output boundary coordinate).}
+\begin{proof}
+For either diffeomorphism an output boundary coordinate
+composed with the map would have a nonnegative local minimum
+at an interior point mapped to the boundary. On the open
+source chart the composite is differentiable and
+\mathlib{IsLocalMin.hasFDerivAt_eq_zero} gives zero differential.
+The inverse map and the two chain-rule identities give an
+invertible differential of the diffeomorphism. The output
+coordinate covector is nonzero, contradicting its zero
+composition with that differential.
+For either map, written as $\Phi$ in interior charts, put
+$u=\dot c$ and $w=d\Phi(E)$. Differentiation gives
+\[
+ \dot w^a+\Gamma_2{}^a{}_{bc}(\Phi(c))\,(d\Phi u)^b w^c
+ =\partial_j\Phi^a\bigl(\dot E^j+\Gamma_1{}^j{}_{ik}u^i E^k\bigr).
+\]
+indeed the term $u^i E^j\partial_i\partial_j\Phi^a$
+is replaced by Lemma~\ref{st:einstein-b:rigidity}(1), whose
+hypotheses hold on the open interior source and target by the
+preceding boundary argument. Metric preservation for $F^{-1}$
+follows by pulling back $F^*g_2=g_1$ by $F^{-1}$.
+The equation with $E$ parallel gives the parallel assertion,
+and with $E=u$ gives the geodesic assertion.
+\end{proof}
+
+\begin{lemma}[Parallel frames along a pair of matched geodesics]
+\label{st:fd029-5:frames}
+Let $(M_i,g_i)$ be smooth time-oriented Lorentzian four-manifolds
+without boundary, and $c_i:(-d,d)\to M_i$ smooth affine future
+unit timelike geodesics, $d>0$. Let $F:U_1\to U_2$ be a smooth
+time-oriented isometric diffeomorphism on open subsets $U_i\subset M_i$
+with $c_1(s)\in U_1$ and $c_2(s)=F(c_1(s))$ for $-d<s<0$.
+There is $0<e<d$ and for each $i$ a smooth parallel orthonormal
+frame $(e_{i,\mu}(s))_{\mu=0}^3$ of $T_{c_i(s)}M_i$
+on $(-e,e)$ with $e_{i,0}=\dot c_i$ and
+$dF_{c_1(s)}e_{1,\mu}(s)=e_{2,\mu}(s)$ for $-e<s<0$.
+\end{lemma}
+\uses{Lemmas~\ref{sc:geometry:observer-norm}(1) (orthonormal basis),
+\ref{st:optical:maximal-flow} (parallel systems),
+\ref{st:fd029-5:isometry-jets} (transport), and
+Theorem~\ref{sc:geometry:levi-civita} (metric compatibility).}
+\begin{proof}
+Choose charts about $c_i(0)$ and shorten the parameter interval
+to lie in those charts. At each $c_i(0)$ choose an orthonormal
+basis with first vector $\dot c_i(0)$ by
+Lemma~\ref{sc:geometry:observer-norm}(1) with both unit
+vectors equal to $\dot c_i(0)$. Solve
+$E'=-\Gamma(c_i)[\dot c_i,E]$ for each of the eight initial
+vectors at zero. The field is jointly smooth on the open
+time interval times $\mathbb R^4$, so
+Lemma~\ref{st:optical:maximal-flow} gives smooth solutions
+on a common $(-e,e)$. The pairings have derivative
+$g_i(\nabla_{\dot c_i}E,\widetilde E)+
+g_i(E,\nabla_{\dot c_i}\widetilde E)=0$
+for transported fields $E,\widetilde E$, so the bases remain
+orthonormal. The solutions for the time vectors equal the
+velocities by uniqueness. At $s_*=-e/2$ express the four images
+under $dF$ of the first frame in the second parallel frame.
+Replace the second frame on the entire interval by those
+same constant linear combinations of its columns. They remain
+parallel, with orthonormal pairings because the pairings agree
+at $s_*$. Its time column agrees with $\dot c_2$ at $s_*$
+by differentiating $c_2=F\circ c_1$ there, and everywhere by
+uniqueness for parallel fields. The images of the first frame
+are parallel on $(-e,0)$ by Lemma~\ref{st:fd029-5:isometry-jets}.
+Uniqueness there gives the asserted equality.
+\end{proof}
+
+\begin{lemma}[Matched geodesics with parallel frames]
+\label{st:fd029-5:matched-curves}
+For $i=1,2$ let $(M_i,g_i,t_i)$, $U_i$, $F$, and $p_i$ have the types
+and assumptions in the following list.
+\begin{enumerate}
+\item $(M_i,g_i,t_i)$ are four-dimensional temporal manifolds
+of Definition~\ref{st:fd034-5:curves}, including its inward
+condition at any initial boundary. Use its piecewise smooth
+relations, with $J_i^-(u)=\{v:v\le_i u\}$ including $u$ and
+$I_i^-(u)=\{v:v\ll_i u\}$.
+\item Relative open sets $U_i\subset M_i$ satisfy
+$J_i^-(u)\subset U_i$ for $u\in U_i$, and
+$F:U_1\to U_2$ is a smooth time-oriented isometric diffeomorphism.
+\item $p_i\in M_i^\circ$ satisfy $I_i^-(p_i)\subset U_i$ and
+$F(I_1^-(p_1))=I_2^-(p_2)$, with $J_2^-(p_2)$ compact
+and $\le_2$ closed.
+\end{enumerate}
+There exist $e>0$, smooth affine future unit timelike geodesics
+$c_i:(-e,e)\to M_i^\circ$ with $c_i(0)=p_i$, and smooth
+parallel orthonormal frames $e_{i,\mu}$ along them with
+$e_{i,0}=\dot c_i$. On $(-e,0)$ one has
+$c_i(s)\in U_i$, $F(c_1(s))=c_2(s)$ and
+$dF_{c_1(s)}e_{1,\mu}(s)=e_{2,\mu}(s)$ for $0\le\mu\le3$.
+\end{lemma}
+\uses{Definition~\ref{st:fd034-5:curves} (temporal manifolds and relations),
+Lemma~\ref{st:optical:maximal-flow} (geodesic system);
+Theorem~\ref{sc:geometry:levi-civita} (connection);
+Lemmas~\ref{st:fd029-5:endpoint}, \ref{st:fd029-5:isometry-jets},
+\ref{st:fd029-5:geodesic-end} and \ref{st:fd029-5:frames}.}
+\begin{proof}
+At $p_1$ normalize $-\nabla t_1$ by dividing by
+$\sqrt{-g_1(\nabla t_1,\nabla t_1)}>0$ and solve the smooth
+field $(v,-\Gamma(x)[v,v])$ on the open interior chart
+state space by Lemma~\ref{st:optical:maximal-flow}, with
+$N=8$, $k=\ell=\infty$, all real flow times,
+initial time zero and that position and velocity. On a
+short interval the affine geodesic $c_1$ is smooth, and
+$\frac d{ds}g_1(\dot c_1,\dot c_1)=0$ by compatibility
+and the geodesic equation. The unit future sign persists.
+For each negative $s$ in this interval, $c_1|_{[s,0]}$ is
+a positive-length smooth future timelike segment with nonzero
+one-sided velocities, hence $c_1(s)\in I_1^-(p_1)\subset U_1$.
+Therefore $F(c_1(s))\in I_2^-(p_2)$. The image curve is a smooth
+future unit geodesic in the interior by Lemma~\ref{st:fd029-5:isometry-jets}
+and the time-oriented isometry hypothesis. The hypotheses of
+Lemma~\ref{st:fd029-5:endpoint} hold by the three assumptions
+and continuity of $c_1$ at zero (take a closed subinterval of
+the past half including zero). Thus $F(c_1(s))\to p_2$.
+Apply Lemma~\ref{st:fd029-5:geodesic-end} on $M_2^\circ$
+with the restricted clock and this image geodesic. It
+extends through zero as $c_2$. By the interior assertion of
+Lemma~\ref{st:fd029-5:isometry-jets} for both $F$ and $F^{-1}$,
+$F$ restricts to an isometric diffeomorphism between the
+open $U_i\cap M_i^\circ$. On a common open interval about
+zero these two geodesics and this restriction therefore
+satisfy Lemma~\ref{st:fd029-5:frames}. Its
+frames and interval give the conclusion.
+\end{proof}
+
+\begin{definition}[Coordinate sets and metrics for crossing]
+\label{st:fd029-5:box}
+Write $z=(s,x)\in\mathbb R\times\mathbb R^3$, with Euclidean
+norm on $\mathbb R^4$ and $\mathbb R^3$, and set $B_r=\{x:|x|<r\}$
+and $\overline B_r=\{x:|x|\le r\}$ for $r>0$. Set
+\[
+ \begin{gathered}
+ a=-1,\qquad \eta=\operatorname{diag}(-1,1,1,1),\qquad
+ B=(-2,2)\times B_5,\qquad K_0=[-2,2]\times\overline B_5,\\
+ Q=(-1/4,1/4)\times B_{1/4},\qquad
+ K=[a,1/4]\times\overline B_3.
+ \end{gathered}
+\]
+Let $(M,g,t)$ be a four-dimensional temporal manifold of
+Definition~\ref{st:fd034-5:curves}. In particular $t$ has past
+timelike gradient and any boundary is spacelike with constant
+clock and all nonzero future causal vectors pointing inward.
+Use its ambient relations on $M$. Thus $u\le v$ means equality
+or a future causal piecewise smooth curve from $u$ to $v$,
+and $u\ll v$ requires a future timelike piecewise smooth curve.
+Write $J^-(v)=\{u:u\le v\}$ and $I^-(v)=\{u:u\ll v\}$.
+For $p\in M^\circ$ and $\delta>0$, a choice of crossing
+coordinates consists of an open geodesically convex chart
+$V\subset M^\circ$ about $p$ as in
+Lemma~\ref{st:registration:smooth-causality:local}, with the
+full temporal affine chart data of Definition~\ref{st:fd034-5:geodesic-data},
+an open $D\subset\mathbb R^4$ containing $K_0$, and a smooth diffeomorphism
+$P:D\to P(D)\subset V$ onto an open subset. The conditions are
+$P(0)=p$, every piecewise smooth causal curve with endpoints in $P(D)$ stays in
+$V$, and $s\circ P^{-1}$ extends to a smooth real function on $V$
+whose gradient is past timelike. Set $G=\delta^{-2}P^*g$.
+Require $\partial_s$ to be future timelike for $G$ on $B$ and
+$\sup_{K_0}|G-\eta|_{\mathrm{op}}\le1/8$.
+The $C^k(K_0)$ array norm is the maximum of the suprema of the
+Euclidean operator norms of all coordinate derivatives of order at
+most $k$, including order zero.
+\end{definition}
+\uses{Definitions~\ref{st:fd034-5:curves} (manifold and relations)
+and~\ref{st:fd034-5:geodesic-data} (affine segments),
+Lemma~\ref{st:registration:smooth-causality:local} (convex chart).}
+
+\begin{lemma}[Exponential coordinates with a moving centre]
+\label{st:fd029-5:moving-centre}
+Let $(M,g)$ be a smooth time-oriented Lorentzian four-manifold
+without boundary and $c:(-e,e)\to M$ a smooth future unit
+timelike affine geodesic, $e>0$. Let $f_\mu(\sigma)$
+be a smooth $g$-orthonormal frame along $c$ with
+$f_0=\dot c$. There are $d\in(0,e)$ and $\rho>0$ such that
+\[
+ E(\sigma,v)=\exp_{c(\sigma)}(v^\mu f_\mu(\sigma))
+ \qquad(|\sigma|<d,\ |v|<\rho, v\in\mathbb R^4)
+\]
+is smooth, each $E(\sigma,\cdot)$ is a diffeomorphism
+onto an open image, and these images all contain a common
+open neighbourhood of $c(0)$. On each image the coordinate
+$v^0$ has past timelike gradient and $dE(\partial_{v^0})$
+is future timelike. The array $H(\sigma,v)$ of
+$E(\sigma,\cdot)^*g$ is smooth and $H(\sigma,0)=\eta$.
+\end{lemma}
+\uses{Lemma~\ref{st:optical:maximal-flow} (time-one geodesic map);
+Lemmas~\ref{st:fm029-1:calculus-bridges}(4) (parameter inverse)
+and \ref{st:fd029-4:flat-bounds} (matrix sign).}
+\begin{proof}
+Choose an interior coordinate chart about $c(0)$. For the
+smooth field $(v,-\Gamma(x)[v,v])$ on its open state space,
+the initial state $(c(0),0)$ at time zero has the constant
+trajectory through time $1$. The smooth maximal-flow map
+therefore gives $E$ on an open neighbourhood of $(0,0)$
+by substituting $(c(\sigma),v^\mu f_\mu(\sigma))$ as initial state.
+For fixed $v$, affine rescaling and uniqueness of this flow
+give $E(\sigma,hv)=c_{\sigma,v}(h)$ for small $h$,
+where $c_{\sigma,v}$ is the affine solution with initial
+velocity $v^\mu f_\mu(\sigma)$. Differentiating at $h=0$ gives
+$D_vE(\sigma,0)v=v^\mu f_\mu(\sigma)$, which yields
+$H(\sigma,0)=\eta$ by orthonormality.
+Apply Lemma~\ref{st:fm029-1:calculus-bridges}(4) in the
+chosen ambient coordinates to $(\sigma,v)\mapsto(\sigma,E(\sigma,v))$
+with invertible spatial derivative at $(0,0)$.
+Take a product of an interval and an open ball in its
+source. Its image is open and contains $(0,c(0))$, so contains a
+product of a smaller interval and a fixed open neighbourhood of
+$c(0)$. Before this last choice shrink the source product, using
+continuity, to have $|H-\eta|_{\mathrm{op}}<1/8$. The flat-bounds
+lemma gives $H^{00}<0$ and $H_{00}<0$ there. The future sign
+of $dE(\partial_{v^0})$ is constant on the connected product
+and is the sign of $\dot c(0)$ at $(0,0)$.
+Since $dv^0(\partial_{v^0})=1$, its timelike dual is past.
+\end{proof}
+
+\begin{lemma}[Scaling the exponential boxes]
+\label{st:fd029-5:scaled-box}
+Let $(M,g,t)$ satisfy the manifold and clock conditions of
+Definition~\ref{st:fd029-5:box}. Let $c:(-e,e)\to M^\circ$,
+$e>0$, be a smooth future unit timelike affine geodesic
+with smooth orthonormal frame $f_\mu$ along it and $f_0=\dot c$.
+For each $\kappa\in(0,1/8]$ there is $\delta_0>0$ with
+$10\delta_0<e$ such that for every $0<\delta<\delta_0$,
+\[
+ P(z)=E(-10\delta,\delta(10+s,x)),\qquad
+ E(\sigma,v)=\exp_{c(\sigma)}(v^\mu f_\mu(\sigma))
+\]
+gives crossing coordinates at $p=c(0)$ of scale $\delta$,
+with $\|G-\eta\|_{C^4(K_0)}<\kappa$. For every $z\in B$ the
+radial geodesic used in $P(z)$ starts at $c(-10\delta)$,
+is future timelike, and lies in $M^\circ$ on its affine
+parameter interval $[0,1]$. If $\operatorname{Ric}(g)=0$ on
+$M^\circ$, then $\operatorname{Ric}(G)=0$ on $D$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd029-5:moving-centre} (uniform inverse),
+\ref{st:registration:smooth-causality:local} (convexity and containment),
+\ref{st:fd034-5:relative-chart} (full chart data),
+Definitions~\ref{st:fd034-5:curves} (ambient relations) and
+\ref{st:fd034-5:geodesic-data} (affine domain and endpoint germs),
+Lemmas~\ref{st:fd034-5:affine} (rescaling and speed),
+\ref{st:fd029-5:clock-increase} (spacelike clock kernel),
+\ref{st:fd029-5:geodesic-uniqueness} (initial velocity),
+\ref{st:x3-029:wave-scaling} and \ref{st:fd029-4:chart-transport}
+(vacuum),
+Remark~\ref{st:geometry:background}, items~\ref{st:geometry:bg-chain}
+and~\ref{st:geometry:bg-metric-analysis} (derivatives and compactness).}
+\begin{proof}
+\emph{1. Two coordinate systems.}
+The interior is a smooth time-oriented Lorentzian four-manifold
+without boundary. Use Lemma~\ref{st:fd029-5:moving-centre} there
+with the given geodesic and frame. Denote its common neighbourhood
+of $p$ by $W$ and its smooth pullback array by $H(\sigma,v)$.
+For containment
+apply Lemma~\ref{st:registration:smooth-causality:local} on
+the whole $(M,g,t)$, temporal by Definition~\ref{st:fd029-5:box}
+including the clock and inward conditions at any boundary.
+Take its relative chart $V\subset W$ at $p$ as in
+Lemma~\ref{st:fd034-5:relative-chart}. Since $p$ is interior
+this is a full open ball in coordinates $X$ with first coordinate
+$t-t(p)$ and temporal affine data of
+Definition~\ref{st:fd034-5:geodesic-data}. In particular it is
+geodesically convex. Apply the last assertion of local causality
+with neighbourhood $V$ to get an open $O\ni p$ inside $V$.
+Every piecewise smooth causal curve in $M$ with endpoints in
+$O$ stays in $V$, using the ambient relations of
+Definition~\ref{st:fd034-5:curves}.
+
+Choose $r>0$ with $[-r,r]\times\overline B_r^{\,4}$ inside
+the moving-centre domain and mapped by $E$ into $O$, using
+continuity at $(0,0)$. Shrink $r$ so $c([-r,r])\subset V$ and
+\[
+ \bigl(X(c(\sigma)),dX_{c(\sigma)}(v^\mu f_\mu(\sigma))\bigr)
+       \in\mathcal D_V
+ \qquad (|\sigma|\le r,\ |v|\le r),
+\]
+where $\mathcal D_V$ is the open initial-data domain of the affine
+chart. This is possible by continuity since the pair at $(0,0)$
+is $(X(p),0)$, the inverse image of $(X(p),X(p))$ by the affine
+endpoint map. The chart trajectory for each such pair stays in
+$V$ on $[0,1]$ and is defined on an open interval containing it.
+Its endpoint is $E(\sigma,v)$ by uniqueness for the exponential
+geodesic with these initial data, using
+Lemma~\ref{st:fd029-5:geodesic-uniqueness} on $M^\circ$.
+
+\emph{2. The scaled chart and its rays.}
+For $19\delta<r$ the displayed affine
+input lies in this product for all $(s,x)\in[-3,3]\times\overline B_6$
+since $|(10+s,x)|\le19$. On $D=(-3,3)\times B_6$ the affine
+change in $z$ has invertible linear part $\delta I$, so the
+fixed-centre diffeomorphism gives a diffeomorphism $P$ onto
+an open subset of $O$. Here $D\supset K_0$. With $\sigma=-10\delta$,
+the inverse of $E(\sigma,\cdot)$ is smooth throughout $V\subset W$.
+Its coordinate $v^0$ has past timelike gradient there, so
+$v^0/\delta-10$ extends $s\circ P^{-1}$ and has the same
+gradient direction. Also $dP(\partial_s)=\delta\,dE(\partial_{v^0})$
+is future timelike, giving the required orientation for the
+positive rescaling of the pullback.
+
+At $z=0$ compare the chart trajectory for $v=\delta(10,0)$
+to $\lambda\mapsto c(-10\delta+10\delta\lambda)$.
+The latter is affine on $[0,1]$ by Lemma~\ref{st:fd034-5:affine}
+in $X$, since $[-10\delta,0]\subset[-r,r]\subset(-e,e)$.
+They have the same initial position $c(-10\delta)$,
+velocity $10\delta f_0(-10\delta)$ and smooth
+endpoint germs since both trajectories extend to open intervals.
+Lemma~\ref{st:fd029-5:geodesic-uniqueness} on $M^\circ$ gives
+$P(0)=c(0)$.
+At $z\in B$ the initial vector of the radial geodesic
+has time component $\delta(10+s)>8\delta$ and spatial
+length $\delta|x|<5\delta$. Its squared speed is negative
+and constant by Lemma~\ref{st:fd034-5:affine} in $X$.
+The initial future sign persists since $dt$ on the velocity
+is continuous, initially positive and never zero by the spacelike
+kernel in Lemma~\ref{st:fd029-5:clock-increase}.
+
+\emph{3. Metric estimates.}
+The two factors $\delta$ from $dP$ cancel the factor
+$\delta^{-2}$ in $G$. For a coordinate multiindex $\alpha$
+the chain rule gives
+\[
+ \partial_z^\alpha G(z)=
+ \delta^{|\alpha|}(\partial_v^\alpha H)(-10\delta,\delta(10+s,x)).
+\]
+For $|\alpha|=0$ the right side converges uniformly to
+$H(0,0)=\eta$ on $K_0$ by continuity since the arguments
+have combined norm at most $29\delta$. For $1\le|\alpha|\le4$
+the continuous norm of each derivative attains a finite maximum
+on the nonempty closed bounded product of Step 1 by
+Remark~\ref{st:geometry:background}, item~\ref{st:geometry:bg-metric-analysis}.
+Multiplication by $\delta^{|\alpha|}$ thus gives uniform convergence
+to zero. Take $\delta_0>0$ below all these finitely many
+thresholds for $\kappa$ and the chart, radius and time restrictions.
+This includes the order-zero bound required in the box definition.
+In $X$ restrict $g$ to the open image of $P$. The diffeomorphism
+$X\circ P$ between open Euclidean sets and this smooth Lorentzian
+array give $\operatorname{Ric}(P^*g)=P^*\operatorname{Ric}(g)$
+by chart transport. The pullback is smooth and Lorentzian on
+$D$, so the wave-scaling lemma with $L=\delta^{-1}>0$ gives
+$\operatorname{Ric}(G)=\operatorname{Ric}(P^*g)$, zero in vacuum.
+\end{proof}
+
+\begin{lemma}[Uniqueness for affine geodesics on a common interval]
+\label{st:fd029-5:geodesic-uniqueness}
+Let $(M,g)$ be a smooth Hausdorff pseudo-Riemannian manifold
+without boundary of finite dimension $m\ge1$. Let $a<b$ and let
+$c_j:[a,b]\to M$, $j=1,2$, be smooth affine geodesics with
+smooth germs at the endpoints. If at some $u\in[a,b]$ the
+positions and velocities coincide (in the total tangent bundle),
+then the geodesics agree on $[a,b]$.
+\end{lemma}
+\uses{Theorem~\ref{sc:geometry:levi-civita} (geodesic field);
+Lemma~\ref{st:optical:maximal-flow} (uniqueness in a chart).}
+\begin{proof}
+The subset of $[a,b]$ where the positions and velocities
+agree is closed: it is the equalizer of the two continuous
+tangent lifts into the Hausdorff tangent bundle. To see the
+Hausdorff property, separate distinct base points by preimages
+of disjoint open sets under the bundle projection. For two
+different vectors at one base point, use a tangent trivialization
+and disjoint open neighbourhoods in its Euclidean fibre.
+At each parameter of agreement both curves are in one chart
+on a relative interval about that parameter. Their lifts in
+this chart solve the smooth field $(v,-\Gamma(x)[v,v])$ on
+the open chart state space, and the initial states agree.
+Lemma~\ref{st:optical:maximal-flow} gives equality on this
+relative interval, including an attained endpoint by the
+restriction clause. Thus the set is also relatively open.
+It contains $u$, and connectedness of $[a,b]$ gives the result.
+\end{proof}
+
+\begin{lemma}[Agreement of the radial identifications]
+\label{st:fd029-5:radial-match}
+For $i=1,2$ let $(M_i,g_i,t_i)$ be four-dimensional temporal
+manifolds with the ambient relations of Definition~\ref{st:fd034-5:curves}.
+Let $U_i\subset M_i$ be relatively open past sets
+($J_i^-(u)\subset U_i$ for all $u\in U_i$), and
+let $F:U_1\to U_2$ be a smooth time-oriented isometric diffeomorphism.
+Fix $\delta>0$. At $p_i\in M_i^\circ$ take crossing coordinates
+$P_i$ of scale $\delta$ in Definition~\ref{st:fd029-5:box},
+with a radial formula on $B$
+\[
+ P_i(s,x)=\exp_{m_i}\bigl(\delta((10+s)f_{i,0}+x^jf_{i,j})\bigr).
+\]
+Assume the defining radial segments for all points of $B$ are
+future timelike and stay in $M_i^\circ$ on $[0,1]$. Here
+$m_i\in U_i\cap M_i^\circ$, $f_{i,\mu}$ are orthonormal bases
+at $m_i$ with $f_{i,0}$ future, $F(m_1)=m_2$ and
+$dF_{m_1}f_{1,\mu}=f_{2,\mu}$. Define $\Omega_i=P_i^{-1}(U_i)\cap B$.
+Then $\Omega_1=\Omega_2$, a common open set $\Omega$,
+and on it $F\circ P_1=P_2$ and $G_1=G_2$.
+\end{lemma}
+\uses{Definitions~\ref{st:fd029-5:box} (crossing charts),
+\ref{st:fd034-5:curves} (causal tails) and
+\ref{st:coarea:conventions}(C1) (boundary germs);
+Theorem~\ref{sc:geometry:levi-civita} (smooth geodesic field);
+Lemmas~\ref{st:optical:maximal-flow} (endpoint extensions),
+\ref{st:fd029-5:isometry-jets} (transport),
+\ref{st:fd029-5:geodesic-uniqueness} (uniqueness).}
+\begin{proof}
+Each $\Omega_i$ is open by continuity of $P_i$ on $D_i\supset B$
+and relative openness of $U_i$. For $z=(s,x)\in B$ write
+$\gamma_i:[0,1]\to M_i^\circ$ for its defining radial geodesic.
+It extends as an affine geodesic across both ends. Indeed at
+either endpoint take an interior chart and a positive-length
+closed end interval mapped into the chart. The position and
+velocity solve the smooth system
+$(\dot X,\dot v)=(v,-\Gamma(X)[v,v])$ there, including the
+within derivatives. The Christoffel formula gives a smooth
+field on the open chart state space, with arbitrary real time.
+Lemma~\ref{st:optical:maximal-flow} with $N=8$, $k=\ell=\infty$
+gives an open-interval extension through the endpoint agreeing
+on the end interval by its restriction property. Joining these
+extensions to the original curve on the overlaps gives the claim.
+
+For $i\in\{1,2\}$ put $j=3-i$ and let $F_i=F$ when $i=1$
+and $F_i=F^{-1}$ when $i=2$. If $z\in\Omega_i$, for $0\le u<1$
+the tail on $[u,1]$ is a positive-length smooth future timelike
+piece with nonzero one-sided velocities. It gives
+$\gamma_i(u)\le_i P_i(z)$ in $M_i$ without any chart restriction.
+At $u=1$ use the diagonal in $\le_i$. Hence the past-set assumption
+puts the whole segment in $U_i$. By openness we may restrict
+the extension to an open interval containing $[0,1]$ with image
+in $U_i\cap M_i^\circ$.
+
+The temporal manifolds have the boundary chart convention of
+Definition~\ref{st:coarea:conventions}(C1), so the smooth
+diffeomorphism and its inverse have ambient smooth germs.
+Lemma~\ref{st:fd029-5:isometry-jets} now gives an affine geodesic
+$F_i\circ\gamma_i$ in $M_j^\circ$ on this open interval.
+The position at zero is $m_j$ and the velocity is
+$\delta((10+s)f_{j,0}+x^k f_{j,k})$ by the frame identity,
+using $dF^{-1}_{m_2}=(dF_{m_1})^{-1}$ for $i=2$.
+Both jets coincide with those of $\gamma_j$. Apply
+Lemma~\ref{st:fd029-5:geodesic-uniqueness} on $[0,1]$ in the
+smooth Hausdorff boundaryless interior $M_j^\circ$.
+The endpoint images agree, so
+$z\in\Omega_j$ and $F_i(P_i(z))=P_j(z)$. Both choices of $i$
+give domain equality. On this open set the common scale yields
+\[
+ G_1=\delta^{-2}P_1^*(F^*g_2)
+    =\delta^{-2}(F\circ P_1)^*g_2
+    =\delta^{-2}P_2^*g_2=G_2 .
+\]
+\end{proof}
+
+\begin{lemma}[Causal slope bounds on the coordinate box]
+\label{st:fd029-5:slopes}
+Let $G\in\mathrm{Sym}_4$ be time oriented with signature
+$(-,+,+,+)$, $|G-\eta|_{\mathrm{op}}\le1/8$, and
+$\partial_s=(1,0,0,0)$ future timelike. Write $V=(V^0,V^{\rm sp})$.
+A nonzero future causal $V$ has $V^0>0$ and
+$|V^{\rm sp}|<2V^0$. A vector with $V^0>0$ and
+$|V^{\rm sp}|\le V^0/2$ is future timelike.
+If $\alpha$ is a real covector with
+$|\alpha-ds|\le1/5$ in dual Euclidean norm, its $G$-dual is
+past timelike; in particular $\ker\alpha$ is spacelike.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd029-4:flat-bounds} (time covector)
+and \ref{st:fm010-1:observer-frame} (Lorentz frame).}
+\begin{proof}
+By the flat-bounds lemma $G^{00}<0$, and $ds(\partial_s)=1$
+makes the dual of $ds$ past timelike. Thus $V^0>0$
+on nonzero future causal vectors, as seen in a Lorentz frame
+with its time vector the future normalization of $-G^{-1}ds$.
+From $G(V,V)\le0$ get
+$(7/8)|V^{\rm sp}|^2\le(9/8)(V^0)^2$, implying
+$|V^{\rm sp}|<2V^0$. For $|V^{\rm sp}|\le V^0/2$ one has
+$G(V,V)\le (9/8)|V^{\rm sp}|^2-(7/8)(V^0)^2<0$,
+and $V^0>0$ gives its orientation. Finally for every nonzero
+future causal vector
+\[
+ \alpha(V)\ge V^0-|V|/5>(1-\sqrt5/5)V^0>0.
+\]
+Choose an orthonormal frame with future time vector by
+Lemma~\ref{st:fm010-1:observer-frame} and write $\alpha=(A,b)$
+in its dual frame. Testing on $(1,\omega)$ for all unit
+$\omega\in\mathbb R^3$ gives $A>|b|$ (use
+$\omega=-b/|b|$ if $b\ne0$, any unit vector otherwise).
+The dual then has components $(-A,b)$ and is past timelike. In
+the frame adapted to its normalization its kernel is the
+positive definite spatial complement.
+\end{proof}
+
+\begin{lemma}[Affine parameter for the graph geodesic equation]
+\label{st:fd029-5:affine-graph}
+Let $O\subset\mathbb R\times\mathbb R^3$ be open, with smooth
+time-oriented Lorentzian metric $G$ of signature $(-,+,+,+)$.
+Let $J$ be an
+open real interval, $s_0\in J$, and let $x,v:J\to\mathbb R^3$
+be smooth with $(s,x(s))\in O$, $x'=v$, and
+\[
+ (v^j)'=-\Gamma^j_{\mu\nu}(G)V^\mu V^\nu+A v^j,
+ \qquad V=(1,v),\quad A=\Gamma^0_{\mu\nu}(G)V^\mu V^\nu .
+\]
+Here the coefficients are evaluated along $(s,x(s))$.
+There is a smooth strictly increasing parameter $\lambda:J\to\mathbb R$
+with $\lambda(s_0)=0$, $\lambda'(s_0)=1$, in which the graph
+is an affine geodesic. In particular its initial affine
+velocity is $(1,v(s_0))$ and its causal type and time direction,
+if causal, persist throughout $J$.
+\end{lemma}
+\uses{Theorem~\ref{sc:geometry:levi-civita} (geodesic equation);
+\mathlib{Continuous.integral_hasStrictDerivAt} (real primitives),
+\mathlib{Real.hasDerivAt_exp}, \mathlib{Real.exp_pos}, \mathlib{Real.exp_zero},
+\mathlib{strictMonoOn_of_deriv_pos} (parameter),
+Lemma~\ref{st:fm029-1:calculus-bridges}(4) (local inverse).}
+\begin{proof}
+With oriented integrals for Lebesgue measure set
+\[
+ b(s)=\exp\!\left(\int_{s_0}^s A(u)\,du\right),\qquad
+ \lambda(s)=\int_{s_0}^s b(u)\,du .
+\]
+For each evaluation point choose a closed subinterval of $J$
+containing both integral endpoints in its interior. Clamping
+the smooth $A$ to this interval extends it continuously to
+$\mathbb R$. The first integral near the evaluation point is
+unchanged, so \mathlib{Continuous.integral_hasStrictDerivAt}
+applies to the extension. The chain rule with
+\mathlib{Real.hasDerivAt_exp} gives $b'=Ab$ and thus $b$ is
+smooth by repeated differentiation. Use the same clamping with
+this continuous $b$ in the second integral. It gives
+$\lambda'=b>0$ by \mathlib{Real.exp_pos} and $\lambda$ is smooth.
+The interval
+$J$ is convex, and $\lambda$ is continuous there with positive
+derivative, so \mathlib{strictMonoOn_of_deriv_pos} gives strict
+increase. For the smooth local inverses apply the calculus
+bridge with $d=1$ to the map $(r,s)\mapsto(r,\lambda(s))$.
+The time and spatial equations give $\nabla_VV=AV$. With
+$\gamma(\lambda(s))=(s,x(s))$, one has
+\[
+ \dot\gamma=b^{-1}V,qquad
+ \nabla_{\dot\gamma}\dot\gamma
+ =b^{-2}\bigl(\nabla_VV-b^{-1}b'V\bigr)=0 .
+\]
+The initial normalizations use $\lambda(s_0)=0$ and $b(s_0)=1$,
+since the integrals on the singleton vanish and
+\mathlib{Real.exp_zero} gives $\exp(0)=1$. By metric
+compatibility the squared speed is constant, and the velocity
+is nonzero since its time component is $b^{-1}$. A continuous
+nonzero causal velocity keeps its time direction.
+\end{proof}
+
+\begin{lemma}[All past radial directions reach the cut inside the box]
+\label{st:fd029-5:graph-reaches-cut}
+Use crossing coordinates $P:D\to P(D)$ of scale $\delta$
+on $(M,g,t)$ at $p$ from Definition~\ref{st:fd029-5:box}.
+For every $q\in Q$ and every nonzero past causal direction at
+$P(q)$, the radial geodesic in $V$ reaches $s=a$ along a segment
+inside $P(K)$. Each point on the segment has $|x|<3$ and
+$a\le s\le s(q)$, and $s$ decreases strictly along it.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd029-5:slopes}, \ref{st:fd029-5:affine-graph},
+\ref{st:optical:maximal-flow}, \ref{sc:optical:ODE-supplier}(e)
+(compact continuation), \ref{st:x3-029:wave-scaling}
+(connection) and \ref{st:fd029-4:chart-transport} (chart connection);
+Definition~\ref{st:fd031-1:solution} (trajectory),
+Lemmas~\ref{st:xb-029:interval} (speed estimate)
+and~\ref{st:fd034-5:affine} (rescaling),
+Theorem~\ref{sc:geometry:levi-civita} (derivative along the graph);
+\newline
+\mathlib{CompactIccSpace.isCompact_Icc} (compact interval);\newline
+\mathlib{ProperSpace.isCompact_closedBall},
+\mathlib{FiniteDimensional.proper_real}, \mathlib{IsCompact.prod}
+(Euclidean compact products).}
+\begin{proof}
+\emph{1. Continuation to the cut.}
+Through $P$ and positive scaling, the negative of the given
+vector corresponds to a nonzero future causal vector for $G$.
+On $B\subset K_0$ the signature, future $\partial_s$ and
+$1/8$ bound give Lemma~\ref{st:fd029-5:slopes}. Divide by the
+positive time component to obtain $(1,v_0)$.
+Put $s_0=s(q)$, $x_0=x(q)$ and use the smooth field on
+$U=(-2,2)\times B_5\times\mathbb R^3$ given by
+\[
+ \mathcal V(s,x,v)=
+ \bigl(v,(-\Gamma^j_{\mu\nu}(G)Z^\mu Z^\nu
+        +\Gamma^0_{\mu\nu}(G)Z^\mu Z^\nu v^j)_{j=1}^3\bigr),
+ \qquad Z=(1,v).
+\]
+The Christoffel symbols are smooth on the open box by the
+connection formula. With $N=6$, $k=\ell=\infty$ the maximal-flow
+lemma gives a smooth trajectory $(x,v)$ on an open interval
+$J\ni s_0$ from $(x_0,v_0)$ since $q\in Q\subset B$.
+Lemma~\ref{st:fd029-5:affine-graph} on $J$ preserves future
+causality of $(1,v)$, so the same slope bound gives $|v|<2$.
+For $s\in J$ with $a\le s<s_0$, the restriction of $x$ to
+$[s,s_0]$ has continuous derivative $v$ within that interval.
+Lemma~\ref{st:xb-029:interval} in $\mathbb R^3$ gives
+\[
+ |x(s)|\le |x_0|+\int_s^{s_0}|v(r)|\,dr
+ \le |x_0|+2(s_0-s)<1/4+2(5/4)=11/4<3.
+\]
+The bound holds at $s_0$ by the initial value.
+The graph for these times lies in
+$[a,1/4]\times\overline B_3\times\overline B_2$, a compact
+subset of the open field domain by the displayed compactness
+facts for finite-dimensional real spaces. If the left endpoint
+$s_-$ of $J$ were at or above $a$, then $a\le s_-<s_0$.
+The continuous restriction to $(s_-,s_0]$ solves $\mathcal V$
+there with the left derivative at $s_0$, as in
+Definition~\ref{st:fd031-1:solution}. Apply the backward
+assertion of Lemma~\ref{sc:optical:ODE-supplier}(e) with $m=6$,
+Euclidean state norm, $t_-=s_-$, $t_0=s_0$ and this compact
+product in $U$. Its extension past $s_-$ contradicts the
+maximal-flow restriction property at $(s_0,x_0,v_0)$.
+Hence $a\in J$.
+
+\emph{2. Affine segment.}
+The affine-graph lemma gives an affine graph $\gamma$ for $G$
+in the increasing parameter $\lambda$, with $\lambda(s_0)=0$
+and $\lambda'(s_0)=1$. Differentiating
+$\gamma(\lambda(s))=(s,x(s))$ gives
+$\dot\gamma(\lambda(s))\lambda'(s)=(1,v(s))$.
+Thus $\lambda'$ never vanishes and stays positive on $J$.
+Since $G=\delta^{-2}P^*g$, the wave-scaling lemma gives the
+same connection for $P^*g$. Extend the affine velocity by
+the smooth field $(1,v(s))/\lambda'(s)$ on $J\times B_5$.
+Use chart transport there with $P$ written in the open
+coordinates of $V$ and this field in both slots. The
+connection formula evaluated along the curve gives
+$\nabla^g_{dP\dot\gamma}(dP\dot\gamma)
+=dP(\nabla^{P^*g}_{\dot\gamma}\dot\gamma)=0$ for the
+affinely parametrized graph $\gamma$. For $0\le u\le1$ take
+affine parameter $u\lambda(a)$, with $\lambda(a)<0$ since
+$a<s_0$. Lemma~\ref{st:fd034-5:affine} gives an affine segment
+starting at $P(q)$ in the prescribed past direction. Its $s$
+decreases strictly to $a$ and it stays in $P(K)\subset V$
+by the bounds above. Uniqueness for the two endpoints in $V$
+identifies it with the radial segment.
+\end{proof}
+
+\begin{lemma}[The compact cone in a second temporal chart]
+\label{st:fd029-5:cone}
+Use crossing coordinates $P$ of scale $\delta$ on $(M,g,t)$
+at $p$ from Definition~\ref{st:fd029-5:box}, and assume the
+ambient relation $\le$ is closed. For $q\in Q$ set
+$C_P(q)=\{z\in K:P(z)\le P(q)\}$. This set is compact and
+is the union in $P$ coordinates of the radial segments
+of Lemma~\ref{st:fd029-5:graph-reaches-cut}.
+Let $S\subset B$ be open and contain $K$, and let
+$y:S\to Y$ be a smooth diffeomorphism onto an open $Y\subset\mathbb R^4$
+such that $G^{-1}dy^0$ is past timelike on $S$,
+$y^0(a,x)=a$ at every $(a,x)\in S$, and $y^0(q)>a$.
+Set $h=(y^{-1})^*G$. If $O\subset Y\cap\{y^0\ge a\}$
+is relatively open in that half-space and contains $y(C_P(q))$,
+then $(a,y^0(q),y(C_P(q)))$ is a domain for cone energy
+for $(O,h|_O)$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd029-5:graph-reaches-cut},
+\ref{st:registration:smooth-causality:local} (radial description),
+\ref{st:fd034-5:curve-calculus} (piecewise smooth arcs),
+\ref{st:fd034-5:radial-direction} (nonzero causal tangents),
+\ref{st:fd034-5:affine} (rescaling),
+\ref{st:fd029-5:geodesic-uniqueness} (initial jets),
+\ref{st:fd029-5:clock-increase} (strict clocks),
+\ref{st:x3-029:wave-scaling} (constant scaling) and
+\ref{st:x3-029:radial-domain} (energy domain);
+Definitions~\ref{st:fd034-5:curves} and
+\ref{st:fd034-5:geodesic-data} (relations and full chart),
+\mathlib{CompactIccSpace.isCompact_Icc},
+\mathlib{ProperSpace.isCompact_closedBall},
+\mathlib{FiniteDimensional.proper_real}, \mathlib{IsCompact.prod}
+(Euclidean compact products);\newline
+\mathlib{Subtype.isCompact_iff}, \mathlib{IsCompact.inter_right} and
+\mathlib{IsCompact.image_of_continuousOn} (closed subset and image).}
+\begin{proof}
+\emph{1. The ambient past in the box.}
+The relation defines a closed set of $z$ in the open
+coordinate domain $D$, by continuity and closedness of $\le$.
+The interval, ball and product declarations make $K$ compact
+in $\mathbb R^4$. By \mathlib{Subtype.isCompact_iff} its
+corestriction is compact in $D$. Intersecting with the closed
+fibre by \mathlib{IsCompact.inter_right} gives compactness
+in $D$, hence in $\mathbb R^4$ by that same subtype equivalence.
+We have $q\in Q\subset K$ and $q\in C_P(q)$ by the diagonal
+in Definition~\ref{st:fd034-5:curves}. By
+Lemma~\ref{st:fd029-5:graph-reaches-cut} each nonzero past
+causal direction gives a radial segment inside $P(K)$.
+In the full temporal chart $V$ with the original clock $t$,
+Lemma~\ref{st:fd034-5:radial-direction} on $[0,1]$ gives
+nonzero past causal tangents including the one-sided tangents.
+From any point other than the vertex, reversal of the segment
+back to the vertex therefore witnesses the future relation.
+
+Conversely, for $z\in C_P(q)$ with $z\ne q$, injectivity gives
+$P(z)\ne P(q)$. The ambient relation supplies a future causal
+piecewise smooth curve between these points. Both belong to
+$P(D)$, so the box condition puts the entire curve in $V$.
+Lemma~\ref{st:fd034-5:curve-calculus} gives local Lipschitz
+regularity there. Reversal gives a past directed Lipschitz
+arc, since on the open pieces the derivative is past causal
+and the finitely many subdivision points are Lebesgue null.
+The ambient manifold is temporal and $V$ is a full chart of
+Lemma~\ref{st:registration:smooth-causality:local} by
+Definition~\ref{st:fd029-5:box}. Its past characterization
+therefore puts $\log_{P(q)}P(z)$ in the closed past cone.
+It is nonzero since the zero vector ends at $P(q)$.
+
+For comparison, write the constructed cut segment as $c$ on
+$[0,1]$ and any radial segment in this same direction as
+$d$ on $[0,1]$, with $d'(0)=\alpha c'(0)$, $\alpha>0$.
+By Lemma~\ref{st:fd034-5:affine}, $u\mapsto d(u/\alpha)$ is
+affine on $[0,\alpha]$ with initial velocity $c'(0)$.
+Both segments have smooth germs at the ends by the affine
+chart data. Lemma~\ref{st:fd029-5:geodesic-uniqueness} on
+the open Hausdorff chart $V$ gives
+\[
+ d(u/\alpha)=c(u)\qquad(0\le u\le\min(1,\alpha)).
+\]
+The clock extending $s$ to $V$ has past timelike gradient.
+By Lemma~\ref{st:fd029-5:clock-increase} on reversed segments
+it decreases strictly along these past geodesics. For the
+segment ending at $P(z)$ we cannot have $\alpha>1$, since
+then $s(z)$ would be below the clock value $a$ at $c(1)$.
+This proves the union description.
+
+\emph{2. The second clock.}
+Use $V$ with metric $\delta^{-2}g$ and inherited orientation.
+The positive scaling preserves causal directions and by
+Lemma~\ref{st:x3-029:wave-scaling} with $L=\delta^{-1}$ in
+the ambient open coordinates it preserves the connection.
+Hence the same geodesic family, initial domain, endpoint
+diffeomorphism and uniqueness give the affine chart data
+for this metric too. In Lemma~\ref{st:x3-029:radial-domain}
+use vertex $P(q)$, future timelike vector $dP_q(\partial_s)$
+since $q\in B$, and open $W=P(S)$ with coordinates
+$\Psi=y\circ P^{-1}$. The transported metric is
+\[
+ (\Psi^{-1})^*(\delta^{-2}g)
+ =(y^{-1})^*(\delta^{-2}P^*g)=h .
+\]
+Thus $y^0\circ P^{-1}$ on $W$ has past timelike gradient
+by the hypothesis on $G^{-1}dy^0$. Its vertex value is
+$b=y^0(q)>a$. Every constructed segment stays in $P(K)\subset W$
+and ends on $y^0=a$ by the specified values on $s=a$.
+The new clock decreases strictly on each past segment in $W$
+by the strict clock lemma, so all constructed points lie in
+the radial set for $\Psi$. Conversely, for any nonvertex
+point of that radial set, the comparison above applies along
+its segment in $W$. If $\alpha>1$ its new clock value would
+be strictly below $a$ after passing $c(1)$. Thus it belongs
+to the constructed segment. The radial set is exactly
+$P(C_P(q))$. Its coordinate image is compact by
+\mathlib{IsCompact.image_of_continuousOn}, applied to the
+continuous restriction of $y$ to $C_P(q)\subset S$.
+The time, ambient metric and relative open set requirements
+are the given temporal coordinate, pullback $h$, and $O$.
+\end{proof}
+
+\begin{lemma}[Smooth inversion on a convex set near the identity]
+\label{st:fd029-5:convex-inverse}
+Let $S\subset\mathbb R^4$ be open and convex, and $y:S\to\mathbb R^4$
+smooth. Use the Euclidean norms and suppose $|Dy-I|_{\mathrm{op}}\le\theta$
+on $S$, with $0\le\theta<1$. Then $Y=y(S)$ is open and $y:S\to Y$
+is a smooth diffeomorphism with
+$|y(z)-y(w)|\ge(1-\theta)|z-w|$ for all $z,w\in S$.
+\end{lemma}
+\uses{{\small\mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le'}}
+(mean value inequality);\newline
+\mathlib{ContDiffAt.toOpenPartialHomeomorph},
+\mathlib{ContDiffAt.to_localInverse} (local inversion);\newline
+{\small\mathlib{ContDiffAt.mem_toOpenPartialHomeomorph_source}}
+(source membership).}
+\begin{proof}
+For points $w,z\in S$ the hypotheses of
+\mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le'} hold
+with $f=y$, $\varphi=I$ and $C=\theta$: $y$ is differentiable
+at every point of the open set and the global-at derivative
+there has the stated bound. Thus
+\[
+ |y(z)-y(w)-(z-w)|\le\theta |z-w| .
+\]
+The reverse triangle inequality gives the conclusion and
+injectivity. Likewise $|Dy(z)u|\ge(1-\theta)|u|$ for all $u$,
+so $Dy(z)$ is a continuous linear equivalence between the
+two real Euclidean spaces, which have the same finite dimension.
+Apply the inverse declarations at $z$ with smoothness
+order $\infty$, nonzero order, derivative $Dy(z)$ and complete
+source $\mathbb R^4$. For a declaration on total maps use
+any extension by values outside $S$, since $S$ is open.
+Source membership puts $z$ in the open source of the partial
+homeomorphism. Intersect that source with $S$ and take its
+image inside the open target to get an open neighbourhood
+of $y(z)$ contained in $Y$. By definition its inverse is the
+local inverse of \mathlib{ContDiffAt.to_localInverse}, which
+is smooth at $y(z)$. Injectivity identifies it with $y^{-1}$
+on that neighbourhood. These image neighbourhoods cover $Y$.
+\end{proof}
+
+\begin{definition}[A harmonic chart on the crossing box]
+\label{st:fd029-5:harmonic-data}
+Fix crossing coordinates of Definition~\ref{st:fd029-5:box}
+at $p\in M^\circ$ on a four-dimensional temporal manifold
+$(M,g,t)$, including the full interior affine chart $V$,
+$P:D\to P(D)\subset V$, scale $\delta>0$ and $G=\delta^{-2}P^*g$.
+Set $S^+=[a,1/2)\times B_{7/2}$.
+A harmonic chart consists of a number $0<\varepsilon<1/2$ and
+a smooth diffeomorphism $y:S\to Y$ onto an open $Y\subset\mathbb R^4$,
+where $S=(a-\varepsilon,1/2)\times B_{7/2}$, satisfying
+\[
+ \begin{gathered}
+ |Dy-I|_{\mathrm{op}}<1/5\text{ on }S,\qquad
+ y(a,x)=(a,x),\quad Dy(a,x)=I\quad(x\in B_{7/2}),\\
+ \Box_G y^\mu=0\text{ on }S^+\quad(0\le\mu\le3).
+ \end{gathered}
+\]
+The wave is \eqref{sc:wave:coordinate-wave}. Denote
+$Y^+=Y\cap\{y^0\ge a\}$ and $h=(y^{-1})^*(G|_S)$ on $Y$,
+with its transported time orientation.
+\end{definition}
+\uses{Definition~\ref{st:fd029-5:box} (chart, metric and sets)
+and Definition~\ref{st:wave:wave-setting} (coordinate wave).}
+\uses{Definition~\ref{st:wave:wave-setting} (wave operator).}
+
+\begin{lemma}[Existence of the harmonic chart with an ambient inverse]
+\label{st:fd029-5:harmonic-chart}
+There exists $\kappa\in(0,1/8]$ such that for every crossing
+coordinate system of Definition~\ref{st:fd029-5:box} with
+$\|G-\eta\|_{C^4(K_0)}<\kappa$, there exists a harmonic
+chart as in Definition~\ref{st:fd029-5:harmonic-data}.
+\end{lemma}
+\uses{Lemmas~\ref{st:einstein-b:past-overlap:harmonic} (Cartesian solve),
+\ref{st:fd029-5:compact-fibres} (uniform extension),
+\ref{st:fd029-5:convex-inverse} (inverse);\newline
+\mathlib{ProperSpace.isCompact_closedBall} and
+\mathlib{FiniteDimensional.proper_real}
+(compact spatial cut).}
+\begin{proof}
+Use $a=-1$, $b=1$, $r=4$ and $R=9/2$ in
+Lemma~\ref{st:einstein-b:past-overlap:harmonic} and let $C>0$
+be its constant. Take $\kappa=\min(1/8,1/(10C))$.
+The crossing data give $G=\delta^{-2}P^*g$ smooth on the
+open $D$ containing $K_0$. On $[a,1]\times\overline B_{9/2}
+\subset K_0$ the order-zero bound is at most $1/8$ by the box
+definition and the $C^4$ bound is less than $\kappa\le1$ by
+hypothesis, using the same maximum of operator norms.
+The lemma gives $y$ smooth on an open $O_y$ containing
+$[a,1)\times B_4$ and $|Dy-I|<1/10$ on that half cylinder.
+Its value on the cut differentiates to the spatial columns
+of $I$, and its given time derivative is the remaining column.
+For $x\in\overline B_{7/2}$ the point $(a,x)$ lies in the
+open set
+$U=\{z\in B\cap O_y:|Dy(z)-I|_{\mathrm{op}}<1/5\}$.
+Apply Lemma~\ref{st:fd029-5:compact-fibres} with $X=\mathbb R^3$,
+compact set $\overline B_{7/2}$ (compact by properness), second space
+$\mathbb R$, relation $\{(x,s):(s,x)\notin U\}$ and $A=\varnothing$.
+This relation is closed by continuity of coordinate exchange.
+The fibre is empty at $a$, so it stays empty in an open interval
+about $a$. Hence take $0<\varepsilon<1/2$ with
+$(a-\varepsilon,a]\times\overline B_{7/2}\subset U$.
+For times $a\le s<1/2$ the same differential bound follows
+from the solve. The product $S$ is open and convex (each
+linear interpolation stays in the interval and the triangle
+inequality preserves the ball). By Lemma~\ref{st:fd029-5:convex-inverse}
+with $\theta=1/5$, the restriction to $S$ is a diffeomorphism.
+Its data and wave on $S^+$ follow by restriction from the solve.
+\end{proof}
+
+\begin{lemma}[Clocks and vacuum equations in the harmonic chart]
+\label{st:fd029-5:harmonic-pullback}
+Use $P,G,y,S,Y,Y^+,h$ of Definitions~\ref{st:fd029-5:box}
+and \ref{st:fd029-5:harmonic-data}. Then $G^{-1}dy^0$ is
+past timelike on $S$, $y^0(s,x)-a$ has the sign of $s-a$ for
+all $(s,x)\in S$, $y(S^+)=Y^+$, and $h$ has positive definite
+spatial block on $Y$. If $\operatorname{Ric}(G)=0$
+on $D$, then $\operatorname{Ric}(h)=0$ on $Y$ and all
+coordinate functions $y^\mu$ on $Y^+$ satisfy
+$\Box_h y^\mu=0$ on its ambient interior.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd029-5:slopes} (temporal covector) and
+\ref{st:fd029-4:chart-transport} (wave and Ricci transport);
+\mathlib{strictMonoOn_of_deriv_pos} (vertical functions).}
+\begin{proof}
+Since $a=-1$ and $\varepsilon<1/2$, we have
+$S\subset B\subset K_0\subset D$. The positive rescaling of
+the pullback under the diffeomorphism $P$ is Lorentzian and
+has the transported time orientation. On $B$, $\partial_s$ is
+future timelike and $|G-\eta|_{\mathrm{op}}\le1/8$ by
+Definition~\ref{st:fd029-5:box}. On $S$ the differential bound gives
+$|dy^0-ds|\le |Dy-I|<1/5$, so the slope lemma gives both the
+past timelike dual and a spacelike kernel. For fixed $x\in B_{7/2}$,
+$\partial_s y^0>4/5$ on the open vertical interval of $S$.
+Apply \mathlib{strictMonoOn_of_deriv_pos} on that convex
+interval, using the smooth function and the indicated positive
+derivative. Its value at $a$ is $a$, so $y^0(s,x)\ge a$
+if and only if $s\ge a$. This proves the claimed image.
+The pushforward of $\ker dy^0$ is the spatial coordinate
+plane in $Y$ and is spacelike for $h$. The spatial block of
+$G$ is positive by $G((0,u),(0,u))\ge (7/8)|u|^2$.
+Consequently chart transport applies to $G|_S$ and $y^{-1}$
+as a diffeomorphism between the open sets $Y,S$, with
+both spatial blocks positive and both metrics Lorentzian.
+For each scalar function $y^\mu:S\to\mathbb R$ the
+transport identity gives
+$\Box_h\operatorname{pr}_\mu=(\Box_G y^\mu)\circ y^{-1}$
+on $Y$, where $\operatorname{pr}_\mu$ is the coordinate projection.
+On $Y^+\cap\{y^0>a\}$ the right side is zero since
+$y^{-1}$ takes it into $S^+$. The Ricci identity gives
+$\operatorname{Ric}(h)=(y^{-1})^*\operatorname{Ric}(G|_S)$.
+\end{proof}
+
+\begin{lemma}[Matching scalar harmonic charts on the two past cones]
+\label{st:fd029-5:harmonic-match}
+For $i=1,2$ let $P_i$ be crossing coordinates as in
+Definition~\ref{st:fd029-5:box} for $p_i$ in $(M_i,g_i,t_i)$ with
+closed ambient relations $\le_i$. Let $y_i$ be harmonic charts
+for these systems. Write $C_i(q)=C_{P_i}(q)$ of
+Lemma~\ref{st:fd029-5:cone}. Let $\Omega\subset B$ be open,
+contain $(C_1(0)\cup C_2(0))\setminus\{0\}$ and satisfy
+$G_1=G_2$ on $\Omega$. Then $y_1=y_2$ on $C_1(0)\cup C_2(0)$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd029-5:cone} (cone domain) and
+\ref{st:einstein-b:past-overlap:energy} (scalar uniqueness);
+Definition~\ref{st:fd029-5:box} (ambient relations and clock);
+Definition~\ref{st:fd029-5:harmonic-data} (Cartesian data).}
+\begin{proof}
+Fix $i\in\{1,2\}$. The crossing coordinates supply the temporal
+manifold, the full affine chart $V_i$ and containment there of
+ambient causal curves with endpoints in $P_i(D_i)$. Closedness
+is assumed for the relation in $M_i\times M_i$ defining $C_i(0)$.
+Let $b_i$ be the temporal extension of $s\circ P_i^{-1}$ to $V_i$.
+Since $G_i=\delta_i^{-2}P_i^*g_i$ at the given scale $\delta_i$,
+\[
+ dP_i(G_i^{-1}ds)=\delta_i^2(\operatorname{grad}_{g_i} b_i)\circ P_i .
+\]
+Indeed pairing with $dP_i w$ gives $\delta_i^2 ds(w)$ on both
+sides. Thus the dual is past timelike on $B$.
+Use Lemma~\ref{st:fd029-5:cone} with $S=Y=B$, $y=\operatorname{id}$,
+$q=0\in Q$ and $O=S^+$ of Definition~\ref{st:fd029-5:harmonic-data}.
+Here $K\subset B$, the identity fixes the cut, and $0>a$.
+The set $S^+$ is relatively open in $\{s\ge a\}$ and contains
+$K$ since $1/4<1/2$ and $3<7/2$. This gives the energy domain
+$(a,0,C_i(0))$. Both maps are smooth with ambient germs on
+$O$ since each chart extends across $s=a$. The ambient
+interior of $C_i(0)$ lies in $\Omega$, because the vertex $0$
+is at its top time and is outside its ambient interior.
+The operators for $G_1,G_2$ coincide on the open set $\Omega$,
+including first metric derivatives. On the cone interior in
+$\Omega\cap\{s>a\}$ the harmonic chart equations therefore give
+\[
+ \Box_{G_i}(y_1-y_2)=\Box_{G_1}y_1-\Box_{G_2}y_2=0.
+\]
+At each bottom point $(a,x)$, $|x|\le3$, both values are
+$(a,x)$ and both differentials are $I$, so $(u,du)=0$
+there for $u=y_1-y_2$.
+Apply Lemma~\ref{st:einstein-b:past-overlap:energy} with
+$m=4$, both coefficient maps zero and this $O$ and cone.
+It gives $u=0$ on $C_i(0)$, for both possible $i$.
+\end{proof}
+
+\begin{lemma}[The metric Cauchy data under the harmonic charts]
+\label{st:fd029-5:harmonic-jets}
+Let $G_i$ be the metrics of two crossing coordinate systems and
+$y_i:S_i\to Y_i$ harmonic charts in the sense of
+Definitions~\ref{st:fd029-5:box} and \ref{st:fd029-5:harmonic-data}.
+Let $\Omega\subset B$ be open with $G_1=G_2$ on $\Omega$ and put
+$A=\{x\in B_{7/2}:(a,x)\in\Omega\}$. Use $h_i=(y_i^{-1})^*G_i$.
+Then $A$ is open, $\{a\}\times A$ is a relatively open
+subset of the common cut in $Y_1^+\cap Y_2^+$, and
+$(h_1,\partial_{y^0}h_1)=(h_2,\partial_{y^0}h_2)$ there.
+\end{lemma}
+\uses{Lemma~\ref{st:wave:levi-civita}(1),(5) (wave at the cut),
+Lemma~\ref{st:fd029-4:flat-bounds} (matrix sign),
+Definitions~\ref{st:fd029-5:box} (metric bound) and
+\ref{st:fd029-5:harmonic-data} (Cartesian data);
+Remark~\ref{st:geometry:background}, items~\ref{st:geometry:bg-chain},
+\ref{st:geometry:bg-product-rule} and~\ref{st:geometry:bg-schwarz}
+(derivatives on open charts).}
+\begin{proof}
+The preimage defining $A$ is open and each map fixes
+$\{a\}\times B_{7/2}$, so the common cut contains the patch.
+On the open set $W=\Omega\cap S_1\cap S_2$ containing the patch,
+the metrics agree, so their connections agree by the Christoffel
+formula. Since $W\subset B\subset K_0$, the box bounds give
+$|G_i-\eta|_{\mathrm{op}}\le1/8<1/4$. Thus the flat-bounds lemma
+gives positive spatial blocks and $G_i^{00}<0$ throughout $W$.
+At each cut point $z=(a,x)$ in the patch, $Dy_1=Dy_2=I$.
+Differentiating this identity along the open spatial patch gives
+$\partial_j\partial_\nu(y_1-y_2)=0$ there
+($1\le j\le3$, $0\le\nu\le3$). The reversed derivatives vanish
+by item~\ref{st:geometry:bg-schwarz} on $W$. Apply
+Lemma~\ref{st:wave:levi-civita}(1),(5) on this open domain
+with (S) to each smooth component. The harmonic equations
+hold also at $z\in S^+$, so subtraction gives
+\[
+ 0=G_1^{\mu\nu}\bigl(\partial_\mu\partial_\nu u
+       -\Gamma^\lambda_{\mu\nu}\partial_\lambda u\bigr)
+   =G_1^{00}\partial_s^2u,\qquad u=y_1-y_2 .
+\]
+Hence $D^2y_1=D^2y_2$ on the patch. Write
+$\xi_i=y_i^{-1}$. At a cut point $\xi_i(z)=z$ and $D\xi_i=I$,
+and twice differentiating $y_i\circ\xi_i=\operatorname{id}$
+gives $D^2\xi_i=-D^2y_i$ there. Using
+$h_{i,ab}=(G_{i,\mu\nu}\circ\xi_i)\partial_a\xi_i^\mu
+\partial_b\xi_i^\nu$, its time derivative on the patch is
+\[
+ \partial_0 h_{i,ab}
+ =\partial_s G_{i,ab}
+   +G_{i,\mu b}\partial_0\partial_a\xi_i^\mu
+   +G_{i,a\nu}\partial_0\partial_b\xi_i^\nu .
+\]
+All terms agree because $G_i$ agree on $\Omega$, as do the
+second derivatives of the inverses at the cut. The arrays
+themselves satisfy $h_i=G_i$ there.
+\end{proof}
+
+\begin{lemma}[Harmonic metric agreement near the vertices]
+\label{st:fd029-5:metric-match}
+For $i=1,2$ let $P_i$ be crossing coordinates as in
+Definition~\ref{st:fd029-5:box} for $p_i$ in $(M_i,g_i,t_i)$
+with closed ambient relations $\le_i$. Let $y_i:S_i\to Y_i$
+be harmonic charts in Definition~\ref{st:fd029-5:harmonic-data}
+with pulled back arrays $h_i$ and half images $Y_i^+$.
+Write $C_i(q)=C_{P_i}(q)$ of Lemma~\ref{st:fd029-5:cone}.
+Assume $\operatorname{Ric}(G_i)=0$ on $D_i$, and let $\Omega\subset B$
+be open, with $G_1=G_2$ there and
+$(C_1(0)\cup C_2(0))\setminus\{0\}\subset\Omega$.
+Assume $y_1=y_2$ on $C_1(0)\cup C_2(0)$.
+There is an open $N\subset Q$ containing $0$ such that
+$y_1(N)\subset Y_1^+\cap Y_2^+$ and $h_1=h_2$ on $y_1(N)$.
+\end{lemma}
+\uses{Definition~\ref{st:fd029-5:box} (ambient relations and sets);
+Lemmas~\ref{st:fd029-5:compact-fibres} (containment),
+\ref{st:fd029-5:harmonic-pullback} (clocks and vacuum),
+\ref{st:fd029-5:harmonic-jets} (cut data),
+\ref{st:fd029-5:cone} (energy domain), and
+\ref{st:einstein-b:past-overlap:difference} (metric uniqueness),
+Lemma~\ref{st:fd029-7:compact} (compact coordinate set) and
+\mathlib{Subtype.isCompact_iff} (subspace topology).}
+\begin{proof}
+Put $O=Y_1^+\cap Y_2^+$ and $A=\{x\in B_{7/2}:(a,x)\in\Omega\}$.
+The inequalities $a\le s\le1/4$, $|x|\le3$ make $K$ closed
+and bounded, hence compact by Lemma~\ref{st:fd029-7:compact}.
+Since $K\subset S^+$ this also gives compactness in $S^+$
+by \mathlib{Subtype.isCompact_iff}.
+Use Lemma~\ref{st:fd029-5:compact-fibres} with $X=S^+$,
+second space $Q$, compact set $K$ and relation
+$R=\{(z,q):P_1(z)\le_1 P_1(q)\}$. Indeed $S^+,Q\subset B\subset D_1$,
+so $R$ is the preimage of the assumed closed ambient relation in
+$M_1\times M_1$ by the continuous product of the restrictions of
+$P_1$. Its fibre in $K$ at $q$ is precisely $C_1(q)$.
+In that lemma use the open subset of $S^+$
+\[
+ E=y_1^{-1}(O)\cap
+       \bigl(\{s>a\}\cup\{(s,x):x\in A\}\bigr).
+\]
+Indeed $A$ is open by Lemma~\ref{st:fd029-5:harmonic-jets},
+$O$ is relatively open in the half-space and
+$y_i(S^+)=Y_i^+$ by Lemma~\ref{st:fd029-5:harmonic-pullback}.
+At $z\in C_1(0)\subset S^+$ we have $y_1(z)=y_2(z)\in O$,
+and if $s=a$ then $z\ne0$ so $z\in\Omega$ and $x\in A$.
+Hence $C_1(0)\subset E$. Thus $C_1(q)\subset E$ for all $q$ in
+an open $N\subset Q$ about $0$.
+
+For $q\in N$, apply Lemma~\ref{st:fd029-5:cone} with
+$(P,S,y,Y)=(P_1,S_1,y_1,Y_1)$. We have the full temporal
+affine chart and ambient containment of Definition~\ref{st:fd029-5:box}
+for $P_1$, with closed $\le_1$ as assumed. Here
+$K\subset S_1\subset B$, $y_1:S_1\to Y_1$ is a smooth
+diffeomorphism between open sets,
+$y_1^0$ is temporal by Lemma~\ref{st:fd029-5:harmonic-pullback},
+and $y_1^0(q)>a$ by its sign conclusion since $s(q)>a$.
+The Cartesian cut is fixed and
+$y_1(C_1(q))\subset O$. The bottom of that compact wave-energy
+domain is in $\{a\}\times A$ by the choice of $E$ and
+the same sign conclusion. By Lemma~\ref{st:fd029-5:harmonic-jets}
+this relatively open patch carries equal metric data.
+Both $h_i$ are smooth Lorentzian on their ambient chart
+images $Y_i$ and therefore have smooth germs on $O$.
+By Lemma~\ref{st:fd029-5:harmonic-pullback} and the assumed
+vacuum equations both satisfy the vacuum and harmonic conditions
+on the interior of $O$. Apply the uniqueness conclusion of
+Lemma~\ref{st:einstein-b:past-overlap:difference} on this relative
+open set with $h_1$ carrying the transported orientation and
+\[
+ (a_0,b_0,D)=(a,y_1^0(q),y_1(C_1(q))).
+\]
+It gives equality on $D$. Since $q\in Q\subset K$ and
+$P_1(q)\le_1 P_1(q)$, we have $y_1(q)\in D\subset O$,
+as required for every $q\in N$.
+\end{proof}
+
+\begin{lemma}[The harmonic identification across the vertices]
+\label{st:fd029-5:harmonic-isometry}
+For $i=1,2$ let $P_i$ be crossing coordinates of the same
+scale $\delta>0$ as in Definition~\ref{st:fd029-5:box} for $p_i$
+in $(M_i,g_i,t_i)$, with closed ambient relations $\le_i$
+and with $\operatorname{Ric}(G_i)=0$ on $D_i$. Let $y_i$ be
+harmonic charts as in Definition~\ref{st:fd029-5:harmonic-data}.
+Let $\Omega\subset B$ be open, with $G_1=G_2$ on it and
+$(C_{P_1}(0)\cup C_{P_2}(0))\setminus\{0\}\subset\Omega$,
+using the cones of Lemma~\ref{st:fd029-5:cone}.
+There are open $A_i'\subset P_i(Q)$ about $p_i$ and a smooth
+time-oriented isometric diffeomorphism $H:A_1'\to A_2'$ with
+$H(p_1)=p_2$. With $H_1=H$, $H_2=H^{-1}$, it satisfies
+\[
+ H_i(P_i(z))=P_{3-i}(z)
+ \quad\text{if }P_i(z)\in A_i'\cap I_i^-(p_i).
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:fd029-5:box} (ambient relations and charts)
+and~\ref{st:fd029-5:harmonic-data} (harmonic domains and metrics),
+Lemmas~\ref{st:fd029-5:cone} (cone sets),
+\ref{st:fd029-5:harmonic-match} (coordinate coincidence),
+\ref{st:fd029-5:metric-match} (metric coincidence) and
+\ref{st:fd029-5:harmonic-pullback} (temporal orientation),
+\mathlib{HasFDerivAt.comp} (chart derivatives).}
+\begin{proof}
+Each crossing system includes a temporal four-manifold, its full
+interior affine chart $V_i$ and $P_i:D_i\to P_i(D_i)\subset V_i$
+as in Definition~\ref{st:fd029-5:box}. Write $y_i:S_i\to Y_i$
+and $h_i=(y_i^{-1})^*G_i$ as in
+Definition~\ref{st:fd029-5:harmonic-data}. We have
+$Q\subset K\subset S_i\subset B\subset D_i$. The cones
+\[
+ C_{P_i}(0)=\{z\in K:P_i(z)\le_i p_i\}
+\]
+of Lemma~\ref{st:fd029-5:cone} use the closed ambient relations
+and contain $0$ by the diagonal. On the given open $\Omega$
+the two metrics agree, and $\Omega$ contains both punctured
+cones. Thus Lemma~\ref{st:fd029-5:harmonic-match} gives
+$y_1=y_2$ on $C_{P_1}(0)\cup C_{P_2}(0)$, including $0$.
+With these same data,
+this equality and $\operatorname{Ric}(G_i)=0$ on $D_i$,
+Lemma~\ref{st:fd029-5:metric-match} gives an open $N\subset Q$
+about $0$ with $h_1=h_2$ on $y_1(N)$.
+
+Put $R=y_1(N)\cap y_2(Q)$. It is open by the two chart
+diffeomorphisms and contains $y_1(0)=y_2(0)$. Set
+\[
+ \psi_i=y_i\circ P_i^{-1}:P_i(Q)\longrightarrow y_i(Q),\qquad
+ A_i'=\psi_i^{-1}(R),\qquad H=\psi_2^{-1}\circ\psi_1|_{A_1'} .
+\]
+Each $\psi_i$ takes $A_i'$ diffeomorphically onto $R$, so $H$
+is a diffeomorphism of open neighbourhoods sending $p_1$ to $p_2$.
+In these coordinates $H$ is the identity. Applying
+\mathlib{HasFDerivAt.comp} in charts to $P_i\circ y_i^{-1}$
+in each metric slot gives
+\[
+ (\psi_i^{-1})^*g_i=(y_i^{-1})^*(P_i^*g_i)=\delta^2 h_i
+ \quad\text{on }R.
+\]
+They coincide by the common scale. By
+Lemma~\ref{st:fd029-5:harmonic-pullback} the dual of $dy_i^0$
+for $G_i$ is past timelike on $S_i$. Its image by $dy_i$ pairs
+under $h_i$ with $dy_i(v)$ to give $dy_i^0(v)$ for every $v$.
+Thus it is the past timelike dual of the first coordinate
+differential on $R$. Scaling by $\delta^2$ multiplies
+that dual by $\delta^{-2}>0$, so the common metric has the same
+past direction for both charts. This proves time-oriented isometry.
+
+If $P_i(z)\in A_i'\cap I_i^-(p_i)$, injectivity gives $z\in Q$.
+The ambient future timelike curve is also causal, so
+$z\in C_{P_i}(0)$. Hence $y_{3-i}(z)=y_i(z)\in R$, and applying
+$\psi_{3-i}^{-1}$ gives $H_i(P_i(z))=P_{3-i}(z)$.
+\end{proof}
+
+\begin{lemma}[Agreement of the new and old identifications on past sets]
+\label{st:fd029-5:past-agreement}
+Use crossing coordinates $P_i$ as in Definition~\ref{st:fd029-5:box}
+for $p_i$ in $(M_i,g_i,t_i)$. Let $U_i\subset M_i$ be
+relatively open with $J_i^-(u)\subset U_i$ for $u\in U_i$.
+Let $F:U_1\to U_2$ be a smooth time-oriented isometric
+diffeomorphism and write $F_1=F$, $F_2=F^{-1}$.
+Let $A_i'\subset P_i(Q)$ be open about $p_i$ and let
+$H:A_1'\to A_2'$ be a smooth time-oriented isometric
+diffeomorphism with $H(p_1)=p_2$. Write $H_1=H$, $H_2=H^{-1}$.
+Suppose $I_i^-(p_i)\subset U_i$ and $H_i=F_i$ on
+$A_i'\cap I_i^-(p_i)$ for both indices. Then there are open
+$W_i\subset A_i'$ about $p_i$ such that $H(W_1)=W_2$,
+$H(W_1\cap U_1)=W_2\cap U_2$ and $H=F$ on $W_1\cap U_1$.
+\end{lemma}
+\uses{Definitions~\ref{st:fd029-5:box} (interior charts and orientation)
+and~\ref{st:fd034-5:curves} (directed segments),
+Lemmas~\ref{st:fd029-5:slopes} (timelike segments),
+\ref{st:registration:smooth-causality:local} (chronological openness),
+\ref{st:fd029-5:isometry-jets} (interior points) and
+\ref{st:einstein-b:rigidity}(2) (first-jet rigidity),
+\mathlib{Metric.isOpen_iff} (chart balls),
+\mathlib{convex_Ioo}, \mathlib{convex_ball}, \mathlib{Convex.prod},
+\mathlib{Convex.isConnected} and \mathlib{IsConnected.image}
+(connected chart image), \mathlib{Filter.EventuallyEq.fderiv_eq}
+(locality of derivatives in charts).}
+\begin{proof}
+\emph{1. A timelike segment to the vertex.}
+By Definition~\ref{st:fd029-5:box}, each $P_i$ maps its open
+domain diffeomorphically into a full affine chart
+$V_i\subset M_i^\circ$ of a temporal manifold. All relations
+below are ambient. By \mathlib{Metric.isOpen_iff} the open
+$P_i^{-1}(A_i')$ contain balls about zero of radii $d_i>0$.
+Choose $0<r<\min(1/2,d_1/3,d_2/3)$. Since $2r+r/4<3r$,
+$(-2r,r)\times B_{r/4}$ lies in both preimages and in $B$. Put
+$O_i=P_i((-r/2,r/2)\times B_{r/4})$. Fix $i$ and
+$P_i(s,x)\in O_i\cap U_i$. The segment
+$u\mapsto(-r+ur,(1-u)x)$, $0\le u\le1$, stays in $B$.
+There $G_i$ has signature $(-,+,+,+)$, distance at most
+$1/8$ from $\eta$ in operator norm and future timelike
+$\partial_s$. The segment's velocity $(r,-x)$, also at both ends,
+is future timelike by Lemma~\ref{st:fd029-5:slopes} since
+$|x|<r/4$. The differential of $P_i$ carries it to a
+nonzero future timelike vector since $P_i^*g_i=\delta_i^2 G_i$
+with $\delta_i$ the scale of $P_i$ and the orientation pulled back.
+This proves $P_i(-r,x)\ll_i p_i$ by the single smooth piece
+of positive length in Definition~\ref{st:fd034-5:curves}.
+
+\emph{2. A connected domain for both maps.}
+Take a ball of radius $d>0$ about $(s,x)$ inside $P_i^{-1}(U_i)$
+and $0<\epsilon<\min(d/2,r-s,r/4-|x|)$. If $|x'-x|<\epsilon$,
+then $|x'|<r/4$ and $(s+\epsilon,x')$ is within $2\epsilon$
+of $(s,x)$, so $P_i(s+\epsilon,x')\in U_i$.
+Then the entire open product
+\[
+ (-3r/2,s+\epsilon)\times\{x':|x'-x|<\epsilon\}
+\]
+lies in $P_i^{-1}(U_i)$. Indeed from each $(v,x')$ in it
+the segment $[v,s+\epsilon]\ni w\mapsto P_i(w,x')$ has
+positive parameter length and nonzero future timelike
+tangents $dP_i(\partial_s)$ including at the ends. Apply the
+past-set assumption to the top point. The product is convex by
+\mathlib{convex_Ioo}, \mathlib{convex_ball} and \mathlib{Convex.prod}
+and contains $(s,x)$ and $(-r,x)$. Hence its image is connected
+by \mathlib{Convex.isConnected} and \mathlib{IsConnected.image}
+for the continuous chart map, and open by the chart inverse. It is
+inside $A_i'\cap U_i$ and the source interior.
+
+\emph{3. Propagation of equality.}
+Both maps $H_i,F_i$ are smooth isometries there with values in
+the target interior (for $F_i$ use Lemma~\ref{st:fd029-5:isometry-jets}).
+The temporal manifold conditions are part of the box data.
+Thus Lemma~\ref{st:registration:smooth-causality:local} gives
+openness of $\ll_i$, hence of its section $I_i^-(p_i)$.
+The assumed equality holds on a neighbourhood of $P_i(-r,x)$
+in the product image. Choose a chart about the common value
+and restrict this neighbourhood to its preimage. In these
+coordinates the two maps agree near $(-r,x)$, so their
+derivatives agree there by \mathlib{Filter.EventuallyEq.fderiv_eq}.
+With the same base point this gives equality on every tangent
+vector in the total target tangent bundle. Thus on the two
+Hausdorff boundaryless interiors Lemma~\ref{st:einstein-b:rigidity}(2)
+identifies them on the connected open image of the product.
+This proves $H_i=F_i$ on $O_i\cap U_i$ for either $i$.
+Take $W_1=O_1\cap H^{-1}(O_2)$ and $W_2=H(W_1)$.
+They are open about the vertices. The two agreements imply
+$H(W_1\cap U_1)\subset W_2\cap U_2$ and
+$H^{-1}(W_2\cap U_2)\subset W_1\cap U_1$, giving equality.
+\end{proof}
+
+\begin{theorem}[Extension across a common past boundary]
+\label{st:einstein-b:past-overlap:crossing}
+For $i=1,2$ let $M_i$ be a smooth Hausdorff second-countable
+four-manifold with boundary and smooth time-oriented Lorentzian
+metric $g_i$ of signature $(-,+,+,+)$ with
+$\operatorname{Ric}(g_i)=0$ on $M_i^\circ$. Use ambient smooth
+germs at the boundary. Let $0<b_i<\infty$ and let
+$t_i:M_i\to\mathbb R$ be smooth, with image $[0,b_i)$,
+past timelike gradient, and $L_i=t_i^{-1}(0)=\partial M_i$.
+Let $\Sigma_i$ be a connected smooth three-manifold without
+boundary and $\gamma_i$ a smooth Riemannian metric on it whose
+length distance is complete. Assume $X_i:[0,b_i)\times\Sigma_i\to M_i$
+is a smooth diffeomorphism with $t_i(X_i(s,z))=s$ and
+$\partial_sX_i$ future timelike and orthogonal to the leaves.
+Assume that every inextendible piecewise $C^1$ causal curve in
+Definition~\ref{st:classical-assembly:setting}(1),(2)
+meets every leaf $t_i^{-1}(s)$ for $s\in[0,b_i)$.
+Use $\le_i,\ll_i$ for the causal (including the diagonal)
+and timelike relations of Definition~\ref{st:fd034-5:curves},
+with $J_i^-(p)=\{q\in M_i:q\le_i p\}$ and
+$I_i^-(p)=\{q\in M_i:q\ll_i p\}$.
+
+Let $U_i\subseteq M_i$ be relatively open with $L_i\subset U_i$,
+and assume $J_i^-(q)\subseteq U_i$ whenever $q\in U_i$.
+Let $F:U_1\to U_2$ be a smooth time-orientation preserving
+isometric diffeomorphism. Suppose $p_i\in\partial_{M_i}U_i\cap M_i^\circ$
+and
+\[
+ J_i^-(p_i)\setminus\{p_i\}\subseteq U_i,\qquad
+ F(I_1^-(p_1))=I_2^-(p_2).
+\]
+Then there exist open neighbourhoods $W_i\subset M_i^\circ$
+of $p_i$ and a smooth time-orientation preserving isometric
+diffeomorphism $F_*:W_1\to W_2$ with $F_*(p_1)=p_2$,
+$F_*(W_1\cap U_1)=W_2\cap U_2$ and
+$F_*|_{W_1\cap U_1}=F|_{W_1\cap U_1}$.
+\end{theorem}
+\uses{Definitions~\ref{st:coarea:conventions}(C1) (boundary charts),
+\ref{st:zp-s208:intervals} (time domains),
+\ref{st:classical-assembly:setting} (clock fibres and causal curves),
+\ref{st:fd034-5:curves} (piecewise smooth relations) and
+\ref{st:fd029-5:box} (crossing coordinates),
+Lemma~\ref{st:fe034-3:temporal-product} (both temporal structures),
+\mathlib{isCompact_singleton} and
+Theorem~\ref{st:registration:smooth-causality:compact-pasts}
+(closed causal relation and compact past),
+Lemmas~\ref{st:fd029-5:clock-increase} (strict clock increase),
+\ref{st:fd029-5:matched-curves} (matched frames),
+\ref{st:fd029-5:scaled-box} (common scale),
+\ref{st:fd029-5:radial-match} (old identification),
+\ref{st:fd029-5:cone} (ambient past in the box),
+\ref{st:fd029-5:harmonic-chart} (solve),
+\ref{st:fd029-5:harmonic-isometry} (new identification), and
+\ref{st:fd029-5:past-agreement} (overlap).}
+\begin{proof}
+\emph{1. Product and fibres.}
+Fix $i$ and suppress it. The point $p$ witnesses nonemptiness.
+Use $J=[0,b)$ with real coordinate $\rho_J$ and let $\bar t:M\to J$
+be the corestriction of the real clock $t$. In the product charts
+from $X^{-1}$ we have $\bar t(X(s,z))=s$ and $t(X(s,z))=\rho_J(s)$.
+The first coordinate is inward at zero, with the ambient smooth
+germs of Definition~\ref{st:coarea:conventions}(C1). For $s:J$
+the full fibre $\Sigma_s$ has the spatial charts of $\Sigma$.
+Write $j_s$ for its inclusion and $X_s$ for $X(s,\cdot)$
+corestricted to it. For $z\in\Sigma$, $q=X_s(z)$,
+$w\in T_q\Sigma_s$ and $v\in T_z\Sigma$, in these charts
+\[
+ \begin{gathered}
+ (dj_s)_q w=(0,w),\qquad \operatorname{im}(dj_s)_q=\ker dt_{j_s(q)},\\
+ d(X(s,\cdot))_z v=(dj_s)_q (dX_s)_z v=(0,v),\\
+ g_{X(s,z)}(\partial_s X(s,z),d(X(s,\cdot))_z v)=0 .
+ \end{gathered}
+\]
+The last equality is the assumed leaf orthogonality, with right
+time derivative at zero. Thus the given smooth Lorentzian
+four-manifold, $0<b<\infty$, smooth clock with past timelike
+gradient and zero fibre $\partial M$, and product diffeomorphism
+with connected boundaryless three-dimensional label manifold
+give Lemma~\ref{st:fe034-3:temporal-product}. We obtain the smooth
+normal product of Definition~\ref{st:classical-assembly:setting}
+and the temporal manifold of Definition~\ref{st:fd034-5:curves}.
+In particular $X_s$ is a diffeomorphism and $\partial_sX=(nT)\circ X$.
+For the boundary condition, $\ker dt$ is spacelike and $dt(V)>0$
+for every nonzero
+future causal $V$ by Lemma~\ref{st:fd029-5:clock-increase}
+applied to the smooth real clock. Thus at the constant-clock
+boundary all such vectors have positive inward component.
+
+\emph{2. The two curve conventions.}
+For Definition~\ref{st:zp-s208:intervals}, $J$ is a forward
+clock interval with witnesses $0<b/2$ and only $0$ attained
+as an end, since $s<(s+b)/2<b$ for $s\in J$.
+A subinterval indexes the same fibres by preserving $\rho_J$.
+For a curve $c:I_c\to M$, meeting the fibre at $s:J$ means
+\[
+ \exists\,u\in I_c,\quad t(c(u))=\rho_J(s),
+ \qquad\text{equivalently}\qquad
+ \exists\,u\in I_c,\quad \bar t(c(u))=s .
+\]
+The meeting assumption uses Definition~\ref{st:classical-assembly:setting}(1),(2)
+on curve domains, with nonzero causal tangents of one direction
+including the within-tangents at both ends of each positive-length
+$C^1$ piece. The future test is $g(T,V)=-n\,dt(V)<0$ since
+$T=-n\nabla t$ and $n>0$. For a future curve, inextendibility
+uses boundary values at attained ends and absence of limits
+at missing ends along the nontrivial filters of $I_c$.
+For a past curve apply this test to $u\mapsto c(-u)$ on $-I_c$.
+These are exactly the curves and the meeting condition in
+Theorem~\ref{st:registration:smooth-causality:compact-pasts}.
+Use that theorem with the product of step 1, the given future
+timelike velocity, the smooth Riemannian $\gamma$ on $\Sigma$
+with complete length distance, and $K=\{p\}$ compact by
+\mathlib{isCompact_singleton}. It gives closed $\le$ and compact
+$J^-(p)$ for the ambient piecewise smooth relations.
+
+If $q\ll p$, the witnessing curve has a finite subdivision
+into positive-length smooth pieces with nonzero future timelike,
+hence causal, tangents including both one-sided tangents at
+each join. Thus $q\le p$ and $t(q)<t(p)$ by
+Lemma~\ref{st:fd029-5:clock-increase}. For both indices we have
+\[
+ I_i^-(p_i)\subset J_i^-(p_i)\setminus\{p_i\}\subset U_i .
+\]
+Now the temporal manifolds of step 1, the relatively open past
+sets, the time-oriented isometry $F$, the interior points and
+the assumed equality $F(I_1^-(p_1))=I_2^-(p_2)$, together with
+compact $J_2^-(p_2)$ and closed $\le_2$, give
+Lemma~\ref{st:fd029-5:matched-curves}. Take its smooth future
+unit timelike affine geodesics $c_i:(-e,e)\to M_i^\circ$ through
+$p_i$ at zero and parallel orthonormal frames $e_{i,\mu}$
+with $e_{i,0}=\dot c_i$.
+
+\emph{3. Common scale and identification.}
+Take $\kappa\in(0,1/8]$ from Lemma~\ref{st:fd029-5:harmonic-chart}.
+Apply Lemma~\ref{st:fd029-5:scaled-box} to these temporal
+manifolds, geodesics and frames at this $\kappa$. Choose
+$0<\delta<\min(\delta_{0,1},\delta_{0,2})$ for its two bounds.
+This supplies both crossing systems of Definition~\ref{st:fd029-5:box},
+including the full interior affine charts, with
+$\|G_i-\eta\|_{C^4(K_0)}<\kappa$ and $\operatorname{Ric}(G_i)=0$
+on $D_i$ by interior vacuum. Since $-e<-10\delta<0$, the centres
+$m_i=c_i(-10\delta)$ belong to $U_i\cap M_i^\circ$ and
+$F(m_1)=m_2$. For $f_{i,\mu}=e_{i,\mu}(-10\delta)$ we have
+$dF_{m_1}f_{1,\mu}=f_{2,\mu}$. On $B$ the scaled formula is
+\[
+ P_i(s,x)=\exp_{m_i}\bigl(\delta((10+s)f_{i,0}+x^jf_{i,j})\bigr).
+\]
+Its rays are future timelike and stay in the interiors on $[0,1]$.
+Thus Lemma~\ref{st:fd029-5:radial-match} gives the open set
+$\Omega=B\cap P_1^{-1}(U_1)=B\cap P_2^{-1}(U_2)$ with
+$F\circ P_1=P_2$ and $G_1=G_2$ there.
+For $z\in C_{P_i}(0)\setminus\{0\}$ the definition in
+Lemma~\ref{st:fd029-5:cone} and injectivity give
+$P_i(z)\in J_i^-(p_i)\setminus\{p_i\}\subset U_i$.
+Since $z\in K\subset B$, we have $z\in\Omega$. The $C^4$ bounds
+give both harmonic charts by Lemma~\ref{st:fd029-5:harmonic-chart}.
+With the common scale, vacuum metrics, closed relations,
+metric equality on $\Omega$ and punctured cone inclusion,
+Lemma~\ref{st:fd029-5:harmonic-isometry} now gives
+$H:A_1'\to A_2'$ taking $p_1$ to $p_2$. Write $H_1=H$,
+$H_2=H^{-1}$ and $F_1=F$, $F_2=F^{-1}$. Each point in
+$A_i'\cap I_i^-(p_i)$ has the form $P_i(z)$ with
+$z\in Q\cap\Omega$ since $I_i^-(p_i)\subset U_i$.
+The harmonic isometry and radial match give
+\[
+ H_i(P_i(z))=P_{3-i}(z)=F_i(P_i(z)).
+\]
+Apply Lemma~\ref{st:fd029-5:past-agreement} to these neighbourhoods,
+the old past sets and the two isometric diffeomorphisms.
+Its neighbourhoods $W_i$ and $F_*=H|_{W_1}$ give all assertions.
+\end{proof}
+
+\endinput
+%% ====================================================================================================
+%% CONTEXT of S029-07. Nothing below is part of the text (TeX stops at \endinput). It makes the file readable on its own:
+%% every statement, definition or remark that the text above cites from another file is copied here in full, without its proof,
+%% in the order of the document; \label is written \citedlabel in the copies. What the copies cite in turn is not copied: see labels.tsv.
+%% PREAMBLE: theorem environments and macros of the text (from main.tex)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Operators tangential to two-dimensional surfaces are written with a slash.
+\newcommand{\snabla}{{\nabla\mkern-13mu/\,}}
+\newcommand{\slap}{{\Delta\mkern-13mu/\,}}
+\newcommand{\sdiv}{{\operatorname{div}\mkern-17mu/\,}}
+\newcommand{\scurl}{{\operatorname{curl}\mkern-20mu/\,}}
+\newcommand{\srho}{{\rho\mkern-7mu/\mkern2mu}}
+\newcommand{\ssigma}{{\sigma\mkern-9mu/\mkern2mu}}
+\newcommand{\ssigmaN}{{\sigma_N\mkern-11mu/\mkern2mu}}
+\newcommand{\sD}{{\mathcal{D}\mkern-11mu/\mkern3mu}}
+\newcommand{\sLie}{{\mathcal{L}\mkern-9mu/\mkern2mu}}
+\newcommand{\seps}{{\in\mkern-16mu/\mkern4mu}}
+\newcommand{\str}{{\operatorname{tr}\mkern-12mu/\mkern4mu}}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator*{\Curl}{curl}
+\newcommand{\sDiv}{{\Div\mkern-17mu/\mkern4mu}}
+\newcommand{\sCurl}{{\Curl\mkern-17mu/\mkern4mu}}
+% Annotations of the skeleton pass: dependencies, location of the proof text, open points.
+\newcommand{\uses}[1]{\par\smallskip\noindent\textit{Uses.} #1\par}
+\newcommand{\proofsource}[1]{\par\smallskip\noindent\textit{Proof text.} #1\par}
+% a declaration or module of mathlib (Lean 4), printed verbatim: \mathlib{MeasureTheory.integral_add}
+\newcommand{\mathlib}[1]{\texttt{\detokenize{#1}}}
+\newcounter{openpoint}
+\newcommand{\openpoint}[1]{\par\smallskip\noindent\refstepcounter{openpoint}\textbf{Open point~\theopenpoint.} #1\par\smallskip}
+% a reference to a statement that was moved to the folder Removed/ because the proof of the main theorem does not use it
+\newcommand{\removedref}[1]{\textup{(moved to \texttt{Removed})}}
+
+%% SETTING: opening of section 28 "Local existence for the reduced Einstein equations" | S029-01.tex lines 6-9
+\section{Local existence for the reduced Einstein equations}
+\citedlabel{sc:einstein:section}
+
+The section solves the reduced Einstein equations in wave coordinates for Cauchy data with three spatial derivatives of the metric and two of its time derivative, first on a flat three-torus, and derives from these solutions vacuum metrics on the domains of dependence of the sets on which the constraint equations hold.
+
+%% SETTING: opening of subsection 28.20 "Smooth geometric uniqueness across a common past boundary", in which this file starts | S029-06.tex lines 5-6
+\subsection{Smooth geometric uniqueness across a common past boundary}
+\citedlabel{st:einstein-b:past-overlap:section}
+
+%% CITED st:geometry:background (cited here through its labels st:geometry:bg-chain, st:geometry:bg-metric-analysis, st:geometry:bg-product-rule, st:geometry:bg-schwarz) | remark "Background results" | S010-01.tex lines 14-432 | below the main theorem: yes
+\begin{remark}[Background results]\citedlabel{st:geometry:background}
+For $q\in\mathbb N$, write $E_q=\mathbb R^q$ for the Euclidean
+space \mathlib{EuclideanSpace} over $\mathbb R$ indexed by
+$\operatorname{Fin}(q)$, with its square-sum norm. Write
+$\Omega,\Omega'\subset E_q$ for open sets and $dx$ for Borel
+Lebesgue volume or its restriction to the displayed domain.
+Completed measurability refers to the completion of that measure.
+\begin{enumerate}
+\item\citedlabel{st:geometry:bg-bundle}
+\begin{sloppypar}
+(Chart conventions.) For a $C^\infty$ manifold in the identity
+model on $E_q$, compatible charts belong to the $C^\infty$
+maximal atlas. Two members $x,y$ of this atlas have transition
+$x^{-1}$ followed by $y$ in the smooth groupoid by
+\mathlib{IsManifold.compatible_of_mem_maximalAtlas}. The smoothness
+of the transition on its open source is
+\mathlib{ModelWithCorners.contDiffOn_extendCoordChange} in the
+identity model. For atlas indices $i,j$ on a $C^1$ manifold,
+\mathlib{tangentBundleCore_coordChange} gives the fibre
+transition as the derivative of the extended chart transition
+within the range of the model map. That range is all of $E_q$
+in the identity model. For a $C^{n+1}$ manifold the core is
+$C^n$ by \mathlib{tangentBundleCore.isContMDiff}. The tangent
+coordinates and differential formula for any compatible charts
+are given in Lemma~\ref{st:xb-010:chart-differential}.
+
+A smooth symmetric fibre form is a family of bilinear forms
+whose coefficient functions in local smooth frames are smooth.
+On $TM$ the positive definite case is represented by
+\mathlib{Bundle.ContMDiffRiemannianMetric} at order $\infty$.
+Its fields are continuous bilinear forms on the fibres, fibrewise
+symmetry and strict positivity on nonzero vectors, von Neumann
+boundedness of each set $\{v:g_p(v,v)<1\}$, and $C^\infty$
+regularity of the section of the bundle of continuous bilinear
+forms. The finite-dimensional identification with smooth positive
+definite coefficient matrices is proved in
+Lemma~\ref{st:xb-010:chart-differential}.
+\end{sloppypar}
+\item\citedlabel{st:geometry:bg-chain}
+\begin{sloppypar}
+(Chain rule.) For differentiable maps at $p$ and $f(p)$, respectively,
+$d(f'\circ f)_p=df'_{f(p)}\circ df_p$
+(\mathlib{mfderiv_comp}). In Euclidean charts this is
+\mathlib{HasFDerivAt.comp}. For a curve $c$ with derivative $v$
+within a real interval at $u$ and a map $P$ Fr\'echet
+differentiable at $c(u)$, the derivative of $P\circ c$ within
+that interval at $u$ is $DP(c(u))v$ by
+\mathlib{HasFDerivAt.comp_hasDerivWithinAt}. For Euclidean
+maps $C^j$ at the respective points the composite is $C^j$
+by \mathlib{ContDiffAt.comp}. On an open set the partials
+of a $C^{j+1}$ map are $C^j$, including $j=\infty$.
+Use \mathlib{ContDiffOn.fderiv_of_isOpen} and evaluate the
+derivative on each constant basis vector by
+\mathlib{ContDiffAt.clm_apply} and \mathlib{contDiffAt_const}.
+\end{sloppypar}
+\item\citedlabel{st:geometry:bg-jacobi}
+\begin{sloppypar}
+(Bracket convention.) On a real normed vector space, for maps
+$X,Y$ into the same space the bracket at $p$ is
+$DY(p)X(p)-DX(p)Y(p)$, with $D$ the Fr\'echet derivative
+(\mathlib{VectorField.lieBracket_eq}). In the identity model
+the manifold bracket agrees with this bracket by
+\mathlib{VectorField.mlieBracketWithin_eq_lieBracketWithin},
+\mathlib{VectorField.mlieBracketWithin_univ} and
+\mathlib{VectorField.lieBracketWithin_univ}.
+For a $C^2$ map $F:M\to N$ at $p$ between real $C^2$ manifolds
+with complete source model space, and two tangent sections on
+$N$ manifold differentiable at $F(p)$, pullback by $F$ commutes
+with the bracket at $p$ (\mathlib{VectorField.mpullback_mlieBracket}).
+The pullback here uses mathlib's inverse of the continuous linear
+differential, which is the ordinary inverse at a chart diffeomorphism
+(\mathlib{VectorField.mpullback_apply}).
+For a real $C^3$ manifold with complete model space and three
+$C^2$ tangent sections at $p$, the identity at $p$ is
+\[
+ [X,[Y,Z]]=[[X,Y],Z]+[Y,[X,Z]]
+\]
+by \mathlib{VectorField.leibniz_identity_mlieBracket_apply}.
+For globally $C^2$ sections the identity of fields is
+\mathlib{VectorField.leibniz_identity_mlieBracket}.
+Here the real smoothness indices use
+\mathlib{minSmoothness_of_isRCLikeNormedField}.
+The coordinate bracket and its action on $C^2$ scalars on an
+open chart are given in Lemma~\ref{st:xb-010:chart-bracket}.
+\end{sloppypar}
+\item\citedlabel{st:geometry:bg-schwarz}
+\begin{sloppypar}
+(Second derivatives.) For a map $f:E\to F$ of real normed vector
+spaces that is $C^2$ at $p$, the second Fr\'echet derivative
+$D(Df)(p)$ has symmetric evaluations
+$D(Df)(p)[v][w]=D(Df)(p)[w][v]$ for all $v,w\in E$.
+Use \mathlib{ContDiffAt.isSymmSndFDerivAt} at order $2$, with
+\mathlib{minSmoothness_of_isRCLikeNormedField}. On $\Omega$,
+extend $f$ arbitrarily off the open set and work at $p\in\Omega$.
+The derivative $Df$ is differentiable at $p$ by
+\mathlib{ContDiffAt.fderiv_right} at order $1$.
+For coordinate vectors $e_i,e_j$, applying
+\mathlib{fderiv_clm_apply} to $Df$ and the constant map $e_j$
+gives $D(Df)(p)[e_i][e_j]=\partial_i\partial_jf(p)$.
+Use the same identity with $i,j$ exchanged. Finite arrays
+use the scalar identity on each entry.
+\end{sloppypar}
+\item\citedlabel{st:geometry:bg-linear}
+\begin{sloppypar}
+(Linear algebra.) (a) For any quadratic form on a finite-dimensional
+real vector space $V$, \mathlib{QuadraticForm.equivalent_one_zero_neg_one_weighted_sum_squared}
+gives an isometry to a weighted sum of squares on
+$\mathbb R^{\operatorname{finrank}V}$ with weights in $\{-1,0,1\}$.
+For any equivalence to a weighted sum of squares indexed by a
+finite type, \mathlib{QuadraticForm.sigNeg_of_equiv_weightedSumSquares}
+identifies the negative signature with the number of strictly
+negative weights. The corresponding diagonal basis for a
+symmetric bilinear form, including its nondegenerate and positive
+definite cases, is proved in Lemma~\ref{st:xb-010:diagonal-form}.
+
+(b) For a real square matrix $A$ on a finite index type with
+decidable equality, mathlib's matrix inverse satisfies
+$A^{-1}=(\det A)^{-1}\operatorname{adj}(A)$ by
+\mathlib{Matrix.inv_def}, \mathlib{Matrix.adjugate} and
+\mathlib{Ring.inverse_eq_inv}. For $\det A\ne0$ this is a
+two-sided inverse by \mathlib{Matrix.mul_nonsing_inv} and
+\mathlib{Matrix.nonsing_inv_mul}, since a nonzero real number
+is a unit. For an open interval $I\subset\mathbb R$ and a
+family $A:I\to\mathbb R^{q\times q}$ differentiable at $s\in I$
+with $A(s)$ invertible, the determinant derivative
+$(\det A)'(s)=\det A(s)\operatorname{tr}(A(s)^{-1}A'(s))$
+is proved in Lemma~\ref{st:fm010-1:det-derivative}.
+
+(c) For real arrays $x,y$ on a finite index type, apply
+\mathlib{Real.sum_mul_le_sqrt_mul_sqrt} to its full finite set
+with $(x,y)$ and with $(-x,y)$. Since $(-x_a)^2=x_a^2$, the two
+bounds give
+\[
+ \left|\sum_a x_ay_a\right|
+ \le \left(\sum_a x_a^2\right)^{1/2}
+      \left(\sum_a y_a^2\right)^{1/2}.
+\]
+\end{sloppypar}
+\item\citedlabel{st:geometry:bg-integral}
+\begin{sloppypar}
+(Integration.) (a) For $F\in C^1(\Omega;\mathbb R)$ supported
+in a compact subset of $\Omega$, $\int_\Omega\partial_aF\,dx=0$
+for each coordinate $a$, by
+Lemma~\ref{st:fm010-1:compact-integrals}(a).
+
+(b) Let $E$ be a finite-dimensional real normed space with its
+Borel measurable space and an additive Haar measure $\mu$.
+Let $s\subset E$ be measurable and $\Phi:E\to E$ injective on
+$s$. Suppose $\Phi$ has within-$s$ derivative $A(x)$ at every
+$x\in s$, a continuous real-linear endomorphism of $E$. For any
+map $f:E\to F$ into a real normed space $F$, integrability of $f$
+for $\mu$ restricted to $\Phi(s)$ is equivalent to integrability
+of $x\mapsto |\det A(x)|f(\Phi(x))$ for $\mu$ restricted to $s$.
+Under integrability, the two Bochner integrals agree. These are
+\mathlib{MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul}
+and \mathlib{MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul}.
+For a $C^1$ diffeomorphism between $\Omega$ and $\Omega'$, take
+$E=E_q$, $s=\Omega$, $\mu$ Borel volume and $A=D\Phi$ on $s$.
+The source is measurable because it is open. The total extension
+of $\Phi$ off the open source has the same derivative on $s$,
+and \mathlib{HasFDerivAt.hasFDerivWithinAt} supplies the within
+derivative. Its image of $s$ is $\Omega'$ by surjectivity. This applies to
+real and complex $L^1(\Omega')$, with complex scalars viewed as a
+real normed space. For completed representatives and extended
+nonnegative integrals use Lemma~\ref{st:fm010-1:completed-substitution}.
+In particular the real and imaginary parts of a completed
+representative agree with their Borel representatives outside a
+null set, and the lemma transports these agreements to $\Omega$.
+Multiplication by the finite Jacobian preserves the agreements,
+so the integrability and integral identities also hold there.
+
+(c) For an open interval $I\subset\mathbb R$, compact
+$K\subset\Omega$ and $F\in C^1(I\times\Omega;\mathbb R)$ vanishing
+on $I\times(\Omega\setminus K)$, both $F(t,\cdot)$ and
+$\partial_tF(t,\cdot)$ are integrable for every $t\in I$, and
+$\partial_t\int_\Omega F\,dx=\int_\Omega\partial_tF\,dx$.
+Proved in Lemma~\ref{st:fm010-1:compact-integrals}(b).
+\end{sloppypar}
+\item\citedlabel{st:geometry:bg-bump}
+(Cutoffs.) For compact $K\subset\Omega$ there is
+$\varphi\in C_c^\infty(\Omega;[0,1])$ equal to $1$ near $K$,
+proved in Lemma~\ref{st:fm010-1:euclidean-cutoff}.
+\item\citedlabel{st:geometry:bg-inverse-function}
+\begin{sloppypar}
+(Local inverse theorem.) Over $\mathbb R$, let $E,F$ be normed
+spaces with $E$ complete, $n\in\{1,2,\ldots,\infty\}$, and
+$f:E\to F$ be $C^n$ at $x\in E$
+with Fr\'echet derivative given by a continuous linear equivalence.
+\mathlib{ContDiffAt.toOpenPartialHomeomorph} gives an open partial
+homeomorphism $H$ with forward function $f$ and $x$ in its source
+by \mathlib{ContDiffAt.toOpenPartialHomeomorph_coe} and
+\mathlib{ContDiffAt.mem_toOpenPartialHomeomorph_source}.
+For $z$ in this source put $y=H(z)$. Then $y$ belongs to the
+target and $H^{-1}(y)=z$. Whenever $f$ is $C^n$ at $z$ with
+derivative a continuous linear equivalence there,
+\mathlib{OpenPartialHomeomorph.contDiffAt_symm} applies to this
+same $H$ at $y$, giving $C^n$ regularity of $H^{-1}$ at $y$.
+This applies at $z=x$. In particular, suppose $f:\Omega\to E_q$
+is smooth and $Df(x)$ is invertible at $x\in\Omega$.
+Extend $f$ by zero and take $n=\infty$. As proved in
+Lemma~\ref{st:xb-010:smooth-local-inverse}, intersect the source
+with the open set of points of $\Omega$ having invertible
+derivative. This gives an open neighbourhood of $x$ mapped
+bijectively onto an open neighbourhood of $f(x)$. Each point
+of that image has a preimage $z$ satisfying both conditions
+above, so $H^{-1}$ is smooth throughout the image.
+\end{sloppypar}
+\item\citedlabel{st:geometry:bg-product-rule}
+\begin{sloppypar}
+(Product and sum rules.) Let $E$ be a real normed space,
+$p\in E$, $S$ a finite set and $u_i:E\to\mathbb R$ for $i\in S$.
+If each $u_i$ has Fr\'echet derivative $L_i:E\to\mathbb R$ at $p$,
+the derivatives of the finite sum and finite product are
+\[
+ \sum_{i\in S}L_i,\qquad
+ \sum_{i\in S}\left(\prod_{j\in S\setminus\{i\}}u_j(p)\right)L_i
+\]
+by \mathlib{HasFDerivAt.fun_sum} and
+\mathlib{HasFDerivAt.finsetProd}. The binary form is
+\mathlib{HasFDerivAt.mul}. For sums the codomain can also be
+any real normed vector space. For $C^n$ regularity at $p$ use
+\mathlib{ContDiffAt.sum}. For products start with the smooth
+constant $1$ for the empty product by \mathlib{contDiffAt_const}
+and apply
+\mathlib{ContDiffAt.mul} after inserting each new factor.
+For real functions of one real variable having derivatives
+within an interval at the same point, the sum and binary
+product rules there are \mathlib{HasDerivWithinAt.add} and
+\mathlib{HasDerivWithinAt.mul}.
+In an open domain these facts apply to total extensions at points
+of the domain, where the extensions agree with the given functions
+on a neighbourhood.
+\end{sloppypar}
+\item\citedlabel{st:geometry:bg-metric-analysis}
+\begin{sloppypar}
+(Metric and Euclidean compactness.) In a uniform space a set is
+compact exactly when it is totally bounded and complete
+(\mathlib{isCompact_iff_totallyBounded_isComplete}). In a
+complete uniform space each closed subset is complete
+(\mathlib{IsClosed.isComplete}). A finite-dimensional real
+normed space is proper by \mathlib{FiniteDimensional.proper_real}.
+In a proper pseudometric space every closed bounded set is
+compact by \mathlib{Metric.isCompact_of_isClosed_isBounded}.
+For a nonempty compact set $K$ in a topological space and a
+real function continuous on $K$, the minimum and maximum
+are attained on $K$ by \mathlib{IsCompact.exists_isMinOn} and
+\mathlib{IsCompact.exists_isMaxOn}.
+\end{sloppypar}
+\item\citedlabel{st:geometry:bg-euclidean-weak}
+\begin{sloppypar}
+(Euclidean differentiation and approximation.)
+For a complete real normed space $F$, $a\le b$ in $\mathbb R$ and
+$f:\mathbb R\to F$ of class $C^1$ within $[a,b]$,
+\[
+ \int_a^b\operatorname{deriv} f(t)\,dt=f(b)-f(a)
+\]
+by \mathlib{intervalIntegral.integral_deriv_of_contDiffOn_Icc}.
+Changing endpoint values of the derivative leaves the interval
+integral unchanged. For $a=b$ the integral and difference are zero.
+For an oriented segment with $b<a$, apply the result to $[b,a]$
+and negate both sides. Absolute continuity, the derivative bound
+almost everywhere, the fundamental theorem and integration by parts
+on compact coordinate line segments for locally Lipschitz real
+functions are proved in Lemma~\ref{st:fm010-1:lipschitz-segment}.
+
+For a finite-dimensional real normed space with Borel measure
+finite on compact sets, and a real normed target, the $L^p$ classes
+admitting compactly supported $C^\infty$ representatives are dense
+for $1\le p<\infty$, by
+\mathlib{MeasureTheory.Lp.dense_hasCompactSupport_contDiff}.
+Here a representative agrees with the class almost everywhere.
+Use this with $p=2$, real target and Borel volume on $E_q$.
+Existence of nonnegative smooth mass-one kernels supported
+compactly in $B(0,1)$, strong $L^2$ approximation by their
+rescalings $\rho_\varepsilon=\varepsilon^{-q}\rho(\cdot/\varepsilon)$
+and local commutation with distributional derivatives are proved
+in Lemma~\ref{st:fm010-1:mollifier}. For real distributions and
+smooth compactly supported tests on $\Omega$,
+\mathlib{Distribution.lineDerivCLM_apply} evaluates the
+directional derivative in direction $e_i$ as
+$(\partial_i u)(\varphi)=-u(\partial_i\varphi)$.
+Uniform approximation on compact sets for continuous functions
+and the $L^1$-kernel/$L^2$ convolution bound are proved in
+Lemma~\ref{st:fm010-1:kernel}.
+
+For $1\le p<\infty$ and a normed additive commutative group
+target with separable topology, $L^p(\mu)$ is second countable
+when $\mu$ is a separable measure
+(\mathlib{MeasureTheory.Lp.SecondCountableTopology}). The Borel
+space of $E_q$ is countably generated by
+\mathlib{BorelSpace.countablyGenerated}. Its volume is
+sigma-finite, hence s-finite, so use
+\mathlib{MeasureTheory.instIsSeparableOfCountablyGeneratedOfSFinite}.
+For completed volume use
+\mathlib{MeasureTheory.instIsSeparableNullMeasurableSpaceCompletion}.
+In both versions the real target is separable, so at $p=2$ the
+space is second countable and therefore separable by
+\mathlib{TopologicalSpace.SecondCountableTopology.to_separableSpace}.
+For a real or complex Hilbert space $H$ with inner product
+linear in the second slot and $v:\mathbb N\to H$ satisfying
+$\|v_n\|\le B$ for all $n$ and a common $B\in\mathbb R$,
+Lemma~\ref{st:fm010-1:weak-subsequence}(i) gives a strictly
+increasing $\sigma:\mathbb N\to\mathbb N$ and $w\in H$ with
+$\|w\|\le B$ and $\langle v_{\sigma(j)},h\rangle\to\langle w,h\rangle$
+for every $h\in H$.
+\end{sloppypar}
+\item\citedlabel{st:geometry:bg-limits}
+\begin{sloppypar}
+(Integral limits.) (a) Let $\mu,\nu$ be s-finite measures
+(countable sums of finite measures). For a normed additive
+commutative group valued function $f$ integrable for $\mu\times\nu$,
+the section $y\mapsto f(x,y)$ is $\nu$-integrable for
+$\mu$-almost every $x$ by \mathlib{MeasureTheory.Integrable.prod_right_ae}.
+For a real normed space target, $x\mapsto\int f(x,y)\,d\nu(y)$
+is $\mu$-integrable by
+\mathlib{MeasureTheory.Integrable.integral_prod_left}, and
+\mathlib{MeasureTheory.integral_prod} gives
+\[
+ \int f\,d(\mu\times\nu)=\int\left(\int f(x,y)\,d\nu(y)\right)d\mu(x).
+\]
+The sigma-finite product measures used here are s-finite.
+For $d\in\mathbb N$, splitting off the time coordinate of $E_{d+1}$
+gives product volume on $\mathbb R\times E_d$. The split into
+the Hilbert product is a linear isometric equivalence (concatenation
+is inverse and the squared norm is $t^2+|x|^2$), so preserves
+volume by \mathlib{LinearIsometryEquiv.measurePreserving}.
+Forgetting the Hilbert product norm preserves volume by
+\mathlib{WithLp.volume_preserving_ofLp} and
+\mathlib{MeasureTheory.Measure.volume_eq_prod}. Both factors
+are finite-dimensional real inner product spaces with their
+Borel spaces. For real almost everywhere strongly measurable
+functions on a Borel space use Borel representatives given by
+\mathlib{MeasureTheory.AEStronglyMeasurable.measurable_mk} and
+\mathlib{MeasureTheory.AEStronglyMeasurable.ae_eq_mk}.
+
+(b) On a measure space $(X,\mu)$, let $f_n:X\to\mathbb R$ be
+a sequence of $\mu$-almost everywhere strongly measurable functions.
+If an integrable $B:X\to\mathbb R$ bounds $|f_n|$ almost everywhere
+for each $n$, and $f_n\to f$ almost everywhere, then
+$\int f_n\,d\mu\to\int f\,d\mu$ by
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+
+(c) For a sequence $g_n:X\to[0,\infty]$ of measurable functions,
+\mathlib{MeasureTheory.lintegral_liminf_le} gives the following
+inequality along $\mathbb N$, with both integrals extended
+nonnegative integrals:
+\[
+ \int_X\liminf_n g_n\,d\mu
+ \;\le\;\liminf_n\int_X g_n\,d\mu .
+\]
+For almost everywhere measurable $g_n$ use
+\mathlib{MeasureTheory.lintegral_liminf_le'}.
+For nonnegative real inputs take $g_n=\operatorname{ofReal}(f_n)$.
+If a nonnegative almost everywhere measurable $h:X\to\mathbb R$ satisfies
+$\operatorname{ofReal}(h)\le\liminf_n g_n$ almost everywhere,
+\mathlib{MeasureTheory.lintegral_mono_ae} gives the same upper
+bound for its extended integral. A finite upper bound makes
+$h$ integrable by
+\mathlib{MeasureTheory.integrable_toReal_of_lintegral_ne_top},
+using \mathlib{ENNReal.toReal_ofReal} on $\operatorname{ofReal}(h)$.
+For an integrable nonnegative real input, conversion of its
+Bochner integral to the extended one is
+\mathlib{MeasureTheory.ofReal_integral_eq_lintegral_ofReal}.
+\end{sloppypar}
+\item\citedlabel{st:weighted-end-change:bg-fixed-point}
+\begin{sloppypar}
+(Mean value inequality and contraction.) Let $E,F$ be real normed
+spaces, $U\subset E$ convex, $f:E\to F$ differentiable at every
+point of $U$, and $b\ge0$ with $\|Df(x)\|_{\rm op}\le b$ for
+every $x\in U$. For $x,y\in U$,
+$\|f(y)-f(x)\|\le b\|y-x\|$ by
+\mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le}.
+For a function defined on an open convex $U$ its extensions
+are differentiable at points of $U$ with the same derivatives.
+For $b\in[0,1)$ and a self-map $f$ of a nonempty complete
+metric space that is $b$-Lipschitz,
+\mathlib{ContractingWith.fixedPoint} supplies a point,
+\mathlib{ContractingWith.fixedPoint_isFixedPt} shows it is fixed,
+and \mathlib{ContractingWith.fixedPoint_unique} identifies every
+fixed point with it. The contraction constant in those
+declarations is a nonnegative real.
+\end{sloppypar}
+\item\citedlabel{st:weighted-end-change:bg-holder}
+(H\"older.) For $N\ge1$, $1\le p,p_i\le\infty$ and
+$1/p=\sum_{i=1}^N1/p_i$, on any measure space
+$\|\prod_i f_i\|_p\le\prod_i\|f_i\|_{p_i}$ for measurable real or
+complex scalar functions of finite indicated norms.
+On a measurable set $U$ of finite positive measure and for
+$1\le p\le q\le\infty$,
+$\|f\|_{L^p(U)}\le |U|^{1/p-1/q}\|f\|_{L^q(U)}$.
+Both assertions are proved in Lemma~\ref{st:fm010-1:holder}.
+\item\citedlabel{st:weighted-end-change:bg-change-of-variables}
+(Completed change of variables.) For a $C^1$ diffeomorphism
+$\Phi:\Omega\to\Omega'$ and Lebesgue measurable
+$g:\Omega'\to[0,\infty]$, the pullback is Lebesgue measurable and
+\[
+ \int_{\Omega'}g(y)\,dy
+ =\int_\Omega g(\Phi(x))|\det D\Phi(x)|\,dx
+ \quad\text{in }[0,\infty].
+\]
+Proved in Lemma~\ref{st:fm010-1:completed-substitution}.
+\item\citedlabel{st:weighted-end-change:bg-continuity}
+\begin{sloppypar}
+(Continuity and compactness.) Let $X$ be a Fr\'echet--Urysohn
+space and $Y$ a topological space. For $f:X\to Y$, $x\in X$
+and $y\in Y$, $f$ tends to $y$ along the neighbourhood filter
+of $x$ exactly when $f(x_n)\to y$ for every sequence
+$x_n\to x$ in $X$ (\mathlib{tendsto_nhds_iff_seq_tendsto}).
+For continuity at $x$, take $y=f(x)$ and use the metric source
+or its metric subspace.
+For a continuous map $f:X\to Y$ between topological spaces and
+a compact $K\subset X$, $f(K)$ is compact by \mathlib{IsCompact.image}.
+For a family of open subsets indexed by a type $I$ whose union
+contains a compact $K\subset X$, there is a finite subset of $I$
+whose corresponding union contains $K$
+(\mathlib{IsCompact.elim_finite_subcover}).
+\end{sloppypar}
+\end{enumerate}
+\end{remark}
+
+%% CITED st:fm010-1:observer-frame | lemma "A frame adapted to a timelike unit vector" | S010-01.tex lines 1783-1791 | below the main theorem: yes
+\begin{lemma}[A frame adapted to a timelike unit vector]
+\citedlabel{st:fm010-1:observer-frame}
+Let $g$ be a Lorentzian metric in dimension $m\ge2$,
+$p\in M$ and $T\in T_pM$ with $g(T,T)=-1$.
+Then $T^\perp=\{V:g(V,T)=0\}$ has a basis orthonormal for $g$,
+and $T$ together with this basis is $g$-orthonormal with
+negative vector $T$. The form
+$(X,Y)\mapsto g(X,Y)+2g(X,T)g(Y,T)$ is positive definite.
+\end{lemma}
+
+%% CITED sc:geometry:observer-norm | lemma "A positive norm in a Lorentzian tangent space" | S010-01.tex lines 1855-1874 | below the main theorem: yes
+\begin{lemma}[A positive norm in a Lorentzian tangent space]\citedlabel{sc:geometry:observer-norm}
+Let $g$ be Lorentzian on a manifold $M$ of dimension $m$,
+$p\in M$, and $S,T\in T_pM$ with $g(S,S)=g(T,T)=-1$.
+Use the forms and norms of Definition~\ref{st:geometry:observer-def}
+for tensors of any type $(r,s)$ with $r,s\in\mathbb N$.
+\begin{enumerate}
+\item $q_T$ is positive definite. There is a $g$-orthonormal basis $(T,e_1,\dots,e_{m-1})$ of $T_pM$; for every such basis and $X=X^0T+X^ae_a$, $q_T(X,X)=(X^0)^2+\sum_{a=1}^{m-1}(X^a)^2$, and $|F|_T^2$ is the sum of the squares of all components of $F$ in this basis and its dual basis.
+\item For tensors $F,G$ at $p$: $|F\otimes G|_T=|F|_T|G|_T$; raising or lowering an index does not change $|F|_T$; if $CF$ is obtained from $F$ by contracting one upper with one lower index, or two lower indices with $g^{-1}$, or two upper indices with $g$, then $|CF|_T\le m^{1/2}|F|_T$. Consequently a tensor obtained from $F^1\otimes\cdots\otimes F^q$ by $j$ such contractions has norm at most $m^{j/2}|F^1|_T\cdots|F^q|_T$.
+\item If $g(S,T)<0$, then $a=-g(S,T)\ge1$ and for all $X\in T_pM$
+\begin{equation}
+ (1+4a^2)^{-1}q_T(X,X)\le q_S(X,X)
+                       \le(1+4a^2)\,q_T(X,X).
+ \citedlabel{sc:geometry:observer-comparison}
+\end{equation}
+For every tensor $F$ of type $(r,s)$ at $p$,
+\[
+ (1+4a^2)^{-(r+s)}|F|_T^2\le|F|_S^2\le(1+4a^2)^{r+s}|F|_T^2 .
+\]
+\end{enumerate}
+\end{lemma}
+
+%% CITED sc:geometry:levi-civita | theorem "Coordinate Levi--Civita construction" | S010-01.tex lines 2194-2226 | below the main theorem: yes
+\begin{theorem}[Coordinate Levi--Civita construction]\citedlabel{sc:geometry:levi-civita}
+Let $g$ be a smooth metric as in Definition~\ref{st:geometry:metric-def}
+on a manifold $M$. There is exactly one connection $D$ on $M$
+in the sense of Definition~\ref{st:geometry:connection-def} which
+is torsion free and compatible with $g$, the \emph{Levi-Civita
+connection}. The same chart formulas define its restriction on
+every open subset for local smooth fields. In every chart, for smooth vector fields $X,Y$,
+\begin{align}
+ \Gamma^k_{ij}
+ &=\frac12g^{k\ell}
+   (\partial_ig_{j\ell}+\partial_jg_{i\ell}-\partial_\ell g_{ij}),
+ \citedlabel{sc:geometry:christoffel}\\
+ (D_XY)^k&=X^i\partial_iY^k+\Gamma^k_{ij}X^iY^j ,
+ \citedlabel{sc:geometry:covariant-vector}
+\end{align}
+so that $D_{\partial_i}\partial_j=\Gamma^k_{ij}\partial_k$ and $\Gamma^k_{ij}=\Gamma^k_{ji}$. In particular $(D_XY)(p)$ depends only on $X(p)$ and on the values of $Y$ along any $C^1$ curve $c$ on an interval containing $0$ and
+at least one other point, with $c(0)=p$ and $\dot c(0)=X(p)$,
+using the one-sided derivative at an endpoint; for $X_p\in T_pM$ we write $D_{X_p}Y=(D_XY)(p)$. If $y$ is a second chart, $A^i_a=\partial x^i/\partial y^a$ and $B^c_k=\partial y^c/\partial x^k$, then the coefficients $\widetilde\Gamma^c_{ab}$ of $D$ in the chart $y$ are
+\begin{equation}
+ \widetilde\Gamma^c_{ab}
+ =B^c_k\Bigl(A^i_aA^j_b\Gamma^k_{ij}
+  +\frac{\partial^2x^k}{\partial y^a\partial y^b}\Bigr).
+ \citedlabel{sc:geometry:connection-transition}
+\end{equation}
+For all smooth vector fields $X,Y,Z$ (Koszul identity)
+\begin{equation}
+\begin{split}
+ 2g(D_XY,Z)={}&X\bigl(g(Y,Z)\bigr)+Y\bigl(g(X,Z)\bigr)-Z\bigl(g(X,Y)\bigr)\\
+ &+g([X,Y],Z)-g([X,Z],Y)-g([Y,Z],X).
+\end{split}
+ \citedlabel{sc:geometry:koszul}
+\end{equation}
+\end{theorem}
+
+%% CITED st:wave:wave-setting (cited here through its label sc:wave:coordinate-wave) | definition "Coordinate metric and coordinate wave equation" | S020-02.tex lines 1642-1668 | below the main theorem: yes
+\begin{definition}[Coordinate metric and coordinate wave equation]\citedlabel{st:wave:wave-setting}
+Let $d\ge1$ be an integer. Let $O$ be open in $\mathbb R^{1+d}$, or
+relatively open in $[0,T]\times\mathbb R^d$ for some $T>0$, with
+derivatives up to the slab ends as in Definition~\ref{st:wave:system-setting}.
+Use $x^0=t,x^1,\ldots,x^d$; Greek indices range from $0$ to $d$,
+Latin indices from $1$ to $d$, and repeated indices are summed.
+Let $g:O\to\mathbb R^{(1+d)\times(1+d)}$ be smooth, symmetric and
+invertible, with exactly one negative eigenvalue counted with
+multiplicity. Write $(g^{\mu\nu})=g^{-1}$ and $\rho=\sqrt{|\det g|}$.
+The two pointwise conditions used below are
+\begin{enumerate}
+\item[(S)] $h=(h_{ij})=(g_{ij})_{i,j=1}^d$ is positive definite on $O$ (the slices $\{t=\mathrm{const}\}$ are spacelike);
+\item[(T)] $g_{00}<0$ on $O$ (the coordinate vector $\partial_t$ is timelike).
+\end{enumerate}
+Under (S) write $(h^{ij})=h^{-1}$, set $\beta^i=h^{ij}g_{0j}$,
+$|\beta|_h^2=h_{ij}\beta^i\beta^j$, and
+$n=\sqrt{|\beta|_h^2-g_{00}}$. Set
+\[
+ a=-\rho g^{00},\qquad b^i=\rho g^{0i},\qquad c^{ij}=\rho g^{ij}.
+\]
+For $m\ge1$, $H^0,\dots,H^d,K\in C^\infty(O;\mathbb R^{m\times m})$ and $G\in C^0(O;\mathbb R^m)$, the \emph{coordinate wave equation} for $u\in C^2(O;\mathbb R^m)$ is
+\begin{equation}
+ -\Box_gu=H^\mu\partial_\mu u+Ku+G,\qquad\Box_gu=\rho^{-1}\partial_\mu(\rho g^{\mu\nu}\partial_\nu u),
+ \citedlabel{sc:wave:coordinate-wave}
+\end{equation}
+with $\Box_g$ acting on each component of $u$.
+\end{definition}
+
+%% CITED st:wave:levi-civita | lemma "Levi--Civita identities" | S020-02.tex lines 1950-1961 | below the main theorem: yes
+\begin{lemma}[Levi--Civita identities]\citedlabel{st:wave:levi-civita}
+Let $O,g,\nabla$ be the coordinate metric and connection of
+Definition~\ref{st:wave:geometric-setting}. The following identities
+hold on $O$, for real $\phi\in C^2(O)$ where it occurs:
+\begin{enumerate}
+\item[(1)] $\Gamma^\lambda_{\mu\nu}=\Gamma^\lambda_{\nu\mu}$; hence $\nabla_\mu\nabla_\nu\phi=\partial_\mu\partial_\nu\phi-\Gamma^\lambda_{\mu\nu}\partial_\lambda\phi=\nabla_\nu\nabla_\mu\phi$ for $\phi\in C^2$;
+\item[(2)] $\nabla_\lambda g_{\mu\nu}=0$ and $\nabla_\lambda g^{\mu\nu}=0$;
+\item[(3)] $\Gamma^\mu_{\mu\nu}=\partial_\nu\log\rho$;
+\item[(4)] $\nabla_\mu J^\mu=\rho^{-1}\partial_\mu(\rho J^\mu)$ for every $C^1$ vector field $J$;
+\item[(5)] $g^{\mu\nu}\nabla_\mu\nabla_\nu\phi=\Box_g\phi$ for $\phi\in C^2$.
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:xb-029:interval | lemma "Closed interval Banach calculus" | S029-01.tex lines 222-234 | below the main theorem: yes
+\begin{lemma}[Closed interval Banach calculus]
+\citedlabel{st:xb-029:interval}
+Let $E,F$ be real Banach spaces, $a\le b$ real and $J=[a,b]$.
+For $f:J\to E$ continuous and $a\le u\le v\le b$ write
+$\int_u^v f$ for the Bochner integral with Lebesgue measure
+on $[u,v]$. It exists, vanishes for $u=v$, satisfies
+$\|\int_u^v f\|\le\int_u^v\|f\|$, and commutes with each
+bounded real linear map $L:E\to F$. If $a<b$, the function
+$t\mapsto\int_a^t f$ has continuous derivative $f$ within $J$.
+If $g:J\to E$ is continuous and has a within derivative $h(t)$
+at all interior $t$, with $h:J\to E$ continuous, then
+$g(v)-g(u)=\int_u^v h$.
+\end{lemma}
+
+%% CITED st:fm029-1:calculus-bridges | lemma "Matrix, interval and cutoff calculus" | S029-01.tex lines 415-443 | below the main theorem: yes
+\begin{lemma}[Matrix, interval and cutoff calculus]\citedlabel{st:fm029-1:calculus-bridges}
+\begin{enumerate}
+\item For an integer $d\ge1$, on the open set of invertible real $d\times d$ matrices,
+inversion is smooth with derivative $d(z^{-1})[w]=-z^{-1}wz^{-1}$.
+\item Let $a<b$ and $E$ be a real Banach space. If $f_n$ and $f'_n$
+for $f_n\in C^1([a,b];E)$ converge uniformly to maps
+$f,g:[a,b]\to E$,
+respectively, then $f\in C^1([a,b];E)$ and $f'=g$ with one-sided
+derivatives at the endpoints.
+\item Let $T\ge0$, $a,b\ge0$ and $y:[0,T]\to[0,\infty)$ be
+continuous with $y(t)\le a+b\int_0^t y(s)\,ds$. Then
+$y(t)\le ae^{bt}$ for all $t\in[0,T]$.
+\item Let $d\ge1$ and $k\in\{1,2,\ldots,\infty\}$. For a $C^k$ map
+$y:O\to\mathbb R^d$ on an open $O\subset\mathbb R\times\mathbb R^d$,
+invertibility of $D_xy$ at $p\in O$ gives a $C^k$ local inverse of
+$(t,x)\mapsto(t,y(t,x))$ at $p$. For $A\in\mathbb R^{d\times d}$
+with Euclidean operator norm $|A|<1$,
+$(I+A)^{-1}=\sum_{n\ge0}(-A)^n$ and $|(I+A)^{-1}|\le(1-|A|)^{-1}$.
+\item Let $(X,\Sigma,\mu)$ be a measure space, $q\ge1$ an integer,
+and $1\le p<\infty$. Let $f_n,f\in L^p(\mu;\mathbb R^q)$, using
+the Euclidean fibre norm. If $\|f_n-f\|_p\to0$, there are strictly
+increasing indices $n_j$ with $\sum_{j\ge1}\|f_{n_j}-f\|_p^p<\infty$.
+For any measurable representatives the subsequence converges to $f$
+$\mu$-almost everywhere.
+\item For $K$ compact in an open subset $V$ of a Euclidean space,
+there is $\chi:V\to[0,1]$ smooth with compact support in $V$ that is
+one on a neighborhood of $K$. Its extension by zero is smooth.
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:einstein-b:rigidity | lemma "An isometry is determined by its first-order jet at one point" | S029-02.tex lines 192-212 | below the main theorem: yes
+\begin{lemma}[An isometry is determined by its first-order jet at one point]
+\citedlabel{st:einstein-b:rigidity}
+Let $(\mathcal M_i,\mathbf g_i)$ for $i=1,2$ be smooth Hausdorff
+manifolds without boundary of the same finite dimension with smooth
+nondegenerate symmetric metrics. Let $\mathcal O\subset\mathcal M_1$
+be open and $\Phi:\mathcal O\to\mathcal M_2$ smooth with
+$\Phi^*\mathbf g_2=\mathbf g_1$.
+\begin{enumerate}
+\item In coordinates $x^i$ on an open $\mathcal O'\subset\mathcal O$ and $z^a$ on an open set containing $\Phi(\mathcal O')$, with Christoffel symbols $\Gamma_1$, $\Gamma_2$ of $\mathbf g_1$, $\mathbf g_2$,
+\begin{equation}
+ \partial_i\partial_j\Phi^a
+ =\Gamma_1{}^k{}_{ij}\,\partial_k\Phi^a
+   -\Gamma_2{}^a{}_{bc}(\Phi)\,\partial_i\Phi^b\,\partial_j\Phi^c.
+ \citedlabel{sc:einstein:isometry-jets}
+\end{equation}
+\item If $\mathcal O$ is connected, $\widetilde\Phi\colon\mathcal O\to\mathcal M_2$ is smooth with $\widetilde\Phi^*\mathbf g_2=\mathbf g_1$, and their first jets agree at some $q\in\mathcal O$,
+meaning $\widetilde\Phi(q)=\Phi(q)$ and the two differentials send
+each vector of $T_q\mathcal M_1$ to the same element of the total
+tangent bundle $T\mathcal M_2$, then $\widetilde\Phi=\Phi$ on $\mathcal O$.
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:einstein-b:past-overlap:energy | lemma "Energy uniqueness on a truncated past cone" | S029-06.tex lines 226-241 | below the main theorem: yes
+\begin{lemma}[Energy uniqueness on a truncated past cone]
+\citedlabel{st:einstein-b:past-overlap:energy}
+Let $(a,b,D)$ be a domain for cone energy for $(O,g)$ as
+in Definition~\ref{st:fm029-6:cone-domain}.
+Let $m\ge1$ be an integer. Let $u:O\to\mathbb R^m$ be smooth,
+$A:O\to\operatorname{Hom}((\mathbb R^4)^*\otimes\mathbb R^m,\mathbb R^m)$
+and $B:O\to\operatorname{End}(\mathbb R^m)$ smooth coefficient fields.
+Suppose
+\[
+ \Box_g u=A(du)+Bu\quad\text{on }D^\circ,\qquad
+ (u,du)=0\quad\text{on }D\cap\{s=a\}.
+\]
+The scalar wave operator acts componentwise and the initial
+differential uses the smooth germ if the chart has a boundary.
+Then $u=0$ on $D$.
+\end{lemma}
+
+%% CITED st:x3-029:radial-domain | lemma "Radial truncations as cone-energy domains" | S029-06.tex lines 272-298 | below the main theorem: yes
+\begin{lemma}[Radial truncations as cone-energy domains]
+\citedlabel{st:x3-029:radial-domain}
+Let $(V,g)$ be an open geodesically convex chart in a smooth
+time-oriented four-dimensional Lorentzian manifold without
+boundary, with signature $(-,+,+,+)$. Use affine geodesic
+chart data of Definition~\ref{st:fd034-5:geodesic-data}
+on the coordinate image of $V$ (the set $B$ of that definition).
+Fix $q\in V$ and a
+future timelike vector $T_q\in T_q V$. Use the smooth inverse
+exponential $\log_q$ in this full chart. Let $W\subset V$ be
+open with $q\in W$ and let $\Psi=(s,x):W\to\widehat O$ be a
+smooth coordinate diffeomorphism onto an open subset of
+$\mathbb R\times\mathbb R^3$, with $g^{-1}ds$ past timelike on
+$W$. Write $b=s(q)$ and take $a<b$. Define $C$ to consist of
+$q$ and the $z\in W$ such that, for $v=\log_q z$,
+\[
+ v\ne0,\qquad g_q(v,v)\le0,\qquad g_q(T_q,v)>0,\qquad
+ \exp_q(\lambda v)\in W\quad(0\le\lambda\le1),
+ \qquad a\le s(z)\le b .
+\]
+Assume that for each nonzero past causal direction at $q$
+its radial geodesic reaches $s=a$ along a segment in $W$.
+Assume $D=\Psi(C)$ is compact and contained in $O$, where
+$O$ is an open subset of $\widehat O$ or a relatively open
+subset of $\widehat O\cap\{s\ge a\}$. Then $(a,b,D)$ is a
+domain for cone energy for $(O,(\Psi^{-1})^*g)$.
+\end{lemma}
+
+%% CITED st:x3-029:wave-scaling | lemma "Constant scaling of the coordinate wave" | S029-06.tex lines 375-383 | below the main theorem: yes
+\begin{lemma}[Constant scaling of the coordinate wave]
+\citedlabel{st:x3-029:wave-scaling}
+Let $O\subset\mathbb R^4$ be open, $M:O\to\mathrm{Sym}_4$
+a smooth Lorentzian metric of signature $(-,+,+,+)$, and
+$L>0$. Put $M'=L^2M$. For every real $v\in C^2(O)$,
+$\Box_{M'}v=L^{-2}\Box_M v$ for the scalar coordinate wave.
+The Christoffel symbols and the covariant Ricci tensor of
+$M'$ equal those of $M$.
+\end{lemma}
+
+%% CITED st:fd029-4:flat-bounds | lemma "Matrix bounds near the flat metric" | S029-06.tex lines 404-413 | below the main theorem: yes
+\begin{lemma}[Matrix bounds near the flat metric]
+\citedlabel{st:fd029-4:flat-bounds}
+Let $\eta=\operatorname{diag}(-1,1,1,1)$ and $Z\in\mathrm{Sym}_4$,
+with Euclidean operator norm $\delta=|Z-\eta|\le1/4$.
+Then $Z$ is Lorentzian of signature $(-,+,+,+)$, its spatial
+block is positive definite, $Z_{00}<0$, and
+\[
+ |Z^{-1}-\eta|\le\frac{\delta}{1-\delta},\qquad Z^{00}<0.
+\]
+\end{lemma}
+
+%% CITED st:einstein-b:past-overlap:harmonic | lemma "Cartesian Cauchy data for harmonic functions" | S029-06.tex lines 884-912 | below the main theorem: yes
+\begin{lemma}[Cartesian Cauchy data for harmonic functions]
+\citedlabel{st:einstein-b:past-overlap:harmonic}
+Let $a<b$ and $0<r<R$ be real. Write $z=(s,x)\in\mathbb R\times\mathbb R^3$
+and $B_\rho=\{x\in\mathbb R^3:|x|<\rho\}$ for $\rho>0$. Put
+$\eta=\operatorname{diag}(-1,1,1,1)$ and
+$K=[a,b]\times\overline B_R$. There is $C>0$, depending only on
+$(b-a,r,R)$, with the following property.
+Let $O\subset\mathbb R^4$ be open, $K\subset O$, and
+$G\in C^\infty(O;\mathrm{Sym}_4)$ with
+$\sup_K|G-\eta|_{\mathrm{op}}\le1/8$.
+There are an ambient open neighbourhood $O_y$ of
+$[a,b)\times B_r$ and a smooth map $y:O_y\to\mathbb R^4$
+such that, for $\kappa\in\{0,1,2,3\}$,
+\[
+ \Box_G y^\kappa=0\ \text{on }[a,b)\times B_r,\qquad
+ y(a,x)=(a,x),\quad \partial_s y(a,x)=(1,0,0,0)\quad(x\in B_r).
+\]
+Here $\Box_G$ is the scalar operator of \eqref{sc:wave:coordinate-wave}
+in the $z$ coordinates. For each integer $k\ge0$, let the $C^k(K)$
+norm of a matrix field be the maximum over coordinate multiindices
+of length at most $k$ of the supremum of the operator norm of the
+differentiated matrix on $K$. For maps into $\mathbb R^4$ use the
+sum of the suprema of Euclidean length and differential operator
+norm for $C^1$. If $\|G-\eta\|_{C^4(K)}\le1$, the choice of $y$ satisfies
+\[
+ \|y-\operatorname{id}\|_{C^1([a,b)\times B_r)}
+                 \le C\|G-\eta\|_{C^4(K)} .
+\]
+\end{lemma}
+
+%% CITED st:einstein-b:past-overlap:difference | lemma "Difference of two harmonic vacuum metrics" | S029-06.tex lines 1018-1049 | below the main theorem: yes
+\begin{lemma}[Difference of two harmonic vacuum metrics]
+\citedlabel{st:einstein-b:past-overlap:difference}
+Let $O$ be open in $\mathbb R^4$ or relatively open in
+$\{y^0\ge a\}$ for some $a\in\mathbb R$. Let
+$h_i:O\to\mathrm{Sym}_4$, $i=1,2$, be smooth Lorentzian
+metrics of signature $(-,+,+,+)$, with ambient smooth germs
+in the relative case. Suppose $\operatorname{Ric}(h_i)=0$
+and $\Box_{h_i}y^\lambda=0$ on the ambient interior for
+$\lambda=0,\ldots,3$. Set $u=h_1-h_2$, identifying
+$\mathrm{Sym}_4$ with the ten components indexed by
+$0\le\mu\le\nu\le3$.
+There are smooth fields
+\[
+ A:O\to\operatorname{Hom}((\mathbb R^4)^*\otimes\mathrm{Sym}_4,
+                              \mathrm{Sym}_4),\qquad
+ B:O\to\operatorname{End}(\mathrm{Sym}_4)
+\]
+such that $\Box_{h_1}u=A(du)+Bu$ componentwise on the
+ambient interior. One may take the polynomial maps of
+Lemma~\ref{st:x3-029:difference-coefficients} evaluated at
+$H_i=h_i^{-1}$, $p_i=dh_i$ and $q_2=d^2h_2$.
+The identity extends to an included face by the traces of the
+smooth germs.
+
+Let $(a_0,b_0,D)$ be a domain for cone energy
+(Definition~\ref{st:fm029-6:cone-domain}) in coordinates
+$(y^0,y^{\mathrm{sp}})$ for the time-oriented metric $h_1$.
+If $(h_1,\partial_{y^0}h_1)=(h_2,\partial_{y^0}h_2)$
+on a relatively open subset of the slice $y^0=a_0$
+in $O$ containing $D\cap\{y^0=a_0\}$, then the metrics
+agree on $D$.
+\end{lemma}
+
+%% CITED st:fd029-4:chart-transport | lemma "Transport of connection, trace and Ricci in charts" | S029-06.tex lines 1196-1213 | below the main theorem: yes
+\begin{lemma}[Transport of connection, trace and Ricci in charts]
+\citedlabel{st:fd029-4:chart-transport}
+Let $U,V\subset\mathbb R^4$ be open, $\theta:V\to U$ a smooth
+diffeomorphism, $G\in C^\infty(U;\mathrm{Sym}_4)$ Lorentzian
+of signature $(-,+,+,+)$, and $H=\theta^*G$.
+Use the Levi--Civita connections $D^G,D^H$ of
+Theorem~\ref{sc:geometry:levi-civita}. For all smooth vector
+fields $X,Y$ on $V$ and all $v\in C^\infty(U;\mathbb R)$,
+\[
+ \theta_*(D^H_XY)=D^G_{\theta_*X}(\theta_*Y),\qquad
+ \operatorname{tr}_{H} D^H d(v\circ\theta)
+       =(\operatorname{tr}_{G}D^G dv)\circ\theta,\qquad
+ \operatorname{Ric}(H)=\theta^*\operatorname{Ric}(G).
+\]
+The pushforward at $\theta(p)$ is $d\theta_p$ applied to the vector
+at $p$. If the spatial blocks of $G,H$ are positive definite,
+the traces are the coordinate waves of \eqref{sc:wave:coordinate-wave}.
+\end{lemma}
+
+%% CITED st:fd029-7:compact | lemma "Compact closed bounded Euclidean sets" | S029-09.tex lines 722-726 | below the main theorem: yes
+\begin{lemma}[Compact closed bounded Euclidean sets]
+\citedlabel{st:fd029-7:compact}
+For every positive integer $d$, every closed bounded
+subset of Euclidean $\mathbb R^d$ is compact.
+\end{lemma}
+
+%% CITED st:fd031-1:solution | definition "Trajectories on time intervals" | S031-01.tex lines 833-842 | below the main theorem: yes
+\begin{definition}[Trajectories on time intervals]
+\citedlabel{st:fd031-1:solution}
+Let $m\ge1$ be an integer, $U\subset\mathbb R\times\mathbb R^m$
+open, $V:U\to\mathbb R^m$, and $I\subset\mathbb R$ a nonempty
+interval. A solution for $V$ on $I$ is a continuous
+$z:I\to\mathbb R^m$ such that $(t,z(t))\in U$ for all $t\in I$.
+If $I$ has more than one point, it also satisfies
+$z'(t)=V(t,z(t))$ within $I$ for every $t\in I$, with one-sided
+derivatives at included endpoints.
+\end{definition}
+
+%% CITED sc:optical:ODE-supplier | lemma "Dependence and continuation of ordinary trajectories" | S031-01.tex lines 1270-1339 | below the main theorem: yes
+\begin{lemma}[Dependence and continuation of ordinary trajectories]
+\citedlabel{sc:optical:ODE-supplier}
+Let $m\ge1$ be an integer, $U\subset\mathbb R\times\mathbb R^m$
+open and $V:U\to\mathbb R^m$. In (b), (d) and (e) assume that
+$V$ is smooth. Solutions are in the sense of
+Definition~\ref{st:fd031-1:solution}.
+Use the Euclidean vector norm and its induced derivative norms.
+\begin{enumerate}
+\item[(a)] (Integral inequality.) Let $t_1>0$, $A,K\ge0$ and
+$f,q\colon[0,t_1]\to\mathbb R$ be continuous and nonnegative.
+Use Lebesgue measure
+in the integrals and suppose
+\[
+ f(t)\leq A+\int_0^t\bigl(Kf(s)+q(s)\bigr)ds\qquad(0\le t\le t_1).
+\]
+Then $f(t)\le\bigl(A+\int_0^tq(s)\,ds\bigr)e^{Kt}$ for $0\le t\le t_1$.
+\item[(b)] (Lipschitz dependence.) Let $t_0\in\mathbb R$, $t_1>0$,
+$\epsilon\in\{1,-1\}$, and let $I_\epsilon$ be the closed interval
+with endpoints $t_0,t_0+\epsilon t_1$. Let $z_0\in\mathbb R^m$,
+$r\ge0$, and $\overline B=\overline B(z_0,r)$ with
+$Z=I_\epsilon\times\overline B\subset U$.
+Set $K=\max_Z|D_zV|$. If $z(\cdot,a),z(\cdot,b)$ are solutions on
+$I_\epsilon$ with $z(t_0,a)=a$, $z(t_0,b)=b$ and values in $\overline B$, then
+\begin{equation}
+ |z(t,a)-z(t,b)|\leq e^{K|t-t_0|}|a-b|\qquad(t\in I_\epsilon).
+ \citedlabel{sc:optical:ODE-Lipschitz}
+\end{equation}
+\item[(c)] (Dependence in a cylinder.) For this part let
+$k\in\{1,2,\ldots,\infty\}$, and assume only that $V$ is continuous
+on $U$ and that its spatial derivatives $D_z^jV$ exist and are
+continuous on $U$ for $1\le j\le k$ (every finite $j$ if $k=\infty$).
+Let $J_0=[t_-,t_+]$ with $t_-<t_+$, let $t_0\in J_0$, let
+$C\subset\mathbb R^m$ be compact and convex with $J_0\times C\subset U$,
+and let $W\subset\mathbb R^m$ be open. Assume each $a\in W$ has a
+solution $z(\cdot,a)$ on $J_0$ with $z(t_0,a)=a$ and values in $C$,
+and write $z:J_0\times W\to\mathbb R^m$ for the resulting family.
+Then $D_a^j z$ and $\partial_tD_a^j z$ exist and are continuous on
+$J_0\times W$ for $0\le j\le k$, with one-sided time derivatives at
+the endpoints. In particular $J(t,a)=D_a z(t,a)$ satisfies
+\[
+ \partial_tJ(t,a)=D_zV(t,z(t,a))\,J(t,a),\qquad J(t_0,a)=I .
+\]
+If $V$ is jointly $C^\ell$ on $U$, $\ell\in\{0,1,\ldots,\infty\}$,
+then $z$ is jointly $C^{\min(k,\ell+1)}$ on
+$(t_-,t_+)\times W$, with all ordered coordinate derivatives through that order existing
+and continuous up to the time endpoints, one-sided in time
+(use $\infty+1=\infty$).
+For an integer $d\ge1$, let $\Lambda_p\subset\mathbb R^d$ be open,
+$\overline B'\subset\Lambda_p$ a closed ball, and
+$V_p\in C^\infty(U\times\Lambda_p;\mathbb R^m)$. Use the above
+$J_0,C,W,t_0$. If for every $(a,\lambda)\in W\times\operatorname{int}\overline B'$
+there is a solution $z_p(\cdot,a,\lambda)$ on $J_0$ for the field
+$V_p(\cdot,\cdot,\lambda)$ with $z_p(t_0,a,\lambda)=a$ and
+values in $C$, the resulting family $z_p$ is jointly smooth
+in $(t,a,\lambda)$ on $(t_-,t_+)\times W\times\operatorname{int}\overline B'$,
+with all ordered coordinate derivatives continuous on the
+closed time slab and one-sided in time at the caps.
+\item[(d)] (Local in the initial point.) For every $(t_0,a_0)\in U$
+there are $\varepsilon,a'>0$ with
+$[t_0-\varepsilon,t_0+\varepsilon]\times\overline B(a_0,a')\subset U$.
+For each $a\in B(a_0,a'/2)$ there is a solution on
+$[t_0-\varepsilon,t_0+\varepsilon]$ with initial value $a$ at
+$t_0$ and values in $\overline B(a_0,a')$.
+\item[(e)] (Continuation.) Let $Q\subset U$ be compact. For
+finite $t_0<t_+$, every solution on $[t_0,t_+)$ with graph in $Q$
+extends to a solution on $[t_0,t_++\delta]$ for some $\delta>0$.
+For finite $t_-<t_0$, every solution on $(t_-,t_0]$ with graph
+in $Q$ extends to a solution on $[t_--\delta,t_0]$ for some $\delta>0$.
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:optical:maximal-flow | lemma "Regularity on the maximal flow domain" | S031-01.tex lines 1382-1412 | below the main theorem: yes
+\begin{lemma}[Regularity on the maximal flow domain]
+\citedlabel{st:optical:maximal-flow}
+Let $N\ge1$, let $D\subset\mathbb R\times\mathbb R^N$ be open, and
+let $k\in\{1,2,\ldots,\infty\}$. Suppose $V:D\to\mathbb R^N$ is
+continuous and for $1\le j\le k$ the derivatives $D_z^j V$
+exist in the spatial variable and are continuous on $D$ (every
+finite order if $k=\infty$). For every $(s,a)\in D$ there is a
+unique maximal $C^1$ solution of $z'(t)=V(t,z(t))$, $z(s)=a$,
+on an open interval $I(s,a)$ containing $s$, with $(t,z(t))\in D$.
+The set
+\[
+ \Omega=\{(t,s,a):(s,a)\in D,\ t\in I(s,a)\}
+\]
+is open. The solution map $\Phi(t,s,a)=z(t;s,a)$ is jointly $C^1$
+on $\Omega$. For each finite nonnegative integer $j\le k$, $D_a^j\Phi$ and
+$\partial_tD_a^j\Phi$ exist and are continuous there, with
+$D_a^0\Phi=\Phi$. In particular,
+\[
+ \partial_t\Phi(t,s,a)=V(t,\Phi(t,s,a)),\qquad
+ \partial_s\Phi(t,s,a)=-D_a\Phi(t,s,a)V(s,a).
+\]
+If $V$ is jointly $C^\ell$ on $D$,
+$\ell\in\{0,1,\ldots,\infty\}$, then $\Phi$ is jointly
+$C^{\min(k,\ell+1)}$ on $\Omega$, with $\infty+1=\infty$. A solution through $(s,a)$ on any
+nonempty interval with graph in $D$ is a restriction of the maximal
+one, including at any finite endpoints belonging to the interval.
+For fixed $t,s\in\mathbb R$, let
+$A_{t,s}=\{a:(t,s,a)\in\Omega\}$. Then
+$\Phi(t,s,\cdot):A_{t,s}\to A_{s,t}$ is a $C^k$ diffeomorphism
+of open sets, with inverse $\Phi(s,t,\cdot)$.
+\end{lemma}
+
+%% CITED st:coarea:conventions | definition "Conventions" | S032-01.tex lines 601-665 | below the main theorem: yes
+\begin{definition}[Conventions]\citedlabel{st:coarea:conventions}
+\begin{enumerate}
+\item[(C1)] A smooth manifold of dimension $m\ge1$ has a Hausdorff
+second-countable topology and a maximal atlas of homeomorphisms
+$x:U\to x(U)$ from open subsets onto open subsets of $\mathbb R^m$,
+with $C^\infty$ transition maps. Where a manifold with boundary is
+allowed, use relatively open subsets of a closed half-space as
+chart images, with $C^k$ maps defined by local $C^k$ extension.
+The Borel $\sigma$-algebra is used on the manifold and on each
+subspace. The tangent space in a chart has basis $(\partial_i)_{i=1}^m$,
+with transition the differential of the coordinate change. Tensor
+fields are sections of the finite tensor powers of these spaces and
+their duals, with $C^k$ coordinate components for fields of class $C^k$.
+A metric $g$ is a smooth symmetric $(0,2)$ tensor with each matrix
+$(g_{ij})=(g(\partial_i,\partial_j))$ invertible. It is Riemannian
+if these matrices are positive definite. Write $(g^{ij})=(g_{ij})^{-1}$.
+For real $C^1$ functions $f,h$ the gradient is the unique vector
+field satisfying $g(\operatorname{grad}_gf,X)=df(X)$. Multiplication
+of the matrix equation by $(g^{ij})$ gives
+$\operatorname{grad}_gf=g^{ij}\partial_j f\,\partial_i$ and
+\begin{equation}\citedlabel{st:coarea:gradient-pairing}
+ g(\operatorname{grad}_gf,\operatorname{grad}_gh)
+     =g^{ij}\partial_if\,\partial_jh .
+\end{equation}
+For Riemannian $g$ write $\nabla f=\operatorname{grad}_gf$ and
+$|X|_g=\sqrt{g(X,X)}$. For complex tensors use the Hermitian pairing
+linear in the first entry, contracting $F\otimes\overline G$ with
+$g$ in vector slots and $g^{-1}$ in covector slots. For Riemannian
+$g$ the tensor norm is the square root of the self-pairing, equivalently
+the square root of the sum of squared component moduli in a real
+$g$-orthonormal basis.
+The symbols $\nabla_XY$ for Riemannian $g$ and $\mathbf D_XY$ for a
+Lorentzian spacetime metric denote the Levi-Civita connection of
+Theorem~\ref{sc:geometry:levi-civita}, applied up to the boundary
+by its coordinate formula when there is a boundary. For a $C^1$
+field $V$, write $\operatorname{Div}_gV$ for $\operatorname{tr}(DV)$,
+also $\operatorname{div}_gV$ in the Riemannian case.
+Its chart expression is \eqref{sc:geometry:divergence}.
+\item[(C2)] For a manifold $M$ without boundary, an embedded
+$k$-dimensional submanifold $S\subset M$, $1\le k\le m$, is a
+subspace with a slice chart at every $p\in S$. In such a chart
+$z:V\to z(V)$, $z(V\cap S)=z(V)\cap(\{c\}\times\mathbb R^k)$
+for some $c\in\mathbb R^{m-k}$. Use the last $k$ coordinates
+as charts on $S$. On overlaps their transition maps are obtained
+by inserting the constant coordinates, applying the smooth
+ambient transition, and projecting. Their inverse maps come
+from the reverse ambient transitions by the same construction.
+The induced tensor $g_S$ has the entries
+$g(\partial_{z^a},\partial_{z^b})$ for $a,b>m-k$.
+\item[(C3)] Measures are positive Borel measures. Nonnegative
+integrals take values in $[0,\infty]$ with $0\cdot\infty=0$.
+Lebesgue measure is normalized by Euclidean box volume. For complex
+integrals we require an absolutely integrable Borel representative.
+For an iterated integral of such a function, take the inner
+Bochner integral on the Borel set of parameters with finite
+absolute integral and assign zero elsewhere. The nonnegative
+disintegration assertions include Borel measurability of the
+inner integrals and imply that this assignment is on an outer
+null set.
+\item[(C4)] For a measure $\nu$, a real $C^1$ field $X$ and a real
+Borel function $\delta$, the notation $X^*_\nu=-X-\delta$ means
+$\int fXh\,d\nu=-\int h(Xf+\delta f)\,d\nu$ for all test pairs
+in the specified class, with both integrands integrable.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:fd034-5:curves | definition "Temporal manifolds and directed curves" | S034-07.tex lines 7-35 | below the main theorem: yes
+\begin{definition}[Temporal manifolds and directed curves]
+\citedlabel{st:fd034-5:curves}
+Use smooth Hausdorff second-countable real $d$-manifolds, $d\ge1$,
+with the boundary chart and tangent space conventions of
+Definition~\ref{st:coarea:conventions}(C1). A temporal manifold here
+has a smooth symmetric metric of signature $(-,+,\ldots,+)$,
+a time orientation, and a smooth clock $t:M\to\mathbb R$ with
+past timelike gradient, defined by $g(\nabla t,\cdot)=dt$.
+When the boundary is nonempty it is spacelike, $t$ is constant
+on it, and every nonzero future causal vector there has positive
+inward coordinate component. The future causal cone at $x$ is
+$\{w:g_x(w,w)\le0,\ g_x(w,-\nabla t_x)\le0\}$, including zero.
+The future timelike cone uses both strict inequalities.
+The past cones are the negatives of these cones.
+
+A directed Lipschitz arc is a continuous map $c:[a,b]\to M$,
+$a,b\in\mathbb R$, $a\le b$, locally Lipschitz in chart coordinates
+on relative parameter neighbourhoods, with derivative in the
+chosen closed causal cone a.e.\ for Lebesgue measure. For a
+piecewise smooth causal or timelike curve require $a<b$ and a
+finite subdivision into positive-length closed intervals.
+On each interval the map is smooth up to both ends, with nonzero
+one-sided tangents there and nonzero tangents in the interior, in
+the indicated causal or timelike cone. Write $p\le q$ for equality
+or existence of such a future causal curve from $p$ to $q$ and
+$p\ll q$ for existence of such a future timelike curve. Both curve
+definitions restrict to any specified subset by taking the image
+there. The norms in real coordinate spaces below are Euclidean.
+\end{definition}
+
+%% CITED st:fd034-5:curve-calculus | lemma "Smooth tests of a Lipschitz arc" | S034-07.tex lines 140-154 | below the main theorem: yes
+\begin{lemma}[Smooth tests of a Lipschitz arc]
+\citedlabel{st:fd034-5:curve-calculus}
+Let $A\subset\mathbb R^d$ be open with $d\ge1$, let
+$m\in\mathbb N$, let $f:A\to\mathbb R^m$ be $C^1$,
+and let $c:[a,b]\to A$ be locally
+Lipschitz on the compact interval $a\le b$. Both $c$ and $f\circ c$
+are Lipschitz on $[a,b]$. For $a\le u\le v\le b$,
+\[
+ f(c(v))-f(c(u))=\int_u^v Df(c(s))c'(s)\,ds,
+\]
+where the integrand is taken in its a.e.\ sense. The same holds
+if $c$ has image on an included side of $A$ and $f$ is the
+ambient extension. Piecewise smooth curves of
+Definition~\ref{st:fd034-5:curves} are locally Lipschitz in charts.
+\end{lemma}
+
+%% CITED st:fd034-5:geodesic-data | definition "Data for an affine geodesic chart" | S034-07.tex lines 223-257 | below the main theorem: yes
+\begin{definition}[Data for an affine geodesic chart]
+\citedlabel{st:fd034-5:geodesic-data}
+Let $A\subset\mathbb R^d$ be open, $d\ge1$, and let $g$ be a
+smooth symmetric nondegenerate metric on $A$.
+An affine geodesic is a smooth curve satisfying
+$x''=-\Gamma(x)(x',x')$, where $\Gamma$ is the Levi--Civita
+array, and derivatives at included endpoints are within the
+interval. For an open $B\subset A$, geodesic chart data consist
+of an open $D\subset B\times\mathbb R^d$, an open set
+$J\subset\mathbb R\times D$ containing $[0,1]\times D$, and
+a smooth $\eta:J\to A$. For $(x,v)\in D$, the curve
+$\eta_{x,v}:s\mapsto\eta(s,x,v)$ is an affine geodesic on the
+time component containing $[0,1]$, with initial values $x,v$.
+Require its image on $[0,1]$ to lie in $B$. The map
+\[
+ E:D\to B\times B,\qquad E(x,v)=(x,\exp_x(v)),\qquad
+ \exp_x(v)=\eta_{x,v}(1)
+\]
+is required to be a smooth diffeomorphism. Write
+$E^{-1}(x,y)=(x,\ell(x,y))$. Require that every affine geodesic
+$[0,1]\to B$ from $x$ to $y$ equals $\eta_{x,\ell(x,y)}$ and
+that $\ell(x,x)=0$ and $D_y\ell(x,x)=I$ for $x\in B$.
+
+A temporal affine chart consists of these data and a time
+orientation and smooth function $t:A\to\mathbb R$ of past
+timelike gradient for $g$, where $g$ has signature $(-,+,\ldots,+)$.
+For $a\in B$ and a direction $\sigma\in\{1,-1\}$ (future for
+$1$, past for $-1$), choose a Lorentz orthonormal basis of
+$T_a A$ whose time vector is timelike in that direction.
+The radial coordinates $(v^0(y),\boldsymbol v(y))$ of $y\in B$
+are the coefficients of $\ell(a,y)$ in that basis. Write
+$r(y)=|\boldsymbol v(y)|$ and $f(y)=r(y)-v^0(y)$. The strict
+radial cone is $f<0$ and the nonvertex radial null side is
+$v^0=r>0$.
+\end{definition}
+
+%% CITED st:fd034-5:affine | lemma "Affine rescaling and invariants" | S034-07.tex lines 260-270 | below the main theorem: yes
+\begin{lemma}[Affine rescaling and invariants]
+\citedlabel{st:fd034-5:affine}
+Let $g$ be a smooth symmetric nondegenerate metric on an
+open $A\subset\mathbb R^d$, $d\ge1$. Let $\xi:I\to A$ be
+an affine geodesic on an interval $I$ with at least two points.
+For $h,k\in\mathbb R$ and any interval $I'$ with at least two
+points such that $k+hI'\subset I$, $s\mapsto\xi(k+hs)$ is
+affine on $I'$ with velocity $h\xi'(k+hs)$. The squared speed
+$g_\xi(\xi',\xi')$ is constant on $I$, and a zero velocity
+at any parameter forces the whole curve to be constant.
+\end{lemma}
+
+%% CITED st:fd034-5:radial-direction | lemma "Direction and clock of an affine segment" | S034-07.tex lines 393-406 | below the main theorem: yes
+\begin{lemma}[Direction and clock of an affine segment]
+\citedlabel{st:fd034-5:radial-direction}
+Let $A\subset\mathbb R^d$, $d\ge1$, be open with a smooth
+metric of signature $(-,+,\ldots,+)$ and a smooth clock
+$t:A\to\mathbb R$ of past timelike gradient for the given
+orientation. Let $\xi:[a,b]\to A$, $a<b$, be an affine
+geodesic. If its initial velocity is zero, it is constant.
+If its initial velocity is nonzero causal, it has nonzero
+causal velocity of the same direction and squared length
+everywhere. Its clock values lie between its two endpoint
+clock values, and the clock is strictly monotone. In particular
+if both endpoints lie in $\{t\ge k\}$ for $k\in\mathbb R$, so
+does the segment, for either causal direction or zero velocity.
+\end{lemma}
+
+%% CITED st:fd034-5:relative-chart | lemma "Relative affine geodesic charts" | S034-07.tex lines 695-707 | below the main theorem: yes
+\begin{lemma}[Relative affine geodesic charts]
+\citedlabel{st:fd034-5:relative-chart}
+Let $(M,g,t)$ be a temporal manifold of
+Definition~\ref{st:fd034-5:curves}. For every $o\in M$ and
+neighbourhood $O$ of $o$, there is an open neighbourhood
+$U\subset O$ of $o$ with coordinates $(\tau,z)$ centred at $o$,
+$\tau=t-t(o)$. The image of $U$ is $B$ at an interior point
+and $B\cap\{t\ge t(o)\}$ at a boundary point, where $B$ is an
+open ball about zero. The chart metric and clock, extended
+smoothly to an ambient open set at a face, give temporal
+affine chart data on $B$ as in
+Definition~\ref{st:fd034-5:geodesic-data}.
+\end{lemma}
+
+%% CITED st:registration:smooth-causality:local | lemma "Local causality for a smooth temporal function" | S034-07.tex lines 922-951 | below the main theorem: yes
+\begin{lemma}[Local causality for a smooth temporal function]
+\citedlabel{st:registration:smooth-causality:local}
+Let $(M,g,t)$ be a temporal manifold of
+Definition~\ref{st:fd034-5:curves}, with relations $\le,\ll$
+as defined there. Every point admits arbitrarily small
+relative charts $U$ as in Lemma~\ref{st:fd034-5:relative-chart}.
+In the full open chart each ordered pair is joined by a unique
+affine geodesic on $[0,1]$ in the chart, with initial velocity
+smooth in the ordered pair. At a boundary point $U$ is the
+intersection of the full chart in a smooth extension with $M$.
+
+For $p,q\in U$, a future directed Lipschitz arc from $p$ to $q$
+in $U$ exists exactly when $\exp_p^{-1}(q)$ belongs to the
+closed future cone including zero. The open future timelike
+cone characterizes piecewise smooth timelike reachability in
+$U$. In both cases the corresponding radial geodesic lies in
+$U$, allowing the constant geodesic for the closed cone.
+The radial null sides are smooth away from their vertices
+and cut spacelike coordinate slices transversely. In particular
+a truncation between such coordinate levels has smooth null
+sides up to the cuts away from the vertices. These chart
+descriptions hold for both time directions.
+
+The relation $\ll$ is relatively open in $M\times M$. For any
+$p,q,r\in M$, each of $p\ll q\le r$ and $p\le q\ll r$ implies
+$p\ll r$. For any $p\in M^\circ$ and neighbourhood $O$ of $p$,
+there is an open neighbourhood $V\subset O$ of $p$ such that
+every causal curve with endpoints in $V$ stays in $V$ and
+hence in $O$. Both containments also hold for directed Lipschitz arcs.
+\end{lemma}
+
+%% CITED st:fe034-3:temporal-product | lemma "Temporal data of a smooth product" | S034-07.tex lines 972-999 | below the main theorem: yes
+\begin{lemma}[Temporal data of a smooth product]
+\citedlabel{st:fe034-3:temporal-product}
+Let $0<b<\infty$ and let $M$ be a nonempty smooth Hausdorff
+second-countable four-manifold with boundary, with smooth time-oriented
+Lorentzian metric $g$ of signature $(-,+,+,+)$. Use
+Definition~\ref{st:coarea:conventions}(C1) at faces.
+Let $t:M\to\mathbb R$ be smooth with values in $J=[0,b)$,
+past timelike gradient and $t^{-1}(0)=\partial M$.
+Let $\Sigma$ be a connected smooth boundaryless three-manifold and
+$X:J\times\Sigma\to M$ a smooth diffeomorphism with $t(X(s,z))=s$.
+Require orthogonality in the following form for every $s,z$ and
+$v\in T_z\Sigma$, using the right time derivative at zero.
+\[
+ g_{X(s,z)}\bigl(\partial_s X(s,z),d(X(s,\cdot))_z v\bigr)=0 .
+\]
+
+Then $J$ is a forward clock interval, $t(M)=J$, and $(M,g,t)$
+is both a temporal spacetime with smooth normal product $X$ in
+Definition~\ref{st:classical-assembly:setting} and a temporal
+manifold in Definition~\ref{st:fd034-5:curves}.
+The future unit normal at zero points inward. At every $s\in J$
+the corestriction $X_s$ is a diffeomorphism onto the full clock
+fibre, and $\partial_sX=(nT)\circ X$ in the ambient tangent spaces.
+For $0<d<b$, the restriction to $M_d=t^{-1}([0,d])$ with the
+restricted product satisfies (P1) and (P3) of
+Definition~\ref{st:registration:slab} over $[0,d]$. The inclusion
+$M_d\to M$ identifies the tangent spaces and the oriented cones.
+\end{lemma}
+
+%% CITED st:registration:smooth-causality:compact-pasts | theorem "Compact pasts on a smooth Cauchy slab" | S034-07.tex lines 1090-1119 | below the main theorem: yes
+\begin{theorem}[Compact pasts on a smooth Cauchy slab]
+\citedlabel{st:registration:smooth-causality:compact-pasts}
+Let $M$ be a smooth Hausdorff second-countable four-manifold with
+boundary in Definition~\ref{st:coarea:conventions}(C1), with smooth
+time-oriented Lorentzian metric $g$ of signature $(-,+,+,+)$.
+Let $0<b<\infty$ and let $t:M\to\mathbb R$ be smooth with values in
+$[0,b)$, past timelike gradient and $L=t^{-1}(0)=\partial M$.
+Assume there is a smooth diffeomorphism
+$X:[0,b)\times\Sigma\to M$, where $\Sigma$ is a connected smooth three-manifold without boundary,
+$t(X(s,z))=s$, and the ambient velocity $\partial_s X$ is future timelike and
+orthogonal to the leaves $t^{-1}(s)$. Let $\gamma$ be a
+smooth Riemannian metric on $\Sigma$ with complete length distance.
+When $M$ is nonempty, use Lemma~\ref{st:fe034-3:temporal-product}
+and assume every inextendible piecewise $C^1$ causal curve in
+Definition~\ref{st:classical-assembly:setting}(1),(2)
+meets every leaf $t^{-1}(s)$ for $0\le s<b$.
+Use $\le,\ll$ of Definition~\ref{st:fd034-5:curves} for future
+piecewise smooth causal and timelike reachability, respectively,
+including the diagonal only in $\le$ (both relations empty on
+the empty manifold).
+Then $\le$ is closed in $M\times M$, and for each compact
+$K\subset M$ the set
+\[
+ J^-(K)=\{p\in M:\ p\le q\text{ for some }q\in K\}
+\]
+is compact. Write $J^-(p)=J^-(\{p\})$ and $I^-(p)=\{x:x\ll p\}$.
+If $J^-(p)\subset O$ with $O$ open in $M$, then
+$J^-(q)\subset O$ for all $q$ in a neighbourhood of $p$.
+If $p,r$ are interior points with $I^-(p)=I^-(r)$, then $p=r$.
+\end{theorem}
+
+%% CITED st:zp-s208:intervals | definition "Time intervals" | S208-01.tex lines 24-80 | below the main theorem: yes
+\begin{definition}[Time intervals]
+\citedlabel{st:zp-s208:intervals}
+An interval is a set $J\subseteq\mathbb R$ with the order-convexity
+field $[a,b]\subseteq J$ for $a,b\in J$, $a\le b$.
+Write $J$ also for its point subtype, with real coordinate
+$\rho_J:J\to\mathbb R$ and the subspace topology.
+A time interval is such a record with two points $a_0<b_0$ in $J$.
+A forward clock interval is a time interval with fields
+$0\in J$, $J\subseteq[0,\infty)$ and $b\in J$ for some $b>0$.
+A curve domain is a time interval. A chart window in $J$ is a
+nonempty order-convex subset that is open in the subtype $J$.
+
+For a nonempty interval, write $J^{\rm e}$ for its image
+under $\mathbb R\to\mathrm{EReal}$ and set
+$\ell_J=\inf J^{\rm e}$ and $u_J=\sup J^{\rm e}$ in $\mathrm{EReal}$.
+The attained lower and upper ends are the subtypes of $J$
+defined by $(\rho_J(s):\mathrm{EReal})=\ell_J$ and
+$(\rho_J(s):\mathrm{EReal})=u_J$, respectively.
+Write $\operatorname{Ends}(J)$ for the union of their images in
+$\mathbb R$. For $s$ in a time interval the time charts are
+as follows.
+\begin{enumerate}
+\item If $a<s<b$ with $a,b\in J$, use $\rho_J$ on $(a,b)$.
+\item At the attained lower end $a$, take any $b\in J$ with
+$b>a$ and use $s\mapsto\rho_J(s)-a$ on $[a,b)$.
+\item At the attained upper end $b$, take any $a\in J$ with
+$a<b$ and use $s\mapsto b-\rho_J(s)$ on $(a,b]$.
+\end{enumerate}
+All the charts are homeomorphisms onto real open intervals or
+relatively open intervals in $[0,\infty)$. A point that is neither
+an attained minimum nor an attained maximum has a smaller and a
+larger member of $J$, so these charts cover. Their inverses are affine
+with slope $1$ or $-1$ and the transitions are compositions of
+these affine maps. Use these charts with the local smooth extension
+convention at faces. The real time tangent of value $1$ under
+$d\rho_J$ has inward coordinate $1$ at the lower end and $-1$
+at the upper end.
+
+In formulas on a subtype write $s$ also for $\rho_J(s)$.
+An inclusion $U\subseteq J$ uses the map of point subtypes
+preserving this real coordinate. In particular a time $s:U$
+indexes the fibre at its image in $J$.
+
+At a missing finite lower or upper end $a$, use the right or left
+neighbourhood filter of $a$ in $\mathbb R$, restricted to $J$ and
+viewed on the point subtype. Its bases are $J\cap(a,a+\varepsilon)$
+and $J\cap(a-\varepsilon,a)$, respectively, for $\varepsilon>0$.
+At $-\infty$ and $+\infty$ use the restrictions of
+\mathlib{Filter.atBot} and \mathlib{Filter.atTop}, with bases
+$J\cap(-\infty,b)$ and $J\cap(b,\infty)$, respectively,
+for $b\in\mathbb R$. These filters are nontrivial. For example,
+if $a$ is a missing finite upper end, every member is below $a$
+and $a-\varepsilon$ cannot be an upper bound. At a missing finite
+lower end $a+\varepsilon$ cannot be a lower bound. At an infinite
+end the corresponding real bounds fail for every $b$. Thus every
+basic set is nonempty, and two such sets contain the narrower one.
+\end{definition}
+
+%% CITED st:classical-assembly:setting | definition "Temporal spacetime, causal curves and normal parametrizations" | S208-01.tex lines 84-211 | below the main theorem: yes
+\begin{definition}[Temporal spacetime, causal curves and normal parametrizations]
+\citedlabel{st:classical-assembly:setting}
+Let $J$ be a forward clock interval of
+Definition~\ref{st:zp-s208:intervals}, and let $\mathcal M$ be a
+Hausdorff second-countable smooth four-manifold, possibly with boundary
+as in Definition~\ref{st:coarea:conventions}(C1).
+Let $\mathbf g$ be a smooth Lorentzian metric of signature $(-,+,+,+)$
+on $\mathcal M$. A temporal clock is a real-valued $C^1$ function
+$t:\mathcal M\to\mathbb R$ with image $J$, with timelike Lorentzian
+gradient $\operatorname{grad}_{\mathbf g}t$ at every point, and such that
+\[
+ \partial\mathcal M=\bigcup_{s\in\operatorname{Ends}(J)} t^{-1}(s).
+\]
+For each $s:J$ the full level is the subtype
+$\Sigma_s=\{p\in\mathcal M:t(p)=\rho_J(s)\}$, with subspace topology
+and inclusion $j_s(p)=p$. Require it to be a smooth embedded
+boundaryless spacelike three-manifold. Its charts are the spatial
+coordinates $z$ in a smooth flattening chart $(u,z)$ with
+$u=c$ on the level. At an attained end use an ambient face chart
+with $c=0$ and first coordinate inward. In these charts the
+tangent inclusion $(dj_s)_p:T_p\Sigma_s\to T_{j_s(p)}\mathcal M$
+is $v\mapsto(0,v)$. A temporal spacetime is
+$(\mathcal M,\mathbf g,t)$ with these fields.
+At $p\in\mathcal M$ the future timelike cone consists of
+$V\in T_p\mathcal M$ with $\mathbf g_p(V,V)<0$ and
+$\mathbf g_p(-\operatorname{grad}_{\mathbf g}t(p),V)<0$.
+If an independent time orientation is supplied, require its future
+timelike cone to equal this cone at every point.
+Define the lapse $n:\mathcal M\to\mathbb R_{>0}$, the future unit
+timelike section $T$ of $T\mathcal M$, and the leaf metric $g_s$ by
+\[
+ n=(-\mathbf g(\operatorname{grad}_{\mathbf g}t,
+                      \operatorname{grad}_{\mathbf g}t))^{-1/2},
+ \qquad T=-n\operatorname{grad}_{\mathbf g}t,\qquad
+ g_s=j_s^*\mathbf g.
+\]
+Write $\bar t:\mathcal M\to J$ for the corestriction of $t$.
+At $p:\Sigma_s$ we have
+\[
+ \operatorname{im}(dj_s)_p=\ker dt_{j_s(p)}.
+\]
+Indeed $t\circ j_s$ is constant with value $\rho_J(s)$, and
+the two spaces have dimension three by injectivity of $dj_s$
+and $dt\ne0$. In a smooth chart flattening that
+leaf to a coordinate plane $u=0$, the gradient of $u$ on the plane
+is timelike since the normal line is timelike. At an ambient cap
+one uses the boundary defining coordinate for $u$, since the
+boundary equality makes the cap the whole boundary locally.
+The future unit normalization of $\operatorname{grad}_{\mathbf g}u$
+is smooth on the plane: its sign is locally constant by the
+continuous time orientation, and the normalization is smooth where
+$-\mathbf g(\operatorname{grad}_{\mathbf g}u,
+\operatorname{grad}_{\mathbf g}u)>0$, by the smooth inverse metric
+of Lemma~\ref{st:fm029-1:calculus-bridges}(1),
+\mathlib{Real.contDiffAt_sqrt} and \mathlib{ContDiffAt.inv}.
+In fact the sign is determined by the sign of the continuous,
+nonzero scalar $\mathbf g(\operatorname{grad}_{\mathbf g}u,T)$
+on the level. The resulting normalized section equals $T\circ j_s$
+by uniqueness of the future unit vector in the normal line.
+Write $\mathbf D$ for the ambient Levi--Civita connection.
+The leafwise second form is the smooth covariant two-tensor
+$k_s(Y,Z)=-\mathbf g(\mathbf D_Y(T|_{\Sigma_s}),Z)$, using ambient
+covariant differentiation of the section along $j_s$. Here
+$Y,Z\in T_p\Sigma_s$ are inserted via $dj_s$. The smooth local unit
+normal just constructed extends the section by the normalized
+gradient of $u$ on a small chart with the chosen sign. At a cap
+use smooth metric and coordinate germs for this extension.
+If two local smooth extensions of the section are used, choose a
+smooth leaf curve with initial velocity $Y$ in a leaf chart.
+The extensions agree on this curve. At an interior leaf the locality
+clause of Theorem~\ref{sc:geometry:levi-civita} gives the same
+derivative. At a cap \eqref{sc:geometry:covariant-vector} gives the
+derivative of the components along the curve plus the same
+Christoffel term. Both depend only on the common section.
+This realizes the embedding, normal orientation and second form
+of Definition~\ref{st:geometry:hypersurface-def} on each leaf.
+\begin{enumerate}
+\item A causal curve is a continuous map $\gamma:I_\gamma\to\mathcal M$
+on a curve domain. Each compact subinterval of positive length admits
+a finite subdivision into closed intervals of positive length on which
+$\gamma$ is $C^1$. All derivatives on the pieces, including the
+within-derivatives at their endpoints, are nonzero causal vectors
+of one common direction, future for the entire curve or past for
+the entire curve. Here causal means $\mathbf g(V,V)\le0$ and the
+future cone consists of such $V\ne0$ with $\mathbf g(T,V)<0$.
+When the curve crosses a join both within-derivatives are used.
+\item A future-directed causal curve is inextendible if at each
+missing endpoint there is no $p\in\mathcal M$ such that
+$\gamma$ tends to $p$ along the corresponding domain filter of
+Definition~\ref{st:zp-s208:intervals}, and at each attained
+endpoint its state belongs to $\partial\mathcal M$. The
+inextendibility test for a past-directed curve uses the
+future-directed curve $\sigma\mapsto\gamma(-\sigma)$ on
+$-I_\gamma$. Negation takes the witnesses $a_0<b_0$ to
+$-b_0<-a_0$, preserves intervals with their order reversed,
+and interchanges the lower and upper filter bases, including
+the two infinite ends. Reversing each piece negates its velocity.
+A leaf at $s:J$ is Cauchy if for every inextendible causal curve
+there exists exactly one $\sigma\in I_\gamma$ with
+$t(\gamma(\sigma))=\rho_J(s)$.
+\item For a smooth boundaryless three-manifold $\Sigma$, a normal
+parametrization is a homeomorphism $X:J\times\Sigma\to\mathcal M$
+such that $t\circ X=\rho_J\circ\mathrm{pr}_1$, each ambient map
+$X_s^{\rm amb}=X(s,\cdot):\Sigma\to\mathcal M$ is a smooth
+immersion, and
+\[
+ \partial_s X(s,x)=n(X(s,x))T(X(s,x))\in T_{X(s,x)}\mathcal M .
+\]
+Here $\partial_s X(s,x)$ is the derivative of the path with
+$x$ fixed, evaluated on the real time tangent specified in
+Definition~\ref{st:zp-s208:intervals}. In product charts all
+spatial partial derivatives of the coordinate functions of $X$,
+including order zero, are continuous in $(s,x)$ and their first
+time partials exist and are continuous. At an included time endpoint
+time derivatives are within-derivatives. Write
+$X_s:\Sigma\to\Sigma_s$ for the corestriction
+$x\mapsto (X(s,x),t(X(s,x))=\rho_J(s))$.
+In a flattening chart its coordinates are the spatial projection
+of $X_s^{\rm amb}$, so it is smooth even for a $C^1$ clock.
+Put $G(s)=X_s^*g_s$, $\kappa(s)=X_s^*k_s$ and
+$n(s)=n\circ j_s\circ X_s$.
+A smooth normal product has $X$ jointly smooth in the time and
+spatial charts with the smooth extension convention at included
+endpoints. The parametrization condition also applies with the same
+formulas on other real intervals containing two points whenever
+the real clock, leafwise lapse and normal fields are given there.
+\end{enumerate}
+\end{definition}

@@ -1,0 +1,306 @@
+\section{Tangential adjoints and the double-divergence identities}
+\label{repair:initial-dd:section}
+
+For two directions $\omega,\omega'$ of the initial phase the section proves exact integration-by-parts identities along $X=N'-sN$, $Y=N-sN'$ and $N$, expands the resulting coefficients exactly, and derives from them, under displayed coefficient and cap inputs, the separated-radial pair kernel \eqref{repair:initial-dd:radial-kernel} for cap pieces of $M$ and $T_b$.
+
+\subsection{Two exact adjoints and a finite divergence formula}
+\label{repair:initial-dd:exact}
+
+\begin{definition}[Two foliations and their tangential fields]\label{st:initial-dd:setting}
+The data of this setting are an open $\Omega\subset\mathbb R^3$, a
+$C^2$ metric $g$ (a positive definite symmetric matrix at each point),
+two real phases as in (1)--(2), and positive real frequencies as in (3).
+Use Cartesian tangent fibres $\mathbb R^3$ with the inner product
+$V\cdot W=g(V,W)$ and norm $|V|$. Put $J=\sqrt{\det g}$ and
+$d\mu_g=J\,dx$. For a real scalar $f$ its gradient is $g^{-1}df$. The connection
+is given by the Christoffel symbols
+\[
+ \Gamma^k_{ij}=\tfrac12\sum_m g^{km}
+ (\partial_i g_{jm}+\partial_jg_{im}-\partial_mg_{ij}),
+ \qquad \operatorname{div}V=\sum_j(\nabla_{\partial_j}V)^j.
+\]
+The two Christoffel terms with lower indices $(i,j)$ and $(i,k)$
+give $\partial_i g_{jk}=\sum_m(\Gamma^m_{ij}g_{mk}+
+\Gamma^m_{ik}g_{jm})$. After multiplying by $g$ each contributes
+$\partial_i g_{jk}/2$, and the other four terms cancel in pairs.
+By the product rule this is metric compatibility for $C^1$ fields.
+Write $Vf=df(V)$ for a real tangent vector, and, for $C^2$ scalar $f$,
+$\nabla^2f(V,W)=V(Wf)-(\nabla_VW)f$. Complex scalar functions
+use the real differential with values in $\mathbb C$; their gradient
+and Hessian are the componentwise extensions of the real operations.
+Complex fields are pairs of real fields and their divergence is
+componentwise; in particular
+$\operatorname{div}(FV)=dF(V)+F\operatorname{div}V$ for $C^1$ data.
+Every bilinear two-tensor $T$ defines $TV=(T(V,\cdot))^\sharp$ by
+raising the remaining index with $g^{-1}$ and
+$\operatorname{tr}T=\operatorname{tr}_gT$. Tensor norms with $g$ use
+squared component moduli summed over orthonormal indices, except
+for the explicitly defined directional supremum below. The support of an amplitude
+or field on an open set is the relative closure of its nonzero set.
+Compact support in an open subset permits zero extension to $\Omega$.
+\begin{enumerate}
+\item (One phase.) For $u\in C^3(\Omega)$ with $\nabla u\ne0$ put
+\[
+a=|\nabla u|^{-1},\quad N=a\nabla u,\quad \ell=\log a,\quad \Pi V=V-(V\cdot N)N,\quad \nabla_Pf=\Pi\nabla f,\quad P_c=\{u=c\},
+\]
+\[
+\theta(V,W)=g(\nabla_{\Pi V}N,\Pi W),\qquad \alpha=\nabla_NN,\qquad |\nabla_P\nabla f|=\sup\{|\nabla^2f(V,W)|:|V|=|W|=1,\ W\cdot N=0\}.
+\]
+At $x\in P_c$ choose a coordinate $j$ with $\partial_j u(x)\ne0$.
+Replacing $x^j$ by $u$ and keeping the other coordinates gives
+an invertible derivative (its determinant is $\partial_j u(x)$).
+Extend this coordinate map by arbitrary values outside $\Omega$;
+it is still $C^3$ in a neighborhood of $x$. The $C^3$ inverse
+function theorem
+(\mathlib{Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff})
+gives local level coordinates. Differentiating the level
+coordinate gives $T_xP_c=\ker d u_x=N_x^\perp$, since
+$d u_x(V)=a^{-1}g(N,V)$. On this plane $\Pi$ is the identity,
+so the displayed $\theta$ restricts to the leaf second fundamental
+form; $\Pi N=0$ makes both normal slots zero. Its ambient
+$g$-trace agrees with its leaf trace by using a leaf orthonormal
+basis together with $N$. An empty level has no tangent fibres.
+\item (Two phases.) For a second phase $u'\in C^3(\Omega)$ with $\nabla u'\ne0$ the objects of (1) are $a',N',\ell',\Pi',\nabla_{P'},\theta',\alpha'$, and
+\[
+\begin{gathered}
+s=N\cdot N',\quad h=1-s^2,\quad \sigma=1-s,\quad
+X=N'-sN,\quad Y=N-sN',\\
+\delta=\theta'-\theta,\quad U=\{x\in\Omega:h(x)>0\}.
+\end{gathered}
+\]
+\item (Frequencies.) For $\lambda,\lambda'>0$: $\Phi=\lambda u-\lambda'u'$ and $Z=\lambda-\lambda'as/a'$.
+\item (Exchange.) The exchange $(u,\lambda)\leftrightarrow(u',\lambda')$ maps $N,a,\ell,\theta,\alpha,X$ to $N',a',\ell',\theta',\alpha',Y$ and back, fixes $s,h,\sigma$, and maps $\Phi\mapsto-\Phi$, $\delta\mapsto-\delta$.
+\end{enumerate}
+\end{definition}
+\uses{\mathlib{Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff}
+ (local coordinates for the regular levels).}
+
+\begin{lemma}[Algebra of $X$ and $Y$]\label{st:initial-dd:frame}
+Assume Definition~\ref{st:initial-dd:setting}. On $\Omega$:
+\begin{align*}
+&X\cdot N=0,\quad Y\cdot N'=0,\quad Y\cdot N=X\cdot N'=h,\\
+&Y=hN-sX,\quad X=hN'-sY,\quad X+Y=\sigma(N+N'),\\
+&|X|^2=|Y|^2=h,\quad X\cdot Y=-sh,\quad h=\sigma(1+s),\quad \sigma=\tfrac12|N-N'|^2,\\
+&Xu=0,\quad Xu'=h/a',\quad Yu'=0,\quad Yu=h/a,\\
+&\theta N'=\theta X,\quad \theta Y=-s\,\theta X,\quad \theta(Y,Y)=s^2\theta(X,X),\\
+&\theta'N=\theta'Y,\quad \theta'X=-s\,\theta'Y,\quad \theta'(X,X)=s^2\theta'(Y,Y),\\
+&\delta(N,X)=-s\,\theta'(Y,Y),\quad
+ \delta(Y,N)=\theta'(Y,Y),\quad \delta(Y,N')=s\,\theta(X,X).
+\end{align*}
+\end{lemma}
+\uses{Definition~\ref{st:initial-dd:setting} ($|N|=|N'|=1$, $\theta(N,\cdot)=0$, $\theta'(N',\cdot)=0$).}
+\begin{proof}
+\begin{align*}
+X\cdot N&=s-s=0, & X\cdot N'&=1-s^2=h,\\
+hN-sX&=(1-s^2)N-sN'+s^2N=Y, &
+X+Y&=(1-s)(N+N'),\\
+|X|^2&=1-2s^2+s^2=h, &
+X\cdot Y&=s-s-s+s^3=-sh,\\
+|N-N'|^2&=2-2s=2\sigma, & h&=(1-s)(1+s),\\
+Xu&=a^{-1}X\cdot N=0, & Xu'&=a'^{-1}X\cdot N'=h/a'.
+\end{align*}
+Apply the same identities to the swapped datum in
+Definition~\ref{st:initial-dd:setting}(4) to get the identities
+for $Y$ from those for $X$. Since the projected tensor vanishes
+if either slot is normal, $\theta N'=\theta(X+sN)=\theta X$,
+$\theta Y=\theta(hN-sX)=-s\theta X$ and
+$\theta(Y,Y)=s^2\theta(X,X)$. Swapping the datum gives their
+primed counterparts. For the three contractions of $\delta$,
+\[
+ \begin{aligned}
+ \delta(N,X)&=\theta'(Y+sN',hN'-sY)=-s\theta'(Y,Y),\\
+ \delta(Y,N)&=\theta'(Y,Y+sN')=\theta'(Y,Y),\\
+ \delta(Y,N')&=-\theta(hN-sX,X+sN)=s\theta(X,X).
+ \end{aligned}
+\]
+\end{proof}
+
+\begin{lemma}[Derivative of the unit normal]\label{st:initial-dd:normal}
+Take the one-phase data of Definition~\ref{st:initial-dd:setting}(1).
+Then $\theta$ is symmetric, $\theta(N,\cdot)=0$ and $\alpha\cdot N=0$.
+At each $x\in\Omega$, for every $V\in T_x\Omega$ and
+$f\in C^1(\Omega;\mathbb R)$,
+\[
+\begin{gathered}
+\nabla_VN=\theta V+(V\cdot N)\,\alpha,\qquad
+\operatorname{div}N=\operatorname{tr}\theta,\qquad
+\alpha=-\nabla_P\ell,\\
+\nabla\ell=-\alpha+(N\ell)N,\qquad \nabla f=\nabla_Pf+(Nf)N .
+\end{gathered}
+\]
+The same holds for the primed objects.
+\end{lemma}
+\uses{Definition~\ref{st:initial-dd:setting}
+ (coordinate connection, projection and Hessian).}
+\begin{proof}
+The Cartesian Hessian has components
+\[
+ (\nabla^2u)_{ij}
+ =\partial_i\partial_j u-\sum_k\Gamma^k_{ij}\partial_k u .
+\]
+These are symmetric by the formula for $\Gamma^k_{ij}$ and
+\mathlib{ContDiffAt.isSymmSndFDerivAt}, applied to the $C^2$
+function $u$. This Hessian argument applies to every $C^2$
+function and to each component of a complex function.
+Metric compatibility and $|N|^2=1$ give
+$(\nabla_VN)\cdot N=V(|N|^2)/2=0$. For tangent $W$,
+\[
+ \begin{aligned}
+ \theta(V,W)&=g(\nabla_{\Pi V}(a\nabla u),W)
+             =a\nabla^2u(\Pi V,W),\\
+ \nabla_VN&=\nabla_{\Pi V}N+(V\cdot N)\nabla_NN
+           =\theta V+(V\cdot N)\alpha,\\
+ \operatorname{div}N&=\operatorname{tr}\theta+\alpha\cdot N
+                     =\operatorname{tr}\theta,\\
+ \alpha\cdot W&=a\nabla^2u(N,W)=a\nabla^2u(W,N)\\
+              &=a\bigl(W(a^{-1})-a^{-1}N\cdot\nabla_WN\bigr)
+               =-W\ell .
+ \end{aligned}
+\]
+The first and fourth lines use $\nabla u=a^{-1}N$ and the
+orthogonality of $W$ and $\nabla_WN$ to $N$. The second line
+uses $\nabla_{\Pi V}N\perp N$, and the third takes the trace
+of the second.
+The first line with $W$ replaced by $\Pi W$ gives
+$\theta(V,W)=a\nabla^2u(\Pi V,\Pi W)$, so $\theta$ is symmetric. Since $\alpha\cdot N=0$ and $\alpha\cdot W=-W\ell$ for $W\perp N$, $\alpha=-\nabla_P\ell$ follows by testing tangent vectors.
+The definition of $\Pi$ gives $\nabla f=\nabla_Pf+(Nf)N$,
+which at $f=\ell$ proves the remaining formula. Apply the
+one-phase argument to $u'$ for the primed assertions.
+\end{proof}
+
+\begin{lemma}[Tangential derivatives of the phase]\label{st:initial-dd:phase-lemma}
+Assume Definition~\ref{st:initial-dd:setting}. On $\Omega$, $X\Phi=-\lambda'h/a'$ and $Y\Phi=\lambda h/a$. On $U$
+\begin{equation}
+ e^{i\Phi}=\frac{ia'}{\lambda'h}X(e^{i\Phi})=-\frac{ia}{\lambda h}Y(e^{i\Phi}).
+ \label{repair:initial-dd:phase}
+\end{equation}
+\end{lemma}
+\uses{Lemma~\ref{st:initial-dd:frame} ($Xu=0$, $Xu'=h/a'$, $Yu=h/a$, $Yu'=0$).}
+\begin{proof}
+The four phase derivatives from Lemma~\ref{st:initial-dd:frame}
+give the two derivatives of $\Phi$ by real linearity.
+Apply \mathlib{HasFDerivAt.cexp} to $x\mapsto i\Phi(x)$ over
+$\mathbb R$. Thus $X(e^{i\Phi})=-i\lambda'(h/a')e^{i\Phi}$
+and $Y(e^{i\Phi})=i\lambda(h/a)e^{i\Phi}$.
+On $U$ both multipliers are nonzero since $h,a,a',\lambda,\lambda'>0$.
+\end{proof}
+
+\begin{lemma}[Compact chart adjoint]\label{st:fm084-1:chart-adjoint}
+Let $g$ be a $C^2$ metric on an open $\Omega\subset\mathbb R^3$.
+Use the Cartesian metric volume and componentwise divergence of
+Definition~\ref{st:initial-dd:setting}. Let $O\subset\Omega$ be
+open, $Q$ a real $C^1$ field on $O$ and
+$\phi\in C^1(O;\mathbb R)$ with $Q\phi=1$. For every
+$B\in C^1_c(O;\mathbb C)$,
+\[
+  \int_O e^{i\phi}B\,d\mu_g
+  =i\int_O e^{i\phi}\operatorname{div}(BQ)\,d\mu_g .
+\]
+Both integrands are integrable and supported in $\operatorname{supp}B$.
+\end{lemma}
+\uses{Definition~\ref{st:initial-dd:setting} (Cartesian metric formulas).}
+\begin{proof}
+Write $J=\sqrt{\det g}$. In $\sum_j\Gamma^j_{ji}$ the
+terms with $\partial_jg_{im}$ and $-\partial_mg_{ji}$ cancel
+after interchanging $j,m$. The cofactor formula gives
+$\partial_i\det g=(\det g)\sum_{j,m}g^{jm}\partial_i g_{jm}$:
+expand the determinant by permutations and group the differentiated
+terms by the row and column of the derivative, then use
+$\operatorname{adj}(g)=(\det g)g^{-1}$. Therefore
+\[
+ \sum_j\Gamma^j_{ji}=J^{-1}\partial_iJ,\qquad
+ J\operatorname{div}W=\sum_i\partial_i(JW^i).
+\]
+For $W=e^{i\phi}BQ$ the fields $JW^i$ extend by zero to $C^1_c$
+on $\mathbb R^3$, since their supports lie in the compact subset
+$\operatorname{supp}B$ of $O$. Their derivatives have the same support
+inclusion because the fields vanish on its open complement.
+Take a box $[-R,R]^3$ whose interior contains that support. For each
+$i$ and each fixed choice of the other coordinates, the restriction
+of $JW^i$ to the coordinate line is $C^1$ and its continuous
+derivative is integrable on $[-R,R]$. Thus
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt} gives
+$\int_{-R}^R\partial_i(JW^i)\,dx^i=0$ from the endpoint values.
+The derivatives are bounded and supported in the box, so
+\mathlib{MeasureTheory.integral_prod} permits the coordinate
+integrations and gives $\int_O\operatorname{div}W\,d\mu_g=0$.
+The same compact-support argument applies to $B$ and to
+$\operatorname{div}(BQ)$, and $J$ is bounded on their compact
+support. Finally \mathlib{HasFDerivAt.cexp} on $i\phi$ and the
+componentwise product rule give
+$\operatorname{div}W=e^{i\phi}(\operatorname{div}(BQ)+iB Q\phi)
+=e^{i\phi}(\operatorname{div}(BQ)+iB)$.
+Integrating and using $-1/i=i$ gives the identity.
+\end{proof}
+
+\begin{lemma}[Two tangential adjoints]\label{st:initial-dd:twice-lemma}
+Use a datum of Definition~\ref{st:initial-dd:setting}. The integrands
+on $U$ below are zero-extended to $\Omega$. For $B,G\in C^1_c(U;\mathbb C)$
+\[
+\int_\Omega e^{i\Phi}B\,d\mu_g=-\frac i{\lambda'}\int_\Omega e^{i\Phi}\operatorname{div}\frac{a'XB}h\,d\mu_g,\qquad
+\int_\Omega e^{i\Phi}G\,d\mu_g=\frac i\lambda\int_\Omega e^{i\Phi}\operatorname{div}\frac{aYG}h\,d\mu_g ,
+\]
+and for $B\in C^2_c(U;\mathbb C)$
+\begin{equation}
+ \int_\Omega e^{i\Phi}B\,d\mu_g
+  =-\frac{i}{\lambda'}\int_\Omega e^{i\Phi}\operatorname{div}\frac{a'XB}{h}\,d\mu_g
+  =\frac1{\lambda\lambda'}\int_\Omega e^{i\Phi}\operatorname{div}\Bigl(\frac{aY}{h}\operatorname{div}\frac{a'XB}{h}\Bigr)d\mu_g.
+ \label{repair:initial-dd:twice}
+\end{equation}
+\end{lemma}
+\uses{Lemma~\ref{st:initial-dd:phase-lemma} (derivatives of $\Phi$);
+ Lemma~\ref{st:fm084-1:chart-adjoint} (one adjoint on $U$).}
+\begin{proof}
+Take $O=U$, $\phi=\Phi$ and first $Q=-a'X/(\lambda'h)$,
+then $Q=aY/(\lambda h)$. These are $C^2$ on $U$ because $g$
+is $C^2$, the phases are $C^3$ and $h>0$ there. The phase lemma
+gives $Q\phi=1$ for both choices. Apply the chart adjoint with
+$B$ in the first case and $G$ in the second. For $C^2_c$ input
+$B$, the product $(a'/h)BX$ is $C^2$ with support in
+$\operatorname{supp}B$; its divergence is $C^1$ and vanishes on the
+same open complement. Apply the second identity to this divergence
+as $G$ and use $(-i/\lambda')(i/\lambda)=1/(\lambda\lambda')$.
+\end{proof}
+
+\begin{lemma}[First-order dictionary]\label{st:initial-dd:dictionary-lemma}
+Assume Definition~\ref{st:initial-dd:setting}. On $\Omega$:
+\begin{align}
+ Ns&=\alpha\cdot X+s\,\alpha'\cdot Y+\theta'(Y,Y),&
+ N's&=\alpha'\cdot Y+s\,\alpha\cdot X+\theta(X,X),\notag\\
+ Xs&=\theta(X,X)-s\,\theta'(Y,Y)+h\,\alpha'\cdot Y,&
+ Ys&=\theta'(Y,Y)-s\,\theta(X,X)+h\,\alpha\cdot X,\notag\\
+ \operatorname{div}X&=\operatorname{tr}\theta'-s\operatorname{tr}\theta-Ns,&
+ \operatorname{div}Y&=\operatorname{tr}\theta-s\operatorname{tr}\theta'-N's,\notag\\
+ \nabla_YX&=\theta'Y+s^2\theta X-sh\,\alpha-(Ys)N,&
+ \nabla_YY&=h\,\alpha-s\,\theta X-s\,\theta'Y-(Ys)N',\notag\\
+ \nabla_XY&=\theta X+s^2\theta'Y-sh\,\alpha'-(Xs)N',&
+ \nabla_XX&=h\,\alpha'-s\,\theta'Y-s\,\theta X-(Xs)N .
+ \label{repair:initial-dd:dictionary}
+\end{align}
+Moreover
+\[
+X\ell=-\alpha\cdot X,\quad Y\ell'=-\alpha'\cdot Y,\quad Y\ell=h\,N\ell+s\,\alpha\cdot X,\quad X\ell'=h\,N'\ell'+s\,\alpha'\cdot Y,\quad Ns=-X\ell-s\,Y\ell'+\theta'(Y,Y),
+\]
+and $Y(Xf)=\nabla^2f(Y,X)+(\nabla_YX)f$ for $f\in C^2(\Omega)$.
+\end{lemma}
+\uses{Lemma~\ref{st:initial-dd:frame}; Lemma~\ref{st:initial-dd:normal} ($\nabla_VN=\theta V+(V\cdot N)\alpha$, $\nabla\ell=-\alpha+(N\ell)N$).}
+\begin{proof}
+\begin{align*}
+Ns&=\nabla_NN\cdot N'+N\cdot\nabla_NN'=\alpha\cdot N'+\theta'(N,N)+s\,\alpha'\cdot N &&\text{Lemma~\ref{st:initial-dd:normal}}\\
+&=\alpha\cdot X+\theta'(Y,Y)+s\,\alpha'\cdot Y &&N'=X+sN,\ N=Y+sN'\\
+Xs&=N's-s\,Ns,\qquad Ys=Ns-s\,N's &&X=N'-sN,\ Y=N-sN'\\
+\operatorname{div}X&=\operatorname{div}N'-s\operatorname{div}N-Ns=\operatorname{tr}\theta'-s\operatorname{tr}\theta-Ns &&\operatorname{div}N=\operatorname{tr}\theta\\
+\nabla_YX&=\nabla_YN'-(Ys)N-s\nabla_YN=\theta'Y-(Ys)N-s(\theta Y+h\alpha) &&Y\cdot N'=0,\ Y\cdot N=h\\
+&=\theta'Y+s^2\theta X-sh\,\alpha-(Ys)N &&\theta Y=-s\,\theta X\\
+\nabla_YY&=\nabla_YN-(Ys)N'-s\nabla_YN'=-s\,\theta X+h\,\alpha-(Ys)N'-s\,\theta'Y\\
+X\ell&=X\cdot(-\alpha+(N\ell)N)=-\alpha\cdot X\\
+Y\ell&=-\alpha\cdot Y+h\,N\ell=s\,\alpha\cdot X+h\,N\ell &&\alpha\cdot Y=-s\,\alpha\cdot X.
+\end{align*}
+Apply the identities for $Ns$, $\operatorname{div}X$,
+$\nabla_YX$, $\nabla_YY$, $X\ell$, $Y\ell$ to the swapped ordered
+phase datum. The exchange of Definition~\ref{st:initial-dd:setting}(4)
+gives the six corresponding primed identities. Substitution of both
+normal derivatives in $Xs=N's-sNs$ cancels the $\alpha\cdot X$ terms
+and gives $\theta(X,X)-s\theta'(Y,Y)+(1-s^2)\alpha'\cdot Y$.
+The swapped formula gives $Ys$ by $X\leftrightarrow Y$. $Ns=-X\ell-sY\ell'+\theta'(Y,Y)$ is the first line with $\alpha\cdot X=-X\ell$, $\alpha'\cdot Y=-Y\ell'$. The last identity is the definition of $\nabla^2f$.
+\end{proof}

@@ -1,0 +1,543 @@
+\begin{lemma}[Weak calculus of Lipschitz multipliers]
+\label{st:fm043-1:lipschitz-product}
+Let $\Omega\subset\mathbb R^3$ be open, $\xi:\Omega\to\mathbb R$
+locally Lipschitz, and $v\in H^1_{\rm loc}(\Omega;V)$ for finite
+Euclidean $V$. Then $\xi$ has locally essentially bounded weak
+derivative equal a.e. to its pointwise differential. Also
+$\xi v\in H^1_{\rm loc}$ with $D(\xi v)=\xi Dv+(D\xi)v$.
+These conclusions apply to chart components on a slice, with the
+covariant product rule after adding the connection coefficients.
+\end{lemma}
+\uses{Lemma~\ref{sc:fourier:density}(c)--(e) (mollification and
+smooth multipliers);\newline\mathlib{LipschitzOnWith.ae_differentiableWithinAt_of_mem}
+(Rademacher on chart balls).}
+\begin{proof}
+On a ball where $\xi$ has Lipschitz constant $L$,
+Rademacher applied to Lebesgue measure on $\mathbb R^3$ and
+real values gives within-ball differentiability a.e. Since the
+ball is open this is ordinary differentiability there. The
+differential has norm at most $L$ by taking limits of direction
+differences. The partial derivatives on this full
+measure set are measurable since they are limits of measurable
+difference quotients there. For a test $\varphi$ supported
+strictly inside the ball,
+\[
+ \int\frac{\xi(x+he_i)-\xi(x)}h\varphi(x)\,dx
+   =-\int\xi(x)\frac{\varphi(x)-\varphi(x-he_i)}h\,dx .
+\]
+The left integrands are bounded by $L|\varphi|$ and converge a.e.
+The right integrands converge by the mean value bound of the
+test and local boundedness of $\xi$ on a compact enlargement.
+The identity at the limit identifies the weak derivative.
+On an interior subball take a fixed nonnegative mollifier
+$(\rho,r_\rho)$ and positive $\delta_j\downarrow0$ with
+$r_\rho\delta_1$ less than the distance to the larger ball's
+complement. The convolutions of $\xi$ are smooth there by
+Lemma~\ref{sc:fourier:density}(d). Their uniform error is at most
+$Lr_\rho\delta_j$. Their derivatives are convolutions of the
+weak derivatives by (d), and their norms are at most $L$ by
+nonnegativity and integral one. To obtain $L^2$ convergence on
+the subball use (c) on the zero extension of the bounded weak
+derivatives from the larger ball, which has finite Lebesgue
+measure. For each small scale the global convolution of this
+extension agrees there with the interior convolution.
+An $L^2$-convergent sequence has an a.e.-convergent subsequence by
+\newline\mathlib{Mathlib.MeasureTheory.Function.ConvergenceInMeasure}.
+Apply the smooth multiplier
+rule to $v$ and each mollification. The terms with $v$ and $Dv$
+are in $L^2$ on the subball, and dominated convergence of the
+squared difference passes the identities in $L^2$ to the limit.
+The subballs give the identities on $\Omega$. For tensors the
+connection terms involve only multiplication of $v$ by smooth
+coefficients, so they commute with the scalar multiplier $\xi$.
+\end{proof}
+
+\begin{lemma}[Difference quotients in local and global $L^2$]
+\label{st:fm043-1:difference}
+Let $\Omega\subset\mathbb R^3$ be open, let $V$ be a
+finite-dimensional real inner-product space and fix $i\in\{1,2,3\}$.
+Use the restricted Lebesgue measure, the Bochner $L^2$ norm and the
+weak derivatives of Definition~\ref{st:fourier:conventions}(1),(5).
+Here $L^2_{\rm loc}$ consists of a.e.\ classes of a.e.\ strongly
+measurable maps that are square integrable on each compact subset.
+For $H^1_{\rm loc}$ the function and its three weak first derivatives
+belong to $L^2_{\rm loc}$. For real $h\ne0$ define
+$\delta_hv(x)=(v(x+he_i)-v(x))/h$ on
+$\{x\in\Omega:x+he_i\in\Omega\}$ as an a.e.\ class.
+Take concentric open balls $B_0\Subset B_1\Subset\Omega$ of
+positive radii, or take $B_0=B_1=\Omega=\mathbb R^3$.
+\begin{enumerate}
+\item[(a)] Let $v\in H^1_{\rm loc}(\Omega;V)$ and
+$0<|h|<\operatorname{dist}(\overline B_0,\partial B_1)$
+(with distance to the empty set $+\infty$). Require also
+$D_iv\in L^2(B_1;V)$ in the whole-space case. Then
+\[
+ \|\delta_hv\|_{L^2(B_0)}\le\|D_i v\|_{L^2(B_1)} .
+\]
+\item[(b)] Let $v\in L^2_{\rm loc}(\Omega;V)$ and
+$h:\mathbb N\to\mathbb R\setminus\{0\}$ with $h_j\to0$ and
+$B_0+h_je_i\subset\Omega$ for all $j$. Suppose
+$\delta_{h_j}v|_{B_0}\in L^2(B_0;V)$ for all $j$ and there is a
+real $M\ge0$ such that $\|\delta_{h_j}v\|_{L^2(B_0)}\le M$ for all $j$.
+Then $v|_{B_0}$ has weak derivative $g=D_i(v|_{B_0})$ in
+$L^2(B_0;V)$ with
+\[
+ \|g\|_{L^2(B_0)}\le\liminf_j\|\delta_{h_j}v\|_{L^2(B_0)},
+\]
+where the liminf is in $\mathbb R$.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions}(1),(2),(5)
+(spaces, tests and weak derivatives);
+Lemma~\ref{st:fm030-1:segment-quotient} (quotient bound and test
+convergence);
+Lemma~\ref{st:fm010-1:weak-subsequence}(i)--(iii)
+(extraction, norm liminf and bounded maps);
+the mathlib declarations in the proof (Hilbert structure,
+restriction, scalar limits and test integrals).}
+\begin{proof}
+\emph{1. The Hilbert spaces and restriction.}
+For each measurable $A\subset\mathbb R^3$, use $H_A=L^2(A;V)$
+with measure $dx|_A$. The fiber $V$ is complete by
+\mathlib{FiniteDimensional.complete} over $\mathbb R$.
+The real Hilbert structure and its $L^2$ norm come from
+\mathlib{MeasureTheory.L2.innerProductSpace} and
+\mathlib{MeasureTheory.Lp.instCompleteSpace} at $p=2$.
+If $A\subseteq D$ are measurable, take the restriction
+$R_{D,A}:H_D\to H_A$ from
+\newline\mathlib{MeasureTheory.LpToLpRestrictCLM}
+with exponent $2$, real scalars and source measure $dx|_D$.
+Its target measure $(dx|_D)|_A$ is $dx|_A$ by
+\newline\mathlib{MeasureTheory.Measure.restrict_restrict_of_subset}.
+By \linebreak[4]\mathlib{MeasureTheory.LpToLpRestrictCLM_coeFn},
+the restricted class agrees a.e.\ on $A$ with the source representative.
+The bound $\|R_{D,A}z\|_{H_A}\le\|z\|_{H_D}$ is
+\newline\mathlib{MeasureTheory.norm_Lp_toLp_restrict_le}.
+
+\emph{2. The forward bound.}
+For (a) set $U=B_1$, $E=V$, $p=2$ and $q=v|_U$ in
+Lemma~\ref{st:fm030-1:segment-quotient}. The local $H^1$ hypothesis
+gives $q\in W^{1,2}_{\rm loc}(U;V)$. Its weak derivatives are the
+restrictions, since tests supported compactly in $U$ extend by zero
+to smooth tests in $\Omega$. For nested balls $\overline B_1$ is
+compact in $\Omega$, so $D_iq\in L^2(U;V)$. Write $r_0,r_1$ for
+the radii, $c$ for the center and $d=r_1-r_0$. If
+$x\in\overline B_0$ and $y\notin B_1$, then
+$|x-y|\ge |y-c|-|x-c|\ge d$. The pair $x=c+r_0e_i$,
+$y=c+r_1e_i$ attains $d$ with $y\in\partial B_1$.
+Thus $s=(|h|+d)/2$ satisfies $0<|h|<s$ and
+$B_0\subset U_s$. In the whole-space case $D_iq\in L^2$ by
+hypothesis and $s=|h|+1$ gives $U_s=\mathbb R^3$.
+The quotient of $q$ is the quotient of $v$ on $B_0$ because both
+arguments lie in $U$. Apply the segment estimate on $U_s$ and
+the restriction bound with $D=U_s$ and $A=B_0$ to obtain
+\[
+ \|\delta_hv\|_{L^2(B_0)}
+ \le\|\Delta_h q\|_{L^2(U_s)}
+ \le\|D_iv\|_{L^2(B_1)} .
+\]
+
+\emph{3. Extract in the common Hilbert space.}
+For (b), put $u_j=\delta_{h_j}v|_{B_0}$ and $H=H_{B_0}$.
+Set $L=\liminf_j\|u_j\|_H$. Since $0\le\|u_j\|_H\le M$,
+\mathlib{MapClusterPt.liminf} at the natural-number tail filter
+gives $L$ as a cluster point of the real norm sequence.
+By \mathlib{MapClusterPt.tendsto_subseq} for this real cluster
+point choose a strictly increasing $\tau:\mathbb N\to\mathbb N$
+with $\|u_{\tau(j)}\|_H\to L$.
+Apply Lemma~\ref{st:fm010-1:weak-subsequence}(i) in $H$ to
+$(u_{\tau(j)})_j$, with bound $M$ by hypothesis. Obtain a strictly
+increasing $\sigma:\mathbb N\to\mathbb N$ and $g\in H$.
+Put $k_j=\tau(\sigma(j))$ and $w_j=u_{k_j}$. The maps $\sigma$
+and $j\mapsto k_j$ tend to infinity by
+\mathlib{StrictMono.tendsto_atTop}. Consequently
+$\|w_j\|_H\to L$ and $h_{k_j}\to0$.
+The bound $\|w_j\|_H\le M$ and all inner-product limits supplied
+by (i) give the hypotheses of (ii) in the same Hilbert space.
+Thus $\|g\|_H\le\liminf_j\|w_j\|_H=L$, using
+\mathlib{Filter.Tendsto.liminf_eq} for the equality.
+
+For every measurable $A\subseteq B_0$, use (iii) of the same
+lemma with the bounded map $R_{B_0,A}$ of step 1, the bound
+$M$ and the weak convergence of $w_j$. Writing $R_A=R_{B_0,A}$,
+this gives, for each $\psi\in H_A$,
+\[
+ \langle R_Aw_j,\psi\rangle_{H_A}
+ \longrightarrow \langle R_Ag,\psi\rangle_{H_A}.
+\]
+
+\emph{4. Identify the derivative.}
+Fix a real $\varphi\in C_c^\infty(B_0)$ and let
+$K=\operatorname{supp}\varphi$. If $K=\varnothing$, both sides
+of the weak derivative identity vanish. Otherwise extend
+$\varphi$ by zero to $\mathbb R^3$. The extension is smooth,
+since every point outside $B_0$ has a neighborhood disjoint
+from the compact $K$. Its first derivatives vanish off $K$.
+For $a\in V$ let $\psi_a=\varphi a$ in $H_K$.
+It is a.e.\ strongly measurable by
+\mathlib{Continuous.aestronglyMeasurable}, bounded by continuity
+on $K$ and zero outside $K$. The restricted measure is finite
+by \mathlib{IsCompact.measure_lt_top} for Lebesgue measure,
+so $\psi_a$ belongs to $H_K$ by \mathlib{MeasureTheory.MemLp.of_bound}.
+
+On each compact subset of $\Omega$, $v$ is in $L^2$ by hypothesis.
+For its finite restricted measure, \mathlib{MeasureTheory.MemLp.integrable}
+with exponent $2$ gives $v\in L^1$ there. The same applies to
+$w_j,g$ on $K$ by restriction from $H$.
+Products of these locally integrable functions with $\varphi$
+or $D_i\varphi$ on $K$ are integrable by
+\mathlib{MeasureTheory.Integrable.bdd_smul}, since the smooth
+multipliers are measurable and bounded there. In the ball case
+$\operatorname{dist}(K,\Omega^c)\ge r_1-r_0$ by the distance
+bound of step 2 and $B_1\subset\Omega$. In the whole-space case
+the distance is $+\infty$. Since $h_{k_j}\ne0$ and $h_{k_j}\to0$,
+eventually $0<|h_{k_j}|<\operatorname{dist}(K,\Omega^c)$.
+The test convergence in Lemma~\ref{st:fm030-1:segment-quotient}
+applies with $U=\Omega$, $E=V$, $q=v$ and the extended $\varphi$.
+The integrals are supported in $K$, where the quotients agree
+with $w_j$. The resulting vector limit is
+\[
+ \int_K \varphi w_j\,dx\longrightarrow -\int_K (D_i\varphi)v\,dx .
+\]
+By \mathlib{MeasureTheory.L2.inner_def} and \mathlib{integral_inner},
+for $z=w_j$ or $g$,
+\[
+ \langle R_Kz,\psi_a\rangle_{H_K}
+ =\int_K\langle z,\varphi a\rangle_V\,dx
+ =\left\langle a,\int_K\varphi z\,dx\right\rangle_V .
+\]
+The second equality uses symmetry and real bilinearity.
+The map $y\mapsto\langle a,y\rangle_V$ is continuous since
+$|\langle a,y-y'\rangle_V|\le |a|\,|y-y'|$ by
+\mathlib{norm_inner_le_norm}. Applying it to the vector limit
+and comparing with step 3 gives two limits of the same real
+sequence. By \mathlib{tendsto_nhds_unique},
+the vectors $\int_K\varphi g\,dx$ and $-\int_K(D_i\varphi)v\,dx$
+have equal inner products against every $a\in V$. Taking $a$
+to be their difference shows that the difference has squared
+norm zero. Extending the integrals to $B_0$ adds only zeros, so
+this is the defining weak derivative identity on $B_0$. The norm
+bound of step 3 is the one claimed in (b).
+\end{proof}
+
+\begin{lemma}[Smooth parameter in a linear system]
+\label{st:fm043-1:parameter-ode}
+Let $a\le b$ be real, $U\subset\mathbb R^d$ open, $N\ge1$,
+$M:[a,b]\times U\to\mathbb R^{N\times N}$ smooth up to the endpoints,
+and $u_a:U\to\mathbb R^N$ smooth. If $a<b$, there is a unique
+smooth $u:[a,b]\times U\to\mathbb R^N$ with $\partial_tu=M u$ and
+$u(a,x)=u_a(x)$, using within-interval derivatives at the
+endpoints. It is $P(t,x)u_a(x)$ with $P$ the sum of the identity
+and the ordered iterated integrals of $M$. If $a=b$, take only
+the prescribed value, with $P(a,x)=I$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm007-1:smooth-limits} (spatial derivatives
+of uniformly convergent series, on relatively compact parameter
+balls); \mathlib{intervalIntegral.integral_hasDerivWithinAt_right}
+(derivative of a continuous primitive);
+\mathlib{NormedSpace.exp_series_hasSum_exp'} (factorial majorants).}
+\begin{proof}
+For $a<b$ define $P_0=I$ and $P_{j+1}(t,x)=\int_a^t
+M(\tau,x)P_j(\tau,x)\,d\tau$. The iterated integral has $j$
+factors of $M$ over $a\le\tau_j\le\cdots\le\tau_1\le t$.
+The volume of this domain is $(t-a)^j/j!$ by repeated integration.
+On a closed parameter ball contained in $U$, let $K\ge1$ bound
+the operator norms of $M$ and of its spatial derivatives through
+a fixed order $m$ on the product with $[a,b]$. For $j\ge1$ a
+derivative of spatial order $r\le m$ is a sum of at most $j^r$
+ordered products, by assigning each differentiated index to
+a factor. Each product has norm at most $K^j$. The derivative
+may pass under these finite integrals: on a slightly larger ball
+the mean value bound of the next derivative dominates difference
+quotients uniformly on the compact time simplex.
+Consequently
+\[
+ \sup_{t,x}|D_x^\alpha P_j(t,x)|_{\rm op}
+ \le j^{|\alpha|}K^j(b-a)^j/j! .
+\]
+The ratio of successive bounds at order $r=|\alpha|$ is
+$(1+1/j)^rK(b-a)/(j+1)\le2^rK(b-a)/(j+1)$, at most $1/2$
+for all large $j$. Thus the tails are bounded by geometric tails.
+All spatial derivatives of the series converge uniformly locally in
+$x$, uniformly in $t$, and Lemma~\ref{st:fm007-1:smooth-limits}
+identifies them as derivatives at each fixed $t$. They are jointly
+continuous by uniform convergence on compact products. The
+undifferentiated series satisfies $P=I+\int_a^t MP$ by uniform
+convergence. The primitive rule gives $\partial_tP=MP$.
+Differentiating the same integral identity in $x$ gives
+$\partial_t D_x^\alpha P=D_x^\alpha(MP)$; differentiating these
+products inductively in $t$ gives all mixed derivatives.
+For uniqueness the difference $w$ of two solutions is the
+primitive of $Mw$ with $w(a,x)=0$. Iteration at fixed $x$
+gives $|w(t,x)|\le\sup_{\tau\in[a,b]}|w(\tau,x)|
+K^j(t-a)^j/j!$ for every $j$, with $K$ bounding $M$ on that
+line. Letting $j\to\infty$ gives $w=0$.
+\end{proof}
+
+\begin{definition}[First-order sources for divergence equations]
+\label{st:fd043-1:source}
+Let $\Omega\subset\mathbb R^3$ be open, let $V$ be a
+finite-dimensional real Euclidean space and let $O\subset V$ be
+open. Use Definition~\ref{st:coulomb-restart:setting} for the
+Euclidean derivative and Sobolev norms. A source on $\Omega$ over
+$O$ consists of $f\in\bigcap_{m\ge0}H^m_{\rm loc}(\Omega,V)$ and
+a finite list of terms. Each term specifies an integer $0\le p\le2$,
+indices $i_1,\ldots,i_p\in\{1,2,3\}$, a finite-dimensional real
+Euclidean space $W$, a smooth $A:\Omega\to W$, and a smooth
+$S:O\to\operatorname{Mult}_{\mathbb R}(W\times V^p,V)$ into
+the space of maps linear in each of the $p+1$ slots,
+with the supremum norm over tuples with every slot norm at most
+one. The case $p=0$ uses bounded linear maps $W\to V$.
+An entrywise product followed by a fixed linear contraction
+is of this type by fixing the value of $U$ and collecting
+the coefficient and gradient slots. For $U\in H^2_{\rm loc}(\Omega,V)$ with values in $O$ a.e., the
+source is the a.e.\ expression
+\[
+ F(U)=f+\sum_{\text{terms}}
+       S(U)[A,\partial_{i_1}U,\ldots,\partial_{i_p}U].
+\]
+For $\Omega=\mathbb R^3$ call the data global if $f\in H^m$
+for all $m$, each $A$ has bounded derivatives of every order
+(including zero), and each $A$ of a term with $p=0$ belongs
+to $H^m$ for all $m$. A compact convex range set is a nonempty
+compact convex $D\subset O$ containing the values of $U$ a.e.\
+on the specified domain. For a locally bounded measurable
+$q:\Omega\to\mathbb R^{3\times3}$ and $v\in H^1_{\rm loc}(\Omega;V)$,
+write $L_qv=\partial_i(q^{ij}\partial_jv)$ with $i,j$ summed
+from 1 to 3, using the weak divergence convention of
+Definition~\ref{st:elliptic:conventions}(6).
+\end{definition}
+\uses{Definitions~\ref{st:coulomb-restart:setting} and
+\ref{st:elliptic:conventions}(6) (Euclidean norms and tests).}
+
+\begin{lemma}[Global divergence estimate]
+\label{st:fd043-1:linear}
+There is a universal $C>0$ such that for every finite-dimensional
+real Euclidean $V$, $\lambda>0$, smooth symmetric
+$q:\mathbb R^3\to\mathbb R^{3\times3}$ with $q\ge\lambda I$
+and $q,Dq$ bounded, $v\in H^1(dx;V)$ and $f_v\in L^2(dx;V)$,
+if $L_qv=f_v$ weakly then $v\in H^2(dx;V)$ and
+\[
+ \|D^2v\|_2\le C\lambda^{-1}
+                  (\|f_v\|_2+\|Dq\|_\infty\|Dv\|_2).
+\]
+Here and below use Definition~\ref{st:fd043-1:source} for $L_q$
+and the norms. In direction $\ell$, $\tau_hv(x)=v(x+he_\ell)$
+and $\delta_hv=(\tau_hv-v)/h$ for $h\ne0$, on the domain
+where both values are defined.
+\end{lemma}
+\uses{Definition~\ref{st:fd043-1:source} (operator and norms);
+Lemmas~\ref{st:fm043-1:difference}(a),(b) (quotients),
+\ref{st:xb-043:sobolev-background}(b) (density), and
+\ref{st:xb-043:finite-holder} (finite-exponent pairings),
+Remark~\ref{st:elliptic:background} (opening Haar convention and
+(B9) for the segment estimate),
+the mathlib declarations in the proof (translation, mean value and liminf).}
+\begin{proof}
+Fix $\ell$ and $h\ne0$, and put $w=\delta_h v$.
+Translating the weak derivative identity gives
+$D\tau_h v=\tau_h Dv$ and hence $w\in H^1$.
+Lebesgue translation uses
+\newline\mathlib{MeasureTheory.integral_add_right_eq_self} with
+the right-invariant measure $dx$ (additive Haar), also on the
+squared norms to see that translations preserve $L^2$. The
+translation of each test is again smooth and compactly supported.
+All the pairings below are integrable by the finite H\"older
+lemma at $(2,2,1)$, since $q$ is bounded and, for fixed $h$,
+a quotient of $L^2$ functions is in $L^2$.
+In particular, for the scalar $L^2$ pairing,
+\[
+ \int\langle\delta_h f_v,w\rangle
+   =h^{-1}\int\langle f_v,(\tau_{-h}w-w)\rangle
+   =-\int\langle f_v,\delta_{-h} w\rangle .
+\]
+Subtract the two weak equations and use
+$\delta_h(qDv)=(\tau_hq)Dw+(\delta_hq)Dv$ to obtain
+\[
+ L_{\tau_hq}w=\delta_h f_v-\partial_i((\delta_hq^{ij})\partial_jv).
+\]
+The mean value bound in direction $\ell$ gives
+$\|\delta_hq\|_\infty\le\|Dq\|_\infty$ by
+\newline\mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le}
+on the segment between $x$ and $x+he_\ell$. Both fluxes are $L^2$ by
+boundedness of the coefficients, and $\delta_h f_v\in L^2$.
+Use smooth compact $H^1$ approximants to $w$ from the
+Sobolev lemma as tests componentwise and sum. Each pairing passes
+by Lemma~\ref{st:xb-043:finite-holder} at $(2,2,1)$. The resulting
+test identity and Lemma~\ref{st:fm043-1:difference}(a) for
+$w\in H^1$ on $\mathbb R^3$ and increment $-h$ give
+\[
+\begin{aligned}
+ \lambda\|Dw\|_2^2
+ &\le \int\langle(\tau_h q)Dw,Dw\rangle\\
+ &=\int\langle f_v,\delta_{-h}w\rangle
+       -\int\langle(\delta_h q)Dv,Dw\rangle\\
+ &\le (\|f_v\|_2+\|Dq\|_\infty\|Dv\|_2)\|Dw\|_2 ,
+\end{aligned}
+\]
+since $\|\delta_{-h}w\|_2\le\|\partial_\ell w\|_2\le\|Dw\|_2$.
+Let $M=\lambda^{-1}(\|f_v\|_2+\|Dq\|_\infty\|Dv\|_2)$,
+a finite nonnegative real. Dividing when $\|Dw\|_2>0$ and using
+nonnegativity otherwise gives $\|\delta_h Dv\|_2=\|Dw\|_2\le M$.
+Use Lemma~\ref{st:fm043-1:difference}(b) for $Dv\in L^2(dx;V^3)$
+with both balls and $\Omega$ equal to $\mathbb R^3$,
+$h_j=1/(j+1)\to0$ and this $M$. All translates lie in the domain.
+It gives $\|\partial_\ell Dv\|_2\le\liminf_j\|\delta_{h_j}Dv\|_2
+\le M$ in the real Bochner norms. Indeed use
+\mathlib{Filter.liminf_le_of_le} with lower bound zero, since
+any eventual lower bound is at most $M$ by taking an index in
+its tail. The ordered square sum gives
+the stated estimate with $C=\sqrt3$.
+\end{proof}
+
+\begin{lemma}[Cutoff estimate for a divergence equation]
+\label{st:fd043-1:cutoff-equation}
+Let $B\subset\mathbb R^3$ be an open ball, $V$ a finite-dimensional
+real Euclidean space, and $q$ smooth symmetric with
+$q\ge\lambda I$ on $B$ for some $\lambda>0$ and $q,Dq$ bounded
+on $B$. Suppose $v\in H^1(B,V)$ and $L_qv=f_v\in L^2(B,V)$
+weakly. For any $\zeta\in C_c^\infty(B)$ the zero extension
+of $\zeta v$ belongs to $H^2(dx;V)$ and satisfies
+\[
+ \|D^2(\zeta v)\|_2
+ \le C(\|\zeta f_v\|_{L^2(B)}+\|v\|_{H^1(B)}).
+\]
+The constant depends only on $\lambda^{-1},\|q\|_{\infty,B}$,
+$\|Dq\|_{\infty,B}$ and the cutoff and its position in $B$.
+\end{lemma}
+\uses{Lemmas~\ref{sc:fourier:density}(e) (smooth weak products),
+\ref{st:fm007-1:cutoff} (outer cutoff) and
+\ref{st:fd043-1:linear} (global estimate).}
+\begin{proof}
+For a compact smooth test $\psi$ on $B$, use the equation
+with $\zeta\psi$ to get
+$\langle\operatorname{div}(\zeta qDv),\psi\rangle
+=\int_B(\zeta f_v+qDv\cdot D\zeta)\psi$.
+Apply the smooth weak product rule to $\zeta v$ and to the
+components of $vqD\zeta$, using local square integrability of
+$v,Dv$. Symmetry combines the two first-order terms, giving
+\[
+ D(\zeta v)=\zeta Dv+vD\zeta,\qquad
+ L_q(\zeta v)=\zeta f_v+2qD\zeta\cdot Dv+(L_q\zeta)v .
+\]
+The displayed source and gradient are in $L^2(B)$, vanish
+off $\operatorname{supp}\zeta$ and extend by zero. Choose
+$\theta\in C_c^\infty(B)$ with $0\le\theta\le1$ equal to one on a compact
+neighborhood of $\operatorname{supp}\zeta$ by
+Lemma~\ref{st:fm007-1:cutoff}. Multiplying global tests by
+$\theta$ preserves their values and derivatives on the support,
+thus the weak formulas hold globally for the extensions,
+with $\tilde q=I+\theta(q-I)$ on $B$ and $I$ off $B$.
+This coefficient is smooth and satisfies
+$\tilde q\ge\min(1,\lambda)I$. Its derivative is bounded by
+$\|Dq\|_{\infty,B}+\|D\theta\|_\infty(\|q\|_{\infty,B}+|I|)$.
+Apply Lemma~\ref{st:fd043-1:linear} to the extended function,
+whose gradient is bounded by the first displayed formula.
+The last two terms of the source are bounded in $L^2$ by
+$(2\|q\|_{\infty,B}\|D\zeta\|_\infty+\|L_q\zeta\|_{\infty,B})
+\|v\|_{H^1(B)}$, which gives the estimate.
+\end{proof}
+
+\begin{lemma}[Difference bound for a first-order source]
+\label{st:fd043-1:source-difference}
+Let $U\in H^2_{\rm loc}(\Omega,V)$ and take source data of
+Definition~\ref{st:fd043-1:source}. In the local case take
+concentric balls $B_1\Subset B_2\Subset\Omega$ with radii $r_1<r_2$,
+a cutoff $\zeta\in C_c^\infty(B_1)$ with $0\le\zeta\le1$, and a compact convex
+range set $D$ on $B_2$. In the global case take
+$B_1=B_2=\Omega=\mathbb R^3$, $\zeta=1$, global data, $DU\in H^1$
+and a compact convex range set $D$ globally. Write
+$w=\delta_h U$ in any of the three directions, with
+$0<|h|<(r_2-r_1)/4$ locally and any $h\ne0$ globally.
+Then $F(U)\in L^2_{\rm loc}$ on the interior of the given range
+domain and is in $L^2(B_2)$ in the global case. With zero extension
+of $\zeta w$ in the local case,
+\[
+ \|w\|_{H^1(B_1)}+\|\zeta\delta_h F(U)\|_{L^2(B_1)}
+     \le C\bigl(1+\|D^2(\zeta w)\|_2^{1/2}\bigr).
+\]
+The uniform constant uses the cutoff and radii locally, the
+$H^1(B_2)$ bound on $DU$, the $H^1(B_2)$ bounds on $f$ and the
+$p=0$ coefficients, the supremum bounds of all coefficients
+through order one on $B_2$, and the list and the bounds of
+$S,DS$ on $D$.
+\end{lemma}
+\uses{Definition~\ref{st:fd043-1:source} (source slots);
+Lemmas~\ref{st:fm043-1:difference}(a) (uniform quotients),
+\ref{st:xb-043:sobolev-background}(a)--(c) (local embeddings),
+\ref{st:fourier:H1-L6} (global embedding),
+\ref{st:xb-043:finite-holder} (finite-exponent products),
+\ref{sc:fourier:density}(e) and \ref{st:fm007-1:cutoff}
+(localization),
+the mathlib mean value bound in the proof and translation
+invariance as in Lemma~\ref{st:fd043-1:linear}.}
+\begin{proof}
+Locally take $B_*$ concentric of radius $(r_1+r_2)/2$.
+The translates of $B_1$ lie in $B_*$ and $|h|$ is less
+than the gap $(r_2-r_1)/2$ from $B_*$ to $B_2$. Globally
+put $B_*=\mathbb R^3$. For $Z=U,DU,f$ and each $p=0$
+coefficient $A$, $Z$ is locally $H^1$ and $\partial_\ell Z$
+is in $L^2(B_2)$, globally by the data and $DU\in H^1$.
+Thus Lemma~\ref{st:fm043-1:difference}(a) in the corresponding
+real array space gives
+\[
+ \|\delta_h Z\|_{L^2(B_*)}\le\|\partial_\ell Z\|_{L^2(B_2)} .
+\]
+Translating the compact tests as in Lemma~\ref{st:fd043-1:linear}
+is allowed because their translated supports stay in $B_2$.
+Hence $Dw=\delta_h DU$, and the first two bounds control
+$\|w\|_{H^1(B_*)}$ without any global $L^2$ assumption on $U$.
+Locally use Lemma~\ref{st:xb-043:sobolev-background}(c),(a) from
+$B_2$ to $B_*$ for $DU$ and from $B_*$ to $B_1$ for $w$.
+This bounds $DU,\tau_hDU,w$ in each $L^s(B_1)$, $2\le s\le6$.
+Globally use (a) and Corollary~\ref{st:fourier:H1-L6} directly. The
+gradient bounds (on arbitrary inner balls locally) give the
+asserted $L^2$ membership for $F$, using the coefficient in
+$L^2$ at $p=0$, a gradient in $L^2$ at $p=1$ and
+$L^4\cdot L^4$ at $p=2$. For fixed $h$, translating tests
+again gives $D^2w=\delta_hD^2U$ on $B_1$, in $L^2$ with
+norm at most $2\|D^2U\|_{L^2(B_2)}/|h|$. Thus $w\in H^2(B_1)$.
+Locally apply Lemma~\ref{sc:fourier:density}(e) twice to
+$\zeta w$ on $B_1$. All derivatives through order two are
+in $L^2$ and supported in $\operatorname{supp}\zeta$.
+Test their zero extensions by multiplying each global test
+by a cutoff from Lemma~\ref{st:fm007-1:cutoff} equal to one
+on a compact neighborhood of this support inside $B_1$.
+This proves the same derivative formulas globally. In both
+cases $\|\zeta w\|_{H^1}$ is uniformly bounded by the first
+product rule and the bounds on $w,Dw$.
+
+For a multilinear evaluation in the source, subtract the two
+values by telescoping one changed factor at a time. The
+undifferenced factors may be translated or untranslated.
+The difference of $S$ divided by $h$ has norm $\le
+\sup_D\|DS\|\,|w|$ by
+\mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le}
+on $D$ since both arguments belong to $D$ a.e.
+The following table gives the estimates for the changed
+factor and the gradient factors, with all other factors
+bounded. The cutoff is put on the changed gradient if present.
+\[
+\begin{array}{c|ccc}
+ &p=0&p=1&p=2\\ \hline
+ \delta_h A & L^2&L^\infty L^2&L^\infty L^4 L^4\\
+ \delta_h S(U) & L^2& L^6 L^3&L^6 L^6 L^6\\
+ \zeta\,\delta_h\partial_i U & \text{absent}& L^2 & L^3 L^6
+\end{array}
+\]
+The $L^2$ coefficient and forcing differences use the
+quotient lemma. The $L^\infty$ differences use the mean
+value bound on the translated segments. Apply finite H\"older
+to the finite exponents in each entry, with bounded factors
+estimated pointwise. Finally
+$\zeta Dw=D(\zeta w)-wD\zeta$ and
+\[
+ \|D(\zeta w)\|_3
+ \le\|D(\zeta w)\|_2^{1/2}\|D(\zeta w)\|_6^{1/2}
+ \le C\|D^2(\zeta w)\|_2^{1/2}.
+\]
+The last step uses the bounded $H^1$ norm of $\zeta w$ and
+the homogeneous $H^1$ to $L^6$ bound for its gradient.
+The term $wD\zeta$ is uniformly in $L^3$, with value zero
+globally. Summing the table and the forcing bound proves the claim.
+\end{proof}

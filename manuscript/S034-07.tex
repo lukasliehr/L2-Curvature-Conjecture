@@ -1,0 +1,544 @@
+\subsection{Causal compactness for smooth Cauchy slabs}
+
+\begin{definition}[Temporal manifolds and directed curves]
+\label{st:fd034-5:curves}
+Use smooth Hausdorff second-countable real $d$-manifolds, $d\ge1$,
+with the boundary chart and tangent space conventions of
+Definition~\ref{st:coarea:conventions}(C1). A temporal manifold here
+has a smooth symmetric metric of signature $(-,+,\ldots,+)$,
+a time orientation, and a smooth clock $t:M\to\mathbb R$ with
+past timelike gradient, defined by $g(\nabla t,\cdot)=dt$.
+When the boundary is nonempty it is spacelike, $t$ is constant
+on it, and every nonzero future causal vector there has positive
+inward coordinate component. The future causal cone at $x$ is
+$\{w:g_x(w,w)\le0,\ g_x(w,-\nabla t_x)\le0\}$, including zero.
+The future timelike cone uses both strict inequalities.
+The past cones are the negatives of these cones.
+
+A directed Lipschitz arc is a continuous map $c:[a,b]\to M$,
+$a,b\in\mathbb R$, $a\le b$, locally Lipschitz in chart coordinates
+on relative parameter neighbourhoods, with derivative in the
+chosen closed causal cone a.e.\ for Lebesgue measure. For a
+piecewise smooth causal or timelike curve require $a<b$ and a
+finite subdivision into positive-length closed intervals.
+On each interval the map is smooth up to both ends, with nonzero
+one-sided tangents there and nonzero tangents in the interior, in
+the indicated causal or timelike cone. Write $p\le q$ for equality
+or existence of such a future causal curve from $p$ to $q$ and
+$p\ll q$ for existence of such a future timelike curve. Both curve
+definitions restrict to any specified subset by taking the image
+there. The norms in real coordinate spaces below are Euclidean.
+\end{definition}
+\uses{Definition~\ref{st:coarea:conventions}(C1) (charts, smooth
+extension and gradient).}
+
+\begin{lemma}[Smooth frames with a specified time axis]
+\label{st:fd034-5:frame}
+Let $A\subset\mathbb R^d$ be open, $d\ge1$, let
+$g:A\to\operatorname{Sym}_d(\mathbb R)$ be smooth, and let
+$U:A\to\mathbb R^d$ be smooth with $g_x(U,U)<0$ for all $x\in A$.
+If $g_o$ has signature $(-,+,\ldots,+)$ at $o\in A$, then near
+$o$ there is a smooth $g$-orthonormal frame $E_0,\ldots,E_{d-1}$
+with $E_0=U/\sqrt{-g(U,U)}$. If $U=-\nabla t$ there for a smooth
+$t:A\to\mathbb R$, orient time by $U$. The frame coordinates $b$
+of a future causal vector $w$ then satisfy
+\[
+ b^0\ge|\boldsymbol b|,\qquad
+ dt(w)=\sqrt{-g(U,U)}\,b^0,\qquad
+ |b|\le\sqrt2\,b^0 .
+\]
+In particular $dt(w)>0$ for such a nonzero vector, and $\ker dt$
+is spacelike.
+\end{lemma}
+\uses{
+\par\noindent\mathlib{abs_real_inner_le_norm} (Euclidean Cauchy--Schwarz);
+\par\noindent\mathlib{Real.contDiffAt_sqrt} (smooth normalization).}
+\begin{proof}
+Choose diagonal orthonormal coordinates for $g_o$ by its
+signature. In them $E_0(o)=(n^0,\boldsymbol n)$ has
+$(n^0)^2=1+|\boldsymbol n|^2$. For $w\perp E_0(o)$,
+\[
+ w^0=\boldsymbol n\cdot\boldsymbol w/n^0,\qquad
+ g_o(w,w)\ge|\boldsymbol w|^2/(n^0)^2 .
+\]
+This follows from Cauchy--Schwarz in $\mathbb R^{d-1}$, and
+$\boldsymbol w=0$ forces $w=0$. Project the constant spatial
+coordinate basis vectors $e_i$ using
+$Z_i=e_i+g(e_i,E_0)E_0$. These projections are independent at
+$o$ since the kernel of the projection is $\mathbb R E_0(o)$
+and $n^0\ne0$. For $i=1,\ldots,d-1$ set
+\[
+ W_i=Z_i-\sum_{1\le j<i}g(Z_i,E_j)E_j,\qquad
+ E_i=W_i/\sqrt{g(W_i,W_i)} .
+\]
+Inductively $W_i(o)\ne0$ by independence and $W_i\perp E_0$,
+so the denominator is positive at $o$ and on a smaller open
+neighbourhood. The displayed subtraction gives $g(W_i,E_j)=0$
+for $j<i$, and normalization gives $g(E_i,E_i)=1$. All the
+roots are smooth by \mathlib{Real.contDiffAt_sqrt} at positive inputs.
+For $d=1$ the construction ends with $E_0$.
+In this basis $g(w,w)=|\boldsymbol b|^2-(b^0)^2$ and
+$g(w,E_0)=-b^0$. Thus the cone inequalities give the asserted
+bound on $|b|^2=(b^0)^2+|\boldsymbol b|^2$. When $U=-\nabla t$,
+$dt(w)=-g(U,w)=\sqrt{-g(U,U)}\,b^0$, which also identifies the
+kernel as the spatial plane.
+\end{proof}
+
+\begin{lemma}[Ambient temporal chart at a face]
+\label{st:fd034-5:clock-chart}
+Let $(M,g,t)$ be a temporal manifold of
+Definition~\ref{st:fd034-5:curves} and $o\in M$.
+There are local coordinates $(\tau,z)\in\mathbb R\times\mathbb R^{d-1}$
+centred at $o$, with $\tau=t-t(o)$. At an interior point the
+chart image is open. At a boundary point it is $A\cap\{\tau\ge0\}$
+for an open $A\subset\mathbb R^d$ containing zero. In the latter
+case $g,t$ extend smoothly to $A$ with Lorentzian signature,
+past timelike gradient and the same orientation on the included
+side. The coordinates and ambient domain may be restricted
+inside any neighbourhood of the centre.
+\end{lemma}
+\uses{Definition~\ref{st:coarea:conventions}(C1) (smoothness at a face);
+Lemmas~\ref{st:fd034-5:frame} (frame and sign of $dt$),
+\ref{st:xb-010:smooth-local-inverse} (local chart change);
+\par\noindent\mathlib{strictMonoOn_of_deriv_pos} (sign across the face).}
+\begin{proof}
+In a boundary chart $(s,z)$ with $s\ge0$, extend $t$ and the
+upper triangle of $g$ locally and copy the transposed entries.
+The extensions are smooth on a common open neighbourhood by
+the boundary convention and the finite number of components.
+Shrink where $\det g\ne0$ and use
+$U^i=-g^{ij}\partial_jt$, with the inverse matrix smooth by the
+cofactor formula. The inequality $g(U,U)<0$ persists by
+continuity. Lemma~\ref{st:fd034-5:frame} applies at the centre,
+so the extended signature is Lorentzian and $U$ defines an
+orientation extending the given one. In the original chart
+$dt$ kills the face tangents. The inward future timelike vector
+$U(o)$ satisfies
+\[
+ U^s(o)>0,\qquad dt_o(U(o))=-g_o(U(o),U(o))>0,\qquad
+ \partial_s t(o)=dt_o(U(o))/U^s(o)>0 .
+\]
+Shrink to a product box where $\partial_st>0$. For fixed $z$,
+$t(0,z)=t(o)$ on the face. The function $s\mapsto t(s,z)$ is
+continuous on the closed interval joining $0$ to any $s$ in
+the box and has positive derivative in its interior. Thus
+\mathlib{strictMonoOn_of_deriv_pos} gives that
+$t(s,z)-t(o)$ has the sign of $s$ there. The map
+$(s,z)\mapsto(t(s,z)-t(o),z)$ has triangular derivative with
+nonzero time diagonal. Apply Lemma~\ref{st:xb-010:smooth-local-inverse}
+on the open box and restrict using that sign identity.
+At an interior point $dt_o\ne0$ since $dt_o(U)>0$.
+Choose $s$ among the coordinates with nonzero partial derivative
+and apply the same inverse lemma on an open chart. In either
+case take the initial neighbourhood inside the prescribed one.
+\end{proof}
+
+\begin{lemma}[Smooth tests of a Lipschitz arc]
+\label{st:fd034-5:curve-calculus}
+Let $A\subset\mathbb R^d$ be open with $d\ge1$, let
+$m\in\mathbb N$, let $f:A\to\mathbb R^m$ be $C^1$,
+and let $c:[a,b]\to A$ be locally
+Lipschitz on the compact interval $a\le b$. Both $c$ and $f\circ c$
+are Lipschitz on $[a,b]$. For $a\le u\le v\le b$,
+\[
+ f(c(v))-f(c(u))=\int_u^v Df(c(s))c'(s)\,ds,
+\]
+where the integrand is taken in its a.e.\ sense. The same holds
+if $c$ has image on an included side of $A$ and $f$ is the
+ambient extension. Piecewise smooth curves of
+Definition~\ref{st:fd034-5:curves} are locally Lipschitz in charts.
+\end{lemma}
+\uses{Lemmas~\ref{st:fm034-1:interval-compactness} (finite subdivision),
+\ref{st:fm034-1:lipschitz-interval} (chain rule and increment);
+\par\noindent\mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le} (mean value bound).}
+\begin{proof}
+For $a=b$ use zero increments. Otherwise cover the parameter
+interval by neighbourhoods where $c$ has a Lipschitz constant
+and where its image is in a convex ball in $A$ on which
+$\|Df\|\le K<\infty$. Such a ball exists at each image point
+by continuity of $Df$. On this ball the mean value declaration
+applies since $f$ is differentiable there and the ball is convex.
+It gives $K$-Lipschitzness, hence each parameter patch has bounds
+for $c$ and for the composition. Subdivide by the interval
+compactness lemma, and take the maximum of the finite constants
+for each map. For any two endpoints, intersect the subdivision
+with their interval; the triangle inequality and the sum of
+these lengths give the same bound on the entire interval.
+The interval calculus lemma and chain rule now give the
+increment and a bounded measurable derivative representative.
+When $m=0$ the composition and its derivative are zero.
+For a smooth curve piece in a chart, extend its coordinate
+expression locally across any included parameter endpoint.
+Its derivative is bounded on a smaller interval by continuity.
+The same mean value declaration on that real interval gives
+a Lipschitz bound. At a join use the sum of the two bounds
+times the respective lengths, bounded by their maximum times
+the total length. Smooth changes of charts are locally
+Lipschitz by the first mean value argument. On chart overlaps
+the chain rule gives the tangent transition at a.e. parameter,
+also at a face by using the ambient coordinate extension.
+\end{proof}
+
+\begin{lemma}[Clock along a directed arc]
+\label{st:fd034-5:clock}
+On a temporal manifold of Definition~\ref{st:fd034-5:curves},
+$t\circ c$ is nondecreasing along each future directed Lipschitz
+arc $c:[a,b]\to M$. It is strictly increasing on a future
+piecewise smooth causal curve. For the past orientation the
+conclusions hold for $-t$. The assertions without a boundary
+also apply to ambient temporal charts.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd034-5:frame} (sign),
+\ref{st:fd034-5:clock-chart} (local clock extensions),
+\ref{st:fd034-5:curve-calculus} (increments),
+\ref{st:fm034-1:interval-compactness} (subdivision);
+\par\noindent\mathlib{MeasureTheory.integral_nonneg_of_ae},
+\par\noindent\mathlib{strictMonoOn_of_deriv_pos}.}
+\begin{proof}
+Take $T=\sigma t$, where $\sigma=1$ for future and $\sigma=-1$
+for past. In each chart use the frame lemma with $U=-\nabla T$;
+in the ambient case orient by that same vector. Then
+$dT(c')\ge0$ a.e., and $dT(c')>0$ whenever the indicated
+causal tangent is nonzero. On any closed subinterval of positive
+length subdivide using the preimages of chart neighbourhoods,
+and refine at the smooth joins if present. On each closed
+piece the curve calculus lemma gives
+\[
+ T(c(v))-T(c(u))=\int_u^v dT_{c(s)}(c'(s))\,ds\ \ge0 .
+\]
+The integrand is measurable and bounded a.e. by that lemma;
+apply the nonnegative integral declaration to Lebesgue measure
+restricted to $(u,v]$. For a smooth piece $T\circ c$ is also
+continuous on that closed convex interval and has positive
+derivative on its interior. Hence
+\mathlib{strictMonoOn_of_deriv_pos} gives a strict increment
+on each positive-length piece. Adding the corresponding
+increments proves both claims. A singleton has zero increment.
+\end{proof}
+
+\begin{definition}[Data for an affine geodesic chart]
+\label{st:fd034-5:geodesic-data}
+Let $A\subset\mathbb R^d$ be open, $d\ge1$, and let $g$ be a
+smooth symmetric nondegenerate metric on $A$.
+An affine geodesic is a smooth curve satisfying
+$x''=-\Gamma(x)(x',x')$, where $\Gamma$ is the Levi--Civita
+array, and derivatives at included endpoints are within the
+interval. For an open $B\subset A$, geodesic chart data consist
+of an open $D\subset B\times\mathbb R^d$, an open set
+$J\subset\mathbb R\times D$ containing $[0,1]\times D$, and
+a smooth $\eta:J\to A$. For $(x,v)\in D$, the curve
+$\eta_{x,v}:s\mapsto\eta(s,x,v)$ is an affine geodesic on the
+time component containing $[0,1]$, with initial values $x,v$.
+Require its image on $[0,1]$ to lie in $B$. The map
+\[
+ E:D\to B\times B,\qquad E(x,v)=(x,\exp_x(v)),\qquad
+ \exp_x(v)=\eta_{x,v}(1)
+\]
+is required to be a smooth diffeomorphism. Write
+$E^{-1}(x,y)=(x,\ell(x,y))$. Require that every affine geodesic
+$[0,1]\to B$ from $x$ to $y$ equals $\eta_{x,\ell(x,y)}$ and
+that $\ell(x,x)=0$ and $D_y\ell(x,x)=I$ for $x\in B$.
+
+A temporal affine chart consists of these data and a time
+orientation and smooth function $t:A\to\mathbb R$ of past
+timelike gradient for $g$, where $g$ has signature $(-,+,\ldots,+)$.
+For $a\in B$ and a direction $\sigma\in\{1,-1\}$ (future for
+$1$, past for $-1$), choose a Lorentz orthonormal basis of
+$T_a A$ whose time vector is timelike in that direction.
+The radial coordinates $(v^0(y),\boldsymbol v(y))$ of $y\in B$
+are the coefficients of $\ell(a,y)$ in that basis. Write
+$r(y)=|\boldsymbol v(y)|$ and $f(y)=r(y)-v^0(y)$. The strict
+radial cone is $f<0$ and the nonvertex radial null side is
+$v^0=r>0$.
+\end{definition}
+\uses{Theorem~\ref{sc:geometry:levi-civita} (coordinate connection).}
+
+\begin{lemma}[Affine rescaling and invariants]
+\label{st:fd034-5:affine}
+Let $g$ be a smooth symmetric nondegenerate metric on an
+open $A\subset\mathbb R^d$, $d\ge1$. Let $\xi:I\to A$ be
+an affine geodesic on an interval $I$ with at least two points.
+For $h,k\in\mathbb R$ and any interval $I'$ with at least two
+points such that $k+hI'\subset I$, $s\mapsto\xi(k+hs)$ is
+affine on $I'$ with velocity $h\xi'(k+hs)$. The squared speed
+$g_\xi(\xi',\xi')$ is constant on $I$, and a zero velocity
+at any parameter forces the whole curve to be constant.
+\end{lemma}
+\uses{Theorem~\ref{sc:geometry:levi-civita} (metric compatibility);
+Lemma~\ref{st:optical:maximal-flow} (uniqueness),
+\par\noindent\mathlib{monotoneOn_of_deriv_nonneg}.}
+\begin{proof}
+If $h=0$ the rescaled curve is constant. Otherwise, for
+$\zeta(s)=\xi(k+hs)$ the chain rule gives
+\[
+ \zeta'=h\,\xi'(k+hs),\qquad
+ \zeta''=h^2\xi''(k+hs)=-\Gamma(\zeta)(\zeta',\zeta') .
+\]
+If $\xi'(s_0)=0$, apply the maximal flow restriction to the state system
+$(w,-\Gamma(x)(w,w))$ on the open chart state space, with
+initial time $s_0$ and state $(\xi(s_0),0)$.
+The constant solution is defined for all times in that space,
+so uniqueness gives $\xi(s)=\xi(s_0)$ on $I$.
+By compatibility and the geodesic equation,
+\[
+ \frac{d}{ds}g_\xi(\xi',\xi')=2g_\xi(D_s\xi',\xi')=0 .
+\]
+On every closed subinterval of $I$, the squared speed and
+its negative are continuous on the closed interval, differentiable
+on its interior and have derivative zero. Apply
+\mathlib{monotoneOn_of_deriv_nonneg} to both on that convex
+interval to identify their endpoint values.
+\end{proof}
+
+\begin{lemma}[Local geodesic endpoint map]
+\label{st:fd034-5:shoot}
+Let $g$ be a smooth symmetric nondegenerate metric on an
+open $A\subset\mathbb R^d$, $d\ge1$, with $0\in A$.
+There are an open neighbourhood $D_0\subset A\times\mathbb R^d$
+of $(0,0)$ and a smooth family of affine geodesics
+$\eta_{x,v}:(-1,2)\to A$, $(x,v)\in D_0$, with initial
+values $x,v$. Shrinking $D_0$, the map $E(x,v)=(x,\eta_{x,v}(1))$
+is a smooth diffeomorphism onto an open neighbourhood of $(0,0)$.
+For $(x,0)\in D_0$, $\exp_x(0)=x$ and $D_v\exp_x(0)=I$.
+Any affine geodesic in $A$ on a closed interval containing $0$
+agrees on the common time interval with this family member if
+its initial values equal $(x,v)\in D_0$.
+\end{lemma}
+\uses{Theorem~\ref{sc:geometry:levi-civita} (smooth connection);
+Lemmas~\ref{st:optical:maximal-flow} (smooth flow and uniqueness),
+\ref{st:fd034-5:affine} (rescaling) and
+\ref{st:xb-010:smooth-local-inverse} (local inverse);
+\par\noindent\mathlib{CompactIccSpace.isCompact_Icc} (closed time interval).}
+\begin{proof}
+The field on $\mathbb R\times(A\times\mathbb R^d)$ is
+$(w,-\Gamma(x)(w,w))$, independent of the first variable,
+with $w\in\mathbb R^d$. It is smooth by the connection formula.
+Apply the maximal-flow lemma with $N=2d$ and $k=\ell=\infty$.
+The state $(0,0)$ has the constant solution for all times.
+For every $s\in[-1,2]$, openness of the flow domain at
+$(s,0,(0,0))$ gives a time interval and a state neighbourhood
+at time zero with flow defined on their product. A finite
+subcover of the compact time interval and intersection of the
+state neighbourhoods give $D_0$ on which the position component
+is jointly smooth through $[{-1},2]$. Restriction of closed
+solutions in the maximal-flow lemma gives the asserted uniqueness.
+
+For $(x,0)\in D_0$, take $w$ in a ball about zero with $(x,w)\in D_0$.
+For $h$ near zero and $0\le s\le1$, $hs\in(-1,2)$ and
+$(x,hw)\in D_0$. The rescaling lemma gives an affine solution
+$s\mapsto\eta_{x,w}(hs)$ with initial data $(x,hw)$. Comparing
+these data by flow uniqueness gives $\exp_x(hw)=\eta_{x,w}(h)$.
+Differentiation
+at $h=0$ gives $D_v\exp_x(0)w=w$, hence on all vectors by
+linearity. The constant solution gives $\exp_x(0)=x$ and
+$DE(0,0)(a,b)=(a,a+b)$. The local inverse lemma applies on the
+open state neighbourhood because this derivative is injective.
+\end{proof}
+
+\begin{lemma}[Arbitrarily small affine geodesic charts]
+\label{st:fd034-5:convex-chart}
+Let $A\subset\mathbb R^d$, $d\ge1$, be open with $0\in A$,
+and let $g$ be a smooth symmetric nondegenerate metric on $A$.
+For any open neighbourhood $O\subset A$ of $0$, there is
+an open Euclidean ball $B=B_\rho(0)\subset O$ with geodesic
+chart data as in Definition~\ref{st:fd034-5:geodesic-data}.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd034-5:shoot} (endpoint inverse and uniqueness)
+and \ref{st:fd034-5:affine} (rescaling);
+\par\noindent\mathlib{CompactIccSpace.isCompact_Icc},
+\par\noindent\mathlib{abs_real_inner_le_norm},
+\par\noindent\mathlib{convexOn_of_deriv2_nonneg}.}
+\begin{proof}
+Take the neighbourhood $D_0$, diffeomorphism $E$ and family
+from the shooting lemma. Choose $\delta>0$ and a neighbourhood
+of $0$ in the base with $|w|\le\delta$ inside $D_0$ over it.
+Near $0$ choose $G>0$ bounding the Euclidean square-sum norm
+of the smooth array $\Gamma$. Cauchy--Schwarz in the input indices gives
+\[
+ |\Gamma(x)(w,w)|^2
+ \le \sum_{k,i,j}|\Gamma^k_{ij}(x)|^2\sum_{i,j}|w_iw_j|^2
+ \le G^2 |w|^4 .
+\]
+Choose $R>0$ with $B_R\subset O$ in that neighbourhood and
+$RG<1$. Choose $\rho<R$ so that $B_\rho^2$ is in the inverse
+range, its inverse velocities have length $<\delta/2$, and the
+corresponding paths lie in $B_R$ on $[0,1]$. For the last choice
+use continuity of the path in time and endpoints at each time
+of the central constant path, then intersect finitely many
+endpoint neighbourhoods from a finite cover of $[0,1]$.
+For the resulting path $\xi$ let $f(s)=|\xi(s)|^2$. Then
+\[
+ f''=2|\xi'|^2-2\xi\cdot\Gamma(\xi)(\xi',\xi')
+     \ge 2(1-RG)|\xi'|^2\ge0.
+\]
+It is smooth near the closed convex interval. Thus
+\mathlib{convexOn_of_deriv2_nonneg} gives
+$f(s)\le (1-s)f(0)+sf(1)<\rho^2$ for $0\le s\le1$.
+If a geodesic $\zeta:[0,1]\to B_\rho$ starts at $x$
+with velocity $w$ of length $\ge\delta/2$, put
+$s=\delta/(2|w|)\in(0,1]$. The rescaling lemma gives a
+geodesic on $[0,1]$ with $(x,sw)\in D_0$. The shooting lemma gives
+$E(x,sw)=(x,\zeta(s))$, contrary to the inverse velocity bound.
+For $|w|<\delta/2$, the same uniqueness at time one and the
+inverse of $E$ identify $w$ with the selected velocity.
+Take $D=E^{-1}(B_\rho^2)$ and restrict the family to this open set.
+The diagonal and derivative of the inverse follow from
+$\exp_x(0)=x$ and $D_v\exp_x(0)=I$ in the shooting lemma.
+\end{proof}
+
+\begin{lemma}[Direction and clock of an affine segment]
+\label{st:fd034-5:radial-direction}
+Let $A\subset\mathbb R^d$, $d\ge1$, be open with a smooth
+metric of signature $(-,+,\ldots,+)$ and a smooth clock
+$t:A\to\mathbb R$ of past timelike gradient for the given
+orientation. Let $\xi:[a,b]\to A$, $a<b$, be an affine
+geodesic. If its initial velocity is zero, it is constant.
+If its initial velocity is nonzero causal, it has nonzero
+causal velocity of the same direction and squared length
+everywhere. Its clock values lie between its two endpoint
+clock values, and the clock is strictly monotone. In particular
+if both endpoints lie in $\{t\ge k\}$ for $k\in\mathbb R$, so
+does the segment, for either causal direction or zero velocity.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd034-5:affine} (velocity and squared length),
+\ref{st:fd034-5:frame} (clock sign) and
+\ref{st:fd034-5:clock} (strict monotonicity).}
+\begin{proof}
+The affine invariants lemma applies to the geodesic on $[a,b]$.
+In the zero initial velocity case it is constant, and otherwise
+the velocity is never zero and its squared length is constant.
+For a nonzero
+causal vector the frame calculation gives $dt(w)\ne0$ and
+identifies its sign with time direction. The function
+$dt_\xi(\xi')$ is continuous on the closed interval. Two
+values of opposite sign would give a zero between them by
+\mathlib{intermediate_value_Icc}, applied to this function
+or its negative according to which value occurs first. Apply the clock lemma to the
+nonzero velocity segment in its direction to get strict
+monotonicity and the endpoint bound. A constant segment has
+the same time at both endpoints and throughout.
+\end{proof}
+
+\begin{lemma}[Radial differential in an affine geodesic chart]
+\label{st:fd034-5:gauss}
+Let $A,g,B$ carry geodesic chart data as in
+Definition~\ref{st:fd034-5:geodesic-data}.
+For $a,y\in B$, put $v=\ell(a,y)$,
+$R_a(y)=(D_v\exp_a)v$ and $Q_a(y)=g_a(v,v)$. Then
+\[
+ R_a(y)=\eta'_{a,v}(1),\qquad
+ g_y\big(R_a(y),(D_v\exp_a)w\big)=g_a(v,w)
+ \quad(w\in\mathbb R^d),\qquad
+ dQ_a|_y=2g_y(R_a(y),\cdot).
+\]
+\end{lemma}
+\uses{Theorem~\ref{sc:geometry:levi-civita} (compatibility and
+symmetric coefficients); Lemmas~\ref{st:optical:maximal-flow}
+(uniqueness), \ref{st:fd034-5:affine} (rescaling and squared speed)
+and \ref{st:xb-020:mixed-partials} (commutation);
+\par\noindent\mathlib{intervalIntegral.integral_deriv_eq_sub_uIoo},
+\par\noindent\mathlib{ContinuousOn.intervalIntegrable},
+\par\noindent\mathlib{intervalIntegral.integral_const}.}
+\begin{proof}
+For $\lambda$ near $1$, the smooth time domain of $\eta_{a,v}$
+contains $\lambda[0,1]$ in the component of $0$, and $(a,\lambda v)$
+belongs to the open velocity domain. The affine invariants
+lemma gives a rescaled solution with initial velocity $\lambda v$.
+Flow uniqueness on the common closed interval gives
+$\exp_a(\lambda v)=\eta_{a,v}(\lambda)$. Differentiate at $1$.
+For any $w$, set $F(s,e)=\eta_{a,v+ew}(s)$ for small $|e|$,
+$V=\partial_sF$, $W=\partial_eF$. This variation is smooth
+on a neighbourhood of $[0,1]\times\{0\}$, with each fixed
+$e$ path a geodesic near $[0,1]$. The mixed-partial lemma
+applies on the open parameter set. In coordinates,
+\[
+ D_s W-D_e V=\partial_s\partial_e F-\partial_e\partial_s F
+               +\Gamma(F)(V,W)-\Gamma(F)(W,V)=0.
+\]
+Also $D_sV=0$. The fixed $e$ path is affine and starts at $a$
+with velocity $v+ew$. The affine invariants lemma gives
+$g(V,V)=g_a(v+ew,v+ew)$ throughout $[0,1]$.
+Consequently
+\[
+ \partial_s g(V,W)=g(V,D_e V)
+       =\tfrac12\partial_e g(V,V)=g_a(v+ew,w).
+\]
+Here the first two equalities use metric compatibility. For
+each fixed $e$, the scalar function $g(V,W)$ is continuous
+on $[0,1]$ and smooth locally around it, so its derivative
+is interval integrable by \mathlib{ContinuousOn.intervalIntegrable}
+for locally finite Lebesgue measure. Apply the cited fundamental
+theorem and the integral of a constant on $[0,1]$ at $e=0$.
+Since $W(0,0)=0$ and $W(1,0)=(D_v\exp_a)w$, this gives the
+pairing. Finally, for $Y\in\mathbb R^d$ differentiate $Q_a$:
+$dQ_a(Y)=2g_a(v,D_y\ell(a,y)Y)=2g_y(R_a,Y)$, because the two
+fibre differentials are inverses.
+\end{proof}
+
+\begin{lemma}[Smooth sides and spacelike cuts of a radial cone]
+\label{st:fd034-5:null-side}
+Let $(A,g,B,t)$ carry temporal affine chart data as in
+Definition~\ref{st:fd034-5:geodesic-data}. Fix $a\in B$ and
+either direction, and use the radial coordinates of that
+definition. The nonvertex radial null side $v^0=r>0$ is smooth with nonzero
+null tangent and normal $R_a(y)$ from Lemma~\ref{st:fd034-5:gauss}.
+Near a point of that side, the defining function $f=r-v^0$
+satisfies
+\[
+ df_y=\frac{2g_y(R_a(y),\cdot)}{r+v^0}
+ \quad\text{on the side}.
+\]
+A level of a smooth coordinate whose tangent plane is spacelike
+cuts this side transversely. In particular a truncation between
+distinct levels of such a coordinate is smooth up to the cuts
+away from the vertex.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd034-5:gauss} (radial differential),
+\ref{st:fd034-5:radial-direction} (nonzero directed null velocity),
+\ref{st:xb-010:smooth-local-inverse} (level coordinates);
+\par\noindent\mathlib{Real.contDiffAt_sqrt} (positive square root).}
+\begin{proof}
+For $d=1$ the null side is empty. Otherwise at a side point
+$r=v^0>0$, so $r=\sqrt{\boldsymbol v\cdot\boldsymbol v}$
+and $f$ are smooth near the point. In these coordinates
+$Q_a=(r+v^0)f$, and on $f=0$ the product rule and Gauss
+formula give the stated differential. The radial direction
+lemma applied to the null initial velocity gives $R_a\ne0$
+and $g(R_a,R_a)=0$. Nondegeneracy gives $df\ne0$ and the
+formula gives $df(R_a)=0$. Complete $df$ at that point by
+constant linear coordinate covectors to a basis. For the map
+with first component $f$ and these linear remaining components,
+the local inverse lemma supplies coordinates in which the
+side is the zero level of the first component. Its tangent
+space is $\ker df$. At an intersection with a slice $k=k_0$,
+a spacelike $\ker dk$ cannot contain the nonzero null vector
+$R_a$, so $dk(R_a)\ne0$. Now complete $df,dk$ to a basis at
+the point and use the local inverse lemma with components
+$f,k$ and the remaining linear coordinates. These coordinates
+give transversality and a half-space in the side for the
+truncation near either of the two distinct levels.
+\end{proof}
+
+\begin{lemma}[First exit from an open set]
+\label{st:fd034-5:first-exit}
+Let $X$ be a topological space, $O\subset X$ open, $a\le b$
+real, and $c:[a,b]\to X$ continuous. If $c(a)\in O$ and some
+image point is outside $O$, there is $s_*\in(a,b]$ with
+$c([a,s_*))\subset O$ and $c(s_*)\in\overline O\setminus O$.
+\end{lemma}
+\uses{
+\par\noindent\mathlib{compactSpace_Icc},
+\par\noindent\mathlib{IsClosed.isCompact},
+\par\noindent\mathlib{IsCompact.image},
+\par\noindent\mathlib{IsCompact.exists_isLeast}.}
+\begin{proof}
+In the compact interval subtype, the inverse image of $X\setminus O$
+is closed by continuity and nonempty by hypothesis, so is compact.
+Its real image by the continuous inclusion is compact and nonempty.
+Take its least element $s_*$ by the compact minimum declaration
+for $\mathbb R$. Since $a$ does not belong to this set, $s_*>a$
+and all earlier parameters map into $O$. The sequence
+$s_*-(s_*-a)/(j+1)$ for $j\ge1$ approaches $s_*$ from below.
+Continuity gives a sequence in $O$ converging to $c(s_*)$,
+so every neighbourhood there meets $O$.
+\end{proof}

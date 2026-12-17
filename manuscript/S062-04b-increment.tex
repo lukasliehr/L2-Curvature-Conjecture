@@ -1,0 +1,509 @@
+\begin{lemma}[An integrated graph derivative bound]
+\label{st:fd062-2:increment}
+Let $I=[-2,2]$, $E$ be a finite-dimensional real inner-product
+space and $B:I\times\mathbb R^2\to E$ be $C^1$ up to the boundary.
+Let $H:I\times\mathbb R^2\to[0,\infty)$ be continuous with
+$H\in L^2(ds\,dy)$ and $|\partial_s B|\le H$ pointwise. Then for
+each $s\in I$, $M_s(y)=\int_{-2}^s H(t,y)\,dt$ is measurable,
+$|B(s,y)-B(-2,y)|\le M_s(y)$, and
+\[
+ \sup_{s\in I}\|M_s\|_{L^2_y}\le2\|H\|_{L^2(ds\,dy)},\qquad
+ \|M\|_{L^2(ds\,dy)}\le4\|H\|_{L^2(ds\,dy)} .
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:fm010-1:holder} (time Cauchy--Schwarz).}
+\begin{proof}
+Extend the time functions by zero off $I$ for the integrals.
+At fixed $y$, $\partial_s B$ and $H$ are continuous on $[-2,s]$, so use \mathlib{ContinuousOn.intervalIntegrable}
+for locally finite Lebesgue measure. Apply
+\par\noindent\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le}
+to $B(\cdot,y)$ with $-2\le s$ and its derivative on $(-2,s)$.
+The norm estimate \mathlib{intervalIntegral.norm_integral_le_integral_norm}
+and monotonicity of the integral give the pointwise inequality.
+Measurability of $M$ follows from
+\mathlib{Measurable.lintegral_prod_right'} with base $(s,y)$
+and nonnegative Borel integrand $1_{[-2,s]}(t)H(t,y)$.
+By time Cauchy--Schwarz,
+\[
+ M_s(y)^2\le (s+2)\int_{-2}^s H(t,y)^2\,dt
+                  \le4\int_I H(t,y)^2\,dt .
+\]
+Integrate in $y$ and use \mathlib{MeasureTheory.lintegral_prod_symm}
+for the continuous squared integrand with base measure $dt$ on
+$I$ and second measure $dy$, both sigma finite. This gives
+the first norm bound. Integrate the same
+bound in $s$ over an interval of length four for the second.
+\end{proof}
+
+\begin{lemma}[Bulk trace and strip inequalities]
+\label{st:fd062-2:bulk}
+On graphs of Definition~\ref{st:fd062-2:graph}, for every fixed
+finite collection of ambient tensor types, at a uniform positive
+size threshold, (P4) and (P5) hold with constant $C$ in that
+definition. The smooth trace estimate also holds with the
+Cartesian $H^{1/2}_y$ sum of the pulled-back components on its left.
+\end{lemma}
+\uses{Lemmas~\ref{st:initial-cont:sobolev} (bulk $L^6$),
+\ref{st:initial-dyadic:trace}(b) (strip trace),
+\ref{st:initial-dyadic:chart}(b)--(f) (bulk chart),
+\ref{st:fd062-2:connection}, \ref{st:fd062-2:positive},
+\ref{st:fd062-2:increment} (connection, chart order and time integration).
+Definitions~\ref{st:initial-dyadic:setting}(N1)--(N3)
+and \ref{st:fourier:Hs-def}(3) (scalar strip and chart classes).
+Definition~\ref{st:initial-cont:setting}(A3) (null boundary).
+Definition~\ref{st:initial-cont:bootstrap} (prefix hypotheses).
+Lemmas~\ref{st:fd062-2:data} (prepared data) and
+\ref{st:fm054-1:weak-derivatives} (classical derivatives).
+Definition~\ref{st:geometry:tensor-derivative} (component formula).
+Remark~\ref{st:initial-angular:forced-strip:background}(6) (Fatou).
+Theorem~\ref{st:PI-regx:forced-strip:theorem}(1),(2) (bootstrap);
+Lemma~\ref{st:fm010-1:holder} (products).}
+\begin{proof}
+Use the connection and positive-order thresholds.
+The graph supplies $0<\varepsilon\le\varepsilon_{\rm g}$,
+$3C_{\rm p}\varepsilon\le\varepsilon_*$, the rotation cover
+and a chart containing $\omega$. The data lemma gives (A1)
+at $C_{\rm p}$. Apply the spatial theorem with this constant
+and the selected improvement witness at it, for the same cutoff
+input. Part (1) gives its normalized inverse and $2<S_{\max}$.
+Since the size is positive, part (2) at $b=2$ gives (BA$_2$)
+at $D_0$ in this chart, in particular (i),(ii).
+Thus the strip Sobolev lemma applies to any smooth tensor $F$
+of a chosen type with finite bulk first-order norm.
+It gives $\|F\|_6\le C(\|F\|_2+\|\nabla F\|_2)$, and
+H\"older gives $\|F\|_4\le\|F\|_2^{1/4}\|F\|_6^{3/4}$.
+Each coordinate derivative of a component is the corresponding
+covariant derivative plus signed $\Gamma F$ terms, one per slot.
+By metric comparison, (L4) and
+$\||\Gamma|_e|F|_g\|_{L^2(dV_g)}\le
+C\|\Gamma\|_{L^4(dx)}\|F\|_4\le C\varepsilon\|F\|_4$,
+the sum of bulk scalar first-order norms of the components is at
+most $C(\|F\|_2+\|\nabla F\|_2)$. The weak derivative lemma
+applies at order one to the smooth components on the open interior.
+The endpoint graphs have zero volume by (A3). Hence each scalar
+component $G$ is in the dyadic $H^1(S)$ of (N3), whose norm is
+the square root of the sum of the two squared bulk norms.
+Since $C_D\varepsilon\le1$, apply
+Lemma~\ref{st:initial-dyadic:trace}(b) separately to each $G$.
+Write $U$ for its continuous $L^2_y$ graph representative.
+For each $s$ choose $s_j\to s$ with $\widehat G(s_j)=U(s_j)$
+in $L^2_y$, possible since every relative interval about $s$
+has positive length. With a measurable representative $h$ of
+$U(s)$, the nonnegative measurable squares satisfy by Fatou
+\[
+ \int|\widehat G(s,y)-h(y)|^2\,dy
+ \le\liminf_j\|U(s_j)-U(s)\|_{L^2_y}^2=0 ,
+\]
+using classical continuity at each $y$. By injectivity of
+$H^{1/2}_y\to L^2_y$ in the Fourier realization, the smooth slice
+therefore represents the very $H^{1/2}_y$ element bounded in (b).
+Use the positive chart equivalence at $1/2$ on each such class
+and sum the uniform estimates over the fixed Cartesian components
+to get (P4) with its ordinary supremum.
+For $\delta>0$ put $B_\delta=(|F\circ X|_g^2+\delta^2)^{1/2}$.
+Metric compatibility and the chart speed bound give
+$|\partial_s B_\delta|\le C|\nabla F|_g\circ X$.
+Use the graph derivative bound with $B=B_\delta$ and
+$H=C|\nabla F|_g\circ X$, which is in $L^2(ds\,dy)$ by chart (f).
+Letting $\delta\downarrow0$ in its pointwise bound gives
+\[
+ |F\circ X(s,y)|_g
+ \le |F\circ X(-2,y)|_g+C\int_{-2}^s|\nabla F\circ X(t,y)|_g\,dt .
+\]
+The incoming term is in $L^2_y$ by the trace just proved.
+The increment lemma bounds the integral term in $L^2(ds\,dy)$
+by $4\|H\|_{L^2(ds\,dy)}$. Thus chart (d),(f) gives
+$\|F\|_2\le C(\|F|_{P_{-2}}\|_{L^2(P_{-2})}+\|\nabla F\|_2)$.
+On the completion the trace, derivative and $L^6$ maps extend
+by these bounds on differences. The $L^6$ limit represents the
+bulk $L^2$ limit: on each intersection with a ball of integer
+radius the volume is finite by metric comparison, so H\"older
+gives convergence in $L^2$ there to the $L^6$ limit. Uniqueness
+and countable exhaustion identify the two limits a.e.
+The $H^{1/2}$ component traces converge also in $L^2$ by the
+positive chart bound and chart (d). Passing to the limit and setting
+the incoming trace equal to zero gives (P5).
+\end{proof}
+
+\begin{lemma}[Uniform planar multiplier ranges]
+\label{st:fd062-2:multipliers}
+Fix the planar cutoff of Definition~\ref{st:sharp-a:setting}(6).
+There is $C\ge1$ depending only on it with the following
+properties for the complex Fourier spaces on $\mathbb R^2$.
+A bounded $C^1$ coefficient $m:\mathbb R^2\to\mathbb C$
+with $\partial_y m\in L^2$ acts on all $H^b_y$, $|b|\le1/2$,
+with bound $C(\|m\|_\infty+\|\partial_y m\|_2)$. For
+$m=c+h$, $c\in\mathbb C$, $h\in H^{3/2}_y$, the bound on
+all $|b|\le3/2$ is $C(|c|+\|h\|_{H^{3/2}_y})$.
+Here $h$ uses its continuous representative, and multiplication
+on negative orders means the continuous extension from the
+smooth compact test core.
+\end{lemma}
+\uses{Theorem~\ref{sc:sharp:fractional-multiplier}(i) (order $1/2$).
+Propositions~\ref{sc:fourier:product}, \ref{sc:fourier:embedding}(a)
+(algebra and bounded representatives).
+Lemmas~\ref{st:fd062-2:plane}, \ref{st:fm062-1:scale}(2) and
+\ref{st:fourier:duality} (Fourier scale, interpolation and duality).
+Proposition~\ref{sc:fourier:hilbert-spaces}(b) (density).}
+\begin{proof}
+For the first class put $B=\|m\|_\infty+\|\partial_y m\|_2$.
+The continuous first partials of $m$ are its weak partials.
+Indeed for any compact smooth real test $\psi$ choose a rectangle
+whose interior contains its support. On each coordinate segment
+of the rectangle integrate the derivative of $m\psi$. The endpoint
+values vanish and the continuous derivative is integrable.
+Integrating also in the other coordinate gives
+$\int m\,\partial_i\psi=-\int(\partial_i m)\psi$.
+The bounds on the same multiplication map at orders $0,1/2$
+are $B,C_{1/2}B$ by the supremum and the planar multiplier theorem.
+For $B=0$ the map is zero. Otherwise apply scale interpolation
+with $\tau=2b$ for $0<b<1/2$ to the plane Fourier resolvent. This gives
+$B C_{1/2}^{2b}\le B\max(1,C_{1/2})$.
+For the second class use the embedding at $3/2$ and the algebra
+bound with $d=2$, $s=s_0=3/2$. They give the endpoint bounds
+at $0,3/2$, each at most $C(|c|+\|h\|_{H^{3/2}_y})$.
+Interpolation with $\tau=2b/3$ gives this bound in between.
+For either class, multiplication by $\overline m$ has the same
+positive bound because complex conjugation is an isometry of
+these Fourier spaces (the weight is even). In the Hermitian pairing
+$\langle mF,\phi\rangle_y=\langle F,\overline m\phi\rangle_y$
+on $L^2$ inputs. Duality gives the negative bound and density
+gives agreement with the continuous extension from the core.
+\end{proof}
+
+\begin{lemma}[Recovering a fractional derivative from two components]
+\label{st:fd062-2:fourier-derivative}
+For a $C^1$ scalar $h:\mathbb R^2\to\mathbb C$ with $h\in L^2_y$
+and $\partial_i h\in H^{1/2}_y$ for $i=1,2$,
+\[
+ \|h\|_{H^{3/2}_y}^2
+   \le \|h\|_{L^2_y}^2+2\sum_i\|\partial_i h\|_{H^{1/2}_y}^2.
+\]
+For any real $b$, the derivative on compact smooth tests
+extends to $H^b_y\to H^{b-1}_y$ with bound one and agrees
+with the distributional derivative.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:Hs-def}(2)--(4) (Fourier classes).
+Lemma~\ref{st:fm025-2:classical-weak} (weak first derivatives).
+Theorem~\ref{sc:fourier:plancherel}(a),(b) (weak derivatives).
+Lemma~\ref{st:fourier:vector-distributions}(a) (distributional action).
+Proposition~\ref{sc:fourier:hilbert-spaces}(a)--(d)
+(weighted classes, tests and inclusions).}
+\begin{proof}
+Use complex scalar classes for Borel volume in dimension two.
+The $H^{1/2}_y$ derivatives represent $L^2$ classes by
+Definition~\ref{st:fourier:Hs-def}(3). As $h$ is $C^1$ on
+$\mathbb R\times\mathbb R$, Lemma~\ref{st:fm025-2:classical-weak}
+identifies them as weak derivatives. Thus
+Theorem~\ref{sc:fourier:plancherel}(a),(b) gives
+\[
+ \Phi_{1/2}[\partial_i h]=\mathcal F[\partial_i h]
+   =2\pi i\xi_i\mathcal F[h]\quad\text{a.e.},\qquad
+ \|\mathcal F[h]\|_2=\|h\|_2.
+\]
+Put $a_2=(1+4\pi^2|\xi|^2)^{1/2}$. Then
+\[
+ a_2^3=a_2+4\pi^2|\xi|^2a_2\le 1+2(4\pi^2|\xi|^2)a_2,
+ \qquad a_2-1=\frac{4\pi^2|\xi|^2}{a_2+1}.
+\]
+Integrating against $|\mathcal F[h]|^2\,d\xi$ bounds
+$\|a_2^{3/2}\mathcal F[h]\|_2^2$ by the stated right side.
+Weighted surjectivity supplies an $H^{3/2}_y$ element with this
+transform, whose $L^2$ realization is $[h]$ by invertibility.
+For $b\in\mathbb R$ define $T_i$ by
+$\Phi_{b-1}T_i f=2\pi i\xi_i\Phi_b f$.
+The inequality $|2\pi\xi_i|a_2^{b-1}\le a_2^b$ gives the bound
+one. On compact smooth tests both function and derivative are
+Schwartz, so their Fourier realizations at any orders agree
+with their $L^2$ transforms, and (b) gives $T_i f=\partial_i f$.
+Take compact smooth $f_n\to f$ in $H^b_y$ by
+Proposition~\ref{sc:fourier:hilbert-spaces}(b). For every compact
+smooth complex test $\psi$, use the order-zero action on
+$f_n,\partial_i f_n$ (the Fourier classes of Schwartz functions
+agree at all orders). Integration by parts on the real and
+imaginary parts of $\psi$ gives
+$\langle T_i f_n,\psi\rangle=-\langle f_n,\partial_i\psi\rangle$
+in the bilinear distribution action. By
+Lemma~\ref{st:fourier:vector-distributions}(a) both sides pass
+to the limit, since $T_i f_n\to T_i f$ in $H^{b-1}_y$.
+\end{proof}
+
+\begin{lemma}[Metric and tangent coefficients before inversion]
+\label{st:fd062-2:metric}
+On graphs of Definition~\ref{st:fd062-2:graph}, at a uniform
+positive size threshold, every leaf satisfies
+\[
+ \|\widehat g-I\|_{H^{3/2}_y}
+ +\|\partial_y f\|_{H^{3/2}_y}+\|\gamma_s-I\|_{H^{3/2}_y}
+ \le C\varepsilon
+\]
+with summed Fourier component norms.
+\end{lemma}
+\uses{Definition~\ref{st:coarea:conventions}(C3) (box volume).
+Lemmas~\ref{st:fd062-2:low}, \ref{st:fd062-2:connection},
+\ref{st:fd062-2:bulk}, \ref{st:fd062-2:increment} (trace and integration),
+\ref{st:initial-dyadic:chart}(a)--(f),
+\ref{st:initial-dyadic:connection} (graph identities),
+\ref{st:geometry:inverse-metric} (inverse derivative),
+\ref{st:fd062-2:multipliers}, \ref{st:fd062-2:fourier-derivative}
+(Fourier estimates). Proposition~\ref{sc:fourier:product}(a) (algebra).
+Theorem~\ref{sc:geometry:levi-civita} (connection).
+Lemma~\ref{st:fd062-2:data} (pointwise normalized bound).}
+\begin{proof}
+Use the minimum of the low and connection thresholds and the bulk
+threshold for covariant two-tensors, with the graph's strip choices.
+The graph supplies the cutoff input with
+$0<\varepsilon\le\varepsilon_L$ and
+$3C_{\rm p}\varepsilon\le\varepsilon_*$. Thus the data lemma
+gives $|g-I|_e\le C_{\rm data}\varepsilon$ everywhere in the
+normalized chart, also in the rotated basis by orthogonality.
+By (G1), $\widehat g-I=0$ for $|y|\ge1$, since
+$|Q_\omega(y,f(s,y))|\ge |y|$. The disk lies in $[-1,1]^2$,
+so the array has $L^2_y$ norm at most $2C_{\rm data}\varepsilon$.
+The dyadic chart and connection lemmas apply to (G1)--(G4) at
+$C_D\varepsilon\le1$ with $\psi=f$. Let $E_i=Q_\omega e_i$ for
+the two horizontal coordinate vectors. Thus
+$X_i=E_i+f_i\omega$ and $\partial_sX=f_s\omega$.
+At $s=-2$ the height is $-2$ by (G2) and $g=I$ by (G1),
+so chart (a) gives $\widehat N(-2)=\omega$. By (a) and (G1),
+$|\partial_sX|_g\le4\sqrt2$. The Cartesian derivative formula gives
+$|\partial_s\widehat N|_e\le C(|\nabla N|_g+|\Gamma|_e)\circ X$.
+The majorant is continuous and in $L^2(ds\,dy)$ with norm at
+most $C\varepsilon$ by (L3),(L4), metric comparison and chart (d),(f).
+The increment lemma with $E=\mathbb R^3$ therefore gives
+$\sup_s\|\widehat N-\omega\|_{L^2_y}\le C\varepsilon$.
+The chart normal pairing $g(N,\partial_z)=|\nu|_g^{-1}\ge1/2$
+and $g(N,X_i)=0$ give, in normalized Cartesian components,
+\[
+ f_i=-\frac{(\widehat g-I)(\widehat N,E_i)
+                   +(\widehat N-\omega)\cdot E_i}{\widehat g(\widehat N,\omega)} .
+\]
+Since $|\widehat N|_e\le\sqrt2$, this proves
+$\|f_i\|_{L^2_y}\le C\varepsilon$.
+For the derivative bounds put $\ell=|\nu|_g$. The dyadic connection estimate gives
+$\|\partial_y X_i\|_2\le C\varepsilon$.
+In tangential directions
+$\nabla_{X_i}N=\Theta X_i$, because the derivative of the unit
+normal is tangent and pairs with tangent vectors by $\theta$.
+Hence $\|\partial_y\widehat N\|_2\le
+C(\|\theta\|_{L^2(P_s)}+\|\Gamma\|_{L^2(P_s)})$.
+The identities $\partial_i\widehat g=(\partial_\alpha g\circ X)X_i^\alpha$,
+$\partial_i(\widehat g^{-1})=-\widehat g^{-1}(\partial_i\widehat g)\widehat g^{-1}$
+and $2\ell\partial_i\ell=\partial_i(\widehat g^{ab}\nu_a\nu_b)$
+give $L^2_y$ derivative bounds $C\varepsilon$ for $\widehat g$,
+$\widehat g^{-1}$ and $\ell$, using the first derivative trace,
+$\nu(\xi)=(\omega-f_i E_i)\cdot\xi$,
+$(\partial_j\nu)(\xi)=-f_{ij}E_i\cdot\xi$ and $\ell\ge1/\sqrt2$.
+These smooth bounded coefficients and $X_i,\widehat N$ have
+$L^2_y$ first derivatives bounded by $C\varepsilon$.
+Use the graph's planar cutoff and apply the first multiplier
+bound at $1/2$ successively to these factors in
+\[
+ f_{ij}=-\ell\big(\widehat\theta(X_i,X_j)
+              +\widehat g(\widehat\Gamma(X_i,X_j),\widehat N)\big),
+ \qquad \Gamma=\tfrac12g^{-1}*(\partial g).
+\]
+Here $*$ is the finite sum from the connection formula.
+By chart (f) and (L2),
+$\|\theta\|_2\le\sqrt{8}\sup_s\|\theta\|_{L^2(P_s)}$
+and $\|\theta\|_2+\|\nabla\theta\|_2\le C\varepsilon$.
+The bulk trace lemma now gives the component sum
+$\|\widehat\theta\|_{H^{1/2}_y}\le C\varepsilon$.
+The connection lemma supplies the $\partial g$ trace in the
+same coordinates.
+Thus $f_{ij}$ and $\partial_i\widehat g$ have the same bound.
+Apply the Fourier derivative lemma to $f_i$ and each entry
+of $\widehat g-I$ with the $L^2_y$ estimates above to get
+their $H_y^{3/2}$ bounds.
+Expanding $\gamma_{ij}-\delta_{ij}
+=\widehat g(X_i,X_j)-I(E_i,E_j)$ around $I,E_i,E_j$
+gives a finite sum of products each with at least one perturbation.
+Use the product bound at $d=2$, $s=s_0=3/2>1$ on the smooth
+representatives, once for two perturbations and twice for three.
+Since $\varepsilon\le1$, every term is bounded by $C\varepsilon$.
+All sums are finite in the fixed basis. The coefficient identities
+from the dyadic chart use the same contractions, since the change
+of coordinates by $Q_\omega$ is constant with zero second derivative.
+\end{proof}
+
+\begin{lemma}[Smooth composition at order three halves]
+\label{st:fd062-2:composition}
+Fix the planar cutoff of Definition~\ref{st:sharp-a:setting}(6).
+Let $E,F$ be finite-dimensional real inner-product spaces with
+fixed orthonormal bases, $x_0\in E$, $R>0$, and $A:O\to F$ a
+$C^2$ map on an open neighbourhood $O$ of the closed ball
+$B=\overline B_R(x_0)$. There is $C$ depending only on the cutoff,
+the dimensions and the suprema of $\|DA\|,\|D^2 A\|$ on $B$ such
+that every smooth $J:\mathbb R^2\to E$ with $x_0+J\in B$ pointwise
+and $\|J\|_{H^{3/2}_y}\le1$ satisfies
+\[
+ \|A(x_0+J)-A(x_0)\|_{H^{3/2}_y}\le C\|J\|_{H^{3/2}_y}.
+\]
+Use component sums for the Sobolev norms.
+\end{lemma}
+\uses{Remark~\ref{st:initial-angular:forced-strip:background}(4),(14)
+(segment estimate and chain rule).
+Lemma~\ref{st:fm025-2:classical-weak} (weak derivatives on the plane).
+Lemmas~\ref{st:fd062-2:multipliers} and
+\ref{st:fd062-2:fourier-derivative} (Fourier bounds).}
+\begin{proof}
+Both derivative suprema are finite by continuity on the compact
+ball. Apply item (4) at $m=1$ from $0$ to $1$ to the curve
+$t\mapsto A(x_0+tJ(y))$. It is $C^1$ on the open preimage of
+$O$ containing $[0,1]$ by convexity of $B$, with derivative
+$DA(x_0+tJ(y))[J(y)]$ there. Thus
+\[
+ |A(x_0+J(y))-A(x_0)|\le\sup_B\|DA\|\,|J(y)| .
+\]
+The continuous difference is therefore in $L^2_y$ with the
+corresponding norm bound.
+The component chain rule gives
+$\partial_i(A(x_0+J))=DA(x_0+J)\partial_iJ$ and
+$\partial_i(DA(x_0+J))=D^2A(x_0+J)[\partial_iJ,\cdot]$.
+Each entry of $DA(x_0+J)$ is $C^1$, bounded, and has
+weak $L^2$ gradient by the classical derivative lemma on
+$\mathbb R\times\mathbb R$. Indeed that lemma also identifies
+the derivatives of $J$ with their distributional values, so
+the Fourier derivative bound at $b=3/2$ gives
+$\|\partial_iJ\|_2\le\|\partial_iJ\|_{H^{1/2}_y}
+\le\|J\|_{H_y^{3/2}}\le1$ in component sums.
+The order $1/2$ planar multiplier theorem applies to each such
+entry and $\partial_iJ$, with total coefficient bound $C$.
+Summing the products gives
+$\|\partial_i(A(x_0+J)-A(x_0))\|_{H_y^{1/2}}
+\le C\|J\|_{H_y^{3/2}}$. Apply the Fourier derivative lemma
+to each $C^2$ difference using these bounds and its $L^2_y$ bound.
+\end{proof}
+
+\begin{lemma}[Inverse metric and area coefficients]
+\label{st:fd062-2:density}
+On graphs of Definition~\ref{st:fd062-2:graph}, at a uniform
+positive size threshold the entries of $\widehat g,\widehat g^{-1},
+\gamma_s^{-1},X_i,\rho,\rho^{-1}$ are their flat constants plus
+functions with summed $H^{3/2}_y$ norm at most $C\varepsilon$
+on every leaf.
+\end{lemma}
+\uses{Lemma~\ref{st:fd062-2:metric} (metric bounds),
+Proposition~\ref{sc:fourier:embedding}(a) (pointwise bounds)
+and Lemma~\ref{st:fd062-2:composition} (composition).
+Lemma~\ref{st:fm062-1:angular-chain} (smooth determinant and inverse).
+Remark~\ref{st:initial-angular:forced-strip:background}(10),(13)
+(square root, reciprocal and positive determinant).}
+\begin{proof}
+For $G=\widehat g$ and $G=\gamma_s$ take the metric lemma's
+threshold and let $K\ge1$ dominate its constant. The Frobenius
+orthonormal basis of symmetric matrices consists of the diagonal
+units and $(E_{ij}+E_{ji})/\sqrt2$ for $i<j$. The sum norm
+in that basis is at most the full entry sum and conversely
+the entry sum costs at most $\sqrt2$. Apply the embedding
+at $d=2$, $3/2>1$ to the smooth entries of $G-I$. It gives
+$\sup|G-I|_e\le c_{2,3/2}K\varepsilon$. Intersect the threshold
+with $1/(4K(1+c_{2,3/2}))$, so $|G-I|_e\le1/4$ pointwise and
+$\|G-I\|_{H^{3/2}_y}\le1$ in the required basis.
+In the real inner-product space of symmetric matrices use the
+Frobenius ball of radius $1/4$ about $I$. Indeed
+$\langle Mz,z\rangle\ge(1-|M-I|_e)|z|^2$ for a symmetric $M$,
+so this ball lies in the open positive-definite cone.
+Each eigenvalue on the cone is positive by applying the quadratic
+form to its unit eigenvector, so item (13) gives positive determinant.
+The angular chain lemma gives smoothness of inversion and
+determinant on the cone. Compose with the square root on
+$(0,\infty)$ and then the reciprocal there by item (10). Thus
+$G\mapsto G^{-1},\sqrt{\det G},1/\sqrt{\det G}$ meet the
+composition hypotheses on the ball, for their indicated sizes.
+With $x_0=I$, $J=G-I$ and $R=1/4$, the composition lemma gives
+the estimates for both inverse matrices, and for the two area
+coefficients when $G=\gamma_s$. The values at $I$ are $I,1,1$.
+The metric lemma covers $\widehat g$ and $X_i=e_i+f_i e_3$
+in the rotated coordinates. Multiplying the latter by $Q_\omega$
+gives the same bound up to a dimension factor in the fixed basis,
+with flat value $Q_\omega e_i$.
+\end{proof}
+
+\begin{lemma}[Signed scalar chart equivalence]
+\label{st:fd062-2:signed}
+For graphs of Definition~\ref{st:fd062-2:graph}, there are a
+uniform positive size threshold and a constant $C$ such that
+the first assertion of (P2) holds for all $-3/2\le b\le2$.
+For negative orders, a smooth function represents its leaf
+element by integration against compact smooth tests with area
+measure, and the chart element is its ordinary distribution with
+Lebesgue measure.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd062-2:positive} and
+\ref{st:fd062-2:density} (positive norms and density).
+Lemmas~\ref{st:fm062-1:scale}(1), \ref{st:fourier:duality}
+(dual norms), \ref{st:fd062-2:multipliers} (density factors).
+Proposition~\ref{sc:fourier:hilbert-spaces}(b) (test core).}
+\begin{proof}
+Take the minimum of the two graph thresholds. The positive
+assertion is already proved. Fix $0<t\le3/2$ and let $G$ be a
+compactly supported smooth leaf function. Duality for the leaf
+resolvent and chart equivalence at $t$ give
+\[
+ \|G\|_{H^{-t}(P_s)}
+ \asymp\sup_{\psi\in C_c^\infty(\mathbb R^2),\,\psi\ne0}
+ \frac{|\int\rho\widehat G\,\overline\psi\,dy|}{\|\psi\|_{H^t_y}}
+ =\|\rho\widehat G\|_{H^{-t}_y}.
+\]
+Here pullback is a bijection on compact tests, which are dense
+by the positive chart isomorphism and Fourier density. Multiplication
+by $\rho$ and $\rho^{-1}$ is uniformly bounded on $H^{-t}_y$
+by the second multiplier class. The same test core is dense in
+the completed negative leaf space since it is dense in $L^2(P_s)$
+and the inclusion of $L^2$ in $H^{-t}$ is contractive. The two
+inverse maps on the core extend to inverse bounded maps.
+On every compact test, the leaf action of an extended element
+is the Fourier action of $\rho$ times the chart element by
+density and boundedness of test evaluation. Since $\rho$ is
+smooth and positive, dividing the compact tests by $\rho$
+is a bijection on the test core. Thus a smooth distribution is
+represented on one side exactly when its chart distribution
+is represented on the other. The positive assertion has the
+same representation property by $L^2$ identification.
+\end{proof}
+
+\begin{lemma}[Measurability of smooth leaf norm functions]
+\label{st:fd062-2:measurable}
+For graphs of Definition~\ref{st:fd062-2:graph} at the threshold
+of Lemma~\ref{st:fd062-2:signed}, the extended $H^b(P_s)$ norms
+for $-3/2\le b\le2$ and $L^p(P_s)$ norms for $1\le p\le\infty$
+of every smooth scalar or ambient tensor on the closed strip
+are measurable in $s$. For each scalar component its Fourier
+slice is also strongly measurable on the Borel set of finite
+$H^b_y$ norm, using zero elsewhere.
+\end{lemma}
+\uses{Lemmas~\ref{st:initial-dyadic:chart}(d),
+\ref{st:fd062-2:form} (area and scalar scale),
+\ref{st:fm062-2:graph-measurability},
+\ref{st:fm061-1:measurable-scale} (slice measurability),
+\ref{st:fd062-2:signed} (slice identification),
+\ref{st:fm023-3:cutoffs}(a) (test cutoff).}
+\begin{proof}
+In the dyadic chart with $\psi=f$ and $C_D\varepsilon\le1$,
+$\widehat F(s,y)=F(Q_\omega(y,f(s,y)))$ is smooth up to the
+boundary by (G2). For a scalar apply the graph measurability
+lemma to this function at $b\in[-3/2,2]\subset[-2,2]$, obtaining
+the Borel Fourier membership set $J_b$ and the strongly measurable
+Fourier representative. Take a cutoff $\chi$ from
+the nested ball lemma at radii $1,2$ and set
+$G_j(s,y)=\chi(y/j)\widehat F(s,y)$ for integers $j\ge1$.
+Each $G_j$ is continuous in $L^2(dy)$ by uniform continuity
+on $I\times\overline B_{2j}$ and finite disk area. Its inverse
+pullback is leafwise $L^2$ since $\rho\le4$ by chart (d).
+The measurable scale lemma at $C_0=C_D$ therefore applies, and the
+form lemma identifies its spectral norm with the one in (S4).
+On $J_b$ the graph measurability lemma gives convergence
+in $H^b_y$ and the signed equivalence gives leaf norm convergence.
+Off $J_b$ the extended leaf norm is infinite by the same
+equivalence of distributions. This proves measurability for
+the scalar, and finite sums give the tensor spectral norms.
+At finite $p$, the nonnegative integrand
+$\rho(s,y)|\widehat F(s,y)|_g^p$ is Borel on $I\times\mathbb R^2$,
+and Lebesgue measure on $\mathbb R^2$ is sigma finite.
+Apply \mathlib{Measurable.lintegral_prod_right'} and then the
+$1/p$ power to get measurability, with the extended value allowed.
+At $p=\infty$ the positive continuous area density and continuity
+in $y$ give the supremum of pointwise lengths; it equals the
+countable supremum over $\mathbb Q^2$ by density.
+\end{proof}

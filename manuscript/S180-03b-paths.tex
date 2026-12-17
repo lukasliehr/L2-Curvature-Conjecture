@@ -1,0 +1,505 @@
+\begin{lemma}[Path length and one-sided endpoint limits]
+\label{st:xb-180:paths}
+Let $E$ be a real Banach space and $a\le b$ be real.
+Suppose $z:[a,b]\to E$ is continuous, and if $a<b$ there
+is a finite subdivision $a=t_0<\cdots<t_N=b$ on whose
+closed pieces $z$ is $C^1$ with one-sided derivatives at
+the ends. Using the interior derivative on each piece
+and any finite values at subdivision points, one has
+$\|z(b)-z(a)\|\le\int_a^b\|z'(s)\|\,ds$.
+If an interval $I$ has finite endpoints $a<b$ and
+$z:I\to E$ is Lipschitz, it has a one-sided limit in $E$
+at either endpoint from the interior of $I$, regardless
+of which endpoints belong to $I$.
+\end{lemma}
+\begin{sloppypar}
+\uses{\mathlib{ContinuousOn.intervalIntegrable_of_Icc}
+(continuous piece derivatives);
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le}
+(FTC with interior derivatives);
+\mathlib{intervalIntegral.norm_integral_le_integral_norm},
+\mathlib{intervalIntegral.integral_add_adjacent_intervals}
+(sum of length integrals);
+\mathlib{MeasureTheory.NullSingletonClass.measure_singleton},
+\mathlib{MeasureTheory.integral_congr_ae} (endpoint values);
+\mathlib{Metric.cauchySeq_iff}, \mathlib{cauchySeq_tendsto_of_complete}
+(sequence criterion and completeness).}
+\end{sloppypar}
+\begin{proof}
+If $a=b$, both sides are zero. Otherwise the derivatives
+extend continuously to each closed piece by the $C^1$
+hypothesis. The continuous piece derivatives and their
+norms are integrable there. Since $z$ is continuous on the
+closed piece, the interior derivative and integrability
+are the hypotheses of
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le}.
+It identifies the integral on each piece with the
+increment of $z$. For the length bound,
+\[
+ \|z(b)-z(a)\|
+ \le\sum_{i=1}^N\|z(t_i)-z(t_{i-1})\|
+ \le\sum_{i=1}^N\int_{t_{i-1}}^{t_i}\|z'(s)\|\,ds
+ =\int_a^b\|z'(s)\|\,ds .
+\]
+The first inequality is telescoping and the triangle
+inequality, the second is the norm bound on each
+integral, and the last is finite additivity on adjacent
+intervals. The subdivision points have zero mass, so
+the chosen endpoint values do not affect the integrals.
+
+For the limit assertion, choose an endpoint $e\in\{a,b\}$
+and let $m=(a+b)/2$, $s_j=e+(m-e)/(j+1)$ for $j\ge1$.
+These times belong to $(a,b)$ and converge to $e$.
+If $K\ge0$ is a Lipschitz constant, then
+\[
+ \|z(s_j)-z(s_i)\|\le K(|s_j-e|+|s_i-e|).
+\]
+The right hand side tends to zero as $i,j\to\infty$.
+The sequence is Cauchy and completeness gives some $v\in E$
+with $z(s_j)\to v$. For any $s\in I$ the triangle
+inequality gives, for each $j$,
+\[
+ \|z(s)-v\|\le K(|s-e|+|s_j-e|)+\|z(s_j)-v\|.
+\]
+Passing to the limit in $j$ gives $\|z(s)-v\|\le K|s-e|$,
+which yields the required limit, also for $K=0$.
+\end{proof}
+
+\begin{lemma}[Separable weighted Euclidean scalar spaces]
+\label{st:xb-180:weighted-L2}
+Let $d\ge1$, let $E\subset\mathbb R^d$ be Borel with its
+subspace Borel sets, and let $dx|_E$ denote the corresponding
+restriction of Borel Lebesgue measure on the subtype.
+Let $\rho:E\to[0,\infty)$ be Borel and bounded on
+each $E\cap\overline B(0,j)$, $j\ge1$. The measure
+$\mu=\rho\,dx|_E$ is $\sigma$-finite. For $\mathbb K=\mathbb R$
+or $\mathbb C$, both $L^2(E,\mu;\mathbb K)$ and the version
+with the completion of $\mu$ are second countable and separable.
+\end{lemma}
+\begin{sloppypar}
+\uses{Proposition~\ref{sc:coarea:volume}(iii),(iv)
+(Euclidean volume is finite on compact sets).
+\mathlib{FiniteDimensional.proper_real} and \mathlib{ProperSpace.isCompact_closedBall}
+and \mathlib{MeasureTheory.measure_mono} (finite exhaustion).
+\mathlib{MeasureTheory.withDensity_apply},
+\mathlib{MeasureTheory.lintegral_mono}, \mathlib{MeasureTheory.lintegral_const}
+(density estimate).
+\mathlib{BorelSpace.countablyGenerated} (Borel subtype).
+\mathlib{MeasureTheory.isSeparable_of_sigmaFinite}.\newline
+\mathlib{MeasureTheory.Lp.SecondCountableTopology}.\newline
+\mathlib{TopologicalSpace.SecondCountableTopology.to_separableSpace}.\newline
+\mathlib{MeasureTheory.instIsSeparableNullMeasurableSpaceCompletion}
+(separability for the Borel measure and its completion).}
+\end{sloppypar}
+\begin{proof}
+The measurable sets $E_j=E\cap\overline B(0,j)$ exhaust $E$.
+Choose $M_j\ge0$ finite with $\rho\le M_j$ on $E_j$.
+By finite-dimensional properness and
+\mathlib{ProperSpace.isCompact_closedBall}, the ambient
+closed ball is compact in $\mathbb R^d$, so its Lebesgue
+volume is finite by Proposition~\ref{sc:coarea:volume}(iii),(iv).
+The restricted measure of $E_j$ is at most that volume by
+inclusion. The density formula and monotonicity give
+\[
+ \mu(E_j)=\int_{E_j}^-\rho\,dx
+       \le M_j\, dx(E_j)
+       \le M_j\,dx(\overline B(0,j))<\infty.
+\]
+Thus $\mu$ is $\sigma$-finite, including for $E=\varnothing$.
+The subtype is second countable as a Euclidean subspace.
+With its Borel measurable structure,
+\mathlib{BorelSpace.countablyGenerated} gives a countably
+generated measurable space. Consequently
+\mathlib{MeasureTheory.isSeparable_of_sigmaFinite} supplies
+a separable measure. The scalar field is separable by
+density of $\mathbb Q$ in $\mathbb R$ and of
+$\mathbb Q+i\mathbb Q$ in $\mathbb C$. As $1\le2<\infty$,
+\mathlib{MeasureTheory.Lp.SecondCountableTopology} gives
+second countability for the $L^2$ norm topology, and
+second countability implies separability. The completion
+of a separable measure is separable by
+\mathlib{MeasureTheory.instIsSeparableNullMeasurableSpaceCompletion}.
+The same $L^2$ instances now give the conclusion for the
+completed measure.
+\end{proof}
+
+\begin{lemma}[Compact-test adjoint of the covariant derivative]
+\label{st:fm180-2:adjoint}
+Let $(X,g)$ be a smooth Riemannian manifold without boundary,
+$E\to X$ a real or complex finite-rank metric bundle with smooth
+metric connection $\nabla^E$, $v$ a smooth section of $E$, and
+$W$ a smooth compactly supported section of $T^*X\otimes E$.
+Use the induced connection $D$ on $T^*X\otimes E$, and let
+$\operatorname{div}W=\sum_i(D_{e_i}W)(e_i)$ for any orthonormal
+basis $(e_i)$ of the tangent space. Then
+\[
+ \int_X\langle \nabla^E v,W\rangle_g\,d\mu_g
+       =-\int_X\langle v,\operatorname{div}W\rangle_E\,d\mu_g .
+\]
+The same conclusion holds when it is $v$ that has compact support.
+\end{lemma}
+\uses{Lemma~\ref{st:geometry:global-parts} (compact vector
+divergence); Theorem~\ref{sc:geometry:levi-civita} (metric connection).}
+\begin{proof}
+Use the vector field $Z$ dual through $g$ to
+$X\mapsto\langle v,W(X)\rangle_E$, complexified for a complex bundle.
+Its support is contained in the intersection of the supports.
+For a local orthonormal frame $(e_i)$, metric compatibility gives
+\[
+\begin{aligned}
+ \operatorname{div}_g Z
+ &=\sum_i\left(e_i\langle v,W(e_i)\rangle_E
+                        -\langle v,W(\nabla^g_{e_i}e_i)\rangle_E\right)\\
+ &=\sum_i\langle\nabla^E_{e_i}v,W(e_i)\rangle_E
+                          +\langle v,\operatorname{div}W\rangle_E .
+\end{aligned}
+\]
+The formula holds in every such frame by the definition of the
+covariant derivative of a one-form. All terms have compact support,
+so integrate the real and imaginary parts with test $1$ in
+Lemma~\ref{st:geometry:global-parts}.
+\end{proof}
+
+\begin{lemma}[Restriction and zero time mass]
+\label{st:fm180-2:restriction}
+Let $G$ be a measurable section of a finite-rank metric bundle
+over a measure space $(X,\mu)$ and $E\subset X$ measurable.
+Then $\|G|_E\|_2^2=\int_X\mathbf1_E|G|^2\,d\mu$ for the
+restricted measure $\mu|_E$, in the extended nonnegative reals.
+Let $I$ be an interval with restricted Lebesgue measure and $Y$
+a second-countable smooth manifold. A measure given by a
+locally smooth positive density in time-product charts has
+zero mass on $\{t_0\}\times Y$ for any $t_0\in I$.
+This includes the empty interval and the singleton product
+with the restricted Lebesgue convention.
+\end{lemma}
+\uses{\mathlib{MeasureTheory.lintegral_indicator}
+(restriction); \mathlib{MeasureTheory.lintegral_prod}
+(product integration); Proposition~\ref{sc:coarea:volume}
+(coordinate density measures).}
+\begin{proof}
+The formula for the restricted nonnegative integral is the
+indicator formula for restriction to a measurable set. The
+indicator is bounded by $1$, so for $G\in L^2$ it gives a
+contraction on classes, including when $E$ has measure zero.
+For the time assertion use a countable cover by product
+charts on $Y$, and on each chart the coordinate Lebesgue
+product. A singleton has zero time measure, and Tonelli
+on its indicator gives zero mass in each product chart.
+The chart density integral on this set is zero since
+the set is Lebesgue-null. The countable union is null.
+The same proof in $(t,y)$ charts on a face applies to
+$n\,dt\,dA_t$. If $I$ is empty or a singleton its restricted
+time measure is already zero.
+\end{proof}
+
+\begin{lemma}[Multiplication and smooth composition in coordinate spaces]
+\label{st:fm180-2:sobolev-calculus}
+Let $m\in\mathbb N_0$ and use the operators $D^\alpha$ on
+$\mathbb R^3$ with Lebesgue measure. Let $\mathsf E,\mathsf F,\mathsf G$
+be finite-dimensional real normed spaces and
+$L:\mathsf E\times\mathsf F\to\mathsf G$ a bounded bilinear
+map. Then pointwise multiplication by $L$ is a bounded
+bilinear map $C_b^m(\mathsf E)\times H^m(\mathsf F)\to H^m(\mathsf G)$,
+with weak derivatives and sum norms as in
+Definition~\ref{st:fm042-1:buffer-spaces}. If $\mathcal O$
+is open in $\mathsf E$ and $F:\mathcal O\to\mathsf F$ is
+smooth, then $u\mapsto F\circ u$ is smooth on the open subset
+of $C_b^m(\mathsf E)$ on which the closure of $u(\mathbb R^3)$
+is a compact subset of $\mathcal O$.
+\end{lemma}
+\uses{Proposition~\ref{sc:fourier:hilbert-spaces}(b),(e)
+(density and completeness);
+\mathlib{Mathlib.Analysis.Calculus.FDeriv.Mul} (chain and product rules);
+\mathlib{Mathlib.Analysis.Calculus.ContDiff.Defs} (iterated
+Fr\'echet derivatives);
+\mathlib{Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus}
+(fundamental theorem on finite-dimensional line segments).}
+\begin{proof}
+For $u\in C_b^m$ and $v\in C_c^\infty$, the derivatives through
+order $m$ are continuous and compactly supported and are also
+the weak derivatives by Euclidean integration by parts.
+Iterating the product rule gives, for $|\alpha|\le m$,
+\[
+ D^\alpha L(u,v)
+   =\sum_{\beta\le\alpha}\binom{\alpha}{\beta}
+         L(D^\beta u,D^{\alpha-\beta}v).
+\]
+The $L^2$ norm of each term is at most
+$\|L\|\binom{\alpha}{\beta}\|D^\beta u\|_\infty
+\|D^{\alpha-\beta}v\|_2$. Summing gives the bounded bilinear
+estimate on this dense class. For arbitrary $v\in H^m$ take
+compact smooth approximants in $H^m$. Their products converge
+in $H^m$ by the estimate on differences and completeness.
+They converge in $L^2$ to $L(u,v)$ by the zeroth order estimate,
+so the $H^m$ limit is that product.
+
+For composition, fix $u$ with compact image closure $K$ in
+$\mathcal O$. Choose $\rho>0$ so that the closed $\rho$-neighborhood
+$K_\rho$ lies in $\mathcal O$; compactness gives positive
+distance from the closed complement if nonempty. This set is
+compact in finite dimension. Every $v$ within $\rho/2$ of
+$u$ in $C_b^m$ takes values there, and so does every segment
+between two such values at a common $x$. This proves openness.
+For $j\ge0$, let $F_j(u)(x)=D^jF(u(x))$ with values in the
+space of continuous $j$-linear maps. These maps belong to $C_b^m$
+and depend continuously on $u$ in that norm. To verify this,
+the chain rule starts with $D_i(F_j(u))=D F_j(u)D_i u$, where
+here $F_j$ on the right means the finite-dimensional derivative
+function $D^jF$. Each further derivative either replaces this
+derivative function by the next one and inserts an extra factor
+$D_i u$, or differentiates one of the existing derivative factors
+of $u$. This gives a finite sum of evaluations of derivatives of
+$F$ through order $j+m$ on derivatives of $u$ through order $m$.
+Those derivatives of $F$ are bounded and uniformly continuous
+on $K_\rho$. For a convergent sequence of inputs, each entry in
+each evaluation converges in the supremum norm; continuity of
+the multilinear evaluations gives convergence of the whole sum.
+
+For $\|h\|_{C_b^m}<\rho/2$, the fundamental theorem along the
+segment at each $x$ gives
+\[
+ F_j(u+h)-F_j(u)-F_{j+1}(u)[h]
+   =\int_0^1\bigl(F_{j+1}(u+\theta h)-F_{j+1}(u)\bigr)[h]\,d\theta .
+\]
+Here the integral exists in $C_b^m$ by the continuity just
+shown and completeness (uniform limits of the derivatives
+are compatible by integration on coordinate segments).
+Point evaluations are continuous, so this norm integral gives
+the displayed pointwise identity. The product estimate in
+$C_b^m$ from the same Leibniz formula bounds the norm of the
+right side by a constant depending on $m$ times
+\[
+ \|h\|_{C_b^m}\sup_{0\le\theta\le1}
+      \|F_{j+1}(u+\theta h)-F_{j+1}(u)\|_{C_b^m}
+      =o(\|h\|_{C_b^m}).
+\]
+The equality uses continuity at $u$ and
+$\|\theta h\|_{C_b^m}\le\|h\|_{C_b^m}$.
+Thus $F_j$ has derivative $h\mapsto F_{j+1}(u)[h]$,
+continuous in $u$ by the product estimate. Induction on
+$j$ gives the asserted smoothness.
+\end{proof}
+
+\begin{lemma}[Joint representatives of $L^2$ slices]
+\label{st:fm180-2:slice-realization}
+Let $(X,\nu)$ and $(Y,\mu)$ be $\sigma$-finite measure spaces
+and $\mathsf E$ a real or complex finite-dimensional Hilbert
+space. An almost everywhere strongly measurable map
+$f:X\to L^2(Y,\mu;\mathsf E)$ has a jointly measurable
+representative $G:X\times Y\to\mathsf E$ with
+$[G(x,\cdot)]=f(x)$ for $\nu$-almost every $x$.
+On the products of Borel intervals, atoms, Euclidean spaces
+and spheres used here this is a Borel representative, since
+their countable bases identify the product and Borel sigma
+algebras. For any such
+jointly measurable $G$ with $\int_X\|G(x,\cdot)\|_2\,d\nu(x)<\infty$,
+\[
+ \left\|\int_X |G(x,\cdot)|\,d\nu(x)\right\|_{L^2(Y,\mu)}
+ \le \int_X\|G(x,\cdot)\|_2\,d\nu(x).
+\]
+\end{lemma}
+\begin{sloppypar}
+\uses{\mathlib{Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic}
+(simple approximation);
+\mathlib{MeasureTheory.lintegral_prod} (nonnegative section integrals);
+\mathlib{Mathlib.MeasureTheory.Function.LpSpace.Complete}
+(completeness of $L^2$);
+\mathlib{MeasureTheory.lintegral_iSup} (monotone convergence);
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}
+(dominated convergence of scalar integrals);
+\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}
+(H\"older).}
+\end{sloppypar}
+\begin{proof}
+Choose measurable simple maps $f_j$ with values in $L^2(Y;\mathsf E)$
+converging to $f$ almost everywhere. Replace $f$ by the limit
+where the sequence converges and set it to zero otherwise.
+This leaves the original class and gives a measurable norm.
+Choose representatives for the countable set of values of all
+$f_j$, giving jointly measurable $G_j$ by finite sums of
+rectangular terms. Let $X_i$ be an increasing finite-measure
+exhaustion intersected with $\{\|f(x)\|_2\le i\}$.
+On $X_i$ set $f_{j,i}(x)=f_j(x)$ if $\|f_j(x)\|_2\le i+1$
+and zero otherwise, with the corresponding representative
+$G_{j,i}$. For almost every $x$ there, eventually the
+truncation is inactive and $f_{j,i}(x)\to f(x)$.
+The difference is bounded in norm by $2i+1$. Dominated
+convergence gives $L^2(X_i;L^2(Y))$ convergence to $f$.
+Tonelli gives the squared $L^2(X_i\times Y)$ distance between
+two $G_{j,i}$ as the integral of the squared $L^2(Y)$ distance
+of their slices. Completeness therefore gives a jointly
+measurable representative $G_i$ of the product limit.
+Tonelli gives $G_i(x,\cdot)\in L^2$ almost everywhere and
+\[
+ \int_{X_i}\|G_i(x,\cdot)-G_{j,i}(x,\cdot)\|_2^2\,d\nu(x)
+       \longrightarrow0 .
+\]
+Combining this limit with the convergence to $f$ in the
+slice norms gives $[G_i(x,\cdot)]=f(x)$ almost everywhere:
+the integral of the square of the norm of their difference
+is at most twice the sum of the two squared differences in the
+limits, and is zero. Measurability of the norm of this difference
+also follows by taking its pointwise limit from $G_{j,i}$ on
+the set where $f_{j,i}\to f$ in $L^2(Y)$.
+Paste $G_i$ on $(X_i\setminus X_{i-1})\times Y$ with $X_0=\varnothing$.
+The countable paste gives the desired representative.
+
+Put $h(y)=\int_X |G(x,y)|\,d\nu(x)$, an extended measurable
+function by Tonelli. For finite-measure sets $Y_i\uparrow Y$
+let $h_i=\mathbf1_{Y_i}\min(h,i)$. It is in $L^2(Y)$.
+Tonelli and the $(2,2,1)$ H\"older bound give
+\[
+ \|h_i\|_2^2\le\int_Y h_i h\,d\mu
+   =\int_X\int_Y h_i(y)|G(x,y)|\,d\mu(y)\,d\nu(x)
+   \le\|h_i\|_2\int_X\|G(x,\cdot)\|_2\,d\nu(x).
+\]
+Divide only for positive $\|h_i\|_2$; the bound is immediate
+when it is zero. Since $h_i\uparrow h$, monotone convergence
+on the squares yields the assertion.
+\end{proof}
+
+\begin{definition}[Connection and form on a comparable Cartesian window]
+\label{st:fd180-3:form-window}
+Let $I$ be a compact real interval, with the Borel structure on its
+subtype, $E$ a nonzero finite-dimensional real inner-product space and
+$\Lambda\ge1$. A form window is a smooth map
+$g:I\times\mathbb R^3\to\operatorname{Sym}_3(\mathbb R)$ with
+$\Lambda^{-1}e\le g(t,x)\le\Lambda e$ and three smooth maps
+$\Gamma_i:I\times\mathbb R^3\to\operatorname{End}_{\mathbb R}(E)$
+with $\Gamma_i^*=-\Gamma_i$. Smoothness means local smooth extension
+from the window. Write $\nabla_i^t=D_i+\Gamma_i(t,\cdot)$,
+$\rho_t=\sqrt{\det g(t)}$, $d\mu_t=\rho_t\,dx$ for Borel Lebesgue
+measure $dx$, $H_t=L^2(d\mu_t;E)$ and $H_*=L^2(dx;E)$. On a fibre
+one-form slot use $g^{-1}(t)$ and the inner product of $E$. Define
+$q_t(v,w)=\int\langle\nabla^t v,\nabla^t w\rangle\,d\mu_t$ on
+$\mathcal D=C_c^\infty(\mathbb R^3;E)$ and let $V_t$ be its form-norm
+completion, with $\|v\|_{V_t}^2=\|v\|_{H_t}^2+q_t(v,v)$.
+On the Hermitian complexification use the pairing linear in the
+first slot. The two $\Gamma_i$ terms in the metric product rule
+cancel by skew-adjointness, so this is a smooth metric connection.
+On the smooth boundaryless leaf $\mathbb R^3$,
+Lemma~\ref{st:fm039-1:closed-gradient-form} gives the closed dense
+form, with norm squared the sum of the two real form norms squared.
+Use its nonnegative operator $L_t$ and resolvent $R_t=(1+L_t)^{-1}$
+from Theorem~\ref{sc:heat:resolvent}(1),(2).
+The global identity chart and metric comparison give completeness
+and $\|v\|_6\le (4/\sqrt3)\Lambda^{3/2}\|dv\|_2$ for real compact
+smooth scalars by Lemma~\ref{st:fd154-2:comparable-leaf}.
+Thus this connected, Hausdorff, second-countable leaf and trivial
+metric bundle give the data of Definition~\ref{st:fd154-2:energy-data}.
+Use (N4) of Definition~\ref{st:strategyoftheproof:setting}, taking
+the truncated heat integrals and their limit, when it exists,
+in the complexified $H_t$. For the gradient dual use bounded
+conjugate-linear functionals. Restrict the resolvent and real
+continuous multipliers to real classes by
+Lemma~\ref{st:fd154-2:energy-real}. Since $L_t R_t h=h-R_t h$,
+the generator on the real resolvent range is real as well.
+\end{definition}
+\uses{Lemma~\ref{st:fm039-1:closed-gradient-form} (form closure);
+Theorem~\ref{sc:heat:resolvent} (operator);
+Lemma~\ref{st:fd154-2:comparable-leaf} (real Sobolev bound),
+Definition~\ref{st:fd154-2:energy-data} and
+Lemma~\ref{st:fd154-2:energy-real} (real restrictions);
+Definition~\ref{st:strategyoftheproof:setting}(N4) (heat realization).}
+
+\begin{lemma}[Sobolev inequality and the unweighted leaf dual]
+\label{st:fd180-3:leaf-dual}
+Let a form window of Definition~\ref{st:fd180-3:form-window} and
+$t\in I$ be given. For every $F\in L^1(d\mu_t;E)\cap H_t$ the
+truncated heat integrals converge in $H_t$ to $u=L_t^{-1/2}F$, and
+with $S_3=4/\sqrt3$,
+\[
+  \|u\|_{H_t}^2=\sup_{v\in\mathcal D\setminus\{0\}}
+       \frac{|\langle F,v\rangle_{H_t}|^2}{q_t(v,v)}
+       \le S_3^2\Lambda^3\|F\|_{6/5,t}^2 .
+\]
+Every denominator in this supremum is positive.
+\end{lemma}
+\uses{Definition~\ref{st:green:conventions}(1),(2) (volume and distance);
+Remark~\ref{st:low-reference:time-window:background}(8) (cutoff);
+Lemmas~\ref{st:fd154-2:comparable-leaf} (completeness and scalar Sobolev),
+\ref{st:simpleconsequencesboot:energy-operators}
+(heat and dual), \ref{st:fd154-2:energy-space} (test density)
+and~\ref{st:xb-180:length-norms} (interpolation);
+\mathlib{EuclideanSpace.volume_ball_fin_three},
+\mathlib{Real.pi_pos} (positive ball volume).}
+\begin{proof}
+The leaf is connected, Hausdorff, second countable and boundaryless
+in its global chart. The identity chart and the two-sided metric
+comparison verify the comparable-leaf lemma, giving completeness
+and scalar compact-test Sobolev at $S=S_3\Lambda^{3/2}$.
+The skew-adjoint
+coefficients give a smooth metric connection. These are the hypotheses
+of the energy-operators lemma for the trivial real bundle.
+Interpolation with $(r,q,p,\theta)=(1,2,6/5,2/3)$ gives
+$\|F\|_{6/5,t}\le\|F\|_{1,t}^{2/3}\|F\|_{2,t}^{1/3}$.
+On the complexification the source is
+$\ell_F(v)=\int\langle F,v\rangle\,d\mu_t$, conjugate-linear in $v$.
+The source estimate gives $\|\ell_F\|\le S\|F\|_{6/5,t}$.
+On compact tests this is the Hilbert pairing since $F\in H_t$.
+The form completion here complexifies to the one in the
+energy-operators lemma, since both squared norms split into
+the sum for the real and imaginary parts. Its heat criterion
+therefore gives convergence in the complexified $H_t$ of the
+Bochner integrals there, each in the form domain. Real invariance
+gives $u\in H_t$ and $\|u\|_{H_t}=\|\ell_F\|$.
+This norm is unchanged on restricting to the real energy
+subspace, since for real $v,w$ both $|\ell_F(v+iw)|^2$
+and $q_t(v+iw,v+iw)$ split into the corresponding two squares.
+The energy-space lemma for the same datum gives $\|v\|_6\le
+S\sqrt{q_t(v,v)}$ and density of compact tests. For real sections
+take real parts of its approximations, which contract the gradient
+norm. A nonzero test exceeds some positive length on a Euclidean
+ball of radius $r>0$. Its volume is $4\pi r^3/3>0$ by the
+cited declarations, hence its $\mu_t$ measure is positive since
+$\rho_t\ge\Lambda^{-3/2}$. Its energy is positive.
+The cutoff of item (8) times a fixed nonzero vector of $E$
+gives a nonzero test. For any nonzero real energy vector,
+approximating it by real tests
+gives convergence in the gradient norm and therefore convergence of
+both the pairing and the positive denominator of the dual ratio.
+Thus the supremum of $|\ell_F(v)|/\sqrt{q_t(v,v)}$ equals
+$\|\ell_F\|$, including
+when this norm is zero. Squaring proves the assertion.
+\end{proof}
+
+\begin{lemma}[Weighted leaf dual]
+\label{st:fd180-3:weighted-dual}
+Let a form window, $t\in I$ and $F\in L^1(d\mu_t;E)\cap H_t$ be
+given, and set $u=L_t^{-1/2}F$. For every smooth $n:\mathbb R^3\to
+(0,1]$ one has
+\[
+ \|\sqrt n\,u\|_{H_t}^2\le\|u\|_{H_t}^2,\qquad
+ \|\sqrt n\,u\|_{H_t}^2=\sup_{w\in\mathcal D\setminus\{0\}}
+   \frac{|\langle F,L_t^{-1/2}w\rangle_{H_t}|^2}
+        {\|n^{-1/2}w\|_{H_t}^2}.
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:fd180-3:leaf-dual} (both heat limits);
+Lemma~\ref{st:fd154-2:truncated-heat} (continuous real multiplier);
+Lemma~\ref{st:heat-a:calculus}(2) (self-adjointness);
+Lemma~\ref{st:fm039-1:closed-gradient-form} (density);
+\mathlib{norm_inner_le_norm} (dual upper bound).}
+\begin{proof}
+A compact smooth $w$ has finite $L^1$ and $H_t$ norms by boundedness
+and finite volume on its support. Apply the leaf dual to both $F$
+and $w$. The truncated operator is a continuous real multiplier
+of the positive self-adjoint contraction $R_t$, so the calculus
+makes it self-adjoint. Pass to the $H_t$ limit in both pairings:
+\[
+ \langle F,L_t^{-1/2}w\rangle_{H_t}
+ =\langle u,w\rangle_{H_t}
+ =\langle\sqrt n\,u,n^{-1/2}w\rangle_{H_t}.
+\]
+Multiplication by $n^{-1/2}$ is a bijection of $\mathcal D$ with
+inverse $\sqrt n$, since both are smooth on the positive range and
+preserve compact support. Its nonzero images have positive $H_t$
+norm by positivity of volume on balls as in the leaf-dual lemma.
+The closed-form lemma gives density of $\mathcal D$ in $H_t$ by
+taking real parts of complex test approximations. The dual ratio for
+these images is at most $\|\sqrt n\,u\|_{H_t}$ by Cauchy--Schwarz,
+and approaches this value by approximating $\sqrt n\,u$ in $H_t$
+when it is nonzero. When it is zero all ratios vanish.
+The other inequality follows by integrating $n|u|^2\le |u|^2$.
+\end{proof}

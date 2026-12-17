@@ -1,0 +1,544 @@
+\begin{lemma}[Common countable tests]
+\label{st:fd180-3:countable-tests}
+Let a form window be given. There is a sequence in
+$\mathcal D\setminus\{0\}$ dense in $\mathcal D$ for each of the
+norms $\|\cdot\|_{V_t}$, $t\in I$, and dense in $H_*$. Its range
+computes the first supremum of Lemma~\ref{st:fd180-3:leaf-dual}
+for every $t$ and every allowed $F$.
+\end{lemma}
+\begin{sloppypar}
+\uses{Proposition~\ref{sc:fourier:hilbert-spaces}(a) ($L^2$ test density);
+Lemma~\ref{st:fm038-1:compact-cutoff} (nonzero tests);
+\mathlib{ContinuousMap.instSeparableSpace},
+\mathlib{ProperSpace.isCompact_closedBall},
+\mathlib{IsCompact.measure_lt_top} (compact balls);
+\mathlib{Mathlib.Topology.ContinuousMap.Compact} (continuous maps
+on a compact domain identify uniformly with bounded continuous maps);
+\mathlib{UniformSpace.secondCountable_of_separable},
+\mathlib{TopologicalSpace.exists_countable_dense} and
+\mathlib{Set.Countable.exists_eq_range} (countable tests);
+Lemma~\ref{st:fd180-3:leaf-dual} (positive denominators).}
+\end{sloppypar}
+\begin{proof}
+For each positive integer $m$ take the nonzero tests supported in
+the closed ball $K_m=\overline B_m(0)$. Embed them by $(v,D_1v,D_2v,D_3v)$
+in $C(K_m;E)^4$ with the uniform sum norm. The closed ball is compact
+in the proper Euclidean metric, has finite $dx$ measure (Lebesgue
+measure is locally finite), and is second countable. The
+finite-dimensional $E$ is second countable and metrizable.
+The compact-open continuous-map space is separable and on the
+compact domain its topology is the uniform metric topology.
+The uniform-space declaration gives a countable base for that
+metric from separability and the entourages of radii $1/j$.
+The product base restricts to a countable base for the test image.
+Select a point of every nonempty basic open set in that image,
+pull these points back, and take the union over $m$.
+For any test supported in $K_m$ its approximants converge uniformly
+there with their Cartesian derivatives. For $t\in I$ write
+$B_{m,t}=\sup_{K_m}(\sum_i\|\Gamma_i(t,x)\|^2)^{1/2}<\infty$.
+For the difference $w$ of the tests one has
+\[
+ \|w\|_{H_*}\le |K_m|^{1/2}\sup_{K_m}|w|,\qquad
+ \sqrt{q_t(w,w)}
+ \le \Lambda^{5/4}|K_m|^{1/2}
+   (\sup_{K_m}|Dw|+B_{m,t}\sup_{K_m}|w|).
+\]
+The density bounds give $\|w\|_{H_t}\le\Lambda^{3/4}\|w\|_{H_*}$.
+The cutoff lemma with $K=\{0\}$ and $\Omega=B_1$ gives a nonzero
+test after multiplication by any nonzero vector in $E$. Scalar
+multiples tending to zero approximate the zero test. The union is
+nonempty and countable, so use the countable-range declaration
+to enumerate it.
+The Fourier density proposition at $d=3,s=0$ on $E_{\mathbb C}$ gives
+$L^2(dx)$ density of tests, and taking their real parts contracts
+the distance to any real class. This gives density in $H_*$. For a fixed nonzero test, approximation as
+above gives convergence of $\langle F,v\rangle_{H_t}$ and of the
+positive energy denominator, so its ratio is bounded by the supremum
+over the sequence. The reverse bound is inclusion.
+\end{proof}
+
+\begin{lemma}[Borel pointwise limits with metric target]
+\label{st:fd180-3:borel-limit}
+Let $X$ be a measurable space and $Y$ a metric space with its Borel
+sigma algebra. If $v_j:X\to Y$ is measurable for each $j\in\mathbb N$
+and $v_j(x)\to v(x)$ at every $x\in X$, then $v:X\to Y$ is measurable.
+\end{lemma}
+\uses{\mathlib{tendsto_pi_nhds} (product topology);
+\mathlib{measurable_of_tendsto_metrizable} (measurable limit).}
+\begin{proof}
+Give $X\to Y$ the product topology with one coordinate for each
+member of the underlying set of $X$.
+By \mathlib{tendsto_pi_nhds}, the pointwise limits give convergence
+of the sequence of functions to $v$ along the at-top filter on
+$\mathbb N$ for this topology. The target $Y$ is pseudometrizable
+since it is metric, and its measurable structure is Borel.
+The measurable-limit declaration applies to this convergence and
+the measurable maps $v_j$.
+\end{proof}
+
+\begin{lemma}[Borel action of the variational resolvents]
+\label{st:fd180-3:borel-resolvent}
+Let a form window and a Borel map $h:I\to H_*$ be given.
+Identify the $H_*$ and $H_t$ classes by the equivalent measures.
+Then $t\mapsto R_th(t)$ is Borel into $H_*$.
+\end{lemma}
+\begin{sloppypar}
+\uses{Lemmas~\ref{st:fd180-3:countable-tests} (common form cores),
+\ref{st:fd154-2:comparable-leaf} and~\ref{st:fd154-2:energy-real}
+(real restriction), \ref{st:fd180-3:borel-limit} (limit);
+Theorem~\ref{sc:heat:resolvent}(1) (variational equation);
+\mathlib{Matrix.PosDef.of_dotProduct_mulVec_pos},
+\mathlib{Matrix.PosDef.det_pos}, \mathlib{Matrix.mul_adjugate}
+(linear system).}
+\end{sloppypar}
+\begin{proof}
+Let $W_j$ be the real span of the first $j$ tests from
+Lemma~\ref{st:fd180-3:countable-tests}. In a fixed basis $(v_i)_i$
+of $W_j$ set $B_{il}(t)=\langle v_l,v_i\rangle_{H_t}+q_t(v_l,v_i)$
+and $b_i(t)=\langle h(t),\rho_t v_i\rangle_{H_*}$. The matrix entries
+are continuous by uniform convergence on the union of the compact
+supports, where $g^{-1},\rho$ and the connection coefficients are
+continuous. The map $t\mapsto\rho_tv_i$ is continuous in $H_*$
+by the same uniform convergence. Hence the right side is Borel.
+For $c\ne0$, $c^{\mathsf T}B(t)c=\|\sum_i c_iv_i\|_{V_t}^2>0$.
+The real symmetric matrix is positive definite and has positive
+determinant by the cited matrix declarations. Thus the solution is
+$c(t)=\operatorname{adj}(B(t))b(t)/\det B(t)$, a Borel vector
+since its entries are polynomial quotients with nonzero denominator.
+Put $z_j(t)=\sum_i c_i(t)v_i$, a Borel map into $H_*$.
+
+The exact resolvent is real by the reality lemma, applied with
+the complete comparable leaf and scalar Sobolev inequality of
+Lemma~\ref{st:fd154-2:comparable-leaf} and the smooth metric
+connection of the window. Its variational equation gives
+$\langle R_th(t)-z_j(t),v_i\rangle_{V_t}=0$.
+For $v\in W_j$ this gives
+\[
+ \|R_th(t)-v\|_{V_t}^2
+ =\|R_th(t)-z_j(t)\|_{V_t}^2+\|z_j(t)-v\|_{V_t}^2 .
+\]
+The nested union of the spans is dense in $V_t$ by the common-tests
+lemma and the definition of the completion. For each tolerance choose
+a test from one span within that tolerance of the exact resolvent.
+The displayed estimate holds in every later span, proving convergence
+in $V_t$ and hence in $H_*$ by the density bound. Apply the Borel
+limit declaration to the sequence in the metric Borel space $H_*$.
+\end{proof}
+
+\begin{lemma}[Borel negative half power]
+\label{st:fd180-3:borel-half}
+Let a form window and smooth $f:I\times\mathbb R^3\to E$ be
+given, with $f(t)\in L^1(d\mu_t;E)\cap H_t$ for every $t$.
+Then $t\mapsto L_t^{-1/2}f(t)$ is Borel into $H_*$.
+\end{lemma}
+\begin{sloppypar}
+\uses{Lemmas~\ref{st:fd180-3:leaf-dual} (heat limit),
+\ref{st:fd180-3:borel-resolvent} (Borel resolvent) and
+\ref{st:fd180-3:borel-limit} (Borel limits);
+Lemma~\ref{st:fd154-2:truncated-heat} and
+Lemma~\ref{st:heat-a:calculus}(1),(3) (multiplier and uniform limits);
+\mathlib{exists_polynomial_near_continuousMap},
+\mathlib{Real.Gamma_pos_of_pos},
+\mathlib{IsCompact.uniformContinuousOn_of_continuous},
+\mathlib{MeasureTheory.lintegral_iSup}.}
+\end{sloppypar}
+\begin{proof}
+For each integer $m\ge1$, the map $t\mapsto f(t)\mathbf1_{B_m}$
+is continuous in $H_*$: its difference between two times has norm
+at most $|B_m|^{1/2}$ times the supremum of the difference on the
+closed ball. On the compact product $I\times\overline B_m$,
+$f$ is uniformly continuous, so this bound tends to zero.
+For each $t$, monotone convergence on $|f(t)|^2\mathbf1_{B_m}$
+gives convergence in $H_*$ because the total squared integral
+of $f(t)$ is finite. Hence $f$ defines
+a Borel map into $H_*$.
+
+For $0<a<b<\infty$ the truncated heat lemma applies to the complexified
+$H_t$ and its positive self-adjoint contraction $R_t$, with
+$\Gamma(1/2)>0$ by the indicated gamma declaration at $1/2$.
+It writes the truncated value as $g_{a,b}(R_t)f(t)$ for a single
+real continuous function $g_{a,b}$ on $[0,1]$ independent of $t$.
+Apply polynomial approximation on this interval with tolerances
+$2^{-j}$ to obtain real polynomials $P_j$. Each
+$P_j(R_t)f(t)$ is Borel into $H_*$ by iterating the Borel resolvent
+lemma and taking finite linear combinations. The calculus bounds
+its error in $H_t$ by $2^{-j}\|f(t)\|_{H_t}$, hence it converges
+in $H_*$. The metric Borel limit declaration gives Borel
+measurability of the truncated value. Take $a=1/j$, $b=j$, $j\ge2$.
+The leaf-dual lemma gives convergence in $H_t$ and thus in $H_*$
+at every $t$. Apply the same Borel limit declaration again.
+\end{proof}
+
+\begin{lemma}[Joint representative of a Borel square-integrable curve]
+\label{st:fd180-3:joint-representative}
+Let $I$ be a compact real interval with its Borel structure and
+$E$ a finite-dimensional real inner-product space. Suppose
+$H_*=L^2(\mathbb R^3,dx;E)$ is separable and $u:I\to H_*$ is
+Borel. Then there exists a jointly Borel $U:I\times\mathbb R^3\to E$
+such that $[U(t,\cdot)]=u(t)$ for every $t$.
+For any bounded nonnegative jointly Borel $a$ on the product, the
+real function $t\mapsto\int a(t,x)|U(t,x)|^2\,dx$ is Borel.
+\end{lemma}
+\begin{sloppypar}
+\uses{Lemma~\ref{st:fd180-3:borel-limit} (pointwise limits);
+\mathlib{TopologicalSpace.exists_countable_dense},
+\mathlib{Set.Countable.exists_eq_range} (dense sequence);
+\mathlib{MeasureTheory.Lp.stronglyMeasurable},
+\mathlib{MeasureTheory.StronglyMeasurable.measurable} (slice
+representatives); \mathlib{MeasureTheory.lintegral_iSup},
+\mathlib{MeasureTheory.lintegral_liminf_le} (monotone convergence and
+Fatou); \mathlib{Measurable.lintegral_prod_right},
+\mathlib{Measurable.ennreal_toReal},
+\mathlib{MeasureTheory.integral_eq_lintegral_of_nonneg_ae}
+(Borel slice integrals).}
+\end{sloppypar}
+\begin{proof}
+Choose a dense sequence $(v_i)_i$ in $H_*$ and use its Borel
+$L^2$ representatives. For each $j\ge1$ let $i_j(t)$ be the first
+$i$ with $\|v_i-u(t)\|_{H_*}<2^{-j}$. Its choice sets are Borel since
+each is an inverse image of a ball with the earlier such sets removed.
+Thus $U_j(t,x)=v_{i_j(t)}(x)$ is jointly Borel by countable pasting.
+For each fixed $t$ the triangle inequality gives
+$\|U_{j+1}(t)-U_j(t)\|_{H_*}\le2^{-j-1}+2^{-j}$.
+The partial sums of these pointwise lengths have $L^2$ norm at most
+$\sum_{j\ge1}(2^{-j-1}+2^{-j})$. The squares increase and are
+measurable, so monotone convergence gives finiteness of the sum
+of lengths for almost every $x$ on each slice. The set $G$ on which
+the sum is finite is jointly Borel, by countable suprema of its
+partial sums. The functions $\mathbf1_G U_j$ converge everywhere
+by completeness of $E$, so their limit $U$ is jointly Borel.
+For each $t$ use Fatou on the nonnegative Borel squared difference
+from $U_j$ on $G_t$ (its complement is null). It gives
+\[
+ \|U(t)-U_j(t)\|_{H_*}\le\sum_{l\ge j}(2^{-l}+2^{-l-1}).
+\]
+Hence $[U(t)]=u(t)$ by uniqueness of the $H_*$ limit.
+For the last assertion apply the Borel slice-integral declaration
+to the nonnegative product integrand with values in $[0,\infty]$,
+using $dx$ s-finite. The result is everywhere finite by the bounded
+weight and $\|u(t)\|_{H_*}^2<\infty$. Its real conversion is Borel by the
+cited conversion declaration and equals the real slice integral
+by the nonnegative integral identity.
+\end{proof}
+
+\begin{lemma}[Leafwise negative half powers on a time window]
+\label{st:low-reference:time-window:half-power}
+Let $I$ be a compact real interval, and let $E$ be a nonzero
+finite-dimensional real inner-product space. In the product trivialization
+$I\times\mathbb R^3\times E$, let $g$ be a jointly smooth family of
+Riemannian metrics on $\mathbb R^3$ and $\nabla^t$ a jointly smooth
+family of leafwise metric connections for the fixed inner product on
+$E$. Assume $\Lambda^{-1}e\le g(t)\le\Lambda e$ for all $t\in I$
+and some $\Lambda\ge1$, where $e$ is Euclidean. Assume smoothness in the local extension
+sense of Definition~\ref{st:fd180-3:form-window}. Write
+$\rho_t=\sqrt{\det g(t)}$, $d\mu_t=\rho_t\,dx$, and
+$H_t=L^2(\mathbb R^3,d\mu_t;E)$, with Borel Lebesgue measure $dx$.
+Write $\|\cdot\|_{p,t}$ for the $L^p(d\mu_t)$ norm, using the
+pointwise inner-product length and $g(t)$ on any one-form slot.
+Use the form window of Definition~\ref{st:fd180-3:form-window},
+with $\Gamma_i=\nabla_i^t-D_i$. On $H_t$ let $L_t$ be the
+nonnegative operator of the closure of
+\[
+ q_t(v,w)=\int_{\mathbb R^3}\langle\nabla^t v,\nabla^t w\rangle\,d\mu_t
+ \qquad(v,w\in C_c^\infty(\mathbb R^3;E)).
+\]
+Let $f:I\times\mathbb R^3\to E$ be smooth with
+$f(t)\in L^1(d\mu_t;E)\cap H_t$ for each $t$. Let
+$n:I\times\mathbb R^3\to(0,1]$ be smooth. Then for each $t$ the
+truncated heat integrals in \eqref{st:strategyoftheproof:half}
+converge in $H_t$ to $u(t)=L_t^{-1/2}f(t)$, with
+$U(\tau)=\exp(-\tau L_t)$ as in Definition~\ref{st:heat-a:heat-def}.
+The map $u:I\to L^2(dx;E)$ is Borel and has a jointly Borel
+representative of the slice class at every $t$. Both squared norms
+below are real Borel functions of $t$. With $S_3=4/\sqrt3$,
+\[
+ \begin{aligned}
+ \|u(t)\|_{2,t}^2
+   &=\sup_{0\ne v\in C_c^\infty(\mathbb R^3;E)}
+      \frac{|\langle f(t),v\rangle_{H_t}|^2}{q_t(v,v)}
+     \le S_3^2\Lambda^3\|f(t)\|_{6/5,t}^2,\\
+ \|\sqrt{n(t)}u(t)\|_{2,t}^2&\le\|u(t)\|_{2,t}^2,\\
+ \|\sqrt{n(t)}u(t)\|_{2,t}^2
+   &=\sup_{0\ne w\in C_c^\infty(\mathbb R^3;E)}
+     \frac{|\langle f(t),L_t^{-1/2}w\rangle_{H_t}|^2}
+          {\|n(t)^{-1/2}w\|_{2,t}^2}.
+ \end{aligned}
+\]
+The first supremum can be taken over a single countable set of nonzero
+tests for all $t$. On an empty interval all time assertions are vacuous.
+\end{lemma}
+\uses{Definitions~\ref{st:fd180-3:form-window} and
+\ref{st:strategyoftheproof:setting}(N4) (form and heat domain);
+Lemmas~\ref{st:fd180-3:leaf-dual} and
+\ref{st:fd180-3:weighted-dual} (slice identities);
+Lemmas~\ref{st:fd180-3:countable-tests},
+\ref{st:fd180-3:borel-half} and~\ref{st:fd180-3:joint-representative}
+(common tests and time measurability).}
+\begin{proof}
+For constant sections $v,w\in E$ metric compatibility gives
+\[
+ 0=D_i\langle v,w\rangle
+   =\langle\Gamma_i v,w\rangle+\langle v,\Gamma_i w\rangle .
+\]
+The matrices are smooth and skew-adjoint, so the form window
+applies. At each $t$ it gives the real compact-test Sobolev bound.
+Apply the leaf-dual lemma to $F=f(t)\in L^1\cap H_t$.
+Its convergence is for the normalized Bochner integrals in
+the complexified $H_t$ for $0<a<b<\infty$ in (N4).
+The integrals and limit are real, and the inclusion of real
+classes preserves the norm. In particular this gives the
+$H_t$ limit required in \eqref{st:strategyoftheproof:half}.
+Apply the weighted-dual lemma to the same $F$ and the
+positive smooth multiplier $n(t)\le1$. The common-tests lemma gives
+one sequence for the unweighted supremum and makes $H_*$ separable.
+The Borel half-power lemma applies to the smooth $f$ with the stated
+slice memberships. Apply the joint-representative lemma to its
+Borel output and to the weights $a=\rho$ and $a=n\rho$. They are
+Borel, nonnegative and bounded by $\Lambda^{3/2}$, so the two
+real squared norms are Borel. These arguments use the relative
+Borel structure, including for a singleton. If $I=\varnothing$,
+use the empty map and the empty representative.
+\end{proof}
+
+\begin{lemma}[Cap estimates on the original signed family]
+\label{st:a33-reference-window:fixed-caps}
+Let $0<S\le1$ and let $[0,S]\times\mathbb R^3$ carry a smooth
+maximal slab in the sense of Definition~\ref{st:global-maximal:slab},
+in normal product coordinates with $0<n\le1$ and
+$dV=n\,dt\,d\mu_t$. Use a smooth adapted Coulomb frame
+$(e_0=T,e_1,e_2,e_3)$ in the sense of (S3), (S4) of
+Definition~\ref{st:strategyoftheproof:setting}. Let $\mathbf R$ be the
+curvature, $k$ the leaf second form, and $A$ the spatial connection
+array of (N1), with square sum over $j,\alpha<\beta$. Assume $k,A$
+are bounded on the product. For curvature use
+\[
+ \|\mathbf R(t)\|_{H^1(\Sigma_t)}^2
+  =\sum_{\alpha,\beta,\gamma,\delta=0}^3
+     \int_{\Sigma_t}\left(|R_{\alpha\beta\gamma\delta}|^2+
+                |dR_{\alpha\beta\gamma\delta}|_{g(t)}^2\right)d\mu_t ,
+\]
+where $d$ differentiates the scalar frame component. Assume these
+norms have finite supremum over $[0,S]$.
+
+Let $u_\sigma:[0,S]\times\mathbb R^3\times\mathbb S^2\to\mathbb R$,
+$\sigma\in\{-1,1\}$, be smooth up to the caps, have nonzero slice
+gradients, and satisfy $Tu_\sigma=-\sigma|\nabla u_\sigma|$.
+For every $(t,\sigma,\omega)$ assume the map
+$x\mapsto(u_\sigma,d_\omega u_\sigma)(t,x,\omega)$ is a
+diffeomorphism onto $\mathbb R\oplus T_\omega^*\mathbb S^2$
+in which $g(t)$ lies between $C^{-1}$ and $C$ times the product
+metric, for one $C\ge1$ and the round cotangent metric.
+For $\lambda=(\sigma,\omega,v)$, $v\in\mathbb R$, use
+$H_\lambda=\{u_\sigma(\cdot,\omega)=v\}$, its generator
+$\ell=T+\sigma\nabla u_\sigma/|\nabla u_\sigma|$, and its measure
+$d\nu_\lambda=n\,dt\,dA_t$ with leaf section area $dA_t$.
+Write $\mathcal M_s=\{0\le t\le s\}$.
+
+For $s\in[0,S]$ define $\Phi_2(s)$ by the supremum of the
+$\mathbf R\cdot\ell$ flux norms on all $H_\lambda\cap\{r\le t\le s\}$,
+$r\in[0,S)$, with the contraction of (N1). Define $\Phi'_{13}(s)$
+by the supremum of the absolute integrals of $Q_{ij00}k^{ij}$ from
+(B13$'$) of Definition~\ref{st:strategyoftheproof:bootstrap} on the full
+prefixes $\mathcal M_a$, $0\le a\le s$, and their signed sublevels
+$\mathcal M_a\cap\{\sigma(u_\sigma-v)\ge0\}$.
+For $s>0$ define $\mathfrak F_s,\mathfrak E_s$ by the formulas of
+Definition~\ref{st:low-reference:setting}(3), using these same cuts
+in $\mathfrak F_s$. Define $\Phi_8^{\rm ref}(s)$ by the infimum in
+Definition~\ref{st:low-reference:bootstrap}(1), using this $A$ and
+these two extended norms on real smooth tests up to the caps.
+These formulas also define the quantities when the slab carries
+no initial size bound.
+
+Both $\Phi_2(0)$ and $\Phi_{13}'(0)$ are zero. For any
+$0\le q\le s\le S$ let $K_R=\sup_{q\le t\le s}\|\mathbf R(t)\|_{H^1(\Sigma_t)}$
+and $K_k=\sup_{\{q\le t\le s\}}|k|_{g(t)}$. Then
+\[
+ \begin{aligned}
+ 0\le\Phi_2(s)^2-\Phi_2(q)^2&\le 2C^{7/2}K_R^2(s-q),\\
+ 0\le\Phi_{13}'(s)-\Phi_{13}'(q)&\le 2K_kK_R^2(s-q).
+ \end{aligned}
+\]
+With $a_\infty=\sup_{\mathcal M_S}|A|$, the scalar constant is
+finite, $\Phi_8^{\rm ref}(s)\le a_\infty\sqrt s$ for $0<s\le S$,
+and for all $0<q\le s\le S$,
+\[
+ \Phi_8^{\rm ref}(q)\le\liminf_{r\uparrow q}\Phi_8^{\rm ref}(r),
+ \qquad
+ \Phi_8^{\rm ref}(s)^2
+ \le\Phi_8^{\rm ref}(q)^2+(s-q)a_\infty^2 .
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:global-maximal:slab},
+\ref{st:strategyoftheproof:setting}, \ref{st:strategyoftheproof:bootstrap},
+\ref{st:low-reference:setting} and~\ref{st:low-reference:bootstrap}
+(slab, measures, contractions and test quantities);
+Identity~\eqref{sc:geometry:pair-symmetry} and
+Lemma~\ref{st:bel:vacuum-weyl} (curvature conventions);
+Theorem~\ref{st:short-null:retained-cuts:bounds} (increments on
+the given clock); Definition~\ref{st:bel:Q-def} and
+\eqref{sc:bel:definition}, \eqref{KRS:def:bellrobinson}
+(curvature contraction);
+Remark~\ref{st:low-reference:time-window:background}, items
+(3), (4), (5), (11) (integration, finite pairings, null time slices
+and suprema).}
+\begin{proof}
+\emph{1. The flux and regional increments.}
+Use the full fibres with inclusion $j_t$, so $dR_{\alpha\beta\gamma\delta}$
+is the differential of the scalar component composed with $j_t$.
+For each fixed direction put $b_\sigma=|\nabla u_\sigma|^{-1}>0$
+and $N_\sigma=b_\sigma\nabla u_\sigma$. Then
+\[
+ |N_\sigma|_g=1,\qquad Tu_\sigma=-\sigma b_\sigma^{-1},
+ \qquad \ell=T+\sigma\,dj_t N_\sigma .
+\]
+Here $dj_t$ is isometric onto $\ker dt$ with its induced metric,
+so $\mathbf g(T,\ell)=-1$ and $\mathbf g(\ell,\ell)=0$.
+In the adapted frame $T^\flat(e_\alpha)=-\delta_{\alpha0}$.
+Consequently $h_T(e_\alpha,e_\beta)=\delta_{\alpha\beta}$, and
+$g(e_i,e_j)=\delta_{ij}$ for $1\le i,j\le3$. The full
+curvature square sum and spatial tensor lengths here are thus
+the observer and leaf lengths of Definition~\ref{st:global-maximal:slab}.
+The chart hypothesis uses the angular differential at fixed
+spatial point. On the open time strip
+orient by the adapted frame. By \eqref{sc:geometry:pair-symmetry}
+for the smooth spacetime metric,
+\[
+ \mathbf R(X,Y,Z,W)=\mathbf g(X,R(Z,W)Y)
+ =\mathcal R(Z,W,X,Y)=\mathcal R(X,Y,Z,W).
+\]
+The vacuum hypothesis gives Lemma~\ref{st:bel:vacuum-weyl}
+there. The component identity and algebraic Weyl identities
+extend by continuity to the caps, and the equality of smooth
+slice components gives equality of their scalar differentials.
+The slab, smooth frame, chart,
+eikonal and bounded slice and spacetime norms in the statement
+verify the hypotheses of Theorem~\ref{st:short-null:retained-cuts:bounds}
+with these $b_\sigma,N_\sigma$.
+Its $H^1$ norm uses exactly the displayed scalar differentials.
+For fixed $(\sigma,\omega,v)$, use $y=d_\omega u_\sigma$
+on that level in a round orthonormal basis. In the inverse
+$(t,y)$ chart both measures have density $n\sqrt{\det h_t}$
+against $dt\,dy$, where $h_t$ is the induced two-metric.
+The contraction in both norms inserts $T+\sigma N_\sigma$
+in the last slot and sums all remaining component squares.
+In the adapted frame with metric signs $\varepsilon_0=-1$,
+$\varepsilon_i=1$ for $i>0$, raising two contracted indices in
+either Bel--Robinson formula multiplies the product by
+$\varepsilon_\mu\varepsilon_\nu$ in each summand, for both the
+curvature and its dual. Thus \eqref{sc:bel:definition} and
+\eqref{KRS:def:bellrobinson} give the same integrand on the
+same signed regions. For the flux, the full prefix is a cut
+with $r=0$ and all other cuts are subsets with the same measure.
+The theorem gives absolute integrability on every region,
+finiteness of both suprema and the zero cap values. Adding the
+prefix at $a=0$ in the regional supremum contributes zero
+because the cap has zero spacetime measure. Its increment
+conclusions allow just the
+suprema on $[q,s]$ and give the two bounds as written, also
+when $q=s$.
+
+\emph{2. Scalar restriction and the right bound.}
+In the normal labels the full leaf map is the corestriction
+$Y_t:x\mapsto(t,x)$ to $\Sigma_t$. Pull back the induced metric
+and slice measure by $Y_t$ in the numerical test formulas
+of Definition~\ref{st:low-reference:setting}(2),(3).
+At time $t$ the section derivative is represented by
+$\nabla\phi-g(\nabla\phi,N_\sigma)N_\sigma$. Its squared length
+uses the induced two-metric and its integral uses $n\,dt\,dA_t$.
+The slice derivative uses $\sum_i|e_i\phi|^2=|d\phi|_{g(t)}^2$
+and $d\mu_t$. These formulas require only the fields of this lemma.
+For $0<q\le s$ restrict a real smooth test on $\mathcal M_s$ to
+$\mathcal M_q$. A birth $r<q$ gives the same level with the
+same $N_\sigma$ and measure, cut to $r\le t\le q$. A birth
+$r\ge q$ contributes zero on this prefix by item (5) of the
+background remark. Inclusion of
+the integration and supremum sets gives
+\[
+ \mathfrak F_q(\phi|_{\mathcal M_q})\le\mathfrak F_s(\phi),
+ \qquad
+ \mathfrak E_q(\phi|_{\mathcal M_q})\le\mathfrak E_s(\phi).
+\]
+In particular restriction sends the finite-denominator class of
+Definition~\ref{st:low-reference:bootstrap}(1) on $\mathcal M_s$
+into that class on $\mathcal M_q$.
+Put $D_s(\phi)=\mathfrak F_s(\phi)+\mathfrak E_s(\phi)$.
+For such a test, pointwise Cauchy--Schwarz in the $j$ index,
+summed over the independent entries, gives
+$|A\partial\phi|^2\le |A|^2|\partial\phi|^2$. The squared
+integrand is Borel by smoothness. Tonelli and $n\le1$ then give
+for $0\le r\le s$
+\[
+ \int_{\{r<t\le s\}}|A\partial\phi|^2\,dV
+ \le a_\infty^2\int_r^s\|\partial\phi(t)\|_{2,t}^2\,dt
+ \le (s-r)a_\infty^2\mathfrak E_s(\phi)^2 .
+\]
+The lower cap has zero volume. Thus $a_\infty\sqrt s$ is admissible
+in the infimum, including for a zero denominator. Write
+$c_s=\Phi_8^{\rm ref}(s)$. For every integer $j\ge1$ choose an
+admissible constant at most $c_s+1/j$ by the infimum property.
+Pass to the real limit for each finite-denominator test. This
+proves that $c_s$ itself is admissible.
+
+Apply admissibility at $q$ to the restriction and the strip
+bound with $r=q$. The squared integrals add. Each of the two
+denominators $\mathfrak E_s(\phi)$ and $D_q(\phi|_{\mathcal M_q})$
+is bounded by $D_s(\phi)$, so
+\[
+ \|A\partial\phi\|_{L^2(\mathcal M_s)}^2
+ \le \bigl(c_q^2+(s-q)a_\infty^2\bigr)D_s(\phi)^2.
+\]
+The square root of the coefficient is admissible, proving the
+right bound. Applied with earlier time $r$ and later time $q$,
+it gives $c_q\le\sqrt{c_r^2+(q-r)a_\infty^2}$ for every
+$0<r<q$. The numbers $c_r$ are uniformly bounded. Choose
+$r_j\in(\max(0,q-1/j),q)$ with $c_{r_j}$ within $1/j$ of
+the infimum on that interval. This sequence tends to $q$
+from the left, and the infima increase to the stated lower
+limit. Passing to the limit gives the first scalar inequality.
+\end{proof}
+
+\begin{definition}[Regularity fields of a framed reference window]
+\label{st:fm180-3:window-regularity}
+Let $I=[0,a]$ with $0<a\le1$ and let a smooth Lorentzian normal
+product with smooth adapted Coulomb frame be given on
+$I\times\mathbb R^3$ as in (S1), (S3), (S4) of
+Definition~\ref{st:strategyoftheproof:setting}.
+Use the normal labels, the induced metric $g(t)$, its density
+$\rho_t=\sqrt{\det g(t)}$, second form $k(t)$, the observer curvature
+components, spatial and temporal connection arrays $A,A_0$, and the
+normalized real potential $B$ of (N4).
+On scalar entries use $\partial=(e_1,e_2,e_3)$, $T=e_0$ and
+$\boldsymbol\partial=(T,\partial)$. For $A,A_0,B$ use the
+independent lowered pairs $\alpha<\beta$. In particular
+$\partial TB$ has entries $e_i(T((B_j)_{\alpha\beta}))$.
+At either cap take the interior trace, equal to restriction of
+the smooth derivative by (N4). A regularity record has the
+following two fields. Time curves in the displayed Banach spaces
+use $dx$ with the component square sums of (N1), the sum norm on
+intersections, and continuity on the closed interval. For curvature
+take $\|\mathbf R\|_{H^1(dx)}^2=\|\mathbf R\|_{2,dx}^2
++\|D_x\mathbf R\|_{2,dx}^2$, with $D_x$ acting on frame entries.
+\begin{enumerate}
+\item $\Lambda^{-1}e\le g(t)\le\Lambda e$ for some $\Lambda\ge1$ on $I$,
+  and $g,\rho\in C(I;L^\infty)$.
+  The observer curvature components $\mathbf R_{\alpha\beta\gamma\delta}$
+  are in $C(I;L^2)$ and bounded in $H^1(dx)$. The fields $k,A$ are
+  bounded in spacetime, $A,\boldsymbol\partial A\in C(I;L^2)$, and
+  $\partial A$ is bounded in $L^2\cap L^\infty$.
+\item The temporal connection and potential outputs are
+\[
+ \begin{aligned}
+ A_0&\in C(I;L^4\cap L^\infty),&
+ \partial A_0&\in C(I;L^2\cap L^3),&
+ \partial\partial A_0&\in C(I;L^{3/2}),\\
+ TA_0&\in C(I;L^{42/13}),&
+ \partial TA_0&\in C(I;L^{14/9}),\\
+ \partial B&\in C(I;L^2\cap L^7\cap L^\infty),&
+ \partial\partial B,\ \partial TB&\in C(I;L^2).
+ \end{aligned}
+\]
+  Use the smooth representative of the normalized potential.
+\end{enumerate}
+\end{definition}
+\uses{Definition~\ref{st:strategyoftheproof:setting} (slab, frame,
+components and weak potential).}

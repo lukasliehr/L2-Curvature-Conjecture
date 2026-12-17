@@ -1,0 +1,475 @@
+\begin{lemma}[Fixed-array tails on the exterior]
+\label{st:fd207-2:fixed-tails}
+Let $R\ge1$ and $W$ be a finite-dimensional real Euclidean
+space. Write $E_L=\{x\in\mathbb R^3:|x|>L\}$ for $L>0$.
+For every smooth $f:E_R\to W$ with $[f]\in H^2(E_R;W)$,
+all three norms $\|f\|_{L^p(E_L)}$ tend to zero as $L\to\infty$,
+for $p=2,3,\infty$, taking $L\ge R$. Use the sum Sobolev norm and the restricted
+Lebesgue measure of Definition~\ref{st:classical-lapse:family}.
+\end{lemma}
+\uses{Lemmas~\ref{st:fm207-1:domain-estimates} (sum-norm inclusion),
+\ref{st:fe207-2:smooth-arrays} (unit balls) and
+\ref{st:fm005-1:classical-weak} (weak partials);
+\par\noindent\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}
+(integrable tails).}
+\begin{proof}
+The bounded inclusion on the fixed exterior gives
+\[
+ \|f\|_{L^2(E_R)}+\|f\|_{L^3(E_R)}
+ \le(1+C_{E_R}^{1/3})\|f\|_{H^2(E_R)} .
+\]
+Take $u=|f|^3$ or $u=|\partial^\alpha f|^2$ for $|\alpha|\le2$.
+All these nonnegative functions are measurable and integrable,
+using the classical-weak lemma on $E_R$. For $j\in\mathbb N_0$
+the measurable functions $\mathbf1_{E_{R+j}}u$ on $E_R$ tend
+pointwise to zero and are dominated by $u$. Dominated convergence
+and monotonicity in the real radius give $\int_{E_L}u\to0$.
+Taking roots proves the two finite-exponent limits and gives
+vanishing $L^2$ tails for every partial through order two.
+
+For $L>R$ and $|x|>L+1$, the ball $B(x,1)$ is contained in
+$E_L$. The weak partials there are the restrictions of the
+classical ones. Apply Lemma~\ref{st:fe207-2:smooth-arrays}
+at $m=0$ on this ball, whose constant depends only on radius
+one, to obtain
+\[
+ |f(x)|\le C_{B_1}\sum_{|\alpha|\le2}
+                       \|\partial^\alpha f\|_{L^2(E_L)} .
+\]
+The right side tends to zero independently of $x$, giving
+the supremum limit on $E_{L+1}$ and hence at all large radii.
+\end{proof}
+
+\begin{lemma}[Uniform tails of a Lipschitz exterior path]
+\label{st:fd207-2:uniform-tails}
+Let $R\ge1$, $0<b<\infty$ and $W$ be a finite-dimensional
+real Euclidean space, with $E_L=\{x\in\mathbb R^3:|x|>L\}$
+for $L>0$. Use restricted Lebesgue measure and the derivative
+sum of Definition~\ref{st:classical-lapse:family}.
+Let $f_s:E_R\to W$ be smooth for each
+$s\in[0,b)$ and let $s\mapsto[f_s]$ be a Lipschitz map to
+$H^2(E_R;W)$ with constant $B\ge0$. Then, taking $L\ge R$,
+\[
+ \lim_{L\to\infty}\ \sup_{0\le s<b}
+ \bigl(\|f_s\|_{L^\infty(E_L)}+\|f_s\|_{L^2(E_L)}
+                       +\|f_s\|_{L^3(E_L)}\bigr)=0 .
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd207-2:fixed-tails} (individual tails)
+and~\ref{st:fm207-1:domain-estimates} (global embeddings);
+\mathlib{Nat.le_ceil}, \mathlib{Nat.floor_le} and
+\mathlib{Nat.lt_floor_add_one} (finite grid).}
+\begin{proof}
+Write $T_L(f)$ for the sum of the three norms. For $L\ge R$,
+restriction, the supremum embedding and the sum-norm inclusion
+on $E_R$ give
+\[
+ T_L(f)\le A\|f\|_{H^2(E_R)},\qquad
+ A=C_{E_R}+1+C_{E_R}^{1/3}.
+\]
+Thus $T_L(f_s)\le A(\|f_0\|_{H^2(E_R)}+Bb)$, so the supremum
+is finite and over a nonempty set. For $\varepsilon>0$ put
+$N=1+\lceil 2ABb/\varepsilon\rceil$ using the natural ceiling
+and set $s_j=jb/N$ for $0\le j<N$. For each $s$ take the
+natural floor $j=\lfloor Ns/b\rfloor$. Since $0\le Ns/b<N$,
+the floor bounds give $j<N$ and $0\le s-s_j<b/N$.
+The ceiling bound gives $ABb/N\le\varepsilon/2$, including
+when $B=0$. Each sample is smooth and in $H^2(E_R;W)$,
+so by the fixed-tail lemma each of its three tail norms is
+at most $\varepsilon/6$ beyond some radius. Take the maximum
+of these finitely many radii and $R$. For all larger $L$,
+\[
+ T_L(f_s)\le T_L(f_{s_j})+A\|f_s-f_{s_j}\|_{H^2(E_R)}
+ \le\varepsilon/2+ABb/N\le\varepsilon .
+\]
+This proves the uniform limit.
+\end{proof}
+
+\begin{lemma}[Quantitative energy and kinetic bounds in the normal labels]
+\label{st:fd207-2:kinetic-bound}
+Let $(\Sigma,g_0,k_0)$ be maximal vacuum data of
+Definition~\ref{def:maximal-data} with $\Sigma$ noncompact,
+equipped with a chart system $\mathcal A$ of
+Definition~\ref{st:classical-lapse:family}, comparison $c\ge1$
+for $g_0$ on all its full charts, and base homogeneous test
+Sobolev constant $S_0\ge0$ as in (F6).
+Fix a choice $C_S(\Lambda)>0$ from
+Lemma~\ref{st:harmonic-b:tensor-sobolev} for each $\Lambda\ge1$.
+For $T>0$ and $\kappa,a,i\ge0$ define
+\[
+ \begin{aligned}
+ C_*&=e^{2\kappa T}, & J_*&=2^{3/2}C_S(c C_*)a,\\
+ U_*&=C_* a, &D_*&=C_*^2\bigl(\sqrt{32(\kappa^2+J_*)}+2\kappa\bigr),\\
+ N_*&=1+\lceil 2D_*T\rceil, &
+ \mathsf K_*(T,\kappa,a,i)&=C_*2^{N_*}(c^{7/4}i+U_*T).
+ \end{aligned}
+\]
+Let $\mathcal D$ be a smooth admissible normalized maximal
+development of this datum in Definitions~\ref{st:main:development}
+and~\ref{st:main:admissible} over $[0,b)$, $0<b\le T$, and let
+$g,k,n$ be its normal fields as in
+Definition~\ref{st:fd010-1:normal-data}. Suppose
+$\|k_0\|_{H^0(\mathcal A)}\le i$, and on every slice
+$\|k(s)\|_{\infty,g(s)}\le\kappa$ and
+$\sum_{j=0}^2\|\nabla^j\operatorname{Ric}(g(s))\|_{2,g(s)}\le a$.
+Then for every $s\in[0,b)$,
+\[
+ 1-n(s)\in\mathcal H,\qquad
+ \|k(s)\|_{2,g(s)}\le\mathsf K_*(T,\kappa,a,i),
+\]
+where $\mathcal H$ is (F6) with $g_0$.
+\end{lemma}
+\uses{Definitions~\ref{def:maximal-data}, \ref{st:main:development},
+\ref{st:main:admissible} and~\ref{st:fd010-1:normal-data}
+(labels, product, atlas and pullbacks);
+Lemma~\ref{st:fd006-1:chart-volume} (positive volume of open sets);
+Lemmas~\ref{st:fd207-2:normal-fields} (normal equations),
+\ref{st:fd207-2:comparison} (norms), \ref{st:fd207-2:kinetic-local}
+(local finiteness), \ref{st:fd207-2:slice-energy} (energy),
+\ref{st:fd207-2:ricci} (Ricci bound),
+\ref{st:fd207-2:kinetic-forcing} (derivative bound) and
+\ref{st:fd207-2:kinetic-uniform} (time estimate);
+\mathlib{Nat.le_ceil} (grid size).}
+\begin{proof}
+\emph{1. Slice inputs.} Use the noncompact label manifold of
+the datum, in particular connected, Hausdorff, second countable
+and without boundary. With the record's corestrictions
+$X_s:\Sigma\to\Sigma_s$, the fields of the normal data are
+\[
+ g(s)=X_s^*g_s^{\rm leaf},\qquad k(s)=X_s^*k_s^{\rm leaf},\qquad
+ n(s)=n_{\mathcal M}\circ j_s\circ X_s .
+\]
+Here $\kappa$ denotes the numerical bound on $k$ throughout.
+Lemma~\ref{st:fd207-2:normal-fields} on this smooth normalized
+development gives the smooth equations, initial values, complete
+slices, symmetric $k$, $0<n\le1$, normalization and fixed volume.
+Any strict violation of $|k(s)|_{g(s)}\le\kappa$ would persist
+on a nonempty open set by continuity. Such a set has positive
+$g(s)$-volume by Lemma~\ref{st:fd006-1:chart-volume}, contrary
+to the essential bound. The comparison lemma at $K=\kappa$ gives
+metric comparison with $g_0$ by $e^{2\kappa b}\le C_*$.
+
+Since $0<b\le T<\infty$ and admissibility supplies weighted
+continuous end atlases on windows about every time,
+Lemma~\ref{st:fd207-2:kinetic-local} gives finite locally bounded
+$m(s)=\|k(s)\|_{2,g(s)}$ in these same labels. For
+$h(s)=\|k(s)\|_{2,g_0}$ the rank-two comparison gives
+$h\le C_*m$ and $m\le C_*h$, so $h$ is locally bounded too.
+The slice-energy lemma now applies with $C=C_*$, $K=\kappa$,
+the fixed $S_0$, the lapse equation and normalization, and gives
+$1-n\in\mathcal H$ and $\|dn\|_{2,g(s)}\le m(s)$.
+
+\emph{2. Time estimate.} On each full chart the base comparison
+$c$ and the preceding metric comparison give $\Lambda=c C_*$.
+The buffered Ricci lemma with the fixed witness $C_S(\Lambda)$
+and the three Ricci norms bounded in sum by $a$ therefore gives
+$\|\operatorname{Ric}\|_{\infty,g(s)}\le J_*$. Apply the
+kinetic-forcing lemma with $K=\kappa,J=J_*$, the complete
+metric, the energy bound and $\|\operatorname{Ric}\|_2\le a$.
+Using the $k$ equation and rank-two comparison gives
+\[
+ \|\partial_s k\|_{2,g_0}
+ \le C_*\bigl[a+(\sqrt{32(\kappa^2+J_*)}+2\kappa)m(s)\bigr]
+ \le U_*+D_*h(s).
+\]
+By \mathlib{Nat.le_ceil}, the natural number $N_*$ is positive
+and $N_*>2D_*T$. Apply the uniform kinetic lemma with
+$U=U_*,D=D_*,N=N_*$ to the smooth $k$ on the fixed fibres
+and the locally bounded $h$. This gives
+$h(s)\le2^{N_*}(h(0)+U_*T)$.
+At time zero the smaller chart cover and the rank-two
+$p=2$ chart comparisons for $g_0$ give
+\[
+ h(0)\le \sum_a \|k_0\|_{L^2(U_a',g_0)}
+        \le c^{7/4}\|k_0\|_{H^0(\mathcal A)}
+        \le c^{7/4} i .
+\]
+Consequently $m(s)\le C_*h(s)\le\mathsf K_*(T,\kappa,a,i)$.
+\end{proof}
+
+\begin{lemma}[Spatial norms and time increments in both chart systems]
+\label{st:fd207-2:full-spatial}
+Let $\Sigma$ have a chart system $\mathcal A$ of
+Definition~\ref{st:classical-lapse:family} with $x_0=\Phi/R$,
+where $\Phi:U\to E_R$ is a smooth chart and $R\ge1$.
+Fix $q\in\mathbb N_0$, $T>0$ and $\kappa,Q,L\ge0$.
+Let $0<b\le T$ and let $g,k,n$ on $[0,b)\times\Sigma$
+restrict to NF-families on every $[0,b']$, $0<b'<b$,
+with base time zero, common comparison $c$, base constant
+$S_0$, $K_\infty\le\kappa$ and $Q_{q+6}\le Q$. Assume
+$g_0=g(0)$ has comparison $\lambda_0\ge1$ in $\Phi$
+and $\|\partial g_0\|_{q+6,*}\le L$, with
+$\|\cdot\|_{j,*}$ the sum of the chart $H^j(\mathcal A)$ norm
+and the Cartesian $H^j(E_R)$ norm.
+Then the bound $H$ can be chosen as a function of
+$(q,T,\kappa,Q,L,c,S_0,R,\lambda_0)$ and the number of charts,
+such that for all $s,v\in[0,b)$,
+\[
+ \|\partial g(s)\|_{q,*}+\|k(s)\|_{q,*}+\|dn(s)\|_{q,*}\le H,\qquad
+ \|g(s)-g(v)\|_{q,*}+\|k(s)-k(v)\|_{q,*}\le H|s-v| .
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd207-2:cap-recovery} (original chart bounds),
+\ref{st:fd207-2:coordinate-forcing} (evolution bounds),
+\ref{st:fd207-2:chart-increments} (time increments) and
+\ref{st:fd207-2:end-transfer} (full exterior norms).}
+\begin{proof}
+Apply cap recovery with $(q,T,\kappa,Q,L)$; the initial
+chart norm is bounded by the initial sum norm. It gives a
+common $B$ and comparison $\Lambda=ce^{2\kappa T}$.
+For each smaller chart use the coordinate-forcing lemma
+with these constants and (F3). Its two arrays are the time
+derivatives of $g,k$ by (F2), and their sum of $H^q$ norms
+is bounded. Apply the chart-increment lemma to each array
+of $g,k$ and its right-hand side. On all of $[0,b)$, (F1)
+on the caps gives the required joint continuity and (F2)
+gives the derivative identity. The bound just proved bounds
+each differentiated right-hand side in $L^2$. Adding over
+the two arrays, derivatives and charts gives a bound for
+the chart increments and their Lipschitz constants.
+
+For the end-transfer lemma the initial $H^{q+2}$ norms
+are at most $L$ by monotonicity of the sums. Apply its first
+bound to $k,dn$ and the covariant two-tensor differences
+$g(s)-g(v),k(s)-k(v)$. The chart norms of the first two
+are bounded by $B$, and the differences have the chart
+Lipschitz bound just proved. For the second bound take
+$G=g(s)$: $\|\partial g(s)\|_{H^{q+2}(\mathcal A)}\le B$
+and its undifferentiated component array is bounded by
+$\sqrt3\Lambda$ by the metric comparison. Thus it applies
+with $\max(B,\sqrt3\Lambda)$, bounding the exterior
+$\partial g$. The sum of the resulting constants and the
+chart bounds is a common $H$ with the asserted dependence.
+\end{proof}
+
+\begin{proposition}[Spatial bounds in the initial normal labels]
+\label{st:classical-lapse:continuation:bounds}
+Fix one-ended asymptotically flat maximal vacuum data
+$(\Sigma,g_0,k_0)$ of Definitions~\ref{def:maximal-data}
+and~\ref{def:af-data}.
+Let $R\ge1$, let $P_0\subset\Sigma$ be compact, and let
+$\Phi:U=\Sigma\setminus P_0\to E_R$ be a smooth diffeomorphism,
+where $E_d=\{x\in\mathbb R^3:|x|>d\}$ for $d>0$ carries
+the open Euclidean subtype charts. In the following end
+conditions use the Cartesian arrays of the pullbacks of
+$g_0|_U,k_0|_U$ by $\Phi^{-1}$. Assume
+\[
+ \lambda_0^{-1}e\le g_0\le\lambda_0 e,\qquad
+ g_0-e\in H^2_{-1/2}(E_R),\qquad
+ \partial g_0,k_0\in H^q(E_R)\quad(q\in\mathbb N_0)
+\]
+for a given $\lambda_0\ge1$, with $e$ the Euclidean metric.
+Use the full weighted norms of Definition~\ref{st:weighted:spaces}(5)
+on restricted Lebesgue classes. These conditions concern the
+specified $\Phi$, which need not be the witness on $E_1$ in
+Definition~\ref{def:af-data}.
+The unweighted $H^q$ norm of an array is the sum of the $L^2$
+norms of its weak partials through order $q$, with restricted
+Lebesgue measure and the Euclidean square-sum norm on entries,
+as in Definition~\ref{st:classical-lapse:family}. Here and below
+$\partial g$ means the array of first coordinate partials of the
+metric components, taken separately in each indicated chart.
+There is a finite chart system $\mathcal A$ of
+Definition~\ref{st:classical-lapse:family}, with $x_0=\Phi/R$
+and with the closures of the core charts contained in larger
+initial chart domains. Fix the resulting comparison constant $c$
+and a partition and cube chain for
+Proposition~\ref{sc:green:AE-Sobolev}, giving a base test
+Sobolev constant $S_0$. These choices use only the initial data
+and the given end. For an indicated array $F$, use
+$\|F\|_{q,*}=\|F\|_{H^q(\mathcal A)}+\|F\|_{H^q(E_R)}$,
+with the second norm in $\Phi$ and the first over the smaller
+chart sets.
+
+With these fixed initial choices there are functions
+$\mathsf K,\mathsf D:(0,\infty)\times[0,\infty)^3\to[0,\infty)$
+and $\mathsf H:\mathbb N_0\times(0,\infty)\times[0,\infty)^3
+\to[0,\infty)$ with the following properties. For every $T>0$,
+$\kappa\ge0$ and sequences $a_j,i_j\ge0$ ($j\in\mathbb N_0$)
+with $i_j\ge\|\partial g_0\|_{j+6,*}+\|k_0\|_{j+6,*}$ put
+\[
+ \begin{aligned}
+ M_k&=\mathsf K(T,\kappa,a_2,i_0),\\
+ M_q&=\mathsf H(q,T,\kappa,a_{q+6},i_q)\quad(q\in\mathbb N_0),\\
+ M&=M_k+\mathsf D(T,\kappa,a_8,i_2).
+ \end{aligned}
+\]
+
+For every $0<b\le T$ and every smooth admissible normalized
+maximal development $\mathcal D=(\mathcal M,\mathbf g,t,\iota;X)$
+of the given datum over $[0,b)$ in
+Definitions~\ref{st:main:development} and~\ref{st:main:admissible},
+use its normal product $X$ based at $\iota$. For $s\in[0,b)$
+let $j_s:\Sigma_s\hookrightarrow\mathcal M$ include the full
+clock fibre and $X_s:\Sigma\to\Sigma_s$ be the smooth
+corestriction of $X(s,\cdot)$. Set
+\[
+ g(s)=X_s^*g_s^{\rm leaf},\qquad
+ k(s)=X_s^*k_s^{\rm leaf},\qquad n(s)=n_{\mathcal M}\circ j_s\circ X_s .
+\]
+The leaf metric, second fundamental form and spacetime lapse are
+those of Definition~\ref{st:classical-assembly:setting}. Assume
+$K\le\kappa$ and $A_j\le a_j$ for every $j$, where
+\[
+ \begin{split}
+ K&=\sup_{0\le s<b}\|k(s)\|_{L^\infty(g(s))},\\
+ A_j&=\sup_{0\le s<b}\sum_{d=0}^j
+ \left(\|\nabla^d\operatorname{Ric}(g(s))\|_{L^2(g(s))}
+             +\|\nabla^{d+1}k(s)\|_{L^2(g(s))}\right).
+ \end{split}
+\]
+Take these suprema and sizes in $[0,\infty]$, and use their
+finite real values after imposing the bounds. The connection,
+fibre norms and volume are those of $g(s)$.
+Then $0<n\le1$ pointwise and $e^{-2Kb}g_0\le g(s)\le e^{2Kb}g_0$
+for all $s\in[0,b)$. For every $0<b'<b$ the same chart system
+and restricted fields on $[0,b']\times\Sigma$ are NF data with
+base time zero, the chosen $c,S_0$, $K_\infty\le K$ and
+$Q_j\le M_k+A_j$. For all $s\in[0,b)$,
+\[
+ \|k(s)\|_{L^2(g(s))}\le M_k,\qquad
+ \|k(s)\|_{L^2(g(s))}+\|dn(s)\|_{L^\infty(g(s))}\le M .
+\]
+For every $q\in\mathbb N_0$ and all $s,v\in[0,b)$,
+\[
+ \begin{split}
+ \|\partial g(s)\|_{q,*}+\|k(s)\|_{q,*}+\|dn(s)\|_{q,*}
+      &\le M_q,\\
+ \|g(s)-g(v)\|_{q,*}+\|k(s)-k(v)\|_{q,*}
+      &\le M_q|s-v| .
+ \end{split}
+\]
+In particular $g-g_0$ and $k$ are maps into these coordinate
+$H^q$ spaces, Lipschitz on the full half-open interval.
+
+For each such development the tails in $\Phi$ satisfy, for
+the limit over radii $L\ge R$,
+\[
+ \lim_{L\to\infty}\sup_{0\le s<b}
+ \left(\|g(s)-e\|_{L^\infty(E_L)}
+       +\|\partial g(s)\|_{L^2(E_L)}
+       +\|\partial g(s)\|_{L^3(E_L)}\right)=0 .
+\]
+Equivalently, for each development and $\varepsilon>0$ the
+tail sum is at most $\varepsilon$ for all $s\in[0,b)$ and
+all $L$ above some radius depending on that development and
+$\varepsilon$.
+\end{proposition}
+\uses{Definitions~\ref{def:maximal-data}, \ref{def:af-data},
+\ref{st:main:development}, \ref{st:main:admissible} and
+\ref{st:classical-assembly:setting} (labelled datum and product);
+Lemmas~\ref{st:fd207-2:cores} and
+\ref{st:fd207-2:initial-charts} (initial choices);
+Lemma~\ref{st:harmonic-b:tensor-sobolev} (Sobolev witnesses);
+Lemma~\ref{st:fd006-1:chart-volume} (positive volume of open sets);
+Definition~\ref{st:zp-s208:intervals} (inclusion of times and endpoint tangents);
+Lemmas~\ref{st:fd207-2:normal-fields}, \ref{st:fd207-2:comparison}
+and~\ref{st:fd207-2:kinetic-bound} (normal fields and energy);
+Lemma~\ref{st:fd207-2:full-spatial} (spatial and increment bounds);
+Lemmas~\ref{st:fm207-1:domain-estimates},
+\ref{st:fe207-2:smooth-arrays} and
+\ref{st:fd207-2:fibre-comparison} (lapse gradient);
+Lemmas~\ref{st:fd207-2:uniform-tails} and
+\ref{st:fm207-2:weighted-tail} (exterior decay).}
+\begin{proof}
+\emph{1. Initial choices and bounds.} The labelled datum gives
+the nonempty connected boundaryless smooth three-manifold with
+its Hausdorff second-countable topology, atlas and complete
+$g_0$. With $P_0,\Phi,R,\lambda_0$ the compact-core lemma gives
+noncompactness. The end derivative sums at every order give
+the remaining hypotheses of the initial chart lemma. Fix its
+$\mathcal A,c$, partition, chain and test constant $S_0$.
+Choose $C_S(\Lambda)>0$ for every $\Lambda\ge1$ by
+Lemma~\ref{st:harmonic-b:tensor-sobolev}. With this choice in
+the kinetic-bound lemma set $\mathsf K=\mathsf K_*$.
+For each $(q,T,\kappa,a,i)$ choose $\mathsf H$ to be a
+nonnegative bound from Lemma~\ref{st:fd207-2:full-spatial}
+at $(q,T,\kappa,Q,L)$ with
+$Q=\mathsf K(T,\kappa,a,i)+a$ and $L=i$, keeping
+$c,S_0,R,\lambda_0$ and the chart count fixed. With $C_D$
+from the domain lemma for $D=B_1,E_2$ put
+\[
+ \mathsf D(T,\kappa,a,i)
+ =\bigl(ce^{2\kappa T}\bigr)^{1/2}
+                  \max_{\ell} C_{\Omega_\ell}\,\mathsf H(2,T,\kappa,a,i),
+\]
+where the maximum is over chart indices. All choices of bound
+functions precede the choice of development.
+
+\emph{2. Normal families.} Fix the numerical inputs and a
+development in the statement. The normal-fields lemma applies
+to this smooth normalized record on $J=[0,b)$ since $b>0$
+and the label manifold is noncompact. Its leaf forms agree
+with those of Definition~\ref{st:classical-assembly:setting}
+because the full fibres have the same inclusions $j_s$, the
+clock fixes the same future normal, and the ambient arguments
+of the second form use $dj_s\circ dX_s=dX_s^{\rm amb}$.
+The lapse agrees since $j_s\circ X_s=X(s,\cdot)$. Thus we
+have smoothness, the equations, symmetric $k$, $0<n\le1$,
+initial values and fixed volume. On each slice a strict
+violation of $|k(s)|_{g(s)}\le K$ persists by continuity
+on a nonempty open set, of positive volume by
+Lemma~\ref{st:fd006-1:chart-volume}. This contradicts the
+essential bound. The comparison lemma with the finite $K$
+now gives the stated metric bounds.
+
+Admissibility supplies a weighted continuous end atlas on a
+chart window about each time in $J$. Apply
+Lemma~\ref{st:fd207-2:kinetic-bound} to this record on $J$
+with $0<b\le T$, the fixed initial choices, $\kappa$ and
+$(a,i)=(a_2,i_0)$. Indeed
+the Ricci sum through order two is at most $A_2\le a_2$ and
+$\|k_0\|_{H^0(\mathcal A)}\le\|k_0\|_{6,*}\le i_0$.
+This gives $M_k$ and membership of $1-n(s)$ in the base
+energy space. Together with the chosen test inequality this
+is (F6). For $0<b'<b$ restrict the fields to $[0,b']$
+by the inclusion preserving the real time coordinate.
+Every $s$ there indexes the original fibre in $J$. At zero
+use the right derivative. At $b'$ the inward coordinate is
+$b'-s$, so the real time tangent has coordinate $-1$ and
+the left derivative in $s$ agrees with the original derivative
+at the interior time $b'$. This applies to every spatial
+partial by joint smoothness, giving (F1). The equations and
+lapse bound give (F2)--(F3), and the initial chart lemma
+gives (F4) at zero.
+Taking suprema of the pointwise bound and of the slice sums
+gives $K_\infty\le K$ and $Q_j\le M_k+A_j$ in (F5).
+
+\emph{3. Spatial estimates.} At order $q$, apply the kinetic-bound lemma again with
+$(a,i)=(a_{q+6},i_q)$ since the Ricci sum is at most
+$A_{q+6}$ and $\|k_0\|_{H^0(\mathcal A)}\le\|k_0\|_{q+6,*}\le i_q$.
+Thus $Q_{q+6}\le\mathsf K(T,\kappa,a_{q+6},i_q)+a_{q+6}$
+on every cap. Since $K_\infty\le\kappa$, $x_0=\Phi/R$ and
+$\|\partial g_0\|_{q+6,*}\le i_q$, the full-spatial lemma
+gives both bounds with $M_q$. Taking $v=0$ gives membership
+of $g-g_0$ and the slice bound gives membership of $k$.
+For $p\in U_\ell'$ the comparison of $g(s)$ with the coordinate
+Euclidean metric is at most $ce^{2\kappa T}$. Use rank one in
+the fibre comparison and Lemma~\ref{st:fe207-2:smooth-arrays}
+at $m=0$ on $\Omega_\ell$ for the smooth covector array. Thus
+\[
+ |dn(s,p)|_{g(s)}
+ \le (ce^{2\kappa T})^{1/2} C_{\Omega_\ell}
+                \|(dn(s))^{(\ell)}\|_{H^2(\Omega_\ell)}
+ \le\mathsf D(T,\kappa,a_8,i_2)
+\]
+by the $q=2$ bound. The smaller charts cover, so adding $M_k$
+gives $M$.
+
+\emph{4. End limits.} Let $v_s=g^{(\Phi)}(s)-g_0^{(\Phi)}$ and
+$w_s=\partial g^{(\Phi)}(s)$. The bounds at order three make
+both Lipschitz in $H^2(E_R)$ with constants $M_3$ and $3M_3$.
+For the second path use
+$w_s-w_v=\partial(g^{(\Phi)}(s)-g^{(\Phi)}(v))$ and
+$\|\partial F\|_{H^2}\le3\|F\|_{H^3}$, by summing the three
+coordinate component derivative norms. Apply the uniform-tail
+lemma to both smooth-slice paths, using its infinity limit for
+$v_s$ and its $L^2,L^3$ limits for $w_s$. The weighted-tail
+lemma applied to the fixed smooth $g_0^{(\Phi)}-e$ in the
+assumed full $H^2_{-1/2}(E_R)$ gives its vanishing supremum
+tail for $L\ge2R$. Take the maximum of the three radii for
+tolerance $\varepsilon/3$ in these limits and $2R$. The
+decomposition $g^{(\Phi)}(s)-e=v_s+(g_0^{(\Phi)}-e)$ and the
+triangle inequality then give the claimed bound for every
+$s\in[0,b)$ and all $L$ beyond that radius.
+\end{proof}

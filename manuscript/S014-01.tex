@@ -1,0 +1,381 @@
+\section{Interior Schauder estimates}
+\label{sc:schauder:chapter}
+
+For smooth solutions of $a^{ij}D_iD_ju+b^iD_iu+cu=f$ on balls of $\mathbb R^n$, $n\in\{2,3\}$, this section proves the H\"older bound of the Newton Hessian, the interior $C^{2,\alpha}$ and $C^{m+2,\alpha}$ estimates, in which the order-$m$ coefficient derivatives enter linearly, and their scaled forms. It applies them to the lapse equation $(h^{ij}D_iD_j-V)F=-V$ in harmonic coordinates.
+
+\subsection{The Newton Hessian on H\"older functions}
+
+\begin{remark}[Background results]\label{st:schauder:background}
+Write $\mathbb R^n$ for \mathlib{EuclideanSpace} over $\mathbb R$
+indexed by $\mathrm{Fin}\,n$, and use Borel volume for all bulk
+integrals. In this section $n\in\{2,3\}$ and $0<\alpha<1$ unless
+specified otherwise. A smooth function with compact support in an
+open set is extended by zero to the ambient space. Each point
+outside the open set has a neighbourhood disjoint from the support,
+so this extension is smooth there.
+\begin{enumerate}
+\item[(B1)] (Polar integration.) Lemma~\ref{st:fm014-1:polar} gives
+polar integration for nonnegative Borel functions and for absolutely
+integrable real Borel functions. It gives the orthogonal invariance
+of the induced sphere measure, its masses $\omega_2=2\pi$ and
+$\omega_3=4\pi$, the nullity of spheres, and the radial integrals
+for $0<\alpha<1$ used below.
+
+For the scalar radial evaluations, if $a,b,r\in\mathbb R$ and
+$r>-1$ or both $r\ne-1$ and $0\notin[\min(a,b),\max(a,b)]$, then
+\[
+ \int_a^b t^r\,dt=\frac{b^{r+1}-a^{r+1}}{r+1}
+ \qquad\text{by }\mathlib{integral_rpow}.
+\]
+Interval integrability for volume follows from
+\mathlib{intervalIntegral.intervalIntegrable_rpow'}
+in the first case and
+\mathlib{intervalIntegral.intervalIntegrable_rpow} in the second.
+For $a,b>0$ the interval integral of $1/t$ is $\log(b/a)$ by
+\mathlib{integral_one_div_of_pos}. This integrand is continuous on
+the closed interval between the endpoints, so it is interval
+integrable by \mathlib{ContinuousOn.intervalIntegrable}.
+For $a>0$ and $r<-1$, $t^r$ is integrable on $(a,\infty)$ and its
+integral there is $-a^{r+1}/(r+1)$ by\newline
+\mathlib{integrableOn_Ioi_rpow_of_lt} and
+\mathlib{integral_Ioi_rpow_of_lt}.
+
+\item[(B2)] (Integration.) Let $(X,\mu)$ and $(Y,\nu)$ be measure
+spaces with $\nu$ $\sigma$-finite. For
+$F:X\times Y\to[0,\infty]$ equal $\mu\otimes\nu$-a.e.\ to a
+measurable function,
+Tonelli gives
+\[
+ \int_{X\times Y}^{+} F\,d(\mu\otimes\nu)
+   =\int_X^{+}\int_Y^{+} F(x,y)\,d\nu(y)\,d\mu(x)
+ \qquad\text{by }\mathlib{MeasureTheory.lintegral_prod}.
+\]
+If both measures are $\sigma$-finite and
+$F:X\times Y\to\mathbb R$ is Bochner integrable for $\mu\otimes\nu$,
+its product integral equals each of the two iterated integrals, by
+\mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm}. In particular, joint
+measurability and finiteness of the extended integral of $|F|$
+give the two parts of product integrability. Measurability of a
+real scalar function implies a.e.\ strong measurability by
+\mathlib{Measurable.aestronglyMeasurable}.
+
+For any measure space $(X,\mu)$, if $F_j:X\to[0,\infty]$ is
+measurable for each $j\in\mathbb N$ and $F_j(x)\le F_{j+1}(x)$
+for every $x$ and $j$, then
+\[
+ \int_X^{+}\sup_{j\in\mathbb N} F_j\,d\mu
+    =\sup_{j\in\mathbb N}\int_X^{+}F_j\,d\mu
+ \qquad\text{by }\mathlib{MeasureTheory.lintegral_iSup}.
+\]
+For a countably generated filter $\mathcal F$ on an index set $I$,
+take $F_i:X\to\mathbb R$ for $i\in I$, a limit function
+$f:X\to\mathbb R$, and an integrable $g:X\to\mathbb R$.
+Assume that for $\mathcal F$-eventually every $i$,
+$F_i$ is $\mu$-a.e.\ strongly measurable and $|F_i|\le g$ $\mu$-a.e.
+Assume that for $\mu$-a.e.\ $x$, $F_i(x)$ tends to $f(x)$ along
+$\mathcal F$. Then $\int F_i\,d\mu$ tends to $\int f\,d\mu$ along
+$\mathcal F$ by\newline
+\mathlib{MeasureTheory.tendsto_integral_filter_of_dominated_convergence}.
+For a positive real cutoff tending to zero, the intervals
+$(0,1/j)$ for integers $j\ge1$ give a countable filter basis.
+
+For a real Borel $L$ on $\mathbb R^n$ with locally integrable
+absolute value and $f\in C_c^\infty(\mathbb R^n;\mathbb R)$, the
+convolution $(L*f)(x)=\int L(z)f(x-z)\,dz$ is absolutely convergent
+at each $x$, is smooth and satisfies $D^\gamma(L*f)=L*D^\gamma f$
+for every multi-index $\gamma$. Apply
+Lemma~\ref{st:fm011-1:test-convolution} with real multiplication.
+For the mollification of continuous functions vanishing outside a
+bounded set, the smoothness and support assertions are proved in
+Lemma~\ref{st:fm014-1:mollifier}.
+
+\item[(B3)] (Calculus.) Let $E,F,G$ be real normed spaces.
+If $f:E\to F$ has Fr\'echet derivative $A$ at $x$ and $g:F\to G$
+has Fr\'echet derivative $B$ at $f(x)$, then $g\circ f$ has
+Fr\'echet derivative $B\circ A$ at $x$ by
+\mathlib{HasFDerivAt.comp}. If $f:E\to F$ is $C^2$ at $x$,
+then $(D(Df)(x)u)v=(D(Df)(x)v)u$ for every $u,v\in E$
+by \mathlib{ContDiffAt.isSymmSndFDerivAt} and
+\mathlib{IsSymmSndFDerivAt.eq}.
+The order threshold is $2$ over $\mathbb R$ by\newline
+\mathlib{minSmoothness_of_isRCLikeNormedField}.
+The multi-index bilinear Leibniz rule and test-function integration
+by parts are proved in Lemma~\ref{st:fm014-1:calculus}.
+For a $C^1$ map on an open neighbourhood of a closed segment, the
+mean-value inequality with the supremum of the operator norm of the
+derivative on the segment is proved in
+Lemma~\ref{st:xb-014:segment-mean-value}. The order-one Taylor
+formula with integral remainder for a real $C^2$ function on a
+neighbourhood of $[0,\ell]$, $\ell>0$, is proved in
+Lemma~\ref{st:xb-014:segment-taylor}.
+
+For real functions $f,g$ on a real normed space, if both are
+$C^k$ at $x$ and $g(x)\ne0$, their quotient is $C^k$ at $x$
+by \mathlib{ContDiffAt.div}. Here $k$ can be any nonnegative
+integer or $\infty$.
+At a real point $t$, $\log$ is smooth exactly when $t\ne0$
+by \mathlib{Real.contDiffAt_log}, and at such a point it has derivative
+$t^{-1}$ by \mathlib{Real.hasDerivAt_log}. For $p\in\mathbb R$,
+$s\mapsto s^p$ (real power) is smooth at $t\ne0$ by
+\mathlib{Real.contDiffAt_rpow_const_of_ne}. If $t\ne0$ or $p\ge1$,
+its derivative at $t$ is $p\,t^{p-1}$ by
+\mathlib{Real.hasDerivAt_rpow_const}.
+
+\item[(B4)] (Cutoffs.) The real function $p(t)=\exp(-1/t)$ for
+$t>0$, $p(t)=0$ for $t\le0$, is \mathlib{expNegInvGlue} and is
+$C^\infty$ by \mathlib{expNegInvGlue.contDiff}. For $0<a<b$ set
+$t_0=((a+b)/2)^2$. The function
+\[
+ \chi_{a,b}(x)=\frac{p(t_0-|x|^2)}{p(t_0-|x|^2)+p(|x|^2-a^2)}
+\]
+is smooth, takes values in $[0,1]$, equals $1$ on $\bar B_a$
+and has support in $\bar B_{\sqrt{t_0}}\subset B_b$.
+These assertions are proved in Lemma~\ref{st:fm014-1:cutoffs}.
+
+\item[(B5)] (Measure and matrices.) For an additive type $G$ with
+measurable addition and a left-translation-invariant measure
+$\mu$ on $G$, $y\mapsto b+y$ is measure preserving from $\mu$ to
+$\mu$ for each $b\in G$ by\newline
+\mathlib{MeasureTheory.measurePreserving_add_left}.
+On a finite-dimensional real normed space $E$ with its Borel
+$\sigma$-algebra, let $\mu$ be an additive Haar measure and
+$A:E\to E$ be real linear with $\det A\ne0$. Then
+$A_*\mu=\operatorname{ofReal}(|(\det A)^{-1}|)\,\mu$, where
+$\operatorname{ofReal}$ includes nonnegative real numbers in
+$[0,\infty]$, by\newline
+\mathlib{MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar}.
+For a coordinate matrix use \mathlib{LinearMap.det_toMatrix}
+in the coordinate basis.
+
+For Borel volume on $\mathbb R^n$, apply
+Lemma~\ref{st:xb-004:affine-volume} to the invertible real matrix $Q$
+and the affine map $T(y)=b+Qy$, $b\in\mathbb R^n$. It gives
+$T_*\mu=|\det Q|^{-1}\mu$ and
+$\int H(x)\,dx=|\det Q|\int H(b+Qy)\,dy$ for a nonnegative Borel
+$H$ with extended integrals or an absolutely integrable real $H$
+with Bochner integrals. In the latter case $H\circ T$ is integrable.
+For orthogonal $Q$ the factor is $1$, since $Q^{\mathsf T}Q=I$
+gives $(\det Q)^2=1$ by \mathlib{Matrix.det_mul},
+\mathlib{Matrix.det_transpose} and \mathlib{Matrix.det_one}.
+
+For a finite index type with decidable equality, a real symmetric
+matrix $A$ is Hermitian since real conjugation is the identity.
+An explicit Hermitian witness gives the orthonormal basis of the
+corresponding real Euclidean space by
+\mathlib{Matrix.IsHermitian.eigenvectorBasis}. For each basis
+vector $v_j$ in coordinates, $Av_j=\lambda_j v_j$ with
+$\lambda_j$ the corresponding real eigenvalue by\newline
+\mathlib{Matrix.IsHermitian.mulVec_eigenvectorBasis}.
+The matrix norm and square root consequences and the differentiation
+formulas are proved in Lemma~\ref{st:fm014-1:matrices}.
+
+\item[(B6)] (Linear ordinary differential equation.) For $N\ge1$, continuous $A:[0,1]\to\mathbb R^{N\times N}$ and $v_0\in\mathbb R^N$, there is a unique $C^1$ solution of $v'=A(t)v$ with $v(0)=v_0$, with derivatives within the interval at its endpoints. This is proved in Lemma~\ref{st:fm014-1:linear-ode}.
+\end{enumerate}
+\end{remark}
+\uses{Lemmas~\ref{st:fm014-1:polar} (polar consequences),
+\ref{st:fm011-1:test-convolution} (differentiation of a convolution),
+\ref{st:fm014-1:mollifier} (mollifier support),
+\ref{st:fm014-1:calculus} (coordinate calculus),
+\ref{st:xb-014:segment-mean-value} (segment inequality),
+\ref{st:xb-014:segment-taylor} (integral remainder),
+\ref{st:fm014-1:cutoffs} (cutoffs),
+\ref{st:xb-004:affine-volume} (affine substitution),
+\ref{st:fm014-1:matrices} (matrix formulas), and
+\ref{st:fm014-1:linear-ode} (linear systems).}
+
+\begin{lemma}[Mean-value inequality on a segment]
+\label{st:xb-014:segment-mean-value}
+Let $E,F$ be real normed spaces, $x,y\in E$ and $U\subset E$ open
+with the closed segment $[x,y]\subset U$. If $v:E\to F$ is $C^1$
+on $U$, then the supremum below is finite and
+\[
+ \|v(y)-v(x)\|\le\|y-x\|\sup_{z\in[x,y]}\|Dv(z)\|_{\mathrm{op}} .
+\]
+\end{lemma}
+\uses{\mathlib{ContDiffOn.contDiffAt} and
+\mathlib{ContDiffAt.differentiableAt} (ambient differentiability),
+continuity of the derivative by\newline
+\mathlib{ContDiffOn.continuousOn_fderiv_of_isOpen},
+\mathlib{IsCompact.exists_isMaxOn} (maximum on the segment),
+and the convex-set inequality\newline
+\mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le}.}
+\begin{proof}
+Write $\gamma(t)=(1-t)x+ty$. The segment is the continuous image
+under $\gamma$ of the compact interval $[0,1]$ and contains both
+endpoints, including when $x=y$. It is convex because
+$(1-s)\gamma(t)+s\gamma(t')=\gamma((1-s)t+st')$ and
+$0\le (1-s)t+st'\le1$ for $s,t,t'\in[0,1]$. At every $z$ on the
+segment, the open set $U$ is a neighbourhood of $z$, so $v$ is
+$C^1$ at $z$ and hence differentiable at $z$ by the first two
+declarations. The derivative is continuous on $U$ by
+\mathlib{ContDiffOn.continuousOn_fderiv_of_isOpen} with order $1$.
+Its operator norm is continuous on the compact segment, so
+\mathlib{IsCompact.exists_isMaxOn} gives its finite supremum $C$.
+The derivative bound is $\|Dv(z)\|_{\mathrm{op}}\le C$ for each
+$z\in[x,y]$. With that bound, the convexity just proved and the
+two endpoint memberships, apply
+\mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le} with $\mathbb R$
+as scalar field and $[x,y]$ as convex set.
+
+If $v$ is given only on $U$, take its extension by zero on $E\setminus U$.
+It agrees with the given function throughout the neighbourhood $U$
+of every point in the segment, so all of the local differentiability
+and derivative bounds used in the proof apply to that extension.
+\end{proof}
+
+\begin{lemma}[Order-one Taylor formula on an interval]
+\label{st:xb-014:segment-taylor}
+Let $\ell>0$, let $U\subset\mathbb R$ be open with $[0,\ell]\subset U$,
+and let $h:\mathbb R\to\mathbb R$ be $C^2$ on $U$. Write $h'$ for
+its real derivative on $U$ and $h''$ for the derivative of $h'$ there.
+Then the remainder integrand is interval integrable for Lebesgue
+measure and
+\[
+ h(\ell)=h(0)+\ell h'(0)+\int_0^\ell(\ell-t)h''(t)\,dt .
+\]
+\end{lemma}
+\uses{\mathlib{ContDiffOn.deriv_of_isOpen} (regularity of derivatives),
+\mathlib{ContDiffOn.continuousOn} (continuity),
+\mathlib{ContDiffOn.contDiffAt},
+\mathlib{ContDiffAt.differentiableAt} and
+\mathlib{DifferentiableAt.hasDerivAt} (pointwise derivatives),
+\mathlib{hasDerivAt_id'} and \mathlib{HasDerivAt.const_sub}
+(derivative of the affine weight),
+\mathlib{ContinuousOn.intervalIntegrable} (interval integrability),
+and the interval identities\newline
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt} and\newline
+\mathlib{intervalIntegral.integral_mul_deriv_eq_deriv_mul}.}
+\begin{proof}
+Use \mathlib{ContDiffOn.deriv_of_isOpen} first with orders $(m,n)=(1,2)$
+and then with $(0,1)$. Thus $h'$ is $C^1$ and $h''$ is $C^0$ on $U$.
+Both derivatives are continuous on $[0,\ell]$ by
+\mathlib{ContDiffOn.continuousOn}. At each $t\in[0,\ell]$, openness
+of $U$ gives ambient differentiability of $h$ and $h'$ from their
+positive orders, and \mathlib{DifferentiableAt.hasDerivAt} gives
+the derivatives $h'(t)$ and $h''(t)$ at that point. All these claims
+also apply to the zero extension of a function defined only on $U$,
+since the extension agrees on a neighbourhood of each point of $U$.
+
+Set $w(t)=\ell-t$. Its derivative is $-1$ by
+\mathlib{hasDerivAt_id'} and \mathlib{HasDerivAt.const_sub}.
+The functions $h'$, $h''$, $-1$ and $wh''$ are continuous on
+$[0,\ell]$. Hence all are interval integrable for Lebesgue
+measure by \mathlib{ContinuousOn.intervalIntegrable}.
+Since $\ell>0$, the unordered closed interval in the mathlib
+hypotheses is $[0,\ell]$. The fundamental theorem applied to
+$h,h'$ on this interval gives $\int_0^\ell h'(t)\,dt=h(\ell)-h(0)$.
+Integration by parts with $u=w$, $v=h'$, $u'=-1$ and $v'=h''$ gives
+\[
+ \begin{aligned}
+ \int_0^\ell (\ell-t)h''(t)\,dt
+   &= w(\ell)h'(\ell)-w(0)h'(0)-\int_0^\ell (-1)h'(t)\,dt\\
+   &= -\ell h'(0)+h(\ell)-h(0).
+ \end{aligned}
+\]
+Rearrangement proves the formula.
+\end{proof}
+
+\begin{lemma}[Polar integration and radial powers]\label{st:fm014-1:polar}
+Let $n\in\{2,3\}$, let $S=\{z\in\mathbb R^n:|z|=1\}$ with induced Euclidean measure $\sigma$ and real mass $\omega_n$ of $S$. The mass is finite, with $\omega_2=2\pi$ and $\omega_3=4\pi$, and $\sigma(QE)=\sigma(E)$ for orthogonal $Q$ and Borel $E\subset S$. For Borel $F:\mathbb R^n\to[0,\infty]$ the nonnegative integrals satisfy
+\[
+ \int_{\mathbb R^n}^{+}F(z)\,dz
+    =\int_{(0,\infty)}^{+}s^{n-1}\int_S^{+}F(s\omega)\,d\sigma(\omega)\,ds .
+\]
+For Borel $F:\mathbb R^n\to\mathbb R$ of integrable absolute value the same equality holds with real integrals.
+Every sphere of nonnegative radius is volume-null. For $0<a<b$, $s>0$ and $0<\alpha<1$, the following integrals are finite:
+\[
+\begin{aligned}
+ \int_{|z|<s}|z|^{\alpha-n}\,dz&=\omega_ns^\alpha/\alpha,&
+ \int_{a<|z|<b}|z|^{-n}\,dz&=\omega_n\log(b/a),\\
+ \int_{|z|\ge s}|z|^{\alpha-n-1}\,dz&=\omega_ns^{\alpha-1}/(1-\alpha),&
+ |B_s|&=\omega_ns^n/n,\\
+ |\{z:a\le|z|\le b\}|&=\omega_n(b^n-a^n)/n.
+\end{aligned}
+\]
+Radial powers in integrals may be set to zero at the origin.
+\end{lemma}
+\uses{Lemma~\ref{st:coarea:sphere-scaling} (polar formula with the induced measure).}
+\begin{proof}
+Apply Lemma~\ref{st:coarea:sphere-scaling} with $d=n$ and $c=0$ to the stated Borel functions. For real integrable $F$ apply the nonnegative formula to its positive and negative parts, whose integrals are finite. The indicator of $\{|z|=r\}$ has angular integral $\omega_n\mathbf1_{\{r\}}(s)$ for $r\ge0$, whose radial integral is zero since a singleton has Lebesgue measure zero.
+
+For $E$ Borel in $S$, the cone $\{z:0<|z|<1, z/|z|\in E\}$ is Borel by continuity of normalization off zero. Its volume is $\sigma(E)/n$ by the polar formula and $\int_0^1s^{n-1}ds=1/n$. An orthogonal $Q$ sends this cone to the cone over $QE$. It preserves volume by the linear pushforward formula in\hfil\break
+\mathlib{MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar},
+since $\det(Q^{\mathsf T}Q)=(\det Q)^2=1$ by \mathlib{Matrix.det_mul} and \mathlib{Matrix.det_transpose}. This gives sphere invariance. Taking $E=S$ gives $\omega_n=n|B_1|$ since the omitted point is null. The unit ball volumes are $\pi$ and $4\pi/3$ by \mathlib{EuclideanSpace.volume_ball_fin_two} and \mathlib{EuclideanSpace.volume_ball_fin_three}.
+
+For each displayed radial integral the integrand is nonnegative Borel. Polar substitution multiplies the radial powers by $t^{n-1}$. The resulting interval integrals have integrands $t^{\alpha-1}$, $1/t$, $t^{\alpha-2}$ and $t^{n-1}$, respectively. For $\alpha-1,n-1>-1$ the powers are integrable even when the lower endpoint is zero, by \mathlib{intervalIntegral.intervalIntegrable_rpow'}. Evaluate their primitives with \mathlib{integral_rpow}. For $0<a<b$ the reciprocal is continuous and bounded on $[a,b]$ and its integral is given by \mathlib{integral_one_div_of_pos}. For the tail use \mathlib{integrableOn_Ioi_rpow_of_lt} and \mathlib{integral_Ioi_rpow_of_lt} with exponent $\alpha-2<-1$ and lower endpoint $s>0$. The one-point radial endpoints may be included or excluded by the sphere-null assertion. This gives all the formulas.
+\end{proof}
+
+\begin{lemma}[Smooth compactly supported mollification]\label{st:fm014-1:mollifier}
+Let $n\in\{2,3\}$ and let $f:\mathbb R^n\to\mathbb R$ be continuous and zero outside a bounded set $S\subset\mathbb R^n$, and let $\delta>0$. If $\varrho\in C_c^\infty(B_1)$ is nonnegative, has integral one and $\varrho_\delta(z)=\delta^{-n}\varrho(z/\delta)$, then $\varrho_\delta*f$ is smooth, compactly supported and zero outside $\{x:\operatorname{dist}(x,S)<\delta\}$. If $S=\varnothing$, the convolution is identically zero.
+\end{lemma}
+\uses{Lemma~\ref{st:fm011-1:test-convolution} (pointwise smooth convolution).}
+\begin{proof}
+The hypotheses give Borel $f$ bounded on the compact closure of $S$, and zero away from it. Hence $f$ has locally integrable norm. In the case $S=\varnothing$ it is identically zero and the claimed conclusions follow. The support of $\varrho_\delta$ is contained in $\bar B_{\delta'}$ for some $0<\delta'<\delta$, by compactness of the original support in $B_1$. The smoothness and absolute convergence of $f*\varrho_\delta$ follow from Lemma~\ref{st:fm011-1:test-convolution}, using $L=f$ and real multiplication. It equals $\varrho_\delta*f$ by substitution $z\mapsto x-z$, which preserves volume by \mathlib{MeasureTheory.measurePreserving_add_left} and the linear pushforward formula for $-I$. If $\operatorname{dist}(x,S)>\delta'$, a nonzero integrand would require both $|z|\le\delta'$ and $x-z\in S$, a contradiction. The support is contained in the closed set $\{x:\operatorname{dist}(x,S)\le\delta'\}$ since distance to a nonempty set is $1$-Lipschitz by the triangle inequality. This set is bounded since $S$ is bounded, so it is compact.
+\end{proof}
+
+\begin{lemma}[Coordinate Leibniz rule and test integration by parts]\label{st:fm014-1:calculus}
+Let $n\ge1$, $m\ge0$ be integers, let $U\subset\mathbb R^n$ be open, and let $F,G$ be $C^m$ on $U$ with values in finite-dimensional Euclidean spaces, let $\mathcal P$ be a continuous bilinear map on their targets, and let $\beta\in\mathbb N^n$ with $|\beta|\le m$. The composition $\mathcal P(F,G)$ is $C^m$ and
+\[
+ D^\beta\mathcal P(F,G)=\sum_{\gamma\le\beta}\binom\beta\gamma\,
+                   \mathcal P(D^\gamma F,D^{\beta-\gamma}G).
+\]
+Here $D_i$ is differentiation in the $i$th unit coordinate direction, $D^\beta$ is its product over coordinates, and $\binom\beta\gamma=\prod_i\binom{\beta_i}{\gamma_i}$. Its value is independent of the order of the coordinate derivatives. For $n\in\{2,3\}$, $1\le i\le n$, $\varphi\in C^1(\mathbb R^n;\mathbb R)$ and $\psi\in C_c^1(\mathbb R^n;\mathbb R)$, both integrals are absolute and $\int\varphi D_i\psi=-\int(D_i\varphi)\psi$.
+\end{lemma}
+\uses{Corollary~\ref{st:coarea:exterior-scalar} (boundary formula for the coordinate derivative); Lemma~\ref{st:fm014-1:polar} (the origin is volume-null).}
+\begin{proof}
+Use symmetry of the second derivative for an adjacent transposition.\hfil\break
+\mathlib{ContDiffAt.isSymmSndFDerivAt} is applied after any inner derivatives, leaving at least two derivatives available, and then differentiating the equality on $U$ by the remaining outer derivatives. Existence and continuity with the stated loss of order follow by iterating \mathlib{ContDiffOn.fderiv_of_isOpen} and evaluation on a fixed basis vector. Adjacent transpositions generate all reorderings.
+
+The bilinear map is bounded by continuity in finite-dimensional Euclidean spaces. As a map on the product it is smooth by \mathlib{IsBoundedBilinearMap.contDiff}, so its composition with the $C^m$ pair $(F,G)$ is $C^m$. For the first derivative, the chain rule uses the following bilinear differentiation rule.\hfil\break
+\mathlib{IsBoundedBilinearMap.hasFDerivAt} acts on an increment $(h,k)$ at $(u,v)$ by $\mathcal P(h,v)+\mathcal P(u,k)$. At order zero the formula is the definition. For order $k+1\le m$ differentiate the order $k$ formula in one coordinate: each summand gives two summands according to which factor receives this derivative. In the ordered list of $k+1$ derivative slots this gives precisely the subsets of slots assigned to $F$, each occurring once. There are $\binom{\beta_i}{\gamma_i}$ choices among the slots of coordinate $i$ when that factor receives $\gamma_i$ of them. After reordering, grouping gives the stated coefficient.
+
+For integration by parts, apply Corollary~\ref{st:coarea:exterior-scalar} with $G=\varphi$, $\phi=\psi$ on $|x|\ge\epsilon>0$. The restrictions and extended first derivatives are continuous there, and $\psi$ has compact support there. Both terms in the product derivative are continuous with compact support on the full space. The boundary term has absolute value at most $\epsilon^{n-1}\sigma(S)\sup_{\bar B_1}|\varphi\psi|$ for $\epsilon\le1$, and tends to zero as $n\ge2$. The bulk integral converges to the full-space integral by \mathlib{MeasureTheory.tendsto_integral_filter_of_dominated_convergence}, with compactly supported integrable bound $|\varphi D_i\psi|+|(D_i\varphi)\psi|$. The origin is null by the polar formula of Lemma~\ref{st:fm014-1:polar}. Expanding the derivative gives the asserted signs.
+\end{proof}
+
+\begin{lemma}[Radial cutoffs]\label{st:fm014-1:cutoffs}
+Let $n\in\{2,3\}$ and $0<a<b$, and set $p(t)=\exp(-1/t)$ for $t>0$ and $p(t)=0$ otherwise. For $t_0=((a+b)/2)^2$ the formula
+\[
+ \chi_{a,b}(x)=p(t_0-|x|^2)/(p(t_0-|x|^2)+p(|x|^2-a^2))
+\]
+defines a smooth function $\mathbb R^n\to[0,1]$ equal to $1$ on $\bar B_a$ with support in $\bar B_{\sqrt{t_0}}\subset B_b$.
+\end{lemma}
+\uses{Mathlib smoothness and quotient rules.}
+\begin{proof}
+The two arguments add to $t_0-a^2>0$, so at least one is positive and the sum of the two nonnegative values of $p$ is positive. Both compositions are smooth by \mathlib{expNegInvGlue.contDiff} and the polynomial identity $|x|^2=\sum_i x_i^2$; the quotient is smooth by \mathlib{ContDiff.div}. Its numerator is between zero and the denominator. On $|x|\le a$ the second term is zero and the first positive. On $|x|\ge\sqrt{t_0}$ the numerator is zero. The closed ball of radius $\sqrt{t_0}<b$ is compact and contains the closure of the nonzero set, proving the support assertion.
+\end{proof}
+
+\begin{lemma}[Matrix identities for the operator and its coefficients]\label{st:fm014-1:matrices}
+Let $n\in\{2,3\}$ and let $A\in\mathbb R^{n\times n}$ be symmetric with $\lambda |\xi|^2\le\xi\cdot A\xi\le\Lambda|\xi|^2$ for all $\xi\in\mathbb R^n$, where $0<\lambda\le\Lambda$. Then $|A|\le\sqrt n\,\Lambda$ in Frobenius norm and $A$ has a unique positive definite symmetric square root $Q$. For $P=Q^{-1}$,
+\[
+ Q^2=A,\qquad PAP=I,\qquad |Q|_{\mathrm{op}}\le\sqrt\Lambda,\qquad |P|_{\mathrm{op}}\le\lambda^{-1/2},\qquad
+ |PMP|\le\lambda^{-1}|M|
+\]
+for every real $n\times n$ matrix $M$. For a $C^1$ map $A$ from an open Euclidean set into the invertible real matrices, each coordinate derivative $\partial$ satisfies
+\[
+ \partial(A^{-1})=-A^{-1}(\partial A)A^{-1},\qquad
+ \partial\det A=(\det A)\operatorname{tr}(A^{-1}\partial A).
+\]
+Inversion preserves smoothness on this open set of matrices.
+\end{lemma}
+\uses{Mathlib spectral theorem, determinant polynomial, and ring inversion.}
+\begin{proof}
+Choose the orthonormal eigenbasis from \mathlib{Matrix.IsHermitian.eigenvectorBasis}; evaluating the quadratic bounds on its unit vectors puts each eigenvalue $d_i$ in $[\lambda,\Lambda]$. A left orthogonal multiplication preserves the squared norm of each column and a right one preserves the squared norm of each row. Thus Frobenius norm is basis invariant and $|A|^2=\sum_i d_i^2\le n\Lambda^2$. Form $Q$ and $P$ diagonal in that basis with entries $\sqrt{d_i}$ and $1/\sqrt{d_i}$. Square and multiply the diagonal entries to get the identities, and bound the Euclidean norms on vectors by the largest diagonal entry to obtain the operator bounds. The $(i,j)$ entry of $PMP$ in this basis is $M_{ij}/\sqrt{d_i d_j}$, proving its norm bound after summation. A positive symmetric square root of $A$ commutes with $A$ since its square is $A$. It preserves each eigenspace of $A$ and is symmetric and positive there. Its eigenvalues on the $d$-eigenspace square to $d$ and hence all equal $\sqrt d$. This proves uniqueness.
+
+At invertible $A$, identify matrices with the continuous linear endomorphisms of Euclidean $\mathbb R^n$ in the unit coordinate basis. Their induced operator norm is complete, is submultiplicative and is equivalent to the Frobenius norm: $|M|_{\mathrm{op}}\le|M|$ by Cauchy--Schwarz and $|M|^2=\sum_i|Me_i|^2\le n|M|_{\mathrm{op}}^2$. Apply \mathlib{hasFDerivAt_ringInverse} at the corresponding unit in this Banach algebra, which has summable geometric series, and \mathlib{contDiffAt_ringInverse} for smoothness. The derivative acts as $H\mapsto -A^{-1}HA^{-1}$. For the determinant, write $A+tH=A(I+tA^{-1}H)$. The permutation formula \mathlib{Matrix.det_apply} makes the determinant a polynomial. In $\det(I+tB)$ the constant term is $1$ and the linear term comes from the identity permutation alone: a nonidentity permutation moves at least two indices and contributes at least two factors $t$. The linear coefficient is then $\sum_iB_{ii}$. With $B=A^{-1}H$, multiplicativity gives the differential $H\mapsto (\det A)\operatorname{tr}(A^{-1}H)$. Apply the chain rule in each coordinate to both differentials.
+\end{proof}
+
+\begin{lemma}[Linear system on a closed interval]\label{st:fm014-1:linear-ode}
+Let $N\ge1$ and $A:[0,1]\to\mathbb R^{N\times N}$ be continuous. For each $v_0\in\mathbb R^N$ there exists a unique continuous $v:[0,1]\to\mathbb R^N$ whose derivative within $[0,1]$ exists at every $t$, equals $A(t)v(t)$ there, and which has $v(0)=v_0$. The derivative within the interval is continuous.
+\end{lemma}
+\uses{Mathlib fundamental theorem of calculus and exponential series.}
+\begin{proof}
+Set $M=\sup_{[0,1]}|A(t)|_{\mathrm{op}}<\infty$ by continuity and compactness, $w_0(t)=v_0$, and $w_{j+1}(t)=\int_0^t A(s)w_j(s)\,ds$. The integrands are continuous inductively, hence integrable on each interval; their primitives are continuous by the fundamental theorem of calculus. For $0\le t\le1$,
+\[
+ |w_{j+1}(t)|\le\int_0^t M |v_0|\frac{(Ms)^j}{j!}\,ds
+       =|v_0|\frac{(Mt)^{j+1}}{(j+1)!},
+\]
+with the initial bound $|w_0(t)|=|v_0|$ and $0^0=1$ in the zeroth term. The part of any partial-sum difference from index $i$ through $k$ is bounded uniformly by $|v_0|\sum_{j=i}^k M^j/j!$. The scalar series converges by \mathlib{NormedSpace.exp_series_hasSum_exp'} with both scalars and algebra real. Completeness gives a pointwise sum $v$ and this tail bound gives uniform convergence, so $v$ is continuous. If $v_k=\sum_{j=0}^k w_j$, then $v_{k+1}=v_0+\int_0^t A(s)v_k(s)\,ds$ and the integral error is at most $M\sup|v_k-v|$. Passing to the limit gives the integral equation with $v$ and $v(0)=v_0$. By \mathlib{intervalIntegral.integral_hasDerivWithinAt_right} on $[0,1]$ its derivative is $A(t)v(t)$, continuous up to the endpoints. This declaration applies to the continuous integrand on the interval, which can be extended continuously by its endpoint values.
+
+For a second solution, let $w$ be the difference of the two solutions and let $q(t)=\int_0^t A(s)w(s)\,ds$. The fundamental theorem gives $q'=Aw=w'$ on $(0,1)$, so $w-q$ is constant there by the mean-value inequality with derivative bound zero, and this holds up to the endpoints by continuity. Thus the difference $w$ of the two solutions obeys $w(t)=\int_0^t A(s)w(s)\,ds$. Iteration of the same integral bound gives $|w(t)|\le\sup|w|(Mt)^j/j!$ for every $j$ starting at $j=0$. The terms of the summable series tend to zero, so $w(t)=0$ for every $t$.
+\end{proof}

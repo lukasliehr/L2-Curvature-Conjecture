@@ -1,0 +1,460 @@
+\begin{lemma}[Coordinate divergence formula]\label{st:geometry:divergence-lemma}
+Let $M$ be a smooth manifold without boundary, with a smooth
+Riemannian or Lorentzian metric $g$. For a $C^1$ vector field
+$V$ on $M$ let $\operatorname{Div}_gV=\operatorname{tr}(DV)$
+using the coordinate connection of $g$. For every chart $x$ with
+domain $U$, put $|g|=|\det(g_{ij})|$ in that chart. Then
+$\Gamma^a_{ab}=\partial_b\log\sqrt{|g|}$ and
+\begin{equation}
+ \operatorname{Div}_gV
+   =\frac1{\sqrt{|g|}}
+                      \partial_a\bigl(\sqrt{|g|}\,V^a\bigr)
+   \qquad\text{on }U.
+ \label{sc:geometry:divergence}
+\end{equation}
+If $\varphi\in C^1(M;\mathbb R)$ and
+$K=\operatorname{supp}\varphi\cap\operatorname{supp}V$ is a compact
+subset of $U$, then both integrands below are absolutely
+integrable for Lebesgue measure $dx$ and
+\[
+ \int_{x(U)}\varphi\operatorname{Div}_gV\sqrt{|g|}\,dx=-\int_{x(U)}d\varphi(V)\sqrt{|g|}\,dx ,
+\]
+and both integrals are unchanged if $x$ is replaced by another chart whose domain contains $K$.
+\end{lemma}
+{\raggedright
+\uses{Theorem~\ref{sc:geometry:levi-civita} (coordinate connection);
+Lemma~\ref{st:fm010-1:det-derivative} (determinant derivative);
+Lemma~\ref{st:fm010-1:compact-integrals}(a) (zero partial integral);
+Lemma~\ref{st:geometry:tensor-operations} (contraction);
+Definition~\ref{st:geometry:tensors-def} and
+item~\ref{st:geometry:bg-bundle} (smooth chart transitions);
+items~\ref{st:geometry:bg-chain}, \ref{st:geometry:bg-product-rule}
+and~\ref{st:geometry:bg-integral}(b) (chain rule, product rule and
+Jacobian substitution);
+\mathlib{Matrix.det_mul} and \mathlib{Matrix.det_transpose}
+(determinant under a chart change);
+\mathlib{Real.hasDerivAt_log}, \mathlib{Real.contDiffAt_sqrt}
+and \mathlib{Real.sq_sqrt} (logarithm and positive square root).}}
+\begin{proof}
+Step 1. In dimension zero the trace is an empty sum and the
+determinant of the empty matrix is one, with no derivative
+directions. The claimed integrands are zero. In positive
+dimension the smooth metric $g$ on the open chart domain gives
+the restricted Levi-Civita connection by
+Theorem~\ref{sc:geometry:levi-civita}. By \eqref{sc:geometry:christoffel},
+\[
+ \Gamma^a_{ab}=\tfrac12g^{a\ell}
+ (\partial_ag_{b\ell}+\partial_bg_{a\ell}-\partial_\ell g_{ab}).
+\]
+The first and third terms cancel after exchanging $a,\ell$
+using the symmetry of the metric and its inverse.
+Apply Lemma~\ref{st:fm010-1:det-derivative} to the metric matrix
+along the line in direction $b$ on an open interval about
+the point inside the chart. The matrix is smooth and invertible
+there by nondegeneracy. This gives
+$\partial_b\det(g_{ij})=\det(g_{ij})\,g^{a\ell}\partial_bg_{a\ell}$.
+Write $d=\det(g_{ij})$ and $J=\sqrt{|g|}$. Near the point
+$d$ has constant sign $\epsilon$ by continuity and $d\ne0$.
+Thus $J$ is smooth and positive, and $J^2=\epsilon d$.
+Differentiating yields $2J\partial_bJ=\epsilon\partial_bd$.
+The derivative of the logarithm at $J>0$ now gives
+\[
+ \Gamma^a_{ab}=\tfrac12g^{a\ell}\partial_bg_{a\ell}
+   =\frac{\partial_bd}{2d}=\frac{\partial_bJ}{J}=\partial_b\log J .
+\]
+
+Step 2. Use the same first-derivative expression
+$(DV)^k{}_i=\partial_i V^k+\Gamma^k_{ij}V^j$ for $C^1$ fields.
+Consider overlapping charts $x,y$. Both belong to the smooth
+maximal atlas in the identity
+model by Definition~\ref{st:geometry:tensors-def}. On the open
+overlap the two transitions are smooth by
+item~\ref{st:geometry:bg-bundle}. Set $B^c_j=\partial_jy^c$ and
+$A^i_a=\partial_{y^a}x^i$ at each point of the overlap.
+The chain and product rules give
+$\partial_{y^a}\widetilde V^c=
+A^i_a B^c_j\partial_i V^j+A^i_a(\partial_i B^c_j)V^j$.
+In $\widetilde\Gamma^c_{ab}\widetilde V^b$ the second-derivative
+term of \eqref{sc:geometry:connection-transition} is
+$B^c_k(\partial_{y^a} A^k_b)B^b_j V^j
+=-A^i_a(\partial_i B^c_j)V^j$, by differentiating
+$A^k_bB^b_j=\delta^k_j$. The remaining connection term is
+$A^i_a B^c_k\Gamma^k_{ij}V^j$. Consequently the array transforms
+as a $(1,1)$ tensor at each point of the common domain.
+Lemma~\ref{st:geometry:tensor-operations} contracts its only upper
+with its only lower slot, so the trace is a scalar. In coordinates,
+\[
+ D_aV^a=\partial_aV^a+\Gamma^a_{ab}V^b
+       =\partial_aV^a+V^b\partial_b\log\sqrt{|g|}
+       =|g|^{-1/2}\partial_a(|g|^{1/2}V^a).
+\]
+
+Step 3. Off $K$, either $V$ or $\varphi$ vanishes on a
+neighbourhood and therefore so does its derivative. Both
+integrands are thus continuous and supported in $x(K)$, so
+they are integrable by boundedness on this compact set and
+finite Lebesgue measure of a box containing it. Apply
+Lemma~\ref{st:fm010-1:compact-integrals}(a) to each
+$F^a=\varphi\sqrt{|g|}V^a$, which is $C^1$ and vanishes off
+$x(K)$, and sum over $a$:
+\[
+ \int\varphi\,\partial_a\bigl(\sqrt{|g|}V^a\bigr)\,dx=\int\partial_a F^a\,dx-\int\partial_a\varphi\,\sqrt{|g|}V^a\,dx=-\int d\varphi(V)\sqrt{|g|}\,dx .
+\]
+
+Step 4. For a second chart $y$, restrict both coordinate
+integrals to the overlap, since $K$ lies in it. There
+$\widetilde g=A^{\mathsf T}g A$ with $A=D(x\circ y^{-1})$,
+so multiplicativity of determinant gives
+$\sqrt{|\det\widetilde g|}=\sqrt{|\det g|}\,|\det A|$.
+The transition $x\circ y^{-1}$ on the overlap images is a
+smooth diffeomorphism. Its source and target are open, and
+the coordinate product of the density and either scalar
+$\varphi\operatorname{Div}_gV$, $d\varphi(V)$ is real and integrable
+on the target by Step~3. Thus item~\ref{st:geometry:bg-integral}(b)
+gives equality after multiplication by the absolute transition
+Jacobian, which is exactly the density transformation above.
+The second is a scalar by tangent-covector contraction.
+This proves invariance of both integrals.
+\end{proof}
+
+\begin{lemma}[Integration by parts on a manifold]\label{st:geometry:global-parts}
+Let $M$ be a smooth manifold without boundary, $g$ a smooth
+Riemannian or Lorentzian metric and $\mu_g$ the positive Borel
+volume measure with density $\sqrt{|\det g|}$ in charts.
+Let $V$ be a $C^1$ vector field and $\varphi$ a $C^1$ real
+function on $M$ with $K=\operatorname{supp}\varphi\cap
+\operatorname{supp}V$ compact. Then the integrands below are
+absolutely integrable and
+\[
+ \int_M\varphi\operatorname{Div}_gV\,d\mu_g
+       =-\int_M d\varphi(V)\,d\mu_g .
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:fm006-1:finite-partition} (cutoffs near $K$);
+Lemma~\ref{st:geometry:divergence-lemma}
+(coordinate integration by parts for $C^1$ fields);
+Proposition~\ref{sc:coarea:volume}(i)--(iii)
+(Borel volume, chart integration and compact finiteness).}
+\begin{proof}
+In dimension zero $DV$ and $d\varphi$ are zero at every point
+because the tangent spaces are zero, so both integrals vanish.
+In positive dimension the metric $g$ is smooth and
+nondegenerate on the smooth manifold $M$, so the measure in the
+statement is the Borel measure in Proposition~\ref{sc:coarea:volume}(i).
+The integrands are continuous and vanish
+off $K$ because a function or vector field vanishing on a
+neighbourhood has zero derivative there. Their absolute integrals are finite by compact
+support and finiteness of $\mu_g$ on $K$. Use the chart cover of $M$ to take finite chart cutoffs
+$\psi_i$ near $K$, and put $W_i=\psi_i\varphi V$.
+Each $W_i$ is $C^1$ and has support in a compact subset of its
+assigned chart. Apply the coordinate integration by parts lemma
+with test $1$ to $W_i$ in that chart. Its derivative and divergence
+vanish outside the support, so Proposition~\ref{sc:coarea:volume}(ii)
+applied to the positive and negative parts identifies the
+coordinate integral with $\int_M\operatorname{Div}_g W_i\,d\mu_g=0$. Since
+$\sum_iW_i=\varphi V$ on $M$, the product rule gives
+\[
+ 0=\sum_i\int_M\operatorname{Div}_g W_i\,d\mu_g
+   =\int_M(\varphi\operatorname{Div}_gV+d\varphi(V))\,d\mu_g .
+\]
+\end{proof}
+
+\begin{lemma}[Weak differentials of chart-Lipschitz functions]
+\label{st:fm010-2:lipschitz-weak}
+Let $U\subset\mathbb R^m$ be open, $w:U\to\mathbb R$ locally
+Lipschitz and $v\in\mathbb R^m$. Then $w$ has weak coordinate
+partials in $L^\infty_{\rm loc}(U)$, and
+$\partial_v w=\sum_i v^i\partial_i w$ almost everywhere equals
+the derivative along the line in direction $v$. If on an
+open subset $U'\subset U$ the difference quotients
+$(w(x+hv)-w(x))/h$ have absolute value at most $B\ge0$
+whenever the segment is contained in $U'$, then
+$|\partial_v w|\le B$ almost everywhere on $U'$.
+For a locally Lipschitz scalar on a smooth manifold the resulting
+weak covectors in smooth charts agree almost everywhere on chart
+overlaps.
+\end{lemma}
+{\raggedright
+\uses{\mathlib{LipschitzOnWith.ae_differentiableWithinAt_of_mem}
+and \mathlib{DifferentiableWithinAt.differentiableAt}
+(differentiability on open boxes),
+\mathlib{IsCompact.measure_lt_top} (finite volume) and
+\mathlib{measurable_fderiv_apply_const} (measurable evaluations);
+items~\ref{st:geometry:bg-limits}(b) (dominated convergence),
+\ref{st:geometry:bg-integral}(b) (translation),
+\ref{st:weighted-end-change:bg-fixed-point} (mean value bound),
+\ref{st:geometry:bg-metric-analysis} (compact extrema),
+\ref{st:geometry:bg-bundle} and~\ref{st:geometry:bg-chain}
+(chart transitions and chain rule);
+Definition~\ref{st:geometry:tensors-def} (charts);
+Lemmas~\ref{st:fm010-1:completed-substitution} (null sets) and
+\ref{st:fm010-2:local-weak}(b) (uniqueness).}}
+\begin{proof}
+Step 1. Extend $w$ by zero to $E_m$. This is Borel since $w$
+is continuous on the open set $U$. On $U$ use
+$F_v(x)=Dw(x)v$, taking the Fr\'echet derivative to be zero
+where it does not exist. This is Borel by
+\mathlib{measurable_fderiv_apply_const} with complete real target.
+Cover $U$ by the countably many open rational boxes contained
+in $U$ on which $w$ is Lipschitz. They cover since each point
+has a Lipschitz neighbourhood. On each box apply
+\mathlib{LipschitzOnWith.ae_differentiableWithinAt_of_mem}
+to the extension with that Lipschitz bound, finite-dimensional
+real source and target and Borel Lebesgue volume (additive Haar).
+At points of the open box use
+\mathlib{DifferentiableWithinAt.differentiableAt} since the box
+is a neighbourhood. The countable union
+of the exceptional sets is null. At each remaining point
+\[
+ \lim_{h\to0}\frac{w(x+hv)-w(x)}{h}
+     =F_v(x)=\sum_i v^i F_{e_i}(x)
+\]
+by the chain rule and linearity. On a box of Lipschitz constant
+$L$ the quotients for small $h$ are bounded by $L|v|$.
+This gives local essential boundedness, and the same limit
+gives the claimed bound $B$ on $U'$. For $v=0$ the quotients
+and $F_v$ are zero, which also covers dimension zero.
+
+Step 2. To identify the weak partial in direction $e_i$, let
+$\varphi\in C_c^\infty(U;\mathbb R)$ with nonempty support $K$
+(the zero test gives zero). Extend it smoothly by zero, possible
+since $K$ is compact inside $U$. Cover $K$ by finitely many
+balls $B(x_j,r_j)$ with $r_j>0$ such that $w$ is Lipschitz
+on each $\overline B(x_j,2r_j)\subset U$, using local
+Lipschitz continuity and compactness. Write $K'$ for the compact
+union of the closed balls, $L$ for the maximum of these Lipschitz
+bounds and $\delta=\min_j r_j$. For $0<h<\delta$, translation by
+$he_i$ is a smooth diffeomorphism of $E_m$ with determinant one.
+All products below before division are bounded and supported
+in $K'$ since $K+[0,h]e_i\subset K'$. They are Borel and
+integrable as $K'$ has finite volume. Thus
+item~\ref{st:geometry:bg-integral}(b) gives
+\[
+ \int_{E_m}\frac{w(x+he_i)-w(x)}h\,\varphi(x)\,dx
+   =\int_{E_m}w(x)\frac{\varphi(x-he_i)-\varphi(x)}h\,dx .
+\]
+On the left the absolute integrand is bounded by $L|\varphi|$.
+Since $D\varphi=0$ off $K$, the mean value inequality on $E_m$
+gives the bound on the right
+\[
+ \left|w(x)\frac{\varphi(x-he_i)-\varphi(x)}h\right|
+ \le \mathbf 1_{K'}(x)\sup_{K'}|w|\sup_K\|D\varphi\|_{\rm op}.
+\]
+Both bounds are integrable by compactness, continuity and finite
+volume of compact sets. For $h=\delta/(n+2)$ the Borel integrands
+converge almost everywhere by Step~1 and smoothness of the test.
+Item~\ref{st:geometry:bg-limits}(b) gives
+$\int_U F_{e_i}\varphi=-\int_U w\partial_i\varphi$.
+Local boundedness gives local $L^2$, hence uniqueness by
+Lemma~\ref{st:fm010-2:local-weak}(b). This identifies all the
+weak partials in Step~1.
+
+Step 3. On the common domain of two charts $x,y$ of the
+smooth maximal atlas in the identity model, $\Phi=x\circ y^{-1}$
+is a smooth diffeomorphism between the open overlap images by
+item~\ref{st:geometry:bg-bundle}. Its derivative is bounded on
+each closed ball inside its source, so the mean value bound there
+also transports local Lipschitz regularity. By
+Lemma~\ref{st:fm010-1:completed-substitution} the preimage of
+the exceptional set in $x$ coordinates is null. Off it and the
+exceptional set in $y$ coordinates, Step~2 identifies the weak
+covectors with the ordinary differentials. The chain rule
+$D(w_x\circ\Phi)=(Dw_x\circ\Phi)D\Phi$, with $w_x=w\circ x^{-1}$
+for the manifold scalar, gives exactly covector agreement.
+\end{proof}
+
+\begin{definition}[Weak tensors and div--curl contractions]
+\label{st:fd010-1:weak-tensors}
+Let $(M,g)$ be a smooth Riemannian manifold without boundary as in
+Definition~\ref{st:geometry:tensors-def}, of dimension $m\ge1$.
+For integers $a,b\ge0$, use the real tensor bundle of type $(a,b)$
+of that definition, the metric of
+Definition~\ref{st:geometry:metric-def}, and the Borel volume $\mu_g$
+of Proposition~\ref{sc:coarea:volume}. Tensor $L^2$ norms are the
+integrals of the orthonormal component square sums, followed by
+a square root. Measurable tensor fields are represented by Borel
+component arrays modulo equality almost everywhere, with
+completed representatives allowed for the same classes.
+In a chart, $L^2_{\rm loc}$ of a component array means $L^2$
+on every compact subset for Lebesgue measure. Its weak partial
+acts by $\partial_i f(\varphi)=-\int f\partial_i\varphi$ on compactly
+supported smooth real tests.
+A tensor belongs to $H^1_{\rm loc}$ when its chart components and
+each of these first partials are represented by $L^2_{\rm loc}$
+arrays in every chart. Define the chart covariant derivative
+by the array of distributions $\partial_i F+\Gamma_i F$, with
+$\Gamma_i$ the smooth linear action on the slots from
+Definition~\ref{st:geometry:tensor-derivative}.
+
+For $r,s\in\mathbb N$, put $E=(TM)^{\otimes r}\otimes(T^*M)^{\otimes s}$.
+For a chart-locally $L^2$ section $q$ of $T^*M\otimes E$, use
+$P=g^{ij}(D_iq)_j$ and $C_{ij}=(D_iq)_j-(D_jq)_i$, initially
+in each chart as distributions. Regard $C$ as a section of
+$(T^*M)^{\otimes 2}\otimes E$ when it has a representing section,
+so its square norm sums over ordered pairs. Define the scalar
+$B(q)$ by the following contraction in a real $g$-orthonormal basis:
+\[
+ B(q)=\sum_{j,\ell}\operatorname{Ric}_{j\ell}\langle q_j,q_\ell\rangle+
+                 \sum_{i,j}\langle q_j,R^E_{ij}q_i\rangle .
+\]
+Here $R^E_{ij}$ is the sum of the curvature actions in the $E$
+slots in Lemma~\ref{st:geometry:commutation}, with no action in the
+distinguished covector slot. Both sums are contractions with
+$g$ and $g^{-1}$ and are therefore independent of the basis.
+\end{definition}
+\uses{Lemma~\ref{st:geometry:tensor-operations} (contractions).}
+
+\begin{lemma}[Tensor norms on a compact chart subset]
+\label{st:fd010-1:chart-norms}
+Let $(M,g)$ be a smooth Riemannian $m$-manifold without boundary,
+$m\ge1$, let $x:U\to\Omega$ be a chart and let $K\subset U$ be compact.
+Fix $a,b\in\mathbb N$. There are constants $0<c\le C<\infty$ depending
+only on $g,x,K,a,b$ such that for every measurable type $(a,b)$
+section $F$ over $K$ with component array $f$ in the chart,
+\[
+ c\int_{x(K)}|f|^2\,dx
+   \le\int_K |F|_g^2\,d\mu_g
+   \le C\int_{x(K)}|f|^2\,dx .
+\]
+The same estimate holds with $K$ restricted to any Borel subset
+of $K$ with the same constants. On $K$ the map $\Gamma_i$ in
+Definition~\ref{st:fd010-1:weak-tensors} is bounded in Euclidean
+component norms.
+\end{lemma}
+\uses{Proposition~\ref{sc:coarea:volume}(i),(ii) (measure);
+Lemma~\ref{st:fm010-3:gram} (positive determinant);
+Lemmas~\ref{st:xb-010:diagonal-form} (orthonormal basis) and
+\ref{st:geometry:inverse-metric} (smooth inverse);
+item~\ref{st:geometry:bg-metric-analysis} (compact extrema);
+item~\ref{st:geometry:bg-linear}(c) (finite Schwarz);
+Definition~\ref{st:geometry:metric-def} (pairing).}
+\begin{proof}
+For $K=\varnothing$ take $c=C=1$. Otherwise the chart integrand
+is the product of $f^{\mathsf T}A(x)f$ and the chart density
+$\sqrt{\det(g_{ij})}$. The matrix $A(x)$ is positive definite.
+Indeed, apply Lemma~\ref{st:xb-010:diagonal-form} to the symmetric
+positive definite form on the real tangent space of dimension $m$.
+In the resulting orthonormal basis the pairing is a sum of
+squares vanishing only on the zero tensor, including $A=1$ for
+scalars.
+Its entries are continuous as finite sums of products of metric
+and inverse metric entries. The density is continuous and positive
+by the Gram lemma for $g$ in the coordinate basis.
+The component dimension $m^{a+b}$ is positive, so the unit
+sphere is nonempty and compact (closed and bounded in finite
+dimension). Apply item~\ref{st:geometry:bg-metric-analysis} to
+the continuous product of quadratic form and density on the
+nonempty compact product of $x(K)$ and this sphere. Its minimum
+$c$ is positive and its maximum $C$ finite.
+By homogeneity they bound the integrand by $c|f|^2$ and $C|f|^2$,
+also at $f=0$. Apply the chart formula for the nonnegative
+integrand extended by zero off the given Borel subset of $K$.
+The density alone has positive minimum and finite maximum on
+$x(K)$. Applying (i) to Borel sets shows equivalence of the
+null sets, so one may first take Borel representatives and then
+pass to completed ones. Each entry of $\Gamma_i$ is continuous
+on $K$ by its coordinate formula. By finite Schwarz
+$|\Gamma_i f|^2\le(\sum_{u,v}|(\Gamma_i)_{uv}|^2)|f|^2$,
+and the coefficient has finite maximum on $K$.
+\end{proof}
+
+\begin{lemma}[Cutoff and zero extension for a weak first-order operator]
+\label{st:fd010-1:weak-cutoff}
+Let $m,d,e\ge1$, let $\Omega\subset\mathbb R^m$ be open, and let
+$L=\sum_{i=1}^m A^i\partial_i+B_0$ with smooth real $e\times d$
+matrix coefficients on $\Omega$, acting on component
+distributions. Suppose $u\in L^2_{\rm loc}(\Omega;\mathbb R^d)$
+and $Lu$ is represented by $f\in L^2_{\rm loc}(\Omega;\mathbb R^e)$.
+Let $\chi\in C_c^\infty(\Omega;\mathbb R)$ and write
+$\operatorname{ext}$ for zero extension to $\mathbb R^m$.
+If a smooth operator $\widetilde L$ on $\mathbb R^m$ has coefficients
+equal to those of $L$ near $\operatorname{supp}\chi$, then
+$v=\operatorname{ext}(\chi u)\in L^2$ and
+\[
+ \widetilde Lv=\operatorname{ext}
+     \Bigl(\chi f+\sum_i(\partial_i\chi)A^i u\Bigr)\in L^2 .
+\]
+The $L^2$ spaces on $\mathbb R^m$ here use Lebesgue measure.
+\end{lemma}
+\uses{Definition~\ref{st:fd010-1:weak-tensors} (test convention).}
+\begin{proof}
+For a smooth compactly supported vector test $\varphi$ on
+$\mathbb R^m$, let $L^*\varphi=-\sum_i\partial_i((A^i)^{\mathsf T}
+\varphi)+B_0^{\mathsf T}\varphi$ in $\Omega$. This is the test
+operator by the definition of distributional partial and multiplication
+by a smooth matrix. The product rule gives
+\[
+ \chi L^*\varphi=L^*(\chi\varphi)
+                     +\sum_i(\partial_i\chi)(A^i)^{\mathsf T}\varphi .
+\]
+All terms with $\chi$ or $\partial_i\chi$ are supported in
+$\operatorname{supp}\chi\subset\Omega$. In the pairing for
+$\widetilde L v$, use coefficient agreement there and apply
+$Lu=f$ to the interior test $\chi\varphi$. This gives the claimed
+extended representative with no boundary term. The representatives
+are square integrable by local $L^2$ and bounded smooth multipliers
+on this common compact support.
+\end{proof}
+
+\begin{lemma}[Local tests for weak partial derivatives]
+\label{st:fg010-1:local-tests}
+Let $m,d\ge1$, let $V\subset E_m$ be open, let
+$f\in L^2_{\rm loc}(V;\mathbb R^d)$ for Lebesgue measure and fix
+$1\le i\le m$. Use Borel representatives and test componentwise
+as in Lemma~\ref{st:fm010-2:local-weak}.
+If each point has an open neighbourhood in $V$ on which
+$\partial_i f$ has an $L^2_{\rm loc}$ representative, it has
+one on $V$. Any such representative on $V$ restricts on every
+open $W\subset V$ to a representative of $\partial_i h$ whenever
+$h\in L^2_{\rm loc}(W;\mathbb R^d)$ equals $f$ almost everywhere
+on $W$. Representatives are unique up to null sets. For every
+$h\in C^1(W;\mathbb R^d)$ on an open $W\subset V$, its classical
+partial belongs to $L^2_{\rm loc}$ and represents its weak partial.
+\end{lemma}
+\uses{Lemma~\ref{st:fm010-2:local-weak}(b) (uniqueness),
+Lemma~\ref{st:fm006-1:finite-partition} (splitting a test),
+Lemma~\ref{st:fm010-1:compact-integrals}(a) (zero partial integral),
+Lemma~\ref{st:fm010-1:holder} (integrability of products) and
+item~\ref{st:geometry:bg-product-rule} (differentiation of a product).}
+\begin{proof}
+On an open subdomain every smooth compactly supported test
+extends smoothly by zero because its support is compact inside
+that subdomain. Hence a weak partial restricts there, and
+replacing the input by an almost everywhere equal function leaves
+the test integral unchanged. All test integrals are finite by
+H\"older at $2,2$ on the compact support, where the test and its
+partials are bounded and volume is finite. Thus by
+Lemma~\ref{st:fm010-2:local-weak}(b) the given local arrays agree
+almost everywhere on each overlap.
+
+Use the countable family of rational balls whose closures lie
+in some such neighbourhood. They cover $V$ by openness. For
+each ball choose one such neighbourhood and restrict its Borel
+array to the ball. In an enumeration take the value on the
+first ball containing the point. This gives a Borel array $A$
+on $V$, since each piece is a ball minus the preceding balls.
+On each chosen ball it agrees almost everywhere with the local
+array by overlap uniqueness. It is locally $L^2$ since every
+compact subset is covered by finitely many of the balls and the
+integral on each ball is bounded by the one on its compact closure
+in the chosen neighbourhood.
+
+Given $\varphi\in C_c^\infty(V;\mathbb R)$, apply
+Lemma~\ref{st:fm006-1:finite-partition} on $E_m$ to its support
+and the identity charts restricted to these balls. The finite
+sum of $\psi_j\varphi$ equals $\varphi$ on $V$, and each product
+is a test in its assigned ball. Therefore componentwise
+\[
+ \int_V A\varphi
+   =\sum_j\int_V A\psi_j\varphi
+   =-\sum_j\int_V f\,\partial_i(\psi_j\varphi)
+   =-\int_V f\,\partial_i\varphi .
+\]
+The restriction argument now applies on $W$. For $h\in C^1$
+its classical partial is locally $L^2$ by continuity. For each
+test $\eta$ on $W$, apply Lemma~\ref{st:fm010-1:compact-integrals}(a)
+to each $C^1$ component of $h\eta$ supported in
+$\operatorname{supp}\eta$. Expanding the derivative gives
+$\int_W(\partial_i h)\eta=-\int_W h\partial_i\eta$,
+so uniqueness gives the last assertion.
+\end{proof}

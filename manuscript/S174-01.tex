@@ -1,0 +1,532 @@
+\section{Interpolation for the initial norms}
+\label{repair:all-order:section}
+
+On a complete Riemannian three-manifold, the $L^2$ norms of the covariant derivatives of a tensor field interpolate with constants depending only on the order, and the derivative norms of the initial data hierarchy inherit this interpolation and the resulting bound for balanced products.
+
+\subsection{Interpolation of the initial hierarchy has geometric constants}
+\label{repair:all-order:initial-interpolation}
+
+\begin{proposition}[Covariant interpolation on a complete slice]
+\label{st:all-order:interpolation}
+Let $(\Sigma,g)$ be a smooth Riemannian three-manifold without boundary
+in the sense of Definition~\ref{st:sequence:bundle-setting}(1).
+Assume each connected component is complete for its Riemannian distance
+$d_g$. Let $E\to\Sigma$ be a smooth real vector bundle of finite rank
+with a smooth positive definite fibre metric and a smooth compatible
+connection, as in that definition. For $F\in C^\infty(\Sigma;E)$ use
+the ordered iterates $\nabla^j F$ in $(T^*\Sigma)^{\otimes j}\otimes E$
+from Definition~\ref{st:sequence:bundle-setting}(2).
+In particular the Levi-Civita connection acts on each derivative
+slot. Use the fibre norm from part (3) of the definition, summing
+squares over all ordered derivative slots in a $g$-orthonormal basis.
+For a smooth section $V$ of any of these bundles, $|V|^2$ is
+continuous in the smooth fibre metric, hence Borel measurable.
+Write $\|V\|_2=(\int_\Sigma |V|^2\,d\mu_g)^{1/2}$ using the
+nonnegative integral for the Borel Riemannian volume $\mu_g$.
+
+For an integer $m\ge1$, assume $A_j=\|\nabla^j F\|_2<\infty$ for all
+integers $0\le j\le m$. Then for every integer $1\le j<m$,
+\[
+ A_j^2\le\sqrt3\,A_{j-1}A_{j+1}.
+\]
+For every integer $0\le r\le m$,
+\begin{equation}\label{repair:all-order:initial-GN}
+ A_r\le 3^{r(m-r)/4} A_0^{1-r/m} A_m^{r/m}.
+\end{equation}
+The exponents in \eqref{repair:all-order:initial-GN} are real.
+At $r=0$ and $r=m$ the right side is $A_0$ and $A_m$, respectively,
+including when either norm is zero.
+\end{proposition}
+\uses{Definitions~\ref{st:sequence:bundle-setting}(1)--(3)
+(local compatibility, ordered derivatives and norms) and
+\ref{st:sequence:conventions}(1) (powers at zero).
+Lemmas~\ref{st:fd174-1:ordered-bundle} (smooth induced metrics) and
+\ref{st:fd174-1:fibre-pairing} (measurable squares).
+Proposition~\ref{sc:sequence:covariant-interpolation}(b)
+(complete components and finite derivative norms).
+\mathlib{Real.continuous_sqrt} and \mathlib{Continuous.measurable}
+(measurable norms).
+\mathlib{ENNReal.rpow_one} (endpoint powers).}
+\begin{proof}
+Take $M=\Sigma$, $n=3$ and the given metric bundle $E$.
+By the compatibility assumption in the sense of
+Definition~\ref{st:sequence:bundle-setting}(1), on every open
+$O\subset\Sigma$ and for smooth $X\in\Gamma^\infty(O,T\Sigma)$
+and $V,W\in\Gamma^\infty(O,E)$ we have
+\[
+ X\langle V,W\rangle_E
+ =\langle\nabla^E_X V,W\rangle_E+\langle V,\nabla^E_X W\rangle_E .
+\]
+Thus Lemma~\ref{st:fd174-1:ordered-bundle} applies to $E$ at each
+order. For any smooth section of the resulting smooth metric bundle,
+Lemma~\ref{st:fd174-1:fibre-pairing} on $\Sigma$ with that section
+in both entries gives a smooth real squared norm and its Borel
+measurability in $[0,\infty]$. The real norm is its continuous
+square root by \mathlib{Real.continuous_sqrt}, hence Borel
+measurable by \mathlib{Continuous.measurable}.
+
+Use Proposition~\ref{sc:sequence:covariant-interpolation}(b) with
+the displayed compatibility on $E$, the smooth section $U=F$
+and $m\ge1$.
+Each component is complete for $d_g$, which suffices for the
+cutoff hypothesis by (b). The proposition's norms are $A_j$ by the
+ordered slots, fibre sum of squares and Borel volume in parts
+(2)--(3) of the definition, and are finite through $m$ by hypothesis.
+With $n=3$,
+\eqref{sc:sequence:adjacent-interpolation} gives the first inequality
+for $1\le j<m$, and \eqref{sc:sequence:covariant-interpolation-equation}
+with index $r$ gives \eqref{repair:all-order:initial-GN} for $0\le r\le m$.
+At $r=0,m$ the constant is $3^0=1$, and the products are
+$A_0^1A_m^0=A_0$ and $A_0^0A_m^1=A_m$ by
+Definition~\ref{st:sequence:conventions}(1) and
+\mathlib{ENNReal.rpow_one}, even at zero.
+This covers $m=1$, for which there are no interior indices.
+\end{proof}
+
+\begin{lemma}[Weighted finite H\"older inequality]
+\label{st:xb-174:weighted-holder}
+Let $q\in\mathbb N$, let $S=\{0,\ldots,q\}$, and let
+$x,y:S\to[0,\infty)$ be real families. For every real
+$0<\theta<1$, using real powers,
+\[
+ \sum_{\nu=0}^q x_\nu^{1-\theta}y_\nu^\theta
+ \le
+ \left(\sum_{\nu=0}^q x_\nu\right)^{1-\theta}
+ \left(\sum_{\nu=0}^q y_\nu\right)^\theta .
+\]
+\end{lemma}
+\uses{\mathlib{Real.inner_le_Lp_mul_Lq_of_nonneg} (finite H\"older).
+\mathlib{Real.HolderConjugate.inv_inv} (positive reciprocal weights).
+\mathlib{Real.rpow_nonneg} and \mathlib{Real.rpow_rpow_inv}
+(nonnegative powers and inverse exponents).}
+\begin{proof}
+Put $a=1-\theta$ and $b=\theta$. We have $0<a$, $0<b$ and
+$a+b=(1-\theta)+\theta=1$. Thus $p=a^{-1}$ and $s=b^{-1}$
+are conjugate exponents by
+\mathlib{Real.HolderConjugate.inv_inv}. On the finset
+$S\subset\mathbb N$ use $f(\nu)=x_\nu^a$, $g(\nu)=y_\nu^b$,
+extending each by zero off $S$. For $\nu\in S$,
+\mathlib{Real.rpow_nonneg} at the given nonnegative bases yields
+$f(\nu),g(\nu)\ge0$. Since $a,b$ are nonzero, the same base
+hypotheses give
+\[
+ f(\nu)^p=(x_\nu^a)^{a^{-1}}=x_\nu,\qquad
+ g(\nu)^s=(y_\nu^b)^{b^{-1}}=y_\nu
+\]
+by \mathlib{Real.rpow_rpow_inv}, including when an entry is zero.
+
+The conjugacy of $p,s$ and nonnegativity of $f,g$ on $S$ allow
+\mathlib{Real.inner_le_Lp_mul_Lq_of_nonneg} on these data.
+Substitute the displayed summand identities and the exponents
+$1/p=(a^{-1})^{-1}=a$, $1/s=(b^{-1})^{-1}=b$.
+This gives the claimed inequality.
+\end{proof}
+
+\begin{lemma}[Testing smoothness in one chart and one frame]
+\label{st:fg174-1:chart-test}
+Let $M$ have dimension $n$ as in Definition~\ref{st:geometry:tensors-def},
+let $O\subset M$ be open, $p\in O$, and let $x$ be any chart at $p$.
+Let $F$ be a real normed vector space with its identity model.
+Extend maps on $O$ and local sections by zero outside $O$.
+\begin{enumerate}
+\item For $f:O\to F$, the extension is manifold smooth at $p$ if and
+only if $f\circ x^{-1}$ is smooth at $x(p)$ in $E_n$.
+\item Let $V$ be a smooth real vector bundle on $M$ with model $F$,
+$s$ a section on $O$ and $T$ an atlas trivialization at $p$, with
+fibre map $T(q):V_q\to F$. The section map $q\mapsto(q,s(q))$ is
+manifold smooth at $p$ if and only if
+\[
+ z\longmapsto T(x^{-1}(z))s(x^{-1}(z))
+\]
+is smooth at $x(p)$. In that case the coordinate test holds in
+every smooth local trivialization and every chart at $p$.
+\end{enumerate}
+Coordinate maps may be extended arbitrarily off their open domains.
+For finite-dimensional $F$, smoothness of an $F$-valued
+representative may equivalently be tested on its scalar components
+in any fixed basis of $F$.
+\end{lemma}
+{\raggedright
+\uses{Definition~\ref{st:geometry:tensors-def}(1) (maximal atlas).
+Item~\ref{st:geometry:bg-chain} of Remark~\ref{st:geometry:background}
+(composition). \mathlib{LinearMap.toContinuousLinearMap},
+\mathlib{ContinuousLinearMap.contDiff} and \mathlib{contDiffAt_pi}
+(finite coordinates).
+\mathlib{IsManifold.subset_maximalAtlas},
+\mathlib{contMDiffAt_iff_of_mem_maximalAtlas} and
+\mathlib{contDiffWithinAt_univ} (chart test).
+\mathlib{ContDiffAt.continuousAt}, \mathlib{ContDiffAt.congr_of_eventuallyEq}
+and \mathlib{Filter.EventuallyEq.contMDiffAt_iff} (continuity and locality).
+\mathlib{Bundle.Trivialization.contMDiffAt_section_iff} and
+\mathlib{ContMDiffAt.comp} (fibre coordinates).}
+}
+\begin{proof}
+The chart $x$ belongs to the smooth maximal atlas in the real
+identity model by Definition~\ref{st:geometry:tensors-def}(1).
+The identity chart of $F$ is in its smooth maximal atlas by
+\mathlib{IsManifold.subset_maximalAtlas} and contains $f(p)$.
+Apply \mathlib{contMDiffAt_iff_of_mem_maximalAtlas} at order $\infty$.
+The model range is all of $E_n$, so by \mathlib{contDiffWithinAt_univ}
+the two tests are continuity at $p$ and smoothness of
+$f\circ x^{-1}$ at $x(p)$. The latter gives
+continuity there by \mathlib{ContDiffAt.continuousAt}, hence continuity
+at $p$ by composing locally with the chart homeomorphism. This proves
+(1). The image under $x$ of the intersection of its domain with $O$
+is open about $x(p)$, so \mathlib{ContDiffAt.congr_of_eventuallyEq}
+allows any extension agreeing there. On $M$ the corresponding
+locality is \mathlib{Filter.EventuallyEq.contMDiffAt_iff} at $p$.
+
+For (2), apply \mathlib{Bundle.Trivialization.contMDiffAt_section_iff}
+at order $\infty$ to the extended section and $T$, whose base set
+contains $p$. This tests manifold smoothness of the section map
+by that of $q\mapsto T(q)s(q)$. Apply (1) on the intersection of
+$O$ with the base set, an open neighbourhood of $p$.
+For any smooth local trivialization at $p$, its fibre coordinate
+map on the total space is smooth at $(p,s(p))$. Compose it with
+the smooth section map by \mathlib{ContMDiffAt.comp} and use (1)
+in the chosen chart.
+
+For a basis indexed by a finite type $J$, the coefficient map from
+$F$ to $\mathbb R^J$ with its product norm and its inverse are
+linear with finite-dimensional real normed domains. They are
+continuous by \mathlib{LinearMap.toContinuousLinearMap} and smooth
+by \mathlib{ContinuousLinearMap.contDiff}. Thus composition in
+either direction preserves smoothness by item~\ref{st:geometry:bg-chain}
+at order $\infty$. In $\mathbb R^J$ the component test is
+\mathlib{contDiffAt_pi}.
+\end{proof}
+
+\begin{lemma}[Smooth directional derivatives of scalar products]
+\label{st:xb-174:scalar-product-rule}
+Let $n\in\mathbb N$, let $M$ be a manifold of dimension $n$ as in
+Definition~\ref{st:geometry:tensors-def}, and let $U\subset M$ be
+open. Let $X$ be a smooth section of $TM$ over $U$. For a smooth
+function $f:U\to\mathbb R$, define $Xf:U\to\mathbb R$ by
+$Xf(p)=df_p(X(p))$, with $df_p\in T_p^*M$ the differential of the
+extension of $f$ by zero to $M$, at $p\in U$, using the identity
+chart of the target $\mathbb R$. Then $Xf$ is smooth.
+For a finset $S$ in a type $I$ and smooth $u_i,v_i:U\to\mathbb R$
+for $i\in S$, the sum $h=\sum_{i\in S}u_i v_i$ is smooth and
+\[
+ Xh=\sum_{i\in S}\bigl((Xu_i)v_i+u_i(Xv_i)\bigr)
+ \qquad\text{on }U .
+\]
+\end{lemma}
+{\raggedright
+\uses{Definition~\ref{st:geometry:tensors-def} (charts and components).
+Lemma~\ref{st:xb-010:chart-differential} (tangent coordinates and
+differentials). Remark~\ref{st:geometry:background},
+items~\ref{st:geometry:bg-bundle} (compatible charts),
+\ref{st:geometry:bg-chain} (chain rule and smooth partials) and
+\ref{st:geometry:bg-product-rule} (Euclidean sums and products).
+Lemma~\ref{st:fg174-1:chart-test}(1) (scalar extension).
+\mathlib{ContMDiffAt.mdifferentiableAt} and
+\mathlib{ContDiffAt.differentiableAt} (differentiability).
+\mathlib{contMDiffAt_symm_of_mem_maximalAtlas} (smooth inverse chart).
+\mathlib{mfderiv_eq_fderiv} (normed spaces).}
+}
+\begin{proof}
+\emph{1. Local representation and smoothness.}
+Use any chart $\chi:V\to W_0$ of $M$, and put $W=\chi(U\cap V)$.
+By Definition~\ref{st:geometry:tensors-def}(1) and
+item~\ref{st:geometry:bg-bundle}, $\chi$ belongs to the smooth
+maximal atlas for the identity model on $E=E_n$.
+The set $W$ is open in $E$
+because $\chi$ is a homeomorphism onto the open set $W_0$.
+Write $\tilde f$ for the zero extension to $M$ and put
+$F=\tilde f\circ\chi^{-1}:E\to\mathbb R$ using the total inverse
+map of the chart. For $z\in W$ put $p=\chi^{-1}(z)$ and define
+\[
+ C_\chi(p)=d\chi_p,\qquad G(z)=C_\chi(p)X(p)\in E .
+\]
+Set $G=0$ off $W$. Since $p\in V$,
+Lemma~\ref{st:xb-010:chart-differential} gives the tangent
+isomorphism $C_\chi(p)$ with inverse $d(\chi^{-1})_z$.
+Thus $G^a(z)$ are exactly the components of $X$ in the basis
+$C_\chi(p)^{-1}e_a$. Since $F(z)=f(p)$ throughout $W$, the functions
+$G^a$ and $F$ are smooth there by
+Definition~\ref{st:geometry:tensors-def}(1)--(2).
+
+Since $p\in U$ and $F$ is smooth at $z=\chi(p)$,
+Lemma~\ref{st:fg174-1:chart-test}(1) with target $\mathbb R$ gives
+manifold smoothness of $\tilde f$ at $p$. Thus $\tilde f$ is
+manifold differentiable at $p$ by \mathlib{ContMDiffAt.mdifferentiableAt}
+with $\infty\ne0$. Since $\chi$ belongs to the smooth maximal
+atlas and $z\in W_0$, \mathlib{contMDiffAt_symm_of_mem_maximalAtlas}
+gives smoothness of $\chi^{-1}$ at $z$. Applying
+\mathlib{ContMDiffAt.mdifferentiableAt} again at order $\infty$
+gives its differentiability there.
+Apply item~\ref{st:geometry:bg-chain} to $\tilde f\circ\chi^{-1}$
+and use \mathlib{mfderiv_eq_fderiv} between the normed spaces
+$E$ and $\mathbb R$, identifying their tangents with the spaces
+themselves. Thus $DF(z)=df_p\circ C_\chi(p)^{-1}$ and
+\[
+ (Xf)(\chi^{-1}(z))=DF(z)\bigl(G(z)\bigr)
+    =\sum_{a=1}^n G^a(z)\,\partial_a F(z) \qquad(z\in W).
+\]
+The second equality expands $G(z)$ in the standard basis and uses
+linearity of $DF(z)$. Item~\ref{st:geometry:bg-chain} at order
+$\infty$ on the open set $W$ makes every $\partial_a F$ smooth.
+At each $z\in W$ apply item~\ref{st:geometry:bg-product-rule}
+to the smooth real factors and their finite sum, also when $n=0$.
+Since $\chi$ was arbitrary, this proves smoothness on $U$.
+
+\emph{2. Differentiation of the sum of products.}
+For each $i\in S$ let $P_i,Q_i:E\to\mathbb R$ be the composites of
+the zero extensions of $u_i,v_i$ with $\chi^{-1}$. Then
+$H=\sum_{i\in S}P_iQ_i=\tilde h\circ\chi^{-1}$ since the sum of
+products of the zero extensions vanishes outside $U$.
+At each $z\in W$ the $P_i,Q_i$ are smooth on a neighbourhood.
+The smooth product and sum rules of item~\ref{st:geometry:bg-product-rule}
+at order $\infty$ give smoothness of $H$ at $z$, hence of $h$
+in every chart. Each factor is differentiable at $z$ by
+\mathlib{ContDiffAt.differentiableAt} with $\infty\ne0$.
+The derivative rules in the same item, applied at $z$ first
+to each product and then to the sum, give
+\[
+ DH(z)=\sum_{i\in S}\bigl(Q_i(z)\,DP_i(z)+P_i(z)\,DQ_i(z)\bigr).
+\]
+Evaluate at $G(z)$ by pointwise addition and scalar multiplication
+of continuous linear maps. The chart formula for $Xf$ with
+$f=h,u_i,v_i$ gives
+\[
+ (Xh)(p)=\sum_{i\in S}
+ \bigl(v_i(p)(Xu_i)(p)+u_i(p)(Xv_i)(p)\bigr).
+\]
+For $S=\varnothing$ the derivative sum is the zero linear map and
+its evaluation is zero. For $U=\varnothing$ there are no points at
+which to verify the identity or smoothness.
+\end{proof}
+
+\begin{lemma}[The metric connection on the scalar line]
+\label{st:fd174-1:scalar-line}
+Let $n\in\mathbb N$, $n\ge1$, and let $(M,g)$ be a smooth Riemannian
+$n$-manifold in Definition~\ref{st:sequence:bundle-setting}(1).
+On $L=M\times\mathbb R$ use the fibre metric $(u,v)\mapsto uv$.
+On each open $O\subset M$ set $\nabla^L_X f=Xf$ for smooth local
+vector fields $X$ and smooth $f:O\to\mathbb R$, with $Xf$ as in
+Lemma~\ref{st:xb-174:scalar-product-rule}. Then $L$ with these data
+is a rank-one bundle with a smooth compatible connection in
+Definition~\ref{st:sequence:bundle-setting}(1).
+\end{lemma}
+{\raggedright
+\uses{Definition~\ref{st:sequence:bundle-setting}(1) (connection axioms).
+Lemmas~\ref{st:fg174-1:chart-test} (global frame) and
+\ref{st:xb-174:scalar-product-rule} (directional derivative).
+Item~\ref{st:geometry:bg-product-rule} of
+Remark~\ref{st:geometry:background} (smooth sums and products).
+\mathlib{Filter.EventuallyEq.mfderiv_eq} and \mathlib{mfderiv_const}
+(locality and constants).
+\mathlib{Bundle.Trivial.contMDiffVectorBundle} and
+\mathlib{instIsContMDiffRiemannianBundleTrivial} (trivial metric bundle).}
+}
+\begin{proof}
+Part (1) gives a smooth base in the real identity model. Use the two
+trivial bundle instances at order $\infty$ with model fibre the real
+inner product space $\mathbb R$. Its basis is $1$, its pairing is
+$uv$, and in the global atlas trivialization the coordinate of the
+section $p\mapsto(p,f(p))$ is $f$. By
+Lemma~\ref{st:fg174-1:chart-test}(2) at each $p\in O$, smoothness
+of $f$ in the base charts suffices for smoothness in every local
+trivialization. The converse follows by taking the global one.
+For every open $O$ and smooth $X,f$ there,
+Lemma~\ref{st:xb-174:scalar-product-rule} gives smoothness of $Xf$.
+At $p$ in a smaller open set the two zero extensions agree on that
+set. By \mathlib{Filter.EventuallyEq.mfderiv_eq} their differentials
+agree after identifying the target tangent spaces with $\mathbb R$.
+Evaluation on $X(p)$ proves restriction compatibility. For a constant
+$c$ on $O$ the extension agrees near $p\in O$ with the global
+constant, so \mathlib{mfderiv_const} gives $Xc=0$.
+
+Let $a,b,f,h$ be smooth real functions on $O$, $X,Y$ smooth local
+fields there and $c,d\in\mathbb R$. In each chart $x$ the components
+of $aX+bY$ are $aX^j+bY^j$ by linearity of $dx_p$. On the open
+coordinate image of the intersection with $O$, the factors are
+smooth. Apply item~\ref{st:geometry:bg-product-rule} at order
+$\infty$ to their extensions at each point of that image.
+Linearity of $df_p$ on $T_pM$ gives
+the first formula below. For the second, apply
+Lemma~\ref{st:xb-174:scalar-product-rule} to the two pairs
+$(c,f),(d,h)$, using $Xc=Xd=0$.
+\[
+ \nabla^L_{aX+bY}f=aXf+bYf,\qquad
+ \nabla^L_X(cf+dh)=cXf+dXh.
+\]
+The scalar product rule with a singleton and factors $f,h$ gives
+\[
+ \nabla_X^L(fh)=X(fh)=(Xf)h+f\nabla_X^Lh,
+ \qquad
+ X\langle f,h\rangle_L=\langle\nabla_X^L f,h\rangle_L+
+                         \langle f,\nabla_X^L h\rangle_L.
+\]
+These are the Leibniz and compatibility axioms.
+\end{proof}
+
+\begin{lemma}[Smooth bundles from finite fibre coordinates]
+\label{st:fd174-1:fibre-coordinates}
+Let $M$ be a smooth real manifold in
+Definition~\ref{st:geometry:tensors-def}, let $J$ be a finite type and
+let $V_p$ be real vector spaces for $p\in M$. Suppose an open cover
+$(O_i)_{i\in I}$ and linear isomorphisms
+$T_i(p):V_p\to\mathbb R^J$ for $p\in O_i$ are given. Equip
+$\mathbb R^J$ with the finite product norm $\max_{b\in J}|v_b|$
+(zero for $J=\varnothing$). Suppose the matrix entries of
+$T_j(p)T_i(p)^{-1}$ are smooth on $O_i\cap O_j$. Then the $V_p$ form a
+smooth real vector bundle with those fibre coordinates. If $h_p$ are
+positive definite symmetric real bilinear forms on $V_p$ whose
+coefficient functions in the same fibre coordinates are smooth, then
+$h$ is a smooth positive definite fibre metric on this bundle.
+\end{lemma}
+{\raggedright
+\uses{Definition~\ref{st:geometry:tensors-def}(1) (base charts).
+Lemma~\ref{st:fg174-1:chart-test} (maps and sections in those charts).
+Remark~\ref{st:geometry:background}, items~\ref{st:geometry:bg-chain}
+(composition), \ref{st:geometry:bg-product-rule} (finite sums and
+products) and~\ref{st:geometry:bg-metric-analysis}
+(properness and minimum).
+\mathlib{Bundle.Pretrivialization}, \mathlib{VectorPrebundle}
+and \mathlib{VectorPrebundle.IsContMDiff} (bundle data).
+\mathlib{VectorPrebundle.totalSpaceTopology},
+\mathlib{VectorPrebundle.toFiberBundle},
+\mathlib{VectorPrebundle.toVectorBundle} and
+\mathlib{VectorPrebundle.contMDiffVectorBundle} (gluing).
+\mathlib{Bundle.Trivial.contMDiffVectorBundle} and
+\mathlib{ContMDiffVectorBundle.continuousLinearMap} (fibre maps).
+\mathlib{hom_trivializationAt_apply} and
+\mathlib{ContinuousLinearMap.inCoordinates} (coordinates of fibre maps).
+\mathlib{Bundle.ContMDiffRiemannianMetric} (metric sections).
+\mathlib{Bundle.ContMDiffRiemannianMetric.toRiemannianMetric}
+and \mathlib{Bundle.instIsContMDiffRiemannianBundle} (metric instances).
+\mathlib{LinearMap.toContinuousLinearMap},
+\mathlib{ContinuousLinearMap.contDiff} and \mathlib{contDiffAt_pi}
+(matrix coordinates).
+\mathlib{ContMDiffAt.contMDiffWithinAt} and
+\mathlib{ContMDiffOn.continuousOn} (restriction to overlaps).
+\mathlib{ContDiffAt.continuousAt} (continuity of the quadratic form).
+\mathlib{isCompact_sphere}, \mathlib{NormedSpace.isVonNBounded_ball},
+\mathlib{Bornology.IsVonNBounded.subset} and
+\mathlib{Bornology.IsVonNBounded.image} (boundedness field).}
+}
+\begin{proof}
+\emph{1. Matrix fields.}
+Put $F=\mathbb R^J$ with the stated norm and choose a finite
+enumeration of $J$. For a matrix $A\in(\mathbb R^J)^J$ set
+\[
+ (P(A)v)_a=\sum_{b\in J}A_{ab}v_b,\qquad
+ Q(A)(v)(w)=\sum_{a,b\in J}A_{ab}v_aw_b \qquad(v,w\in F).
+\]
+The formulas are linear separately in $A$ and each vector.
+Use \mathlib{LinearMap.toContinuousLinearMap} from the innermost
+variable outwards. Each domain is a finite-dimensional real normed
+space and $\mathbb R$ is complete. Thus $P,Q$ are continuous linear
+maps into the operator and curried bilinear-map spaces on $F$,
+respectively, with operator norms.
+
+Let $A$ have smooth entries on an open $O\subset M$ and extend it
+by zero. For $p\in O$ take a chart $x$ at $p$ in the smooth maximal
+atlas of Definition~\ref{st:geometry:tensors-def}(1). On the open
+image of $O\cap\operatorname{dom}x$ each entry of $A\circ x^{-1}$
+is smooth. Apply \mathlib{contDiffAt_pi} first to each row and
+then to the rows at $x(p)$, also for the empty index type.
+Compose with $P$ or $Q$, smooth by \mathlib{ContinuousLinearMap.contDiff},
+using item~\ref{st:geometry:bg-chain} at order $\infty$.
+Lemma~\ref{st:fg174-1:chart-test}(1) gives manifold smoothness at
+$p$ for both resulting maps into normed spaces.
+
+\emph{2. Gluing on the given fibres.}
+For each $p$ choose $i(p)$ with $p\in O_{i(p)}$ and put
+$S_p=T_{i(p)}(p)$. Give $V_p$ the topology induced by $S_p$.
+This identifies it with $F$ as a Hausdorff topological vector space,
+since $S_p$ is a linear bijection. Take as pretrivializations
+\[
+ (p,v)\longmapsto(p,T_i(p)v),\qquad
+ (p,u)\longmapsto(p,T_i(p)^{-1}u)
+ \quad(p\in O_i).
+\]
+Off $O_i$ retain the base point and use zero in the output fibre.
+These maps are inverse on the preimage of $O_i$ and $O_i\times F$,
+respectively, by the inverse identities for $T_i(p)$. The base
+set and target are open, and the first map is linear on each
+fibre over $O_i$. Use this atlas in \mathlib{VectorPrebundle},
+with the member $i(p)$ at $p$. The required inducing map is
+$v\mapsto(p,S_pv)$, which induces the topology of $S_p$ since
+the first component is constant and the second projection recovers
+$S_pv$. On $O_i\cap O_j$ the second coordinate of the change is
+\[
+ u\longmapsto T_j(p)T_i(p)^{-1}u .
+\]
+Its matrix has smooth entries by hypothesis. Step 1 with $P$ gives
+a single operator field on $M$, zero off the overlap and smooth
+at every point of the overlap. By \mathlib{ContMDiffAt.contMDiffWithinAt}
+there and \mathlib{ContMDiffOn.continuousOn}, this field witnesses
+both the continuous change in \mathlib{VectorPrebundle} and the
+smooth change in \mathlib{VectorPrebundle.IsContMDiff} at order $\infty$.
+Use \mathlib{VectorPrebundle.totalSpaceTopology} on the total space.
+The bundle structures now follow in order from
+\mathlib{VectorPrebundle.toFiberBundle} for the fibre bundle,
+\mathlib{VectorPrebundle.toVectorBundle} for its linear structure
+and \mathlib{VectorPrebundle.contMDiffVectorBundle} for smoothness.
+This makes the displayed maps bundle charts with the prescribed
+fibre coordinates.
+
+\emph{3. Metric fields.}
+Step 2 makes each $V_p$ a finite-dimensional Hausdorff real
+topological vector space. Apply \mathlib{LinearMap.toContinuousLinearMap}
+first to $w\mapsto h_p(v,w)$ for fixed $v$, then to
+$v\mapsto h_p(v,\cdot)$, obtaining the continuous curried form.
+Use \mathlib{ContMDiffVectorBundle.continuousLinearMap} first
+from $V$ to the smooth trivial real line and then from $V$ to
+that bundle of maps, all at order $\infty$. Fix $p$ and $i=i(p)$.
+By \mathlib{hom_trivializationAt_apply} the chart at $p$ in each
+map bundle represents a fibre map by composing with the inverse
+source coordinates and then taking target coordinates
+(\mathlib{ContinuousLinearMap.inCoordinates}). For $q\in O_i$,
+both source coordinates are $T_i(q)$ and the scalar coordinates
+are the identity. Thus the chart representative of $h$ satisfies
+\[
+ B_i(q)(u)(v)=h_q\bigl(T_i(q)^{-1}u,T_i(q)^{-1}v\bigr)
+ \qquad(u,v\in F).
+\]
+Expanding both arguments in the standard basis gives
+$B_i(q)=Q((B_i(q)(e_a)(e_b))_{ab})$. Step 1 and the coefficient
+hypothesis give smoothness in each base chart on $O_i$. The two
+source trivializations are defined over $O_i$ and the scalar one
+over $M$, so the map bundle chart at $p$ gives these coordinates
+on a neighbourhood of $p$. Lemma~\ref{st:fg174-1:chart-test}(2)
+gives smoothness of the section at $p$. Symmetry and strict
+positivity on nonzero vectors are given.
+
+Fix $p$, put $B=B_{i(p)}(p)$, and use the product norm on $F$.
+For $J\ne\varnothing$ the unit sphere contains a coordinate vector.
+It is compact by finite-dimensional properness in
+item~\ref{st:geometry:bg-metric-analysis} and
+\mathlib{isCompact_sphere}. The function $v\mapsto B(v)(v)$ is a
+finite sum of products of constants and coordinate functionals by
+the formula for $Q$. The latter are continuous linear by the
+finite-dimensional argument of Step 1, hence smooth. Thus the
+function is smooth by item~\ref{st:geometry:bg-product-rule} and
+continuous by \mathlib{ContDiffAt.continuousAt} at each $v$.
+It has a minimum $c$ on this nonempty compact sphere by
+item~\ref{st:geometry:bg-metric-analysis}. At a minimizer $v$,
+$S_p^{-1}v\ne0$, so $c>0$. For $v\ne0$,
+\[
+ B(v)(v)=\|v\|^2 B(v/\|v\|)(v/\|v\|)\ge c\|v\|^2 .
+\]
+The inequality also holds at zero. Hence the image under $S_p$
+of $\{w:h_p(w,w)<1\}$ lies in the open ball about zero of radius
+$1/\sqrt c$. For $J=\varnothing$ the image lies in the unit ball
+of the zero space. Both balls are von Neumann bounded over
+$\mathbb R$ by \mathlib{NormedSpace.isVonNBounded_ball}, hence
+so is the image by \mathlib{Bornology.IsVonNBounded.subset}.
+
+The fibre topology in Step 2 is induced by the linear bijection
+$S_p$ onto the model space. Its inverse is continuous since
+a map into that fibre is continuous exactly when its composition
+with $S_p$ is continuous. By \mathlib{Bornology.IsVonNBounded.image}
+the image under $S_p^{-1}$ of the bounded coordinate sublevel
+is von Neumann bounded. This is the original sublevel.
+This supplies the last field of the smooth metric constructor
+\mathlib{Bundle.ContMDiffRiemannianMetric}. The resulting metric
+induces the given topology on each fibre and supplies the smooth
+Riemannian bundle instance.
+\end{proof}

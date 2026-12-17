@@ -1,0 +1,379 @@
+\begin{lemma}[Comparison of chart families]\label{st:graph-a:charts}
+Fix a mixed wave collar of Definition~\ref{st:graph-a:setting}.
+Use $X,Y,X(U),Y(U)$ of Definition~\ref{st:graph-a:spaces}.
+There is $C_U\ge1$ depending only on $\mathfrak c$ such that for
+every $u\in X$, using its $C^1$ representative, and every measurable
+$F:\Sigma\to\mathbb R$ of finite $Y(U)$ norm,
+\[
+\begin{aligned}
+ &\|u\|_{X(U)}+\|w^{1/2}u\|_{L^\infty(U)}+\sup_{E_{5R'/2}}|Du_\Phi|+\sum_{p\in\{2,3,4,6,\infty\}}\|Du\|_{L^p(U)}+\|D^2u\|_{L^3(U)}\le C_U\|u\|_X,\\
+ &\|F\|_Y\le C_U\|F\|_{Y(U)} .
+\end{aligned}
+\]
+Also, for two full initial charts
+$\chi,\psi\in\mathcal A\cup\{\Phi\}$, let
+$T=\psi\circ\chi^{-1}$ on their coordinate overlap.
+Both $DT$ and $DT^{-1}$ have operator norm at most
+$\Lambda$ and absolute determinant at most $\Lambda^3$
+on their respective domains.
+\end{lemma}
+\uses{Definitions~\ref{st:graph-a:setting}, \ref{st:graph-a:spaces}
+(weights and norms); Lemma~\ref{st:graph-a:embedding} (bounds and
+representatives); Lemma~\ref{sc:cz:local-embeddings}
+(local $W^{1,4}$ supremum); Definition~\ref{st:wave-atlas:atlas}(2)
+(metric bounds); Lemma~\ref{st:fm030-7:det-length} (determinants);
+\newline\mathlib{Mathlib.MeasureTheory.Function.Jacobian}
+(substitution by a smooth chart transition).}
+
+\begin{proof}
+For the first inequality use the $C^1$ representative of
+Lemma~\ref{st:graph-a:embedding} for the pointwise evaluations.
+Restrict the Lebesgue-class norms of Definition~\ref{st:graph-a:spaces}
+from the full end to $E_{3R'}$ and from the full core balls to $B_r$. The end gradient
+supremum is controlled since $5R'/2\ge R+2r$.
+For a translated chart $\psi=\Phi-p$ its functions and derivatives
+are translations of the end functions and derivatives on $B_r(p)$.
+There $1\le\langle x\rangle\le\langle 3R'+3r\rangle$, since
+$|p|\le3R'+2r$, and $|x|>R+r$. Thus each unweighted value
+$L^2$ norm on that ball is at most
+$\langle 3R'+3r\rangle\|\langle x\rangle^{-1}u_\Phi\|_2$.
+The gradient and Hessian terms are bounded by the matching full
+end terms (the weighted Hessian bound also controls its unweighted
+$L^2$ norm). The ordered Hessian $L^2$ norm is at most $\sqrt2$
+times the multi-index square sum. The embedding lemma supplies the
+$L^p$ gradient and $L^3$ Hessian estimates, the value supremum, and
+the gradient supremum in both the inner core balls and translated
+balls. For the latter, at each $x\in B_r(p)$ use
+Lemma~\ref{sc:cz:local-embeddings}(2), \eqref{sc:cz:supercritical-local}
+with exponent $4$, on $B_{r/2}(x)\subset B_r(x)\subset E_R$, applied
+to the real vector $Du_\Phi$. This vector is $W^{1,4}$ there
+by the embedding's full-end $L^4$ gradient bound and the $X$
+Hessian norm. The representative of its restriction to $B_{r/2}(x)$
+agrees there with the classical derivative, by equality
+a.e. and continuity. The right side uses precisely the Euclidean
+array $L^4$ norms of $Du_\Phi,D^2u_\Phi$. Sum the estimates, with at
+most $1+N_*$ terms.
+
+For the second inequality the smooth positive densities make
+the domain and target Lebesgue classes agree on overlaps. The
+ellipticity in the full end chart
+follows from the translated charts: for $x\in E_R$ choose the
+center on its ray at radius $\max(|x|,R+2r)$, so that $x$ is
+in its ball of radius $2r$. On every overlap let
+$T=\psi\circ\chi^{-1}$. The equality
+$g_\chi=DT^{\mathsf T}(g_\psi\circ T)DT$ gives
+$\Lambda^{-1}|DT\zeta|^2\le\Lambda|\zeta|^2$.
+Exchanging the roles of the charts gives the inverse bound.
+Apply Lemma~\ref{st:fm030-7:det-length} to each derivative
+matrix with $n=3$, $l=0$, $b=\Lambda$.
+On a target core chart keep its unit weight; on the part of
+the target end with $|x|\le3R'$ bound its weight by
+$\langle3R'\rangle$. In either case restrict to the overlap with
+each member of the cover (W4). If the target weight is bounded
+by $B$, and the source chart has weight $w_s\ge1$, the change
+of variables from source to target bounds the weighted $L^2$
+norm on the overlap by $B\Lambda^{3/2}\|w_s F_s\|_2$ and the
+unweighted $L^4$ norm by $\Lambda^{3/4}\|F_s\|_4$.
+The part of the target end in $E_{3R'}$ already occurs in $Y(U)$.
+For a given target the norm over a finite union is at most the
+sum of the overlap norms, by the pointwise indicator inequality
+and the triangle inequality. Sum over the $N$ target core charts
+and the end. Take $C_U$ at least one and at least both
+resulting comparison constants; the bounds give $F\in Y$.
+\end{proof}
+
+\subsection{Spacelike graph traces from two wave energies}
+\label{sc:graph:flux}
+
+\begin{lemma}[Derivative estimates on a single wave chart]
+\label{st:fm030-1:local-wave}
+For each $L\ge1$ there is $C=C(L)$, and for each
+$S,M\ge1$ there is $C'=C'(L,S,M)$, with the following
+properties. Let $O\subset\mathbb R^4$ be open and let $G$ be a
+smooth Lorentzian metric on $O$ with $\operatorname{Ric}(G)=0$,
+$\Box_G x^\alpha=0$ for the four coordinate functions, and values
+in $\mathcal K_L$ of Definition~\ref{st:wave-atlas:notation}(3).
+Set $G_j=\partial^jG$ (ordered coordinate derivatives) and
+$H=G^{-1}$.
+For every scalar component of $G-\boldsymbol\eta$, $G_1$ or
+$G_2$, denote its wave operator by the corresponding component
+of $S_0$, $S_1$ or $S_2$. Then $\Box_G G_{\mu\nu}=2P_{\mu\nu}$
+with $P$ of \eqref{sc:einstein:ricci-expansion}. The pointwise bounds are
+\[
+\begin{aligned}
+ |S_0|&\le C|G_1|^2,\\
+ |S_1|&\le C(|G_1||G_2|+|G_1|^3),\\
+ |S_2|&\le C(|G_1||G_3|+|G_2|^2+|G_1|^2|G_2|+|G_1|^4).
+\end{aligned}
+\]
+Let $t\in\mathbb R$, let $D$ be an open subset of
+$\{y:(t,y)\in O\}$ and let $w:D\to[1,\infty)$ be measurable and locally bounded.
+Suppose that on $D$ the three inequalities
+\[
+ \|u\|_6\le S\|u\|_{H^1},\qquad
+ \|u\|_\infty\le S\|u\|_2^{1/8}\|u\|_{H^2}^{7/8},
+ \qquad \|wu\|_6\le S(\|u\|_2+\|wDu\|_2)
+\]
+hold for every measurable real array with finite right-hand
+norms and the indicated weak derivatives.
+If
+\[
+ \|G_1\|_{H^2(D)}+\|wD G_1\|_{L^2(D)}\le M,
+\]
+where $D G_1$ denotes the spatial derivative, then the
+sum of the following quantities is at most $C'$:
+\[
+\begin{gathered}
+ \|G_1\|_\infty+\|wG_1\|_6+\|wG_2\|_2+\|G_3\|_2
+   +\|G_2\|_{H^1}+\|G_2\|_4+\|G_2\|_6,\\
+ \|S_0\|_2+\|wS_1\|_2+\|S_2\|_2 .
+\end{gathered}
+\]
+All norms are for restricted Lebesgue measure on the chosen
+slice, using the $L^p$ norm of the Euclidean array length. The
+spatial multi-index square-sum $H^m$ norm is that of
+Definition~\ref{st:wave-atlas:notation}(2), since squaring
+the pointwise length sums the squared entries.
+An empty slice has all norms zero.
+For $w=1$ the first Sobolev bound implies the third
+since $\|u\|_{H^1}\le\|u\|_2+\|Du\|_2$.
+\end{lemma}
+\uses{Definition~\ref{st:wave-atlas:notation}(2)--(4)
+(norms, region and wave gauge);
+Lemma~\ref{st:fm005-1:classical-weak} (spatial weak derivatives);
+Definitions~\ref{st:einstein-a:setting}(3) and
+\ref{st:einstein-a:quadratic-expression} (metric and first-jet domains);
+Definition~\ref{st:einstein-a:reduced-def} (jet coefficients);
+Lemma~\ref{st:einstein-a:ricci}(2),(3) (smooth Ricci identity
+and the quadratic source);
+\newline\mathlib{Mathlib.Analysis.Calculus.FDeriv.Mul} (product rule);
+\newline\mathlib{HasFDerivAt.comp} (chain rule);
+\newline\mathlib{Mathlib.MeasureTheory.Integral.MeanInequalities}
+(H\"older).}
+\begin{proof}
+The map $G$ is smooth on the open Euclidean domain $O$ and
+takes values in $\mathcal O$ of
+Definition~\ref{st:einstein-a:setting}(3), since each matrix in
+$\mathcal K_L$ is real, symmetric and invertible. Differentiating
+$G_{\mu\nu}=G_{\nu\mu}$ gives $(\partial_aG)_{a=0}^3\in
+\mathcal P$ of Definition~\ref{st:einstein-a:quadratic-expression}.
+By Definition~\ref{st:wave-atlas:notation}(4) the coordinate
+wave equations give $H^{\alpha\beta}\Gamma^\mu_{\alpha\beta}=0$
+throughout $O$. In the jet formula of
+Definition~\ref{st:einstein-a:reduced-def} this gives
+$C_\nu=G_{\nu\mu}H^{\alpha\beta}\Gamma^\mu_{\alpha\beta}=0$,
+hence $\partial_a C_\nu=0$ on $O$. With these substitutions
+and $\operatorname{Ric}(G)=0$, the smooth identity in
+Lemma~\ref{st:einstein-a:ricci}(2) gives the pointwise equation
+\[
+ H^{\alpha\beta}\partial_{\alpha}\partial_{\beta}G_{\mu\nu}
+       =2P_{\mu\nu}(G,\partial G).
+\]
+The contracted Christoffel symbols vanish, so
+$\Box_G u=H^{\alpha\beta}\partial_\alpha\partial_\beta u$
+for each $C^2$ scalar $u$. In particular the left side above is
+$\Box_G G_{\mu\nu}$ and also $(S_0)_{\mu\nu}$ since
+$\boldsymbol\eta$ has constant entries.
+By Lemma~\ref{st:einstein-a:ricci}(3), each component of
+$P(G,\partial G)$ is a finite sum of $C_0(G)A_1A_2$ with
+$C_0$ a fixed polynomial in entries of $H$ and $A_i$ entries
+of $\partial G$. Thus $|S_0|\le C(L)|G_1|^2$.
+For any two coordinate directions $a,b$, differentiation of $HG=I$
+gives
+\[
+ H_a=-HG_aH,\qquad
+ H_{ab}=-HG_{ab}H+HG_aHG_bH+HG_bHG_aH .
+\]
+The displayed formulas and the operator norm bound $|H|\le L$
+bound the spacetime derivatives of $C_0$ of orders
+$0,1,2$ respectively by $C(L)$, $C(L)|G_1|$ and
+$C(L)(|G_2|+|G_1|^2)$. In the second derivative of
+$C_0 A_1 A_2$, two derivatives on $C_0$ give the terms
+$|G_1|^2|G_2|+|G_1|^4$; one on $C_0$ and one on an $A_i$
+give $|G_1|^2|G_2|$; one on each $A_i$ gives $|G_2|^2$;
+and two on either $A_i$ give $|G_1||G_3|$.
+The first derivative gives $|G_1|^3+|G_1||G_2|$.
+More explicitly, on the left
+of the reduced equation the extra terms upon one differentiation
+are $H_a^{\alpha\beta}\partial_{\alpha\beta}G$; upon two they are
+\[
+ H_{ab}^{\alpha\beta}\partial_{\alpha\beta}G+
+ H_a^{\alpha\beta}\partial_{\alpha\beta}\partial_bG+
+ H_b^{\alpha\beta}\partial_{\alpha\beta}\partial_aG .
+\]
+Move those terms to the right and use the inverse identities
+to obtain exactly the pointwise bounds.
+
+On the open spatial domain $D$ the smooth jets have their
+classical spatial derivatives as weak derivatives by
+Lemma~\ref{st:fm005-1:classical-weak}. The input slice norm
+controls in weighted $L^2$ the second
+derivatives with a spatial index, since each is an entry of
+$DG_1$ after commuting smooth derivatives. It controls in $L^2$
+the third derivatives with two spatial indices, since each is
+a spatial multi-index derivative of an entry of $G_1$.
+Restoring repeated permutations in either ordered array
+costs at most the square root of the factorial of its order. The Sobolev assumptions give
+$\|G_1\|_\infty+\|wG_1\|_6\le C(L,S,M)$ and
+$\|G_1\|_3+\|G_1\|_6\le C(L,S,M)$ by $w\ge1$ and
+H\"older. Put $B=2P-2H^{0i}G_{0i}'-H^{ij}G_{ij}'$,
+where $G_{ab}'=\partial_a\partial_bG$. All the remaining third derivatives are recovered in two steps,
+first with $c$ spatial and then with $c=0$. Since
+$|H^{00}|\ge L^{-1}$,
+\[
+ G_{00}'=B/H^{00},\qquad
+ \partial_c G_{00}'=(\partial_cB-(\partial_cH^{00})G_{00}')/H^{00}.
+\]
+In the first identity the metric-product term has weighted
+$L^2$ norm bounded by $C\|wG_1\|_6\|G_1\|_3$. Thus
+$\|wG_2\|_2$ is bounded. In the second identity the terms
+differentiating a coefficient, or $P$, have $L^2$ norm bounded by
+\[
+ C\bigl(\|G_1\|_\infty\|G_2\|_2+
+          \|G_1\|_\infty^2\|G_1\|_2\bigr).
+\]
+The other terms are bounded in $L^2$ by the input third
+derivatives for each $c=1,2,3$. For $c=0$, the additional
+third derivatives are $\partial_iG_{00}'$, just bounded.
+This gives $\|G_3\|_2$. Hence $G_2\in H^1(D)$, since
+$DG_2$ is an array of third derivatives. Its $L^6$ estimate
+is the first Sobolev bound and its $L^4$ estimate follows
+from $\|G_2\|_4\le\|G_2\|_2^{1/4}\|G_2\|_6^{3/4}$.
+
+The three source norms satisfy
+
+\[
+\begin{aligned}
+ \|S_0\|_{L^2}&\le C\|G_1\|_{L^\infty}\|G_1\|_{L^2},\qquad
+ \|wS_1\|_{L^2}\le C\bigl(\|G_1\|_{L^\infty}\|wG_2\|_{L^2}+\|wG_1\|_{L^6}\|G_1\|_{L^6}^2\bigr),\\
+ \|S_2\|_{L^2}&\le C\bigl(\|G_1\|_{L^\infty}\|G_3\|_{L^2}+\|G_2\|_{L^4}^2+\|G_1\|_{L^\infty}^2\|G_2\|_{L^2}+\|G_1\|_{L^\infty}^3\|G_1\|_{L^2}\bigr).
+\end{aligned}
+\]
+Each factor on the right is bounded by the preceding estimates.
+\end{proof}
+
+\begin{lemma}[Bounds on the slices]\label{st:graph-a:slice}
+Fix a mixed wave collar of constants $\mathfrak c$ as in
+Definition~\ref{st:graph-a:setting}. The reduced Einstein
+equations hold in the selected core wave images and on the
+end wave cylinder over $E_{2R'}$:
+\[
+ \mathbf g^{\alpha\beta}\partial_\alpha\partial_\beta\mathbf g_{\mu\nu}=2P_{\mu\nu}(\mathbf g,\partial\mathbf g),
+\]
+with $P_{\mu\nu}$ the quadratic form in $\partial\mathbf g$ of \eqref{sc:einstein:ricci-expansion}, and there is $C_M>0$ depending only on $\mathfrak c$ such
+that for every $|t|<a$, in slice norms,
+\[
+ \|G_1(t)\|_{H^2}+\|wG_2(t)\|_{L^2}+\|G_3(t)\|_{L^2}+\|wG_1(t)\|_{L^6}+\|G_1(t)\|_{L^\infty}+\|G_2(t)\|_{H^1\cap L^4\cap L^6}\le C_M .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:graph-a:setting} (W2)--(W5);
+\eqref{sc:graph:wave-packet};
+Lemma~\ref{st:fm030-1:local-wave} (smooth equation and single-chart
+estimates using Lemma~\ref{st:einstein-a:ricci}(2)).}
+\begin{proof}
+For a selected core chart take $O$ to be its open wave image
+and $D=Q_\psi(t)$. For the end use $O=(-a,a)\times E_{2R'}$
+and $D=E_{2R'}$. By (W2), in these coordinates the metric is
+smooth and vacuum and all four coordinates are wave functions.
+By (W2),(W3) its matrix lies in $\mathcal K_\Lambda$, with the
+same inverse-block and operator norm bounds as in
+Lemma~\ref{st:fm030-1:local-wave}. That lemma gives the stated
+pointwise equation on each $O$ with the smooth $P$ of
+\eqref{sc:einstein:ricci-expansion}. Each fixed $|t|<a$
+therefore has the equation at every point of its open slice.
+
+On each $D$ the first two Sobolev bounds of the lemma are (W5)
+with $S=C_S$ in Euclidean array lengths. The weight $w$ is
+$\langle y\rangle$ on the end, where (W5) gives the third
+bound. On the core use $w=1$ and
+$\|u\|_{H^1}\le\|u\|_2+\|Du\|_2$. With all norms restricted
+to $D$, the input for the slice estimate satisfies
+\[
+\begin{aligned}
+ \|G_1\|_{H^2}&\le \|D\mathbf g\|_{H^2}
+                              +\|\partial_t\mathbf g\|_{H^2},\\
+ \|wDG_1\|_2&\le \sqrt2\|\mathbf g-\boldsymbol\eta\|_{H^2_{-1/2}}
+                              +\|\partial_t\mathbf g\|_{H^1_{-3/2}} .
+\end{aligned}
+\]
+Indeed, $G_1$ splits into the spatial and time derivatives,
+and $DG_1$ splits into the ordered spatial Hessian and
+$D\partial_t\mathbf g$. The end weights in the second line
+are $w$ at orders two and one respectively. The core norms are
+unweighted by Definition~\ref{st:graph-a:setting}. Smooth
+spatial derivatives commute, so each second-order multi-index
+occurs at most twice in the ordered Hessian, giving the factor
+$\sqrt2$ in its $L^2$ norm. Each packet summand on $D$ is
+nonnegative and the sum over charts is bounded by
+\eqref{sc:graph:wave-packet}. In the slice estimate use
+$\max\{1,\sqrt2(1+3N_*)\Lambda\}$ for the input cap and
+take $L=\Lambda$.
+Sum the resulting local bounds over the $N_*+1$ charts and add
+the packet bound for $\|G_1\|_{H^2}$. The resulting $C_M$ depends
+only on $\mathfrak c$.
+\end{proof}
+
+\begin{definition}[Graphs, traces and the graph classes]\label{st:graph-a:graphs}
+Fix a mixed wave collar of Definition~\ref{st:graph-a:setting}.
+\begin{enumerate}
+\item For $f\colon\Sigma\to(-a,a)$ put $S_f=\{(f(x),x):x\in\Sigma\}\subset\mathcal M_a$ (product labels) and, for $\psi\in\mathcal W$, $f_\psi=f\circ\psi^{-1}$ on $U_\psi$,
+\[
+ \Psi_{f,\psi}(\xi)=Y_\psi\bigl(f_\psi(\xi),\xi\bigr),\qquad P_\psi(f)=\Psi_{f,\psi}(U_\psi);
+\]
+thus $Z_\psi(f_\psi(\xi),\xi)=(f_\psi(\xi),\Psi_{f,\psi}(\xi))$ is the point of $S_f$ with label $\psi^{-1}(\xi)$ in the wave chart $\psi$.
+\item (Traces.) For an integer $m\ge1$, let $u_\psi$ be a pointwise
+Borel map to $\mathbb R^m$ on the open wave coordinate image
+of $Z_\psi$ (for instance $u_\psi=G_{j,\psi}$).
+For Borel $f$ put $u^f_\psi(\xi)=u_\psi(Z_\psi(f_\psi(\xi),\xi))$ on $U_\psi$ (\emph{trace in initial labels}); if $\Psi_{f,\psi}$ is injective, define $\hat f_\psi=f_\psi\circ\Psi_{f,\psi}^{-1}$ and $\hat u^f_\psi(y)=u_\psi(\hat f_\psi(y),y)$ on $P_\psi(f)$ (\emph{trace in wave coordinates}). Norms of $u^f$ are norms in initial labels; norms of $\hat u^f$ are
+\[
+ \|w^b\hat u^f\|_{L^p}=\|\langle y\rangle^b\hat u^f_\Phi\|_{L^p(P_\Phi(f))}+\sum_{\psi\in\mathcal A_*}\|\hat u^f_\psi\|_{L^p(P_\psi(f))},
+\]
+for $b\in\mathbb R$ and $1\le p\le\infty$ when the
+wave domains are open and the trace is measurable. Integrals use
+Lebesgue measure and the Euclidean pointwise length as in
+Definition~\ref{st:graph-a:setting}, and $p=\infty$ uses the
+essential supremum on each chart. For integer $s\ge0$ use the
+chart sum of square-sum weak derivative $H^s$ norms.
+These definitions use pointwise inputs, since changing an
+ambient function on a spacetime null set can change its trace.
+\item For $a_1\in(0,a)$ and $\theta\in(0,1]$, $\mathcal S(a_1,\theta)$ is the set of $C^1$ functions $f\colon\Sigma\to[-a_1,a_1]$ such that for every $\psi\in\mathcal W$: $\Psi_{f,\psi}$ is a $C^1$ diffeomorphism of $U_\psi$ onto $P_\psi(f)$ with $|D\Psi_{f,\psi}-I|\le1/2$ on $U_\psi$, and at every $y\in P_\psi(f)$, with $\ell=(1,-D\hat f_\psi(y))$ and the components of $\mathbf g$ taken at $(\hat f_\psi(y),y)$,
+\[
+ |D\hat f_\psi(y)|\le1,\qquad\mathbf g^{\mu\nu}\ell_\mu\ell_\nu\le-\theta .
+\]
+\item For $B\ge1$, $\mathcal G(a_1,\theta,B)$ is the set of $f\in\mathcal S(a_1,\theta)$ with $f_\psi,\Psi_{f,\psi}\in W^{2,3}_{\mathrm{loc}}(U_\psi)$
+and $\hat f_\psi\in W^{2,3}_{\mathrm{loc}}(P_\psi(f))$ for
+each $\psi$, and
+\[
+ \|D^2\Psi_{f,\psi}\|_{L^3(U_\psi)}+\|D^2\hat f_\psi\|_{L^3(P_\psi(f))}\le B\qquad(\psi\in\mathcal W).
+\]
+\end{enumerate}
+\end{definition}
+\uses{Definition~\ref{st:graph-a:setting} (coordinate maps and norm conventions);
+Lemma~\ref{st:fm030-1:weak-coordinates} (local weak composition).}
+\begin{proof}
+For any $\xi\in U_\psi$, the height condition puts
+$(f_\psi(\xi),\xi)$ in the domain of $Z_\psi$. For Borel $f$
+and injective $\Psi_{f,\psi}$ the two trace definitions give
+$\hat u^f_\psi(\Psi_{f,\psi}(\xi))=u^f_\psi(\xi)$.
+In $\mathcal S$ the diffeomorphism and its inverse are continuous
+and $P_\psi(f)$ is open, so the two traces of a Borel map are
+Borel measurable. For $f\in\mathcal S$ with $f_\psi\in W^{2,3}_{\rm loc}$,
+put $H(\xi)=(f_\psi(\xi),\xi)$. Both $H$ and $DH$ are
+continuous, locally bounded and locally $W^{1,3}$.
+The image of $H$ lies in the open domain of the smooth
+$Y_\psi$. Lemma~\ref{st:fm030-1:weak-coordinates} with
+$d=p=3$ applies to the outer maps $Y_\psi,DY_\psi$ and
+then to the bilinear contraction of $DY_\psi(H)$ with $DH$,
+both locally bounded and locally $W^{1,3}$. Thus a.e.
+\[
+ D\Psi_{f,\psi}=DY_\psi(H)DH,\qquad
+ D^2\Psi_{f,\psi}=D^2Y_\psi(H)(DH,DH)+DY_\psi(H)D^2H .
+\]
+The last terms are locally in $L^3$. For the $C^1$ diffeomorphism
+$\Psi_{f,\psi}$ apply the inverse part of that lemma (take the
+outer map to be the identity), then its composition rule to
+$f_\psi\circ\Psi_{f,\psi}^{-1}$, giving local $W^{2,3}$ on
+$P_\psi(f)$.
+Thus the displayed norms refer to the unique weak Hessians
+of the indicated maps.
+\end{proof}

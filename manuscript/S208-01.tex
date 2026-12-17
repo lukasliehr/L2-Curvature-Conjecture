@@ -1,0 +1,535 @@
+\section{Proof of the main theorem}
+\label{repair:classical-assembly:section}
+
+This section assembles the smooth normalized development. The
+continuation criterion and the general clock regularity assertion
+are treated separately below.
+
+\subsection{Structure of the proof}
+\label{st:main:structure}
+
+Proposition~\ref{st:a21-main:assembly} first chooses the common
+preparation by Lemma~\ref{st:xt-208:preparation-exists}, then the
+low and higher constants at the real initial bounds. The fixed-atlas
+seed and continuation give regular closed prefixes. Their finite
+observer suprema allow the higher estimate. On the final closed
+interval the end charts give one atlas. The proof of
+Theorem~\ref{thm:main} compares the two developments directly
+in normal labels by Lemma~\ref{st:zp-s030:strip}.
+
+\begin{definition}[Time intervals]
+\label{st:zp-s208:intervals}
+An interval is a set $J\subseteq\mathbb R$ with the order-convexity
+field $[a,b]\subseteq J$ for $a,b\in J$, $a\le b$.
+Write $J$ also for its point subtype, with real coordinate
+$\rho_J:J\to\mathbb R$ and the subspace topology.
+A time interval is such a record with two points $a_0<b_0$ in $J$.
+A forward clock interval is a time interval with fields
+$0\in J$, $J\subseteq[0,\infty)$ and $b\in J$ for some $b>0$.
+A curve domain is a time interval. A chart window in $J$ is a
+nonempty order-convex subset that is open in the subtype $J$.
+
+For a nonempty interval, write $J^{\rm e}$ for its image
+under $\mathbb R\to\mathrm{EReal}$ and set
+$\ell_J=\inf J^{\rm e}$ and $u_J=\sup J^{\rm e}$ in $\mathrm{EReal}$.
+The attained lower and upper ends are the subtypes of $J$
+defined by $(\rho_J(s):\mathrm{EReal})=\ell_J$ and
+$(\rho_J(s):\mathrm{EReal})=u_J$, respectively.
+Write $\operatorname{Ends}(J)$ for the union of their images in
+$\mathbb R$. For $s$ in a time interval the time charts are
+as follows.
+\begin{enumerate}
+\item If $a<s<b$ with $a,b\in J$, use $\rho_J$ on $(a,b)$.
+\item At the attained lower end $a$, take any $b\in J$ with
+$b>a$ and use $s\mapsto\rho_J(s)-a$ on $[a,b)$.
+\item At the attained upper end $b$, take any $a\in J$ with
+$a<b$ and use $s\mapsto b-\rho_J(s)$ on $(a,b]$.
+\end{enumerate}
+All the charts are homeomorphisms onto real open intervals or
+relatively open intervals in $[0,\infty)$. A point that is neither
+an attained minimum nor an attained maximum has a smaller and a
+larger member of $J$, so these charts cover. Their inverses are affine
+with slope $1$ or $-1$ and the transitions are compositions of
+these affine maps. Use these charts with the local smooth extension
+convention at faces. The real time tangent of value $1$ under
+$d\rho_J$ has inward coordinate $1$ at the lower end and $-1$
+at the upper end.
+
+In formulas on a subtype write $s$ also for $\rho_J(s)$.
+An inclusion $U\subseteq J$ uses the map of point subtypes
+preserving this real coordinate. In particular a time $s:U$
+indexes the fibre at its image in $J$.
+
+At a missing finite lower or upper end $a$, use the right or left
+neighbourhood filter of $a$ in $\mathbb R$, restricted to $J$ and
+viewed on the point subtype. Its bases are $J\cap(a,a+\varepsilon)$
+and $J\cap(a-\varepsilon,a)$, respectively, for $\varepsilon>0$.
+At $-\infty$ and $+\infty$ use the restrictions of
+\mathlib{Filter.atBot} and \mathlib{Filter.atTop}, with bases
+$J\cap(-\infty,b)$ and $J\cap(b,\infty)$, respectively,
+for $b\in\mathbb R$. These filters are nontrivial. For example,
+if $a$ is a missing finite upper end, every member is below $a$
+and $a-\varepsilon$ cannot be an upper bound. At a missing finite
+lower end $a+\varepsilon$ cannot be a lower bound. At an infinite
+end the corresponding real bounds fail for every $b$. Thus every
+basic set is nonempty, and two such sets contain the narrower one.
+\end{definition}
+\uses{Definition~\ref{st:coarea:conventions}(C1) (boundary charts);
+\mathlib{EReal.coe_le_coe_iff} (real endpoint comparisons).}
+
+\begin{definition}[Temporal spacetime, causal curves and normal parametrizations]
+\label{st:classical-assembly:setting}
+Let $J$ be a forward clock interval of
+Definition~\ref{st:zp-s208:intervals}, and let $\mathcal M$ be a
+Hausdorff second-countable smooth four-manifold, possibly with boundary
+as in Definition~\ref{st:coarea:conventions}(C1).
+Let $\mathbf g$ be a smooth Lorentzian metric of signature $(-,+,+,+)$
+on $\mathcal M$. A temporal clock is a real-valued $C^1$ function
+$t:\mathcal M\to\mathbb R$ with image $J$, with timelike Lorentzian
+gradient $\operatorname{grad}_{\mathbf g}t$ at every point, and such that
+\[
+ \partial\mathcal M=\bigcup_{s\in\operatorname{Ends}(J)} t^{-1}(s).
+\]
+For each $s:J$ the full level is the subtype
+$\Sigma_s=\{p\in\mathcal M:t(p)=\rho_J(s)\}$, with subspace topology
+and inclusion $j_s(p)=p$. Require it to be a smooth embedded
+boundaryless spacelike three-manifold. Its charts are the spatial
+coordinates $z$ in a smooth flattening chart $(u,z)$ with
+$u=c$ on the level. At an attained end use an ambient face chart
+with $c=0$ and first coordinate inward. In these charts the
+tangent inclusion $(dj_s)_p:T_p\Sigma_s\to T_{j_s(p)}\mathcal M$
+is $v\mapsto(0,v)$. A temporal spacetime is
+$(\mathcal M,\mathbf g,t)$ with these fields.
+At $p\in\mathcal M$ the future timelike cone consists of
+$V\in T_p\mathcal M$ with $\mathbf g_p(V,V)<0$ and
+$\mathbf g_p(-\operatorname{grad}_{\mathbf g}t(p),V)<0$.
+If an independent time orientation is supplied, require its future
+timelike cone to equal this cone at every point.
+Define the lapse $n:\mathcal M\to\mathbb R_{>0}$, the future unit
+timelike section $T$ of $T\mathcal M$, and the leaf metric $g_s$ by
+\[
+ n=(-\mathbf g(\operatorname{grad}_{\mathbf g}t,
+                      \operatorname{grad}_{\mathbf g}t))^{-1/2},
+ \qquad T=-n\operatorname{grad}_{\mathbf g}t,\qquad
+ g_s=j_s^*\mathbf g.
+\]
+Write $\bar t:\mathcal M\to J$ for the corestriction of $t$.
+At $p:\Sigma_s$ we have
+\[
+ \operatorname{im}(dj_s)_p=\ker dt_{j_s(p)}.
+\]
+Indeed $t\circ j_s$ is constant with value $\rho_J(s)$, and
+the two spaces have dimension three by injectivity of $dj_s$
+and $dt\ne0$. In a smooth chart flattening that
+leaf to a coordinate plane $u=0$, the gradient of $u$ on the plane
+is timelike since the normal line is timelike. At an ambient cap
+one uses the boundary defining coordinate for $u$, since the
+boundary equality makes the cap the whole boundary locally.
+The future unit normalization of $\operatorname{grad}_{\mathbf g}u$
+is smooth on the plane: its sign is locally constant by the
+continuous time orientation, and the normalization is smooth where
+$-\mathbf g(\operatorname{grad}_{\mathbf g}u,
+\operatorname{grad}_{\mathbf g}u)>0$, by the smooth inverse metric
+of Lemma~\ref{st:fm029-1:calculus-bridges}(1),
+\mathlib{Real.contDiffAt_sqrt} and \mathlib{ContDiffAt.inv}.
+In fact the sign is determined by the sign of the continuous,
+nonzero scalar $\mathbf g(\operatorname{grad}_{\mathbf g}u,T)$
+on the level. The resulting normalized section equals $T\circ j_s$
+by uniqueness of the future unit vector in the normal line.
+Write $\mathbf D$ for the ambient Levi--Civita connection.
+The leafwise second form is the smooth covariant two-tensor
+$k_s(Y,Z)=-\mathbf g(\mathbf D_Y(T|_{\Sigma_s}),Z)$, using ambient
+covariant differentiation of the section along $j_s$. Here
+$Y,Z\in T_p\Sigma_s$ are inserted via $dj_s$. The smooth local unit
+normal just constructed extends the section by the normalized
+gradient of $u$ on a small chart with the chosen sign. At a cap
+use smooth metric and coordinate germs for this extension.
+If two local smooth extensions of the section are used, choose a
+smooth leaf curve with initial velocity $Y$ in a leaf chart.
+The extensions agree on this curve. At an interior leaf the locality
+clause of Theorem~\ref{sc:geometry:levi-civita} gives the same
+derivative. At a cap \eqref{sc:geometry:covariant-vector} gives the
+derivative of the components along the curve plus the same
+Christoffel term. Both depend only on the common section.
+This realizes the embedding, normal orientation and second form
+of Definition~\ref{st:geometry:hypersurface-def} on each leaf.
+\begin{enumerate}
+\item A causal curve is a continuous map $\gamma:I_\gamma\to\mathcal M$
+on a curve domain. Each compact subinterval of positive length admits
+a finite subdivision into closed intervals of positive length on which
+$\gamma$ is $C^1$. All derivatives on the pieces, including the
+within-derivatives at their endpoints, are nonzero causal vectors
+of one common direction, future for the entire curve or past for
+the entire curve. Here causal means $\mathbf g(V,V)\le0$ and the
+future cone consists of such $V\ne0$ with $\mathbf g(T,V)<0$.
+When the curve crosses a join both within-derivatives are used.
+\item A future-directed causal curve is inextendible if at each
+missing endpoint there is no $p\in\mathcal M$ such that
+$\gamma$ tends to $p$ along the corresponding domain filter of
+Definition~\ref{st:zp-s208:intervals}, and at each attained
+endpoint its state belongs to $\partial\mathcal M$. The
+inextendibility test for a past-directed curve uses the
+future-directed curve $\sigma\mapsto\gamma(-\sigma)$ on
+$-I_\gamma$. Negation takes the witnesses $a_0<b_0$ to
+$-b_0<-a_0$, preserves intervals with their order reversed,
+and interchanges the lower and upper filter bases, including
+the two infinite ends. Reversing each piece negates its velocity.
+A leaf at $s:J$ is Cauchy if for every inextendible causal curve
+there exists exactly one $\sigma\in I_\gamma$ with
+$t(\gamma(\sigma))=\rho_J(s)$.
+\item For a smooth boundaryless three-manifold $\Sigma$, a normal
+parametrization is a homeomorphism $X:J\times\Sigma\to\mathcal M$
+such that $t\circ X=\rho_J\circ\mathrm{pr}_1$, each ambient map
+$X_s^{\rm amb}=X(s,\cdot):\Sigma\to\mathcal M$ is a smooth
+immersion, and
+\[
+ \partial_s X(s,x)=n(X(s,x))T(X(s,x))\in T_{X(s,x)}\mathcal M .
+\]
+Here $\partial_s X(s,x)$ is the derivative of the path with
+$x$ fixed, evaluated on the real time tangent specified in
+Definition~\ref{st:zp-s208:intervals}. In product charts all
+spatial partial derivatives of the coordinate functions of $X$,
+including order zero, are continuous in $(s,x)$ and their first
+time partials exist and are continuous. At an included time endpoint
+time derivatives are within-derivatives. Write
+$X_s:\Sigma\to\Sigma_s$ for the corestriction
+$x\mapsto (X(s,x),t(X(s,x))=\rho_J(s))$.
+In a flattening chart its coordinates are the spatial projection
+of $X_s^{\rm amb}$, so it is smooth even for a $C^1$ clock.
+Put $G(s)=X_s^*g_s$, $\kappa(s)=X_s^*k_s$ and
+$n(s)=n\circ j_s\circ X_s$.
+A smooth normal product has $X$ jointly smooth in the time and
+spatial charts with the smooth extension convention at included
+endpoints. The parametrization condition also applies with the same
+formulas on other real intervals containing two points whenever
+the real clock, leafwise lapse and normal fields are given there.
+\end{enumerate}
+\end{definition}
+\uses{Definitions~\ref{st:zp-s208:intervals} (time and curve domains),
+\ref{st:coarea:conventions}(C1) (manifolds and gradient),
+\ref{st:geometry:metric-def} (signature) and
+\ref{st:geometry:hypersurface-def} (leafwise sign and derivative);
+Theorem~\ref{sc:geometry:levi-civita} (connection);
+Lemma~\ref{st:fm029-1:calculus-bridges}(1) (smooth inverse metric).}
+
+\begin{definition}[Normalized maximal development]
+\label{st:main:development}
+Let $(\Sigma,g_0,k_0)$ be maximal vacuum initial data as in
+Definition~\ref{def:maximal-data}, with label space $\Sigma$,
+and let $J$ be a forward clock interval. A normalized maximal
+development over $J$ is a record
+$\mathcal D=(\mathcal M,\mathbf g,t,\iota;X)$ with the following fields.
+The notation $(\mathcal M,\mathbf g,t,\iota)$ denotes its underlying
+quadruple when the product projection $X$ is understood.
+\begin{enumerate}
+\item $\mathcal M$ is a Hausdorff second-countable smooth
+four-manifold, possibly with boundary, in the temporal convention of
+Definition~\ref{st:classical-assembly:setting}.
+The smooth time-oriented Lorentzian metric $\mathbf g$ on
+$\mathcal M$ satisfies $\operatorname{Ric}(\mathbf g)=0$ at every
+point, with the ambient curvature convention at included faces.
+\item $t$ is a temporal clock of image $J$ in
+Definition~\ref{st:classical-assembly:setting}. Its named boundary
+identification field is the equality
+\[
+ \partial\mathcal M
+  =\bigcup_{s\in\operatorname{Ends}(J)} t^{-1}(\{s\}).
+\]
+The right side is a subset of $\mathcal M$ with endpoints in the sense of
+Definition~\ref{st:zp-s208:intervals}.
+For every $s\in J$, the full level $\Sigma_s$ is Cauchy in the
+sense of the temporal spacetime definition.
+\item For every $s\in J$, the leaf distance $d_{g_s}$ of
+Proposition~\ref{st:geometry:riemannian-distance}, using finite
+piecewise $C^1$ paths and Lebesgue length, is complete and
+$\operatorname{tr}_{g_s}k_s=0$ pointwise. Completeness is read on
+each connected component, and (6) makes the leaf connected.
+\item $\iota:\Sigma\to\mathcal M$ is a smooth embedding with
+image $j_0(\Sigma_0)$. Write $\iota_0:\Sigma\to\Sigma_0$
+for its corestriction, so $j_0\circ\iota_0=\iota$.
+Under $\iota_0$ the pullbacks of the induced metric $g_0^{\rm leaf}$
+and second form $k_0^{\rm leaf}$ are $g_0$ and $k_0$.
+\item For every $s\in J$ and $\varepsilon>0$ there is a compact
+$K\subseteq\Sigma_s$ such that $|n(j_s(p))-1|<\varepsilon$ for every
+$p\in\Sigma_s\setminus K$.
+\item The normal product field is a parametrization
+$X:J\times\Sigma\to\mathcal M$ of
+Definition~\ref{st:classical-assembly:setting} satisfying
+$X(0,x)=\iota(x)$ for every $x\in\Sigma$.
+Write $P=\mathrm{pr}_2\circ X^{-1}:\mathcal M\to\Sigma$.
+The first projection of $X^{-1}$ is $\bar t$ by the clock
+identity. Hence the smooth corestriction $X_s:\Sigma\to\Sigma_s$
+has inverse $P\circ j_s$, since
+\[
+ P(j_s(X_s(x)))=x,\qquad
+ X^{-1}(j_s(p))=(s,P(j_s(p)))\quad(p:\Sigma_s).
+\]
+In particular $X_0=\iota_0$.
+Differentiating $X_s^{\rm amb}=j_s\circ X_s$ gives
+$dX_s^{\rm amb}=dj_s\circ dX_s$.
+The left side is injective, so $dX_s$ is injective, and both
+spaces for $dX_s$ have dimension three. Hence $dX_s$ is invertible.
+Lemma~\ref{st:fm205-1:chart-inverse}, applied in the boundaryless
+leaf and label charts, gives a smooth local inverse at each image
+point. Each local inverse equals the restriction of the global
+set-theoretic inverse by bijectivity.
+\end{enumerate}
+The development is smooth if $t$ is smooth. Given a forward clock
+interval $J'\subseteq J$, its initial-labelled restriction is the
+record on $\{p\in\mathcal M:t(p)\in J'\}$ with the induced
+smooth cut structure, induced metric and clock, the corestriction
+of $\iota$, and the restriction and corestriction of $X$.
+Here the cut structure is that of
+Lemma~\ref{st:finite-P1:cauchy-restriction}. Each interval has
+the ordered witnesses zero and its positive time, and fields
+(1),(2),(6) give the ambient temporal, Cauchy and normal data
+with real clock. In particular $-\operatorname{grad}_{\mathbf g}t$
+is future timelike by the cone test and $\Sigma$ is smooth
+and boundaryless by Definition~\ref{def:maximal-data}.
+The inclusion of time subtypes preserves that
+clock, so $X$ sends $J'\times\Sigma$ into the cut.
+An isomorphism to a development
+$(\mathcal M',\mathbf g',t',\iota')$ on the same interval and
+with the same labelled datum is a smooth diffeomorphism
+$\Psi:\mathcal M\to\mathcal M'$ satisfying
+\[
+ \Psi^*\mathbf g'=\mathbf g,\qquad t'\circ\Psi=t,\qquad
+ \Psi\circ\iota=\iota'.
+\]
+\end{definition}
+\uses{Definitions~\ref{def:maximal-data} (initial data),
+\ref{st:zp-s208:intervals} (clock intervals),
+\ref{st:classical-assembly:setting} (temporal and normal fields), and
+\ref{st:geometry:ricci-def} (vacuum); Proposition~%
+\ref{st:geometry:riemannian-distance} (leaf distance);
+Lemma~\ref{st:fm205-1:chart-inverse} (slice inverse);
+Lemma~\ref{st:finite-P1:cauchy-restriction} (induced cut structure
+and product).}
+
+\begin{definition}[Weighted end atlases and admissibility]
+\label{st:main:admissible}
+Let $(\mathcal M,\mathbf g,t)$ be a temporal spacetime with clock
+image $J$, and let $U\subseteq J$ be a nonempty interval. Put
+$E_a=\{y\in\mathbb R^3:|y|>a\}$ for $a\ge1$, with $e$ the Euclidean
+metric. Use the open Euclidean subtype charts on $E_a$
+(the norm is continuous). An end atlas over $U$ is the record below, denoted
+$(K,\varphi)$ using its core and exterior coordinate projection.
+The core $K$ is relatively closed in $t^{-1}(U)$ and
+$K\cap t^{-1}(A)$ is
+compact for each compact subinterval $A\subseteq U$, including
+singletons. The atlas contains a homeomorphism
+$h:t^{-1}(U)\setminus K\to U\times E_1$ whose first coordinate
+is the clock corestricted to $U$. Write $\varphi=\mathrm{pr}_2\circ h$,
+so $h=(t,\varphi)$. For every $s:U$ put
+$K_s=j_s^{-1}(K)\subseteq\Sigma_s$. It is closed by relative
+closedness and continuity of $j_s$ into $t^{-1}(U)$, and compact
+since $j_s$ identifies it homeomorphically with the compact
+$K\cap t^{-1}(\{s\})$. The atlas contains a smooth diffeomorphism
+$\varphi_s:\Sigma_s\setminus K_s\to E_1$ with
+$\varphi_s(p)=\varphi(j_s(p))$ on this open domain.
+Here and below insert the open inclusion into $\Sigma_s$ when
+viewing $\varphi_s^{-1}$ as leaf-valued. In $\mathcal M$ we have
+\[
+ j_s(\varphi_s^{-1}(y))=h^{-1}(s,y) \qquad(y\in E_1)
+\]
+since both sides have the same $h$ coordinates and $h$ is injective.
+Let $F_s$ and $Q_s$ be the
+Cartesian arrays of $(\varphi_s^{-1})^*g_s-e$ and
+$(\varphi_s^{-1})^*k_s$, using the restrictions of the leaf tensors
+to the domain of $\varphi_s$. The atlas is weighted continuous if
+the Lebesgue almost everywhere classes satisfy
+\[
+ U\ni s\longmapsto([F_s],[Q_s])
+ \in H^2_{-1/2}(E_1;\mathbb R^{3\times3})
+       \times H^1_{-3/2}(E_1;\mathbb R^{3\times3})
+\]
+and this map is continuous in the product of the full exterior
+norms of Definition~\ref{st:weighted:spaces}(5). Each norm uses
+restricted Lebesgue measure and the square sum over Cartesian
+components and derivative multi-indices, each multi-index counted once.
+For these smooth arrays the weak derivatives are the classical
+partials by Lemma~\ref{st:fm005-1:classical-weak} on $E_1$.
+Thus membership uses the finite weighted square sums of the
+classical partials. For two times the squared norms of the class differences are
+the same square sums applied to the differences of the smooth
+arrays, by linearity of the partial derivatives. This characterizes
+the stated continuity using spatial derivatives and the full
+exterior measure alone.
+A normalized maximal development is admissible if for every $s\in J$ there exist a chart
+window $U$ containing $s$ and a weighted continuous end atlas over $U$
+for its temporal spacetime.
+\end{definition}
+\uses{Definitions~\ref{st:classical-assembly:setting} (the clock and
+induced fields), \ref{st:main:development} (normalized development),
+\ref{st:zp-s208:intervals} (chart window) and
+\ref{st:weighted:spaces}(5) (full exterior norms);
+Lemma~\ref{st:fm005-1:classical-weak} (smooth classical derivatives).}
+
+\begin{lemma}[Pointwise control from the full exterior norm]
+\label{st:fm208-1:exterior-metric}
+Write $E_1=\{y\in\mathbb R^3:|y|>1\}$, $w(y)=(1+|y|^2)^{1/2}$
+and let $e$ be the Euclidean metric. There is a numerical $B>0$
+such that for every smooth symmetric matrix field $H$ on $E_1$
+whose difference $F=H-e$ has class in
+$H^2_{-1/2}(E_1;\mathbb R^{3\times3})$, setting
+$A=B\|[F]\|_{H^2_{-1/2}(E_1)}$ gives
+\[
+ |F(y)|\le A w(y)^{-1/2},\qquad
+ |F(y)(v,v)|\le A w(y)^{-1/2}|v|^2
+ \qquad(y\in E_1,\ v\in\mathbb R^3).
+\]
+The array norm is Euclidean. In particular $H(y)(v,v)\le(1+A)|v|^2$
+on $E_1$ and $\tfrac12|v|^2\le H(y)(v,v)\le 2|v|^2$ for
+$|y|\ge 2+4A^2$.
+\end{lemma}
+\uses{Definitions~\ref{st:weighted:partition} (cutoff parameter)
+and \ref{st:weighted:spaces}(5) (full exterior norm);
+Lemmas~\ref{st:fm005-1:cutoffs} (choice of unit cutoff),
+\ref{st:weighted:exterior-extension} (extension for the full norm),
+\ref{sc:weighted:products}(1) (pointwise bound);
+Remark~\ref{st:main-apriori-input:background}(5)
+(pointwise equality and array Cauchy--Schwarz).}
+\begin{proof}
+Choose one unit cutoff by Lemma~\ref{st:fm005-1:cutoffs}, and use
+this parameter of Definition~\ref{st:weighted:partition} for both
+weighted lemmas. The full exterior
+membership lets us apply Lemma~\ref{st:weighted:exterior-extension}
+with $(m,R,\delta)=(2,1,-1/2)$ and target $\mathbb R^{3\times3}$
+to $[F]$. The extension $\widetilde F$ has norm at most
+$C_{\rm ext}\|[F]\|_{H^2_{-1/2}(E_1)}$ and restricts to $[F]$.
+Lemma~\ref{sc:weighted:products}(1) with $\delta=-1/2$ and the same
+Euclidean target bounds the continuous representative of
+$\widetilde F$ by $B w^{-1/2}\|[F]\|_{H^2_{-1/2}(E_1)}$,
+where we take $B=C_{\rm ext}\max(1,C_{-1/2})>0$.
+Its restriction and the smooth
+$F$ agree almost everywhere on the open $E_1$, hence everywhere
+by item (5) of Remark~\ref{st:main-apriori-input:background}.
+The same item applied to $F$ and the array $(v_iv_j)_{i,j=1}^3$
+gives the quadratic form bound, since
+$\sum_{i,j}(v_iv_j)^2=(\sum_i v_i^2)^2$. Finally $w\ge1$ everywhere,
+and for $|y|\ge 2+4A^2$ we have
+\[
+ A w(y)^{-1/2}\le A(2+4A^2)^{-1/2}\le\tfrac12 .
+\]
+Adding the resulting bounds on $F(y)(v,v)$ to $|v|^2$ proves
+the estimates, including $A=0$.
+\end{proof}
+
+\begin{lemma}[Distance to the first exit from an exterior chart]
+\label{st:fe208-1:first-exit}
+Let $(L,h)$ be a connected smooth Riemannian three-manifold
+without boundary, $O\subseteq L$ open and
+$\varphi:O\to E_1$ a smooth diffeomorphism, where
+$E_a=\{y\in\mathbb R^3:|y|>a\}$. Suppose $R>1$, $\lambda>0$
+and $(\varphi^{-1})^*h\ge\lambda^2 e$ on $E_R$ for the
+Euclidean metric $e$. Put $U=\varphi^{-1}(E_R)$.
+Let $c:[0,1]\to L$ be a path admitted in
+Proposition~\ref{st:geometry:riemannian-distance} with $c(0)=p\in U$.
+If $c$ leaves $U$, then $L_h(c)\ge\lambda(|\varphi(p)|-R)$.
+If $c$ stays in $U$, then
+$\lambda|\varphi(c(1))-\varphi(p)|\le L_h(c)$.
+\end{lemma}
+\uses{Proposition~\ref{st:geometry:riemannian-distance} (path convention);
+Remark~\ref{st:main-apriori-input:background}(1),(4),(6),(14),(17)
+(compact sets, minimum, increments, limits and integration).}
+\begin{proof}
+The speed on each piece before setting it to zero at subdivision
+points is continuous up to the ends, so the Lebesgue length is
+finite. Whenever $c([0,u])\subseteq U$, put $\eta=\varphi\circ c$
+on $[0,u]$. It is piecewise $C^1$ with continuous one-sided
+velocities. On piece interiors the pullback identity gives
+$\lambda|\eta'|\le|c'|_h$. Subdivide also at $u$ and set both
+speeds to zero at subdivision points. They are integrable on
+their compact intervals by piecewise continuity. Extend the
+restricted speeds by zero to $[0,1]$ for the comparison with the
+full nonnegative speed. Refining the full subdivision changes
+that speed at most at $u$. By item (6)
+and integral monotonicity and constant multiplication in item (17),
+\[
+ \lambda|\eta(u)-\varphi(p)|
+ \le\lambda\int_0^u|\eta'(v)|\,dv
+ \le\int_0^u|c'(v)|_h\,dv\le L_h(c).
+\]
+The extra subdivision point $u$ has zero Lebesgue measure.
+Taking $u=1$ proves the assertion for a path staying in $U$.
+
+Otherwise $c^{-1}(L\setminus U)$ is nonempty and closed in
+$[0,1]$ since $U$ is open. By items (1),(4) it is compact with
+minimum $b>0$. For $u<b$ the display places $\eta(u)$ in
+\[
+ \{y:R\le|y|\le|\varphi(p)|+L_h(c)/\lambda\}.
+\]
+This annulus is closed by continuity of the norm and bounded
+in the proper Euclidean space $\mathbb R^3$, hence compact by
+item (1). For $u_j=b(1-1/(j+1))$, $j\ge1$, item (4) gives
+a subsequence of $\eta(u_j)$ converging there to some $y$.
+As $R>1$, $y\in E_1$. Continuity of $\varphi^{-1}$ and $c$
+and uniqueness of limits in the Hausdorff $L$ (item (14)) give
+$c(b)=\varphi^{-1}(y)$. Thus $|y|\le R$ by the exit condition,
+so $|y|=R$. Passing to the limit in the display gives
+\[
+ \lambda(|\varphi(p)|-R)
+ \le\lambda|\varphi(p)-y|\le L_h(c).
+\]
+\end{proof}
+
+\begin{lemma}[Compact caps and closed tails on a leaf]
+\label{st:main:proper-end:leaf}
+Let $(L,h)$ be a connected smooth complete Riemannian three-manifold
+without boundary. Let $K\subset L$ be compact and let
+$\varphi:L\setminus K\to E_1$ be a diffeomorphism, where
+$E_a=\{y\in\mathbb R^3:|y|>a\}$ and $e$ is the Euclidean metric on
+$\mathbb R^3$. Assume the smooth Cartesian array of $(\varphi^{-1})^*h-e$
+has almost everywhere class in $H^2_{-1/2}(E_1;\mathbb R^{3\times3})$
+in the full exterior norm of Definition~\ref{st:weighted:spaces}(5). Then for every $R>1$,
+\[
+ L\setminus\varphi^{-1}(E_R)\text{ is compact},\qquad
+ \varphi^{-1}(\{y:|y|\ge R\})\text{ is closed in }L.
+\]
+\end{lemma}
+\uses{Definition~\ref{st:weighted:spaces}(5) (full exterior norm);
+Lemmas~\ref{st:fm208-1:exterior-metric} (pointwise comparison)
+and \ref{st:green:proper-comparison} (closed tail);
+Proposition~\ref{st:geometry:riemannian-distance} (length distance,
+topology and completeness); Remark~\ref{st:main-apriori-input:background}
+(1),(2),(4),(7),(8),(12) (compactness, radial paths and maximum).}
+\begin{proof}
+Set $H=(\varphi^{-1})^*h$ on $E_1$. It is a smooth positive
+definite symmetric matrix field. Apply
+Lemma~\ref{st:fm208-1:exterior-metric} to its weighted difference.
+This gives $A\ge0$, with $H\le(1+A)e$ on $E_1$ and
+$e/2\le H\le2e$ on $E_{2+4A^2}$. Put $U_d=\varphi^{-1}(E_d)$
+for $d>1$. These sets are open since $K$ is closed.
+
+Fix $R>1$ and put $\rho=\max(R,2+4A^2)$. On the connected
+manifold $L$ use Lemma~\ref{st:green:proper-comparison} with
+the open end $U_\rho$, chart $\varphi|_{U_\rho}$ onto $E_\rho$,
+comparison $2$ and outer radius $\rho+1$. It gives closedness
+in $L$ of the tail $|\varphi|\ge\rho+1$. The inverse image
+of the annulus $R\le |y|\le\rho+1$ is compact as the continuous
+image under $\varphi^{-1}$ of a closed bounded subset of
+$\mathbb R^3$ contained in $E_1$. Its union with the closed tail
+is the desired tail at $R$, hence closed in the Hausdorff $L$.
+
+Use the finite length distance $d_h$ of
+Proposition~\ref{st:geometry:riemannian-distance} on $L$.
+Let $C=L\setminus U_R$, closed by openness of $U_R$. Fix
+$o=\varphi^{-1}(R,0,0)$. The sphere $S_R=\{|y|=R\}$ is closed
+and bounded in $\mathbb R^3$ and contained in $E_1$. Its inverse
+image under the chart is compact by item (1) and contains $o$.
+The distance from $o$ is continuous by the distance proposition,
+so by item (12) it has a finite maximum $D$ on $\varphi^{-1}(S_R)$.
+For $p\in C\setminus K$ write $\varphi(p)=ru$ with $1<r\le R$
+and $|u|=1$. The radial segment from $Ru$ to $ru$ of item (7)
+lies in $E_1$ and has Euclidean length $R-r$. Its inverse chart
+image is an admitted path of $h$-length at most
+$\sqrt{1+A}(R-r)$ by the upper bound on $H$. Hence
+\[
+ d_h(o,p)\le d_h(o,\varphi^{-1}(Ru))
+           +d_h(\varphi^{-1}(Ru),p)\le D+\sqrt{1+A}(R-1).
+\]
+Thus $C$ lies in the union of $K$ and the closed $d_h$-ball
+about $o$ of this last radius. Completeness gives compactness
+of that ball by item (2). The union is compact by item (8) and
+its closed subset $C$ is compact by item (4).
+\end{proof}

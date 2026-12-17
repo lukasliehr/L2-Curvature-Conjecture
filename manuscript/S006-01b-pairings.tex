@@ -1,0 +1,551 @@
+\subsection{What a homogeneous energy completion represents}
+\label{sc:hilbert:energy-space}
+
+\begin{lemma}[Integral pairings on classes]
+\label{st:fe006-1:pairings}
+Let $\mu$ be a measure on a measurable space $X$, with classes as in
+Definition~\ref{st:hilbert-a:conventions}. Use any measurable
+representatives in the following formulas.
+\begin{enumerate}
+\item For $1\le p,q\le\infty$ with $1/p+1/q=1$,
+$f\in L^p(\mu)$ and $g\in L^q(\mu)$, the product is integrable and
+\[
+ \left|\int_X fg\,d\mu\right|\le\int_X|fg|\,d\mu
+ =\|fg\|_1\le\|f\|_p\|g\|_q .
+\]
+\item For a finite-dimensional real inner-product space $E$ and
+$a,b\in L^2(\mu;E)$, the fibre pairing is integrable and
+\[
+ \langle a,b\rangle_{L^2}=\int_X\langle a,b\rangle_E\,d\mu,\qquad
+ \int_X|\langle a,b\rangle_E|\,d\mu\le\|a\|_2\|b\|_2 .
+\]
+\end{enumerate}
+All these integrals are independent of representatives.
+\end{lemma}
+\uses{Lemma~\ref{st:xb-006:holder-classes} (product in $L^1$);
+item~\ref{bg:003:2} (real $L^2$ pairing and a.e.\ equality);
+Remark~\ref{st:hilbert-a:background} (inner-product and integral
+inequalities).\newline
+\mathlib{MeasureTheory.memLp_one_iff_integrable},
+\mathlib{MeasureTheory.Integrable.norm},\newline
+\mathlib{MeasureTheory.integral_eq_lintegral_of_nonneg_ae} and
+\mathlib{MeasureTheory.Integrable.congr}.}
+\begin{proof}
+For (1) apply Lemma~\ref{st:xb-006:holder-classes} to the two
+measurable representatives with $r=1$, $W=\mathbb R$ and $w=fg$.
+This proves membership and the last bound. The exponent-one
+equivalence gives integrability of $w$, hence of $|w|$ by
+\mathlib{MeasureTheory.Integrable.norm}. The integral norm inequality
+gives the first bound. Since $|w|$ is nonnegative and measurable,
+hence strongly measurable by item~\ref{bg:003:2}, its integral is
+the real value of its nonnegative integral by\newline
+\mathlib{MeasureTheory.integral_eq_lintegral_of_nonneg_ae}.
+This is $\|w\|_1$ by Definition~\ref{st:hilbert-a:conventions}.
+
+For (2) use the real inner-product instance of item~\ref{bg:003:2}
+at exponent two with target $E$. Its integrability assertion and
+integral formula apply first to the canonical representatives.
+The chosen pair agrees with them off the union of two null sets,
+so \mathlib{MeasureTheory.Integrable.congr} transfers integrability.
+The absolute value is integrable by the norm rule. It is bounded
+by $|a||b|$ by the fibre inner-product inequality. These two norm
+functions are measurable and have scalar $L^2$ norms $\|a\|_2,\|b\|_2$
+by the norm formula. Apply (1) at $p=q=2$ and integral monotonicity.
+For both parts a change of representatives preserves each integrand
+a.e., so item~\ref{bg:003:2} gives equality of the integrals.
+\end{proof}
+
+\begin{definition}[Test differential structure]
+\label{st:hilbert-a:test-structure}
+A \emph{test differential structure} $(X,\mu,E,\mathcal T,d,\mathcal Q,\delta,S)$
+has the following fields. The $L^p$ spaces are the real spaces of
+Definition~\ref{st:hilbert-a:conventions}. Products, inner products
+and integrals of their members are taken using measurable representatives.
+\begin{enumerate}
+\item a measurable space $X$, a $\sigma$-finite measure $\mu$ on $X$,
+and a finite-dimensional real inner-product space $E$;
+\item a vector subspace $\mathcal T\subset L^6(\mu)$ and a linear map $d:\mathcal T\to L^2(\mu;E)$;
+\item a dense vector subspace $\mathcal Q\subset L^2(\mu;E)$ and a map $\delta:\mathcal Q\to L^{6/5}(\mu)$ with
+\begin{equation}
+ \int_X\langle d\varphi,q\rangle\,d\mu=-\int_X\varphi\,\delta q\,d\mu
+ \qquad(\varphi\in\mathcal T,\ q\in\mathcal Q);
+ \label{sc:hilbert:test-ibp}
+\end{equation}
+\item a constant $S\in[0,\infty)$ with
+\begin{equation}
+ \|\varphi\|_6\le S\|d\varphi\|_2\qquad(\varphi\in\mathcal T).
+ \label{sc:hilbert:sobolev-input}
+\end{equation}
+\end{enumerate}
+For $\varphi,\psi\in\mathcal T$ the pairing used in the energy norm is
+$\langle\varphi,\psi\rangle_{\mathcal T}:=\int_X\langle d\varphi,d\psi\rangle\,d\mu$.
+These integrals are finite and independent of representatives.
+\end{definition}
+\uses{Lemma~\ref{st:fe006-1:pairings} (both pairings).}
+\begin{proof}[Well-definedness]
+The differentials $d\varphi,d\psi$ and $q$ have values in the
+same $L^2(\mu;E)$ with finite-dimensional real inner-product target.
+Lemma~\ref{st:fe006-1:pairings}(2) identifies the test pairing and the left side of
+\eqref{sc:hilbert:test-ibp} with the $L^2$ inner products of
+$d\varphi$ with $d\psi$ and $q$, respectively. For the right side
+apply (1) to $\varphi\in L^6(\mu)$ and $\delta q\in L^{6/5}(\mu)$,
+since $1/6+5/6=1$.
+\end{proof}
+
+\begin{lemma}[Energy inner product]
+\label{st:hilbert-a:energy-inner-product}
+Let $(X,\mu,E,\mathcal T,d,\mathcal Q,\delta,S)$ be a test differential structure. Then $\langle\cdot,\cdot\rangle_{\mathcal T}$ is a real inner product
+on $\mathcal T$, and
+$\langle\varphi,\varphi\rangle_{\mathcal T}^{1/2}=\|d\varphi\|_2$
+for every $\varphi\in\mathcal T$.
+\end{lemma}
+\uses{Definition~\ref{st:hilbert-a:test-structure} (linearity of $d$
+and \eqref{sc:hilbert:sobolev-input});
+Lemma~\ref{st:fe006-1:pairings}(2) (integral formula);
+\newline\mathlib{real_inner_self_eq_norm_sq}.}
+\begin{proof}
+By Lemma~\ref{st:fe006-1:pairings}(2) for the given $E$,
+\[
+ \langle\varphi,\psi\rangle_{\mathcal T}
+ =\langle d\varphi,d\psi\rangle_{L^2(\mu;E)} .
+\]
+Symmetry follows from real inner-product symmetry. For
+$a,b\in\mathbb R$ and $\varphi,\eta,\psi\in\mathcal T$, linearity of
+$d$ and of the first slot gives
+\[
+ \langle a\varphi+b\eta,\psi\rangle_{\mathcal T}
+ =a\langle\varphi,\psi\rangle_{\mathcal T}
+  +b\langle\eta,\psi\rangle_{\mathcal T}.
+\]
+Symmetry gives linearity in the second slot. By the cited diagonal
+identity in $L^2$, $\langle\varphi,\varphi\rangle_{\mathcal T}
+=\|d\varphi\|_2^2\ge0$, with square root $\|d\varphi\|_2$. If this is zero,
+\eqref{sc:hilbert:sobolev-input} gives $\|\varphi\|_6=0$, so $\varphi$
+is the zero element of the subspace $\mathcal T\subset L^6(\mu)$.
+\end{proof}
+
+\begin{definition}[Energy completion]
+\label{st:hilbert-a:energy-completion}
+For a test differential structure of
+Definition~\ref{st:hilbert-a:test-structure}, an \emph{energy completion}
+is a pair $(\mathcal H,\iota)$ of a real Hilbert space $\mathcal H$
+and a linear map $\iota:\mathcal T\to\mathcal H$ with dense range
+such that for every $\varphi,\psi\in\mathcal T$,
+\[
+ \langle\iota\varphi,\iota\psi\rangle_{\mathcal H}
+ =\langle\varphi,\psi\rangle_{\mathcal T}.
+\]
+Such a pair exists.
+\end{definition}
+\uses{Lemma~\ref{st:hilbert-a:energy-inner-product} (test inner product);
+item~\ref{bg:003:1} (completion and canonical map);
+\newline\mathlib{InnerProductSpace.Core.toNormedAddCommGroup} and
+\mathlib{InnerProductSpace.ofCore}.}
+\begin{proof}[Existence]
+Take a copy of the real vector space $\mathcal T$ with the
+inner product of Lemma~\ref{st:hilbert-a:energy-inner-product}.
+Its symmetry, linearity, nonnegative diagonal and definiteness give
+the real inner-product core. The two cited constructions equip the
+copy with its induced norm $\|\varphi\|_{\mathcal T}=\|d\varphi\|_2$
+and compatible inner-product structure. The inclusion of this copy
+in $L^6$ has bound $S$ by \eqref{sc:hilbert:sobolev-input}.
+
+Apply item~\ref{bg:003:1} to this normed copy. Its completion
+$\widehat{\mathcal T}$ is complete and has the real inner-product
+structure of that item. Take $\iota$ to be the underlying linear
+map of its canonical continuous linear map. Since its values are
+the canonical coercions, the inner-product identity of that item
+gives the displayed equality and the dense-range assertion gives
+$\overline{\iota(\mathcal T)}=\widehat{\mathcal T}$.
+\end{proof}
+
+\begin{lemma}[Faithful homogeneous realization]
+\label{sc:hilbert:completion}
+Let $(X,\mu,E,\mathcal T,d,\mathcal Q,\delta,S)$ be a test differential
+structure of Definition~\ref{st:hilbert-a:test-structure} and
+$(\mathcal H,\iota)$ an energy completion of
+Definition~\ref{st:hilbert-a:energy-completion}. There are unique bounded linear maps
+\[
+ J:\mathcal H\to L^6(\mu),\qquad D:\mathcal H\to L^2(\mu;E)
+\]
+with $J\iota\varphi=\varphi$ and $D\iota\varphi=d\varphi$ for all $\varphi\in\mathcal T$. For all $h\in\mathcal H$:
+\begin{enumerate}
+\item $\|Dh\|_2=\|h\|_{\mathcal H}$;
+\item $\|Jh\|_6\le S\|h\|_{\mathcal H}$;
+\item $\int_X\langle Dh,q\rangle\,d\mu=-\int_X(Jh)\,\delta q\,d\mu$ for all $q\in\mathcal Q$;
+\item if $Jh=0$, then $h=0$ (i.e.\ $J$ is injective);
+\item if $Dh=0$, then $h=0$.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:hilbert-a:energy-completion} (density and pairing);
+Lemma~\ref{st:hilbert-a:energy-inner-product} (test norm);
+Definition~\ref{st:hilbert-a:test-structure} (test identities and density of $\mathcal Q$);
+item~\ref{bg:003:2} (completeness);
+Lemma~\ref{st:fe006-1:pairings} (integral estimates);
+Remark~\ref{st:hilbert-a:background} (integral linearity);
+\mathlib{Metric.cauchySeq_iff}, \mathlib{cauchySeq_tendsto_of_complete}
+and \mathlib{real_inner_self_eq_norm_sq}.}
+\begin{proof}
+Step 1 (limits). The measure is on the given measurable $X$.
+Both $\mathbb R$ and $E$ are complete normed additive commutative
+groups, since they are finite-dimensional real normed spaces.
+Apply item~\ref{bg:003:2} with $(\mathbb R,6,\mu)$ and $(E,2,\mu)$,
+using $1\le6$ and $1\le2$. Thus $L^6(\mu)$ is complete and
+$L^2(\mu;E)$ is a real Hilbert space, using also the real inner
+product on $E$.
+
+For $h\in\mathcal H$, density gives $\varphi_j\in\mathcal T$ with
+$\|\iota\varphi_j-h\|_{\mathcal H}<1/(j+1)$ for $j\ge0$.
+For any tests $\varphi,\psi$, preservation of the inner product on
+the difference, Lemma~\ref{st:hilbert-a:energy-inner-product} and
+\eqref{sc:hilbert:sobolev-input} give
+\[
+ \begin{aligned}
+ \|d\varphi-d\psi\|_2&=\|\iota\varphi-\iota\psi\|_{\mathcal H},\\
+ \|\varphi-\psi\|_6&\le S\|\iota\varphi-\iota\psi\|_{\mathcal H}.
+ \end{aligned}
+\]
+For any sequence with $\iota\varphi_j\to h$, the distances on
+the right for indices $j,k$ are bounded before multiplication by
+$\|\iota\varphi_j-h\|_{\mathcal H}+\|\iota\varphi_k-h\|_{\mathcal H}$.
+Taking both errors below $\varepsilon/(2(1+S))$ gives the Cauchy
+criterion for both sequences for every $\varepsilon>0$.
+Completeness gives limits $d\varphi_j\to G$ and $\varphi_j\to w$.
+If $\iota\psi_j\to h$ as well, the same inequalities with
+$\varphi_j,\psi_j$ make both differences tend to zero.
+Thus $Dh:=G$ and $Jh:=w$ are independent of the approximants.
+
+Step 2 (extensions and bounds). Constant sequences give
+$J\iota\varphi=\varphi$ and $D\iota\varphi=d\varphi$.
+If $\iota\varphi_j\to h$ and $\iota\psi_j\to k$, linearity of
+$\iota$ gives $\iota(\lambda\varphi_j+\psi_j)\to\lambda h+k$
+for every real $\lambda$. The scalar tests converge in $L^6$
+to $\lambda Jh+Jk$ and their differentials in $L^2$ to
+$\lambda Dh+Dk$ by linearity of $d$. Step~1 proves linearity
+of both extensions. Taking $\psi=0$ in its estimates and passing
+to the limit by continuity of the norms gives
+\[
+ \|Dh\|_2=\lim_j\|\iota\varphi_j\|_{\mathcal H}=\|h\|_{\mathcal H},
+ \qquad
+ \|Jh\|_6\le S\|h\|_{\mathcal H}.
+\]
+This proves boundedness and (1)--(2). Any bounded linear extensions
+are continuous and must take $h$ to the same limits on this sequence,
+which proves uniqueness.
+
+Step 3 (integration by parts). Fix $q\in\mathcal Q$. Apply
+Lemma~\ref{st:fe006-1:pairings}(2) to $d\varphi_j,Dh$ separately
+paired with $q\in L^2(\mu;E)$, and (1) at $(6,6/5)$ to
+$\varphi_j,Jh$ paired with $\delta q\in L^{6/5}(\mu)$.
+The integrals are finite, so linearity and the same bounds on
+the differences give
+\[
+ \begin{aligned}
+ \left|\int_X\langle d\varphi_j-Dh,q\rangle\,d\mu\right|
+   &\le\|d\varphi_j-Dh\|_2\|q\|_2\longrightarrow0,\\
+ \left|\int_X(\varphi_j-Jh)\,\delta q\,d\mu\right|
+   &\le\|\varphi_j-Jh\|_6\|\delta q\|_{6/5}\longrightarrow0 .
+ \end{aligned}
+\]
+Thus \eqref{sc:hilbert:test-ibp} for $\varphi_j$ gives (3).
+
+Step 4 (kernels). If $Jh=0$, part (3) and the $L^2$ integral
+formula give $\langle Dh,q\rangle_{L^2}=0$ for every $q\in\mathcal Q$.
+By density choose $q_j\in\mathcal Q$ with $\|Dh-q_j\|_2<1/(j+1)$.
+The diagonal identity and the pairing estimate give
+\[
+ 0\le\|Dh\|_2^2=\langle Dh,Dh-q_j\rangle_{L^2}
+ \le\|Dh\|_2\|Dh-q_j\|_2\longrightarrow0 .
+\]
+Hence $Dh=0$. Whenever $Dh=0$, part (1) gives
+$\|h\|_{\mathcal H}=0$ and thus $h=0$. This proves (4) and (5).
+\end{proof}
+
+\begin{definition}[Energy space as a space of functions]
+\label{st:hilbert-a:identification}
+Fix a test differential structure of
+Definition~\ref{st:hilbert-a:test-structure} and an energy completion
+$(\mathcal H,\iota)$ of Definition~\ref{st:hilbert-a:energy-completion}.
+Take the extensions $J,D$ of Lemma~\ref{sc:hilbert:completion}.
+The \emph{energy space} is the range $\mathcal H_{\mathrm{en}}=J(\mathcal H)$,
+a linear subspace of $L^6(\mu)$ equipped with
+$\langle Jh,Jk\rangle_{\mathrm{en}}=\langle h,k\rangle_{\mathcal H}$.
+The preimages are unique by Lemma~\ref{sc:hilbert:completion}(4).
+The transported inner product makes $J$ a surjective linear isometry
+onto $\mathcal H_{\mathrm{en}}$, which is thus complete in this norm.
+For $u=Jh$ put $du:=Dh\in L^2(\mu;E)$. For every energy-space
+element $u$, Lemma~\ref{sc:hilbert:completion}(1)--(3) gives
+\[
+ \|u\|_{\mathcal H}=\|du\|_2,\qquad\|u\|_6\le S\|du\|_2,\qquad
+ \int_X\langle du,q\rangle\,d\mu=-\int_Xu\,\delta q\,d\mu\quad(q\in\mathcal Q).
+\]
+In energy equations, $\mathcal H$ and $\|\cdot\|_{\mathcal H}$
+denote this realized space and its transported norm. Abstract limits
+written using $J$ and $D$ are taken in the original completion.
+\end{definition}
+
+\begin{lemma}[Closure of the graph of the energy differential]
+\label{st:fm006-1:closed-energy-graph}
+For the realized energy space $\mathcal H$ of a test differential
+structure, suppose $u_j\in\mathcal H$, $u_j\to w$ in $L^6(\mu)$,
+and $du_j\to G$ in $L^2(\mu;E)$. Then $w\in\mathcal H$ and $dw=G$.
+\end{lemma}
+\uses{Definition~\ref{st:hilbert-a:identification} (complete energy
+space, its norm and its continuous inclusion in $L^6$).}
+\begin{proof}
+The equality
+$\|u_j-u_k\|_{\mathcal H}=\|du_j-du_k\|_2$ makes $(u_j)$
+Cauchy in $\mathcal H$. Its limit $u$ satisfies
+$\|u_j-u\|_6\le S\|u_j-u\|_{\mathcal H}\to0$ and
+$\|du_j-du\|_2=\|u_j-u\|_{\mathcal H}\to0$.
+Uniqueness of the two norm limits gives $u=w$ and $du=G$.
+\end{proof}
+
+\begin{definition}[Bundle test data]
+\label{st:fd006-1:bundle-data}
+Let $X$ be a Hausdorff second-countable smooth manifold, $P\to X$ a
+smooth real bundle of constant rank $m\in\mathbb N$ with a smooth
+positive fibre inner product, and $\mu$ a $\sigma$-finite measure
+on a $\sigma$-algebra containing the Borel sets of $X$.
+Measurability of a section of $P$ or $\operatorname{End}P$ means
+measurability of its coordinate array in every smooth trivialization,
+for the restricted $\sigma$-algebra. Use a.e.\ classes, with norms
+given by the real value of the finite extended integral
+$(\int_X |v|_{P_x}^2\,d\mu)^{1/2}$ for $L^2(\mu;P)$ and by the
+finite essential supremum of the fibre operator norm for
+$L^\infty(\mu;\operatorname{End}P)$, as in
+Definition~\ref{st:hilbert-a:conventions}. A bundle test differential
+structure is $(\mathcal T,d,\mathcal Q,\delta,S)$ with $\mathcal T$
+a real subspace of $L^6(\mu)$, $d:\mathcal T\to L^2(\mu;P)$ linear,
+$\mathcal Q$ a dense real subspace of $L^2(\mu;P)$,
+$\delta:\mathcal Q\to L^{6/5}(\mu)$ a map, and $0\le S<\infty$.
+Its identities are \eqref{sc:hilbert:test-ibp} and
+\eqref{sc:hilbert:sobolev-input} with fibre pairings in $P_x$.
+An energy completion for these data is a real Hilbert space and
+a dense linear test map as in Definition~\ref{st:hilbert-a:energy-completion},
+using the integral of the fibre pairing of the test differentials.
+\end{definition}
+
+\begin{lemma}[Measurable orthonormal coordinates in a bundle]
+\label{st:fd006-1:measurable-frame}
+For $X,P,\mu$ as in Definition~\ref{st:fd006-1:bundle-data}, there
+is a family of surjective linear isometries $U_x:P_x\to\mathbb R^m$
+with $U$ and $U^{-1}$ Borel in local trivializations. Write
+$U_2v(x)=U_xv(x)$ and $U_\infty B(x)=U_xB(x)U_x^{-1}$.
+These maps are surjective linear isometries of the corresponding
+classes onto $L^2(\mu;\mathbb R^m)$ and
+$L^\infty(\mu;\operatorname{End}\mathbb R^m)$, with the Euclidean
+norm and its operator norm, respectively. The integral of the
+fibre inner product makes $L^2(\mu;P)$ a real Hilbert space.
+\end{lemma}
+\uses{\mathlib{TopologicalSpace.isOpen_iUnion_countable};
+\mathlib{ContDiffOn.sqrt}, \mathlib{ContDiffOn.div};
+item~\ref{bg:003:2} (completeness and real inner product);
+Lemma~\ref{st:fe006-1:pairings}(2) (integral formula on representatives).}
+\begin{proof}
+The trivializing domains are open and cover the second-countable $X$.
+The countable union theorem gives a subcover, indexed injectively by
+$J\subseteq\mathbb N$ by countability. On its $j$th domain $W_j$ take
+the trivialization frame $v_1,\ldots,v_m$ and set in order
+\[
+ w_i=v_i-\sum_{a<i}\langle v_i,e_a\rangle e_a,\qquad
+ e_i=w_i/\sqrt{\langle w_i,w_i\rangle}.
+\]
+The span of the preceding $e_a$ is the span of the preceding
+$v_a$, by the recursion and the nonzero normalizing factors.
+Independence gives $w_i\ne0$. Against $e_b$ with $b<i$ the numerator
+pairs to $\langle v_i,e_b\rangle-\langle v_i,e_b\rangle=0$, and
+$|e_i|=1$. The smooth metric gives smooth numerators and squared
+norm, which is positive. The cited square-root and quotient rules
+apply to the real coordinate functions, with nonzero arguments
+and denominators on the chart. Thus the frame is smooth.
+Use it on $C_j=W_j\setminus\bigcup_{i\in J,\ i<j}W_i$, with
+$U_xv=(\langle v,e_i\rangle)_i$ and $U_x^{-1}a=\sum_i a_i e_i$.
+The least covering index is unique, so the $C_j$ partition $X$.
+For $m=0$ the two formulas are the zero-space isomorphisms.
+In any trivialization, preimages of open sets under the two
+matrices are countable unions of intersections of $C_j$ with
+relative Borel preimages under the smooth local formulas.
+Products of these matrices with a measurable array preserve
+measurability in both directions. The operator norm is continuous
+on the finite matrix space, since
+$|\|A\|_{\rm op}-\|B\|_{\rm op}|\le\|A-B\|_{\rm op}
+\le |A-B|_{\rm Eucl}$ by Cauchy--Schwarz on the rows.
+The inner products and norms of vectors are preserved, and
+\[
+ \sup_{|a|\le1}|U_x B U_x^{-1}a|
+ =\sup_{|v|_{P_x}\le1}|Bv|_{P_x}.
+\]
+Each formula is linear and preserves a.e.\ equality, including
+the inverse formulas using $U_x^{-1}$ and $A\mapsto U_x^{-1}AU_x$.
+The equalities of pointwise norms give equality of the square
+integrals for sections and of the essential suprema for endomorphisms.
+The pointwise inverse identities thus give two-sided inverses
+on the stated classes.
+
+The Euclidean space $E=\mathbb R^m$ with square-sum norm is a
+real inner-product space and a complete normed additive commutative
+group by finite dimensionality, also for $m=0$. Item~\ref{bg:003:2}
+for $(E,2,\mu)$ with $2\ge1$ gives a complete real inner-product
+space. Pull its inner product back by $U_2$. Its norm is the
+section norm just computed, and a Cauchy sequence of sections
+converges to $U_2^{-1}$ of the limit of its images. For measurable
+representatives $v,w$, Lemma~\ref{st:fe006-1:pairings}(2) gives
+integrability and
+\[
+ \langle U_2v,U_2w\rangle_{L^2}
+ =\int_X\langle U_xv(x),U_xw(x)\rangle_E\,d\mu(x)
+ =\int_X\langle v(x),w(x)\rangle_{P_x}\,d\mu(x).
+\]
+\end{proof}
+
+\begin{lemma}[Transport of differential tests and pairings]
+\label{st:fd006-1:bundle-transport}
+Let $X,P,\mu,\mathcal T,d,\mathcal Q,\delta,S$ be as in
+Definition~\ref{st:fd006-1:bundle-data}, with a measurable isometry
+$U$ from Lemma~\ref{st:fd006-1:measurable-frame}. On the same
+$(X,\mu,\mathcal T,S)$ put $d'=U_2d$, $\mathcal Q'=U_2\mathcal Q$
+and $\delta'=\delta U_2^{-1}$ on $\mathcal Q'$. These give a test
+differential structure with $E=\mathbb R^m$ and the same energy
+completions. On the realized space define $dv=U_2^{-1}D'J^{-1}v$,
+where $J,D'$ are the fixed-fibre maps of Lemma~\ref{sc:hilbert:completion}.
+For $v,z$ in that space and $B,V,F,G$ in
+$L^\infty(\mu;\operatorname{End}P),L^{3/2}(\mu),L^2(\mu;P),L^{6/5}(\mu)$,
+respectively, the form integrands $\langle Bdv,dz\rangle$, $Vvz$
+and source integrands $-\langle F,dz\rangle$, $Gz$ are integrable
+and agree a.e.\ with their fixed-fibre versions. If $B$ has a fibre
+quadratic-form lower or upper bound on a common full-measure set,
+$U_\infty B$ has the same bound there. The isometries $U_2,U_\infty$
+carry norm limits of difference quotients to the transported limits.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd006-1:measurable-frame}, \ref{sc:hilbert:completion}
+and \ref{st:xb-006:holder-classes};
+Definitions~\ref{st:hilbert-a:energy-completion} and
+\ref{st:hilbert-a:identification}.}
+\begin{proof}
+The bijection $U_2$ sends a vector subspace to a vector subspace.
+For a fixed-fibre test target $b$ and $\varepsilon>0$, approximate
+$U_2^{-1}b$ within $\varepsilon$ by $q\in\mathcal Q$.
+Then $\|U_2q-b\|_2<\varepsilon$ and $\delta'(U_2q)=\delta q$.
+For $\varphi\in\mathcal T$ the identity
+$\langle d'\varphi,U_2q\rangle=\langle d\varphi,q\rangle$ preserves
+\eqref{sc:hilbert:test-ibp}. The equality $\|d'\varphi\|_2=\|d\varphi\|_2$
+preserves \eqref{sc:hilbert:sobolev-input}. The test pairings and hence
+the energy completion conditions are identical.
+For these data Lemma~\ref{sc:hilbert:completion} gives the stated
+$J,D'$, with $J$ injective on the completion, and with $v,dv$
+in $L^6,L^2$ respectively. The fibre identities are
+\[
+ \langle (U_\infty B)(U_2dv),U_2dz\rangle=\langle Bdv,dz\rangle,\qquad
+ \langle U_2F,U_2dz\rangle=\langle F,dz\rangle .
+\]
+They hold on a common full-measure set for the chosen representatives.
+The first integrand is dominated by $\|B(x)\|_{\rm op}|dv||dz|$,
+the second by $|F||dz|$. Apply Lemma~\ref{st:xb-006:holder-classes}
+with $(p,q,r)=(\infty,2,2)$ and $(2,2,1)$ for the first,
+and $(2,2,1)$ for the second. For $Vvz$ use $(6,6,3)$ then
+$(3/2,3,1)$, and for $Gz$ use $(6/5,6,1)$.
+Setting both fibre vectors equal and ranging over the whole fibre
+gives the quadratic-form assertion. For either linear isometry
+$L$ and a path $A$, the distance between $(LA(s+h)-LA(s))/h$
+and $LA_1(s)$ equals the distance between the untransported
+quotient and $A_1(s)$, proving the last assertion.
+\end{proof}
+
+\begin{lemma}[Volume and null sets in local metric coordinates]
+\label{st:fd006-1:chart-volume}
+Let $(X,h)$ be a Hausdorff second-countable smooth Riemannian
+manifold without boundary, of dimension $d\in\mathbb N$. Its volume
+$\mu_h$ is $\sigma$-finite and finite on compact subsets.
+In any chart $y:W\to D\subseteq\mathbb R^d$, write
+$\rho=\sqrt{\det(h_{ij})}$. The volume on $W$ is $\rho\,dy$
+in these coordinates and has the same null sets there as $dy$.
+On each nonempty compact subset of $D$, $\rho$ is bounded above
+and away from zero and the coordinate covector norm and its
+$h^{-1}$ norm bound each other by finite positive constants.
+These statements also hold for the completed measures. Every
+nonempty open set in $X$ has positive volume.
+\end{lemma}
+\uses{Proposition~\ref{sc:coarea:volume}(i)--(iii);
+\mathlib{IsCompact.exists_isMinOn}, \mathlib{IsCompact.exists_isMaxOn};
+\newline\mathlib{FiniteDimensional.proper_real}, \mathlib{isCompact_sphere},
+\mathlib{IsCompact.prod};\newline
+\mathlib{TopologicalSpace.isOpen_iUnion_countable}.}
+\begin{proof}
+For $d>0$, Proposition~\ref{sc:coarea:volume}(i)--(iii) applies to
+the positive-definite $h$ and gives the Borel formula, local
+integration of nonnegative Borel functions, and the finiteness
+assertions. For a nonempty compact $K\subset D$, apply the extrema
+theorems to $\rho$ on $K$ and to $(y,\xi)\mapsto h^{ij}(y)\xi_i\xi_j$
+on $K$ times the Euclidean unit sphere. The sphere is compact
+in the proper finite-dimensional real space and nonempty since
+$d>0$. Its product with $K$ is compact and nonempty. The functions are continuous and strictly positive,
+so their attained minima are positive. Homogeneity in $\xi$ gives
+the stated norm comparison. To show null-set equivalence, suppose $\int_A\rho\,dy=0$.
+Then
+$|A\cap\{\rho\ge1/j\}|\le j\int_A\rho\,dy=0$ for every $j\ge1$.
+Conversely a Lebesgue null Borel set has zero weighted integral.
+The completions add subsets of exactly the same null Borel sets.
+Use Borel representatives and positive and negative parts to use
+the formula also for completed integrable real functions.
+Every nonempty open set contains a coordinate ball of positive
+Lebesgue volume, since a ball of radius $r>0$ contains the cube
+of side $r/d$ about its centre, of measure $(r/d)^d$.
+Its volume is positive by null-set equivalence.
+For $d=0$ the charts are points and $\rho=1$ by the empty
+determinant convention. Volume is counting measure and $dy$ has
+unit mass on $\mathbb R^0$. The singleton chart cover has a countable
+subcover by second countability and the open union theorem. A compact
+subset is finite by compactness applied to its singleton cover.
+The norm comparison has only the zero covector in this case.
+\end{proof}
+
+\begin{lemma}[Density of smooth cotangent tests]
+\label{st:fd006-1:cotangent-density}
+For a manifold $(X,h)$ as in Lemma~\ref{st:fd006-1:chart-volume},
+the a.e.\ classes of $C^\infty_c(X;T^*X)$ with norm from $h^{-1}$
+form a dense subspace of $L^2(\mu_h;T^*X)$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd006-1:chart-volume}, \ref{st:fd006-1:measurable-frame},
+\ref{st:fourier:test-separation}, \ref{st:fe006-1:pairings}(1);
+item~\ref{st:hilbert-a:bg-orthogonal-complement};
+\newline\mathlib{TopologicalSpace.isOpen_iUnion_countable}.}
+\begin{proof}
+By Lemma~\ref{st:fd006-1:chart-volume}, $\mu_h$ is $\sigma$-finite
+and finite on compact sets. The smooth rank-$d$ bundle $T^*X$
+has the smooth positive fibre metric $h^{-1}$, so
+Lemma~\ref{st:fd006-1:measurable-frame} gives a real Hilbert space
+with the stated fibre integral. Smooth compactly supported tests
+are measurable and have bounded norm on their compact supports,
+so belong to this space. Linear combinations remain smooth with
+support in the finite union of the supports, giving a subspace.
+In dimension zero all fibres are zero. Otherwise let $b$ be
+orthogonal to this subspace and take a measurable representative.
+For a coordinate chart $y:W\to D$, an index $i\in\{1,\ldots,d\}$,
+and $\psi\in C^\infty_c(D;\mathbb R)$, take on $W$ the test
+$(\psi\circ y)h^\flat\partial_{y^i}$ and extend by zero. Its
+support is contained in the compact inverse image of
+$\operatorname{supp}\psi$, a closed subset of $X$ contained in $W$.
+Thus the extension is smooth also off $W$. Orthogonality gives
+\[
+ 0=\int_{W}\langle b,(\psi\circ y)h^\flat\partial_{y^i}\rangle_{h^{-1}}
+                    \,d\mu_h=\int_D b_i\psi\rho\,dy .
+\]
+Here $b_i$ is the $i$th component in this chart. On any nonempty
+compact $K\subset D$, Lemma~\ref{st:fd006-1:chart-volume} gives
+$C,M>0$ with $|b_i|\le C|b|_{h^{-1}}$ and $\rho\le M$. Hence
+\[
+ \int_K |b_i\rho|^2\,dy
+ \le C^2M\int_{y^{-1}(K)} |b|_{h^{-1}}^2\,d\mu_h
+ \le C^2M\|b\|_2^2 .
+\]
+The constant one is in $L^2(K,dy)$ since $K$ is bounded.
+Lemma~\ref{st:fe006-1:pairings}(1) at $p=q=2$ on $K$ gives
+$b_i\rho\in L^1(K,dy)$. The empty compact set contributes zero.
+Apply test separation with scalar target and dimension $d\ge1$ to
+get $b_i\rho=0$ a.e.\ on $D$. Positivity of $\rho$ and the local
+null-set equivalence give $b=0$ a.e.\ on $W$ by the finite union
+over indices. The open chart cover has a countable subcover by
+the cited union theorem, so $b=0$ a.e.\ on $X$. Apply the
+orthogonal-complement criterion to the test subspace.
+\end{proof}

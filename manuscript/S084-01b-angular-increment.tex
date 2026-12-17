@@ -1,0 +1,270 @@
+\subsection{A trace-H\"older freezing lemma for tangential first derivatives}
+\label{repair:initial-dd:trace-freeze}
+
+\begin{lemma}[Angular increments with weak Cartesian derivatives]
+\label{st:fm084-1:angular-increment}
+Let $E_0$ be a finite-dimensional real or complex inner-product space
+and let $v:\mathbb R^3\times\mathbb S^2\to E_0$ be continuous with
+continuous angular differential. For each unit angular vector $e$,
+assume $d_\omega v(\cdot,\omega)[e]\in H^1(dx;E_0)$ and
+$\|\partial_x d_\omega v(\cdot,\omega)[e]\|_2\le M_1$ with
+$M_1\ge0$ independent of $(\omega,e)$. Then the weak Cartesian
+gradient of $v(\cdot,\omega)-v(\cdot,\nu)$ belongs to $L^2(dx)$
+and has norm at most $\frac\pi2 M_1|\omega-\nu|$.
+If also $\|d_\omega v(\cdot,\omega)[e]\|_2\le M_0$ uniformly,
+the increment itself has $L^2$ norm at most
+$\frac\pi2M_0|\omega-\nu|$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm078-1:round-caps} (unit-speed arc and chord bound);
+ Lemma~\ref{st:fm004-1:mixed-integral} ($L^2$ integral bound);
+ Lemma~\ref{st:xb-084:product-norms} (integrability and Cauchy--Schwarz);
+ Definition~\ref{st:fourier:conventions}(1),(5) (classes and weak derivative);
+ Proposition~\ref{sc:fourier:hilbert-spaces}(a),(e) (density and $H^1$)
+ and Lemma~\ref{st:fd004-1:real-sobolev} (real derivatives).}
+\begin{proof}
+For coincident endpoints both differences are zero. Otherwise
+take the unit-speed arc $\eta:[0,T]\to\mathbb S^2$ from $\nu$
+to $\omega$ given by Lemma~\ref{st:fm078-1:round-caps}, so
+$T\le(\pi/2)|\omega-\nu|$. The arc extends smoothly past its
+endpoints. By the chain rule, $t\mapsto v(x,\eta(t))$ has
+derivative $w(x,t)=d_\omega v(x,\eta(t))[\dot\eta(t)]$, continuous
+and integrable on $[0,T]$ for each $x$. Thus
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt}
+gives the increment as $\int_0^T w(x,t)\,dt$. The derivative
+is continuous on $\mathbb R^3\times[0,T]$, hence strongly measurable
+by \mathlib{Measurable.stronglyMeasurable} in the finite-dimensional
+target. Both measures are $\sigma$-finite. If $M_0$ is supplied,
+apply Lemma~\ref{st:fm004-1:mixed-integral} with $p=2$, $B=E_0$,
+$dx$ and restricted $dt$. Its mixed integral is at most $TM_0$
+since $|\dot\eta|=1$. The Bochner integral agrees a.e. with the
+pointwise integral, which proves the function bound.
+For the derivative, test the integral against $-\operatorname{div}\psi$,
+where $\psi\in C^\infty_c(\mathbb R^3;E_0^3)$, with the real
+inner product in the complex case. The integrand is continuous
+and supported on the compact product of the test support with
+$[0,T]$. Thus it is integrable and \mathlib{MeasureTheory.integral_prod}
+and \mathlib{MeasureTheory.integral_prod_symm} allow both orders.
+For each $t$ the Cartesian weak derivative exists by the $H^1$
+characterization in Proposition~\ref{sc:fourier:hilbert-spaces}(e)
+for complex targets and Lemma~\ref{st:fd004-1:real-sobolev} for real
+targets, with the three slots using the square-sum product norm.
+Sum the weak identities tested against the real coordinates of
+$\psi$ in a real orthonormal basis. Lemma~\ref{st:xb-084:product-norms}
+at $p=2$ applies to the $L^2$ gradient and the compact smooth test,
+so for every $t$,
+\[
+ \begin{aligned}
+ \left|\int_{\mathbb R^3}
+   \langle w(x,t),-\operatorname{div}\psi(x)\rangle\,dx\right|
+ &=\left|\int_{\mathbb R^3}
+     \langle\partial_x w(\cdot,t),\psi\rangle\,dx\right|\\
+ &\le M_1\|\psi\|_2 .
+ \end{aligned}
+\]
+Only the left side needs to be measurable in $t$.
+Integrating in $t$ bounds the increment functional on compact
+smooth tests by $TM_1\|\psi\|_2$. Proposition~\ref{sc:fourier:hilbert-spaces}(a)
+at $s=0$ gives density in the unweighted $L^2$ space for complex
+targets. For real $E_0^3$ approximate in its complexification and
+take real parts, which preserve smooth compact support and do
+not increase the error. Along an approximating
+test sequence the scalar functional values are Cauchy by the same
+bound on differences. Taking their limit extends the functional
+over the reals, independently of the sequence, with norm at most
+$TM_1$. Its vector from \mathlib{InnerProductSpace.toDual} has
+norm at most $TM_1$. Taking $\psi$ with a single spatial and
+target component times an arbitrary real test identifies each
+component of this vector with the weak derivative of the increment
+in the convention of Definition~\ref{st:fourier:conventions}(5).
+\end{proof}
+
+\begin{lemma}[Euclidean $H^1$ bound in $L^4$]
+\label{st:fm084-1:sobolev-four}
+For $v\in H^1(\mathbb R^3;E_0)$ with $E_0$ a finite-dimensional
+real or complex inner-product space, $\|v\|_{L^4(dx)}\le
+(4/\sqrt3)^{3/4}\|v\|_{H^1(dx)}$.
+\end{lemma}
+\uses{Proposition~\ref{sc:fourier:hilbert-spaces}(e) ($H^1$ norm);
+ Corollary~\ref{st:fourier:H1-L6} (weak $H^1$ embedding).}
+\begin{proof}
+If $E_0$ is real, apply the entire estimate in its complexification.
+The real inclusion preserves pointwise length and the Fourier
+$H^1$ norm by definition. Thus it suffices to treat the complex
+case, where the $H^1$ characterization verifies the hypotheses of
+Corollary~\ref{st:fourier:H1-L6}, giving the finite $L^6$ bound.
+Apply Cauchy--Schwarz to $|v|$ and $|v|^3$ in $L^2(dx)$:
+\[
+ \|v\|_4^4\le\|v\|_2\|v\|_6^3
+ \le (4/\sqrt3)^3\|v\|_2\|\partial_x v\|_2^3
+ \le (4/\sqrt3)^3\|v\|_{H^1}^4 .
+\]
+Taking fourth roots gives the estimate, including $v=0$.
+\end{proof}
+
+\begin{lemma}[Trace--H\"older freezing]\label{st:initial-dd:holder}
+Let $0<\beta<\frac12$, $m\in\mathbb N$, $m\ge1$ and
+$E_0=\mathbb R^m$ or $\mathbb C^m$ with its Euclidean norm.
+Let $\Gamma\subset\mathbb R^3$ be a $C^1$ embedded surface
+with Borel area measure $\mu_\Gamma$ such that for some
+$C_{\Gamma,\beta}\ge0$ restriction to $\Gamma$ satisfies
+\[
+\text{(T$_\beta$)}\qquad \|F\|_{L^2(\Gamma,\mu_\Gamma)}\le C_{\Gamma,\beta}\|F\|_{H^{1-\beta}(\mathbb R^3)}\qquad(F\in C^\infty_c(\mathbb R^3;\mathbb R)),
+\]
+with $dx$ in the ambient Fourier norm of
+Definition~\ref{st:fourier:Hs-def}. Write $F|_\Gamma$ for the
+componentwise trace on $H^{1-\beta}(\mathbb R^3;E_0)$,
+the unique bounded extension into $L^2(\Gamma,\mu_\Gamma;E_0)$
+of the restriction on smooth compactly supported tests. Let
+$G:\mathbb S^2\to H^1(\mathbb R^3;E_0)$ and $M\ge0$ satisfy
+\[
+ \sup_{\omega\in\mathbb S^2}\|G_\omega\|_{H^1(\mathbb R^3)}\le M,\qquad
+ \|G_\omega-G_\nu\|_{L^2(\mathbb R^3)}\le M|\omega-\nu|\qquad(\omega,\nu\in\mathbb S^2).
+\]
+Then for all $\omega,\nu\in\mathbb S^2$
+\begin{equation}
+ \|(G_\omega-G_\nu)|_\Gamma\|_{L^2(\Gamma,\mu_\Gamma)}
+ \le 2C_{\Gamma,\beta}M|\omega-\nu|^\beta .
+ \label{repair:initial-dd:holder-trace}
+\end{equation}
+For a family of such surfaces and measures with a common constant
+$C_\beta$, the estimate is uniform with $2C_\beta$. If the empty
+surface is included, its restriction is the zero map.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:Hs-def} (completion and Fourier realization);
+ Proposition~\ref{sc:fourier:hilbert-spaces}(b),(d) (density and inclusion);
+ Proposition~\ref{sc:fourier:embedding}(c) (interpolation).}
+\begin{proof}
+Apply (T$_\beta$) to each scalar test component (to the real and
+imaginary parts when needed) and sum squares. The norm on the
+target is the Euclidean square-sum $L^2(\Gamma,\mu_\Gamma;E_0)$
+norm. On the input side the component squares also sum to the
+squared Fourier norm. Indeed conjugation sends $\widehat f(\xi)$
+to $\overline{\widehat f(-\xi)}$ in the Fourier formula for the
+conjugate test, hence preserves the norm by evenness of the weight.
+The parallelogram identity applied to $f,\overline f$ gives
+\[
+  \|\Re f\|_{H^{1-\beta}}^2+\|\Im f\|_{H^{1-\beta}}^2
+       =\|f\|_{H^{1-\beta}}^2.
+\]
+Conjugation extends isometrically by completion, so taking real
+parts of complex approximants gives density for the real space too.
+Thus the trace is a linear map of norm at most $C_{\Gamma,\beta}$.
+Extend it by taking the $L^2(\Gamma)$ limit along any sequence of
+smooth compactly supported approximants in $H^{1-\beta}$.
+Density gives such sequences, and (T$_\beta$) bounds differences
+of the traces by differences of the approximants. This proves
+existence, independence of the sequence, and the same norm bound.
+Put $F=G_\omega-G_\nu$. If $M=0$ or $\omega=\nu$ then $F=0$ as
+an $L^2$ class, hence in $H^1$ by the injective identification
+in Definition~\ref{st:fourier:Hs-def}(3). In that case the
+linear trace of $F$ is zero. Otherwise the Fourier realization
+of $F$ is in both weighted $L^2$ spaces for exponents $0,1$ by
+Proposition~\ref{sc:fourier:hilbert-spaces}(d) and the $H^1$ norm.
+The interpolation weight $\vartheta=1-\beta$ lies strictly inside
+$(0,1)$. Therefore
+\[
+ \|F\|_{H^{1-\beta}}\le\|F\|_2^\beta\|F\|_{H^1}^{1-\beta}
+ \le (M|\omega-\nu|)^\beta(2M)^{1-\beta}
+ \le 2M|\omega-\nu|^\beta .
+\]
+The first inequality is \eqref{sc:fourier:interpolation} for
+$s_0=0$ and $s_1=1$; the second uses the two given bounds and the
+triangle inequality. Apply the norm bound of the extension on
+each surface. On the empty surface the target is the zero space,
+so the extension and estimate also hold there.
+\end{proof}
+
+\begin{lemma}[Tangential gradients satisfy the freezing hypotheses]\label{st:initial-dd:tangential}
+Let $g$ be a $C^2$ metric on $\mathbb R^3$, independent of $\omega$, with $\frac12|V|_{\mathrm{Eucl}}^2\le g(V,V)\le2|V|_{\mathrm{Eucl}}^2$ and Christoffel symbols $\Gamma^i_{jk}$ in the Cartesian coordinates. Let $u\in C^3(\mathbb R^3\times\mathbb S^2;\mathbb R)$ with
+$d_xu\ne0$, and let $f$ be real or complex, jointly $C^1$ with
+$f(\cdot,\omega)\in C^2$ for every $\omega$. Assume
+$d_\omega f(\cdot,\omega)[e]\in H^1(dx)$ for each unit angular
+vector $e$. Here $N,\nabla_P$ are defined from $u(\cdot,\omega)$ by
+Definition~\ref{st:initial-dd:setting}(1), $d_\omega$ acts on
+Cartesian components and the mixed derivative is weak in $x$.
+Fix $C_1\ge1$ and let $E\ge0$. Assume for all $\omega$
+\begin{align*}
+&\|\nabla f\|_{L^2}+\|\nabla f\|_{L^4}+\|\nabla_P\nabla f\|_{L^2}+\|\nabla d_\omega f\|_{L^2}\le E,\\
+&\|\nabla N\|_{L^4}+\|\Gamma\|_{L^4}+\|d_\omega N\|_{L^\infty}\le C_1,
+\end{align*}
+where tensor norms use $g$ (the round norm on angular indices),
+and $L^p=L^p(\mathbb R^3,\mu_g)$. The mixed bound may equivalently
+be given directionwise at the expense of the fixed angular
+dimension. There exists $C$ depending only on $C_1$, independent of
+$f,E$, such that the Cartesian components $G_\omega$ of
+$\nabla_P f(\cdot,\omega)$ satisfy
+\[
+\sup_\omega\|G_\omega\|_{H^1(\mathbb R^3)}\le CE,\qquad \|G_\omega-G_\nu\|_{L^2(\mathbb R^3)}\le CE|\omega-\nu| .
+\]
+The $H^1$ and $L^2$ output norms use Cartesian components and $dx$.
+\end{lemma}
+\uses{Lemma~\ref{st:initial-dd:normal} (projection);
+ Lemmas~\ref{st:fm005-1:classical-weak} (classical partials)
+ and \ref{st:fourier:vector-distributions}(a),(b) (uniqueness and real subspace);
+ Lemma~\ref{st:xb-084:product-norms} (products in $L^2$);
+ Lemma~\ref{st:fm084-1:angular-increment} (weak angular increment);
+ Proposition~\ref{sc:fourier:hilbert-spaces}(e) ($H^1$ norm);
+ Lemma~\ref{st:fm078-1:round-caps} (angular arc).}
+\begin{proof}
+Use a real component if $f$ is complex. Each input bound holds
+for either component since real and imaginary projections are
+contractions and commute with the real weak identities. Combining
+the two output bounds costs at most $\sqrt2$.
+The Hessian has entries
+$\partial_i\partial_jf-\sum_k\Gamma^k_{ij}\partial_kf$, symmetric
+by \mathlib{ContDiffAt.isSymmSndFDerivAt} for the $C^2$ slice
+and by the Christoffel formula.
+The following computation is at a spatial point for a real tangent
+vector $V$. In the tensor bound, sum over three orthonormal choices
+of $V$ and use the square-sum convention. Ellipticity gives
+$2^{-3/2}dx\le d\mu_g\le 2^{3/2}dx$ and bounds the conversions
+between the finitely many Cartesian and metric components.
+\begin{align*}
+\nabla_V(\nabla_Pf)&=\nabla_V\nabla f-V(Nf)N-(Nf)\nabla_VN &&\nabla_Pf=\nabla f-(Nf)N\\
+&=\Pi(\nabla_V\nabla f)-(\nabla_VN\cdot\nabla_Pf)N-(Nf)\nabla_VN &&V(Nf)=\nabla^2f(V,N)+\nabla_VN\cdot\nabla f\\
+|\Pi(\nabla_V\nabla f)|&=\sup_{W\perp N,|W|=1}|\nabla^2f(W,V)|\le|\nabla_P\nabla f|\,|V| &&\nabla^2f\ \text{symmetric}\\
+|\nabla(\nabla_Pf)|&\le C\bigl(|\nabla_P\nabla f|+2|\nabla N|\,|\nabla f|\bigr)\\
+\partial_jG^i&=(\nabla_j\nabla_Pf)^i-\Gamma^i_{jk}G^k\\
+\|\partial G_\omega\|_{L^2}&\le C\bigl(\|\nabla_P\nabla f\|_{L^2}+\|\nabla N\|_{L^4}\|\nabla f\|_{L^4}+\|\Gamma\|_{L^4}\|\nabla f\|_{L^4}\bigr) &&\text{H\"older}\\
+\|G_\omega\|_{L^2}&\le C\|\nabla f\|_{L^2}.
+\end{align*}
+Here the products use Lemma~\ref{st:xb-084:product-norms} at $p=4$
+on the continuous lengths with measure $\mu_g$.
+By Lemma~\ref{st:fm005-1:classical-weak} at $m=1$ the classical
+partials of the $C^1$ fields $G_\omega$ and $f_\omega-f_\nu$
+are weak partials. The preceding bounds therefore give the $H^1$
+estimate by Proposition~\ref{sc:fourier:hilbert-spaces}(e) in the
+complexification and Lemma~\ref{st:fourier:vector-distributions}(b).
+
+For any angular differential $A$ and round orthonormal basis
+$(e_1,e_2)$, Cauchy--Schwarz gives
+\[
+ |A[e]|^2\le |e|^2\sum_{j=1}^2 |A[e_j]|^2 .
+\]
+Contract the weak mixed derivative this way and convert to $dx$
+and Cartesian partials to obtain $M_1\le CE$ for
+Lemma~\ref{st:fm084-1:angular-increment} with $v=f$. Joint $C^1$
+and the assumed directional $H^1$ membership give its other
+hypotheses. Its weak increment derivative equals the classical one
+a.e.\ by Lemma~\ref{st:fourier:vector-distributions}(a) applied to
+their locally integrable difference. Raising with the same $g^{-1}$
+at both endpoints gives
+$\|\nabla f_\omega-\nabla f_\nu\|_{L^2}\le CE|\omega-\nu|$.
+For each fixed direction the bound on $d_\omega N$ holds everywhere
+in $x$ by continuity and positive measure of open balls. Thus at
+each $x$ the $C^1$ map $N(x,\cdot)$ into $(\mathbb R^3,g_x)$ has
+tangent operator norm of its differential at most $C_1$ by the
+same contraction. Lemma~\ref{st:fm078-1:round-caps} now gives
+$\|N_\omega-N_\nu\|_\infty\le (\pi/2)C_1|\omega-\nu|$.
+For $N^\flat(V)=g(N,V)$, the difference
+\[
+ N_\omega\otimes N_\omega^\flat-N_\nu\otimes N_\nu^\flat
+ =(N_\omega-N_\nu)\otimes N_\omega^\flat+
+   N_\nu\otimes(N_\omega^\flat-N_\nu^\flat)
+\]
+has norm at most $2|N_\omega-N_\nu|$. Consequently
+$G_\omega-G_\nu$ has norm bounded in $L^2$ by the sum of the gradient
+increment bound and $\|\Pi_\omega-\Pi_\nu\|_\infty
+\|\nabla f_\nu\|_2$. With $\|\nabla f_\nu\|_2\le E$ this proves
+the second bound after conversion to Cartesian $L^2(dx)$.
+\end{proof}

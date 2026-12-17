@@ -1,0 +1,323 @@
+\subsection{The coordinate metric measure really is independent of charts}
+
+\begin{lemma}[Overlap identity]\label{st:coarea:overlap}
+Let $M$ be a smooth manifold of dimension $m$ with a metric $g$.
+Allow both smooth and $C^1$ coordinates here. A $C^1$ coordinate
+map $x$ is a $C^1$ diffeomorphism of an open $U\subset M$ onto an
+open subset of $\mathbb R^m$, with regularity in the smooth atlas.
+At $p\in U$ use the basis $D(x^{-1})(x(p))e_i$ to define the
+components $g^x_{ij}(p)$ and put
+\[
+ \rho_x=|\det(g^x_{ij})|^{1/2}\circ x^{-1}\colon x(U)\to(0,\infty).
+\]
+Let $(U,x)$ and $(V,y)$ be two such coordinate systems and let
+$F\colon M\to[0,\infty]$ be Borel with $F=0$ outside $U\cap V$. Then
+\[
+ \int_{x(U)}F(x^{-1}(\xi))\,\rho_x(\xi)\,d\xi=\int_{y(V)}F(y^{-1}(\eta))\,\rho_y(\eta)\,d\eta .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:coarea:conventions}(C1),(C3) (metric and integrals);
+Remark~\ref{st:coarea:background}(\ref{bg:029:1},
+\ref{st:coarea:bg-spherical-calculus},\ref{st:coarea:bg-spherical-compactness})
+(nonnegative substitution, chain rule, determinants and Borel extension);
+\mathlib{OrthonormalBasis.addHaar_eq_volume} (Euclidean volume);
+\mathlib{HasFDerivAt.hasFDerivWithinAt} (restriction of derivatives).}
+\begin{proof}
+Use $E=\mathbb R^m$ with Borel Lebesgue volume, the additive
+Haar measure of the standard orthonormal basis. The sets
+$S=x(U\cap V)$ and $S'=y(U\cap V)$ are open, hence Borel.
+On $S$ put $\Phi=y\circ x^{-1}$ and $J=D\Phi$, and set both
+maps to zero off $S$ (the zero linear map for $J$).
+The transition is a $C^1$ bijection onto $S'$ with inverse
+$x\circ y^{-1}$. At each $\xi\in S$ the extension agrees locally
+with the transition, so $J(\xi)$ is its derivative, also within
+$S$ by \mathlib{HasFDerivAt.hasFDerivWithinAt}.
+Differentiating $x^{-1}=y^{-1}\circ\Phi$ in smooth local coordinates
+gives $\partial_{x^i}=\sum_a J^a_i\partial_{y^a}$.
+Applying $g$ to two such vectors and using determinant multiplicativity
+and transpose invariance gives, for $\xi\in S$,
+\[
+ \bigl(g^x_{ij}(x^{-1}(\xi))\bigr)=J(\xi)^T\bigl(g^y_{ij}(x^{-1}(\xi))\bigr)J(\xi),\qquad
+ \rho_x(\xi)=|\det J(\xi)|\,\rho_y(\Phi(\xi)).
+\]
+Both densities are positive and continuous since the basis vectors
+vary continuously in smooth coordinates and $g$ is nondegenerate.
+Apply (\ref{bg:029:1}) to $(F\circ y^{-1})\rho_y$ on $S'$ extended
+by zero. This is Borel by continuity of $y^{-1}$ and $\rho_y$.
+In these nonnegative integrals the densities and the absolute
+determinant are included in $[0,\infty]$ by $\operatorname{ofReal}$.
+Thus, even for infinite integrals,
+\[
+ \begin{aligned}
+ \int_{S'}F(y^{-1}(\eta))\rho_y(\eta)\,d\eta
+ &=\int_S|\det J(\xi)|\,\rho_y(\Phi(\xi))\,F(x^{-1}(\xi))\,d\xi\\
+ &=\int_SF(x^{-1}(\xi))\,\rho_x(\xi)\,d\xi .
+ \end{aligned}
+\]
+Since $F=0$ outside $U\cap V$, the outer terms are the two sides of the claim.
+\end{proof}
+
+\begin{proposition}[Riemannian and absolute Lorentzian volume densities]
+\label{sc:coarea:volume}
+Let $M$ be a smooth manifold of dimension $m$ with a metric $g$, and $\rho_x$ as in Lemma~\ref{st:coarea:overlap}.
+\begin{enumerate}
+\item[(i)] There is exactly one Borel measure $\mu_g$ on $M$ such that for every chart $(U,x)$ and every Borel set $A\subset U$
+\begin{equation}\label{st:coarea:chart-measure}
+ \mu_g(A)=\int_{x(A)}\rho_x(\xi)\,d\xi ,\qquad\text{in short}\qquad d\mu_g=\sqrt{|\det(g_{ij})|}\,dx .
+\end{equation}
+\item[(ii)] For every chart $(U,x)$ and every Borel $F\colon M\to[0,\infty]$ with $F=0$ outside $U$: $\int_MF\,d\mu_g=\int_{x(U)}F(x^{-1}(\xi))\rho_x(\xi)\,d\xi$. If $(U_j,x_j)_{j\ge1}$ are charts with $\bigcup_jU_j=M$ and $E_j=U_j\setminus\bigcup_{i<j}U_i$, then $\int_MF\,d\mu_g=\sum_j\int_{x_j(E_j)}F(x_j^{-1}(\xi))\rho_{x_j}(\xi)\,d\xi$ for every Borel $F\ge0$.
+\item[(iii)] $\mu_g(K)<\infty$ for every compact $K\subset M$, and $\mu_g$ is $\sigma$-finite.
+\item[(iv)] If $M=\mathbb R^m$ with the identity chart and $g_{ij}=\delta_{ij}$, then $\mu_g$ is Lebesgue measure.
+\item[(v)] Let $S\subset M$ be an embedded submanifold of dimension $k\ge1$ such that $g_S$ (Definition~\ref{st:coarea:conventions}~(C2)) is nondegenerate at every point of $S$; this holds if $g$ is Riemannian. Then (i)--(iii) hold for $(S,g_S)$. Its measure $\mu_S=\mu_{g_S}$ can be pushed forward to $M$ by
+the continuous inclusion, giving $A\mapsto\mu_S(A\cap S)$
+for Borel $A\subset M$. The empty submanifold has the zero measure.
+\end{enumerate}
+\end{proposition}
+\uses{Lemma~\ref{st:coarea:overlap} (equality of the chart integrals on overlaps); Definition~\ref{st:coarea:conventions}~(C1), (C2);
+Remark~\ref{st:coarea:background}(\ref{st:coarea:bg-spherical-compactness},
+\ref{st:coarea:bg-spherical-convergence},\ref{st:coarea:bg-localization});
+\mathlib{Mathlib.MeasureTheory.Measure.WithDensity} (weighted
+coordinate measures); \mathlib{Mathlib.MeasureTheory.Measure.Map}
+(pushforward); \mathlib{MeasureTheory.Measure.sum_apply}
+(countable sum of measures).}
+\begin{proof}
+Step 1 (construction). Select a countable chart cover $(U_j,x_j)$ by
+(\ref{st:coarea:bg-localization}). A finite cover may be used
+as a finite sequence or padded with empty chart domains.
+For $M=\emptyset$, use the empty sum, giving the zero measure. The sets $E_j=U_j\setminus\bigcup_{i<j}U_i$ are Borel, pairwise disjoint, and $\bigcup_jE_j=M$. For Borel $A\subset M$ put
+\[
+ \mu_g(A)=\sum_{j\ge1}\int_{x_j(A\cap E_j)}\rho_{x_j}(\xi)\,d\xi .
+\]
+For $M\ne\emptyset$ fix $p_0\in M$. Extend $x_j^{-1}$ to
+$\mathbb R^m$ by $p_0$ and $\rho_{x_j}$ by zero off $x_j(U_j)$.
+These extensions are Borel by continuity on the open chart
+image and (\ref{st:coarea:bg-spherical-compactness}). The set
+$x_j(E_j)$ is Borel by the chart homeomorphism. Weight Lebesgue
+measure restricted to this set by $\operatorname{ofReal}\rho_{x_j}$
+and push forward by the extended inverse. Its preimage of $A$
+intersected with $x_j(E_j)$ is exactly $x_j(A\cap E_j)$, so the
+summand is the value of this measure on $A$. The displayed formula
+is therefore evaluation of the countable sum of these measures.
+
+Step 2 (chart values). Let $(U,x)$ be a chart and $A\subset U$ Borel. Since $A\cap E_j\subset U\cap U_j$, Lemma~\ref{st:coarea:overlap} with $F=\mathbf 1_{A\cap E_j}$ gives $\int_{x_j(A\cap E_j)}\rho_{x_j}=\int_{x(A\cap E_j)}\rho_x$. Summing over $j$ and using countable additivity of $B\mapsto\int_{x(B)}\rho_x$ on the disjoint sets $A\cap E_j$,
+\[
+ \mu_g(A)=\sum_j\int_{x(A\cap E_j)}\rho_x\,d\xi=\int_{x(A)}\rho_x\,d\xi .
+\]
+Step 3 (uniqueness). If $\nu$ is a Borel measure satisfying \eqref{st:coarea:chart-measure}, then $\nu(A)=\sum_j\nu(A\cap E_j)=\sum_j\int_{x_j(A\cap E_j)}\rho_{x_j}=\mu_g(A)$. In particular $\mu_g$ does not depend on the cover, the partition or the choice of charts within the
+smooth structure.
+
+Step 4 ((ii)). The first formula holds for indicators by (i), for simple functions by linearity, and for Borel $F\ge0$ by monotone convergence. The second follows from $\mu_g=\sum_j\mu_g(\cdot\cap E_j)$ (Step~1) and the first formula applied to $F\mathbf 1_{E_j}$.
+
+Step 5 ((iii)). For $p\in K$ choose a chart $(U_p,x_p)$ and $r_p>0$ with $\overline{B(x_p(p),2r_p)}\subset x_p(U_p)$; finitely many of the sets $x_p^{-1}(B(x_p(p),r_p))$ cover $K$, and by (i), with $D_p=\overline{B(x_p(p),r_p)}$,
+\[
+ \mu_g(x_p^{-1}(D_p))\le (\max_{D_p}\rho_{x_p})\,|D_p|<\infty .
+\]
+The density is continuous on $D_p$ and $D_p$ is compact and
+bounded, so both factors are finite by
+(\ref{st:coarea:bg-spherical-compactness}). Finite subadditivity
+bounds $\mu_g(K)$. Each chart image is covered by countably many
+closed balls contained in it by (\ref{st:coarea:bg-localization}).
+Their inverse images in the countable atlas are compact and cover
+$M$, proving $\sigma$-finiteness.
+
+Step 6 ((iv)). For the identity chart $\rho=1$.
+
+Step 7 ((v)). $S$ is Hausdorff and second countable as a subspace of $M$, the slice charts form a $C^\infty$ atlas of $S$ (Definition~\ref{st:coarea:conventions}~(C2)), and the components of $g_S$ in these charts are restrictions of components of $g$, hence $C^\infty$. If $g$ is positive definite, so is its restriction to $T_qS$. Steps~1--5 apply to $(S,g_S)$. The inclusion is continuous for the
+subspace topology; its preimage of $A$ is $A\cap S$, giving the
+stated pushforward. All assertions hold for the empty subspace
+with the zero measure.
+\end{proof}
+
+\subsection{A regular level and its exact lapse factor}
+
+\begin{lemma}[Adapted charts]\label{st:coarea:foliation-chart}
+Let $M$ be a smooth manifold of dimension $m\ge2$, $\mathcal U\subset M$ open, $1\le k\le m-1$, and $u_1,\dots,u_k\in C^\infty(\mathcal U)$ such that $du_1(p),\dots,du_k(p)$ are linearly independent for every $p\in\mathcal U$.
+\begin{enumerate}
+\item[(i)] Every $p\in\mathcal U$ lies in a chart $(V,z)$ of $M$ with $V\subset\mathcal U$ and $z=(u_1,\dots,u_k,y^1,\dots,y^{m-k})$ on $V$ (an \emph{adapted chart}).
+\item[(ii)] For every $c\in\mathbb R^k$ the set $Z_c=\{q\in\mathcal U:u_i(q)=c_i,\ i=1,\dots,k\}$ is empty or an embedded submanifold of dimension $m-k$. For every adapted chart $(V,z)$ the set
+$W_c=\{y\in\mathbb R^{m-k}:(c,y)\in z(V)\}$ is open.
+If $V\cap Z_c$ is nonempty then $y|_{V\cap Z_c}$ is a chart of $Z_c$
+with image $W_c$, and its coordinate vector fields are the restrictions of
+$\partial_{y^A}$. At $p\in Z_c$,
+$T_pZ_c=\bigcap_{i=1}^k\ker du_i(p)$.
+\end{enumerate}
+\end{lemma}
+\uses{\mathlib{Module.Basis.extend} (completion of independent
+covectors); Definition~\ref{st:coarea:conventions}~(C1), (C2);
+Remark~\ref{st:coarea:background}(\ref{st:coarea:bg-inverse})
+(local inverse of the coordinate map).}
+\begin{proof}
+(i) Let $(V_0,x)$ be a chart about $p$ inside $\mathcal U$.
+The rows $D(u_i\circ x^{-1})(x(p))$ are independent covectors
+by the hypothesis and the invertible coordinate identification.
+Complete them to a basis of the dual of $\mathbb R^m$ using
+\mathlib{Module.Basis.extend} on the set of these covectors.
+They are distinct by independence, and the complete basis has
+$m$ elements by the dimension of the dual. Label the added
+linear forms $\ell_{k+1},\ldots,\ell_m$. On $x(V_0)$ set
+\[
+ \Psi(\xi)=\bigl(u_1(x^{-1}(\xi)),\ldots,u_k(x^{-1}(\xi)),
+                   \ell_{k+1}(\xi),\ldots,\ell_m(\xi)\bigr).
+\]
+Its derivative at $x(p)$ is invertible because its rows form a
+basis of the dual. It is smooth since each component is smooth.
+Background result~(\ref{st:coarea:bg-inverse}) gives an open $O'\ni x(p)$ on which $\Psi$ is injective with open image and $C^\infty$ inverse. On $V=x^{-1}(O')$, $z=\Psi\circ x$ is a homeomorphism onto $\Psi(O')$ whose transition maps with the atlas are $C^\infty$; by maximality of the atlas it is a chart, and $z^i=u_i$ for $i\le k$.
+
+(ii) If $q\in Z_c$ and $(V,z)$ is an adapted chart at $q$, then $z(V\cap Z_c)=z(V)\cap(\{c\}\times\mathbb R^{m-k})$, so $(V,z)$ is a slice chart (Definition~\ref{st:coarea:conventions}~(C2)) and $y|_{V\cap Z_c}$ is one of the charts of $Z_c$, with image $W_c$, open because $z(V)$ is open. Its coordinate curves are the curves $y^A\mapsto z^{-1}(c,y)$, whose velocities are $\partial_{y^A}$.
+If $W_c$ is empty there is no chart to use on this intersection.
+If $p\in V\cap Z_c$, these coordinate vectors span the tangent
+of $Z_c$. In the ambient chart $du_i=dz^i$, so their span is
+exactly the intersection of the displayed kernels.
+\end{proof}
+
+\begin{lemma}[Block elimination]\label{st:coarea:block}
+Let $p,q\ge1$ and let
+\[
+ G=\begin{pmatrix}A&W^T\\W&Q\end{pmatrix}
+\]
+be a real symmetric invertible $(p+q)\times(p+q)$ matrix with $A$ of size $p\times p$, $Q$ of size $q\times q$ invertible, $W$ of size $q\times p$. Then $S=A-W^TQ^{-1}W$ is invertible,
+\[
+ \det G=\det Q\cdot\det S ,
+\]
+and the upper left $p\times p$ block of $G^{-1}$ is $S^{-1}$.
+\end{lemma}
+\uses{\mathlib{Mathlib.LinearAlgebra.Matrix.Determinant.Basic}
+(determinants of products, transposes and block triangular matrices);
+\mathlib{Mathlib.LinearAlgebra.Matrix.NonsingularInverse}
+(invertibility and determinant).}
+\begin{proof}
+Let $P=\begin{pmatrix}I_p&-W^TQ^{-1}\\0&I_q\end{pmatrix}$,
+so $\det P=\det I_p\det I_q=1$ by the block triangular formula and $P^T=\begin{pmatrix}I_p&0\\-Q^{-1}W&I_q\end{pmatrix}$ ($Q$ symmetric). Then
+\[
+ PG=\begin{pmatrix}S&0\\W&Q\end{pmatrix},\qquad PGP^T=\begin{pmatrix}S&0\\0&Q\end{pmatrix}.
+\]
+Taking determinants gives $\det G=\det S\det Q$;
+$\det G\ne0$ implies $\det S\ne0$. The inverse formulas
+apply since $P,G,S,Q$ are now all invertible, giving
+\[
+ G^{-1}=P^T\begin{pmatrix}S^{-1}&0\\0&Q^{-1}\end{pmatrix}P
+ =\begin{pmatrix}S^{-1}&-S^{-1}W^TQ^{-1}\\-Q^{-1}WS^{-1}&Q^{-1}+Q^{-1}WS^{-1}W^TQ^{-1}\end{pmatrix}.
+\]
+\end{proof}
+
+\begin{lemma}[The density in an adapted chart]\label{st:coarea:level-density}
+Let $M$ be a smooth manifold of dimension $m\ge2$ with a metric $g$, $1\le k\le m-1$, and let $(V,(z^1,\dots,z^k,y^1,\dots,y^{m-k}))$ be a chart such that
+\[
+ \gamma=\bigl(g(\partial_{y^A},\partial_{y^B})\bigr)_{A,B\le m-k}
+\]
+is invertible at every point of $V$. At $p\in V$, let $G$ be the matrix of $g$ in this chart and
+\[
+ \Gamma=\bigl(g(\operatorname{grad}_gz^i,\operatorname{grad}_gz^j)\bigr)_{i,j\le k}.
+\]
+Then $\Gamma$ is invertible and
+$|\det G|=|\det\gamma|\,/\,|\det\Gamma|$ at every $p\in V$.
+\end{lemma}
+\uses{Lemma~\ref{st:coarea:block} ($A=(g(\partial_{z^i},\partial_{z^j}))$, $W=(g(\partial_{y^A},\partial_{z^j}))$, $Q=\gamma$); \eqref{st:coarea:gradient-pairing};
+\mathlib{Matrix.det_nonsing_inv} (determinant of the inverse).}
+\begin{proof}
+Fix $p$. In $G=\begin{pmatrix}A&W^T\\W&\gamma\end{pmatrix}$
+the block sizes are $k,m-k\ge1$, $G$ is symmetric and
+invertible by the metric hypothesis, and $\gamma$ is invertible
+by assumption. Thus Lemma~\ref{st:coarea:block} applies. By \eqref{st:coarea:gradient-pairing} with $f=z^i$, $h=z^j$ and $\partial_az^i=\delta^i_a$, the upper left $k\times k$ block of $G^{-1}$ is $(G^{ij})_{i,j\le k}=\Gamma$. Lemma~\ref{st:coarea:block}: $\Gamma=S^{-1}$ with $S=A-W^T\gamma^{-1}W$ invertible, and
+\[
+ \det G=\det\gamma\cdot\det S=\det\gamma\,/\det\Gamma .
+\]
+Taking absolute values yields the stated formula because
+$\det\Gamma\ne0$.
+\end{proof}
+
+\begin{definition}[A regular level function]\label{st:coarea:level-setting}
+Let $(M,g)$ be a smooth Riemannian manifold of dimension $n\ge2$, $\mathcal U\subset M$ open and $u\in C^\infty(\mathcal U;\mathbb R)$ with $du\ne0$ at every point of $\mathcal U$. Put
+\[
+ a=|\nabla u|_g^{-1}\in C^\infty(\mathcal U),\quad a>0,\qquad P_s=\{q\in\mathcal U:u(q)=s\}\quad(s\in\mathbb R).
+\]
+$P_s$ is empty or an embedded submanifold of dimension $n-1$ (Lemma~\ref{st:coarea:foliation-chart}, $k=1$), with the measure $\mu_{P_s}$ of the induced metric (Proposition~\ref{sc:coarea:volume}(v)); $\int_{P_s}\cdot\,d\mu_{P_s}=0$ if $P_s=\emptyset$. A \emph{foliation chart} is an adapted chart $(V,(s,y))$ for $u$: $V\subset\mathcal U$ and $s=u$ on $V$; $\Omega=(s,y)(V)$ and $W_s=\{y:(s,y)\in\Omega\}$.
+\end{definition}
+\uses{Definition~\ref{st:coarea:conventions} (gradient);
+Lemma~\ref{st:coarea:foliation-chart} (embedded levels);
+Proposition~\ref{sc:coarea:volume}(v) (induced volume);
+Remark~\ref{st:coarea:background}(\ref{st:coarea:bg-spherical-calculus})
+(smooth positive powers); \mathlib{Matrix.inv_def}
+(matrix inverse by adjugate).}
+\begin{proof}
+The metric inverse is smooth by the adjugate formula with
+nowhere-zero determinant, since the adjugate is polynomial in
+the metric components. The nonzero differential makes
+$g(\nabla u,\nabla u)$ positive, so taking its $-1/2$ power
+defines the asserted smooth function $a$.
+\end{proof}
+
+\begin{theorem}[Regular spatial coarea]
+\label{sc:coarea:regular-level}
+Let $(M,g)$ be a smooth Riemannian manifold of dimension $n\ge2$,
+$\mathcal U\subset M$ open, and $u\in C^\infty(\mathcal U;\mathbb R)$
+with $du(p)\ne0$ for every $p\in\mathcal U$. Let $P_s$, its
+induced measure, and $a=|\nabla u|_g^{-1}$ be as in
+Definition~\ref{st:coarea:level-setting}. Use $\mu_g|_{\mathcal U}$
+on the ambient open set and Lebesgue measure $ds$ on $\mathbb R$.
+\begin{enumerate}
+\item[(i)] For every Borel $F\colon\mathcal U\to[0,\infty]$ the function $s\mapsto\int_{P_s}F\,a\,d\mu_{P_s}$ is Borel on $\mathbb R$ and
+\begin{equation}
+                 d\mu_g=a\,ds\,d\mu_{P_s},
+ \qquad
+ \int_{\mathcal U}F\,d\mu_g
+       =\int_{\mathbb R}\int_{P_s}F\,a\,d\mu_{P_s}\,ds .
+ \label{sc:coarea:single-formula}
+\end{equation}
+\item[(ii)] For Borel $F\colon\mathcal U\to\mathbb C$ with $\int_{\mathcal U}|F|\,d\mu_g<\infty$: $\int_{P_s}|F|a\,d\mu_{P_s}<\infty$ for almost every $s$, and \eqref{sc:coarea:single-formula} holds.
+\item[(iii)] In particular, if $M=\mathcal U=\mathbb R^n$ with the Euclidean metric and $u\in C^\infty(\mathbb R^n)$ has $\nabla u\ne0$ everywhere, then $\int_{\mathbb R^n}F\,dx=\int_{\mathbb R}\int_{P_s}F\,|\nabla u|^{-1}\,d\mu_{P_s}\,ds$ for the level sets $P_s$ of $u$ in all of $\mathbb R^n$.
+\end{enumerate}
+\end{theorem}
+\uses{Lemma~\ref{st:coarea:foliation-chart} (foliation charts; charts $y$ of $P_s$); Lemma~\ref{st:coarea:level-density} ($k=1$, $z=u$); Proposition~\ref{sc:coarea:volume}(ii), (iv), (v) (chart formulas on $\mathcal U$ and on $P_s$); Remark~\ref{st:coarea:background}(\ref{bg:029:3},
+\ref{st:coarea:bg-spherical-compactness},
+\ref{st:coarea:bg-parameter-integral},
+\ref{st:coarea:bg-spherical-convergence},
+\ref{st:coarea:bg-localization}) (Tonelli, coordinate products, Borel extension,
+nonnegative sums and countable chart cover).}
+\begin{proof}
+Step 1 (density). In a foliation chart the lower right block
+$\gamma=(g(\partial_{y^A},\partial_{y^B}))$ is positive definite
+as the restriction of $g$ to the independent vectors $\partial_{y^A}$,
+and it is the slice metric by Lemma~\ref{st:coarea:foliation-chart}(ii).
+Lemma~\ref{st:coarea:level-density} with $k=1$ and $z=u$ gives
+$\Gamma=(|\nabla u|^2)=(a^{-2})$ and
+$\sqrt{\det G}=a\sqrt{\det\gamma}$, using $a>0$.
+Step 2 (one chart). Let $z=(s,y)$ be a foliation chart with
+domain $V$ and let $F\ge0$ be Borel and vanish outside $V$.
+On the chart image set $\hat F=F\circ z^{-1}$,
+$\hat a=a\circ z^{-1}$ and $\hat\gamma=\gamma\circ z^{-1}$.
+The product $\hat F\hat a\sqrt{\det\hat\gamma}$ is
+Borel on the open chart image. Extend the product by zero to
+$\mathbb R\times\mathbb R^{n-1}$ and $F$ by zero from $\mathcal U$
+to $M$. The Euclidean factors are second countable, so the first
+extension is product-measurable. Coordinate volume is product
+volume and both measures are $\sigma$-finite by bounded boxes.
+For each $s$ with $W_s\ne\emptyset$, $Fa$ on $P_s$ vanishes outside
+the slice chart with image $W_s$. If $W_s=\emptyset$ both the
+coordinate integral and the leaf integral vanish. Thus
+Proposition~\ref{sc:coarea:volume}(ii) on $M$ and on the nonempty
+slices, Step~1 and (\ref{bg:029:3}) give
+\begin{align*}
+ \int_{\mathcal U}F\,d\mu_g
+ &=\int_\Omega\hat F\,\hat a\,\sqrt{\det\hat\gamma}\,ds\,dy
+  =\int_{\mathbb R}\Bigl(\int_{W_s}\hat F(s,y)\,\hat a(s,y)\sqrt{\det\hat\gamma(s,y)}\,dy\Bigr)ds\\
+ &=\int_{\mathbb R}\int_{P_s}F\,a\,d\mu_{P_s}\,ds ,
+\end{align*}
+and the inner integral is Borel in $s$.
+
+Step 3 (all of $\mathcal U$). By Lemma~\ref{st:coarea:foliation-chart}(i) and second countability, countably many foliation charts $V_j$ cover $\mathcal U$; let $E_j=V_j\setminus\bigcup_{i<j}V_i$. Step~2 applies to $F\mathbf 1_{E_j}$. Summing over $j$, monotone convergence on the left and on the right (in $s$ and on each $P_s$), and $P_s=\bigcup_j(P_s\cap E_j)$ (disjoint) give
+\[
+ \int_{\mathcal U}F\,d\mu_g=\sum_j\int_{\mathbb R}\int_{P_s}F\mathbf 1_{E_j}a\,d\mu_{P_s}\,ds=\int_{\mathbb R}\int_{P_s}F\,a\,d\mu_{P_s}\,ds ,
+\]
+with a Borel inner integral (countable sum of Borel functions).
+If $\mathcal U$ is empty all the integrals and the Borel inner
+function are zero. This proves (i).
+
+Step 4 ((ii)). By (i) for $|F|$, $\int_{\mathbb R}\int_{P_s}|F|a\,d\mu_{P_s}ds<\infty$, so the inner integral of $|F|$ is finite for almost every $s$. Apply (i) to $(\operatorname{Re}F)^\pm$, $(\operatorname{Im}F)^\pm$ and combine linearly, which is legitimate wherever the inner
+absolute integral is finite. That set is Borel by (i) and its
+complement is null because its nonnegative integral is finite.
+Set the inner complex integral to zero on the complement.
+In (iii) the identity chart in Proposition~\ref{sc:coarea:volume}(iv)
+identifies $\mu_g$ with $dx$ and the Euclidean gradient with the
+one defining $a$, so (i) and (ii) yield the stated specialization.
+\end{proof}

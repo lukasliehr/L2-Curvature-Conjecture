@@ -1,0 +1,183 @@
+\begin{lemma}[Covers of compact edges]
+\label{st:fd020-1:edge-cover}
+Let $n\ge2$ and let $D\subset\mathbb R^n$ be compact and contained
+in finitely many $\sigma_i(K_i)$, with $K_i\subset\mathbb R^{n-2}$
+compact and $\sigma_i$ smooth on open neighbourhoods as in
+Definition~\ref{st:fd020-1:relative-region}. There are $L\ge1$ and
+$N\ge0$, depending only on those parametrizations and compact sets,
+such that for each $0<\epsilon\le1$ there is a cover of $D$ by at
+most $N\epsilon^{-(n-2)}$ open balls of radius $L\epsilon$ with
+centres in $D$.
+\end{lemma}
+\uses{Background items~(\ref{bg:017:1}) and
+(\ref{st:a3-linear-wave:bg-calculus})(c) (norm bound on segments).}
+\begin{proof}
+If $n=2$ take $L=1$ and centre one ball at each image point in $D$,
+using the number of parametrizations for $N$. Otherwise write
+$m=n-2>0$. Cover each $K_i$ by finitely many closed cubes
+$Q$ of positive side $a_Q$, within the open domain of $\sigma_i$:
+the interiors of all such cubes cover $K_i$ and compactness
+gives the finite selection. Choose $L_Q=\max_Q\|D\sigma_i\|$.
+For $u,w\in Q$ the segment $p(s)=u+s(w-u)$ lies in $Q$ on
+$[0,1]$. The curve $\sigma_i\circ p$ is continuous there with
+interior right derivative $H(s)=D\sigma_i(p(s))(w-u)$.
+This continuous $\mathbb R^n$-valued map is interval integrable
+by (\ref{st:a3-linear-wave:bg-calculus})(c). By (\ref{bg:017:1})
+in the real Banach space $\mathbb R^n$ and the same norm bound,
+\[
+ |\sigma_i(w)-\sigma_i(u)|
+ =\left|\int_0^1 H(s)\,ds\right|
+ \le\int_0^1 L_Q|w-u|\,ds=L_Q|w-u|.
+\]
+Subdivide $Q$ into $\lceil a_Q/\epsilon\rceil^m$ closed cubes
+of side at most $\epsilon$. For every small cube whose image
+meets $D$, choose one point of that intersection as centre.
+The diameter of the image is at most $L_Q\sqrt m\,\epsilon$.
+Hence one may take
+\[
+ L=1+\max\bigl(\{0\}\cup\{L_Q\sqrt m:Q\}\bigr),\qquad
+ N=\sum_Q(a_Q+1)^m ,
+\]
+using $\lceil a_Q/\epsilon\rceil\le(a_Q+1)/\epsilon$.
+The cubes cover every $K_i$, giving the required cover.
+\end{proof}
+
+\begin{lemma}[Cutoff with small integrated gradient]
+\label{st:fd020-1:edge-cutoff}
+Let $n\ge2$ and let $D\subset\mathbb R^n$ be compact and contained
+in finitely many $\sigma_i(K_i)$ for compact $K_i\subset\mathbb R^{n-2}$
+and $\sigma_i$ smooth on open neighbourhoods of $K_i$.
+There are $L\ge1$ and $M\ge0$ such that for every $0<\epsilon\le1$
+there is $\chi_\epsilon\in C^\infty(\mathbb R^n;\mathbb R)$
+with values in $[0,1]$, equal to one near $D$, and
+\[
+ \operatorname{supp}\chi_\epsilon\subset
+      \{x:\operatorname{dist}(x,D)\le2L\epsilon\},\qquad
+ |\operatorname{supp}\chi_\epsilon|\le M\epsilon^2,\qquad
+ \int_{\mathbb R^n}|D\chi_\epsilon|\,dx\le M\epsilon .
+\]
+When $D=\varnothing$ take $\chi_\epsilon=0$ and the support set empty.
+\end{lemma}
+\uses{Lemma~\ref{st:fd020-1:edge-cover} and
+(\ref{st:wave:bg-calculus})(d) (Euclidean bump).}
+\begin{proof}
+Use $L,N$ from Lemma~\ref{st:fd020-1:edge-cover} for the given
+compact set and parametrizations and a bump $\chi$ as in
+(\ref{st:wave:bg-calculus})(d). For the selected centres $p_i$ set
+$b_i(x)=\chi((x-p_i)/(L\epsilon))$ and
+$\chi_\epsilon=1-\prod_i(1-b_i)$. It is one on the union of
+the open balls of radius $L\epsilon$ and has support in the union
+of the closed balls of radius $2L\epsilon$ about the same centres.
+The union has volume at most $N\epsilon^{-(n-2)}(4L\epsilon)^n$,
+by bounding each ball by its coordinate cube. The product rule
+and $0\le 1-b_i\le1$ give
+\[
+ |D\chi_\epsilon|\le\sum_i|Db_i|,\qquad
+ \int_{\mathbb R^n}|Db_i|\,dx
+      \le (4L\epsilon)^n\frac{\|D\chi\|_\infty}{L\epsilon}.
+\]
+The derivative bound is finite since $D\chi$ is continuous with
+compact support. Take $M=N(4L)^n(1+\|D\chi\|_\infty/L)$.
+\end{proof}
+
+\begin{lemma}[Flux for compactly supported fields with edges]
+\label{st:fd020-1:relative-flux}
+For data $(V,\Omega,\mathcal E)$ of
+Definition~\ref{st:fd020-1:relative-region} and
+$Z\in C_c^1(V;\mathbb R^n)$,
+$\int_\Omega\operatorname{div}Z\,dx=\int_\Gamma\nu(Z)\,dS$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd020-1:edge-cutoff} and
+\ref{st:fd020-1:regular-flux}, and (\ref{st:wave:bg-calculus})(c)
+(dominated convergence on the boundary).}
+\begin{proof}
+Put $K=\operatorname{supp}Z$. If $K=\varnothing$, $Z=0$ and
+both integrals vanish. Otherwise $D=K\cap\mathcal E$ is
+compact since $\mathcal E$ is relatively closed, and the
+parametrization condition holds on $K$. With the cutoff of
+Lemma~\ref{st:fd020-1:edge-cutoff}, $Z_\epsilon=(1-\chi_\epsilon)Z$
+has compact support in $K$ and vanishes on an open neighbourhood
+of $D$. Thus its support misses $\mathcal E$, and
+Lemma~\ref{st:fd020-1:regular-flux} applies. The product rule gives
+\[
+ \left|\int_\Omega(\operatorname{div}Z_\epsilon-\operatorname{div}Z)\,dx\right|
+ \le M\epsilon^2\sup_K|\operatorname{div}Z|+M\epsilon\sup_K|Z|.
+\]
+Both suprema are finite by continuity and compactness.
+For any $p\in\Gamma$,
+the cutoff tends to zero along $\epsilon_k=1/k$, $k\ge1$, since
+$D$ is compact and $p\notin D$ (the empty case has zero cutoff).
+The measurable fluxes are dominated by $\sup_K|Z|$ on
+$\Gamma\cap K$, whose graph measure is finite, and vanish off $K$.
+Their integrals thus converge to the flux of $Z$ by
+(\ref{st:wave:bg-calculus})(c). Passing in the regular flux equality
+gives the assertion.
+\end{proof}
+
+\begin{lemma}[Coordinate divergence with finite faces]\label{sc:wave:divergence}
+Let $n\ge2$ be an integer, $(\Omega,\mathcal E)$ a piecewise smooth
+region in $\mathbb R^n$ (Definition~\ref{st:wave:region}) with
+faces $S_1,\dots,S_m$, and $Z\in C^1(V;\mathbb R^n)$ for an
+open $V\supset\Omega$. All volume and surface measures are Euclidean.
+Write $\mu_n=dx^1\wedge\cdots\wedge dx^n$ for the Euclidean coordinate
+volume form, with $\iota$ inserting a vector in its first slot.
+\begin{enumerate}
+\item[(a)] $\displaystyle\int_\Omega\operatorname{div}Z\,dx
+      =\sum_{i=1}^m\int_{S_i}\nu(Z)\,dS$.
+\item[(b)] For $p\in\partial\Omega\setminus\mathcal E$ and each
+positively oriented basis $(w_1,\dots,w_{n-1})$ of its regular
+tangent space at $p$,
+\[
+ \nu_p(Z(p))\,dS_p(w_1,\dots,w_{n-1})
+       =(\iota_{Z(p)}\mu_n)(w_1,\dots,w_{n-1}).
+\]
+Here $dS_p$ is the Euclidean tangent density of
+Definition~\ref{st:wave:region}.
+\item[(c)] If $\rho\in C^\infty(V;\mathbb R)$ is positive and
+$J\in C^1(V;\mathbb R^n)$, then
+$\int_\Omega\operatorname{div}(\rho J)\,dx$ is the integral of
+$\iota_J(\rho\mu_n)$ over the regular boundary oriented as in (b).
+The oriented integral uses the scalar evaluated in a positively
+oriented orthonormal tangent basis, integrated against $dS$.
+\item[(d)] For any data $(V',\Omega',\mathcal E')$ of
+Definition~\ref{st:fd020-1:relative-region} and any
+$Z'\in C_c^1(V';\mathbb R^n)$, the divergence integral over $\Omega'$
+equals $\int_{\partial_{V'}\Omega'\setminus\mathcal E'}\nu(Z')\,dS$.
+\end{enumerate}
+\end{lemma}
+\uses{Definitions~\ref{st:wave:region} and
+\ref{st:fd020-1:relative-region} (geometric data);
+Lemmas~\ref{st:fm020-1:localization} (compact support reduction)
+and~\ref{st:fd020-1:relative-flux} (divergence identity).}
+\begin{proof}
+For (d) apply Lemma~\ref{st:fd020-1:relative-flux} directly.
+For (a) the compact region is relatively closed and regular closed
+in $V$. At a graph point choose a smaller vertical interval around
+its height and shrink the horizontal box so the product stays
+inside $V$ and the graph heights stay in that interval.
+The compact edge parametrizations
+cover every compact portion and the sum of the finitely many face
+areas is finite. Thus it gives relative region data with the same
+conormal and measure. Localize the open cover $\{V\}$ of $\Omega$
+by Lemma~\ref{st:fm020-1:localization}, and let $\varphi$ be the sum
+of its finitely many functions. Then $\varphi Z$ has compact
+support in $V$ and equals $Z$ on a neighbourhood of $\Omega$.
+Apply (d) to $\varphi Z$. Every regular point has connected graph
+neighbourhoods in $\Gamma$, so each face is relatively open and
+Borel there. Splitting the flux into these disjoint faces gives (a).
+
+For (b) let $N$ be the Euclidean vector representing $\nu_p$.
+Then $Z(p)-\nu_p(Z(p))N$ lies in the span of the $w_i$.
+Alternating multilinearity gives
+\[
+ \det(Z(p),w_1,\dots,w_{n-1})
+   =\nu_p(Z(p))\det(N,w_1,\dots,w_{n-1})
+   =\nu_p(Z(p))dS_p(w_1,\dots,w_{n-1}).
+\]
+The last equality uses positivity of the oriented determinant.
+For (c), $Z=\rho J$ is $C^1$ and
+$\iota_{\rho J}\mu_n=\iota_J(\rho\mu_n)$ by linearity in the
+first slot. Apply (a) and (b), evaluating on oriented orthonormal
+tangent bases where the density is one. The flux is integrable
+since $\rho J$ is bounded on $\Omega$ and the faces have finite area.
+\end{proof}

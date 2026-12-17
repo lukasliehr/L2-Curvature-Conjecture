@@ -1,0 +1,505 @@
+\subsection{Rotations supply all derivative estimates}
+\label{sc:sphere:rotations}
+
+\begin{lemma}[Exponentiating a skew matrix]
+\label{st:fm015-1:skew-exponential}
+Let $K$ be a real $3\times3$ matrix with $K^T=-K$ and put
+$A(t)=\exp(tK)$, where $\exp$ is the normed algebra exponential.
+Then $A(t)\in SO(3)$ for all $t\in\mathbb R$, $A$ is smooth,
+$A(0)=I$, and $A'(t)=KA(t)$.
+\end{lemma}
+\uses{\mathlib{Mathlib.Analysis.Normed.Algebra.MatrixExponential}
+(transpose and addition of commuting matrix exponentials);
+\par\noindent \mathlib{Matrix.linftyOpNormedRing} (operator matrix norm),
+\mathlib{NormedSpace.exp_zero} (value at zero), and
+\mathlib{hasDerivAt_exp_smul_const'} (derivative).
+\par\noindent \mathlib{Mathlib.Analysis.Calculus.ContDiff.Deriv}
+(the successor-order criterion and smoothness).
+\par\noindent \mathlib{Mathlib.LinearAlgebra.Matrix.Determinant.Basic}
+(determinant under transpose and multiplication),
+\mathlib{intermediate_value_uIcc} (intermediate values on a segment).}
+\begin{proof}
+The matrix norm makes this a finite-dimensional complete real
+normed algebra. The exponential derivative formula applies to the
+constant $K$ and gives $A'=KA$. Hence $A$ is continuous.
+For each finite order, if $A$ is $C^j$ then $KA$ is $C^j$
+by linearity and continuity of left multiplication, and the
+derivative criterion gives $A\in C^{j+1}$. These finite orders give
+smoothness. The transpose formula gives $A(t)^T=\exp(-tK)$.
+The matrices $-tK,tK$ commute, so their exponentials multiply
+to $\exp(0)=I$. Thus $A^TA=I$ and $\det A$ has square one.
+Since $\det A(0)=1$ and the determinant is continuous, a value $-1$
+at any $t$ would force a zero on the closed segment joining $0$ and
+$t$. Hence $\det A(t)=1$.
+\end{proof}
+
+\begin{definition}[Rotations, rotation derivatives, the operator $\mathcal C$]\label{st:sphere-a:rotations}
+\begin{enumerate}
+\item[(1)] For $i\in\{1,2,3\}$ define $K_iv=e_i\times v$,
+$\Omega_i(x)=K_ix$ and $\rho_i(t)=\exp(tK_i)$, $t\in\mathbb R$.
+Since $\langle K_iv,w\rangle=\det(e_i,v,w)=-\langle v,K_iw\rangle$,
+$K_i^T=-K_i$ and its diagonal entries are zero,
+so $\operatorname{tr}K_i=0$. Hence $\rho_i$ is a smooth $SO(3)$-valued curve by
+Lemma~\ref{st:fm015-1:skew-exponential}.
+The linear ambient expression for $\Omega_i$ is smooth and
+$\langle K_ix,x\rangle=0$. Let $\varepsilon_{ijk}$ be the permutation
+symbol on $\{1,2,3\}$ with $\varepsilon_{123}=1$.
+\item[(2)] For $q\in\mathbb N_0$, $R\in SO(3)$ and a rank-$q$ field $U$: $(R^*U)_x(v_1,\dots,v_q):=U_{Rx}(Rv_1,\dots,Rv_q)$; for scalars $(R^*f)(x)=f(Rx)$. A subspace $\mathcal V\subset C^\infty(\mathcal T^q)$ is rotation invariant if $R^*\mathcal V\subset\mathcal V$ for all $R\in SO(3)$.
+\item[(3)] For $U\in C^\infty(\mathcal T^q)$: $(L_iU)_x:=\frac{d}{dt}\big|_{t=0}(\rho_i(t)^*U)_x$ (the Lie derivative along $\Omega_i$). For a word $w=(i_1,\dots,i_j)\in\{1,2,3\}^j$: $|w|:=j$ and $L_w:=L_{i_1}\cdots L_{i_j}$ ($L_\emptyset:=\mathrm{id}$). $\mathcal C:=-\sum_{i=1}^3L_i^2$.
+\item[(4)] $(A_iU)_x(v_1,\dots,v_q):=\sum_{a=1}^qU_x(v_1,\dots,v_{a-1},\nabla_{P_xv_a}\Omega_i,v_{a+1},\dots,v_q)$.
+\end{enumerate}
+\end{definition}
+\uses{Definition~\ref{st:sphere-a:setting} (smooth tangent fields);
+Lemma~\ref{st:fm015-1:skew-exponential} (rotation curve).}
+
+\begin{lemma}[Composition of intertwining operators]
+\label{st:x3-015:compose-intertwining}
+Let $E,F,G$ be types, let $A:E\to F$, $B:F\to G$ and let
+$M_E,M_F,M_G$ be endomaps of the respective types.
+If $A\circ M_E=M_F\circ A$ and $B\circ M_F=M_G\circ B$, then
+$(B\circ A)\circ M_E=M_G\circ(B\circ A)$.
+\end{lemma}
+\uses{The definition of function composition.}
+\begin{proof}
+For each $u\in E$ the two identities give
+$B(A(M_Eu))=B(M_FA(u))=M_G(B(A(u)))$. Function extensionality
+gives the conclusion.
+\end{proof}
+
+\begin{lemma}[Naturality under rotations]\label{st:sphere-a:naturality}
+Let $R\in SO(3)$, $q\in\mathbb N_0$,
+$U,W\in C^\infty(\mathcal T^q)$, $x\in S^2$,
+$u,v\in\mathbb R^3$, and $i\in\{1,2,3\}$.
+Write $E_q=C^\infty(\mathcal T^q)$,
+$E_{\rm tf}=C^\infty(\mathcal T^2_0)$ and $E_{\rm pair}=E_0\times E_0$.
+For any of these spaces $E$, use $R_E^*$ and $L_{i,E}$ for
+the operations of Definition~\ref{st:sphere-a:rotations} on $E$,
+acting componentwise on $E_{\rm pair}$.
+\begin{enumerate}
+\item[(i)] $R(T_xS^2)=T_{Rx}S^2$, $P_{Rx}R=RP_x$, $R(u\times v)=Ru\times Rv$, $\epsilon_{Rx}(Ru,Rv)=\epsilon_x(u,v)$.
+\item[(ii)] $R^*U\in C^\infty(\mathcal T^q)$, $R^*$ preserves $C^\infty(\mathcal T^2_0)$, $\langle R^*U,R^*W\rangle_x=\langle U,W\rangle_{Rx}$, and $(R^*U,R^*W)=(U,W)$; the same formula defines a linear isometry of each $L^2$ space of Definition~\ref{st:sphere-a:setting}(6).
+\item[(iii)] $R^*g=g$ and $R^*\epsilon=\epsilon$. For every row
+$A:E\to F$ of the following table the identity of maps is
+$A\circ R^*_E=R^*_F\circ A$:
+\[
+\begin{array}{c|c|c}
+ A & E & F\\ \hline
+ \nabla & E_q & E_{q+1}\\
+ \operatorname{tr} & E_{q+2} & E_q\\
+ J & E_1 & E_1\\
+ J & E_{\rm tf} & E_{\rm tf}\\
+ d & E_0 & E_1\\
+ \operatorname{div} & E_{q+1} & E_q\\
+ \Delta & E_q & E_q\\
+ \operatorname{curl} & E_1 & E_0\\
+ D_1 & E_1 & E_{\rm pair}\\
+ D_2 & E_{\rm tf} & E_1\\
+ D_1^* & E_{\rm pair} & E_1\\
+ D_2^* & E_1 & E_{\rm tf}
+\end{array}
+\]
+Here $D_1^*,D_2^*$ are the operators of \eqref{sc:sphere:adjoints}.
+\item[(iv)] $L_iU\in C^\infty(\mathcal T^q)$ and $L_i$ preserves
+$C^\infty(\mathcal T^2_0)$. For every $f\in E_0$,
+$L_if=df(\Omega_i)$. For each row $A:E\to F$ of (iii),
+$A\circ L_{i,E}=L_{i,F}\circ A$.
+\item[(v)] $(L_iU,W)=-(U,L_iW)$; $(\mathcal CU,W)=\sum_i(L_iU,L_iW)=(U,\mathcal CW)$ and $(\mathcal CU,U)=\sum_i\|L_iU\|_2^2\ge0$.
+\end{enumerate}
+\end{lemma}
+\uses{Definitions~\ref{st:sphere-a:setting}, \ref{st:sphere-a:rotations};
+Lemma~\ref{st:sphere-a:measure}(i),(iii) (finite, rotation-invariant measure);
+Lemma~\ref{st:x3-015:compose-intertwining} (successive derivatives
+and traces);
+Lemma~\ref{st:sphere-a:adjoints} (differential formulas for the adjoints);
+Lemma~\ref{st:fm015-1:skew-exponential} (smoothness and generator);
+Remark~\ref{st:sphere-a:background}(B6),(B11),(B16)
+(compactness, mixed derivatives and differentiation under the integral);
+\mathlib{Measurable.aestronglyMeasurable},
+\mathlib{MeasureTheory.memLp_two_iff_integrable_sq_norm}
+(square integrability of measurable representatives);
+\mathlib{HasFDerivAt.comp} (chain rule).}
+\begin{proof}
+(i) $R$ is orthogonal, so $R(x^\perp)=(Rx)^\perp$ and
+$P_{Rx}=I-Rx(Rx)^T=RP_xR^T$. Since $\det R=1$, for every $w$,
+\[
+ \langle R(u\times v),Rw\rangle
+ =\det(u,v,w)=\det(Ru,Rv,Rw)=\langle Ru\times Rv,Rw\rangle .
+\]
+The same determinant transformation applied to $(x,u,v)$ preserves
+the area form.
+
+(ii) $(R^*U)_x(v_1,\dots)=U_{Rx}(P_{Rx}Rv_1,\dots)=U_{Rx}(RP_xv_1,\dots)$
+by (i), so $(R^*U)_x\in\mathcal T^q_x$.
+It is the restriction of $y\mapsto\widetilde U(Ry)(R\cdot,\dots,R\cdot)$,
+smooth on $R^{-1}O\supset S^2$. Symmetry is preserved by the same
+substitution in each slot. Both the trace and the inner product
+are preserved at corresponding points because $(Re_i)$ is an
+orthonormal basis. Take a Borel ambient representative $T$ of
+an $L^2$ class. The same formula defines a Borel map $R^*T$
+by continuous base and linear slot substitution. By
+Lemma~\ref{st:sphere-a:measure}(iii), the inverse image of
+each Borel null set is null. Thus the fibre conditions hold
+a.e.\ after pullback and changing the representative gives
+the same class. Both ambient maps are a.e.\ strongly measurable
+since their finite-dimensional real targets are second countable
+metric spaces with the Borel structure. By the cited
+square-integrability criterion $f=|T|^2$ is real integrable.
+Part (iii) applied to $f$ gives integrability of
+$|R^*T|^2=f\circ R$ and equality of the two real integrals.
+The same criterion gives $R^*T\in L^2$. The map is linear by
+evaluation, with inverse $(R^{-1})^*$, and preserves pairings
+by polarization. This holds componentwise on scalar pairs
+with their sum pairing. Smooth fields are included by (B6)
+and the finite area in part (i).
+
+(iii) By the chain rule, $D_v(R^*U)_x=(D_{Rv}U)_{Rx}\circ R^{\otimes q}$ for $v\in T_xS^2$. Hence, by (i),
+\[
+ \begin{aligned}
+ (\nabla R^*U)_x(v_0,\dots,v_q)
+   &=(D_{RP_xv_0}U)_{Rx}(RP_xv_1,\dots)\\
+   &=(D_{P_{Rx}Rv_0}U)_{Rx}(P_{Rx}Rv_1,\dots)
+    =(R^*\nabla U)_x(v_0,\dots,v_q).
+ \end{aligned}
+\]
+The trace commutes because it is computed in the orthonormal basis
+$(Re_i)$ at $Rx$. For either type on which $J$ is defined,
+\[
+ (JR^*U)_x(v_1,\ldots,v_q)
+ =U_{Rx}(R(x\times v_1),Rv_2,\ldots,Rv_q)
+ =(R^*JU)_x(v_1,\ldots,v_q)
+\]
+by (i). Also $(R^*g)_x(v,w)=\langle RP_xv,RP_xw\rangle=g_x(v,w)$,
+and $R^*\epsilon=\epsilon$ by (i). Commutation for $d$ is the rank-zero connection identity.
+Apply Lemma~\ref{st:x3-015:compose-intertwining} to
+$E_{q+1}\xrightarrow{\nabla}E_{q+2}
+\xrightarrow{\operatorname{tr}}E_q$ with pullback at each rank.
+This gives divergence, and prepending $\nabla:E_q\to E_{q+1}$
+gives $\Delta$. Restrict divergence at $q=1$ to the invariant
+$E_{\rm tf}$ for $D_2$. The curl is the contraction of $\nabla X$
+with the invariant $\epsilon$, so it commutes, as does its pair
+with divergence in $D_1$. For $D_1^*$ apply the commutations with
+$d$ and $J$ to its two terms in \eqref{sc:sphere:adjoints}.
+For $D_2^*$ apply the connection identity, preservation of slot
+transposition, and the divergence identity together with $R^*g=g$
+to the three terms of that display.
+
+(iv) The map $(t,y)\mapsto\widetilde U(\rho_i(t)y)(\rho_i(t)\cdot,\dots)$
+is $C^\infty$ on the open preimage of the extension domain under
+$(t,y)\mapsto\rho_i(t)y$, containing $\mathbb R\times S^2$.
+Thus $L_iU$ is the restriction of its smooth time derivative at $t=0$.
+Difference quotients belong to the fixed, closed tangent fibre,
+and to the tracefree symmetric fibre when $U$ takes values there.
+For scalars the chain rule gives
+$L_if(x)=D\widetilde f(x)\rho_i'(0)x=df(\Omega_i)$,
+since $\rho_i'(0)=K_i$ by Lemma~\ref{st:fm015-1:skew-exponential}.
+The coefficient projections in $\nabla$ are independent of $t$.
+Commuting the time derivative with each spatial partial derivative
+by (B11) shows that the derivative at $t=0$ of
+$\nabla(\rho_i(t)^*U)$ is $\nabla L_iU$.
+In (iii) this same derivative is $L_i\nabla U$.
+Traces, $J$, slot transposition, multiplication by $g$ and
+contraction with $\epsilon$ are fixed linear maps between
+finite-dimensional fibres at $x$, so commute with this derivative.
+Use the same compositions as in (iii), now with $L_{i,E}$ at
+each space. Pairing divergence with curl and taking the linear
+combinations in \eqref{sc:sphere:adjoints} commute with the
+derivative componentwise. This gives (iv) also for the pair
+and tracefree domains and codomains.
+
+(v) Put $F(t,x)=\langle(\rho_i(t)^*U)_x,(\rho_i(t)^*W)_x\rangle$
+and $G(t,x)=\partial_tF(t,x)$. The extensions in (iv) and the
+bilinear pairing make $F,G$ continuous in $(t,x)$ and give
+the asserted derivative at every $(t,x)$. In particular
+$F(t,\cdot)$ and $G(0,\cdot)$ are Borel. Take $I=[-1,1]$ in
+(B16), a neighbourhood of zero, with the constant bound
+$b=\sup_{I\times S^2}|G|$. This bound is finite by compactness
+(B6), so $b$ is integrable by $\sigma(S^2)=4\pi$.
+Also $F(0,\cdot)$ is bounded on $S^2$ and hence integrable.
+By (B16) and the product rule the derivative at zero of
+$\int F(t,x)\,d\sigma(x)$ is
+$(L_iU,W)+(U,L_iW)$. The integral is constant by (ii),
+so uniqueness of the derivative in (B16) makes this sum zero.
+Now apply skewness with $L_iU$ and $W$:
+$(\mathcal CU,W)=-\sum_i(L_iL_iU,W)=\sum_i(L_iU,L_iW)$.
+Symmetry of the pairing gives $(U,\mathcal CW)$, and taking
+$W=U$ gives the nonnegative energy.
+\end{proof}
+
+\begin{corollary}[Hessians of the coordinate heights]\label{st:sphere-a:zonal}
+For $i\in\{1,2,3\}$ and $x\in S^2$ let $h_i(x)=\langle x,e_i\rangle$.
+Then $h_i$ is smooth and satisfies
+\[
+ (dh_i)^\sharp=P_xe_i,\qquad
+ |h_i|\le1,\qquad |dh_i|^2=1-h_i^2\le1,\qquad
+ \nabla^2h_i=-h_i g.
+\]
+\end{corollary}
+\uses{Definition~\ref{st:sphere-a:setting}(3),(4) (smoothness,
+projection connection); Lemma~\ref{st:sphere-a:connection}(iv)
+(metric compatibility).}
+\begin{proof}
+The ambient linear function $z\mapsto\langle z,e_i\rangle$ is
+a smooth extension. On tangent $v$, $dh_i(v)=\langle v,e_i\rangle
+=\langle v,P_xe_i\rangle$. Cauchy--Schwarz gives $|h_i|\le1$,
+and the orthogonal decomposition $e_i=P_xe_i+h_i x$ gives
+$|P_xe_i|^2=1-h_i^2$. The projected vector derivative is
+\[
+ \nabla_v(dh_i)^\sharp=P_x\bigl(-dh_i(v)x-h_iv\bigr)=-h_iv.
+\]
+By metric compatibility, $(\nabla^2h_i)(v,w)$ is the pairing of
+this derivative with $w$ for tangent $v,w$, giving $-h_i g(v,w)$.
+\end{proof}
+
+\begin{lemma}[Rotation identities]\label{st:sphere-a:rotation-identities}
+Let $q\in\mathbb N_0$, $U\in C^\infty(\mathcal T^q)$,
+$f\in C^\infty(S^2)$, $x\in S^2$, and $i,j\in\{1,2,3\}$.
+\begin{enumerate}
+\item[(i)] $\sum_i\langle\Omega_i(x),u\rangle\langle\Omega_i(x),v\rangle=\langle P_xu,P_xv\rangle$ for $u,v\in\mathbb R^3$, and $\sum_i\nabla_{\Omega_i}\Omega_i=0$.
+\item[(ii)] $[L_i,L_j]U=-\sum_k\varepsilon_{ijk}L_kU$ for all $q\ge0$.
+\item[(iii)] $L_iU=\nabla_{\Omega_i}U+A_iU$.
+\item[(iv)] $[\mathcal C,L_j]=0$ on $C^\infty(\mathcal T^q)$.
+\item[(v)] $\mathcal Cf=-\Delta f$.
+\end{enumerate}
+In the following summary, $g^{-1}$ is the bilinear pairing on
+tangent covectors induced by the metric:
+\begin{equation}
+ \sum_i\Omega_i\otimes\Omega_i=g^{-1},\qquad
+ \sum_i\nabla_{\Omega_i}\Omega_i=0,\qquad
+ [L_i,L_j]=-\sum_k\varepsilon_{ijk}L_k.
+ \label{sc:sphere:rotation-identities}
+\end{equation}
+\end{lemma}
+\uses{Definition~\ref{st:sphere-a:rotations} (rotation pullback);
+Lemma~\ref{st:sphere-a:connection}(i) (differentiation of tensors);
+Lemma~\ref{st:sphere-a:naturality}(iv) (smooth tensor endomorphisms
+and scalar generator);
+Lemma~\ref{st:fm015-1:skew-exponential} (derivative at zero);
+Remark~\ref{st:sphere-a:background}(B11) (symmetry of second derivatives);
+\mathlib{Mathlib.LinearAlgebra.CrossProduct} (cross product
+components and the vector triple product).}
+\begin{proof}
+(i) The determinant identity converts
+$\langle e_i\times x,u\rangle$ to $\langle e_i,x\times u\rangle$.
+For any $u$, expanding the three cross product components gives
+$|x\times u|^2=|x|^2|u|^2-\langle x,u\rangle^2=|P_xu|^2$.
+Thus $\sum_i\langle\Omega_i(x),u\rangle^2=|P_xu|^2$.
+Subtract the identities for $u$ and $v$ from the one for $u+v$
+and divide by two to get the frame identity. Since $\Omega_i$ is linear, $D_{\Omega_i}\Omega_i=K_iK_ix=e_i\times(e_i\times x)=x_ie_i-x$, so $\sum_i\nabla_{\Omega_i}\Omega_i=P_x(x-3x)=0$.
+
+(ii) For a constant matrix $K$ on $\mathbb R^3$, define on ambient
+tensor-valued functions $V$ the two operators
+$T_KV(y):=DV(y)Ky$ and
+$(S_KV)(v_1,\dots,v_q):=\sum_a V(v_1,\dots,Kv_a,\dots,v_q)$
+at each base point. Differentiating the pullback in the definition
+shows that $(T_{K_i}+S_{K_i})\widetilde U$ extends $L_iU$.
+It is smooth on the extension domain, and $L_iU$ is a smooth
+tangent tensor of rank $q$ by Lemma~\ref{st:sphere-a:naturality}(iv).
+Thus we can use this extension for the second letter in either
+order. For a smooth ambient $V$ the chain rule gives
+\[
+ T_{K_i}T_{K_j}V
+   =D^2V(K_iy,K_jy)+DV(K_jK_iy).
+\]
+The second derivatives cancel by (B11) at $y$, with target the
+ambient space of $q$-linear forms. The $S$ and $T$ operators
+commute with each other because slot substitution is constant in $y$.
+In $[S_{K_i},S_{K_j}]$ the terms substituting into distinct slots cancel
+in pairs, and terms substituting into slot $a$ twice insert
+$(K_jK_i-K_iK_j)v_a$. Thus the commutator on ambient tensors is
+\[
+ [T_{K_i}+S_{K_i},T_{K_j}+S_{K_j}]
+       =T_{K_jK_i-K_iK_j}+S_{K_jK_i-K_iK_j}.
+\]
+The vector triple product gives
+$K_iK_jv-K_jK_iv=e_j\langle e_i,v\rangle-e_i\langle e_j,v\rangle
+=(e_i\times e_j)\times v=\sum_k\varepsilon_{ijk}K_kv$.
+Restriction of the commutator to the sphere proves (ii).
+
+(iii) Differentiating $(\rho_i(t)^*U)_x(v_1,\dots)=\widetilde U(\rho_i(t)x)(\rho_i(t)v_1,\dots)$ at $t=0$ ($\rho_i'(0)=K_i$) and evaluating at tangent $v_a=P_xv_a$:
+\[
+ (L_iU)_x(v_1,\dots,v_q)=(D_{\Omega_i}U)(v_1,\dots,v_q)+\sum_aU_x(\dots,P_xK_iP_xv_a,\dots)
+ =(\nabla_{\Omega_i}U)(v_1,\dots)+(A_iU)(v_1,\dots),
+\]
+since $\nabla_{P_xv}\Omega_i=P_xD_{P_xv}\Omega_i=P_xK_iP_xv$; both sides lie in $\mathcal T^q_x$, so the identity holds for all $v_a\in\mathbb R^3$.
+
+(iv) By (ii), $[\mathcal C,L_j]=-\sum_i\bigl(L_i[L_i,L_j]+[L_i,L_j]L_i\bigr)=\sum_{i,k}\varepsilon_{ijk}(L_iL_k+L_kL_i)=0$, since $\varepsilon_{ijk}$ is antisymmetric and $L_iL_k+L_kL_i$ symmetric in $(i,k)$.
+
+(v) By Lemma~\ref{st:sphere-a:naturality}(iv) and Lemma~\ref{st:sphere-a:connection}(i), $L_i^2f=\Omega_i(df(\Omega_i))=(\nabla^2f)(\Omega_i,\Omega_i)+df(\nabla_{\Omega_i}\Omega_i)$; summing over $i$ and using (i), $\sum_iL_i^2f=\operatorname{tr}\nabla^2f=\Delta f$.
+\end{proof}
+
+\begin{lemma}[Covariant derivatives and rotation words]
+\label{sc:sphere:rotation-norms}
+Let $q,k\in\mathbb N_0$. Words index the operators of
+Definition~\ref{st:sphere-a:rotations}(3). In (iv) use $\lambda^0=1$
+also when $\lambda=0$.
+\begin{enumerate}
+\item[(i)] For every word $w$ and $0\le m\le|w|$ there is $B_{w,m}\in C^\infty(\mathcal T^{2q+m})$, and for every $j\ge0$ and every word $w$ with $|w|\le j$ there is $B'_{j,w}\in C^\infty(\mathcal T^{2q+j})$, depending only on $q,w,m$ (resp.\ $q,j,w$), such that for all $U\in C^\infty(\mathcal T^q)$
+\[
+ L_wU=\sum_{m=0}^{|w|}B_{w,m}\cdot\nabla^mU,\qquad
+ \nabla^jU=\sum_{|w|\le j}B'_{j,w}\cdot L_wU,
+\]
+where $\cdot$ contracts the last $q+m$ (resp.\ $q$) slots of the coefficient with all slots of the second factor.
+\item[(ii)] Set $M_{q,k}:=(q+3)3^k$ and
+$C_{q,k}:=(k+1)3^k M_{q,k}^{2k}$. Then for all
+$U\in C^\infty(\mathcal T^q)$ and $x\in S^2$,
+\[
+ C_{q,k}^{-1}\sum_{j=0}^k|\nabla^jU|^2(x)\le\sum_{j=0}^k\sum_{|w|=j}|L_wU|^2(x)\le C_{q,k}\sum_{j=0}^k|\nabla^jU|^2(x).
+\]
+\item[(iii)] With the same constant, for all $U\in C^\infty(\mathcal T^q)$,
+\begin{equation}
+ C_{q,k}^{-1}\sum_{j=0}^k\|\nabla^jU\|_2^2
+ \leq \sum_{j=0}^k\sum_{i_1,\ldots,i_j=1}^3
+                   \|L_{i_1}\cdots L_{i_j}U\|_2^2
+ \leq C_{q,k}\sum_{j=0}^k\|\nabla^jU\|_2^2.
+ \label{sc:sphere:rotation-norm-equation}
+\end{equation}
+\item[(iv)] If $U\in C^\infty(\mathcal T^q)$, $\lambda\in\mathbb R$ and $\mathcal CU=\lambda U$, then for every $j\ge0$
+\begin{equation}
+ \sum_{i_1,\ldots,i_j}\|L_{i_1}\cdots L_{i_j}U\|_2^2
+                                      =\lambda^j\|U\|_2^2.
+ \label{sc:sphere:rotation-word-energy}
+\end{equation}
+\item[(v)] For $a\in\mathbb N_0$ and $i\in\{1,2,3\}$,
+$|\nabla^a\Omega_i|\le(\sqrt2)^a$ and
+$|\nabla^a A_i|_{\rm op}\le q(\sqrt2)^a$, with $A_i$ the
+rank-$q$ endomorphism of Definition~\ref{st:sphere-a:rotations}(4).
+Identify each $A_i(x)$ with its coefficient tensor in
+$\mathcal T^{2q}_x$ using full contraction on the input
+slots. Its $a$th covariant derivative then acts by contraction
+as a map from $\mathcal T^q_x$ to $\mathcal T^{q+a}_x$,
+with the full contraction norms.
+\end{enumerate}
+\end{lemma}
+\uses{Lemma~\ref{st:sphere-a:rotation-identities}(i),(iii),(iv)
+(frame, generator and commutation); Lemma~\ref{st:sphere-a:naturality}(iv),(v)
+(smoothness and rotation energy);
+Remark~\ref{st:sphere-a:background}(B6),(B18) (compactness
+and slot permutations), Lemma~\ref{st:sphere-a:measure}(i) (finite area);
+Lemma~\ref{st:sphere-a:connection}(i),(iv)
+(product rule and parallel contractions);
+Lemma~\ref{st:sphere-a:area-form}(i),(ii) (parallel area form and plane
+rotation); Corollary~\ref{st:sphere-a:zonal} (coordinate gradients,
+bounds and Hessians).}
+\begin{proof}
+Step 1. Let $h_i(x)=x_i$ and $B_xv=x\times v$ on the tangent
+plane. The identity $\langle Bv,w\rangle=\epsilon(v,w)$, metric
+compatibility and $\nabla\epsilon=0$ imply $\nabla B=0$, since
+$\langle(\nabla_XB)v,w\rangle=(\nabla_X\epsilon)(v,w)$.
+The map $B_x$ is orthogonal on $x^\perp$ by Lemma~\ref{st:sphere-a:area-form}(ii).
+By Corollary~\ref{st:sphere-a:zonal}, $(dh_i)^\sharp=P_xe_i$,
+so $-B(dh_i)^\sharp=-x\times e_i=e_i\times x$. Thus
+\[
+ \Omega_i=-B(dh_i)^\sharp,\qquad
+ \nabla_v\Omega_i=P_x(e_i\times v)=h_i Bv\quad (v\in x^\perp).
+\]
+The second identity follows by decomposing $e_i=P_xe_i+h_i x$:
+the cross product of the two tangent vectors is normal. Let $S$ act on
+rank $q$ by summing substitution of $B$ in each of the $q$ slots
+($S=0$ for $q=0$). Thus $S$ is parallel and $|SV|\le q|V|$ since each
+substitution is an isometry of that tensor space. In Lemma
+~\ref{st:sphere-a:rotation-identities}(iii), $A_i=h_iS$.
+
+Step 2. For each $x\in S^2$ the frame identity gives
+$P_xv=\sum_i\langle\Omega_i(x),v\rangle\Omega_i(x)$ by pairing
+with an arbitrary ambient vector. Here $\Omega_i^\flat$ is the
+one-form associated to $\Omega_i$ by the metric.
+Since $\sum_i h_i\Omega_i=(\sum_i x_i e_i)\times x=0$, the term
+$\sum_i\Omega_i^\flat\otimes h_iSV$ vanishes for each smooth
+rank-$q$ field $V$. Applying the frame identity to the first slot
+of $\nabla V$ gives $\nabla V=\sum_i\Omega_i^\flat\otimes\nabla_{\Omega_i}V$. We obtain
+\[
+ L_iV=\nabla_{\Omega_i}V+h_iSV,\qquad
+ \nabla V=\sum_i\Omega_i^\flat\otimes L_iV .
+\]
+Step 3. For the empty word or $j=0$, on output vectors $v_1,\ldots,v_q$
+and input vectors $z_1,\ldots,z_q$ use the coefficient
+$\prod_{a=1}^q g(v_a,z_a)$. Its contraction with the components
+of a tangent rank-$q$ field returns that field, by the expansion of
+each projected $v_a$ in an orthonormal tangent basis.
+For $q=0$ the product is $1$. If $L_wU=\sum_mB_{w,m}\cdot\nabla^mU$, the product
+rule and Step 2 give
+\[
+ L_iL_wU=\sum_m\bigl((\nabla_{\Omega_i}B_{w,m})\cdot\nabla^mU+B_{w,m}\cdot(\Omega_i\lrcorner\nabla^{m+1}U)+A_i(B_{w,m}\cdot\nabla^mU)\bigr),
+\]
+Contraction of the input derivative slot with $\Omega_i$ in the middle
+term gives a coefficient for order $m+1$; the first and last terms
+are coefficients for order $m$. Conversely, differentiating
+$\nabla^jU=\sum_w B'_{j,w}\cdot L_wU$ in a tangent direction $v$
+gives, by the covariant product rule and Step 2,
+\[
+ \nabla_v(\nabla^jU)
+ =\sum_w(\nabla_v B'_{j,w})\cdot L_wU
+   +\sum_{w,i}\langle\Omega_i,v\rangle B'_{j,w}\cdot L_iL_wU .
+\]
+The displayed coefficients are smooth by the connection lemma.
+Their output and input slots give exactly the ranks in (i),
+using $g$ to identify linear maps with tensors and inserting $v$
+in the first output slot.
+
+Step 4. For these three heights use Corollary~\ref{st:sphere-a:zonal}
+and metric compatibility. Since $\nabla^2 h_i=-h_i g$ and $\nabla g=0$,
+$\nabla^{a+2}h_i=-(\nabla^a h_i)\otimes g$ for $a\ge0$, with
+the two metric slots last. Since $|h_i|,|dh_i|\le1$ and $|g|=\sqrt2$,
+we have $|\nabla^a h_i|\le 2^{\lfloor a/2\rfloor/2}$.
+The parallel isometry $B$ in Step 1 also gives
+$|\nabla^a\Omega_i|=|\nabla^{a+1}h_i|$.
+Both $|\nabla^a h_i|$ and $|\nabla^a\Omega_i|$ are bounded by
+$(\sqrt2)^a$, because $\lfloor(a+1)/2\rfloor\le a$ for $a\ge0$.
+Since $S$ in Step 1 is parallel, the product rule and $A_i=h_i S$
+give $\nabla^a A_i=(\nabla^a h_i)\otimes S$ with the derivative
+slots first. Its value on $V$ has norm $|\nabla^a h_i|\,|SV|$,
+which is at most $q(\sqrt2)^a|V|$. This proves (v).
+In $j$ derivatives of a product, the terms with $a$ derivatives
+on the first factor correspond to the $\binom ja$ subsets of
+derivative slots assigned to that factor. This follows by the
+product rule, since each next derivative is assigned to one
+factor and prepended to its derivative slots. Slot permutations
+as in (B18) preserve the norm by reindexing the component sum.
+For contraction between two factors with common index list $I$
+and free lists $b,c$, Cauchy--Schwarz gives
+\[
+ \sum_{b,c}\Big|\sum_I F_{bI}G_{Ic}\Big|^2
+ \le\sum_{b,c}\Big(\sum_I |F_{bI}|^2\Big)
+                \Big(\sum_I |G_{Ic}|^2\Big)=|F|^2|G|^2 .
+\]
+Thus Step 2 at each point gives
+\[
+ \begin{aligned}
+ |\nabla^j L_i V|
+ &\le (q+1)(1+\sqrt2)^j\max_{0\le a\le j+1}|\nabla^a V|,\\
+ |\nabla^{j+1}V|
+ &\le 3(1+\sqrt2)^j
+             \max_{i,\ 0\le a\le j}|\nabla^a L_iV|.
+ \end{aligned}
+\]
+For the first line the $q$ term uses the parallel operator $S$ on
+the original $q$ slots, and the term with factor $1$ uses contraction
+with $\Omega_i$. The second line sums the three tensor products.
+
+Fix $x$ and $k$. The factors on the right are at most $M_{q,k}$
+for $j\le k$. Applying the first line inductively on $|w|$ gives
+$|\nabla^j L_w U|\le M_{q,k}^{|w|}\max_{a\le k}|\nabla^a U|$
+whenever $j+|w|\le k$: remove the first letter and apply the
+induction hypothesis to each derivative of order at most $j+1$.
+By the second line, induction on $j$ gives
+$|\nabla^j L_w U|\le M_{q,k}^{j}\max_{|v|\le k}|L_vU|$
+under the same condition: the derivative order decreases to at
+most $j-1$ and the word gains one letter. Both inductions start with
+the relevant maximum. In the first induction put $j=0$ and sum the
+squares over words of length at most $k$, of which there are at most
+$(k+1)3^k$. In the second put $w=\emptyset$ and sum the squares for
+$0\le j\le k$. Bounding each maximum squared by the corresponding
+sum of squares gives (ii) with the stated constant.
+Step 5. Every summand in (ii) is a continuous squared norm on
+the compact sphere of finite area, hence integrable. Integrate both
+inequalities and distribute the integral over the finite sums.
+Step 6 ((iv)). For $j=0$ the only word is empty and gives $\|U\|_2^2$.
+For $j\ge1$ and a word $w'$ of length $j-1$, $L_{w'}U$ is smooth
+of rank $q$ by iterating Lemma~\ref{st:sphere-a:naturality}(iv).
+Apply (v) there to this field, then move $\mathcal C$ past
+each letter by Lemma~\ref{st:sphere-a:rotation-identities}(iv):
+\[
+ \sum_i\|L_iL_{w'}U\|_2^2=(\mathcal CL_{w'}U,L_{w'}U)=(L_{w'}\mathcal CU,L_{w'}U)=\lambda\|L_{w'}U\|_2^2 ;
+\]
+summing over all $w'$ of length $j-1$ and inducting on $j$ gives \eqref{sc:sphere:rotation-word-energy}.
+\end{proof}

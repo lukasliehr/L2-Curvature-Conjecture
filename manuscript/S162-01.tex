@@ -1,0 +1,481 @@
+\section{Fixed-phase bilinear and trilinear estimates (part 1)}\label{KRS:sec:improve2}
+
+On the fixed-phase reference branch, this section proves the bilinear estimates \eqref{KRS:bil1imp}, \eqref{KRS:bil5imp}, \eqref{KRS:bil6imp}, \eqref{KRS:bil8imp} and the trilinear estimate \eqref{KRS:trilinearbootimp} (including on the regional bootstrap domains) from a representation of the potential $B$ by half-wave parametrices, the curvature flux bootstrap assumption and the energy estimate along null hypersurfaces.
+
+\subsection{Improvement of the bilinear bootstrap assumptions I}\label{KRS:sec:proofbil1}
+
+\begin{remark}[Background results]\label{st:improve2:background}
+Write $[0,\infty]$ for \mathlib{ENNReal}, $\operatorname{ofReal}$ for
+the map $r\mapsto\max(r,0)$ into this type, and $\int^-$ for its
+Lebesgue integral. A countable sum of finite measures is an
+s-finite measure, as in \mathlib{MeasureTheory.SFinite}.
+A $\sigma$-finite measure is s-finite by
+\newline\mathlib{MeasureTheory.instSFiniteOfSigmaFinite}.
+For Bochner integrals use mathlib's zero value on nonintegrable
+inputs or in an incomplete target, given by
+\mathlib{MeasureTheory.integral_undef} and
+\mathlib{MeasureTheory.integral_of_not_completeSpace}.
+\begin{enumerate}
+\item Let $(X,\mu)$ and $(Y,\eta)$ be measure spaces with the product
+$\sigma$-algebra on $X\times Y$. For measurable
+$G:X\times Y\to[0,\infty]$, the map $x\mapsto\int_Y^-G(x,y)\,d\eta$
+is measurable if $\eta$ is s-finite, by
+\mathlib{Measurable.lintegral_prod_right'}. The map
+$y\mapsto\int_X^-G(x,y)\,d\mu$ is measurable if $\mu$ is s-finite, by
+\mathlib{Measurable.lintegral_prod_left'}. For $G$ measurable
+$\mu\otimes\eta$-almost everywhere, Tonelli in the order with outer
+variable $x$ requires $\eta$ s-finite, and in the order with outer
+variable $y$ requires both measures s-finite. Mathlib, respectively,
+\mathlib{MeasureTheory.lintegral_prod} and
+\mathlib{MeasureTheory.lintegral_prod_symm}. Each iterated extended
+integral equals $\int_{X\times Y}^-G\,d(\mu\otimes\eta)$.
+The measurable finiteness set and the measurable complex integral
+with zero on its complement are given by
+Lemma~\ref{st:xb-162:section-integral}.
+
+For the mixed-norm bound, let both measures be $\sigma$-finite,
+$1\le p<\infty$, and let $G:X\times Y\to[0,\infty)$ be
+finite-valued and measurable with
+$B=\int_Y^-\|G(\cdot,y)\|_{L^p(\mu)}\,d\eta<\infty$. The
+nonnegative integral $\int_Y^-G(\cdot,y)\,d\eta$ is finite
+$\mu$-almost everywhere and has $L^p(\mu)$ norm at most $B$ by
+Lemma~\ref{st:fm139-1:integral} with $H(y,x)=G(x,y)$.
+For a jointly measurable kernel $K:X\times Y\to E$ into a
+finite-dimensional real or complex normed space with
+$\|K(x,y)\|_E\le G(x,y)$, integrating $\|K(x,y)\|_E^p\le G(x,y)^p$
+and taking the $p$th root gives $\|K(\cdot,y)\|_{L^p(\mu;E)}
+\le \|G(\cdot,y)\|_{L^p(\mu)}$. The same lemma with
+$H(y,x)=K(x,y)$ bounds the $L^p(\mu;E)$ norm of its Bochner
+section integral by $B$, taking zero off integrable sections.
+
+\item For a temporal slab with smooth time $t$ and a smooth real
+$u$ on its interior, the adapted charts $(t,u,y^1,y^2)$ and
+spacetime density $nb\sqrt{\det\gamma}$ on the interior locus
+$|d_{\Sigma_t}u|>0$ are given by
+Lemma~\ref{st:xb-162:regular-locus-chart}. Here
+$b=|d_{\Sigma_t}u|^{-1}$ and $\gamma$ is the induced section metric
+in $y$. In any second-countable space, for an indexed family of
+open sets $(V_i)_{i\in I}$ there exists a countable $J\subseteq I$
+with $\bigcup_{i\in J}V_i=\bigcup_{i\in I}V_i$ by
+\mathlib{TopologicalSpace.isOpen_biUnion_countable}.
+Apply this to the chart domains on the regular locus, which is an
+open subspace of a second-countable manifold.
+On a nonempty locus, enumerate the selected charts as $(V_j,z_j)$,
+repeating a chart if the family is finite.
+Proposition~\ref{sc:coarea:volume}(ii) on this open manifold
+gives the sum of the chart integrals of a nonnegative Borel
+integrand over the disjoint pieces $V_j\setminus\bigcup_{i<j}V_i$.
+On the empty locus the integral is zero.
+
+\item For a finite measure space $(X,\mu)$ and measurable real or
+complex $f$ with finite $L^2(\mu)$ norm, Lemma~\ref{st:fm010-1:holder}
+with exponents $2,2$ and factors $f,1_X$ gives
+$\|f\|_{L^1(\mu)}\le \mu(X)^{1/2}\|f\|_{L^2(\mu)}$,
+also for $\mu(X)=0$ since $\|1_X\|_{L^2(\mu)}=\mu(X)^{1/2}$.
+For Bochner dominated convergence on any measure space $(X,\mu)$,
+take a real normed space $E$, maps $F_j,F:X\to E$ for
+$j\in\mathbb N$, each $F_j$ a.e.\ strongly measurable, and a
+Bochner-integrable real bound $b:X\to\mathbb R$. Assume
+$\|F_j\|\le b$ a.e.\ for each $j$ and $F_j\to F$ a.e. Then
+$\int_X F_j\,d\mu\to\int_X F\,d\mu$ by
+\newline\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+For a measurable sequence $G_j:X\to[0,\infty)$ or $[0,\infty]$,
+viewed in $[0,\infty]$, Fatou's inequality is
+\[
+ \int_X^- \liminf_{j\to\infty}G_j\,d\mu
+ \le \liminf_{j\to\infty}\int_X^-G_j\,d\mu .
+\]
+This is \mathlib{MeasureTheory.lintegral_liminf_le} with the
+countably generated filter $\operatorname{atTop}$ on $\mathbb N$.
+
+\item For measurable real or complex $f$ with finite $L^2(\mu)$
+and $L^6(\mu)$ norms on the same measure space $(X,\mu)$,
+$\||f|^3\|_{L^2(\mu)}^2=\int_X |f|^6\,d\mu=\|f\|_{L^6(\mu)}^6$.
+Thus Lemma~\ref{st:fm010-1:holder} with factors $|f|,|f|^3$
+and exponents $2,2$ gives
+\[
+ \|f\|_{L^4(\mu)}^4=\||f|\,|f|^3\|_{L^1(\mu)}
+ \le\|f\|_{L^2(\mu)}\|f\|_{L^6(\mu)}^3 .
+\]
+The square root gives
+$\|f\|_{L^4(\mu)}^2\le\|f\|_{L^2(\mu)}^{1/2}\|f\|_{L^6(\mu)}^{3/2}$
+even when either factor on the right vanishes. For a smooth finite
+array on a smooth normal product over $[a,b]$ with $a<b$ and
+$1\le p<\infty$, the ordinary and Lebesgue-essential time suprema
+of its slice $L^p$ norms agree, as do the suprema of any finite
+sum of these norms. This is Lemma~\ref{st:fm162-1:time-sup}.
+
+\item Let $(M,g)$ be a smooth Riemannian manifold without boundary
+with positive Borel volume $\mu_g$, $v:M\to\mathbb R$ smooth,
+and $f:M\to\mathbb R$ smooth with compact support. With
+$\Delta=\Div_g\operatorname{grad}_g$ both integrands below are
+absolutely integrable and
+\[
+ \int_M(-\Delta v)f\,d\mu_g=\int_M\langle dv,df\rangle_{g^{-1}}\,d\mu_g.
+\]
+Use Lemma~\ref{st:geometry:global-parts} with
+$V=\operatorname{grad}_g v$ and $\varphi=f$. The fields are $C^1$,
+the support intersection is closed in the compact support of $f$,
+and $df(V)=\langle dv,df\rangle_{g^{-1}}$ by the definition of the
+gradient. Let $d\in\{2,3\}$. In $\mathbb R^d$ with the Euclidean
+metric, for any center $x\in\mathbb R^d$ and radius $r\in\mathbb R$
+the open and closed metric balls have the same Borel Lebesgue
+volume. The value in
+$[0,\infty]$ is $\operatorname{ofReal}(r)^2\operatorname{ofReal}(\pi)$
+for $d=2$, and
+$\operatorname{ofReal}(r)^3\operatorname{ofReal}(\pi\cdot4/3)$
+for $d=3$. Mathlib:
+\mathlib{EuclideanSpace.volume_ball_fin_two},
+\mathlib{EuclideanSpace.volume_closedBall_fin_two},
+\mathlib{EuclideanSpace.volume_ball_fin_three} and
+\mathlib{EuclideanSpace.volume_closedBall_fin_three}.
+
+\item For $v,w$ in the same real or complex inner product space
+with its inner-product seminorm,
+$|\langle v,w\rangle|\le\|v\|\|w\|$ by \mathlib{norm_inner_le_norm}.
+For a measure space $(X,\mu)$, take a.e.\ strongly measurable $f,g:X\to E$ with $E$ an
+extended seminormed additive monoid with continuous addition.
+For $p\in[0,\infty]$ with $p\ge1$,
+\[
+ \operatorname{eLpNorm}(f+g,p,\mu)
+ \le \operatorname{eLpNorm}(f,p,\mu)+\operatorname{eLpNorm}(g,p,\mu)
+\]
+by \mathlib{MeasureTheory.eLpNorm_add_le}, using the extended
+seminorm \mathlib{MeasureTheory.eLpNorm}. For an a.e.\ strongly
+measurable input, its value at finite $p\ge1$ is the $1/p$ power
+of the extended integral of the $p$th power of its pointwise
+extended length. At $p=\infty$ it is the essential supremum of
+that length.
+
+\item A measurable map into a second-countable pseudometrizable
+space with measurable open sets is strongly measurable by
+\newline\mathlib{Measurable.stronglyMeasurable}.
+Finite-dimensional real and complex normed spaces with their
+Borel sets have these properties.
+
+On a second-countable topological space $X$, its Borel
+$\sigma$-algebra is countably generated by
+\mathlib{BorelSpace.countablyGenerated}. A countably generated
+measurable space with an s-finite measure $\mu$ has a separable
+measure in mathlib's sense by
+\newline\mathlib{MeasureTheory.instIsSeparableOfCountablyGeneratedOfSFinite}.
+For such a separable measure, a separable normed additive
+commutative group $E$, and $1\le p<\infty$,
+\mathlib{MeasureTheory.Lp.SecondCountableTopology} gives second
+countability of $L^p(\mu;E)$. For $E=\mathbb R,p=2$, this yields
+real scalar $L^2(\mu)$ separability by
+\newline\mathlib{TopologicalSpace.SecondCountableTopology.to_separableSpace}.
+
+Let $(X,\mu)$ and $(Y,\eta)$ be measure spaces with s-finite
+measures. Take $K:X\times Y\to E$ with $E$ a real normed space
+and $K$ Bochner-integrable for $\mu\otimes\eta$. Its product
+integral equals the iterated Bochner integral
+with outer variable $x$ by \mathlib{MeasureTheory.integral_prod},
+and the one with outer variable $y$ by
+\mathlib{MeasureTheory.integral_prod_symm}.
+
+\item Let $z:\mathbb R\to\mathbb C$ have real-variable derivative
+$h\in\mathbb C$ at $s\in\mathbb R$. Then $t\mapsto\exp(z(t))$
+has derivative $\exp(z(s))h$ at $s$ by \mathlib{HasDerivAt.cexp}
+with scalar field $\mathbb R$. Complex commutativity also gives
+the order $h\exp(z(s))$. For each $w\in\mathbb C$,
+$|\exp w|=\exp(\Re w)$ by \mathlib{Complex.norm_exp}.
+
+For $a,b\in\mathbb R$ let $J=[\min(a,b),\max(a,b)]$. For maps
+$z,h:\mathbb R\to\mathbb C$, assume $z$ has derivative $h(s)$
+at every $s\in J$, including both endpoints, and $h$ is
+Lebesgue-integrable on $(\min(a,b),\max(a,b)]$. Then the
+oriented interval integral satisfies $\int_a^b h(s)\,ds=z(b)-z(a)$
+by \mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt}.
+Continuity of $h$ on $J$, as for a smooth path, gives the required
+interval integrability by \mathlib{ContinuousOn.intervalIntegrable}
+for locally finite Lebesgue measure. If $a=b$ the integral and
+increment are both zero.
+\end{enumerate}
+\end{remark}
+\uses{The cited declarations and Lemmas~\ref{st:xb-162:section-integral},
+\ref{st:fm139-1:integral}, \ref{st:xb-162:regular-locus-chart},
+\ref{st:fm010-1:holder}, \ref{st:fm162-1:time-sup},
+\ref{st:geometry:global-parts}, and Proposition~\ref{sc:coarea:volume}.}
+
+\begin{lemma}[Measurable complex section integrals]
+\label{st:xb-162:section-integral}
+Let $X,Y$ be measurable spaces, let $\eta$ be an s-finite measure
+on $Y$, and let $K:X\times Y\to\mathbb C$ be product measurable,
+with the Borel sets on $\mathbb C$. Then
+\[
+ A=\Bigl\{x:\int_Y^- |K(x,y)|\,d\eta(y)<\infty\Bigr\}
+\]
+is measurable. The function equal to the Bochner integral of
+$K(x,\cdot)$ on $A$ and to zero on $X\setminus A$ is measurable.
+\end{lemma}
+\uses{\mathlib{Measurable.enorm}, \mathlib{Measurable.lintegral_prod_right'}
+(measurable norm integrals), \mathlib{measurableSet_Iio} (finiteness set);
+\mathlib{Measurable.stronglyMeasurable} (complex Borel target);
+\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_right'}
+(Bochner section integral);
+\mathlib{MeasureTheory.StronglyMeasurable.measurable},
+\mathlib{Measurable.piecewise} (measurable zero extension).}
+\begin{proof}
+The extended norm of $K$ is product measurable by
+\mathlib{Measurable.enorm}. Its $\eta$ integral is measurable by
+\mathlib{Measurable.lintegral_prod_right'}, since $\eta$ is s-finite.
+Its preimage of $[0,\infty)$ is $A$, which is measurable by
+\mathlib{measurableSet_Iio} with upper endpoint $\infty$.
+
+The complex plane is a second-countable metrizable real Banach
+space with Borel measurable structure, so
+\mathlib{Measurable.stronglyMeasurable} applies to $K$.
+Each section is measurable by composition with $y\mapsto(x,y)$,
+hence strongly measurable by the same declaration.
+For $x\in A$ its norm integral is finite by definition of $A$,
+so the section is Bochner-integrable. The total section integral
+$x\mapsto\int_YK(x,y)\,d\eta(y)$ is strongly measurable by
+\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_right'}
+with inner measure $\eta$. It is measurable by
+\mathlib{MeasureTheory.StronglyMeasurable.measurable}.
+Use \mathlib{Measurable.piecewise} on $A$ with that map and zero.
+\end{proof}
+
+\begin{lemma}[Adapted charts on the interior regular locus]
+\label{st:xb-162:regular-locus-chart}
+Let $(M,\mathbf g,I,t)$ be a temporal slab of
+Definition~\ref{st:coarea:temporal-slab}, with $t$ smooth, and let
+$u:M^\circ\to\mathbb R$ be smooth. Put
+$U=\{x\in M^\circ:|d_{\Sigma_{t(x)}}u(x)|_{g_{t(x)}^{-1}}>0\}$.
+The set $U$ is open. Each $x\in U$ has an adapted chart
+$(t,u,y^1,y^2)$ with domain in $U$. In such a chart the
+absolute Lorentzian volume density is $nb\sqrt{\det\gamma}$,
+where $n$ is the lapse, $b=|d_{\Sigma_t}u|_{g_t^{-1}}^{-1}$ and
+$\gamma_{AB}=\mathbf g(\partial_{y^A},\partial_{y^B})$
+for $A,B\in\{1,2\}$.
+\end{lemma}
+\uses{Definition~\ref{st:coarea:temporal-slab} (restricted slab);
+Lemma~\ref{st:coarea:spacetime-chart}(i),(iii) (chart and density).}
+\begin{proof}
+With $T=-n\operatorname{grad}_{\mathbf g}t$ from the slab
+definition, $\mathbf g(T,T)=n^2\mathbf g^{-1}(dt,dt)=-1$
+and $\mathbf g(T,X)=-n\,dt(X)=0$ for slice tangent $X$.
+Set $Y=\operatorname{grad}_{\mathbf g}u+(Tu)T$. Then
+\[
+ \mathbf g(Y,T)=Tu-Tu=0,\qquad
+ \mathbf g(Y,X)=du(X)\quad(X\in\ker dt).
+\]
+Thus $Y$ is the slice gradient of $u$. Its squared length
+$\mathbf g(Y,Y)=|d_{\Sigma_t}u|_{g_t^{-1}}^2$ is smooth, so
+its strict positive set $U$ is open.
+
+Restrict the slab to $U$ with time interval $\operatorname{int} I$.
+The time differential is still timelike, $U$ has no manifold
+boundary, and each nonempty slice is open in the original
+interior slice and is an embedded hypersurface in $U$.
+The lapse and the slice metrics are the restrictions of the
+original ones because they use the same local tensors.
+On this slab the restricted $u$ has nonzero slice gradient
+everywhere by definition of $U$. Apply
+Lemma~\ref{st:coarea:spacetime-chart}(i),(iii) to obtain the
+chart and volume density at every point of $U$.
+\end{proof}
+
+\begin{lemma}[Time supremum for a continuous density integral]
+\label{st:fm162-1:time-sup}
+Let $J=[a,b]\subset\mathbb R$ with $a<b$, let $(X,\mu)$ be a
+$\sigma$-finite measure space, and let $q:J\times X\to[0,\infty)$ be
+product measurable with $q(\cdot,x)$ continuous for each $x\in X$.
+Then $I(t)=\int_Xq(t,x)\,d\mu(x)$ is measurable and lower
+semicontinuous as a $[0,\infty]$-valued function. In particular
+$\sup_J I=\operatorname*{ess\,sup}_{J,dt} I$. For a smooth finite
+array $U$ up to the caps of a smooth normal product over $J$, the
+ordinary and essential time suprema of its slice $L^p$ norm agree for
+$1\le p<\infty$. The same holds for any finite sum of such slice
+norms, with possibly different arrays and exponents.
+\end{lemma}
+\uses{\mathlib{Measurable.lintegral_prod_right'} (section measurability);\newline
+\mathlib{MeasureTheory.lintegral_liminf_le} (Fatou);
+Proposition~\ref{sc:coarea:volume} (smooth densities);
+\mathlib{Real.volume_Ioo} (positive time measure).}
+\begin{proof}
+The parameter integral is measurable by Tonelli. If $t_h\to t$ in $J$,
+Fatou applies to $q(t_h,\cdot)$ and gives
+\[
+ I(t)=\int_X\liminf_h q(t_h,x)\,d\mu(x)\le\liminf_h I(t_h).
+\]
+If $I(t)>c\ge0$ and there were no relatively open neighborhood on
+which $I>c$, one could choose $t_h$ within $1/h$ of $t$ with
+$I(t_h)\le c$, contradicting the displayed inequality.
+Every nonempty relatively open subset of $J$ contains an open
+subinterval with distinct endpoints, of positive measure by
+\mathlib{Real.volume_Ioo}. Thus each strict superlevel below the
+ordinary supremum has positive measure. This proves equality, also
+when the supremum is zero or infinite.
+
+In the normal product fix the slice measure at $a$ on the spatial
+factor $X$. The slice measure at $t$ has positive smooth density
+$\rho(t,x)$ against it: in spatial charts this is the ratio of
+the two Riemannian densities of Proposition~\ref{sc:coarea:volume}(i).
+The array norm to power $p$ has integrand $q(t,x)=|U(t,x)|^p\rho(t,x)$
+on this fixed measure. This $q$ is continuous and measurable, and the
+spatial measure is $\sigma$-finite by part (iii) of the proposition.
+Taking the positive $p$th root preserves lower semicontinuity.
+For a finite sum of nonnegative lower semicontinuous functions,
+$\liminf_h\sum_i I_i(t_h)\ge\sum_i\liminf_h I_i(t_h)$, by the
+inequality for the infima over each common tail. The same superlevel
+argument applies to the sum.
+\end{proof}
+
+\begin{definition}[Signed phase families, null hypersurfaces, flux norms]
+\label{st:improve2:phases}
+Let $(\mathcal M,\mathbf g,t)$ be a smooth temporal slab over
+$[0,T^*]$, $0<T^*\le1$, in Definition~\ref{st:coarea:temporal-slab},
+with a smooth normal product diffeomorphism
+$[0,T^*]\times\Sigma_0\to\mathcal M$
+over $t$ whose time derivative is $nT$, and a smooth adapted
+orthonormal frame $e_0=T,e_1,e_2,e_3$. Orient time by $T$. Use the
+induced slice volume $\mu_t$ and the absolute spacetime volume
+$d\mathcal M=dV_{\mathbf g}$, with zero measure on any empty slice.
+Proposition~\ref{st:coarea:temporal-density} gives
+$d\mathcal M=n\,dt\,d\mu_t$, so every time slice, including an
+interior birth slice, has zero spacetime mass.
+A signed phase family with $C_b\ge1$ consists of
+a $\sigma$-finite measure space $(\Gamma,\nu)$, measurable birth
+times $s_\gamma\in[0,T^*]$, measurable signs
+$\sigma_\gamma\in\{-1,1\}$, and for each $(\gamma,\omega)\in\Gamma\times
+\mathbb S^2$ a real phase $u=u_{\gamma,\omega}$ smooth on
+$\mathcal M_\gamma=\{s_\gamma\le t\le T^*\}$ up to its caps.
+At a singleton time strip take the phase as a restriction with a
+specified smooth extension germ for its time derivative.
+Use the unit round sphere with induced area $d\omega$. Require
+$u$ and the four frame derivatives to be jointly measurable for
+the product sigma algebra restricted to the birth domain
+$\{(\gamma,\omega,x):t(x)-s_\gamma\ge0\}$, which is measurable.
+Write $\nabla u$ for the slice gradient and require $|\nabla u|>0$
+on $\mathcal M_\gamma$. Define $b=|\nabla u|^{-1}$, $N=b\nabla u$,
+$N_j=g_t(N,e_j)$, and require the signed identities
+\begin{equation}\label{st:improve2:phase-derivative}
+ e_0u=-\sigma_\gamma b^{-1},\qquad e_ju=b^{-1}N_j\quad(j=1,2,3).
+\end{equation}
+Set $\ell=T+\sigma_\gamma N$, $\underline\ell=T-\sigma_\gamma N$,
+$H_{\gamma,\omega,v}=\{x\in\mathcal M_\gamma:u(x)=v\}$ and
+$P_{t,v}=H_{\gamma,\omega,v}\cap\Sigma_t$.
+For each fixed label and angle, $du$ is nonzero on the slice tangent
+space $\ker dt$. Lemma~\ref{st:coarea:foliation-chart} with $k=1$
+on the slice gives an empty or smooth embedded surface $P_{t,v}$,
+including at a cap. Use its slice-induced area $dA_t$ by
+Proposition~\ref{sc:coarea:volume}(v), with zero measure when empty.
+For $s_\gamma<T^*$ the same lemma with $(t,u)$ and $k=2$ gives
+charts $(t,u,y^1,y^2)$ in the interior. At either cap use a smooth
+local extension of $u$ in a product chart. Independence of $dt,du$
+at the cap point persists on a small open neighborhood in the
+extended chart. Apply the lemma there and restrict to the closed
+time interval. Thus each nonempty $H_{\gamma,\omega,v}$ with
+$s_\gamma<T^*$ is an embedded hypersurface with boundary in the caps.
+The phase identities and orthonormality give
+\[
+ \mathbf g(\ell,\cdot)=\sigma_\gamma b\,du,\qquad
+ \mathbf g(\ell,\ell)=-1+\sigma_\gamma^2|N|^2=0,\qquad
+ \mathbf g(T,\ell)=-1 .
+\]
+On a nonempty face with $s_\gamma<T^*$ the face tangent space is
+$\ker du$. The displayed identities give $du(\ell)=0$ and show
+that $\ell$ is its normalized future null normal.
+
+On the open strip the normal product has zero shift since its time
+vector $nT$ is orthogonal to the slices and has square length $-n^2$.
+There the restricted smooth phase has nonzero slice gradient, so
+Proposition~\ref{sc:coarea:null-measures}(ii) defines the Borel face
+measure $d\nu_H=n\,dt\,dA_t$. Extend this measure by zero to the caps.
+This equals the integral over the closed time interval because
+the two cap times are Lebesgue-null. If $s_\gamma=T^*$, use the
+zero face measure and retain the slice area on the section.
+
+For an array of smooth scalars $\psi$ use $\snabla\psi$ for its
+entrywise section gradient, with square sum in an orthonormal
+basis $f_1,f_2$ of the section tangent plane at the point of
+evaluation. This length is independent of the basis. For the curvature
+tensor $\mathbf R$ of $\mathbf g$ write
+$|\mathbf R\cdot\ell|^2=\sum_{i,j,k=0}^3|\mathbf R(\ell,e_i,e_j,e_k)|^2$.
+On the birth section $P=P_{s_\gamma,v}$ use the half norm of
+Definition~\ref{st:strategyoftheproof:weakly-regular} with
+$H_P=L^2(P,dA_{s_\gamma};\mathbb C)$. For nonempty $P$, the
+completion of $C_c^\infty(P;\mathbb C)$ in
+$(\|w\|_{H_P}^2+\|\snabla w\|_{L^2(dA_{s_\gamma})}^2)^{1/2}$ is
+the domain of the closed scalar gradient form by
+Lemma~\ref{st:fm039-1:closed-gradient-form}, since $P$ is a smooth
+Riemannian surface without boundary. Its resolvent $R_P$ is an
+injective self-adjoint positive contraction by
+Theorem~\ref{sc:heat:resolvent}(1).
+Lemma~\ref{st:heat-a:calculus}(1) gives $(R_P^{1/4})^4=R_P$, so
+the norm $\|R_P^{1/4}w\|_{H^{1/2}(P)}=\|w\|_{H_P}$ on
+$\operatorname{ran}R_P^{1/4}$ is well defined. Use the zero space
+on the empty section.
+Require the following for every $\gamma,\omega$ and $v\in\mathbb R$.
+\begin{enumerate}
+\item[(P1)] $b^{-1}\le C_b$ on $\mathcal M_\gamma$.
+\item[(P2)] For $s_\gamma<T^*$ use the norms in
+\eqref{KRS:assumptionH1} and \eqref{KRS:assumptionH2} with
+$L=\ell$, $L-T=\sigma_\gamma N$ and face measure $\nu_H$.
+For $V=\ell,\sigma_\gamma N$ the derivative length is
+$|\mathbf DV|^2=|\mathbf D_\ell V|_h^2+
+\sum_{a=1}^2|\mathbf D_{f_a}V|_h^2$ for a section orthonormal
+basis, with $h=\mathbf g+2T^\flat\otimes T^\flat$.
+For a slice tangent vector $X$, $|aT+X|_h^2=a^2+|X|_{g_t}^2$.
+An orthogonal change of the section basis preserves the sum of the
+two squared derivative lengths. Require
+\[
+ \|\mathbf D\ell\|_{L^3(\nu_H)}
+    +\|\mathbf D(\sigma_\gamma N)\|_{L^3(\nu_H)}\le C_b .
+\]
+For each smooth real $f$ on the face, smooth through the caps, with
+$\snabla f,\ell f,f\in L^2(\nu_H)$ and with trace class in
+$H^{1/2}(P)$, require the following inequality. Here $\snabla f$ is
+the gradient of the restriction of $f$ to each section.
+\[
+ \|f\|_{L^6(\nu_H)}
+ \le C_b\bigl(\|\snabla f\|_{L^2(\nu_H)}+\|\ell f\|_{L^2(\nu_H)}
+        +\|f\|_{L^2(\nu_H)}+\|f|_P\|_{H^{1/2}(P)}\bigr).
+\]
+An empty face has zero left sides in both bounds.
+\item[(P3)] For any finite smooth real or complex scalar array $U$ on
+the birth strip, and $2\le p\le4$, the following bounds hold
+whenever the corresponding right-hand norm is finite:
+\[
+ \begin{split}
+ \|U\|_{L^2(H,\nu_H)}
+ &\le C_b\sup_{s_\gamma\le t\le T^*}
+       (\|U(t)\|_2+\|dU(t)\|_{3/2}),\\
+ \|U\|_{L^p(H,\nu_H)}
+ &\le C_b\sup_{s_\gamma\le t\le T^*}
+       (\|U(t)\|_2+\|dU(t)\|_2).
+ \end{split}
+\]
+Here $dU$ is the entrywise slice differential, and the right norms
+are slice square-sum norms with measure $\mu_t$.
+\item[(P4)] For each smooth real $f$ on $\Sigma_{s_\gamma}$ with
+$f,df\in L^2(\mu_{s_\gamma})$, its restriction to $P_{s_\gamma,v}$
+belongs to the intrinsic $H^{1/2}$, with norm at most
+$C_b(\|f\|_2+\|df\|_2)$. This uses the birth section norm also on
+a singleton strip.
+\end{enumerate}
+For a jointly measurable finite array $F(\gamma,\omega,x)$ on the
+birth domain (an array on $\mathcal M$ may be pulled back to it)
+and Borel $\Omega\subseteq\mathcal M$, put
+\[
+ \mathfrak F_\Omega(F)=
+ \sup_{\gamma,\omega,v}
+  \|F(\gamma,\omega,\cdot)\|_{L^2(H_{\gamma,\omega,v}\cap\Omega,\nu_H)},
+ \qquad \mathfrak F=\mathfrak F_{\mathcal M}.
+\]
+Use the extended nonnegative supremum with $\sup\emptyset=0$.
+For section gradients take the norm of the orthogonal projection
+of each spatial differential onto $N^\perp$. This defines the
+measurable length used in the formula, even without a global screen frame.
+\end{definition}
+\uses{Definition~\ref{st:coarea:temporal-slab} (capped slab);
+Proposition~\ref{st:coarea:temporal-density} (spacetime measure);
+Lemma~\ref{st:coarea:foliation-chart} and
+Proposition~\ref{sc:coarea:volume}(v) (embedded sections and area);
+Proposition~\ref{sc:coarea:null-measures}(ii) (interior face measure);
+Definition~\ref{st:strategyoftheproof:weakly-regular} (face inequalities
+and half norm); Lemma~\ref{st:fm039-1:closed-gradient-form},
+Theorem~\ref{sc:heat:resolvent}(1) and
+Lemma~\ref{st:heat-a:calculus}(1) (scalar form and fourth root).}

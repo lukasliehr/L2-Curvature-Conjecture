@@ -1,0 +1,326 @@
+\subsection{Recovering the geometric input}
+
+\begin{lemma}[Density and inverse bounds for a positive matrix]
+\label{st:fd007-1:metric-matrix}
+Let $G$ be a symmetric real $3\times3$ matrix and $0<a\le b$.
+Assume $a|v|^2\le v^{\mathsf T}Gv\le b|v|^2$ for every
+$v\in\mathbb R^3$. Then for $\rho=\sqrt{\det G}$,
+\[
+ a^{3/2}\le\rho\le b^{3/2},\qquad
+ (a^{3/2}/b)I\le \rho G^{-1}\le(b^{3/2}/a)I
+\]
+in the quadratic form order, and $\|\rho G^{-1}\|_{\rm op}\le b^{3/2}/a$.
+\end{lemma}
+\uses{Remark~\ref{st:elliptic:background}(B9)
+(orthogonal diagonalization and determinant).}
+\begin{proof}
+Use (B9) over $\mathbb R$ with index type $\mathrm{Fin}(3)$:
+symmetry gives the Hermitian hypothesis. Its unitary $U$ satisfies
+$U^{\mathsf T}U=I$ and $UU^{\mathsf T}=I$, the latter by
+\mathlib{Unitary.coe_mul_star_self} since star is transpose.
+Thus the columns $v_i=Ue_i$ are unit vectors and
+$Gv_i=U\operatorname{diag}(\lambda_j)e_i=\lambda_i v_i$.
+The quadratic form bounds give $a\le\lambda_i\le b$.
+The determinant formula in (B9) for this same Hermitian matrix gives
+$a^3\le\prod_i\lambda_i=\det G\le b^3$ since $a>0$.
+Taking the nonnegative square root gives the bounds on $\rho$.
+Multiplication on both sides shows
+$G^{-1}=U\operatorname{diag}(\lambda_i^{-1})U^{\mathsf T}$.
+For $z=U^{\mathsf T}v$ one has
+\[
+ v^{\mathsf T}\rho G^{-1}v=\sum_i(\rho/\lambda_i)z_i^2,\qquad
+ |\rho G^{-1}v|^2=\sum_i(\rho/\lambda_i)^2 z_i^2,\qquad |z|=|v|.
+\]
+These formulas give the remaining bounds.
+\end{proof}
+
+\begin{lemma}[Scalar inverse square root series]
+\label{st:fd007-1:scalar-series}
+Define $a_0=1$ and $a_{n+1}=-(n+1/2)a_n/(n+1)$ for $n\in\mathbb N_0$.
+Then $|a_n|\le1$ and $\sum_{n\ge0}a_nt^n=(1+t)^{-1/2}$ for
+every real $-1<t<1$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm007-1:power-series} (termwise differentiation).
+Remark~\ref{st:elliptic:background}(B9), (B15) (mean-value, chain and product rules).
+\mathlib{Real.hasDerivAt_sqrt}.}
+\begin{proof}
+Since $|a_0|=1$ and the recurrence has factor of absolute value
+$(n+1/2)/(n+1)\le1$, induction gives $|a_n|\le1$.
+For $|t|<r<1$, \mathlib{hasSum_geometric_of_abs_lt_one} gives
+$\sum_n|a_n|r^n\le\sum_n r^n=(1-r)^{-1}<\infty$,
+so the series lemma with $\mathcal A=\mathbb R$ gives a smooth
+sum $p$ with
+\[
+ (1+t)p'(t)=\sum_{n\ge0}\big((n+1)a_{n+1}+na_n\big)t^n=-p(t)/2.
+\]
+Reindexing the derivative series and adding the two series is valid
+by absolute convergence on each smaller ball. Since $1+t>0$ the
+square root derivative and product rule give
+\[
+ (\sqrt{1+t}\,p(t))'
+ =\frac{p(t)}{2\sqrt{1+t}}+\sqrt{1+t}\,p'(t)=0 .
+\]
+Apply (B9) with bound zero on the closed segment joining $0$ and $t$,
+contained in $(-1,1)$, where the product is differentiable.
+Its value at $0$ is one, so $\sqrt{1+t}\,p(t)=1$.
+Division is allowed since $1+t>0$.
+\end{proof}
+
+\begin{lemma}[Smooth matrix functions on the unit ball]
+\label{st:fd007-1:matrix-maps}
+On $U=\{k\in\operatorname{Sym}_3(\mathbb R):|k|_{\rm F}<1\}$, the maps
+\[
+ P(k)=(I+k)^{-1/2},\qquad J(k)=(I+k)^{-1},\qquad
+ Q(k)=\sqrt{\det(I+k)}\,J(k)
+\]
+are smooth, where $P$ is the inverse of the unique symmetric positive
+definite square root. Also $P(k)^{\mathsf T}(I+k)P(k)=I$ and $Q(0)=I$.
+\end{lemma}
+\uses{Lemma~\ref{st:fd007-1:scalar-series} (coefficients and sum).
+Lemma~\ref{st:fm007-1:power-series} (matrix smoothness).
+Remark~\ref{st:elliptic:background}(B9), (B15) (matrix algebra, spectrum and calculus).
+\mathlib{Matrix.det_fin_three}.}
+\begin{proof}
+Use the full real $3\times3$ Frobenius algebra of (B9), which is
+unital, complete and submultiplicative. On each ball of radius
+$0<r<1$ apply Lemma~\ref{st:fm007-1:power-series} with coefficients
+$a_n$ and $(-1)^n$. Both absolute weighted series are bounded by
+$\sum_n r^n=(1-r)^{-1}$ by Lemma~\ref{st:fd007-1:scalar-series}
+and \mathlib{hasSum_geometric_of_abs_lt_one}. Restrict the smooth
+maps by the bounded linear inclusion of symmetric matrices in (B15). With $k=U_0\operatorname{diag}(\mu_i)U_0^{\mathsf T}$
+from (B9) for the real symmetric $k$, both
+$U_0^{\mathsf T}U_0=I$ and $U_0U_0^{\mathsf T}=I$ hold by unitarity
+and \mathlib{Unitary.coe_mul_star_self}. The column $U_0e_i$ is a unit
+eigenvector. Applying $k$ to it and using rowwise Cauchy--Schwarz gives
+$|\mu_i|\le |k|_{\rm op}\le|k|_{\rm F}<1$.
+Thus $k^n=U_0\operatorname{diag}(\mu_i^n)U_0^{\mathsf T}$ by induction,
+using the second identity at $n=0$ and the first in the product step.
+The map $d\mapsto U_0\operatorname{diag}(d)U_0^{\mathsf T}$ is bounded
+linear by the Frobenius product bound and
+$|\operatorname{diag}(d)|_{\rm F}=|d|$. Pass through it to the limits
+of partial sums for $|k|_{\rm F}<r<1$. The entries in this diagonal
+basis are $(1+\mu_i)^{-1/2}$ by Lemma~\ref{st:fd007-1:scalar-series}
+and $(1+\mu_i)^{-1}$ by \mathlib{hasSum_geometric_of_abs_lt_one}
+at $-\mu_i$.
+The former matrix has inverse with diagonal entries
+$\sqrt{1+\mu_i}>0$ in this basis, so that inverse is symmetric
+positive definite and squares to $I+k$. For any symmetric positive
+definite square root $B$, use (B9) on $B$. Each unit eigenvector
+of $B$ with eigenvalue $\nu>0$ lies in the
+$\nu^2$ eigenspace of $I+k$. In the displayed diagonalization that
+eigenspace is spanned by the columns with $1+\mu_i=\nu^2$.
+Thus $P(k)^{-1}$ acts by $\nu$ on it and agrees with $B$ on an
+orthonormal eigenbasis of $B$. The same diagonal formulas give
+the asserted congruence and the formula for $J$.
+In particular $I+k=U_0\operatorname{diag}(1+\mu_i)U_0^{\mathsf T}$.
+By \mathlib{Matrix.det_mul}, \mathlib{Matrix.det_diagonal} and
+\mathlib{Matrix.det_one},
+\[
+ \det(I+k)=\det(U_0U_0^{\mathsf T})\prod_i(1+\mu_i)
+            =\prod_i(1+\mu_i)>0 .
+\]
+By \mathlib{Matrix.det_fin_three} the determinant is a polynomial
+in the entries, hence smooth by (B15) for sums and products of
+coordinate maps. The square root is smooth at these positive values
+by (B9), so composition and scalar multiplication in (B15) give
+smoothness of $Q$. At $k=0$ we have $\det I=1$ and $J(0)=I$,
+giving $Q(0)=I$.
+\end{proof}
+
+\begin{lemma}[Frame and density array bounds]
+\label{st:fd007-1:matrix-chain}
+There is an absolute $C\ge1$ such that for every smooth
+$h:\mathbb R^3\to\operatorname{Sym}_3(\mathbb R)$ with $|h|\le1/2$
+pointwise, the compositions $E=P(h)$, $J_h=J(h)$ and $q=Q(h)$ of
+Lemma~\ref{st:fd007-1:matrix-maps} satisfy
+\[
+ |E|,|J_h|\le C,\quad |q-I|\le C|h|,\quad
+ |DE|,|DJ_h|,|Dq|\le C|Dh|,\quad
+ |D^2E|,|D^2q|\le C(|D^2h|+|Dh|^2).
+\]
+Use the Frobenius square sum over matrix and ordered derivative indices.
+\end{lemma}
+\uses{Lemma~\ref{st:fd007-1:matrix-maps} (smooth maps).
+Remark~\ref{st:elliptic:background}(B9), (B15) (mean-value and chain rules).
+\mathlib{FiniteDimensional.proper_real},
+\newline\mathlib{ProperSpace.isCompact_closedBall}, \mathlib{IsCompact.exists_isMaxOn}.}
+\begin{proof}
+Let $K$ be the closed radius-$1/2$ ball of the finite-dimensional real
+symmetric matrix space, compact by the first two declarations and
+nonempty since it contains zero. Each of the norms of $P,J$ and of the
+first and second derivatives of $P,J,Q$ is continuous there by smoothness
+in the operator norm. Take $C$ as the maximum of one and the maxima
+of these eight continuous functions on $K$.
+For $T=P,J,Q$ the chain and bilinear evaluation rules give
+\[
+ \partial_iT(h)=DT(h)[\partial_i h],\qquad
+ \partial_j\partial_iT(h)=D^2T(h)[\partial_jh,\partial_i h]
+                          +DT(h)[\partial_j\partial_i h].
+\]
+The triangle inequality for the array and
+$\sum_{i,j}|\partial_i h|^2|\partial_j h|^2=|Dh|^4$
+give the derivative bounds. On the segment from $0$ to $h(x)$
+contained in $K$, the mean-value bound (B9) with derivative bound
+$C$ gives $|Q(h(x))-Q(0)|\le C|h(x)|$.
+\end{proof}
+
+\begin{lemma}[Integrability of the metric derivative]
+\label{st:fd007-1:metric-integrability}
+Let $h:\mathbb R^3\to\operatorname{Sym}_3(\mathbb R)$ be smooth with
+$Dh,D^2h\in L^2(dx)$ in the Frobenius square sums. Then
+\[
+ \|Dh\|_3\le S^{1/2}\|Dh\|_2^{1/2}\|D^2h\|_2^{1/2},\qquad
+ \|Dh\|_4^2\le S^{3/2}\|Dh\|_2^{1/2}\|D^2h\|_2^{3/2},
+ \qquad S=4/\sqrt3 .
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:elliptic:H1-L6} (Sobolev inequality).
+Remark~\ref{st:elliptic:background}(B8), (B15) (H\"older and classical weak derivatives).}
+\begin{proof}
+By (B15) the classical $D^2h$ represents the weak derivative of $Dh$,
+and both arrays are in $L^2$. Apply the Sobolev lemma to $Dh$ in its
+finite-dimensional real Frobenius target to obtain $\|Dh\|_6\le
+S\|D^2h\|_2$. With $p=3,4$ and $\theta=3/p-1/2$ the factors
+$|Dh|^{p\theta}$ and $|Dh|^{p(1-\theta)}$ belong to the
+conjugate spaces with exponents $2/(p\theta)$ and $6/(p(1-\theta))$.
+Apply (B8), take the $p$-th root and substitute the $L^6$ bound:
+$\|Dh\|_p\le \|Dh\|_2^\theta(S\|D^2h\|_2)^{1-\theta}$.
+For $p=4$ square this inequality.
+\end{proof}
+
+\begin{lemma}[Canonical connection array bounds]
+\label{st:fd007-1:frame-connection}
+Let $h:\mathbb R^3\to\operatorname{Sym}_3(\mathbb R)$ be smooth with
+$|h|\le1/2$ pointwise. Let $g=I+h$, $E=P(h)$ and $J=g^{-1}$.
+Assume that $C\ge1$ bounds $|E|,|J|$ and that
+$|DE|,|DJ|\le C|Dh|$, $|D^2E|\le C(|D^2h|+|Dh|^2)$
+in the Frobenius square sums. For the Levi-Civita connection $\nabla$
+of $g$, set $\Gamma_{k,ab}=g(\nabla_{\partial_k}E_b,E_a)$, where
+$E_b$ is column $b$ as a coordinate field. Then $\Gamma_k$ is skew and
+\[
+ |\Gamma|\le C_\Gamma|Dh|,\quad
+ |D\Gamma|\le C_\Gamma(|D^2h|+|Dh|^2),\qquad
+ C_\Gamma=12(\sqrt3+1/2)C^3.
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:fd007-1:matrix-maps} (smooth maps and orthonormality).
+Lemma~\ref{st:xb-010:chart-differential} (smooth metric in coordinates).
+Theorem~\ref{sc:geometry:levi-civita} (coordinate and metric rules).
+Remark~\ref{st:elliptic:background}(B15) (product rule).}
+\begin{proof}
+By rowwise Cauchy--Schwarz, $|h|_{\rm op}\le|h|\le1/2$, so
+$v^{\mathsf T}gv\ge |v|^2/2$ for all $v\in\mathbb R^3$.
+The coefficients are smooth and symmetric in the global identity
+chart of $\mathbb R^3$, hence define a smooth Riemannian metric by
+Lemma~\ref{st:xb-010:chart-differential}. Since $|h|<1$,
+Lemma~\ref{st:fd007-1:matrix-maps} and (B15) give smooth $E,J$
+and $E^{\mathsf T}gE=I$. Thus the columns of $E$ are smooth
+vector fields. Theorem~\ref{sc:geometry:levi-civita} in this
+chart gives the Christoffel matrices $(K_k)^l{}_j=\frac12 J^{lm}
+(\partial_k h_{jm}+\partial_j h_{km}-\partial_m h_{kj})$
+and $\Gamma_k=E^{\mathsf T}g(\partial_k E+K_kE)$.
+The three derivative arrays in parentheses are permutations of $Dh$.
+For each contraction the square sum is bounded by the product of
+the square sums of its factors by Cauchy--Schwarz in the contracted
+index followed by summation over the free indices. Each such
+contraction is therefore bounded bilinear. Applying (B15) gives
+\[
+ |K|\le\tfrac32|J||Dh|\le\tfrac32 C|Dh|,\qquad
+ |DK|\le\tfrac32(|DJ||Dh|+|J||D^2h|)
+       \le\tfrac32 C(|Dh|^2+|D^2h|).
+\]
+Writing $H=|Dh|$, $L=|D^2h|+H^2$, $G_0=\sqrt3+1/2$, use $|g|\le G_0$:
+\[
+\begin{aligned}
+ |\Gamma| &\le G_0 C^2 H+\tfrac32 G_0 C^3 H,\\
+ |D(E^{\mathsf T}g\,DE)| &\le G_0 C^2 H^2+C^2H^2+G_0 C^2 L,\\
+ |D(E^{\mathsf T}gKE)| &\le 3G_0 C^3 H^2+\tfrac32 C^3 H^2
+                                           +\tfrac32 G_0 C^3 L.
+\end{aligned}
+\]
+The terms in the last two lines come from the derivative on the
+left $E$, on $g$, on $DE$ or $K$, and in the last line also on the
+right $E$ (combined with the left $E$ term). Since $H^2\le L$
+and $G_0,C\ge1$, the two bounds follow. Metric compatibility and
+the congruence of the matrix-maps lemma give
+$\Gamma_{k,ab}+\Gamma_{k,ba}=\partial_k(g(E_a,E_b))=\partial_k\delta_{ab}=0$.
+\end{proof}
+
+\begin{proposition}[From a coordinate metric to the gauge input]
+\label{sc:elliptic:canonical-frame}
+There are absolute constants $C_E\ge1$ and $C_\Gamma>0$ with
+the following property. Let $h:\mathbb R^3\to\operatorname{Sym}_3(\mathbb R)$
+be smooth with $h\in L^\infty$, $Dh\in L^2$ and $D^2h\in L^2$,
+using Lebesgue measure and the Frobenius square sums of
+Definition~\ref{st:elliptic:conventions}(1)--(3). Suppose that
+\[
+ \eta=\|h\|_\infty+\|Dh\|_2+\|D^2h\|_2\le\tfrac12 .
+\]
+Then $g=I+h$ is a smooth Riemannian metric on $\mathbb R^3$.
+Let $P=g^{-1/2}$ be the inverse of the unique symmetric positive
+definite square root of $g$, and $E_a=P^i{}_a\partial_i$ the
+corresponding smooth fields for $a=1,2,3$. Set
+$\rho=\sqrt{\det g}$ and $q=\rho g^{-1}$. Let $\nabla$ be the
+Levi-Civita connection of $g$ and
+$\Gamma_{k,ab}=g(\nabla_{\partial_k}E_b,E_a)$, with $k,a,b\in\{1,2,3\}$.
+Then:
+\begin{enumerate}
+\item[(1)] $E$ is a $g$-orthonormal frame. Pointwise
+$|DE|\le C_E|Dh|$ and $|D^2E|\le C_E(|D^2h|+|Dh|^2)$
+for the array of coordinate coefficients of $E$.
+\item[(2)] $q$ is a smooth representative of a coefficient field of
+Definition~\ref{st:elliptic:coefficients}, with $D^2q\in L^2$.
+Pointwise $|q-I|\le C_E|h|$ and $|Dq|\le C_E|Dh|$. With $S=4/\sqrt3$,
+$e(q)\le C_E(1+S^{1/2})\eta$ and
+$\|D^2q\|_2\le C_E(1+S^{3/2})\eta$.
+\item[(3)] Each $\Gamma_k$ is skew and pointwise
+$|\Gamma|\le C_\Gamma|Dh|$,
+$|D\Gamma|\le C_\Gamma(|D^2h|+|Dh|^2)$.
+The connection class belongs to $H^1(\mathbb R^3;\mathfrak{so}(3)^3)$
+with $\|\Gamma\|_{H^1}\le2C_\Gamma(\eta+S^{3/2}\eta^2)$.
+\end{enumerate}
+\end{proposition}
+\uses{Lemmas~\ref{st:fd007-1:matrix-maps}, \ref{st:fd007-1:matrix-chain},
+\ref{st:fd007-1:metric-integrability} and \ref{st:fd007-1:frame-connection}.
+Definitions~\ref{st:elliptic:conventions}, \ref{st:elliptic:coefficients}
+(matrix, coefficient and connection norms).
+Lemma~\ref{st:xb-010:chart-differential} (smooth metric in coordinates).
+Remark~\ref{st:elliptic:background}(B11), (B15)
+(positive volume of balls and classical weak derivatives).}
+\begin{proof}
+Choose $C_E=C$ of Lemma~\ref{st:fd007-1:matrix-chain} and
+$C_\Gamma=12(\sqrt3+1/2)C_E^3$. If the continuous $|h|$ exceeded its
+essential bound at some point, it would exceed that bound by a positive
+amount on a ball of positive volume by (B11). Thus everywhere
+\[
+ v^{\mathsf T}(I+h)v\ge(1-|h|_{\rm op})|v|^2
+ \ge(1-|h|)|v|^2\ge |v|^2/2
+\]
+by Definition~\ref{st:elliptic:conventions}(1). The positive symmetric
+form has smooth entries in the global identity chart, hence defines
+a smooth Riemannian metric by Lemma~\ref{st:xb-010:chart-differential}.
+Apply Lemmas~\ref{st:fd007-1:matrix-maps} and
+\ref{st:fd007-1:matrix-chain} to $h$. Their congruence and bounds give
+(1) and the pointwise estimates of (2) for the stated $q=Q(h)$.
+Lemma~\ref{st:fd007-1:metric-integrability} applies by the
+two $L^2$ assumptions and yields $\|Dh\|_3\le S^{1/2}\eta$ and
+$\|Dh\|_4^2\le S^{3/2}\eta^2$. The smooth symmetric $q$ thus has
+$q-I\in L^\infty$, $Dq\in L^3$ and $D^2q\in L^2$; (B15) identifies
+its derivatives with the weak derivatives used for the coefficient class.
+In the defining norms,
+\[
+ e(q)\le C_E(1+S^{1/2})\eta,\qquad
+ \|D^2q\|_2\le C_E(\eta+S^{3/2}\eta^2)
+             \le C_E(1+S^{3/2})\eta .
+\]
+The matrix-chain bounds verify every bound with $C=C_E$ in
+Lemma~\ref{st:fd007-1:frame-connection}, which gives skewness and
+the pointwise bounds in (3). These bounds and $\|Dh\|_4^2<\infty$
+give $\Gamma,D\Gamma\in L^2$, with weak derivative given by (B15).
+In the convention of Definition~\ref{st:elliptic:conventions}(3),
+\[
+ \|\Gamma\|_{H^1}\le
+ C_\Gamma(\|Dh\|_2+\|D^2h\|_2+\|Dh\|_4^2)
+ \le 2C_\Gamma(\eta+S^{3/2}\eta^2).
+\]
+\end{proof}

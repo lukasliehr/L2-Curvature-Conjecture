@@ -1,0 +1,365 @@
+\begin{lemma}[Finite-difference interpolation]
+\label{st:cz-b:taylor}
+Let $d\in\{2,3\}$, $1\le p<\infty$, $x_0\in\mathbb R^d$, $0<s<t$,
+$0<h<t-s$, $u\in W^{2,p}(B_t(x_0);\mathbb K)$ for
+$\mathbb K\in\{\mathbb R,\mathbb C\}$, and $j\in\{1,\dots,d\}$.
+Write $B_b=B_b(x_0)$ and use Definition~\ref{st:cz-b:setting}(2),(4). Then
+\[
+ \|D_ju\|_{L^p(B_s)}\le2h^{-1}\|u\|_{L^p(B_t)}
+ +\tfrac h2\|D_j^2u\|_{L^p(B_t)},
+\]
+and therefore
+$\|Du\|_{L^p(B_s)}\le d\bigl(2h^{-1}\|u\|_{L^p(B_t)}+\frac h2
+\|D^2u\|_{L^p(B_t)}\bigr)$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm011-2:localization}(3) (local mollification);
+Remark~\ref{st:cz-a:background} (B6)(a),(d),(B13)
+(Fubini, Tonelli, H\"older and translations);
+\newline\mathlib{intervalIntegral.integral_deriv_eq_sub}
+for the fundamental theorem of calculus.}
+\begin{proof}
+Step 1. First let $u$ be smooth on a neighbourhood of
+$\overline B_{s+h}$. Set $g(v)=u(x+ve_j)$ for $x\in B_s$ and
+$0\le v\le h$. The curve and its derivative are differentiable on the
+closed segment with continuous, hence integrable, derivatives. The
+chain rule gives $g'(v)=D_ju(x+ve_j)$ and $g''(v)=D_j^2u(x+ve_j)$. Apply
+the fundamental theorem to both, on $[0,h]$ and $[0,v]$, to obtain
+\[
+ g(h)-g(0)=h g'(0)+\int_0^h\int_0^v g''(a)\,da\,dv
+          =h g'(0)+\int_0^h(h-a)g''(a)\,da.
+\]
+For the last equality apply (B6) to
+$\mathbf 1_{\{0\le a\le v\le h\}}g''(a)$ on $[0,h]^2$.
+This integrand is Borel and has integrable norm since $g''$
+is continuous on the compact interval. The fundamental theorem
+also applies to the two real components when $g$ is complex.
+For $F=u,D_j^2u$ the weight $\mathbf1_{B_{s+h}}|F|^p$ extended
+by zero is Borel and integrable by continuity on the compact closure.
+By (B13) for Euclidean Haar volume, translating its restriction
+to $B_s+ae_j\subset B_{s+h}$ for $0\le a\le h$ gives
+\[
+ \int_{B_s}|F(x+ae_j)|^p\,dx
+ =\int_{B_s+ae_j}|F|^p\,dx\le\|F\|_{L^p(B_{s+h})}^p .
+\]
+Thus the $L^p(B_s)$ norm of $(g(h)-g(0))/h$ is at most
+$2h^{-1}\|u\|_{L^p(B_{s+h})}$ by the triangle inequality.
+For the integral term take the probability measure
+$d\nu(a)=2(h-a)h^{-2}\,da$ on $[0,h]$, of mass
+$2h^{-2}(h^2-h^2/2)=1$. For $p>1$ apply (B6)(d) with $s=1$
+and exponents $p,p/(p-1)$. H\"older against $1$ in
+this measure gives $|\int g''\,d\nu|^p\le\int |g''|^p\,d\nu$.
+The needed norms are finite, since $g''$ is bounded and $\nu$
+is a probability measure. For $p=1$ use the integral triangle
+inequality. Integrate over $B_s$ and use (B6) for the nonnegative
+Borel function $(x,a)\mapsto|D_j^2u(x+ae_j)|^p$ on the finite
+product of the restrictions of $dx$ and $\nu$. Translation gives
+\[
+ \int_{B_s}\left|\int D_j^2u(x+ae_j)\,d\nu(a)\right|^p dx
+ \le \int_0^h\int_{B_s+ae_j}|D_j^2u|^p dx\,d\nu(a)
+ \le\|D_j^2u\|_{L^p(B_{s+h})}^{p}.
+\]
+Since $g'(0)=(g(h)-g(0))/h-(h/2)\int g''\,d\nu$, the
+$L^p$ triangle inequality gives the first bound with $B_{s+h}$
+on the right.
+
+Step 2. For weak $u$, apply the smooth bound to $u_\delta$ using
+Lemma~\ref{st:fm011-2:localization}(3) on the compact
+$\overline B_{s+h}\subset B_t$. The function and its derivatives converge
+there in $L^p$, including on $B_s$, so the bound passes by norm
+continuity. Enlarge the right-side domains to $B_t$. Summing the
+component estimates uses $|Du|\le\sum_j|D_ju|$ and
+$|D_j^2u|\le|D^2u|$ and yields the last inequality.
+\end{proof}
+
+\begin{lemma}[Absorption over nested radii]
+\label{st:cz-b:iteration}
+Let $0<\varrho_1<\varrho_2$, $0<\vartheta<\frac14$, $F_0,U_0\ge0$, and let
+$M:[\varrho_1,\varrho_2]\to\mathbb R$ be nondecreasing and nonnegative.
+All parameters and values are finite reals. Assume
+\[
+ M(r)\le\vartheta M(t)+F_0+U_0(t-r)^{-2}\qquad
+ (\varrho_1\le r<t\le\varrho_2).
+\]
+Then
+\[
+ M(\varrho_1)\le(1-\vartheta)^{-1}F_0
+ +4(1-4\vartheta)^{-1}U_0(\varrho_2-\varrho_1)^{-2}.
+\]
+\end{lemma}
+\uses{The real geometric sum \mathlib{hasSum_geometric_of_norm_lt_one}
+and the power limit\newline\mathlib{tendsto_pow_atTop_nhds_zero_of_lt_one}.}
+\begin{proof}
+Step 1. $r_k=\varrho_1+(\varrho_2-\varrho_1)(1-2^{-k})$, so
+$r_{k+1}-r_k=(\varrho_2-\varrho_1)2^{-k-1}$ and
+\[
+ M(r_k)\le\vartheta M(r_{k+1})+F_0+4^{k+1}U_0(\varrho_2-\varrho_1)^{-2}.
+\]
+Step 2 (induction on $n$).
+\[
+ M(\varrho_1)\le\vartheta^nM(r_n)+\sum_{k=0}^{n-1}\vartheta^k
+ \bigl(F_0+4^{k+1}U_0(\varrho_2-\varrho_1)^{-2}\bigr).
+\]
+For $n=0$ this is equality with an empty sum. The induction step applies
+Step 1 to $\vartheta^nM(r_n)$, adding the summand with $k=n$.
+
+Step 3. By monotonicity $0\le\vartheta^nM(r_n)\le\vartheta^nM(\varrho_2)$.
+Each geometric ratio $q\in\{\vartheta,4\vartheta\}$ lies in $(0,1)$, so
+$q^n\to0$ and the partial sums converge to $1/(1-q)$. Pass to the limit
+in Step 2 and factor $4U_0(\varrho_2-\varrho_1)^{-2}$ from its second sum.
+\end{proof}
+
+\begin{lemma}[The cutoff step of the local estimate]
+\label{st:cz-b:cutoff-step}
+Let $1<p<\infty$, $0<\lambda\le\Lambda$,
+$A\in\mathrm{Sym}_3(\lambda,\Lambda)$, $x_0\in\mathbb R^3$, $R>0$,
+$B_b=B_b(x_0)$, and use the conventions and constants of
+Definition~\ref{st:cz-b:setting}. Let
+$a:B_{2R}\to\mathbb R^{3\times3}$ be measurable with symmetric values and
+$\|a-A\|_{L^\infty(B_{2R})}\le\epsilon_p$. Let
+$u\in W^{2,p}_{\mathrm{loc}}(B_{2R};\mathbb K)$ with
+$\mathbb K\in\{\mathbb R,\mathbb C\}$ and suppose $u$ and $f=a:D^2u$
+belong to $L^p(B_{2R};\mathbb K)$. Put
+\[
+ M(r)=\|D^2u\|_{L^p(B_r)},\quad G(r)=\|Du\|_{L^p(B_r)},\quad
+ F=\|f\|_{L^p(B_{2R})},\quad U=\|u\|_{L^p(B_{2R})}.
+\]
+Then, with
+$C_1=2C_{p,\lambda,\Lambda}\max\bigl(1,2c_0(\sqrt3\Lambda+\epsilon_p)\bigr)$,
+which depends only on $p,\lambda,\Lambda$, for $R\le r<s\le\frac32R$,
+\begin{equation}
+ M(r)\leq C_1F+C_1(s-r)^{-1}G(s)+C_1(s-r)^{-2}U .
+ \label{sc:cz:intermediate-estimate}
+\end{equation}
+\end{lemma}
+\uses{Lemma~\ref{st:cz-b:frozen}, \eqref{sc:cz:frozen-estimate};
+Lemma~\ref{st:cz-b:cutoff-identity}, \eqref{sc:cz:cutoff-source};
+Lemma~\ref{st:fm011-2:localization}(2) (zero extension);
+Definition~\ref{st:cz-b:setting}(1),(3),(5) (bounds on coefficients,
+cutoffs, and $\epsilon_p$).}
+\begin{proof}
+Step 1 (supported extension). Let $\eta=\eta_{r,s}$ and let $b$ equal
+$a-A$ on $B_s$ and zero elsewhere. Then $b$ is measurable and
+$\|b\|_\infty\le\epsilon_p$, and $A+b=a$ on $B_s$.
+
+Step 2 (absorption). Lemma~\ref{st:fm011-2:localization}(2) with
+$K=\operatorname{supp}\eta\Subset B_s$ gives $w=\eta u\in W^{2,p}_c$
+after extension. Thus $L_Aw$ and $(A+b):D^2w$ belong to $L^p$ by
+boundedness of the matrices. By
+\eqref{sc:cz:frozen-estimate} and $L_Aw=(A+b):D^2w-b:D^2w$,
+\[
+ \|D^2w\|_p\le C_{p,\lambda,\Lambda}\bigl(\|(A+b):D^2w\|_p
+ +\epsilon_p\|D^2w\|_p\bigr)
+ =C_{p,\lambda,\Lambda}\|(A+b):D^2w\|_p+\tfrac12\|D^2w\|_p ;
+\]
+$\|D^2w\|_p<\infty$, so
+$\|D^2w\|_p\le2C_{p,\lambda,\Lambda}\|(A+b):D^2w\|_p$.
+
+Step 3 (the source). $D^2w=0$ a.e.\ outside $\operatorname{supp}\eta$, and on
+$B_s$, \eqref{sc:cz:cutoff-source} gives
+\[
+ (A+b):D^2w=a:D^2(\eta u)=\eta f+2a^{ij}(D_i\eta)(D_ju)+u\,a^{ij}D_iD_j\eta .
+\]
+With $|a|\le|A|+\epsilon_p\le\sqrt3\Lambda+\epsilon_p$,
+$|D\eta|\le c_0(s-r)^{-1}$, $|D^2\eta|\le c_0(s-r)^{-2}$ and
+Lemma~\ref{st:cz-b:cutoff-identity}:
+\[
+ \|(A+b):D^2w\|_p\le F+2c_0(\sqrt3\Lambda+\epsilon_p)\bigl((s-r)^{-1}G(s)
+ +(s-r)^{-2}U\bigr).
+\]
+Step 4. The product identity gives $D^2w=D^2u$ a.e.\ on $B_r$, since
+$\eta=1$ there and its derivatives vanish. Thus $M(r)\le\|D^2w\|_p$,
+and Steps 2--3 give
+\eqref{sc:cz:intermediate-estimate}.
+\end{proof}
+
+\begin{theorem}[Local $W^{2,p}$ estimate and weak regularity]
+\label{sc:cz:local-W2p}
+Use Definition~\ref{st:cz-b:setting}, with scalar field
+$\mathbb K\in\{\mathbb R,\mathbb C\}$ for the unknown and source.
+Let $\Omega\subset\mathbb R^3$ be open, $0<\lambda\le\Lambda$, and
+$a\in C(\Omega;\mathbb R^{3\times3})$ with $a(x)\in\mathrm{Sym}_3(\lambda,\Lambda)$
+for all $x\in\Omega$. For $1<p<\infty$ let
+$\epsilon_p=\epsilon(p,\lambda,\Lambda)=\lambda/(2C_p)$ as in
+Definition~\ref{st:cz-b:setting}.
+\begin{enumerate}
+\item (A priori estimate.) There is $C=C(p,\lambda,\Lambda)$ such that for
+every $x_0\in\Omega$, $R>0$ with $B_{2R}=B_{2R}(x_0)\subset\Omega$, every
+$A\in\mathrm{Sym}_3(\lambda,\Lambda)$ with
+$\sup_{B_{2R}}|a-A|\le\epsilon_p$, and every
+$u\in W^{2,p}_{\mathrm{loc}}(B_{2R})$,
+\begin{equation}
+ \|D^2u\|_{L^p(B_R)}+R^{-1}\|Du\|_{L^p(B_R)}
+ \leq C
+     \bigl(\|a:D^2u\|_{L^p(B_{2R})}
+                         +R^{-2}\|u\|_{L^p(B_{2R})}\bigr)
+ \label{sc:cz:local-estimate}
+\end{equation}
+as an inequality of extended nonnegative quantities, with a strictly
+positive finite $C$. Its dependence is only on $(p,\lambda,\Lambda)$.
+\item (Regularity.) Let $2\le p<\infty$. If $u\in H^2_{\mathrm{loc}}(\Omega)$
+and $f=a:D^2u\in L^p_{\mathrm{loc}}(\Omega)$, then
+$u\in W^{2,p}_{\mathrm{loc}}(\Omega)$; in particular (1) applies to $u$.
+\end{enumerate}
+\end{theorem}
+\uses{Lemma~\ref{st:cz-b:cutoff-step}, \eqref{sc:cz:intermediate-estimate};
+Lemma~\ref{st:cz-b:taylor}; Lemma~\ref{st:cz-b:iteration};
+Lemma~\ref{sc:cz:principal-inverse}; Lemma~\ref{st:cz-b:cutoff-identity};
+Lemma~\ref{st:cz-b:local-sobolev}(1); Lemma~\ref{sc:cz:local-embeddings},
+\eqref{sc:cz:supercritical-local} with $p=4$;
+Definition~\ref{st:cz-b:setting} (cutoffs and thresholds);
+Lemma~\ref{st:x3-011:weak-gradient} (ordered weak derivatives);
+Lemma~\ref{st:fm011-2:localization}(1),(2) (cutoffs and extension);
+Remark~\ref{st:cz-a:background} (B6)(d),(B12)
+(finite-measure H\"older and finiteness of balls).}
+\begin{proof}
+Step 1 ((1): the cutoff step). Write $F=\|a:D^2u\|_{L^p(B_{2R})}$ and
+$U=\|u\|_{L^p(B_{2R})}$. If either is infinite the claim holds in
+$[0,\infty]$. Otherwise $u,f=a:D^2u$ have the two finite outer norms
+required by Lemma~\ref{st:cz-b:cutoff-step}. The coefficient hypotheses
+there follow from those of (1). That lemma gives
+\eqref{sc:cz:intermediate-estimate} with its $C_1$ and the functions
+$M(r)=\|D^2u\|_{L^p(B_r)}$, $G(r)=\|Du\|_{L^p(B_r)}$.
+
+Step 2 ((1): absorption of the gradient term). Let $R\le r<t\le\frac32R$,
+$s=(r+t)/2$, $h=c(t-r)$ with $c=\min(\frac14,(24C_1)^{-1})$, so
+$0<h<t-s$. Since $t\le3R/2$, the closure of $B_t$ lies inside $B_{2R}$,
+so $u\in W^{2,p}(B_t)$ and Lemma~\ref{st:cz-b:taylor} gives
+\[
+ G(s)\le3\bigl(2h^{-1}U+\tfrac h2M(t)\bigr).
+\]
+Insert into \eqref{sc:cz:intermediate-estimate} with $s-r=(t-r)/2$ and
+$h=c(t-r)$:
+\[
+ C_1(s-r)^{-1}G(s)\le12C_1c^{-1}(t-r)^{-2}U+3C_1c\,M(t),\qquad
+ C_1(s-r)^{-2}U=4C_1(t-r)^{-2}U,
+\]
+and, since $3C_1c\le\frac18$,
+\[
+ M(r)\le\tfrac18M(t)+C_1F+C_{\mathrm{it}}(t-r)^{-2}U
+ \qquad(R\le r<t\le\tfrac32R),
+\]
+where $C_{\mathrm{it}}=12C_1c^{-1}+4C_1$.
+
+Step 3 ((1): iteration). $M$ is nondecreasing and $M(\frac32R)<\infty$
+since $u\in W^{2,p}(B_{3R/2})$. Lemma~\ref{st:cz-b:iteration} with
+$\vartheta=\frac18$, $F_0=C_1F$ and $U_0=C_{\mathrm{it}}U$ on
+$[R,\frac32R]$ and on $[\frac54R,\frac32R]$:
+\[
+ M(R)\le\tfrac87C_1F+32C_{\mathrm{it}}R^{-2}U,\qquad
+ M(\tfrac54R)\le\tfrac87C_1F+128C_{\mathrm{it}}R^{-2}U.
+\]
+Step 4 ((1): the gradient). Lemma~\ref{st:cz-b:taylor} with $s=R$,
+$t=\frac54R$, $h=\frac R8$:
+\[
+ R^{-1}G(R)\le3\bigl(16R^{-2}U+\tfrac1{16}M(\tfrac54R)\bigr)
+ \le C(F+R^{-2}U).
+\]
+For example, the positive constant
+$C=(8/7)(1+3/16)C_1+56C_{\mathrm{it}}+48$ bounds the coefficients obtained by
+adding Steps 3 and 4, so it gives \eqref{sc:cz:local-estimate}.
+
+Step 5 ((2): a small ball). Fix $x_0\in\Omega$, $A=a(x_0)$,
+$\epsilon_*=\min(\epsilon_2,\epsilon_4,\epsilon_p)$. By continuity of $a$
+there is $\varrho>0$ with $\overline{B_{4\varrho}(x_0)}\subset\Omega$ and
+$\sup_{B_{4\varrho}(x_0)}|a-A|\le\epsilon_*$. Let
+$\theta=\eta_{2\varrho,3\varrho}$, $b=\theta(a-A)$ (extended by $0$); then
+$\|b\|_\infty\le\epsilon_*$, so
+$\|b\|_\infty\max(C_{2,\lambda,\Lambda},C_{q,\lambda,\Lambda})\le\frac12$
+for $q\in\{4,p\}$, and $A+b=a$ on $B_{2\varrho}$.
+
+Step 6 ((2): the upgrade for an exponent $2\le q\le6$). Take
+$q\in\{4,p\}$ with $2\le q\le6$ and $f\in L^q(B_{2\varrho})$. With
+$\eta=\eta_{\varrho,2\varrho}$, Lemma~\ref{st:fm011-2:localization}(2)
+at order two and exponent two puts the zero extension $w$ of
+$\eta u$ in $H^2(\mathbb R^3)$, supported in $K_\eta=\operatorname{supp}\eta
+\Subset B_{2\varrho}$, with Hessian vanishing a.e. off $K_\eta$.
+On relatively compact open subsets of $\Omega$, Cauchy--Schwarz
+on their compact closures gives $L^1$ integrability from $L^2$
+of each derivative through order two. Thus $u$ is locally
+$W^{2,1}$, and $a$ is continuous and symmetric, so the cutoff
+identity \eqref{sc:cz:cutoff-source} applies. Since $A+b=a$ on
+$B_{2\varrho}$, extending the source by zero gives on $\mathbb R^3$
+\[
+ (A+b):D^2w=h,\qquad
+ h=\eta f+2a^{ij}(D_i\eta)(D_ju)+u\,a^{ij}D_iD_j\eta .
+\]
+Lemma~\ref{st:x3-011:weak-gradient} with $s=2$ gives
+$Du\in H^1_{\mathrm{loc}}(\Omega;\mathbb K^3)$. By
+Lemma~\ref{st:fm011-2:localization}(1) there is a real smooth
+cutoff between zero and one, equal to one on $\overline B_{2\varrho}$
+and supported in $B_{4\varrho}$. Apply
+Lemma~\ref{st:cz-b:local-sobolev}(1) with that cutoff, in dimension
+three on $B_{4\varrho}$, first to the $H^1_{\mathrm{loc}}$ tuple
+$Du$ with target $\mathbb K^3$ and then to $u\in H^2_{\mathrm{loc}}$
+with target $\mathbb K$. On $B_{2\varrho}$ the products agree a.e.\
+with their inputs. Hence $Du\in L^6(B_{2\varrho})$ in the Euclidean
+tuple norm and $u\in L^\infty(B_{2\varrho})$.
+Write $V_0=|B_{2\varrho}|$, finite by (B12) for Euclidean space and
+Lebesgue measure. Use (B6)(d) here in the following form. If
+$1\le s<r<\infty$ and $z\in L^r(B_{2\varrho})$, take $|z|$
+and $1$ at exponents $r$ and $sr/(r-s)$, both greater than $s$.
+Since $s/r+(r-s)/r=1$, this gives
+\[
+ \|z\|_s\le V_0^{1/s-1/r}\|z\|_r .
+\]
+For $s=r$ use equality. Apply this to $Du$ with $r=6$, $s=2,q$,
+and to $f$ with $r=q,s=2$. Also
+$\|u\|_s\le V_0^{1/s}\|u\|_\infty$ for $s=2,q$.
+The factors $\eta,D\eta,D^2\eta$ are smooth with compact support,
+and $a$ is bounded by the spectral bound on the ball. Thus $h$ is
+in $L^2\cap L^q$, supported in $K_\eta$. In
+Lemma~\ref{sc:cz:principal-inverse}(3) take $K_b=\operatorname{supp}\theta$,
+$K_h=K_\eta$, the exponent $q$, and the $H^2$ function $w$.
+Step 5 gives the contraction bound at $2,q$, so $D^2w\in L^q$.
+On $B_\varrho$ the product identity gives $D^2w=D^2u$ because
+$\eta=1$ there. The bounds for $Du,u$ give $W^{2,q}(B_\varrho)$.
+When $p\le6$, take $q=p$, since $f$ is locally $L^p$ and the
+closure of $B_{2\varrho}$ is compact in $\Omega$.
+
+Step 7 ((2): $p>6$). The compact closure of $B_{2\varrho}$ lies
+in $\Omega$, so $f\in L^p(B_{2\varrho})$. Step 6's finite-volume
+inequality with $s=4,r=p$ gives
+$\|f\|_{L^4(B_{2\varrho})}\le V_0^{1/4-1/p}\|f\|_{L^p(B_{2\varrho})}$.
+Thus Step 6 at $q=4$ gives $u\in W^{2,4}(B_\varrho)$.
+Lemma~\ref{st:x3-011:weak-gradient} there at $s=4$ gives
+$Du\in W^{1,4}(B_\varrho;\mathbb K^3)$. Estimate
+\eqref{sc:cz:supercritical-local} with exponent $4$, radius $\varrho/2$
+and target $\mathbb K^3$
+gives $Du\in L^\infty(B_{\varrho/2})$. With $\eta'=\eta_{\varrho/4,\varrho/2}$
+and $K'=\operatorname{supp}\eta'\Subset B_{\varrho/2}$, localization
+(2) at $k=2$ and exponent two gives the zero extension $w'$ of
+$\eta'u$ in $H^2$ supported in $K'$. Its Hessian vanishes a.e.\
+off $K'$. Since $A+b=a$ on $B_{2\varrho}$, the cutoff identity
+there gives the global equation with zero-extended source
+\[
+ (A+b):D^2w'=h'=\eta'f+2a^{ij}(D_i\eta')(D_ju)+u\,a^{ij}D_iD_j\eta' .
+\]
+The last two terms are bounded a.e.\ on $K'$ by the bounds for
+$u,Du$, the spectral bound on $a$, and smoothness of $\eta'$.
+Hence $h'\in L^p$ by finite volume and the local hypothesis on $f$,
+and $h'\in L^2$ by Step 6's inequality with $s=2,r=p$.
+Use Lemma~\ref{sc:cz:principal-inverse}(3) with exponent $p$,
+$K_b=\operatorname{supp}\theta$, $K_h=K'$ and Step 5's smallness
+bound to get $D^2w'\in L^p$. On $B_{\varrho/4}$, $\eta'=1$ with
+zero derivatives, so $D^2u=D^2w'$ a.e. The boundedness of $u,Du$
+there gives $u\in W^{2,p}(B_{\varrho/4})$.
+
+Step 8 ((2): localization). Steps 6--7 give a ball at every point on
+which $u$ and its first and second weak derivatives are in $L^p$. Each
+is already a global locally $L^2$ class. A finite subcover of each
+compact subset bounds their $L^p$ norms there by the sum of those on the
+covering balls, so $u\in W^{2,p}_{\mathrm{loc}}(\Omega)$ and (1) applies.
+\end{proof}
+
+\begin{definition}[Locally elliptic Lipschitz coefficients]
+\label{st:fm011-2:energy-coefficients}
+For $d\in\{2,3\}$ and open $\Omega\subset\mathbb R^d$, a map
+$q:\Omega\to\mathbb R^{d\times d}$ is a locally elliptic Lipschitz
+coefficient field if for every compact $K\subset\Omega$ there are finite
+$0<\lambda_K\le\Lambda_K$ and $L_K\ge0$ such that
+$q(x)\in\mathrm{Sym}_d(\lambda_K,\Lambda_K)$ for every $x\in K$ and
+$|q(x)-q(y)|\le L_K|x-y|$ for all $x,y\in K$. For $K=\varnothing$ the
+bounds are vacuous. Here the spectral interval and array norm are
+those of Definition~\ref{st:cz-b:setting}(1).
+\end{definition}
+\uses{Definition~\ref{st:cz-b:setting}(1) (spectral interval and norm).}

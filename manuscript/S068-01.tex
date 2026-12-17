@@ -1,0 +1,489 @@
+\section{Littlewood-Paley theory on \texorpdfstring{$P_u$}{P(u)} and consequences}\label{PI:sec:estimatesLP}
+
+This section states the heat-flow Littlewood--Paley calculus on the leaves $P_u$ of the initial foliation and bounds the Gauss curvature of the leaves in $L^\infty_uH^{-1/2}(P_u)$. From these it derives the Bernstein, Bochner, Hodge and heat-commutator estimates, and the product and parabolic estimates, used for the initial phase.
+
+\subsection{Properties of the geometric Littlewood-Paley projections $P_j$}\label{PI:sec:LP}
+
+\begin{definition}[Fixed-leaf tensor data]\label{st:fm068-1:leaf}
+A comparable plane with constant $c\ge1$ is a smooth complete Riemannian surface $(P,\gamma)$ with a specified diffeomorphism $y:P\to\mathbb R^2$ such that
+$c^{-1}|\xi|^2\le\gamma_{AB}(z)\xi^A\xi^B\le c|\xi|^2$ for all $z,\xi\in\mathbb R^2$ in that chart.
+For $m\in\mathbb N_0$ use $E_m=(T^*P)^{\otimes m}$, with $E_0=P\times\mathbb R$, and its metric connection $\snabla$ induced by the Levi-Civita connection. Use real sections for $\mathbb K=\mathbb R$ or the complexified bundle and connection for $\mathbb K=\mathbb C$, writing $E_m$ also for that complexification when the field is fixed.
+The squared fibre norm is the sum of the squared moduli of the components in an orthonormal frame. The area measure is $\mu=\sqrt{\det\gamma}\,dy$ in the chart. The spaces $L^p(P;E_m)$, $1\le p\le\infty$, consist of $\mu$-a.e.\ classes, with the $L^p(\mu)$ norm of the fibre norm and the essential supremum for $p=\infty$.
+Write $\mathcal H_m=L^2(P;E_m)$ and use its inner product linear in the first argument $\langle F,G\rangle=\int_P\langle F,G\rangle_\gamma\,d\mu$.
+Use $V,q,R,A$ of Definition~\ref{st:heat-b:setting}(1)--(5) with
+$C_\gamma=c$ and $\mathcal V=E_m$ in the chart $y$. The metric connection
+is real on the real bundle and extends complex linearly. The form $q$
+is the continuous extension of the test-section energy to the completion
+$V$ in the norm $(\|F\|_2^2+\|\snabla F\|_2^2)^{1/2}$.
+In particular $q(F,G)=\langle\snabla F,\snabla G\rangle$ on $V$,
+with the gradient pairing in $\mathcal H_{m+1}$ using the same $\mu$.
+The form construction applies to the complex bundle by
+Lemma~\ref{st:heat-a:form-domain}(4). For real sections use the
+conjugation-fixed subspaces of the complex $\mathcal H_m$, $V$ and
+$D(A)$ and the restricted operators of Definition~\ref{st:heat-b:setting}(2),(3).
+In either field $R=(I+A)^{-1}$ and $D(A)=\operatorname{ran}R$.
+In the complex construction the operator norm and Hilbert adjoint of $R$
+use $\mathcal H_m$, and $A=A^*$ includes equality of domains there,
+by Theorem~\ref{sc:heat:resolvent}(1),(2).
+Use $\slap=-A$ on $D(A)$ and the covariant trace of $\snabla^2$
+on smooth fields. These agree on compact smooth sections by
+Theorem~\ref{sc:heat:resolvent}(3); for any smooth section in $D(A)$
+the test identity in that part gives the same agreement weakly.
+For smooth $G$ of type $E_{m+1}$ set
+$(\sdiv G)_{A_1\dots A_m}=\gamma^{BC}\snabla_BG_{CA_1\dots A_m}$.
+\end{definition}
+\uses{Definition~\ref{st:heat-b:setting} (connection calculus over either field);
+Lemma~\ref{st:heat-a:form-domain}(4) (closed form);
+Theorem~\ref{sc:heat:resolvent}(1)--(3) (ambient resolvent, generator and test identity).}
+
+\begin{remark}[Background results]\label{st:PI-LP:background}
+\begin{enumerate}
+\item A finite-dimensional real or complex Hilbert-valued
+$W^{1,2}$ field of compact essential support $K$ in an open
+$\Omega\subset\mathbb R^d$, $d\ge1$, extends by zero to $W^{1,2}$
+with zero-extended first weak derivatives. Its mollifications
+converge in $W^{1,2}(\mathbb R^d)$ and have support in the closed
+$r_\rho\delta$-neighbourhood of $K$ at mollification scale
+$\delta>0$. Proved in Lemma~\ref{st:fb068-1:compact-mollification}.
+
+On a measurable additive type with measurable addition and a
+left-translation-invariant measure $\mu$, the map $x\mapsto z+x$
+is measurable and pushes $\mu$ forward to $\mu$ for each $z$.
+Mathlib: \mathlib{MeasureTheory.measurePreserving_add_left}.
+On $\mathbb R^d$ addition is continuous, hence Borel measurable,
+and Borel volume is left invariant by the additive Haar measure
+instance \mathlib{instIsAddHaarMeasureVolume}.
+Apply the translation statement with $-z$ to get the map
+$x\mapsto x-z$. Its preimages of null sets are null, so
+precomposition respects a.e.\ equality.
+For an a.e.\ strongly measurable $L^2$ representative $v$,
+\mathlib{MeasureTheory.MemLp.comp_measurePreserving} gives an
+$L^2$ representative after precomposition and
+\par\noindent\mathlib{MeasureTheory.eLpNorm_comp_measurePreserving}
+\par\noindent gives equality of the extended seminorms, hence equality
+of the finite $L^2$ norms.
+
+For $z\in\mathbb R^d$ and real $v\in W^{1,2}(\mathbb R^d)$,
+Lemma~\ref{st:fm068-1:translations} gives
+$\|v(\cdot-z)-v\|_2\le |z|\|dv\|_2$ for Lebesgue measure.
+For $v\in W^{1,2}(\mathbb R^d;E)$ with finite-dimensional real
+or complex Hilbert target $E$, use the real Hilbert structure
+(\mathlib{InnerProductSpace.complexToReal} in the complex case).
+Take a real orthonormal basis $(e_k)_k$ by
+\mathlib{stdOrthonormalBasis}. The maps
+$L_k(x)=\langle x,e_k\rangle_{\mathbb R}$ are real linear of
+norm at most one, so $v_k=L_k v$ and $L_k\partial_i v$ are
+a.e.\ strongly measurable and in $L^2$. For a real compact
+smooth test $\varphi$, both $\varphi$ and $\partial_i\varphi$
+are in $L^2$ by boundedness and compact support. Thus the weak
+test products are Bochner integrable by
+item~\ref{st:heat-a:bg-measure}(b) with exponents $2,2$.
+Both real spaces $E,\mathbb R$ are complete, so part (d) gives
+\[
+ \int v_k\,\partial_i\varphi
+ = L_k\Bigl(\int v\,\partial_i\varphi\Bigr)
+ =-L_k\Bigl(\int (\partial_i v)\varphi\Bigr)
+ =-\int (L_k\partial_i v)\varphi .
+\]
+Thus $v_k$ has these real weak partials. Integrate the square-sum identity
+\par\noindent\mathlib{OrthonormalBasis.sum_sq_norm_inner_right}
+\par\noindent and apply the real translation bound to obtain
+\[
+\begin{split}
+ \|v(\cdot-z)-v\|_2^2
+ &=\sum_k\|v_k(\cdot-z)-v_k\|_2^2\\
+ &\le |z|^2\sum_{k,i}\|\partial_i v_k\|_2^2
+ =|z|^2\sum_i\|\partial_i v\|_2^2 .
+\end{split}
+\]
+Here the sums of integrals are finite sums of integrable squares.
+\item For a closed bounded Cartesian box $B\subset\mathbb R^d$,
+$d\ge1$, real smooth tests supported in $B$ admit a countable
+dense subset in the norm $\|f\|_\infty+\sum_i\|\partial_i f\|_\infty$.
+For nonempty interior this is Lemma~\ref{st:fm068-1:tests}.
+If $B$ has empty interior, a test nonzero at a point would be
+nonzero on an open neighbourhood contained in $B$. Thus the zero
+test is a dense family in this case.
+For $f\in C([0,1];\mathbb R)$ and each real $\epsilon>0$, there
+exists $P\in\mathbb R[X]$ such that
+$\|P|_{[0,1]}-f\|_{C([0,1])}<\epsilon$, with the supremum norm.
+Mathlib, with interval endpoints $0,1$:
+\mathlib{exists_polynomial_near_continuousMap}.
+\item On $(a,b)$ with finite $a<b$, use Bochner $L^1$
+classes $v,g$ for Lebesgue measure and the weak derivative identity
+$\int v\varphi'=-\int g\varphi$ for every real compact smooth
+interior test $\varphi$. The unique continuous representative
+$V$ on $[a,b]$ satisfies $V(t)=V(a)+\int_a^t g(s)\,ds$.
+In a Hilbert target its squared norm is absolutely continuous
+with a.e.\ derivative $2\operatorname{Re}\langle g,V\rangle$,
+where $\operatorname{Re}$ is the identity for real scalars.
+For real Banach and Hilbert targets use
+Lemma~\ref{st:fm068-1:real-time}. For complex Banach and Hilbert
+targets, including the squared-norm integral identity, use
+Lemma~\ref{st:xb-068:complex-time}. For $L^2$ data,
+Lemma~\ref{st:xb-024:holder} with both exponents $2$ and the
+second factor $1$ on $(a,b)$ gives
+$\|v\|_1\le\sqrt{b-a}\|v\|_2$ and the same bound for $g$.
+
+For a real normed target $X$, $f:\mathbb R\to X$ and real
+$c,d,h$, the oriented interval integrals for Lebesgue volume satisfy
+\[
+ \int_c^d f(s+h)\,ds=\int_{c+h}^{d+h} f(u)\,du .
+\]
+Mathlib:\par\noindent\mathlib{intervalIntegral.integral_comp_add_right}.
+\par\noindent For $c\le d$, the oriented integral is over
+$(c,d]$ by \mathlib{intervalIntegral.integral_of_le}.
+By \mathlib{Real.volume_singleton}, the endpoint is null.
+The same identity therefore holds for
+integrable data on $(c+h,d+h)$ extended by zero and integrated on
+the corresponding open intervals, including the empty interval.
+\item For $p,q>1$ with $1/p+1/q=1$ and $x,y\ge0$, $xy\le x^p/p+y^q/q$.
+\par\noindent Mathlib: \mathlib{Real.young_inequality_of_nonneg}.
+\item Let $X$ be a measurable space, $Y$ a pseudometrizable
+topological space, and $\mathcal F$ a nonbottom countably
+generated filter on an index set $I$. Let $f_i,f:X\to Y$, with
+$i\in I$. If each $f_i$ is
+strongly measurable and $f_i(x)\to f(x)$ along $\mathcal F$
+for every $x\in X$, then $f$ is strongly measurable.
+The convergence is in the product topology on $Y^X$.
+Mathlib: \mathlib{stronglyMeasurable_of_tendsto}.
+For a measure $\mu$ on $X$, if each $f_i$ is $\mu$-a.e.\
+strongly measurable and the pointwise convergence along
+$\mathcal F$ holds for $\mu$-a.e.\ $x$, then $f$ is $\mu$-a.e.\
+strongly measurable. Mathlib:
+\mathlib{aestronglyMeasurable_of_tendsto_ae}.
+For norm limits of sequences use the norm topology and the
+filter at infinity on $\mathbb N$.
+Let $J$ be a Borel interval and $E$ a separable real or complex Hilbert
+space. For Borel Lebesgue measures on $J$ and $\mathbb R^d$,
+$d\ge1$, the slice map of a jointly measurable function
+$J\times\mathbb R^d\to E$ is strongly measurable in
+$L^2(\mathbb R^d;E)$ when given value zero at a slice of infinite
+norm. It induces an isometric linear isomorphism from product
+$L^2$ onto Bochner $L^2(J;L^2(\mathbb R^d;E))$. Every a.e.\
+strongly measurable map into the slice space admits a jointly
+measurable representative of its slice classes for a.e.\ time.
+Both measures are $\sigma$-finite by exhaustion by bounded sets.
+Lemma~\ref{st:xb-004:separable-l2} for Borel volume on
+$\mathbb R^d$ and real scalars gives separability of
+$L^2(\mathbb R^d;\mathbb R)$. This verifies the remaining
+hypothesis of Lemma~\ref{st:fourier:product-L2} with $X=J$ and
+$Y=\mathbb R^d$, which also gives equality of classes and norms
+after completion.
+\item For a family $(u_i)_{i\in I}$ in a complete normed additive
+commutative group with $(\|u_i\|)_{i\in I}$ summable,
+\mathlib{Summable.of_norm} gives summability of $(u_i)_i$,
+meaning convergence in norm of the net of finite subsums.
+For summable norms, \mathlib{norm_tsum_le_tsum_norm} gives
+$\|\sum_i u_i\|\le\sum_i\|u_i\|$.
+To apply these facts with $a\in\ell^1(\mathbb Z;\mathbb K)$ and
+$b\in\ell^2(\mathbb Z;\mathbb K)$, where $\mathbb K=\mathbb R$
+or $\mathbb C$, set $u_k(j)=a_k b_{j-k}$. Both sequence norms
+use counting measure. The bijection $j\mapsto j-k$ has inverse
+$j\mapsto j+k$. By \mathlib{Equiv.summable_iff} and
+\mathlib{Equiv.tsum_eq}, it preserves summability and the sum
+of $|b_j|^2$. The scalar norm and
+\mathlib{lp.norm_rpow_eq_tsum} at exponent $2$ give
+$\|u_k\|_2=|a_k|\|b\|_2$.
+Thus $(\|u_k\|_2)_k$ is summable with sum
+$\|a\|_{\ell^1}\|b\|_{\ell^2}$. The target $\ell^2$ is complete
+by \mathlib{lp.completeSpace}, with exponent $2\ge1$ and complete
+scalar fibres. The $\ell^2$ sum $\sum_k u_k$ therefore exists
+and has norm at most $\|a\|_{\ell^1}\|b\|_{\ell^2}$.
+\item If $w,\partial_s w\in L^2(J\times\mathbb R^d)$ for
+$J=(a,b)$ with finite $a<b$, with distributional time derivative
+for Lebesgue measure, then for a.e.\ $y$ the $s$-slice of $w$ is
+in $W^{1,2}(J)$ with derivative $(\partial_s w)(\cdot,y)$.
+For real scalars use Lemma~\ref{st:fm068-1:vertical-slice}.
+For complex scalars the real and imaginary projections are
+bounded real-linear maps of norm one. The test products are
+integrable by item~\ref{st:heat-a:bg-measure}(b) with exponents
+$2,2$ since the tests and their derivatives are bounded with
+compact support. Part (d) therefore gives the real weak identity
+for each projection, whose two inputs remain in $L^2$. Apply
+the real lemma to each and intersect the two conull sets.
+Recombining the two identities for each real time test gives
+the complex weak identity. On those slices the $L^2(J)$ norms bound the $L^1(J)$
+norms with factor $\sqrt{b-a}$, so item 3 gives the continuous
+representative on $[a,b]$.
+\item Use sequential dominated convergence from
+item~\ref{st:heat-a:bg-measure}(a), with a.e.\ strongly measurable
+terms bounded in norm by an integrable real majorant and with
+a.e.\ convergence. Use Tonelli and Bochner Fubini from
+item~\ref{st:heat-a:bg-measure}(b), with an $s$-finite inner
+measure and a.e.\ measurable nonnegative integrand for Tonelli
+and with both measures $s$-finite and a Bochner-integrable
+product integrand for Fubini. The Bochner integral norm bound
+on integrable functions and the first-slot convention for Hilbert
+Riesz representation are in item~\ref{st:heat-a:bg-measure}(d).
+
+On a measure space $(X,\mu)$, let $f:X\to E$ and $g:X\to F$ be
+a.e.\ strongly measurable into normed additive commutative groups.
+Let $B:E\times F\to G$ be continuous into another such group and
+let $C$ be a nonnegative real constant satisfying
+$\|B(f(x),g(x))\|\le C\|f(x)\|\|g(x)\|$ for $\mu$-a.e.\ $x$.
+For $p,q,r\in[1,\infty]$ with $1/p+1/q=1/r$ and
+$1/\infty=0$, the extended $L^r$ seminorm of $B(f,g)$
+is at most $C$ times the extended $L^p,L^q$ seminorm product.
+Mathlib, with the indicated H\"older triple:
+\par\noindent{\small
+\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}}.
+\par\noindent Pair the two representatives using
+\par\noindent\mathlib{MeasureTheory.AEStronglyMeasurable.prodMk}.
+\par\noindent Composing with $B$ gives a.e.\ strong measurability by
+\par\noindent\mathlib{Continuous.comp_aestronglyMeasurable}.
+\par\noindent Finite input norms therefore give an $L^r$ class
+with the same bound in real norms. For any exponent
+$1\le u<\infty$ the norm is the $1/u$ power of the integral of
+the $u$th power of the pointwise norm for $\mu$, and for
+$u=\infty$ it is the $\mu$-essential supremum. Apply the bound
+with scalar multiplication $B(x,y)=xy$ over $\mathbb R$ or
+$\mathbb C$, or with the real map $B(x,y)=\|x\|\|y\|$, each with
+$C=1$. For contractions, apply the
+real product bound to their a.e.\ measurable fibre lengths and
+use the pointwise bound of the contraction by this product.
+\item For a real $q>0$, $t\mapsto e^{-t}t^{q-1}$, with real
+powers, is integrable for Lebesgue volume restricted to
+$(0,\infty)$ and
+\[
+  \Gamma(q)=\int_{(0,\infty)} e^{-t}t^{q-1}\,dt>0 .
+\]
+Mathlib, respectively for integrability, equality and positivity:
+\par\noindent\mathlib{Real.GammaIntegral_convergent},
+\mathlib{Real.Gamma_eq_integral},\par\noindent
+\mathlib{Real.Gamma_pos_of_pos}.
+\end{enumerate}
+\end{remark}
+\uses{Remark~\ref{st:heat-a:background},
+items~\ref{st:heat-a:bg-measure}(a),(b),(d) (measure and duality);
+Lemma~\ref{st:xb-024:holder} (finite interval $L^2$ to $L^1$);
+Lemma~\ref{st:xb-004:separable-l2} (real scalar slice space);
+Lemma~\ref{st:fourier:product-L2} (joint representatives);
+Lemmas~\ref{st:fb068-1:compact-mollification},
+\ref{st:fm068-1:translations}, \ref{st:fm068-1:tests},
+\ref{st:fm068-1:vertical-slice}, \ref{st:fm068-1:real-time}
+and \ref{st:xb-068:complex-time} (weak calculus).}
+
+\begin{lemma}[Complex Bochner primitives on finite intervals]
+\label{st:xb-068:complex-time}
+Let $X$ be a complex Banach space, let $a<b$ be real, and use
+Lebesgue measure on $(a,b)$. Suppose $v,g\in L^1((a,b);X)$ satisfy
+$\int_a^b v\varphi'=-\int_a^b g\varphi$ for every real
+$\varphi\in C_c^\infty((a,b))$. Then there is a unique
+$V\in C([a,b];X)$ equal to $v$ a.e.\ on $(a,b)$ and
+$V(t)=V(a)+\int_a^t g(u)\,du$ for all $t\in[a,b]$.
+If $X$ is Hilbert with first-slot-linear inner product, then
+$Q(t)=\|V(t)\|^2$ is absolutely continuous on $[a,b]$, with
+a.e.\ derivative $h(t)=2\operatorname{Re}\langle g(t),V(t)\rangle$,
+using any representative of $g$. The real function $h$ belongs
+to $L^1((a,b))$, and
+\[
+ Q(t)-Q(s)=\int_s^t h(u)\,du \qquad(a\le s\le t\le b).
+\]
+\end{lemma}
+{\raggedright
+\uses{Lemma~\ref{st:fm068-1:real-time} (real primitive and derivative);
+\mathlib{InnerProductSpace.complexToReal},
+\mathlib{real_inner_eq_re_inner}, \mathlib{norm_inner_le_norm}
+(real inner product and bound).\par\noindent
+\mathlib{Continuous.aestronglyMeasurable},
+\mathlib{MeasureTheory.AEStronglyMeasurable.prodMk},
+\mathlib{Continuous.comp_aestronglyMeasurable} (measurability).
+\par\noindent\mathlib{AbsolutelyContinuousOnInterval.mono},
+\par\noindent{\small\mathlib{AbsolutelyContinuousOnInterval.integral_deriv_eq_sub}},
+\par\noindent\mathlib{HasDerivAt.deriv},
+\mathlib{intervalIntegral.integral_congr_ae},
+\mathlib{intervalIntegral.integral_of_le},
+\mathlib{Real.volume_singleton} (integrating the derivative).}}
+\begin{proof}
+Restrict scalars to $\mathbb R$ on $X$. Its norm and completeness
+are the same, and the real scalar operations used in the test
+products are the restricted complex scalar operations. The
+Bochner integral uses these real operations, so the two $L^1$
+classes and the testing identity are unchanged. Apply
+Lemma~\ref{st:fm068-1:real-time} to this real Banach space
+on $(a,b)$ to obtain the unique representative and its increment.
+
+For Hilbert $X$, equip the underlying real space with the
+real part of the complex inner product by
+\mathlib{InnerProductSpace.complexToReal} and
+\mathlib{real_inner_eq_re_inner}. In the first-slot convention,
+take both inner products with swapped arguments relative to
+mathlib. The norm is the original norm. The Hilbert conclusion of
+Lemma~\ref{st:fm068-1:real-time} therefore gives absolute
+continuity of $Q$ and the a.e.\ derivative $h$.
+The restriction of $V$ to $(a,b)$ is a.e.\ strongly measurable
+by continuity and second countability of the interval
+(\mathlib{Continuous.aestronglyMeasurable}). Pair it with $g$
+and compose with the continuous real part of twice the inner
+product using the two measurability rules in the references.
+With $M=\sup_{u\in[a,b]}\|V(u)\|<\infty$ by continuity on the
+compact interval, Cauchy--Schwarz gives
+$|h(u)|\le 2M\|g(u)\|$ a.e. Thus $h\in L^1((a,b))$.
+
+For $s<t$ extend $Q$ to the real line by constant values outside
+$[a,b]$. Its derivative at interior points is unchanged and
+it is absolutely continuous on $[s,t]$ by
+\mathlib{AbsolutelyContinuousOnInterval.mono}, since
+$[s,t]\subseteq[a,b]$. The fundamental theorem for this
+absolutely continuous function gives
+\[
+ Q(t)-Q(s)=\int_s^t Q'(u)\,du=\int_s^t h(u)\,du.
+\]
+At a.e.\ point of $(s,t)$ the derivatives agree by
+\mathlib{HasDerivAt.deriv}, so the second equality follows from
+\par\noindent\mathlib{intervalIntegral.integral_congr_ae}
+\par\noindent using also that the endpoint $t$ is null.
+By \mathlib{intervalIntegral.integral_of_le} the integral is over
+$(s,t]$, which may be replaced by $(s,t)$ by the same endpoint
+nullity. When $s=t$, the difference and the integral are both zero
+since $(s,s]$ is empty.
+\end{proof}
+
+\begin{lemma}[Zero extension and mollification of compactly supported fields]
+\label{st:fb068-1:compact-mollification}
+Let $d\ge1$ be an integer, let $\Omega\subset\mathbb R^d$ be open and let $E$ be a
+finite-dimensional real or complex Hilbert space. Use Lebesgue measure.
+Let $v\in L^2(\Omega;E)$ have first weak partials
+$g_i\in L^2(\Omega;E)$ for $1\le i\le d$, and suppose $v=0$ a.e.\
+off a compact $K\subset\Omega$. The zero extensions $\bar v,\bar g_i$
+obey $\partial_i\bar v=\bar g_i$ weakly on $\mathbb R^d$.
+For a mollifier $(\rho,r_\rho)$ and $\delta>0$,
+$\rho_\delta*\bar v$ is smooth, vanishes off the closed
+$r_\rho\delta$-neighbourhood of $K$, and
+$\partial_i(\rho_\delta*\bar v)=\rho_\delta*\bar g_i$.
+As $\delta\downarrow0$ the functions and all first partials converge
+in $L^2(\mathbb R^d;E)$ to $\bar v$ and $\bar g_i$, respectively.
+Use Definition~\ref{st:fourier:conventions}(2),(5),(6) for the
+weak tests, support and mollifier.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions} (Euclidean weak calculus and mollifiers);
+Lemma~\ref{st:fourier:test-separation} (vanishing derivatives);
+Remark~\ref{st:heat-a:background}, items~\ref{st:heat-a:bg-measure}(b)
+and \ref{st:heat-c:bg-approximation} (H\"older and smooth cutoff);
+Lemma~\ref{sc:fourier:density}(c),(d) (mollification and weak differentiation).}
+\begin{proof}
+For $f=v,g_i$ and compact $D\subset\Omega$, H\"older in
+item~\ref{st:heat-a:bg-measure}(b) with $\mathbf1_D$ and exponents
+$2,2$ gives $\int_D|f|\le |D|^{1/2}\|f\|_2<\infty$.
+Thus products with bounded compactly supported smooth tests or
+their partials are integrable. A real compact smooth test $\varphi$
+on $\Omega\setminus K$ extends by zero to such a test on $\Omega$.
+Indeed, its support is compact in $\mathbb R^d$ and disjoint from
+$K$, so the extension is identically zero near every point of $K$.
+Since $v=0$ a.e.\ off $K$, the weak identity gives
+$\int_{\Omega\setminus K}g_i\varphi=-\int_\Omega v\,\partial_i\varphi=0$.
+Lemma~\ref{st:fourier:test-separation} on the open set
+$\Omega\setminus K$, applied with target $E$, gives $g_i=0$ a.e.\
+there. This also settles $K=\varnothing$, when all the classes
+and their convolutions are zero.
+Apply item~\ref{st:heat-c:bg-approximation} on the finite-dimensional
+Hausdorff second-countable manifold $\mathbb R^d$ without boundary,
+with the given compact $K$ and open $U=\Omega$ containing it.
+It gives a smooth real $\eta$ with compact support in $\Omega$,
+values in $[0,1]$ and equal to one near $K$. For any real
+$\varphi\in C^\infty_c(\mathbb R^d)$, test the weak identity with
+$\eta\varphi$ on $\Omega$ to get
+\[
+ \int_{\mathbb R^d}\bar v\,\partial_i\varphi
+ =\int_\Omega v\,\partial_i(\eta\varphi)
+ =-\int_\Omega g_i\,\eta\varphi
+ =-\int_{\mathbb R^d}\bar g_i\,\varphi .
+\]
+The first equality uses $\eta=1$ and $\partial_i\eta=0$ on $K$,
+and the last uses the support of $g_i$. The zero extensions have
+the same $L^2$ norms as their restrictions. Apply
+Lemma~\ref{sc:fourier:density}(c),(d) to these extensions on all
+of $\mathbb R^d$, with $p=2$ for the convergence. Local integrability
+follows from $L^2$ by Cauchy--Schwarz and the preceding display
+supplies the weak identity in (d). The complement of the whole
+space is empty, so the distance condition in (d) holds everywhere
+by Definition~\ref{st:fourier:conventions}(2).
+Part (c) applied to $\bar v$ and each $\bar g_i$ gives the respective
+$L^2$ limits, and for $\bar v$ it gives the support bound
+from $\operatorname{supp}\bar v\subset K$ in the essential sense.
+\end{proof}
+
+\begin{lemma}[Euclidean translation bound]\label{st:fm068-1:translations}
+For $d\in\mathbb N$, $d\ge1$, real $v\in W^{1,2}(\mathbb R^d)$ and $z\in\mathbb R^d$,
+$\|v(\cdot-z)-v\|_2\le |z|\|dv\|_2$, for Lebesgue measure.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions}(2),(5),(6) (distance, gradient and mollifier);
+Remark~\ref{st:fourier:cutoff-choices} and Lemma~\ref{sc:fourier:density}(c),(d)
+(mollification in $L^2$ and weak derivatives);
+Lemmas~\ref{st:fm004-1:product-volume} and \ref{st:xb-004:affine-volume}
+(Borel representatives, products and translations);
+Remark~\ref{st:heat-a:background}, item~\ref{st:heat-a:bg-measure}(b),(d),(f)
+(H\"older, Tonelli, integral norm bound and line calculus).}
+\begin{proof}
+1. For $h\in\mathbb R^d$ put $T_h(y)=y-h$. It is continuous, hence
+Borel. Lemma~\ref{st:xb-004:affine-volume} with $A=I$, $b=-h$
+and $|\det I|=1$ gives $(T_h)_*dy=dy$. Take Borel representatives $f$
+of real $L^2$ classes by Lemma~\ref{st:fm004-1:product-volume}.
+Precomposition preserves a.e.\ equality since the preimage of a
+Borel null set is null. Applying the integral identity to the
+nonnegative Borel function $|f|^2$ gives
+$\|f\circ T_h\|_2^2=\|f\|_2^2<\infty$.
+
+2. First take smooth real $v$ with $v,dv\in L^2$ and put
+$k(t,y)=dv(y-tz)[z]$. The chain rule in item
+(\ref{st:heat-a:bg-measure})(f) gives derivative $-k(t,y)$ for
+the smooth function $t\mapsto v(y-tz)$. The derivative is
+continuous and hence bounded and integrable on $[0,1]$. By the
+line integral formula in that item, the integral norm bound in
+part (d) and H\"older in part (b) for $|k(\cdot,y)|$
+and $1$ in $L^2(0,1)$, with $\|1\|_2=1$,
+\[
+ |v(y-z)-v(y)|^2
+ =\left|\int_0^1 -k(t,y)\,dt\right|^2
+ \le\int_0^1 |k(t,y)|^2\,dt.
+\]
+The integrand is nonnegative and Borel by continuity. The Borel
+time and space measures are $\sigma$-finite, and
+Lemma~\ref{st:fm004-1:product-volume} identifies the product
+measure with the restricted Euclidean volume. For every $t$,
+Cauchy--Schwarz in the Euclidean coordinates gives
+$|k(t,y)|^2\le |z|^2\sum_i|\partial_i v(T_{tz}y)|^2$.
+Tonelli from item~\ref{st:heat-a:bg-measure}(b) in both orders
+and step 1 with $h=tz$ give
+\[
+\begin{split}
+ \|v(\cdot-z)-v\|_2^2
+ &\le \int_0^1\int_{\mathbb R^d}|dv(y-tz)[z]|^2\,dy\,dt\\
+ &\le |z|^2\int_0^1\int_{\mathbb R^d}|dv(y)|^2\,dy\,dt
+ = |z|^2\|dv\|_2^2.
+\end{split}
+\]
+Here the nonnegative integrals are first taken in $[0,\infty]$.
+The finite last bound permits passage to real integrals.
+
+3. For general $v$, write $g_i=\partial_i v$ weakly. All these
+functions are locally integrable by H\"older with compact-set
+indicators and exponents $2,2$. Take a real mollifier $(\rho,1)$
+from Remark~\ref{st:fourier:cutoff-choices} in dimension $d$.
+For $n\ge1$ put $v_n=\rho_{1/n}*v$. In
+Lemma~\ref{sc:fourier:density}(d) use $\Omega=\mathbb R^d$,
+so the distance to the complement is infinite. The weak identities
+give smooth $v_n$ with $\partial_i v_n=\rho_{1/n}*g_i$.
+Part (c) with $p=2$, $E=\mathbb R$ gives $v_n\to v$ in $L^2$ and
+\[
+ \|dv_n-dv\|_2^2=\sum_{i=1}^d\|\rho_{1/n}*g_i-g_i\|_2^2\longrightarrow0 .
+\]
+Thus step 2 applies to the approximants. By step 1 with $h=z$,
+\[
+ \|(v_n(\cdot-z)-v_n)-(v(\cdot-z)-v)\|_2
+ \le 2\|v_n-v\|_2\longrightarrow0 .
+\]
+The gradient norms converge by the reverse triangle inequality.
+Taking limits in the smooth bound proves the assertion.
+\end{proof}
+
+\begin{lemma}[Countable compact tests]\label{st:fm068-1:tests}
+Let $B$ be a closed bounded Cartesian box in $\mathbb R^d$ with nonempty interior. The real smooth functions on $\mathbb R^d$ supported in $B$ have a countable dense family for the norm $\|f\|_\infty+\sum_{j=1}^d\|\partial_j f\|_\infty$.
+The same assertion holds with support in any prescribed closed subset of $B$.
+\end{lemma}
+\uses{\mathlib{ContinuousMap.instSecondCountableTopology} (second countability).
+\par\noindent\mathlib{Mathlib.Topology.ContinuousMap.Compact} (uniform norm).}
+\begin{proof}
+Send each test to $(f|_B,\partial_1f|_B,\ldots,\partial_df|_B)$ in $C(B;\mathbb R)^{d+1}$. This map is an isometry with the sum norm since the function and derivatives vanish outside $B$. The topology of $C(B;\mathbb R)$ from the supremum norm is its compact-open topology, by \mathlib{Mathlib.Topology.ContinuousMap.Compact}. The box is compact Hausdorff and second countable, so each factor is second countable by \mathlib{ContinuousMap.instSecondCountableTopology}. Finite products of these bases form a countable basis of the product. Intersect its sets with the image of the specified test space and select one point of the image from each nonempty intersection. Pulling back gives the required countable dense family, also for the closed-subset support condition.
+\end{proof}

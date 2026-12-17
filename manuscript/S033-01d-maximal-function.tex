@@ -1,0 +1,392 @@
+\subsection{A maximal-function estimate proved by finite balls}
+\label{sc:strichartz:maximal-section}
+
+\begin{definition}[Ball averages and the centered maximal function]\label{st:strichartz-abs-a:maximal-function}
+Let $d\ge1$ be an integer. For a Borel $f:\mathbb R^d\to\mathbb C$
+with $\int_K|f|\,dy<\infty$ for every compact $K\subset\mathbb R^d$,
+a real $r>0$ and $x\in\mathbb R^d$, put
+\[
+ A_rf(x)=\frac1{|B(x,r)|}\int_{B(x,r)}|f(y)|\,dy,\qquad Mf(x)=\sup_{r>0}A_rf(x)\in[0,\infty].
+\]
+Here $B(x,r)$ is the Euclidean open ball and $dy$ and $|B(x,r)|$
+use Borel Lebesgue measure. Its volume is positive and finite by
+Remark~\ref{st:strichartz-abs-a:background}
+(\ref{st:strichartz-abs-a:bg-polar}). If $f=g$ a.e., then the
+integrands agree a.e. on each ball, so the two functions $Mf,Mg$
+agree at every $x$. This defines $M$ on locally integrable classes.
+\end{definition}
+\uses{Remark~\ref{st:strichartz-abs-a:background}
+(\ref{st:strichartz-abs-a:bg-polar}) (ball volumes).}
+
+\begin{lemma}[Continuity of ball averages]\label{st:strichartz-abs-a:averages}
+Let $d\ge1$, and let $f,g$ be locally integrable as in
+Definition~\ref{st:strichartz-abs-a:maximal-function}. For every real $r>0$ the function $A_rf$ is finite and continuous on $\mathbb R^d$. Consequently $Mf$ is lower semicontinuous, $\{Mf>\lambda\}$ is open for every $\lambda\in\mathbb R$, and $Mf$ is Borel measurable. Moreover $M(f+g)\le Mf+Mg$ everywhere, and $Mf\le c$ everywhere if $c\ge0$ is real and $|f|\le c$ almost everywhere.
+\end{lemma}
+\uses{Lemma~\ref{sc:fourier:density}(b) (translations in $L^1$);
+Remark~\ref{st:strichartz-abs-a:background}
+(\ref{st:strichartz-abs-a:bg-polar}) (ball volumes) and
+Remark~\ref{st:fourier:background}
+(\ref{st:fourier:bg-integration})(f) (translation of volume).}
+\begin{proof}
+Fix $r>0$ and $\rho>0$. Using the Borel representative of $f$,
+let $F=|f|\mathbf 1_{B(0,\rho+r+1)}$. It is a real Borel
+function supported in the compact closed ball of radius
+$\rho+r+1$. Its integral is finite by local integrability.
+For $|x|,|x'|<\rho$ both balls $B(x,r),B(x',r)$ lie in
+$B(0,\rho+r+1)$. The translations $z\mapsto x+z$ and
+$z\mapsto x'+z$ preserve Borel volume by item
+(\ref{st:fourier:bg-integration})(f) with linear map the identity.
+Applying these substitutions to the integrable ball sections gives
+\[
+ \begin{aligned}
+ |A_rf(x)-A_rf(x')|
+ &=\frac{\big|\int_{B(0,r)}[F(x+z)-F(x'+z)]\,dz\big|}
+         {\omega_dr^d}\\
+ &\le\frac{\|F(\cdot+x-x')-F\|_1}{\omega_dr^d}
+ \longrightarrow0\qquad (x'\to x).
+ \end{aligned}
+\]
+For the inequality use the further translation $z\mapsto x'+z$.
+The limit is Lemma~\ref{sc:fourier:density}(b) with $p=1$
+and $E=\mathbb R$. Also $A_rf(x)\le\|F\|_1/(\omega_dr^d)<\infty$.
+Since $\rho$ is arbitrary, $A_rf$ is continuous on all of $\mathbb R^d$.
+For each real $\lambda$ the set $\{Mf>\lambda\}$ is the union
+over $r>0$ of the open sets $\{A_rf>\lambda\}$. This proves lower
+semicontinuity and Borel measurability. The pointwise triangle inequality under each ball integral
+gives $A_r(f+g)\le A_rf+A_rg\le Mf+Mg$.
+If $|f|\le c$ a.e., the integral is at most $c|B(x,r)|$.
+Take suprema over $r>0$ in both inequalities.
+\end{proof}
+
+\begin{lemma}[Finite selection of balls]\label{st:strichartz-abs-a:vitali}
+Let $d\ge1$, $N\in\mathbb N$, $x_i\in\mathbb R^d$ and
+$r_i\in\mathbb R$ for $1\le i\le N$. Put
+$B(x_i,r_i)=\{y:|y-x_i|<r_i\}$. There is $S\subset\{1,\dots,N\}$ such that the balls $B(x_i,r_i)$, $i\in S$, are pairwise disjoint and
+\[
+ \bigcup_{k=1}^NB(x_k,r_k)\subset\bigcup_{i\in S}B(x_i,3r_i).
+\]
+\end{lemma}
+\uses{The Euclidean triangle inequality and the maximum of a nonempty
+finite set of real numbers.}
+\begin{proof}
+Discard $i$ with $r_i\le0$, since their balls are empty. Let
+$R_0=\{i:1\le i\le N,\ r_i>0\}$. At stage $m$ with $R_m\ne\emptyset$ choose $i_m\in R_m$ with $r_{i_m}=\max_{k\in R_m}r_k$, and put
+\[
+ R_{m+1}=\{k\in R_m:B(x_k,r_k)\cap B(x_{i_m},r_{i_m})=\emptyset\}.
+\]
+Since $i_m\notin R_{m+1}$, this stops after at most $N$ steps; let $S=\{i_0,i_1,\dots\}$. If $m<m'$ then $i_{m'}\in R_{m+1}$, so the selected balls are pairwise disjoint. Every $k\in R_0$ lies in $R_m\setminus R_{m+1}$ for some $m$: then $r_k\le r_{i_m}$ and there is $w\in B(x_k,r_k)\cap B(x_{i_m},r_{i_m})$, so for $y\in B(x_k,r_k)$
+\[
+ |y-x_{i_m}|\le|y-x_k|+|x_k-w|+|w-x_{i_m}|<2r_k+r_{i_m}\le3r_{i_m}.
+\]
+\end{proof}
+
+\begin{lemma}[Weak $L^1$ and strong $L^p$ maximal bounds]
+\label{sc:strichartz:maximal}
+Let $d\ge1$, with the volume and maximal function of
+Definition~\ref{st:strichartz-abs-a:maximal-function}. For
+$f\in L^1(\mathbb R^d)$ and $\lambda>0$,
+\begin{equation}\label{st:strichartz-abs-a:weak11}
+ |\{x:Mf(x)>\lambda\}|\le\frac{3^d}{\lambda}\|f\|_1 .
+\end{equation}
+For $1<p<\infty$ and $f\in L^p(\mathbb R^d)$, $Mf<\infty$
+almost everywhere, and its finite-valued representative
+defined to be zero where it is infinite belongs to $L^p$ and satisfies
+\begin{equation}
+ \|Mf\|_p\le C_{d,p}\|f\|_p,\qquad C_{d,p}=2\Bigl(\frac{3^dp}{p-1}\Bigr)^{1/p}.
+ \label{sc:strichartz:maximal-Lp}
+\end{equation}
+\end{lemma}
+\uses{Lemma~\ref{st:strichartz-abs-a:averages} (openness and measurability of $\{Mf>\lambda\}$, subadditivity, $Mf\le c$); Lemma~\ref{st:strichartz-abs-a:vitali} (disjoint balls);
+Remark~\ref{st:strichartz-abs-a:background}
+(\ref{st:strichartz-abs-a:bg-polar}), (\ref{st:fm033-1:bg-measure}),
+(\ref{st:fm033-1:bg-powers})
+(volume, monotone convergence, Tonelli, H\"older and power integrals).}
+\begin{proof}
+Step 1 (compact subsets). Let $f\in L^1$, $\lambda>0$, $U=\{Mf>\lambda\}$ (open by Lemma~\ref{st:strichartz-abs-a:averages}), and $K\subset U$ compact. For each $x\in K$ choose $r_x>0$ with $A_{r_x}f(x)>\lambda$. The balls $B(x,r_x)$, $x\in K$, cover $K$; choose a finite subcover $B(x_k,r_k)$, $k=1,\dots,N$, and $S$ as in Lemma~\ref{st:strichartz-abs-a:vitali}. Since $|B(x_i,r_i)|<\lambda^{-1}\int_{B(x_i,r_i)}|f|$ and the balls $B(x_i,r_i)$, $i\in S$, are disjoint,
+\[
+ |K|\le\sum_{i\in S}|B(x_i,3r_i)|=3^d\sum_{i\in S}|B(x_i,r_i)|\le\frac{3^d}\lambda\sum_{i\in S}\int_{B(x_i,r_i)}|f|\le\frac{3^d}\lambda\|f\|_1 .
+\]
+Step 2 (exhaustion). Let $K_n=\{x:|x|\le n,\ \operatorname{dist}(x,\mathbb R^d\setminus U)\ge1/n\}$ (and $K_n=\{|x|\le n\}$ if $U=\mathbb R^d$). For $n\ge1$ the distance to the nonempty complement is
+$1$-Lipschitz by the triangle inequality and the infimum
+definition. Thus $K_n$ is closed and bounded, hence compact.
+Both defining inequalities relax with $n$. Every $x\in U$
+has a ball of positive radius contained in $U$, and belongs to
+$K_n$ once $n\ge|x|$ and $1/n$ is less than that radius.
+Points outside $U$ have distance zero. The full-space case
+has the asserted exhaustion by closed balls. Continuity of measure from below and Step~1 give \eqref{st:strichartz-abs-a:weak11}.
+
+Step 3 (splitting). Let $1<p<\infty$, $f\in L^p$ (on a
+compact $K$, $\int_K|f|\le\|f\|_p|K|^{1/p'}$ by H\"older,
+and $K$ lies in a finite-volume ball). Take a Borel representative
+of $f$. For $\lambda>0$ put $f_1=f\mathbf 1_{\{|f|>\lambda/2\}}$
+and $f_2=f-f_1$. On $|f|>\lambda/2$ one has $|f|^{1-p}\le(\lambda/2)^{1-p}$,
+so $\|f_1\|_1\le(\lambda/2)^{1-p}\|f\|_p^p<\infty$ and $|f_2|\le\lambda/2$, so $Mf\le Mf_1+Mf_2\le Mf_1+\lambda/2$ by Lemma~\ref{st:strichartz-abs-a:averages}. By \eqref{st:strichartz-abs-a:weak11} for $f_1$ at level $\lambda/2$,
+\[
+ |\{Mf>\lambda\}|\le|\{Mf_1>\lambda/2\}|\le\frac{2\cdot3^d}{\lambda}\int_{\{|f|>\lambda/2\}}|f(x)|\,dx .
+\]
+Step 4 (integration). Use extended nonnegative integrals in this step. For $a\in[0,\infty]$
+and $p>0$, $a^p=\int_0^a p\lambda^{p-1}d\lambda$. For
+$0<a<\infty$ this is background item~(\ref{st:fm033-1:bg-powers}) with
+power $p-1$. At $a=0$ the interval is empty. At $a=\infty$ take the
+supremum of the finite endpoint values by monotone convergence. The same
+calculation with exponent $p-1>0$ evaluates the last inner integral.
+The indicators of $\lambda<Mf(x)$ and $\lambda<2|f(x)|$ are
+jointly measurable by the measurability of $Mf$ and of the
+representative of $f$. Both measures are $\sigma$-finite by exhaustion
+with $B(0,n)$ and $(0,n)$ for positive integers $n$.
+Tonelli and Step~3 therefore give
+\begin{align*}
+ \int (Mf)^p&=p\int_0^\infty\lambda^{p-1}|\{Mf>\lambda\}|\,d\lambda
+ \le2\cdot3^dp\int_0^\infty\lambda^{p-2}\int_{\{|f|>\lambda/2\}}|f(x)|\,dx\,d\lambda\\
+ &=2\cdot3^dp\int|f(x)|\int_0^{2|f(x)|}\lambda^{p-2}\,d\lambda\,dx
+ =\frac{2^p3^dp}{p-1}\|f\|_p^p .
+\end{align*}
+Finiteness of this extended integral implies $Mf<\infty$ a.e.
+Replacing it by zero on the measurable exceptional set leaves the
+integral unchanged. Taking its $p$th root proves
+\eqref{sc:strichartz:maximal-Lp}.
+\end{proof}
+
+\subsection{Fractional integration by the near--far argument}
+\label{sc:strichartz:HLS-section}
+
+\begin{definition}[Unnormalized Riesz potential]\label{st:strichartz-abs-a:riesz-potential}
+Let $d\ge1$ be an integer and $\alpha\in\mathbb R$ satisfy
+$0<\alpha<d$. Use the norm and measure of
+Definition~\ref{st:strichartz-abs-a:conventions}(1).
+Define the kernel $k_{d,\alpha}:\mathbb R^d\to
+[0,\infty)$ by $k_{d,\alpha}(0)=0$ and
+$k_{d,\alpha}(z)=|z|^{\alpha-d}$ for $z\ne0$.
+For each Borel $f:\mathbb R^d\to\mathbb C$ define
+\[
+ \begin{aligned}
+ A_f(x)&=\int_{\mathbb R^d}^{+} k_{d,\alpha}(x-y)|f(y)|\,dy
+       \in[0,\infty],\\
+ I_\alpha f(x)&=
+ \begin{cases}
+  \displaystyle\int_{\mathbb R^d} k_{d,\alpha}(x-y)f(y)\,dy,
+      &A_f(x)<\infty,\\
+  0, & A_f(x)=\infty.
+ \end{cases}
+ \end{aligned}
+\]
+Here $x\in\mathbb R^d$, $\int^{+}$ is the nonnegative extended
+Lebesgue integral, and the integral defining $I_\alpha f$ on
+$\{A_f<\infty\}$ is a complex Bochner integral.
+Write $I_\alpha|f|$ for the extended function $A_f$.
+Both $A_f:\mathbb R^d\to[0,\infty]$ and
+$I_\alpha f:\mathbb R^d\to\mathbb C$ are Borel,
+and their values at every $x$ are determined by the a.e.\ class of $f$.
+\end{definition}
+\uses{Definition~\ref{st:strichartz-abs-a:conventions}(1)
+(Euclidean volume); \mathlib{Measurable.lintegral_prod_right'}
+(nonnegative sections),
+\newline\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_right'}
+(Bochner sections).}
+\begin{proof}[Well-definedness]
+The kernel is continuous on $\mathbb R^d\setminus\{0\}$, since
+there $|z|>0$ and the real power is continuous at positive
+bases by \mathlib{Real.continuousAt_rpow_const}.
+The other piece is constant on the closed singleton $\{0\}$,
+so the kernel is Borel. The product integrand
+$G(x,y)=k_{d,\alpha}(x-y)f(y)$ is Borel by continuity of
+subtraction and multiplication and measurability of $f$.
+Its norm is $k_{d,\alpha}(x-y)|f(y)|$ by nonnegativity
+of the kernel. Thus $|G|$, viewed in $[0,\infty]$ by
+\mathlib{Measurable.ennreal_ofReal}, is jointly measurable.
+Borel Lebesgue measure in $y$ is $\sigma$-finite by exhaustion
+with the finite-measure balls $B(0,n)$, $n\ge1$.
+The nonnegative section theorem gives
+measurability of $A_f$.
+
+Since $\mathbb C$ is second countable,
+\mathlib{Measurable.stronglyMeasurable} applies to $G$ and
+to each section $G(x,\cdot)$.
+By \mathlib{MeasureTheory.hasFiniteIntegral_iff_norm}, the
+section is integrable exactly when $A_f(x)<\infty$.
+By \mathlib{MeasureTheory.integral_undef} the total Bochner
+integral is zero on the nonintegrable sections, so it agrees with
+$I_\alpha f(x)$ at every $x$.
+The cited Bochner section theorem applies to $G$ with the same
+$\sigma$-finite measure and gives strong measurability of $I_\alpha f$.
+This implies Borel measurability by\newline
+\mathlib{MeasureTheory.StronglyMeasurable.measurable}.
+
+If $f=g$ a.e., then for every fixed $x$, the two sections
+agree a.e.\ in $y$ because they agree wherever $f(y)=g(y)$.
+Their norms agree there as well. Apply
+\mathlib{MeasureTheory.lintegral_congr_ae} to the norms
+and \mathlib{MeasureTheory.integral_congr_ae} to the complex
+sections. This gives $A_f(x)=A_g(x)$ and
+$I_\alpha f(x)=I_\alpha g(x)$ for every $x$.
+\end{proof}
+
+\begin{lemma}[Near and far parts; pointwise bound]\label{st:strichartz-abs-a:hedberg}
+Let $d\ge1$ be an integer, $0<\alpha<d$, $1<p<d/\alpha$,
+$p'=p/(p-1)$, $f\in L^p(\mathbb R^d)$, $x\in\mathbb R^d$ and $R>0$.
+Use a Borel representative of $f$, the potential of
+Definition~\ref{st:strichartz-abs-a:riesz-potential}, and
+nonnegative extended integrals. Then $(d-\alpha)p'>d$,
+\begin{align}
+ \int_{|x-y|<R}|x-y|^{\alpha-d}|f(y)|\,dy&\le C_1R^\alpha Mf(x),&
+ C_1&=\frac{2^{d-\alpha}\omega_d}{1-2^{-\alpha}},\label{st:strichartz-abs-a:near}\\
+ \int_{|x-y|\ge R}|x-y|^{\alpha-d}|f(y)|\,dy&\le C_2R^{\alpha-d/p}\|f\|_p,&
+ C_2&=\Bigl(\frac{\sigma_{d-1}}{(d-\alpha)p'-d}\Bigr)^{1/p'},\label{st:strichartz-abs-a:far}
+\end{align}
+and
+\begin{equation}
+ I_\alpha|f|(x)\le(C_1+C_2)\|f\|_p^{\alpha p/d}\,(Mf(x))^{1-\alpha p/d},
+ \label{sc:strichartz:Hedberg}
+\end{equation}
+Read the right side in $[0,\infty]$, with $0\cdot\infty=0$.
+\end{lemma}
+\uses{Definitions~\ref{st:strichartz-abs-a:maximal-function}
+and \ref{st:strichartz-abs-a:riesz-potential} (ball averages and kernel),
+Remark~\ref{st:strichartz-abs-a:background}
+(\ref{st:strichartz-abs-a:bg-polar}), (\ref{st:fm033-1:bg-measure}),
+(\ref{st:fm033-1:bg-powers}) (radial integral, nonnegative sums,
+H\"older and extended power tail), Remark~\ref{st:fourier:background}
+(\ref{st:fourier:bg-integration})(f) (translation of volume).}
+\begin{proof}
+On compact $K$ contained in a finite-volume ball, H\"older
+gives $\int_K|f|\le |K|^{1/p'}\|f\|_p<\infty$.
+Every compact set has this containment, so $Mf$ is defined.
+
+Step 1 (near part). For $j\ge0$ let
+$\mathcal A_j=\{y:2^{-j-1}R\le|x-y|<2^{-j}R\}$.
+For $0<|x-y|<R$, the first $n\ge1$ with $2^{-n}R\le|x-y|$
+exists since $2^{-n}R\to0$, and $y\in\mathcal A_{n-1}$.
+On $\mathcal A_j$, $|x-y|^{\alpha-d}\le(2^{-j-1}R)^{\alpha-d}$, and $\int_{\mathcal A_j}|f|\le\int_{B(x,2^{-j}R)}|f|
+\le\omega_d(2^{-j}R)^dMf(x)$. The annuli are disjoint and the
+omitted singleton has zero measure. Sum the nonnegative
+integrals on the annuli. If $Mf(x)=\infty$ the bound is automatic.
+Otherwise use \mathlib{hasSum_geometric_of_lt_one} at
+$2^{-\alpha}\in(0,1)$ on the real partial sums, giving
+\[
+ \int_{|x-y|<R}|x-y|^{\alpha-d}|f(y)|\,dy\le\sum_{j\ge0}2^{d-\alpha}\omega_d(2^{-j}R)^\alpha Mf(x)=C_1R^\alpha Mf(x).
+\]
+Step 2 (far part). We have
+$(d-\alpha)p'>d\iff1-\alpha/d>1-1/p\iff p<d/\alpha$.
+Put $\beta=d-1-(d-\alpha)p'<-1$. Translation $y\mapsto y-x$
+preserves Borel volume by (\ref{st:fourier:bg-integration})(f).
+Apply the radial formula to the nonnegative Borel function
+$\rho\mapsto\mathbf1_{[R,\infty)}(\rho)\rho^{-(d-\alpha)p'}$
+on the positive ray. The radius $R$ is null for $d\rho$, and
+(\ref{st:fm033-1:bg-powers}) at $R>0$ gives the extended integral
+\[
+ \int_{|x-y|\ge R}|x-y|^{-(d-\alpha)p'}\,dy
+ =\sigma_{d-1}\int_R^\infty\rho^\beta\,d\rho
+ =\frac{\sigma_{d-1}R^{\beta+1}}{-1-\beta}<\infty .
+\]
+Thus H\"older at $p,p'$ gives
+\[
+ \int_{|x-y|\ge R}|x-y|^{\alpha-d}|f(y)|\,dy
+ \le C_2R^{\frac{d}{p'}-(d-\alpha)}\|f\|_p ,
+\]
+and $\frac d{p'}-(d-\alpha)=\alpha-\frac dp$.
+
+Step 3 (choice of $R$). If $\|f\|_p=0$, then $f=0$ a.e.\ and both sides of \eqref{sc:strichartz:Hedberg} vanish. Let $\|f\|_p>0$. Then $Mf(x)>0$: otherwise $\int_{B(x,n)}|f|=0$ for each positive integer $n$.
+Their union is $\mathbb R^d$, so monotone convergence gives
+$\int|f|=0$ and $f=0$ a.e. If $Mf(x)=\infty$ there is nothing to prove. If $0<Mf(x)<\infty$, take $R=(\|f\|_p/Mf(x))^{p/d}$; then
+\[
+ R^\alpha Mf(x)=R^{\alpha-d/p}\|f\|_p=\|f\|_p^{\alpha p/d}\,Mf(x)^{1-\alpha p/d},
+\]
+and \eqref{st:strichartz-abs-a:near}, \eqref{st:strichartz-abs-a:far} give \eqref{sc:strichartz:Hedberg}.
+\end{proof}
+
+\begin{theorem}[Euclidean fractional integration]
+\label{sc:strichartz:HLS}
+Let $d\ge1$ be an integer, $0<\alpha<d$, $1<p<d/\alpha$, and
+$q=dp/(d-\alpha p)$. Use Borel representatives and
+Definition~\ref{st:strichartz-abs-a:riesz-potential}. For every
+$f\in L^p(\mathbb R^d)$:
+\begin{enumerate}
+\item $I_\alpha|f|(x)<\infty$ for almost every $x$; $I_\alpha|f|$ is extended Borel measurable, $I_\alpha f$ is
+Borel measurable, and $|I_\alpha f|\le I_\alpha|f|$ everywhere;
+\item both potentials give classes in $L^q$, using zero on the
+infinite set of $I_\alpha|f|$. With $C_1,C_2$ of
+Lemma~\ref{st:strichartz-abs-a:hedberg} and $C_{d,p}$ of
+\eqref{sc:strichartz:maximal-Lp},
+\begin{equation}
+ \|I_\alpha f\|_q\le\|I_\alpha|f|\|_q\le C_{d,\alpha,p}\|f\|_p,\qquad C_{d,\alpha,p}=(C_1+C_2)\,C_{d,p}^{p/q};
+ \label{sc:strichartz:HLS-bound}
+\end{equation}
+\item $f\mapsto I_\alpha f$ is a linear map from $L^p(\mathbb R^d)$ to $L^q(\mathbb R^d)$ (on almost-everywhere classes).
+\end{enumerate}
+\end{theorem}
+\uses{Definition~\ref{st:strichartz-abs-a:riesz-potential}
+(measurable potentials with the specified representatives);
+Lemma~\ref{st:strichartz-abs-a:hedberg} (\eqref{sc:strichartz:Hedberg});
+Lemma~\ref{sc:strichartz:maximal} (\eqref{sc:strichartz:maximal-Lp});
+Remark~\ref{st:fourier:background}(\ref{st:fourier:bg-bochner})
+(complex Bochner integration).}
+\begin{proof}
+Step 1. Take a Borel representative of $f$ on Euclidean space.
+Definition~\ref{st:strichartz-abs-a:riesz-potential} supplies
+the extended Borel function $I_\alpha|f|$ and the total Borel
+function $I_\alpha f$ with kernel zero at the diagonal.
+If $\|f\|_p=0$, representative independence gives both
+potentials identically zero. Otherwise the maximal estimate
+applies to $f$, since $1<p<\infty$ and $f\in L^p$. It gives
+an $L^p$ class $m$ represented by $Mf$ off its Borel null set
+of infinite values and by zero on that set. The exponents and the
+Borel input meet the hypotheses of the Hedberg bound. Use it
+off the maximal function's null set, where $Mf=m$, and use
+$(1-\alpha p/d)q=p$, $\alpha pq/d+p=q$ to obtain
+\[
+ \begin{aligned}
+ \int(I_\alpha|f|)^q
+ &\le (C_1+C_2)^q\|f\|_p^{\alpha pq/d}\int m^p\\
+ &\le (C_1+C_2)^q C_{d,p}^p\|f\|_p^q .
+ \end{aligned}
+\]
+The last step is \eqref{sc:strichartz:maximal-Lp}.
+Finiteness proves $I_\alpha|f|<\infty$ a.e., and changing its
+values to zero on the divergence set leaves the integral unchanged.
+Taking $q$th roots gives the absolute potential bound.
+
+Step 2. On $\{I_\alpha|f|<\infty\}$, the norm integral of the
+Borel integrand defining $I_\alpha f(x)$ is $I_\alpha|f|(x)$.
+The Bochner integral triangle inequality gives $|I_\alpha f|\le
+I_\alpha|f|$ there. On the divergence set the complex potential
+is zero by definition. Thus its norm is bounded by the
+finite-valued version of the absolute potential everywhere,
+which gives the first inequality of \eqref{sc:strichartz:HLS-bound}.
+
+Step 3. For Borel representatives $f,g$ of $L^p$ inputs and
+$c\in\mathbb C$, outside the union of their two divergence sets
+the norm integral for $f+cg$ is at most
+$I_\alpha|f|+|c|I_\alpha|g|<\infty$. Apply
+\mathlib{MeasureTheory.integral_smul} and
+\mathlib{MeasureTheory.integral_add} to the two integrable
+sections to obtain
+$I_\alpha(f+cg)=I_\alpha f+cI_\alpha g$ there. The union is
+null by Step~1, and representative independence follows from
+the definition. This is linearity of the map on a.e.\ classes.
+\end{proof}
+
+\begin{corollary}[The exact time convolution]
+\label{sc:strichartz:time-HLS}
+Let $I\subset\mathbb R$ be any interval with restricted Borel
+Lebesgue measure $dt$, and let $b\in L^{4/3}(I;\mathbb C)$.
+For time convolution set $|t-s|^{-1/2}=0$ at $t=s$ and assign
+zero to the complex integral when the absolute integral is
+infinite. In the $L^4$ norm of the absolute integral use its
+finite-valued version, zero on the infinite set. Then $\int_I|t-s|^{-1/2}|b(s)|\,ds<\infty$ for almost every $t\in I$, and
+\begin{equation}
+ \Bigl\|\int_I|t-s|^{-1/2}b(s)\,ds\Bigr\|_{L^4(I,dt)}\le\Bigl\|\int_I|t-s|^{-1/2}|b(s)|\,ds\Bigr\|_{L^4(I,dt)}\le C_*\|b\|_{L^{4/3}(I)},\qquad C_*=C_{1,1/2,4/3},
+ \label{sc:strichartz:time-fractional}
+\end{equation}
+with $C_{1,1/2,4/3}$ of \eqref{sc:strichartz:HLS-bound}. $C_*$ is a numerical constant; it does not depend on $I$.
+\end{corollary}
+\uses{Theorem~\ref{sc:strichartz:HLS} with $d=1$, $\alpha=\frac12$, $p=\frac43<2=\frac d\alpha$, $q=4$.}
+\begin{proof}
+If $I$ is empty or a singleton, its measure is zero and all
+the norms are zero. Otherwise choose a Borel representative of $b$.
+An interval is Borel; extend by zero to $\bar b$ on $\mathbb R$.
+Integration over a restriction (equivalently, of the indicator
+times the integrand) gives $\|\bar b\|_{L^{4/3}(\mathbb R)}=\|b\|_{L^{4/3}(I)}$, and for $t\in I$, $I_{1/2}|\bar b|(t)=\int_I|t-s|^{-1/2}|b(s)|\,ds$. Since $\frac14=\frac34-\frac12$, Theorem~\ref{sc:strichartz:HLS} gives finiteness a.e.\ and
+\[
+ \|I_{1/2}\bar b\|_{L^4(I)}\le\|I_{1/2}|\bar b|\|_{L^4(I)}\le\|I_{1/2}|\bar b|\|_{L^4(\mathbb R)}\le C_{1,1/2,4/3}\|\bar b\|_{L^{4/3}(\mathbb R)} .
+\]
+\end{proof}

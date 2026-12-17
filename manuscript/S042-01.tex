@@ -1,0 +1,312 @@
+\section{The initial Coulomb frame}
+\label{repair:coulomb:section}
+
+For maximal data on $\mathbb R^3$ whose coordinate size $\eta$ is small, this section constructs a spatial orthonormal frame whose connection satisfies the Coulomb condition, tends to the canonical frame at infinity, is unique in a small logarithmic ball, and has $\|A\|_{H^1}\le C\eta$; it also bounds the boost block and records the Fermi transport used to continue the frame in time.
+
+\subsection{The coordinate input and one consistent convention}
+\label{repair:coulomb:input}
+
+\begin{definition}[Coordinate data and their size]\label{st:coulomb:data}
+A coordinate datum is a pair $(g,k)$ on the standard $\mathbb R^3$.
+Here $g$ is a smooth Riemannian metric, $k$ a smooth symmetric
+covariant two-tensor, $\nabla$ the Levi-Civita connection of $g$,
+and $g^{ij}k_{ij}=0$ and $g^{il}\nabla_l k_{ij}=0$ at every point.
+Use the coordinate arrays $h=(g_{ij}-\delta_{ij})$ and $(k_{ij})$.
+Require $h\in L^\infty$, $Dh,D^2h\in L^2$, and $k\in H^1$.
+All unqualified coordinate norms use Lebesgue measure $dx$.
+Use the array and derivative conventions of
+Definition~\ref{st:elliptic:conventions}(1)--(3), in particular the
+Frobenius norm and the square sum over ordered coordinate derivative
+indices. Write $\partial=D$ for coordinate differentiation and
+$\|F\|_{H^1}=\|F\|_2+\|DF\|_2$,
+$\|F\|_{H^2}=\|F\|_{H^1}+\|D^2F\|_2$. Put
+\begin{equation}\label{repair:coulomb:eta}
+ \eta=\|h\|_\infty+\|Dh\|_2+\|D^2h\|_2+\|k\|_{H^1}.
+\end{equation}
+This is a nonnegative real number. Let $S_3$ be the constant of
+\eqref{sc:fourier:S3}. For any smooth Riemannian metric on this chart
+put $\rho=\sqrt{\det(g_{ij})}$ and $q^{ij}=\rho g^{ij}$.
+If the Lebesgue a.e.\ class of $q-I$ belongs to the symmetric
+perturbation space $\mathcal Q$ of Definition~\ref{st:elliptic:coefficients},
+use $q$ also for the coefficient field $I+[q-I]$ and write
+$e(q)=\|[q-I]\|_{\mathcal Q}=\|q-I\|_\infty+\|Dq\|_3$.
+\end{definition}
+\uses{Definitions~\ref{st:elliptic:conventions}(1)--(3)
+(a.e.\ coordinate arrays and weak derivative norms)
+and~\ref{st:elliptic:coefficients} (affine coefficient class);
+Theorem~\ref{sc:geometry:levi-civita} (connection of the smooth metric).}
+
+\begin{lemma}[Sobolev consequences]\label{st:coulomb:sobolev}
+For every coordinate datum $(g,k)$ of Definition~\ref{st:coulomb:data},
+\[
+ \begin{aligned}
+ \|Dh\|_6&\le S_3\|D^2h\|_2,&
+ \|k\|_6&\le S_3\|Dk\|_2,\\
+ \|Dh\|_3&\le S_3^{1/2}\eta,&
+ \|Dh\|_4&\le S_3^{3/4}\eta .
+ \end{aligned}
+\]
+In particular all four norms on the left are finite.
+\end{lemma}
+\uses{Lemma~\ref{st:elliptic:H1-L6} (finite-array Sobolev inequality);
+Definition~\ref{st:elliptic:conventions}(3),(5) (norms and constant);
+Remark~\ref{st:elliptic:background}(B8),(B15)
+(H\"older and classical weak partials).}
+\begin{proof}
+By (B15) the smooth arrays have their classical partials as weak
+partials. The data thus give $Dh\in H^1$ with derivative $D^2h$
+and $k\in H^1$. Apply Lemma~\ref{st:elliptic:H1-L6} to each, with
+the real coordinate array space as its Euclidean value space and
+$S=S_3=4/\sqrt3$ by Definition~\ref{st:elliptic:conventions}(5).
+For $(p,\theta)=(3,1/2)$ and $(4,1/4)$ take $f=Dh$ in its
+Lebesgue a.e.\ class. Its norm is measurable. The factors
+$|f|^{p\theta}$ and $|f|^{p(1-\theta)}$ have finite norms in the
+conjugate exponents $2/(p\theta)$ and $6/(p(1-\theta))$ by the
+already established $L^2$ and $L^6$ bounds. Item (B8), with measure
+$dx$ and product exponent one, gives
+\[
+ \int |f|^p\,dx
+   \le \left(\int |f|^2\,dx\right)^{p\theta/2}
+        \left(\int |f|^6\,dx\right)^{p(1-\theta)/6}.
+\]
+Taking $p$-th roots, insert $\|Dh\|_2\le\eta$ and
+$\|Dh\|_6\le S_3\eta$. This uses no division by a norm.
+\end{proof}
+
+\begin{definition}[Column frames and their connection]\label{st:coulomb:frames}
+Let $U\subset\mathbb R^3$ be open, with smooth Riemannian metric $g$
+and Levi-Civita connection $\nabla$. A frame $E=(E_1,E_2,E_3)$ here
+consists of $C^1$ vector fields satisfying $g(E_a,E_b)=\delta_{ab}$.
+For $O\in C^1(U;O(3))$, the column rotation is
+$e_b=\sum_a E_aO^a{}_b$, written $e=EO$. The rotational connection
+is the continuous matrix-valued one-form
+\[
+ \Gamma_{ab}(X)=g(\nabla_XE_b,E_a),\qquad
+ \Gamma_i=\Gamma(\partial_i),
+\]
+where the coordinate formula \eqref{sc:geometry:covariant-vector}
+is applied to $E_b$ by Lemma~\ref{st:fm042-1:C1-connection}.
+Matrix entries are in row $a$, column $b$. The form is skew.
+For $F=(F_i)_{i=1}^3\in
+ L^1_{\mathrm{loc}}(U; (\mathbb R^{3\times3})^3)$ define entrywise
+\[
+ \operatorname{div}_gF=\rho^{-1}\partial_i(q^{ij}F_j)
+ \quad\text{in }\mathcal D'(U).
+\]
+The derivative is the test derivative and multiplication of a
+distribution by $\rho^{-1}$ means multiplication of its test by
+$\rho^{-1}$. The coefficients are those of
+Definition~\ref{st:coulomb:data}, restricted to $U$ or computed from
+$g$ there. For a locally integrable matrix field $\phi$ with weak
+first partials in $L^1_{\mathrm{loc}}$, write
+$(d\phi)_i=\partial_i\phi$ and $\Delta_g\phi=\operatorname{div}_gd\phi$.
+The Coulomb condition for a frame with connection $A$ is
+$\operatorname{div}_gA=0$.
+\end{definition}
+\uses{Theorem~\ref{sc:geometry:levi-civita} (local coordinate connection);
+Lemma~\ref{st:fm042-1:C1-connection} (its $C^1$ application);
+Definitions~\ref{st:coulomb:data} (metric density)
+and~\ref{st:elliptic:conventions}(6) (testing the flux).}
+\begin{proof}
+The smooth metric on the open set $U$ is in the domain of the
+local coordinate construction of Theorem~\ref{sc:geometry:levi-civita}.
+The coordinate formula applied to the $C^1$ fields is continuous
+and linear in $X$ by Lemma~\ref{st:fm042-1:C1-connection}. Its metric
+rule gives $\Gamma_{ab}(X)+\Gamma_{ba}(X)=X(\delta_{ab})=0$.
+For the weak divergence each $q^{ij}F_j$ is locally integrable
+because $q$ is smooth. For a real test $\zeta\in C_c^\infty(U)$,
+$\rho^{-1}\zeta$ is a test with the same compact support since
+$\rho$ is smooth positive. The defining integral is
+$-\int_U q^{ij}F_j\,\partial_i(\rho^{-1}\zeta)\,dx$.
+The same justification applies with $F_j=\partial_j\phi$.
+\end{proof}
+
+\begin{lemma}[$C^1$ fields in the connection formulas]\label{st:fm042-1:C1-connection}
+On a smooth Riemannian or Lorentzian manifold, the coordinate
+Levi-Civita formula defines $D_XV$ for a tangent vector $X$ at a
+point and a $C^1$ local vector field $V$, including in half charts
+with the local extension convention. It is linear in $X$,
+satisfies $D_X(fV)=X(f)V+fD_XV$ for $C^1$ scalars $f$, and
+$X\mathbf g(V,W)=\mathbf g(D_XV,W)+\mathbf g(V,D_XW)$ for $C^1$
+fields $V,W$. In a Lorentzian ambient manifold let the leaf be
+a smooth embedded spacelike hypersurface with induced connection
+$\nabla$ and smooth unit timelike normal $T$. For a $C^1$ field
+$V$ tangent along the leaf, differentiation along a tangent
+vector $X$ gives $D_XV=\nabla_XV-k(X,V)T$ with
+$k(X,Y)=-\mathbf g(D_XT,Y)$ on the leaf.
+\end{lemma}
+\uses{Theorem~\ref{sc:geometry:levi-civita} (coordinate and transition
+formulas and metric compatibility on smooth fields);
+Definitions~\ref{st:geometry:tensors-def}(1),(2) (charts and bases),
+\ref{st:geometry:hypersurface-def} (spacelike leaf and normal)
+and~\ref{st:coarea:conventions}(C1) (boundary charts);
+Lemma~\ref{st:xb-010:chart-differential} (tangent transition);
+Remark~\ref{st:geometry:background}, items~\ref{st:geometry:bg-chain},
+\ref{st:geometry:bg-product-rule}, \ref{st:geometry:bg-linear}(b)
+and~\ref{st:geometry:bg-schwarz} (chain and product rules,
+matrix inversion and commuting second partials).}
+\begin{proof}
+\emph{1. Coordinate rule.}
+Write $\mathbf g$ for the metric. At an interior point $p$ take
+charts $x,y$ about $p$ in the smooth maximal atlas with the real
+identity model on $E_m$. By Definition~\ref{st:geometry:tensors-def}
+and Lemma~\ref{st:xb-010:chart-differential},
+\[
+ \partial_{x^j}|_p=(dx_p)^{-1}e_j,\qquad
+ B=dy_p\circ(dx_p)^{-1}=D(y\circ x^{-1})(x(p)).
+\]
+Thus $X_y=BX_x$ at $p$ and $V_y^c=B^c_jV_x^j$ pointwise on
+the overlap. The transition is smooth on its open source, so
+$B$ is smooth by item~\ref{st:geometry:bg-chain}.
+For $V^j=V_x^j$, item~\ref{st:geometry:bg-product-rule} applied in
+$x$ coordinates gives $X(B^c_jV^j)=B^c_jX(V^j)+X(B^c_j)V^j$.
+Extend $X$ with constant $x$ components locally. Apply
+Theorem~\ref{sc:geometry:levi-civita} to this extension and the
+smooth coordinate field $\partial_{x^j}$ for the given smooth
+metric. Its covariant derivative in the two bases satisfies
+\[
+ X(B^c_j)+\widetilde\Gamma^c_{ad}X^a_y B^d_j
+   =B^c_k\Gamma^k_{ij}X^i_x .
+\]
+Multiplying by $V^j$ and adding $B^c_jX(V^j)$ shows that the
+$y$ formula for $D_XV$ is $B$ times the $x$ formula. The latter is
+linear in $X$ since $X(V^j)=D(V^j\circ x^{-1})(x(p))X_x$.
+The same product rule gives $X(fV^j)=X(f)V^j+fX(V^j)$ and the
+Christoffel term simply acquires the factor $f$.
+In the coordinate basis $(u_i)$ write $V=v^iu_i$, $W=w^ju_j$.
+Differentiating $v^iw^j\mathbf g(u_i,u_j)$ gives the two coefficient
+derivatives and the term $v^iw^jX\mathbf g(u_i,u_j)$. Use
+smooth metric compatibility on $u_i,u_j$ for this last term.
+The product rule just proved gives the stated compatibility.
+In half charts use the local extensions of
+Definition~\ref{st:coarea:conventions}(C1). The derivatives of
+the transition through order two and of the fields through order
+one are continuous limits from the interior, independent of the
+extensions. By item~\ref{st:geometry:bg-linear}(b) the inverse
+metric entries are cofactors divided by the nonvanishing determinant.
+Thus they and the Christoffel symbols are continuous up to the face,
+so the identities persist there.
+
+\emph{2. Tangential differentiation.}
+Use the Lorentzian hypersurface convention of
+Definition~\ref{st:geometry:hypersurface-def}, so $\mathbf g(T,T)=-1$.
+In leaf coordinates write $y$ for the ambient components of the
+embedding, $u_i=\partial_i y$ for the images of the coordinate
+vectors and $h_{ij}=\mathbf g(u_i,u_j)$. For a $C^1$ field $W$
+along the embedding put
+\[
+ (D_iW)^a=\partial_i W^a+\Gamma^a_{bc}(y)u_i^b W^c .
+\]
+Apply item~\ref{st:geometry:bg-chain} to the smooth embedding
+and an ambient transition matrix $B$ in the first ambient chart,
+using local extensions at a face. It gives
+$\partial_i(B\circ y)=DB(y)u_i$. Thus the transition calculation
+above applies with $X=u_i$. The same chain rule on the ambient
+metric coefficients and the product rule on the component
+functions give the metric rule along the leaf. Under a leaf
+coordinate change both $\partial_i W^a$ and $u_i$ transform by
+the derivative of the old coordinates in the new ones, so
+$X^iD_iW$ depends only on the tangent vector $X$.
+Only leaf derivatives of the components are needed, even for
+a leaf contained in the ambient boundary. These agree with
+derivatives of any extensions by the chain rule.
+Now $D_i u_j=D_j u_i$ by symmetry of $\Gamma^a_{bc}$ and
+item~\ref{st:geometry:bg-schwarz} on each component of the smooth
+local extension of $y$ on an open Euclidean set. Expanding
+the three metric derivatives and cancelling gives
+\[
+ 2\mathbf g(D_i u_j,u_l)
+ =\partial_i h_{jl}+\partial_j h_{il}-\partial_l h_{ij}
+ =2h_{lp}\Gamma(h)^p_{ij}
+\]
+by \eqref{sc:geometry:christoffel} for the induced metric.
+Also $\mathbf g(D_i u_j,T)=-\mathbf g(u_j,D_iT)=k(u_i,u_j)$.
+Since $(u_i)_i,T$ form a basis, these pairings give
+$D_i u_j=\Gamma(h)^p_{ij}u_p-k(u_i,u_j)T$.
+For $V=v^ju_j$ and $X=X^iu_i$ the coefficient derivative
+$X^i(\partial_i v^j)u_j$ occurs in both $D_XV$ and $\nabla_XV$.
+The remaining difference is $-X^iv^jk(u_i,u_j)T$, as asserted.
+\end{proof}
+
+\begin{lemma}[Transformation law and conventions]\label{st:coulomb:transform-lemma}
+Let $g,E,\Gamma,O,e$ be as in Definition~\ref{st:coulomb:frames}.
+The rotational connection $A$ of $e$ satisfies
+\begin{equation}\label{repair:coulomb:transform}
+ A=O^{-1}\Gamma O+O^{-1}dO .
+\end{equation}
+For the row convention $\widetilde e_i=O_i{}^jE_j$, the connection
+is $O\Gamma O^T+O\,dO^T=O\Gamma O^{-1}-(dO)O^{-1}$.
+
+Independently, on an open subset of a smooth Lorentzian
+four-manifold let $(E_\alpha)$ be a $C^1$ orthonormal frame of
+signature $\mathbf m=\operatorname{diag}(-1,1,1,1)$, with lowered
+connection $(C_X)_{\alpha\beta}=\mathbf g(D_XE_\beta,E_\alpha)$.
+For a $C^1$ map $L$ into the real $4\times4$ matrices with
+$L\mathbf mL^T=\mathbf m$, the row frame
+$\widetilde E_\alpha=L_\alpha{}^\beta E_\beta$ has lowered connection
+\[
+ \widetilde C_X=LC_XL^T-(XL)\mathbf mL^T
+\]
+for every tangent vector $X$ to spacetime. In particular with
+$L=\operatorname{diag}(1,O)$, the spatial internal block satisfies the
+spatial row formula in every spacetime direction.
+
+On a leaf $\Sigma$ of Definition~\ref{st:connection:setting} let
+$\iota:U\to\Sigma$ be a smooth coordinate parametrization onto an
+open subset, $g=\iota^*g_\Sigma$, and use $d\iota(e_a)$ and
+$d\iota(X)$ for the frame and tangent direction on the leaf.
+Writing these as $e_a$ and $X$ on the leaf, $A_{ab}(X)$ equals the
+spatial block of the lowered connection of $(T,e)$ there, and
+$\mathbf g(D_Xe_j,T)=k(X,e_j)$. For every $C^1$ adapted extension
+of this frame near the leaf, $\mathbf g(D_Te_j,T)=-a_j$ with
+$a_j=\mathbf g(D_TT,e_j)$, where adapted means $e_0=T$ and a
+Lorentzian orthonormal frame.
+\end{lemma}
+\uses{Definition~\ref{st:coulomb:frames} (column convention);
+Definitions~\ref{st:connection:setting} and~\ref{st:connection:connection}
+(normal and lowered entries); Lemma~\ref{st:fm042-1:C1-connection}
+(product rule, compatibility and leaf splitting).}
+\begin{proof}
+The frame Gram matrix is $O^T O=I$. At each vector $X$, the
+product rule of Lemma~\ref{st:fm042-1:C1-connection} gives
+\[
+ A_{ab}(X)=O^d{}_aO^c{}_b\Gamma_{dc}(X)+O^c{}_aX(O^c{}_b)
+          =(O^T\Gamma(X)O+O^TX(O))_{ab}.
+\]
+Since $O^T=O^{-1}$ this proves \eqref{repair:coulomb:transform}.
+A row rotation uses the column matrix $O^T$. Its differentiated
+term is $O\,dO^T=-(dO)O^T$, since $d(OO^T)=0$.
+
+For the Lorentzian rotation the Gram matrix is $L\mathbf mL^T$,
+and the same product rule with this metric gives the component formula
+\[
+ (\widetilde C_X)_{\alpha\beta}
+ =L_\alpha{}^\gamma L_\beta{}^\delta (C_X)_{\gamma\delta}
+  +L_\alpha{}^\gamma X(L_\beta{}^\delta)\mathbf m_{\gamma\delta}.
+\]
+The last term is $L\mathbf m X(L)^T$ in matrix notation.
+Differentiating the constant Gram matrix gives
+$L\mathbf m X(L)^T=-(XL)\mathbf mL^T$.
+Taking the spatial internal block for $L=\operatorname{diag}(1,O)$
+gives $O(C_X)_{\mathrm{rot}}O^T-X(O)O^T$.
+
+For the leaf, transport the coordinate formula for $\nabla$ by
+$\iota$: in the induced leaf chart the metric entries and their
+partials are those of $g$, so its Christoffel symbols coincide.
+The splitting in Lemma~\ref{st:fm042-1:C1-connection} gives
+$\mathbf g(D_Xe_b,e_a)=g_\Sigma(\nabla_Xe_b,e_a)$, since $T$ is
+orthogonal to $e_a$. When $(T,e)$ is a smooth adapted frame on a
+foliated neighbourhood, the smooth maximal foliation of
+Definition~\ref{st:connection:setting} with this frame in place
+of its given frame is a setting for
+Definition~\ref{st:connection:connection}(1). Its spacetime
+one-form evaluated at $X$ has the displayed spatial lowered
+block. For a $C^1$ frame along just the leaf the same pairing
+defines the block via the tangential derivative, independently
+of extension. For tangent $X$,
+differentiating $\mathbf g(e_j,T)=0$ along the leaf gives
+$\mathbf g(D_Xe_j,T)=-\mathbf g(e_j,D_XT)=k(X,e_j)$.
+For the extension the pairing is zero on its open domain, so
+differentiating along $T$ gives
+$\mathbf g(D_Te_j,T)=-\mathbf g(e_j,D_TT)=-a_j$.
+\end{proof}

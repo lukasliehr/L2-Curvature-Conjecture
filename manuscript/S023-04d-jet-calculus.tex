@@ -1,0 +1,409 @@
+\begin{lemma}[Finite coordinate derivatives of products and compositions]
+\label{st:fd023-2:jet-calculus}
+Let $n,m\ge1$ be integers and $G\subset\mathbb R^n$ open.
+For a word $I=(i_1,\ldots,i_\ell)$ in coordinate indices
+$1,\ldots,n$, let $\partial_I$ differentiate first in $i_1$,
+then through $i_\ell$, with the empty word acting as the
+identity. A subword is given by any subset of the positions,
+retaining their order.
+\begin{enumerate}
+\item[(a)] For each $g\in C^\infty(\mathbb R^m;\mathbb R)$,
+$M\ge0$ and $I$, there is $K=K(g,M,I)\ge0$ such that
+for $z\in C^\infty(G;\mathbb R^m)$ and $x\in G$,
+if $|\partial_J z(x)|\le M$ for every subword $J$ of $I$,
+then $|\partial_I(g\circ z)(x)|\le K$.
+Use Euclidean norms and apply the result componentwise for
+a finite array of such $g$.
+\item[(b)] If $k\ge1$ and $h_1,\ldots,h_k\in C^\infty(G;\mathbb R)$,
+then
+\[
+ \partial_I\Bigl(\prod_{a=1}^k h_a\Bigr)
+  =\sum_{\sigma:\{1,\ldots,\ell\}\to\{1,\ldots,k\}}
+                   \prod_{a=1}^k\partial_{I|_{\sigma^{-1}(a)}}h_a .
+\]
+If every subword derivative of $h_a$ has modulus at most
+$M_a\ge0$ at $x$, the modulus of the left side there is at most
+$k^\ell\prod_a M_a$.
+\end{enumerate}
+\end{lemma}
+\uses{Remark~\ref{st:paracont-a:background}(A5),(A6)
+(chain and product rules, compact maximum).}
+\begin{proof}
+For (a) start with $g(z)$ and induct on the length of the
+word. Each expression is a finite sum of
+$(\partial_\eta g)(z)\prod_b \partial_{J_b}z_{a_b}$, where
+$\eta$ is a word in $1,\ldots,m$ of length at most $\ell$,
+the $a_b$ are in $\{1,\ldots,m\}$, and the $J_b$ are
+nonempty subwords of $I$. Appending one derivative in
+coordinate $i$ gives
+\[
+ \partial_i[(\partial_\eta g)(z)]
+   =\sum_{a=1}^m (\partial_a\partial_\eta g)(z)\partial_i z_a,
+ \qquad \partial_i(\partial_J z_a)=\partial_{(J,i)}z_a.
+\]
+The product rule makes one term for each differentiated
+factor. The new words are allowed subwords and the new
+coefficient order is at most $\ell+1$. The term list is
+thus determined by $m,I$. For each coefficient take the
+maximum of its absolute value on the compact nonempty
+closed ball $|z|\le M$ by (A6). Multiply it by $M$ once
+for each factor, with empty product one, and sum.
+For (b), the empty word has one assignment to the factors.
+When appending a position, the product rule chooses the
+factor to which that position is assigned. Each assignment
+to the larger word is obtained exactly once from its
+restriction and this last choice. There are $k^\ell$
+assignments, so taking absolute values gives the bound.
+\end{proof}
+
+\begin{lemma}[Smooth flat coefficients]
+\label{st:fd023-2:coefficient-maps}
+On $\mathbb R^2$ the functions $A_\infty,b_\infty$ of
+\eqref{sc:paracont:flat-equation} and the vector map
+$c(p)=p/(\sqrt{1+|p|^2}+1)$ are smooth, including all their
+coordinate derivatives. For every $p\in\mathbb R^2$,
+$b_\infty(p)=\sum_{a=1}^2 c^a(p)p_a$.
+\end{lemma}
+\uses{Lemma~\ref{st:fd023-1:cylinder-sources} (flat coefficients);
+Remark~\ref{st:paracont-a:background}(A5)
+(smooth products, quotients and composition).}
+\begin{proof}
+The polynomial $1+|p|^2$ is at least one.
+By \mathlib{ContDiffAt.sqrt} at this positive argument its
+square root is smooth. Both denominators $1+|p|^2$ and
+$\sqrt{1+|p|^2}+1$ are positive. Apply (A5) componentwise
+to the quotients. For each resulting scalar component $g$,
+point $p$ and finite order $m$, apply
+\mathlib{ContDiffAt.fderiv_right} with input order $m+1$
+to get $C^m$ regularity of $Dg$ at $p$. Evaluation at a unit
+coordinate vector $e_a$ is bounded linear since
+$|Le_a|\le\|L\|_{\rm op}$, hence smooth by
+\mathlib{ContinuousLinearMap.contDiff}. By composition in
+(A5), $p\mapsto Dg(p)[e_a]$ is $C^m$ at every $p$ for every
+$m$. Iterating this argument gives smooth partials of all orders.
+Multiplying $\sqrt{1+|p|^2}-1$ by $\sqrt{1+|p|^2}+1$
+gives $|p|^2$, which proves the identity.
+\end{proof}
+
+\begin{lemma}[Mixed graph jets on a buffer]
+\label{st:fd023-2:buffer-mixed}
+Let $d>0$, $j\in\mathbb N$, and $\beta\in\mathbb N^2$. There
+is $C=C(d,j,\beta)\ge0$ with the following property.
+Let $(t_*,y_*)\in\mathbb R\times\mathbb R^2$,
+$U\subset\mathbb R\times\mathbb R^2$ open with
+$\overline Q_{2d}\subset U$ for Definition~\ref{st:paracont-b:cylinders},
+and $0<\varepsilon\le1$.
+If $r\in C^\infty(U;\mathbb R)$ solves
+\eqref{sc:paracont:flat-equation} on $U$ and
+$|r|+|D_y r|\le\varepsilon$ on $Q_{2d}$, then
+$\sup_{Q_{d/2}}|\partial_t^jD_y^\beta r|\le C\varepsilon$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd023-2:buffer-spatial} (spatial jets),
+\ref{st:fd023-2:coefficient-maps} (smooth coefficients),
+\ref{st:fd023-2:jet-calculus} (differentiation bounds);
+Remark~\ref{st:paracont-a:background}(A5) (commuting partials).}
+\begin{proof}
+Use strong induction on $j$ for all $\beta$, with $j=0$ given by
+Lemma~\ref{st:fd023-2:buffer-spatial}. For the step to $j+1$ take
+$M$ to be the maximum of the induction constants at orders
+$(l,\nu)$ with $l\le j$ and $|\nu|\le|\beta|+2$.
+Write $p=D_y r$ and use the identity of
+Lemma~\ref{st:fd023-2:coefficient-maps} to write
+\[
+ r_t=\sum_{a,b} A_\infty^{ab}(p)\,\partial_{ab}r
+                         +\sum_a c^a(p)\,\partial_a r.
+\]
+Apply the word of $j$ time and $\beta$ spatial derivatives
+to each product on the right, using
+Lemma~\ref{st:fd023-2:jet-calculus}(b). For every subword,
+the derivative of $p$ has time order at most $j$ and
+spatial order at most $|\beta|+1$ in $r$. By (A5) we may
+commute the partials, so both components are bounded by
+$M\varepsilon$ on $Q_{d/2}$. Apply part (a) of that lemma
+to each subword with bound $\sqrt2 M\varepsilon\le\sqrt2 M$,
+using $\sqrt2 M$ as input. Take the maximum $K$ of the resulting
+constants for the four maps $A_\infty^{ab}$ and two maps $c^a$
+over all subwords. The other factor in each product has subword
+derivatives of time order at most $j$ and spatial order at most
+$|\beta|+2$ in $r$, bounded by $M\varepsilon$. Thus part (b)
+with two factors and (A5) on the left give
+\[
+ \sup_{Q_{d/2}}|\partial_t^{j+1}D_y^\beta r|
+       \le 6\cdot 2^{j+|\beta|} K M\varepsilon .
+\]
+\end{proof}
+
+\begin{definition}[Linearization and quadratic forcing for the flat graph]
+\label{st:fd023-2:flat-linearization}
+Let $G\subset\mathbb R\times\mathbb R^2$ be open, and
+$r,u,v\in C^\infty(G;\mathbb R)$. Set $p=D_y r$,
+$A_r=A_\infty(p)$, and for $h=1,2$ set
+$B_r^h=(\partial_{p_h} A_\infty)(p):D_y^2r+
+(\partial_{p_h} b_\infty)(p)$. Define
+$\mathcal P_r u=u_t-A_r:D_y^2u-B_r\cdot D_yu$ and
+\[
+ \begin{aligned}
+ F_r[u,v]={}&
+ (d^2A_\infty)_p[D_yu,D_yv]:D_y^2r
+       +(dA_\infty)_p[D_yu]:D_y^2v\\
+ &+(dA_\infty)_p[D_yv]:D_y^2u
+                   +(d^2 b_\infty)_p[D_yu,D_yv].
+ \end{aligned}
+\]
+Here $d,d^2$ are the first and second derivatives in the
+argument $p\in\mathbb R^2$, and the colon contracts all
+matrix entries in Cartesian coordinates.
+\end{definition}
+\uses{Lemma~\ref{st:fd023-2:coefficient-maps} (coefficient maps).}
+
+\begin{lemma}[The two parameter equations]
+\label{st:fd023-2:variation-equations}
+Let $n\ge1$, $\Lambda\subset\mathbb R^n$ and
+$U\subset\mathbb R\times\mathbb R^2$ be open and
+$R\in C^\infty(\Lambda\times U;\mathbb R)$ with each slice
+solving \eqref{sc:paracont:flat-equation} on $U$.
+For any $\lambda_0\in\Lambda$ and $1\le i,k\le n$, set
+$r=R(\lambda_0,\cdot)$, $v_i=\partial_{\lambda_i}R(\lambda_0,\cdot)$,
+$w_{ik}=\partial_{\lambda_i}\partial_{\lambda_k}R(\lambda_0,\cdot)$.
+Then on $U$ one has $\mathcal P_r v_i=0$ and
+$\mathcal P_r w_{ik}=F_r[v_i,v_k]$ in the notation of
+Definition~\ref{st:fd023-2:flat-linearization}.
+\end{lemma}
+\uses{Definition~\ref{st:fd023-2:flat-linearization};
+Lemma~\ref{st:fd023-2:coefficient-maps} (smooth coefficient derivatives);
+Remark~\ref{st:paracont-a:background}(A5)
+(chain rule, products, commuting partials and symmetric Hessians).}
+\begin{proof}
+First differentiate at an arbitrary $\lambda\in\Lambda$,
+writing $p=D_yR$, $R_h=\partial_{\lambda_h}R$ for $h=i,k$
+and $R_{ik}=\partial_{\lambda_i}\partial_{\lambda_k}R$.
+The equation holds on the open product $\Lambda\times U$.
+All jets are smooth there and the coefficient maps are smooth
+on all of $\mathbb R^2$. Apply (A5) to each scalar product of
+entries in the contractions, commuting the mixed partials of $R$.
+The coefficient derivatives are $(dA_\infty)_p[D_yR_i]$
+and $(db_\infty)_p[D_yR_i]$. Hence
+\[
+ (R_i)_t=A_\infty(p):D_y^2R_i
+       +(dA_\infty)_p[D_yR_i]:D_y^2R+(db_\infty)_p[D_yR_i].
+\]
+Differentiate in $\lambda_k$ before evaluation at $\lambda_0$.
+Commuting partials gives $D_yR_k,D_y^2R_k$ for the
+derivatives of $p,D_y^2R$, and $D_yR_{ik},D_y^2R_{ik}$
+for those of $D_yR_i,D_y^2R_i$. The derivative of the first
+term has the two summands
+$A_\infty(p):D_y^2R_{ik}$ and
+$(dA_\infty)_p[D_yR_k]:D_y^2R_i$.
+The derivative of the second term has the three summands
+\[
+ \begin{aligned}
+ &(d^2A_\infty)_p[D_yR_k,D_yR_i]:D_y^2R
+ +(dA_\infty)_p[D_yR_{ik}]:D_y^2R
+ +(dA_\infty)_p[D_yR_i]:D_y^2R_k .
+ \end{aligned}
+\]
+The last term differentiates to
+$(d^2b_\infty)_p[D_yR_k,D_yR_i]+(db_\infty)_p[D_yR_{ik}]$.
+Evaluate both equations at $\lambda_0$. For $h=v_i,w_{ik}$
+the terms linear in $h$ on the right are
+\[
+ A_r:D_y^2 h+
+ \sum_{a=1}^2\bigl(\partial_{p_a}A_\infty(D_y r):D_y^2 r+
+          \partial_{p_a}b_\infty(D_y r)\bigr)\partial_a h
+ =A_r:D_y^2h+B_r\cdot D_yh .
+\]
+Moving these left gives $\mathcal P_r h$. The first equation
+has zero remainder. In the second, interchange the two arguments
+of each coefficient Hessian by (A5) at $D_y r$. The four
+remaining terms are exactly $F_r[v_i,v_k]$, with both first
+derivative terms counted also when $i=k$.
+\end{proof}
+
+\begin{lemma}[Smoothing for the linearized flat equation]
+\label{st:fd023-2:linear-buffer}
+Fix $0<a<b$, $j\in\mathbb N$, $\beta\in\mathbb N^2$, and a
+family of real bounds $(M_{l,\nu}\ge0)_{l\in\mathbb N,\,\nu\in\mathbb N^2}$.
+Put $N=|\beta|+2j+2$. There is $C\ge0$ depending only on
+these inputs such that the following holds for any center
+$(t_*,y_*)\in\mathbb R\times\mathbb R^2$ and open
+$G\subset\mathbb R\times\mathbb R^2$ with
+$\overline Q_b\subset G$ for Definition~\ref{st:paracont-b:cylinders}.
+Let $r,u,F\in C^\infty(G;\mathbb R)$.
+Assume $|D_y r|\le1$ on $Q_b$ and
+$|\partial_t^lD_y^\nu r|\le M_{l,\nu}$ on $Q_b$ for all
+$l,\nu$. If $\mathcal P_r u=F$ on $Q_b$, with
+Definition~\ref{st:fd023-2:flat-linearization}, then
+\[
+ \sup_{Q_a}|\partial_t^jD_y^\beta u|
+  \le C\left(\|u\|_{L^2(Q_b)}
+        +\sum_{l\le j,\,|\nu|\le N}
+            \|\partial_t^lD_y^\nu F\|_{L^2(Q_b)}\right).
+\]
+\end{lemma}
+\uses{Definition~\ref{st:fd023-2:flat-linearization};
+Lemmas~\ref{st:fd023-2:coefficient-maps} (smooth maps),
+\ref{st:fd023-2:jet-calculus} (coefficient derivatives),
+\ref{sc:paracont:local-energy}(c) (linear smoothing);
+Definition~\ref{st:fd023-1:cylinder-equation} (linear equation data);
+Remark~\ref{st:paracont-a:background}(A5) (Cauchy--Schwarz and partials).}
+\begin{proof}
+The coefficients $A_r,B_r$ are fixed smooth component
+functions of $z=(D_y r,D_y^2r)\in\mathbb R^6$ by the formulas
+and Lemma~\ref{st:fd023-2:coefficient-maps}. For
+$l\le j$, $|\nu|\le N$ the Euclidean norms of all subword
+derivatives of $z$ are bounded by
+$\sqrt6\max_{e\le j,\,|\alpha|\le N+2}M_{e,\alpha}$.
+Indeed each of the six components after commuting smooth
+partials by (A5) is a derivative in that finite list.
+For each such $l,\nu$, apply
+Lemma~\ref{st:fd023-2:jet-calculus}(a) with that common
+bound to the four entries of $A_r$ and the two of $B_r$.
+Let $K_{l,\nu}$ be the sum of the six nonnegative constants.
+The Euclidean norm of each array is at most the sum of its
+absolute entries. Hence with $C_0=0$ the coefficient sum in
+part (c) is bounded by $K=\sum_{l\le j,\,|\nu|\le N}K_{l,\nu}\ge0$.
+The matrix $A_r$ is symmetric and for any $\xi\in\mathbb R^2$
+its quadratic form lies between $|\xi|^2/(1+|D_y r|^2)$
+and $|\xi|^2$ by Cauchy--Schwarz in its formula. Thus
+$\frac12 I\le A_r\le I$ on $Q_b$.
+On the given open $G\supset\overline Q_b$ use the smooth fields
+\[
+ (A,B,C_0,F,v)=(A_r,B_r,0,F,u).
+\]
+Then $\mathcal P_r u=F$ is exactly
+$v_t=A:D_y^2v+B\cdot D_yv+C_0v+F$ on $Q_b$. Together with
+$A_r\le I\le2I$ and the lower bound this gives the data of
+Definition~\ref{st:fd023-1:cylinder-equation} at $\kappa=1/2$.
+Apply Lemma~\ref{sc:paracont:local-energy}(c) to these data
+with radii $a,b$, orders $j,\beta$ and bound $K$. Its
+nonnegative constant uses only the listed finitely many
+$M_{e,\alpha}$ besides $a,b,j,\beta$.
+\end{proof}
+
+\begin{lemma}[Quadratic forcing on a buffer]
+\label{st:fd023-2:force-bound}
+Fix $b>0$, $j\in\mathbb N$, $\beta\in\mathbb N^2$, and
+two families $(M_{l,\nu}),(L_{l,\nu})$ of nonnegative reals
+indexed by $(l,\nu)\in\mathbb N\times\mathbb N^2$.
+There is $C\ge0$ depending only on these inputs such
+that for any center $(t_*,y_*)\in\mathbb R\times\mathbb R^2$
+and open $G\subset\mathbb R\times\mathbb R^2$ with
+$\overline Q_b\subset G$ for Definition~\ref{st:paracont-b:cylinders},
+every $\delta\ge0$, and
+$r,u,v\in C^\infty(G;\mathbb R)$ satisfying on $Q_b$
+\[
+ |\partial_t^lD_y^\nu r|\le M_{l,\nu},\qquad
+ |\partial_t^lD_y^\nu u|, |\partial_t^lD_y^\nu v|
+              \le L_{l,\nu}\delta\quad\text{for all }l,\nu,
+\]
+one has
+$\|\partial_t^jD_y^\beta F_r[u,v]\|_{L^2(Q_b)}\le C\delta^2$.
+\end{lemma}
+\uses{Definition~\ref{st:fd023-2:flat-linearization} (force);
+Lemmas~\ref{st:fd023-2:coefficient-maps} (smooth maps),
+\ref{st:fd023-2:jet-calculus} (differentiation),
+\ref{st:fd023-2:buffer-l2} (cylinder norm);
+Remark~\ref{st:paracont-a:background}(A5) (commuting partials).}
+\begin{proof}
+Expand each contraction in $F_r[u,v]$ in the two Cartesian
+coordinates. Each summand is a product of a fixed smooth
+scalar function of $z=(D_y r,D_y^2r)$, a coordinate
+derivative of $u$ of order one or two, and a coordinate
+derivative of $v$ of order one or two. In the first term
+of $F_r$ include the factor of $D_y^2r$ in the fixed smooth
+function of $z$.
+Let $I$ be the word with $j$ time and $\beta$ spatial derivatives.
+Take $M_*,L_*$ to be the maxima of the respective bounds over
+$l\le j$, $|\nu|\le|\beta|+2$. By (A5) smooth partials commute,
+so every subword derivative of $z$ has length at most
+$\sqrt6 M_*$ and those of the two scalar derivative factors
+have modulus at most $L_*\delta$. For each summand $s$ apply
+Lemma~\ref{st:fd023-2:jet-calculus}(a) to its smooth coefficient
+map at $\sqrt6 M_*$ for every subword of $I$, including the empty
+word. Every further subword is still a subword of $I$. If $K_s$
+is the maximum of these constants, part (b) with three factors
+and the triangle inequality give
+\[
+ |\partial_t^jD_y^\beta F_r[u,v]|
+ \le C_*\delta^2,\qquad
+ C_*=3^{j+|\beta|}L_*^2\sum_s K_s .
+\]
+This derivative is smooth on $G$, so
+Lemma~\ref{st:fd023-2:buffer-l2} with $\rho=b$ gives the
+result with $C=2b^2C_*$.
+\end{proof}
+
+\begin{proposition}[Low-only estimates on a Euclidean graph buffer]
+\label{sc:paracont:buffer-smoothing}
+Let $0<d\le1$, $0<\varepsilon\le1$, $(t_*,y_*)\in\mathbb R\times
+\mathbb R^2$, and $U\subset\mathbb R\times\mathbb R^2$ open
+with $\overline Q_{2d}(t_*,y_*)\subset U$. Use the cylinders
+and Lebesgue norms of Definition~\ref{st:paracont-b:cylinders},
+with $D=D_y$.
+\begin{enumerate}
+\item[(a)] For each $j\in\mathbb N$, $\beta\in\mathbb N^2$
+there is a nonnegative real $C_{d,j,\beta}$ depending only on the indicated
+indices and $d$. For every $r\in C^\infty(U;\mathbb R)$
+satisfying \eqref{sc:paracont:flat-equation} on $U$ and
+$|r|+|Dr|\le\varepsilon$ on $Q_{2d}$ one has
+\begin{equation}
+ \sup_{Q_{d/2}}|\partial_t^jD^\beta r|\le C_{d,j,\beta}\varepsilon .
+ \label{sc:paracont:buffer-bound}
+\end{equation}
+\item[(b)] For a real $C_1\ge0$, $j\in\mathbb N$ and $\beta\in\mathbb N^2$
+there are nonnegative reals $C',C''$ depending only on $(d,j,\beta,C_1)$
+with the following property. Let $\Lambda\subset\mathbb R^{n_\Lambda}$
+be open for an integer $n_\Lambda\ge1$, and let
+$r\in C^\infty(\Lambda\times U;\mathbb R)$ with each slice
+solving \eqref{sc:paracont:flat-equation} on $U$ and satisfying
+$|r|+|Dr|\le\varepsilon$ on $Q_{2d}$.
+For $\lambda_0\in\Lambda$ and $i,k\in\{1,\ldots,n_\Lambda\}$ set
+$v_i=\partial_{\lambda_i}r(\lambda_0,\cdot)$ and
+$w_{ik}=\partial_{\lambda_i}\partial_{\lambda_k}r(\lambda_0,\cdot)$.
+If $\|v_i\|_{L^2(Q_{2d})}\le C_1\varepsilon$ for every $i$,
+then $\sup_{Q_{d/4}}|\partial_t^jD^\beta v_i|\le C'\varepsilon$
+for every $i$. If also $\|w_{ik}\|_{L^2(Q_{2d})}\le C_1\varepsilon$
+for every $i,k$, then
+$\sup_{Q_{d/8}}|\partial_t^jD^\beta w_{ik}|\le C''\varepsilon$
+for every $i,k$.
+\end{enumerate}
+\end{proposition}
+\uses{Definition~\ref{st:paracont-b:cylinders} (nested norms);
+Lemmas~\ref{st:fd023-2:buffer-mixed} (graph jets),
+\ref{st:fd023-2:variation-equations} (parameter equations),
+\ref{st:fd023-2:linear-buffer} (linear smoothing),
+\ref{st:fd023-2:force-bound} (quadratic forcing).}
+\begin{proof}
+In (a) apply Lemma~\ref{st:fd023-2:buffer-mixed} at $d$,
+with the stated center, smooth solution and low bound.
+For (b) choose $M_{l,\nu}$ from the mixed graph lemma at $d$
+for each order $(l,\nu)$. Choose the linear constants
+$K_{l,\nu}$ of Lemma~\ref{st:fd023-2:linear-buffer} with
+$(a,b)=(d/4,d/2)$ and bounds $M$, and set $L_{l,\nu}=C_1K_{l,\nu}$.
+For $l\le j$, $|\nu|\le|\beta|+2j+2$, choose $P_{l,\nu}$
+from Lemma~\ref{st:fd023-2:force-bound} with $b=d/4$
+and bounds $M,L$. Let $K$ be the linear constant at order
+$(j,\beta)$ with $(a,b)=(d/8,d/4)$ and bounds $M$.
+Set $C'=L_{j,\beta}$ and $C''=K(C_1+\sum_{l,\nu}P_{l,\nu})$
+with the sum over the chosen force orders.
+
+Now fix the family and $\lambda_0\in\Lambda$, with slice $r_0$.
+The low bound and the mixed graph lemma give $|D_y r_0|\le1$
+and bounds $M_{l,\nu}\varepsilon\le M_{l,\nu}$ on $Q_{d/2}$.
+Lemma~\ref{st:fd023-2:variation-equations} applies to the
+smooth family of solutions on $\Lambda\times U$ and gives
+$\mathcal P_{r_0}v_i=0$ and $\mathcal P_{r_0}w_{ik}=F_{r_0}[v_i,v_k]$.
+All the slices and forces are smooth on $U$ by their formulas.
+The closure of the outer cylinder lies in $U$ and
+$\|v_i\|_{L^2(Q_{d/2})}\le C_1\varepsilon$ by monotonicity
+of $I_0$. Apply the linear lemma to $v_i$ with $F=0$ and
+outer radius $d/2$, obtaining the bounds $L_{l,\nu}\varepsilon$
+on $Q_{d/4}$. If the $w_{ik}$ norm assumption holds, use
+the force lemma on $Q_{d/4}$ with $\delta=\varepsilon$,
+slice $r_0$ and factors $v_i,v_k$. This gives the force
+norms $P_{l,\nu}\varepsilon^2$. The linear lemma with
+outer radius $d/4$, the same background bounds, and that
+force applies to $w_{ik}$. By monotonicity of $I_0$,
+$\|w_{ik}\|_{L^2(Q_{d/4})}\le C_1\varepsilon$. With
+$\varepsilon^2\le\varepsilon$ the result is $C''\varepsilon$.
+\end{proof}

@@ -1,0 +1,115 @@
+\begin{lemma}[Bounds for derivatives on compact coefficient sets]
+\label{st:fm062-4:coefficient-bounds}
+Let $E,F$ be finite-dimensional real normed spaces, $O\subset E$
+open, $K\subset O$ closed and bounded in $E$, and $f:O\to F$
+smooth. For each integer $m\ge1$ there is $M\ge1$ depending only
+on $K,f,m$ with $\|D^j f(z)\|\le M$ for $z\in K$ and
+$0\le j\le m$. Here $D^0f=f$ and $D^jf$ has the multilinear
+operator norm for $j>0$. If the segment between $z_0,z_1$ is in
+$K$, then for $0\le j<m$,
+\[
+ \|D^jf(z_1)-D^jf(z_0)\|\le M\|z_1-z_0\|.
+\]
+\end{lemma}
+\uses{\mathlib{FiniteDimensional.proper},
+ \mathlib{Metric.isCompact_of_isClosed_isBounded} (compactness).
+ \mathlib{IsCompact.exists_isMaxOn} (maxima).
+ \mathlib{Mathlib.Analysis.Calculus.ContDiff.Defs} (continuity
+ and differentiability of iterated derivatives).
+ \mathlib{norm_fderiv_iteratedFDeriv} (derivative norm).
+ \mathlib{norm_image_sub_le_of_norm_deriv_le_segment_01'} (segment).}
+\begin{proof}
+Extend $f$ by zero off $O$ to take ambient derivatives. This
+extension is smooth near each point of $O$. By
+\mathlib{IsOpen.uniqueDiffOn} and
+\mathlib{ContDiffOn.continuousOn_iteratedFDerivWithin},
+the derivatives within $O$ are continuous there. They agree
+with the ambient ones there by
+\mathlib{iteratedFDerivWithin_eq_iteratedFDeriv}.
+If $K$ is empty take $M=1$. Otherwise compactness of $K$
+follows from the two compactness facts in the citation.
+Apply the maximum theorem to the continuous real norm of
+each derivative and take $M$ to be the maximum of these
+finitely many values and one.
+
+For $j<m$ put $z(t)=z_0+t(z_1-z_0)$ and $h(t)=D^jf(z(t))$.
+At each $t\in[0,1]$ the ambient derivative $D^jf$ is
+differentiable at $z(t)$ by
+\mathlib{ContDiffAt.differentiableAt_iteratedFDeriv}.
+Since $z'(t)=z_1-z_0$, the chain rule
+\mathlib{HasFDerivAt.comp} gives
+\[
+ h'(t)=D(D^jf)(z(t))[z_1-z_0],\qquad
+ \|h'(t)\|\le\|D^{j+1}f(z(t))\|\|z_1-z_0\|.
+\]
+The bound uses \mathlib{norm_fderiv_iteratedFDeriv}.
+Restrict the derivative to $[0,1]$ and apply the cited
+segment inequality with derivative bound $M\|z_1-z_0\|$.
+\end{proof}
+
+\begin{corollary}[Chord bound for the selected physical normal]
+\label{st:initial-angular:selected-physical-chords}
+Fix the choices of Definition~\ref{st:fg062-2:preparation}(1).
+There are $C>0$ and $0<\eta_*\le\min\{\eta_1,\varepsilon_{\rm g}\}$
+depending only on these choices with the following property.
+For each cap input of (2) of actual size $0\le\eta\le\eta_*$,
+use its normalized physical metric $g_0(x)=g_{\rm J}(4x)$ and
+glued phase $U:\mathbb R^3\times\mathbb S^2\to\mathbb R$ of (3).
+Then $p=d_xU$ never vanishes. Set $N_0=-|p|_{g_0}^{-1}g_0^{-1}p$,
+a smooth Cartesian vector field for every angle.
+Use $d_\omega$ at fixed $x$, the flat Cartesian target,
+and the round metric $\sigma$ and its Levi-Civita connection on
+the angular slots. Write $\omega$ also for the sphere inclusion
+into $\mathbb R^3$. For every $x$ and $\omega$,
+\[
+ |N_0+\omega|_e+|d_\omega N_0+d_\omega\omega|_e
+                +|\nabla^\sigma d_\omega N_0-\sigma\omega|_e\le C\eta.
+\]
+Here $|\cdot|_e$ for derivatives is the supremum of the Euclidean
+target length on round unit vectors in each input slot. For
+every $x\in\mathbb R^3$ and $\omega,\nu\in\mathbb S^2$,
+\[
+ \bigl|\,|N_0(x,\omega)-N_0(x,\nu)|_{g_0(x)}
+                        -|\omega-\nu|_e\,\bigr|
+     \le C\eta|\omega-\nu|_e .
+\]
+For $b_0=|p|_{g_0}^{-1}$ and at every $(x,\omega)$ one also has
+\[
+ |\log b_0|+|d_\omega\log b_0|
+  +\|(d_\omega N_0)^*g_0(d_\omega N_0)-\sigma\|_{\rm op}
+ \le C\eta .
+\]
+The two angular norms here are suprema over round unit entries.
+\end{corollary}
+\uses{Definition~\ref{st:fg062-2:preparation} (fixed choices),
+Lemmas~\ref{st:gp2-s147-cap:affine} (size zero),
+\ref{st:fd062-3:cap-graphs}, \ref{st:fd062-3:cap-defects}
+(selected fields and uniform errors), and
+\ref{st:fm062-3:arc} (integration on a shortest arc).}
+\begin{proof}
+Take the minimum of the two positive graph and defect thresholds
+and $\eta_1,\varepsilon_{\rm g}$ before choosing the cap.
+For $\eta=0$ the affine lemma gives $b_0=1$, $N_0=-\omega$ and
+the flat angular derivatives, with exact chord lengths.
+For positive size use \eqref{st:seed:pointwise} with constant
+$C_1$ for the physical normal of this seed. The Gram operator norm
+is bounded by the Hilbert length by Cauchy--Schwarz in the two
+round slots. This gives both pointwise estimates.
+
+For $\nu\ne\omega$ let $d=|\omega-\nu|_e$ and
+$Z=N_0(x,\omega)-N_0(x,\nu)$. Integrate the derivative of
+$\xi\mapsto N_0(x,\xi)+\xi$ along the unit speed arc of
+Lemma~\ref{st:fm062-3:arc}, of length at most $\pi d/2$.
+This also covers $\nu=-\omega$. We get
+\[
+ |Z+(\omega-\nu)|_e\le(\pi/2) C_1\eta d,\qquad
+ |Z|_e\le (1+\pi C_1/2)d .
+\]
+For $Z\ne0$, dividing $|(g_0-I)(Z,Z)|$ by
+$|Z|_{g_0}+|Z|_e$ bounds the change of length by
+$C_{\rm data}\eta|Z|_e$ by the graph lemma. This also holds
+at $Z=0$. The reverse triangle inequality now gives the chord
+estimate with coefficient
+$C_{\rm data}(1+\pi C_1/2)+\pi C_1/2$. For equal directions
+both sides vanish. Enlarge $C$ to cover both coefficients.
+\end{proof}

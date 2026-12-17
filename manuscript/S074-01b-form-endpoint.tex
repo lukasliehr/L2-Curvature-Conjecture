@@ -1,0 +1,501 @@
+\subsection{The actual weak normal--lapse packet}
+\label{repair:backward-tails:normal}
+
+\begin{lemma}[Powers and the form endpoint]
+\label{st:fd074-1:form-endpoint}
+Let $(H,V,q)$ be a closed nonnegative form
+(Definition~\ref{st:heat-a:closed-form}) and let $R$ be its resolvent
+on $H$ from Theorem~\ref{sc:heat:resolvent}(1).
+Use the continuous calculus of Lemma~\ref{st:heat-a:calculus} to
+define $R^a=(r\mapsto r^a)(R)$ for real $a>0$.
+For all real $a,b>0$ one has $R^aR^b=R^{a+b}$.
+For $0<a<1$, $R^a$ is an injective self-adjoint contraction with
+dense range in $H$. Moreover, $R^{1/2}:H\to V$ is a surjective
+linear isometry for the form norm on $V$.
+\end{lemma}
+\uses{Theorem~\ref{sc:heat:resolvent}(1) (form equation and density),
+Lemma~\ref{st:heat-a:calculus}(1),(2) (calculus rules),
+Lemma~\ref{st:fourier:background-completion}(b) (dense extension),
+\mathlib{Real.continuous_rpow_const}, \mathlib{Real.rpow_nonneg},
+\mathlib{Real.rpow_le_one} and \mathlib{Real.rpow_add_of_nonneg}
+(powers on $[0,1]$).}
+\begin{proof}
+The resolvent theorem gives $R^*=R$, $\|R\|\le1$ and
+$\langle Rh,h\rangle_H\ge0$, so the calculus applies.
+For all $a,b>0$ the real-power facts with nonnegative bases at
+most one make $r^a,r^b$ continuous and valued in $[0,1]$.
+The addition rule gives $r^a r^b=r^{a+b}$ for every $r\in[0,1]$,
+so multiplication in the calculus gives $R^aR^b=R^{a+b}$.
+For $0<a<1$ the calculus makes $R^a$ self-adjoint and contractive.
+With $b=1-a>0$ the product in either order equals $R$ since
+$r^1=r$. Injectivity of $R$ gives injectivity of $R^a$,
+and $\operatorname{ran}R\subset\operatorname{ran}R^a$ gives density.
+
+For $h\in H$, the form equation at $v=Rh$ and self-adjointness give
+\[
+ \|Rh\|_V^2=\langle h,Rh\rangle_H=\|R^{1/2}h\|_H^2 .
+\]
+The map $R^{1/2}h\mapsto Rh$ is well defined by injectivity and is a
+linear isometry on the dense subspace $\operatorname{ran}R^{1/2}$
+of $H$. Extend it by Lemma~\ref{st:fourier:background-completion}(b)
+with Banach target $V$. Norm continuity preserves its isometry.
+For any $v\in V$ there is $Rh_j\to v$ in $V$ by the resolvent theorem.
+The isometry makes $R^{1/2}h_j$ Cauchy in $H$, so the extension
+takes its limit to $v$. Composed with the contractive inclusion
+$V\to H$, the extension agrees with $R^{1/2}$ on
+$\operatorname{ran}R^{1/2}$ by $(R^{1/2})^2=R$, hence on $H$
+by continuity.
+\end{proof}
+
+\begin{lemma}[The quadratic minimum]
+\label{st:fd074-1:quadratic-minimum}
+Let $(H,V,q)$ be a closed nonnegative form
+(Definition~\ref{st:heat-a:closed-form}) with resolvent $R$ on $H$
+from Theorem~\ref{sc:heat:resolvent}(1).
+For any $v\in H$ and real $t>0$, set $b_t(r)=t^2/(r+t^2)$
+on $[0,1]$. Then
+\[
+ \inf_{w\in V}\bigl(\|v-w\|_H^2+t^2\|w\|_V^2\bigr)
+   =\operatorname{Re}\langle b_t(R)v,v\rangle_H .
+\]
+\end{lemma}
+\uses{Theorem~\ref{sc:heat:resolvent}(1) (form equation),
+Lemma~\ref{st:heat-a:calculus}(1) (product rule).}
+\begin{proof}
+By the resolvent theorem $R$ is a positive self-adjoint
+contraction. The function $(r+t^2)^{-1}$ is continuous on $[0,1]$
+since $t>0$. Put $h=(r\mapsto(r+t^2)^{-1})(R)v$ and $w_t=Rh\in V$.
+The product rule and the form equation give
+\[
+ v-w_t=t^2h,\qquad
+ \langle v-w_t,z\rangle_H=t^2\langle w_t,z\rangle_V\quad(z\in V).
+\]
+For $w=w_t+z$ the difference between its objective and that of
+$w_t$ is
+\[
+ \|z\|_H^2+t^2\|z\|_V^2
+ -2\operatorname{Re}\langle v-w_t,z\rangle_H
+ +2t^2\operatorname{Re}\langle w_t,z\rangle_V
+ =\|z\|_H^2+t^2\|z\|_V^2\ge0 .
+\]
+Thus the infimum is attained at $w_t$. The form equation at
+$z=w_t$ gives its value as
+\[
+ t^4\|h\|_H^2+t^2\operatorname{Re}\langle h,Rh\rangle_H
+   =\operatorname{Re}\langle t^2h,t^2h+Rh\rangle_H
+   =\operatorname{Re}\langle b_t(R)v,v\rangle_H .
+\]
+\end{proof}
+
+\begin{lemma}[Scalar measure of a resolvent]
+\label{st:fd074-1:resolvent-measure}
+Let $(H,V,q)$ be a closed nonnegative form
+(Definition~\ref{st:heat-a:closed-form}) with resolvent $R$ on $H$
+from Theorem~\ref{sc:heat:resolvent}(1).
+For every $v\in H$ there is a finite Borel measure $\nu_v$
+on $[0,1]$ of mass $\|v\|_H^2$ with $\nu_v(\{0\})=0$ and,
+for every $b\in C([0,1],\mathbb R)$,
+\[
+ \int b\,d\nu_v=\operatorname{Re}\langle b(R)v,v\rangle_H,
+ \qquad \int b^2\,d\nu_v=\|b(R)v\|_H^2 .
+\]
+\end{lemma}
+\uses{Theorem~\ref{sc:heat:resolvent}(1) (positive contraction and
+dense range), Lemmas~\ref{st:heat-a:calculus}(1),(2) (product,
+positivity and norm bound), \ref{st:xb-074:interval-riesz}
+(interval representation and mass),
+Remark~\ref{st:backward-tails:analytic-background}(12) (indicator integral),
+Remark~\ref{st:fourier:background},
+items~(\ref{st:fourier:bg-integration})(g) and
+(\ref{st:fourier:bg-bochner}) (Cauchy--Schwarz and strong measurability), and
+Remark~\ref{st:heat-a:background}, item~(\ref{st:heat-a:bg-measure})(a)
+(dominated convergence).}
+\begin{proof}
+On the complex Hilbert space $H$ the resolvent theorem gives
+$R^*=R$, $\langle Rx,x\rangle_H\ge0$ for all $x$ and $\|R\|\le1$.
+Thus Lemma~\ref{st:heat-a:calculus} restricts real continuous
+symbols on $[0,1]$ to the compact real spectrum of $R$.
+Put $\Lambda(b)=\operatorname{Re}\langle b(R)v,v\rangle_H$.
+Part (1) gives real linearity and, by Cauchy--Schwarz,
+\[
+ |\Lambda(b)|\le\|b(R)\|\|v\|_H^2
+ \le\|b\|_{\infty,[0,1]}\|v\|_H^2 .
+\]
+Part (2) gives $\Lambda(b)\ge0$ for $b\ge0$, hence
+$\Lambda(c)-\Lambda(b)=\Lambda(c-b)\ge0$ for $b\le c$.
+Lemma~\ref{st:xb-074:interval-riesz} now gives a finite Borel
+representing measure with real mass $\Lambda(1)=\|v\|_H^2$ by $1(R)=I$.
+The product and adjoint rules give
+$(b^2)(R)=b(R)^*b(R)$, so applying the representation to $b^2$
+gives the second formula.
+
+For $j\ge1$ the calculus bounds $\|(I-R)^j\|$ by one. For
+$0\le r\le1$,
+\[
+ (j+1)r(1-r)^j
+ \le r\sum_{k=0}^j(1-r)^k=1-(1-r)^{j+1}\le1 .
+\]
+Hence $\|(I-R)^jRh\|\le\|h\|/(j+1)$ for $h\in H$.
+For each $\epsilon>0$ choose $h$ with $\|v-Rh\|<\epsilon/2$ by
+resolvent density. Then
+$\|(I-R)^jv\|\le\|v-Rh\|+\|h\|/(j+1)<\epsilon$
+when $j+1>2\|h\|/\epsilon$. The real continuous functions
+$(1-r)^j$ are strongly measurable by the Fourier background,
+bounded by the integrable constant one for $\nu_v$, and converge
+pointwise to $\mathbf1_{\{0\}}$. Dominated convergence and the
+first measure formula give
+\[
+ \operatorname{toReal}(\nu_v(\{0\}))
+ =\lim_j\operatorname{Re}\langle (I-R)^jv,v\rangle_H=0 ,
+\]
+where item (12) applies to the Borel singleton and the last limit follows from
+$|\langle (I-R)^jv,v\rangle_H|\le\|(I-R)^jv\|_H\|v\|_H$.
+Finiteness of $\nu_v$ now gives $\nu_v(\{0\})=0$.
+\end{proof}
+
+\begin{lemma}[The scalar interpolation kernel]
+\label{st:fd074-1:scalar-kernel}
+Let $0<\theta<1$ be real and set
+$\kappa_\theta=\int_{(0,\infty)}^+ z^{1-2\theta}/(1+z^2)\,dz$.
+Then $0<\kappa_\theta<\infty$. For every real $r>0$,
+\[
+ \int_{(0,\infty)}^+ \frac{t^2}{r+t^2}t^{-1-2\theta}\,dt
+   =\kappa_\theta r^{-\theta},
+\]
+with Borel Lebesgue measure and extended nonnegative integrals.
+\end{lemma}
+\uses{Lemmas~\ref{st:xb-074:power-on-interval} (bounded intervals)
+and \ref{st:xb-004:affine-volume} (dilation),
+Remark~\ref{st:fourier:background},
+item~(\ref{st:fourier:bg-elementary-spaces}) (compact minimum),
+Remark~\ref{st:heat-a:background}, item~(\ref{st:heat-a:bg-measure})(a)
+(monotone convergence), \mathlib{Real.volume_Icc} (interval mass),
+\mathlib{Real.mul_rpow}, \mathlib{Real.rpow_add},
+\mathlib{Real.rpow_div_two_eq_sqrt} and \mathlib{Real.rpow_pos_of_pos}
+(positive powers), \mathlib{Real.continuousAt_rpow_const} (continuity),
+\newline{\small\mathlib{MeasureTheory.ofReal_integral_eq_lintegral_ofReal}}
+(integrable nonnegative powers) and
+\newline\mathlib{MeasureTheory.lintegral_const_mul} (Borel factor).}
+\begin{proof}
+The kernel for $\kappa_\theta$ is continuous and positive on
+$z>0$. Its denominator is at least one and at least $z^2$,
+so it is bounded by $z^{1-2\theta}$ on $(0,1]$ and by
+$z^{-1-2\theta}$ on $(1,\infty)$. On $[1,2]$ it attains its minimum
+by the compact minimum fact, and the value there is positive
+since the minimizer is in $[1,2]$. Thus $\kappa_\theta$ is at least
+this minimum times the mass $2-1=1$. For $b>1$,
+Lemma~\ref{st:xb-074:power-on-interval} at $(a,b,p)=(0,1,1-2\theta)$
+and at $(1,b,-1-2\theta)$ gives
+\[
+ \int_{(0,1]}z^{1-2\theta}\,dz=(2-2\theta)^{-1},\qquad
+ \int_{(1,b]}z^{-1-2\theta}\,dz=(1-b^{-2\theta})/(2\theta).
+\]
+Here $1-2\theta>-1$, and the second lower endpoint is positive
+with exponent different from $-1$. The powers are nonnegative and
+integrable on those intervals, so the nonnegative integral
+conversion gives their extended integrals from the real values.
+The functions
+$z^{-1-2\theta}\mathbf1_{(1,b]}(z)$ for integer $b\ge2$ are
+Borel and increase to the integrand on $(1,\infty)$ extended by zero.
+Monotone convergence bounds the tail by $(2\theta)^{-1}$.
+
+Extend the integrand in $t$ by zero for $t\le0$. It is
+nonnegative Borel. Apply Lemma~\ref{st:xb-004:affine-volume}
+with $d=1$, zero translation and positive determinant $\sqrt r$,
+which preserves the positive half-line. With $c=\sqrt r>0$, the
+power multiplication and addition rules and the square root power
+rule give $(cz)^{-1-2\theta}c=c^{-2\theta}z^{-1-2\theta}
+=r^{-\theta}z^{-1-2\theta}$ for $z>0$. The substitution gives
+\[
+ \int_{(0,\infty)}^+\frac{z^2}{1+z^2}
+      (\sqrt r\,z)^{-1-2\theta}\sqrt r\,dz
+ =\int_{(0,\infty)}^+r^{-\theta}\frac{z^{1-2\theta}}{1+z^2}\,dz
+ =r^{-\theta}\kappa_\theta .
+\]
+The last equality takes the constant out of the extended integral
+of the continuous nonnegative kernel on $(0,\infty)$.
+\end{proof}
+
+\begin{lemma}[Integrating the quadratic minimum]
+\label{st:fd074-1:integrated-minimum}
+Let $(H,V,q)$ be a closed nonnegative form
+(Definition~\ref{st:heat-a:closed-form}) with resolvent $R$ from
+Theorem~\ref{sc:heat:resolvent}(1), let
+$v\in H$, and let $\nu$ be a finite Borel measure on $[0,1]$ with
+$\nu(\{0\})=0$ representing
+$b\mapsto\operatorname{Re}\langle b(R)v,v\rangle_H$ on real
+continuous functions. Set
+$J(t)=\inf_{w\in V}(\|v-w\|_H^2+t^2\|w\|_V^2)$ for $t>0$.
+Then $J$ is Borel. For every $0<\theta<1$, with $\kappa_\theta$
+as in Lemma~\ref{st:fd074-1:scalar-kernel},
+\[
+ \int_{(0,\infty)}^+J(t)t^{-1-2\theta}\,dt
+   =\kappa_\theta\int_{(0,1]}^+r^{-\theta}\,d\nu(r).
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd074-1:quadratic-minimum} (minimum)
+and \ref{st:fd074-1:scalar-kernel} (inner integral),
+Remark~\ref{st:backward-tails:analytic-background}(5)
+(measurability of section integrals),
+Remark~\ref{st:heat-a:background}, item~(\ref{st:heat-a:bg-measure})(b)
+(Tonelli), \mathlib{Prod.borelSpace} (product Borel),
+\newline{\small\mathlib{MeasureTheory.ofReal_integral_eq_lintegral_ofReal}}
+(nonnegative integrable section) and
+\newline\mathlib{MeasureTheory.lintegral_const_mul} (Borel factor).}
+\begin{proof}
+The quadratic minimum at $v,t$ and the representation with
+$b_t(r)=t^2/(r+t^2)$ identify $J(t)$ with $\int b_t\,d\nu$.
+For every $t>0$ this section is continuous and lies in $[0,1]$,
+so is integrable for finite $\nu$. The nonnegative Bochner to
+extended integral formula gives $J(t)=\int^+b_t\,d\nu$ under
+the real-to-extended inclusion.
+Both $(0,\infty)$ and $[0,1]$ have the Borel sigma-algebras and
+are second countable, so \mathlib{Prod.borelSpace} applies.
+The kernel $(t,r)\mapsto b_t(r)$ is continuous and therefore
+Borel. Item (5) with finite $\nu$ gives a Borel section integral.
+Its values are finite by $b_t\le1$, so $J$ is Borel as a real map.
+The weighted kernel is also continuous and nonnegative. By the
+constant multiplication formula in $r$ with Borel section $b_t$,
+its integral in $r$ is $J(t)t^{-1-2\theta}$. Lebesgue measure
+on $(0,\infty)$ is sigma-finite (exhaust by $[1/j,j]$, $j\ge1$)
+and $\nu$ is finite, so Tonelli gives
+\[
+ \int_{(0,\infty)}^+ J(t)t^{-1-2\theta}\,dt
+ =\int_{[0,1]}^+\left(\int_{(0,\infty)}^+
+                 b_t(r)t^{-1-2\theta}\,dt\right)d\nu(r).
+\]
+The omitted point $r=0$ has zero $\nu$ measure. At each $r>0$
+the scalar kernel lemma applies, and the constant multiplication
+formula for the Borel function $r^{-\theta}$ on $(0,1]$ gives the result.
+\end{proof}
+
+\begin{lemma}[Range of a resolvent power]
+\label{st:fd074-1:power-range}
+Let $(H,V,q)$ be a closed nonnegative form
+(Definition~\ref{st:heat-a:closed-form}) with resolvent $R$ from
+Theorem~\ref{sc:heat:resolvent}(1),
+let $0<a<1$, and let $v\in H$. Suppose $\nu_v$ is a finite
+Borel measure on $[0,1]$ with $\nu_v(\{0\})=0$ and
+$\|b(R)v\|_H^2=\int b^2\,d\nu_v$ for each real continuous $b$.
+Set $I=\int_{(0,1]}^+r^{-2a}\,d\nu_v(r)$.
+Then $I<\infty$ if and only if $v=R^ah$ for a unique $h\in H$,
+in which case $I=\|h\|_H^2$.
+\end{lemma}
+\uses{Theorem~\ref{sc:heat:resolvent}(1) (calculus hypotheses),
+Lemma~\ref{st:heat-a:calculus}(1),(2) (algebra and order rules),
+Lemmas~\ref{st:fd074-1:form-endpoint} (injectivity and contraction)
+and \ref{st:fd074-1:resolvent-measure} (measure at a preimage),
+Remark~\ref{st:backward-tails:analytic-background}(11),(12)
+(power bounds and finite limits),
+Remark~\ref{st:fourier:background}, item~(\ref{st:fourier:bg-bochner})
+(strong measurability), Remark~\ref{st:heat-a:background},
+item~(\ref{st:heat-a:bg-measure})(a) (convergence of integrals),
+\mathlib{Real.rpow_le_rpow_of_nonpos} (negative exponent),
+\mathlib{Real.continuousAt_rpow_const} (continuity),
+\mathlib{Real.rpow_add'} (square of a real power),
+\mathlib{Real.div_rpow} and \mathlib{Real.rpow_neg} (quotient),
+\newline{\small\mathlib{MeasureTheory.ofReal_integral_eq_lintegral_ofReal}}
+(nonnegative integrable squares).}
+\begin{proof}
+On the complex Hilbert space $H$ the resolvent theorem gives a
+positive self-adjoint contraction. We use the calculus of
+Lemma~\ref{st:heat-a:calculus} on real continuous functions on
+$[0,1]$, restricted to the real spectrum of $R$. For integers
+$j\ge1$ put $b_j(r)=(r+j^{-1})^{-a}$, $k_j=b_j(R)v$ and
+$d_j(r)=(r/(r+j^{-1}))^a$. Both functions are continuous on
+$[0,1]$ since the base of $b_j$ is strictly positive and the exponent
+of $d_j$ is positive. Each $b_j^2$ is bounded, nonnegative and
+integrable for finite $\nu_v$. For $r>0$ the squared functions
+$(r+j^{-1})^{-2a}$ increase to $r^{-2a}$ by negative-power
+antitonicity on positive bases and continuity.
+Convert the squared-norm formula to an extended integral using
+nonnegativity and integrability of $b_j^2$. Monotone convergence
+on $(0,1]$ and the null point at $0$ give
+\[
+ \lim_j\|k_j\|_H^2=I\quad\text{in }[0,\infty].
+\]
+For any $x\in H$ take a finite measure $\mu_x$ from
+Lemma~\ref{st:fd074-1:resolvent-measure} for this same form at $x$.
+The ratios $r/(r+j^{-1})$ are in $[0,1]$ and tend to one for $r>0$.
+By item (11) and continuity of the positive power, $0\le d_j\le1$
+and $d_j(r)\to1$ for $r>0$. Apply the norm identity to the real
+continuous symbol $d_j-1$. Its square is Borel, hence strongly
+measurable by item~(\ref{st:fourier:bg-bochner}), bounded by the
+integrable constant one and tending to zero off the $\mu_x$-null
+singleton $\{0\}$. Dominated convergence therefore gives
+\[
+ \|(d_j(R)-I_H)x\|_H^2=\int |d_j-1|^2\,d\mu_x\longrightarrow0 .
+\]
+The quotient and inverse power rules give $b_j(r)r^a=d_j(r)$
+since $r\ge0$ and $r+j^{-1}>0$. If $v=R^ah$, the calculus product gives
+$k_j=d_j(R)h\to h$. By norm continuity and item (12) the
+extended limit is $I=\|h\|_H^2$.
+
+Now suppose $I<\infty$ and write $I_0$ for its real value.
+By item (12) the increasing squared norms converge to $I_0$ in $\mathbb R$.
+For $j\ge l\ge1$, negative-power antitonicity gives
+$b_j\ge b_l\ge0$ on $[0,1]$. Thus
+$(b_j-b_l)^2\le(b_j-b_l)(b_j+b_l)$. Apply the order rule in
+part (2) to these continuous real symbols at $v$. The product
+and adjoint rules in part (1) give
+\[
+ \|k_j-k_l\|_H^2
+ \le\operatorname{Re}\langle (b_j^2-b_l^2)(R)v,v\rangle_H
+ =\|k_j\|_H^2-\|k_l\|_H^2\le I_0-\|k_l\|_H^2 .
+\]
+The bound tends to zero as the smaller index tends to infinity,
+so $(k_j)$ is Cauchy.
+Completeness gives $k_j\to h$ in $H$. The product rule gives
+$R^ak_j=d_j(R)v\to v$, so boundedness gives $R^ah=v$.
+Injectivity from Lemma~\ref{st:fd074-1:form-endpoint} gives uniqueness.
+\end{proof}
+
+\begin{lemma}[Interpolation for a closed form]
+\label{st:backward-tails:form-interpolation}
+Let $(H,V,q)$ be a closed nonnegative form in the sense of
+Definition~\ref{st:heat-a:closed-form}, with complex Hilbert space
+$H$, dense form domain $V$ and norm $\|v\|_V^2=\|v\|_H^2+q(v,v)$.
+Use the resolvent $R=(1+A)^{-1}$ of Theorem~\ref{sc:heat:resolvent}
+on $H$ and the continuous calculus of Lemma~\ref{st:heat-a:calculus} for
+$R^a=(r\mapsto r^a)(R)$, $a>0$.
+Set $H^0_A=H$, $H^1_A=V$ and, for real $0<\theta<1$,
+$H^\theta_A=\operatorname{ran}R^{\theta/2}$, normed by the unique
+preimage: $\|R^{\theta/2}h\|_{H^\theta_A}=\|h\|_H$ for $h\in H$.
+For $v\in H$ and real $t>0$
+put
+\[
+ J(t,v)=\inf_{w\in V}\bigl(\|v-w\|_H^2+t^2\|w\|_V^2\bigr).
+\]
+Then $H^1_A=\operatorname{ran}R^{1/2}$ with the same power norm,
+and $J(\cdot,v)$ is Borel on $(0,\infty)$ for each $v\in H$.
+For every $0<\theta<1$ and $v\in H$ the following identity holds
+in the extended nonnegative reals with Borel Lebesgue measure on $(0,\infty)$:
+\[
+ \int_0^\infty J(t,v)t^{-1-2\theta}\,dt
+   =\kappa_\theta\|v\|_{H^\theta_A}^2,\qquad
+ \kappa_\theta=\int_0^\infty\frac{z^{1-2\theta}}{1+z^2}\,dz
+               \in(0,\infty).
+\]
+Here the squared norm off $H^\theta_A$ is $+\infty$.
+For each $0<\theta<1$ the inclusion $V\hookrightarrow H^\theta_A$
+is contractive and has dense image. Fix $0<\theta<1$ and let
+$(H',V',q')$ be a second such form with
+operator $A'$ and scales defined with its own resolvent. Let $T:H\to H'$
+be bounded complex-linear with $T(V)\subset V'$. If for some real
+$M\ge0$ both $\|T\|_{H\to H'}$
+and $\|T|_V\|_{V\to V'}$ are at most $M$, then $T$ maps $H^\theta_A$
+into $H^\theta_{A'}$ with norm at most $M$.
+For $0<\theta\le1$ and $f\in H$,
+\[
+ \|R^{\theta/2}f\|_H
+   =\sup_{v\in H^\theta_A,\ \|v\|_{H^\theta_A}\le1}
+          |\langle f,v\rangle_H|
+   \le\|f\|_H .
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd074-1:form-endpoint} (powers and endpoint),
+\ref{st:fd074-1:resolvent-measure} (scalar measure),
+\ref{st:fd074-1:scalar-kernel} (finite positive constant),
+\ref{st:fd074-1:integrated-minimum} (Borel objective and integral),
+\ref{st:fd074-1:power-range} (extended range norm), and
+\mathlib{MeasureTheory.lintegral_const_mul} (Borel factor).}
+\begin{proof}
+The form-endpoint lemma applies to $(H,V,q)$ and gives the
+identification at order one and uniqueness of power preimages.
+For $v\in H$ choose $\nu_v$ by the scalar measure lemma. It is
+finite, represents the required functional, and has zero mass at
+$0$. The integrated-minimum lemma at $v,\nu_v$ gives Borel
+measurability and the identity with the scalar integral.
+The range lemma with $a=\theta/2\in(0,1)$ identifies that integral
+with the squared preimage norm on the range and with $+\infty$
+off the range. The scalar kernel lemma gives $0<\kappa_\theta<\infty$.
+
+For $v=R^{1/2}h$, the form-endpoint product rule gives
+$v=R^{\theta/2}R^{(1-\theta)/2}h$. By contractivity
+$\|v\|_{H^\theta_A}\le\|h\|_H=\|v\|_V$. The power preimage
+is a surjective linear isometry from $H^\theta_A$ to $H$ by
+definition. It maps each $Rh$ to $R^{1-\theta/2}h$ by the
+product rule, so it maps $\operatorname{ran}R\subset V$ onto the
+dense range of $R^{1-\theta/2}$ with $0<1-\theta/2<1$.
+
+For the bounded map assertion, $M=0$ implies $T=0$ by the pivot
+bound. If $M>0$, write $J'$ for the infimum of the primed form.
+For each $w\in V$ the competitor $Tw\in V'$ gives
+\[
+ J'(t,Tv)\le M^2(\|v-w\|_H^2+t^2\|w\|_V^2).
+\]
+Take the infimum since multiplication by $M^2>0$ preserves infima.
+Integrate with the nonnegative weight, factoring $M^2$ out of
+the extended integral of the Borel integrand. This gives
+$\kappa_\theta\|Tv\|_{H^\theta_{A'}}^2
+ \le M^2\kappa_\theta\|v\|_{H^\theta_A}^2$.
+For $v$ in the source range the right side is finite, so $Tv$
+is in the target range and division gives the asserted bound.
+
+For $0<\theta\le1$ the unit ball consists of $v=R^{\theta/2}h$
+with $\|h\|_H\le1$. By self-adjointness the pairing equals
+$\langle R^{\theta/2}f,h\rangle_H$. Cauchy--Schwarz gives the bound
+$\|R^{\theta/2}f\|_H$, attained at its normalized vector if nonzero.
+If zero, every pairing is zero. Contractivity gives the last bound.
+\end{proof}
+
+\begin{definition}[Scalar norms in a leaf chart]
+\label{st:fm074-1:leaf-scale}
+Let $(P,\gamma)$ be a smooth Riemannian surface with a global
+chart inverse $\psi:\mathbb R^2\to P$, a diffeomorphism satisfying
+$D^{-1}\delta\le\psi^*\gamma\le D\delta$, $D\ge1$. Set
+$b=\psi^*\gamma$ and $d(y)=\sqrt{\det b(y)}$. Use the Borel area
+measure $\mu=\psi_*(d(y)\,dy)$ and the complex classes
+$H=L^2(P,\mu,\mathbb C)$. For $C^1$ functions write
+$\nabla_Pv=\mathrm d v$ for the complex covector field of first
+derivatives, with squared length in the chart
+$\sum_{a,b'=1}^2 (b^{-1})_{ab'}\partial_a(v\circ\psi)
+\overline{\partial_{b'}(v\circ\psi)}$.
+Take the connection energy of Definition~\ref{st:heat-a:plane}(2)--(5)
+for the trivial Hermitian line with connection $\mathrm d$, using this
+measure and gradient. Write $V$ for its form domain and $R$ for its
+resolvent on $H$. On $V$ use the closed extension of the gradient
+from the smooth compactly supported core.
+Use $H^0(P)=H$, $H^1(P)=V$ and, for $0<\beta<1$,
+$H^\beta(P)=H^\beta_A$ of Lemma~\ref{st:backward-tails:form-interpolation}.
+Thus for $0<\beta\le1$ the norm of $v=R^{\beta/2}h$ in
+$H^\beta(P)$ is $\|h\|_H$ for its unique preimage $h\in H$.
+For $0<\beta\le1$, $H^{-\beta}(P)$ is the completion of $H$ in
+$\|F\|_{H^{-\beta}(P)}=\|R^{\beta/2}F\|_H$ for $F\in H$.
+For $0<\beta\le1$, use $\|v\|_{H^\beta(P)}=+\infty$ for
+$v\in H\setminus H^\beta(P)$ in a domain comparison. The spaces
+$H^\sigma(\mathbb R^2)$ use the Lebesgue and Fourier conventions
+of Definition~\ref{st:fourier:Hs-def}, with the same $+\infty$
+convention outside positive-order domains in $L^2(dy)$.
+\end{definition}
+\uses{Definition~\ref{st:heat-a:plane} (measure and energy),
+Lemma~\ref{st:heat-a:form-domain}(3),(4) (closed scalar form),
+Theorem~\ref{sc:heat:resolvent}(1) (resolvent),
+Lemmas~\ref{st:backward-tails:form-interpolation} (power and endpoint norms)
+and \ref{st:fourier:background-completion}(a) (Hilbert completion),
+and Definition~\ref{st:fourier:Hs-def} (Euclidean norms).}
+\begin{proof}
+The chart $\psi^{-1}$ and its metric comparison make $P$ a uniformly
+comparable plane with constant $D$ in Definition~\ref{st:heat-a:plane}(1).
+The scalar unit frame has constant Hermitian metric, so the
+product rule for the differential makes $\mathrm d$ a metric connection.
+In this frame the squared covector norm is the sum of squares in an orthonormal
+coframe, equivalently the displayed inverse-metric contraction.
+The Borel measure in the chart is $d(y)\,dy$, so the pivot, gradient
+and energy of Definition~\ref{st:heat-a:plane} use the same measure
+and agree with the ones here. Lemma~\ref{st:heat-a:form-domain}(3),(4)
+identifies the completed domain with a subspace of $H$, extends
+the differential in its $L^2$ norm and gives the closed form
+$q(v,w)=\langle\nabla_Pv,\nabla_Pw\rangle_{L^2(\mu)}$ there.
+Theorem~\ref{sc:heat:resolvent}(1) on this triple supplies $R$.
+Lemma~\ref{st:backward-tails:form-interpolation} for this closed
+form gives the intermediate range norms and the same identification
+at $\beta=1$ with $V$. In particular, for $0<\beta\le1$, zero has
+only the zero preimage under $R^{\beta/2}$. The pullback of the
+pivot inner product by this injective complex-linear map induces
+the stated negative norm. Lemma~\ref{st:fourier:background-completion}(a)
+over $\mathbb C$ gives its Hilbert completion with dense pivot image.
+The flat spaces are those of
+Definition~\ref{st:fourier:Hs-def} at $d=2$, $E=\mathbb C$, for the
+Borel Euclidean measure.
+\end{proof}

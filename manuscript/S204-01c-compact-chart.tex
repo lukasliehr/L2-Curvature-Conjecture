@@ -1,0 +1,273 @@
+\begin{lemma}[Compact complement of a round image]
+\label{st:fd204-1:compact-chart}
+Let $\Sigma$ be a smooth Hausdorff second-countable three-manifold
+without boundary and $g$ a smooth Riemannian metric complete on
+each connected component for the length distance of
+Proposition~\ref{st:geometry:riemannian-distance}.
+Let $K\subset\Sigma$ be compact and $x:\Sigma\setminus K\to E_1$
+a smooth diffeomorphism. Suppose the smooth coordinate field
+$(x^{-1})^*g-I$ has a.e. class in
+$H^2_{-1/2}(E_1;\mathbb R^{3\times3})$ in the full exterior norm
+of Definition~\ref{st:weighted:spaces}(5).
+For every $R>1$ and smooth diffeomorphism
+$F:\mathbb R^3\to\mathbb R^3$ satisfying
+$|F(z)|\ge|z|/2$ for all $z$ and $F^{-1}(E_R)\subset E_1$,
+the set
+\[
+ K_R=\Sigma\setminus x^{-1}(F^{-1}(E_R))
+\]
+is compact, contains $K$, and $F\circ x$ on $\Sigma\setminus K_R$
+is a smooth diffeomorphism onto $E_R$.
+\end{lemma}
+\uses{Lemma~\ref{st:main:proper-end:leaf} (compact cap),
+Proposition~\ref{st:geometry:riemannian-distance} (component domains),
+Lemmas~\ref{st:fm208-1:radial-path} and
+\ref{st:fm205-1:sphere-arc} (paths).}
+\begin{proof}
+For $z,z'\in E_1$, write $z=ru$, $z'=r'u'$ with $r,r'>1$
+and unit vectors $u,u'$. Join them by the radial segment to $du$,
+the spherical path from $du$ to $du'$, and the radial segment
+to $r'u'$, with $d=\min(r,r')>1$. The hypotheses of the two cited
+path lemmas hold by these choices. Each path takes values in $E_1$,
+so twice applying \mathlib{JoinedIn.trans} joins $z$ to $z'$ in $E_1$.
+Since $(2,0,0)\in E_1$, this gives path connectedness and hence
+connectedness by \mathlib{IsPathConnected.isConnected}.
+Put $p_0=x^{-1}(2,0,0)$. Extend $x^{-1}$ into $\Sigma$ by $p_0$
+off $E_1$. It is continuous on $E_1$ since it restricts there
+to the inverse chart followed by inclusion, so its image of $E_1$
+is connected by \mathlib{IsConnected.image}. The image contains
+$p_0$ and lies in its connected
+component $M_0$ by \mathlib{IsConnected.subset_connectedComponent}.
+The component is open by the distance proposition and closed by
+\mathlib{isClosed_connectedComponent}. Then $K_0=K\cap M_0$ is
+compact by \mathlib{IsCompact.inter_right}, and
+$x$ restricts to the same chart on $M_0\setminus K_0$.
+The restricted manifold is connected and smooth, and its length
+metric for $g|_{M_0}$ is complete by hypothesis. Its weighted metric
+input is the same full exterior class. Lemma~\ref{st:main:proper-end:leaf}
+at radius $2R>1$ makes $C=M_0\setminus x^{-1}(E_{2R})$ compact
+in $M_0$, hence compact in $\Sigma$ by \mathlib{IsCompact.image}
+under the continuous inclusion.
+Since $K$ is compact and $\Sigma$ Hausdorff, $K$ is closed by
+\mathlib{IsCompact.isClosed}. Thus $x^{-1}(F^{-1}(E_R))$ is open
+in $\Sigma$ and $K_R$ is closed. Every $p\in K_R\setminus K$
+lies in $M_0$ and has $|x(p)|/2\le|F(x(p))|\le R$, so $p\in C$.
+The union $K\cup C$ is compact by \mathlib{IsCompact.union}, and
+$K_R\subset K\cup C$ is compact by \mathlib{IsCompact.of_isClosed_subset}.
+The restriction of each of the two diffeomorphisms to the indicated
+open preimage gives the claimed chart and smooth inverse.
+\end{proof}
+
+\begin{lemma}[Weighted square integrals under a chart change]
+\label{st:fd204-1:weighted-substitution}
+Let $\Omega,V\subset\mathbb R^3$ be open, let $F:\Omega\to V$ be
+a $C^1$ diffeomorphism and let $J_0,W_0\ge1$ be real.
+Assume $|\det DF(z)|\le J_0$ and
+$W_0^{-1}w(z)\le w(F(z))\le W_0w(z)$ on $\Omega$.
+For any $n\ge1$, continuous $B:V\to\mathbb R^n$ and
+$m\in\{-1,0,1\}$, using restricted Lebesgue measure and Euclidean
+length, one has
+\[
+ \int_V w(y)^{2m}|B(y)|^2\,dy
+ \le J_0W_0^2 \int_\Omega w(z)^{2m}|B(F(z))|^2\,dz
+\]
+as extended nonnegative integrals.
+\end{lemma}
+\uses{Lemma~\ref{st:fm010-1:completed-substitution} (Jacobian).
+Mathlib \mathlib{MeasureTheory.lintegral_mono}
+and\newline
+\mathlib{MeasureTheory.lintegral_const_mul}.}
+\begin{proof}
+The integrand $w^{2m}|B|^2$ is continuous, since $w>0$.
+Its embedding in the extended nonnegative reals is measurable.
+Substitute by Lemma~\ref{st:fm010-1:completed-substitution}
+on the two open sets with this integrand and the given $C^1$
+diffeomorphism. For $m=1$ the upper weight bound gives
+$w(F(z))^2\le W_0^2w(z)^2$. For $m=-1$ square the inverse of
+the positive lower weight bound. For $m=0$ use $W_0\ge1$.
+Multiplication by $|\det DF(z)|$ gives pointwise domination by
+$J_0W_0^2 w(z)^{2m}|B(F(z))|^2$. Apply
+\mathlib{MeasureTheory.lintegral_mono} for the restricted measure
+on $\Omega$, and \mathlib{MeasureTheory.lintegral_const_mul} to
+the continuous squared weighted length in that upper bound.
+\end{proof}
+
+\begin{lemma}[Weighted tensor classes in the round image]
+\label{st:fd204-1:tensor-weights}
+Let $\Omega,V\subset\mathbb R^3$ be open,
+$v:\Omega\to\mathbb R^3$ smooth and $Y=\operatorname{id}+v:\Omega\to V$
+a smooth diffeomorphism with $|Dv|\le1/4$ on $\Omega$. Let
+$J_0,W_0\ge1$ be real with $|\det DY|\le J_0$ and
+$W_0^{-1}w(z)\le w(Y(z))\le W_0w(z)$ on $\Omega$.
+Let $G,K:\Omega\to\operatorname{Sym}_3(\mathbb R)$ be smooth with
+$\tfrac12 I\le G\le\tfrac32 I$, a.e. classes
+$G-I\in H^2_{-1/2}(\Omega)$, $K\in H^1_{-3/2}(\Omega)$,
+and $DG,K\in L^3(\Omega)$. For $U=Dv$ assume
+$w^{-1}U,DU,wD^2U\in L^2(\Omega)$, $DU\in L^3(\Omega)$
+and $wDU\in L^6(\Omega)$. Put $P(z)=(DY(z))^{-1}$ and define
+$\widehat G,\widehat K$ on $V$ by
+$\widehat G\circ Y=P^{\mathsf T}GP$ and
+$\widehat K\circ Y=P^{\mathsf T}KP$. Then
+\[
+ \tfrac8{25}I\le\widehat G\le\tfrac83 I,\qquad
+ \widehat G-I\in H^2_{-1/2}(V),\qquad
+ \widehat K\in H^1_{-3/2}(V).
+\]
+Use the Euclidean arrays and measure of Definition~\ref{st:weighted:spaces}.
+\end{lemma}
+\uses{Lemmas~\ref{st:fm204-1:tensor-change} (coordinate derivatives),
+\ref{st:fd204-1:weighted-substitution} (square integrals),
+\ref{st:fm010-1:holder} (products),
+\ref{st:fm005-1:classical-weak} (smooth partials), and
+\ref{st:weighted:conventions} (ordered comparison).
+Remark~\ref{st:geometry:background}, item~\ref{st:geometry:bg-chain}
+(smooth compositions).}
+\begin{proof}
+Since $|Dv|_{\rm op}\le|Dv|\le1/4$,
+$3|\xi|/4\le|DY\xi|\le5|\xi|/4$. Taking $P\xi$ in place of
+$\xi$ gives $4|\xi|/5\le|P\xi|\le4|\xi|/3$. The formula for
+$\widehat G$ and the comparison of $G$ give the lower constant
+$(1/2)(4/5)^2=8/25$ and upper constant $(3/2)(4/3)^2=8/3$.
+Apply Lemma~\ref{st:fm204-1:tensor-change} with $(\Omega,V,Y)$
+and $h=G$ and $h=K$ in turn. The diagonal entries of $G$ are at most
+$3/2$. For $i\ne j$, $4G_{ij}$ is the difference of the quadratic
+forms on $e_i+e_j$ and $e_i-e_j$, each in $[1,3]$.
+Hence $|G|\le9/2$ and
+its bounds after inserting the image-order weights on the source
+are, with the left derivative arrays taken on $V$,
+\[
+ \begin{aligned}
+ w^{-1}(|\widehat G-I|\circ Y)&\le Cw^{-1}(|G-I|+|U|),\\
+ |D\widehat G|\circ Y&\le C(|DG|+|DU|),\\
+ w(|D^2\widehat G|\circ Y)&\le
+ Cw(|D^2G|+|D^2U|+|DU|^2+|DU||DG|),\\
+ |\widehat K|\circ Y&\le C|K|,\\
+ w(|D\widehat K|\circ Y)&\le Cw(|DK|+|DU||K|).
+ \end{aligned}
+\]
+Here the multipliers $w,w^{-1}$ are evaluated on $\Omega$.
+On the open set $\Omega$, Lemma~\ref{st:fm005-1:classical-weak}
+identifies the derivatives of the smooth nine-entry arrays
+$G-I,K$ with their weak partials. Lemma~\ref{st:weighted:conventions}
+at $(s,\delta)=(2,-1/2),(1,-3/2)$ respectively gives
+\[
+ \begin{aligned}
+ \|w^{-1}(G-I)\|_{2,\Omega}^2+\|DG\|_{2,\Omega}^2
+       +\|wD^2G\|_{2,\Omega}^2
+ &\le 2\|G-I\|_{H^2_{-1/2}(\Omega)}^2,\\
+ \|K\|_{2,\Omega}^2+\|wDK\|_{2,\Omega}^2
+ &=\|K\|_{H^1_{-3/2}(\Omega)}^2 .
+ \end{aligned}
+\]
+Both right sides are finite. The linear $U$ terms are finite by hypothesis.
+For each product $w|DU|H$ take $H=|DU|,|DG|,|K|$ successively
+in Lemma~\ref{st:fm010-1:holder} with the restricted measure on
+$\Omega$ and exponents $6,3$. Both scalar factors are measurable
+and have finite sizes by the hypotheses. Thus each left-hand
+side has finite $L^2(\Omega)$ size.
+By item~\ref{st:geometry:bg-chain} applied to the smooth maps
+$Y,Y^{-1}$, differentiating $Y^{-1}\circ Y=\operatorname{id}_\Omega$
+gives $P=D(Y^{-1})\circ Y$. Thus $P$ is smooth, and composing the
+two transformation formulas with $Y^{-1}$ gives smooth output fields.
+Apply Lemma~\ref{st:fd204-1:weighted-substitution} with $F=Y$
+and the given $J_0,W_0$ to the continuous arrays
+$\widehat G-I,D\widehat G,D^2\widehat G,\widehat K,D\widehat K$
+with exponents $-1,0,1,0,1$ respectively. This gives five finite
+weighted squares on $V$. By Lemma~\ref{st:fm005-1:classical-weak}
+the output arrays are locally Sobolev there. The lower ordered
+comparison at the same two pairs on $V$ bounds the squared
+multi-index norms by the sum of the first three squares and the
+sum of the last two, respectively.
+\end{proof}
+
+\begin{proposition}[Harmonic coordinates on one weighted end]
+\label{st:a3-harmonic-end:coordinates}
+Fix the cutoff $\chi$ of Definition~\ref{st:mixed-coordinates:fill-def}.
+Let $\Sigma$ be a smooth Hausdorff second-countable three-manifold
+without boundary, $g$ a smooth Riemannian metric complete for the
+length distance on each connected component, and $k$ a smooth
+symmetric covariant two-tensor. Let $K\subset\Sigma$ be compact and
+$x:\Sigma\setminus K\to E_1$ a smooth diffeomorphism. Put
+$G=(x^{-1})^*g$ and $Q=(x^{-1})^*k$ in Euclidean components on $E_1$.
+Assume $G-I\in H^2_{-1/2}(E_1;\mathbb R^{3\times3})$ and
+$Q\in H^1_{-3/2}(E_1;\mathbb R^{3\times3})$ as a.e. classes in
+the full exterior square-sum norms of Definition~\ref{st:weighted:spaces}(5).
+Then there are real $L\ge4$, $R_*>1$, a compact
+$K_*\supset K$, a smooth $v:\mathbb R^3\to\mathbb R^3$, and a smooth
+diffeomorphism $y:\Sigma\setminus K_*\to E_{R_*}$ such that
+$x(\Sigma\setminus K_*)\subset E_{2L}$ and $y(p)=x(p)+v(x(p))$
+on that domain. For each $j\in\{1,2,3\}$ the $g$-trace of the
+covariant Hessian of $y^j$ vanishes there. For
+$\hat g=(y^{-1})^*g$ and $\hat k=(y^{-1})^*k$ in Euclidean components,
+\[
+ (8/25)I\le\hat g\le(8/3)I,\qquad
+ \hat g-I\in H^2_{-1/2}(E_{R_*}),\qquad
+ \hat k\in H^1_{-3/2}(E_{R_*}).
+\]
+For $G_L$ the fill of $G|_{E_2}$ of Definition~\ref{st:mixed-coordinates:fill-def},
+$\Delta_{G_L}(z^j+v^j)=0$ on $\mathbb R^3$ for all $j$, with
+$\Delta_{G_L}$ of Definition~\ref{st:weighted-elliptic-a:geometric-ops}.
+Furthermore
+\[
+ v(0)=0,\qquad v\in H^2_{1/2}(\mathbb R^3;\mathbb R^3),\qquad
+ Dv\in L^6,\qquad wD^3v\in L^2,\qquad
+ \lim_{\rho\to\infty}\sup_{E_\rho}|Dv|=0 .
+\]
+The Sobolev claims are for a.e. classes, with the weights and
+Lebesgue norms of Definition~\ref{st:weighted:spaces} and
+ordered array lengths for the displayed derivatives.
+The choices of radii and norm bounds may depend on the fixed datum,
+chart and cutoff.
+\end{proposition}
+\uses{Lemmas~\ref{st:fd204-1:small-fill},
+\ref{st:fd204-1:weighted-coefficients}, \ref{st:fd204-1:anchored-correction},
+\ref{st:fd204-1:weighted-correction}, \ref{st:fd204-1:global-chart},
+\ref{st:fd204-1:compact-chart}, \ref{st:fd204-1:exterior-cutoff} and
+\ref{st:fd204-1:tensor-weights} (analytic and chart constructions).
+Theorem~\ref{sc:weighted-elliptic:euclidean}(3) and
+Definition~\ref{st:weighted-elliptic-a:anchored-space} (thresholds).
+Definition~\ref{st:geometry:tensor-derivative} and
+Theorem~\ref{sc:geometry:levi-civita} (Hessian and connection).
+Corollary~\ref{st:fourier:H1-L6}, Lemma~\ref{st:fm010-1:holder}
+and Lemma~\ref{st:fm005-1:classical-weak} (second-form integrability).}
+\begin{proof}
+Let $A=\max\{1,C_{-1/2}\}$ for the real flat constant and use $C_+$ of the
+anchored-space definition. Apply Lemma~\ref{st:fd204-1:small-fill}
+to $G$ with $\tau=\min\{1/(2C_+),1/(2A),1/2\}>0$.
+Its output $L,G_L,a_L,b_L$ gives the smooth comparison and
+weighted metric assumptions of Lemma~\ref{st:fd204-1:weighted-coefficients},
+so $DG_L\in L^3$, $wDa_L,wb_L\in L^6$ and $wDb_L\in L^2$.
+The $L^2\cap L^3$ drift and the threshold $1/(2C_+)$ give
+$v$ by Lemma~\ref{st:fd204-1:anchored-correction}. Its equation,
+weighted class and $L^6$ gradient, together with the coefficient
+norms and $\sup|a_L-I|\le\min\{1/(2A),1/2\}$, meet
+Lemma~\ref{st:fd204-1:weighted-correction}. This gives all the
+weighted bounds on $U=Dv$ and its supremum tail.
+Apply Lemma~\ref{st:fd204-1:global-chart} with $L$ and this $v$.
+It supplies $T,F,R_*=3T,\Omega=F^{-1}(E_{R_*})\subset E_{2T}\subset E_{2L}$.
+In particular $|F(z)|\ge|z|/2$ and $\Omega\subset E_1$, so
+Lemma~\ref{st:fd204-1:compact-chart} gives $K_*$ and $y=F\circ x$.
+On $\Omega$, $G_L=G$ and $F^j=z^j+v^j$. The Hessian definition
+and the Christoffel formula in $x$ give, for $p\in\Sigma\setminus K_*$,
+\[
+ (\operatorname{tr}_g\nabla^2 y^j)(p)
+ =\bigl(G^{ab}(\partial_{ab}F^j-\Gamma^c_{ab}(G)\partial_c F^j)\bigr)(x(p))
+ =\bigl(\Delta_{G_L}(z^j+v^j)\bigr)(x(p))=0 .
+\]
+Fill $Q$ by Lemma~\ref{st:fd204-1:exterior-cutoff} at $(R,m)=(L,1)$.
+Its smooth extension $Q_L$ and its weak first derivatives are in
+$L^2$ since $w\ge1$. Corollary~\ref{st:fourier:H1-L6} with the
+nine-entry real target gives $Q_L\in L^6$, and H\"older at $(4/3,4)$
+on $|Q_L|^{3/2}|Q_L|^{3/2}$ gives $Q_L\in L^3$.
+On $\Omega$ the original fields have the two weighted norms by
+restriction, $DG=DG_L\in L^3$ and $Q=Q_L\in L^3$.
+Also $\tfrac12 I\le G=G_L\le\tfrac32 I$ there.
+The global-chart bounds give $|Dv|\le1/4$, $W_0=2$ and
+$J_0=6(5/4)^3$ for $Y=F|_\Omega$, and the weighted correction
+lemma supplies all the required $U$ norms by restriction.
+Apply Lemma~\ref{st:fd204-1:tensor-weights} with input $G,Q$.
+Its matrices are the components in $y$: the chart change
+$Y^{-1}$ sends each coordinate tangent vector $\xi$ to
+$(DY)^{-1}\xi$, giving the two stated covariant transformation
+formulas. Thus its comparison and memberships are those claimed.
+\end{proof}

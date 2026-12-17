@@ -1,0 +1,533 @@
+\begin{lemma}[Test separation for a positive density]
+\label{st:xb-093:weighted-tests}
+Let $d\ge1$, let $O\subset\mathbb R^d$ be open with Borel
+Lebesgue measure $dx$ restricted to $O$, and let $w:O\to(0,\infty)$
+be continuous. Let $\nu=w\,dx$, the measure of density $w$
+with respect to $dx$. Let $E$ be a finite-dimensional real or
+complex inner-product space and $f,g\in L^1_{\rm loc}(O,\nu;E)$.
+If $\int_O\varphi f\,d\nu=\int_O\varphi g\,d\nu$ for every
+real $\varphi\in C_c^\infty(O)$, then $f=g$ a.e. for both
+$dx$ and $\nu$.
+\end{lemma}
+\uses{Lemma~\ref{st:fourier:test-separation} (unweighted tests).
+\mathlib{MeasureTheory.withDensity_ae_eq} (a.e. equality).
+For the nonnegative integral against a measurable density finite a.e.,
+use\par\noindent
+{\small\mathlib{MeasureTheory.lintegral_withDensity_eq_lintegral_mul_non_measurable}}.
+\par\noindent\mathlib{integral_withDensity_eq_integral_smul}
+(Bochner integral against a nonnegative measurable density).}
+\begin{proof}
+Use $E$ as a real normed space in the integrals. The density
+is Borel measurable, finite and strictly positive everywhere.
+With $\rho$ its extended nonnegative value, $\nu$ is the
+measure of density $\rho$ with respect to $dx$. The a.e.\
+equality theorem applies since $\rho>0$ everywhere. The
+strongly measurable representatives for $\nu$ therefore also
+agree with $f,g$ $dx$-a.e. For every compact $K\subset O$,
+the nonnegative density formula for $\rho$ and
+$\mathbf1_K|f-g|$ gives
+\[
+ \int_K^- |w(f-g)|\,dx
+   =\int_K^- |f-g|\,d\nu\le \int_K^- (|f|+|g|)\,d\nu<\infty.
+\]
+Consequently $w(f-g)\in L^1_{\rm loc}(O,dx;E)$.
+For a real compactly supported smooth $\varphi$, its finite
+supremum bounds the multiplier on its compact support, making
+$\varphi f$, $\varphi g$ integrable for $\nu$ and
+$\varphi w(f-g)$ integrable for $dx$. Apply the Bochner density
+formula to the nonnegative real-valued density $w$ viewed as a
+measurable $[0,\infty)$-valued map and to
+$\varphi(f-g)$. It gives
+\[
+  \int_O\varphi\,w(f-g)\,dx
+   =\int_O\varphi(f-g)\,d\nu
+   =\int_O\varphi f\,d\nu-\int_O\varphi g\,d\nu=0.
+\]
+The test-separation lemma now gives $w(f-g)=0$ $dx$-a.e.
+At every point of this a.e. equality, divide by the positive
+real scalar $w$ to get $f=g$. The same a.e. equality theorem
+gives the result for $\nu$.
+\end{proof}
+
+\begin{lemma}[Smooth cutoff with prescribed interval margins]
+\label{st:xb-093:interval-cutoff}
+Let $c<a\le b<d$ be real, and put $\theta=\mathlib{Real.smoothTransition}$.
+Then the function $\chi:\mathbb R\to[0,1]$ given by
+\[
+ \chi(t)=\theta\big((t-c)/(a-c)\big)
+          \theta\big((d-t)/(d-b)\big)
+\]
+is smooth as a real function, equals one on $[a,b]$ and has
+topological support contained in $[c,d]$.
+\end{lemma}
+\uses{For the profile and its bounds use\newline
+\mathlib{Real.smoothTransition.contDiff},\newline
+\mathlib{Real.smoothTransition.nonneg},
+\mathlib{Real.smoothTransition.le_one},\newline
+\mathlib{Real.smoothTransition.zero_of_nonpos} and\newline
+\mathlib{Real.smoothTransition.one_of_one_le}.\newline
+\mathlib{contDiff_id}, \mathlib{contDiff_const} and
+\mathlib{ContDiff.comp} (affine arguments and composition).
+\mathlib{ContDiff.sub}, \mathlib{ContDiff.div_const} and
+\mathlib{ContDiff.mul} (smooth algebra operations).}
+\begin{proof}
+Both denominators are positive by the strict endpoint inequalities.
+Each affine argument is smooth by smoothness of the identity
+and constants and the subtraction and constant-division rules.
+Composition with the smooth $\theta$, followed by multiplication,
+gives a smooth real function. Each factor is between zero and one,
+so the product is as well. If $t\in[a,b]$, the first argument
+is at least one since $t-c\ge a-c$ and the second is at least one
+since $d-t\ge d-b$. The product then equals one, including when
+$a=b$. If $t\le c$ the first argument is nonpositive, and if
+$t\ge d$ the second is nonpositive. In either case the product
+is zero. Its nonzero set is therefore in $(c,d)$ and its closure
+is in the closed interval $[c,d]$, as required.
+\end{proof}
+
+\begin{lemma}[Induced area and volume comparisons]
+\label{st:fm093-2:density}
+For a smooth surface chart $X$ into a Riemannian three-manifold with
+metric $g$, the area in the chart is
+$\sqrt{\det((dX)^*g\,dX)}$ times planar Lebesgue measure. In Euclidean
+ambient coordinates where $a^{-2}I\le g\le a^2I$, $a\ge1$, the
+area is between $a^{-2}$ and $a^2$ times the Euclidean surface area,
+and volume density is between $a^{-3}$ and $a^3$. For the Euclidean
+graph of a smooth $Y$ on an open subset of $\mathbb R^2$ the area
+density is $\sqrt{1+|DY|^2}$. In a real three-dimensional inner-product
+space, the volume of $(v_1,v_2,v_3)$ for independent $v_1,v_2$ equals
+the area of $(v_1,v_2)$ times the length of the orthogonal projection
+of $v_3$ onto $\operatorname{span}(v_1,v_2)^\perp$.
+\end{lemma}
+\uses{Proposition~\ref{sc:coarea:volume}(v) (measure of the induced
+metric); \mathlib{Mathlib.Analysis.Matrix.Spectrum} (spectral basis
+and determinant for symmetric matrices);\newline
+\mathlib{Matrix.gram_eq_conjTranspose_mul} (Gram
+matrix as the adjoint matrix times the column matrix).}
+\begin{proof}
+An embedded surface chart has injective differential, so its
+induced chart matrix $g(\partial_iX,\partial_jX)$ is positive definite.
+Apply Proposition~\ref{sc:coarea:volume}(v) and the chart formula
+of (i) to its image. This is the induced area, or its pushforward
+by the inclusion when measuring ambient Borel sets. An empty
+restriction has zero measure by (v). Choose a
+Euclidean orthonormal basis of the tangent plane. In that basis the
+restricted $g$ has eigenvalues in $[a^{-2},a^2]$, by applying the
+quadratic bounds to each unit eigenvector. The square root of the
+product of these two eigenvalues bounds the ratio of area densities;
+the two coordinate Gram determinants acquire the same squared
+change-of-basis factor. The same calculation with three eigenvalues
+in the ambient orthonormal basis gives the volume bound.
+For the graph the two tangent vectors are $(e_i,\partial_iY)$, so
+\[
+ \det\begin{pmatrix}1+Y_1^2&Y_1Y_2\\Y_1Y_2&1+Y_2^2\end{pmatrix}
+       =1+Y_1^2+Y_2^2.
+\]
+For the last assertion choose an orthonormal basis whose first two
+vectors are in the plane. The column matrix in that basis has its
+first two entries in the last row zero. Expanding along that row gives
+$|\det|$ equal to the absolute last component of $v_3$ times the
+absolute determinant of the upper left $2\times2$ block. The latter
+equals the square root of the two-vector Gram determinant and the
+former is the normal projection length.
+\end{proof}
+
+\begin{lemma}[Integral inequality on a product]
+\label{st:fm093-2:mixed-integral}
+Let $(X,\mu)$ and $(Y,\nu)$ be sigma-finite and let $G:X\times Y\to
+[0,\infty]$ be product measurable, with $D=\int_X\|G(x,\cdot)\|_{L^2(\nu)}d\mu<\infty$.
+Then $g(y)=\int_XG(x,y)d\mu(x)$ is measurable, finite a.e. and
+$\|g\|_{L^2(\nu)}\le D$.
+\end{lemma}
+\uses{\mathlib{MeasureTheory.lintegral_prod} (Tonelli);\newline
+\mathlib{Mathlib.MeasureTheory.Integral.MeanInequalities}\newline
+(Cauchy--Schwarz); \mathlib{MeasureTheory.lintegral_iSup}
+(monotone convergence for nonnegative integrals).}
+\begin{proof}
+Tonelli gives measurability of $g$ and of the slice norm in $D$.
+Take an increasing cover of $Y$ by sets $Y_n$ of finite measure, and
+$g_n=\mathbf1_{Y_n}\min(g,n)$ in $L^2(\nu)$. Tonelli on $G(x,y)g_n(y)$
+and Cauchy--Schwarz for the slice with finite norm for a.e. $x$ give
+\[
+ \|g_n\|_2^2\le\int_Y gg_n\,d\nu
+ \le\int_X\|G(x,\cdot)\|_2\|g_n\|_2\,d\mu=D\|g_n\|_2.
+\]
+The estimate $\|g_n\|_2\le D$ holds also if $\|g_n\|_2=0$.
+Pass to the increasing limit of $g_n^2$ by monotone convergence.
+\end{proof}
+
+\begin{lemma}[Metric integrating factor]\label{st:fm093-2:metric-gronwall}
+Let $S\ge0$ and let $W$ be a $C^1$ section of a finite-rank real
+metric bundle on $[0,S]$ with a metric connection $D_t$. Let
+$a,f:[0,S]\to[0,\infty)$ be measurable and integrable for $dt$.
+If $|D_tW|\le a|W|+f$ almost everywhere, then
+\[
+ \sup_{0\le t\le S}|W(t)|
+ \le e^{\int_0^S a}\left(|W(0)|+\int_0^S f\right).
+\]
+\end{lemma}
+\uses{\mathlib{Mathlib.Analysis.InnerProductSpace.Basic}
+(Cauchy--Schwarz);\newline
+\mathlib{Mathlib.MeasureTheory.Function.AbsolutelyContinuous}\newline
+(integral primitive and absolutely continuous product);\newline
+\mathlib{IntervalIntegrable.ae_hasDerivAt_integral} (derivative);\newline
+\mathlib{AbsolutelyContinuousOnInterval.integral_deriv_eq_sub}
+(increment).}
+\begin{proof}
+If $S=0$ this is equality. For $\epsilon>0$ put
+$w=(|W|^2+\epsilon^2)^{1/2}$ and $A(t)=\int_0^t a$.
+Metric compatibility gives $w'=\langle W,D_tW\rangle/w$, so
+$w'\le a w+f$ a.e., since $|W|/w\le1$ and $|W|\le w$.
+The primitive $A$ is absolutely continuous, takes values in
+$[0,A(S)]$ and has derivative $a$ a.e. The composition $e^{-A}$
+is absolutely continuous since the exponential is Lipschitz on
+$[-A(S),0]$. Its product with the $C^1$ function $w$ is absolutely
+continuous with derivative at most $e^{-A}f$ a.e. Integrating gives
+$w(t)\le e^{A(t)}(w(0)+\int_0^t e^{-A}f)\le
+ e^{A(S)}(w(0)+\int_0^S f)$. Let $\epsilon\downarrow0$ and take the
+supremum in $t$, using $0\le w-|W|\le\epsilon$.
+\end{proof}
+
+\begin{lemma}[Two derivatives of a compact parameter integral]
+\label{st:fm093-2:compact-derivatives}
+Let $O\subset\mathbb R^d$ be open, $d\ge1$, and let $h:[0,1]\times O
+\to\mathbb R^m$ have jointly continuous coordinate derivatives in
+$x$ through order two, including $h$ itself. The derivatives through
+order two of $H(x)=\int_0^1 h(s,x)\,ds$ are the respective integrals.
+For vector-bundle components in a smooth frame with a connection
+independent of $s$, the same holds for the first covariant derivative
+and the covariant Hessian with any fixed smooth base connection.
+\end{lemma}
+\uses{Lemma~\ref{st:fm032-1:compact-parameter} (continuous derivative
+under compact integration); Theorem~\ref{sc:geometry:levi-civita}
+(coordinate connection on a covector slot in the metric case).}
+\begin{proof}
+At each $x$ restrict a coordinate line to a small interval in $O$.
+Apply the compact parameter lemma with $K=[0,1]$ to each real
+component along that line. For second derivatives apply it to the
+first derivatives just computed. Joint continuity on the product
+of $[0,1]$ and a closed ball inside $O$ gives a uniform integrable
+bound there and continuity of each integral by dominated convergence.
+All the calculations are on the open coordinate ball. For a metric
+base connection Theorem~\ref{sc:geometry:levi-civita} gives its
+restriction there and the coefficients $C^k_{ij}$ for local fields.
+In a smooth target frame write $D_i h=\partial_i h+\Gamma_i h$,
+with $\Gamma_i$ the matrices of the supplied connection.
+Then $(D^2h)_{ij}=\partial_i(D_j h)+\Gamma_iD_j h-C^k_{ij}D_k h$,
+where $C^k_{ij}$ are the base-connection coefficients. All coefficients
+and their derivatives are independent of $s$. Thus the coordinate
+identities pass each of these finite sums through the integral.
+\end{proof}
+
+\begin{lemma}[Time and spatial mollification]\label{st:fm093-2:smoothing}
+For a real interval $I$ and a separable real or complex Hilbert
+space $X$, let $f\in L^2_{\rm loc}(I;X)$ for restricted Lebesgue
+measure. On each compact subinterval $J\subset I$, convolution of
+the zero extension off $I$ by smooth nonnegative unit-mass kernels
+supported in $[-\delta,\delta]$ is defined a.e. on $J$ for sufficiently
+small $\delta>0$ and converges there as $\delta\downarrow0$ in Bochner
+$L^2$. For zero-length $J$ use the zero $L^2$ class.
+For an open $O\subset\mathbb R^2$, convolution in $x$ approximates
+any $H^1(O)$ function supported a.e. in a compact $K\subset O$ in
+$H^1(O)$ by smooth functions supported in the $\delta$-neighborhood
+of $K$ when the kernel is supported in the ball of radius $\delta$.
+The spatial assertion applies componentwise to finite arrays.
+For $O\subset\mathbb R^d$ open, $d\ge1$, a locally Lipschitz scalar
+$\xi$ and a finite array $v\in H^1_{\rm loc}(O)$, the product belongs
+to the same space and $\partial_j(\xi v)=\xi\partial_jv+v\partial_j\xi$
+a.e. in each coordinate $j$.
+\end{lemma}
+\uses{Lemma~\ref{sc:fourier:density} (scalar translation continuity,
+smoothing and commutation of weak derivatives);
+Lemma~\ref{st:pin-haar:translations} (translation of Bochner classes),
+\mathlib{BorelSpace.countablyGenerated} and
+\mathlib{MeasureTheory.NullMeasurable.aemeasurable} (representatives),
+\mathlib{integral_withDensity_eq_integral_smul} (kernel measure),
+\mathlib{MeasureTheory.lintegral_prod} and
+\mathlib{MeasureTheory.lintegral_prod_symm} (Tonelli),
+\mathlib{MeasureTheory.integral_mul_norm_le_Lp_mul_Lq}
+and \mathlib{Real.HolderConjugate.two_two} (Cauchy--Schwarz);
+\mathlib{MeasureTheory.norm_integral_le_integral_norm}
+(Bochner integral triangle inequality);
+\mathlib{Mathlib.MeasureTheory.Integral.Prod} (Bochner Fubini);
+Lemmas~\ref{st:fourier:test-separation}, \ref{st:fm007-1:cutoff},
+\ref{st:fm024-1:lipschitz} (weak derivatives off the support,
+interior cutoff and weak derivatives of a locally Lipschitz scalar).}
+\begin{proof}
+If $J\subset I$ has length zero the convergence in $L^2(J;X)$
+is automatic. Otherwise enlarge the two ends of the compact $J$
+inside $I$ wherever an end is not already an endpoint of $I$, to
+obtain a compact interval $J'\subset I$. Choose a strongly
+measurable Borel representative of the zero extension of $f|_{J'}$.
+Indeed a Bochner class has an a.e.\ strongly measurable representative,
+and a completed-measure representative agrees a.e.\ with a Borel one
+by countable generation of the Borel structure on the separable
+Hilbert space. Denote the resulting $L^2(\mathbb R;X)$ function by $g$.
+For small enough $\delta$ each kernel window centred in $J$ meets $I$
+only in $J'$. Changing representatives on a null set does not affect
+the translating integrals, since reflections and translations preserve
+Lebesgue measure.
+
+For a kernel $k_\delta$ let $d\sigma(y)=k_\delta(y)\,dy$, a probability
+measure. Here $k_\delta$ is measurable and nonnegative. Read it
+in $[0,\infty)$ when applying the cited weighted integral rule,
+so that integration against $\sigma$ is convolution with $k_\delta$
+when the integrand is $y\mapsto g(t-y)$. The function $(t,y)\mapsto g(t-y)$ is Borel and strongly
+measurable by separability. Tonelli and translation invariance give
+$\iint\|g(t-y)\|^2\,d\sigma(y)\,dt=\|g\|_2^2$. Both measures are
+$\sigma$-finite. Thus for almost every $t$ the inner function belongs
+to $L^2(d\sigma;X)$ and hence to $L^1(d\sigma;X)$ by Cauchy--Schwarz.
+Write $h(t)$ for its Bochner integral, zero on the exceptional set.
+This is a measurable version of the convolution by Bochner Fubini
+on each bounded time interval, where joint integrability follows
+from the same square bound and finite product measure.
+Use the integral triangle inequality and Cauchy--Schwarz with
+the constant one on the real-valued length, then Tonelli, to get
+\[
+ \int_{\mathbb R}\|h(t)-g(t)\|^2\,dt
+ \le\iint \|g(t-y)-g(t)\|^2\,dt\,d\sigma(y)
+ \le\sup_{|y|\le\delta}\|T_{-y}g-g\|_2^2 .
+\]
+By Lemma~\ref{st:pin-haar:translations} at $m=1,p=2$,
+$T_{-y}$ is an isometry and the last bound tends to zero
+by continuity at $y=0$. Restrict to $J$ to conclude.
+
+For the spatial assertion extend the function and its weak first
+partials by zero to the full plane. The partials vanish a.e. off
+$K$ by testing on $O\setminus K$ and test separation. For a test
+on the full plane multiply it by a smooth cutoff supported in $O$
+and equal to one on a neighborhood of $K$. Such a cutoff exists by
+Lemma~\ref{st:fm007-1:cutoff}. The weak derivative identity in $O$
+then proves the weak derivative identity for the zero extensions.
+For $\delta>0$ the two zero extensions are in $L^2$ and hence
+locally integrable by Cauchy--Schwarz. Apply
+Lemma~\ref{sc:fourier:density}(c),(d) on the full plane with
+kernel support radius at most $\delta$. The smooth representative
+of the former convolution has derivatives given by the latter
+convolutions and each converges in $L^2$. The essential support of
+the input lies in $K$, so the representative is zero outside
+the closed $\delta$-neighborhood of $K$. For nonempty $K$ and $O^c$
+the distance to $O^c$ has a strictly positive minimum on $K$,
+so that neighborhood lies in $O$ for smaller $\delta$.
+If $O^c$ is empty use the full plane. If $K$ is empty use zero
+approximants.
+
+For the product rule, work on a ball with compact closure in $O$.
+Choose a smooth cutoff equal to one on a larger compact neighborhood
+of that ball and supported in $O$. Multiply $v$ by this cutoff using
+the smooth weak product rule of Lemma~\ref{sc:fourier:density}(e).
+The zero-extension argument for the compact support just given works
+in all Euclidean dimensions. Mollify that extension to get $v_n$
+converging to $v$ in $H^1$ on the ball by parts (c), (d) of the same
+lemma. On the ball $\xi$ is bounded and Lemma~\ref{st:fm024-1:lipschitz}
+supplies Borel representatives of the weak first partials. They
+are essentially bounded on the ball by local Lipschitz regularity
+on a compact neighbourhood.
+Apply the smooth weak product rule with multiplier $v_n$ to $\xi$
+for each component. Both products on the right converge in $L^2$
+on the ball, since the bounded factors $\xi,\partial_j\xi$ multiply
+$L^2$-convergent factors. Also $\xi v_n\to\xi v$ in $L^2$ there.
+Testing against any compactly supported smooth function in the ball
+passes the weak identity to the limit. Balls of this type cover $O$,
+so the result gives the claimed local membership and a.e. identity.
+\end{proof}
+
+\begin{lemma}[Parallel frames on a parameter interval]
+\label{st:fm093-2:parallel-frame}
+On a finite-rank real metric bundle over a compact time interval,
+a smooth metric connection determines a unique smooth parallel
+orthonormal frame for each initial orthonormal frame. For a smooth
+family of such data over an open Euclidean parameter domain, including
+the initial frames and the bundle over the product, the frames depend
+smoothly on the parameters. For an $L^1(dt)$ section of this bundle
+over one interval, integration of its components in this frame
+gives an absolutely continuous section with the prescribed initial
+value and with connection derivative equal to the forcing a.e.
+\end{lemma}
+\uses{Lemma~\ref{st:fm043-1:parameter-ode} (smooth parameter linear
+system); \mathlib{IntervalIntegrable.ae_hasDerivAt_integral}
+(a.e. derivative of an integrable primitive);
+\mathlib{Mathlib.MeasureTheory.Function.AbsolutelyContinuous}
+(absolute continuity of the primitive).}
+\begin{proof}
+Near any fixed parameter, cover its time interval by finitely many
+smooth trivializations with product neighborhoods and shrink the
+parameter neighborhood to their intersection. To choose a subdivision,
+for each time take an interval of radius $2r$ in one trivialization
+and extract a finite cover by the corresponding intervals of radius
+$r$. Subdivide with mesh less than the smallest of these finitely
+many positive radii. Each closed subdivision piece is in one of
+the larger trivialization intervals, by the triangle inequality at
+its left endpoint. In a trivialization, the connection along
+time is $D_tu=\partial_tu+M(t,p)u$ for a smooth matrix $M$.
+Apply Lemma~\ref{st:fm043-1:parameter-ode} to each column with
+coefficient $-M$ and with the transported values at the left endpoint
+as its initial data. At each join the two solutions agree on a
+neighborhood of the join by uniqueness for the same equation in
+one trivialization, including to the left by reversing time.
+Uniqueness also patches the parameter neighborhoods. For a
+singleton use the initial value alone. Metric compatibility shows
+that each pairwise inner product is constant, since both connection
+derivatives vanish. The frame thus stays orthonormal. The forcing
+components in the frame are integrable since their lengths are
+bounded by the forcing length. Their indefinite integrals are
+absolutely continuous and have the indicated derivatives a.e.; adding
+the prescribed initial components gives the required section.
+\end{proof}
+
+\begin{definition}[Input for the fixed optical buffers]
+\label{st:fm093-2:buffer-input}
+A buffer input consists of the following fields. Take $0<S\le1$,
+$\mathcal M=[0,S]\times\mathbb R^3$, and a smooth maximal vacuum
+normal product metric $\mathbf g=-n^2dt^2+g_t$, with
+$1/2\le n\le1$ and
+$\Lambda^{-1}I\le g_t\le\Lambda I$ in the normal labels $x$, $\Lambda\ge1$.
+Write $\Sigma_t=\{t\}\times\mathbb R^3$, $T=n^{-1}\partial_t$, and
+use $g_t$ for spatial gradients and distances. Let $u(t,x,\omega)$ be a
+smooth map $u:\mathcal M\times\mathbb S^2\to\mathbb R$, with
+$Tu=|\nabla u|>0$, $b=|\nabla u|^{-1}$, $N=-b\nabla u$, and $L=T+N$.
+The metric is vacuum in the sense $\operatorname{Ric}(\mathbf g)=0$
+and maximal in the sense $\operatorname{tr}_{g_t}k=0$, with
+$k(X,Y)=-\mathbf g(\mathbf D_XT,Y)$. Smoothness at the caps for all
+fields means local smooth extendibility. In the following, $dA$ is
+induced Riemannian area, and the face measure in the transported
+optical charts is the product $dt\,dy$ times the induced area density. Set
+$P_{t,v,\omega}=\{u_\omega=v\}\cap\Sigma_t$ and
+$H_{v,\omega}=\bigcup_t P_{t,v,\omega}$ with measure $dt\,dA_{t,v,\omega}$.
+The nonzero slice gradient gives an embedded regular level with
+positive definite induced metric. Use
+Proposition~\ref{sc:coarea:volume}(v) for its area and the inclusion
+pushforward on the slice, with zero measure on an empty level.
+The slice connection is given locally by
+Theorem~\ref{sc:geometry:levi-civita}; along a curve use the
+within-interval connection derivative at either endpoint.
+The angular differential is at fixed $(t,x)$, and
+$G_\omega(v,w)=g_t(d_\omega N[v],d_\omega N[w])$ on $T_\omega\mathbb S^2$.
+Assume the following bounds, for a fixed comparison number $A\ge1$ and the round metric $\sigma$.
+All angular map and scalar Hessian norms are operator norms for
+$\sigma$ and the stated target metric.
+\begin{enumerate}
+\item The maps $\Psi_{t,\omega}=(u_\omega,d_\omega u)$ are smooth
+  diffeomorphisms onto $\mathbb R\oplus T_\omega^*\mathbb S^2$, with
+  differential and inverse differential of norm at most $A$ for the
+  spatial and Euclidean-round product metrics. Assume
+  $A^{-1}\le b\le A$, $|d_\omega b|\le A$,
+  $A^{-1}\sigma\le G_\omega\le A\sigma$, and
+  $|N_\omega-N_\nu|\le A|\omega-\nu|$ at every point.
+\item For each point $q$ there is a linear isometry
+  $Q_q:\mathbb R^3\to(T_q\Sigma_{t(q)},g_t)$ such that
+  $|N_\omega-Q_q\omega|+\|d_\omega N-Q_q|_{T_\omega\mathbb S^2}\|
+  \le1/50$ for every $\omega$. For some $I_0\ge0$ the initial seed satisfies
+  $\sup_x\|u(0,x,\cdot)-x\cdot(\cdot)\|_{C^2(\mathbb S^2)}\le I_0$,
+  where the norm sums the suprema of the function, differential and
+  round Hessian (the latter in operator norm).
+\item Let $e_0=T$, $e_i=E_i$ ($1\le i\le3$) be an angle-independent
+  smooth orthonormal frame with $E_i$ tangent to $\Sigma_t$. Write
+  $\mathcal A_\mu$ for the matrix with entries
+  $\mathbf g(\mathbf D_{e_\mu}e_\beta,e_\gamma)$, $0\le\beta,\gamma\le3$,
+  where $\mathbf D$ is the spacetime Levi-Civita connection, and let
+  $\mathcal A=(\mathcal A_1,\mathcal A_2,\mathcal A_3)$. Use
+  $\nabla$ for the spatial gradient applied componentwise to these
+  scalar entries. For constants $C_{\mathcal A}\ge1$ and $\eta\ge0$ assume
+  \[
+  \sup_t\bigl(\|\mathcal A\|_2+\|\nabla\mathcal A\|_2
+          +\|\mathcal A_0\|_4+\|\nabla\mathcal A_0\|_2\bigr)
+       \le C_{\mathcal A}\eta,
+  \]
+  where these norms use the slice volume and square sums over all array entries.
+\end{enumerate}
+Let $R_*\ge1$ and let $\iota:\mathbb R^3\to\mathbb R$ be a smooth radial output cutoff,
+equal to one for $|x|\le R_*$ and zero for $|x|\ge2R_*$.
+\end{definition}
+\uses{Theorem~\ref{sc:geometry:levi-civita} (local metric connections);
+Lemma~\ref{st:coarea:foliation-chart} (regular levels);
+Proposition~\ref{sc:coarea:volume} (induced area).}
+
+\begin{definition}[Buffer cutoff profiles]
+\label{st:fd093-1:profiles}
+Let $H=\mathlib{expNegInvGlue}:\mathbb R\to\mathbb R$. Define
+$\beta:\mathbb R\to\mathbb R$ and, for $0<c<d$, the radial function
+$\chi_{c,d}:\mathbb R^3\to\mathbb R$ by
+\[
+ \beta(s)=\frac{H(4-s)}{H(4-s)+H(s-1)},\qquad
+ \chi_{c,d}(x)=\beta\left(1+\frac{3(|x|^2-c^2)}{d^2-c^2}\right).
+\]
+\end{definition}
+\uses{\mathlib{expNegInvGlue} (real profile primitive).}
+
+\begin{lemma}[Bounds for the cutoff profiles]
+\label{st:fd093-1:profile-bounds}
+The functions of Definition~\ref{st:fd093-1:profiles} are smooth
+with values in $[0,1]$. The profile $\beta$ is one on $s\le1$ and
+zero on $s\ge4$, and $b_j=\sup_{\mathbb R}|\beta^{(j)}|<\infty$
+for $j=1,2$. Write $B_c=\{x:|x|\le c\}$. The radial cutoff is one
+on $B_c$ and supported in $B_d$. If $\Lambda\ge1$ and $g$ on
+$\mathbb R^3$ satisfies $\Lambda^{-1}I\le g\le\Lambda I$, then
+\[
+ |\nabla_g\chi_{c,d}|\le \frac{6\sqrt\Lambda\,d b_1}{d^2-c^2}.
+\]
+\end{lemma}
+\uses{Definition~\ref{st:fd093-1:profiles} (formulas);
+\mathlib{expNegInvGlue.contDiff} (smoothness).
+\par\noindent\mathlib{expNegInvGlue.pos_of_pos} and
+\mathlib{expNegInvGlue.nonneg} (positivity).
+\par\noindent\mathlib{expNegInvGlue.zero_of_nonpos} (vanishing).
+\par\noindent\mathlib{IsCompact.exists_isMaxOn} (derivative bounds).}
+\begin{proof}
+For each $s$ at least one of $4-s,s-1$ is positive, so nonnegativity
+and positivity of $H$ show that the denominator is positive.
+The smooth quotient takes values in $[0,1]$. At $s\le1$ the second
+term vanishes and at $s\ge4$ the numerator vanishes. The first
+two derivatives vanish off $[1,4]$. The continuous absolute
+derivatives attain finite maxima on that nonempty compact interval.
+For the radial argument its values at $|x|=c,d$ are $1,4$
+and it increases with $|x|^2$. The plateaus give the stated
+values and the closed support bound. Differentiating its
+quadratic argument gives
+\[
+ |d_x\chi_{c,d}|_{\rm Eucl}
+ \le b_1\,6|x|/(d^2-c^2)\quad (|x|\le d);
+ \qquad d_x\chi_{c,d}=0\quad (|x|>d).
+\]
+The dual metric bound $g^{-1}\le\Lambda I$ gives the asserted
+gradient bound.
+\end{proof}
+
+\begin{lemma}[Distance and optical chart comparison]
+\label{st:fd093-1:buffer-distance}
+Use a buffer input of Definition~\ref{st:fm093-2:buffer-input}.
+For all $t\in[0,S]$ the slice is complete and
+\[
+ \Lambda^{-1/2}|x-x'|\le d_{g_t}(x,x')\le\sqrt\Lambda\,|x-x'|.
+\]
+For every $t,\omega$, both $\Psi_{t,\omega}$ and its inverse are
+$a$-Lipschitz in the Euclidean coordinate norms, with
+$a=A\sqrt\Lambda$. For $r>0$ the open ball
+$B(\Psi_{t,\omega}(0),ar+1)$ contains the open unit neighborhood
+of $\Psi_{t,\omega}(B_r)$ and its preimage lies in
+$\{|x|<a(ar+1)\}$.
+\end{lemma}
+\uses{Proposition~\ref{st:geometry:riemannian-distance} (length metric);
+Lemma~\ref{st:xb-093:interval-increment} (Euclidean increments).
+\par\noindent
+\mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le} (mean value bound).}
+\begin{proof}
+The normal labels identify each slice with the connected
+$\mathbb R^3$, so the length metric of the cited proposition
+applies. For each admissible curve, apply the increment lemma
+to its spatial components on each closed subdivision piece.
+The triangle inequality then gives Euclidean length at least
+the chord length. Multiplying the speeds by the metric lower
+comparison and taking the infimum gives the lower bound.
+Use the straight segment and the metric upper comparison for the
+upper bound. A slice Cauchy sequence is Euclidean Cauchy by the
+lower bound and converges in slice distance by the upper bound.
+The differential bounds from buffer item (1), converted with
+the metric comparison, bound both Euclidean operator norms by $a$.
+Apply the mean value theorem to each differentiable map on its
+full Euclidean domain, which is convex. For $|x|\le r$ the first
+Lipschitz estimate gives $|\Psi(x)-\Psi(0)|\le ar$. Any point of
+the open unit neighborhood is less than distance one from some
+point of $\Psi(B_r)$. The triangle inequality gives the inclusion. The inverse Lipschitz bound at $\Psi(0)$ gives
+$|\Psi^{-1}(z)|<a(ar+1)$ for $|z-\Psi(0)|<ar+1$.
+\end{proof}

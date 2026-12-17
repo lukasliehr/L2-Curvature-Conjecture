@@ -1,0 +1,341 @@
+\begin{lemma}[Transfer to a graph with a bounded area density]
+\label{st:fd004-1:graph-area-transfer}
+Let $P:\mathbb R^2\to\mathbb R^3$ be continuous and injective
+with image $\Gamma$ and Borel inverse $P^{-1}:\Gamma\to\mathbb R^2$
+for the Borel structure on the subspace $\Gamma$.
+Let $B\in[0,\infty)$ and $w:\mathbb R^2\to[0,B]$ be Borel,
+and set $\mu=P_*(w\,dy)$ on $\Gamma$.
+For a finite-dimensional real or complex inner-product space $E$
+and any $b\in L^2(dy;E)$, the class of $b\circ P^{-1}$ in
+$L^2(\mu;E)$ is well-defined using any Borel representative and
+\[
+ \|b\circ P^{-1}\|_{L^2(\mu)}^2
+ =\int_{\mathbb R^2}|b(y)|^2 w(y)\,dy
+ \le B\|b\|_{L^2(dy)}^2 .
+\]
+\end{lemma}
+\uses{Background item~\ref{st:fourier:bg-integration}(f)
+(pushforward);\newline\mathlib{MeasureTheory.Measure.map_apply},
+\mathlib{MeasureTheory.withDensity_apply} and\newline
+\mathlib{MeasureTheory.lintegral_withDensity_eq_lintegral_mul}
+(density and extended integral).}
+\begin{proof}
+Use a Borel representative $b_0$ of $b$, which exists by a.e.\ strong
+measurability. The nonnegative functions $w$ and
+$|b_0\circ P^{-1}|^2$ are Borel on their respective domains.
+View $P$ as a continuous map into the subspace $\Gamma$.
+The pushforward integral from item~\ref{st:fourier:bg-integration}(f)
+and the density integral with base measure $dy$ and measurable
+factors $w,|b_0|^2$ give, in $[0,\infty]$,
+\[
+ \int_\Gamma|b_0\circ P^{-1}|^2\,d\mu
+ =\int_{\mathbb R^2}|b_0|^2w\,dy\le B\int_{\mathbb R^2}|b_0|^2\,dy .
+\]
+The right hand side is finite, so the composed representative
+belongs to $L^2$ and taking real values gives the norm formula.
+If $b_1$ is another Borel representative, let $D$ be its disagreement
+set with $b_0$ in $\mathbb R^2$. Its $dy$ measure is zero.
+The disagreement on $\Gamma$ is $(P^{-1})^{-1}(D)$, a Borel set.
+Its $\mu$ measure by \mathlib{MeasureTheory.Measure.map_apply}
+and \mathlib{MeasureTheory.withDensity_apply} is
+$\int_D w\,dy\le B|D|=0$, since its preimage under $P$ is $D$.
+\end{proof}
+
+\begin{lemma}[Orthogonal coordinates preserve the $H^1$ norm]
+\label{st:fd004-1:graph-orthogonal}
+Let $d\in\mathbb N$, $d\ge1$, let $E$ be a finite-dimensional
+real or complex inner-product space and let
+$O:\mathbb R^d\to\mathbb R^d$ be a real-linear isometric bijection.
+For every $F\in H^1(\mathbb R^d;E)$ the $L^2$ pullback by $O$
+belongs to $H^1(\mathbb R^d;E)$ and
+$\|F\circ O\|_{H^1}=\|F\|_{H^1}$.
+\end{lemma}
+\uses{Definitions~\ref{st:fourier:conventions} and~\ref{st:fourier:Hs-def}
+(Euclidean Fourier weight and completion);
+Lemmas~\ref{st:fd004-1:real-sobolev} (real density and gradient norm)
+and~\ref{st:fourier:integral-plancherel} (Fourier integral);
+Proposition~\ref{sc:fourier:hilbert-spaces}~(b),(e) (complex density
+and gradient norm);
+background item~\ref{st:fourier:bg-integration}(f) (pushforward);
+\mathlib{LinearIsometryEquiv.measurePreserving} (volume invariance).}
+\begin{proof}
+The declaration applies to $O$ and $O^{-1}$ between finite-dimensional
+real inner-product spaces with Borel measurable structures.
+Both preserve volume. The pushforward formula in
+item~\ref{st:fourier:bg-integration}(f) applied to squared norms
+gives an $L^2$ isometry of pullback on Borel representatives, since
+Borel null disagreement sets pull back to null sets.
+For $F\in C_c^\infty$ both $F$ and $F\circ O$ are smooth with compact
+support since $O^{-1}$ is continuous. Both are Schwartz and in
+$L^1\cap L^2$. Use the continuous integral representatives $T_-$
+of Lemma~\ref{st:fourier:integral-plancherel} with dimension $d$
+and Fourier target $E_{\mathbb C}$.
+Since $x\cdot\xi=(Ox)\cdot(O\xi)$ by polarization of the Euclidean
+norm, substitution $z=Ox$ in the absolutely convergent integrals gives
+\[
+ T_-(F\circ O)(\xi)
+ =\int e^{-2\pi iz\cdot(O\xi)}F(z)\,dz=(T_-F)(O\xi).
+\]
+As $a_d(O\xi)=a_d(\xi)$, volume invariance gives equality of the
+integrals of the squared weighted Fourier norms, hence equality in
+$H^1$ on tests. For general $F\in H^1$ take tests $F_n\to F$ by the
+real or complex density statement. Applying the test identity to
+each $F_n-F_k$ gives a Cauchy sequence $F_n\circ O$ in $H^1$, which
+converges by the completion in Definition~\ref{st:fourier:Hs-def}.
+The inclusion into $L^2$ is contractive by the gradient identity
+of Proposition~\ref{sc:fourier:hilbert-spaces}~(e) for complex $E$
+or Lemma~\ref{st:fd004-1:real-sobolev} for real $E$. Hence the
+$H^1$ limit has $L^2$ realization $F\circ O$ by the $L^2$ isometry.
+The norm equality follows by taking limits.
+\end{proof}
+
+\begin{theorem}[Traces on Lipschitz graphs]
+\label{st:fourier:graph-trace}
+Let $m\in\mathbb N$, $m\ge1$, let $E$ be a finite-dimensional real
+or complex inner-product space and take $L\in[0,\infty)$ and
+$\sigma:\mathbb R^m\to\mathbb R$ with
+$|\sigma(y)-\sigma(z)|\le L|y-z|$ for all $y,z\in\mathbb R^m$.
+Write $(t,y)\in\mathbb R\times\mathbb R^m$ and
+$\Phi(t,y)=(t+\sigma(y),y)$. Use the Sobolev spaces and $L^2$
+realizations of Definition~\ref{st:fourier:Hs-def} and Borel volume
+for all $L^p$ norms except where an area measure is specified.
+\begin{enumerate}
+\item[(a)] For each $s\in\mathbb R$ with $s>1/2$, the smooth graph
+restriction $F\mapsto[F(\sigma(y),y)]$ on $C^\infty_c(\mathbb R^{m+1};E)$
+extends uniquely to a bounded linear map
+$T_\sigma:H^s(\mathbb R^{m+1};E)\to L^2(\mathbb R^m;E)$ at that order.
+For every $F\in H^s$ and every continuous representative $F_c$ of
+its $L^2$ realization, $T_\sigma F=[F_c(\sigma(y),y)]$.
+The operator norm is at most
+\[
+ A_s=\left(\int_{\mathbb R}(1+4\pi^2\tau^2)^{-s}\,d\tau\right)^{1/2}
+ \le \left(\frac{1+(2s-1)^{-1}}{\pi}\right)^{1/2}.
+\]
+\item[(b)] For every $F\in H^1(\mathbb R^{m+1};E)$ the pullback of
+its $L^2$ realization by $\Phi$ belongs to $H^1$ with norm at most
+$(1+L)\|F\|_{H^1}$. Its flat trace of
+Theorem~\ref{sc:fourier:hyperplane-trace}~(a) has $L^2$ realization
+$T_\sigma F$ at order $s=1$. At this order,
+\[
+ \|T_\sigma F\|_{H^{1/2}}\le 2^{-1/2}(1+L)\|F\|_{H^1},
+ \qquad \|T_\sigma F\|_2^2\le2\|F\|_2\|\partial_tF\|_2 .
+\]
+Here $\partial_t$ is the $L^2$ weak time derivative.
+When $m=2$, $T_\sigma F\in L^4(\mathbb R^2;E)$ and
+\[
+ \|T_\sigma F\|_4\le (4S_3^3)^{1/4}\|F\|_{H^1}
+ \le 2^{-1/2}C_{1/2}(1+L)\|F\|_{H^1},
+ \qquad C_{1/2}=(100352\pi)^{1/4},\quad S_3=4/\sqrt3 .
+\]
+\item[(c)] Suppose $m=2$, $\sigma$ is $C^1$, and $L\le1$.
+Write $P(y)=(\sigma(y),y)$, $v_i(y)=DP(y)e_i$ for $i=1,2$ and
+$V_y=\operatorname{range} DP(y)$. On each tangent plane $V_y$
+let $g_y:V_y\times V_y\to\mathbb R$ be a symmetric bilinear form
+with $\tfrac12|v|^2\le g_y(v,v)\le2|v|^2$ for every $v\in V_y$.
+Assume the entries $G_{ij}(y)=g_y(v_i(y),v_j(y))$ are continuous in $y$.
+This includes the restriction of any continuous ambient metric with
+these bounds. With $\mu_g=P_*(\sqrt{\det G(y)}\,dy)$ on $P(\mathbb R^2)$
+and the order-one trace,
+\[
+ \|(T_\sigma F)\circ P^{-1}\|_{L^2(\mu_g)}
+ \le 2\|F\|_{H^1(\mathbb R^3;E)}
+ \qquad(F\in H^1(\mathbb R^3;E)).
+\]
+For each real-linear isometric bijection $O:\mathbb R^3\to\mathbb R^3$,
+use the pushforward measure on $(O\circ P)(\mathbb R^2)$ in
+\[
+ \|\bigl(T_\sigma(F\circ O)\bigr)\circ (O\circ P)^{-1}\|
+ _{L^2((O\circ P)_*(\sqrt{\det G(y)}\,dy))}
+ \le 2\|F\|_{H^1(\mathbb R^3;E)}
+ \qquad(F\in H^1(\mathbb R^3;E)).
+\]
+The metric on the rotated graph is defined on $OV_y$ by
+$g_y^O(Ov,Ow)=g_y(v,w)$ for $v,w\in V_y$.
+\end{enumerate}
+\end{theorem}
+\uses{Lemmas~\ref{st:fd004-1:graph-time-weight} (constant),
+\ref{st:fd004-1:graph-evaluation} (order-$s$ trace),
+\ref{st:fd004-1:graph-h1-shear} ($H^1$ pullback),
+\ref{st:fd004-1:graph-flat-trace} (trace identity and half norm),
+\ref{st:fd004-1:graph-vertical-bounds} (vertical estimates),
+\ref{st:fd004-1:graph-area-density} (area density),
+\ref{st:fd004-1:graph-area-transfer} (pushforward of the trace), and
+\ref{st:fd004-1:graph-orthogonal} (orthogonal norm invariance);
+Lemma~\ref{st:fd004-1:real-sobolev} and
+Proposition~\ref{sc:fourier:hilbert-spaces}~(e) (first derivative norms);
+background item~\ref{st:fourier:bg-integration}(g) (chain rule);
+\mathlib{Real.pi_gt_three} (constant comparison).}
+\begin{proof}
+For (a), the Lipschitz hypothesis makes $\sigma$ continuous and Borel.
+Use Lemma~\ref{st:fd004-1:graph-evaluation} at the given $s>1/2$
+and $E$. Lemma~\ref{st:fd004-1:graph-time-weight} gives its stated constant.
+
+For (b), the given Lipschitz bound supplies the hypothesis of
+Lemma~\ref{st:fd004-1:graph-h1-shear} and of
+Lemma~\ref{st:fd004-1:graph-flat-trace} with the same $m,E,L,\sigma$.
+Apply the vertical bound of Lemma~\ref{st:fd004-1:graph-vertical-bounds}
+at the Borel height $\sigma$, in dimension $m=2$ for its $L^4$ clause.
+Taking fourth roots gives the first $L^4$ inequality. For the second,
+$S_3<4$, $1+L\ge1$ and $\pi>3$ by \mathlib{Real.pi_gt_three} give
+\[
+ 4S_3^3<256<25088\pi=C_{1/2}^4/4
+ \le \bigl(2^{-1/2}C_{1/2}(1+L)\bigr)^4 .
+\]
+
+For (c), the $C^1$ and metric hypotheses give $0<w\le2\sqrt2$ for
+$w=\sqrt{\det G}$ by Lemma~\ref{st:fd004-1:graph-area-density}.
+For a given $O$, take $Q=O\circ P$ and $U=F\circ O$.
+The columns of $DQ$ are $Ov_i$, so the rotated metric has
+entries $g_y^O(Ov_i,Ov_j)=G_{ij}(y)$ and area measure $Q_*(w\,dy)$.
+The map $Q$ is continuous and injective with continuous inverse
+$\operatorname{pr}_y\circ O^{-1}$ restricted to its image.
+Lemma~\ref{st:fd004-1:graph-orthogonal} gives $U\in H^1$ with
+$\|U\|_{H^1}=\|F\|_{H^1}$. For $b=T_\sigma U$, apply
+Lemma~\ref{st:fd004-1:graph-area-transfer} with $Q,w,B=2\sqrt2$
+and the $L^2$ estimate in (b) at $U$. This yields
+\[
+ \|b\circ Q^{-1}\|_{L^2(Q_*(w\,dy))}^2
+ \le 2\sqrt2\,\|b\|_2^2
+ \le 2\sqrt2\bigl(\|U\|_2^2+\|\partial_tU\|_2^2\bigr)
+ \le 4\|F\|_{H^1}^2 .
+\]
+The middle step is $2xy\le x^2+y^2$ for the two nonnegative
+norms and the last uses the gradient norm identity over the
+given scalar field. Take square roots and set $O=I$ for the first estimate.
+\end{proof}
+
+\begin{lemma}[Time representatives and gluing]
+\label{sc:fourier:time-representative}
+Let $\mathcal H$ be a separable real or complex Hilbert space and
+let $a,b\in\mathbb R$ with $a<b$. Use Lebesgue measure and Bochner
+$L^2$. For $f,g\in L^2((a,b);\mathcal H)$,
+$\partial_tf=g$ weakly means
+$\int_a^b f(t)\psi'(t)\,dt=-\int_a^b g(t)\psi(t)\,dt$ in
+$\mathcal H$ for every real $\psi\in C^\infty_c((a,b))$.
+\begin{enumerate}
+\item[(a)] If $\partial_tf=g$ weakly, there is exactly one
+continuous $\tilde f:[a,b]\to\mathcal H$ with $\tilde f=f$ a.e.
+For $a\le s\le t\le b$,
+\[
+ \tilde f(t)-\tilde f(s)=\int_s^t g(r)\,dr,\qquad
+ \|\tilde f(t)-\tilde f(s)\|_{\mathcal H}
+ \le(t-s)^{1/2}\|g\|_{L^2((s,t);\mathcal H)} .
+\]
+When $s=t$, both the integral and the right side are zero.
+\item[(b)] Let $a<c<b$ and set $I_1=(a,c)$, $I_2=(c,b)$.
+For $i=1,2$ let $f_i,g_i\in L^2(I_i;\mathcal H)$ satisfy
+$\partial_t f_i=g_i$ weakly. Let $f,g$ be the classes obtained
+by using $f_i,g_i$ on $I_i$. Then for every real
+$\psi\in C^\infty_c((a,b))$,
+\[
+ \int_a^b f\psi'\,dt+\int_a^b g\psi\,dt
+   =\bigl(\tilde f_1(c)-\tilde f_2(c)\bigr)\psi(c).
+\]
+In particular $\partial_tf=g$ weakly if and only if
+$\tilde f_1(c)=\tilde f_2(c)$.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions} (default cutoff);
+Remark~\ref{st:fourier:cutoff-choices} (scalar cutoff properties);
+Lemma~\ref{st:fourier:test-separation} (scalar tests on the interval);
+background items~\ref{st:fourier:bg-product-measure} (Borel versions),
+\ref{st:fourier:bg-bochner} (Bochner integral and linear maps),
+\ref{st:fourier:bg-integration}(c),(d),(g),(h)
+(Fubini, Cauchy--Schwarz and calculus);
+\mathlib{Real.volume_Ioo} and \mathlib{Real.volume_singleton}
+(lengths and null endpoints);
+\newline\mathlib{intervalIntegral.integral_add_adjacent_intervals}
+(additivity) and
+\newline\mathlib{intervalIntegral.integral_hasDerivAt_right}
+(derivative of a primitive).}
+\begin{proof}
+1. Since $\mathcal H$ is separable and complete, take Borel
+versions of the Lebesgue representatives by
+item~\ref{st:fourier:bg-product-measure}. They are strongly
+measurable by item~\ref{st:fourier:bg-bochner}. Extend by zero
+off $(a,b)$. Endpoints are null by \mathlib{Real.volume_singleton}.
+For $u=f,g$, Cauchy--Schwarz gives
+$\int_a^b\|u\|\le(b-a)^{1/2}\|u\|_2<\infty$, so both maps are
+Bochner integrable, also after multiplication by bounded tests
+or their bounded derivatives. Put
+$v(t)=\int_a^t g(r)\,dr$ on $[a,b]$. Additivity of the integral
+on the adjacent intervals from $a$ to $s$ and $s$ to $t$,
+the Bochner norm bound and Cauchy--Schwarz give
+\[
+ v(t)-v(s)=\int_s^t g,\qquad
+ \|v(t)-v(s)\|\le(t-s)^{1/2}\|g\|_{L^2((s,t);\mathcal H)} .
+\]
+For $s=t$, the integration set is empty and both sides of the
+bound vanish. The bound with the full $L^2$ norm gives continuity.
+For a real $\psi\in C^\infty_c((a,b))$, extend it smoothly by
+zero at the endpoints. The kernel
+$\mathbf 1_{\{r<t\}}g(r)\psi'(t)$ is jointly measurable with
+separable target and hence strongly measurable. Fubini applies
+on the finite Borel product since its integral of
+norm is at most $(b-a)\|\psi'\|_\infty\int_a^b\|g\|$.
+The fundamental theorem for $\psi$ gives
+\[
+ \int_a^b v(t)\psi'(t)\,dt
+ =\int_a^b g(r)\int_r^b \psi'(t)\,dt\,dr
+ =-\int_a^b g(r)\psi(r)\,dr .
+\]
+
+2. The function $h=f-v$ belongs to $L^2$, since $v$ is
+bounded on the finite interval, and satisfies
+$\int_a^b h\psi'=0$ for every test. If $\phi$ is a real test
+with $\int_a^b\phi=0$, extend $\phi$ by zero and put
+$\Psi(t)=\int_a^t\phi$. The extension is smooth, hence strongly
+measurable, continuous at each $t$ and integrable on each bounded
+interval. Thus \mathlib{intervalIntegral.integral_hasDerivAt_right}
+gives $\Psi'(t)=\phi(t)$. For every fixed $v_0\in\mathbb R$ the
+map $t\mapsto D\Psi(t)[v_0]=v_0\phi(t)$ is smooth, so
+item~\ref{st:fourier:bg-integration}(h) gives smoothness of $\Psi$.
+Since $\phi$ vanishes near both endpoints, $\Psi$ is zero
+near $a$ and equals the zero total integral near $b$.
+Testing with $\Psi$ gives $\int_a^b h\phi=0$.
+With $r=(b-a)/8>0$, the default cutoff
+$t\mapsto\chi((t-(a+b)/2)/r)$ is nonnegative, equals one on an
+interval of length $2r$, and has compact support in $(a,b)$ by
+Remark~\ref{st:fourier:cutoff-choices}. Its integral
+is finite and positive, so dividing by it gives a test $\phi_0$
+of integral one. Put $c_0=\int_a^b h\phi_0$. This integral is
+finite by Cauchy--Schwarz. Subtracting $(\int_a^b\phi)\phi_0$
+from an arbitrary test gives $\int_a^b (h-c_0)\phi=0$.
+
+3. For each member $e$ of a fixed countable dense subset of
+$\mathcal H$, pair with $e$. This bounded linear functional
+(with the inner-product convention of the text) commutes
+with the integral. The scalar function $\langle h-c_0,e\rangle$
+is $L^1$ by Cauchy--Schwarz and finite interval length.
+Lemma~\ref{st:fourier:test-separation} with $d=1$ and the scalar
+target implies it is zero a.e. Outside the union of these
+null sets, density and continuity in $e$ make $h(t)-c_0$
+orthogonal to every vector, so it is zero.
+Thus $\tilde f=c_0+v$ represents $f$ and has the properties
+of Step 1. Its uniqueness follows because any relatively open
+neighbourhood in $[a,b]$ has an interior subinterval of positive
+length. Two continuous functions equal a.e.\ cannot differ on
+such a neighbourhood, including at the endpoints.
+
+4. In (b) the representatives satisfy
+$\tilde f_1(t)=\tilde f_1(c)-\int_t^c g_1$ on $[a,c]$ and
+$\tilde f_2(t)=\tilde f_2(c)+\int_c^t g_2$ on $[c,b]$ by (a).
+Fubini on the two time triangles is justified by the bound
+of Step 1 with $\int_a^c\|g_1\|$ and $\int_c^b\|g_2\|$, respectively.
+Using $\psi(a)=\psi(b)=0$, one obtains
+\[
+ \begin{aligned}
+ \int_a^c f_1\psi'
+ &=\tilde f_1(c)\psi(c)-\int_a^c g_1(r)\int_a^r\psi'(t)\,dt\,dr
+ =\tilde f_1(c)\psi(c)-\int_a^c g_1\psi,\\
+ \int_c^b f_2\psi'
+ &=-\tilde f_2(c)\psi(c)+\int_c^b g_2(r)\int_r^b\psi'(t)\,dt\,dr
+ =-\tilde f_2(c)\psi(c)-\int_c^b g_2\psi .
+ \end{aligned}
+\]
+Add the identities. With $r_c=\min(c-a,b-c)/4>0$, the real test
+$\psi(t)=\chi((t-c)/r_c)$ has $\psi(c)=1$ and support in $(a,b)$.
+Using this test proves the necessary
+condition for the weak identity; equality of the endpoint values
+makes the right side zero for every test, proving sufficiency.
+\end{proof}

@@ -1,0 +1,514 @@
+\subsection{A fixed atlas for smooth restarts}
+\label{st:mixed-coordinates:fixed-restart:subsection}
+
+\begin{remark}[Background results]
+\label{st:mixed-coordinates:fixed-restart:background}
+Use real finite-dimensional Euclidean targets, restricted Borel volume
+or its completion, and the ordered array norms of
+Definition~\ref{st:mixed-coordinates:fill-def}. In product integrals
+use jointly Borel representatives.
+\begin{enumerate}
+\item Every $U\in H^2(\mathbb R^3)$ has a unique continuous bounded
+representative, with supremum bounded by a constant times its
+$H^2$ norm. For every $U\in H^1(\mathbb R^3)$,
+$\|U\|_6\le S\|DU\|_2$ with a numerical $S$. For $U\in H^2$,
+$\|D^2U\|_2=\|\Delta U\|_2$ with ordered derivative slots.
+Proved in Lemma~\ref{st:fm204-1:whole-space-norms}.
+\item For $1\le p<\infty$, $U\in W^{1,p}_{\rm loc}(\mathbb R^3)$
+and $\partial_\ell U\in L^p(\mathbb R^3)$,
+\[
+ Q_dU=\frac{U(\cdot+d e_\ell)-U}{d},\quad d\ne0,
+ \qquad \|Q_d U\|_p\le\|\partial_\ell U\|_p .
+\]
+For $U\in L^1_{\rm loc}(\mathbb R^3)$, the same $Q_dU$ converges to
+$\partial_\ell U$ in distributions as $d\to0$. Proved in
+Lemma~\ref{st:fm204-1:difference-quotients}.
+\item Let $X$ be a nonempty complete metric space, $c$ a
+nonnegative real number with $c<1$, and $f:X\to X$ a
+$c$-Lipschitz map. The last two conditions give
+\mathlib{ContractingWith} for $c$ and $f$.
+Mathlib \mathlib{ContractingWith.fixedPoint} gives a point in $X$,
+\mathlib{ContractingWith.fixedPoint_isFixedPt} shows it is fixed,
+and \mathlib{ContractingWith.fixedPoint_unique} identifies every
+fixed point with it. Use $X=\mathbb R^3$ with the Euclidean metric.
+
+Let $O\subset\mathbb R^3$ be open, $F:O\to\mathbb R^3$ smooth
+and $z\in O$ with $DF(z)$ invertible. There are open neighbourhoods
+$U\subset O$ of $z$ and $V\subset\mathbb R^3$ of $F(z)$ on which
+$F|_U:U\to V$ is bijective with smooth inverse. Proved in
+Lemma~\ref{st:xb-010:smooth-local-inverse} with $q=3$.
+\item Let $H$ be a Hilbert space over $\mathbb K\in\{\mathbb R,\mathbb C\}$.
+For $u_\bullet:\mathbb N\to H$ and $u\in H$, write $u_n\rightharpoonup u$
+if $\langle u_n,h\rangle\to\langle u,h\rangle$ in $\mathbb K$ for
+every $h\in H$, with the pairing linear in the second slot.
+Mathlib \mathlib{inner_conj_symm} gives
+$\overline{\langle h,u\rangle}=\langle u,h\rangle$.
+If $a_n\to a$ in $\mathbb K$, continuity of conjugation
+(\mathlib{RCLike.continuous_conj}) gives $\bar a_n\to\bar a$.
+Applying this in each direction identifies the two slot conventions.
+
+Given a real $B$ such that $\|u_n\|_H\le B$ for all $n$, apply
+Lemma~\ref{st:fm010-1:weak-subsequence}(i) to $H,u_\bullet,B$.
+It gives a strictly increasing $\sigma:\mathbb N\to\mathbb N$ and
+$u\in H$ with $u_{\sigma(n)}\rightharpoonup u$ and $\|u\|_H\le B$.
+For a sequence $u_n$ already weakly converging to $u$, use its
+given bound or obtain a real bound $M$ with $\|u_n\|_H\le M$
+from Lemma~\ref{st:xp-s135:weak-norm-bound}. Apply
+Lemma~\ref{st:fm010-1:weak-subsequence}(ii) to the whole sequence
+with this bound and limit to get $\|u\|_H\le\liminf_n\|u_n\|_H$
+in $\mathbb R$. Given a bounded $\mathbb K$-linear map $A:H\to H'$
+to a Hilbert space over the same field, part (iii) applied with
+that bound gives $Au_n\rightharpoonup Au$. For an extracted
+subsequence the bound in parts (ii) and (iii) is $B$.
+
+For the real coordinate application, let $J$ be a finite index
+set of fixed chart images $D_j\subset\mathbb R^3$, with $D_j$ open,
+and take $\mu_j=\lambda|_{D_j}$ as a measure on $\mathbb R^3$
+for one choice of Borel volume $\lambda$ or its completion.
+Let $E_j=\mathbb R^{m_j}$ with ordered
+Euclidean slots for $m_j\in\mathbb N$, and use the real Hilbert space
+$H=\prod_{j\in J}L^2(\mu_j;E_j)$ of a.e.\ classes. Each factor
+is an inner product space by \mathlib{MeasureTheory.L2.innerProductSpace}
+for the real inner product space $E_j$. For $u,v$ in that factor,
+the pairing is $\int\langle u(x),v(x)\rangle\,d\mu_j(x)$ by
+\mathlib{MeasureTheory.L2.inner_def}, with integrability by
+\mathlib{MeasureTheory.L2.integrable_inner}. It is complete by
+\mathlib{MeasureTheory.Lp.instCompleteSpace} since $E_j$ is
+complete and the exponent satisfies $1\le2$. Equip the product
+with the $\mathsf{PiLp}$ structure at exponent $2$.
+For the finite index type $J$, \mathlib{PiLp.innerProductSpace}
+gives its inner product and \mathlib{PiLp.inner_apply} identifies
+it as the sum of factor pairings. The complete factors give
+completeness by \mathlib{PiLp.completeSpace}. For every $v\in H$,
+\[
+ \|v\|_H=\Big(\sum_{j\in J}\|v_j\|_{L^2(\mu_j;E_j)}^2\Big)^{1/2},
+ \qquad
+ \|v\|_H\le\sum_{j\in J}\|v_j\|_{L^2(\mu_j;E_j)}
+ \le\sqrt{|J|}\,\|v\|_H .
+\]
+The identity is \mathlib{PiLp.norm_eq_of_L2}. For the lower comparison
+square the sum and discard its nonnegative cross terms. For the upper
+one use \mathlib{Real.sum_mul_le_sqrt_mul_sqrt} on the full finite
+index set with the factor $1$ in each slot. The empty product has
+only the zero vector, with all sums zero. If $\|u_{n,j}\|_{L^2(\mu_j;E_j)}
+\le B_j$ for all $n,j$ with $B_j\ge0$, use the common real bound
+$B=(\sum_{j\in J}B_j^2)^{1/2}$ in part (i), since each squared norm
+is at most $B_j^2$.
+
+For $j\in J$ and Borel $V\subset D_j$, let
+$A_{j,V}:H\to L^2(\mu_j|_V;E_j)$ send a tuple to the class of its
+$j$th component for the measure $\mu_j|_V$.
+By \mathlib{MeasureTheory.Measure.restrict_le_self},
+$\mu_j|_V\le\mu_j$. This preserves a.e.\ equality by
+\mathlib{MeasureTheory.ae_mono} and preserves $L^2$ membership by
+\mathlib{MeasureTheory.MemLp.mono_measure}.
+With the same underlying measurable space for the two measures,
+addition and scalar multiplication act on the representatives
+by \mathlib{MeasureTheory.Lp.coeFn_add} and
+\mathlib{MeasureTheory.Lp.coeFn_smul}. Thus $A_{j,V}$ is real linear.
+The norm formula
+\mathlib{MeasureTheory.Lp.norm_def} and monotonicity
+\mathlib{MeasureTheory.eLpNorm_mono_measure} give
+\[
+  \|A_{j,V}v\|_{L^2(\mu_j|_V;E_j)}
+  \le \|v_j\|_{L^2(\mu_j;E_j)}\le\|v\|_H.
+\]
+The seminorms in the first comparison are finite by
+\mathlib{MeasureTheory.Lp.eLpNorm_ne_top},
+so passing to real norms preserves the inequality. The target is
+Hilbert by the same $L^2$ instances, so part (iii) applies to
+$A_{j,V}$ and $u_{\sigma(n)}\rightharpoonup u$ with bound $B$.
+It gives $A_{j,V}u_{\sigma(n)}\rightharpoonup A_{j,V}u$, including
+for $V=D_j$. Part (ii) in the target gives
+\[
+  \|A_{j,V}u\|\le\liminf_n\|A_{j,V}u_{\sigma(n)}\|,
+\]
+since $\|A_{j,V}u_{\sigma(n)}\|\le B$. For $u_n\rightharpoonup u$
+on the whole sequence, use the whole sequence and its bound $M$
+in these two applications.
+
+On a measure space $(X,\mathcal A,\mu)$, for a sequence of measurable
+$F_n:X\to[0,\infty]$ with $F_m(x)\le F_n(x)$ for every $x$ and $m\le n$,
+the extended nonnegative integrals satisfy
+\[
+ \int_X \sup_n F_n\,d\mu=\sup_n\int_X F_n\,d\mu .
+\]
+Mathlib \mathlib{MeasureTheory.lintegral_iSup}.
+In particular, for $F:X\to[0,\infty]$ measurable and measurable
+$D_n$ increasing to $D$, take $F_n=\mathbf1_{D_n}F$ (zero off $D_n$).
+These functions increase everywhere to $\mathbf1_D F$, and
+\mathlib{MeasureTheory.lintegral_indicator} identifies each
+integral with the integral for the corresponding restricted measure.
+\item For real arrays $A,B$ indexed by the same finite set,
+$|\sum_i A_i B_i|\le |A||B|$ in the Euclidean array norm.
+Proved in Lemma~\ref{st:xb-204:finite-schwarz}.
+
+On a measure space $(X,\mathcal A,\mu)$ let
+$p,q,r\in[1,\infty]$ satisfy $1/r=1/p+1/q$ with $1/\infty=0$.
+For measurable $f,g:X\to\mathbb R$ with finite $L^p(\mu)$
+and $L^q(\mu)$ norms, respectively, the product defines an
+$L^r(\mu)$ class and satisfies
+$\|fg\|_r\le\|f\|_p\|g\|_q$. Proved in
+Lemma~\ref{st:fm010-1:holder} with $N=2$.
+For measurable real Euclidean arrays $A,B$ on $X$ with the
+same respective norm bounds, apply this to $f=|A|$ and $g=|B|$.
+If a real Euclidean array $D$ on $X$ is a.e.\ strongly measurable
+and $|D|\le |A||B|$ a.e., \mathlib{MeasureTheory.MemLp.mono}
+gives its $L^r$ membership. The inequality for the extended
+seminorms of $D$ and $|A||B|$ follows from
+\mathlib{MeasureTheory.eLpNorm_mono_ae}. Taking real values
+of these finite seminorms by \mathlib{MeasureTheory.Lp.norm_def}
+gives $\|D\|_r\le\|A\|_p\|B\|_q$.
+
+For $s,t\ge0$, the algebraic inequality $st\le(s^2+t^2)/2$
+follows from $s^2+t^2-2st=(s-t)^2\ge0$.
+On $(X,\mathcal A,\mu)$, let $f_n:X\to[0,\infty]$ be measurable
+for every $n\in\mathbb N$. Then
+\[
+ \int_X\liminf_n f_n\,d\mu\le\liminf_n\int_X f_n\,d\mu
+\]
+in the extended nonnegative reals by
+\mathlib{MeasureTheory.lintegral_liminf_le}, with the countably
+generated filter $\operatorname{atTop}$ on $\mathbb N$.
+For nonnegative real inputs take $f_n$ to be their
+extended nonnegative values.
+
+Let $E$ be a real Euclidean array space and $F_n,F:X\to E$,
+with $F_n$ a.e.\ strongly measurable for every $n$. Suppose
+$B:X\to\mathbb R$ is integrable, $|F_n|\le B$ a.e.\ for each $n$,
+and $F_n(x)\to F(x)$ for a.e.\ $x$. Then
+$\int_X F_n\,d\mu\to\int_X F\,d\mu$ for the Bochner integrals by
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+For $L^2$ convergence after multiplication by cutoffs tending to one
+use Lemma~\ref{st:xb-204:l2-cutoffs}.
+
+Let $(X,\mathcal A,\mu)$ and $(Y,\mathcal B,\nu)$ be
+measure spaces with s-finite measures, meaning countable sums
+of finite measures. Use the product measurable structure and
+the product measure $\mu\times\nu$. The restricted Borel volumes
+in the applications are $\sigma$-finite, hence s-finite.
+For $f:X\times Y\to[0,\infty]$ a.e.\ measurable for the
+product measure, its extended nonnegative integral is the
+iterated integral first in $y$, by \mathlib{MeasureTheory.lintegral_prod},
+and first in $x$, by \mathlib{MeasureTheory.lintegral_prod_symm}.
+If $f$ is measurable for the product measurable structure,
+the inner $y$ and $x$ integrals are measurable functions of
+$x$ and $y$, respectively, by \mathlib{Measurable.lintegral_prod_right'}
+and \mathlib{Measurable.lintegral_prod_left'}.
+
+For $f:X\times Y\to E$ Bochner integrable for $\mu\times\nu$,
+with $E$ a real Euclidean array space, the $y$ slices are
+integrable for $\mu$-a.e.\ $x$ and the $x$ slices for
+$\nu$-a.e.\ $y$ by \mathlib{MeasureTheory.Integrable.prod_right_ae}
+and \mathlib{MeasureTheory.Integrable.prod_left_ae}.
+The joint integral equals either iterated integral by
+\mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm}. Here integrability
+includes a.e.\ strong measurability and finiteness of the integral
+of the length.
+\item For real normed spaces $E,F,G$, let $x\in E$ and let
+$c,d:E\to\mathbb R$ have Fr\'echet derivatives $C,D$ at $x$.
+The product has derivative $c(x)D+d(x)C$ by \mathlib{HasFDerivAt.mul}.
+For $f:E\to F$ with derivative $A$ at $x$ and $g:F\to G$
+with derivative $B$ at $f(x)$, the derivative of $g\circ f$ at $x$
+is $B\circ A$ by \mathlib{HasFDerivAt.comp}. On open domains
+these rules apply at interior points to the local maps. For
+products of array components, apply the scalar product rule
+to each product of entries.
+
+Let $E,F$ be finite-dimensional real Euclidean spaces,
+$z,d\in E$, and let $U$ be a $C^1$ map to $F$ on an open set
+containing $\{z+td:0\le t\le1\}$. Then the integrand below
+is interval integrable for Lebesgue measure and
+\[
+ U(z+d)-U(z)=\int_0^1 DU(z+td)d\,dt .
+\]
+Proved in Lemma~\ref{st:xb-077:segment}, extending by zero
+off the open set to obtain a total map with the same derivatives
+on the segment. The norm of this integral is at most the integral
+of the norm by \mathlib{intervalIntegral.norm_integral_le_integral_norm}
+with $0\le1$.
+
+For an open $O\subset\mathbb R^d$, $d\ge1$, let $T$ be a
+real distribution in the sense of
+Lemma~\ref{st:fm204-1:distribution-product}. For
+$c\in C^\infty(O;\mathbb R)$ and $1\le i\le d$,
+$\partial_i(cT)=(\partial_ic)T+c\partial_iT$.
+Proved in Lemma~\ref{st:fm204-1:distribution-product}.
+
+On $E=\mathbb R^3$ with Borel volume, an additive Haar measure,
+let $S\subset E$ be Borel, $F:E\to E$ injective on $S$, and
+$A(x):E\to E$ a continuous linear map giving the Fr\'echet
+derivative of $F$ within $S$ at each $x\in S$. For $G:E\to[0,\infty]$
+the extended nonnegative integrals satisfy
+\[
+ \int_{F(S)}G(y)\,dy=\int_S |\det A(x)|G(F(x))\,dx ,
+\]
+where the determinant factor is embedded in $[0,\infty]$.
+Mathlib\newline
+{\footnotesize\mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul}}.
+For a $C^1$ diffeomorphism $F:U\to V$ of open subsets of $E$,
+take $S=U$, extend $F$ and $G$ by zero off their domains, and use
+\mathlib{HasFDerivAt.hasFDerivWithinAt} to take $A=DF$ on $U$.
+Then $F(U)=V$. For completed volume the same substitution with
+Lebesgue-measurable $G:V\to[0,\infty]$ is proved in
+Lemma~\ref{st:fm010-1:completed-substitution}.
+
+Let $E$ be a real Euclidean array space and $a\le b$ in $\mathbb R$.
+For $u,v:\mathbb R\to E$, assume that $u$ is continuous on
+$[a,b]$, that its derivative within $(t,\infty)$ at every
+$t\in(a,b)$ is $v(t)$, and that $v$ is interval integrable from
+$a$ to $b$ for Lebesgue measure. Then $\int_a^b v=u(b)-u(a)$
+by\newline
+{\footnotesize\mathlib{intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le}}.
+A continuous derivative on $[a,b]$ is interval integrable by
+\mathlib{ContinuousOn.intervalIntegrable_of_Icc} for Lebesgue volume.
+For integration by parts let $f,\varphi,f_1,\varphi_1:\mathbb R\to
+\mathbb R$, assume $f,\varphi$ have derivatives $f_1,\varphi_1$
+within $[a,b]$ at every point of $[a,b]$, and assume
+$f_1,\varphi_1$ are interval integrable for Lebesgue measure. Then
+\[
+ \int_a^b f_1\varphi
+ = f(b)\varphi(b)-f(a)\varphi(a)-\int_a^b f\varphi_1 .
+\]
+Use real multiplication in\newline
+{\footnotesize\mathlib{intervalIntegral.integral_mul_deriv_eq_deriv_mul_of_hasDerivWithinAt}}
+with $u=\varphi$ and $v=f$. If $a=b$, both integrals and the
+endpoint difference vanish.
+
+The function $\operatorname{smoothTransition}:\mathbb R\to\mathbb R$
+is \mathlib{Real.smoothTransition}. It is smooth by
+\mathlib{Real.smoothTransition.contDiff}, lies in $[0,1]$ by
+\mathlib{Real.smoothTransition.nonneg} and
+\mathlib{Real.smoothTransition.le_one}, and equals zero for $t\le0$
+and one for $1\le t$ by \mathlib{Real.smoothTransition.zero_of_nonpos}
+and \mathlib{Real.smoothTransition.one_of_one_le}.
+
+For a finite index type $J$ with decidable equality, let
+$A\in\mathbb R^{J\times J}$ be symmetric. It is Hermitian since
+real conjugation is the identity. Mathlib
+\mathlib{Matrix.IsHermitian.eigenvectorBasis} gives an orthonormal
+basis $(v_j)_{j\in J}$ of the real Euclidean space indexed by $J$.
+The corresponding real eigenvalues $\lambda_j$ are
+\mathlib{Matrix.IsHermitian.eigenvalues}, and $Av_j=\lambda_jv_j$
+by \mathlib{Matrix.IsHermitian.mulVec_eigenvectorBasis}.
+\item On a connected component $M_0$ with a smooth Riemannian
+metric $g$, take continuous paths $c:[0,1]\to M_0$ joining the
+two given points. Use a finite subdivision of $[0,1]$ into
+closed $C^1$ pieces with continuous one-sided velocities at their
+endpoints. Integrate $|\dot c|_g$ for Lebesgue measure, assigning
+speed zero at the subdivision points. Any other values there
+give the same integral since the finite set is null. The infimum
+of these lengths is a finite metric inducing the manifold topology,
+and for completeness in this metric its closed balls are compact.
+Proved in Proposition~\ref{st:geometry:riemannian-distance}.
+In a complete metric space a totally bounded set has totally
+bounded closure by \mathlib{TotallyBounded.closure}. The closure
+is complete by \mathlib{IsClosed.isComplete}, so it is compact by
+\mathlib{isCompact_iff_totallyBounded_isComplete}.
+For a finite-dimensional real normed space,
+\mathlib{FiniteDimensional.proper_real} gives properness and
+\mathlib{ProperSpace.isCompact_closedBall} gives compactness of
+each closed ball. A bounded set is contained in a closed ball
+centered at zero by \mathlib{Metric.isBounded_iff_subset_closedBall}.
+That ball is totally bounded by \mathlib{IsCompact.totallyBounded},
+and \mathlib{TotallyBounded.subset} gives total boundedness of the set.
+For compact sets in $\mathbb R^3$, boundedness follows from
+\mathlib{IsCompact.isBounded}. Enlarge the enclosing closed ball
+to an open ball of positive radius $r$. Its volume is
+$4\pi r^3/3$ by \mathlib{EuclideanSpace.volume_ball_fin_three},
+so compact sets have finite volume. A continuous real function
+on a nonempty compact set attains its maximum there by
+\mathlib{IsCompact.exists_isMaxOn}. In particular a continuous
+array length is bounded there, with bound zero on the empty set.
+\item Let $I\subset\mathbb R$ be a bounded interval, $U\subset\mathbb R^3$
+open, $m\ge1$ an integer, and $G:I\times U\to\mathbb R^m$ jointly
+Borel measurable. For each $s$ use the extended size
+$\|G(s,\cdot)\|_{2,U}=(\int_U|G(s,x)|^2\,dx)^{1/2}$ and set
+$M=\int_I\|G(s,\cdot)\|_{2,U}\,ds$ as an extended nonnegative integral.
+If $M<\infty$, $G(\cdot,x)$ is integrable for a.e.\ $x\in U$.
+Its pointwise Bochner integrals, with value zero at nonintegrable
+sections, define a class of norm at most $M$ in $L^2(U;\mathbb R^m)$.
+Proved in Lemma~\ref{st:fm204-1:time-integral}.
+\end{enumerate}
+\end{remark}
+\uses{Definition~\ref{st:mixed-coordinates:fill-def} (array norms);
+Lemmas~\ref{st:fm204-1:whole-space-norms},
+\ref{st:fm204-1:difference-quotients},
+\ref{st:fm204-1:distribution-product} and~\ref{st:fm204-1:time-integral}
+(items (1),(2),(6),(8));
+Lemma~\ref{st:xb-010:smooth-local-inverse} (item (3));
+Lemma~\ref{st:fm010-1:weak-subsequence}(i)--(iii)
+(subsequence, lower limit and bounded maps) and
+Lemma~\ref{st:xp-s135:weak-norm-bound} (bound for a weakly convergent
+sequence) in item (4);
+Lemmas~\ref{st:xb-204:finite-schwarz},
+\ref{st:fm010-1:holder} and~\ref{st:xb-204:l2-cutoffs} (item (5));
+Lemmas~\ref{st:xb-077:segment} and
+\ref{st:fm010-1:completed-substitution} (item (6));
+Proposition~\ref{st:geometry:riemannian-distance} (item (7)).
+The remaining facts use the mathlib declarations in the items.}
+
+\begin{lemma}[Finite Euclidean contraction]
+\label{st:xb-204:finite-schwarz}
+Let $J$ be a finite index set and let $A,B:J\to\mathbb R$.
+With $|A|=(\sum_{j\in J}A_j^2)^{1/2}$ and the same convention
+for $B$, one has $|\sum_{j\in J}A_jB_j|\le |A||B|$.
+\end{lemma}
+\uses{\mathlib{Real.sum_mul_le_sqrt_mul_sqrt}
+(finite Cauchy--Schwarz).}
+\begin{proof}
+Take the full finite set of $J$ in
+\mathlib{Real.sum_mul_le_sqrt_mul_sqrt} first with $(A,B)$
+and then with $(-A,B)$. The two conclusions are
+\[
+ \sum_{j\in J}A_jB_j\le |A||B|,
+ \qquad
+ -\sum_{j\in J}A_jB_j
+   \le \Big(\sum_{j\in J}(-A_j)^2\Big)^{1/2}|B|=|A||B|.
+\]
+The absolute value is the maximum of the two left sides.
+For empty $J$ both sides are zero.
+\end{proof}
+
+\begin{lemma}[$L^2$ convergence for bounded cutoffs]
+\label{st:xb-204:l2-cutoffs}
+Let $(X,\mathcal A,\mu)$ be a measure space, $E$ a finite-dimensional
+real Euclidean space and $f:X\to E$ an a.e.\ strongly measurable
+representative of an $L^2(\mu;E)$ class. Let
+$\eta_n:X\to\mathbb R$ be measurable for every $n\in\mathbb N$,
+with $0\le\eta_n\le1$ a.e.\ and $\eta_n(x)\to1$ for a.e.\ $x$.
+Then $\eta_n f$ defines an $L^2(\mu;E)$ class for every $n$, and
+$\|\eta_n f-f\|_{L^2(\mu;E)}\to0$.
+\end{lemma}
+\uses{\mathlib{Measurable.stronglyMeasurable} and
+\mathlib{Continuous.comp_aestronglyMeasurable} (measurability);
+\mathlib{MeasureTheory.AEStronglyMeasurable.fun_smul} (products).
+\par\noindent
+\mathlib{MeasureTheory.MemLp.mono} and
+\mathlib{MeasureTheory.memLp_two_iff_integrable_sq_norm} (integrability).
+\par\noindent
+\mathlib{MeasureTheory.L2.inner_def} and
+\mathlib{real_inner_self_eq_norm_sq} ($L^2$ norm).
+\par\noindent
+\mathlib{MeasureTheory.MemLp.coeFn_toLp} and
+\mathlib{MeasureTheory.Lp.coeFn_sub} (classes and subtraction).
+\par\noindent
+\mathlib{MeasureTheory.integral_congr_ae} (representatives).
+\par\noindent
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}
+(scalar limit).\par\noindent
+\mathlib{Real.continuous_sqrt} (square root).}
+\begin{proof}
+Each $\eta_n$ is strongly measurable by
+\mathlib{Measurable.stronglyMeasurable} for the second countable
+Borel target $\mathbb R$. The map $t\mapsto t-1$ is continuous.
+By \mathlib{Continuous.comp_aestronglyMeasurable}, the composition
+$\eta_n-1$ is a.e.\ strongly measurable.
+\par\noindent
+Apply
+\mathlib{MeasureTheory.AEStronglyMeasurable.fun_smul} with these
+scalars and $f$. The products $\eta_n f$ and
+$h_n=(\eta_n-1)f$ are therefore a.e.\ strongly measurable.
+Their lengths are bounded by $|f|$ a.e., since
+$|\eta_n|\le1$ and $|\eta_n-1|\le1$ there. Thus they define
+$L^2$ classes by \mathlib{MeasureTheory.MemLp.mono}.
+
+Put $H_n=|h_n|^2$ and $B=|f|^2$. The squared norm is continuous,
+so both functions are a.e.\ strongly measurable by
+\mathlib{Continuous.comp_aestronglyMeasurable}.
+\par\noindent
+\mathlib{MeasureTheory.memLp_two_iff_integrable_sq_norm} applied to
+$f$ and $h_n$ gives integrability of $B$ and $H_n$, respectively.
+We have
+\[
+ 0\le H_n(x)=|\eta_n(x)-1|^2|f(x)|^2\le B(x)\quad\text{a.e.},
+ \qquad H_n(x)\longrightarrow0\quad\text{a.e.}
+\]
+The bound holds for every $n$ and the convergence holds wherever
+$\eta_n(x)\to1$. Apply the scalar theorem\newline
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}
+to the real $H_n$ with this $B$ and limit zero to get
+$\int_X H_n\,d\mu\to0$.
+
+By \mathlib{MeasureTheory.Lp.coeFn_sub} and
+\mathlib{MeasureTheory.MemLp.coeFn_toLp}, the representative of
+the difference class agrees a.e.\ with $\eta_n f-f=h_n$.
+Pair that class with itself in \mathlib{MeasureTheory.L2.inner_def}.
+Use \mathlib{real_inner_self_eq_norm_sq} on the class and on each
+value $h_n(x)$, and \mathlib{MeasureTheory.integral_congr_ae} on
+the representatives, to obtain
+\[
+ \|\eta_n f-f\|_{L^2(\mu;E)}^2=\int_X H_n\,d\mu .
+\]
+The norms are nonnegative, so \mathlib{Real.continuous_sqrt}
+gives convergence of the norms to zero.
+\end{proof}
+
+\begin{lemma}[Whole-space Sobolev and Hessian bounds]
+\label{st:fm204-1:whole-space-norms}
+For every finite-dimensional real Euclidean array space $E$,
+use the unweighted integer Sobolev classes of
+Definition~\ref{st:weighted:spaces}(2). Each
+$U\in H^2(\mathbb R^3;E)$ has a unique bounded continuous
+representative, with supremum at most
+$c_{3,2}(\|U\|_2^2+2\|DU\|_2^2+\|D^2U\|_2^2)^{1/2}$,
+and satisfies $\|D^2U\|_2=\|\Delta U\|_2$.
+Each $U\in H^1(\mathbb R^3;E)$ satisfies $\|U\|_6\le S_3\|DU\|_2$
+with the numerical $S_3$ of Theorem~\ref{sc:fourier:sobolev-three}.
+Use the ordered derivative arrays and Lebesgue measure.
+\end{lemma}
+\uses{Definitions~\ref{st:weighted:spaces}(2) (unweighted classes),
+\ref{st:elliptic:conventions}(1)--(5) (Borel versions, weak tests and $S$)
+and~\ref{st:fourier:Hs-def} (Fourier realization);
+Theorem~\ref{sc:fourier:plancherel}(a),(c) (norm and symbols);
+Proposition~\ref{sc:fourier:embedding}(a) ($d=3,s=2$ and $c_{3,2}$);
+Lemma~\ref{st:elliptic:H1-L6} (homogeneous bound for $H^1$).}
+\begin{proof}
+For the empty array only the zero map occurs and all sizes vanish.
+Otherwise use orthonormal coordinates in $E$. By
+Definition~\ref{st:elliptic:conventions}(1),(2), take Borel
+versions of $U$ and its weak derivatives. Passing from completed
+volume to Borel volume preserves their norms and real weak tests.
+The isometric real inclusion $\iota:E\to E_{\mathbb C}$,
+$u\mapsto u+i0$, commutes with these tests by (2).
+For $U\in H^2$ put $H=\mathcal F[\iota U]$, using the bounded
+complex-linear map on Borel-volume $L^2$ classes of
+Theorem~\ref{sc:fourier:plancherel}(a) at $d=3$ with the
+finite-dimensional complex target $E_{\mathbb C}$.
+All weak partials through order two are in $L^2$, so (c) with
+$m=2$ gives $a_3^2H\in L^2$ and, for $1\le i,j\le3$,
+\[
+ \mathcal F[\iota\partial_j U]=2\pi\mathrm i\xi_j H,\qquad
+ \mathcal F[\iota\partial_{ij} U]=-4\pi^2\xi_i\xi_j H .
+\]
+These are class identities, so the finite list holds off one
+null set for any chosen representatives. By linearity the symbol
+for $\Delta U$ is $-4\pi^2|\xi|^2$. By isometry and finite summation,
+\[
+ \begin{aligned}
+ \|DU\|_2^2&=4\pi^2\int_{\mathbb R^3}|\xi|^2|H(\xi)|^2\,d\xi,\\
+ \|D^2U\|_2^2
+ &=(2\pi)^4\int_{\mathbb R^3}\sum_{i,j}\xi_i^2\xi_j^2|H(\xi)|^2\,d\xi
+   =\|\Delta U\|_2^2 .
+ \end{aligned}
+\]
+Indeed the ordered sum is $|\xi|^4$, and each integrand is
+integrable by the multiplier identities. Expanding
+$a_3^4=(1+4\pi^2|\xi|^2)^2$ now gives
+\[
+ \|a_3^2H\|_2^2=\|U\|_2^2+2\|DU\|_2^2+\|D^2U\|_2^2 .
+\]
+Definition~\ref{st:weighted:spaces}(2) identifies $U$ with an
+element of real Fourier $H^2$. Its realization in
+Definition~\ref{st:fourier:Hs-def}(2),(3) is $H$ since applying
+$\mathcal F^{-1}$ to that realization gives $[\iota U]$.
+Proposition~\ref{sc:fourier:embedding}(a) applies with $d=3$,
+$s=2>3/2$ and $c_{3,2}$ finite by its extended integral criterion.
+It gives the claimed bound and uniqueness of the continuous
+representative. Finally, for $U\in H^1$, $U$ and its first weak
+partials are square integrable. This is the membership condition
+in Definition~\ref{st:elliptic:conventions}(3), so
+Lemma~\ref{st:elliptic:H1-L6} with real target $E$ gives the
+gradient bound with $S=S_3$ by part (5) of that definition.
+\end{proof}

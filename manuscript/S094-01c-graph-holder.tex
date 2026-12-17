@@ -1,0 +1,537 @@
+\begin{lemma}[Initial H\"older control on the maximal graph]
+\label{st:fd094-1:graph-holder}
+Take a chart with a buffered maximal graph as in
+Definition~\ref{st:fd094-1:graph-input}. Then there is $C>0$, depending only on $H_0,M_0,M_1$ and the
+fixed numerical witness $C_{\rm H}$, such that
+$\|Df\|_{C^{0,1/2}(B_{1/3})}\le C(\eta+a)$ at every $r$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd094-1:maximal-equation} (differentiated equation),
+\ref{st:fd094-1:integrand} (source bound),
+\ref{st:fm010-1:compact-integrals}(a) (weak testing) and
+\ref{st:fm094-1:interior-holder} (interior estimate),
+\ref{st:fm014-1:polar} (finite volume);
+\mathlib{FiniteDimensional.proper_real}, \mathlib{isCompact_closedBall}
+and \mathlib{IsCompact.exists_isMaxOn} (boundedness on the input ball).}
+\begin{proof}
+Fix $r$ including either cap. The graph is smooth, spacelike
+and maximal by its defining fields,
+so use the equation for $q_j$ in
+Lemma~\ref{st:fd094-1:maximal-equation} with
+$Q_j=e_j^{\rm sp}L_v-L_{pv}q_j-L_{pz^j}$. Its Euclidean
+supremum is at most $Ca$ by the explicit model derivative bounds
+and $|q_j|\le1/4$. For each compact smooth real test $\phi$
+on $B_{11/32}$, apply the compact-integral identity to the
+components of $(L_{pp}Dq_j-Q_j)\phi$. Their divergences integrate
+to zero, giving the weak equation with $dz$. The coefficient
+is smooth, symmetric and within the required distance of $I$.
+The closure of $B_{11/32}$ lies inside the smooth graph ball,
+so $q_j,Dq_j$ are bounded there and their classical gradient
+is the weak gradient by compact integration. The volume is
+finite and $\|q_j\|_2\le |B_{11/32}|^{1/2} H_0(\eta+a)$ by the
+slope bound. Use the interior estimate with output $B_{1/3}$,
+unknown $q_j$ and source $Q_j$, then sum over $j$.
+\end{proof}
+
+\begin{lemma}[Higher maximal graph estimates]
+\label{st:fd094-1:graph-jets}
+Take a chart with a buffered maximal graph as in
+Definition~\ref{st:fd094-1:graph-input}.
+For each integer $d\ge2$ there is $C_d>0$ depending only on
+$d,\tau,H_0$ and $M_0,\ldots,M_d$ such that
+\[
+ \|f(r,\cdot)-r\|_{C^{d,1/2}(B_{1/4})}\le C_d b
+ \qquad(0\le r\le s).
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd094-1:graph-holder} (initial slope),
+\ref{st:fd094-1:integrand} and \ref{st:fd094-1:maximal-equation}
+(coefficient and source),
+\ref{st:fm094-1:holder-composition} (composition and product),
+\ref{st:fd094-1:schauder-step} (iteration).}
+\begin{proof}
+Use $\beta=1/2$, $u=f-r$ and $d_q=1/4+2^{-q}/12$.
+On $B_{d_0}$ the input map $U=(f,z,Df)$ has bounded
+$C^{0,\beta}$ norm by the slope bound, the segment inequality
+for $f$, and Lemma~\ref{st:fd094-1:graph-holder}.
+The image lies in the convex compact set
+$[0,\tau]\times\overline B_{1/3}\times\overline B_{1/4}$,
+where the model integrand is smooth on a neighbourhood.
+Compose $L_{pp}$ and each of $L_v,L_{pv},L_{pz^i}$ with $U$.
+The composition bound uses outer derivatives through $q+1$
+at order $q$. For the latter arrays, apply it to the arrays
+divided by $a$ when $a>0$, using the derivative bounds of
+Lemma~\ref{st:fd094-1:integrand} through that order. When $a=0$
+the arrays vanish on this set by those same bounds.
+Thus the coefficient has bounded $C^{q,\beta}$ norm and the
+source $J=L_v-L_{p_i v}f_i-\sum_i L_{p_i z^i}$ has norm at
+most $C_q a$ if $U$ has bounded $C^{q,\beta}$ norm; the
+constants here use model jets through $q+2$.
+The principal matrix lies between $(3/4)I$ and $(5/4)I$.
+Since $\sup|u|\le H_0 b$, the Schauder step at $q=0$ with
+zero lower-order coefficients gives $C^{2,\beta}$ control
+by $C_2 b$ on $B_{d_1}$.
+For $q\ge1$, the previous step gives $\|u\|_{C^{q+1,\beta}
+(B_{d_q})}\le C_{q+1}b$. This bounds $U$ in $C^{q,\beta}$
+using $b\le2$ and $0\le f\le\tau$. Use the above coefficient
+and source estimates on $B_{d_q}$ in the Schauder step
+to get $C^{q+2,\beta}$ control by $C_{q+2}b$ on $B_{d_{q+1}}$.
+Each output contains $B_{1/4}$, and $d=q+2$ gives the asserted
+jet count.
+\end{proof}
+
+\begin{lemma}[Weighted inverse-matrix derivatives]
+\label{st:fd094-1:inverse-jets}
+Let $d,p$ be positive integers, $U\subset\mathbb R^p$ open,
+$J\subset U$, and $B:U\to\mathbb R^{d\times d}$ smooth.
+Fix $q\in\mathbb N_0$, $L>0$, $T>0$ and $H\ge0$.
+Assume $B$ is invertible on $J$, $|B^{-1}|_{\rm op}\le T$ there,
+and $|\partial^\gamma B|\le H L^{-|\gamma|}$ there for
+$1\le|\gamma|\le q$. Then the inverse is smooth on
+$\{\det B\ne0\}\subset U$ and there is $C$ depending only on
+$d,p,q,T,H$ with
+$|\partial^\gamma B^{-1}|\le C L^{-|\gamma|}$ on $J$ for
+$0\le|\gamma|\le q$. The array norm is the square sum.
+\end{lemma}
+\uses{\mathlib{Matrix.inv_def}, \mathlib{Ring.inverse_eq_inv}
+(real inverse);
+\par\noindent
+\mathlib{Matrix.adjugate_apply}, \mathlib{Matrix.det_apply}
+(polynomials), \mathlib{ContDiffAt.inv} (reciprocal);
+Lemma~\ref{st:fm031-1:partition-derivatives} (product).}
+\begin{proof}
+For indices in a finite $d$-element type and real entries,
+the inverse formula is $(\det B)^{-1}\operatorname{adj}B$.
+The determinant is a finite polynomial by its permutation
+formula. Each adjugate entry is a determinant after replacing
+one row by a coordinate unit row, hence also polynomial.
+At every point of the open invertible set, the scalar
+reciprocal is smooth by the nonzero determinant.
+Differentiate $B B^{-1}=I$ there. For $|\gamma|>0$,
+\[
+ \partial^\gamma B^{-1}=
+ -B^{-1}\sum_{0<\nu\le\gamma}\binom{\gamma}{\nu}
+      (\partial^\nu B)\partial^{\gamma-\nu}B^{-1}.
+\]
+At order zero the array length of $B^{-1}$ is at most
+$\sqrt d\,T$. Every term on the right at order $j$ has a
+$\partial^\nu B$ factor bounded by $H L^{-|\nu|}$ and a lower
+derivative of the inverse, bounded by the induction constant
+times $L^{-j+|\nu|}$. Matrix multiplication is bounded by the
+product of the array norms. This gives the bound at order $j$
+by choosing the constant to absorb the finite binomial sum
+and the order-zero inverse bound.
+\end{proof}
+
+\begin{lemma}[Induced graph fields and a pointwise exterior bound]
+\label{st:fd094-1:graph-fields}
+In a chart with a buffered maximal graph as in
+Definition~\ref{st:fd094-1:graph-input}, for each $d\in\mathbb N_0$
+there is $C_d>0$ depending only on $d,\tau,H_0$ and
+$M_0,\ldots,M_{d+2}$ such that its metric $h$, second form $l$
+and normal $N$ satisfy at each $r$
+\[
+ I/2\le h\le2I,\qquad
+ \|h-I\|_{C^d(B_{1/4})}+\|l\|_{C^d(B_{1/4})}
+                   +\|N^{\rm sp}\|_{C^d(B_{1/4})}\le C_d b .
+\]
+Also $|k(t,x_c)|_g\le C_0' b/\ell$ for $0\le t\le S$,
+with the same order-zero dependence.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd094-1:graph-jets} (graph derivatives),
+\ref{st:fd094-1:integrand} (positivity),
+\ref{st:fm094-1:holder-composition} (composition),
+\ref{st:fm031-1:partition-derivatives} (products) and
+\ref{st:fd094-1:rescale} (scale of the second form);
+Theorem~\ref{sc:geometry:levi-civita} (second form);
+Lemma~\ref{st:fd094-1:inverse-jets} (smooth inverse);
+\par\noindent
+\mathlib{Real.sqrt_eq_rpow}, \mathlib{Real.contDiffAt_rpow_const_of_ne}
+(positive square root).}
+\begin{proof}
+Put $p=Df$, $G_f=G(f,z)$ and $\theta=(1,-p)$ as a covector.
+The graph identities are
+\[
+ \begin{split}
+ h_{ij}&=G_f(X_i,X_j),\qquad
+ N=-G_f^{-1}\theta/\sqrt{-\theta^T G_f^{-1}\theta},\\
+ l_{ij}&=G_f(N,e_0) f_{ij}+G_f(N,\Gamma(G)(X_i,X_j)).
+ \end{split}
+\]
+Indeed $G_f^{-1}-\mathbf m=-G_f^{-1}(G_f-\mathbf m)\mathbf m$,
+so its operator norm is at most $1/7$. Therefore the squared
+dual length of $\theta$ is at most
+$-1+|p|^2+(1+|p|^2)/7<0$ throughout the comparison set.
+Since $\theta(X_i)=0$ and $\theta(e_0)=1$, the displayed
+normalized dual is the unit graph normal with negative
+$G_f$ pairing with $e_0$. The last identity follows by differentiating
+$G(N,X_j)=0$ along $X_i$ and computing $D_{X_i}X_j$.
+The maps for $h,N$ of the matrix-slope variables are smooth
+on a neighbourhood of that compact convex set by the
+adjugate formula and positive real powers. Their flat
+horizontal values are $I,e_0$. The graph derivatives
+through $d+2$ bound $p,D^2f$ by $C_d b$ in $C^d$.
+The composition formula bounds $(G-\mathbf m)(f,z)$ and
+$\Gamma(G)(f,z)$ there by $C_d a$, using model jets through
+$d+1$ and the inverse formula for the Christoffel symbols.
+Apply the integer difference estimate for the two input maps
+$(G(f,z),p)$ and $(\mathbf m,0)$ to get the bounds for $h,N$.
+The second-form formula and finite product rule give the
+bound for $l$, with at least one $D^2f$ or $\Gamma(G)$ in
+each product. Finally $F^{\rm sp}(r,0)\in B_{1/32}$,
+and the rescaled length $|l|_h$ there is $\ell|k(t,x_c)|_g$
+by isometry and the rescaling computation.
+\end{proof}
+
+\begin{lemma}[Curvature in a comparison chart]
+\label{st:fd094-1:curvature}
+Take a chart of Definition~\ref{st:fd094-1:chart} at parameters
+satisfying $M_0a\le1/8$. For each $m\in\mathbb N_0$ there is
+$C_m>0$ depending only on $m,M,M_0,\ldots,M_{m+2}$, such that
+\[
+ |\mathbf D^m\mathbf R|_{h_T}(t,x_c)
+      \le C_m R^{-m-5/2}e_j\qquad(0\le t\le S).
+\]
+\end{lemma}
+\uses{Theorem~\ref{sc:geometry:levi-civita} (connection);
+Lemmas~\ref{st:geometry:curvature-tensor} (curvature components),
+\ref{st:geometry:tensor-derivative-props} (tensor derivative) and
+\ref{st:fm031-1:partition-derivatives} (products of jets) and
+\ref{st:fd094-1:inverse-jets} (inverse derivatives) and
+\ref{st:fd094-1:rescale} (connection and observer scale).}
+\begin{proof}
+Since $|Gu|\ge(7/8)|u|$, apply the inverse-matrix lemma
+on $Q$ inside the open model domain with $L=1$, $T=8/7$
+and $H=a\max_{i\le q}M_i$, for each $q$. This bounds the
+inverse jets through $q$ using $M_0,\ldots,M_q$ and
+$a\le(8M_0)^{-1}$. The Christoffel formula then bounds
+$\Gamma$ through $q$ by $C_q a$ using jets through $q+1$:
+every product contains a derivative of $G-\mathbf m$.
+The curvature component formula expands into first derivatives
+of $\Gamma$ and products of two $\Gamma$'s, then multiplication
+by $G$ lowers the slot. Thus model curvature derivatives through
+$q$ are bounded by $C_q a$ using jets through $q+2$ (use
+$a\le(8M_0)^{-1}$ for products, with $M_0>0$).
+At each covariant derivative the tensor rule differentiates one
+factor or inserts $\Gamma$ in one slot. Inductively the $m$th
+covariant derivative has at least one curvature jet of order
+at most $m$, with remaining factors bounded by the same model
+jets. This gives Euclidean array bound $C_m a$.
+The observer inverse is $G^{-1}+2VV^T$, so the induced squared
+norm on the $m+4$ covariant slots is bounded by the product of
+$m+4$ operator norms of that inverse. Isometry identifies this
+norm with the corresponding rescaled norm. By connection
+invariance and the curvature definition,
+$\widehat{\mathbf D}^{m}\widehat{\mathbf R}
+ =\ell^{-2}P^*(\mathbf D^m\mathbf R)$ and
+$\widehat h_T=\ell^{-2}P^* h_T$.
+The rescaled norm is therefore $\ell^{m+2}$ times the physical
+norm. The identities hold at the caps by continuity. Now
+$\ell^{-m-2}a=16^{m+2}R^{-m-5/2}e_j$.
+\end{proof}
+
+\begin{lemma}[Green hypotheses for a uniformly comparable slice]
+\label{st:fd094-1:green-slice}
+Let $g$ be a smooth Riemannian metric on $\mathbb R^3$
+with $\Lambda^{-1}I\le g\le\Lambda I$, where $\Lambda\ge1$.
+Then Definition~\ref{st:green:standing} holds with
+$S_g=\Lambda^{3/2}(4/\sqrt3)$ and $V_0=(4\pi/3)\Lambda^3$.
+\end{lemma}
+\uses{Definition~\ref{st:green:conventions}(1),(2),(5)
+(volume, length distance and comparison);
+Lemma~\ref{st:fm132-1:metric-comparison} (length distance);
+Theorem~\ref{sc:fourier:sobolev-three}(a) (compactly supported tests);
+Lemma~\ref{st:xb-146:ball-volumes} (Euclidean balls);
+item~\ref{st:geometry:bg-metric-analysis} (Euclidean compactness).}
+\begin{proof}
+The whole slice is the nonempty connected Hausdorff and
+second-countable Euclidean manifold without boundary, with density $\rho_g=\sqrt{\det g}$
+in $[\Lambda^{-3/2},\Lambda^{3/2}]$.
+The given quadratic-form bounds on the whole smooth slice
+give Lemma~\ref{st:fm132-1:metric-comparison} with
+$a=\Lambda^{-1}$ and $A=\Lambda$ for the distance in
+Definition~\ref{st:green:conventions}(2). Hence
+$\Lambda^{-1/2}|x-y|\le d_g(x,y)\le\Lambda^{1/2}|x-y|$.
+These inequalities make both identity maps continuous and
+send $d_g$-bounded sets to Euclidean bounded sets. Thus every
+$d_g$-closed bounded set is Euclidean closed and bounded, hence compact by
+item~\ref{st:geometry:bg-metric-analysis}. It remains compact
+for $d_g$ by the same topology comparison.
+A $d_g$-ball of radius $r>0$ lies in the Euclidean ball of
+radius $\sqrt\Lambda r$ with the same centre $x$. Both are Borel,
+so the density bound and Lemma~\ref{st:xb-146:ball-volumes} in
+dimension three give
+\[
+ \mu_g(B_g(x,r))\le\Lambda^{3/2}(4\pi/3)(\sqrt\Lambda r)^3
+ =V_0r^3 .
+\]
+Every real $\varphi\in C_c^\infty$ in the global Cartesian chart
+is a compactly supported $C^1$ function on $\mathbb R^3$, with
+bounded function and gradient on a support of finite volume.
+Apply Theorem~\ref{sc:fourier:sobolev-three}(a) with $E=\mathbb R$.
+The scalar comparison at $6$ costs $\Lambda^{1/4}$, and the
+covector comparison at $2$ costs $\Lambda^{5/4}$. Thus
+\[
+ \|\varphi\|_{6;g}\le\Lambda^{1/4}\|\varphi\|_{6;dx}
+ \le\Lambda^{1/4}(4/\sqrt3)\|D\varphi\|_{2;dx}
+ \le S_g\|d\varphi\|_{2;g}.
+\]
+\end{proof}
+
+\begin{lemma}[Energy lapse represented by a Green potential]
+\label{st:fd094-1:green-lapse}
+Let $g$ be a smooth Riemannian metric on $\mathbb R^3$
+with $\Lambda^{-1}I\le g\le\Lambda I$ for $\Lambda\ge1$.
+Let $W:\mathbb R^3\to[0,\infty)$ be smooth and bounded with
+$\int W\,d\mu_g<\infty$, and let $w$ be smooth real with
+$w\in L^6(g)$ and $dw\in L^2(g)$. If
+$(-\Delta_g+W)w=W$ everywhere, then
+\[
+ w(x)=\int G_W(x,y)W(y)\,d\mu_g(y),\qquad
+ 0\le G_W(x,y)\le C(\Lambda)|x-y|^{-1}\quad (y\ne x).
+\]
+Here $G_W$ is the kernel of Theorem~\ref{sc:green:kernel}
+with zero diagonal, and $C(\Lambda)$ depends only on $\Lambda$.
+\end{lemma}
+\uses{Lemma~\ref{st:fd094-1:green-slice} (standing hypotheses);
+Lemma~\ref{st:fm132-1:metric-comparison} (distance lower bound);
+Definitions~\ref{st:green:conventions} and
+\ref{st:hilbert-a:identification} (testing and complete energy space);
+Definition~\ref{st:fm154-1:energy} and
+Lemma~\ref{st:reference-lapse:differentiated:flat} (density);
+Lemma~\ref{st:fm010-1:compact-integrals}(a) (weak gradient);
+Definition~\ref{st:green:operator}, Theorem~\ref{sc:green:kernel}
+and Lemma~\ref{st:green:potential} (Green inverse);
+Lemma~\ref{st:fm010-1:holder} (continuity of the source pairing).}
+\begin{proof}
+For $p=6/5,3/2,3$, $W^p\le\max(1,\sup W)^{p-1}W$,
+so each required $L^p$ class is finite. From the norm comparisons
+$w\in L^6(dx)$ and $Dw\in L^2(dx)$, with the classical
+gradient weak by integration of $\partial_i(w\varphi)$ for each
+compact smooth test. Thus $w$ belongs to the real Euclidean
+space $E$ of Definition~\ref{st:fm154-1:energy}. By the density
+clause of Lemma~\ref{st:reference-lapse:differentiated:flat}
+take real $\varphi_j\in C_c^\infty(\mathbb R^3)$ with
+$\|\varphi_j-w\|_{6;dx}+\|D\varphi_j-Dw\|_{2;dx}\to0$.
+The comparisons in Definition~\ref{st:green:conventions}(5)
+give the same convergence in the slice norms.
+Lemma~\ref{st:fd094-1:green-slice} gives (G1)--(G3) with
+$S_g=\Lambda^{3/2}(4/\sqrt3)$ and $V_0=(4\pi/3)\Lambda^3$.
+The approximants are Cauchy in the gradient norm, so by
+Definition~\ref{st:green:conventions}(6) and completeness
+in Definition~\ref{st:hilbert-a:identification} they converge
+in energy. The energy embedding with constant $S_g$ and uniqueness
+of the $L^6(g)$ and differential $L^2(g)$ limits identify the
+element and its differential with $w,dw$. The divergence identity
+of Definition~\ref{st:green:conventions}(4) and the equation give
+$a_W(w,\varphi)=\int W\varphi$ on compact smooth tests.
+The left side is continuous in the energy test by
+Definition~\ref{st:green:operator}, and the right side is
+bounded by $\|W\|_{6/5}S_g\|d\varphi\|_2$ by finite
+H\"older with $6/5,6$. By test density in
+Definition~\ref{st:green:conventions}(6) the equality holds on
+the entire energy space. Thus $w=A_W^{-1}W$.
+Apply Theorem~\ref{sc:green:kernel} for this proper slice with
+Sobolev constant $S_g$ and potential $V=W\ge0$ smooth in $L^{3/2}(g)$.
+Part (1) gives a Borel kernel with its zero diagonal.
+For the given smooth metric the quadratic-form bounds allow
+Lemma~\ref{st:fm132-1:metric-comparison} with
+$a=\Lambda^{-1}, A=\Lambda$, so $d_g(x,y)\ge\Lambda^{-1/2}|x-y|$.
+For $x\ne y$ part (3) and (G3) therefore give the
+claimed estimate with $\sqrt\Lambda\,C_8(S_g,V_0)$.
+For fixed $x$, let $B=B_g(x,1)$. This open ball has
+$\mu_g(B)\le V_0$ by (G3). The integrand is nonnegative Borel.
+Using part (5) on $B$ and part (3) for $d_g(x,y)\ge1$ gives
+\[
+ \int G_W(x,y)W(y)\,d\mu_g(y)
+ \le \tfrac32(\sup W)S_g^2 V_0^{2/3}
+       +C_8\|W\|_{1;g}<\infty .
+\]
+For the source use Lemma~\ref{st:green:potential}(1) with this
+kernel and $F=W$, smooth, nonnegative and in $L^1(g)\cap L^3(g)$.
+It identifies this integral at every $x$ with
+the unique smooth representative of $A_W^{-1}W$, which is $w$.
+\end{proof}
+
+\begin{lemma}[Uniform lapse size on exterior annuli]
+\label{st:fd094-1:lapse-size}
+Take an input of Definition~\ref{st:fm094-1:coefficient-input}.
+Let $R_0\ge R_{\rm in}$ be dyadic and $L_0\ge0$ real, and assume
+$|k(t,x)|_g\le L_0\eta R^{-3/2}$ for every dyadic $R\ge R_0$,
+$t\in[0,S]$ and $x\in A_R$. There is $C>0$ depending only on
+$\Lambda,K,L_0$ such that for every dyadic $R\ge2R_0$,
+\[
+ 0\le1-n(t,x)\le C\eta^2/R \qquad(t\in[0,S],\ x\in A_R).
+\]
+\end{lemma}
+\uses{Proposition~\ref{sc:geometry:lapse} (maximal lapse);
+Lemmas~\ref{st:fd094-1:green-lapse} (Green representation),
+\ref{st:fm014-1:polar} (radial integral) and
+\ref{st:fm010-1:completed-substitution} (translation);
+\mathlib{FiniteDimensional.proper_real}, \mathlib{isCompact_closedBall}
+and \mathlib{IsCompact.exists_isMaxOn} (interior boundedness).}
+\begin{proof}
+At fixed $t$, $W=|k|_g^2$ is smooth and bounded: it is bounded
+on $\overline B_{R_0}$ by continuity and compactness, and
+the annular bound covers its complement. Also
+$\int W\,d\mu_g\le(K\eta)^2$. Apply the maximal lapse equation
+on the open vacuum maximal foliation and extend by smoothness
+to each cap. It gives $(-\Delta_g+W)(1-n)=W$. The input
+supplies the energy hypotheses on $1-n$, so apply the Green
+lapse lemma. For $x\in A_R$, the kernel bound on
+$|x-y|\ge R/4$ gives a contribution at most
+$4C(\Lambda)R^{-1}\int W$. On $|x-y|<R/4$, one has
+$3R/4\le|y|\le9R/4$, hence $y$ belongs to the union of the
+three annuli of radii $R/2,R,2R$. Since $R/2\ge R_0$,
+$W(y)\le 8 L_0^2\eta^2R^{-3}$. Use the density upper bound
+and translate by $-x$ by the substitution lemma (the
+translation has determinant one and the zero-diagonal
+nonnegative integrand is Borel). Polar integration of the
+near kernel is
+\[
+ \int_{0<|u|<R/4}|u|^{-1}\,du
+ =4\pi\int_0^{R/4}v\,dv=2\pi(R/4)^2 .
+\]
+Thus the near contribution is bounded by $C\eta^2/R$ as well.
+\end{proof}
+
+\begin{lemma}[Lapse derivatives on a maximal graph]
+\label{st:fd094-1:graph-lapse}
+In a chart with a buffered maximal graph as in
+Definition~\ref{st:fd094-1:graph-input}, write
+$\widetilde n(r,z)=\widehat n(r,Y(r,z))$. Let $L_1\ge0$
+and assume $\sup_{B_{1/4}}|\widetilde n(r,\cdot)-1|
+\le L_1\eta^2/R$ for every $r\in[0,s]$.
+For each $d\in\mathbb N_0$ there is $C_d>0$ depending only on
+$d,K,L_1,H_0,\tau$ and $M_0,\ldots,M_{d+4}$,
+such that $\|\widetilde n-1\|_{C^d(B_{1/8})}\le C_d\eta^2/R$
+at each $r$.
+\end{lemma}
+\uses{Proposition~\ref{sc:geometry:lapse} (maximal lapse),
+Theorem~\ref{sc:geometry:levi-civita} (slice Christoffel symbols);
+Lemmas~\ref{st:fd094-1:rescale} (rescaling),
+\ref{st:fd094-1:graph-fields} (graph fields),
+\ref{st:fd094-1:schauder-step} (linear estimates) and
+\ref{st:fd094-1:inverse-jets} (inverse derivatives).}
+\begin{proof}
+Maximal lapse applies to the rescaled normal foliation by
+Lemma~\ref{st:fd094-1:rescale}.
+Under the slice isometry $z\mapsto F(r,Y(r,z))$, the
+Levi--Civita connection and the second form are carried
+to the graph by uniqueness. Thus for $w=\widetilde n-1$
+and $W=|l|_h^2$, the classical equation at all times is
+\[
+ h^{ij}w_{ij}-h^{ij}\Gamma^k_{ij}(h)w_k-Ww=W .
+\]
+The graph metric satisfies $I/2\le h\le2I$.
+Apply the inverse-matrix lemma to $h$ on $B_{1/4}$, with
+$T=2$, $L=1$ and the derivative bound from graph fields
+through $q+2$, using $b\le2$.
+The coefficients in the display are bounded in $C^{q,\beta}$
+for $\beta=1/2$ by the segment inequality on $B_{1/4}$:
+the first-order coefficient uses one derivative of $h$,
+and the seminorm uses at most one more.
+The source is $h^{ia}h^{jb}l_{ij}l_{ab}$, so the same product
+estimates give $\|W\|_{C^{q,\beta}}\le C_q b^2$
+using the two $l$ factors, bounded jets through $q+1$ and
+the segment inequality. Since $e_j\le K\eta$ and $R\ge1$,
+$b\le(K+1)\eta/\sqrt R$. These constants use model jets
+through $q+4$ by the graph field lemma.
+Put $d_q=1/8+2^{-q}/8$. At $q=0$ the buffered Schauder
+step, with the displayed coefficients and supremum assumption,
+gives $C^{2,\beta}$ control by $C\eta^2/R$ on $B_{d_1}$.
+At $q\ge1$ the previous output gives $U_q\le C_q\eta^2/R$
+on $B_{d_q}$ in that lemma. Its ellipticity pair is
+$(1/2,2)$ at every step. Applying it with output $B_{d_{q+1}}$
+yields the $C^{q+2,\beta}$ norm there. Every output contains
+$B_{1/8}$, and $d=0,1$ are covered by the first output,
+so the stated allowance suffices.
+\end{proof}
+
+\begin{lemma}[Spatial jets of a near-identity trajectory map]
+\label{st:fd094-1:trajectory}
+Let $0<s\le2$, $0\le b\le2$ and let $W:[0,s]\times B_{1/8}
+\to\mathbb R^3$ be smooth in the interior with derivatives
+continuous to the caps. Suppose $(L_i)_{i\ge0}$ is a sequence
+of nonnegative reals with $\sup_r\|W(r,\cdot)\|_{C^i}\le L_i b$.
+Let $Z:[0,s]\times B_{1/16}\to B_{1/8}$ have the same smoothness
+and satisfy $\partial_r Z=W(r,Z)$ and $Z(0,y)=y$. Then
+$\|Z(r,\cdot)-\mathrm{id}\|_{C^d(B_{1/16})}
+\le C_d br$ for every $d\in\mathbb N_0$, where $C_d$ depends
+only on $d,L_0,\ldots,L_d$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fm031-1:partition-derivatives} (composition),
+\ref{st:xb-032:interval-calculus}(i) (time integration),
+\ref{st:fm031-1:integral-gronwall} (linear bound).}
+\begin{proof}
+The time integral of $W(r,Z)$ has length at most $L_0br$.
+For $d=1$ the difference $U_1=D_yZ-I$ satisfies
+$\partial_r U_1=(D_zW)(r,Z)U_1+(D_zW)(r,Z)$.
+For $d\ge2$, write $U_d=D_y^dZ$. The partition formula
+in the directions of its $d$ spatial derivatives gives
+\[
+ \partial_r U_d=(D_zW)(r,Z)U_d+
+ \sum_{\pi:\,|\pi|\ge2}D_z^{|\pi|}W(r,Z)
+                        [D_B Z:B\in\pi] .
+\]
+Each derivative of $Z$ in the sum has order at most $d-1$.
+By induction these are uniformly bounded, since $br\le4$.
+Every outer derivative is bounded by $C_d b$ using
+$L_0,\ldots,L_d$ and the finite conversion between array and
+multilinear norms. Thus at order $d\ge1$ the source is
+bounded by $C_d b$ and $U_d(0,y)=0$. Integrate the continuous
+equation at fixed $y$. For a fixed $r$, on all $[0,r]$ the
+nonnegative continuous norm satisfies
+$|U_d(t,y)|\le C_d br+C_d b\int_0^t|U_d(q,y)|\,dq$.
+Gronwall on that interval gives $C_d br\exp(C_d br)$ at $r$,
+at most a constant times $br$. Sum the partial derivative bounds.
+\end{proof}
+
+\begin{lemma}[Return to the normal spatial labels]
+\label{st:fd094-1:pullback}
+Take a chart with a buffered maximal graph as in
+Definition~\ref{st:fd094-1:graph-input}. Assume for some
+$L_1\ge0$ that $|\widehat n(r,Y(r,z))-1|\le L_1\eta^2/R$
+for all $r\in[0,s]$, $z\in B_{1/4}$.
+For every $d\in\mathbb N_0$ there is $C_d>0$ depending only
+on $d,K,\tau,M,H_0,L_1,M_0,\ldots,M_{d+5}$
+such that for $y\in B_{1/16}$ the following slice norms hold:
+\[
+ \|g\circ P-I\|_{C^d}
+  +\ell\|k\circ P\|_{C^d}\le C_d b,\qquad
+ \|n\circ P-1\|_{C^d}\le C_d\eta^2/R .
+\]
+For the scalar estimate alone $M_0,\ldots,M_{d+4}$ suffice.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd094-1:graph-fields} (graph fields),
+\ref{st:fd094-1:graph-lapse} (lapse jets),
+\ref{st:fd094-1:trajectory} (label jets),
+\ref{st:fd094-1:rescale} (rescaled forms),
+\ref{st:fm031-1:partition-derivatives} (products and composition).}
+\begin{proof}
+Set $Z(r,y)=F^{\rm sp}(r,y)$. For $y\in B_{1/16}$,
+$|Z|<1/16+1/32<1/8$. The inverse property gives
+$Y(r,Z(r,y))=y$. Since $\partial_r F=\widehat n V$,
+$\partial_r Z=W(r,Z)$ with $W=\widetilde n N^{\rm sp}$
+and $Z(0,y)=y$. The graph field and lapse estimates and
+the product rule give $\|W\|_{C^i(B_{1/8})}\le L_i b$,
+using jets through $M_{i+4}$. Smoothness and cap continuity
+come from $F,Y,G,n$, and $b\le2$. Thus the trajectory lemma
+gives bounded $Z$ jets through $d+1$ and
+$\|D_y Z-I\|_{C^d}\le C_d b$.
+Write $J=D_yZ$. At each time the metric and second form
+identities of the slice isometry and Lemma~\ref{st:fd094-1:rescale}
+read
+\[
+ g\circ P=J^T(h\circ Z)J,\qquad
+ \ell k\circ P=J^T(l\circ Z)J,\qquad
+ n\circ P-1=(\widetilde n-1)\circ Z.
+\]
+The difference from $I$ in the first array is
+$J^T((h-I)\circ Z)J+(J-I)^TJ+(J-I)$.
+In each derivative of a displayed difference, the product
+and partition rules leave a factor from a derivative of
+$h-I,J-I,l$, or $\widetilde n-1$, respectively, while all
+other factors have bounded jets. This gives the two bounds.
+For the scalar, the partition rule only uses $Z$ through $d$,
+which reduces the model jet count by one.
+\end{proof}

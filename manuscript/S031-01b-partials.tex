@@ -1,0 +1,528 @@
+\begin{lemma}[Recovering a derivative from partial derivatives]
+\label{st:fm031-1:partials}
+Let $E,F,G$ be real Banach spaces and $O\subset E\times F$ open.
+If $f:O\to G$ has continuous partial Fr\'echet derivatives $A,B$
+in the $E,F$ variables, respectively, then $f$ is $C^1$ with
+$Df(x,y)(v,w)=A(x,y)v+B(x,y)w$. Consequently on an open subset
+of $\mathbb R^n$ continuous first coordinate partial derivatives
+give a $C^1$ map to $G$.
+\end{lemma}
+\uses{\mathlib{hasStrictFDerivAt_uncurry_coprod} (two partial
+derivatives), and the chain rule for linear coordinate identifications.}
+\begin{proof}
+At $(x,y)\in O$, extend $f$ arbitrarily outside $O$. On a product
+of open balls about $(x,y)$ contained in $O$ both partial derivatives
+exist by hypothesis, and $A,B$ are continuous at $(x,y)$. The
+cited theorem gives the derivative with the displayed action.
+The operator norm of the difference of two such derivatives is
+bounded by the sum of the differences of $A$ and $B$ in operator
+norm for the product maximum norm. Thus the derivative is continuous.
+
+For the coordinate assertion use induction on $n$. In dimension zero
+the only derivative is zero. In dimension one a coordinate derivative
+$d$ is the linear map $v\mapsto vd$. For $n>1$ split off the last
+coordinate. At any fixed last coordinate the section of the domain is
+open, so the induction hypothesis gives the partial derivative in
+the first $n-1$ variables with action $v\mapsto\sum_{i<n}v_i\partial_i f$.
+Its norm difference between two domain points is bounded by the
+sum of the norms of the differences of those $n-1$ partials. The
+last partial has action $w\mapsto w\partial_n f$ and is also continuous.
+Apply the product assertion, using the linear identification of
+$\mathbb R^n$ with $\mathbb R^{n-1}\times\mathbb R$.
+\end{proof}
+
+\begin{lemma}[Integral Gronwall inequality]
+\label{st:fm031-1:integral-gronwall}
+Let $s,b\in\mathbb R$ with $s\le b$, $A,B\ge0$, and let
+$f:[s,b]\to[0,\infty)$ be continuous. If
+$f(t)\le A+B\int_s^t f(v)\,dv$ for every $t\in[s,b]$, then
+$f(t)\le Ae^{B(t-s)}$ there.
+\end{lemma}
+\uses{{\footnotesize\mathlib{Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus}}
+(fundamental theorem on a closed interval for continuous integrands);
+\mathlib{Real.hasDerivAt_exp} and the product rule.}
+\begin{proof}
+If $s=b$, the integral vanishes and the claim is the hypothesis at
+$s$. Otherwise $G(t)=A+B\int_s^t f(v)\,dv$ has continuous
+derivative $Bf(t)$ within $[s,b]$ by continuity of $f$. Consequently
+$R(t)=e^{-B(t-s)}G(t)$ has the continuous derivative
+\[
+ R'(t)=B e^{-B(t-s)}(f(t)-G(t))\le0 .
+\]
+Its integral from $s$ to $t$ is nonpositive, so $R(t)\le R(s)=A$.
+Multiplication by $e^{B(t-s)}>0$ gives the assertion since $f\le G$.
+\end{proof}
+
+\begin{lemma}[Labelled derivatives of a composition and a bilinear map]
+\label{st:fm031-1:partition-derivatives}
+Let $E,F,G$ be finite-dimensional real vector spaces, $U\subset E$
+and $W\subset F$ open, and $Z:U\to W$, $P:W\to G$ smooth.
+For a finite set $I$ and directions $(v_i)_{i\in I}$ in $E$, write
+$D_B Z(x)=D^{|B|} Z(x)[v_i:i\in B]$ for $B\subset I$, with
+$D_\varnothing Z=Z$. For $x\in U$,
+\[
+ D_I(P\circ Z)(x)=
+   \sum_{\pi\text{ a partition of }I}
+   D^{|\pi|}P(Z(x))[D_BZ(x): B\in\pi] .
+\]
+The empty set has one partition with no blocks. For smooth
+$Z_1:U\to F_1$, $Z_2:U\to F_2$ and a continuous bilinear map
+$Q:F_1\times F_2\to G$ of finite-dimensional real spaces,
+\[
+ D_I[Q(Z_1,Z_2)](x)=
+ \sum_{B\subset I}Q(D_B Z_1(x),D_{I\setminus B} Z_2(x)).
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:xb-031:commuting-partials} (symmetry
+at each finite order on the open domains).\par
+\mathlib{Mathlib.Analysis.Calculus.FDeriv.Comp} (first derivative).
+\par
+\mathlib{Mathlib.Analysis.Calculus.FDeriv.CompCLM}
+(linear evaluation and partial evaluation of multilinear maps).}
+\begin{proof}
+The order of directions in a block and the order of blocks do not
+affect the expressions, by symmetry. For $I=\varnothing$ both
+formulas evaluate the undifferentiated map. For a new index $i$,
+differentiate the finite sum in the constant direction $v_i$.
+In a term indexed by $\pi$, differentiation of $D^{|\pi|}P(Z(x))$
+inserts $DZ(x)[v_i]$ in the new slot of $D^{|\pi|+1}P$ by the
+chain rule, producing the partition $\pi\cup\{\{i\}\}$. Evaluation
+of a multilinear map depends linearly on the map and separately
+linearly on each input. Differentiating an input indexed by $B$
+replaces $D_BZ$ by $D_{B\cup\{i\}}Z$. The derivative of this evaluation
+is exactly the sum of single-slot derivatives: expand the difference
+of evaluations using multilinearity. Terms with two or more
+increments are $O(|h|^2)$ for increment $h$ in the base variable,
+since every factor is differentiable and locally bounded, and
+terms with one increment have the asserted derivatives. A partition
+of $I\cup\{i\}$ either has singleton $\{i\}$ or has one larger block
+containing $i$. Deleting $i$ recovers precisely the predecessor and,
+in the latter case, the slot differentiated. Hence each partition
+occurs once. For the bilinear formula the same expansion has two
+single-slot terms. They have first-factor index set $B\cup\{i\}$
+and $B$ respectively. Every subset of $I\cup\{i\}$ is in exactly one
+of these cases, which completes the induction.
+\end{proof}
+
+\begin{lemma}[Parameter derivatives of an interval integral]
+\label{st:fm031-1:parameter-integral}
+Let $U\subset\mathbb R^d$ be open, $J=[a,b]$ with $a\le b$, and
+$E$ a finite-dimensional real normed space. Suppose $f:U\times J\to E$
+is continuous and has continuous Fr\'echet derivatives $D_x^j f$ in
+the $U$ variable of all finite orders on $U\times J$. Then
+$G(x)=\int_a^b f(x,t)\,dt$ is smooth and $D^jG(x)=\int_a^b D_x^j
+f(x,t)\,dt$ in the space of $j$-linear maps. At order zero this is
+the definition of $G$.
+\end{lemma}
+\uses{\mathlib{IsCompact.uniformContinuousOn_of_continuous} (uniform continuity).
+\par\mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le'} (linear remainder).
+\par{\footnotesize\mathlib{intervalIntegral.norm_integral_le_of_norm_le_const}}.
+\par{\footnotesize\mathlib{ContinuousLinearMap.intervalIntegral_comp_comm}}
+(commuting integration with linear evaluation).}
+\begin{proof}
+For $a=b$ every integral is zero. For $a<b$ put $A_j=D_x^j f$.
+Each $A_j(x,\cdot)$ is Bochner integrable by continuity on $J$.
+Fix $x$ and a closed ball of positive radius about $x$ contained in
+$U$. For each $j$ let $\omega_j(r)$ be the supremum of
+$|A_j(y,t)-A_j(y',t)|$ over two points in the ball of distance at
+most $r$ and the same $t\in J$. The moduli are finite and tend to
+zero as $r\downarrow0$ by uniform continuity on the compact cylinder.
+The integrals of $A_j$ are continuous, with difference bounded by
+$(b-a)\omega_j(|h|)$ when replacing $x$ by $x+h$. For $h$ in the
+ball translated to the origin, the derivative bound on the segment
+from $x$ to $x+h$, applied with the linear part $D_x A_j(x,t)$, gives
+\[
+ |A_j(x+h,t)-A_j(x,t)-D_x A_j(x,t)h|
+ \le \omega_{j+1}(|h|)|h| .
+\]
+The differentiation and evaluation slots here are related by
+currying of multilinear maps. After integration the remainder is
+at most $(b-a)\omega_{j+1}(|h|)|h|$. Bounded linear evaluation in a
+fixed direction commutes with the integral, so the derivative of
+$\int_a^b A_j(x,t)\,dt$ is the integral of $A_{j+1}$ under that same
+currying. Induction on $j$ gives the claim.
+\end{proof}
+
+\begin{lemma}[Local existence and uniqueness for a time-dependent field]\label{st:optical-a:local-ode}
+Let $m\ge1$, $U\subset\mathbb R\times\mathbb R^m$ open and $V\colon U\to\mathbb R^m$ continuous with continuous first spatial
+Fr\'echet derivative $D_zV$ on $U$. A \emph{solution} on a nonempty
+interval $I'$ is a continuous map $z:I'\to\mathbb R^m$ with
+$(t,z(t))\in U$ and $z'(t)=V(t,z(t))$ within $I'$ for every $t\in I'$.
+On a nondegenerate interval the derivative is taken one-sided at
+included endpoints, and it is continuous by continuity of $V$.
+On a singleton the condition is graph membership in $U$.
+\begin{enumerate}
+\item[(a)] Let $(t_0,z_0)\in U$ and $a,\tau>0$ with $Z=[t_0-\tau,t_0+\tau]\times\overline B(z_0,a)\subset U$, and put
+\[
+ L=\max_Z|V|,\qquad K=\max_Z|D_zV|,\qquad \delta=\min\Bigl\{\tau,\ \frac a{2\max\{1,L\}}\Bigr\}.
+\]
+Then for every $b\in\overline B(z_0,a/2)$ there is a solution $z$ on
+$[t_0-\delta,t_0+\delta]$ with $z(t_0)=b$ and
+$|z(t)-b|\le L|t-t_0|$ for every $t$ therein. In particular
+$z(t)\in\overline B(z_0,a)$.
+\item[(b)] Let $z_1,z_2$ be solutions on an interval $I'$, let $t_1$ be an interior point of $I'$ and $z_1(t_1)=z_2(t_1)$. Then $z_1=z_2$ on a neighbourhood of $t_1$.
+\item[(c)] Let $z_1,z_2$ be solutions on an interval $I'$ with $z_1(t_1)=z_2(t_1)$ for one $t_1\in I'$. Then $z_1=z_2$ on $I'$.
+\end{enumerate}
+\end{lemma}
+\uses{Remark~\ref{st:optical-a:background}(\ref{bg:028:2})
+(closed-interval existence),
+(\ref{st:optical-b:normal-window:finite-dimensional}) (compact extrema),
+(\ref{st:optical:bg-compact-interval}) (preconnectedness) and
+(\ref{st:fe031-1:restrictions}) (restriction of derivatives).
+Lemmas~\ref{st:xb-031:picard-continuity} (restriction),
+\ref{st:xb-031:curve-integrals} (integration) and
+\ref{st:fd031-1:cylinder-estimate} (both time directions
+with Definition~\ref{st:fd031-1:solution}).
+\par\mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le}
+(mean value bound).}
+\begin{proof}
+(a) Step 1. The cylinder $Z$ is closed, bounded and contains
+$(t_0,z_0)$, so the two continuous norms attain finite maxima
+$L,K\ge0$. Fix $t\in[t_0-\tau,t_0+\tau]$. Extend the spatial
+slice $V(t,\cdot)$ by zero off its open domain. It retains its
+ordinary derivative at every point of the closed ball, with
+operator norm at most $K$. Thus for $w,w'\in\overline B(z_0,a)$
+the mean value bound on this convex ball gives
+\[
+ |V(t,w)-V(t,w')|\leq K|w-w'|,\qquad |V(t,w)|\leq L .
+\]
+Step 2 (extension). Set
+\[
+ \pi(w)=z_0+\frac{a(w-z_0)}{\max\{a,|w-z_0|\}},\qquad
+ \vartheta(t)=\min\{\max\{t,t_0-\delta\},t_0+\delta\} .
+\]
+Both maps are continuous, with images in the ball and the specified time
+interval, and each is the identity on its image. Thus
+$f(t,w)=V(\vartheta(t),\pi(w))$ is continuous on $\mathbb R\times\mathbb R^m$,
+has $|f|\le L$ there by Step~1, equals $V$ on the smaller cylinder, and
+is $K$-Lipschitz in $w$ on the ball for each of the times in that cylinder.
+
+Step 3. Put $J=[t_0-\delta,t_0+\delta]$. Since $0<\delta\le\tau$,
+$t_0\in J$ and $J\times\overline B(z_0,a)\subset Z$.
+Use (\ref{bg:028:2}) on the Euclidean Banach space $\mathbb R^m$
+with this interval, its point $t_0$, centre $z_0$ and nonnegative
+constants $a,r=a/2,L,K$. Step~2 gives the spatial Lipschitz
+bound, continuity on $J$ at fixed $w$ in the ball, and the norm
+bound there. The fourth condition follows from
+\[
+ L\max((t_0+\delta)-t_0,t_0-(t_0-\delta))
+ =L\delta\le\frac{La}{2\max\{1,L\}}\le a-r .
+\]
+Since $b\in\overline B(z_0,r)$, we obtain a total
+$\alpha:\mathbb R\to\mathbb R^m$ with $\alpha(t_0)=b$ and
+derivative $f(t,\alpha(t))$ within $J$ at every $t\in J$.
+
+Step 4. Lemma~\ref{st:xb-031:picard-continuity} gives continuity
+of $z=\alpha|_J$. Hence $g(t)=f(t,z(t))$ is continuous on $J$
+and $\|g\|_\infty\le L$ by the global bound of Step~2.
+Lemma~\ref{st:xb-031:curve-integrals} applied to $z$ with this
+continuous within-$J$ derivative gives, in both time directions,
+\[
+ |z(t)-b|=\left|\int_{t_0}^t g(v)\,dv\right|
+ \le L|t-t_0|\le a/2,\qquad
+ |z(t)-z_0|\le a/2+|b-z_0|\le a .
+\]
+Thus $(t,z(t))$ lies in the cylinder where $f=V$, proving (a).
+
+(b) and (c). At any equality time $q\in I'$ put $p=z_1(q)=z_2(q)$.
+By openness choose $a,\tau>0$ such that
+$Z_q=[q-\tau,q+\tau]\times C\subset U$, $C=\overline B(p,a)$.
+As in Step~1, $K_q=\max_{Z_q}|D_zV|$ exists and is nonnegative.
+By continuity choose $0<\eta\le\tau$ such that both curves
+stay in $C$ on $I'\cap(q-\eta,q+\eta)$. For any $t\ne q$ in
+this relative interval the whole closed segment from $q$ to $t$
+lies there. Both restrictions are solutions in the sense of
+Definition~\ref{st:fd031-1:solution}, since within-set derivatives
+restrict to smaller intervals. Apply Lemma~\ref{st:fd031-1:cylinder-estimate}
+with $t_0=q$, $d=|t-q|$, $\epsilon=(t-q)/d$, the convex $C$
+and bound $K_q$ on the segment times $C$. It gives
+\[
+ |z_1(t)-z_2(t)|\le e^{K_q d}|z_1(q)-z_2(q)|=0 .
+\]
+This proves (b) at an interior $q=t_1$. It also makes the equality
+set relatively open even at included endpoints. This set contains
+$t_1$ and is relatively closed by continuity. Its complement and
+itself are disjoint relatively open sets covering the preconnected
+interval $I'$, so it is all of $I'$, including the singleton case.
+\end{proof}
+
+\begin{definition}[Trajectories on time intervals]
+\label{st:fd031-1:solution}
+Let $m\ge1$ be an integer, $U\subset\mathbb R\times\mathbb R^m$
+open, $V:U\to\mathbb R^m$, and $I\subset\mathbb R$ a nonempty
+interval. A solution for $V$ on $I$ is a continuous
+$z:I\to\mathbb R^m$ such that $(t,z(t))\in U$ for all $t\in I$.
+If $I$ has more than one point, it also satisfies
+$z'(t)=V(t,z(t))$ within $I$ for every $t\in I$, with one-sided
+derivatives at included endpoints.
+\end{definition}
+
+\begin{lemma}[Gronwall estimate with a continuous source]
+\label{st:fd031-1:inhomogeneous}
+Let $T,A,K\in\mathbb R$ with $T,A,K\ge0$ and let
+$f,q:[0,T]\to\mathbb R$ be continuous and nonnegative. If
+$f(t)\le A+\int_0^t(Kf+q)$ for each $t\in[0,T]$, then
+$f(t)\le (A+\int_0^t q)e^{Kt}$ there. All integrals use Lebesgue
+measure.
+\end{lemma}
+\uses{Lemmas~\ref{st:xb-031:curve-integrals} (linearity,
+additivity and monotonicity) and \ref{st:fm031-1:integral-gronwall}
+(continuous scalar Gronwall).}
+\begin{proof}
+Fix $\tau\in[0,T]$. Continuity gives the integrability
+hypotheses of Lemma~\ref{st:xb-031:curve-integrals} on $[0,T]$.
+For $t\in[0,\tau]$ linearity, additivity and $q\ge0$ give
+\[
+ A_\tau:=A+\int_0^\tau q\ge0,\qquad
+ \int_t^\tau q\ge0,\qquad f(t)\le A_\tau+K\int_0^t f.
+\]
+Apply Lemma~\ref{st:fm031-1:integral-gronwall} on $[0,\tau]$
+to the continuous nonnegative restriction of $f$ with constants
+$A_\tau,K\ge0$, and evaluate at $\tau$. For $\tau=0$ the two
+integrals are zero and this gives $f(0)\le A$.
+\end{proof}
+
+\begin{lemma}[Two trajectories in a convex cylinder]
+\label{st:fd031-1:cylinder-estimate}
+Let $m\ge1$ be an integer, $U\subset\mathbb R\times\mathbb R^m$ open
+and $V:U\to\mathbb R^m$ continuous with continuous first spatial
+derivative. Let $t_0\in\mathbb R$, $d,K\ge0$, $\epsilon\in\{1,-1\}$,
+and let $I$ be the closed interval with endpoints $t_0,t_0+\epsilon d$.
+Suppose $C\subset\mathbb R^m$ is convex, $I\times C\subset U$ and
+$\|D_zV\|\le K$ there. For solutions $z_1,z_2:I\to\mathbb R^m$
+in the sense of Definition~\ref{st:fd031-1:solution} with values in $C$,
+\[
+ |z_1(t)-z_2(t)|\le e^{K|t-t_0|}|z_1(t_0)-z_2(t_0)|\quad(t\in I).
+\]
+\end{lemma}
+\uses{\mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le}
+(convex spatial slice);
+Lemmas~\ref{st:xb-031:curve-integrals} (difference of solutions)
+and \ref{st:fd031-1:inhomogeneous} (growth with zero source).}
+\begin{proof}
+For $d=0$ the claimed inequality is an equality. For $r\in[0,d]$
+write $w_i(r)=z_i(t_0+\epsilon r)$, and set $f(r)=|w_1(r)-w_2(r)|$.
+The derivative of the difference is
+$R(r)=\epsilon[V(t_0+\epsilon r,w_1(r))-V(t_0+\epsilon r,w_2(r))]$,
+continuous on $[0,d]$. At each time extend the spatial slice of
+$V$ by zero outside its open spatial domain. It is differentiable at
+every point of $C$, with derivative norm at most $K$. The cited
+convex inequality gives $|R(r)|\le Kf(r)$ since both values are
+in $C$. By Lemma~\ref{st:xb-031:curve-integrals} applied to the
+difference curve on $[0,d]$,
+\[
+ f(r)\le f(0)+\int_0^r|R(s)|\,ds\le f(0)+K\int_0^r f(s)\,ds.
+\]
+Both scalar integrands are continuous. Use
+Lemma~\ref{st:fd031-1:inhomogeneous} with $A=f(0)$ and $q=0$,
+and substitute $r=|t-t_0|$.
+\end{proof}
+
+\begin{lemma}[Spatial substitution on a space of continuous curves]
+\label{st:fd031-1:substitution}
+Let $m\ge1$ be an integer, $J=[a,b]\subset\mathbb R$ with $a<b$,
+$U\subset\mathbb R\times\mathbb R^m$ open, and
+$k\in\{1,2,\ldots,\infty\}$.
+Let $V:U\to\mathbb R^m$ and all spatial Fr\'echet derivatives
+$D_z^jV$, $1\le j\le k$, be continuous. Write $X=C(J;\mathbb R^m)$
+with its supremum norm, and set
+$\mathcal U=\{w\in X:(t,w(t))\in U\text{ for all }t\in J\}$.
+Then $\mathcal U$ is open, and $\mathcal V:\mathcal U\to X$ given by
+$\mathcal V(w)(t)=V(t,w(t))$ is $C^k$, with
+\[
+ (D^j\mathcal V(w)[h_1,\ldots,h_j])(t)
+   =D_z^j V(t,w(t))[h_1(t),\ldots,h_j(t)]\qquad(0\le j\le k).
+\]
+Order zero denotes the original function, and the higher derivatives
+take values in the normed spaces of bounded multilinear maps.
+\end{lemma}
+\uses{Remark~\ref{st:optical-a:background}(\ref{st:optical:bg-curve-space})
+(supremum norm on continuous curves).
+\par\mathlib{IsCompact.exists_thickening_subset_open} (tube).
+\par{\footnotesize\mathlib{IsCompact.uniformContinuousOn_of_continuous}}
+(uniform continuity).
+\par\mathlib{fderiv_iteratedFDeriv} and
+\mathlib{ContinuousMultilinearMap.curryLeft_norm} (currying).
+\par{\footnotesize\mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le'}}
+(remainder with a fixed linear part).}
+\begin{proof}
+Fix $w\in\mathcal U$. Its graph is the continuous image of $J$,
+hence compact in $U$. The thickening theorem gives $r>0$ such
+that the open $2r$-neighbourhood of the graph lies in $U$ (take
+half the supplied radius). The tube
+$K=\{(t,w(t)+v):t\in J,\ |v|\le r\}$ lies there, using the product
+metric. It is compact as a continuous image of the compact product
+$J\times\overline B(0,r)$. Thus $B_X(w,r)\subset\mathcal U$.
+For each $j\le k$ define $B_j(w)$ by the right side of the display.
+Every output curve is continuous by evaluation of continuous
+multilinear maps, and
+$\|B_j(w)[h_1,\ldots,h_j]\|_X
+\le\max_K\|D_z^j V\|\prod_i\|h_i\|_X$ for $j>0$.
+This also bounds $\|B_0(w)\|_X$ with the empty product.
+For $j\le k$ let $\omega_j(d)$ be the supremum of the norms of the
+differences of $D_z^jV$ at pairs of points in $K$ with equal time
+and spatial distance at most $d$. It is finite and tends to zero
+as $d\downarrow0$ by uniform continuity on the compact $K$.
+For $\|h\|_X<r$ the segment at time $t$ from $w(t)$ to
+$w(t)+h(t)$ lies in $K$. On it, the spatial derivative of
+$D_z^jV$, for $j<k$, is the currying of $D_z^{j+1}V$ with the
+differentiating direction first. This rule applies on the open
+spatial slice, where $V(t,\cdot)$ is $C^{j+1}$.
+Apply the convex remainder inequality to that segment with
+the derivative at $w(t)$ as linear part, extending the slice
+outside its open domain by zero. The derivative difference
+is bounded by $\omega_{j+1}(\|h\|_X)$ there, since currying
+preserves the operator norm. Taking suprema in time and over
+unit inputs gives
+\[
+ \begin{aligned}
+ \|B_j(w+h)-B_j(w)\|&\le\omega_j(\|h\|_X),\\
+ \|B_j(w+h)-B_j(w)-B_{j+1}(w)[h,\cdot]\|
+ &\le\omega_{j+1}(\|h\|_X)\|h\|_X\quad(j<k).
+ \end{aligned}
+\]
+The first bound gives continuity of each $B_j$. The second
+identifies its derivative under the same currying for $j<k$.
+Starting with $B_0=\mathcal V$ proves the formula by induction
+for every finite order up to $k$.
+\end{proof}
+
+\begin{lemma}[Inverting the linear Volterra equation on a slab]
+\label{st:fd031-1:volterra}
+Let $m\ge1$ be an integer, $J=[a,b]\subset\mathbb R$ with
+$a<b$, $t_0\in J$, and $X=C(J;\mathbb R^m)$ with the supremum
+norm. Let $A:J\to\mathcal L(\mathbb R^m,\mathbb R^m)$ be
+continuous in operator norm. Then $I-M$ is a continuous linear
+equivalence of $X$, where
+$(Mh)(t)=\int_{t_0}^t A(s)h(s)\,ds$ uses oriented Lebesgue integration.
+\end{lemma}
+\uses{Remark~\ref{st:optical-a:background}(\ref{st:optical:bg-curve-space})
+(Banach curve space) and Lemma~\ref{st:xb-031:curve-integrals}
+(primitive, norm estimate and integration of a derivative).
+\par\mathlib{Real.hasDerivAt_exp} (exponential weights).
+\par\mathlib{ContinuousLinearMap.toNormedRing} (operator ring).
+\par\mathlib{ContinuousLinearMap.instCompleteSpace} (completeness).
+\par{\footnotesize\mathlib{instHasSummableGeomSeriesOfCompleteSpace}}
+(summable geometric series).
+\par\mathlib{isUnit_one_sub_of_norm_lt_one} (inverting a perturbation).}
+\begin{proof}
+Set $K=\max_J\|A\|$ and $\beta=1+2K$. For $h\in X$, the
+integrand $A(s)h(s)$ is continuous, with norm at most $K\|h\|_X$.
+Lemma~\ref{st:xb-031:curve-integrals} gives a continuous curve $Mh$
+and the linear operator bound $\|M\|\le (b-a)K$.
+Let $R$ be multiplication by $t\mapsto e^{-\beta|t-t_0|}$ on
+$X$. This is bounded by $1$, with inverse multiplication by
+$e^{\beta|t-t_0|}$ bounded by $e^{\beta(b-a)}$.
+Write $t_{\min}=\min(t,t_0)$ and $t_{\max}=\max(t,t_0)$.
+The integral of $e^{\beta|s-t_0|}$ from $t_{\min}$ to $t_{\max}$
+is $(e^{\beta|t-t_0|}-1)/\beta$: for $t\ge t_0$ a primitive on
+that interval is $e^{\beta(s-t_0)}/\beta$, and for $t\le t_0$ it
+is $-e^{\beta(t_0-s)}/\beta$. Their derivatives are continuous
+by the exponential rule, so Lemma~\ref{st:xb-031:curve-integrals}
+evaluates the integrals, including the zero-length case. Hence
+\[
+ |(RMR^{-1}h)(t)|
+ \le K\|h\|_X e^{-\beta|t-t_0|}
+       \int_{t_{\min}}^{t_{\max}}e^{\beta|s-t_0|}\,ds
+ \le (K/\beta)\|h\|_X .
+\]
+Here reversing the limits changes only the sign, whose norm is
+one. Since $X$ is Banach by the cited curve-space item,
+$\mathcal L(X,X)$ is a complete normed ring with composition
+and has summable geometric series. The norm is at most
+$K/\beta<1$, so $I-RMR^{-1}$ has a two-sided inverse $B$ in this
+ring. The identities
+$R(I-M)R^{-1}=I-RMR^{-1}$ and $B(I-RMR^{-1})=(I-RMR^{-1})B=I$
+give $R^{-1}BR$ as the continuous linear inverse of $I-M$.
+\end{proof}
+
+\begin{lemma}[Initial-point derivatives as continuous curves]
+\label{st:fd031-1:initial-derivatives}
+Let $m\ge1$ be an integer, $U\subset\mathbb R\times\mathbb R^m$ open,
+$k\in\{1,2,\ldots,\infty\}$, and $V:U\to\mathbb R^m$ continuous with continuous
+$D_z^jV$ for $1\le j\le k$. Let $J=[a_-,a_+]$, $a_-<a_+$,
+$t_0\in J$, and $W\subset\mathbb R^m$ open. Suppose
+$z:J\times W\to\mathbb R^m$ has each $z(\cdot,a)$ a solution
+in the sense of Definition~\ref{st:fd031-1:solution} with
+$z(t_0,a)=a$. Then $a\mapsto z(\cdot,a)$ is $C^k$ into
+$X=C(J;\mathbb R^m)$ with its supremum norm. The derivatives
+$D_a^j z$ and $\partial_t D_a^j z$, $0\le j\le k$, are jointly
+continuous on $J\times W$, including within-$J$ time derivatives,
+and
+\[
+ \partial_tD_a^j z(t,a)=D_a^j[V(t,z(t,a))],\qquad
+ \partial_tD_a z=D_zV(t,z)D_a z,\qquad D_a z(t_0,a)=I .
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd031-1:substitution} (smooth substitution),
+\ref{st:fd031-1:volterra} (invertible linearization),
+\ref{st:xb-010:smooth-local-inverse} (local Banach inverse),
+\ref{st:xb-031:commuting-partials} (evaluation in fixed directions),
+\ref{st:xb-031:curve-integrals} (continuous linear primitive and
+evaluation), and \ref{st:optical-a:local-ode}(c) (identifying solutions);
+Remark~\ref{st:optical-a:background}(\ref{st:optical:bg-curve-space})
+(Banach space and continuous linear calculus).}
+\begin{proof}
+Step 1. Write $E(a)=\mathbf a$ for the constant curve of value $a$
+and $\mathcal I$ for the primitive with lower limit $t_0$.
+Since $J$ is a nonempty compact interval and $\mathbb R^m$ is
+Banach, $X$ is Banach by the curve-space item. We have
+$\|E(a)\|_X=|a|$ and $\|\mathcal I\|\le a_+-a_-$ by
+Lemma~\ref{st:xb-031:curve-integrals} with $t_0\in J$. On
+$\mathbb R^m\times\mathcal U$ from Lemma~\ref{st:fd031-1:substitution}
+consider
+\[
+ G(a,w)=(a,w-\mathbf a-\mathcal I\mathcal V(w)).
+\]
+It is $C^k$ since the constant embedding and primitive are bounded
+linear and $\mathcal V$ is $C^k$. For $a_0\in W$, $w_0=z(\cdot,a_0)$
+has graph in $U$ and $G(a_0,w_0)=(a_0,0)$ by integration of
+the solution on $J$. Its derivative sends $(b,h)$ to
+$(b,(I-M)h-\mathbf b)$ with $A(t)=D_zV(t,w_0(t))$ in
+Lemma~\ref{st:fd031-1:volterra}. This coefficient is continuous.
+Thus $(b,g)\mapsto(b,(I-M)^{-1}(g+\mathbf b))$ is its continuous
+linear inverse. The source is open in the product Banach space,
+so Lemma~\ref{st:xb-010:smooth-local-inverse} gives a $C^k$ inverse near
+$(a_0,0)$. Its values at $(a,0)$ have second component $w_a$
+with $w_a=\mathbf a+\mathcal I\mathcal V(w_a)$ and graph in $U$.
+The primitive has within-$J$ derivative $V(t,w_a(t))$ and
+vanishes at $t_0$. Lemma~\ref{st:optical-a:local-ode}(c) applies
+to $w_a$ and $z(\cdot,a)$ on $J$ for $a$ in this neighbourhood
+intersected with $W$, since $V,D_zV$ are continuous and the two
+values at $t_0$ agree. This proves $C^k$ on $W$.
+
+Step 2. Write $Z(a)=z(\cdot,a)$ and $B(a)=\mathcal V(Z(a))$,
+both $C^k$ on $W$. For $0\le j\le k$ finite and any tuple
+$v$ of $j$ spatial directions, differentiate $Z=E+\mathcal I B$
+in those directions and evaluate at $t$. Lemma~\ref{st:xb-031:commuting-partials}
+identifies each iterated directional derivative with evaluation
+of the Fr\'echet derivative on the tuple. At each differentiation
+the continuous linear maps $\mathcal I$ and evaluation at $t$
+pass through by the linear chain rule in the curve-space item.
+Thus, writing $C_j=(D^jE(a)[v])(t)$, we get
+\[
+ D_a^j z(t,a)[v]=C_j+\int_{t_0}^t (D^jB(a)[v])(u)\,du,\qquad
+ (D^jB(a)[v])(t)=D_a^j[V(t,z(t,a))][v].
+\]
+Here $C_j$ is $a$ at order zero, $v_1$ at order one and zero
+thereafter. The integrand belongs to $X$, so the primitive has
+the indicated integrand as derivative within $J$.
+
+Step 3. For $Y=Z,B$ the curve $D^jY(a)[v]$ depends continuously
+on $a$ in $X$. Its value at $(t',a')$ differs from that at
+$(t,a)$ in norm by at most
+\[
+ \|D^jY(a')[v]-D^jY(a)[v]\|_X+
+ |(D^jY(a)[v])(t')-(D^jY(a)[v])(t)| .
+\]
+Both terms tend to zero. For any $j$-linear map $M$ on $\mathbb R^m$,
+expanding unit inputs in an orthonormal basis gives
+$\|M\|\le\sum_v|M[v]|$ over the finitely many basis tuples,
+since each coordinate has absolute value at most one. At order zero
+use the empty tuple. Apply this bound to differences for joint
+continuity and to the error in the time difference quotient in
+Step~2. Each summand of the latter tends to zero within $J$,
+so the first identity holds in operator norm even at the endpoints.
+The spatial chain rule at $j=1$ gives the second identity, and
+$z(t_0,a)=a$ gives the third.
+\end{proof}

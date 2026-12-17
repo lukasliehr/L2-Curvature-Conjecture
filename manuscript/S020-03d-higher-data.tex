@@ -1,0 +1,415 @@
+\begin{lemma}[Strong solution for data with one extra spatial derivative]
+\label{st:fd020-2:higher-data}
+Let $A$ be a coefficient tuple for $d,q,T,\lambda,\Lambda$ as in
+Definition~\ref{st:fd020-2:coefficients},
+$s\ge1$ an integer, $u_0\in H^{s+1}$ and $F\in C(I;H^{s+1})$.
+For integer cutoffs $N\ge0$, let $U_N$ solve
+\eqref{sc:wave:Galerkin}. Then $U_N$ converges in $C(I;H^s)$
+to a solution $U\in C(I;H^s)\cap C^1(I;H^{s-1})$ with
+$U(0)=u_0$ and $A^0 U'+D_A U=F$ in $H^{s-1}$ for every time.
+For $K_s$ of Definition~\ref{st:fd020-2:energy-constants},
+\[
+ \|U\|_{C H^s}\le K_s\left(\|u_0\|_s+\int_0^T\|F(t)\|_s\,dt\right).
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd020-2:galerkin} (projected solutions),
+\ref{st:fd020-2:residual} (small residual and bound),
+\ref{st:fd020-2:stability} ($L^2$ control),
+\ref{st:wave:projection}(1), (5) (projection and tails),
+\ref{st:fd020-2:operators} (completeness and inclusions),
+\ref{st:fd020-2:closed-evolution} (time derivative in the limit), and
+\ref{st:fd020-2:galerkin-energy} (uniform estimate).}
+\begin{proof}
+All projected solutions are in $C(I;H^1)\cap C^1(I;H^0)$
+by the band inclusion, and solve the unprojected equations
+with sources $F+Z_N$. The residual lemma gives
+$\|U_N\|_{C H^{s+1}}\le B_*$ and
+$\|Z_N\|_{C H^0}\le\|Z_N\|_{C H^{s-1}}\le\omega_N^{-1/2}R_*$.
+Apply stability to $U_N,U_M$ with these continuous $L^2$ sources.
+The difference of initial values tends to zero in $H^0$
+by $P_Nu_0\to u_0$, and the difference of residuals does
+also in $C(I;H^0)$. Thus $\|U_N-U_M\|_{C H^0}\to0$.
+For an integer $k\ge0$ and $W=U_N-U_M$, split $W$ at
+$P_k$. The band bound on the low modes and the tail bound
+at order $s+1$ give
+\[
+ \|W\|_{C H^s}\le\omega_k^{s/2}\|W\|_{C H^0}
+                    +2\omega_k^{-1/2}B_* .
+\]
+For any $\epsilon>0$ first take $k$ so the second term is
+less than $\epsilon/2$, then take $N,M$ so the first term
+is less than $\epsilon/2$. Completeness gives a limit $U$
+in $C(I;H^s)$. The closure lemma applies since
+$A^0 U_N'+D_AU_N=F+Z_N$ converges to $F$ in $C(I;H^{s-1})$.
+Its initial convergence and $P_Nu_0\to u_0$ in $H^s$ give
+$U(0)=u_0$. The uniform energy estimate at order $s$ passes
+to the limit by continuity of the $C(I;H^s)$ norm.
+\end{proof}
+
+\begin{lemma}[Uniform spatial Fourier approximation of continuous data]
+\label{st:fd020-2:projected-data}
+Let $d,q\ge1$, $s\ge0$ be integers, $T>0$, $I=[0,T]$, and
+$F\in C(I;H^s(\mathbb T^d;\mathbb R^q))$. For each integer
+$n\ge0$, $F_n(t)=P_nF(t)$ is continuous in every $H^m$ for
+integers $m\ge0$. Moreover $F_n\to F$ in $C(I;H^s)$.
+\end{lemma}
+\uses{Definition~\ref{st:wave:torus-setting} (spaces and cutoff).
+Lemmas~\ref{st:wave:projection}(1), (3) (contractive real approximation)
+and~\ref{st:fd020-2:galerkin} (bound for inclusion of modes).}
+\begin{proof}
+The real projection followed by the band inclusion into
+$H^m$ has norm at most $(1+4\pi^2n^2)^{m/2}$ from $H^0$.
+Since the $H^s$ norm dominates the $H^0$ norm, this proves
+continuity of $F_n$ at every order. The image of $F$ is compact
+in $H^s$, so for each $\epsilon>0$ it lies in finitely many
+open $H^s$ balls of radius $\epsilon/4$ with centres $f_i$ in
+the image. Choose a common $n_0$ after which every
+$\|(\mathrm{Id}-P_n)f_i\|_s<\epsilon/2$, by part (1) of the projection lemma.
+For any $t$ choose a centre with $\|F(t)-f_i\|_s<\epsilon/4$.
+Contractivity gives
+\[
+ \|(\mathrm{Id}-P_n)F(t)\|_s\le
+  2\|F(t)-f_i\|_s+\|(\mathrm{Id}-P_n)f_i\|_s<\epsilon\qquad(n\ge n_0).
+\]
+Taking the supremum proves convergence.
+\end{proof}
+
+\begin{lemma}[Strong solution at the order of the data]
+\label{st:fd020-2:sobolev-data}
+Let $A$ be a coefficient tuple for $d,q,T,\lambda,\Lambda$ as in
+Definition~\ref{st:fd020-2:coefficients},
+$s\ge1$ an integer, $u_0\in H^s$, and $F\in C(I;H^s)$.
+Then there is $U\in C(I;H^s)\cap C^1(I;H^{s-1})$
+such that $U(0)=u_0$ and $A^0 U'+D_AU=F$ in $H^{s-1}$
+for each $t$. With $K_s$ from Definition~\ref{st:fd020-2:energy-constants},
+this solution satisfies
+\[
+ \|U\|_{C H^s}\le K_s\left(\|u_0\|_s+\int_0^T\|F(t)\|_s\,dt\right).
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:wave:projection}(1), (3) (initial approximation),
+\ref{st:fd020-2:projected-data} (source approximation),
+\ref{st:fd020-2:higher-data} (solution for projected data),
+\ref{st:fd020-2:operators} (completeness and inclusions),
+\ref{st:fd020-2:stability} (identification by uniqueness), and
+\ref{st:fd020-2:closed-evolution} (limit equation).}
+\begin{proof}
+Set $u_{0,n}=P_nu_0$, $F_n=P_n F$. These belong to the initial
+and source spaces of order $s+1$ by the finite Fourier support
+and Lemma~\ref{st:fd020-2:projected-data}.
+Also $u_{0,n}\to u_0$ in $H^s$ and $F_n\to F$ in $C(I;H^s)$.
+Let $V_n$ be the solution of Lemma~\ref{st:fd020-2:higher-data}
+at order $s$ for these data. For $n,l\ge0$ the difference
+$V_n-V_l$ solves the equation with the difference data.
+It is in $C(I;H^1)\cap C^1(I;H^0)$ by the continuous
+inclusions, and the same is true of the solution
+of Lemma~\ref{st:fd020-2:higher-data} for those data.
+Both sources agree in $C(I;H^0)$ and the initial $H^1$
+values agree, so stability makes the two solutions equal
+in $H^1$ at every time and hence as $H^s$ classes.
+The order-$s$ bound applied to the difference data gives
+\[
+ \|V_n-V_l\|_{C H^s}\le K_s\bigl(
+       \|u_{0,n}-u_{0,l}\|_s+T\|F_n-F_l\|_{C H^s}\bigr) .
+\]
+This tends to zero, so the sequence converges in $C(I;H^s)$.
+The closure lemma gives the equation and the initial value
+using $F_n\to F$ in $C(I;H^{s-1})$ and $V_n(0)=u_{0,n}\to u_0$ in $H^s$.
+In the estimate for $V_n$ the norm error of the initial value
+is at most $\|u_{0,n}-u_0\|_s$, and the difference of the
+integrated source norms is at most $T\|F_n-F\|_{C H^s}$.
+Pass to the limit to obtain the claimed estimate.
+\end{proof}
+
+\begin{lemma}[Smooth data and the pointwise equation]
+\label{st:fd020-2:smooth-data}
+Let $A$ be a coefficient tuple for $d,q,T,\lambda,\Lambda$ as in
+Definition~\ref{st:fd020-2:coefficients},
+$s\ge1$ an integer, $u_*:\mathbb T^d\to\mathbb R^q$ smooth,
+and $f_*:I\times\mathbb T^d\to\mathbb R^q$ smooth up to the
+time ends. Let $u_0$ and $F(t)$ be their respective $L^2$
+classes. If $U\in C(I;H^s)\cap C^1(I;H^{s-1})$ has $U(0)=u_0$
+and satisfies $A^0 U'+D_A U=F$ in $H^{s-1}$ at each time,
+then $U$ has a jointly smooth representative on the slab,
+with within-slab derivatives at its ends, satisfying
+\eqref{sc:wave:system-equation} pointwise with source $f_*$.
+\end{lemma}
+\uses{Lemmas~\ref{st:wave:sobolev-characterization}(3), (4)
+(smooth slices and derivative norm),
+\ref{st:fm020-2:time-multipliers} (smooth Sobolev source),
+\ref{st:fd020-2:sobolev-data} (solutions at all orders),
+\ref{st:fd020-2:stability} (identification in $L^2$),
+\ref{st:fd020-2:operators} (inverse and operator curves),
+\ref{st:fm020-2:smooth-evolution} (representative),
+and~\ref{st:wave:embedding} (uniqueness of representative).
+Background item~(\ref{st:a3-linear-wave:bg-calculus})(a)
+gives the operator evaluation product rule.
+\mathlib{ContinuousLinearMap.instCompleteSpace} gives operator
+space completeness.}
+\begin{proof}
+Lemma~\ref{st:wave:sobolev-characterization}(4) applied after
+complex inclusion gives $u_0,F(t)\in H^r$ for each integer
+$r\ge0$. For a smooth real vector field $h$ the map $h\mapsto[h]$
+is linear. By \eqref{sc:wave:torus-sobolev}, spatial mass one
+and $\{\alpha:|\alpha|\le r\}\subset\{0,\ldots,r\}^d$,
+\[
+ \|[h]\|_{H^r}^2\le (d+1)^r(r+1)^d
+       \max_{|\alpha|\le r}\|\partial_x^\alpha h\|_\infty^2 .
+\]
+All mixed derivatives of $f_*$ are bounded by compactness.
+Apply Lemma~\ref{st:fm020-2:time-multipliers} with period $1$
+and target the real Banach space $H^r$ to obtain $F\in C^k(I;H^r)$
+for every $k,r$.
+
+For each $r\ge0$ use Lemma~\ref{st:fd020-2:sobolev-data}
+with $u_0\in H^{r+1}$ and $F\in C(I;H^{r+1})$ to get a
+solution in $C(I;H^{r+1})\cap C^1(I;H^r)$. By the contractions
+of Lemma~\ref{st:fd020-2:operators}, this solution and $U$
+are in $C(I;H^1)\cap C^1(I;H^0)$ since $s,r+1\ge1$.
+Applying each inclusion to time difference quotients preserves
+their limits. Both equations thus hold in $H^0$ with the same
+continuous source and the same initial class. The right side
+of Lemma~\ref{st:fd020-2:stability} is zero, so the two have the
+same $L^2$ class at every time. Thus the single curve of classes $U$
+belongs to $C^1(I;H^r)$ and satisfies the equation there
+for each $r$. Multiply by $J=(A^0)^{-1}$ to obtain the solved
+equation with operator coefficients multiplication by
+$-JA^j$ and $-JB$. These matrices are smooth and their operator
+curves on $H^r$ are smooth by Lemma~\ref{st:fd020-2:operators}.
+For $Y=H^r$ the real operator space $\mathcal L(Y,Y)$ is
+Banach by \mathlib{ContinuousLinearMap.instCompleteSpace}.
+Apply~(\ref{st:a3-linear-wave:bg-calculus})(a) on $I$ with
+$T>0$, the smooth curves $M_J,F$ and the real-bilinear map
+$(L,w)\mapsto Lw$ from $\mathcal L(Y,Y)\times Y$ to $Y$,
+bounded by $\|L\|\|w\|$. Thus $M_J F$ is smooth in $Y$.
+This verifies the hypotheses of
+Lemma~\ref{st:fm020-2:smooth-evolution} on the torus.
+
+For this smooth representative, the weak spatial derivatives
+are classical by Lemma~\ref{st:wave:sobolev-characterization}(4).
+All mixed derivatives are bounded on the compact slab.
+The classical time derivative gives the $L^2$ time derivative by
+Lemma~\ref{st:fm020-2:time-multipliers} with $m=0$ for the
+bounded assignment of a smooth slice to its $L^2$ class.
+The classical residual on each slice is a smooth representative
+of the zero $L^2$ class. Choose an integer $r>d/2$ and apply
+Lemma~\ref{st:wave:embedding} with spatial order zero to the
+zero element of $H^r$ to conclude that this residual vanishes
+everywhere. This uses the within-interval convention also at
+$t=0,T$.
+\end{proof}
+
+\begin{theorem}[Linear symmetric evolution on a prescribed slab]\label{sc:wave:linear-existence}
+Let $d,q\ge1$ be integers, $T>0$, $0<\lambda\le\Lambda$, and
+$A^0,A^1,\dots,A^d,B\in C^\infty([0,T]\times\mathbb T^d;
+\mathbb R^{q\times q})$, with one-sided derivatives at
+the time ends. Assume $A^0,A^j$ are symmetric and
+$\lambda I\le A^0\le\Lambda I$ everywhere. Use real vector-valued
+$H^r$ of Definition~\ref{st:wave:torus-setting}. For integers
+$r\ge1$ put
+\[
+ \mathcal M_r=\max_{t,x}
+   \left(\sum_{|\beta|\le r}
+     (|\partial_x^\beta A^0|+\sum_j|\partial_x^\beta A^j|
+                              +|\partial_x^\beta B|)
+          +|\partial_t A^0|\right)
+\]
+with Euclidean operator norms. For each integer $s\ge1$ there is
+$K_s$ depending only on $s,d,T,\lambda,\Lambda,\mathcal M_s$,
+such that for all $U_0\in H^s$ and $F\in C([0,T];H^s)$:
+\begin{enumerate}
+\item[(1)] There is $U\in C([0,T];H^s)\cap C^1([0,T];H^{s-1})$
+with $U(0)=U_0$ and \eqref{sc:wave:system-equation} in $H^{s-1}$
+for every $t$, with weak spatial and within-interval time derivatives.
+\item[(2)] This solution has
+\begin{equation}
+ \sup_{0\le t\le T}\|U(t)\|_{H^s}
+     \le K_s\left(\|U_0\|_{H^s}
+                  +\int_0^T\|F(t)\|_{H^s}\,dt\right).
+ \label{sc:wave:high-estimate}
+\end{equation}
+\item[(3)] For any $F_*\in C([0,T];L^2)$, two
+$C([0,T];H^1)\cap C^1([0,T];L^2)$ solutions of
+\eqref{sc:wave:system-equation} in $L^2$ at every time,
+with source $F_*$ and equal initial data in $H^1$, coincide.
+\item[(4)] For any two data pairs of (1), the bound in (2) holds
+for the difference of the solutions with the difference data.
+\item[(5)] If $U_0$ and $F$ are represented by smooth real fields
+on $\mathbb T^d$ and $[0,T]\times\mathbb T^d$ respectively, then $U$
+has a jointly smooth representative, with one-sided time
+derivatives at $0,T$, satisfying the equation pointwise.
+\end{enumerate}
+\end{theorem}
+\uses{Definitions~\ref{st:wave:system-setting},
+\ref{st:wave:torus-setting} and~\ref{st:fd020-2:coefficients}
+(equation, spaces and tuple), and
+Definition~\ref{st:fd020-2:energy-constants} (choice of constant).
+Lemmas~\ref{st:fd020-2:sobolev-data} (existence and estimate),
+\ref{st:fd020-2:operators} (Sobolev inclusions),
+\ref{st:fd020-2:stability} (uniqueness), and
+\ref{st:fd020-2:smooth-data} (pointwise representative).}
+\begin{proof}
+Use the given matrices and coercivity to form the tuple of
+Definition~\ref{st:fd020-2:coefficients}. Its $\mathcal M_s(A)$
+is the displayed $\mathcal M_s$, so choose $K_s$ by
+Definition~\ref{st:fd020-2:energy-constants} before choosing the data.
+For $U_0\in H^s$ and $F\in C([0,T];H^s)$,
+Lemma~\ref{st:fd020-2:sobolev-data} at order $s$ gives (1)
+and (2), since $A^0U'+D_AU=F$ is \eqref{sc:wave:system-equation}.
+For (3) apply Lemma~\ref{st:fd020-2:stability} with the
+two stated solutions, sources both $F_*$ and equal initial data.
+For (4), subtract the two equations. The difference is in
+$C([0,T];H^1)\cap C^1([0,T];H^0)$ by the continuous inclusions
+for $s\ge1$ and has the difference source and data.
+By (3) it equals the solution of (1) with those data as
+$H^1$ classes, and hence as $H^s$ classes. Apply (2) to that
+solution. For (5) apply Lemma~\ref{st:fd020-2:smooth-data}
+to $U$ with the given smooth representatives of $U_0,F$.
+\end{proof}
+
+\begin{corollary}[Linear symmetric evolution on a torus of period $\ell$]
+\label{st:wave:period-rescaling}
+Let $d,q\ge1$ be integers, $T,\ell>0$, and $0<\lambda\le\Lambda$.
+On $[0,T]\times\mathbb T^d_\ell$ let $A^0,\ldots,A^d,B$ be
+smooth real $q\times q$ fields with $A^0,A^j$ symmetric and
+$\lambda I\le A^0\le\Lambda I$ everywhere. Smoothness and
+time derivatives use the within-slab convention.
+For each integer $r\ge0$ use the real $L^2$ classes on
+$\mathbb T^d_\ell$ with finite norm
+\[
+ \|f\|_{H^r_\ell}^2
+   =\sum_{k\in\mathbb Z^d}(1+4\pi^2|k|^2/\ell^2)^r
+            |\widehat{f(\ell\,\cdot)}(k)|^2 .
+\]
+The coefficient on the right is on the unit torus, so $H^0_\ell$
+uses the cell measure of total mass one. Weak derivatives are
+tested against smooth periodic functions, using this same
+normalized measure. Define $\mathcal M_s$ for the physical
+coefficients by the displayed derivative sum in
+Theorem~\ref{sc:wave:linear-existence}, with the maximum over
+the period-$\ell$ slab. For each integer $s\ge1$ there is $K_{s,\ell}$
+depending only on $s,d,T,\ell,\lambda,\Lambda,\mathcal M_s$,
+such that for all $U_0\in H^s_\ell$ and $F\in C([0,T];H^s_\ell)$:
+\begin{enumerate}
+\item[(1)] There is $U\in C([0,T];H^s_\ell)\cap
+C^1([0,T];H^{s-1}_\ell)$ with $U(0)=U_0$ solving
+\eqref{sc:wave:system-equation} in $H^{s-1}_\ell$ at each time.
+\item[(2)] $\displaystyle\sup_t\|U(t)\|_{H^s_\ell}
+ \le K_{s,\ell}(\|U_0\|_{H^s_\ell}+\int_0^T\|F(t)\|_{H^s_\ell}\,dt)$.
+\item[(3)] Two solutions in $C([0,T];H^1_\ell)\cap C^1([0,T];H^0_\ell)$
+of the equation in $H^0_\ell$ at each time with the same initial
+data and source in $C([0,T];H^0_\ell)$ coincide.
+\item[(4)] The bound of (2) also holds for differences of the
+solutions of (1), with the corresponding difference of the data.
+\item[(5)] For smooth representatives of $U_0,F$, the solution
+has a jointly smooth representative and solves the equation
+pointwise.
+\end{enumerate}
+One can take $K_{s,\ell}=\max(1,\ell^s)\max(1,\ell^{-s})\breve K_s$,
+where $\breve K_s$ is the constant of
+Theorem~\ref{sc:wave:linear-existence} for time length $T/\ell$
+and coefficients
+\[
+ \breve A^\mu(\sigma,y)=A^\mu(\ell\sigma,\ell y)\quad(0\le\mu\le d),
+ \qquad \breve B(\sigma,y)=\ell B(\ell\sigma,\ell y).
+\]
+\end{corollary}
+\uses{Theorem~\ref{sc:wave:linear-existence}(1)--(5) (unit period);
+Definitions~\ref{st:wave:system-setting}
+and~\ref{st:wave:torus-setting} (period measures, Fourier and weak
+test conventions), Definition~\ref{st:fd020-2:energy-constants}
+(recursion for the estimate), Lemmas~\ref{st:wave:parseval}(1)
+(order zero), \ref{st:fe020-2:real-slices} (unit-period
+derivatives) and~\ref{st:wave:multiplier} (smooth products),
+and background item~(\ref{st:wave:bg-calculus})(a),
+(c) (change of variables and Cauchy--Schwarz).}
+\begin{proof}
+Put $y=x/\ell$, $\sigma=t/\ell$, and let $\mathcal P f(y)=f(\ell y)$.
+The physical cell measure is $dx$ with total mass $\ell^d$.
+Apply~(\ref{st:wave:bg-calculus})(a) to the Borel cell
+$[0,1)^d$ and the injective linear map $y\mapsto\ell y$.
+Its image is $[0,\ell)^d$, its derivative within the cell
+is $\ell I_d$ and its Jacobian is $\ell^d>0$. Thus the
+normalized measure $\ell^{-d}dx$ pulls back to $dy$.
+Applying the nonnegative formula to indicators gives
+correspondence of null sets in both directions, and applying
+it to squared norms gives preservation of $L^2$ classes. By
+Lemma~\ref{st:wave:parseval}(1) applied to $\mathcal P f$,
+\[
+ \|f\|_{H^0_\ell}=\|\mathcal P f\|_{L^2(\mathbb T^d)}
+               =\ell^{-d/2}\|f\|_{L^2(\mathbb T^d_\ell,dx)} .
+\]
+For every integer $r\ge0$, direct comparison of weights gives
+\[
+ \|\mathcal P f\|_{H^r}\le\max(1,\ell^r)\|f\|_{H^r_\ell},
+ \qquad
+ \|f\|_{H^r_\ell}\le\max(1,\ell^{-r})\|\mathcal P f\|_{H^r}.
+\]
+Thus $\mathcal P$ and its inverse are bounded, the inverse
+being composition with $x\mapsto x/\ell$. Suppose $f$ has
+weak derivative $\partial_{x_j}f$ in $L^2$. For a smooth
+unit-period test $\varphi$, set $\varphi_\ell(x)=\varphi(x/\ell)$.
+With normalized cell measures $dy$ and $\ell^{-d}dx$,
+\[
+ \int \mathcal P f\,\partial_{y_j}\varphi\,dy
+ =\ell\int f\,\partial_{x_j}\varphi_\ell\,\ell^{-d}dx
+ =-\ell\int \mathcal P(\partial_{x_j}f)\,\varphi\,dy.
+\]
+The tests and differentiated tests are bounded on finite
+cells, so the pairings are integrable by Cauchy--Schwarz
+and the Bochner formula on the same cells applies.
+Multiplying both sides of any physical
+weak test identity by the common factor $\ell^d$ gives
+the identity with unnormalized measure. Every smooth
+periodic test on the physical cell has the displayed form
+$\varphi_\ell$, so the computation read backwards gives
+the converse weak derivative rule. In particular for $r\ge1$
+and $f\in H^r_\ell$, Lemma~\ref{st:fe020-2:real-slices}
+gives $\partial_{y_j}\mathcal P f\in H^{r-1}$, so
+$\partial_{x_j}f=\ell^{-1}\mathcal P^{-1}\partial_{y_j}\mathcal P f$
+belongs to $H^{r-1}_\ell$. The time difference
+quotient for $\breve U(\sigma)=\mathcal P U(\ell\sigma)$ is
+$\ell$ times $\mathcal P$ of the corresponding time quotient
+for $U$, and $\mathcal P$ is bounded on every space used
+above, with bounded inverse. For every smooth matrix slice
+$a$ one has $\mathcal P(af)=(\mathcal P a)(\mathcal P f)$
+as $L^2$ classes. Since $\mathcal P a$ is smooth, multiplication
+preserves each $H^r$ by Lemma~\ref{st:wave:multiplier} on the
+complexifications and preservation of real values. Applying
+$\mathcal P^{-1}$ gives the corresponding $H^r_\ell$ product.
+Thus the unit-period left side at $\sigma$
+is $\ell\mathcal P$ of the physical left side at $\ell\sigma$.
+The source is $\breve F(\sigma)=\ell\mathcal P F(\ell\sigma)$
+and the initial datum is $\mathcal P U_0$. This also transfers
+the equation back, since the right side is in the required
+Sobolev space and these spaces are subspaces of $L^2$.
+
+The coefficients remain smooth, symmetric in the principal
+blocks and pointwise coercive with the same constants.
+Their spatial derivatives gain factors $\ell^{|\beta|}$ for
+$A^\mu$ and $\ell^{1+|\beta|}$ for $B$, and the time derivative
+of $\breve A^0$ gains $\ell$. Thus its unit-period derivative
+bound is at most $\max(1,\ell^{s+1})\mathcal M_s$. Apply
+Theorem~\ref{sc:wave:linear-existence} at order $s$ on
+$[0,T/\ell]$, since the norm comparison proves the data
+hypotheses and continuity. Use~(\ref{st:wave:bg-calculus})(a)
+on $[0,T/\ell]$ for the injective map $\sigma\mapsto\ell\sigma$
+with Jacobian $\ell>0$. The norm integrands are continuous, so
+\[
+ \int_0^{T/\ell}\|\breve F(\sigma)\|_{H^s}\,d\sigma
+ =\int_0^T\|\mathcal P F(t)\|_{H^s}\,dt
+ \le\max(1,\ell^s)\int_0^T\|F(t)\|_{H^s}\,dt .
+\]
+The same factor bounds the initial norm and the inverse map
+costs $\max(1,\ell^{-s})$ on the solution. These bounds apply
+to differences by linearity. In the recursion of
+Definition~\ref{st:fd020-2:energy-constants}, $I_0$ is fixed
+and each $I_j$ is nondecreasing in $M$ by induction using
+nonnegative sums and products. So are $L_s,S_s,\alpha_s,\beta_s$
+and hence the exponential and maximum defining $\breve K_s$.
+It is therefore valid to take that constant at
+$M=\max(1,\ell^{s+1})\mathcal M_s$ and time length $T/\ell$.
+The norm and derivative rules also transfer
+the order-one uniqueness class and its equation, and the
+invertible linear coordinate change preserves joint smoothness.
+\end{proof}

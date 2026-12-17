@@ -1,0 +1,554 @@
+\subsection{Full-frequency error from annular operator estimates}
+\label{st:active-error:assembled:section}
+
+\begin{remark}[Integration and differentiation for the error maps]
+\label{st:active-error:assembled:background}
+Use the following items with their indicated measures.
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item\label{st:fb147-1:background-integration}
+On two $\sigma$-finite measure spaces use
+item~\ref{st:fourier:bg-integration}(c) of
+Remark~\ref{st:fourier:background} for Tonelli and Bochner
+Fubini. For nonnegative measurable functions the inner
+integrals are measurable, and for integrable functions set
+the inner integral to zero on nonintegrable sections.
+Use item~\ref{st:fourier:bg-integration}(d) with exponents
+$2,2$ for the integral of a product of two $L^2$ lengths,
+including sums with counting measure.
+For a.e.\ strongly measurable Banach-valued functions converging
+a.e.\ in norm with a common integrable majorant for the norms,
+Lemma~\ref{st:xb-004:dominated-integration} gives integrability
+and $L^1$ convergence, using the underlying real space for
+complex values. Lemma~\ref{st:fm004-1:product-volume} gives
+Borel representatives of complex classes for completed Borel
+measures. Proposition~\ref{sc:coarea:polar} gives
+$d\xi=\lambda^2d\lambda\,d\omega$ with sphere mass $4\pi$,
+including the integral formula for absolutely integrable
+complex inputs. The change $\omega\mapsto-\omega$ preserves
+area since in each chart the parametrizations $\psi,-\psi$
+have identical Gram matrices. Apply
+Proposition~\ref{sc:coarea:volume}(i),(v) on disjoint Borel
+pieces of a countable chart cover.
+\item\label{st:fb147-1:background-bundle}
+For the Borel sections of a smooth finite-rank Hermitian bundle
+with a positive smooth density, use
+Lemma~\ref{st:fm147-1:bundle-l2} for the Hilbert space of
+square-integrable classes. For real $|z|<1$,
+\mathlib{hasSum_geometric_of_norm_lt_one} gives
+$\sum_{m=0}^p z^m\to(1-z)^{-1}$.
+\item\label{st:fb147-1:background-derivatives}
+For the derivatives of the complex exponential,
+\mathlib{HasFDerivWithinAt.cexp} and \mathlib{HasFDerivAt.cexp}
+send a real derivative $L$ of a complex-valued $f$ at $x$
+to $h\mapsto e^{f(x)}Lh$, within the set in the first case.
+For $f=i\lambda u$, $\lambda$ fixed, compose $du$ with
+$r\mapsto i\lambda r$, bounded real-linear. Its derivative
+is itself by \mathlib{ContinuousLinearMap.hasFDerivAt}.
+The rules \mathlib{HasFDerivAt.comp_hasFDerivWithinAt} and
+\mathlib{HasFDerivAt.comp} give $Lh=i\lambda\,du(h)$ at a cap
+and in the interior respectively.
+\setcounter{enumi}{12}
+\item For $r>0$ the open ball of radius $r$ in $\mathbb R^3$
+has finite Borel volume $(4\pi/3)r^3$ by
+\mathlib{EuclideanSpace.volume_ball_fin_three}, taking the
+real value of the nonnegative extended integral.
+\setcounter{enumi}{15}
+\item Orthogonal linear maps preserve Euclidean Borel volume
+by Lemma~\ref{st:xb-004:affine-volume} with $|\det A|=1$.
+For any measure and measurable $f_j:X\to[0,\infty]$,
+\mathlib{MeasureTheory.lintegral_liminf_le} at the countably
+generated sequence filter gives
+$\int\liminf_j f_j\le\liminf_j\int f_j$.
+\setcounter{enumi}{17}
+\item For any measure, complete normed additive commutative
+target and $1\le p\le\infty$ the class space $L^p$ is
+complete by \mathlib{MeasureTheory.Lp.instCompleteSpace}.
+For real a.e.\ strongly measurable $q_j\to q$ a.e.\ with a
+common integrable majorant of $|q_j|$, the integrals converge by
+\newline\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+\end{enumerate}
+\end{remark}
+\uses{Remark~\ref{st:fourier:background},
+item~\ref{st:fourier:bg-integration}(c),(d) (integration),
+Lemmas~\ref{st:xb-004:dominated-integration},
+\ref{st:fm004-1:product-volume}, \ref{st:xb-004:affine-volume}
+and \ref{st:fm147-1:bundle-l2} (limits, representatives and norms),
+Propositions~\ref{sc:coarea:polar} and \ref{sc:coarea:volume}
+(polar measure and area), and the cited library results.}
+
+\begin{lemma}[Measurability of section integrals]
+\label{st:xb-147:section-integral}
+Let $(X,\mathcal A,\mu)$ and $(Y,\mathcal B,\nu)$ be
+$\sigma$-finite measure spaces, $E$ a finite-dimensional real
+or complex normed space with its Borel structure, and
+$F:X\times Y\to E$ product-measurable. Then both
+\[
+ x\longmapsto\int_Y\|F(x,y)\|\,d\nu(y)\in[0,\infty],
+ \qquad
+ x\longmapsto\int_Y F(x,y)\,d\nu(y)\in E
+\]
+are measurable. In the second map take the Bochner value on
+each section with finite norm integral and zero otherwise.
+\end{lemma}
+\uses{Remark~\ref{st:fourier:background},
+items~\ref{st:fourier:bg-integration}(c) (Tonelli) and
+\ref{st:fourier:bg-bochner} (Bochner integrability);\newline
+\mathlib{Measurable.stronglyMeasurable},\newline
+\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_right'} and\newline
+\mathlib{MeasureTheory.StronglyMeasurable.measurable}
+(measurability of sections and their integrals);
+\mathlib{MeasureTheory.integral_undef} (zero convention).}
+\begin{proof}
+The norm of $F$, regarded as extended nonnegative, is
+product-measurable by continuity of the norm and the inclusion
+of nonnegative reals. Tonelli in item~\ref{st:fourier:bg-integration}(c)
+proves measurability of its inner integral, since $\nu$ is
+$\sigma$-finite. Work over the real field for the vector integral.
+The norm topology of $E$ is second countable since rational
+linear combinations of a real basis are countable and dense.
+Its measurable structure is Borel. Thus
+\mathlib{Measurable.stronglyMeasurable} applies both to $F$ and
+to every section $F(x,\cdot)$, the latter by composing with
+the measurable map $y\mapsto(x,y)$.
+By item~\ref{st:fourier:bg-bochner} and completeness of $E$,
+each section is Bochner integrable exactly when the norm
+integral is finite. For a strongly measurable map on the
+product with an $s$-finite inner measure,
+\newline\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_right'}
+makes its section-integral map strongly measurable. Applying
+it to $F$ and then using
+\mathlib{MeasureTheory.StronglyMeasurable.measurable} with the
+Borel norm topology proves the second measurability assertion.
+On nonintegrable sections the resulting map has value zero
+by \mathlib{MeasureTheory.integral_undef}.
+\end{proof}
+
+\begin{lemma}[Bundle $L^2$ realization]\label{st:fm147-1:bundle-l2}
+For a smooth real or complex rank-$r$ bundle $E$ over a second-countable
+smooth manifold with positive smooth metric and positive smooth
+density $\nu$, the $\nu$-a.e.\ classes of Borel sections with finite
+square integral of the pointwise norm form a Hilbert space in the
+integrated fiber inner product.
+\end{lemma}
+\uses{\mathlib{MeasureTheory.Lp.instCompleteSpace} (finite-dimensional
+Bochner $L^2$); Proposition~\ref{sc:coarea:volume}(ii)
+(disjoint chart pieces); Lemma~\ref{st:fm004-1:product-volume}
+(Borel representatives on Euclidean charts).}
+\begin{proof}
+Choose a countable open trivializing cover $(U_j)$ using a countable
+base. On each $U_j$ the frame from the trivialization can be made
+orthonormal successively: subtract the sum of the projections on the
+previous orthonormal vectors and divide by the norm of the
+remainder. The remainder is nonzero by linear independence of the
+original frame, and the coefficients and positive square root in
+the norm are smooth. Put $B_j=U_j\setminus\bigcup_{l<j}U_l$.
+The coordinates on the disjoint Borel pieces $B_j$ give a measurable
+map into $\mathbb K^r$ for every Borel section, and arbitrary Borel
+$\mathbb K^r$-valued maps invert by the same piecewise frames. These
+operations are linear and inverse, preserve a.e.\ equality, and
+preserve the inner products by the orthonormal coordinate identity
+on each $B_j$. Thus the section space is isometric onto Bochner
+$L^2(\nu;\mathbb K^r)$, which is complete. If the smooth density
+is given on the completion, the same assertion follows for
+these Borel classes by taking a Borel representative of each
+coordinate function on the disjoint pieces: in each chart the
+density is positive so its null sets and completed Lebesgue
+null sets coincide.
+\end{proof}
+
+\begin{lemma}[Dominated chart derivatives]\label{st:fm147-1:parametric-integral}
+Let $d\ge1$, $r\in\mathbb N_0$ and $\mathbb K=\mathbb R$ or $\mathbb C$.
+Let $Q$ be an open rectangle in $\mathbb R^d$ or such a rectangle
+intersected in the first coordinate with a nondegenerate compact
+interval, $N\in\mathbb N_0$, and $(Y,\nu)$ a measure space. Suppose
+$G:Q\times Y\to\mathbb K^r$ is $C^N$ in the chart variable, using
+within derivatives at time endpoints, with measurable sections in
+$Y$ for all derivatives through order $N$. Suppose locally in $Q$
+all these norms are bounded by a common $M\in L^1(\nu)$, with one
+exceptional $\nu$-null set for each such neighborhood. Then
+$\int_Y G(x,y)\,d\nu(y)$ is $C^N$ in $Q$ and its chart partials
+through order $N$ are the integrals of the corresponding partials.
+\end{lemma}
+\uses{Remark~\ref{st:fourier:background},
+items~\ref{st:fourier:bg-integration}(b) and \ref{st:fourier:bg-bochner}
+(domination, strong measurability and evaluation under the integral);
+Definition~\ref{st:fm064-1:slab-calculus} (chart derivatives);
+Remark~\ref{st:PI-intro:background}(7) and
+Lemma~\ref{st:fm064-1:closed-integral}
+(locality and differentiation on a convex set).}
+\begin{proof}
+Here the chart convention of Definition~\ref{st:fm064-1:slab-calculus}
+is just real differentiation within the coordinate set. In a
+slab chart concatenate the time and spatial coordinates. This
+linear identification and its inverse are bounded since the
+Euclidean norm is between the product maximum norm and $\sqrt2$
+times that norm. The within chain rule in
+Remark~\ref{st:PI-intro:background}(7) thus carries each coordinate
+derivative to the derivative in the corresponding standard direction.
+The empty rectangle gives no conditions. Around each $x\in Q$
+intersect $Q$ with an open rectangle about $x$ small enough for
+the common bound, obtaining $K$. Both $Q$ and $K$ are convex
+with nonempty interior, since at a time endpoint the open
+rectangle contains inward increments. Use the underlying real
+space $E_0=\mathbb K^r$ and the iterated operator spaces $E_j$
+of Lemma~\ref{st:fm064-1:closed-integral}. Set $F_j=D_K^jG$ for
+$0\le j\le N$, differentiating at fixed $y$. By
+Remark~\ref{st:PI-intro:background}(7) the within derivatives are
+unique, continuous, agree locally with those on $Q$ and have
+successive derivatives $F_{j+1}$ for $j<N$.
+
+On a measurable null superset of the common exceptional set put
+all $F_j$ equal to zero throughout $K$. The derivative relations
+persist. The $E_j$ are finite dimensional, and the coordinate
+evaluations on tuples of basis vectors give measurable components
+by assumption. The inverse coordinate map is a finite sum
+of scalar multiples of fixed basis elements, hence continuous.
+Thus each section is strongly measurable by
+item~\ref{st:fourier:bg-bochner}. Expanding on unit vectors,
+each with coordinates of modulus at most one, gives
+$\|F_j\|\le d^j|M|$ from the bounds on the coordinate partials.
+Use $d^N|M|$ as common integrable bound, with a finite representative
+and zero on the exceptional set. For $N=0$, along every sequence
+in $K$ converging to a point of $K$ the sections converge pointwise
+by continuity and have this common bound. Dominated convergence
+gives continuity of the integral. For $N\ge1$ the lemma at $m=N$ gives
+$C^N$ regularity and derivatives $\int F_j\,d\nu$ on $K$.
+Evaluation on a tuple of coordinate vectors is bounded real
+linear and commutes with the integral by the same Bochner item.
+The null modification does not change any integral. The locality
+and neighborhood assertions of item (7) give the conclusion on $Q$.
+\end{proof}
+
+\begin{lemma}[Metric magnitude regularization]
+\label{st:fm147-1:metric-magnitude}
+For $C^1$ sections $F,G$ of a smooth finite-rank bundle
+with positive real or Hermitian
+metric and compatible connection $D$, let $r_a(F)=(|F|^2+a^2)^{1/2}-a$
+for $a>0$. For any real tangent vector $X$,
+$|Xr_a(F)|\le|D_XF|$ and $|r_a(F)-r_a(G)|\le|F-G|$ pointwise.
+\end{lemma}
+\uses{\mathlib{CovariantDerivative.IsMetricCompatible.mvfderiv_inner_eq}
+(metric derivative, using the real part metric for complex fibers);
+Remark~\ref{st:fourier:background}(5g) (chain rule and Cauchy--Schwarz).}
+\begin{proof}
+Metric compatibility and the scalar chain rule give
+\[
+ Xr_a(F)=\frac{\operatorname{Re}\langle D_XF,F\rangle}
+                  {\sqrt{|F|^2+a^2}} .
+\]
+Cauchy--Schwarz and $|F|/\sqrt{|F|^2+a^2}\le1$ give the first
+bound. The difference in the second bound is the difference of the
+norms of $(F,a)$ and $(G,a)$ in the orthogonal sum with $\mathbb R$.
+Applying the triangle inequality in both orders bounds its absolute
+value by the norm of $(F-G,0)$.
+\end{proof}
+
+\begin{lemma}[Smooth annular density]
+\label{st:fm147-1:annular-density}
+In dimension $d=3$, for $0<a<b<\infty$ and
+$O=\{\xi:a<|\xi|<b\}$, the space $C_c^\infty(O;\mathbb C)$
+is dense in $L^2(O;\mathbb C)$ with both realized by zero
+extension.
+\end{lemma}
+\uses{Lemma~\ref{st:fm131-1:open-density} (open spectral regions).}
+\begin{proof}
+The radius is continuous, so $O$ is open. The open-region
+lemma gives the stated approximation on $O$. Zero extension
+is isometric for the restricted volume, and compactly supported
+smooth approximants extend smoothly since their supports are
+closed in $\mathbb R^3$ and contained in $O$.
+\end{proof}
+
+\begin{lemma}[Classical half-wave with an absolute moment]
+\label{st:fm147-1:classical-moment}
+Let $\mathcal M=J\times\Sigma$ be a smooth Lorentzian normal
+product over a nondegenerate closed interval $J$, with scalar
+wave operator as in Definition~\ref{st:fm064-1:slab-calculus}.
+Let $u:\mathcal M\times\mathbb S^2\to\mathbb R$ be jointly smooth
+with $\mathbf g^{-1}(du,du)=0$, where $d$ is the spacetime differential.
+Use Borel volume $d\xi$ on $\mathbb R^3$, $\lambda=|\xi|$ and
+$\omega=\xi/\lambda$ off zero. Let $f$ be a complex measurable
+class with $\int(1+\lambda)^3|f|\,d\xi<\infty$. For smooth scalar
+or covector amplitudes $a$ and $q\in L^1(d\xi;\mathbb C)$ put
+\[
+ A_aq(x)=\int e^{i\lambda u(x,\omega)}a(x,\omega)q(\xi)\,d\xi,
+ \qquad h=\lambda f,\qquad P[f]=A_1f .
+\]
+Take Borel representatives with zero integrand at $\xi=0$.
+Then $P[f]$ is $C^3$ up to the caps, and with $c=\square_{\mathbf g}u$,
+\[
+  \square_{\mathbf g}P[f]=iA_c h,\qquad
+  d\square_{\mathbf g}P[f]=iA_{dc}h-A_{c\,du}(\lambda h).
+\]
+For integers $p\ge1$ put $f_p=\mathbf1_{\{p^{-1}\le\lambda\le p\}}f$.
+Then $P[f_p]$ and its derivatives through order three converge
+locally uniformly in spacetime charts to those of $P[f]$. In particular the errors
+and their differentials converge locally uniformly.
+\end{lemma}
+\uses{Lemma~\ref{st:fm147-1:parametric-integral} (differentiation);
+Definition~\ref{st:fm064-1:slab-calculus} (wave operator);
+Remark~\ref{st:PI-intro:background}(4),(7) (within products and compositions);
+Remark~\ref{st:active-error:assembled:background},
+items~\ref{st:fb147-1:background-integration} and
+\ref{st:fb147-1:background-derivatives}
+(Borel integration, dominated convergence and exponential derivative).}
+\begin{proof}
+Take a Borel representative of $f$ and use zero at $\xi=0$.
+Take any spatial chart $\rho$ and any sphere chart from the
+smooth maximal atlases in the real identity models of
+Definition~\ref{st:fm064-1:slab-calculus}. In coordinates $(t,\rho)$
+write $v_i$ for the standard spatial vectors. The directions
+$(1,0),(0,v_i)$ correspond to the basis
+$(1,0),(0,(d\rho_p)^{-1}v_i)$ of the metric matrix. The time
+interval is nondegenerate and the other chart images are open,
+so both coordinate products have unique within derivatives by
+Remark~\ref{st:PI-intro:background}(7). The affine insertion
+of a fixed sphere coordinate sends an increment $w$ to $(w,0)$
+in its differential. Iterating the within chain rule therefore
+evaluates each joint derivative on those increments. The
+resulting spacetime partials are
+jointly continuous in each chart and agree on sphere chart
+overlaps since the angle is fixed.
+On a compact chart neighborhood the first three derivatives of
+$u$ are bounded uniformly in angle by joint continuity on the
+product with the sphere. If $E=e^{i\lambda u}$ and $a,b,d$ are
+coordinate indices, the product and chain rules give
+\[
+ \begin{aligned}
+ \partial_a E/E &= i\lambda u_a,\\
+ \partial_b\partial_a E/E &= i\lambda u_{ab}
+                                 -\lambda^2 u_a u_b,\\
+ \partial_d\partial_b\partial_a E/E
+   &= i\lambda u_{abd}
+       -\lambda^2(u_{ad}u_b+u_a u_{bd}+u_{ab}u_d)
+       -i\lambda^3u_a u_b u_d .
+ \end{aligned}
+\]
+Here $|E|=1$, and every derivative section in $\xi$ is Borel from
+these formulas. Each integrand through order three, including
+order zero, is bounded by $C(1+\lambda)^3|f|$ on that neighborhood.
+Take an open chart rectangle cut by the time interval with
+relative closure in this neighborhood. Apply
+Lemma~\ref{st:fm147-1:parametric-integral} there at $N=3$ with
+$Y=\mathbb R^3$, Borel volume and $G=Ef$ (zero at $\xi=0$).
+The common bound is integrable by hypothesis. The inverse
+metric and Christoffel coefficients at the base point are
+independent of $\xi$. Taking the finite Hessian trace inside
+the integral gives
+\[
+ \square P[f]=\int E\big(i\lambda c-
+        \lambda^2\mathbf g^{-1}(du,du)\big)f\,d\xi=iA_ch
+\]
+by the eikonal equation and $h=\lambda f$.
+For $iEch$ use the same lemma at $N=1$. The smooth coefficients
+$c,dc,du$ are bounded on the same compact product, so the
+integrand and its first derivatives are Borel in $\xi$ and
+bounded by $C(1+\lambda)^3|f|$. Its differential is
+$iE(dc)h-Ec\,du\,\lambda h$, giving the second identity. The integrals
+on their right are absolute since $h,\lambda h\in L^1$ and the
+amplitudes are bounded on each angular sphere. For the
+truncations the local uniform difference of each derivative is
+bounded by the integral of the same majorant times the indicator
+of the omitted spectral set. This Borel product tends to zero
+off $\xi=0$ as integers $p\to\infty$ and is dominated by that
+integrable majorant, so item (3) gives convergence to zero. The
+smooth operator coefficients are bounded on each compact chart
+set, so this also proves the local uniform error and differential
+convergence.
+\end{proof}
+
+\begin{lemma}[Distributional closure for a smooth density]
+\label{st:fm147-1:closed-differential}
+Let $M$ be a second-countable smooth manifold without boundary,
+$\nu$ a positive smooth density, and $H$ a positive smooth metric on
+covectors. Suppose $F_j\in C^1(M;\mathbb C)$ and $F_j\to F$,
+$dF_j\to G$ in the scalar and covector $L^2(\nu)$ spaces.
+Then for every smooth compactly supported real vector field $X$,
+\[
+          \int_M G(X)\,d\nu
+             =-\int_M F\operatorname{div}_\nu X\,d\nu .
+\]
+Here in a chart with density $\theta\,dx$ take
+$\operatorname{div}_\nu X=\theta^{-1}\sum_i\partial_i(\theta X^i)$.
+\end{lemma}
+\uses{Lemmas~\ref{st:geometry:divergence-lemma} (coordinate
+formula and integration by parts) and
+\ref{st:coarea:compact-localization} (finite chart cutoffs),
+Proposition~\ref{sc:coarea:volume}(ii) (chart densities)
+and Remark~\ref{st:active-error:assembled:background}(3)
+(Cauchy--Schwarz).}
+\begin{proof}
+In dimension zero $X=0$, so both sides vanish. Otherwise put
+$g=H^{-1}$ on tangent vectors and write $\nu=r\,d\mu_g$.
+The ratio of the two positive smooth densities is a positive
+smooth scalar. Lemma~\ref{st:geometry:divergence-lemma} for the
+Riemannian metric $g$ and field $rX$ identifies the stated
+coordinate divergence with $r^{-1}\operatorname{Div}_g(rX)$,
+since $\theta=r\sqrt{\det g}$. Thus it is chart independent.
+Apply the localization lemma to the compact support of $X$
+with the cover by open charts. Write $X=\sum_i Y_i$ with
+$Y_i=\rho_iX$ compactly supported in a chart, where the finite
+sum of cutoffs is one near the support. Apply the divergence
+lemma to $V=rY_i$ and to the real and imaginary parts of $F_j$.
+These are $C^1$ and each intersection of supports is a closed
+subset of the compact chart support of $V$. Thus the coordinate
+integrals are absolute and the chart volume formula gives
+\[
+ \int_M dF_j(Y_i)\,d\nu
+ =\int_M dF_j(rY_i)\,d\mu_g
+ =-\int_M F_j\operatorname{Div}_g(rY_i)\,d\mu_g
+ =-\int_M F_j\operatorname{div}_\nu Y_i\,d\nu .
+\]
+Summing the finite family gives the identity with $F_j,dF_j$.
+The $H$-dual norm of $X$ and the absolute value of
+$\operatorname{div}_\nu X$ are bounded on the same compact support
+and hence are in $L^2(\nu)$ since a smooth density is bounded
+on each of finitely many compact coordinate neighborhoods
+covering that support. Cauchy--Schwarz gives absolute
+integrability for the Borel representatives and bounds the
+two errors by $\|dF_j-G\|_2\||X|_g\|_2$ and
+$\|F_j-F\|_2\|\operatorname{div}_\nu X\|_2$, both tending to zero.
+\end{proof}
+
+\begin{lemma}[Coarea for the operator amplitudes]
+\label{st:active-error:assembled:coarea}
+Let $0\le S<\infty$ and let $\Sigma$ be a second-countable smooth
+three-manifold without boundary. Use $\mathcal M=[0,S]\times\Sigma$
+with smooth Riemannian slice metrics $g(t)$, volume
+$dV_0=dt\,d\mu_t$ and slice gradient $\nabla$. At $S=0$ use just
+the smooth slice with zero time measure. Let
+$u:\mathcal M\times\mathbb S^2\to\mathbb R$ be smooth with
+$0<b=|\nabla u|^{-1}\le B<\infty$. Write $dA$ for the slice area on
+$\{u(t,\cdot,\omega)=v\}$. Let $a$ be a jointly smooth complex scalar
+or section of the pullback of a smooth finite-rank complex bundle
+on $\mathcal M$ with a fixed smooth positive Hermitian fiber
+metric (complexify a real bundle if necessary). Put
+\[
+ \|a\|_{\mathrm{own}}=\sup_{v,\omega}
+   \left(\int_0^S\int_{\{u(t,\cdot,\omega)=v\}}|a|^2\,dA\,dt\right)^{1/2} .
+\]
+Count an empty level as zero and suppose the own-leaf quantity is
+finite. Take any $h\in L^1(d\xi;\mathbb C)$ with
+$\lambda h\in L^2(d\xi)$; use the spectral convention of
+Definition~\ref{st:active-error:setting}(3). Define the pointwise
+fiber integral $A_a h(x)=\int e^{i\lambda u(x,\omega)}
+a(x,\omega)h(\xi)\,d\xi$ with zero value for the integrand at $\xi=0$.
+Then
+\[
+ \|A_a h\|_{L^2(dV_0)}
+ \le 2\pi\sqrt{2B}\,\|a\|_{\mathrm{own}}\|\lambda h\|_{L^2(d\xi)} .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:active-error:setting}(3) (spectral convention),
+Proposition~\ref{sc:coarea:volume}(iii) (volume),
+Definition~\ref{st:coarea:null-setting}(Z),(O) and
+Proposition~\ref{sc:coarea:null-measures}(i) (time and level integrals),
+Remark~\ref{st:active-error:assembled:background}(3) (representatives
+and sphere mass), Lemmas~\ref{st:xb-147:section-integral}
+(Borel parameter integrals) and
+\ref{st:fm131-1:angular-reduction} (Hermitian bundle estimate).}
+\begin{proof}
+Take $h$ Borel, zero at the origin. At every base point the
+integrand is bounded by the angular supremum of $|a|$ there
+times $|h|$. The supremum is finite by compactness, so the
+integral is absolute and depends only on the class.
+A countable open trivializing cover exists by second countability.
+Gram--Schmidt in each smooth frame gives a smooth orthonormal
+frame, since every vector being normalized is nonzero.
+The integrands in these frames are product Borel by smoothness
+and continuity of the polar maps off zero. Section integration
+gives Borel outputs on each chart, using the $\sigma$-finite
+coordinate and spectral volumes. If $S=0$ both norms vanish.
+
+Otherwise ignore the two null time slices. On the interior
+$dV_0$ is the volume of $dt^2+g(t)$ by the block determinant,
+hence $\sigma$-finite. For each fixed angle, use the normal
+metric $-dt^2+g(t)$ for coarea. It has unit lapse, zero shift
+and the spatial submersion has gradient length $1/b$.
+For each nonnegative integrable Borel $\varphi$ on $\mathbb R$,
+the nonnegative coarea formula yields
+\[
+ \begin{aligned}
+ \int_{\mathcal M}|a|^2\varphi(u)\,dV_0
+ &=\int_{\mathbb R}\varphi(v)
+      \int_0^S\int_{\{u(t,\cdot,\omega)=v\}}
+         b |a|^2\,dA\,dt\,dv\\
+ &\le B\|a\|_{\mathrm{own}}^2\int_{\mathbb R}\varphi(v)\,dv .
+ \end{aligned}
+\]
+Apply the angular reduction on this interior with angular
+set $\mathbb S^2$ and $M=\sqrt B\|a\|_{\mathrm{own}}$.
+The countable frames, absolute integrals and both spectral
+integrability hypotheses were given or verified above.
+Its squared constant is $2\pi(4\pi)M^2$, proving the claim.
+\end{proof}
+
+\begin{definition}[Inputs for full-frequency error assembly]
+\label{st:fm147-1:assembly-input}
+Let $\mathcal M=[0,S]\times\Sigma$, $0<S\le1$, with $\Sigma$ a
+second-countable smooth three-manifold without boundary, have a smooth
+normal-product Lorentzian metric (within-slab smoothness) $\mathbf g=-n^2dt^2+g(t)$ with
+$\frac12\le n\le1$, future unit normal $T=n^{-1}\partial_t$, slice
+gradient $\nabla$, and $dV_0=dt\,d\mu_t$. Let
+$u:\mathcal M\times\mathbb S^2\to\mathbb R$ be jointly smooth and solve
+$\mathbf g^{-1}(du,du)=0$ and $Tu=|\nabla u|>0$ for every angle.
+Here $d$ differentiates in $\mathcal M$ and $\square=\square_{\mathbf g}$
+is the scalar wave operator. Put $b=|\nabla u|^{-1}$, $N=-b\nabla u$,
+$c=\square u$, $\beta=b-1$, and $0<\eta\le\kappa=1/64$.
+For covectors use the positive observer norm
+$|\zeta|^2=|\zeta(T)|^2+\sum_{i=1}^3|\zeta(e_i)|^2$ in any
+local real slice orthonormal frame, chosen independently of angle.
+Use the Hermitian extension of the slice metric for complex
+spatial vectors and the absolute value for scalars. Inner products
+are linear in the first entry.
+Use the integral $A_a$ and quantity $\|a\|_{\mathrm{own}}$ of
+Lemma~\ref{st:active-error:assembled:coarea}, with the indicated
+fiber norms here, and Lebesgue $d\xi$ as there. The spacetime
+product, induced sections and time measure meet that lemma's
+geometric hypotheses. Its Hermitian scalar, spatial-vector and
+covector metrics are independent of angle. For the applications
+with $a=c,dc$ or $c\beta^mN^{\otimes r}$, the amplitudes are smooth
+and item (1) below bounds their own-leaf norms. Annular spectral
+inputs lie in $L^1(d\xi)$ and also have $\lambda h\in L^2(d\xi)$. The leaf norm on
+$H_{v,\omega}=\{u(\cdot,\omega)=v\}$ uses $dt\,dA$.
+Set $T_{m,r}=A_{c\beta^mN^{\otimes r}}$ for integers $m\ge0$ and
+$r=0,1$, with $N^{\otimes0}=1$, using the intrinsic fiber metric for the spatial
+vector outputs. In what follows write $\|\cdot\|_{\mathrm{sp}}$ for
+$L^2(d\xi)$ and $\|\cdot\|_0$ for $L^2(dV_0)$.
+
+For $j\in\mathbb N_0$ set $I_j=\{\xi:2^j\le\lambda<2^{j+1}\}$.
+Fix a bounded smooth scalar cutoff $\chi$ on the slab and put
+$U_{m,r}=A_{\chi c\beta^m N^{\otimes r}}$.
+For a fixed finite $K\ge0$ impose the following conditions
+for all $m,r$ above and all $j\ge0$.
+\begin{enumerate}
+\item $|\beta|\le\kappa/2$ and
+$\|c\|_\infty+\|c\|_{\mathrm{own}}+\|dc\|_{\mathrm{own}}\le K\eta$,
+with the supremum of $|c|$ taken over spacetime and angle.
+\item For every $h_j\in L^2(d\xi)$ supported in $I_j$,
+$\|U_{m,r}h_j\|_0\le K\eta\kappa^m\|h_j\|_{\mathrm{sp}}$.
+\item For $j\ge k+2$, $k\ge0$, and $L^2(d\xi)$ data $h_j,h_k$
+supported in $I_j,I_k$ respectively,
+\[
+ |\langle U_{m,r}h_j,U_{m,r}h_k\rangle_{L^2(dV_0)}|
+ \le K^2\eta^2\kappa^{2m}2^{-(j-k)/4}
+                \|h_j\|_{\mathrm{sp}}\|h_k\|_{\mathrm{sp}} .
+\]
+\item For every $h\in L^2(d\xi)$ supported in some
+$0<\delta\le\lambda\le L<\infty$,
+\[
+ \|A_{(1-\chi)c\beta^m N^{\otimes r}}h\|_0
+ \le K\eta\kappa^m\|h\|_{\mathrm{sp}} .
+\]
+\end{enumerate}
+All supports of spectral inputs are understood almost everywhere.
+
+\end{definition}
+\uses{Lemma~\ref{st:active-error:assembled:coarea} (fiber operators and
+own-leaf norms). Indeed (1) gives $0<b\le1+\kappa/2$ and
+$|c\beta^mN^{\otimes r}|\le |c|(\kappa/2)^m$ since $|N|=1$.
+Definition~\ref{st:fm064-1:slab-calculus} (derivatives and wave
+operator) applies since $S>0$ and the normal product has smooth
+blocks $-n^2,g(t)$ in its indicated chart bases. Its joint charts
+keep the angle fixed for $dc$.}

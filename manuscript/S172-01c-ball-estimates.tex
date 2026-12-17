@@ -1,0 +1,517 @@
+\begin{lemma}[Euclidean ball estimates and local integrability]
+\label{st:fm172-1:ball-estimates}
+Let $B=B(c,l)\subset\mathbb R^3$, with $l>0$ and Lebesgue measure,
+and let $u$ have values in a fixed finite-dimensional Euclidean space.
+If $u\in W^{1,1}_{\rm loc}(B)$ and $Du\in L^p(B)$ for $1<p<\infty$,
+then $u\in W^{1,p}(B)$ and
+$\|u-u_B\|_p\le C_p l\|Du\|_p$, where $u_B=|B|^{-1}\int_B u$.
+For $1<p<3$,
+$\|u-u_B\|_{p^*}\le C_p\|Du\|_p$, $p^*=3p/(3-p)$.
+For $u\in W^{1,3}(B)$,
+$\|u\|_6\le C(l^{1/2}\|Du\|_3+l^{-1/2}\|u\|_3)$.
+For $u\in W^{1,p}(B)$, $p>3$,
+\[
+ \|u\|_\infty\le C_p(l^{-3/p}\|u\|_p+l^{1-3/p}\|Du\|_p).
+\]
+Constants depend only on the exponent and target dimension.
+\end{lemma}
+\uses{Lemma~\ref{st:fm111-1:ball-poincare} (Poincar\'e);
+Lemmas~\ref{st:fourier:ball-extension} and~\ref{st:fourier:morrey}
+(extension and Morrey);
+Lemma~\ref{sc:fourier:density} (mollification);
+compact-test Sobolev, H\"older and Fatou in the proof.}
+\begin{proof}
+We use compact-test Sobolev on $\mathbb R^3$
+(\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq})
+and apply H\"older and Fatou in the forms
+\mathlib{Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp}
+and \mathlib{MeasureTheory.lintegral_liminf_le}.
+On a ball $B'$ strictly inside $B$, mollify $u$ with radius less
+than half the distance from $\overline B'$ to the boundary.
+Part (d) of Lemma~\ref{sc:fourier:density} gives the mollified weak
+gradient. Multiplying $Du$ by a cutoff equal to one on a neighborhood
+of $\overline B'$ gives $L^p(B')$ convergence of the smooth gradients
+by part (c). The functions converge in $L^1(B')$ by the same
+argument on a cutoff of $u$. Their means are bounded.
+Apply Lemma~\ref{st:fm111-1:ball-poincare} to the real scalar
+components included isometrically in the complex scalars.
+Their smooth restrictions have finite gradient norm on $B'$.
+This gives a uniform $L^p(B')$
+bound after subtracting their means, and Fatou on a subsequence
+converging almost everywhere gives $u\in L^p(B')$.
+Such a subsequence can be taken with the sum of its $L^1$ errors
+finite; the sum of the pointwise errors is then finite almost
+everywhere. Thus $u\in W^{1,p}_{\rm loc}(B)$. Apply that same
+Poincar\'e lemma on $B$ to each scalar component and sum.
+
+On the unit ball, extend $u-u_B$ by
+Lemma~\ref{st:fourier:ball-extension} with $k=1$ and its
+default cutoff. The extension $w$ is compactly supported by that
+cutoff and restricts to $u-u_B$ a.e. on the ball. Its norm
+$N_{1,p}$ uses the ordered gradient array, so
+$\|Dw\|_p\le M_1(\|u-u_B\|_p+\|Du\|_p)\le C_p'\|Du\|_p$.
+Use mollifiers of positive radii tending to zero. Parts (c) and
+(d) of Lemma~\ref{sc:fourier:density} give smooth compact
+mollifications converging in $W^{1,p}$. Apply compact-test Sobolev to the
+mollifications and take a subsequence converging a.e. by choosing
+summable $p$th powers of the $L^p$ errors. Fatou proves the bound
+for $w$, hence for its restriction. Under $x=c+l z$ a norm
+$L^a$ scales by $l^{3/a}$ and a derivative has one inverse length
+factor. Since $3/p^*=3/p-1$, this proves the general ball estimate.
+
+On the unit ball apply the $p=2$ estimate to $u-u_B$ and add
+its constant mean, bounded by $|B|^{-1/3}\|u\|_3$.
+The gradient $L^2$ norm is bounded by $|B|^{1/6}\|Du\|_3$.
+Scaling back gives the stated $W^{1,3}$ estimate.
+On the unit ball use Lemma~\ref{st:fourier:morrey} with $d=3$,
+$p>3$ and target the given Euclidean space. Its unique continuous
+representative has supremum bounded by
+$C_p(\|u\|_p+\|Du\|_p)$ using the same default extension, and
+represents the essential supremum norm. Scaling to $B$ gives
+the last display.
+\end{proof}
+
+\begin{lemma}[Weak derivative of the metric length]
+\label{st:fm172-1:weak-kato}
+Let $V$ be a section of a finite-rank smooth real metric tensor
+bundle on a smooth Riemannian three-manifold with its metric
+connection. Suppose its coordinate entries belong to
+$W^{1,p}_{\rm loc}$, $1\le p<\infty$. Then $|V|$ belongs to
+$W^{1,p}_{\rm loc}$ and $|d|V||\le|\nabla V|$ almost everywhere.
+\end{lemma}
+\uses{Definition~\ref{st:geometry:tensor-derivative}
+(covariant derivative in charts);
+Lemma~\ref{sc:fourier:density} (local approximation);
+dominated convergence on the powers of the errors.}
+\begin{proof}
+For dominated convergence we use the following declaration.
+\par\noindent
+{\small\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}}
+\par
+On a precompact coordinate ball, multiply the entries by a
+cutoff equal to one on a larger ball with compact closure in the
+chart. Apply parts (c)--(e) of Lemma~\ref{sc:fourier:density}
+using positive radii whose support neighborhoods fit in the
+buffer. This gives smooth sections $V_j$ on the inner ball,
+with entries and their first derivatives converging in $L^p$ there.
+The coordinate connection formula of
+Definition~\ref{st:geometry:tensor-derivative} has bounded
+coefficients there, so $\nabla V_j\to\nabla V$ in $L^p$ in
+the metric norm. Take a subsequence with
+$V_j\to V$ a.e., by summing a subsequence of the $p$th powers
+of the errors. For $\varepsilon>0$ the smooth functions
+$L_\varepsilon(V_j)=(|V_j|^2+\varepsilon^2)^{1/2}$ have derivative
+$\langle V_j,\nabla V_j\rangle/L_\varepsilon(V_j)$ by
+metric compatibility. Their difference in value from
+$L_\varepsilon(V)$ is bounded by $|V_j-V|$. In their derivatives
+replace $\nabla V_j$ by $\nabla V$ at $L^p$ cost at most
+$\|\nabla V_j-\nabla V\|_p$, since $|V_j/L_\varepsilon(V_j)|\le1$.
+The remaining coefficient converges a.e. and its difference is
+bounded by $2$, so convergence of the derivative in $L^p$ follows
+using $(2|\nabla V|)^p$ as a dominator. Testing against smooth
+compact tests identifies the weak derivative.
+As $\varepsilon\downarrow0$, the values converge in local $L^p$
+since the difference from $|V|$ is at most $\varepsilon$.
+The derivative converges a.e. to
+$\langle V,\nabla V\rangle/|V|$ on $|V|>0$ and to zero elsewhere,
+and its length is at most $|\nabla V|$. Dominated convergence
+and weak testing now give the assertion on each coordinate ball.
+\end{proof}
+
+\begin{lemma}[$L^1$ convolution bound]
+\label{st:fm172-1:convolution}
+Let $k\in L^1(\mathbb R^3)$ and $f\in L^p(\mathbb R^3;E)$,
+where $1\le p<\infty$ and $E$ is Euclidean of finite dimension.
+Then the convolution integral $\int k(z)f(x-z)\,dz$ is absolutely
+integrable for almost every $x$, defines an a.e. class and
+$\|k*f\|_p\le\|k\|_1\|f\|_p$.
+\end{lemma}
+\uses{H\"older, Tonelli and measurable section integrals.}
+\begin{proof}
+Use H\"older in the form
+\mathlib{Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp}.
+Use \mathlib{MeasureTheory.lintegral_prod} for Tonelli and
+\mathlib{Measurable.lintegral_prod_right'} for measurable section
+integrals. Take Borel representatives. If $\|k\|_1=0$ the integral is zero.
+Otherwise Tonelli and translation invariance give
+\[
+ \iint |k(z)|\,|f(x-z)|^p\,dz\,dx=\|k\|_1\|f\|_p^p .
+\]
+For each $x$ whose inner integral is finite, H\"older for the
+finite measure $|k(z)|\,dz$ gives
+\[
+ \left(\int |k(z)|\,|f(x-z)|\,dz\right)^p
+ \le \|k\|_1^{p-1}\int |k(z)|\,|f(x-z)|^p\,dz .
+\]
+For $p=1$ this is equality. This proves absolute convergence and
+the norm bound by integration in $x$. Measurability follows by
+integrating the positive and negative parts of each component on
+the set of absolute convergence and using zero elsewhere.
+Replacing either representative changes the integral only on
+a null set by the same bound on the difference.
+\end{proof}
+
+\begin{lemma}[Scalar product rule and determinant bound]
+\label{st:fm172-1:scalar-matrix}
+For smooth real scalars $u,w$ on a smooth Riemannian manifold,
+$\Delta_g(uw)=u\Delta_gw+2\langle du,dw\rangle_g+w\Delta_gu$.
+For a real symmetric three-by-three matrix $G$ with
+$z^{\mathsf T}Gz\ge b|z|^2$ for all $z\in\mathbb R^3$ and $b>0$,
+$\det G\ge b^3$.
+\end{lemma}
+\uses{Definition~\ref{st:geometry:tensor-derivative} (scalar Hessian);
+\mathlib{Matrix.IsHermitian.mulVec_eigenvectorBasis} and
+\mathlib{Matrix.IsHermitian.det_eq_prod_eigenvalues}.}
+\begin{proof}
+For smooth vector fields $X,Y$, the Hessian of $uw$ evaluated
+with derivative slots $X,Y$ in that order is
+$X(Y(uw))-(\nabla_XY)(uw)$ by
+Definition~\ref{st:geometry:tensor-derivative}. The terms with both derivatives on
+one factor are $u\nabla^2w(X,Y)+w\nabla^2u(X,Y)$ and the two
+other terms are $(Xu)(Yw)+(Xw)(Yu)$. Taking the orthonormal trace
+gives the first identity. A real symmetric matrix is Hermitian
+over $\mathbb R$. For each unit vector $z_i$ of the orthonormal
+eigenbasis the matching eigenvalue is $z_i^{\mathsf T}Gz_i\ge b$.
+The determinant equals the product of those three eigenvalues,
+and multiplying their positive lower bounds gives the claim.
+\end{proof}
+
+\begin{lemma}[Uniform charts in the provisional reference geometry]
+\label{st:a25-leaf-inverse:geometry}
+For each $K\ge1$, $v>0$, dyadic $R_*=2^{j_*}\ge1$
+($j_*\in\mathbb N$), and $0<\gamma,\beta<1/10$, there exist
+$d_*>0$, $\eta_*>0$ and $C\ge1$, depending only on those parameters,
+with the following property. Let $0<S\le1$, $s\in[0,S]$,
+$0<\eta\le\eta_*$. Let $[0,S]\times\mathbb R^3$ carry a smooth
+time-oriented vacuum Lorentzian metric in the specified normal
+coordinates $(t,x)$, so $\partial_t=nT$ for positive lapse $n$
+and future unit normal $T$. Write $g(t)$ for the induced leaf
+metrics and $k(X,Y)=-\mathbf g(\mathbf D_XT,Y)$ for their second
+fundamental forms, with $\operatorname{tr}_{g(t)}k=0$.
+Let $(T,e_1,e_2,e_3)$ be a smooth adapted orthonormal frame and
+$A$ its array of spatial connection matrices. On the complete
+leaf $\Sigma=\Sigma_s$ with metric $g=g(s)$, assume
+\[
+ \|g(0)-I\|_{L^\infty(dx)}\le K\eta,\qquad
+ D(s)=\sup_x\int_0^s n(t,x)|k(t,x)|_{g(t)}\,dt\le d_*,\qquad
+ v(\Sigma,g,1)\ge\operatorname{ofReal}(v),
+\]
+\[
+ \|\operatorname{Ric}(g)\|_{L^2(g)}+\|A\|_{L^3(g)}+\|A\|_{L^6(g)}
+       \le K\eta .
+\]
+Use the matrix operator norm for principal matrices and Euclidean
+square-sum lengths for ordered derivative and Christoffel arrays.
+Assume the following exterior bound in the same normal labels.
+On $R_j\le|x|\le2R_j$,
+$R_j=2^j\ge R_*$, one has
+$|D_x g(x)|\le K R_j^{-3/2} E_j$ with $E_j\ge0$ and
+$\|(E_j)\|_{\ell^2}\le K\eta$.
+In $x$, put $\rho=\sqrt{\det g}$ and $G=\rho g^{-1}$. Then
+\[
+ \tfrac12 I\le g\le2I,
+ \qquad \|G-I\|_\infty+\|g^{-1}-I\|_\infty\le\gamma.
+\]
+The normal-coordinate Christoffel array $\Gamma_x$ satisfies
+$\|\Gamma_x\|_{L^3(|x|\ge R_*,dx)}+\|\Gamma_x\|_{L^6(|x|\ge R_*,dx)}
+\le C\eta$. There is a countable harmonic cover with $r_0=1$ as in
+(H4), with metric tolerance $\beta$, Christoffel $L^6(g)$ bound $\beta$
+(for the coordinate array), and overlap at most $N_0=2^{15}$. The
+cover can be chosen so that the number of its inner sets meeting
+$\{|x|\le2R_*\}$ is at most $C$.
+\end{lemma}
+\uses{Theorem~\ref{sc:geometry:levi-civita}
+(metric compatibility and torsion freeness);
+Lemma~\ref{st:xb-156:interval-ftc} (time integration);
+Propositions~\ref{st:geometry:riemannian-distance} and~\ref{sc:coarea:volume}
+(length distance and chart volume);
+Lemma~\ref{st:xb-146:ball-volumes} (Euclidean volumes);
+Theorem~\ref{sc:harmonic:radius-theorem},
+Definitions~\ref{st:harmonic-a:chart} and~\ref{st:harmonic-b:notation}(7),
+and Corollary~\ref{st:harmonic-a:interior-first} (harmonic charts);
+Definition~\ref{def:volume-radius} (volume ratios);
+\eqref{sc:geometry:christoffel} (coordinate Christoffel formula);
+Remark~\ref{st:a25-leaf-inverse:background}(5), (7)
+(nonnegative summation and spectral decomposition).}
+\begin{proof}
+\emph{1. Metric comparison.}
+Apply Remark~\ref{st:a25-leaf-inverse:background}(7) to the positive
+definite symmetric metric matrix. For eigenvalues in $[1-b,1+b]$,
+$0\le b\le1/4$, one has $\|g^{-1}-I\|_{\rm op}\le b/(1-b)\le2b$.
+Also
+$(1-2b)^2\le(1-b)^3\le\rho^2\le(1+b)^3\le(1+2b)^2$
+by expansion, so $|\rho-1|\le2b$. Thus
+$\|G-I\|\le 2b/(1-b)+2b\le5b$.
+Set $b=\gamma/8$, $d_*=-\log(1-b/4)/2$, and require
+$\eta_*\le b/(4K)$ and $\eta_*\le1$.
+The initial bound $\|g(0,x)-I\|_{\rm op}\le b/4$ holds everywhere
+by continuity, since a strict violation would hold on a ball of
+positive volume by Lemma~\ref{st:xb-146:ball-volumes}.
+For each $x$ and nonzero constant spatial coordinate vector $\xi$,
+$[\partial_t,\xi]=0$ and $\mathbf g(T,\xi)=0$. Metric compatibility
+and torsion freeness give
+\[
+ \partial_t g(\xi,\xi)=2\mathbf g(\mathbf D_\xi(nT),\xi)
+                     =-2nk(\xi,\xi).
+\]
+The connection in this identity is the local Levi--Civita connection
+of Theorem~\ref{sc:geometry:levi-civita}. At a cap the derivative is
+the corresponding one-sided derivative of the smooth normal product.
+Dividing by the positive $g(\xi,\xi)$ bounds the absolute
+derivative of its logarithm by $2n|k|_{g(t)}$.
+Apply Lemma~\ref{st:xb-156:interval-ftc} on $[0,s]$ to this logarithm
+and its continuous derivative $-2nk(\xi,\xi)/g(\xi,\xi)$. Integrating
+the bound at fixed $x$, using $D(s)\le d_*$ and exponentiating gives
+$e^{-2d_*}g(0)\le g(s)\le e^{2d_*}g(0)$.
+The identity at $s=0$ uses the zero integral. Hence the eigenvalues of
+$g(s)$ lie between $(1-b/4)^2$ and $(1+b/4)/(1-b/4)$, both in
+$[1-b,1+b]$.
+The sum of the two matrix errors is at most $7b\le\gamma$.
+For $\tfrac12 I\le g\le2I$, taking the infimum of curve lengths
+in Proposition~\ref{st:geometry:riemannian-distance} on the connected
+leaf gives $|x-y|/\sqrt2\le d_g(x,y)\le\sqrt2|x-y|$ by the Euclidean
+lower bound and the straight segment. Thus the metric ball of radius
+$a>0$ lies between the Euclidean balls of radii $a/\sqrt2$ and
+$\sqrt2a$. In the global chart, Proposition~\ref{sc:coarea:volume}(i)
+gives $d\mu_g=\rho\,dx$ with $2^{-3/2}\le\rho\le2^{3/2}$.
+By Lemma~\ref{st:xb-146:ball-volumes}, with $\omega_3=4\pi/3$,
+\[
+ \tfrac{\omega_3}{8}a^3\le \mu_g(B_g(x,a))\le8\omega_3a^3.
+\]
+
+\emph{2. Coordinate derivatives.}
+Metric compatibility and torsion freeness in a coordinate basis give
+$\Gamma^c_{ab}=\frac12 g^{cd}(D_ag_{bd}+D_bg_{ad}-D_dg_{ab})$. This
+gives $|\Gamma_x|\le(3/2)\|g^{-1}\|_{\rm op}|D_xg|$ by the triangle
+inequality on ordered arrays. Bound the exterior integral by the sum
+over closed annuli using Remark~\ref{st:a25-leaf-inverse:background}(5)
+on their indicators times the nonnegative Borel function $|\Gamma_x|^p$.
+The packet and the volume bound $8\omega_3 R_j^3$ per annulus give,
+for $p=3,6$,
+\[
+ \|\Gamma_x\|_{L^p(|x|\ge R_*,dx)}^p
+       \le C_p K^p\sum_{R_j\ge R_*} R_j^{3-3p/2}E_j^p
+       \le C_p K^{2p}\eta^p .
+\]
+Here $R_j\ge1$, and $\sum E_j^p\le(\sup E_j)^{p-2}\sum E_j^2$.
+
+\emph{3. Harmonic charts and cover.}
+Choose a harmonic tolerance $0<\varepsilon\le\epsilon_1$ of
+Definition~\ref{st:harmonic-b:notation}(7), with
+$\varepsilon<1/10$, $e^\varepsilon\le1+\beta$
+and $C_1\varepsilon\le\beta$. Take
+$C_1=1+(3/2)e^{1/8} C_h$ with $C_h$ from
+Corollary~\ref{st:harmonic-a:interior-first}.
+Put $v_1=\min(v,\omega_3/8)$,
+$c=c(v_1,\varepsilon)>0$ from Theorem~\ref{sc:harmonic:radius-theorem},
+and $L=32/c$.
+Decrease $\eta_*$ so that $L K^2\eta_*^2\le1$. The leaf is
+nonempty and connected because $x$ is a diffeomorphism to
+$\mathbb R^3$. Thus the component balls in
+Definition~\ref{def:volume-radius} are the full metric balls on
+the leaf. The comparison above gives the real bound
+$\mu_g(B_g(q,a))\ge v_1a^3$ for all $q$ and $0<a\le 2L$,
+in particular for every such ball contained in $B_g(p,2L)$.
+The metric is complete and the local Ricci norm is finite and
+at most $K\eta$ by restriction. Apply
+Theorem~\ref{sc:harmonic:radius-theorem} with its function
+$c(v_1,\varepsilon)$ at $R=L$ for each $p$ to obtain
+$r_h^{g,\varepsilon}(p)\ge cL/(1+LK^2\eta^2)\ge16$.
+If every chart radius were at most $8$, the extended supremum
+would be at most $8$. Choose a chart $y_p$ of finite radius $h>8$.
+It has the finite ordered coordinate
+Hessian norm of Definition~\ref{st:harmonic-a:chart}. Its closed
+metric ball is compact by the distance comparison in $x$ and
+Euclidean compactness. Corollary~\ref{st:harmonic-a:interior-first}
+therefore puts $\overline B_e(0,2)$ in $B_e(0,h/4)$ in the chart
+image. Its $L^6$ bound for the ordered metric derivative array
+on $B_e(0,h/4)$ bounds its norm on $B_e(0,2)$ by
+$C_h\varepsilon h^{-1/2}$. Here $e^{-\varepsilon}I\le g\le e^\varepsilon I$
+gives $\|g^{-1}\|_{\rm op}\le e^\varepsilon$ and chart volume density
+at most $e^{3\varepsilon/2}$. The ordered array bound of step 2
+and Proposition~\ref{sc:coarea:volume}(ii) on this chart, extending
+the integrand by zero, give
+\[
+ \|\Gamma_{y_p}\|_{L^6(y_p^{-1}(B_e(0,2)),g)}
+ \le (3/2)e^\varepsilon e^{\varepsilon/4} C_h\varepsilon h^{-1/2}
+ \le C_1\varepsilon\le\beta .
+\]
+
+Take $U_p=y_p^{-1}(B_e(0,2))$. The coordinate segment from $0$ to
+each point of $B_e(0,2)$ pulls back to a curve of metric length at
+most $2e^{\varepsilon/2}$ there. A point at distance less
+than $1/2$ from $p$ can be joined to it by a piecewise $C^1$ curve
+of length less than $1/2$. Such a curve stays in the chart metric ball
+of radius $h$ and has coordinate length at most $e^{\varepsilon/2}/2<1$.
+Thus $B_g(p,1/2)\subset y_p^{-1}(B_e(0,1))$.
+Use $y_p|_{U_p}$ for the cover. The metric comparison in (H4)
+holds since $e^\varepsilon\le1+\beta$.
+Select centers from the points with rational $x$ coordinates,
+dense by the distance upper bound, in their
+enumeration order, accepting a center when its distance from all
+previously accepted centers is at least $1/4$. For each point, a dense
+point within $1/8$ was accepted or lies within $1/4$ of an accepted
+center, so the inner sets cover. For the overlap count in $x$, fix
+a point and any finite selection of outer sets containing it. The bounds
+$(1-b)I\le g\le(1+b)I$ and the chart segment give separation at least
+$1/(4\sqrt{1+b})$ and distance at most
+$2e^{\varepsilon/2}/\sqrt{1-b}$ from the point. The open Euclidean
+balls of radius $a_0=1/(8\sqrt{1+b})$ about these centers are
+disjoint and contained in the ball about the point of radius
+$a_0+2e^{\varepsilon/2}/\sqrt{1-b}$. Dividing volumes bounds the
+overlap by
+\[
+ \left(1+16e^{\varepsilon/2}\sqrt{(1+b)/(1-b)}\right)^3
+ \le\left(1+16\sqrt{(11/10)(81/79)}\right)^3<2^{15},
+\]
+since $b<1/80$ and $e^\varepsilon\le1+\beta$. This bounds the
+full count since it bounds every finite selection.
+If an inner set meets $\{|x|\le2R_*\}$, its center is within
+$2R_*+2e^{\varepsilon/2}/\sqrt{1-b}$ of the origin in $x$.
+Balls about those centers of radius $1/(8\sqrt{1+b})$ are
+disjoint and lie in the ball of that radius added to the preceding
+bound. The ratio of their Euclidean volumes bounds the number
+by a constant depending only on $R_*$ and the fixed tolerances.
+This proves both cover claims.
+\end{proof}
+
+\begin{lemma}[Sobolev, interpolation, and the weak energy identity]
+\label{st:a25-leaf-inverse:sobolev}
+Let $(\Sigma,g)$ be a smooth Riemannian three-manifold with a global
+coordinate diffeomorphism $x$ onto $\mathbb R^3$, in which
+$\frac12 I\le g\le2I$. Let $(e_i)$ be a smooth orthonormal frame
+and put $d_i=e_i$ on scalars.
+All derivatives below are weak and $d^2u=(e_ie_j u)_{ij}$.
+For each $p\in\{2,3/2,14/9\}$ put $p^*=3p/(3-p)$.
+If $u\in W^{1,1}_{\rm loc}(\Sigma;\mathbb R)$ and $du\in L^p$,
+there is exactly one $c\in\mathbb R$ with $u-c\in L^{p^*}$, and
+$\|u-c\|_{p^*}\le C\|du\|_p$. If $u\in L^q$ for some
+$1\le q<\infty$, this constant is zero.
+For a section $V$ of any real metric tensor bundle with coordinate
+entries in $W^{1,6}_{\rm loc}$ and with
+$V,\nabla V\in L^6$, one has
+\[
+ \|V\|_\infty\le C\|V\|_6^{1/2}(\|\nabla V\|_6+\|V\|_6)^{1/2}.
+\]
+In particular the scalar inhomogeneous $W^{1,6}$ bound holds. If $u\in L^6(\Sigma;\mathbb R)$ and its weak derivatives
+$du,d^2u$ belong to $L^2$, then
+\[
+ \|u\|_\infty\le C\|du\|_2^{1/2}(\|d^2u\|_2+\|du\|_2)^{1/2}.
+\]
+If $u\in L^6(\Sigma;\mathbb R)$, $du\in L^2$, and
+$h\in L^{6/5}$ satisfies
+$\int\langle du,d\phi\rangle_g\,d\mu_g=-\int h\phi\,d\mu_g$
+for every real compact smooth test $\phi$, then
+$\int|du|^2d\mu_g=-\int uh\,d\mu_g$. The constant $C$
+depends only on the uniform metric comparison and the listed exponents.
+\end{lemma}
+\uses{Remark~\ref{st:a25-leaf-inverse:background}(1), (4)--(7)
+(ball estimates, weak Kato, H\"older, Fatou, completeness and spectrum).
+Lemmas~\ref{st:fm172-1:ball-estimates}, \ref{st:xb-146:ball-volumes}
+(scaled inequalities and ball volumes).
+Theorem~\ref{sc:fourier:sobolev-three}(c) (simultaneous approximation).
+Proposition~\ref{sc:coarea:volume} (coordinate density).}
+\begin{proof}
+\emph{1. Normalization by a constant.}
+Apply Proposition~\ref{sc:coarea:volume}(i), (ii) to the
+Riemannian leaf and its global chart. The formula for the
+nonnegative Borel integrand extends to integrable scalar
+integrands by positive and negative parts. The metric comparison,
+by Remark~\ref{st:a25-leaf-inverse:background}(7),
+puts the coordinate density between
+$2^{-3/2}$ and $2^{3/2}$ and the covector length between
+$2^{-1/2}|D_xu|$ and $2^{1/2}|D_xu|$. In particular the two
+measures have the same null sets. In $B_R=B_e(0,R)$ use $dx$.
+For each listed $1<p<3$, $u$ is locally $W^{1,1}$ in $x$ and
+$D_xu\in L^p(dx)$. Thus Lemma~\ref{st:fm172-1:ball-estimates}
+gives $u\in W^{1,p}(B_R)$ and, for $m_R=|B_R|^{-1}\int_{B_R}u\,dx$,
+\[
+ \|u-m_R\|_{p^*;B_R}\le C_p\|D_xu\|_{p;dx}=:A .
+\]
+For integers $S\ge R\ge1$ apply H\"older on $B_R$ to $u-m_S$
+and $1$ at conjugate exponents $p^*$ and $p^*/(p^*-1)$. Then
+\[
+ |m_R-m_S|\le |B_R|^{-1/p^*}\|u-m_S\|_{p^*;B_R}
+               \le |B_R|^{-1/p^*} A .
+\]
+Since $|B_R|=4\pi R^3/3$ by Lemma~\ref{st:xb-146:ball-volumes},
+the means are Cauchy in $\mathbb R$ and converge to some $c$.
+Use a Borel representative of $u$. Fatou in
+Remark~\ref{st:a25-leaf-inverse:background}(5) on
+$\mathbf1_{B_R}|u-m_R|^{p^*}$ gives $\|u-c\|_{p^*;dx}\le A$,
+which transfers to the claimed leaf estimate by the comparisons above.
+When $u\in L^q$ for finite $q$,
+if $c\ne0$ the sets $\{|u|\ge|c|/2\}$ and $\{|u-c|\ge|c|/2\}$,
+both of finite measure, would cover $\mathbb R^3$. Hence $c=0$.
+If $u-c'$ also belongs to $L^{p^*}$ then $c'-c$ is a constant
+in that space, hence zero because the total measure is infinite.
+
+\emph{2. Interpolation.}
+By Remark~\ref{st:a25-leaf-inverse:background}(4) at $p=6$,
+the assumed local regularity of the entries gives $|V|\in W^{1,6}_{\rm loc}$
+and $|D_x|V||\le\sqrt2|\nabla V|_g$ a.e. Apply the scalar $p=6$
+estimate of Lemma~\ref{st:fm172-1:ball-estimates} to $|V|$ on balls
+of radius $0<l\le1$ in $x$. Each closed ball is compact in the
+global chart. For fixed $l$ the balls with rational centers cover,
+so taking a countable union of the exceptional null sets and using
+the density bounds gives
+\[
+ \|V\|_\infty\le C\bigl(l^{-1/2}\|V\|_6+l^{1/2}\|\nabla V\|_6\bigr).
+\]
+If $\|V\|_6=0$ then $V=0$ almost everywhere. Otherwise take
+$l=\|V\|_6/(\|V\|_6+\|\nabla V\|_6)$ to get the interpolation bound.
+The same display with $l=1$ gives the inhomogeneous bound.
+For the second scalar estimate, write $\partial_{x^a}=\sum_i b_a^i e_i$.
+For each $v_j=e_j u\in L^2$, $D_a v_j=\sum_i b_a^i e_i e_j u$
+weakly, since multiplication of the directional derivative by a
+smooth coefficient acts on its test function by the same coefficient.
+The $b_a^i$ are bounded on compact sets, hence $v_j\in W^{1,2}_{\rm loc}$.
+Step 1 at $p=2$ gives zero normalizing constants for $v_j$ and $u$
+by their $L^2$ and $L^6$ membership, respectively. Indeed $u$ is
+locally $W^{1,1}$ by the same inverse frame formula and finite-volume
+H\"older. Therefore
+\[
+ \|du\|_6\le\sum_j\|v_j\|_6\le C\sum_j\|dv_j\|_2
+ \le 3C\|d^2u\|_2,\qquad \|u\|_6\le C\|du\|_2.
+\]
+Thus $u$ is locally $W^{1,6}$, and the interpolation bound for
+the trivial real line bundle with $V=u$ gives the result.
+
+\emph{3. Energy identity.}
+The comparisons in step 1 give $u\in L^6(dx)$ and $D_xu\in L^2(dx)$.
+Theorem~\ref{sc:fourier:sobolev-three}(c) for the real scalar target
+gives a single sequence of smooth compact tests in $x$ converging
+to $u$ in $L^6(dx)$ and in the $L^2(dx)$ gradient norm. Their
+pullbacks $\phi_j$ are compact smooth tests on $\Sigma$ since $x$
+is a diffeomorphism. The same convergences hold for the leaf norms.
+All the pairings below are integrable by H\"older, and testing with
+$\phi_j$ gives
+\[
+ \left|\int (|du|^2+uh)\,d\mu_g\right|
+ \le \|du\|_2\|du-d\phi_j\|_2+\|h\|_{6/5}\|u-\phi_j\|_6
+ \longrightarrow0 .
+\]
+\end{proof}
+
+\begin{lemma}[Testing Euclidean fields]
+\label{st:fd172-1:test-fields}
+On $\mathbb R^3$ use real compact smooth scalar tests and Lebesgue
+measure. For $1<p<\infty$, convergence in $L^p$ implies convergence
+of pairings with each test and each of its derivatives. This holds
+componentwise for arrays with finitely many entries. A real
+$L^1_{\rm loc}$ function with zero pairing against every test is zero
+almost everywhere.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions}(5), (6) (testing and
+mollifiers). Lemmas~\ref{st:xb-011:holder}, \ref{sc:fourier:density}(f)
+(H\"older and local mollifier convergence).}
+\begin{proof}
+Every test derivative $\psi$ is bounded with compact support,
+hence lies in $L^{p/(p-1)}$. Apply H\"older to the absolute values
+of $v_n-v$ and $\psi$ at these conjugate exponents. The resulting
+bound $\|v_n-v\|_p\|\psi\|_{p/(p-1)}$ tends to zero. For separation,
+if $v$ pairs to zero, testing with $z\mapsto\rho_\epsilon(x-z)$
+gives $(\rho_\epsilon*v)(x)=0$ at every $x$. Local convergence in
+Lemma~\ref{sc:fourier:density}(f) on the closed balls of integer
+radius gives $v=0$ on each ball as an $L^1$ class, hence globally.
+\end{proof}

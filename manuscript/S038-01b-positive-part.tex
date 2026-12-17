@@ -1,0 +1,536 @@
+\begin{lemma}[Positive part of a weakly differentiable function]
+\label{st:fm038-1:positive-part}
+Let $m\ge1$, let $\Omega\subset\mathbb R^m$ be open, and let $u$ be real with
+$u,Du\in L^2_{\rm loc}(\Omega)$. For every $c\in\mathbb R$,
+$(u-c)_+=\max(u-c,0)$ and its weak gradient are locally in $L^2$,
+and $D(u-c)_+=\mathbf 1_{\{u>c\}}Du$ a.e.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions} (mollifiers and tests);
+Lemma~\ref{sc:fourier:density}(c--e) (local smoothing);
+Lemmas~\ref{st:fm038-1:compact-cutoff}, \ref{st:fm038-1:weak-closure}
+(compact support and passage to weak derivatives).}
+\begin{proof}
+Use the conventions with $d=m$ and real scalar values. For a
+nonempty compact $K\subset\Omega$, take a bounded open neighbourhood
+$U$ of $K$ with compact closure in $\Omega$, using a finite cover
+of $K$ by balls whose closures lie in $\Omega$. Take
+$\zeta\in C^\infty_c(\Omega)$ equal to one near $\overline U$ by
+Lemma~\ref{st:fm038-1:compact-cutoff}. By
+Lemma~\ref{sc:fourier:density}(e), the weak derivative of $\zeta u$
+on $\Omega$ is $\zeta D_j u+(D_j\zeta)u$. Extend both sides as
+a.e.\ classes by zero to $\mathbb R^m$. They are in $L^2$ by
+compact support in $\Omega$. For a real compact smooth test on
+$\mathbb R^m$, multiply it by a second compact smooth cutoff in
+$\Omega$ equal to one near $\operatorname{supp}\zeta$.
+On the support of the two extended classes this leaves the test
+and its derivatives unchanged, proving the weak identity on
+$\mathbb R^m$.
+Use the volume-normalized smooth bump at zero of inner radius one
+and outer radius two from
+\linebreak[4]\mathlib{Mathlib.Analysis.Calculus.BumpFunction.Normed}
+with radius parameter $2$. Convolve the zero extension at scales
+$\delta_j=1/j$ for $j\ge1$. The input has compact essential support
+and, together with its weak gradient, lies in $L^2$.
+Lemma~\ref{sc:fourier:density}(c,d) gives smooth representatives
+$u_j$ converging with their gradients in $L^2$ on $\mathbb R^m$
+to the extension and its gradient. On $U$ these limits are $u,Du$.
+Pass to a subsequence with $u_j\to u$ a.e.\ on $U$, using
+\linebreak[4]\mathlib{Mathlib.MeasureTheory.Function.ConvergenceInMeasure}.
+
+Let $\omega=\operatorname{Real.smoothTransition}$, the smooth function
+with $0\le\omega\le1$, $\omega=0$ on $(-\infty,0]$ and $\omega=1$
+on $[1,\infty)$ from
+\linebreak[4]\mathlib{Mathlib.Analysis.SpecialFunctions.SmoothTransition}.
+For $\epsilon>0$ let $\theta_\epsilon(r)=\int_0^r\omega(s/\epsilon)\,ds$.
+The difference quotient is the oriented integral over $[r,r+h]$
+divided by $h$. Its difference from $\omega(r/\epsilon)$ is
+bounded by the supremum of
+$|\omega(s/\epsilon)-\omega(r/\epsilon)|$ on that interval
+with endpoints in increasing order. This tends to zero as
+$h\to0$, so $\theta'_\epsilon(r)=\omega(r/\epsilon)$ and
+$\theta_\epsilon$ is smooth. The bound $0\le\omega\le1$
+in the integral gives the $1$-Lipschitz estimate.
+For fixed $\epsilon$,
+$\theta_\epsilon(u_j-c)\to\theta_\epsilon(u-c)$ in $L^2(U)$.
+These classes belong to $L^2(U)$ since
+$|\theta_\epsilon(r)|\le |r|$ and $U$ has finite volume.
+The classical gradient is $\omega((u_j-c)/\epsilon)Du_j$.
+Replacing $Du_j$ by $Du$ incurs an $L^2(U)$ error at most
+$\|Du_j-Du\|_{L^2(U)}$. With $Du$ fixed, convergence of the bounded
+coefficient follows a.e., and domination by $4|Du|^2$ gives $L^2$
+convergence of the products. On each compact subset of $U$
+these $L^2$ limits are $L^1$ limits by H\"older.
+Lemma~\ref{st:fm038-1:weak-closure} with zero connection matrices
+identifies the weak gradient.
+Now $|\theta_\epsilon(r)-r_+|\le\epsilon$ for all $r$,
+and $\omega((u-c)/\epsilon)\to\mathbf 1_{\{u>c\}}$ even at $u=c$.
+Finite volume for the functions and domination by $4|Du|^2$ for
+the products give $L^2$ convergence on the chosen neighbourhood as
+$\epsilon\downarrow0$. Apply weak closure again. Since every
+compact set and, in particular, every compact test support can
+serve as $K$, this proves the weak formula on $\Omega$.
+\end{proof}
+
+\begin{lemma}[Coercive forms and their inverses]\label{st:fm038-1:form-inverse}
+Let $H$ be a real Hilbert space and let $L$ be a bounded real
+bilinear form on $H$ with $L(v,v)\ge\lambda\|v\|_H^2$ for all
+$v\in H$, for some $\lambda>0$. The operator $L^\flat:H\to H^*$
+given by $(L^\flat u)(v)=L(u,v)$ is invertible, and
+$\|(L^\flat)^{-1}\|\le\lambda^{-1}$.
+If $s_0<s_1$ and $t\mapsto L_t^\flat$ is $C^1$ on $[s_0,s_1]$
+in operator norm with this same coercivity constant for all $t$,
+then $U_t=(L_t^\flat)^{-1}$ is $C^1$ there with
+$\dot U_t=-U_t\dot L_t^\flat U_t$. Endpoint derivatives are taken
+within the interval.
+\end{lemma}
+\begin{proof}
+The form is continuous bilinear and
+$L(v,v)\ge\lambda\|v\|_H\|v\|_H$. Hence
+\linebreak[4]\mathlib{IsCoercive.continuousLinearEquivOfBilin}
+gives an isomorphism $H\to H$ whose pairing with $v$ is $L(u,v)$.
+Composition with the real isometry \mathlib{InnerProductSpace.toDual}
+is $L^\flat$. For $u=(L^\flat)^{-1}F$,
+$\lambda\|u\|_H^2\le F(u)\le\|F\|_{H^*}\|u\|_H$.
+If $\|u\|_H=0$ the bound holds, and otherwise divide by $\|u\|_H$.
+For $s,t$ in the interval,
+\[
+ U_t-U_s=-U_t(L_t^\flat-L_s^\flat)U_s,\qquad
+ \|U_t-U_s\|\le\lambda^{-2}\|L_t^\flat-L_s^\flat\|.
+\]
+For $s\ne t$, divide by $t-s$ and let $t\to s$ within
+the interval. Operator norm continuity of the factors gives the
+derivative at $s$, and its continuity follows from the same
+composition norm inequality and continuity of $\dot L^\flat$.
+\end{proof}
+
+\begin{definition}[Scalar chart equation]
+\label{st:fd038-1:chart}
+Use the Borel volume, real compact smooth tests, Euclidean array norms,
+and weak derivatives of Definitions~\ref{st:fourier:conventions}
+and \ref{st:elliptic:conventions}. Coordinate indices range from
+$1$ to $3$, and repeated indices are summed. An ordered array uses
+the Euclidean norm on the product of its index sets.
+A chart metric is a smooth map
+$g:\mathbb R^3\to\mathbb R^{3\times3}$ whose values are symmetric and
+satisfy $\frac12|v|^2\le v^{\mathsf T}g(x)v\le2|v|^2$ for all
+$x,v\in\mathbb R^3$.
+Write $g^{ab}=(g^{-1})_{ab}$ and set
+\[
+ \rho=\sqrt{\det g},\qquad q^{ab}=\rho g^{ab},\qquad
+ b^a=\rho^{-1}D_cq^{ca}.
+\]
+For $u,f\in L^1_{\rm loc}(\mathbb R^3;\mathbb R)$ with
+$Du\in L^1_{\rm loc}(\mathbb R^3;\mathbb R^3)$, write $\Delta_g u=f$
+weakly if, for every $v\in C_c^\infty(\mathbb R^3;\mathbb R)$,
+\[
+  \int q^{ab}D_a uD_b v\,dx=-\int\rho f v\,dx .
+\]
+For $W\in L^1_{\rm loc}(\mathbb R^3;\mathbb R^3)$ and real
+$G,f\in L^1_{\rm loc}$, write $\rho f=\operatorname{div}W+\rho G$
+weakly if every such test satisfies
+\[
+  \int\rho(f-G)v\,dx=-\int W\cdot Dv\,dx .
+\]
+When the ordered weak Hessian $D^2u$ is locally integrable, put
+$A_gu=g^{ab}D_aD_bu+b^aD_au$ as a locally integrable scalar class.
+Use $A_g$ also on smooth maps, with their classical derivatives.
+\end{definition}
+\uses{Definitions~\ref{st:fourier:conventions}(1,2,5) and
+\ref{st:elliptic:conventions}(1,2,6) (coordinate classes and weak equations).}
+
+\begin{lemma}[Weak and coordinate equations]
+\label{st:fd038-1:coordinate-expression}
+Let $g$ be a chart metric of Definition~\ref{st:fd038-1:chart} and put
+$\lambda=2^{-5/2}$, $\Lambda=2^{5/2}$, and $d_+=2^{3/2}$.
+The fields $g^{-1},\rho,q,b$ are smooth, $q$ is symmetric, and pointwise
+$d_+^{-1}\le\rho\le d_+$, $\lambda I\le q\le\Lambda I$ and
+$|q|_{\rm op}\le\Lambda$. For real $u$ with $u,Du,D^2u$ locally
+integrable and $f\in L^1_{\rm loc}(\mathbb R^3;\mathbb R)$,
+$\Delta_g u=f$ weakly if and only if $A_gu=f$ a.e. A smooth real
+$u$ has those locally integrable weak derivatives given by the
+classical ones.
+\end{lemma}
+\uses{Definition~\ref{st:fd038-1:chart} (equations);
+Lemmas~\ref{st:fd007-1:metric-matrix} (matrix bounds),
+\ref{st:xb-038:matrix-ibp} (smooth integration by parts),
+\ref{sc:fourier:density}(e) (weak product),
+\ref{st:fourier:test-separation} (scalar test separation).}
+\begin{proof}
+Apply Lemma~\ref{st:fd007-1:metric-matrix} to the symmetric $g(x)$ with
+$a=1/2$, $b=2$. It gives the stated bounds, including $\rho>0$, so
+$\det g>0$. By \mathlib{Matrix.det_apply} the determinant is a finite
+sum of products of smooth entries. The adjugate entries are signed
+two-by-two minors by
+\linebreak[4]\mathlib{Matrix.adjugate_fin_succ_eq_det_submatrix}.
+By \mathlib{Matrix.nonsing_inv_apply} with the nonzero real determinant
+as a unit, the inverse entries are those minors divided by $\det g$.
+Use \mathlib{ContDiff.fun_div} on the smooth numerator and
+nowhere-zero denominator, at order $\infty$. Use
+\mathlib{ContDiff.sqrt} at that order with $f=\det g>0$ for $\rho$.
+Products of these smooth entries give $q$, and the coordinate
+derivatives of $q$ divided by the positive $\rho$ give smooth $b$.
+The symmetry of $g$ gives that of $g^{-1}$ by
+\mathlib{Matrix.IsSymm.inv}, hence that of $q$.
+For smooth $u$, Lemma~\ref{st:xb-038:matrix-ibp} on $\mathbb R^3$ with
+one-by-one matrices and a real compact test first applies to $u$ and
+then to each $D_bu$. This gives the two weak derivatives.
+For general $u$ as in the statement, apply
+Lemma~\ref{sc:fourier:density}(e) to $D_bu$ with multiplier $q^{ab}$.
+Both $D_bu$ and its weak $D_aD_bu$ are locally integrable, and
+the multiplier and its derivative are bounded on each compact.
+By symmetry of $q$ and the definition of $b$,
+\[
+ \begin{aligned}
+ \int q^{ab}D_a uD_b v\,dx
+ &= -\int\bigl(q^{ab}D_aD_bu+(D_aq^{ab})D_bu\bigr)v\,dx\\
+ &= -\int\rho A_gu\,v\,dx .
+ \end{aligned}
+\]
+All pairings are integrable on the compact test support. If the weak
+equation holds, the real locally integrable $\rho(A_gu-f)$ has zero
+pairing with all tests. Lemma~\ref{st:fourier:test-separation} with
+$d=3$ and scalar values gives its a.e. vanishing, and $\rho>0$ allows
+division. Conversely $A_gu=f$ a.e. gives the weak equation by the display.
+\end{proof}
+
+\begin{lemma}[Energy inverse with a flux and a scalar datum]
+\label{st:fd038-1:energy}
+There exists an absolute $C_E>0$ such that for every chart metric $g$
+of Definition~\ref{st:fd038-1:chart}, every $W\in L^2(\mathbb R^3;\mathbb R^3)$
+and every $G\in L^{6/5}(\mathbb R^3;\mathbb R)$, there is exactly one
+$u\in\dot H^1(\mathbb R)$ of Definition~\ref{st:elliptic:conventions}(3)
+with $\operatorname{div}(qDu)=\operatorname{div}W+\rho G$ weakly in the
+sense of Definition~\ref{st:elliptic:conventions}(6). It satisfies
+$\|u\|_6+\|Du\|_2\le C_E(\|W\|_2+\|G\|_{6/5})$.
+\end{lemma}
+\uses{Definitions~\ref{st:fd038-1:chart} and \ref{st:elliptic:conventions}
+(chart, energy space and divergence equation);
+Theorems~\ref{sc:fourier:homogeneous-completion}(c),
+\ref{sc:fourier:sobolev-three}(c) (Hilbert structure and density);
+Lemmas~\ref{st:fd038-1:coordinate-expression} (ellipticity),
+\ref{st:xb-009:holder}(a) (H\"older), and
+\ref{st:fm038-1:form-inverse} (coercive inverse).}
+\begin{proof}
+With real value space $\mathbb R$, Theorem~\ref{sc:fourier:homogeneous-completion}(c)
+makes $H=\dot H^1(\mathbb R)$ a real Hilbert space with norm $\|Du\|_2$
+and $\|u\|_6\le S_3\|Du\|_2$. Let $\lambda,\Lambda,d_+$ be the
+constants of Lemma~\ref{st:fd038-1:coordinate-expression}, applied to $g$.
+For $u,v\in H$ set
+\[
+ L(u,v)=\int(qDu)\cdot Dv\,dx,\qquad
+ F(v)=\int W\cdot Dv\,dx-\int\rho Gv\,dx .
+\]
+The integrands are measurable and absolutely integrable. Indeed
+$|(qDu)\cdot Dv|\le\Lambda|Du||Dv|$ and $|W\cdot Dv|\le|W||Dv|$
+by \mathlib{norm_inner_le_norm} for real coordinate vectors, and
+$|\rho Gv|\le d_+|G||v|$. Apply Lemma~\ref{st:xb-009:holder}(a)
+with $(2,2,1)$ and $(6/5,6,1)$ to these bounds. Use
+\linebreak[4]\mathlib{MeasureTheory.abs_integral_le_integral_abs}
+on the real integrands and the pointwise lower bound for $q$ to get
+\[
+ \begin{aligned}
+ |L(u,v)|&\le\Lambda\|u\|_H\|v\|_H,&
+ L(v,v)&\ge\lambda\|v\|_H^2,\\
+ |F(v)|&\le(\|W\|_2+d_+ S_3\|G\|_{6/5})\|v\|_H .
+ \end{aligned}
+\]
+By bilinearity of the integrand of $L$, linearity of the integrands in
+$F$, and integral linearity, these are a bounded bilinear form and a
+bounded linear functional. Lemma~\ref{st:fm038-1:form-inverse} on $H$
+with coercivity $\lambda>0$ yields a unique $u$ solving $L(u,\cdot)=F$
+and $\|u\|_H\le\lambda^{-1}(\|W\|_2+d_+ S_3\|G\|_{6/5})$.
+This implies the estimate with
+$C_E=(1+S_3)\lambda^{-1}\max(1,d_+S_3)$.
+Each compact smooth test belongs to $H$ and $qDu,W,\rho G$ are locally
+integrable by the same H\"older estimates on compact sets. Thus the
+form equation gives the weak equation. Conversely for each $v\in H$,
+Theorem~\ref{sc:fourier:sobolev-three}(c) approximates $v$ by real tests
+in $H$, as $v\in L^6$ with $Dv\in L^2$. The displayed bounds pass the
+test equality to $v$, so any weak solution in $H$ solves the same form.
+\end{proof}
+
+\begin{lemma}[Local convergence from finite Lebesgue norms]
+\label{st:fd038-1:local-limits}
+Use the volume and a.e. classes of Definition~\ref{st:fourier:conventions}(1)
+in dimension three. Let $E$ be a finite-dimensional real inner-product
+space, $1\le s<\infty$, and $F_n,F\in L^s(\mathbb R^3;E)$ with
+$F_n\to F$ in $L^s$. Then $F_n,F\in L^1_{\rm loc}$ and
+$F_n\to F$ in $L^1(K;E)$ on every compact set $K$.
+If also $1\le r<\infty$, $F_n,G\in L^r(\mathbb R^3;E)$ and
+$F_n\to G$ in $L^r$, then $F=G$ a.e. on $\mathbb R^3$. For that
+comparison the two spaces use the same underlying a.e. classes
+of a.e. strongly measurable functions.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions}(1) (restriction);
+Lemma~\ref{st:xb-009:holder}(a) (H\"older with an indicator).}
+\begin{proof}
+A compact set $K$ is Borel and has finite volume. If $s>1$, its
+indicator has $L^{s/(s-1)}$ norm $|K|^{1-1/s}$. Hence the product
+estimate of Lemma~\ref{st:xb-009:holder}(a) puts $F_n,F$ in $L^1(K)$
+and gives
+\[
+ \|F_n-F\|_{L^1(K)}\le |K|^{1-1/s}\|F_n-F\|_s\longrightarrow0 .
+\]
+If $s=1$, restricting the integrals of $|F_n|,|F|$ gives local
+integrability, and $\|F_n-F\|_{L^1(K)}\le\|F_n-F\|_1$.
+These bounds with the second
+exponent $r$ give $\|F_n-G\|_{L^1(K)}\to0$. The triangle inequality
+gives $\|F-G\|_{L^1(K)}=0$ on each closed ball of integer radius.
+The balls cover $\mathbb R^3$, so the exceptional set is null by
+countable subadditivity.
+\end{proof}
+
+\begin{definition}[Families of Newtonian extensions]
+\label{st:fd038-1:newtonian-family}
+Use Definitions~\ref{st:elliptic:conventions} and
+\ref{st:operator-a:conventions}(1) for coordinate $L^p$ spaces
+and operator norms on bounded linear maps, respectively. Put
+$P=\{12/11,6/5,3/2,2\}$, $P_-=\{p\in P:p<3/2\}$,
+$p_1=3p/(3-p)$ for $p\in P$, and $p_2=3p/(3-2p)$ for $p\in P_-$.
+A family with bound $K\ge1$ has bounded real linear maps
+\[
+ H_p:L^p\to L^p(\mathbb R^3;\mathbb R^{3\times3}),\qquad
+ J_p:L^p\to L^{p_1}(\mathbb R^3;\mathbb R^3) \quad(p\in P),
+\]
+and $N_p:L^p\to L^{p_2}$ for $p\in P_-$, where unadorned $L^p$ is
+real scalar. Each map has operator norm at most $K$. On every real
+compact smooth test $w$ the maps equal the classes of $D^2Nw$, $DNw$,
+and $Nw$, respectively, for the kernel and potential of
+Definition~\ref{st:cz-a:setting}(4) and Lemma~\ref{st:xb-038:newtonian-bounds}.
+\end{definition}
+\uses{Definitions~\ref{st:elliptic:conventions} (Euclidean norms),
+\ref{st:operator-a:conventions}(1) (operator norms),
+\ref{st:cz-a:setting}(4) and Lemma~\ref{st:xb-038:newtonian-bounds}
+(smooth test potential and derivatives).}
+
+\begin{lemma}[Construction of the Newtonian extensions]
+\label{st:fd038-1:newtonian-extension}
+There is a finite $K\ge1$, depending only on the dimension and $P$,
+and a family with bound $K$ of Definition~\ref{st:fd038-1:newtonian-family}.
+\end{lemma}
+\uses{Definition~\ref{st:fd038-1:newtonian-family} (families);
+Lemmas~\ref{st:xb-038:newtonian-bounds} (test estimates),
+\ref{sc:fourier:density}(a) (density),
+\ref{st:fourier:background-completion}(b) (extension).}
+\begin{proof}
+For each $p\in P$, fix $K_p>0$ from Lemma~\ref{st:xb-038:newtonian-bounds}.
+Every $p$ satisfies $1<p\le2$, so both derivative estimates apply.
+For $p\in P_-$ the estimate on $Nw$ applies as well. Choose
+$K=\max(\{1\}\cup\{K_p:p\in P\})$ before any metric is given.
+For fixed $p$ take the real linear subspace of classes of compact
+smooth tests in $L^p$. It is dense by Lemma~\ref{sc:fourier:density}(a)
+with $d=3$ and real scalar values. Linearity of the integral defining
+$Nw$ gives linearity on smooth maps, including for the derivatives
+since classical differentiation is linear. Applying the test bounds
+to the difference of two tests in the same class makes each output
+difference zero in its target norm. Thus the maps descend to the subspace.
+The target spaces are Banach by
+\mathlib{MeasureTheory.Lp.instCompleteSpace} since the finite-dimensional
+Euclidean targets are complete and all target exponents are at least one.
+Apply Lemma~\ref{st:fourier:background-completion}(b) to that subspace
+and each map with these targets, using the test norm bound $K$ for
+continuity. The three extensions, in their stated ranges, retain the
+operator norm bound and agree with the test maps.
+\end{proof}
+
+\begin{lemma}[Identities for the extended Newtonian maps]
+\label{st:fd038-1:newtonian-identities}
+Let a family with bound $K$ be given as in
+Definition~\ref{st:fd038-1:newtonian-family}. For $p,r\in P$ and real
+$w\in L^p\cap L^r$, one has $H_pw=H_rw$ and $J_pw=J_rw$ a.e.,
+and $N_pw=N_rw$ a.e. when $p,r\in P_-$. For every $p\in P$ and
+$w\in L^p$ the weak identities $D(J_pw)=H_pw$ and
+$\operatorname{tr}(H_pw)=w$ hold, where $D(J_pw)$ has entries
+$D_a(J_pw)_b$. For $p\in P_-$, $D(N_pw)=J_pw$ weakly.
+\end{lemma}
+\uses{Definition~\ref{st:fd038-1:newtonian-family} (test agreement);
+Lemmas~\ref{st:fm038-1:density} (simultaneous approximation),
+\ref{st:fd038-1:local-limits} (local limits),
+\ref{st:fm038-1:weak-closure} (weak derivative limits),
+\ref{st:xb-038:newtonian-bounds} (smooth Poisson identity), and
+\ref{st:xb-038:matrix-ibp} (classical and weak derivatives).}
+\begin{proof}
+Use Lemma~\ref{st:fm038-1:density} with $P_0=\{p,r\}$ and no gradient
+conditions for $w\in L^p\cap L^r$. Each pair of output sequences on
+the resulting real tests is a single sequence of classes by test
+agreement. Boundedness gives convergence in both corresponding finite
+output norms. Lemma~\ref{st:fd038-1:local-limits} with the appropriate
+scalar, vector, or matrix value space gives the three a.e. equalities.
+For the identities at a fixed $p$, choose the test sequence $w_n$ with
+$P_0=\{p\}$. By Lemma~\ref{st:xb-038:newtonian-bounds}, $Nw_n$ is
+smooth with $\Delta_eNw_n=w_n$. Apply
+Lemma~\ref{st:xb-038:matrix-ibp} with scalar entries to $(J_pw_n)_b$
+in its smooth representative $D_bNw_n$ and an arbitrary real test.
+This gives the weak derivative $(H_pw_n)_{ab}$ for coordinate $a$.
+For $p\in P_-$ use that lemma with $Nw_n$ and a test to get the
+weak gradient $J_pw_n$. Boundedness and
+Lemma~\ref{st:fd038-1:local-limits} give local $L^1$ convergence of
+each input and derivative in these relations. Apply
+Lemma~\ref{st:fm038-1:weak-closure} with $M_j=0$, domain $\mathbb R^3$
+and scalar value space to each component, and also to $N_pw$ for
+$p\in P_-$. Finally the pointwise estimate
+$|\operatorname{tr}F|\le\sqrt 3|F|$ is
+\mathlib{norm_inner_le_norm} applied to the Frobenius pairing with $I$.
+Thus in $L^p$,
+\[
+ \|\operatorname{tr}(H_pw)-w\|_p
+ \le \sqrt3\|H_pw-H_pw_n\|_p+\|w_n-w\|_p\longrightarrow0 .
+\]
+\end{proof}
+
+\begin{lemma}[Consistent inversion of the perturbation on $L^p$]
+\label{st:fd038-1:perturbation}
+Let a family with bound $K$ be given as in
+Definition~\ref{st:fd038-1:newtonian-family}. Let $g$ be a chart metric
+of Definition~\ref{st:fd038-1:chart} with
+$\|g^{-1}-I\|_\infty+\|b\|_3\le (2K)^{-1}$, where the matrix norm
+is Frobenius. For every $p\in P$, the bounded real linear map
+$M_p:L^p\to L^p$ given by
+\[
+ M_pw=(g^{ab}-\delta^{ab})(H_pw)_{ab}+b^a(J_pw)_a
+\]
+has norm at most $1/2$. The inverse $R_p=(I+M_p)^{-1}$ exists as a
+bounded real linear map on $L^p$, with $\|R_p\|\le2$. For every
+$p,r\in P$ and real $f\in L^p\cap L^r$, $R_pf=R_rf$ a.e.
+\end{lemma}
+\uses{Definitions~\ref{st:fd038-1:chart}, \ref{st:fd038-1:newtonian-family}
+and \ref{st:operator-a:conventions}(1) (coefficients and norms);
+Lemmas~\ref{st:fd038-1:newtonian-identities} (compatibility),
+\ref{st:xb-009:holder}(a) (H\"older), \ref{sc:operator:neumann}
+(geometric inversion), and \ref{st:fd038-1:local-limits} (common limits).}
+\begin{proof}
+The contractions of the measurable arrays with the fixed smooth
+coefficients are measurable and respect equality a.e.
+The contractions are real inner products on the Euclidean arrays,
+so apply \mathlib{norm_inner_le_norm} to each pairing.
+Since $1/p=1/3+1/p_1$, Lemma~\ref{st:xb-009:holder}(a)
+with $(\infty,p,p)$ and $(3,p_1,p)$ gives membership in $L^p$ and
+\[
+ \begin{aligned}
+ \|M_pw\|_p
+ &\le\|g^{-1}-I\|_\infty\|H_pw\|_p+\|b\|_3\|J_pw\|_{p_1}\\
+ &\le K\bigl(\|g^{-1}-I\|_\infty+\|b\|_3\bigr)\|w\|_p
+ \le\tfrac12\|w\|_p .
+ \end{aligned}
+\]
+Linearity follows from the linear maps and fixed multipliers in the
+formula, and the displayed bound bounds the operator norm. The real
+$L^p$ space is Banach by \mathlib{MeasureTheory.Lp.instCompleteSpace},
+with $p\ge1$ and real complete target. Apply
+Lemma~\ref{sc:operator:neumann} with $T=M_p$, whose norm is at most
+$1/2<1$. This gives the inverse, its norm bound, and convergence in
+each $L^p$ of $\sum_{j=0}^n(-M_p)^jf$ to $R_pf$ by evaluation on $f$.
+For $w\in L^p\cap L^r$, Lemma~\ref{st:fd038-1:newtonian-identities}
+identifies $H_pw,H_rw$ and $J_pw,J_rw$ a.e., so $M_pw=M_rw$ a.e.
+and the common class lies in both spaces. Starting at $f$, induction
+on $j$ thus identifies the iterates and puts each in the intersection.
+Consequently the partial sums are common classes, and
+Lemma~\ref{st:fd038-1:local-limits} applied with real scalar values
+identifies the limiting classes.
+\end{proof}
+
+\begin{lemma}[Higher Lebesgue estimates for scalar sources]
+\label{st:fd038-1:scalar-source}
+There exist $\kappa_*>0$ and $C_N>0$, depending only on the dimension
+and the exponents of Definition~\ref{st:fd038-1:newtonian-family},
+such that the following holds for every chart metric $g$ of
+Definition~\ref{st:fd038-1:chart} satisfying
+$\|g^{-1}-I\|_\infty+\|b\|_3\le\kappa_*$ and every real $f\in L^{6/5}$.
+The unique $u\in\dot H^1(\mathbb R)$ with $\Delta_g u=f$ weakly
+has, for every $p\in P$ for which $f\in L^p$, weak $D^2u\in L^p$,
+$Du\in L^{p_1}$, and
+\[
+ \|D^2u\|_p+\|Du\|_{p_1}\le C_N\|f\|_p .
+\]
+If also $p\in P_-$, then $u\in L^{p_2}$ with $\|u\|_{p_2}\le C_N\|f\|_p$.
+\end{lemma}
+\uses{Definitions~\ref{st:fd038-1:chart}, \ref{st:elliptic:conventions}(2,3)
+and \ref{st:fd038-1:newtonian-family} (classes, equations and exponents);
+Lemmas~\ref{st:fd038-1:newtonian-extension} (maps and bounds),
+\ref{st:fd038-1:perturbation} (compatible inverses),
+\ref{st:fd038-1:newtonian-identities} (weak derivatives and trace),
+\ref{st:fd038-1:coordinate-expression} (weak equation), and
+\ref{st:fd038-1:energy} (energy uniqueness).}
+\begin{proof}
+Choose the family with bound $K$ from
+Lemma~\ref{st:fd038-1:newtonian-extension} before $g,f$ and put
+$\kappa_*=(2K)^{-1}$ and $C_N=4K$. With the assumed smallness,
+Lemma~\ref{st:fd038-1:perturbation} gives each $R_p$ with norm at most
+$2$. At $p_0=6/5$, the exponents are $(p_0)_1=2$ and $(p_0)_2=6$.
+Put $w=R_{p_0}f$ and $u=N_{p_0}w$. By
+Lemma~\ref{st:fd038-1:newtonian-identities}, $u\in L^6$ has weak
+$Du=J_{p_0}w\in L^2$ and $D^2u=H_{p_0}w\in L^{6/5}$. Thus $u$ is in
+$\dot H^1(\mathbb R)$ and all these classes are locally integrable.
+Using the trace relation of that lemma yields
+\[
+ A_gu=\operatorname{tr}(H_{p_0}w)+M_{p_0}w
+     =(I+M_{p_0})w=f \quad\text{a.e.}
+\]
+Lemma~\ref{st:fd038-1:coordinate-expression} supplies the weak equation.
+It is the flux equation in Lemma~\ref{st:fd038-1:energy} with $W=0$,
+$G=f\in L^{6/5}$, so $u$ is the unique energy solution.
+For any $p\in P$ with $f\in L^p$, compatibility in
+Lemma~\ref{st:fd038-1:perturbation} gives $w=R_pf$ in a.e. classes.
+Now $w\in L^{p_0}\cap L^p$, so Lemma~\ref{st:fd038-1:newtonian-identities}
+identifies $D^2u,Du$ with $H_pw,J_pw$ and, for $p\in P_-$, $u$ with
+$N_pw$. Each of these norms is at most $K\|w\|_p\le2K\|f\|_p$,
+which gives both asserted bounds.
+\end{proof}
+
+\begin{lemma}[Approximation of the divergence data]
+\label{st:fd038-1:divergence-approximation}
+Let $g$ be a chart metric of Definition~\ref{st:fd038-1:chart},
+$W\in H^1(\mathbb R^3;\mathbb R^3)$ as in
+Definition~\ref{st:elliptic:conventions}(3),
+$G\in L^2\cap L^{6/5}$ and $f\in L^2$, both real. Suppose that
+$\rho f=\operatorname{div}W+\rho G$ weakly in the sense of the chart
+definition. Then there exist real compact smooth vector fields $W_n$
+and real compact smooth scalars $G_n$ such that, for the functions
+$f_n=\rho^{-1}\operatorname{div}W_n+G_n\in C_c^\infty(\mathbb R^3;\mathbb R)$,
+\[
+ \|W_n-W\|_{H^1}+\|G_n-G\|_2+\|G_n-G\|_{6/5}+
+ \|f_n-f\|_2\longrightarrow0 .
+\]
+Moreover $\rho f_n=\operatorname{div}W_n+\rho G_n$ weakly.
+\end{lemma}
+\uses{Definitions~\ref{st:fd038-1:chart} and \ref{st:elliptic:conventions}(2,3)
+(metric and Sobolev conventions);
+Lemmas~\ref{st:fd038-1:coordinate-expression} (density bounds),
+\ref{st:fm038-1:density} (simultaneous approximation),
+\ref{st:fourier:test-separation} (scalar test separation), and
+\ref{st:xb-038:matrix-ibp} (classical divergence in the weak identity).}
+\begin{proof}
+The sum of diagonal weak derivatives $\operatorname{div}W$ is in $L^2$
+since $|\operatorname{div}W|=|\operatorname{tr}DW|\le\sqrt3|DW|$
+by \mathlib{norm_inner_le_norm} for the Frobenius pairing.
+Testing this sum gives $-\int W\cdot Dv\,dx$ by the definition of each
+weak derivative. By the assumed identity, $\rho(f-G)-\operatorname{div}W$
+has zero pairings with tests. It is locally integrable since its
+terms belong to $L^2$, using the bound on $\rho$ from
+Lemma~\ref{st:fd038-1:coordinate-expression}. Apply
+Lemma~\ref{st:fourier:test-separation} with $d=3$ and scalar values
+and use $\rho>0$ to get $f=\rho^{-1}\operatorname{div}W+G$ a.e.
+Lemma~\ref{st:fm038-1:density} with $P_0=P_1=\{2\}$ and vector values
+supplies $W_n$. Use $P_0=\{2,6/5\}$ and no derivative conditions with
+scalar values to get $G_n$. Smoothness of $\rho^{-1}$ and compact
+support of $W_n,G_n$ give smoothness and compact support of $f_n$.
+The formula for $f$ and the pointwise density and trace bounds give
+\[
+ \|f_n-f\|_2\le 2^{3/2}\sqrt3\,\|D(W_n-W)\|_2+\|G_n-G\|_2\to0 .
+\]
+For each smooth component of $W_n$, apply
+Lemma~\ref{st:xb-038:matrix-ibp} with scalar values and coordinate $a$
+to integrate $D_a(W_n)_a$ against $v$. Summing gives the asserted
+weak identity by the definition of $f_n$.
+\end{proof}
+
+\begin{definition}[Chart estimate on the intersection of source spaces]
+\label{st:fd038-1:mixed-source-estimate}
+For a chart metric $g$ of Definition~\ref{st:fd038-1:chart} and
+a real $B>0$, the estimate on $L^2\cap L^{6/5}$ means the following
+property. For every real $h\in L^2\cap L^{6/5}$ and every
+$v\in\dot H^1(\mathbb R)$ with $\Delta_g v=h$ weakly, one has
+$D^2v\in L^2$, $Dv\in L^6$, and $\|D^2v\|_2+\|Dv\|_6\le B\|h\|_2$.
+\end{definition}
+\uses{Definitions~\ref{st:fd038-1:chart} (equation) and
+\ref{st:elliptic:conventions}(1--3) (norms and energy space).}

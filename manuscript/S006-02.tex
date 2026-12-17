@@ -1,0 +1,509 @@
+\subsection{Global spatial recovery for the differentiated lapse}
+\label{sc:hilbert:global-recovery-section}
+
+\begin{definition}[Controlled atlas]
+\label{st:hilbert-b:controlled-atlas}
+Let $\Sigma$ be a Hausdorff second-countable smooth three-manifold
+without boundary and $g$ a smooth Riemannian metric on $\Sigma$.
+For $\rho>0$ put $B_\rho=\{y\in\mathbb R^3:|y|<\rho\}$.
+For a chart $x:U\to D$ and a tensor field $T$ of type $(r,s)$,
+$T^{(x)}:D\to\mathbb R^{3^{r+s}}$ is its component array, with
+Euclidean square-sum norm. Write $g^{(x)}_{ij}$ for the metric
+matrix in that chart. Fix real $R_0,\Lambda\ge1$, natural $N_0$,
+and a sequence of finite nonnegative reals $(\Lambda_m)_{m\in\mathbb N}$.
+A controlled atlas with these constants has the following fields.
+\begin{enumerate}
+\item[(C1)] A finite family of pairwise disjoint open sets $E_e\subset\Sigma$
+with charts $x_e:E_e\to\mathbb R^3\setminus\overline{B_{R_0}}$
+diffeomorphic onto the indicated domain. For each $R\ge2R_0$
+all $x_e^{-1}(\{|y|\ge R\})$ are closed in $\Sigma$ and
+$\Sigma\setminus\bigcup_e x_e^{-1}(\{|y|>R\})$ is compact.
+For all $e$, $|y|>R_0$ and $\xi\in\mathbb R^3$ require
+$\Lambda^{-1}|\xi|^2\le g^{(x_e)}_{ij}(y)\xi^i\xi^j\le\Lambda|\xi|^2$,
+summing repeated component indices from one to three.
+The family may be empty, in which case $\Sigma$ is compact.
+\item[(C2)] A family of open subsets $U_\alpha\subset\Sigma$ with charts
+$x_\alpha:U_\alpha\to B_2$ diffeomorphic onto $B_2$, indexed by a
+countable set. The sets $x_\alpha^{-1}(B_1)$ cover $\Sigma$, and
+for each $p\in\Sigma$ at most $N_0$ indices satisfy $p\in U_\alpha$.
+\item[(C3)] For every $\alpha$, $y\in B_2$, $\xi\in\mathbb R^3$,
+$m\in\mathbb N$, multi-index $\beta\in\mathbb N^3$ with
+$|\beta|\le m$, and $1\le i,j\le3$, require
+\[
+ \Lambda^{-1}|\xi|^2\le g^{(x_\alpha)}_{ij}(y)\xi^i\xi^j\le\Lambda|\xi|^2,
+ \qquad |\partial^\beta g^{(x_\alpha)}_{ij}(y)|\le\Lambda_m .
+\]
+The repeated indices are summed in the quadratic form, and
+the derivative bound holds for each entry.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Scalar cutoffs on the ends]
+\label{st:fm006-2:end-cutoffs}
+Let $(\Sigma,g)$ have the data of (C1) of
+Definition~\ref{st:hilbert-b:controlled-atlas}, with $R_0,\Lambda\ge1$.
+Fix a smooth $\chi:\mathbb R\to[0,1]$ equal to one on $(-\infty,1]$
+and zero on $[2,\infty)$. Such a $\chi$ exists. For $R\ge2R_0$ put
+$\chi_R=\chi(|x_e|/R)$ on each $E_e$ and $\chi_R=1$ off their union.
+Then $\chi_R\in C_c^\infty(\Sigma)$, $0\le\chi_R\le1$,
+$\chi_R$ is eventually one at each point as $R\to\infty$,
+and $|d\chi_R|_g\le\Lambda^{1/2}\|\chi'\|_\infty/R$.
+\end{lemma}
+\uses{Definition~\ref{st:hilbert-b:controlled-atlas}(C1);
+Lemma~\ref{st:fm005-1:matrix-bounds} (inverse metric comparison);\newline
+\mathlib{Real.smoothTransition} (smooth cutoff).}
+\begin{proof}
+One choice is $\chi(s)=1-\vartheta(s-1)$, where
+$\vartheta=$ \mathlib{Real.smoothTransition} is smooth with values
+in $[0,1]$, zero for arguments at most zero and one for arguments
+at least one. The derivative of any such $\chi$ is bounded because
+it vanishes off $[1,2]$ and is continuous on that compact interval.
+By (C1) the complement of the finite union of closed tails of
+radius $R$ is open. It includes all points off the ends, and
+$\chi_R$ equals one on it. On each end the formula is smooth since
+$|x_e|>R_0\ge1$. The support lies in the compact complement of the
+open tails of radius $2R$. On an end in coordinates $y=x_e$,
+$\partial_i\chi_R=R^{-1}\chi'(|y|/R)y_i/|y|$ and the inverse of
+the positive symmetric metric has eigenvalues in $[\Lambda^{-1},\Lambda]$
+by Lemma~\ref{st:fm005-1:matrix-bounds}. This gives the claimed
+gradient bound on each end, and the differential is zero elsewhere.
+For a point on an end choose $R\ge |x_e(p)|$ to get the eventual value;
+off the ends the value is always one.
+\end{proof}
+
+\begin{lemma}[Supremum bound from strict level sets]
+\label{st:scalar:level-bound}
+Let $\mu$ be a measure on a topological space with all Borel sets
+measurable and with positive measure on nonempty open sets,
+and let $v$ be continuous, nonnegative and in $L^6(\mu)$.
+Suppose $A,D\ge0$, $\|v\|_6\le D$ and, for every $t>0$,
+\[
+ \|(v-t)_+\|_6\le A\,\mu\{v>t\}^{1/3}.
+\]
+Then for every $b>0$ one has $v\le b+4AD/b$ pointwise.
+In particular $v\le4\sqrt{AD}$.
+\end{lemma}
+\uses{Lemma~\ref{st:xb-006:power-level-set} (sixth powers),
+\mathlib{tendsto_pow_atTop_nhds_zero_of_lt_one} (geometric decay).}
+\begin{proof}
+Put $H(t)=\mu\{v>t\}^{1/6}$ for $t>0$, using real values.
+The level-set lemma gives $tH(t)\le\|v\|_6\le D$, so these
+values are finite. For $l>t>0$, the strict level set of
+$(v-t)_+$ at $l-t$ is exactly $\{v>l\}$. Thus
+\[
+  (l-t)H(l)\le\|(v-t)_+\|_6\le A H(t)^2 .
+\]
+If $D=0$, all positive levels have zero measure. If $A=0$,
+take $t=l/2$ for the same conclusion. As these sets are open
+they are empty, hence $v=0$.
+
+Otherwise fix $b>0$, set $h=D/b>0$ and take
+$b_j=b+4Ah(1-2^{-j})$ for integers $j\ge0$. We prove
+$H(b_j)\le h2^{-j}$. At $j=0$ this is the initial level bound.
+As $b_{j+1}-b_j=2Ah2^{-j}$, the recurrence gives
+\[
+ H(b_{j+1})\le\frac{A(h2^{-j})^2}{2Ah2^{-j}}
+              =h2^{-(j+1)}.
+\]
+By inclusion $0\le H(b+4Ah)\le h2^{-j}$ for every $j$,
+so this last level has measure zero and is empty. This gives
+the first claim. Choosing $b=2\sqrt{AD}$ gives the second.
+\end{proof}
+
+\begin{lemma}[Intrinsic tensor bounds for a normal-flow family]
+\label{st:hilbert-b:nf-tensor-bounds}
+Let $(\mathcal A,g,k,n)$ be an NF-family with constants as in
+Definitions~\ref{st:classical-lapse:family} and~\ref{st:classical-lapse:notation}.
+Define $S_*=S_0C_I^{1/2}$ and $L=cC_I$. At each time $t$ all coordinate metrics on $x_a(U_a)$ satisfy $L^{-1}I_3\le g^{(a)}(t)\le LI_3$, and the end $x_0$ satisfies (C1) of Definition~\ref{st:hilbert-b:controlled-atlas} with $R_0=1$, $\Lambda=L$. For every $t\in I$, every natural rank and every smooth covariant tensor field $T$ of that rank on $\Sigma$, the following implications hold:
+\[
+ \|T\|_6\le S_*\|\nabla T\|_2
+       \quad(T,\nabla T\in L^2),\qquad
+ \|T\|_\infty\le S_*\|\nabla T\|_2+4S_*^2\|\nabla^2T\|_2
+       \quad(T,\nabla T,\nabla^2T\in L^2).
+\]
+The norms are those of $g(t)$ and $\mu_{g(t)}$.
+For a smooth covariant tensor of rank $\rho$ the $L^\infty$ norm
+equals the pointwise supremum. The second estimate therefore gives
+\[
+ \sup_\Sigma |T|_{g(t)}\le C_S(\rho)\sum_{j=0}^2\|\nabla^jT\|_2,
+ \qquad C_S(\rho)=\max\{S_*,4S_*^2\},
+\]
+by bounding both coefficients by their maximum.
+\end{lemma}
+\uses{Definitions~\ref{st:classical-lapse:family} (F1)--(F6), (A1)--(A3)
+and~\ref{st:classical-lapse:notation} (the constants and cutoff);
+Lemma~\ref{st:classical-lapse:measure} (fixed volume);
+Lemma~\ref{st:fm006-2:end-cutoffs} (existence and bounds);
+Lemmas~\ref{st:classical-lapse:metric-comparison} and
+\ref{st:fd207-2:fibre-comparison} (dual comparison),
+\ref{st:geometry:tensor-derivative-props} (metric compatibility)
+and~\ref{st:fm156-1:regularized-length} (length regularization);
+item~\ref{st:hilbert-a:bg-measure} (Fatou);
+Lemmas~\ref{st:xb-006:holder-classes} (scalar products),
+\ref{st:xb-006:power-level-set} (strict level sets) and
+\ref{st:fd006-1:chart-volume} (open sets) and
+\ref{st:scalar:level-bound} (supremum estimate);
+Lemma~\ref{st:fe006-1:positive-part} (smooth scalar truncation).}
+\begin{proof}
+Step 1. Lemma~\ref{st:classical-lapse:metric-comparison}
+gives the claimed coordinate bounds with $L=cC_I$, as well as
+$C_I^{-1}g_0\le g(t)\le C_I g_0$. Since $C_I\ge1$,
+Lemma~\ref{st:fd207-2:fibre-comparison} gives
+$|\xi|_{g(t)}^2\ge C_I^{-1}|\xi|_{g_0}^2$ for covectors $\xi$.
+Apply it to $d\varphi$ for a real $\varphi\in C_c^\infty(\Sigma)$.
+The fixed measure of Lemma~\ref{st:classical-lapse:measure} makes the
+$L^6$ norm in (F6) the time-$t$ norm. Thus (F6) gives
+$\|\varphi\|_6\le S_*\|d\varphi\|_2$ at time $t$.
+
+Step 2. The NF definition supplies the Hausdorff second-countable
+manifold without boundary. The single end in (A1) has the prescribed
+image with $R_0=1$, and its metric comparison is from Step~1.
+For $R\ge2$ the closedness of the tail $\{|x_0|\ge R\}$
+follows from (A1), since it is relatively closed in the closed
+tail of radius two. The complement of the open tail $\{|x_0|>R\}$
+is closed. By (A3) it is contained in the union of the inverse
+images $x_a^{-1}(\overline B_1)$ for $a\ge1$ and the inverse
+image under $x_0$ of $\{2\le|y|\le R\}$. All those inverse images
+are compact, being images of Euclidean compact sets under the
+respective inverse charts. This proves (C1) with $R_0=1$, $\Lambda=L$.
+The cutoff of (N6) meets the hypotheses of
+Lemma~\ref{st:fm006-2:end-cutoffs} since it is nonincreasing with
+the specified constant values. Use that lemma for $\chi_R$.
+
+Step 3. For $\epsilon>0$ let $f_\epsilon=(|T|^2+\epsilon^2)^{1/2}-\epsilon$.
+The connection on the covariant tensor bundle is metric by
+Lemma~\ref{st:geometry:tensor-derivative-props}. Thus
+Lemma~\ref{st:fm156-1:regularized-length} gives smoothness,
+$0\le f_\epsilon\le|T|$ and $|df_\epsilon|\le|\nabla T|$. Put
+$D=L^{1/2}\|\chi'\|_\infty$. Applying the scalar estimate from
+Step~1 to the compactly supported $\chi_R f_\epsilon$ and using
+$d(\chi_R f_\epsilon)=\chi_R df_\epsilon+f_\epsilon d\chi_R$ gives
+\[
+ \|\chi_Rf_\epsilon\|_6\le S_*\bigl(\|\nabla T\|_2
+                                      +D R^{-1}\|T\|_2\bigr).
+\]
+The sixth powers are measurable and nonnegative. In comparisons
+of extended integrals read nonnegative reals via
+$\operatorname{ofReal}$. For $R=j+2$
+the cutoffs tend pointwise to one. Item~\ref{st:hilbert-a:bg-measure}
+and finiteness of $\|T\|_2$ give
+\[
+ \int_\Sigma^- f_\epsilon^6\,d\mu_g
+ \le\liminf_{j\to\infty}\|\chi_{j+2}f_\epsilon\|_6^6
+ \le S_*^6\|\nabla T\|_2^6 .
+\]
+Apply the same Fatou inequality to $f_{1/j}^6\to |T|^6$ for
+$j\ge1$ and take sixth roots. With the extra hypothesis
+$\nabla^2T\in L^2$, apply the proved bound to the smooth covariant
+tensor $\nabla T$ to get $\|\nabla T\|_6\le S_*\|\nabla^2T\|_2$.
+
+Step 4. Continue under the extra hypothesis and fix a threshold $b>0$.
+For $\delta>0$ take $P_\delta$ from Lemma~\ref{st:fe006-1:positive-part}
+with $c=b$, $\varepsilon=\delta$. Then
+$0\le P_\delta(f_\epsilon)\le f_\epsilon\le|T|$ and
+$|P_\delta(f_\epsilon)-(f_\epsilon-b)_+|\le\delta$.
+By the derivative bound in that lemma, the chain rule and Step~3,
+$|dP_\delta(f_\epsilon)|\le\mathbf1_{\{f_\epsilon>b\}}|\nabla T|$.
+Apply the compactly supported scalar estimate to
+$\chi_RP_\delta(f_\epsilon)$. Its cutoff-error term is bounded
+by $DR^{-1}\|T\|_2$ before multiplication by $S_*$. Put
+$E_b=\{f_\epsilon>b\}$. This measurable set is contained in
+$\{|T|>b\}$, of finite measure by Lemma~\ref{st:xb-006:power-level-set}
+with $p=6$ and Step~3. Its indicator has scalar $L^3$ norm
+$\mu_g(E_b)^{1/3}$. Apply Fatou to the nonnegative measurable sixth
+powers, first with $R=j+2$ at fixed $\delta$, then to
+$P_{1/j}(f_\epsilon)^6\to(f_\epsilon-b)_+^6$. Taking sixth roots and
+using Lemma~\ref{st:xb-006:holder-classes} at $(6,3,2)$ on the
+scalar functions $|\nabla T|$ from Step~3 and $\mathbf1_{E_b}$ gives
+\[
+ \|(f_\epsilon-b)_+\|_6
+ \le S_*\|\mathbf1_{\{f_\epsilon>b\}}\nabla T\|_2
+ \le S_*\|\nabla T\|_6\,\mu_g\{f_\epsilon>b\}^{1/3}.
+\]
+
+Step 5. Take $d=\|T\|_6$ and $A=S_*\|\nabla T\|_6$.
+If $d=0$ then $T=0$ by continuity and positivity of volume
+on open sets (Lemma~\ref{st:fd006-1:chart-volume}). Otherwise,
+apply Lemma~\ref{st:scalar:level-bound} to $v=f_\epsilon$
+with $D=b=d$. Step~3 gives the value bound and Step~4 the
+truncation inequality. Thus $f_\epsilon\le d+4A$ pointwise.
+Let $\epsilon\downarrow0$ and substitute the two sixth-norm
+bounds of Step~3.
+\end{proof}
+
+\begin{lemma}[Commutation of the rough Laplacian with covariant derivatives]
+\label{st:hilbert-b:commuted}
+Let $(\Sigma,g)$ be a smooth Riemannian three-manifold with Levi-Civita
+connection $\nabla$. Use the covariant four-tensor
+$\operatorname{Rm}_{ijab}=g_{ac}R^c{}_{bij}$ of
+\eqref{sc:geometry:curvature-convention}, the derivative convention of
+Definition~\ref{st:geometry:tensor-derivative}, and
+$\Delta_gT=g^{ij}\nabla_i\nabla_jT$. For every integer $m\ge1$
+there are a constant $c_m\ge0$ and, for $0\le a<m$, fixed finite
+lists of integer multiples of slot permutations and metric
+contractions. At each $p\in\Sigma$, evaluation of these lists on a
+tensor product gives bilinear maps
+\[
+ \mathcal C_{m,a,p}:
+ (T_p^*\Sigma)^{\otimes(a+4)}\times(T_p^*\Sigma)^{\otimes(m-a)}
+                      \longrightarrow (T_p^*\Sigma)^{\otimes m}.
+\]
+The list for $(m,a)$ depends only on those two indices, and $c_m$
+depends only on $m$. They can be used on every $(\Sigma,g)$. For every
+$u\in C^\infty(\Sigma;\mathbb R)$ and $T_m=\nabla^mu$ one has
+\begin{equation}
+ \Delta_gT_m=\nabla^m\Delta_gu+
+       \sum_{a=0}^{m-1}\mathcal C_{m,a}
+          (\nabla^a\operatorname{Rm},\nabla^{m-a}u),
+ \label{sc:hilbert:commuted-scalar}
+\end{equation}
+where $\mathcal C_{m,a}$ is evaluated fibrewise. For all fibre
+arguments $P,Q$, $|\mathcal C_{m,a,p}(P,Q)|_g\le c_m|P|_g|Q|_g$.
+\end{lemma}
+\uses{Definition~\ref{st:geometry:tensor-derivative} (new derivative
+slot and products); Lemmas~\ref{st:geometry:commutation}
+(covariant commutator) and~\ref{st:geometry:tensor-derivative-props}
+(parallel contractions); \mathlib{Finset.sum_mul_sq_le_sq_mul_sq}.}
+\begin{proof}
+Step 1. For a smooth covariant $s$-tensor $T$, define the $(s+2)$-tensor
+$K(T)$ by its commutator components from
+\eqref{sc:geometry:tensor-commutation}:
+\[
+ K(T)_{ijA}=-\sum_{v=1}^s g^{bc}\operatorname{Rm}_{ijc a_v}
+                       T_{a_1\cdots a_{v-1}b a_{v+1}\cdots a_s},
+ \qquad A=(a_1,\ldots,a_s).
+\]
+The sum is empty if $s=0$. Work in any chart with the restrictions
+of $T$ and its derivatives, which are smooth local fields.
+By parallel contraction the two terms in the commutator have
+components $g^{ij}\nabla_i\nabla_j\nabla_k T_A$ and
+$g^{ij}\nabla_k\nabla_i\nabla_j T_A$. Subtract and add
+$g^{ij}\nabla_i\nabla_k\nabla_j T_A$. With $\tau$ the permutation
+of the first two lower slots this gives
+\begin{align*}
+ (\Delta_g\nabla T-\nabla\Delta_gT)_{kA}
+ &=g^{ij}\bigl(\nabla(\nabla^2T-\tau\nabla^2T)\bigr)_{ijkA}\\
+ &\quad+g^{ij}\bigl(\nabla^2(\nabla T)-\tau\nabla^2(\nabla T)\bigr)_{ikjA}\\
+ &=g^{ij}(\nabla_i K(T))_{jkA}+g^{ij}K(\nabla T)_{ikjA}.
+\end{align*}
+In the first line the inner difference is the difference of the
+two slot orders of $\nabla^2T$, and the outer derivative acts on
+both inner derivative slots.
+Here the index $j$ in the second term is one of the slots acted on
+by $K(\nabla T)$, in addition to the $s$ slots of $T$. Since
+$\nabla g^{-1}=0$, the first term differentiates once either the
+curvature or the $T$ in each summand of $K(T)$. The second term is
+given by the displayed definition with rank $s+1$ and contains one
+curvature and one $\nabla T$. This gives lists $P_{s,1},P_{s,0}$
+of contractions with
+\[
+ \Delta_g\nabla T-\nabla\Delta_g T
+ =P_{s,1}(\nabla\operatorname{Rm},T)
+   +P_{s,0}(\operatorname{Rm},\nabla T),
+ \qquad P_{0,1}=0 .
+\]
+
+Step 2. At $m=1$ the list is $\mathcal C_{1,0}=P_{0,0}$.
+Assume the lists constructed at order $m$. Applying Step~1 to
+$T_m$ adds the two lists $P_{m,1}(\nabla\operatorname{Rm},T_m)$
+and $P_{m,0}(\operatorname{Rm},T_{m+1})$ to $\nabla\Delta_gT_m$.
+On differentiating the order-$m$ formula, each summand is the
+sum of the original contraction with the new derivative slot in
+the first argument and that contraction with the new slot in the
+second argument. This is the tensor product rule and commutation
+of contraction and differentiation from
+Lemma~\ref{st:geometry:tensor-derivative-props}. Move the new slot
+to the front of the output. The terms then have argument derivative
+orders $(a+1,m-a)$ and $(a,m+1-a)$. Put the first into list $a+1$
+at order $m+1$ and the second into list $a$. Append the two
+$P$ lists at indices $1$ and $0$, respectively. These indices
+are all between $0$ and $m$. The identity in Step~1 now gives the
+order-$m+1$ formula, proving the construction by induction.
+
+Step 3. In an orthonormal frame $|P\otimes Q|_g^2=|P|_g^2|Q|_g^2$
+by factoring the finite sum of squares. A permutation reindexes
+that sum. For one contraction with $g^{-1}$ the square of a
+remaining component is $(\sum_{i=1}^3 A_{iiJ})^2
+\le3\sum_{i=1}^3|A_{iiJ}|^2$. Sum over $J$ to bound the new
+norm by $\sqrt3|A|_g$. For each of the finitely many lists
+sum $|d|3^{c/2}$ over its entries, where $d$ is the entry's
+integer coefficient and $c$ the number of contractions.
+Taking the maximum of these sums over $0\le a<m$ gives $c_m$.
+\end{proof}
+
+\begin{lemma}[Distributing covariant derivatives across two factors]
+\label{st:fm006-2:covariant-products}
+Let $(\Sigma,g)$ be a smooth Riemannian three-manifold and $P,Q$
+smooth covariant tensor fields of natural ranks $p,q$. For
+$0\le d\le\min(p,q)$, let $C(P,Q)$ be obtained from $P\otimes Q$
+by contracting $d$ fixed disjoint pairs, with one slot in each
+factor in each pair, using $g^{-1}$, and permuting the uncontracted
+slots by a fixed permutation. Include $d=0$.
+For $a\in\mathbb N$, the tensor $\nabla^a C(P,Q)$ is a sum indexed by
+subsets $J\subseteq\{1,\ldots,a\}$, using the same contractions
+on $\nabla^{|J|}P\otimes\nabla^{a-|J|}Q$. Derivative slots from
+$J$ go to the first factor and those from its complement to the
+second, in their original orders, then return to their positions
+in the result. In particular,
+\[
+ |\nabla^a C(P,Q)|_g\le
+ \sum_{b=0}^a\binom ab |\nabla^bP|_g\,|\nabla^{a-b}Q|_g .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:geometry:tensor-derivative} (ordered
+derivatives and tensor product);
+Lemma~\ref{st:geometry:tensor-derivative-props} (contractions);\newline
+\mathlib{Finset.card_powersetCard} and
+\mathlib{Finset.sum_mul_sq_le_sq_mul_sq}.}
+\begin{proof}
+For $a=0$ the term indexed by the empty set is $C(P,Q)$.
+On taking a derivative, a new first slot is added. Every old term
+gives one new term with that slot sent to $P$ and one with that slot
+sent to $Q$, by the first-order tensor product rule and parallel
+contractions. Every subset of the new slot set occurs once, by
+whether it contains the first slot and by deleting that slot
+and subtracting one from the old slot numbers. This proves the
+formula for all $a$. For each term, in an orthonormal frame let $L$
+list the $d$ contracted indices and let $A,B$ list the two groups
+of free indices. After a permutation the array is
+$\sum_L P'_{LA}Q'_{LB}$, where $P'=\nabla^{|J|}P$ and
+$Q'=\nabla^{a-|J|}Q$. Finite Cauchy--Schwarz and factoring give
+\[
+ \sum_{A,B}\left|\sum_L P'_{LA}Q'_{LB}\right|^2
+ \le\sum_{A,B}\left(\sum_L|P'_{LA}|^2\right)
+                    \left(\sum_L|Q'_{LB}|^2\right)
+ =|P'|_g^2 |Q'|_g^2 .
+\]
+For $d=0$ the sum over $L$ has one term. Sum these bounds by the
+triangle inequality and count the subsets of size $b$ using
+\mathlib{Finset.card_powersetCard}.
+\end{proof}
+
+\begin{lemma}[Sobolev estimates on buffered balls]
+\label{st:hilbert-b:ball-sobolev}
+Let $c\in\mathbb R^3$, $0<r<R$, and $E$ be a finite-dimensional real
+inner-product space. In this lemma write $B_s=B(c,s)$.
+For an open set $D\subset\mathbb R^3$ and natural $m$, let
+$H^m(D;E)$ be the Lebesgue $L^2$ classes whose weak derivatives
+$\partial^\beta f$, $|\beta|\le m$, belong to $L^2(D;E)$,
+in the sense of Lemma~\ref{st:fourier:balls-density}.
+Use the square-sum norm
+$\|f\|_{H^m(D;E)}=(\sum_{|\beta|\le m}\|\partial^\beta f\|_2^2)^{1/2}$,
+with $\partial^0f=f$. The local spaces require this membership
+on every open ball with compact closure in $D$.
+\begin{enumerate}
+\item There is $C_E(r,R)>0$ depending only on the radii, uniform in
+the centre and the value space, such that every $f\in H^2(B_R;E)$
+has a continuous representative on $B_r$ with
+\[
+ \sup_{B_r}|f|\le C_E(r,R)\|f\|_{H^2(B_R;E)} .
+\]
+\item For each natural $q\ge1$ there is $C(q,r,R)>0$ depending
+only on the indicated data such that for every $f\in H^{2q}(B_R;E)$
+\[
+ \|f\|_{H^q(B_r;E)}\le C(q,r,R)
+          \|f\|_{L^2(B_R;E)}^{1/2}\|f\|_{H^{2q}(B_R;E)}^{1/2}.
+\]
+\item Every a.e.\ class locally in $H^m$ on $B_R$ for all natural
+$m$ has a unique smooth representative there.
+\end{enumerate}
+\end{lemma}
+\uses{Corollary~\ref{st:fourier:local-smoothness} (smooth representative),
+Lemma~\ref{st:fourier:balls-density} (weak derivative spaces),
+Lemma~\ref{st:fourier:test-separation} (identifying derivatives);\newline
+\mathlib{TopologicalSpace.isOpen_iUnion_countable} (countable subcover);\newline
+\mathlib{Real.smoothTransition} (smooth cutoff);\newline
+Lemma~\ref{sc:fourier:density}(e) (weak product rule);
+Proposition~\ref{sc:fourier:hilbert-spaces}(e) (whole-space integer
+norm comparison);
+Proposition~\ref{sc:fourier:embedding}(a),(c) (whole-space embedding and interpolation).}
+\begin{proof}
+\emph{One cutoff for all orders.} Fix $q\ge1$. Translate the common centre
+to zero, which preserves the norms and weak identities by translation
+of Lebesgue measure and the tests. Take $\eta=$
+\mathlib{Real.smoothTransition}, which is smooth with values in
+$[0,1]$, equal to zero on $(-\infty,0]$ and one on $[1,\infty)$.
+Use this same choice for every ball and set
+\[
+ \zeta(y)=1-\eta\left(\frac{|y|^2-r^2}{((r+R)/2)^2-r^2}\right).
+\]
+Thus $0\le\zeta\le1$, $\zeta=1$ on $B_r$, and its support is in
+$\overline B_{(r+R)/2}\subset B_R$. For $m=2q$, all weak derivatives
+of $f$ through order $m$ are in $L^2(B_R;E)$. Iterating the weak
+product rule of Lemma~\ref{sc:fourier:density}(e) with the smooth
+factors $\partial^\gamma\zeta$, and using the binomial identity in
+each coordinate, gives on $B_R$, for all $|\beta|\le m$,
+\[
+ g_\beta:=\partial^\beta(\zeta f)=
+ \sum_{\gamma\le\beta}\binom\beta\gamma (\partial^\gamma\zeta)
+                                      \partial^{\beta-\gamma}f .
+\]
+In the induction on $|\beta|$, differentiating a summand in
+coordinate $i$ differentiates either $\partial^\gamma\zeta$
+or $\partial^{\beta-\gamma}f$. The new coefficients are the sum of
+the two predecessors in coordinate $i$, which is precisely Pascal's
+identity, with zero used outside the index range. Each term lies
+in $L^2$ by boundedness of the cutoff derivatives and vanishes
+a.e.\ off $\operatorname{supp}\zeta$. Let $u$ be the zero
+extension of $\zeta f$ and let $\theta$ be the cutoff from the same
+formula with $r$ replaced by some $r'\in((r+R)/2,R)$. For every real
+test $\varphi\in C^\infty_c(\mathbb R^3)$ the derivatives of
+$\theta\varphi$ agree with those of $\varphi$ on a neighbourhood
+of $\operatorname{supp}\zeta$. Hence the weak identity on $B_R$
+applied componentwise to $\theta\varphi$ gives
+\[
+ \int_{\mathbb R^3}u\,\partial^\beta\varphi
+ =\int_{B_R}\zeta f\,\partial^\beta(\theta\varphi)
+ =(-1)^{|\beta|}\int_{B_R}g_\beta\,\varphi .
+\]
+Thus the weak derivative of $u$ is the zero extension of $g_\beta$.
+The triangle inequality in the product of $L^2$ spaces, followed by
+the bound of each norm $\|\partial^{\beta-\gamma}f\|_2$ by the full
+integer norm, gives
+\[
+ \Bigl(\sum_{|\beta|\le m}\|\partial^\beta u\|_2^2\Bigr)^{1/2}
+ \le A_m\|f\|_{H^m(B_R;E)},\qquad
+ A_m:=\sum_{|\beta|\le m}\sum_{\gamma\le\beta}
+            \binom\beta\gamma\|\partial^\gamma\zeta\|_\infty .
+\]
+Also $\|u\|_2\le\|f\|_{L^2(B_R;E)}$ since $|\zeta|\le1$.
+Write $\|\cdot\|_{H^j_{\rm F}}$ for the whole-space Fourier norm of
+order $j$ and take the complexification with its square-sum Hermitian norm.
+In an orthonormal basis the real coordinates embed in the complex
+coordinates with identical norms, and weak derivative identities
+are preserved componentwise. Proposition~\ref{sc:fourier:hilbert-spaces}(e)
+puts $u$ in the Fourier space of order $2q$ and gives
+\[
+ \|u\|_{H^0_{\rm F}}=\|u\|_2,
+ \qquad \|u\|_{H^{2q}_{\rm F}}
+   \le 2^{2q} A_{2q}\|f\|_{H^{2q}(B_R;E)} .
+\]
+Since $u=f$ on $B_r$, its weak derivatives restrict to those of
+$f$ there. Using the lower norm comparison at order $q$ of
+Proposition~\ref{sc:fourier:hilbert-spaces}(e), and then
+Proposition~\ref{sc:fourier:embedding}(c) with exponents $0,2q$
+and weight $1/2$, yields
+\[
+ \|f\|_{H^q(B_r;E)}\le\|u\|_{H^q_{\rm F}}
+ \le \|u\|_{H^0_{\rm F}}^{1/2}\|u\|_{H^{2q}_{\rm F}}^{1/2}
+ \le 2^q A_{2q}^{1/2}
+     \|f\|_{L^2(B_R;E)}^{1/2}\|f\|_{H^{2q}(B_R;E)}^{1/2} .
+\]
+
+\emph{Continuity and smoothness.} For $q=1$, the same extension
+satisfies $\|u\|_{H^2_{\rm F}}\le4A_2\|f\|_{H^2(B_R;E)}$.
+Since $2>3/2$, Proposition~\ref{sc:fourier:embedding}(a) gives
+a continuous representative with supremum at most
+$4c_{3,2}A_2\|f\|_{H^2(B_R;E)}$. Take its real part and restrict
+to $B_r$, where the cutoff is one. All constants use only the
+fixed scalar cutoff, the radii, the order and dimension three.
+
+Finally, cover $B_R$ by countably many balls with closures in
+$B_R$. On each, every weak derivative is square integrable by
+the local hypothesis. Apply Corollary~\ref{st:fourier:local-smoothness}
+to that open ball. On an overlap the resulting smooth functions
+agree almost everywhere and hence everywhere, since a nonempty
+open ball has positive measure. They define one smooth function,
+equal to $f$ almost everywhere by countability. The same argument
+on open sets proves uniqueness.
+\end{proof}

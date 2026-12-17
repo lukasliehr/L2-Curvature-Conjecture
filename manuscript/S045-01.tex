@@ -1,0 +1,516 @@
+\section{Preliminaries for the constraint extension} \label{CE:sec:Notation}
+
+This section fixes the notation, the weighted Sobolev spaces, the Hodge--Fourier calculus on the round spheres $S_r$ and the implicit function theorem. Each statement is proved here, supplied by a foundation section named in its \emph{Uses}, or marked by an open point.
+
+\subsection{Basic notation} \label{CE:basicsection}
+
+\begin{remark}[Background results]\label{st:Notation:background}
+\begin{enumerate}
+\item Let $X,Y$ be real Banach spaces and $L:X\to Y$ a continuous
+linear bijection. Its inverse is continuous linear.
+Apply \mathlib{ContinuousLinearEquiv.ofBijective} with zero kernel
+and full range and take the inverse of the resulting equivalence.
+\item Let $I,J$ be open real intervals (rays and the whole line are
+allowed). For a $C^1$ increasing bijection $\varphi:I\to J$ with
+$\varphi'>0$, one has
+\[
+ \int_J g(s)\,ds=\int_I g(\varphi(t))\varphi'(t)\,dt .
+\]
+For measurable $g:J\to[0,\infty]$ these are extended integrals.
+For integrable real $g$ both sides are integrable. Extend $g$
+by zero off $J$. On the measurable set $I$, the bijection is
+injective and its classical derivative gives the derivative
+within $I$. Use the image formulas in
+\mathlib{Mathlib.MeasureTheory.Function.JacobianOneDim} with
+$\varphi(I)=J$ and $|\varphi'|=\varphi'$ for the nonnegative
+equality, integrability equivalence and real equality. For an
+empty source interval the target is empty and both integrals are zero.
+\item On any measure space, for measurable $g_n:X\to[0,\infty]$,
+$\int\liminf_n g_n\le\liminf_n\int g_n$ in $[0,\infty]$.
+Mathlib: \mathlib{MeasureTheory.lintegral_liminf_le} at the at-top
+filter on $\mathbb N_0$.
+\item A finite-dimensional real Euclidean space has an orthonormal
+basis indexed by $\{1,\ldots,\dim E\}$
+(\mathlib{stdOrthonormalBasis}). Every continuous real linear map
+between such spaces commutes with the Bochner integral of an
+integrable field.\newline
+\mathlib{ContinuousLinearMap.integral_comp_comm}.
+\item For a finite family of a.e.\ measurable nonnegative functions
+$f_i$ on a common measure space and weights $p_i\ge0$ of sum one,
+$\int\prod_i f_i^{p_i}\le\prod_i(\int f_i)^{p_i}$ in
+$[0,\infty]$.\newline
+\mathlib{ENNReal.lintegral_prod_norm_pow_le}.
+Powers compose by multiplying the exponents and agree with
+natural powers on natural exponents
+(\mathlib{ENNReal.rpow_mul}, \mathlib{ENNReal.rpow_natCast}).
+For a Borel nonnegative function on a product, its inner integral
+against a fixed $\sigma$-finite measure is Borel by
+\mathlib{Measurable.lintegral_prod_right'}.
+The integral of a real integrable function is the difference of
+the finite integrals of its positive and negative parts.
+\mathlib{Mathlib.MeasureTheory.Integral.Bochner.Basic}.
+\item In Euclidean space, continuous functions into a Hausdorff
+space that agree volume-a.e.\ on an open set agree pointwise
+there.\newline
+\mathlib{MeasureTheory.Measure.eqOn_open_of_ae_eq}.
+Spheres are compact by \mathlib{isCompact_sphere}, using
+\mathlib{FiniteDimensional.proper_real}, and a continuous real
+function on a nonempty compact set attains its maximum by
+\mathlib{IsCompact.exists_isMaxOn}.
+\item Continuous real sums and products follow from
+\mathlib{Mathlib.Topology.Algebra.Monoid.Defs}. On a set where its
+denominator is nonzero, a quotient of continuous real functions is
+continuous by \mathlib{ContinuousOn.div}. The real square root is
+continuous by \mathlib{Real.continuous_sqrt}.
+The second derivative of a real $C^2$ function at an interior
+point is symmetric.\newline
+\mathlib{ContDiffAt.isSymmSndFDerivAt}.
+\item A set of $n$ elements has $\binom{n}{3}$ subsets with exactly
+three elements by \mathlib{Finset.card_powersetCard}.
+\end{enumerate}
+\end{remark}
+
+\begin{definition}[Indices, constants, domains, transition function]\label{st:Notation:conventions}
+\begin{enumerate}
+\item Write $\mathbb N_0=\{0,1,\ldots\}$. Cartesian indices
+$a,b,c,d,i,j$ range over $\{1,2,3\}$ and angular indices $A,B,C,D$
+over $\{1,2\}$. A contracted pair of indices is summed when no
+explicit sum is displayed for it. A mode index $(lm)$ has
+$l\in\mathbb N_0$ and $m\in\mathbb Z$ with $-l\le m\le l$.
+\item $A\lesssim B$ for nonnegative reals means that there is a
+numerical $c>0$ with $A\le cB$, uniformly in the parameters under
+consideration. $C_w$ denotes a positive constant depending only on
+the integer $w$, chosen before the inputs. Its value may change from
+one occurrence to the next.
+\item A domain is an open connected subset $\Omega\subset\mathbb R^3$
+with empty boundary or smooth boundary (locally the graph of a smooth
+function in rotated and translated Cartesian coordinates).
+\item Fix as a parameter a smooth real function $\chi$ with
+$0\le\chi\le1$ and
+\begin{equation}\label{CE:eq:transfct}
+ \chi(x)=0\quad(x\le\tfrac1{10}),\qquad
+ \chi(x)=1\quad(x\ge1).
+\end{equation}
+One admissible choice is $x\mapsto\vartheta((10x-1)/9)$ with
+$\vartheta=\mathlib{Real.smoothTransition}$ from
+item~\ref{st:parabolic:bg-local-calculus} of
+Remark~\ref{st:parabolic:background}. The affine argument is smooth,
+is at most zero for $x\le1/10$, and is at least one for $x\ge1$.
+Composition gives smoothness, and the range and the two plateaus
+follow from those of $\vartheta$.
+\item Use the standard Cartesian coordinates $x=(x^1,x^2,x^3)$,
+the Euclidean norm $r(x)=|x|$, the Euclidean metric
+$e_{ij}=\delta_{ij}$ and Lebesgue volume $dx$. A covariant $n$-tensor
+on a subset of $\mathbb R^3$ is an array of real functions indexed
+by $\{1,2,3\}^n$ (equivalently, a field of $n$-linear forms).
+Use $e$ to identify vectors with covectors in Cartesian arrays.
+\end{enumerate}
+\end{definition}
+\uses{Item~\ref{st:parabolic:bg-local-calculus} of
+Remark~\ref{st:parabolic:background} (smooth transition on $[0,1]$).}
+
+\subsection{The radial foliation of $\mathbb{R}^3$ by spheres $S_r$ and tensor decomposition} \label{CE:subsec:DifferentialGeometry} \label{CE:ssec:tensordecomposition}
+
+\begin{definition}[Polar coordinates, spheres, polar frame, projection]\label{st:Notation:polar}
+\begin{enumerate}
+\item Off the origin put $N(x)=x/|x|$,
+$S_s=\{x:|x|=s\}$ and $B_s=\{x:|x|<s\}$ for $s>0$.
+Take $T_xS_{|x|}=N(x)^\perp$ and
+$\Pi_xv=v-\langle N(x),v\rangle N(x)$.
+For a covariant $q$-tensor, being $S_r$-tangent means equality to the
+tensor obtained by projecting all its arguments by $\Pi_x$, or
+equivalently vanishing if any argument is $N(x)$.
+\item For $Q=(0,\pi)\times(0,2\pi)$ use
+\[
+ \Phi(\theta^1,\theta^2)=
+ (\sin\theta^1\cos\theta^2,\sin\theta^1\sin\theta^2,\cos\theta^1).
+\]
+The standard polar chart is $(r,\theta)\mapsto r\Phi(\theta)$ on
+$(0,\infty)\times Q$, with image
+$\mathbb R^3\setminus\{x^2=0,\ x^1\ge0\}$.
+An angular coordinate system on a cone is the product of $(0,\infty)$
+and any smooth unit-sphere chart $\psi:G\to S_1$, using
+$(r,\theta)\mapsto r\psi(\theta)$. Its restrictions are used on open
+subsets of that cone. Its coordinate vector $\partial_r$ is $N$ since
+$\partial_r(r\psi)=\psi$. Also $dr(v)=\langle N,v\rangle$ by
+differentiating $r^2=\sum_i(x^i)^2$ at $r>0$.
+\item The round metric $\overset{\circ}{\gamma}$ is the restriction
+of $e$ to the tangent plane, also extended to the ambient space by
+projection. Use $dA_r=r^2(\iota_r)_*\sigma$, where
+$\iota_r(\omega)=r\omega$ and $\sigma$ is the unit area measure of
+Definition~\ref{st:sphere-a:setting}(6), equal to the Euclidean surface
+measure of Lemma~\ref{st:fm004-1:polar-measure} for $d=3$.
+Thus $\int_{S_r}f$ denotes the integral with respect to $dA_r$.
+In the standard chart the ambient metric
+is $dr^2+\overset{\circ}{\gamma}_{AB}d\theta^A d\theta^B$, where
+\[
+ \overset{\circ}{\gamma}_{AB}d\theta^A d\theta^B
+ =r^2\big((d\theta^1)^2+\sin^2\theta^1(d\theta^2)^2\big).
+\]
+\item The standard polar frame off the $x^3$-axis is
+\begin{equation}\label{CE:polarnormalframe}
+ \{N,e_1,e_2\},\qquad
+ e_1=\tfrac1r\partial_{\theta^1},\qquad
+ e_2=\tfrac1{r\sin\theta^1}\partial_{\theta^2}.
+\end{equation}
+Here the normalized angular fields on the slit chart extend across
+the slit. With $\rho=((x^1)^2+(x^2)^2)^{1/2}>0$, their global formulas
+off the axis are
+\[
+ e_1=(x^3x^1/(r\rho),x^3x^2/(r\rho),-\rho/r),
+ \qquad e_2=(-x^2/\rho,x^1/\rho,0).
+\]
+\end{enumerate}
+\end{definition}
+\uses{Lemma~\ref{st:fd015-1:angular} (image of the angular chart);
+Lemma~\ref{st:sphere-a:measure}(i),(ii),(v) (smooth charts, metric
+and area on $S_1$); Definitions~\ref{st:sphere-a:setting}(2),(6)
+and \ref{st:fm015-1:smooth-radius} (tangent fibres and pushforward area);
+Lemma~\ref{st:fm004-1:polar-measure} (Euclidean unit surface density);
+\mathlib{isCompact_sphere} (finite unit-sphere chart cover);
+\mathlib{MeasureTheory.Measure.map_apply} (Borel sets under pushforward).
+Use \mathlib{MeasureTheory.lintegral_indicator_one} for their measures
+and \mathlib{MeasureTheory.lintegral_indicator} for restriction.
+\mathlib{ContDiffOn.sqrt}, \mathlib{ContDiffOn.div} and
+\mathlib{ContDiffOn.comp} (smooth radial coordinates off zero).\newline
+\mathlib{Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv}
+(derivatives of the chart functions).}
+\begin{proof}
+1. Since $\Pi N=0$, a projected tensor vanishes on radial slots.
+Conversely expand each argument as $\Pi v+dr(v)N$. If the tensor
+vanishes on radial slots, only the all-projected term survives.
+For rank zero this is the empty expansion.
+On $S_1$ the complement of the image of $\Phi|_Q$ is
+$\{\omega^2=0,\ \omega^1\ge0\}$ by
+Lemma~\ref{st:fd015-1:angular} with the same $Q$ and $\Phi$.
+Lemma~\ref{st:sphere-a:measure}(v) with $R=I\in SO(3)$ gives a
+smooth chart, and (ii) gives the locally smooth inverse.
+Positive radial dilation
+preserves the slit condition, and the radial inverse is
+$x\mapsto(|x|,\Phi^{-1}(x/|x|))$, smooth on the displayed image.
+For an angular chart $\psi$ the three coordinate vectors are
+$\psi,r\partial_1\psi,r\partial_2\psi$. Differentiating $|\psi|^2=1$
+gives $\psi\cdot\partial_A\psi=0$, so the metric splits, and the
+angular block is $r^2$ times the unit-sphere metric, with the displayed
+diagonal entries for $\psi=\Phi$ by part (i) of the measure lemma.
+
+2. Fix $r>0$. For a Borel set $D\subset G$ the maps $\psi$ and $\iota_r\psi$
+are homeomorphisms to relatively open chart images, so $\psi(D)$ and
+$\iota_r\psi(D)$ are Borel. Here $\psi$ is smooth and injective
+on the open $G$ with injective derivative, as required in
+Lemma~\ref{st:sphere-a:measure}(ii). Use its extended integral
+with the Borel $[0,\infty]$-valued indicator of $\psi(D)$,
+zero outside the chart. Its pullback is $\mathbf 1_D$ by injectivity.
+Write $[t]_+=\operatorname{ofReal}(t)$ and $J=\sqrt{\det(\psi^*e)}$.
+Since $\iota_r$ is continuous and injective, the pushforward
+and indicator formulas give
+\[
+ dA_r(\iota_r\psi(D))=[r^2]_+\,\sigma(\psi(D))
+    =[r^2]_+\int_D^- [J(\theta)]_+\,d\theta .
+\]
+This is the round density since the two-dimensional angular block
+has determinant $r^4\det(\psi^*e)$ and $r^2J$ is its nonnegative
+square root (\mathlib{MeasureTheory.lintegral_const_mul} applies
+to the Borel density $[J]_+$ on $D$).
+At $r=1$ the same chart density for Euclidean surface measure
+is given by Lemma~\ref{st:fm004-1:polar-measure} with $d=3$,
+since $\psi^*e=(D\psi)^{\mathsf T}D\psi$. The rotated angular
+charts in Lemma~\ref{st:sphere-a:measure}(v) cover $S_1$.
+Take a finite subcover $(U_i)$ by compactness of $S_1$.
+For each Borel $D\subset S_1$, its disjoint Borel pieces
+$D\cap(U_i\setminus\bigcup_{j<i}U_j)$ lie in the corresponding
+charts. Each piece has the same measure by the two density
+formulas. Adding proves equality of the measures.
+
+3. In the standard chart the normalized vectors are
+$\partial_1\Phi$ and $(-\sin\theta^2,\cos\theta^2,0)$.
+Substitute $\cos\theta^1=x^3/r$, $\sin\theta^1=\rho/r$,
+$\cos\theta^2=x^1/\rho$, $\sin\theta^2=x^2/\rho$ to obtain the
+displayed extensions. Their squared lengths are
+$(x^3/r)^2+(\rho/r)^2=1$ and $((x^1)^2+(x^2)^2)/\rho^2=1$.
+Their mutual inner product is zero, and their products with $N$ are zero
+by $x^1(-x^2)+x^2x^1=0$ and $(x^1)^2+(x^2)^2=\rho^2$.
+\end{proof}
+
+\begin{lemma}[Polar components of a metric]\label{st:Notation:polar-components}
+Let $U\subset\mathbb R^3\setminus\{0\}$ be open and let $g$ be a
+pointwise field of positive definite symmetric real bilinear forms on
+$\mathbb R^3$ over $U$. There are unique maps $a:U\to(0,\infty)$,
+$\beta:U\to\mathbb R^3$ and $\gamma:U\to\operatorname{Sym}_3(\mathbb R)$
+with $\beta(x)\in T_xS_{|x|}$ and $\gamma(x)$ zero on radial slots
+and positive definite on $T_xS_{|x|}$, such that in every angular
+coordinate system
+\begin{equation}\label{CE:eq:generalmetricform}
+ g=a^2dr\otimes dr+
+   \gamma_{AB}(\beta^Adr+d\theta^A)\otimes(\beta^Bdr+d\theta^B).
+\end{equation}
+Let $G(x)$ be the Cartesian matrix of $g(x)$. With
+$b=G^{-1}N$ and $q=N^{\mathsf T}b$, the polar components are
+\[
+ \gamma=\Pi^{\mathsf T}G\Pi,\qquad
+ \beta=N-b/q,\qquad a=1/\sqrt q.
+\]
+In particular $q=g^{-1}(dr,dr)>0$ and
+$\beta^A=\gamma^{AB}g(\partial_r,\partial_{\theta^B})$, where
+$(\gamma^{AB})$ is the inverse angular block. If the Cartesian
+entries of $g$ are continuous, respectively $C^1$, then $a$, the
+Cartesian vector $\beta$ and the Cartesian matrix $\gamma$ are
+continuous, respectively $C^1$.
+\end{lemma}
+\uses{Definition~\ref{st:Notation:polar} (tangent spaces and angular charts);
+Lemma~\ref{st:sphere-a:measure}(v) (angular charts cover);
+\mathlib{Matrix.mulVec_injective_iff_isUnit} (invertibility),
+\mathlib{Matrix.isUnit_iff_isUnit_det} (determinant criterion) and
+\mathlib{Matrix.nonsing_inv_apply} (adjugate formula).\newline
+\mathlib{Mathlib.Analysis.Calculus.ContDiff.Operations} (componentwise
+calculus on open sets);
+\mathlib{Mathlib.Topology.Algebra.Monoid.Defs} (continuous sums and products);
+\mathlib{ContinuousOn.div} (division by a nonzero continuous function);
+\mathlib{Real.continuous_sqrt} and \mathlib{ContDiffOn.sqrt}
+(square root).}
+\begin{proof}
+At $x\in U$, $GW=0$ implies $g(W,W)=0$ and hence $W=0$.
+Apply this to $W=Y-Z$ when $GY=GZ$. Thus $G$ acts injectively
+on vectors, so \mathlib{Matrix.mulVec_injective_iff_isUnit}
+applies to the square real matrix $G$ and gives invertibility.
+The vector $b=G^{-1}N$ is nonzero
+since $N$ has length one, and $q=b^{\mathsf T}Gb>0$.
+Define $V=b/q$. Because $dr(Y)=N^{\mathsf T}Y$,
+\[
+ dr(V)=1,\qquad g(V,Y)=dr(Y)/q,\qquad
+ g^{-1}(dr,dr)=N^{\mathsf T}G^{-1}N=q .
+\]
+It follows that $\beta=N-V$ is tangent. For every $Y$, write
+$Y_T=Y-dr(Y)V$, so $dr(Y_T)=0$. In a chart, this tangent vector has
+angular coefficients $d\theta^A(Y)+\beta^Adr(Y)$ because
+$V=\partial_r-\beta^A\partial_{\theta^A}$. For a second vector $Z$,
+the same decomposition gives
+\[
+ g(Y,Z)=q^{-1}dr(Y)dr(Z)+\gamma(Y_T,Z_T)
+\]
+since the cross terms vanish by $g(V,Y_T)=g(V,Z_T)=0$.
+This proves \eqref{CE:eq:generalmetricform} and the projection
+formula makes $\gamma$ positive definite on the tangent plane.
+The charts cover $U$ by Lemma~\ref{st:sphere-a:measure}(v) applied
+to $x/|x|$ and the angular product construction.
+Conversely the angular block of \eqref{CE:eq:generalmetricform}
+determines the restriction of $\gamma$ to the tangent plane,
+hence $\gamma$ on all pairs by vanishing on radial slots.
+The two angular vectors are independent because $r>0$ and the
+unit chart is immersive. Thus the angular block is a positive
+definite square real matrix, invertible by the kernel argument
+above. The mixed block gives
+$\gamma_{AB}\beta^B=g_{rA}$ and hence the indicated $\beta^A$.
+The radial block determines $a^2=g_{rr}-\gamma_{AB}\beta^A\beta^B$,
+and positivity determines $a$.
+
+The Cartesian entries of $N$ and $\Pi$ are smooth on $U$, since
+$r=\sqrt{\sum_i(x^i)^2}>0$, $N=x/r$ and $\Pi=I-NN^{\mathsf T}$.
+The entries of $G^{-1}$ are cofactors divided by $\det G$ by
+\mathlib{Matrix.nonsing_inv_apply}, with $\det G$ a unit since
+$G$ is invertible over $\mathbb R$. Cofactors and the determinant
+are polynomials in the entries. Thus the Cartesian formulas use
+continuous, respectively $C^1$, sums and products, division by
+the nonzero functions $\det G$ and $q$, and the square root at
+$q>0$. They give the claimed regularity on $U$ in the stated
+ambient targets.
+\end{proof}
+
+\begin{lemma}[Unit normal and second fundamental form]\label{CE:lem:EuclideanProperties}
+Let $U\subset\mathbb R^3\setminus\{0\}$ be open and $g$ a field of
+positive definite symmetric real bilinear forms on $U$ with polar
+components $(a,\gamma,\beta)$ as in Lemma~\ref{st:Notation:polar-components}.
+For each $r>0$ the identities on $S_r\cap U$ are as follows.
+\begin{enumerate}
+\item The $g$-unit normal with $dr(N_g)>0$ is
+$N_g=a^{-1}(\partial_r-\beta)$.
+\item If $g$ is $C^1$ on $U$, let $\nabla$ denote the connection with
+coefficients
+$\Gamma^k_{ij}=\tfrac12g^{k\ell}
+ (\partial_i g_{j\ell}+\partial_j g_{i\ell}-\partial_\ell g_{ij})$.
+For $X,Y\in T_xS_r$ put $\Theta(X,Y)=-g(X,\nabla_YN_g)$.
+In each angular chart
+\begin{equation}\label{CE:eq:explicit2feb1}
+ \Theta_{AB}= -\frac1{2a}\partial_r\gamma_{AB}
+              +\frac1{2a}(\sLie_\beta\gamma)_{AB},
+\end{equation}
+where
+\[
+ (\sLie_\beta\gamma)_{AB}
+ =\beta^C\partial_C\gamma_{AB}
+  +\gamma_{CB}\partial_A\beta^C+\gamma_{AC}\partial_B\beta^C .
+\]
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:Notation:polar} ($dr$ and angular charts);
+Lemma~\ref{st:Notation:polar-components} (metric splitting and $C^1$
+Cartesian fields);
+\mathlib{ContDiffOn.comp} (chart composition) and\newline
+\mathlib{Mathlib.Analysis.Calculus.ContDiff.Operations} (products and quotients),\newline
+\mathlib{ContDiffAt.isSymmSndFDerivAt} (commuting coordinate fields),\newline
+\mathlib{Mathlib.Analysis.Calculus.FDeriv.Mul} (product rule).}
+\begin{proof}
+1. On the given open set off zero the symmetric positive definite
+$g$ admits \eqref{CE:eq:generalmetricform} by
+Lemma~\ref{st:Notation:polar-components}. For $V=\partial_r-\beta$,
+$dr(V)=1$ and $(\beta^A dr+d\theta^A)(V)=0$, so
+$g(V,Y)=a^2dr(Y)$ for all $Y$. In particular $V$ is normal,
+$g(V,V)=a^2$ and $dr(a^{-1}V)=a^{-1}>0$. If $W$ is another
+normal, then $W-dr(W)V$ is both tangent and normal, hence zero
+by positive definiteness. For $g(W,W)=1$ and $dr(W)>0$ this
+gives $a^2dr(W)^2=1$ and $W=a^{-1}V$.
+
+2. For $C^1$ input the same lemma gives $C^1$ Cartesian fields
+$a,\beta,\gamma$. In the smooth chart $x=r\psi(\theta)$ put
+$T_A=r\partial_A\psi$. The entries $\gamma_{AB}=\gamma(T_A,T_B)$
+and $\beta^A=d\theta^A(\beta)$ are $C^1$ by composition and the
+product rule, since the inverse chart is smooth. Also $N_g=V/a$
+is $C^1$ since $a>0$. The brackets of coordinate fields vanish
+because their Cartesian entries in the bracket are differences of
+mixed second partials of the smooth chart map.
+
+With the stated coefficients, exchanging $i,j$ leaves
+$\Gamma^k_{ij}$ unchanged, and
+$g_{k\ell}\Gamma^\ell_{ij}+g_{j\ell}\Gamma^\ell_{ik}
+=\partial_i g_{jk}$ by cancellation of the last two terms.
+Thus $\nabla_XY-\nabla_YX=[X,Y]$ and $\nabla g=0$ by the
+component product rule. Since $[T_A,T_B]=0$ and $g(N_g,T_A)=0$
+throughout the chart in $U$,
+\[
+ g(\nabla_{T_A}N_g,T_B)=-g(N_g,\nabla_{T_A}T_B)
+ =-g(N_g,\nabla_{T_B}T_A)=g(\nabla_{T_B}N_g,T_A).
+\]
+The metric product rule and torsion identity now give
+\[
+ -2\Theta_{AB}
+ =N_g(g(T_A,T_B))-g([N_g,T_A],T_B)-g(T_A,[N_g,T_B]).
+\]
+For $N_g=fV$, $f=a^{-1}$, the bracket in the first correction is
+$f[V,T_A]-T_A(f)V$ and the last part pairs to zero with $T_B$.
+The corresponding $T_B(f)$ term also pairs to zero.
+Here $[V,T_A]=(\partial_A\beta^C)T_C$ since $\partial_r$ and
+$T_A$ commute, and $V(\gamma_{AB})=
+\partial_r\gamma_{AB}-\beta^C\partial_C\gamma_{AB}$. Substituting
+these three expressions gives \eqref{CE:eq:explicit2feb1}.
+\end{proof}
+
+\begin{lemma}[Polar components of $e$]\label{CE:remark:polarcoorde}
+Let $r>0$. The polar components of $e$ on
+$\mathbb R^3\setminus\{0\}$ are $a=1$, $\beta=0$ and
+$\gamma=\overset{\circ}{\gamma}$. In the standard angular chart,
+\[
+ \overset{\circ}{\gamma}_{11}=r^2,\qquad
+ \overset{\circ}{\gamma}_{22}=r^2\sin^2\theta^1,\qquad
+ \overset{\circ}{\gamma}_{12}=\overset{\circ}{\gamma}_{21}=0 .
+\]
+The outward Euclidean normal is $N_e=\partial_r=N$ and, with the
+sign of Lemma~\ref{CE:lem:EuclideanProperties}(2), on $S_r$
+\[
+ \Theta=-r^{-1}\overset{\circ}{\gamma},\qquad
+ \operatorname{tr}_{\overset{\circ}{\gamma}}\Theta=-2/r,\qquad
+ |\Theta|^2_{\overset{\circ}{\gamma}}=2/r^2 .
+\]
+The trace and squared length contract with one and two copies,
+respectively, of the inverse metric on the tangent plane.
+\end{lemma}
+\uses{Definition~\ref{st:Notation:polar} (form of $e$ in the angular chart);
+Lemma~\ref{st:Notation:polar-components} (Cartesian formulas);
+Lemma~\ref{CE:lem:EuclideanProperties} (normal and second form).}
+\begin{proof}
+The constant matrix $I$ is smooth, symmetric and positive definite.
+In Lemma~\ref{st:Notation:polar-components} it gives $b=N$, $q=1$
+and $\Pi^{\mathsf T}I\Pi=\Pi$, the projected round metric of
+Definition~\ref{st:Notation:polar}(3). Thus $a=1$, $\beta=0$ and
+the standard chart entries are those in (3).
+Apply Lemma~\ref{CE:lem:EuclideanProperties} with
+$U=\mathbb R^3\setminus\{0\}$, $g=e$, $a=1$, and $\beta=0$.
+The angular metric is $r^2$ times the metric in the unit chart,
+which is independent of $r$. Therefore $N_e=N$ and
+$\Theta_{AB}=-\tfrac12\partial_r\overset{\circ}{\gamma}_{AB}
+=-r^{-1}\overset{\circ}{\gamma}_{AB}$.
+In a round orthonormal tangent basis the components are
+$-r^{-1}\delta_{AB}$, with trace $(-1-1)/r$ and squared length
+$(1+1)/r^2$.
+\end{proof}
+
+\begin{definition}[Radial decomposition and tangential derivatives]\label{st:Notation:radial-decomposition}
+On an open $U\subset\mathbb R^3\setminus\{0\}$ use $N$ and $\Pi$ of
+Definition~\ref{st:Notation:polar}. For $X:U\to\mathbb R^3$
+define $X_N=e(N,X)$ and the tangent field $X\mkern-14mu/\mkern-5mu=\Pi X$.
+For a symmetric covariant two-tensor field $V$ set
+\[
+ V_{NN}=V(N,N),\qquad
+ (V\mkern-14mu/\mkern-5mu_N)(Y)=V(N,\Pi Y),\qquad
+ (V\mkern-14mu/\mkern-5mu)(Y,Z)=V(\Pi Y,\Pi Z).
+\]
+These have ranks zero, one and two. In any frame $(N,e_1,e_2)$
+with $e_A$ tangent, the latter two have components $V_{NA}$ and
+$V_{AB}$, since $\Pi e_A=e_A$. The covariant tangential components of
+$X\mkern-14mu/\mkern-5mu$ are $e(X,e_A)$ by orthogonality of $\Pi$.
+The tangential derivative $\snabla$ of a $C^1$ tangent tensor is the
+projected covariant derivative on each leaf, using
+Definition~\ref{st:fm015-1:smooth-radius} locally on $U\cap S_r$.
+For fields given by measurable ambient representatives the pointwise
+decompositions descend to volume almost-everywhere classes. Their
+entries are finite sums of measurable entries multiplied by smooth
+coefficients from $N$ and $\Pi$, and agree wherever the input
+representatives agree.
+\end{definition}
+\uses{Definition~\ref{st:Notation:polar} (projection);
+Definition~\ref{st:fm015-1:smooth-radius} (leaf connection).}
+
+\begin{definition}[Local weak derivatives with Euclidean target]
+\label{st:x3-045:local-weak}
+Let $U\subset\mathbb R^3$ be open, $E$ a finite-dimensional real
+Euclidean space and $m\in\mathbb N_0$. Use volume restricted to $U$,
+completed for Lebesgue-measurable sets, and multi-indices
+$\alpha\in\mathbb N_0^3$ with $|\alpha|=\alpha_1+\alpha_2+\alpha_3$.
+An a.e.\ class of a.e.\ strongly measurable $u:U\to E$ lies in
+$H^m_{\rm loc}(U;E)$ if for each $|\alpha|\le m$ there is such a class
+$u_\alpha:U\to E$, with $u_0=u$ and
+$\int_K^-\operatorname{ofReal}(|u_\alpha|_E^2)\,dx<\infty$
+for every compact $K\subset U$,
+such that for every real $\varphi\in C^\infty_c(U)$,
+\[
+ \int_U u_\alpha\varphi\,dx
+ =(-1)^{|\alpha|}\int_U u\partial^\alpha\varphi\,dx .
+\]
+The weak identity uses Bochner integrals. Each $u_\alpha$ is unique and
+is denoted $\partial^\alpha u$. In any orthonormal basis the
+predicate and derivatives are componentwise the scalar ones of
+Definition~\ref{st:weighted:spaces}(2). The empty basis gives the
+zero class when $\dim E=0$.
+\end{definition}
+\uses{Definition~\ref{st:fourier:conventions}(1),(2),(5) (volume, compact tests and
+Bochner weak identities); Definition~\ref{st:weighted:spaces}(2)
+(scalar tests and uniqueness); item~\ref{st:fourier:bg-integration}(d)
+(H\"older); \mathlib{stdOrthonormalBasis} (orthonormal coordinates);
+\mathlib{ContinuousLinearMap.integral_comp_comm} (coordinate integrals).}
+\begin{proof}
+Take $d=3$ and the real Euclidean target $E$ in
+Definition~\ref{st:fourier:conventions}. For each compact $K\subset U$
+and $v=u$ or $u_\alpha$, item~\ref{st:fourier:bg-integration}(d)
+on the completed restriction with the measurable lengths $|v|$ and
+$1$ gives
+\[
+ \int_K|v|\,dx\le \|v\|_{L^2(K)}\,|K|^{1/2}<\infty .
+\]
+Thus the local $L^1$ condition holds. For a test with support $K$,
+both $\varphi$ and $\partial^\alpha\varphi$ are continuous, bounded
+on $K$ and zero outside it. Their products with the indicated fields
+are a.e.\ strongly measurable and integrable by the preceding bound.
+Apply each coordinate functional to the integrals, using
+\mathlib{ContinuousLinearMap.integral_comp_comm} for the integrable
+$E$-valued integrands and the continuous real linear functionals.
+Each coordinate has absolute value at most the field length and
+hence is locally $L^2$. The scalar identities determine all
+coordinates of $u_\alpha$ by Definition~\ref{st:weighted:spaces}(2)
+with $n=1$, $\mathbb K=\mathbb R$ and order $m$. The exceptional
+sets for finitely many coordinates have null union. Conversely, from the
+scalar derivatives in a basis construct $u_\alpha$ by their finite
+linear combination with the basis vectors. The field is a.e.\
+strongly measurable and locally $L^2$ because the squared length
+is the finite sum of squares. Its Bochner identities hold in
+every coordinate, so they hold in $E$. The same identity with
+the empty basis holds between zero fields.
+\end{proof}

@@ -1,0 +1,535 @@
+\begin{remark}[Background results]\label{st:a2-curvature-atoms:background}
+All measures below are on the indicated measurable spaces. Write
+$\int^-$ for the $[0,\infty]$-valued integral and $i_*\mu$ for the
+pushforward of $\mu$ by $i$. An s-finite measure is a countable sum
+of finite measures, as in \mathlib{MeasureTheory.SFinite}.
+\begin{enumerate}
+\item Let $(X,\mu)$ be a measure space, $E,F$ normed spaces over
+$\mathbb K\in\{\mathbb R,\mathbb C\}$, $A:E\to F$ continuous
+$\mathbb K$-linear, and $f:X\to E$ integrable, meaning a.e.\ strongly
+measurable with $\int^-_X\|f\|\,d\mu<\infty$. Then $A\circ f$
+is integrable by \mathlib{ContinuousLinearMap.integrable_comp}.
+If $E,F$ are complete, with the compatible real normed-space
+structures, then
+\[
+ \int_X A(f(x))\,d\mu(x)=A\left(\int_X f(x)\,d\mu(x)\right).
+\]
+Use \mathlib{ContinuousLinearMap.integral_comp_comm} with
+$\mathbb K=\mathbb R$ for the real-part map. For a real normed
+space $E$ and $f:X\to E$, the Bochner integral with mathlib's
+zero convention satisfies
+$\|\int_X f\,d\mu\|\le\int_X\|f(x)\|\,d\mu(x)$ by
+\mathlib{MeasureTheory.norm_integral_le_integral_norm}.
+
+For integrable $f,g:X\to E$ into a real normed space, $f+g$ is
+integrable and its integral is the sum of their integrals by
+\mathlib{MeasureTheory.Integrable.add} and
+\mathlib{MeasureTheory.integral_add}. For a finite index set $S$ and
+$f_i:X\to E$ integrable for every $i\in S$, the same integrability
+and integral formula hold for $\sum_{i\in S} f_i$ by
+\mathlib{MeasureTheory.integrable_finsetSum} and
+\mathlib{MeasureTheory.integral_finsetSum}.
+For measures $\mu_i$ on $X$ and a function $f:X\to E$,
+\mathlib{MeasureTheory.integrable_finsetSum_measure} gives
+\[
+ f\text{ integrable for }\sum_{i\in S}\mu_i
+ \quad\Longleftrightarrow\quad
+ \text{for every }i\in S,\ f\text{ integrable for }\mu_i.
+\]
+Under the right-hand condition, the integral for the sum of the
+measures is $\sum_{i\in S}\int_X f\,d\mu_i$ by
+\mathlib{MeasureTheory.integral_finsetSum_measure}.
+
+If $i:X\to Y$ is a measurable embedding and $g:Y\to E$ for a
+real normed space $E$, then $g$ is integrable for $i_*\mu$ if and
+only if $g\circ i$ is integrable for $\mu$, by
+\newline\mathlib{MeasurableEmbedding.integrable_map_iff}. The identity
+$\int_Y g\,d(i_*\mu)=\int_X g\circ i\,d\mu$ is
+\mathlib{MeasurableEmbedding.integral_map}.
+
+Let $(X,\mu),(Y,\nu)$ be measure spaces with $\nu$ s-finite.
+If $G:X\times Y\to E$ is integrable for $\mu\otimes\nu$ into a
+real normed space $E$, then $x\mapsto\int_YG(x,y)\,d\nu(y)$ is
+integrable for $\mu$ by
+\mathlib{MeasureTheory.Integrable.integral_prod_left}. If $\mu$ is
+also s-finite, \mathlib{MeasureTheory.integral_integral} gives
+\[
+ \int_X\int_Y G(x,y)\,d\nu(y)\,d\mu(x)
+     =\int_{X\times Y}G\,d(\mu\otimes\nu).
+\]
+A $\sigma$-finite measure is s-finite by
+the $\sigma$-finite instance in
+\mathlib{Mathlib.MeasureTheory.Measure.Typeclasses.SFinite}.
+
+\item Let $(X,\mu)$ be a measure space, $E$ a topological space with
+an extended norm $\|\cdot\|_{\mathrm e}$, $f:X\to E$ and
+$p\in[0,\infty]$. Write $N_p(f)=\operatorname{eLpNorm}(f,p,\mu)$.
+For a.e.\ strongly measurable $f$, \mathlib{MeasureTheory.eLpNorm}
+is zero at $p=0$. For $0<p<\infty$ it is the $1/p$ power of
+$\int^-\|f\|_{\mathrm e}^{p}\,d\mu$ by
+\newline\mathlib{MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal}.
+At $p=\infty$ it is the essential supremum of $\|f\|_{\mathrm e}$ by
+\newline\mathlib{MeasureTheory.eLpNorm_exponent_top} and
+\mathlib{MeasureTheory.eLpNormEssSup}.
+
+Let $f:X\to E$, $g:X\to F$ be $\mu$-a.e.\ strongly measurable
+into normed additive commutative groups. Let $b:E\times F\to G$ be
+continuous into another such group, and let $c\ge0$ be a finite real
+constant such that $\|b(f(x),g(x))\|\le c\|f(x)\|\|g(x)\|$ for
+$\mu$-almost every $x$. If $p,q,r\in[0,\infty]$ satisfy
+$p^{-1}+q^{-1}=r^{-1}$ in $[0,\infty]$, then
+\[
+ N_r\bigl(x\mapsto b(f(x),g(x))\bigr)\le c N_p(f)N_q(g).
+\]
+This is
+\newline\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}
+with $c$ regarded as a nonnegative real and the relation
+\mathlib{ENNReal.HolderTriple}. For real or complex scalars
+use \mathlib{continuous_mul} and \mathlib{norm_mul}, with $c=1$.
+The slice triples
+$(6,6,3)$ and $(3,6,2)$ satisfy $1/6+1/6=1/3$ and
+$1/3+1/6=1/2$. For a scalar multiplier in $L^\infty$ use
+$(\infty,p,p)$, since $\infty^{-1}=0$ by \mathlib{ENNReal.inv_top}.
+For Borel functions into real or complex scalars or finite Euclidean
+arrays, strong measurability follows from
+\mathlib{Measurable.stronglyMeasurable}, using the Borel structure and
+the second-countable metrizable topology of the target. These
+functions are a.e.\ strongly measurable by
+\newline\mathlib{MeasureTheory.StronglyMeasurable.aestronglyMeasurable}.
+For an a.e.\ strongly measurable $f$, its scalar norm has that property by
+\mathlib{MeasureTheory.AEStronglyMeasurable.norm} and has the same
+$N_p$ by \mathlib{MeasureTheory.eLpNorm_norm}. If $f$ is a.e.\ strongly
+measurable and $\|f(x)\|\le\|g(x)\|$ for $\mu$-almost every $x$, then
+$N_p(f)\le N_p(g)$ by \mathlib{MeasureTheory.eLpNorm_mono_ae}.
+
+Let $E,F,G$ be real normed spaces and $x\in E$. If $u,v:E\to\mathbb R$
+have Fr\'echet derivatives $U,V$ at $x$, their product has derivative
+$u(x)V+v(x)U$ by \mathlib{HasFDerivAt.mul}. Evaluating it on
+$w\in E$ gives $u(x)V(w)+v(x)U(w)$, with $w=X(x)$ for a coordinate
+vector field $X$. For each term of an array contraction, multiply the
+product derivative by its constant scalar coefficient using
+\mathlib{HasFDerivAt.const_mul}. Sum the resulting derivatives using
+\mathlib{HasFDerivAt.fun_sum}. If $f:E\to F$ has derivative $L$
+at $x$ and $g:F\to G$ has derivative $M$ at $f(x)$, then $g\circ f$
+has derivative $M\circ L$ at $x$ by \mathlib{HasFDerivAt.comp}.
+
+\item Let $(X,\mu),(Y,\nu)$ be measure spaces and let $\nu$ be
+s-finite. For $f:X\times Y\to[0,\infty]$ a.e.\ measurable for
+$\mu\otimes\nu$, \mathlib{MeasureTheory.lintegral_prod} gives
+\[
+ \int^-_{X\times Y}f\,d(\mu\otimes\nu)
+   =\int^-_X\int^-_Y f(x,y)\,d\nu(y)\,d\mu(x).
+\]
+For product-measurable $f$, the function
+$x\mapsto\int^-_Y f(x,y)\,d\nu(y)$ is measurable by
+\newline\mathlib{Measurable.lintegral_prod_right'}.
+If $f_n:X\to[0,\infty]$ is measurable for each $n\in\mathbb N$
+and $f_m(x)\le f_n(x)$ for every $x$ and $m\le n$, then
+$\int^-_X\sup_n f_n\,d\mu=\sup_n\int^-_X f_n\,d\mu$ by
+\mathlib{MeasureTheory.lintegral_iSup}, with the pointwise order on
+functions.
+
+\item Let $S$ be a finite index set and $f_i:X\to E$ for $i\in S$,
+where $(X,\mu)$ is a measure space and $E$ is a topological
+extended-seminormed additive commutative monoid with continuous
+addition. Assume every $f_i$ is a.e.\ strongly measurable for $\mu$.
+For $1\le p\le\infty$,
+$N_p(\sum_{i\in S}f_i)\le\sum_{i\in S}N_p(f_i)$ by
+\mathlib{MeasureTheory.eLpNorm_sum_le}. For finite real arrays
+$a,b:S\to\mathbb R$ the squared scalar product satisfies
+\[
+ \left(\sum_{i\in S}a_i b_i\right)^2
+ \le \left(\sum_{i\in S}a_i^2\right)\left(\sum_{i\in S}b_i^2\right)
+\]
+by \mathlib{Finset.sum_mul_sq_le_sq_mul_sq}.
+
+\item Let $E,F$ be normed spaces over $\mathbb R$ or $\mathbb C$
+with $E$ complete, $f:E\to F$, $a\in E$, and let $r\ne0$ be in
+mathlib's differentiability order type $\mathrm{WithTop}(\mathbb N_\infty)$.
+Suppose $f$ is $C^r$ at $a$ and
+has Fr\'echet derivative there given by the underlying continuous
+linear map of a continuous linear equivalence $L:E\simeq F$.
+\mathlib{ContDiffAt.toOpenPartialHomeomorph} constructs an open
+partial homeomorphism with forward map $f$ and $a$ in its source by
+\newline\mathlib{ContDiffAt.toOpenPartialHomeomorph_coe} and
+\newline\mathlib{ContDiffAt.mem_toOpenPartialHomeomorph_source}.
+
+The function supplied by \mathlib{ContDiffAt.localInverse} is
+$C^r$ at $f(a)$ by
+\newline\mathlib{ContDiffAt.to_localInverse}.
+If $f$ is smooth on an open real Euclidean coordinate domain and
+has invertible derivative at $a$ there,
+Lemma~\ref{st:xb-010:smooth-local-inverse} gives an open chart with inverse
+smooth throughout its target.
+
+\item For measurable $i:X\to X'$ and measurable $B\subseteq X'$,
+$(i_*\mu)(B)=\mu(i^{-1}(B))$ by
+\mathlib{MeasureTheory.Measure.map_apply}. If $j:Y\to Y'$ is also
+measurable and both $\mu$ on $X$ and $\nu$ on $Y$ are s-finite, then
+\[
+ (i_*\mu)\otimes(j_*\nu)=(i\times j)_*(\mu\otimes\nu)
+\]
+by \mathlib{MeasureTheory.Measure.map_prod_map}.
+For any measure $\nu$, $0\otimes\nu=0$ by
+\newline\mathlib{MeasureTheory.Measure.zero_prod}.
+For s-finite $\mu_1,\mu_2,\nu$,
+$(\mu_1+\mu_2)\otimes\nu=(\mu_1\otimes\nu)+(\mu_2\otimes\nu)$ by
+\newline\mathlib{MeasureTheory.Measure.add_prod}.
+If both factors are s-finite, their product is also s-finite by
+\mathlib{MeasureTheory.Measure.prod.instSFinite}.
+The finite sum of product pushforwards used for the entry labels is
+Lemma~\ref{st:xb-193:product-label-sum}.
+\end{enumerate}
+\end{remark}
+\uses{The mathlib declarations specified in the items.
+Lemma~\ref{st:xb-010:smooth-local-inverse} (smooth chart restrictions).
+Lemma~\ref{st:xb-193:product-label-sum} (pasted product measure).}
+
+\begin{lemma}[Product measure for a sum of pushed measures]
+\label{st:xb-193:product-label-sum}
+Let $S$ be a finite index set, $Z$ a measurable space, and
+$(Y,\nu)$ an s-finite measure space. For each $i\in S$, let
+$(X_i,\mu_i)$ be an s-finite measure space and $j_i:X_i\to Z$
+a measurable map. Then, as measures on $Z\times Y$,
+\[
+ \left(\sum_{i\in S}(j_i)_*\mu_i\right)\otimes\nu
+   =\sum_{i\in S}(j_i\times\mathrm{id}_Y)_*(\mu_i\otimes\nu).
+\]
+\end{lemma}
+\uses{The pushforward instance in
+\mathlib{Mathlib.MeasureTheory.Measure.AEMeasurable}
+and the zero and addition instances in
+\mathlib{Mathlib.MeasureTheory.Measure.Typeclasses.SFinite}
+for s-finite measures.
+\mathlib{MeasureTheory.Measure.zero_prod},
+\mathlib{MeasureTheory.Measure.add_prod} and
+\mathlib{MeasureTheory.Measure.map_prod_map} (product measures).
+\mathlib{MeasureTheory.Measure.map_id} (identity pushforward).}
+\begin{proof}
+Set $\rho_i=(j_i)_*\mu_i$. Each is s-finite by the pushforward
+instance applied to $\mu_i$. Apply \mathlib{Finset.induction_on}
+to the index set, proving both s-finiteness of its sum of
+$\rho_i$ and the displayed identity. For the empty set both sums
+are zero by \mathlib{Finset.sum_empty}, the zero measure is finite
+and s-finite, and the identity is \mathlib{MeasureTheory.Measure.zero_prod}.
+For $S=T\cup\{k\}$ with $k\notin T$, set $\rho_T=\sum_{i\in T}\rho_i$.
+By the induction hypothesis $\rho_T$ is s-finite, so
+$\rho_k+\rho_T$ is s-finite by the addition instance.
+Using \mathlib{Finset.sum_insert}, apply
+\mathlib{MeasureTheory.Measure.add_prod} to the two s-finite
+summands and the s-finite second measure $\nu$. This gives
+\[
+ \left(\sum_{i\in S}\rho_i\right)\otimes\nu
+    =(\rho_k\otimes\nu)+(\rho_T\otimes\nu).
+\]
+For $\rho_k\otimes\nu$, apply
+\mathlib{MeasureTheory.Measure.map_prod_map} with the measurable
+$j_k$ and the identity, which is measurable by
+\mathlib{measurable_id}, and second measure $\nu$.
+Use \mathlib{MeasureTheory.Measure.map_id} to obtain
+\[
+ \rho_k\otimes\nu=(j_k\times\mathrm{id}_Y)_*(\mu_k\otimes\nu).
+\]
+Replace $\rho_T\otimes\nu$ by the sum from the induction hypothesis.
+Apply \mathlib{Finset.sum_insert} on the right to recover the
+formula for $S$.
+\end{proof}
+
+\begin{definition}[Differentiated spatial atom inputs]
+\label{st:fm193-1:atom-input}
+Fix an integer $m\ge1$, a comparison configuration, a reference
+budget through $m$ of Definition~\ref{st:physical-jets:norms},
+a potential $B$ of
+Definition~\ref{st:fm193-1:remainder-data} and a real $K\ge1$.
+Use $\Lambda$ of (C7).
+Take two jointly measurable full phase families
+$u^\iota_\omega:\widehat K\to\mathbb R$ for $\iota\in\{+,-\}$ and
+$\omega\in\mathbb S^2$, each smooth in the spacetime variables.
+For each word $I$ with $a=|I|<m$ and each indexed entry
+$F=(d_j(d_I B_k))^c{}_d$ with $1\le j,k\le3$, $j\ne k$,
+$0\le c,d\le3$ and $c\ne d$, take a $\sigma$-finite label space
+$(\Gamma,\nu)$, a product-measurable complex coefficient
+$f:\Gamma\times\mathbb R^3\to\mathbb C$, and masked phase data of
+Definition~\ref{st:fm193-1:masked-phase} at constant $K\Lambda$.
+On the cuts require $b\le K$ and $|e_\mu u_{\gamma,\omega}|\le K$
+for $0\le\mu\le3$. Each entry's label space has a measurable
+branch map $\gamma\mapsto\iota_\gamma\in\{+,-\}$ and its cut phases
+are the restrictions of $u^{\iota_\gamma}_\omega$. All the nonempty
+full level faces of this pair belong to $\mathscr H$.
+
+Use the joint radial representative $P$ of
+Lemma~\ref{st:fm193-1:radial-representative}.
+For each entry $F$, each $\mu\in\{0,1,2,3\}$ and each compact
+$D\subseteq\widehat K$, require Bochner integrability over
+$\nu\otimes d\omega$ in $L^2(D,dV;\mathbb C)$ of the integrand
+below, with zero used outside the cut interior. The represented
+time interval is all of $[-1,0]$. Require the identity
+\[
+ e_\mu F|_D=
+ \operatorname{Re}\int_\Gamma\int_{\mathbb S^2}
+       \bigl(M_\gamma\,\mathrm i(e_\mu u_{\gamma,\omega})
+               P(\gamma,\omega,u_{\gamma,\omega})\bigr)|_D
+                                      \,d\omega\,d\nu(\gamma)
+\]
+in $L^2(D,dV;\mathbb R)$ for each compact $D$ in the interior slab.
+The sum over the displayed entry indices for a fixed $I$ of their budgets
+$\int_\Gamma\||\xi|^2 f_\gamma\|_{L^2(d\xi)}\,d\nu(\gamma)$ is at most
+$K\mathfrak D_{a+1}$.
+\end{definition}
+\uses{Definition~\ref{st:fm193-1:remainder-data} (projection).
+Definitions~\ref{st:spatial-cap:setting}(C1),(C6),(C7)
+(spacetime and face measures),
+\ref{st:physical-jets:norms} (finite reference budget) and
+\ref{st:fm193-1:masked-phase} (signed phase data).
+Lemma~\ref{st:fm193-1:radial-representative} (joint integral factor).
+Proposition~\ref{sc:coarea:polar} (round area).
+Remark~\ref{st:fourier:background}, item~\ref{st:fourier:bg-integration}(a)
+(complete scalar $L^2$).
+Remark~\ref{st:a2-curvature-atoms:background}(1),(3)
+(restriction, product integration and section norms).}
+\begin{proof}
+The alternating coefficient annihilates $j=k$, and the projection
+$\Pi$ annihilates diagonal matrix units because lowering the output
+of a diagonal unit gives a symmetric matrix. For the other units,
+both off-diagonal entries are allowed because $B_k$ can be an
+unrestricted matrix. For each indexed entry the weighted squared
+norm is measurable in the label by item (3) of the background
+remark applied to $|\xi|^4|f|^2$ with Lebesgue measure in $\xi$.
+Since $a+1\le m$, the finite sum budget $K\mathfrak D_{a+1}$
+gives finite weighted norm for almost every label. Thus the
+radial representative lemma applies with this $\sigma$-finite
+label space and product-measurable coefficient. Round area is
+finite by Proposition~\ref{sc:coarea:polar}. Both measures are
+therefore s-finite. By the stipulated product integrability
+and item (1) of Remark~\ref{st:a2-curvature-atoms:background},
+the angular integral is integrable over the labels and its
+integral equals the product integral.
+
+For a compact $D$ meeting a time end, its intersections with
+$\{-1+1/n\le\tau\le-1/n\}$ for integers $n\ge2$ exhaust its
+interior-time part. Write $D_n$ for these compact intersections.
+The smooth $e_\mu F$ is bounded on $D$, which has finite $dV$
+measure by (C1),(C7). Restriction from $L^2(D,dV;\mathbb C)$
+to $L^2(D_n,dV;\mathbb C)$ is complex-linear of norm at most
+one by the restricted integrals. These two spaces are complete
+by Remark~\ref{st:fourier:background},
+item~\ref{st:fourier:bg-integration}(a). Restriction commutes
+with real part on representatives and with product integration
+by item (1) above. The difference of the two sides on $D$ thus
+restricts to zero on every $D_n$ by the interior identities.
+The countable union of the exceptional sets is null, and the time
+ends have zero $dV$ measure by (C1). This proves the identity
+in $L^2(D)$, even if $D$ lies entirely on the ends. Empty and
+singleton masks give zero integrands, and each cut endpoint has
+zero time measure also on the faces by (C6).
+\end{proof}
+
+\begin{lemma}[Conversion of masked differentiated spatial atoms]
+\label{st:a2-curvature-atoms:conversion}
+For every integer $m\ge1$ and real $K,K_D,\Lambda\ge1$ there is
+$C_m=C(m,K,K_D,\Lambda)\ge1$ with the following property.
+In a comparison configuration with coordinate bound $\Lambda$,
+take reference budgets through order $m$ with constant $K_D$
+satisfying (D2)--(D3) and a potential $B$ of
+Definition~\ref{st:fm193-1:remainder-data}. Assume the differentiated
+spatial atom inputs of Definition~\ref{st:fm193-1:atom-input}
+with constant $K$, the order-zero remainder condition with constant
+$K$, and (H3)--(H4) with constant $K$ for each word of length
+$1\le a<m$.
+Then for each word $I$ of length $a<m$ there are bounded Cartan data
+of Definition~\ref{st:fm193-1:cartan-bounds} with constant $C_m$.
+The remainder is $Z_I$ of Definition~\ref{st:fm193-1:remainder-data},
+and the representation is the real part of the sum of the masked
+integrals of the entry data. Each amplitude is $p\wedge\alpha$
+with $p=du_{\gamma,\omega}$, $\alpha_{bcd}=-\alpha_{bdc}$ and
+$\alpha_{0cd}=0$. In particular the coefficient budget is at most
+$C_m\mathfrak D_{a+1}$, the zero-order remainder norm is at most
+$K\eta$, and each positive-order slice $L^3$ remainder norm is at
+most $C_m\mathfrak D_a$ in $L^\infty_\tau$. For the conclusion at a
+single order $a$, the bound $C_m$ can be replaced by a constant depending
+on $a$ and the same displayed geometric and input constants. The
+positive-order estimate only uses (D2)--(D3) at indices through $a$.
+\end{lemma}
+\uses{\eqref{sc:geometry:curvature-convention} and
+Definition~\ref{st:cartan-wave:conventions}(1) (curvature slots).
+Lemma~\ref{st:fm193-1:weyl-jets} (last-pair skewness).
+Definitions~\ref{st:spatial-cap:setting}(C1)--(C7),
+\ref{st:fm193-1:remainder-data} and
+\ref{st:fm193-1:atom-input} (region, projection and entry data).
+Remark~\ref{st:fourier:background}, item~\ref{st:fourier:bg-integration}(a)
+(complete $L^2$ spaces).
+Remark~\ref{st:a2-curvature-atoms:background}(1),(3),(6)
+(Bochner integration, section norms and pushforwards).
+Proposition~\ref{sc:coarea:polar} (round area) and
+Lemma~\ref{st:xb-193:product-label-sum} (product measure).
+Lemma~\ref{st:physical-jets:remainders} (remainder bound).
+Definitions~\ref{st:physical-jets:cartan-rep} and
+\ref{st:fm193-1:cartan-bounds} (representation).
+Lemma~\ref{st:fm193-1:measurable-cuts} (finite Borel volume).}
+\begin{proof}
+\textit{1. Cartan formula in the reference frame.}
+Apply Definition~\ref{st:cartan-wave:conventions}(1) on the interior
+of the reference slab, using the reference connection and
+$\widetilde{\mathbf D}_{e_\nu}e_d=(A_\nu)^f{}_d e_f$ from (C2).
+The reference curvature has the physical components on $\mathcal O$
+by (C3). The formulas for the smooth reference fields extend to the
+reference end slices by continuity. The derivative in direction
+$e_\mu$ gives matrix $e_\mu A_\nu+A_\mu A_\nu$. Subtract the
+reversed expression and the connection along the bracket
+$[e_\mu,e_\nu]=C_{\mu\nu}{}^f e_f$ to get
+\[
+ R_{\mu\nu}=e_\mu A_\nu-e_\nu A_\mu-C_{\mu\nu}{}^f A_f+[A_\mu,A_\nu],
+ \qquad r_{\mu\nu cd}=\mathsf m_{cf}(R_{\mu\nu})^f{}_d .
+\]
+For a fixed word $I$ of length $a<m$ put $\psi_{jk}=d_j(d_I B_k)$
+and set $\epsilon_0{}^{jk}=0$. In $d_IR_{\mu\nu}$ use
+$d_Ie_\mu=e_\mu d_I+[d_I,e_\mu]$ on scalar matrix entries. By (H1),
+including the empty word,
+\[
+ d_IR_{\mu\nu}=W_{I,\mu\nu}
+       +\sum_{j,k=1}^3(\epsilon_\nu{}^{jk}e_\mu\psi_{jk}
+                                 -\epsilon_\mu{}^{jk}e_\nu\psi_{jk}).
+\]
+It is valid to apply the skew projection $\Pi$ to this matrix
+identity before lowering. Indeed the lowered $d_IR_{\mu\nu}$
+on $\mathcal O$ gives $d_Ir$ since $\mathsf m$ is constant, and
+this is skew in the last pair by Lemma~\ref{st:fm193-1:weyl-jets}.
+The projected $W_{I,\mu\nu}$ becomes $Z_I$
+after lowering, by definition. Thus the raw scalar representations
+can be used even for a potential with unrestricted matrix entries.
+
+\textit{2. Entry integrands on the compact cut.}
+By (C4),(C5), $\Omega$ is a closed subset of
+$[-\ell_0,0]\times\overline B_{R_1}$, which is compact in
+$\widehat K$ because $\ell_0\le1$ and $R_1<R_2$.
+Use the indexed entries of Definition~\ref{st:fm193-1:atom-input}.
+In the sum of Step 1, the terms with $j=k$ vanish before projection
+and those with diagonal matrix units vanish under projection.
+For a remaining index $h=(j,k,c,d)$ let $E$ be its real matrix
+unit and set $S_{uv}=\mathsf m_{uf}(\Pi E)^f{}_v$ in output
+slots $u,v$. It is skew and $|S|\le1$ by the contraction of $\Pi$
+and the sign changes under lowering. Let
+$\alpha_{\nu uv}=\mathrm i\epsilon_\nu{}^{jk}S_{uv}$, $p=du_{\gamma,\omega}$,
+and set $F_\gamma=p\wedge\alpha$ on that entry space. The
+components satisfy the last-pair skewness and $\alpha_{0uv}=0$.
+There is exactly one spatial $\nu$ with $|\epsilon_\nu{}^{jk}|=1$.
+Consequently $|\alpha|=|S|\le1$ and $|p|^2\le4K^2$.
+Both arrays $p_\mu\alpha_{\nu uv}$ and $p_\nu\alpha_{\mu uv}$ have norm
+$|p||\alpha|$ by factoring the sum of their squared entries;
+hence $|F_\gamma|\le4K$.
+
+Denote the entry $(\psi_{jk})^c{}_d$ by $\phi_h$. For each
+$t=0,1,2,3$ let $g_{h,t}$ be the scalar integrand for $e_t\phi_h$.
+It is Bochner integrable in $L^2(\Omega,dV;\mathbb C)$ by the
+compact-set condition of Definition~\ref{st:fm193-1:atom-input}.
+Its identity on this same compact set follows from the time-end
+argument there. Write $D_{h,t}$ for multiplication by the real array
+\[
+ (B_{h,t}^{\rm mult})_{\mu\nu uv}
+   =(\delta_{\mu t}\epsilon_\nu{}^{jk}
+                      -\delta_{\nu t}\epsilon_\mu{}^{jk})S_{uv}.
+\]
+The map $D_{h,t}$ is complex-linear into
+$L^2(\Omega,dV;\mathcal T_2(\mathbb C))$ since exchange of either
+pair negates the array. Its norm is at
+most the array length by the square-sum formula. The source and
+target are complete by Remark~\ref{st:fourier:background},
+item~\ref{st:fourier:bg-integration}(a) for the two finite-dimensional
+Banach fibres. Item (1) of Remark~\ref{st:a2-curvature-atoms:background}
+applies to each map and to their finite sum of integrable outputs.
+Since $\sum_t\delta_{\mu t} e_tu_{\gamma,\omega}=p_\mu$ on the
+cut, this sum is, for almost every pair,
+\[
+ G_h(\gamma,\omega)=\sum_{t=0}^3D_{h,t}g_{h,t}(\gamma,\omega)=
+ [M_\gamma F_\gamma P(\gamma,\omega,u_{\gamma,\omega})].
+\]
+Here brackets denote its $L^2(\Omega,dV)$ class, using the zero
+class on exceptional labels and angles where it is undefined.
+Use product integrals over that entry's label and angle space,
+as justified in the atom input. The multipliers are real, so
+\[
+ \operatorname{Re}\int G_h
+   =\sum_t D_{h,t}\operatorname{Re}\int g_{h,t}
+   =\sum_t D_{h,t}e_t\phi_h
+\]
+using the same arrays on the real spaces. This is precisely the
+contribution of $h$ to the lowered, projected sum of Step 1.
+
+\textit{3. Combining the label spaces and bounding the remainder.}
+For the fixed word let $\Gamma_I=\bigsqcup_h\Gamma_h$ with the
+sigma algebra of sets whose preimages on every component are
+measurable, and let $i_h$ be the inclusion. Use
+$\nu_I=\sum_h(i_h)_*\nu_h$.
+Images of measurable subsets under $i_h$ have the given preimage
+on component $h$ and empty preimage on every other component.
+Thus $i_h$ is a measurable embedding. The finite-measure members
+of a countable cover of each $\Gamma_h$ push forward to sets of
+the same measure for $\nu_I$, so $\nu_I$ is $\sigma$-finite.
+The product inclusion $J_h=i_h\times\mathrm{id}$ with an
+auxiliary measurable space in the second slot is also a measurable
+embedding. It sends measurable rectangles to measurable rectangles,
+and the sets with measurable image are closed under countable
+unions and complements relative to its measurable image. This
+proves the image assertion on the product sigma algebra, while
+measurability follows by taking preimages of rectangles.
+
+Paste the coefficient, phase data, amplitude and profile from the
+components. Each preimage for a pasted field is a finite
+union of measurable images under the product inclusions.
+The same applies to the sets of mask times. On each component
+the full faces in $\mathscr H$ and their normalized generators
+are unchanged. The coarea identities on the individual cuts use
+$d\tau\,d\mu_{P_\tau}$ of (C6), with $b\tilde n\le K\Lambda$
+by the input $b\le K$ and (C7). The amplitude bound is $4K$.
+
+The extended norm $w(\gamma)=\||\xi|^2 f_\gamma\|_2$ is measurable
+by item (3) applied to the squared magnitude. Its infinite locus is
+null on each component by the entry budgets, hence null for
+$\nu_I$ by item (6). Change $w$ to zero there and denote this real
+function by $w_0$. Each $w_0\circ i_h$ is integrable. The measurable
+embedding and finite measure sum formulas of item (1) give
+\[
+ \int w\,d\nu_I=\int w_0\,d\nu_I
+   =\sum_h\int w_0\circ i_h\,d\nu_h\le K\mathfrak D_{a+1}.
+\]
+Write $\vartheta$ for round area, finite by
+Proposition~\ref{sc:coarea:polar}. All $\nu_h$ and $\vartheta$
+are s-finite by item (1). Apply Lemma~\ref{st:xb-193:product-label-sum}
+to the finite set of $3\cdot2\cdot4\cdot3$ indices, the measurable
+maps $i_h$ and the common angle space. It gives
+\[
+ \nu_I\otimes\vartheta=\sum_h (i_h\times\mathrm{id})_*
+                                      (\nu_h\otimes\vartheta).
+\]
+Use $J_h=i_h\times\mathrm{id}_{\mathbb S^2}$ here.
+On each component cover the exceptions to the phase conditions
+and to the radial representative identity by a measurable null
+set $N_h$ for $\nu_h\otimes\vartheta$. The measurable union
+$\bigcup_h J_h(N_h)$ pulls back by each $J_h$ to $N_h$, so has
+zero product measure by the display. Thus the masked data and
+the radial class of the pasted coefficient hold for almost every
+label and angle.
+The pasted array function $G$ restricts to $G_h$ on each component
+of $\Gamma_I\times\mathbb S^2$. The measurable-embedding
+integrability equivalence in item (1) proves integrability for
+each product pushforward; finite-sum integrability then proves
+it for $\nu_I\otimes\vartheta$. By the integral identities in
+item (1), the Bochner integral of $G$ for this measure is the
+sum of the integrals of $G_h$. The sphere measure is s-finite,
+so the angular integral is integrable in $\gamma$. Since $\nu_I$
+is also s-finite, item (1) identifies the product integral with
+the iterated one in Definition~\ref{st:physical-jets:cartan-rep}.
+By Step 2 and
+the projected Cartan identity, its real part plus $Z_I$ is $d_Ir$.
+
+For the remainder use Lemma~\ref{st:physical-jets:remainders}:
+its order-zero hypothesis is the stipulated bound on
+$W_\varnothing$, and at positive order we have (D2)--(D3)
+and (H3)--(H4) at that order. The smooth double-skew remainder
+is bounded on compact $\Omega$ and $dV(\Omega)<\infty$, so it
+belongs to the real $L^2$ space of the representation. Take
+$C_m$ to dominate $4K,K\Lambda,K$ and the finite list of
+positive-order remainder constants. At a single $a$ only its own
+remainder constant is needed, and the other bounds are independent
+of the word length.
+\end{proof}

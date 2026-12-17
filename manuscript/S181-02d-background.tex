@@ -1,0 +1,531 @@
+\subsection{The exact regional trilinear estimate}
+\label{repair:global-maximal:regional}
+
+\begin{remark}[Background results for regional transfer]
+\label{st:a20-low-transfer-masks:background}
+\begin{enumerate}
+\item Let $E=\mathbb C^{3\times3}$ with its Frobenius norm.
+On $L^2(\mathbb R;E)$ for Borel Lebesgue measure take the bounded
+complex-linear inverse isometry of
+Theorem~\ref{sc:fourier:plancherel}(a) at $d=1$. For any Borel
+representative $g$ of $\mathcal F^{-1}h$ define
+$\mathcal F_+h=[v\mapsto g(v/(2\pi))]$.
+The dilation respects equality a.e.\ by
+Lemma~\ref{st:fm010-1:completed-substitution}. The map $w\mapsto 2\pi w$
+has determinant $2\pi$, so the same substitution applied to
+the squared norm gives $\|\mathcal F_+h\|_2^2=2\pi\|h\|_2^2$.
+For $h\in L^1(\mathbb R;E)\cap L^2(\mathbb R;E)$, the inverse
+integral representative of Lemma~\ref{st:fourier:integral-plancherel}
+at $w=v/(2\pi)$ gives the absolutely convergent integral
+$\int_{\mathbb R}e^{i\lambda v}h(\lambda)\,d\lambda$ for every $v$.
+\item For nonnegative Borel integrands in $\mathbb R^3$,
+Proposition~\ref{sc:coarea:polar} gives polar substitution over
+$\lambda>0$ with $\lambda^2\,d\lambda\,d\omega$ and round area of
+total mass $4\pi$. Both inner integrals are Borel in the remaining
+variable. For nonnegative extended integrands a.e.\ measurable
+for the product, use Remark~\ref{st:a2-physical-low:background}(5)
+with the second measure s-finite for integration in that variable
+first, and both measures s-finite for the reversed order.
+
+Let $(X,\mu),(Y,\nu)$ be measure spaces with $\mu,\nu$ s-finite
+and $B$ a real normed vector space. For $f:X\times Y\to B$
+integrable for $\mu\otimes\nu$ (a.e.\ strongly measurable with
+finite integral of its norm), the totalized Bochner integrals
+of Remark~\ref{st:a2-physical-low:background}(5) satisfy
+\[
+ \begin{aligned}
+ \int f\,d(\mu\otimes\nu)
+ &=\int_X\int_Y f(x,y)\,d\nu(y)\,d\mu(x)\\
+ &=\int_Y\int_X f(x,y)\,d\mu(x)\,d\nu(y)
+ \end{aligned}
+\]
+by \mathlib{MeasureTheory.integral_prod} for the first order
+and \mathlib{MeasureTheory.integral_prod_symm} for the second
+order. Under these hypotheses, for $\nu$-almost every $y$ the
+section $x\mapsto f(x,y)$ is integrable by
+\mathlib{MeasureTheory.Integrable.prod_left_ae}.
+The inner integral as a function of $y$ is $\nu$-integrable by
+\linebreak\mathlib{MeasureTheory.Integrable.integral_prod_right}.
+For the inner integral as a function of $x$,
+\mathlib{MeasureTheory.Integrable.integral_prod_left} gives
+$\mu$-integrability with $\nu$ s-finite and arbitrary $\mu$.
+
+For any measure space $(X,\mu)$ and any $g:X\to B$, with the same
+integral convention, one has
+\[
+ \left\|\int g\,d\mu\right\|\le\int\|g\|\,d\mu
+\]
+by \mathlib{MeasureTheory.norm_integral_le_integral_norm}.
+\item Let $(X,\mathcal A,\mu)$ and $(Y,\mathcal B,\nu)$ be
+$\sigma$-finite measure spaces,
+$L^2(Y,\nu;\mathbb R)$ separable and $E$ a finite-dimensional complex
+Hilbert space. An a.e.\ strongly measurable map $X\to L^2(Y,\nu;E)$
+has an $\mathcal A\otimes\mathcal B$-measurable representative
+with the prescribed $Y$-class for $\mu$-almost every parameter. This is
+Lemma~\ref{st:fourier:product-L2}.
+\item In a Hausdorff second-countable smooth manifold $M$, with
+boundary allowed, let $U\subset M$ be relatively open and
+$K\subset U$ compact. There exists a smooth real cutoff on $M$
+with values in $[0,1]$, equal to one on a relative neighbourhood
+of $K$ and compactly supported in $U$. For each $U$ there is a sequence of such compactly
+supported cutoffs tending pointwise to one on $U$. Proved in
+Lemma~\ref{st:fm181-2:relative-cutoffs}.
+In an open chart $(\tau,x)$, let a hypersurface be given
+locally by $F(\tau,x)=0$ for smooth real $F$ with
+$\partial_\tau F\ne0$ at the point. The map
+$(\tau,x)\mapsto(F(\tau,x),x)$ on this open Euclidean domain
+has block triangular derivative with determinant $\partial_\tau F$.
+By Lemma~\ref{st:fm205-1:chart-inverse} with $k=\infty$ it has a
+smooth inverse on a neighbourhood of $(0,x)$. The last coordinates
+are preserved, so the inverse has the form $(r,x)\mapsto(G(r,x),x)$,
+so the level is $\tau=G(0,x)$. If $F$ is given by a smooth
+extension at an end face and the same derivative is nonzero
+there, use the open extension and intersect the resulting graph
+with the relative chart.
+\end{enumerate}
+\end{remark}
+\uses{Theorem~\ref{sc:fourier:plancherel} and
+Lemmas~\ref{st:fourier:integral-plancherel},
+\ref{st:fm010-1:completed-substitution}, \ref{st:fourier:product-L2},
+\ref{st:fm181-2:relative-cutoffs}, and \ref{st:fm205-1:chart-inverse}
+(as specified above); Proposition~\ref{sc:coarea:polar} (polar formula);
+Remark~\ref{st:a2-physical-low:background}(5) and the mathlib
+declarations in item (2) (product integration).}
+
+\begin{lemma}[Compactly supported relative cutoffs]
+\label{st:fm181-2:relative-cutoffs}
+Let $U$ be relatively open in a Hausdorff second-countable smooth
+manifold $M$, possibly with boundary, and $K\subset U$ compact.
+There is $\chi\in C^\infty(M;\mathbb R)$ with $0\le\chi\le1$,
+equal to one on a relative neighbourhood of $K$, and with support
+a compact subset of $U$. For each
+such $U$ there is a sequence of these compactly supported smooth
+functions tending pointwise to one on $U$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm010-1:euclidean-cutoff} (Euclidean cutoff);
+Lemma~\ref{st:fm181-1:boundary-substitution} (countable compact cover);
+\linebreak\mathlib{IsCompact.elim_finite_subcover} (finite subcover).}
+\begin{proof}
+For each $p\in K$, take a chart of $U$ with image relatively
+open in Euclidean space or a closed half-space. Choose a Euclidean
+open ball about its coordinate such that its closed intersection
+with the model space is in the image. Put a Euclidean smooth cutoff
+on the ball equal to one on the concentric closed ball of half the
+radius, using the Euclidean cutoff lemma with that compact subset.
+Its restriction pulls back to a smooth function $\eta_p$ on the
+chart. Its support is contained in the inverse image of the
+intersection of the closed ball with the model space, a compact
+subset of the chart. Extension by zero is smooth because every
+point outside the chart has an open neighbourhood disjoint from
+that compact subset. The smaller relative open balls cover $K$.
+Choose a finite subcover indexed by $p_1,\ldots,p_N$ and set
+$\chi=1-\prod_{i=1}^N(1-\eta_{p_i})$. Each factor has range
+$[0,1]$, so $\chi$ has that range, equals one on the smaller balls,
+and has support in the union of the finitely many compact supports.
+For $K=\varnothing$ use $\chi=0$. Cover $U$ by countably many
+compact sets using Lemma~\ref{st:fm181-1:boundary-substitution},
+padding a finite cover with empty sets. Their first $j$ unions
+are compact, and the corresponding
+cutoffs equal one at each point of $U$ from some index onward.
+\end{proof}
+
+\begin{definition}[Regional energy and full-face flux]
+\label{st:global-maximal:regional-norms}
+Let $(\widetilde{\mathcal M},\widetilde{\mathbf g},\tau)$ be a reference
+development of size $\eta$ over $I_{\mathrm{ref}}$ with the data of
+Definition~\ref{st:global-maximal:reference}. Let $D$ be a Borel subset
+of the slab, or a measurable set for the completed spacetime measure
+whose traces on each slice and full face are measurable for the
+respective completed measures. For an integer $m\ge1$, let $W$ be a continuous section over $D$
+of the restriction of the real covariant $m$-tensor bundle of
+$\widetilde{\mathcal M}$. Use the actual traces of $D$ and the
+restriction of $W$ for every level, with norms in $[0,\infty]$
+and zero integral over empty or null sets. Put
+\[
+ \begin{aligned}
+ E_D(W)&=\sup_{\tau\in I_{\mathrm{ref}}}
+       \|W\|_{L^2(\widetilde\Sigma_\tau\cap D,d\widetilde\mu_\tau)},\\
+ F_D(W)&=\sup_{\rho,\omega,v}
+       \|W\cdot L_{\rho,\omega}\|_{L^2(H_{\rho,\omega,v}\cap D,d\mu_L)} .
+ \end{aligned}
+\]
+Here $\widetilde\Sigma_\tau\cap D$ denotes
+$\widetilde j_\tau^{-1}(D)$ in the full fibre, with section
+$W\circ\widetilde j_\tau$ along the inclusion. Retain all ambient
+slots for $E_D$. For $F_D$ insert
+$L_{\rho,\omega}=\widetilde T+d\widetilde j_\tau(N_{\rho,\omega})$
+in the first slot at time $\tau$. Use the square-sum norm of
+$h_{\widetilde T}$ on all remaining ambient slots, with absolute
+value when $m=1$. The restricted lengths are measurable because
+the fields are continuous on their domains and the traces are
+measurable for the stated measures.
+Here $(\rho,\omega,v)\in\mathcal P\times\mathbb S^2\times\mathbb R$
+and $d\mu_L$ is the positive face measure of (R3).
+A source mask uses the restriction of that measure to
+$H^{(\gamma)}_{\rho,\omega,v}\cap D$ for $\gamma\in\Gamma$ as in (R4).
+\end{definition}
+\uses{Definition~\ref{st:global-maximal:reference} (slab, branches and
+measures) and Definition~\ref{st:global-maximal:slab} (observer norm).}
+
+\begin{lemma}[Reference disintegration for Borel integrands]
+\label{st:fd181-1:reference-disintegration}
+Let $\widetilde{\mathcal M}$ be a reference development of
+Definition~\ref{st:global-maximal:reference} with size $\eta$ and
+constant $C_{\mathrm{ref}}$. Use its slab volume $dV$ and reference
+leaf volume $\widetilde\mu_\tau$. For each Borel
+$f:\widetilde{\mathcal M}\to[0,\infty]$ and each fixed branch
+$\rho\in\mathcal P$ and angle $\omega\in\mathbb S^2$,
+\[
+ \int^- f\,dV
+ =\int_{I_{\mathrm{ref}}}^-\int_{\widetilde\Sigma_\tau}^-
+       f\,\widetilde n\,d\widetilde\mu_\tau\,d\tau
+ =\int_{\mathbb R}^-\int_{H_{\rho,\omega,v}}^-
+       f b_{\rho,\omega}\,d\mu_L\,dv .
+\]
+The two inner integrals are Borel in the outer variable. The time
+integral uses restricted Lebesgue measure, and the level integral
+uses Lebesgue measure. Pointwise $\widetilde n\le1+C_{\mathrm{ref}}$
+and $C_{\mathrm{ref}}^{-1/2}\le b_{\rho,\omega}\le C_{\mathrm{ref}}^{1/2}$.
+\end{lemma}
+\uses{Definitions~\ref{st:global-maximal:reference} (R2)--(R3),
+\ref{st:global-maximal:slab} (volume), and
+\ref{st:coarea:null-setting} (Z) and (O);
+Lemma~\ref{st:fm181-2:normal-product} (product);
+Proposition~\ref{sc:coarea:volume} (chart measures);
+Proposition~\ref{sc:coarea:null-measures}(i)--(iii) (coarea);
+Lemma~\ref{st:fm010-1:completed-substitution} (reflection).}
+\begin{proof}
+Use Lemma~\ref{st:fm181-2:normal-product} for the smooth maximal
+slab based at its zero leaf. Restrict its diffeomorphism $X$ to
+$I_{\mathrm{ref}}^\circ\times\widetilde\Sigma_0$, which maps
+onto the interior by the clock and boundary equalities. Here
+$X(\tau,z)=\widetilde j_\tau(X_\tau(z))$ and
+\[
+ dX(\partial_\tau)=(\widetilde n\widetilde T)\circ X,\qquad
+ dX(0,V)=d\widetilde j_\tau(dX_\tau V).
+\]
+The second vector belongs to $\ker d\tau$ and is orthogonal to the
+first. Thus $X^*\widetilde{\mathbf g}$ has time coefficient
+$-(\widetilde n\circ X)^2$, zero mixed coefficients and spatial
+metric $X_\tau^*\widetilde g(\tau)$ smooth in product charts.
+This gives (Z) on the open interval with smooth positive lapse.
+In corresponding charts the pulled-back metric matrices agree
+with the original ones, also on the leaves and their embedded
+level surfaces. Proposition~\ref{sc:coarea:volume}(i),(v)
+therefore identifies the bulk, slice and section measures.
+Fix $(\rho,\omega)$, suppress the indices, and set $w=-u$. By (R3)
+for each slice tangent $Y$,
+\[
+ dw(Y)=-b^{-1}\widetilde g(N,Y),\qquad
+ \widetilde\nabla w=-b^{-1}N,\qquad |\widetilde\nabla w|=b^{-1}>0.
+\]
+Thus (O) for $w$ has the same $b,N,L$. The level $w=-v$ is
+$H_{\rho,\omega,v}$, with the same slice surface measures. Apply
+Proposition~\ref{sc:coarea:null-measures}(i)--(iii) on this product
+to $w\circ X$ and the nonnegative Borel $f\circ X$. For the
+measurability in (i) use also $(f\widetilde n)\circ X$, Borel
+since the lapse is smooth. Part (ii) gives the density
+$\widetilde n\,d\tau\,dA$ in (R3) on each face. Thus the Borel
+level integral in (iii) at $-v$ is exactly
+$\int^-_{H_{\rho,\omega,v}} f b\,d\mu_L$ on the interior.
+By the slab volume convention the caps have zero bulk mass.
+The face measures also give
+the caps zero mass because their time measure is restricted
+Lebesgue measure. For the time inner integral at the two endpoint
+times, replacing the interior Borel function (extended by zero)
+by its actual endpoint values preserves Borel measurability and
+the integral. For the level integral use
+Lemma~\ref{st:fm010-1:completed-substitution} with the smooth
+reflection $v\mapsto-v$ on $\mathbb R$, whose Jacobian has
+absolute value one. The bounds are (R2) with $\eta\le1$ and (R3).
+\end{proof}
+
+\begin{lemma}[Borel subset equal almost everywhere to a completed region]
+\label{st:fd181-1:regional-borel}
+In a reference development of Definition~\ref{st:global-maximal:reference},
+let $D$ be a set measurable for the completion of the Borel
+spacetime measure $dV$. There is a Borel $D_0\subseteq D$ with
+$dV(D\setminus D_0)=0$ for the completed measure.
+\end{lemma}
+\uses{Definitions~\ref{st:global-maximal:reference} and
+\ref{st:global-maximal:slab} (Borel volume);
+\mathlib{MeasureTheory.NullMeasurableSet} (completion),
+\mathlib{MeasureTheory.NullMeasurableSet.exists_measurable_subset_ae_eq}
+(Borel subset), \mathlib{MeasureTheory.aeEq_iff} (exceptional set)
+and \mathlib{MeasureTheory.Measure.completion_apply} (its measure).}
+\begin{proof}
+Let $\mu$ be the Borel spacetime measure from
+Definition~\ref{st:global-maximal:slab} on the reference manifold,
+with zero mass on the caps, and $\bar\mu$ its completion.
+The hypothesis on $D$ says that $D$ is null-measurable with respect to
+$\mu$ by \mathlib{MeasureTheory.NullMeasurableSet}. Apply
+\newline\mathlib{MeasureTheory.NullMeasurableSet.exists_measurable_subset_ae_eq}
+to obtain a Borel $D_0\subseteq D$ whose membership predicate equals
+that of $D$ $\mu$-a.e. By containment, the set where those predicates
+differ is $D\setminus D_0$. By \mathlib{MeasureTheory.aeEq_iff}
+we have $\mu(D\setminus D_0)=0$. Then
+\newline\mathlib{MeasureTheory.Measure.completion_apply} gives
+$\bar\mu(D\setminus D_0)=0$. For Borel $D$ one can take $D_0=D$.
+\end{proof}
+
+\begin{lemma}[A one-phase integral with full-face flux]
+\label{st:fd181-1:one-phase}
+In a reference development of Definition~\ref{st:global-maximal:reference},
+fix $(\rho,\omega)\in\mathcal P\times\mathbb S^2$ and let $E$ be a Borel
+subset of the slab. Let $W$ be a real covariant four-tensor field
+smooth on an open neighbourhood of $E$. Use the observer lengths
+and slab and face measures of
+Definition~\ref{st:global-maximal:regional-norms}. Assume
+$M_2=\|W\|_{L^2(E,dV)}<\infty$ and
+$\|W\cdot L_{\rho,\omega}\|_{L^2(E\cap H_{\rho,\omega,v},d\mu_L)}
+\le F<\infty$ for all $v\in\mathbb R$, where $F\ge0$. For every
+nonnegative Borel $a:\mathbb R\to[0,\infty)$ with
+$\|a\|_{L^2(dv)}<\infty$,
+\[
+ \int_E^- b_{\rho,\omega}^{-1}a(u_{\rho,\omega})|W|\,|W\cdot L_{\rho,\omega}|\,dV
+ \le C_{\mathrm{ref}}^{1/4}\|a\|_{L^2(dv)}M_2 F.
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:global-maximal:reference} and
+\ref{st:global-maximal:regional-norms} (phase and observer lengths);
+Lemmas~\ref{st:fd181-1:reference-disintegration} (coarea)
+and \ref{st:fm010-1:holder} (finite H\"older).}
+\begin{proof}
+Suppress the phase indices. The nonnegative integrands on $E$ are
+extended by zero to the slab. They are Borel because $E$ is Borel
+and $W$ is smooth on an open neighbourhood. Set
+$w(v)^2=\int_{E\cap H_v}^- |W|^2\,d\mu_L$.
+Disintegrate $b^{-1}\mathbf1_E|W|^2$ by
+Lemma~\ref{st:fd181-1:reference-disintegration} to get a Borel
+$w:\mathbb R\to[0,\infty]$ and
+\[
+ \int_\mathbb R^- w(v)^2\,dv
+     =\int_E^- b^{-1}|W|^2\,dV\le C_{\mathrm{ref}}^{1/2}M_2^2.
+\]
+Set $w=0$ on its Borel null set of infinite values when using it as
+a real $L^2$ function. Disintegrate the integrand in the statement
+by the same lemma, with $a$ constant on each level. For a.e.\ $v$,
+both face factors have finite $L^2(d\mu_L|_E)$ norms by the
+preceding bound and the flux assumption. Apply
+Lemma~\ref{st:fm010-1:holder} to these factors with exponents $2,2$:
+\[
+ \begin{aligned}
+ \int_E^- b^{-1}a(u)|W|\,|W\cdot L|\,dV
+ &=\int_\mathbb R^- a(v)\int_{E\cap H_v}^- |W|\,|W\cdot L|\,d\mu_L\,dv\\
+ &\le F\int_\mathbb R a(v)w(v)\,dv
+ \le F\|a\|_{L^2(dv)}C_{\mathrm{ref}}^{1/4}M_2 .
+ \end{aligned}
+\]
+The last step is the same H\"older inequality on the level line.
+The inequalities also apply if either of the two finite sizes $M_2,F$
+is zero.
+\end{proof}
+
+\begin{lemma}[Pointwise Bel--Robinson bounds in the regional convention]
+\label{st:fd181-1:regional-algebra}
+Let $p$ be any point of a reference development of
+Definition~\ref{st:global-maximal:reference}. Let $W$ be a real
+algebraic Weyl tensor at $p$ of Definition~\ref{st:bel:conventions}(C6).
+Use the frame in (R4), set $Q_{ji00}=Q(W)_{ji\widetilde T\widetilde T}$
+as in Definition~\ref{st:bel:Q-def}, and let $N$ be a unit spatial
+vector at $p$. Put $L=\widetilde T+N$ and
+$\mathcal C_{ai}=\sum_{j,m=1}^3\epsilon_{jma}N^m Q_{ji00}$.
+Let $W_1(X,Y,Z)=W(L,X,Y,Z)$, with the three slots carrying the
+observer norm of Definition~\ref{st:global-maximal:slab}.
+Then the real spatial matrix $(Q_{ji00})$ is symmetric and
+\[
+ |(Q_{ji00})|\le \frac{\sqrt3+2}{8}|W|_{\widetilde T}^2,\qquad
+ |\mathcal C|\le 4\sqrt5\,|W|_{\widetilde T}|W_1|_{\widetilde T},
+\]
+with Frobenius norms on the matrices.
+\end{lemma}
+\uses{Definitions~\ref{st:global-maximal:reference},
+\ref{st:global-maximal:slab}, \ref{st:bel:conventions}(C3)--(C6)
+and \ref{st:bel:Q-def};
+Theorem~\ref{sc:bel:algebra}(i),(iii) (symmetry and density),
+Lemma~\ref{st:bel:Q-components}, Proposition~\ref{sc:bel:causal}(a) and
+Lemma~\ref{sc:bel:null-cancellation} (pointwise algebra).}
+\begin{proof}
+Take the vector space $T_p\widetilde{\mathcal M}$ as a boundaryless
+real four-manifold with constant Lorentzian metric and time
+orientation from $p$. Orient it by adjoining the future unit
+$\widetilde T$ as first vector to the spatial frame of (R4).
+At the origin the canonical tangent identification preserves the
+metric, the frame, the alternating symbol and every ordered
+component of $W$. Thus (C6) holds there, also for $p$ on a cap.
+Write $E_0=\widetilde T$ and let $E_i$, $1\le i\le3$, be the
+spatial frame inserted by the fibre differential.
+In this Lorentz-orthonormal frame $\widetilde T^\flat$ has
+components $(-1,0,0,0)$, so $h_{\widetilde T}$ has matrix
+$\mathrm{diag}(1,1,1,1)$. Consequently the ambient norm in
+Definition~\ref{st:global-maximal:slab} is
+\[
+ |W|_{\widetilde T}^2
+   =\sum_{\alpha,\beta,\gamma,\delta=0}^3
+               W(E_\alpha,E_\beta,E_\gamma,E_\delta)^2 .
+\]
+The two spatial matrix slots use the Euclidean component sum
+in $(E_1,E_2,E_3)$, which is orthonormal for the induced metric.
+Use $W$ for both Weyl arguments of Theorem~\ref{sc:bel:algebra}.
+Part (i) gives $Q_{ji00}=Q_{ij00}=Q_{00ji}$, and part (iii) gives
+$U=Q_{0000}=|W|_{\widetilde T}^2/8$ in this frame.
+Lemma~\ref{st:bel:Q-components} at indices $j,i$ and
+Proposition~\ref{sc:bel:causal}(a) give
+$Q_{00ji}=\delta_{ji}U-2A_{ji}$ and $|A|\le U$. The Frobenius
+triangle inequality yields $|(Q_{ji00})|\le(\sqrt3+2)U$.
+
+Lemma~\ref{sc:bel:null-cancellation} with this unit $N$ estimates
+$|\mathcal C|$ using the tensor $W_4(X,Y,Z)=W(X,Y,Z,L)$ of
+Definition~\ref{st:bel:conventions}(C4). By pair exchange and
+antisymmetry in (C6),
+\[
+ W_4(X,Y,Z)=W(Z,L,X,Y)=-W(L,Z,X,Y)=-W_1(Z,X,Y).
+\]
+The two squared observer norms sum over the same three frame
+indices after a cyclic permutation, so $|W_4|_{\widetilde T}
+=|W_1|_{\widetilde T}$. This gives the regional bound.
+\end{proof}
+
+\begin{lemma}[Absolute integral of the contracted reference atoms]
+\label{st:fd181-1:regional-atoms}
+Let the reference, phases, source space $(\Gamma,\nu)$ and
+representative $G(\gamma,\omega,v)$ of the radial classes be as in
+(R3)--(R4) of Definition~\ref{st:global-maximal:reference}. Let $D_0$
+be a Borel subset of the slab, and $W$ a smooth real algebraic Weyl
+field on an open neighbourhood of $D_0$, with
+$M_2=\|W\|_{L^2(D_0,dV)}<\infty$ and $F_{D_0}(W)<\infty$.
+Define the complex scalar $\mathcal A$ to be zero off $D_0$ and,
+in the fixed frame on $D_0$, to be
+\[
+ \mathcal A(\gamma,\omega,p)
+  = \mathbf1_{J_\gamma}(\tau(p))\,b_{\rho_\gamma,\omega}(p)^{-1}
+      \sum_{a,i=1}^3 \mathcal C_{ai}(W(p),N_{\rho_\gamma,\omega}(p))
+                     G_{ai}(\gamma,\omega,u_{\rho_\gamma,\omega}(p)).
+\]
+Here $\mathcal C$ is the transverse real matrix of
+Lemma~\ref{st:fd181-1:regional-algebra}, and $F_{D_0}$ uses the
+full faces of Definition~\ref{st:global-maximal:regional-norms}.
+Then $\mathcal A$ is integrable for the product of $\nu$, round area
+$d\omega$ and $dV$, and
+\[
+ \int_{\Gamma\times\mathbb S^2\times\widetilde{\mathcal M}}^-|\mathcal A|
+       \,d(\nu\otimes d\omega\otimes dV)
+ \le 4\sqrt5\,(8\pi^2)^{1/2} C_{\mathrm{ref}}^{5/4}
+                       \eta M_2 F_{D_0}(W).
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:global-maximal:reference} (R3)--(R4) and
+\ref{st:global-maximal:regional-norms};
+Lemmas~\ref{st:fm181-1:radial-evaluation}, \ref{st:fd181-1:regional-algebra},
+\ref{st:fd181-1:one-phase} and \ref{st:fm010-1:holder};
+Propositions~\ref{sc:coarea:polar} and \ref{sc:coarea:volume}(iii) (measures);
+\mathlib{Measurable.lintegral_prod_right} (radial section norm)
+and \linebreak\mathlib{MeasureTheory.lintegral_prod} (nonnegative product
+integrals).}
+\begin{proof}
+For each of the finitely many branches the phase and its coefficients
+are smooth in $(p,\omega)$. Selection by the measurable
+$\rho_\gamma$ is a finite measurable case split. The time mask is
+one of the measurable inequalities $\tau(p)\ge s_\gamma$ and
+$\tau(p)\le s_\gamma$ as specified by the reference interval.
+Composing the measurable triple $(\gamma,\omega,u_{\rho_\gamma,\omega}(p))$
+with $G$, multiplying by these coefficients and restricting to $D_0$
+gives a product-measurable complex scalar.
+All measures are $\sigma$-finite: (R4) gives this for $\nu$, round
+area has mass $4\pi$ by Proposition~\ref{sc:coarea:polar}, and the
+slab volume is $\sigma$-finite by Proposition~\ref{sc:coarea:volume}(iii).
+
+The reference supplies the maximal slab on $[-1,0]$ or $[0,1]$.
+The nonempty finite branch family, jointly smooth phases and slice
+chart comparisons are in (R3). The measurable branch selection,
+strongly measurable $q$ and its finite norm budget are in (R4).
+Thus Lemma~\ref{st:fm181-1:radial-evaluation} gives the norm of the
+inverse array class $P_\gamma$ for the input
+$\mathbf1_{\{\lambda>0\}}\lambda q_\gamma(\lambda\omega)$.
+The representative $G$ in (R4) has that class for a.e.\ $\gamma$,
+so $\|G(\gamma,\cdot,\cdot)\|_{L^2(d\omega\,dv)}
+=\sqrt{2\pi}\|q_\gamma\|_2$ there.
+The extended radial section norm is measurable in $(\gamma,\omega)$
+by \mathlib{Measurable.lintegral_prod_right} on the nonnegative
+squared length, since $dv$ is s-finite. For each of these $\gamma$,
+\mathlib{MeasureTheory.lintegral_prod} gives the integral of the
+squared section norm as $2\pi\|q_\gamma\|_2^2$. The set of infinite
+section norms in $(\gamma,\omega)$ is product-null by the same
+identity applied to its indicator: its angular measure is zero
+for a.e.\ $\gamma$. For H\"older assign value zero to the section
+norm on this exceptional set. Apply Lemma~\ref{st:fm010-1:holder}
+to the resulting finite-norm function and the constant one with
+exponents $2,2$ on the sphere:
+\[
+ \int_{\mathbb S^2}\|G(\gamma,\omega,\cdot)\|_{L^2(dv)}\,d\omega
+            \le (8\pi^2)^{1/2}\|q_\gamma\|_2 .
+\]
+For a.e.\ such $(\gamma,\omega)$, apply Lemma~\ref{st:fd181-1:one-phase}
+with $E=D_0\cap\{\tau\in J_\gamma\}$, $a(v)=|G(\gamma,\omega,v)|$,
+and flux bound $F_{D_0}(W)$ by restriction. The set $E$ is Borel,
+$W$ is smooth on its given neighbourhood of $D_0$, and $a$ is Borel
+with finite $L^2(dv)$ norm at the selected parameters. The bulk norm
+on $E$ is at most $M_2$, and the face norm on $E$ at each $v$ uses
+the same first-slot contraction and restricted positive measure
+as $F_{D_0}(W)$. Apply Lemma~\ref{st:fm010-1:holder} with exponents
+$2,2$ to the arrays of absolute entries on the nine index pairs with
+counting measure. By Lemma~\ref{st:fd181-1:regional-algebra} at the
+given unit $N$, the resulting contraction bound is
+\[
+ |\mathcal A|\le 4\sqrt5\,\mathbf1_E b^{-1}a(u)|W|\,|W\cdot L|.
+\]
+Apply \mathlib{MeasureTheory.lintegral_prod} twice to the nonnegative
+measurable $|\mathcal A|$, with all inner measures s-finite.
+The one-phase bound, angular inequality and (R4) then give the
+stated finite integral.
+Use \mathlib{Measurable.stronglyMeasurable} for the product-measurable
+$\mathcal A$ with values in the second-countable metric Borel space
+$\mathbb C$. Together with the finite absolute integral this gives
+integrability.
+\end{proof}
+
+\begin{lemma}[Integrable reference error on a Borel region]
+\label{st:fd181-1:regional-error}
+Let the reference and its Borel error tensor $\widetilde E$ be as in
+(R4) of Definition~\ref{st:global-maximal:reference}. Let $D_0$ be a
+Borel subset and $W$ a smooth real algebraic Weyl tensor on an open
+neighbourhood of $D_0$, with $E_{D_0}(W)<\infty$ using
+Definition~\ref{st:global-maximal:regional-norms}. In the reference
+orthonormal spatial frame let $Q_{ji00}=Q(W)_{ji\widetilde T\widetilde T}$.
+Then $Q_{ji00}\widetilde E^{ji}$ is integrable on $D_0$ for the
+bulk measure $dV$ and
+\[
+ \int_{D_0}|Q_{ji00}\widetilde E^{ji}|\,dV
+ \le \frac{\sqrt3+2}{8}(1+C_{\mathrm{ref}})C_{\mathrm{ref}}\eta^2
+                         E_{D_0}(W)^2 .
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:global-maximal:reference},
+\ref{st:global-maximal:regional-norms} and \ref{st:bel:Q-def};
+Lemmas~\ref{st:fd181-1:regional-algebra} (pointwise norm bound),
+\ref{st:fd181-1:reference-disintegration} and
+\ref{st:fm010-1:holder} (integration).}
+\begin{proof}
+At each point apply Lemma~\ref{st:fd181-1:regional-algebra} to this
+Weyl tensor in the (R4) frame. Pair the two finite matrices by
+Lemma~\ref{st:fm010-1:holder} with exponents $2,2$ for the
+counting measure on the index pairs:
+\[
+ |Q_{ji00}\widetilde E^{ji}|
+     \le \frac{\sqrt3+2}{8}|W|^2|\widetilde E|.
+\]
+The contracted integrand extended by zero off $D_0$ is Borel.
+Put $e(\tau)=\operatorname*{ess\,sup}_{\widetilde\Sigma_\tau}
+|\widetilde E|$. For each $a\ge0$, $e(\tau)>a$ iff for some
+rational $b>a$ the slice set $\{|\widetilde E|>b\}$ has positive
+volume. These slice volumes are Borel by
+Lemma~\ref{st:fd181-1:reference-disintegration} applied to
+$\widetilde n^{-1}\mathbf1_{\{|\widetilde E|>b\}}$.
+The (R4) bound gives $e<\infty$ a.e. and $\|e\|_2\le C_{\mathrm{ref}}\eta^2$.
+Disintegrate the Borel majorant on $D_0$ and use $\widetilde n\le 1+C_{\mathrm{ref}}$.
+For times with finite $e$, the inner integral of $|W|^2|\widetilde E|$
+against slice volume on $D_0$ is at most $e(\tau) E_{D_0}(W)^2$.
+By Lemma~\ref{st:fm010-1:holder} with exponents $2,2$ against $1$ on
+the time interval of length one, $\int e\le\|e\|_2$.
+The resulting finite bound proves integrability and the estimate.
+\end{proof}

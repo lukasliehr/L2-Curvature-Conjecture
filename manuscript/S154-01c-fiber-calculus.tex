@@ -1,0 +1,468 @@
+\begin{lemma}[Fiber contraction and scalar Hessian rules]
+\label{st:xb-154:fiber-calculus}
+For finite index sets $I,J,K$ and real arrays
+$(a_{i\ell})_{I\times K},(b_{j\ell})_{J\times K}$ with
+Euclidean square-sum norms, put $c_{ij}=\sum_{\ell\in K}
+a_{i\ell}b_{j\ell}$. Then $|c|\le|a||b|$.
+For a smooth metric $g$ on a manifold $X$ with Levi--Civita
+connection $D$, a smooth $f:X\to\mathbb R$ and a smooth
+$G$ on an open interval containing $f(X)$,
+\[
+ D^2(G(f))=G'(f)D^2f+G''(f)\,df\otimes df .
+\]
+\end{lemma}
+\uses{\mathlib{abs_real_inner_le_norm} (real Cauchy--Schwarz);
+\mathlib{HasDerivAt.comp_hasFDerivAt} (chain rule in charts);
+Definition~\ref{st:geometry:tensor-derivative}(1)--(2)
+(product rule and Hessian convention).}
+\begin{proof}
+For each $(i,j)$, use Cauchy--Schwarz for the rows of $a,b$
+as vectors in $\mathbb R^K$ with its Euclidean inner product.
+Squaring the nonnegative bound and summing yields
+\[
+ \sum_{i,j}|c_{ij}|^2
+ \le\sum_{i,j}\Big(\sum_\ell|a_{i\ell}|^2\Big)
+                 \Big(\sum_\ell|b_{j\ell}|^2\Big)
+ =\Big(\sum_{i,\ell}|a_{i\ell}|^2\Big)
+  \Big(\sum_{j,\ell}|b_{j\ell}|^2\Big).
+\]
+Taking square roots gives the bound, also for empty index sets.
+For the Hessian, in each chart $G$ and $G'$ have the ordinary
+derivatives $G'$ and $G''$ at each value of $f$. The chart
+function $f$ is Fr\'echet differentiable. Apply the cited chain
+rule twice to obtain $d(G(f))=G'(f)df$ and
+$d(G'(f))=G''(f)df$. In the cited definition apply the connection
+product rule to the scalar $G'(f)$ and one-form $df$, with
+derivative in the first lower slot. This gives
+\[
+ D\big(d(G(f))\big)=d(G'(f))\otimes df+G'(f)D(df),
+\]
+which is the stated formula.
+\end{proof}
+
+\begin{lemma}[Bilinear operations and compact norm paths]
+\label{st:xb-154:norm-paths}
+Let $E,F,G$ be real normed spaces and $B:E\times F\to G$
+a bounded bilinear map. If $u:I\to E$ and $v:I\to F$ are
+norm differentiable at an interior point $t$ of a real interval
+$I$, then $B(u,v)$ is norm differentiable there with derivative
+$B(u'(t),v(t))+B(u(t),v'(t))$. The formula also holds with
+one-sided derivatives at an included endpoint of
+a positive-length interval.
+Every continuous $w:[a,b]\to G$ with $a\le b$ is bounded in
+norm and strongly measurable for the Borel $\sigma$-algebra.
+\end{lemma}
+\uses{\mathlib{HasDerivWithinAt.prodMk} (paired derivative);
+\mathlib{HasFDerivAt.comp_hasDerivWithinAt} (chain rule).\newline
+\mathlib{IsBoundedBilinearMap.hasFDerivAt} and
+\mathlib{IsBoundedBilinearMap.deriv_apply} (bilinear derivative).\newline
+\mathlib{IsCompact.bddAbove_image} and
+\mathlib{Continuous.stronglyMeasurable} (compact paths).}
+\begin{proof}
+For the derivative, regard the paths as real-variable maps
+with derivatives taken within $I$. Zero extensions outside
+$I$ preserve these within-interval limits. Use
+\mathlib{HasDerivWithinAt.prodMk} to get derivative
+$(u'(t),v'(t))$ of the paired path. The bounded bilinear map
+is Fr\'echet differentiable at $(u(t),v(t))$ by
+\mathlib{IsBoundedBilinearMap.hasFDerivAt}. Evaluating its
+derivative there on $(h,k)$ gives
+$B(h,v(t))+B(u(t),k)$ by
+\mathlib{IsBoundedBilinearMap.deriv_apply}. The chain rule
+\mathlib{HasFDerivAt.comp_hasDerivWithinAt} gives the claimed
+formula on inserting $(h,k)=(u'(t),v'(t))$. In the interior
+the interval contains a neighbourhood of $t$, and at either
+endpoint the within-interval limit is the indicated one-sided limit.
+The norm of a continuous $w$ is a continuous real function on
+the compact domain $[a,b]$ and is bounded above by
+\mathlib{IsCompact.bddAbove_image} on its whole domain.
+The interval subtype is second-countable and has the Borel
+$\sigma$-algebra, so its opens are measurable. The target $G$
+is metrizable. These give strong measurability of $w$ by
+\mathlib{Continuous.stronglyMeasurable}, also for $a=b$.
+\end{proof}
+
+\begin{lemma}[Hilbert duality in the first-slot convention]
+\label{st:xb-154:hilbert-duals}
+Let $H,K$ be real or complex Hilbert spaces, both over the
+same field, and use inner products linear in their first slot.
+Every bounded conjugate-linear functional $\ell$ on $H$
+has the form $\ell(v)=\langle h,v\rangle_H$ for a unique
+$h\in H$ and $\|h\|=\|\ell\|$. For each bounded linear
+$L:H\to K$ one has $(\operatorname{ran}L)^\perp=\ker L^*$.
+In particular, $\ker L^*=\{0\}$ implies dense range of $L$.
+\end{lemma}
+\uses{\mathlib{InnerProductSpace.toDual} and
+\mathlib{InnerProductSpace.toDual_apply_apply} (Riesz isometry
+with the mathlib slot order).
+\mathlib{ContinuousLinearMap.adjoint_inner_right} (adjoint identity).
+\mathlib{Submodule.orthogonal_orthogonal_eq_closure} (range closure).}
+\begin{proof}
+Write $[x,y]=\langle y,x\rangle$ for the mathlib pairing, linear
+in its second slot. Apply its Riesz isometry to the bounded
+linear functional $v\mapsto\overline{\ell(v)}$ (conjugation is
+the identity over $\mathbb R$). This functional has norm
+$\|\ell\|$ since conjugation preserves absolute values. It is
+$[h,v]$ for a unique $h$ with that norm, since the isometry is
+onto. Conjugating back gives
+$\ell(v)=\overline{[h,v]}=\langle h,v\rangle$.
+For $x\in H,y\in K$, the adjoint declaration on these two
+complete spaces gives $[x,L^*y]_H=[Lx,y]_K$. Conjugate to get
+$\langle x,L^*y\rangle_H=\langle Lx,y\rangle_K$.
+Thus $y\perp\operatorname{ran}L$ iff the first expression
+vanishes for all $x$. Taking $x=L^*y$ gives
+$\|L^*y\|^2=0$. Conversely $L^*y=0$ makes both expressions zero.
+If the kernel is zero, the orthogonal complement of the linear
+range subspace is the zero subspace. The orthogonal complement
+of the zero subspace is all of $K$ because every vector is
+orthogonal to zero. By
+\mathlib{Submodule.orthogonal_orthogonal_eq_closure} in the
+complete space $K$, this double orthogonal complement is the
+closure of the range, giving density.
+\end{proof}
+
+\begin{lemma}[Continuity of real matrix inversion]
+\label{st:xb-154:inverse-continuity}
+For each $n\ge1$, the map $A\mapsto A^{-1}$ is continuous on
+the open subset $\{A\in\mathbb R^{n\times n}:\det A\ne0\}$,
+for the Euclidean square-sum topology on entries.
+\end{lemma}
+\uses{\mathlib{Matrix.det_apply} (determinant expansion),
+\mathlib{Matrix.adjugate_apply} (entries of the adjugate),
+\mathlib{Matrix.nonsing_inv_apply} (inverse formula) and
+\mathlib{ContinuousAt.div} (scalar reciprocal).}
+\begin{proof}
+The determinant is continuous since its expansion
+$\sum_\sigma \operatorname{sgn}(\sigma)\prod_i A_{\sigma(i),i}$
+uses finite sums and products of the continuous entry
+projections. Its nonzero locus is therefore open.
+Each entry $(\operatorname{adj}A)_{ij}$ is the determinant
+of the matrix obtained by replacing row $j$ by the $i$th
+coordinate row, by \mathlib{Matrix.adjugate_apply}. That
+replacement is continuous, since every resulting entry is an
+input entry or a constant. Each adjugate entry is thus continuous.
+For any $A$ in the nonzero locus, $\det A$ is a unit and the
+inverse formula gives
+$(A^{-1})_{ij}=(\det A)^{-1}(\operatorname{adj}A)_{ij}$.
+The reciprocal is continuous there by
+\mathlib{ContinuousAt.div} with numerator one and continuous
+nonzero denominator $\det A$ at the point.
+Each result entry is a product of the two continuous functions.
+A finite square-sum of their squared differences tends to zero
+as the input entries converge, giving continuity in the stated norm.
+\end{proof}
+
+\begin{lemma}[Almost-everywhere subsequence from norm convergence]
+\label{st:xb-154:ae-subsequence}
+Let $(X,\mu)$ be a measure space, $E$ a real normed space with
+its Borel $\sigma$-algebra, and $1\le p<\infty$. Let
+$u_j,u:X\to E$ be measurable and a.e. strongly measurable, with
+finite $L^p$ norms. If $\|u_j-u\|_p\to0$, there are strictly
+increasing indices $j_k$ with $u_{j_k}(x)\to u(x)$ in norm for
+$\mu$-a.e. $x$.
+\end{lemma}
+\uses{\mathlib{MeasureTheory.AEStronglyMeasurable.sub},
+\mathlib{MeasureTheory.AEStronglyMeasurable.norm} and
+\mathlib{AEMeasurable.tsum} (measurability).\newline
+\mathlib{MeasureTheory.lintegral_tsum} and
+\mathlib{MeasureTheory.ae_lt_top'} (summability and finiteness).}
+\begin{proof}
+Start with $j_0=0$ and recursively choose $j_k>j_{k-1}$ with
+$\|u_{j_k}-u\|_p^p\le2^{-k}$ for $k\ge1$ by convergence of
+the norms and continuity of the positive power at zero.
+Let $h_k=|u_{j_k}-u|^p$ viewed in $[0,\infty]$.
+The difference and its norm are a.e. strongly measurable by
+the cited subtraction and norm rules. Taking the nonnegative
+power and embedding in $[0,\infty]$ are continuous on
+nonnegative reals. Their composition with the measurable
+modification of the norm therefore witnesses a.e. measurability
+of each $h_k$. The sum $S=\sum_{k\ge1}h_k$ is a.e. measurable
+by \mathlib{AEMeasurable.tsum} for this countable family, and
+\[
+ \int S\,d\mu=\sum_{k\ge1}\int h_k\,d\mu
+             \le\sum_{k\ge1}2^{-k}=1
+\]
+by \mathlib{MeasureTheory.lintegral_tsum}, since the index set
+is countable and each $h_k$ is a.e. measurable. Hence $S<\infty$
+a.e. by \mathlib{MeasureTheory.ae_lt_top'} applied to $S$.
+At a point where $S$ is finite, if $|u_{j_k}-u|\ge\varepsilon$
+infinitely often for any $\varepsilon>0$, then for each positive
+integer $m$ the sum of $m$ such terms is at least
+$m\varepsilon^p$. It is at most $S$, which is a contradiction
+for large $m$. Therefore $|u_{j_k}-u|\to0$ at that point.
+\end{proof}
+
+\begin{lemma}[Local coordinates of a normalized time flow]
+\label{st:fm154-1:local-product}
+Let $X$ be a smooth four-manifold, with boundary allowed using
+local smooth extensions as in Definition~\ref{st:coarea:conventions}(C1).
+Let $a<b$ and $t:X\to[a,b]$ be smooth with $dt\ne0$ everywhere,
+and suppose $\partial X=t^{-1}(\{a,b\})$. Let $N$ be a smooth
+vector field on $X$ with $dt(N)=1$. At each $p\in X$ there
+are smooth local coordinates $(t,x^1,x^2,x^3)$ on a neighborhood
+of $p$, relative to the slab at a face, with $\partial_t=N$.
+\end{lemma}
+\uses{Definition~\ref{st:coarea:conventions}(C1) (local half-space
+extensions);
+Lemma~\ref{st:fm069-1:level-coordinates} (adapted coordinates
+for a smooth vector field differentiating the clock to one).}
+\begin{proof}
+Work in a chart about $p$ and extend $t$ and the components of $N$
+smoothly to an open Euclidean neighborhood of the chart point.
+At an interior point use the original functions. In either case,
+$dt(N)$ for the extensions is one at $p$ and is positive after
+shrinking. Divide the extended vector field by this positive
+function. It still equals $N$ on the slab and now satisfies
+$dt(N)=1$ on the open neighborhood. At a face choose the last
+chart coordinate to increase inward. The boundary value of $t$
+is constant on a neighborhood in that face, so its three
+tangential partial derivatives vanish there. Its normal derivative
+is nonzero since $dt\ne0$. At the lower face it is positive
+because $t\ge a$ in the slab, and at the upper face it is negative
+because $t\le b$. By continuity it keeps its sign in a smaller
+open neighborhood of the extended chart. Integrating in the
+normal coordinate shows there that the original half-chart is
+exactly $t\ge a$ at the lower face or $t\le b$ at the upper face.
+
+On the open extension, the normalized smooth field differentiates
+the extended clock to one. Apply
+Lemma~\ref{st:fm069-1:level-coordinates} with $m=4$, using the
+extended clock as $u$ and this field as $D$. This gives the
+desired coordinates on an open neighbourhood. At a face restrict
+to the corresponding closed side in the time coordinate, which
+is the original domain locally by the preceding sign argument.
+Both directions of the restricted chart have smooth local
+extensions and $\partial_t=N$ there, including on the face.
+\end{proof}
+
+\begin{lemma}[Matrix inverse and density derivatives]
+\label{st:fm154-1:matrix}
+For a differentiable curve $G$ of symmetric positive definite
+real $3\times3$ matrices, if $G'=H$ at a parameter value and
+$\rho=\sqrt{\det G}$, then the derivatives there are
+$(G^{-1})'=-G^{-1}HG^{-1}$ and
+$\rho'=\tfrac12\rho\operatorname{tr}(G^{-1}H)$.
+The same formulas apply to a partial derivative and to one-sided
+derivatives of curves at included endpoints.
+\end{lemma}
+\uses{Lemma~\ref{st:fm010-1:det-derivative} (determinant derivative).
+\mathlib{Mathlib.Analysis.Matrix.Spectrum} (determinant positivity).
+\mathlib{Matrix.nonsing_inv_apply} (adjugate formula).
+\mathlib{HasDerivAt.sqrt} (positive square root derivative).}
+\begin{proof}
+At the fixed parameter $G$ is invertible, so
+Lemma~\ref{st:fm010-1:det-derivative} gives
+$(\det G)'=(\det G)\operatorname{tr}(G^{-1}H)$. Its determinant
+is positive because it is the product of the positive
+eigenvalues. Therefore the scalar square root derivative
+$1/(2\rho)$ gives $\rho'=\rho\operatorname{tr}(G^{-1}H)/2$.
+The inverse is continuous since its entries are polynomial
+cofactors divided by the nonzero determinant. For invertible
+$G_1$ near $G$,
+\[
+ G_1^{-1}-G^{-1}=-G_1^{-1}(G_1-G)G^{-1}.
+\]
+Divide by $h$, use $G_1=G+hH+o(h)$, and take the limit.
+For a partial derivative apply the argument on that coordinate
+line. At a one-sided endpoint, extend the curve on the missing
+side by its affine tangent $G+hH$ for sufficiently small $|h|$.
+It stays positive definite there by openness and is differentiable
+at the endpoint with derivative $H$ by the two difference quotients.
+Apply the interior result to this extension and restrict back.
+\end{proof}
+
+\begin{lemma}[Sobolev inequality relative to a ball mean]
+\label{st:fm154-1:ball}
+For the open Euclidean unit ball $B_1\subset\mathbb R^3$
+with volume $V_1$, let $v:\overline B_1\to\mathbb R$ have a
+$C^1$ extension to an open neighborhood. Define
+$v_{B_1}=V_1^{-1}\int_{B_1}v\,dx$. Then
+\[
+ \|v-v_{B_1}\|_{L^6(B_1,dx)}
+ \le \frac{8C_{3,1,2}}{3V_1}\|Dv\|_{L^2(B_1,dx)} ,
+\]
+where $C_{3,1,2}$ is the fractional integration constant in
+Theorem~\ref{sc:strichartz:HLS}.
+\end{lemma}
+\uses{Proposition~\ref{sc:coarea:polar} (polar product measure);
+Definition~\ref{st:strichartz-abs-a:riesz-potential} (potential kernel);
+Theorem~\ref{sc:strichartz:HLS} (order one, input exponent two).
+\mathlib{Mathlib.MeasureTheory.Measure.Prod} (Tonelli).
+\par\noindent\mathlib{intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le}
+(integration on a segment).}
+\begin{proof}
+The volume $V_1$ is finite and positive because the ball is bounded
+and contains a nonempty open cube. For $x\in B_1$ and unit vector
+$\omega$, the radii $r\ge0$ for which $x+r\omega\in B_1$ form
+$[0,\ell(\omega))$, where
+$\ell(\omega)=-x\cdot\omega+\sqrt{(x\cdot\omega)^2+1-|x|^2}$
+by the quadratic formula. Thus $0<\ell(\omega)\le2$ and $\ell$
+is continuous in $\omega$. Integrate the derivative of
+$s\mapsto v(x+s\omega)$ on $[0,r]$ for $r<\ell(\omega)$.
+Its absolute value is bounded by $|Dv(x+s\omega)|$ and is
+integrable by continuity on that segment. For polar substitution
+about $x$, translate the Lebesgue variable by $x$. The restrictions
+$0<s<r<\ell(\omega)$ define a Borel set because $\ell$ is
+continuous. Use the zero extension of $\mathbf1_{B_1}|Dv|$
+in the nonnegative radial integrands, and apply polar substitution
+and Tonelli to obtain
+\[
+ \begin{aligned}
+ V_1|v(x)-v_{B_1}|
+ &\le\int_{\mathbb S^2}\int_0^{\ell(\omega)}
+       r^2\int_0^r |Dv(x+s\omega)|\,ds\,dr\,d\omega\\
+ &\le\frac83\int_{\mathbb S^2}\int_0^{\ell(\omega)}
+       |Dv(x+s\omega)|\,ds\,d\omega\\
+ &=\frac83\int_{B_1}|x-y|^{-2}|Dv(y)|\,dy .
+ \end{aligned}
+\]
+Here the integral in $r$ from $s$ to $\ell(\omega)$ is at most
+$\int_0^2r^2\,dr=8/3$. The final integral is the order-one
+potential of the Borel input $\mathbf1_{B_1}|Dv|\in L^2(dx)$,
+by boundedness of $Dv$ on the closed ball of finite volume.
+Use the zero kernel value at $y=x$. Theorem~\ref{sc:strichartz:HLS}
+at $(d,\alpha,p,q)=(3,1,2,6)$ gives a Borel extended potential
+finite a.e. and an $L^6$ class with the stated bound. Restrict its
+$L^6$ bound to $B_1$ and divide by $V_1$.
+\end{proof}
+
+\begin{lemma}[Weak subsequences in Euclidean $L^p$]
+\label{st:fm154-1:weak-Lp}
+Let $d\ge1$, let $F$ be a finite-dimensional real inner-product
+space and $1<p<\infty$. A norm-bounded sequence $u_j$ in
+$L^p(\mathbb R^d;F)$ has a weakly convergent subsequence.
+For every weakly convergent sequence $u_j\rightharpoonup u$ in
+this space, $\|u\|_p\le\liminf_j\|u_j\|_p$.
+Here weak convergence is convergence against all continuous real
+linear functionals. Finite-dimensional complex targets can be
+regarded as real targets, which also gives convergence against
+the real and imaginary parts of each complex linear functional.
+\end{lemma}
+\uses{Lemma~\ref{st:fm011-1:duality} (real Euclidean $L^p$ duals).
+\par\noindent\mathlib{BorelSpace.countablyGenerated},
+\mathlib{MeasureTheory.instIsSeparableOfCountablyGeneratedOfSFinite},
+\mathlib{MeasureTheory.Lp.SecondCountableTopology},
+\mathlib{TopologicalSpace.SecondCountableTopology.to_separableSpace},
+\mathlib{MeasureTheory.Lp.instCompleteSpace} and
+\mathlib{banach_steinhaus} (separable predual and uniform bounds).
+\par\noindent\mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm}
+(H\"older).
+\par\noindent\mathlib{WeakDual.isSeqCompact_closedBall}
+(sequential compactness for a separable predual).}
+\begin{proof}
+Put $q=p/(p-1)$, so $1<q<\infty$. Use Borel volume on
+$\mathbb R^d$. Its Borel structure is countably generated by
+second countability and the measure is $\sigma$-finite by
+exhaustion by bounded boxes, hence s-finite. Thus the measure
+is separable. The real finite-dimensional $F$ is second
+countable and complete. The cited $L^q$ instances with $q$
+finite and at least one therefore give a second-countable,
+hence separable, Banach space $L^q(dx;F)$.
+
+For any $w\in L^p$ the functional $v\mapsto\int w\cdot v$
+on $L^q$ has norm $\|w\|_p$. H\"older gives the upper bound.
+For nonzero $w$, use
+$v=|w|^{p-2}w/\|w\|_p^{p-1}$ where $w\ne0$, zero elsewhere.
+Its $q$-power length is $|w|^p/\|w\|_p^p$ since $(p-1)q=p$.
+It is measurable on these two pieces for a measurable version
+of $w$, has unit norm and pairs to $\|w\|_p$. For $w=0$ the
+upper bound suffices.
+
+The functionals $\ell_j(v)=\int u_j\cdot v$ on this separable
+space have norms bounded by $\sup_j\|u_j\|_p$ by H\"older.
+Sequential compactness of the closed dual ball yields a
+subsequence converging on every vector to a continuous linear
+functional $\ell$. Apply Lemma~\ref{st:fm011-1:duality} at $r=q$
+to represent $\ell$ by $u\in L^p$. Apply the same lemma at $r=p$
+to see that these pairings cover every continuous real linear
+functional on $L^p$. Thus the subsequence converges weakly.
+For the lower bound, now take any weakly convergent sequence.
+For each fixed $v\in L^q$ the real numbers $\ell_j(v)$ converge
+by weak convergence, since pairing with $v$ is a bounded
+functional on $L^p$ by H\"older. They are bounded, by taking a
+bound on a convergent tail and on the remaining finite list.
+Apply \mathlib{banach_steinhaus} to the real continuous linear
+maps $\ell_j:L^q\to\mathbb R$. By the dual norm formula proved above at
+$r=q$ this bounds $\|u_j\|_p=\|\ell_j\|$ uniformly. Thus the
+real lower limit below is taken on a bounded sequence. For each
+$\|v\|_q\le1$ the norms dominate the absolute pairings, so
+\[
+ |\textstyle\int u\cdot v|
+ =\lim_j|\textstyle\int u_j\cdot v|
+ \le\liminf_j\|u_j\|_p .
+\]
+Taking the supremum gives the desired norm bound using the dual
+norm equality at $r=q$.
+\end{proof}
+
+\begin{lemma}[Measurability from Hilbert pairings]
+\label{st:fm154-1:weak-measurable}
+Let $H$ be a separable real Hilbert space, $X$ a measurable space
+and $F:X\to H$ a map. If $x\mapsto\langle v,F(x)\rangle$ is
+measurable for each $v\in H$, then $F$ is strongly measurable.
+\end{lemma}
+\uses{\mathlib{HilbertBasis.hasSum_repr} (orthonormal expansion).
+\par\noindent\mathlib{Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic}
+(Borel and strong measurability for separable metric targets).}
+\begin{proof}
+Obtain a finite or countable orthonormal basis $(e_j)$ by
+Gram--Schmidt on a countable dense sequence. At each step retain
+the normalized residual after subtracting the finite orthogonal
+projection of the next vector if that residual has positive
+norm. The span after the step contains every dense vector
+processed so far, so its increasing union is dense. This includes
+the empty basis when $H=\{0\}$. The finite sums
+$\sum_{j\le N}\langle e_j,F(x)\rangle e_j$ are measurable
+by measurability of their finitely many real coefficients and
+continuity of finite sums and scalar multiplication into $H$.
+By the basis expansion they converge in norm to $F(x)$ for every
+$x$. Their limit is measurable and hence strongly measurable
+because $H$ is separable.
+\end{proof}
+
+\begin{lemma}[Joint representatives of bounded $L^p$ paths]
+\label{st:fm154-1:joint}
+Let $I$ be a finite Lebesgue time interval, $d\ge1$, $F$ a
+finite-dimensional real inner-product space and $1\le p<\infty$.
+Let $u:I\to L^p(\mathbb R^d;F)$ be strongly measurable for
+the Borel $\sigma$-algebra, with $\|u(t)\|_p\le B<\infty$ for all $t$.
+There exists a jointly Borel $U:I\times\mathbb R^d\to F$
+such that $U(t,\cdot)$ represents $u(t)$ for a.e. $t$.
+\end{lemma}
+\uses{Bounded simple approximants for strongly measurable maps.
+\par\noindent\mathlib{Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic}.
+\par\noindent
+\mathlib{MeasureTheory.Lp.instCompleteSpace} (product space);
+\mathlib{Mathlib.MeasureTheory.Measure.Prod} (Tonelli).
+\par\noindent\mathlib{Mathlib.MeasureTheory.Integral.DominatedConvergence}.}
+\begin{proof}
+If $B=0$ take $U=0$. Otherwise take finite-valued Borel simple
+maps $s_j$ converging in norm pointwise to $u$, truncating their
+values by $z\mapsto\min\{1,B/\|z\|\}z$ for $z\ne0$
+and by $0$ at $z=0$. The truncation is continuous and fixes
+the closed ball of radius $B$. Therefore $s_j\to u$ still
+holds, with norm bound $B$. The functions $\|s_j-u\|_p^p$
+are bounded by $(2B)^p$ on $I$, so their integrals tend to zero.
+For each value of each simple map choose a Borel representative
+of its $L^p$ class and use it on the corresponding time level
+set to get a jointly Borel $S_j$. Tonelli gives
+\[
+ \|S_j-S_k\|_{L^p(dt\,dx)}^p
+ =\int_I\|s_j(t)-s_k(t)\|_p^p\,dt .
+\]
+The right hand side tends to zero by the triangle inequality in
+the time $L^p$ space. Each $S_j$ has product norm at most
+$|I|^{1/p}B$. Product-space completeness gives a class with Borel
+representative $U$. Its slices lie in $L^p(dx)$ a.e. by Tonelli.
+For these times
+$\|U(t,\cdot)-u(t)\|_p\le
+\|U(t,\cdot)-s_j(t)\|_p+\|s_j(t)-u(t)\|_p$,
+where the first term means the difference of slice classes.
+Choose a subsequence along which both $p$-power error integrals
+are at most $2^{-j}$. The first integral is
+$\|U-S_j\|_{L^p(dt\,dx)}^p$ by Tonelli and the second tends to
+zero by the preceding dominated convergence. The sum of both
+nonnegative errors over the subsequence has finite time integral,
+so both errors tend to zero at a.e. time. This proves the
+representative property, also when the interval has measure zero.
+\end{proof}

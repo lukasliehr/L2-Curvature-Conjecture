@@ -1,0 +1,427 @@
+\section{A smooth extension operator from the ball}
+\label{sc:extension:section}
+
+For $0<\delta<\frac14$ a linear operator $\mathcal E_\delta$ is constructed which equals the datum on $B_1$, has outputs supported in $\overline{B_{1+\delta}}$, maps $C^\infty(\overline{B_1})$ into $C^\infty_c(\mathbb R^3)$ and is bounded from $H^m(B_1)$ to $H^m(\mathbb R^3)$ for every integer $m\ge0$, together with its tensor, metric, weighted, rescaled and rotation-equivariant forms. The last subsections use it to select a nonlinear extension of small vacuum constraint data from $B_1$ to $\mathbb R^3$ and estimate this extension at every order.
+
+\begin{remark}[Background results]\label{st:extension:background}
+\begin{enumerate}
+\item[(B1)] Let $\mathbb K$ be a field, $N\in\mathbb N$, and
+$s$ the full finset on $\operatorname{Fin}(N+1)$. Let
+$v:\operatorname{Fin}(N+1)\to\mathbb K$ be injective and
+$p\in\mathbb K[t]$ have polynomial degree $<|s|=N+1$,
+where the degree of zero is $-\infty$.
+By \mathlib{Lagrange.eq_interpolate}, using injectivity on $s$,
+$p$ is the interpolant on $s$ with values $k\mapsto p(v_k)$.
+The identity \mathlib{Lagrange.interpolate_apply} writes this
+polynomial as $\sum_{k\in s}C(p(v_k))\,\operatorname{basis}(s,v,k)$,
+where $C$ is the constant polynomial embedding. In the definitions
+\mathlib{Lagrange.basis} and \mathlib{Lagrange.basisDivisor}, the basis
+polynomial is the product over $j\in s\setminus\{k\}$ of
+$C((v_k-v_j)^{-1})(X-C(v_j))$, where $X$ is the indeterminate.
+The ring homomorphism \mathlib{Polynomial.evalRingHom} at any
+$t\in\mathbb K$ preserves the finite sum and products. It sends
+$C(c)$ to $c$ by \mathlib{Polynomial.eval_C} and $X$ to $t$ by
+\mathlib{Polynomial.eval_X}. Thus
+\[
+ p(t)=\sum_{k=0}^N p(v_k)
+       \prod_{\substack{0\le j\le N\\j\ne k}}\frac{t-v_j}{v_k-v_j}.
+\]
+Injectivity gives $v_k-v_j\ne0$ in this product, and for $N=0$
+the product is empty and equals $1$. For $m\in\mathbb N_0$,
+$\deg(X^m)=m$ by \mathlib{Polynomial.degree_X_pow}.
+For the limits of real coefficients and sums, a nondecreasing
+real family indexed by $\mathbb N$ or by finite subsets of
+$\mathbb N$ ordered by inclusion, bounded above, tends to its
+supremum along the upper filter by \mathlib{tendsto_atTop_ciSup}.
+\item[(B2)] For a real linear automorphism $L$ of Euclidean
+$\mathbb R^d$, $d\ge1$, and a Borel set $A\subset\mathbb R^d$,
+the linear substitutions on $A$ and $L(A)$ use the determinant
+factor $|\det L|$, with real scalar multiplication for the
+Bochner integral and multiplication by its image in $[0,\infty]$
+for the extended integral. The identities, the equivalence of
+Bochner integrability, and pullback of almost-everywhere equality
+are proved in Lemma~\ref{st:xb-026:linear-substitution}.
+\item[(B3)] For $x\in\mathbb R$ with $0\le x$ and $n\in\mathbb N$,
+$x^n/(n!)\le\exp(x)$, with the factorial cast to $\mathbb R$, by
+\mathlib{Real.pow_div_factorial_le_exp}. The function
+\mathlib{expNegInvGlue} is the real function $h$ with $h(t)=0$
+for $t\le0$ and $h(t)=\exp(-t^{-1})$ for $t>0$. By
+\mathlib{expNegInvGlue.contDiff} it is $C^n$ over $\mathbb R$
+for each $n\in\mathbb N\cup\{\infty\}$.
+\item[(B4)] Let $a<b$ be real, $I=(a,b)$, and $H$ a real or complex
+Hilbert space. If $u,v\in L^2(I;H)$ for Lebesgue measure and
+$\int_Iu\psi'=-\int_Iv\psi$ as Bochner integrals for every real
+$\psi\in C^\infty_c(I)$, then $u$ has a unique continuous
+representative on $[a,b]$. It is absolutely continuous and has
+the integral increment formula and the supremum estimate proved in
+Lemma~\ref{st:fm026-1:interval}(1).
+The composition and weak derivative rules used here are proved in
+Lemma~\ref{st:fm026-1:interval}(2),(3).
+\item[(B5)] Let $H$ be a Hilbert space over
+$\mathbb K\in\{\mathbb R,\mathbb C\}$ with inner product linear in
+the second slot. Let $u:\mathbb N\to H$ and $B\in\mathbb R$ satisfy
+$\|u_n\|\le B$ for every $n$. There are a strictly increasing
+$\sigma:\mathbb N\to\mathbb N$ and $v\in H$ such that
+\[
+ \|v\|\le B,\qquad
+ \langle u_{\sigma(j)},h\rangle\longrightarrow\langle v,h\rangle
+ \quad(h\in H).
+\]
+This is Lemma~\ref{st:fm010-1:weak-subsequence}(i).
+For the same bounded sequence, if $w\in H$ satisfies
+$\langle u_n,h\rangle\to\langle w,h\rangle$ for every $h\in H$,
+then $\|w\|\le\liminf_n\|u_n\|$ by part (ii), and for every
+Hilbert space $H'$ over $\mathbb K$ and bounded
+$\mathbb K$-linear map $A:H\to H'$,
+\[
+ \langle Au_n,h'\rangle\longrightarrow\langle Aw,h'\rangle
+ \quad(h'\in H')
+\]
+by part (iii). In both parts take the bound $M=B$ and the
+sequence $u$ itself. They also apply to $u\circ\sigma$ with
+limit $v$ since $\|u_{\sigma(j)}\|\le B$ for all $j$.
+Scalar convergence is in the norm topology
+of $\mathbb K$ and the liminf is in $\mathbb R$.
+For the first-slot-linear convention on either space,
+$\langle x,h\rangle_1=\langle h,x\rangle_2
+=\overline{\langle x,h\rangle_2}$ by \mathlib{inner_conj_symm}.
+The diagonal values agree. By \mathlib{RCLike.continuous_conj}
+the conjugates of convergent scalar tests converge to the conjugate
+limit. This works in either direction since conjugation is involutive.
+\item[(B6)] Let $(X,\mu)$ and $(Y,\nu)$ be measure spaces.
+Write $\|f\|_{p,\mu}^{\mathrm{ext}}$ for
+\mathlib{MeasureTheory.eLpNorm}, with values in $[0,\infty]$.
+For an a.e.\ strongly measurable function it is zero at $p=0$,
+the essential supremum of the pointwise norm at $p=\infty$,
+and the extended integral of its $p$th power to the power $1/p$
+when $0<p<\infty$. For $p\in[1,\infty]$ and a.e.\ strongly measurable functions
+$f,g$ into a normed additive commutative group,
+\[
+ \|f+g\|_{p,\mu}^{\mathrm{ext}}
+ \le \|f\|_{p,\mu}^{\mathrm{ext}}+\|g\|_{p,\mu}^{\mathrm{ext}}
+\]
+by \mathlib{MeasureTheory.eLpNorm_add_le}. For finite arrays
+use the Euclidean pointwise length.
+
+For H\"older, let $f:X\to E_1$, $g:X\to E_2$ be a.e.\
+strongly measurable, where $E_1,E_2,E_3$ are normed additive
+commutative groups. Let $b:E_1\times E_2\to E_3$ be continuous
+and $c\in[0,\infty)$ satisfy
+$\|b(f(x),g(x))\|\le c\|f(x)\|\|g(x)\|$ for $\mu$-a.e.\ $x$.
+If $p,q,r\in[0,\infty]$ satisfy $p^{-1}+q^{-1}=r^{-1}$ in
+$[0,\infty]$, with $0^{-1}=\infty$ and $\infty^{-1}=0$, then
+\[
+ \|x\mapsto b(f(x),g(x))\|_{r,\mu}^{\mathrm{ext}}
+ \le c\,\|f\|_{p,\mu}^{\mathrm{ext}}\,\|g\|_{q,\mu}^{\mathrm{ext}} .
+\]
+This is \mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}
+with the exponent condition \mathlib{ENNReal.HolderTriple}.
+The product is taken in $[0,\infty]$, where $0\cdot\infty=0$.
+For real multiplication take $c=1$ by multiplicativity
+of the absolute value. Borel real functions and Borel finite
+arrays are strongly measurable by
+\mathlib{Measurable.stronglyMeasurable}, since their targets are
+second-countable metrizable spaces with their Borel structures.
+When the two input sizes are finite, so is the output size.
+The corresponding real seminorms are obtained by taking the
+real values of these finite nonnegative numbers. For
+$0<p<\infty$ and $f$ in the $L^p$ membership class, the
+real size is $(\int_X\|f\|^p\,d\mu)^{1/p}$ by
+\mathlib{MeasureTheory.MemLp.eLpNorm_eq_integral_rpow_norm}.
+
+If $G:X\times Y\to[0,\infty]$ is a.e.\ measurable for
+$\mu\times\nu$ and $\nu$ is s-finite (a countable sum of finite
+measures), then \mathlib{MeasureTheory.lintegral_prod} gives
+\[
+ \int_{X\times Y}G\,d(\mu\times\nu)
+ =\int_X\left(\int_Y G(x,y)\,d\nu(y)\right)d\mu(x)
+\]
+as extended integrals. If $\mu$ is also s-finite,
+\mathlib{MeasureTheory.lintegral_prod_symm} gives the reverse
+order. For a $\mu\times\nu$-null set $D$,
+\mathlib{MeasureTheory.Measure.ae_ae_of_ae_prod} applied to
+$(x,y)\notin D$ gives $\nu(\{y:(x,y)\in D\})=0$ for
+$\mu$-a.e.\ $x$ when $\nu$ is s-finite.
+
+For a real normed space $E$ and $F:X\times Y\to E$ integrable
+for $\mu\times\nu$, if both measures are s-finite the displayed
+identity holds for $F$ with Bochner integrals by
+\mathlib{MeasureTheory.integral_prod}. The $Y$-slice is integrable
+for $\mu$-a.e.\ $x$ by \mathlib{MeasureTheory.Integrable.prod_right_ae}.
+Integrals in these mathlib declarations are totalized, with
+value zero for a nonintegrable function or an incomplete target.
+These conventions are \mathlib{MeasureTheory.integral_undef}
+and \mathlib{MeasureTheory.integral_of_not_completeSpace}.
+For $u:X\to E$ the same convention gives
+$\|\int_Xu\,d\mu\|\le\int_X\|u\|\,d\mu$ by
+\mathlib{MeasureTheory.norm_integral_le_integral_norm}.
+If $E,E'$ are real Banach spaces, $u:X\to E$ is integrable
+and $T:E\to E'$ is continuous linear, then
+$\int_X T(u)\,d\mu=T(\int_X u\,d\mu)$ by
+\mathlib{ContinuousLinearMap.integral_comp_comm}.
+\item[(B7)] Let $E,E'$ be real normed spaces, $S\subset E$ convex,
+$F:E\to E'$ differentiable at every $z\in S$, and $C\in\mathbb R$
+such that $\|DF(z)\|_{\rm op}\le C$ for every $z\in S$. For every
+$x,y\in S$, \mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le}
+with scalar field $\mathbb R$ gives
+\[
+ \|F(y)-F(x)\|\le C\|y-x\|.
+\]
+For $S=[x,y]$, the set is convex by \mathlib{convex_segment}
+and contains the endpoints by \mathlib{left_mem_segment}
+and \mathlib{right_mem_segment}, also when $x=y$.
+\item[(B8)] For this section's local estimates the following
+facts use Borel measures and real normed targets.
+\par
+From \mathlib{IsCompact.elim_finite_subcover}, if $K$ is
+compact and $(O_i)_{i\in I}$ are open subsets of its ambient
+topological space with $K\subseteq\bigcup_{i\in I}O_i$,
+there is a finite $I_0\subseteq I$ with $K\subseteq\bigcup_{i\in I_0}O_i$.
+\par
+For $1\le p\le\infty$ and a complete normed additive
+commutative group $E$, the normed $L^p(\mu;E)$ quotient is
+complete by \mathlib{MeasureTheory.Lp.instCompleteSpace}.
+\par
+For $g_n:X\to\mathbb R$ a.e. strongly measurable,
+$|g_n|\le b$ a.e. for one integrable $b:X\to\mathbb R$ and
+$g_n\to g$ a.e., dominated convergence gives
+$\int g_n\,d\mu\to\int g\,d\mu$ by
+\newline{\small\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}}.
+\par
+For $t_0,t_1\in\mathbb R$, let $f$ map a neighbourhood
+of the closed interval with these endpoints to a real Banach
+space. If $f$ is differentiable at every point of the interval
+and its derivative $f'$ is continuous there, then
+\[
+ \int_{t_0}^{t_1} f'(t)\,dt=f(t_1)-f(t_0).
+\]
+Use \mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt}.
+\newline The integrability is from \mathlib{ContinuousOn.intervalIntegrable}.
+\par
+For $c>0$ and real $\gamma<-1$, $t\mapsto t^\gamma$
+is integrable for Lebesgue measure on $(c,\infty)$ and its
+integral is $-c^{\gamma+1}/(\gamma+1)$ by
+\mathlib{integrableOn_Ioi_rpow_of_lt} and
+\mathlib{integral_Ioi_rpow_of_lt}.
+\par
+Let $\nu$ on $Y$ be sigma-finite and let $G:X\times Y\to[0,\infty]$
+be measurable for the product of the two Borel sigma-algebras.
+By \mathlib{Measurable.lintegral_prod_right'} the extended integral
+$x\mapsto\int_Y G(x,y)\,d\nu(y)$ is measurable. For second-countable
+spaces the product sigma-algebra is the Borel sigma-algebra
+of the product by \mathlib{Prod.borelSpace}.
+\end{enumerate}
+\end{remark}
+\uses{Lemma~\ref{st:xb-026:linear-substitution} (linear changes of variables);
+Lemma~\ref{st:fm026-1:interval}(1)--(3) (interval calculus);
+Lemma~\ref{st:fm010-1:weak-subsequence}(i)--(iii) (weak limits).}
+
+\begin{lemma}[Linear substitution on Borel sets]
+\label{st:xb-026:linear-substitution}
+Let $d\ge1$ be an integer and let $L$ be a continuous real
+linear equivalence of Euclidean $\mathbb R^d$ with itself.
+Let $A\subset\mathbb R^d$ be Borel, let $\mu$ be Lebesgue
+measure on the Borel sets, and put $c=|\det L|>0$.
+The set $L(A)$ is Borel. For every $g:\mathbb R^d\to[0,\infty]$,
+using extended integrals on the indicated restrictions of $\mu$,
+\[
+ \int_{L(A)} g(y)\,d\mu(y)
+ =\operatorname{ofReal}(c)\int_A g(Lx)\,d\mu(x).
+\]
+Here $\operatorname{ofReal}(c)$ denotes the value of $c$ in $[0,\infty]$.
+For every real Banach space $E$ and $h:\mathbb R^d\to E$,
+$h$ is Bochner integrable on $L(A)$ if and only if $h\circ L$ is
+Bochner integrable on $A$. With totalized Bochner integrals, one has
+\[
+ \int_{L(A)} h(y)\,d\mu(y)
+ =c\cdot\int_A h(Lx)\,d\mu(x).
+\]
+Here $c\cdot$ is real scalar multiplication. For any two
+ambient functions into the same set that agree a.e.\ on $L(A)$,
+their compositions with $L$ agree a.e.\ on $A$. Functions initially
+defined on $L(A)$ may be used in the two identities by extending
+them by zero off $L(A)$.
+\end{lemma}
+\uses{\mathlib{Mathlib.MeasureTheory.Function.Jacobian}
+(the three image formulas with a derivative within the set);
+\mathlib{Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar}
+(the measure of a preimage under a linear equivalence).}
+\begin{proof}
+The determinant of $L$ times that of $L^{-1}$ is $1$ by
+\mathlib{LinearEquiv.det_mul_det_symm}, so $c>0$.
+The inverse is measurable by \mathlib{Continuous.measurable},
+so its preimage $L(A)=(L^{-1})^{-1}(A)$ is Borel.
+The measure $\mu$ is additive
+Haar on the finite-dimensional real normed space with its
+Borel structure by \mathlib{instIsAddHaarMeasureVolume}.
+The continuous linear map underlying $L$
+is its derivative within $A$ at every $x\in A$ by
+\mathlib{ContinuousLinearMap.hasFDerivWithinAt}, and $L$
+is injective on $A$.
+
+Apply
+\[
+ \mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul}
+\]
+with this derivative, $A$, $L$, $\mu$ and $g$. Its right side is
+the extended integral of $\operatorname{ofReal}(c)g(Lx)$ over
+$A$. Since $\operatorname{ofReal}(c)<\infty$, pull out the
+constant using \mathlib{MeasureTheory.lintegral_const_mul'} for
+the restricted measure $\mu|_A$.
+
+For $h$, apply
+\[
+ \mathlib{MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul}
+\]
+with the same data and the real normed target $E$. It equates
+integrability of $h$ on $L(A)$ with integrability of
+$x\mapsto c\cdot h(Lx)$ for $\mu|_A$.
+Multiplication by $c$ and by $c^{-1}$ each preserves that
+integrability by \mathlib{MeasureTheory.Integrable.smul}.
+The identity $c^{-1}c=1$ gives the asserted equivalence.
+The Bochner identity follows by the same instantiation of
+\[
+ \mathlib{MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul}
+\]
+and \mathlib{MeasureTheory.integral_smul} for $\mu|_A$.
+
+If the two ambient functions agree a.e.\ on $L(A)$, their
+disagreement set inside $L(A)$ is a $\mu$-null set $D$.
+The preimage formula
+\[
+ \mathlib{MeasureTheory.Measure.addHaar_preimage_continuousLinearEquiv}
+\]
+on the set $D$ gives
+$\mu(L^{-1}(D))=\operatorname{ofReal}(|\det L^{-1}|)\mu(D)=0$.
+The disagreement set of the compositions inside $A$ equals
+$L^{-1}(D)$, which is null for $\mu|_A$ by
+\mathlib{MeasureTheory.Measure.restrict_apply_le}.
+In the integral formulas the
+domains of integration evaluate functions only on $L(A)$
+or, after the substitution, at points $Lx\in L(A)$.
+\end{proof}
+
+\begin{lemma}[Representatives and weak calculus on an interval]
+\label{st:fm026-1:interval}
+Let $a<b$ be real, $I=(a,b)$, $H$ a real or complex Hilbert space
+and $E$ a real Banach space. Use the underlying real Hilbert space
+if $H$ is complex, and real Fr\'echet derivatives. All function spaces
+and integrals use Lebesgue measure and Bochner integration. Weak derivatives are defined by
+$\int_I u\psi'=-\int_I v\psi$ for every real $\psi\in C_c^\infty(I)$.
+\begin{enumerate}
+\item If $u,v\in L^2(I;H)$ and $u'=v$ weakly, then $u$ has a unique
+continuous representative $\tilde u:[a,b]\to H$. It is absolutely
+continuous, has derivative $v$ a.e., and
+\[
+ \tilde u(t)-\tilde u(s)=\int_s^t v(r)\,dr,\qquad
+ \sup_{[a,b]}\|\tilde u\|
+ \le (b-a)^{-1/2}\|u\|_2+(b-a)^{1/2}\|v\|_2 .
+\]
+Here $a\le s\le t\le b$.
+\item If $w:[a,b]\to H$ is absolutely continuous and $F:O\to E$
+is locally Lipschitz on the open neighbourhood $O$ of its image,
+then $F\circ w$ is absolutely continuous. If $F$ is $C^1$ on $O$,
+then $(F\circ w)'(t)=DF(w(t))w'(t)$ at each interior point where
+$w$ is differentiable.
+\item If $z:[a,b]\to E$ is absolutely continuous with a pointwise
+derivative a.e. equal to $v_0\in L^1(I;E)$, then $z'=v_0$ weakly.
+\end{enumerate}
+\end{lemma}
+\uses{Lemma~\ref{sc:fourier:time-representative}(a) (separable Hilbert weak primitive).}
+\begin{proof}
+(1) Strong measurability gives countably valued approximations to
+representatives of $u,v$ converging a.e. Take the closed real span
+$H_0$ of their combined countable values. Finite rational linear
+combinations of the values form a countable dense subset of $H_0$,
+and $H_0$ contains both functions a.e. Its inclusion into $H$ preserves
+the Bochner integrals by \mathlib{ContinuousLinearMap.integral_comp_comm}
+and is injective, so the same real-test identity holds in $H_0$.
+The two $H_0$-valued classes have their original $L^2$ norms.
+Apply Lemma~\ref{sc:fourier:time-representative}(a) to them on the
+bounded open interval $(a,b)$ with $a<b$. The lemma gives zero
+increment when $s=t$. Inclusion into $H$ gives the continuous representative
+in $H$ and uniqueness follows from continuity and full measure of
+the agreement set. Since $v\in L^1$, the sum of norms of the
+increments on disjoint intervals is at most the integral of $\|v\|$
+on their union. This tends to zero with the measure of that union,
+which gives absolute continuity. The derivative a.e. follows from
+\mathlib{IntervalIntegrable.ae_hasDerivAt_integral}, taking the
+primitive with base $a$. The zero extension of $v$ is integrable
+on $[a,b]$ by Cauchy--Schwarz, so it is interval integrable.
+Apply the increment estimate of the cited lemma with the two
+times in increasing order and use symmetry of the distance.
+It gives $\|\tilde u(t)\|\le\|\tilde u(s)\|+(b-a)^{1/2}\|v\|_2$
+for every $s,t\in[a,b]$.
+Average in $s\in I$ and apply Cauchy--Schwarz to the first integral.
+
+(2) The image $K$ of $w$ is compact. Cover it by finitely many balls
+$B(x_i,r_i)$ on whose doubled balls $F$ is Lipschitz with constants
+$L_i$ and which are contained in $O$. When $x,y\in K$ have distance
+less than $\min_i r_i$, choose a ball containing $x$ and use the
+estimate on its doubled ball. For the other pairs,
+$\|F(x)-F(y)\|\le 2\sup_K\|F\|$ gives a Lipschitz bound after division
+by $\min_i r_i>0$. Thus $F|_K$ is Lipschitz with some $L\ge0$.
+On a finite disjoint family of subintervals the sum of the
+norms of increments of $F\circ w$ is at most $L$ times the
+corresponding sum for $w$. Use the length threshold for $w$
+at $\epsilon/(1+L)$ for each $\epsilon>0$ in
+\mathlib{absolutelyContinuousOnInterval_iff}. This proves
+absolute continuity, extending $F$ by zero outside $O$ if a
+total map is required. At a differentiability point,
+$w(t+h)-w(t)=hw'(t)+o(|h|)$. Substituting this increment in the
+Fr\'echet derivative formula at $w(t)$ gives the asserted chain rule.
+
+(3) For a continuous real linear functional $\ell$ on $E$, its
+Lipschitz bound makes $\ell z$ absolutely continuous. Its derivative
+is $\ell(v_0)$ a.e. by applying $\ell$ to the difference quotients.
+For any test $\psi$, the real product $(\ell z)\psi$ is
+absolutely continuous by \mathlib{AbsolutelyContinuousOnInterval.mul}.
+Its derivative is $\ell(v_0)\psi+(\ell z)\psi'$ a.e. by the
+product rule. Apply
+\mathlib{AbsolutelyContinuousOnInterval.integral_deriv_eq_sub}
+to the product on $[a,b]$. The endpoint terms vanish.
+Both integrands before applying $\ell$ are Bochner integrable
+by boundedness of $z,\psi,\psi'$ and integrability of $v_0$.
+Commuting $\ell$ with their integrals gives
+$\ell(\int_I z\psi'+\int_I v_0\psi)=0$. If the vector inside this evaluation were nonzero,
+\mathlib{exists_dual_vector} over $\mathbb R$ would give a
+functional taking its positive norm there, a contradiction.
+\end{proof}
+
+\begin{definition}[Notation]\label{st:extension:notation}
+\begin{enumerate}
+\item For $\varrho>0$ and $x_0\in\mathbb R^3$, $B_\varrho=\{x\in\mathbb R^3:|x|<\varrho\}$, $B_\varrho(x_0)=x_0+B_\varrho$, $S_\varrho=\partial B_\varrho$, $r=|x|$, $\omega=x/|x|$ for $x\ne0$, $\Omega=\mathbb R^3\setminus\overline{B_1}$; $e$ is the Euclidean metric, $e_{ij}=\delta_{ij}$. The map $\Psi:S^2\times(-1,\infty)\to\mathbb R^3\setminus\{0\}$, $\Psi(\omega,t)=(1+t)\omega$, is a $C^\infty$ diffeomorphism with inverse $x\mapsto(x/|x|,|x|-1)$.
+\item For $q\in\mathbb N$, $C^\infty(\overline{B_1};\mathbb R^q)$ is the set of restrictions to $\overline{B_1}$ of $C^\infty$ maps into $\mathbb R^q$ defined on an open set containing $\overline{B_1}$.
+\item For an open set $\mathcal U\subset\mathbb R^3$ and an integer $m\ge0$, $H^m(\mathcal U;\mathbb R^q)$ is the space of $f\in L^2(\mathcal U;\mathbb R^q)$ with Lebesgue measure and the Euclidean square-sum norm on entries.
+For every multi-index $\alpha\in\mathbb N^3$ with $|\alpha|\le m$ there
+must exist $\partial^\alpha f\in L^2(\mathcal U;\mathbb R^q)$ satisfying
+$\int (\partial^\alpha f)\psi=(-1)^{|\alpha|}\int f\partial^\alpha\psi$
+for every real $\psi\in C_c^\infty(\mathcal U)$. The norm is
+\[
+ \|f\|^2_{H^m(\mathcal U)}=\sum_{|\alpha|\le m}\|\partial^\alpha f\|^2_{L^2(\mathcal U)}
+\]
+($|\cdot|$ the Euclidean norm of $\mathbb R^q$). For
+$\mathcal U=\mathbb R^3$ the Fourier norm \eqref{sc:fourier:Hs}
+at $d=3$, $s=m$, lies between this derivative norm and $2^m$
+times it. Here the Fourier space is the real completion in
+Definition~\ref{st:fourier:Hs-def}, realized in $L^2$ by its
+isometric complexification and the inverse Fourier map of (3)
+of that definition. For $q\ge1$ the identification and comparison
+are those of Definition~\ref{st:weighted:spaces}(2); for
+$q=0$ both spaces consist of the zero class.
+\item A covariant $q$-tensor field is identified with the array of its Cartesian components ($\mathbb R^{3^q}$-valued); $\operatorname{Sym}^2$ and $\operatorname{Sym}^2_0$ are the symmetric, resp.\ symmetric $e$-tracefree, $3\times3$ arrays. For $R\in SO(3)$, $(R^*T)_{i_1\dots i_q}(x)=R_{j_1i_1}\cdots R_{j_qi_q}T_{j_1\dots j_q}(Rx)$.
+\item For a smooth field $G$ on $S^2\times I$ valued in a finite Euclidean array or in a tensor bundle from Definition~\ref{st:sphere-a:setting}, with $I\subset\mathbb R$ an open interval, $\nabla^a_{S^2}G$ is the $a$-th covariant derivative of $G(\cdot,t)$ (Definition~\ref{st:sphere-a:setting}(4)), $|\cdot|$ the full contraction norm at the rank of the section
+(Definition~\ref{st:sphere-a:setting}(2)), and
+$\|G\|^2_{L^2(S^2\times I)}=\int_I\int_{S^2}|G|^2\,d\sigma\,dt$.
+Here $\sigma$ is the weighted angular pushforward of
+Definition~\ref{st:sphere-a:setting}(6); for Euclidean arrays
+the same measure is used and the connection acts componentwise.
+\item For $F\in H^m_{\rm loc}(\mathbb R^3;\mathbb R^q)$, $m\in\mathbb N$ and $\beta\in\mathbb R$, the weighted space $H^m_\beta$ requires finiteness of $\|F\|^2_{H^m_\beta}=\sum_{|\alpha|\le m}\|(1+r)^{-\beta-3/2+|\alpha|}\partial^\alpha F\|^2_{L^2(\mathbb R^3)}$ (the square-sum convention of Definition~\ref{st:nonlinear:weighted}
+on the same local weak-derivative classes). For $q=0$ the array
+space is the zero vector space and its sizes are zero.
+\end{enumerate}
+\end{definition}
+\uses{Definitions~\ref{st:fourier:Hs-def} (Fourier realization),
+\ref{st:weighted:spaces}(2) (real Cartesian weak derivatives),
+\ref{st:sphere-a:setting}(2),(4),(6) (round-sphere calculus and measure)
+and~\ref{st:nonlinear:weighted} (weighted norm).}

@@ -1,0 +1,402 @@
+\begin{lemma}[Interval integrals]\label{st:fm028-1:interval}
+Let $E$ be a Banach space. If $a\le b$ and $f:[a,b]\to E$ is
+continuous with continuous derivative on $(a,b)$ extending
+continuously to $[a,b]$, then $f(b)-f(a)=\int_a^b f'(s)\,ds$.
+For a $C^1$ map $f$ on a neighbourhood of a segment $[u,v]$
+in a Euclidean space, this gives
+\[
+ f(v)-f(u)=\int_0^1 Df(u+s(v-u))[v-u]\,ds.
+\]
+Let $O$ be open Euclidean. If $G:[0,1]\times O\to E$ and all
+coordinate derivatives in $p\in O$ through order $N$ are jointly
+continuous, then $p\mapsto\int_0^1G(s,p)\,ds$ is $C^N$ and the
+derivatives are the integrals of the corresponding derivatives.
+If this parameter domain includes the interior of a closed interval
+factor and the joint derivatives extend continuously to the
+endpoints, their integral formulas extend there too.
+For any continuous $F:[0,1]\to E$, the integral is the limit
+in norm of all tagged Riemann sums as the mesh tends to zero, with
+norm at most $\int_0^1\|F(s)\|\,ds$.
+\end{lemma}
+\uses{\newline{\small\mathlib{Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus}};
+\newline{\small\mathlib{Mathlib.MeasureTheory.Integral.Bochner.Basic}}
+(continuous integrability, linearity and norm inequality).}
+\begin{proof}
+For $a<b$ apply the interval fundamental theorem on
+$[a+\epsilon,b-\epsilon]$ for $0<2\epsilon<b-a$. If $M$ bounds the
+extended derivative, the omitted integrals have sum of norms at
+most $2M\epsilon$. The endpoint values converge by continuity.
+For $a=b$ both sides are zero. Composing with
+$s\mapsto u+s(v-u)$ has derivative $Df(u+s(v-u))[v-u]$ by
+\mathlib{HasFDerivAt.comp}, giving the segment formula.
+
+Fix a parameter and a closed ball about it contained in $O$.
+On its product with $[0,1]$ each of the finitely many partials
+through order $N$ is uniformly continuous. For one of those
+partials $H$ of order less than $N$, the interval identity gives,
+for each coordinate $j$ and nonzero sufficiently small $h$,
+\[
+ \frac{H(s,p+he_j)-H(s,p)}{h}-\partial_j H(s,p)
+ =\int_0^1[\partial_j H(s,p+uhe_j)-\partial_j H(s,p)]\,du .
+\]
+The norm of the right side is bounded uniformly in $s$ by the
+modulus of continuity at $|h|$, which tends to zero. Integration
+in $s$ preserves this bound since the interval has length one.
+This proves the formula by induction on the derivative order.
+Continuity of each integral, including at the endpoints of a
+closed interval factor, follows by the same uniform continuity
+bound on a closed parameter neighbourhood intersected with the
+domain. To interpret a normal derivative at an endpoint, start
+the interval identity at an interior point, pass to the endpoint
+using the continuous extensions, divide by the interval length
+and send it to zero. For tangential derivatives take the identity
+on a parallel segment in the interior, pass to the endpoint by
+uniform continuity on the compact rectangle, and use the same
+difference-quotient argument.
+
+Finally, if $\omega_F$ is the modulus of continuity of $F$, the
+step function that equals $F$ evaluated at each tag on the
+associated half-open subinterval differs from $F$ by at most
+$\omega_F(\text{mesh})$ except at finitely many endpoints.
+Its Bochner integral equals the tagged sum by the integral
+formula for constants on measurable sets. The integral norm
+inequality bounds the difference of the integrals by
+$\omega_F(\text{mesh})$, and bounds the integral of $F$
+by the integral of its norm.
+\end{proof}
+
+\begin{lemma}[Chain rule with labelled slots]\label{st:fm028-1:chain}
+Let $U,V$ be open subsets of finite-dimensional real normed spaces
+and $F$ a finite-dimensional real normed space.
+Let $G:U\to V$ and $H:V\to F$ be smooth. For $q\in U$, a positive
+integer $j$ and directions $u_i$ ($1\le i\le j$), put
+$D_EG=D^{|E|}G(q)[u_i:i\in E]$ for nonempty
+$E\subset\{1,\ldots,j\}$, using increasing index order. Let $\Pi_j$
+be the set of unordered partitions of the index set into nonempty
+blocks. Then
+\[
+ D^j(H\circ G)(q)[u_1,\ldots,u_j]
+ =\sum_{\pi\in\Pi_j}D^{|\pi|}H(G(q))[D_EG:E\in\pi] .
+\]
+The order of the blocks on the right is immaterial.
+\end{lemma}
+\uses{\mathlib{HasFDerivAt.comp} (first derivative).
+\newline\mathlib{ContDiffAt.isSymmSndFDerivAt}
+(symmetry of the second derivative of a $C^2$ real map).}
+\begin{proof}
+The first-order chain rule gives the singleton partition at $j=1$.
+To differentiate a summand for $j$ in direction $u_{j+1}$, first
+differentiate the outer multilinear map: the first-order chain
+rule adds $DG(q)[u_{j+1}]$ as a new argument. Next differentiate
+each argument $D_EG$ in that direction, obtaining $D_{E\cup\{j+1\}}G$.
+These are exactly the terms of the derivative of multilinear
+evaluation: expand the difference by inserting one increment at a
+time by multilinearity. Terms with two or more increments are
+$O(h^2)$ when the increment in $q$ is $hu_{j+1}$. The term with an
+increment in the outer multilinear map is treated by its operator
+norm derivative. Divide by $h$ and let $h\to0$. For slot order,
+any adjacent swap of iterated coordinate derivatives of a smooth
+map is permitted by applying second-derivative symmetry to the
+already differentiated smooth map in the inner slots, then applying
+the outer derivatives to the resulting equality. Adjacent swaps
+generate every permutation. This gives both the symmetry used in
+the formula and the equality for increasing slot order. If the block
+containing $j+1$ is a singleton, remove it to recover the unique
+summand at order $j$ that produced it. Otherwise remove $j+1$ from
+its block to recover that summand and its unique differentiated
+argument. This bijection gives coefficient one for each partition.
+\end{proof}
+
+\begin{lemma}[Mixed integral triangle inequality]\label{st:fm028-1:mixed-integral}
+Let $(X,\mu)$, $(Y,\nu)$ be $\sigma$-finite and
+$F:X\times Y\to E$ be product measurable with $E$ a finite-dimensional
+real or complex normed space. Put $A=\int_Y\|F(\cdot,y)\|_{L^2(X)}d\nu(y)$,
+using the extended nonnegative norm for a section of infinite square
+integral. If $A<\infty$, the integral in $y$ converges absolutely for
+$\mu$-a.e. $x$ and its $L^2(X;E)$ norm is at most $A$.
+\end{lemma}
+\uses{\mathlib{Mathlib.MeasureTheory.Integral.Prod} (Tonelli and
+measurability of parameter integrals);
+\mathlib{MeasureTheory.lintegral_iSup}
+(monotone convergence);
+\newline{\small\mathlib{Mathlib.MeasureTheory.Integral.MeanInequalities}}
+(Cauchy--Schwarz).}
+\begin{proof}
+Tonelli gives measurability of the extended section norm and of
+$U(x)=\int_Y|F(x,y)|d\nu(y)$. For every nonnegative $g\in L^2(X)$,
+Tonelli followed by Cauchy--Schwarz for a.e. $y$ gives
+\[
+ \int_XgU\,d\mu=\int_Y\int_Xg(x)|F(x,y)|d\mu(x)d\nu(y)
+ \le A\|g\|_2.
+\]
+Take increasing measurable $X_j$ of finite measure covering $X$
+and $g_j=1_{X_j}\min(U,j)$. Then $\int g_j^2\le\int g_j U$,
+so $\|g_j\|_2\le A$ by division when positive, with the same bound
+when zero. Monotone convergence of $g_j^2$ gives $\int U^2\le A^2$.
+Thus $U<\infty$ a.e., and the section integral of $F$ is measurable,
+setting it to zero on the remaining set. Its norm is pointwise
+bounded by $U$ by the Bochner integral norm inequality.
+\end{proof}
+
+\begin{lemma}[Dominated coordinate derivatives]\label{st:fm028-1:dominated-derivatives}
+Let $U\subset\mathbb R^b$ be open, $(Z,\nu)$ a measure space, $E$
+a finite-dimensional real or complex normed space and
+$G:U\times Z\to E$. Suppose on a single conull measurable set of $z$
+the maps $G(\cdot,z)$ are $C^N$, where $N$ is a nonnegative integer
+or $\infty$, and $G(p,\cdot)$ is measurable for every $p$.
+Suppose on every closed ball in $U$ and for each partial derivative
+of order at most $N$, including order zero, its norm is bounded
+there for a.e. $z$ by an integrable function of $z$. Then
+$\int_Z G(p,z)d\nu(z)$ is $C^N$ with every partial derivative
+given by integration.
+\end{lemma}
+\uses{Lemma~\ref{st:fm028-1:interval} (coordinate difference quotients);
+\newline{\small\mathlib{Mathlib.MeasureTheory.Integral.DominatedConvergence}};
+\newline{\small\mathlib{Mathlib.Analysis.Calculus.ParametricIntegral}}
+(differentiation of parameter integrals).}
+\begin{proof}
+Set all the maps to zero on the exceptional set. Iterating
+coordinate difference quotients along a fixed sequence of positive
+increments tending to zero shows each derivative, at each fixed
+$p$, is measurable in $z$. On a closed ball about $p$ use the
+hypothesis for the finitely many derivatives needed for one
+differentiation and intersect the corresponding conull sets.
+For a partial $H$ of order less than $N$, its coordinate
+difference quotient is the integral along the coordinate segment
+of $\partial_j H$, by Lemma~\ref{st:fm028-1:interval}. Its norm
+is therefore bounded by the majorant for $\partial_j H$, and it
+converges pointwise a.e. to that derivative as the increment
+tends to zero. Dominated convergence along every sequence of
+increments proves the derivative formula. For a sequence of
+parameters tending to $p$, continuity of $H(\cdot,z)$ on the
+conull set and the majorant for $H$ give continuity of the
+integrated partial by dominated convergence. Induction now
+gives the claimed continuous derivatives at every finite
+order at most $N$.
+\end{proof}
+
+\begin{lemma}[Weights and absolute integrability]
+\label{st:fm028-1:weights}
+For $d\ge1$, $p\in\mathbb R$ and every multi-index $\beta$, there
+exists $C(d,p,\beta)$ with
+$|\partial_\xi^\beta\langle\xi\rangle^p|
+ \le C(d,p,\beta)\langle\xi\rangle^{p-|\beta|}$ for every $\xi$.
+The weight acts by multiplication bijectively on $\mathcal S$.
+If $q>d$ then $\langle\xi\rangle^{-q}\in L^1(\mathbb R^d)$.
+Every $h\in\mathcal S$ and each of its derivatives belong to $L^1$
+and $L^2$ after multiplication by any real bracket power.
+\end{lemma}
+\uses{Lemma~\ref{st:fm028-1:chain} (chain rule);
+\mathlib{Real.contDiffAt_rpow_const_of_ne} (positive power);
+\newline{\small\mathlib{Mathlib.MeasureTheory.Function.Jacobian}} (dilation).}
+\begin{proof}
+Put $u=1+|\xi|^2$. A term in the partition formula at order
+$|\beta|$ is zero if any block has size above two. A singleton
+contributes a derivative bounded by $2\langle\xi\rangle$ and a
+two-slot block contributes at most $2$. If there are $s$ singletons
+and $v$ two-slot blocks, the derivative of $u^{p/2}$ at outer order
+$s+v$ is a constant times $u^{p/2-s-v}$, hence the total power of
+$\langle\xi\rangle$ is $p-2(s+v)+s=p-|\beta|$. The empty derivative
+is the weight itself. Apply the product rule with each Schwartz
+derivative and then use the inverse weight to obtain the bijection.
+
+On $|\xi|\le1$ the integrand $\langle\xi\rangle^{-q}$ is bounded
+by one. On $2^j<|\xi|\le2^{j+1}$ it is at most $2^{-jq}$ and
+the volume of the shell is at most $2^{d(j+1)}|B_1|$ by
+dilation. The geometric series with ratio $2^{d-q}<1$
+bounds the sum of the shell integrals. A Schwartz seminorm of
+order $M$ bounds each weighted derivative by a constant times
+$\langle\xi\rangle^{p-M}$. Choose $M$ with $M-p>d$ for $L^1$
+and $2(M-p)>d$ for $L^2$ and apply the shell estimate.
+\end{proof}
+
+\begin{lemma}[Affine substitutions in a Euclidean integral]
+\label{st:fe028-1:affine}
+Let $d\ge1$ be an integer, $a\in\mathbb R\setminus\{0\}$,
+$b\in\mathbb R^d$, $F(u)=au+b$. Use Borel volume on $\mathbb R^d$.
+For a Borel map $g$ into a finite-dimensional real or complex normed
+space, $g$ is integrable if and only if $g\circ F$ is integrable,
+and in that case
+\[
+ \int g(v)\,dv=|a|^d\int g(au+b)\,du .
+\]
+Composition with $F$ preserves a.e.\ equality of Borel maps.
+\end{lemma}
+\uses{Remark~\ref{st:fio-a:background}(B2), (B16)
+(image integral and determinant),
+\newline{\small\mathlib{MeasureTheory.integral_eq_zero_iff_of_nonneg}}
+(vanishing of a nonnegative integrable function).}
+\begin{proof}
+Take the Borel set $S=\mathbb R^d$ in (B2) with Lebesgue Haar
+measure. The inverse $v\mapsto(v-b)/a$ gives injectivity and
+$F(S)=S$. Since $F(u+h)-F(u)=ah$, the ambient and hence within
+derivative is $aI$ everywhere. Its determinant is $a^d$ by (B16),
+as only the identity permutation contributes. Apply (B2) over
+the reals, restricting scalars for a complex target. The positive
+constant $|a|^d$ and its reciprocal preserve integrability.
+For a Borel null set $Z$ take $g=1_Z$ real-valued, integrable
+with integral zero since it is zero a.e. The preimage indicator
+is therefore integrable with integral zero. It is nonnegative, so
+\mathlib{MeasureTheory.integral_eq_zero_iff_of_nonneg} makes it
+zero a.e. Apply this to the Borel disagreement set of the two
+representatives.
+\end{proof}
+
+\begin{lemma}[The symmetric normalization]\label{st:fio-a:fourier}
+Use Definition~\ref{st:fio-a:conventions} with $d,n\ge1$.
+Let $\mathcal F_1$ and $\mathcal F_1^{-1}$ denote the integrals of
+\eqref{sc:fourier:normalization} with target $\mathbb C^n$ on $L^1$,
+with the $L^2$ realization
+of Theorem~\ref{sc:fourier:plancherel}(a). Put $\Delta h(\xi)=(2\pi)^{-d/2}h(\xi/(2\pi))$.
+\begin{enumerate}
+\item[(i)] $\mathcal Ff=\Delta\mathcal F_1f$ and $\mathcal F^{-1}h=\mathcal F_1^{-1}\Delta^{-1}h$ for $f,h\in L^1$, where $\Delta^{-1}g(\eta)=(2\pi)^{d/2}g(2\pi\eta)$; $\Delta$ is unitary on $L^2_\xi$ and maps $\mathcal S$ onto $\mathcal S$.
+\item[(ii)] $\mathcal F$ maps $\mathcal S$ onto $\mathcal S$ with inverse $\mathcal F^{-1}$; $\mathcal F$ extends to a unitary operator of $L^2(\mathbb R^d;\mathbb C^n)$ whose inverse extends $\mathcal F^{-1}$ from Schwartz functions.
+For $f,g\in L^2_x$, $\langle\mathcal Ff,\mathcal Fg\rangle=\langle f,g\rangle$.
+\item[(iii)] $\widehat{\partial_jf}(\xi)=i\xi_j\widehat f(\xi)$ for $f\in\mathcal S$ and $j=1,\dots,d$.
+\item[(iv)] For $s\in\mathbb R$ and $f\in\mathcal S$, $\|\langle\xi\rangle^s\widehat f\|_2^2=\int(1+4\pi^2|\eta|^2)^s|\mathcal F_1f(\eta)|^2\,d\eta$; hence $H^s$ is the space of \eqref{sc:fourier:Hs} with the same norm, and $\mathcal F$ extends to a unitary map $H^s\to\mathcal W^s$.
+\item[(v)] For an integer $j\ge0$ and $f\in L^2_x$: $f\in H^j$ if and only if the weak derivatives $\partial^\alpha f$, $|\alpha|\le j$, belong to $L^2_x$; then $\widehat{\partial^\alpha f}=(i\xi)^\alpha\widehat f$ and $\|f\|_{H^j}^2=\sum_{|\alpha|\le j}c_{j,\alpha}\|\partial^\alpha f\|_2^2$. In particular $\|f\|_{H^1}^2=\|f\|_2^2+\sum_k\|\partial_kf\|_2^2$.
+\end{enumerate}
+The same holds on $\mathbb R^{2d}$.
+\end{lemma}
+\uses{Definition~\ref{st:fio-a:conventions} (bracket and normalization),
+Lemma~\ref{st:fe028-1:affine} (dilation of representatives),
+Remark~\ref{st:fio-a:background}(B3), (B4), (B8), (B12), (B15)
+(integration by parts, Schwartz inversion, density,
+integrable products and differentiation),
+Definition~\ref{st:fourier:conventions}(3)--(5)
+(Schwartz seminorms, Fourier normalization and real weak tests);
+Definition~\ref{st:fourier:Hs-def} (completion and Fourier realization);
+Theorem~\ref{sc:fourier:plancherel}(a), (c)
+($L^2$ realization and weak derivatives),
+Lemma~\ref{st:fm028-1:weights} (Schwartz weights).}
+\begin{proof}
+The two Schwartz conventions describe the same class. For each
+multi-index $\gamma$, $|x^\gamma|\le\langle x\rangle^{|\gamma|}$.
+For each integer $M\ge0$, on $|x|\ge1$ one has
+$\langle x\rangle^M\le (2d)^{M/2}\max_i|x_i|^M$, while on
+$|x|\le1$ it is bounded by $2^{M/2}$. These inequalities bound
+each seminorm by a finite sum of seminorms in the other convention.
+
+(i) For $f\in L^1$, substituting in \eqref{st:fio-a:fourier-normalization},
+\[
+ \mathcal Ff(\xi)=(2\pi)^{-d/2}\int e^{-2\pi ix\cdot(\xi/2\pi)}f(x)\,dx=(2\pi)^{-d/2}\mathcal F_1f(\xi/2\pi)=\Delta\mathcal F_1f(\xi).
+\]
+Take Borel representatives in each integral and apply
+Lemma~\ref{st:fe028-1:affine} with $b=0$ and $a=2\pi$
+or $1/(2\pi)$ throughout. Thus either dilation respects a.e.\
+classes, and for $h\in L^1$ both $h(2\pi\,\cdot)$ and
+$\xi\mapsto e^{ix\cdot\xi}h(\xi)$ are integrable. With $\xi=2\pi\eta$,
+\[
+ \mathcal F^{-1}h(x)=(2\pi)^{-d/2}(2\pi)^d\int e^{2\pi ix\cdot\eta}h(2\pi\eta)\,d\eta=\mathcal F_1^{-1}(\Delta^{-1}h)(x).
+\]
+For $h,k\in L^2$ the product $h\cdot\overline k$ is integrable by
+(B12) and the Euclidean inner-product inequality. The same
+substitution gives
+\[
+ \langle\Delta h,\Delta k\rangle
+ =(2\pi)^{-d}\int h(\xi/(2\pi))\cdot\overline{k(\xi/(2\pi))}\,d\xi
+ =\langle h,k\rangle .
+\]
+Taking $k=h$ gives the norm identity, and applying the reverse
+substitution to $|h|^2$ gives $\|\Delta^{-1}h\|_2=\|h\|_2$.
+The two linear maps are inverse by pointwise cancellation.
+For $h\in\mathcal S$ and $a>0$ the derivative of
+$h(a\xi)$ of order $\beta$ is $a^{|\beta|}(\partial^\beta h)(a\xi)$,
+and $\langle\xi\rangle^M\le\max(1,a^{-1})^M\langle a\xi\rangle^M$.
+Thus each direction preserves $\mathcal S$.
+
+(ii) Take $V=\mathbb R^d$ with Borel volume and the finite-dimensional
+complex Hilbert space $E=\mathbb C^n$. By (B4) the two Schwartz
+integrals $\mathcal F_1^{\pm1}$ are inverse to each other.
+Theorem~\ref{sc:fourier:plancherel}(a) gives inverse bounded
+complex-linear maps on $L^2$ taking $[f]$ to
+$[\mathcal F_1^{\pm1}f]$ for Schwartz $f$. Its inner product
+identity and the unitary dilation of (i) give
+\[
+ \langle\mathcal F f,\mathcal F g\rangle
+ =\langle\mathcal F_1 f,\mathcal F_1 g\rangle=\langle f,g\rangle
+\]
+for the extension $\Delta\mathcal F_1$.
+Its inverse $\mathcal F_1^{-1}\Delta^{-1}$ and the forward map
+both preserve Schwartz maps and give precisely the integrals
+of (i) there. Uniqueness follows by continuity on sequences of
+Schwartz maps approximating each $L^2$ input by (B8).
+
+(iii) Fix $\xi$ and apply (B3) in $x$ with scalar multiplication
+on $\mathbb C^n$ and direction $e_j$. The three integrable products
+are bounded by $|f|$, $|\partial_jf|$ and $|\xi_j||f|$.
+Since $\partial_{x_j} e^{-ix\cdot\xi}=-i\xi_j e^{-ix\cdot\xi}$,
+\[
+ \widehat{\partial_j f}(\xi)
+ =(2\pi)^{-d/2}\int e^{-ix\cdot\xi}\partial_j f(x)\,dx
+ =i\xi_j(2\pi)^{-d/2}\int e^{-ix\cdot\xi}f(x)\,dx
+ =i\xi_j\widehat f(\xi).
+\]
+(iv) The squared weighted transform of a Schwartz input is integrable
+by (ii) and Lemma~\ref{st:fm028-1:weights}. By (i) and the
+substitution $\xi=2\pi\eta$,
+\[
+ \|\langle\xi\rangle^s\widehat f\|_2^2=(2\pi)^{-d}\int\langle\xi\rangle^{2s}|\mathcal F_1f(\tfrac{\xi}{2\pi})|^2d\xi=\int\langle2\pi\eta\rangle^{2s}|\mathcal F_1f(\eta)|^2d\eta ,
+\]
+which is the squared norm \eqref{sc:fourier:Hs} of
+Definition~\ref{st:fourier:Hs-def}(1). Thus the identity on the
+dense Schwartz functions identifies these two completions. With
+$a_d(\eta)=\langle2\pi\eta\rangle$, apply the same substitution
+to the integrable function $a_d^{2s}|h|^2$ to obtain
+$\|\Delta h\|_{\mathcal W^s}=\|a_d^s h\|_2$ for every $h\in L^2_s$
+of Definition~\ref{st:fourier:Hs-def}(2). The inverse dilation gives
+the converse identity, so $\Delta$ is unitary between these weighted
+spaces. Composing with the Fourier realization in that definition
+therefore gives an isometric extension of $\mathcal F$ to $H^s$.
+For surjectivity of the map to $\mathcal W^s$, multiplication by
+$\langle\xi\rangle^{s}$ is a bijection of $\mathcal S$ with inverse
+the weight of exponent $-s$. This is
+Lemma~\ref{st:fm028-1:weights} with exponent $s$. Combining
+(B4), (i) and this bijection, the range of the map on Schwartz
+functions is dense in $\mathcal W^s$ by (B8). Indeed, given
+$h\in\mathcal W^s$, choose Schwartz $v_j\to\langle\cdot\rangle^s h$
+in $L^2$ and take $f_j=\mathcal F^{-1}(\langle\cdot\rangle^{-s}v_j)$.
+Then $\mathcal F f_j\to h$ in $\mathcal W^s$. The isometry makes
+$f_j$ Cauchy in $H^s$, so its limit there maps to $h$.
+
+(v) Identify $H^j$ with the subspace of $L^2_x$ whose transform
+belongs to $\mathcal W^j$, using (iv), (ii) and
+$\langle\xi\rangle^j\ge1$. Use weak derivatives tested against
+$C_c^\infty(\mathbb R^d;\mathbb R)$ with equality in $\mathbb C^n$,
+as in Definition~\ref{st:fourier:conventions}(5).
+Theorem~\ref{sc:fourier:plancherel}(c) at $E=\mathbb C^n$ and $m=j$
+gives $\partial^\alpha f\in L^2$ for $|\alpha|\le j$ iff
+$(1+4\pi^2|\eta|^2)^{j/2}\mathcal F_1 f\in L^2$, with
+$\mathcal F_1(\partial^\alpha f)=(2\pi i\eta)^\alpha\mathcal F_1 f$.
+Under $\Delta$, $(2\pi i\eta)^\alpha$ becomes $(i\xi)^\alpha$,
+giving $\widehat{\partial^\alpha f}=(i\xi)^\alpha\widehat f$.
+By (ii) and (1) of Definition~\ref{st:fio-a:conventions}
+\[
+ \|f\|_{H^j}^2=\int\sum_{|\alpha|\le j}c_{j,\alpha}\xi^{2\alpha}|\widehat f(\xi)|^2d\xi=\sum_{|\alpha|\le j}c_{j,\alpha}\|\partial^\alpha f\|_2^2 .
+\]
+\end{proof}
+
+\begin{lemma}[Bracket inequalities]\label{st:fio-a:brackets}
+Let $d\ge1$. For $u,v,\eta,\theta,\xi,\alpha,\beta\in\mathbb R^d$ and $p,s,m\in\mathbb R$:
+\begin{enumerate}
+\item[(i)] $\langle u+v\rangle\le\sqrt2\langle u\rangle\langle v\rangle$;
+\item[(ii)] $\langle u+v\rangle^p\le2^{|p|/2}\langle u\rangle^p\langle v\rangle^{|p|}$;
+\item[(iii)] $|\langle u\rangle-\langle v\rangle|\le|u-v|$;
+\item[(iv)] if $|\theta|\le\langle\eta\rangle/2$, then $\frac12\langle\eta\rangle\le\langle\eta+\theta\rangle\le\frac32\langle\eta\rangle$; if $|\theta|>\langle\eta\rangle/2$, then $1<2|\theta|\langle\eta\rangle^{-1}$;
+\item[(v)] $\langle\xi+\alpha\rangle^{s-m}\langle\xi\rangle^m\langle\xi-\beta\rangle^{-s}\le2^{(|s-m|+|s|)/2}\langle\alpha\rangle^{|s-m|}\langle\beta\rangle^{|s|}$;
+\item[(vi)] $\langle u/2\rangle\ge\frac12\langle u\rangle$.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:fio-a:conventions} (bracket);
+\newline{\small\mathlib{Mathlib.Analysis.SpecialFunctions.Pow.Real}}
+(order and multiplication for positive real powers).}
+\begin{proof}
+(i) By the norm triangle inequality and $2ab\le a^2+b^2$,
+$\langle u+v\rangle^2\le1+2|u|^2+2|v|^2\le2(1+|u|^2)(1+|v|^2)$.
+(ii) For $p\ge0$ raise (i) to the power $p$. For $p<0$, (i) with $(u+v,-v)$ gives $\langle u\rangle\le\sqrt2\langle u+v\rangle\langle v\rangle$, i.e.\ $\langle u+v\rangle^{-1}\le\sqrt2\langle u\rangle^{-1}\langle v\rangle$; raise to the power $|p|$.
+(iii) $\langle u\rangle=|(1,u)|$ in $\mathbb R^{1+d}$; the triangle inequality gives $|\,|(1,u)|-|(1,v)|\,|\le|(0,u-v)|$.
+(iv) By (iii), $|\langle\eta+\theta\rangle-\langle\eta\rangle|\le|\theta|\le\langle\eta\rangle/2$. In the other case divide
+$\langle\eta\rangle<2|\theta|$ by the positive $\langle\eta\rangle$.
+(v) By (ii), $\langle\xi+\alpha\rangle^{s-m}\le2^{|s-m|/2}\langle\xi\rangle^{s-m}\langle\alpha\rangle^{|s-m|}$ and $\langle\xi\rangle^s=\langle(\xi-\beta)+\beta\rangle^s\le2^{|s|/2}\langle\xi-\beta\rangle^s\langle\beta\rangle^{|s|}$; multiply.
+(vi) $4(1+|u|^2/4)=4+|u|^2\ge1+|u|^2$.
+\end{proof}

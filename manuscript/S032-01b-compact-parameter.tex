@@ -1,0 +1,261 @@
+\begin{lemma}[Differentiation on a compact integration set]
+\label{st:fm032-1:compact-parameter}
+Let $I\subset\mathbb R$ be an interval, $K\subset\mathbb R^d$ compact,
+and let $f,D:I\times K\to\mathbb C$ be continuous. At each $r\in I$
+which is an accumulation point of $I$, suppose the derivative of
+$f(\cdot,y)$ within $I$ at $r$ is $D(r,y)$ for all $y\in K$.
+Then $A(r)=\int_K f(r,y)\,dy$ and $B(r)=\int_K D(r,y)\,dy$ are
+continuous, and $A$ has derivative $B$ within $I$ at each accumulation
+point of $I$. If $I$ is empty or a singleton the derivative assertion
+imposes no condition.
+\end{lemma}
+\uses{\mathlib{IsCompact.exists_isMaxOn} (continuous bounds);
+\mathlib{Real.volume_Icc_pi} (bounded box volume);
+\mathlib{exists_deriv_eq_slope} (difference quotient bound).
+\par\noindent
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.}
+\begin{proof}
+If $I$ or $K$ is empty the assertions follow from the empty domain
+or the zero integral. At $r_0\in I$, choose a closed bounded
+subinterval $J\subset I$ containing a neighbourhood of $r_0$ in
+$I$. Such $J$ is obtained by taking one point to either side when
+that side is present and using $r_0$ as an endpoint on an absent side.
+On $J\times K$, $|f|$ and $|D|$ have finite bounds by continuity and
+compactness. On the finite Lebesgue measure restricted to $K$,
+dominated convergence gives continuity of both integrals
+along every sequence $r_j\to r_0$ in $I$. For $r\in J\setminus\{r_0\}$
+the segment from $r_0$ to $r$ lies in $J$. Apply the real mean
+value theorem on that segment to each component of $f(\cdot,y)$.
+The difference quotients have modulus at most
+$2\max_{J\times K}|D|$, and converge pointwise in $y$ to $D(r_0,y)$.
+Their integrals equal the difference quotients of $A$ by linearity.
+Dominated convergence along every such sequence gives the derivative,
+using the one-sided sequences at an included endpoint.
+\end{proof}
+
+\begin{lemma}[Logarithmic determinant derivative]
+\label{st:fm032-1:log-det}
+Let $G:U\to\mathbb R^{m\times m}$, where $U\subset\mathbb R$ is open,
+be differentiable at $r_0\in U$ with $G_0=G(r_0)$ invertible. Then
+$\log|\det G(r)|$ is defined near $r_0$ and its derivative at $r_0$ is
+$\operatorname{tr}(G_0^{-1}G'(r_0))$.
+\end{lemma}
+\uses{\mathlib{Real.hasDerivAt_log} (scalar derivative),
+\mathlib{HasFDerivAt.comp} (chain rule) and
+Lemma~\ref{st:fm010-1:det-derivative} (determinant derivative).}
+\begin{proof}
+Restrict to an open interval about $r_0$ contained in $U$.
+The differentiability of $G$ at $r_0$ and invertibility of $G_0$
+give $(\det G)'(r_0)=\det G_0\,\operatorname{tr}(G_0^{-1}G'(r_0))$
+by Lemma~\ref{st:fm010-1:det-derivative}. Continuity keeps $\det G(r)$ nonzero with the sign $e$ of
+$\det G_0$ near $r_0$. Apply the scalar chain rule to
+$\log(e\det G(r))$ there. Its factor
+$e/(e\det G_0)=1/\det G_0$ yields the formula.
+\end{proof}
+
+\begin{definition}[Conventions]\label{st:coarea:conventions}
+\begin{enumerate}
+\item[(C1)] A smooth manifold of dimension $m\ge1$ has a Hausdorff
+second-countable topology and a maximal atlas of homeomorphisms
+$x:U\to x(U)$ from open subsets onto open subsets of $\mathbb R^m$,
+with $C^\infty$ transition maps. Where a manifold with boundary is
+allowed, use relatively open subsets of a closed half-space as
+chart images, with $C^k$ maps defined by local $C^k$ extension.
+The Borel $\sigma$-algebra is used on the manifold and on each
+subspace. The tangent space in a chart has basis $(\partial_i)_{i=1}^m$,
+with transition the differential of the coordinate change. Tensor
+fields are sections of the finite tensor powers of these spaces and
+their duals, with $C^k$ coordinate components for fields of class $C^k$.
+A metric $g$ is a smooth symmetric $(0,2)$ tensor with each matrix
+$(g_{ij})=(g(\partial_i,\partial_j))$ invertible. It is Riemannian
+if these matrices are positive definite. Write $(g^{ij})=(g_{ij})^{-1}$.
+For real $C^1$ functions $f,h$ the gradient is the unique vector
+field satisfying $g(\operatorname{grad}_gf,X)=df(X)$. Multiplication
+of the matrix equation by $(g^{ij})$ gives
+$\operatorname{grad}_gf=g^{ij}\partial_j f\,\partial_i$ and
+\begin{equation}\label{st:coarea:gradient-pairing}
+ g(\operatorname{grad}_gf,\operatorname{grad}_gh)
+     =g^{ij}\partial_if\,\partial_jh .
+\end{equation}
+For Riemannian $g$ write $\nabla f=\operatorname{grad}_gf$ and
+$|X|_g=\sqrt{g(X,X)}$. For complex tensors use the Hermitian pairing
+linear in the first entry, contracting $F\otimes\overline G$ with
+$g$ in vector slots and $g^{-1}$ in covector slots. For Riemannian
+$g$ the tensor norm is the square root of the self-pairing, equivalently
+the square root of the sum of squared component moduli in a real
+$g$-orthonormal basis.
+The symbols $\nabla_XY$ for Riemannian $g$ and $\mathbf D_XY$ for a
+Lorentzian spacetime metric denote the Levi-Civita connection of
+Theorem~\ref{sc:geometry:levi-civita}, applied up to the boundary
+by its coordinate formula when there is a boundary. For a $C^1$
+field $V$, write $\operatorname{Div}_gV$ for $\operatorname{tr}(DV)$,
+also $\operatorname{div}_gV$ in the Riemannian case.
+Its chart expression is \eqref{sc:geometry:divergence}.
+\item[(C2)] For a manifold $M$ without boundary, an embedded
+$k$-dimensional submanifold $S\subset M$, $1\le k\le m$, is a
+subspace with a slice chart at every $p\in S$. In such a chart
+$z:V\to z(V)$, $z(V\cap S)=z(V)\cap(\{c\}\times\mathbb R^k)$
+for some $c\in\mathbb R^{m-k}$. Use the last $k$ coordinates
+as charts on $S$. On overlaps their transition maps are obtained
+by inserting the constant coordinates, applying the smooth
+ambient transition, and projecting. Their inverse maps come
+from the reverse ambient transitions by the same construction.
+The induced tensor $g_S$ has the entries
+$g(\partial_{z^a},\partial_{z^b})$ for $a,b>m-k$.
+\item[(C3)] Measures are positive Borel measures. Nonnegative
+integrals take values in $[0,\infty]$ with $0\cdot\infty=0$.
+Lebesgue measure is normalized by Euclidean box volume. For complex
+integrals we require an absolutely integrable Borel representative.
+For an iterated integral of such a function, take the inner
+Bochner integral on the Borel set of parameters with finite
+absolute integral and assign zero elsewhere. The nonnegative
+disintegration assertions include Borel measurability of the
+inner integrals and imply that this assignment is on an outer
+null set.
+\item[(C4)] For a measure $\nu$, a real $C^1$ field $X$ and a real
+Borel function $\delta$, the notation $X^*_\nu=-X-\delta$ means
+$\int fXh\,d\nu=-\int h(Xf+\delta f)\,d\nu$ for all test pairs
+in the specified class, with both integrands integrable.
+\end{enumerate}
+\end{definition}
+\uses{Theorem~\ref{sc:geometry:levi-civita} (local connection);
+Lemma~\ref{st:geometry:divergence-lemma} (interior divergence);
+Lemma~\ref{st:fm032-1:log-det} (logarithmic determinant derivative).}
+\begin{proof}
+For the stated chart divergence expression put $\rho=|\det g|^{1/2}$.
+On a manifold interior the smooth symmetric nondegenerate metric
+satisfies Theorem~\ref{sc:geometry:levi-civita}, also after restriction
+to each open chart domain. For a Riemannian or Lorentzian metric
+and $C^1$ field $V$, Lemma~\ref{st:geometry:divergence-lemma}
+gives the claimed divergence formula on the interior.
+The same expression for a metric of any signature follows by
+contracting the coordinate connection formula:
+\[
+ \Gamma^a_{ab}=\tfrac12g^{ac}
+   (\partial_a g_{bc}+\partial_b g_{ac}-\partial_c g_{ab})
+   =\tfrac12 g^{ac}\partial_b g_{ac}=\partial_b\log\rho .
+\]
+The two cancelled sums agree by exchanging $a,c$ and using symmetry
+of $g^{ac}$. The last equality is Lemma~\ref{st:fm032-1:log-det}
+on the coordinate line in direction $b$, since its metric matrix is
+smooth and invertible. Applying the first-order formula to $V$ gives
+$\operatorname{tr}(DV)=\partial_a V^a+V^b\partial_b\log\rho
+=\rho^{-1}\partial_a(\rho V^a)$ by the product rule.
+In a boundary chart the component identities extend by continuity
+from the dense interior of the half-space. The connection formulas
+also agree on chart overlaps up to the boundary: their coordinate
+transformation law holds on the interior and both sides of that law
+extend continuously to the relative overlap.
+\end{proof}
+
+\begin{lemma}[Connection identities used below]\label{st:coarea:connection-identities}
+Let $Q$ be a smooth manifold, possibly with boundary, and $g$ a smooth
+Riemannian or Lorentzian metric on $Q$
+and let $D$ be its Levi-Civita connection. In a smooth chart with
+$\rho=|\det(g_{ij})|^{1/2}$, a $C^1$ field $V$ satisfies
+$\operatorname{tr}(DV)=\rho^{-1}\partial_i(\rho V^i)$.
+For $u\in C^\infty(Q;\mathbb R)$, the bilinear map on each tangent space
+$(Y,Z)\mapsto g(D_Y\operatorname{grad}_g u,Z)$ is symmetric.
+For Riemannian $g$, $C^1$ sections $F,G$ of the same complex tensor bundle,
+and a real $C^1$ vector field $X$, the metric Hermitian pairing satisfies
+\[
+ X\langle F,G\rangle_g
+   =\langle D_XF,G\rangle_g+\langle F,D_XG\rangle_g .
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:geometry:divergence-lemma} (first identity);
+Theorem~\ref{sc:geometry:levi-civita} (metric compatibility and
+torsion freedom); Definition~\ref{st:geometry:tensor-derivative}
+(tensor derivatives); Definition~\ref{st:coarea:conventions}
+(gradient and complex tensor pairing).}
+\begin{proof}
+On the interior the first identity is the chart formula of
+Lemma~\ref{st:geometry:divergence-lemma}, whose hypotheses are the
+stated signature, smoothness of the metric and $C^1$ regularity of $V$.
+For local smooth fields $Y,Z$ on an interior chart domain use
+metric compatibility for the restricted connection of
+Theorem~\ref{sc:geometry:levi-civita}. The gradient of the smooth
+$u$ is smooth there by the inverse metric formula, and
+\[
+ g(D_Y\operatorname{grad}_g u,Z)=Y(Zu)-(D_YZ)u.
+\]
+The right side is the Hessian with the first two lower slots in
+order $(Y,Z)$, as in Definition~\ref{st:geometry:tensor-derivative}.
+Subtract the expression with $Y$ and $Z$ exchanged. The difference is
+$[Y,Z]u-du(D_YZ-D_ZY)=0$ by torsion freedom for the local fields.
+The equality holds on all tangent vectors at each point by
+extending those vectors with constant coordinate components locally.
+
+For the last identity, covariant differentiation commutes with
+evaluation by the one-form rule in
+Definition~\ref{st:geometry:tensor-derivative},
+$X(\alpha(Y))=(D_X\alpha)(Y)+\alpha(D_XY)$.
+In a local tensor product expansion, contraction in one pair
+of slots replaces a vector and a covector by their evaluation,
+so this identity and the product rule give commutation of $D_X$
+with each contraction. The first-derivative component formulas
+in that definition give the same product and evaluation rules
+for $C^1$ fields by the scalar product rule on the components.
+Differentiating $g^{-1}g=\mathrm{id}$ gives
+$(D_Xg^{-1})g=-g^{-1}(D_Xg)=0$, since the identity has covariant
+derivative zero by the evaluation rule and $D_Xg=0$.
+Thus every metric factor when differentiating
+the contraction of $F\otimes\overline G$ has derivative zero.
+The connection coefficients are real, so
+$D_X\overline G=\overline{D_XG}$. Substituting these identities
+into the tensor product rule gives the asserted two terms.
+In a boundary chart the
+two sides of each identity are continuous up to the boundary in
+their components. Interior points of the half-space are dense in
+the relative chart image, so each equality extends there.
+\end{proof}
+
+\begin{lemma}[Finite localization at a compact set]
+\label{st:coarea:compact-localization}
+Let $Q$ be a smooth Hausdorff second-countable manifold, possibly with
+boundary. At a boundary point the charts are relatively open in a
+closed half-space, and smooth functions there are locally restrictions
+of smooth functions on open Euclidean sets. Let $K\subset Q$ be compact
+and let $\mathcal V$ be an open cover of $K$. There are finitely many
+smooth functions $\psi_i$ with $0\le\psi_i\le1$, each supported in a
+compact subset of some coordinate neighbourhood contained in a member
+of $\mathcal V$, with $\sum_i\psi_i=1$ on a neighbourhood of $K$.
+For any open $U\subset Q$, there is an increasing sequence of compactly
+supported smooth functions with values in $[0,1]$ converging pointwise
+to $\mathbf 1_U$, with all supports contained in $U$.
+\end{lemma}
+\uses{Definition~\ref{st:coarea:conventions} (charts);
+Remark~\ref{st:coarea:background}(\ref{st:coarea:bg-localization},
+\ref{st:coarea:bg-spherical-compactness}) (smooth transition,
+countable subcovers and compact coordinate balls).}
+\begin{proof}
+Take $\beta=\mathlib{Real.smoothTransition}$, with the properties
+in (\ref{st:coarea:bg-localization}).
+In a chart pass to a smaller ball with centre $x(p)$ and radius $2d$,
+with its closed ball (intersected with the half-space at a boundary)
+inside the chart image and its inverse inside the prescribed open set.
+The function
+\[
+ b_p(x)=\beta\bigl((4d^2-|x-x(p)|^2)/(3d^2)\bigr)
+\]
+is one on the radius-$d$ ball and zero outside the radius-$2d$ ball.
+Its extension by zero is smooth because its support is compact in
+the chart. Here extension by zero is local: off the compact coordinate
+support every point has an open neighbourhood on which the extension
+vanishes, since the support is closed in the Hausdorff manifold.
+The smaller balls cover $K$, so choose a finite subcover
+with cutoffs $b_i$. Put $\psi_i=b_i\prod_{j<i}(1-b_j)$. Then
+$\sum_i\psi_i=1-\prod_i(1-b_i)=1$ on the union of the smaller balls.
+The sum identity follows by telescoping
+$\prod_{j<i}(1-b_j)-\prod_{j\le i}(1-b_j)$, and each summand is
+between zero and one and supported where $b_i$ is supported.
+When $K$ is empty use the empty family and the empty neighbourhood.
+For open $U$, use these balls with closures inside $U$ and choose
+a countable subcover of $U$. The functions $1-\prod_{i\le j}(1-b_i)$
+increase because the factors of the products lie in $[0,1]$.
+Each point of $U$ eventually has a factor zero. Off $U$ every
+cutoff vanishes. The support at each index is contained in the
+finite union of the compact supports already used.
+If $U$ is empty use zero, and if the subcover is finite repeat the
+final function.
+\end{proof}

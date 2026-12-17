@@ -1,0 +1,178 @@
+\begin{lemma}[Area comparison for a parametrized surface]
+\label{st:fm117-1:area-bound}
+Let $Y:U\to\mathbb R^m$ be an embedded surface chart, with
+$U\subset\mathbb R^2$ open, and $F$ a smooth diffeomorphism
+from a neighborhood of its image to an open set in a
+Riemannian $m$-manifold. If $|dF|\le a$ on $Y(U)$,
+for $a\ge0$, the area density of $F\circ Y$ is at
+most $a^2$ times that of $Y$. In dimension $d\ge1$ the
+absolute determinant of a Euclidean endomorphism $L$ of
+norm $\le a$ is at most $a^d$.
+\end{lemma}
+\uses{Proposition~\ref{sc:coarea:volume}(v) (area density).}
+\begin{proof}
+At a parameter point choose an orthonormal basis $(e_1,e_2)$
+of the image tangent plane and let $M$ be the two by two
+coordinate matrix of $dY$ in this basis. Then the Gram matrix
+for $dY$ is $M^\top M$, and the Gram matrix for $d(F\circ Y)$
+is $M^\top H M$ for $H_{ij}=\langle dFe_i,dFe_j\rangle$.
+Its determinant is $(\det M)^2\det H$, where
+$\det H=|dFe_1|^2|dFe_2|^2-\langle dFe_1,dFe_2\rangle^2
+\le a^4$. Both images are embedded since $Y$ is an embedding and $F$ a
+diffeomorphism on a neighbourhood. The induced metrics are
+positive definite. Proposition~\ref{sc:coarea:volume}(v)
+therefore gives their area densities, and taking square roots
+of the Gram determinants proves the comparison. For $L$ write its columns in an
+orthonormal basis. If the columns are dependent the
+determinant is zero. Otherwise subtract successive projections
+onto the span of earlier columns as in Gram--Schmidt.
+Column subtraction preserves the determinant, and each
+resulting orthogonal column has norm at most $a$. The
+determinant squared of the orthogonal column matrix is the
+product of the squared column lengths, giving the result.
+\end{proof}
+
+\begin{lemma}[Spectral cutoffs for the form and its pivot dual]
+\label{st:fm117-1:heat-scale}
+Let $D\ge0$ be a closed densely defined self-adjoint operator
+on a complex Hilbert space $H$, let $V=D((I+D)^{1/2})$
+with norm $\|(I+D)^{1/2}\cdot\|_H$, and let $V^*$ be its
+pivot dual. In the model
+$(Y,\nu,\lambda,\mathcal U)$ of
+Lemma~\ref{st:fm111-1:spectral-model}, the norms on $H,V,V^*$
+are the squared-integral norms with weights
+$1,1+\lambda,(1+\lambda)^{-1}$, respectively. Operators
+$E_M=\mathbf1_{[0,M]}(D)$, $M\ge0$, and $e^{-sD}$,
+$s\ge0$, act by these multipliers on all three spaces.
+The cutoffs converge strongly to the identity and the heat
+acts as a strongly continuous contraction on each space.
+Moreover
+$\|E_M\|_{V^*\to H}\le\sqrt{1+M}$ and
+$\|D|_{E_M H}\|\le M$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm111-1:spectral-model} (the measurable
+multiplier realization);
+\par\noindent
+\mathlib{Mathlib.MeasureTheory.Integral.DominatedConvergence}
+(weighted norm convergence).
+\par\noindent
+\mathlib{InnerProductSpace.toDual} (Hilbert space representation).}
+\begin{proof}
+In the model, $(I+D)^{1/2}$ multiplies by
+$(1+\lambda)^{1/2}$, so $V$ is the stated weighted space.
+Under the area-free pivot pairing $\int g\bar v\,d\nu$,
+Cauchy--Schwarz gives the dual bound with reciprocal weight.
+For surjectivity conjugate the given conjugate-linear
+functional and apply Hilbert space representation after the
+isometry $v\mapsto(1+\lambda)^{1/2}v$ of $V$ onto $L^2(d\nu)$:
+a representing vector $h$ corresponds to
+$g=(1+\lambda)^{1/2}h$, with the same norm.
+The multiplier $\mathbf1_{\{\lambda\le M\}}$ and the heat
+multiplier have modulus at most one. For each of the
+three weighted norms, the integrand of the squared difference
+from the limiting cutoff or heat output is bounded by four
+times the integrable weighted magnitude of the input squared.
+Pointwise convergence as $M\to\infty$, or as $s$ varies,
+gives the claimed strong limits by dominated convergence.
+The upper bounds on $E_M$ and on its output under $D$
+follow by $1+\lambda\le 1+M$ and $\lambda\le M$ on its support.
+\end{proof}
+
+\begin{lemma}[Integral Minkowski for nonnegative functions]
+\label{st:fm117-1:integral-minkowski}
+Let $(I,\mu)$ and $(Y,\nu)$ be sigma-finite measure spaces
+and let $g:I\times Y\to[0,\infty]$ be product measurable.
+Fix $1\le p<\infty$. For an extended nonnegative measurable
+function $a$ on $Y$ write $\|a\|_p=(\int_Y^+ a^p\,d\nu)^{1/p}$,
+with $+\infty$ allowed. Assume
+$M=\int_I^+\|g(s,\cdot)\|_p\,d\mu(s)<\infty$.
+Then $h(y)=\int_I^+ g(s,y)\,d\mu(s)$ is measurable,
+finite $\nu$-almost everywhere and $\|h\|_p\le M$.
+The real representative equal to $h$ where it is finite and
+zero elsewhere belongs to $L^p(\nu)$ with this norm.
+\end{lemma}
+\uses{\mathlib{Measurable.lintegral_prod_right'} (slice measurability);
+\newline \mathlib{MeasureTheory.lintegral_prod} and
+\mathlib{MeasureTheory.lintegral_prod_symm} (Tonelli);
+\newline \mathlib{ENNReal.lintegral_mul_le_Lp_mul_Lq} (extended H\"older);
+\newline
+\mathlib{MeasureTheory.lintegral_iSup} (monotone convergence).}
+\begin{proof}
+The nonnegative slice integral measurability declaration applies
+to $g$ and $g^p$, with the sigma-finite factor measures in the
+corresponding order. Taking the $1/p$ power gives a measurable
+slice size. Tonelli applies in both orders to these product
+measurable integrands because both measures are sigma-finite.
+For $p=1$ it gives equality. For $p>1$ take
+$h_j=\min(h,j)\mathbf1_{Y_j}$ where the measurable
+sets $Y_j$ increase to $Y$ and have finite measure.
+The measurable weight $h_j^{p-1}$ has extended
+$L^{p/(p-1)}$ norm $\|h_j\|_p^{p-1}$, finite by the boundedness
+and finite support measure. Apply extended nonnegative
+H\"older to $g(s,\cdot)$ and this weight with exponents
+$p$ and $p/(p-1)$, conjugate since $p>1$.
+Both functions are measurable in the same measure $\nu$.
+With Tonelli on the product of $g$ and the weight this gives
+\[
+ \int^+ h_j^p\,d\nu\le \int_I^+\!\int_Y^+ g(s,y)h_j(y)^{p-1}
+                           d\nu(y)d\mu(s)
+ \le M\|h_j\|_p^{p-1}.
+\]
+If $\|h_j\|_p=0$ it is at most $M$. Otherwise divide by its
+finite positive $(p-1)$st power to obtain $\|h_j\|_p\le M$.
+The measurable sequence $h_j^p$ increases to $h^p$.
+Monotone convergence gives $\|h\|_p\le M$ for $p>1$. The set where
+$h=\infty$ must be null, since a positive measure for it would
+make $\int^+h^p\,d\nu=\infty$. Replacing $h$ by zero there
+leaves this power integral unchanged.
+\end{proof}
+
+\begin{lemma}[The Fourier representative of Euclidean heat]
+\label{st:fm117-1:gaussian-heat}
+On the Euclidean plane with Lebesgue measure, the scalar
+Friedrichs heat of $f\in C_c^\infty$ at $s>0$ has
+continuous representative $G_s*f$, with
+$G_s(y)=(4\pi s)^{-1}\exp(-|y|^2/(4s))$.
+\end{lemma}
+\uses{Theorem~\ref{sc:fourier:plancherel}(a) (complex unitary);
+Lemma~\ref{st:heat-b:calculus}(d) and
+Remark~\ref{st:heat-b:Lp-endpoints}(a) (flat heat multiplier);
+Lemmas~\ref{st:fourier:integral-plancherel} (continuous integral
+transforms) and \ref{st:xb-033:gaussian-integral} (Gaussian);
+\newline \mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm} (Fubini).}
+\begin{proof}
+Take $d=2$, $E=\mathbb C$ and Borel volume in
+Theorem~\ref{sc:fourier:plancherel}(a), including real $f$ by
+$f+i0$. Compact smooth support gives $f\in L^1\cap L^2$.
+For the Euclidean metric, trivial scalar line and connection $d$,
+the comparison constant is one. At $s>0$ the real multiplier
+$g(r)=e^{-sr}$ is continuous on $[0,\infty)$ with limit zero.
+By Lemma~\ref{st:heat-b:calculus}(d) and
+Remark~\ref{st:heat-b:Lp-endpoints}(a), with $a(\xi)=4\pi^2|\xi|^2$,
+\[
+ S_s[f]=g(-\Delta)[f],\qquad
+ \mathcal F(S_s[f])=e^{-sa}\mathcal F[f]\quad\text{in }L^2.
+\]
+Choose the continuous integral representative $\widehat f$ of
+$\mathcal F[f]$, bounded by $\|f\|_1$, by
+Lemma~\ref{st:fourier:integral-plancherel}. For $s>0$,
+Lemma~\ref{st:xb-033:gaussian-integral} on $\mathbb R^2$ with
+$b=4\pi^2s>0$ gives $e^{-sa}\in L^1$. Thus
+$e^{-sa}\widehat f\in L^1\cap L^2$, using $e^{-sa}\le1$
+for the second norm. The same integral transform lemma gives
+the continuous inverse representative. For every $x$ it equals
+\[
+ \begin{aligned}
+ \int e^{2\pi i x\cdot\xi}e^{-sa(\xi)}\widehat f(\xi)\,d\xi
+ &=\int f(y)\left(\int e^{-2\pi i(y-x)\cdot\xi}
+              e^{-4\pi^2s|\xi|^2}\,d\xi\right)dy\\
+ &=\int f(y)(4\pi s)^{-1}e^{-|x-y|^2/(4s)}\,dy .
+ \end{aligned}
+\]
+Indeed the integrand is Borel on two sigma-finite planes and
+its absolute integral is $\|f\|_1\|e^{-sa}\|_1<\infty$,
+so Fubini applies. The second equality uses the Gaussian lemma
+at frequency $y-x$, with $\pi/b=(4\pi s)^{-1}$ and
+$\pi^2/b=1/(4s)$.
+\end{proof}

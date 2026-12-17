@@ -1,0 +1,539 @@
+\begin{lemma}[Taylor formula with continuous endpoint derivatives]
+\label{st:xb-030:segment-taylor}
+Let $E$ be a real Banach space and let $q,v,w:[0,1]\to E$ be
+continuous, with $q'=v$ and $v'=w$ on $(0,1)$. Then
+\[
+ q(1)-q(0)-v(0)=\int_0^1(1-l)w(l)\,dl
+\]
+as a Bochner integral for Lebesgue measure.
+\end{lemma}
+\uses{\mathlib{ContinuousOn.intervalIntegrable_of_Icc}
+(continuous integrands);
+\newline\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le}
+(the two endpoint identities);
+\newline\mathlib{HasDerivAt.smul} (scalar product rule);
+\newline\mathlib{intervalIntegral.integral_sub}
+(linearity for integrable integrands).}
+\begin{proof}
+Extend the three functions off the closed interval for the
+interval-integral statements. Their interior derivatives are
+unaffected. The functions $v$ and $l\mapsto(1-l)w(l)$
+are continuous on $[0,1]$, so both are interval integrable,
+as is their difference. The fundamental theorem applied to
+$q$ gives $q(1)-q(0)=\int_0^1v(l)\,dl$.
+Next, $j(l)=(1-l)v(l)$ is continuous on $[0,1]$ and has
+interior derivative $j'(l)=(1-l)w(l)-v(l)$ by the scalar
+product rule. The fundamental theorem applied to $j$ gives
+\[
+ -v(0)=j(1)-j(0)
+      =\int_0^1(1-l)w(l),dl-\int_0^1v(l),dl .
+\]
+Substitute the first identity and rearrange.
+\end{proof}
+
+\begin{lemma}[Dominated convergence in a finite Lebesgue norm]
+\label{st:xb-030:dominated-lp}
+Let $(X,\mu)$ be a measure space, $E$ a finite-dimensional real
+Euclidean space and $1\le p<\infty$. Let $q_n,q:X\to E$
+be a.e.\ strongly measurable with $q_n\to q$ a.e., and
+let $d\in L^p(\mu;\mathbb R)$ with $d\ge0$ a.e. and
+$|q_n|\le d$ a.e. for each $n$. Then all $q_n$ and $q$
+represent classes in $L^p$ and $\|q_n-q\|_p\to0$.
+\end{lemma}
+\uses{\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}
+(apply to the $p$th powers of the errors).}
+\begin{proof}
+Intersect the a.e.\ convergence set, the nonnegativity set of $d$
+and the countably many domination sets. On this set, taking limits
+of the pointwise lengths gives $|q|\le d$. This bounds the integrals
+of $|q_n|^p$ and $|q|^p$ by the finite integral of $d^p$.
+On the same set,
+\[
+ |q_n-q|^p\le 2^p|d|^p,\qquad |q_n-q|^p\longrightarrow 0 .
+\]
+The errors raised to the $p$th power are a.e.\ strongly measurable
+by continuity of the norm and the power on nonnegative reals.
+The real function $2^p|d|^p$ is integrable since $d\in L^p$.
+Apply the stated dominated convergence theorem to these
+real-valued functions to get $\int |q_n-q|^p\,d\mu\to0$.
+The continuous $p$th root on $[0,\infty)$ gives the norm limit.
+\end{proof}
+
+\begin{lemma}[Forced integral Gronwall from the right endpoint]
+\label{st:xb-030:gronwall-right}
+Let $a\le b$ be real and $A,B\ge0$. Let
+$y:[a,b]\to[0,\infty)$ be continuous and $f\in L^1([a,b];\mathbb R)$
+with $f\ge0$ a.e. for restricted Lebesgue measure. If
+$y(t)\le A+\int_t^b(f(r)+By(r))\,dr$ for every $t\in[a,b]$, then
+\[
+ y(t)\le e^{B(b-t)}\left(A+\int_t^b f(r)\,dr\right)
+       \qquad(t\in[a,b]).
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:fm030-1:gronwall} (forward forcing);
+\newline\mathlib{MeasureTheory.Measure.measurePreserving_sub_left}
+(Lebesgue reflection);
+\newline\mathlib{MeasureTheory.MeasurePreserving.restrict_preimage}
+(restriction to the two intervals);
+\newline\mathlib{MeasureTheory.MeasurePreserving.integrable_comp_of_integrable}
+(pullback of the forcing);
+\newline\mathlib{MeasureTheory.MeasurePreserving.preimage_null}
+(nonnegativity a.e.);
+\newline\mathlib{intervalIntegral.integral_comp_sub_left}
+(reflecting each integral).}
+\begin{proof}
+The map $R(s)=b-s$ preserves Lebesgue measure by its translation
+and negation invariances. Since $R^{-1}([a,b])=[0,b-a]$, it also
+preserves the indicated restricted measures, by restriction
+to the measurable set $[a,b]$. Consequently, for $v(s)=y(R(s))$
+and $g(s)=f(R(s))$ on $[0,b-a]$, $v$ is continuous nonnegative.
+The pullback lemma gives integrability of $g$ from that of $f$,
+and the preimage of its exceptional set for nonnegativity is
+null, so $g\ge0$ a.e. For $0\le s\le b-a$, the substitution
+formula with endpoints $0,s$ and center $b$, for $f+By$
+extended off $[a,b]$, gives
+\[
+ v(s)\le A+\int_{b-s}^b(f(r)+By(r))\,dr
+       = A+\int_0^s(g(l)+Bv(l))\,dl .
+\]
+The forward lemma applies with $T=b-a$, including $T=0$.
+Substitute $s=b-t$ in its bound and use the same reflection
+formula for $f$.
+\end{proof}
+
+\begin{lemma}[Mollifying a bounded Lipschitz scalar]
+\label{st:xb-030:lipschitz-convolution}
+Let $q:\mathbb R^3\to\mathbb R$ satisfy
+$m\le q\le M$ and $|q(x)-q(y)|\le K|x-y|$ for all $x,y$,
+with finite real $m\le M$ and $K\ge0$.
+Let $\epsilon>0$ and $\rho:\mathbb R^3\to[0,\infty)$ be
+smooth with support in $B_\epsilon$ and Lebesgue integral one.
+Then $Q(x)=\int\rho(z)q(x-z)\,dz$ is smooth,
+$m\le Q\le M$, $|Q(x)-Q(y)|\le K|x-y|$ and
+$\sup_x|Q(x)-q(x)|\le K\epsilon$.
+\end{lemma}
+\uses{Lemma~\ref{sc:fourier:density}(c) (smoothness of convolution).}
+\begin{proof}
+The continuous bounded map $q$ is locally integrable and $\rho$
+is a mollifier with radius $\epsilon$ and dilation parameter one.
+The integrand is absolutely integrable at every $x$ since its
+absolute value is at most $\max(|m|,|M|)\rho(z)$.
+The cited lemma gives smoothness. Integrating
+$m\rho(z)\le\rho(z)q(x-z)\le M\rho(z)$ gives the value bounds.
+The two difference bounds follow from
+\[
+\begin{aligned}
+ |Q(x)-Q(y)|&\le\int\rho(z)K|x-y|\,dz=K|x-y|,\\
+ |Q(x)-q(x)|&\le\int\rho(z)K|z|\,dz\le K\epsilon ,
+\end{aligned}
+\]
+where the second line uses $|z|\le\epsilon$ on the support.
+\end{proof}
+
+\begin{lemma}[Composition and restriction of ambient smooth germs]
+\label{st:xb-030:ambient-smooth}
+Let $A\subset\mathbb R^d$, $B\subset\mathbb R^e$ and
+$C\subset\mathbb R^f$, for nonnegative integers $d,e,f$.
+A map on one of these sets is smooth in the ambient-extension
+convention if at every point it agrees on the intersection with
+an ambient open neighborhood with a smooth Euclidean map.
+If $F:A\to B$ and $G:B\to C$ are smooth in this convention,
+then $G\circ F$ is smooth in the same convention.
+For $A'\subseteq A$ and $B'\subseteq B$ with $F(A')\subseteq B'$,
+the restriction $F:A'\to B'$ is smooth in this convention.
+These assertions also hold after affine Euclidean coordinate
+changes on the source and target with affine inverses.
+\end{lemma}
+\uses{\mathlib{ContDiffAt.comp} (composition of open-set smooth maps).}
+\begin{proof}
+Fix $x\in A$, and take smooth extensions $\widetilde F$ on an
+open neighborhood $U$ of $x$ and $\widetilde G$ on an open
+neighborhood $V$ of $F(x)$. Since $\widetilde F(x)=F(x)\in V$
+and $\widetilde F$ is continuous, $U\cap\widetilde F^{-1}(V)$
+is an open neighborhood of $x$. There the composite of the two
+extensions is smooth. On the intersection with $A$, $\widetilde F$
+takes values in $B\cap V$ and $\widetilde G$ agrees with $G$
+there, so the composite extends $G\circ F$.
+For restriction the same $\widetilde F$ agrees with $F|_{A'}$
+on $U\cap A'$. If the affine maps changing the coordinates are
+$L$ on the source and $M$ on the target, use
+$M\circ\widetilde F\circ L^{-1}$ on $L(U)$, which is open
+because $L$ is an affine homeomorphism. The affine maps are
+smooth since their first derivatives are constant and their
+higher derivatives vanish.
+\end{proof}
+
+\begin{lemma}[Weak calculus in Euclidean charts]
+\label{st:fm030-1:weak-coordinates}
+Let $d\ge1$, $D,D'\subset\mathbb R^d$ be open, $m\ge0$
+an integer, and $1\le p<\infty$. Use finite-dimensional real
+Euclidean arrays, restricted Lebesgue measure and weak derivatives
+defined by integration against compact smooth tests. Use the
+sum of the $L^p$ norms of the finitely many weak spatial
+multi-index derivatives up to order $m$ for $W^{m,p}$.
+For every mollifier of Lemma~\ref{sc:fourier:density},
+interior convolution converges in $W^{m,p}$ on compactly
+contained open sets for $W^{m,p}_{\rm loc}$ functions, and in
+$C^m$ on compact subsets for $C^m$ functions.
+The compactly supported smooth functions on $D$ are dense in
+$L^p(D)$, and those on $\mathbb R^d$ are dense in
+$W^{m,p}(\mathbb R^d)$. If $u_n\to u$ and $D_i u_n\to v_i$ in local $L^p$ for all
+$i$, where each $D_i u_n$ is a weak derivative, then $D_i u=v_i$.
+
+For locally essentially bounded $u,v\in W^{1,p}_{\rm loc}(D)$
+with compatible array types, every fixed bilinear product $B$
+satisfies $D_iB(u,v)=B(D_i u,v)+B(u,D_i v)$ weakly.
+If $u\in W^{1,p}_{\rm loc}(D)$ is locally essentially bounded
+and $F$ is smooth on
+its entire Euclidean target space, then $F\circ u$ is locally
+$W^{1,p}$ with $D_i(F\circ u)=DF(u)D_i u$. For continuous local $W^{1,p}$ maps the smooth
+outer map may instead be defined on an open set containing
+the image.
+A locally Lipschitz scalar is in $W^{1,p}_{\rm loc}$, and its
+product with any $W^{1,p}_{\rm loc}$ function obeys the product
+rule. If $P:D\to D'$ is a $C^1$ diffeomorphism and
+$q\in W^{1,p}_{\rm loc}(D')$, then
+$q\circ P\in W^{1,p}_{\rm loc}(D)$ with
+$D(q\circ P)=(Dq\circ P)DP$ weakly. If also
+$P,q\in C^1\cap W^{2,p}_{\rm loc}$, then the composite
+and $P^{-1}$ are locally $W^{2,p}$ and a.e.
+\[
+\begin{aligned}
+ D^2(q\circ P)&=(D^2q\circ P)(DP,DP)+(Dq\circ P)D^2P,\\
+ D^2(P^{-1})&=-(DP\circ P^{-1})^{-1}
+    (D^2P\circ P^{-1})(D(P^{-1}),D(P^{-1})).
+\end{aligned}
+\]
+\end{lemma}
+\uses{Lemma~\ref{sc:fourier:density}(c)--(e) (mollifiers and cutoffs);
+Definition~\ref{st:fourier:conventions} (default cutoff in
+dimension $d$);
+Lemma~\ref{st:fm030-6:smooth-weak} (classical derivatives);
+\newline\mathlib{Mathlib.MeasureTheory.Function.Jacobian} (substitution);
+\newline\mathlib{Mathlib.MeasureTheory.Integral.DominatedConvergence};
+Lemma~\ref{st:cz-b:weak-lipschitz} (weak derivative and
+product with a locally Lipschitz scalar);
+\newline\mathlib{HasFDerivAt.comp};
+\newline\mathlib{Mathlib.Analysis.Calculus.FDeriv.Mul};
+\newline\mathlib{Matrix.nonsing_inv_apply} (adjugate);
+\newline\mathlib{Mathlib.Topology.UniformSpace.HeineCantor};
+Remark~\ref{st:fourier:bg-integration}(a) ($L^p$ convergence gives
+a subsequence converging a.e.).}
+\begin{proof}
+For interior convergence, choose a bounded interior open
+neighborhood of the compact set, whose closure lies in $D$.
+Each $D^\alpha u$ for $|\alpha|\le m$ is in $L^p$ on that
+neighborhood and can be extended by zero as an $L^p$ function.
+For $\varepsilon>0$ with $r_\rho\varepsilon$ below the
+distance of the compact set from the neighborhood complement,
+all convolution samples there lie inside the neighborhood.
+Iterating Lemma~\ref{sc:fourier:density}(d) identifies
+$D^\alpha(\rho_\varepsilon*u)$ with the convolution of the
+zero-extended class of $D^\alpha u$ there. The extension
+is in $L^p(\mathbb R^d)$, so item (c) gives convergence
+in that norm and hence on the compact set. For $C^m$ input apply
+Lemma~\ref{st:fm030-6:smooth-weak} on $D$ at order $m$ to
+identify each classical partial with its weak derivative.
+For a continuous derivative of order at most $m$,
+uniform continuity on the larger compact neighborhood and
+the fact that the mollifier has unit mass give uniform
+convergence as its support shrinks.
+For density in $L^p(D)$ truncate first to
+$K_j=\{|x|\le j,\ \operatorname{dist}(x,D^c)\ge1/j\}\subset D$.
+Use distance $+\infty$ when $D^c=\varnothing$. Since
+$\bigcup_j K_j=D$, domination by $|u|^p$ gives convergence.
+Convolve the zero extension of each truncation using item (c),
+with support radius less than $1/(2j)$ and $L^p$ error less than
+$1/j$. The approximants are compactly supported in $D$.
+For density in whole-space $W^{m,p}$ use the default compact
+smooth $\chi$ of Definition~\ref{st:fourier:conventions},
+equal to one on $B_1$ and zero outside $\overline B_2$ in
+dimension $d$. Multiply by $\chi(x/R)$ for $R\ge1$.
+Iterate Lemma~\ref{sc:fourier:density}(e) to expand each
+derivative of this product by the multi-index Leibniz rule.
+For the error without a cutoff derivative use the $L^p$ tail
+of $D^\alpha u$ beyond $B_R$ times $1+\|\chi\|_\infty$.
+For the other terms use the corresponding tails of lower
+derivatives times the derivative bounds for $\chi$ and
+$R^{-j}\le1$. These finitely many tails go to zero.
+The cutoff product and its derivatives have compact essential
+support and belong to $L^p(\mathbb R^d)$. Now convolve with
+positive dilation parameters tending to zero. Item (c)
+keeps the smooth approximants compactly supported, and
+items (c),(d) give convergence of all the indicated derivatives.
+Closure follows by passing to the limit in
+$\int D_i u_n\,\varphi=-\int u_n D_i\varphi$ for compact
+smooth $\varphi$. H\"older on the finite-measure support
+justifies both limits even for $p=1$.
+
+For bounded local $W^{1,p}$ factors convolve on a compactly
+contained neighborhood. Their local supremum bounds are uniform.
+Take a sequence of positive radii tending to zero. On the bounded
+neighborhood the restricted Lebesgue measure applies, and the
+mollifications converge in $L^p$ as just shown. The subsequence
+assertion of Remark~\ref{st:fourier:bg-integration}(a) gives
+a.e. convergence for the combined finite array of the two factors;
+the derivatives still converge in $L^p$. In the undifferentiated product, change one factor at a
+time and bound the other in supremum norm to get local
+$L^p$ convergence. In each differentiated product, the
+error from changing the differentiated factor goes to
+zero in $L^p$ by the supremum bound. The error from changing only the
+undifferentiated factor goes to zero by dominated convergence against
+the $p$th power of the limiting derivative. This proves the weak
+product rule by closure. For composition use the same
+subsequence for the single input $u$, and the ordinary chain
+rule on the mollifications. Their values and those of $u$
+a.e. lie in a fixed closed ball, compact in the Euclidean
+target. On this ball $F$ and $DF$ are bounded. Thus $F(u_j)$
+converges a.e. by continuity and in $L^p$ by domination on
+the bounded neighborhood. The derivative difference is the sum of
+$DF(u_j)(Du_j-Du)$ and $(DF(u_j)-DF(u))Du$.
+The first tends to zero in $L^p$ by uniform boundedness of
+$DF$, and the second by dominated convergence against
+$|Du|^p$. Thus the weak closure gives the chain rule. In the case of continuous
+inner maps the mollifications converge uniformly on compact sets,
+so the ranges on each compact subset eventually lie in a compact
+neighborhood of the original range in the open domain of $F$.
+For the locally Lipschitz scalar $a$ apply
+Lemma~\ref{st:cz-b:weak-lipschitz} on $D$, first with
+the constant one and then with the given local $W^{1,p}$
+factor. The constant belongs to that space since it has
+zero derivatives and compact sets have finite measure.
+The targets are real Euclidean spaces and the weak tests,
+measure and exponent $1\le p<\infty$ agree. This gives
+both assertions, with no boundedness condition on the
+second factor.
+
+For an interior compact set $K\subset D$, $P(K)\Subset D'$ and
+the determinant of $D(P^{-1})$ is bounded on $P(K)$.
+Choose an open $U$ with $P(K)\subset U\Subset D'$ and
+approximations $q_j$ by interior convolution converging
+in $W^{1,p}(U)$. Substitution on $K$ yields
+\[
+ \|(q_j-q)\circ P\|_{L^p(K)}+
+ \|(Dq_j-Dq)\circ P\|_{L^p(K)}
+ \le C_K\|q_j-q\|_{W^{1,p}(U)},
+\]
+with $C_K$ independent of $j$. Indeed, apply
+the nonnegative substitution formula to $P^{-1}$ on the
+compact measurable set $P(K)$ with the restricted ordinary
+derivatives. The density is bounded by the supremum of
+$|\det D(P^{-1})|$ there. Taking indicators shows also
+that changing a representative on a null set has no effect. With $DP$ bounded on $K$, the classical chain rule
+passes to the weak first-order formula. Apply that formula also
+to each entry of $Dq$ if $q$ is locally $W^{2,p}$, and differentiate
+the product using the continuous locally bounded factors $DP$
+and $Dq\circ P$. For the inverse, first apply the first-order rule
+to $DP\circ P^{-1}$, using that $P^{-1}$ is already $C^1$.
+On each compact set its range is in the invertible matrices.
+The adjugate formula is smooth on the open set of
+invertible matrices. Apply the continuous-input first-order
+chain rule already proved to this inverse map. Differentiating
+$A A^{-1}=I$ in direction $H$ and multiplying by $A^{-1}$
+gives $D(A^{-1})[H]=-A^{-1}HA^{-1}$. This gives the claimed formula for the derivative of
+$D(P^{-1})=(DP\circ P^{-1})^{-1}$. These local statements exhaust
+the open domains.
+\end{proof}
+
+\begin{lemma}[Integral Minkowski with a measurable envelope]
+\label{st:fm030-1:minkowski}
+Let $d\ge1$, let $I\subset\mathbb R$ and $U\subset\mathbb R^d$
+be Lebesgue measurable and equip them with restricted Lebesgue
+measures. Let $1\le p<\infty$ and $F:I\times U\to[0,\infty]$
+be measurable for the completion of their product measure.
+Use the extended norm $(\int_U F(t,x)^p\,dx)^{1/p}$ for a.e. $t$.
+If $A=\int_I\|F(t,\cdot)\|_{L^p(U)}\,dt<\infty$,
+then $H(x)=\int_I F(t,x)\,dt$, defined a.e. by Tonelli,
+represents an $L^p(U)$ class with norm at most $A$.
+\end{lemma}
+\uses{\mathlib{BorelSpace.countablyGenerated} and
+\mathlib{MeasureTheory.NullMeasurable.aemeasurable}
+(measurable representatives),
+\mathlib{MeasureTheory.lintegral_prod} and
+\mathlib{MeasureTheory.lintegral_prod_symm} (Tonelli),
+\mathlib{Measurable.lintegral_prod_left'} and
+\mathlib{Measurable.lintegral_prod_right'} (slice integrals),
+\mathlib{ENNReal.lintegral_mul_le_Lp_mul_Lq} (H\"older),
+\newline\mathlib{MeasureTheory.lintegral_iSup_ae} (monotone convergence).}
+\begin{proof}
+Both restricted measures are $\sigma$-finite by exhaustion with
+bounded sets. The Borel structure on $[0,\infty]$ is countably
+generated by second countability. Thus completion measurability
+gives null measurability for the product, hence a product-measurable
+representative by the two cited declarations. Work with this
+representative. Applying Tonelli in both orders to the indicator
+of a measurable null cover of the exceptional set shows that
+the two original sections agree with the chosen ones almost
+everywhere for almost every outer variable in each order.
+In particular the chosen integrals of $F^p$ in space and $F$
+in time are measurable functions of the remaining variable and
+represent the required classes.
+For $p=1$ it gives $\int_U H=A$, including the case of
+null $I$ or $U$. For $p>1$ let $H_j=\min(H,j)$ on
+$B_j\cap U$ and zero elsewhere, with $j\ge1$.
+Set $Z=H_j^{p-1}$, so for $p'=p/(p-1)$,
+$\int_U |Z|^{p'}=\int_U H_j^p\le j^p|B_j|$.
+For a.e. $t$ the slice $F(t,\cdot)$ has finite $L^p$ norm
+by the assumption on $A$. With nonnegative extended products
+using $0\cdot\infty=0$, Tonelli and H\"older give
+\[
+ \|H_j\|_p^p\le\int_U HZ
+ =\int_I\int_U F(t,x)Z(x)\,dx\,dt
+ \le A\|H_j\|_p^{p-1}.
+\]
+If $\|H_j\|_p>0$ divide by its $(p-1)$st power, and if
+it is zero the bound is automatic. Since $H_j^p\uparrow H^p$,
+monotone convergence gives the result.
+\end{proof}
+
+\begin{lemma}[Weak subsequences on Euclidean domains]
+\label{st:fm030-1:weak-limit}
+Let $d,m\ge1$, let $U\subset\mathbb R^d$ be open with
+restricted Lebesgue measure, and let $1<p<\infty$,
+$p'=p/(p-1)$. For every norm-bounded sequence
+$(F_n)_{n\ge1}$ in $L^p(U;\mathbb R^m)$ with the Euclidean
+pointwise norm, there are a strictly increasing map
+$\nu:\mathbb N_{\ge1}\to\mathbb N_{\ge1}$ and
+$F\in L^p(U;\mathbb R^m)$ such that
+\[
+ \int_U F_{\nu(n)}\cdot Z\longrightarrow\int_U F\cdot Z
+    \quad(Z\in L^{p'}(U;\mathbb R^m)),\qquad
+ \|F\|_p\le\liminf_n\|F_n\|_p .
+\]
+The integrals against all $Z\in C_c^\infty(U;\mathbb R^m)$
+determine this class uniquely.
+\end{lemma}
+\uses{Lemma~\ref{st:fm011-1:borel} (Borel version),
+Lemma~\ref{st:fm154-1:weak-Lp} (weak compactness on the whole space),
+\mathlib{Mathlib.MeasureTheory.Integral.MeanInequalities}
+(H\"older for the pairings),
+Lemma~\ref{st:fm030-1:weak-coordinates} (test density).}
+\begin{proof}
+Put $C=\liminf_n\|F_n\|_p$, finite by boundedness.
+For each $j\ge1$, take a tail whose infimum is at least
+$C-1/j$ and whose first index exceeds the previous choice.
+Since the infimum of every tail is at most $C$, this tail
+contains an index $n_j$ with $\|F_{n_j}\|_p<C+1/j$.
+Thus $\|F_{n_j}\|_p\to C$.
+
+For $r=p,p'$ and a class on $U$, extend a measurable
+representative by zero to $\mathbb R^d$, denoting this
+operation by $E$. The open set $U$ is Borel. Extension by zero is Lebesgue measurable by the two
+measurable pieces, and restricted null sets in $U$ are ambient
+null sets. For the Borel version on the whole space take the
+representative of Lemma~\ref{st:fm011-1:borel}, multiplying by
+$\mathbf 1_U$ to keep the value zero on the complement. The integral of the $r$-th power of the extended
+length is its integral on $U$, giving an isometry of classes.
+Apply Lemma~\ref{st:fm154-1:weak-Lp} to $E F_{n_j}$ to obtain
+a weakly convergent subsequence with limit $G$. Its norms still
+converge to $C$, hence $\|G\|_p\le C$ by the same lemma.
+Composing the two increasing index maps (shifting by one if the
+sequence starts at zero) gives $\nu$. Take $F=G|_U$ with
+$\|F\|_p\le\|G\|_p$ by restriction.
+
+For $Z\in L^{p'}(U;\mathbb R^m)$ the map
+$W\mapsto\int_{\mathbb R^d}W\cdot EZ$ is a bounded real
+linear functional by H\"older, of norm at most $\|Z\|_{p'}$.
+Since $EZ$ vanishes outside $U$, testing convergence by
+this functional gives exactly the convergence asserted on $U$.
+If two classes have equal integrals on compact smooth
+tests, use Lemma~\ref{st:fm030-1:weak-coordinates} on the open
+$U$ with target $\mathbb R^m$ and $1<p'<\infty$ to approximate
+each $Z$ by compact smooth $Z_j$ in $L^{p'}$. For the difference
+$D$ of the two classes, $|\int D\cdot(Z-Z_j)|\le
+\|D\|_p\|Z-Z_j\|_{p'}\to0$, so $D$ pairs to zero
+against every $L^{p'}$ test. Use $|D|^{p-2}D$ with zero value
+when $D=0$, which lies in $L^{p'}$ since $(p-1)p'=p$.
+The pairing is $\|D\|_p^p$, so the classes agree.
+\end{proof}
+
+\begin{lemma}[Weak derivatives along translated segments]
+\label{st:fm030-1:segment-quotient}
+Let $d\ge1$, $U\subset\mathbb R^d$ be open, $E$ be a
+finite-dimensional real inner-product space, and $e_i$ the
+$i$th unit vector for $1\le i\le d$. Use Lebesgue measure and
+the inner-product norm of $E$. For real $h\ne0$ and an
+$E$-valued Lebesgue class $q$ on $U$, define
+$\Delta_h q(x)=(q(x+he_i)-q(x))/h$ on
+$\{x\in U:x+he_i\in U\}$ as a Lebesgue class. For $s>0$ let
+$U_s=\{x\in U:\operatorname{dist}(x,U^c)>s\}$ with
+distance $+\infty$ to the empty set. If $0<|h|<s$,
+$1\le p<\infty$, and $q\in W^{1,p}_{\rm loc}(U;E)$ with
+$D_iq\in L^p(U;E)$, then on $U_s$, a.e. and in $L^p$,
+\[
+ \Delta_h q=\int_0^1D_iq(\cdot+the_i)\,dt,\qquad
+ \|\Delta_h q\|_{L^p(U_s)}\le\|D_iq\|_{L^p(U)} .
+\]
+The $E$-valued integral is defined a.e. by absolute
+integrability. For $q\in L^1_{\rm loc}(U;E)$,
+$\Delta_hq$ converges to $D_iq$ tested against each
+$\varphi\in C_c^\infty(U;\mathbb R)$, as $h\to0$ with
+$0<|h|<\operatorname{dist}(\operatorname{supp}\varphi,U^c)$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm030-1:weak-coordinates} (local smoothing);
+Lemma~\ref{st:fm030-1:minkowski};
+\newline\mathlib{Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus};
+\newline\mathlib{Mathlib.MeasureTheory.Function.Jacobian}
+(translations, determinant one);
+\newline\mathlib{Mathlib.MeasureTheory.Integral.Bochner.Basic}
+(norm of integral bounded by integral of norm);
+\newline\mathlib{Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable}
+(Borel representatives).}
+\begin{proof}
+On a compact $K\subset U_s$, the union of the segments
+$x+[0,1]he_i$ is compactly contained in $U$. Choose a
+relatively compact open neighborhood $V$ of it in $U$. Use
+Borel representatives of $q,D_iq$. Translations preserve null
+sets, and composition with $(t,x)\mapsto x+the_i$ is Borel.
+By Lemma~\ref{st:fm030-1:weak-coordinates} with order one
+and exponent $p$, the mollifications of the local $W^{1,p}$
+input converge in $W^{1,p}(V)$, using orthonormal coordinates
+on $E$. For the smooth maps the identity follows by integrating
+$\frac{d}{dt}q(x+the_i)=hD_iq(x+the_i)$. In $L^p(K)$ the
+left side passes to the limit by translation and local
+$L^p$ convergence on $V$, with error at most
+$2|h|^{-1}\|q_\epsilon-q\|_{L^p(V)}$. The right-side error is bounded
+by $\|D_iq_\epsilon-D_iq\|_{L^p(V)}$ by substitution
+under translation and Lemma~\ref{st:fm030-1:minkowski}.
+Exhaust $U_s$ by a countable increasing sequence of compact
+sets to get the identity a.e. For the global bound, the
+slice norms of $|D_iq(x+the_i)|$ on $U_s$ are bounded
+by $\|D_iq\|_{L^p(U)}$ for all $t$. Use a Borel
+representative of $D_iq$ and apply the same mixed-integral
+inequality globally to the absolute value. It makes the
+absolute integral finite a.e. in $x$ and bounds the
+$L^p$ norm of the vector integral. For a compact smooth test $\varphi$,
+translation yields
+$\int\Delta_h q\,\varphi=\int q(\varphi(\cdot-he_i)-\varphi)/h$.
+The last quotient converges uniformly to $-D_i\varphi$
+and is supported on one compact set in $U$ for small $h$.
+Local integrability passes the test integral to the limit.
+\end{proof}
+
+\begin{lemma}[Gronwall for an integrable forcing]
+\label{st:fm030-1:gronwall}
+Let $T,A,B$ be nonnegative reals, let
+$b\in L^1([0,T];\mathbb R)$ for restricted Lebesgue measure
+with $b\ge0$ a.e., and let $y:[0,T]\to[0,\infty)$ be
+continuous. If for every $t\in[0,T]$ one has
+$y(t)\le A+\int_0^t(b(s)+By(s))\,ds$, then for every
+$t\in[0,T]$,
+$y(t)\le e^{Bt}(A+\int_0^t b(s)\,ds)$.
+\end{lemma}
+\uses{\mathlib{Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus}
+(fundamental theorem for continuous integrands);
+\newline\mathlib{Real.hasDerivAt_exp};
+\newline\mathlib{antitoneOn_of_deriv_nonpos}
+(on the convex interval $[0,t]$).}
+\begin{proof}
+Fix $t\in[0,T]$. If $t=0$ the hypothesis gives $y(0)\le A$,
+including $T=0$. Otherwise put $C=A+\int_0^t b(s)\,ds$ and
+$z(s)=C+B\int_0^s y(l)\,dl$ for $0\le s\le t$.
+The nonnegativity of $b$ gives $y(s)\le z(s)$ on that
+interval. The integral of $y$ is finite and continuous by
+continuity on $[0,t]$, and $z'(s)=By(s)$ for $0<s<t$ by the
+fundamental theorem. The continuous function $e^{-Bs}z(s)$
+has derivative $B e^{-Bs}(y(s)-z(s))\le0$ on $(0,t)$.
+The mean-value theorem gives $e^{-Bt}z(t)\le z(0)=C$.
+Since $y(t)\le z(t)$, this gives the bound.
+\end{proof}

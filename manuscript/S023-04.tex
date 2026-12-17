@@ -1,0 +1,496 @@
+\subsection{Interior smoothing in the flat buffer with low constants}
+\label{sc:paracont:flat-buffer}
+
+\begin{definition}[Backward cylinders and local energies]
+\label{st:paracont-b:cylinders}
+Fix $t_*\in\mathbb R$, $y_*\in\mathbb R^2$. For real $\rho>0$
+set $B_\rho=\{y\in\mathbb R^2:|y-y_*|<\rho\}$ and
+$Q_\rho=(t_*-\rho^2,t_*]\times B_\rho$. For an open set
+$G\subset\mathbb R\times\mathbb R^2$ and
+$h\in C^\infty(G;\mathbb R)$, use these quantities at radii
+with $\overline Q_\rho\subset G$. Let $D=D_y$. For integers
+$m\ge0$ and $t\in[t_*-\rho^2,t_*]$ set
+\[
+ \|h(t)\|_{H^m(B_\rho)}^2
+  =\sum_{|\alpha|\le m}\int_{B_\rho}|D^\alpha h(t,y)|^2\,dy,
+ \qquad
+ |D^mh|^2=\sum_{|\alpha|=m}|D^\alpha h|^2 .
+\]
+Each multi-index is counted once. Use Lebesgue measure in
+space and time, and put
+\[
+ \begin{aligned}
+ \|h\|_{L^2(Q_\rho)}^2
+  &=\int_{t_*-\rho^2}^{t_*}\int_{B_\rho}|h(t,y)|^2\,dy\,dt,\\
+ I_m(\rho;h)
+  &=\int_{t_*-\rho^2}^{t_*}\|h(t)\|_{H^m(B_\rho)}^2\,dt,\\
+ E_m(\rho;h)
+  &=\sup_{t_*-\rho^2<t\le t_*}\|h(t)\|_{H^m(B_\rho)}^2
+       +I_{m+1}(\rho;h).
+ \end{aligned}
+\]
+They are finite on the stated domain of radii, and $E_m,I_m$
+are nondecreasing there. Also $I_{m+1}(\rho;h)\le E_m(\rho;h)$.
+The time supremum in $E_m$ has the same value over the closed
+interval $[t_*-\rho^2,t_*]$.
+\end{definition}
+\uses{Remark~\ref{st:paracont-a:background}(A5),(A6),(A9)
+(product volume, dominated convergence, compactness and
+finite nonnegative integrals).}
+\begin{proof}
+By \mathlib{closure_prod_eq}, \mathlib{closure_Ioc} with
+$t_*-\rho^2<t_*$ and \mathlib{closure_ball} with $\rho\ne0$,
+the closure is $[t_*-\rho^2,t_*]\times\overline B_\rho$.
+It lies in $G$, contains $(t_*,y_*)$ and is compact by (A6).
+For each $\alpha$, continuity of $|D^\alpha h|^2$ gives a
+finite maximum $M_\alpha$ on this closure by (A6). Put
+$J=[t_*-\rho^2,t_*]$. The integrands are Borel and nonnegative.
+The ball lies in the product of the two closed intervals of
+radius $\rho$ about the coordinates of $y_*$. With the two
+sigma-finite line volumes in (A5), \mathlib{Real.volume_Icc},
+\mathlib{MeasureTheory.Measure.prod_prod} and
+\mathlib{MeasureTheory.measure_mono} give $|B_\rho|\le4\rho^2$.
+Define $u_\alpha$ to be $|D^\alpha h|^2$ on $J\times B_\rho$
+and zero elsewhere. This function is Borel on the product
+since the restriction is continuous on a Borel set. Use (A5)
+with line and plane Borel volumes, sigma-finite by exhaustion
+by finite boxes. Thus $t\mapsto\int^{\!-}u_\alpha(t,y)\,dy$
+is measurable. By (A9) with majorant
+$M_\alpha\mathbf1_{B_\rho}$ this integral is at most
+$4\rho^2 M_\alpha$ for every $t$, and its real value is
+the Bochner integral. By the finite-sum identity of (A9),
+for $t\in J$ the embedding of the squared slice norm is
+\[
+ \sum_{|\alpha|\le m}\int^{\!-}u_\alpha(t,y)\,dy
+ =\int^{\!-}\sum_{|\alpha|\le m}u_\alpha(t,y)\,dy .
+\]
+For any sequence of times in the closed interval tending
+to $t$ in that interval, the $\alpha$ slice integrands
+extended by zero outside $B_\rho$ converge pointwise by
+continuity and are dominated by the integrable
+$M_\alpha\mathbf 1_{B_\rho}$. Dominated convergence, (A5),
+and the finite multi-index sum give continuity of the
+squared slice norm on the closed interval. Its supremum is
+bounded by $4\rho^2\sum_{|\alpha|\le m}M_\alpha$.
+Applying (A9) on $J$ with this constant bound gives
+$I_m(\rho;h)\le4\rho^4\sum_{|\alpha|\le m}M_\alpha$ since
+$|J|=\rho^2$ and the endpoints are null by
+\mathlib{Real.volume_Icc} on singletons. This covers the
+space-time norm at $m=0$ and the integral in $E_m$ at
+order $m+1$. The value at
+$t_*-\rho^2$ is the limit of values at times above it, so
+adjoining that endpoint does not change the supremum.
+For $\rho\le\sigma$, both the time
+interval and the ball at radius $\rho$ are contained in
+those at radius $\sigma$; integrate the squared derivatives
+over nested domains and take suprema over nested time sets.
+Finally the supremum term of $E_m$ is nonnegative, giving
+the asserted bound on $I_{m+1}$.
+\end{proof}
+
+\begin{lemma}[Removal of the larger top norm]
+\label{st:paracont-b:iteration}
+Let $\rho_a,\rho_b,N,\delta,K,I$ be real with
+$0<\rho_a<\rho_b$, $N\ge0$, $0<\delta\le2^{-N-1}$, $K,I\ge0$.
+Let $E:[\rho_a,\rho_b]\to[0,\infty)$ be real valued and
+nondecreasing. If
+\[
+ E(\rho)\le\delta E(\sigma)+K(\sigma-\rho)^{-N}I
+ \qquad(\rho_a\le\rho<\sigma\le\rho_b),
+\]
+then $E(\rho_a)\le2^{N+1}K(\rho_b-\rho_a)^{-N}I$.
+\end{lemma}
+\uses{Mathlib's positive real power laws and geometric series,
+as specified below.}
+\begin{proof}
+Put $d=\rho_b-\rho_a>0$ and $\rho_j=\rho_b-d2^{-j}$
+for integers $j\ge0$. Then $\rho_0=\rho_a$ and
+$\rho_{j+1}-\rho_j=d2^{-j-1}>0$. By induction on $J\ge0$,
+\[
+ E(\rho_a)\le
+   \delta^J E(\rho_J)+ Kd^{-N}I
+                          \sum_{j=0}^{J-1}\delta^j2^{N(j+1)} .
+\]
+For $J=0$ the sum is empty and the estimate is equality.
+In the induction step apply the premise to
+$(\rho_J,\rho_{J+1})$ in the first term, using
+$(d2^{-J-1})^{-N}=d^{-N}2^{N(J+1)}$.
+This uses the positive-base multiplication and exponent
+laws in \mathlib{Mathlib.Analysis.SpecialFunctions.Pow.Real}.
+Each summand equals $2^N(\delta 2^N)^j\le 2^N2^{-j}$,
+and the finite sum of $2^{-j}$ is at most two by
+\mathlib{sum_geometric_two_le}. Also
+$0\le\delta^J E(\rho_J)\le\delta^J E(\rho_b)$ by monotonicity.
+The latter tends to zero by
+\mathlib{tendsto_pow_atTop_nhds_zero_of_lt_one} since
+$0<\delta\le1/2$ and $E(\rho_b)$ is real and finite.
+Taking the limit in the upper bound proves the claim.
+\end{proof}
+
+\begin{lemma}[Cutoffs on nested balls and intervals]
+\label{st:fm023-3:cutoffs}
+There are numerical constants $c_k$ for $k\in\mathbb N$ with
+the following properties.
+\begin{enumerate}
+\item[(a)] For $y_*\in\mathbb R^2$ and $0<a<b$, there is
+$\zeta\in C_c^\infty(\mathbb R^2;\mathbb R)$ with values in
+$[0,1]$, equal to one on $\overline B_a(y_*)$, supported in
+$\overline B_b(y_*)$, and $|D^\nu\zeta|\le c_{|\nu|}(b-a)^{-|\nu|}$
+for every spatial multi-index $\nu$.
+\item[(b)] For $t_0<t_1$ there is $\tau\in C^\infty(\mathbb R;\mathbb R)$
+with values in $[0,1]$, zero for $t\le t_0$, one for $t\ge t_1$,
+and $|\tau'|\le c_1/(t_1-t_0)$.
+\end{enumerate}
+\end{lemma}
+\uses{Mathlib's smooth transition and derivative calculus,
+as specified below.}
+\begin{proof}
+Let $S=\mathrm{Real.smoothTransition}$. It is smooth, lies
+in $[0,1]$, is zero on $(-\infty,0]$, and is one on $[1,\infty)$
+by the following module.
+\par{\small\mathlib{Mathlib.Analysis.SpecialFunctions.SmoothTransition}.}
+For every $j\ge1$
+the derivative $S^{(j)}$ vanishes outside $[0,1]$ and is
+bounded on $[0,1]$ by continuity and compactness
+(\mathlib{IsCompact.exists_isMaxOn}, applied to $|S^{(j)}|$).
+Use $\tau(t)=S((t-t_0)/(t_1-t_0))$ for (b). For (a) set
+$u(y)=(b^2-|y-y_*|^2)/(b^2-a^2)$ and $\zeta=S\circ u$.
+The stated support and values follow from $u\le0$ when
+$|y-y_*|\ge b$ and $u\ge1$ when $|y-y_*|\le a$.
+On $0\le u\le1$,
+\[
+ |Du|\le\frac{2b}{(b-a)(b+a)}\le\frac{2}{b-a},
+ \qquad |\partial_{ij}u|\le\frac{2}{(b-a)^2}.
+\]
+All higher derivatives of $u$ vanish. Use \mathlib{HasFDerivAt.mul} and \mathlib{HasFDerivAt.comp}
+on coordinate lines. At positive order $k$, each product and
+chain rule term is $S^{(j)}(u)$ times
+$j$ derivatives of $u$ of orders one or two summing to $k$.
+Indeed differentiating either adds a first derivative of $u$
+and replaces $S^{(j)}$ by $S^{(j+1)}$, or raises one existing
+order by one. This proves the claimed bound on the annulus,
+and all terms vanish off it. The order zero estimate uses
+$0\le\zeta\le1$.
+\end{proof}
+
+\begin{lemma}[Localized Sobolev evaluation]
+\label{st:fm023-3:local-embedding}
+For $0<\rho<\sigma$ and $\beta\in\mathbb N^2$ there is
+$C=C(\beta,\sigma-\rho)$ such that for every $y_*\in\mathbb R^2$
+and scalar $h$ smooth near $\overline B_\sigma(y_*)$,
+\[
+ \sup_{B_\rho(y_*)}|D^\beta h|
+   \le C\|h\|_{H^{|\beta|+2}(B_\sigma(y_*))}.
+\]
+Use the real derivative square sum of
+Definition~\ref{st:paracont-b:cylinders} for the local norm.
+\end{lemma}
+\uses{Lemma~\ref{st:fm023-3:cutoffs}(a) (spatial cutoff);
+Definition~\ref{st:paracont-b:cylinders} (slice norm);
+Lemma~\ref{st:paracont-b:sobolev-identification}(a) (plane norm);
+Proposition~\ref{sc:fourier:embedding}(a) (evaluation).}
+\begin{proof}
+For the slice norm regard $h$ as constant in time on the
+product of $\mathbb R$ and its open spatial neighbourhood.
+Then $\sigma$ is an admissible radius in the cylinder
+definition for any top time, and the norm is the same at
+every time, including the bottom trace.
+Use (a) of the cutoff lemma with radii $\rho,(\rho+\sigma)/2$.
+The product $\zeta h$ extends smoothly by zero to the plane
+since the support of $\zeta$ is contained in $B_\sigma$.
+For $|\alpha|\le|\beta|+2$, the product formula
+\[
+ D^\alpha(\zeta h)=
+   \sum_{\nu\le\alpha}\binom\alpha\nu D^\nu\zeta\,D^{\alpha-\nu}h
+\]
+bounds its $L^2$ norm by a finite sum of the indicated
+slice norms multiplied by the cutoff bounds. Hence
+$v=D^\beta(\zeta h)$ is smooth with compact support and has
+integer norm of order two at most
+$C\|h\|_{H^{|\beta|+2}(B_\sigma)}$. Each $\alpha$ with
+$|\alpha|\le2$ contributes $D^{\alpha+\beta}(\zeta h)$ once.
+Lemma~\ref{st:paracont-b:sobolev-identification}(a) for one
+real component gives $v\in H^2$ and $\|[v]\|_{H^2}\le3\|v\|_2$,
+with $\|v\|_2$ here the integer Sobolev norm.
+Apply Proposition~\ref{sc:fourier:embedding}(a) with
+$d=2$, $s=2>2/2$ and $E=\mathbb R$. Its constant $c_{2,2}$,
+defined by the extended integral there, is finite. The smooth
+$v$ is the unique continuous representative and equals
+$D^\beta h$ on $B_\rho$, giving the estimate.
+\end{proof}
+
+\begin{lemma}[Localized tame bounds for the flat coefficients]
+\label{st:paracont-b:local-commutator}
+For $p\in\mathbb R^2$ set $A(p)=I-p\otimes p/(1+|p|^2)$ and
+$b(p)=\sqrt{1+|p|^2}-1$. For every $m\in\mathbb N$ and $B\ge0$
+there is $C_{m,B}\ge0$ such that for every $y_*\in\mathbb R^2$,
+$0<\rho<\sigma$, and scalar $h_0$ smooth near $\overline B_\sigma(y_*)$
+with $|h_0|+|Dh_0|+|D^2h_0|\le B$ on $B_\sigma(y_*)$, one has
+for every $|\alpha|\le m$ and $i,j\in\{1,2\}$,
+\[
+ \begin{aligned}
+ &\|[D^\alpha,A^{ij}(Dh_0)]D_iD_jh_0\|_{L^2(B_\rho)}
+     +\|D^\alpha(b(Dh_0))\|_{L^2(B_\rho)}\\
+ &\qquad\le C_{m,B}\bigl(1+(\sigma-\rho)^{-1}\bigr)^{2m+3}
+                  \|h_0\|_{H^{m+1}(B_\sigma)} .
+ \end{aligned}
+\]
+Here balls are centered at $y_*$, the integer norm is that of
+Definition~\ref{st:paracont-b:cylinders}, $|D^2h_0|$ is the
+Euclidean norm of the ordered Hessian entries, and
+$[D^\alpha,a]v=D^\alpha(av)-aD^\alpha v$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm023-3:cutoffs}(a) (spatial cutoff);
+Lemma~\ref{st:fm023-2:power-derivatives} (flat coefficient derivatives);
+Lemmas~\ref{sc:paracont:gn}(a), \ref{st:paracont-a:holder}
+(interpolation and products);
+Proposition~\ref{sc:paracont:tame-product}(b) (smooth commutator);
+Lemma~\ref{st:paracont-b:sobolev-identification}(a) (plane norm);
+Remark~\ref{st:paracont-a:background}(A5)
+(convex-set estimate, products, chain rule and real powers);
+Definitions~\ref{st:paracont-a:interp-notation}(i),(ii)
+(ordered arrays and real Sobolev classes),
+\ref{st:fm023-2:norms} (plane integer norms) and
+\ref{st:paracont-b:cylinders} (slice norm).}
+\begin{proof}
+\emph{1. Extension and coefficient bounds.} Choose $\zeta$
+from Lemma~\ref{st:fm023-3:cutoffs}(a) with radii
+$\rho,(\rho+\sigma)/2$. Extend $h=\zeta h_0$ by zero.
+Its support is compact in $B_\sigma$ and it equals $h_0$
+on $B_\rho$. By the product formula, with
+$\Theta=1+(\sigma-\rho)^{-1}$,
+\[
+ \begin{aligned}
+ \|Dh\|_\infty&\le C B\Theta,&
+ \|D^2h\|_\infty&\le C B\Theta^2,&
+ \|h\|_{m+1}&\le C_m\Theta^{m+1}\|h_0\|_{H^{m+1}(B_\sigma)} .
+ \end{aligned}
+\]
+Indeed each derivative of the cutoff of order $k$ costs
+at most $2^kc_k\Theta^k$ and each derivative of $h_0$ is
+integrated only over $B_\sigma$ in the last bound.
+To use the cylinder slice norm, extend $h_0$ constantly in
+time over its open spatial neighbourhood of $\overline B_\sigma$.
+Its $\sigma$ cylinder is then admissible at every top time.
+All plane integer norms in this proof use
+Definition~\ref{st:fm023-2:norms}. The arrays $D^k$ on the
+plane, including $D^2h$, use ordered slots as in
+Definition~\ref{st:paracont-a:interp-notation}(i).
+
+Each scalar entry $G$ of $A-I$, or $G=b$, vanishes at zero.
+It is smooth by (A5) since the powers $-1,1/2$ of the
+polynomial $1+|p|^2$ have positive base everywhere.
+For derivatives of positive order $n$, apply
+Lemma~\ref{st:fm023-2:power-derivatives} with exponent $1$ to
+$b=\langle p\rangle-1$. It gives a bound
+$C_n\langle p\rangle^{1-n}\le C_n$. For $A-I$ each entry
+is $-p_ip_j\langle p\rangle^{-2}$. A term with $a\le2$
+derivatives on the polynomial is bounded by
+$C_n\langle p\rangle^{2-a}\langle p\rangle^{-2-n+a}
+\le C_n$, using the same lemma with exponent $-2$.
+The polynomial derivative is zero for $a>2$.
+
+\emph{2. Composition.} Put $p=Dh$ and
+$M=\|p\|_{L^\infty}$, the essential supremum of its Euclidean
+length. It equals the pointwise supremum by continuity and
+the positive measure of open balls.
+Step 1 bounds the two entries of $DG$ everywhere, so finite
+Cauchy--Schwarz gives $\|DG\|_{\rm op}\le C$ on $\mathbb R^2$.
+Apply the convex-set estimate of (A5) to the smooth $G$ on
+this whole space at $0,p(y)$. Since $G(0)=0$,
+$|G(p(y))|\le C|p(y)|$.
+If $M=0$, all the compositions vanish.
+For $M>0$ and $1\le n\le m$, each derivative of order $n$
+of $G(p)$ is a finite sum of bounded coefficients
+$D^k G(p)$ evaluated on derivatives of $p$ of orders
+$n_1,\ldots,n_k\ge1$ summing to $n$. The factorization
+follows by induction, since differentiation either hits
+$G$ and introduces $D_i p$, or raises one of the $n_l$ by
+one. The smooth compactly supported vector $p$ satisfies
+Lemma~\ref{sc:paracont:gn}(a) with spatial dimension two,
+target dimension two and top order $n$. Each measurable
+factor length is bounded by the length of the ordered array
+$D^{n_l}p$, whose $L^{2n/n_l}$ norm is finite by that lemma.
+For $n_l=n$ the factor $M^0$ is one.
+Apply the square-integrability assertion of
+Lemma~\ref{st:paracont-a:holder} to these lengths, since
+$2n/n_l\ge2$ and $\sum_l n_l/(2n)=1/2$. Put
+$R=\|D^np\|_{L^2}$, finite by smooth compact support.
+For $R>0$ the power addition law of (A5) at $M,R>0$ gives
+\[
+ \prod_{l=1}^k\bigl(M^{1-n_l/n}R^{n_l/n}\bigr)
+       = M^{k-\sum_l n_l/n}R^{\sum_l n_l/n}=M^{k-1}R .
+\]
+If $R=0$, each $R^{n_l/n}$ vanishes by
+\mathlib{Real.zero_rpow} since $n_l/n>0$, so the same bound
+holds. Thus the product of lengths has $L^2$ norm at most
+$C_{2,n}^k M^{k-1}R$. In the ordered array, the component
+of $p$ supplies one more derivative of $h$. By commutation
+of smooth partials in (A5) each multi-index of length $n+1$
+occurs at most $2^{n+1}$ times, so
+$R^2\le 2^{n+1}\|h\|_{m+1}^2$. There are finitely many terms
+depending only on $n$, and $M^{k-1}\le(1+M)^m$.
+Combining with the order zero estimate yields
+\[
+ \|G(p)\|_m\le C_m(1+M)^m\|h\|_{m+1}.
+\]
+
+\emph{3. Commutator.} Fix $i,j$ without summing. For $m\ge1$
+take $d=2$, target dimension one, $a=A^{ij}(p)$ as a real
+$1\times1$ matrix and $v=D_iD_jh$ as a real scalar. The function
+$a$ is smooth, $Da$ is compactly supported, and
+$\|Da\|_\infty\le C\|D^2h\|_\infty$ by Step 1.
+The function $v$ is smooth and compactly supported with
+$\|v\|_\infty\le\|D^2h\|_\infty$. The plane comparison
+of Lemma~\ref{st:paracont-b:sobolev-identification}(a)
+at order $m-1$ gives
+\[
+ \begin{aligned}
+ \|[v]\|_{H^{m-1}}&\le 3^{(m-1)/2}\|h\|_{m+1},\\
+ \|[Da]\|_{H^{m-1}}&\le 3^{(m-1)/2}\sqrt2\,\|A^{ij}(p)-I^{ij}\|_m .
+ \end{aligned}
+\]
+The shift of a multi-index by $e_i+e_j$ is injective.
+In the gradient square sum each positive-order multi-index
+occurs at most twice, once for each possible final direction.
+Thus $Da,v$ have the required real $H^{m-1}$ and $L^\infty$
+bounds. Apply Proposition~\ref{sc:paracont:tame-product}(b)
+at this same $m$ for every $|\alpha|\le m$. The coefficient
+hypotheses of (b) impose global norms only on $Da$, so the
+constant part $I^{ij}$ is allowed in $a$. The smooth commutator is exactly
+$D^\alpha(av)-aD^\alpha v$. With Step 2 this gives
+\[
+ \begin{aligned}
+ \|[D^\alpha,a]v\|_{L^2(\mathbb R^2)}
+ &\le C_m\|D^2h\|_\infty(1+M)^m\|h\|_{m+1}\\
+ &\le C_{m,B}\Theta^{2+m+(m+1)}\|h_0\|_{H^{m+1}(B_\sigma)},
+ \end{aligned}
+\]
+using $1+M\le(1+CB)\Theta$ from Step 1.
+For $\alpha=0$, including $m=0$, the commutator vanishes
+by its definition. Step 2 for $G=b$
+bounds the other term by the same right side since
+$\Theta\ge1$. Restriction to $B_\rho$ preserves both
+expressions and can only decrease the $L^2$ norms.
+\end{proof}
+
+\begin{definition}[A linear equation on a backward cylinder]
+\label{st:fd023-1:cylinder-equation}
+Use Definition~\ref{st:paracont-b:cylinders} at a center
+$(t_*,y_*)\in\mathbb R\times\mathbb R^2$ and radius $b>0$.
+Let $G\subset\mathbb R\times\mathbb R^2$ be open with
+$\overline Q_b\subset G$. A linear equation on $Q_b$ with
+ellipticity $\kappa\in(0,1]$ consists of smooth functions on $G$:
+a symmetric two-by-two real matrix field $A$, a vector field
+$B:G\to\mathbb R^2$, and $C_0,F,v:G\to\mathbb R$, satisfying
+\[
+ v_t=A^{ij}v_{ij}+B^iv_i+C_0v+F,\qquad
+                  \kappa I\le A\le\kappa^{-1}I\quad\text{on }Q_b.
+\]
+Here repeated indices run over $1,2$ and the inequalities are of
+quadratic forms. Use $D=D_y$, Euclidean array norms and the
+Lebesgue space and time measures in the cylinder definition.
+\end{definition}
+\uses{Definition~\ref{st:paracont-b:cylinders} (domains and norms).}
+
+\begin{lemma}[Differentiated equations on nested cylinders]
+\label{st:fd023-1:cylinder-sources}
+Use Definition~\ref{st:paracont-b:cylinders} at a center
+$(t_*,y_*)$, and let $G$ be open with $\overline Q_b\subset G$,
+$b>0$. Let $m\in\mathbb N$. Consider either of the following inputs.
+\begin{enumerate}
+\item[(i)] $u:G\to\mathbb R$ is smooth and satisfies on $Q_b$
+\begin{equation}
+ \begin{aligned}
+ u_t&=A_\infty(Du):D^2u+b_\infty(Du),\\
+ A_\infty(p)&=I-\frac{p\otimes p}{1+|p|^2},&
+ b_\infty(p)&=\sqrt{1+|p|^2}-1 \qquad(p\in\mathbb R^2).
+ \end{aligned}
+ \label{sc:paracont:flat-equation}
+\end{equation}
+Assume $|u|+|Du|+|D^2u|\le L$ on $Q_b$ for a real $L\ge0$,
+with the ordered Hessian norm. Set $A=A_\infty(Du)$,
+$\kappa=(1+L^2)^{-1}$ and $F_\alpha=0$.
+\item[(ii)] Take a linear equation as in
+Definition~\ref{st:fd023-1:cylinder-equation} on $Q_b$ and set $u=v$.
+Assume $K\ge0$ bounds the sum of the suprema on $Q_b$ of
+$|D^\nu A|+|D^\nu B|+|D^\nu C_0|$ for $|\nu|\le\max\{m,1\}$,
+and set $F_\alpha=D^\alpha F$.
+\end{enumerate}
+In both cases $\kappa I\le A\le\kappa^{-1}I$ on $Q_b$ and
+there are real numbers $K_1,M\ge0$, depending only on $(m,L)$
+in (i) and $(m,K)$ in (ii), with $|DA|\le K_1$ on $Q_b$.
+For every $|\alpha|\le m$ the smooth function
+$G_\alpha=(D^\alpha u)_t-A^{ij}D_iD_jD^\alpha u-F_\alpha$
+satisfies for $0<c<\sigma\le b$ and
+$t\in[t_*-\sigma^2,t_*]$
+\[
+ \|G_\alpha(t)\|_{L^2(B_c)}
+    \le M(1+(\sigma-c)^{-1})^{2m+3}
+                          \|u(t)\|_{H^{m+1}(B_\sigma)} .
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:paracont-b:local-commutator} (flat products);
+Remark~\ref{st:paracont-a:background}(A5)
+(finite Cauchy--Schwarz, smooth powers and differentiation).}
+\begin{proof}
+In both cases fix $t\in(t_*-b^2,t_*]$. The equation is an
+identity on the open spatial ball $B_b$. Its spatial derivatives
+may therefore be taken even at $t=t_*$. The mixed partials of
+the unknown commute by (A5) on the open set $G$.
+At $t=t_*-b^2$ all resulting identities and pointwise bounds
+on $B_b$ follow by continuity from above.
+
+For (i), $\xi^{\mathsf T}A_\infty(p)\xi
+=|\xi|^2-(p\cdot\xi)^2/(1+|p|^2)$ is between
+$|\xi|^2/(1+|p|^2)$ and $|\xi|^2$ by finite
+Cauchy--Schwarz in (A5). With $p=Du$ this gives the claimed
+ellipticity since $|Du|\le L$. The powers $-1,1/2$ of
+$1+|p|^2>0$ are smooth by (A5), so both coefficient maps
+are smooth. For $h\in\mathbb R^2$ use
+the scalar quotient rule in (A5) entrywise along $p+sh$ at
+$s=0$. The denominator $1+|p+sh|^2$ is positive with
+derivative $2p\cdot h$ at zero, giving
+\[
+ D A_\infty(p)[h]=
+   -\frac{h\otimes p+p\otimes h}{1+|p|^2}
+   +\frac{2(p\cdot h)p\otimes p}{(1+|p|^2)^2}.
+\]
+By $|h\otimes p|=|h||p|$ and finite Cauchy--Schwarz,
+\[
+ |DA_\infty(p)[h]|
+ \le 2|h|\frac{|p|}{1+|p|^2}
+        \left(1+\frac{|p|^2}{1+|p|^2}\right)\le4|h|.
+\]
+Apply the chain rule in (A5) in each
+spatial direction to the corresponding Hessian column
+and sum the two squared bounds to get $|DA|\le4L$.
+Commuting the mixed partials by (A5)
+and applying the product rule gives
+$G_\alpha=\sum_{i,j}[D^\alpha,A^{ij}]D_iD_ju+D^\alpha b_\infty(Du)$.
+At each time the slice is smooth near $\overline B_\sigma$,
+and its ordered low bounds are at most $L$, including at
+the bottom by time continuity. Apply the localized
+commutator lemma with $(h_0,\rho,\sigma,B)=(u(t),c,\sigma,L)$,
+sum its four bounds and use the triangle inequality.
+For (ii), the ellipticity is part of the linear equation and
+$|DA|\le |D_1 A|+|D_2 A|\le K$ since both first orders
+occur even for $m=0$. The product
+rule and commutation of derivatives in (A5) give
+\[
+ \begin{aligned}
+ G_\alpha={}&
+  \sum_{0<\nu\le\alpha}\binom\alpha\nu
+       (D^\nu A^{ij})D^{\alpha-\nu}D_iD_j u\\
+ &+\sum_{\nu\le\alpha}\binom\alpha\nu
+       \bigl((D^\nu B^i)D^{\alpha-\nu}D_i u+
+                     (D^\nu C_0)D^{\alpha-\nu}u\bigr).
+ \end{aligned}
+\]
+Each derivative of $u$ on the right has order at most $m+1$.
+For each product take the coefficient supremum at most $K$
+and the $L^2(B_\sigma)$ norm of that derivative of $u$. Summing
+the finitely many binomial coefficients gives the bound
+with $M$ depending on $m,K$, since the displayed radius factor
+is at least one.
+\end{proof}

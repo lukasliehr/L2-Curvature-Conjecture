@@ -1,0 +1,535 @@
+\subsection{The weighted bounds for \(h/w\) and \(wDU\) and their continuity}
+\label{sc:einstein:weighted-end}
+
+\begin{definition}[Weights and the weighted initial condition]
+\label{st:einstein-b:weights}
+For $x\in\mathbb R^3$ and real $R\ge1$ put
+\[
+ w(x)=\langle x\rangle=(1+|x|^2)^{1/2},\qquad
+ w_R(x)=\frac{(1+|x|^2)^{1/2}}{(1+|x|^2/R^2)^{1/2}} .
+\]
+Fix a smooth $\chi:\mathbb R\to[0,1]$ equal to zero on
+$(-\infty,1]$ and one on $[2,\infty)$, for example
+$\mathrm{smoothTransition}(\cdot-1)$, and for real $L\ge1$
+put $\chi_L(x)=\chi(|x|/L)$ and $C_\chi=\sup_{u\in\mathbb R}|\chi'(u)|$.
+The derivative is supported on $[1,2]$, so this supremum is finite.
+The spatial cutoff is smooth at the origin since it is zero
+throughout $B_L$. Away from zero its gradient is
+$\chi'(|x|/L)x/(L|x|)$ and has length at most $C_\chi/L$.
+
+For finite-dimensional Euclidean arrays $f\in H^2_{\rm loc}$
+and $k\in H^1_{\rm loc}$ on $\mathbb R^3$, take their a.e.
+classes and the norms of
+Definition~\ref{st:weighted:spaces}. In $L^2$ use Lebesgue measure
+and the Euclidean fibre norm; an infinite size is allowed here
+to define the weighted class. Substituting
+$(s,\delta)=(2,-1/2),(1,-3/2)$ gives
+\[
+ \begin{aligned}
+ \|f\|_{H^2_{-1/2}}^2
+  &=\|w^{-1}f\|_2^2+\|Df\|_2^2
+                 +\sum_{|\alpha|=2}\|w\partial^\alpha f\|_2^2,\\
+ \|k\|_{H^1_{-3/2}}^2&=\|k\|_2^2+\|wDk\|_2^2 .
+ \end{aligned}
+\]
+Replacing the order-two sum by $\|wD^2f\|_2^2$ with ordered
+derivatives counts every pure derivative once and every mixed
+derivative twice. The resulting squared size lies between
+the displayed one and twice the displayed one.
+
+For a coefficient-region pair as in
+Definition~\ref{st:einstein-b:setting}, a datum
+$(h_0,v_0)\in\mathfrak D(\mathcal K)$ satisfies the
+\emph{weighted initial condition} if
+\begin{equation}
+ w^{-1}h_0\in L^2,\qquad wDU_0\in L^2,\qquad
+ U_0=(v_0,Dh_0).
+ \label{sc:einstein:weighted-initial}
+\end{equation}
+Indeed on every bounded ball $B$, H\"older as in
+Remark~\ref{st:einstein-a:background}(7) gives
+$\|h_0\|_{L^2(B)}\le |B|^{1/3}\|h_0\|_{L^6(B)}$.
+The data condition gives local $L^2$ bounds for its positive
+derivatives through order two and for $v_0$ and $Dv_0$.
+Restriction to balls preserves the weak derivative identities,
+so the local regularity required in
+Definition~\ref{st:weighted:spaces} holds. Thus the two weighted
+requirements are equivalent to $h_0\in H^2_{-1/2}$ and
+$v_0\in H^1_{-3/2}$: the unweighted
+$Dh_0$ and $v_0$ terms are already finite, and $DU_0$ is exactly
+the array of $Dv_0$ and the ordered Hessian of $h_0$.
+\end{definition}
+\uses{Definitions~\ref{st:einstein-b:end-class} and
+\ref{st:weighted:spaces} (Euclidean norms, end data and
+\eqref{sc:weighted:norm});
+Remark~\ref{st:einstein-a:background}(7) (local H\"older);
+\mathlib{Mathlib.Analysis.SpecialFunctions.SmoothTransition}.}
+
+\begin{lemma}[Weighted Sobolev inequality with a bounded weight]
+\label{st:einstein-b:weighted-sobolev}
+For the weights of Definition~\ref{st:einstein-b:weights} and
+every real $R\ge1$, one has $1\le w_R\le\min\{w,R\}$ and
+$|Dw_R|\le1$ pointwise, and $w_R\uparrow w$ pointwise as
+$R\to\infty$. Let $E$ be a finite-dimensional real Euclidean
+component space and $U\in H^1(\mathbb R^3;E)$.
+Use Lebesgue measure and the Euclidean fibre norms on $U,DU$.
+Then with $S_3=4/\sqrt3$,
+\begin{equation}
+ \|w_RU\|_6\le S_3\bigl(\|w_RDU\|_2+\|U\|_2\bigr).
+ \label{sc:einstein:weighted-six}
+\end{equation}
+If $wDU\in L^2$, then $wU\in L^6$ and the same inequality
+holds with $w$ in place of $w_R$. Both bounds also hold with
+all norms replaced by sums of the corresponding scalar
+component norms in orthonormal array coordinates.
+\end{lemma}
+\uses{Definition~\ref{st:einstein-b:weights};
+Lemma~\ref{sc:fourier:density}(e) (weak product with smooth weight);
+Corollary~\ref{st:fourier:H1-L6} (Sobolev inequality);
+\mathlib{MeasureTheory.lintegral_iSup}.}
+\begin{proof}
+The denominator of $w_R^2$ is between $1$ and $1+|x|^2$.
+The inequality $w_R^2\le R^2$ follows by multiplying by the
+denominator and using $1\le R^2$. The denominator decreases
+to $1$ as $R$ increases. Differentiating the smooth formula
+in Cartesian coordinates gives, also at $x=0$,
+\[
+ Dw_R(x)=
+ \frac{(1-R^{-2})x}{(1+|x|^2/R^2)^{3/2}(1+|x|^2)^{1/2}}.
+\]
+The length is bounded by $1$ because $1-R^{-2}\in[0,1]$,
+$(1+|x|^2/R^2)^{3/2}\ge1$ and $|x|/(1+|x|^2)^{1/2}\le1$.
+
+The product $w_R U$ belongs to $L^2$ since $w_R\le R$.
+Apply Lemma~\ref{sc:fourier:density}(e) on $\mathbb R^3$
+with $\eta=w_R$, $f=U$ and $g=\partial_jU$ for each $j$.
+The multiplier is smooth and $f,g$ are locally integrable
+by Cauchy--Schwarz on bounded sets. The weak derivative
+array is $w_R DU+(Dw_R)\otimes U$, with both terms in $L^2$
+by the two multiplier bounds. Apply
+Corollary~\ref{st:fourier:H1-L6} to this $H^1$ product
+and use the triangle inequality and
+$|(Dw_R)\otimes U|=|Dw_R||U|$. This yields
+\eqref{sc:einstein:weighted-six}. If $wDU\in L^2$,
+then $\|w_RDU\|_2\le\|wDU\|_2$. Taking $R$ through the
+positive integers, the nonnegative measurable functions
+$|w_RU|^6$ increase pointwise a.e. to $|wU|^6$.
+Apply \mathlib{MeasureTheory.lintegral_iSup} to these
+powers, using the same measurable representative of $U$
+for all $R$ so the sequence increases everywhere. The
+bound for each integral gives a supremum at
+most $S_3^6(\|wDU\|_2+\|U\|_2)^6$, proving finiteness and the
+claimed inequality. For the component-sum version apply
+each scalar bound and sum; each scalar gradient's Euclidean
+$L^2$ norm is bounded by the sum of its entry norms.
+\end{proof}
+
+\begin{definition}[Weighted Euclidean solution data]
+\label{st:fm029-4:weighted-data}
+Fix a coefficient-region pair $(\mathcal K,\mathcal K_1)$ of
+Definition~\ref{st:einstein-b:setting}, real $0<T\le1$ and real
+$M\ge0$. Put $E=\mathrm{Sym}_4$ and $J=[0,T]$.
+A weighted solution datum is $h\in\mathcal E_T(\mathcal K_1)$ of
+Definition~\ref{st:einstein-b:end-class} with the following fields.
+\begin{enumerate}
+\item For $g=\mathbf m+h$ and $(g^{\alpha\beta})=g^{-1}$, the
+residual $g^{\alpha\beta}\partial_{\alpha\beta}g-
+\mathcal Q^E(g,\partial g)$ is zero in $C(J;H^1(\mathbb R^3;E))$.
+Use the continuous slice representative of $g$ for evaluating
+the coefficient and the spatial weak and Banach time derivatives
+of Definition~\ref{st:einstein-b:end-class}. Use the source of
+Definition~\ref{st:einstein-b:setting}(5).
+\item With $h_0=h(0)$, $v=h_t$ and $U=(v,Dh)$,
+$\sup_{0\le t\le T}X_2(h(t),v(t))\le M$.
+\item $w^{-1}h_0\in L^2(\mathbb R^3;E)$ and
+$wDU(0)\in L^2(\mathbb R^3;(E\times E^3)^3)$, with $w$ from
+Definition~\ref{st:einstein-b:weights}.
+\end{enumerate}
+All function norms use Lebesgue measure and the Euclidean fibre norm
+of Definition~\ref{st:einstein-b:end-class}. In particular
+$\|DU\|_2^2=\sum_{k=1}^3\|\partial_kU\|_2^2$.
+\end{definition}
+\uses{Definitions~\ref{st:einstein-b:setting}, \ref{st:einstein-b:end-class}
+and~\ref{st:einstein-b:weights} (regions, spaces and weights).}
+
+\begin{lemma}[The differentiated equation with a bounded multiplier]
+\label{st:fd029-3:multiplier-equation}
+Use Definition~\ref{st:fd029-3:state} and let $(h,U)$ be a
+compatible reduced path with $\|U\|_{CH^2}\le L$ for $L\ge1$.
+Let $p\in C^1(\mathbb R^3;\mathbb R)$ with $p,Dp$ bounded,
+and write $A^\mu=A^\mu(g)$ and $Q(z)=A^0(z)B(z)$ as a
+bilinear map on $N\times N$. For $1\le k\le3$ put $W_k=pD_kU$.
+The coefficient curves are $C^1$ in the spatial supremum norm
+in time, have bounded continuous spatial derivatives, and
+$\partial_\mu A^\nu=dA^\nu(g)[U_\mu]$ with $U_0=v$ and $U_j=q_j$.
+Each $W_k\in CH^1\cap C^1(J;L^2)$ and solves in $CL^2$
+\[
+ \begin{aligned}
+ A^0(W_k)_t+\sum_j A^jD_jW_k &= F_k,\\
+ F_k&=p\bigl(dQ(g)[q_k][U,U]+Q(g)[D_kU,U]+Q(g)[U,D_kU]\\
+     &\hspace{13mm}-(D_kA^0)U_t-\sum_j(D_kA^j)D_jU\bigr)
+           +\sum_j(D_jp)A^jD_kU .
+ \end{aligned}
+\]
+Here $\partial_0=\partial_t$, all endpoint derivatives are
+within $J$, and each displayed factor is evaluated on the
+given Lebesgue slice class or its continuous representative.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd029-1:end-c1},
+\ref{st:fd029-1:reduction-coefficients}, \ref{st:fd029-1:weak-products},
+\ref{st:fm029-1:weak-calculus}, \ref{st:fm029-1:calculus-bridges}(6),
+\ref{st:xb-029:interval}, \ref{st:xb-029:integral-norms}(1),
+\ref{st:fd029-1:euclidean-norms}.}
+\begin{proof}
+The first-derivatives lemma applies to the compatible value
+with bound $L$ and the smooth reduction blocks. Its derivative
+formulas are continuous in time in supremum norm. The
+interval increment formula at each spatial point then yields
+a remainder in the time difference quotient bounded in
+supremum norm by the modulus of continuity of $dA^\mu(g)[v]$
+on the time segment, proving the claimed $C^1$ norm regularity.
+Weak calculus with $a=p$ proves boundedness of multiplication
+on $H^1$ by the two assumed bounds. It is also bounded on $L^2$.
+Since $D_k$ is bounded $H^2\to H^1$ and $H^1\to L^2$,
+$W_k$ has the asserted regularity and time derivative $pD_kU_t$.
+Multiply the normalized equation by $A^0$ to get the
+symmetric identity with source $Q(g)[U,U]$. Weak calculus
+differentiates the left side in $x_k$ since $U_t,D_jU\in H^1$
+and the coefficients are $C^1$ in space with bounded derivatives.
+For the right side apply weak-products with order one,
+coefficient input $h\in L^6\cap L^\infty$, and both factors
+$U\in L^2\cap L^\infty$, using $Dh,DU\in L^2$.
+Extend $Q$ by the compact coefficient cutoff and translate its
+input by $\mathbf m$; all coefficient derivatives are bounded.
+The resulting three terms are the first three in the formula
+for $F_k$. Multiply the differentiated equation by $p$ and
+use $D_jW_k=pD_jD_kU+(D_jp)D_kU$ to get the last term with a
+plus sign. All right-side factors are continuous in time in
+the required norms: $U$ is continuous in supremum norm by
+the $H^2$ embedding, as are $Q(g),dQ(g)$, the blocks and their
+displayed derivatives by the first-derivatives lemma.
+Use $L^2$ continuity for one $U$, $DU$ or $U_t$ and supremum
+continuity for the other factors. The product maps into
+$L^2$ are bounded by H\"older, and $p,Dp$ are fixed.
+\end{proof}
+
+\begin{lemma}[Uniform bounds for the differentiated source]
+\label{st:fd029-3:multiplier-source}
+Use the objects of Lemma~\ref{st:fd029-3:multiplier-equation}
+for a compatible reduced path with $\|U\|_{CH^2}\le L$, $L\ge1$,
+and a bounded $C^1$ real multiplier $p$ of bounded derivative.
+Put $b_p=\||Dp|(U,DU)\|_2$ with the Euclidean product fibre.
+There is $C\ge1$, depending only on the pair and $L$, such that
+on each slice
+\[
+ \|(F_k)_{k=1}^3\|_2\le C(\|pDU\|_2+b_p),\qquad
+ \left\|\partial_t A^0+\sum_jD_jA^j\right\|_\infty\le C.
+\]
+Here $b_p$ is continuous on $J$.
+\end{lemma}
+\uses{Definition~\ref{st:fd029-3:state};
+Lemmas~\ref{st:fd029-3:multiplier-equation},
+\ref{st:fd029-1:reduction-coefficients}, \ref{st:fd029-1:euclidean-norms},
+\ref{st:fm029-1:weak-calculus}, \ref{st:xb-029:integral-norms}(1);
+Corollary~\ref{st:fourier:H1-L6}.}
+\begin{proof}
+The norms of the coefficients and their first matrix
+derivatives have finite suprema on the fixed compact region by
+the smooth reduction formulas. The normalized identity thus gives
+$|U_t|\le C(|DU|+|U|^2)$ a.e. on each slice.
+Substitute this and $|D_kA^\mu|\le C|U|$ in the source formula.
+The three summands in its resulting pointwise bound are
+$C|p||U||DU|$, $C|p||U|^3$ and $C|Dp||DU|$.
+The first has $L^2$ norm bounded by
+$C\|U\|_\infty\|pDU\|_2$ and the last by $Cb_p$.
+For the middle term use H\"older twice at the three $L^6$
+factors, with intermediate exponent $3$ on $|U|^2$:
+\[
+ \||p||U|^3\|_2\le\|pU\|_6\|U\|_6^2,\qquad
+ \|pU\|_6\le S_3(\|pDU\|_2+\||Dp|U\|_2).
+\]
+The latter inequality holds by the Sobolev corollary
+because multiplication gives $pU\in H^1$ with
+$D(pU)=pDU+(Dp)\otimes U$ by weak calculus. The norm
+lemma gives $\|U\|_\infty+\|U\|_6\le C L$.
+Sum the three source bounds in the Euclidean square sum,
+and use the chain formulas and the supremum bound on $U$
+for the divergence estimate. The norm $b_p$ is continuous
+since $|Dp|$ is fixed and bounded and $(U,DU)$ is continuous
+in $L^2$.
+\end{proof}
+
+\begin{lemma}[Energy for a bounded spatial multiplier]
+\label{st:fm029-4:multiplier-energy}
+Fix a coefficient-region pair $(\mathcal K,\mathcal K_1)$ of
+Definition~\ref{st:einstein-b:setting}(3) and a real $M\ge0$. There is $C\ge1$ depending only on $M,\mathcal K,\mathcal K_1$
+with the following properties. Let $0<T\le1$, $J=[0,T]$, and let
+$h\in\mathcal E_T(\mathcal K_1)$ solve the reduced equation of Definition~\ref{st:einstein-b:end-class}
+in $C(J;H^1(\mathbb R^3;\mathrm{Sym}_4))$ with $\sup_{t\in J} X_2(h(t),h_t(t))\le M$.
+Use Lebesgue measure and the Euclidean fibre norms of
+Definition~\ref{st:einstein-b:end-class}. Put $g=\mathbf m+h$,
+$U=(h_t,Dh)$, and let $\mathbb A^0,\mathbb A^j$ be the restrictions
+of the block matrices of Definition~\ref{st:einstein-a:frozen-system}
+to the velocity and gradient slots. For each bounded
+$p\in C^1(\mathbb R^3;\mathbb R)$ with bounded derivative, define
+the integrals and norms on $\mathbb R^3$ using the Euclidean square-sum
+fibres for $DU$ and $(U,DU)$, by
+\[
+ E_p(t)=\sum_{k=1}^3\int (p\partial_kU)^{\mathsf T}
+                    \mathbb A^0(g)(p\partial_kU)\,dx,
+ \qquad b_p(t)=\||Dp|(U,DU)(t)\|_2 .
+\]
+With the full block constants of
+Definition~\ref{st:einstein-b:setting}(4), for each such $p$
+and each $t\in J$,
+\[
+ \lambda_{\mathcal K}\|pDU\|_2^2\le E_p
+    \le\Lambda_{\mathcal K}\|pDU\|_2^2,
+ \qquad E_p'\le C(E_p+\sqrt{E_p}\, b_p).
+\]
+Here $E_p\in C^1([0,T])$, with derivatives within the interval.
+Also
+\[
+ \|pDU(t)\|_2\le C\left(\|pDU(0)\|_2+\int_0^t b_p(r)\,dr\right).
+\]
+\end{lemma}
+\uses{Definition~\ref{st:fd029-3:state};
+Lemmas~\ref{st:fd029-1:reduction-coefficients},
+\ref{st:fd029-3:multiplier-equation}, \ref{st:fd029-3:multiplier-source},
+\ref{st:fd029-3:slice-energy}, \ref{st:xb-029:integral-norms}(1),
+\ref{st:xb-029:interval}.}
+\begin{proof}
+The coordinate equation and end-class conditions give a
+compatible reduced path with $\|U\|_{CH^2}\le\max\{1,M\}$.
+The blocks $\mathbb A^\mu$ are the $A^\mu$ of the state definition
+in an orthonormal basis of the derivative-state fibre.
+Apply the multiplier-equation lemma with this bound.
+Its coefficient and state regularity verify the hypotheses of
+the slice energy identity for each $W_k$ with source $F_k$.
+By the reduction coefficient lemma, each integrand has
+ellipticity bounds $\lambda_{\mathcal K}|W_k|^2$ and
+$\Lambda_{\mathcal K}|W_k|^2$. Integrate and sum to get the
+two stated bounds and $E_p\ge0$.
+Summing the slice energy identities gives $E_p\in C^1(J)$.
+By H\"older on the square-sum fibres and the source bound,
+\[
+ E_p'\le 2\|pDU\|_2 C(\|pDU\|_2+b_p)+C\|pDU\|_2^2
+       \le C_0(E_p+\sqrt{E_p}\,b_p)
+\]
+with $C_0$ depending only on the pair and $M$, using the
+lower ellipticity bound. For $\epsilon>0$ put
+$e_\epsilon=(E_p+\epsilon^2)^{1/2}$ and $a=C_0/2$.
+The scalar chain rule gives
+$(e^{-at}e_\epsilon)'\le a e^{-at}b_p(t)$, since
+$E_p/e_\epsilon\le e_\epsilon$ and $\sqrt{E_p}/e_\epsilon\le1$.
+The derivative and $b_p$ are continuous, so the interval
+increment formula and $t\le1$ give
+\[
+ e_\epsilon(t)\le e^a\left(e_\epsilon(0)+a\int_0^t b_p(s)\,ds\right).
+\]
+Let $\epsilon\downarrow0$, then use lower ellipticity at $t$
+and upper ellipticity at zero. Enlarge $C_0$ to dominate the
+resulting constants and one. This single constant gives all
+the asserted estimates uniformly in $p,T,h$.
+\end{proof}
+
+\begin{lemma}[The weighted energy inequality]
+\label{st:einstein-b:weighted-energy}
+Fix a coefficient-region pair, $M\ge0$ and $0<T\le1$. Let
+$h\in\mathcal E_T(\mathcal K_1)$ solve the reduced equation in
+$C([0,T];H^1)$ with $\sup_t X_2(h(t),h_t(t))\le M$. Set
+$g=\mathbf m+h$, $U=(h_t,Dh)$, and $W_R=w_RDU$ for $R\ge1$,
+where $w_R$ is from Definition~\ref{st:einstein-b:weights}.
+Let $E_R=E_{w_R}$ be the derivative-state energy of
+Lemma~\ref{st:fm029-4:multiplier-energy}. Then $E_R\in C^1([0,T])$,
+and with the Euclidean fibre $L^2$ norm,
+$\lambda_{\mathcal K}\|W_R\|_2^2\le E_R\le
+\Lambda_{\mathcal K}\|W_R\|_2^2$. There is $C_M\ge1$ depending
+only on $M,\mathcal K,\mathcal K_1$ such that for every $R\ge1$
+and at each time
+\begin{equation}
+ E_R'\le C_M(E_R+\|U\|_{H^1}^2).
+ \label{sc:einstein:weighted-energy}
+\end{equation}
+\end{lemma}
+\uses{Lemmas~\ref{st:fm029-4:multiplier-energy}
+and~\ref{st:einstein-b:weighted-sobolev} (energy and weight bounds);
+Definition~\ref{st:einstein-b:weights} (smooth truncations).}
+\begin{proof}
+The formula for $w_R$ is smooth since its numerator and denominator
+use square roots of strictly positive smooth functions. Its
+bounds $w_R\le R$ and $|Dw_R|\le1$ are the pointwise conclusions
+of Lemma~\ref{st:einstein-b:weighted-sobolev}. Thus $p=w_R$
+is admissible in Lemma~\ref{st:fm029-4:multiplier-energy}
+with the given field and base bound. Indeed the end-class
+equation makes the residual zero in $C([0,T];H^1)$ with
+the prescribed weak spatial and within-time derivatives.
+The multiplier lemma gives the stated $C^1$ and coercivity
+claims, since $|W_R|^2=\sum_{k=1}^3 |w_R\partial_kU|^2$.
+With the same Euclidean product norm,
+\[
+ b_{w_R}^2
+ =\int |Dw_R|^2\left(|U|^2+\sum_{k=1}^3|\partial_kU|^2\right)\,dx
+ \le\|U\|_{H^1}^2 .
+\]
+Thus
+$2\sqrt{E_R}\,b_{w_R}\le E_R+b_{w_R}^2$ gives the asserted
+inequality after enlarging the constant by a factor of two.
+\end{proof}
+
+\begin{proposition}[Weighted bounds]
+\label{st:einstein-b:weighted-bound}
+For every weighted solution datum of
+Definition~\ref{st:fm029-4:weighted-data}, with $C_M$ as in
+Lemma~\ref{st:einstein-b:weighted-energy}, one has for $0\le t\le T$
+\[
+ \begin{aligned}
+ \|wDU(t)\|_2^2&\le\lambda_{\mathcal K}^{-1}e^{C_MT}
+             (\Lambda_{\mathcal K}\|wDU(0)\|_2^2+C_MM^2T),\\
+ w^{-1}h(t)&=w^{-1}h_0+\int_0^t w^{-1}v(s)\,ds
+                                      \quad\text{in }L^2,\\
+ \|w^{-1}h(t)\|_2&\le\|w^{-1}h_0\|_2+\int_0^t\|v(s)\|_2\,ds
+                    \le\|w^{-1}h_0\|_2+MT.
+ \end{aligned}
+\]
+\end{proposition}
+\uses{Lemmas~\ref{st:einstein-b:weighted-energy}
+and~\ref{st:einstein-b:weighted-sobolev} (energy and weight limits);
+Remark~\ref{st:a3-end-wave:background}(1),(2),(5) (integration);
+Remark~\ref{st:einstein-a:background}(7),(14) (restriction and completeness);
+Corollary~\ref{st:fourier:H1-L6} (inclusion in $L^6$);
+Definition~\ref{st:fm029-4:weighted-data} (residual and initial bounds).}
+\begin{proof}
+The square-sum state norm satisfies $\|U\|_{H^1}\le X_2(h,v)\le M$.
+The residual and bound in the datum give the weighted energy
+inequality. By coercivity $E_R\ge0$. Since $E_R'$ is continuous
+on the compact interval $J$, the increment formula bounds
+$|E_R(t)-E_R(s)|$ by $\sup_J|E_R'|(t-s)$ for $s\le t$.
+Summing over disjoint intervals gives absolute continuity. Apply
+Remark~\ref{st:a3-end-wave:background}(2) to $E_R$ with $B=C_M$
+and the nonnegative constant forcing $C_MM^2$ in $L^1(J)$.
+The exponential kernel is at most $e^{C_Mt}$, giving
+\[
+ E_R(t)\le e^{C_Mt}(E_R(0)+C_MM^2 t),\qquad
+ E_R(0)\le\Lambda_{\mathcal K}\|wDU(0)\|_2^2.
+\]
+The last step uses $w_R\le w$. For each fixed $t$, take a
+measurable representative of $DU(t)$ in $L^2$. The lower energy
+bound gives a uniform bound on the integrals of $|w_RDU(t)|^2$,
+which increase pointwise to $|wDU(t)|^2$ along integer $R$ by
+Lemma~\ref{st:einstein-b:weighted-sobolev}. Monotone convergence
+proves the first claim at that slice and gives finite weighted norm.
+
+For the value, $v$ is continuous into $L^2$ and into $L^6$
+by the $H^2$ path condition and the $H^1$ embedding.
+Use real Banach spaces with fibre $\mathrm{Sym}_4$ in
+Remark~\ref{st:a3-end-wave:background}(1), with $T>0$ and
+Lebesgue integrals on $[0,t]$. The increment formula in $L^6$
+gives $h(t)=h_0+\int_0^t v(s)\,ds$. On each integer ball
+$B_j$, $j\ge1$, the map $f\mapsto (w^{-1}f)|_{B_j}$ into
+$L^2(B_j)$ has norm at most $|B_j|^{1/3}$ from $L^6$ and
+at most one from $L^2$. Both source spaces and the target
+are complete by Remark~\ref{st:einstein-a:background}(14).
+Commuting the first map with the value integral and ordinary
+restriction with the whole-space $L^2$ integral gives
+\[
+ (w^{-1}h(t))|_{B_j}
+ =\left(w^{-1}h_0+\int_0^t w^{-1}v(s)\,ds\right)\bigg|_{B_j}
+ \quad\text{in }L^2(B_j).
+\]
+The right side comes from an $L^2$ class by the initial
+condition and bounded multiplication. The countable exhaustion
+identifies that class a.e. with $w^{-1}h(t)$. The Bochner norm
+bound and $\|w^{-1}v\|_2\le\|v\|_2\le M$ give the estimate.
+\end{proof}
+
+\begin{lemma}[The weighted tail estimate]
+\label{st:einstein-b:tail}
+Fix a coefficient-region pair, $0<T\le1$ and $M\ge0$. Let
+$h\in\mathcal E_T(\mathcal K_1)$ solve the reduced equation in
+$C([0,T];H^1)$ with $\sup_t X_2(h(t),h_t(t))\le M$ and
+$wDU(0)\in L^2$, where $U=(h_t,Dh)$. With
+$\chi_L,C_\chi$ from Definition~\ref{st:einstein-b:weights},
+there is $C_M'$ depending only on $M,\mathcal K,\mathcal K_1,C_\chi$
+such that for every $L\ge1$
+\begin{equation}
+ \sup_{0\le t\le T}\|w\chi_LDU(t)\|_2
+ \le C_M'\left(\|w\chi_LDU(0)\|_2+
+       \int_0^T\|(U,DU)(s)1_{\{|x|>L\}}\|_2\,ds\right).
+ \label{sc:einstein:weighted-tail}
+\end{equation}
+Use Euclidean fibre $L^2$ norms.
+\end{lemma}
+\uses{Lemmas~\ref{st:fm029-4:multiplier-energy}
+and~\ref{st:einstein-b:weighted-sobolev} (multiplier estimate and truncation);
+Definition~\ref{st:einstein-b:weights} (cutoff);
+Remark~\ref{st:a3-end-wave:background}(5) (monotone convergence).}
+\begin{proof}
+Take $p=w_R\chi_L$. On $L<|x|<2L$,
+$w_R|D\chi_L|\le\sqrt{1+4L^2}C_\chi/L\le3C_\chi$.
+At $|x|\le L$ the derivative is zero and outside the transition
+region $\chi_L Dw_R$ has norm at most one. The derivative of
+the smooth $\chi_L$ vanishes also at the transition endpoints.
+Thus $p$ is bounded by $R$ and is $C^1$ with
+$|Dp|\le(1+3C_\chi)1_{\{|x|>L\}}$. The end-class residual is
+zero in $C([0,T];H^1)$ and the $X_2$ bound is $M$. Use
+Lemma~\ref{st:fm029-4:multiplier-energy} with these data.
+Writing $\tau_L(s)=\|(U,DU)(s)1_{\{|x|>L\}}\|_2$ with the
+Euclidean square sum, we have
+\[
+ b_p(s)\le(1+3C_\chi)\tau_L(s),\qquad
+ \|pDU(0)\|_2\le\|w\chi_LDU(0)\|_2\le\|wDU(0)\|_2 .
+\]
+The restricted array is continuous into $L^2$ by $H^2$
+continuity of $U$ and bounded restriction. Thus $\tau_L$
+is integrable and nonnegative. Enlarge its integration
+interval from $[0,t]$ to $[0,T]$ in the multiplier bound.
+For each fixed $t$, choose a measurable representative of
+$DU(t)$. The functions $|pDU(t)|^2$ increase to
+$|w\chi_LDU(t)|^2$ along positive integers $R$. Apply
+Remark~\ref{st:a3-end-wave:background}(5) to these functions
+and take square roots. The upper bound is finite and independent
+of $t,R$, giving the supremum estimate with
+$C_M'=C(1+3C_\chi)$ for the multiplier constant $C$.
+\end{proof}
+
+\begin{proposition}[Continuity of the weighted norms]
+\label{st:einstein-b:weighted-continuity}
+For every weighted solution datum of
+Definition~\ref{st:fm029-4:weighted-data}:
+\begin{enumerate}
+\item $wDU\in C([0,T];L^2)$.
+\item $w^{-1}h\in C([0,T];L^2)$ and
+$\|w^{-1}(h(t)-h(s))\|_2\le M|t-s|$.
+\end{enumerate}
+\end{proposition}
+\uses{Lemma~\ref{st:einstein-b:tail} (tail control);
+Proposition~\ref{st:einstein-b:weighted-bound} (value integral);
+Remark~\ref{st:a3-end-wave:background}(1),(5) (increments and limits);
+Remark~\ref{st:einstein-a:background}(14) (completeness).}
+\begin{proof}
+For the given weighted datum, write $\tau_L(t)=\|(U,DU)(t)1_{\{|x|>L\}}\|_2$.
+It is continuous in $t$ by bounded multiplication. Along
+integer $L\to\infty$ its square tends to zero at each $t$
+by dominated convergence in space, using the integrable
+majorant $|U(t)|^2+|DU(t)|^2$ on measurable representatives.
+Since $\tau_L\le M$ and $T$ is finite, its integral in time
+tends to zero. Also $\|w\chi_LDU(0)\|_2\to0$ by dominated
+convergence with squared majorant $|wDU(0)|^2$.
+The tail lemma gives $\sup_t\|w\chi_LDU(t)\|_2\to0$.
+On the support of $1-\chi_L$, $w\le3L$, so
+\[
+ \|w(DU(t)-DU(s))\|_2
+ \le3L\|DU(t)-DU(s)\|_2+2\sup_r\|w\chi_LDU(r)\|_2.
+\]
+Choose $L$ to make the second term small, then use unweighted
+continuity for the first term. This gives (1).
+For $s\le t$ the weighted-bound proposition expresses the
+weighted value as a constant plus the primitive of the
+continuous $L^2$ path $w^{-1}v$. This real space is complete
+and $T>0$, so Remark~\ref{st:a3-end-wave:background}(1)
+gives its increment on $[s,t]$ as $\int_s^t w^{-1}v$,
+of norm at most $M(t-s)$. For $s>t$ exchange the endpoints.
+This gives (2).
+
+\end{proof}

@@ -1,0 +1,475 @@
+\begin{lemma}[Linear bound along an interval]
+\label{st:fd094-2:ray-gronwall}
+Let $0\le l\le1$, $E$ be a finite-dimensional real normed space,
+$U:[0,l]\to E$ be $C^1$ up to the endpoints and $U(0)=0$.
+If $a,b\ge0$ and $\|U'(s)\|\le a+b\|U(s)\|$ on $(0,l)$,
+then $\|U(s)\|\le a s e^{bs}$ for every $s\in[0,l]$.
+\end{lemma}
+\uses{Lemmas~\ref{st:xb-032:interval-calculus}(i) (increment) and
+\ref{st:fm031-1:integral-gronwall} (scalar comparison);
+\mathlib{FiniteDimensional.complete},
+\mathlib{ContinuousOn.intervalIntegrable_of_Icc} and
+\mathlib{intervalIntegral.norm_integral_le_of_norm_le}
+(Banach integral bound);
+\mathlib{intervalIntegral.integral_add},
+\mathlib{intervalIntegral.integral_const_mul} and
+\mathlib{intervalIntegral.integral_const} (scalar majorant).}
+\begin{proof}
+The case $s=0$ uses $U(0)=0$. Otherwise on $[0,s]$
+the continuous derivative has the bound $a+b\|U\|$ by continuity
+also at the ends. For each $0\le v\le s$ the closed-interval lemma
+applies since $E$ is complete. Integrate and apply the norm
+inequality with the continuous scalar majorant, which is
+interval integrable for Lebesgue measure, as are its two continuous
+summands. Linearity and the constant integral give
+\[
+ \|U(v)\|\le av+b\int_0^v\|U(r)\|\,dr
+             \le as+b\int_0^v\|U(r)\|\,dr .
+\]
+The nonnegative norm is continuous on $[0,s]$. Gronwall with
+constant source $as$ gives the result at $s$.
+\end{proof}
+
+\begin{lemma}[Differentiated momentum transport]
+\label{st:fd094-2:transport-jets}
+Take scaled data of Definition~\ref{st:fd094-2:scaled-phase},
+an angular chart $\Omega$ with domain $U$ from
+Lemma~\ref{st:fd094-2:round-jets}, and write $w=(Y,z)$,
+$Z(w)=(Y,p_R(s,Y,\Omega(z)))$, with time fixed in $Z$.
+Write $V_q=V(s,\cdot)\circ Z$ and $W_q=W(s,\cdot)\circ Z$.
+View $q$ in this chart as a function of $s,w$.
+For $d\ge1$ and $d$ constant directions $v_i$ in $\mathbb R^5$
+indexed by $I=\{1,\ldots,d\}$, use the labelled derivatives
+$D_A$ of Lemma~\ref{st:fm031-1:partition-derivatives}.
+Fix $s\in J$, $z\in U$ and a smooth curve $X:[0,s]\to D$ with
+$R|X(0)|>R_0$ and $X'(v)=V(v,X(v),p_R(v,X(v),\Omega(z)))$
+in the interior. Let $U_d(v)=D_w^d q(v,X(v),z)$.
+It has zero initial value, and in the time interior its
+evaluation on the constant directions satisfies
+\[
+ U_d'(v)[v_i:i\in I]
+ =D_I W_q-\sum_{\varnothing\ne A\subseteq I}
+             (D_YD_{I\setminus A}q)[D_A V_q].
+\]
+Every term on the right is evaluated at $(v,X(v),z)$.
+\end{lemma}
+\uses{Lemma~\ref{st:fd094-2:physical-rays} (unconditional equation);
+Lemma~\ref{st:fm031-1:partition-derivatives} (bilinear evaluation);
+items~\ref{st:geometry:bg-chain} and
+\ref{st:geometry:bg-schwarz} (curve derivative and commutation).}
+\begin{proof}
+Since $R|X(0)|>R_0$, the initial affine identity gives $q(0,w)=0$
+on an open neighbourhood of $(X(0),z)$, proving the initial claim.
+This suffices if $s=0$. Otherwise on
+$(0,S/R)\times\mathbb R^3\times U$ use the first assertion of
+Lemma~\ref{st:fd094-2:physical-rays} for every $\omega=\Omega(z)$.
+Only the scaled data are needed for smooth symbols and the
+equation, so there is no shell condition on $p_R$ here.
+The chart is smooth and $p_R\ne0$, so $q,V_q,W_q$ are smooth
+and $\partial_s q=W_q-(D_Yq)[V_q]$. Each constant directional
+derivative is a finite linear combination of partials. Adjacent
+partials commute by item~\ref{st:geometry:bg-schwarz} applied
+to the smooth lower derivatives of each scalar entry.
+Evaluation $(P,v)\mapsto Pv$ is continuous bilinear on real
+linear maps of $\mathbb R^3$ and three-vectors since
+$|Pv|\le\|P\|_{\rm op}|v|$.
+At fixed interior time apply the bilinear formula of
+Lemma~\ref{st:fm031-1:partition-derivatives} on the open set
+$\mathbb R^3\times U$ to $D_Yq,V_q$, assigning $I\setminus A$
+to the first input and $A$ to the second. This gives
+\[
+ \partial_sD_Iq=D_I W_q-\sum_{A\subseteq I}
+          (D_YD_{I\setminus A}q)[D_A V_q].
+\]
+At $0<v<s$ the curve $(v,X(v),z)$ has derivative $(1,V_q,0)$
+within $[0,s]$ and lies in the open domain of the smooth $D_Iq$.
+Thus item~\ref{st:geometry:bg-chain} adds $(D_YD_Iq)[V_q]$
+to $\partial_sD_Iq$. This cancels exactly the empty subset,
+leaving in particular $-(D_Yq)[D_I V_q]$ from $A=I$.
+Evaluation on fixed directions commutes with the curve derivative
+by the same chain rule for this continuous linear evaluation.
+\end{proof}
+
+\begin{lemma}[First spatial and angular momentum derivatives]
+\label{st:fd094-2:first-momentum}
+Take scaled data of Definition~\ref{st:fd094-2:scaled-phase} with
+$R/2>R_0$ and $\sqrt\Lambda/R<1/16$. Suppose $L\ge1$, $\epsilon\ge0$,
+and in $(Y,P)$ on $J\times D\times M$ one has
+$\mathcal J_1 V\le L$, $\mathcal J_1 W\le L\epsilon$.
+Put $F_1=4L e^{4L}$ and assume $F_1\epsilon\le1/2$ and
+$L\epsilon\le1/4$. For each chart $\Omega$ of
+Lemma~\ref{st:fd094-2:round-jets} use $w=(Y,z)$ and
+$q(v,Y,z)=p_R(v,Y,\Omega(z))-\Omega(z)$ as in
+Lemma~\ref{st:fd094-2:transport-jets}.
+For $Y\in B$, $s\in J$, $z\in U$, the ray $X:[0,s]\to D$
+with terminal point $Y$ and velocity
+$V(v,X(v),p_R(v,X(v),\Omega(z)))$ exists, with one-sided
+endpoint velocities for $s>0$ and the local solution velocity
+of Lemma~\ref{st:fd094-2:physical-rays} for $s=0$.
+For every $0\le v\le s$ it satisfies
+\[
+ |q(v,X(v),z)|\le L\epsilon v,\qquad
+ \|D_wq(v,X(v),z)\|_{\rm op}\le F_1\epsilon v .
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd094-2:physical-rays} (ray in the shell),
+\ref{st:fd094-2:round-jets} (chart derivative),
+\ref{st:fd094-2:first-level} (derivative threshold),
+\ref{st:fd094-2:transport-jets} (first derivative equation)
+and \ref{st:fd094-2:ray-gronwall} (first derivative bound);
+item~\ref{st:geometry:bg-chain} (symbol derivatives);
+\par\noindent
+\mathlib{ContinuousLinearMap.le_opNorm} and
+\mathlib{ContinuousLinearMap.opNorm_le_bound} (linear bounds);
+\mathlib{Real.exp_le_exp} (exponential bound).}
+\begin{proof}
+Fix $s,Y,z$ as stated and put $\omega=\Omega(z)$. The order-zero
+part of $\mathcal J_1 W$ gives $|W|\le L\epsilon$ on
+$J\times D\times M$. With $L\epsilon\le1/4$ and the two strict
+radius inequalities, Lemma~\ref{st:fd094-2:physical-rays} gives
+the smooth ray $X$ in $D$, the claimed bound on $q$ and
+\[
+ R|X(0)|>R_0,\qquad 3/4\le |p_R(v,X(v),\omega)|\le5/4 .
+\]
+Hence the symbol estimates apply along the entire ray, and
+the initial radius and interior velocity allow
+Lemma~\ref{st:fd094-2:transport-jets} with $d=1$.
+It gives $U_1(0)=0$ for $U_1(v)=D_wq(v,X(v),z)$. This proves
+both estimates if $s=0$, with velocity taken from the local
+solution as in the ray lemma.
+
+For $s>0$ the smooth cap extensions of $q$ and the smooth ray
+give $U_1$ of class $C^1$ up to both ends. In the interior, the
+only nonempty subset of $\{1\}$ is the full set. Thus for
+$h=(h_Y,h_z)\in\mathbb R^5$ the equation and the definition of $Z$
+give
+\[
+ \begin{aligned}
+ U_1'[h]&=D_wW_q[h]-D_Yq[D_wV_q[h]],\\
+ D_wZ[h]&=(h_Y,D_z\Omega[h_z]+U_1[h]).
+ \end{aligned}
+\]
+Both projections have norm at most one for the square-sum norm.
+Use $\|D_z\Omega\|\le2$ from Lemma~\ref{st:fd094-2:round-jets}
+and $D_Yq[k]=U_1[(k,0)]$. For $F=W,V$ we have
+$D_wF_q[h]=DF(Z)[D_wZ[h]]$ by item~\ref{st:geometry:bg-chain}
+at fixed time, since $Z$ is smooth and $Z(w)\in D\times M$.
+The linear bound $|Ah|\le\|A\||h|$ gives
+\[
+ |U_1'[h]|
+ \le (L\epsilon+L\|U_1\|)(3+\|U_1\|)|h| .
+\]
+Taking the operator bound while $\|U_1\|\le1$ gives
+\[
+ \|U_1'\|\le4L\epsilon+4L\|U_1\| .
+\]
+If the continuous norm reaches one or more,
+Lemma~\ref{st:fd094-2:first-level} with threshold $1>0$
+gives a first time $\tau$ of norm one. On $[0,\tau]$ apply
+Lemma~\ref{st:fd094-2:ray-gronwall} in the finite-dimensional
+space of real $3$-by-$5$ linear maps with operator norm,
+$a=4L\epsilon$, $b=4L$ and $\tau\le s\le S/R\le1$.
+It gives
+\[
+ \|U_1(v)\|\le4L\epsilon v e^{4Lv}\le F_1\epsilon v\le1/2
+ \qquad(0\le v\le\tau),
+\]
+contradicting the value at $\tau$. The same derivative bound
+therefore holds throughout $(0,s)$ and the interval lemma
+with length $s$ gives the asserted estimate.
+\end{proof}
+
+\begin{lemma}[Higher momentum derivatives along a physical ray]
+\label{st:fd094-2:higher-momentum}
+For each integer $m\ge1$ and $L_m,L\ge1$ there is $C_m>0$ depending only
+on $m,L_m,L$ as follows. Take scaled data of
+Definition~\ref{st:fd094-2:scaled-phase} with
+$R/2>R_0$ and $\sqrt\Lambda/R<1/16$.
+Let $\epsilon\ge0$ satisfy $L\epsilon\le1/4$,
+$4L e^{4L}\epsilon\le1/2$. Suppose on $J\times D\times M$ that
+$\mathcal J_1 V\le L$, $\mathcal J_1 W\le L\epsilon$,
+$\mathcal J_m V\le L_m$, $\mathcal J_m W\le L_m\epsilon$ in $(Y,P)$.
+For each chart $\Omega$ of Lemma~\ref{st:fd094-2:round-jets}
+use $q(v,Y,z)=p_R(v,Y,\Omega(z))-\Omega(z)$.
+For $s\in J$, $Y\in B$ and $z\in U$, the ray $X:[0,s]\to D$
+with $X(s)=Y$ and $X'(v)=V(v,X(v),p_R(v,X(v),\Omega(z)))$
+exists, using the endpoint and singleton velocities of
+Lemma~\ref{st:fd094-2:physical-rays}, and satisfies
+\[
+ \mathcal J_m q(v,X(v),z)\le C_m\epsilon v\quad(0\le v\le s)
+ \qquad\text{in } w=(Y,z).
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd094-2:first-momentum} (first-order induction),
+\ref{st:fd094-2:physical-rays} and \ref{st:fm094-1:closed-flow}
+(smooth ray and uniqueness),
+\ref{st:fd094-2:transport-jets} (differentiated equation),
+\ref{st:fd094-2:round-jets} (initial chart jets),
+\ref{st:fm031-1:partition-derivatives} (jet expansion) and
+\ref{st:fd094-2:ray-gronwall} (interval bound);
+\par\noindent
+\mathlib{ContinuousMultilinearMap.le_opNorm} and
+\mathlib{ContinuousMultilinearMap.opNorm_le_bound} (multilinear bounds);
+\mathlib{Real.exp_le_exp} (exponential bound).}
+\begin{proof}
+Fix $s,Y,z$ and put $\omega=\Omega(z)$, $F_1=4Le^{4L}$.
+The order-one bounds, both radius assumptions and both smallness
+conditions are exactly those of Lemma~\ref{st:fd094-2:first-momentum}.
+Since $\mathcal J_1 W$ includes $|W|$, we also have the smooth ray
+of Lemma~\ref{st:fd094-2:physical-rays}. Both rays coincide by
+uniqueness in
+Lemma~\ref{st:fm094-1:closed-flow} on $J$ from time $s$ with
+value $Y$. Indeed $p_R\ne0$ and the smooth symbols give smooth
+velocity on $J\times\mathbb R^3$ at this fixed angle, with a
+dummy real parameter. Thus $X$ stays in $D$, $R|X(0)|>R_0$,
+and $3/4\le|p_R|\le5/4$ on the ray. The interior velocity
+and initial radius give Lemma~\ref{st:fd094-2:transport-jets}
+at every positive order $d\le m$. In particular
+$U_d(v)=D_w^dq(v,X(v),z)$ starts at zero. This and $q(0,X(0),z)=0$
+settle $s=0$, with the local solution velocity.
+
+For $s>0$ the first momentum bounds give
+$\mathcal J_1 q\le K_1\epsilon v$ with $K_1=\max(L,F_1)$
+and $\|D_Yq\|\le F_1\epsilon v$.
+Suppose $\mathcal J_{d-1}q\le K_{d-1}\epsilon v$ on this ray,
+$2\le d\le m$. At fixed time set $Z=(Y,\Omega(z)+q)$ as in the
+transport lemma. Choose $A_d\ge1$ bounding the positive-order
+chart derivatives through $d$ by Lemma~\ref{st:fd094-2:round-jets}.
+Since $\epsilon\le1$ and $v\le1$, for $T_d=1+A_d+K_{d-1}$ we have
+\[
+ \|D_w^a Z\|\le T_d\quad(1\le a<d),\qquad
+ \|D_w^d Z\|\le T_d+\|U_d\|.
+\]
+The $Y$ projection contributes only at order one.
+For $F=V,W$ at time $v$ apply Lemma~\ref{st:fm031-1:partition-derivatives}
+to $F_q=F(v,\cdot)\circ Z$ on the open preimage of $D\times M$
+in $\mathbb R^3\times U$, which contains $(X(v),z)$.
+Here $Z$ is smooth on that preimage and $F(v,\cdot)$ is smooth
+on $D\times M$. At order $d$ only the one-block partition
+$DF(Z)[D_w^d Z]$ uses $U_d$. In every other partition
+and at lower orders the product of the inner derivative norms
+is at most $T_d^d$. Thus with $P_d$ the maximum number of
+partitions of a set of size $1$ through $d$, and
+$C=P_d L_m T_d^d$, we obtain
+\[
+ \|D_w^d W_q\|\le C\epsilon(1+\|U_d\|),\qquad
+ \|D_w^d V_q\|\le C(1+\|U_d\|),\qquad
+ \|D_w^a V_q\|\le C\quad(1\le a<d),
+\]
+using the $\mathcal J_m$ bounds on the outer derivatives.
+Here and in the transport equation, evaluation on arbitrary
+directions costs the product of their lengths, since each slot
+occurs once. The multilinear operator bound follows from the
+estimate with that product for all directions, including zeros.
+
+For $I=\{1,\ldots,d\}$ and $\varnothing\ne A\subseteq I$,
+the spatial slot in $D_YD_{I\setminus A}q$ inserts
+$(D_A V_q,0)$ into $D_w^{d-|A|+1}q$. Consequently
+\[
+ \big|(D_YD_{I\setminus A}q)[D_A V_q]\big|
+ \le \Big(\prod_{i\in I}|v_i|\Big)
+ \begin{cases}
+ C\|U_d\|, & |A|=1,\\
+ CK_{d-1}\epsilon v, & 2\le |A|<d,\\
+ CF_1\epsilon v(1+\|U_d\|), & A=I .
+ \end{cases}
+\]
+The middle range is empty for $d=2$. Adding $D_IW_q$ and at
+most $2^d-1$ subset terms gives on $(0,s)$
+\[
+ \|U_d'\|\le B_d\epsilon+B_d\|U_d\|,\qquad
+ B_d=2^d C(1+K_{d-1}+F_1),
+\]
+since $\epsilon v\le1$. The smooth ray and phase give $U_d$
+of class $C^1$ up to the ends. Its real normed target is
+finite-dimensional since evaluation on the $5^d$ tuples of
+coordinate vectors is a linear injection into $(\mathbb R^3)^{5^d}$
+by multilinearity. Lemma~\ref{st:fd094-2:ray-gronwall} with
+$l=s\le1$, $a=B_d\epsilon$, $b=B_d$ and $U_d(0)=0$ yields
+$\|U_d(v)\|\le B_d e^{B_d}\epsilon v$.
+Set $K_d=\max(K_{d-1},B_d e^{B_d})$. Induction gives
+$C_m=K_m$, depending only on $m,L_m,L$.
+\end{proof}
+
+\begin{lemma}[Phase value at fixed spatial coordinates]
+\label{st:fd094-2:phase-value}
+For $m\in\mathbb N_0$, $L\ge1$, there is $C>0$ depending only on
+$m,L$ as follows. Take scaled data of
+Definition~\ref{st:fd094-2:scaled-phase} with $R/2>R_0$, and
+$\epsilon\in[0,1]$. Assume $\mathcal J_m(H-|P|)\le L\epsilon$
+in $(Y,P)$ on $J\times D\times M$. On $J\times B\times U$ in a
+chart of Lemma~\ref{st:fd094-2:round-jets}, assume $|q|\le1/4$
+and $\mathcal J_m q\le L\epsilon/R$ in $(Y,z)$.
+For $\rho(t,x,\omega)=u(t,x,\omega)-t-x\cdot\omega$, one has
+$\mathcal J_m[(Y,z)\mapsto\rho(t,RY,\Omega(z))]\le C\epsilon$
+at each $t\in[0,S]$ on $B\times U$.
+\end{lemma}
+\uses{Lemmas~\ref{st:xb-032:interval-calculus}(i) (time integration),
+\ref{st:fm031-1:parameter-integral} (differentiate at fixed coordinates),
+\ref{st:fd094-2:positive-maps} (norm on the shell),
+\ref{st:fd094-2:jet-products}, \ref{st:fd094-2:jet-segment}
+and \ref{st:fd094-2:round-jets} (chart derivatives).
+\mathlib{intervalIntegral.norm_integral_le_of_norm_le_const}
+(integral norm).}
+\begin{proof}
+At fixed $(Y,z)\in B\times U$ the initial value is affine since
+$R|Y|>R/2>R_0$. With $p_v=p_R(v/R,Y,\Omega(z))$, the time
+derivative of $u$ equals $H(v/R,Y,p_v)$ by the scaled definition.
+Apply the closed-interval lemma in $\mathbb R$ on $[0,t]$ to get
+\[
+ \rho(t,RY,\Omega(z))
+ =\int_0^t
+\bigl[(H-|P|)(v/R,Y,p_v)+(|p_v|-|\Omega(z)|)\bigr]\,dv .
+\]
+For the first summand compose $(Y,z)\mapsto(Y,p_v)$, whose
+jets are bounded by the chart bounds, $|Y|<5/2$ and the
+hypothesis on $q$. Its image lies in $D\times M$ by $|q|\le1/4$.
+For the second summand apply the segment estimate to $P\mapsto|P|$.
+The segment lies in $3/4\le |P|\le5/4$ by $|q|\le1/4$.
+Its outer jets follow from $\Phi_1(I,1,P)$ in the positive-map
+lemma. The two summands have jets at most $C\epsilon$ and
+$C\epsilon/R$ by the composition and segment bounds.
+Joint continuity of all spatial and angular derivatives follows
+from the smooth cap-extendible phase and coefficients and
+the indicated open momentum shell. Apply the parameter-integral
+lemma on $B\times U$ with interval $[0,t]$ and real output.
+The interval norm bound gives the claim since $t\le1$.
+\end{proof}
+
+\begin{lemma}[Normalized fields from the metric and momentum defects]
+\label{st:fd094-2:normalized-jets}
+Fix $m\in\mathbb N_0$, $\Lambda\ge1$, $L\ge1$. There is $C>0$
+depending only on them with the following property.
+Take scaled data of Definition~\ref{st:fd094-2:scaled-phase} and
+$\epsilon\in[0,1]$ satisfying $\mathcal J_m(h-I)\le L\epsilon$
+in $Y$ on $J\times D$. In a chart $\Omega$ of
+Lemma~\ref{st:fd094-2:round-jets}, suppose $|q|\le1/4$ and
+$\mathcal J_m q\le L\epsilon/R$ in $(Y,z)$ on $J\times B\times U$.
+On that chart let $b=\beta(G_R,p_R)$, $N=\mathcal N(G_R,p_R)$,
+$N_*=\mathcal N(G_R,\Omega(z))$ as in Definition~\ref{st:exterior:star}.
+Then in $(Y,z)$ one has
+\[
+ \mathcal J_m(b-1)+\mathcal J_m(N+\Omega)\le C\epsilon,\qquad
+ \mathcal J_m(N-N_*)\le C\epsilon/R,\qquad
+ \mathcal J_m N+\mathcal J_m(b^{-1})\le C .
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd094-2:phase-inverse} (inverse jets),
+\ref{st:fd094-2:positive-maps} (normalization),
+\ref{st:fd094-2:jet-products} and \ref{st:fd094-2:jet-segment}
+(composition and comparison).}
+\begin{proof}
+At fixed time in $J$ let $Z_0=(I,1,\Omega)$,
+$Z_1=(G_R,1,p_R)$ and $Z_*=(G_R,1,\Omega)$ on $B\times U$.
+The inverse lemma in $Y$ on $D$ gives the form comparison
+and bounds for $G_R-I$. Projection from $(Y,z)$ to $Y$ has norm
+one on directions, giving the same derivatives after projection.
+Thus the three maps have bounded jets, using also the chart
+and the $q$ hypotheses. Each segment from $Z_0$ or $Z_*$ to
+$Z_1$ has a comparable matrix by convexity and momentum
+$\Omega+v q$ with $3/4\le|\Omega+v q|\le5/4$.
+Applying the segment lemma to $(\Phi_2,\Phi_3)$ for $Z_0,Z_1$
+uses a defect with jets at most $C\epsilon$ and the flat
+values $(1,-\Omega)$. For $Z_*,Z_1$ apply it to $\Phi_3$,
+with difference $(0,0,q)$ of jet bound $L\epsilon/R$.
+For the last estimate compose $(\Phi_3,\Phi_4)$ with $Z_1$,
+since these components equal $N,b^{-1}$. The compared matrix
+and shell give all outer bounds by Lemma~\ref{st:fd094-2:positive-maps}.
+\end{proof}
+
+\begin{lemma}[Wave coefficient on a maximal phase slice]
+\label{st:fd094-2:wave-formula}
+Take scaled data of Definition~\ref{st:fd094-2:scaled-phase}.
+Assume the physical metric $\mathbf g=-n^2dt^2+g_{ij}\,dx^idx^j$
+has $\operatorname{tr}_g k=0$, with $k$ from
+Definition~\ref{st:geometry:normal-foliation} on $(0,S)$.
+In physical coordinates put $b=\beta(g^{-1},D_xu)$ and
+$N=\mathcal N(g^{-1},D_xu)$. Then for all $t\in[0,S]$,
+$x\in\mathbb R^3$, $\omega\in\mathbb S^2$,
+\[
+  \Box_{\mathbf g}u
+   =-b^{-1}\bigl(\partial_iN^i+\Gamma(g)^i_{ij}N^j
+                       +k_{ij}N^iN^j\bigr).
+\]
+Use the scalar wave operator of Lemma~\ref{st:geometry:wave-lemma}
+and the continuous cap values of the smooth fields.
+\end{lemma}
+\uses{Definition~\ref{st:geometry:optical-def} (sign and screen);
+Proposition~\ref{sc:geometry:null-riccati}, equation
+\eqref{sc:geometry:null-trace-wave} (wave);
+Lemma~\ref{st:geometry:foliation-christoffel-lemma} (spatial block);
+Lemma~\ref{st:xb-010:diagonal-form} (orthonormal screen basis);
+Theorem~\ref{sc:geometry:levi-civita} (trace and compatibility).}
+\begin{proof}
+At fixed $\omega$, on the open normal foliation $(0,S)\times
+\mathbb R^3$ the phase is smooth and satisfies
+\[
+ \mathbf g^{-1}(du,du)=-(n^{-1}u_t)^2+(D_xu)^Tg^{-1}D_xu=0,
+ \qquad Tu=n^{-1}u_t=b^{-1}>0.
+\]
+In particular $du\ne0$, so the optical definition applies with
+$L=T+N$ and the spatial screen $N^\perp$. The normalization gives
+$g(N,N)=1$. By the spatial block of the normal Christoffel formula,
+for spatial $X,Y$ the pairing $\mathbf g(\mathbf D_XN,Y)$
+equals $g(\nabla_XN,Y)$. The $T$ part of $\chi$ is $-k(X,Y)$
+by the definition of $k$. The screen is the kernel of the
+nonzero functional $g(N,\cdot)$ on the three-dimensional slice.
+The diagonal-basis lemma for its positive definite metric yields
+an orthonormal basis $(e_1,e_2)$, which extends by $N$.
+Metric compatibility gives
+$g(\nabla_NN,N)=N(g(N,N))/2=0$. Hence
+\[
+ \tau=\sum_{a=1}^2 g(\nabla_{e_a}N,e_a)-\sum_{a=1}^2 k(e_a,e_a)
+       =\operatorname{tr}(X\mapsto\nabla_XN)+k(N,N).
+\]
+The last equality uses $\operatorname{tr}_g k=0$. The coordinate
+vector formula gives the displayed trace of $\nabla N$.
+The null-trace wave equation now applies, and the smooth cap
+extensions give the equality at $0,S$ by continuity, since $S>0$.
+\end{proof}
+
+\begin{lemma}[Scaled estimates for the wave coefficient]
+\label{st:fd094-2:wave-jets}
+Take scaled data of Definition~\ref{st:fd094-2:scaled-phase} with
+physical normal metric $\mathbf g=-n^2dt^2+g_{ij}\,dx^idx^j$ and
+$\operatorname{tr}_g k=0$, where $k$ is the second form of
+Definition~\ref{st:geometry:normal-foliation}. Put
+$k_R(s,Y)=k(Rs,RY)$, $c_R(s,Y,\omega)=\Box_{\mathbf g}u(Rs,RY,\omega)$.
+Fix $m\in\mathbb N_0$, $L\ge1$, $0\le\epsilon\le1$. Assume on
+$J\times B$ that $\mathcal J_{m+1}(h-I)\le L\epsilon$ and
+$\mathcal J_m k_R\le L\epsilon/R$ in $Y$. In a chart of
+Lemma~\ref{st:fd094-2:round-jets} suppose
+$\mathcal J_{m+1}(N+\Omega)\le L\epsilon$ and
+$\mathcal J_m N+\mathcal J_m(b^{-1})\le L$ on $J\times B\times U$,
+where $N,b$ are the normalized fields of
+Definition~\ref{st:exterior:star} evaluated at $G_R,p_R$.
+Then $\mathcal J_m c_R\le C\epsilon/R$ in $(Y,z)$,
+where $C$ depends only on $m,\Lambda,L$.
+\end{lemma}
+\uses{Lemma~\ref{st:fd094-2:wave-formula} (signed coordinate formula);
+Theorem~\ref{sc:geometry:levi-civita} (connection array);
+Lemmas~\ref{st:fd094-2:phase-inverse}, \ref{st:fd094-2:jet-products}
+(inverse and products).}
+\begin{proof}
+Apply the inverse lemma on $B$ at each $s$ to get bounded
+order-$m$ jets of $G_R$, since $G_R=(G_R-I)+I$ and $\epsilon\le1$.
+At $(Rs,RY)$,
+\[
+ \partial_{x^i}N^i=R^{-1}\partial_{Y^i}(N+\Omega)^i,\qquad
+ \Gamma(g)^i_{jk}
+ =\frac{(G_R)^{i\ell}}{2R}
+   (\partial_{Y^j}h_{k\ell}+\partial_{Y^k}h_{j\ell}
+                           -\partial_{Y^\ell}h_{jk}).
+\]
+The first formula uses independence of $\Omega$ from $Y$,
+and the second uses the Levi--Civita formula on the smooth
+slice with the derivative scaling. Each differentiated $h$
+factor is a spatial directional derivative of $h-I$.
+Thus the first term has jets through $m$ bounded by $C\epsilon/R$,
+and the connection term has the same bound after multiplication
+by $N$, by the bilinear estimate for fixed finite contractions.
+The term $k_R(N,N)$ is bounded in these jets by two successive
+bilinear estimates and the assumed $k_R$ jet bound. Applying the
+signed wave formula and the product estimate with $b^{-1}$
+gives the conclusion.
+\end{proof}

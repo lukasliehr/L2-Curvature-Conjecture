@@ -1,0 +1,498 @@
+\begin{lemma}[Measurability of the positive test norms]
+\label{st:fd118-1:borel-test}
+Let $v\in\mathbb R$ and let $\gamma_v$ be smooth Riemannian
+metrics on $\mathbb R^2$ with coefficients Borel in $(v,y)$
+and $K^{-1}I\le\gamma_v\le KI$ for a common $K\ge1$.
+For every $\phi\in C_c^\infty(\mathbb R^2;\mathbb C)$ the
+actual spectral norm $v\mapsto\|\phi\|_{H^{1/2}_{\gamma_v}}$
+is finite and Borel. Use Borel Lebesgue measures for the parameter
+integrals, which have the same values on Borel integrands as
+their completions.
+\end{lemma}
+\uses{Lemmas~\ref{st:xb-118:scalar-form}
+and~\ref{st:xb-118:countable-tests} (common form domain and tests);
+Definition~\ref{st:heat-b:interpolation} and
+Proposition~\ref{sc:heat:form-interpolation}(iii) (squared norm);
+\newline\mathlib{Measurable.lintegral_prod_right} (Borel inner integral);
+\newline\mathlib{MeasureTheory.instSFiniteOfSigmaFinite} (Lebesgue measure);
+\mathlib{ENNReal.measurable_toReal} (finite integral);
+\mathlib{Measurable.iInf} (countable infimum).}
+\begin{proof}
+Let $\mathcal T$ be the countable $H^1_y$-dense compact smooth
+family containing zero. Metric comparison makes it dense in every
+form domain. For each $r>0$ the endpoint cost is continuous in the
+form variable, since convergence in that domain implies $L^2$
+convergence. Hence the squared infimum defining $K_2$ equals
+\[
+ \inf_{\theta\in\mathcal T}
+  \int_{\mathbb R^2}
+   \bigl(|\phi-\theta|^2+r^2(|\theta|^2+
+               |d\theta|_{\gamma_v}^2)\bigr)\sqrt{\det\gamma_v}\,dy .
+\]
+Each nonnegative integral is Borel in $(v,r)$ by
+\mathlib{Measurable.lintegral_prod_right}: the integrand is
+product-Borel, and $dy$ is $s$-finite by its exhaustion by finite
+boxes and\newline\mathlib{MeasureTheory.instSFiniteOfSigmaFinite}.
+The costs are finite by compact support, so their real values
+are Borel by \mathlib{ENNReal.measurable_toReal}. Take the countable
+infimum by \mathlib{Measurable.iInf}. By
+Lemma~\ref{st:xb-118:scalar-form}, $\phi$ is in the half-order
+domain. Its norm squared equals $c_{1/2}^{-1}\int_0^\infty
+K_2(r,\phi)^2\,r^{-2}\,dr$. Apply the same measurable inner-integral
+theorem in $r$ with $s$-finite Lebesgue measure on $(0,\infty)$.
+The finite-value conversion and square root give the real norm.
+\end{proof}
+
+\begin{lemma}[Borel norms of sectional fields]
+\label{st:fd118-1:borel-field}
+Take smooth Riemannian metrics $\gamma_v$ on $\mathbb R^2$
+with coefficients Borel in $(v,y)\in\mathbb R\times\mathbb R^2$
+and $K^{-1}I\le\gamma_v\le KI$ for one $K\ge1$. Write
+$J_v=\sqrt{\det\gamma_v}$ and use Borel Lebesgue measure $dy$.
+For any nonnegative Borel $f$ on $\mathbb R\times\mathbb R^2$ and
+$1\le p<\infty$, the extended sectional $L^p$ norm
+$(\int f(v,y)^p J_v\,dy)^{1/p}$ is Borel. If $F$ is a Borel complex
+scalar in $L^2(J_v\,dy)$ at every $v$, then its spectral negative
+half-order norm is finite and Borel.
+\end{lemma}
+\uses{Lemma~\ref{st:fd118-1:borel-test} (positive norms);
+Lemmas~\ref{st:xb-118:countable-tests} and
+\ref{st:xb-118:scalar-form} (density and area embedding);
+Lemma~\ref{st:fm010-1:holder} (test integrability);
+Lemma~\ref{st:heat-b:scale}(a),(d) (negative scale);
+\newline\mathlib{Measurable.lintegral_prod_right} (Borel inner integral);
+\newline\mathlib{ENNReal.continuous_rpow_const} (extended power);
+\mathlib{ENNReal.measurable_toReal} (finite integral);
+\mathlib{Measurable.iSup} (countable supremum).}
+\begin{proof}
+The first claim is the product-measurable nonnegative integral
+theorem with $J_v f^p$ and $s$-finite $dy$, followed by the
+continuous extended power $1/p$. For a compact smooth $\phi$, each
+real and imaginary part of $F\overline\phi J_v$ has Borel positive
+and negative parts. Apply the same nonnegative theorem to these
+four parts. They give finite integrals for each $v$, by Cauchy--Schwarz
+in $L^2(J_v\,dy)$. Convert the four integrals to their finite
+real values, then subtract in each component to get a Borel pairing.
+The set $\mathcal T\setminus\{0\}$ from the countable test lemma
+is dense away from zero in $H^{1/2}_{\gamma_v}$ by metric
+comparison. By the Hilbert scale duality the norm equals
+\[
+ \sup_{\phi\in\mathcal T\setminus\{0\}}
+   \frac{|\int F(v,y)\overline\phi(y)J_v(y)\,dy|}
+        {\|\phi\|_{H^{1/2}_{\gamma_v}}} .
+\]
+The denominators are positive by injectivity of compact tests into
+$L^2$, and Borel by the positive test lemma. The ratios are Borel,
+the supremum is countable, and it is bounded pointwise by
+$\|F(v)\|_{L^2(J_v\,dy)}$ by the negative scale inclusion.
+\end{proof}
+
+\begin{definition}[Data and norms for the initial cap estimates]
+\label{st:fd118-1:cap-data}
+Fix the preparation of Definition~\ref{st:fm096-2:cap-seed}, with
+its full annulus witnesses, rotation cover, heat profiles and
+cutoffs. Retain its improvement witness $(D_0,C_L,C_G,\varepsilon_L)$
+at $C_0=C_{\rm p}$ and its graph threshold
+$\varepsilon_{\rm g}=\min\{\varepsilon_L,1,\varepsilon_* /(3C_{\rm p})\}$.
+Fix $\Lambda,K,\lambda\ge1$, $0<\alpha<1$, a sequence
+$(A_m)_{m\ge0}$ of finite nonnegative reals and $K_{\mathbf R}\ge1$.
+For $0<\eta\le1$, take a cap input of actual size
+$0\le\eta_{\rm cap}\le\min\{\eta,\varepsilon_{\rm g}\}$.
+Use its selected joined pair to form both normalized pairs
+$(g,k),(\bar g,\bar k)$ at $X=4x$. Use the seed $U$ from that
+definition, formed with the auxiliary inverse in $x$ for
+$\varepsilon=\eta_{\rm cap}$, hence $U=x\cdot\omega$ at size zero.
+Take an oriented smooth normal product $g_4=-n^2dt^2+g_t$ on
+$[0,S]\times\mathbb R^3$, $0<S\le1$, with local smooth extensions
+at the caps. It is vacuum and maximal, $(g_0,k_0)=(g,k)$, and
+its lapse, metric and envelope satisfy
+Definition~\ref{st:fm118-1:cap-exterior} at size $\eta$.
+Put $T=n^{-1}\partial_t$, $T^\flat=g_4(T,\cdot)$ and
+$h_T=g_4+2T^\flat\otimes T^\flat$, and require $\sup_{0\le t\le S}\|\mathbf R(t)\|_{L^2(d\mu_{g_t};h_T)}
+\le K_{\mathbf R}\eta$ in the square-sum observer norm.
+Take jointly smooth real $u_-,u_+$ on the prefix times $\mathbb S^2$,
+with local smooth extensions at the caps, nonzero spatial
+differentials, and
+\[
+ Tu_-=|d_xu_-|_{g_t},\quad Tu_+=-|d_xu_+|_{g_t},\quad
+ u_-(0,x,\omega)=U(x,\omega),\quad u_+(0,x,\omega)=-U(x,-\omega).
+\]
+Choose either $u=u_-$ or $u(t,x,\omega)=-u_+(t,x,-\omega)$.
+For fixed $\omega$ use the fields, screen and conventions of
+Lemma~\ref{st:a16-transverse-cap:expansions}, with $\nabla$ for the
+slice connection and $\underline\beta(X)=\mathbf R(X,B,B,L)/2$
+on the screen. In all cap estimates the fields are evaluated at
+$t=0$, $P_v=\{U(\cdot,\omega)=v\}$ has induced area from $g$, and
+$d\mu_g$ is the spatial volume. The mixed notation $L^2_vL^p$ on
+a spatial Borel set $D$ means the $L^2(dv)$ norm of the
+sectional $L^p(P_v\cap D,dA)$ norm using the corresponding
+restricted measure and the metric lengths. When no set is
+indicated use the whole slice. Use the actual spectral norms of
+Definition~\ref{st:initial-dyadic:setting}(N1),(N2) for scalars,
+with the form constructed on each of the indicated graphs.
+The notation $L^2_vH^{-1/2}$ means the $L^2(dv)$ norm of the
+scalar-valued section norm, using extension by zero when a
+restriction to a proper subset of the slice is specified.
+On the cap set the following nonnegative pointwise sums of
+metric lengths:
+\[
+\begin{aligned}
+ f&=|\chi|+|k_P|+|\theta|+|\delta|+|\kappa|+|\zeta|+|z|+
+           |s|+|d|+|\nu|+|q|+|w|+|Nb|+|d_Pb|,\\
+ g_1&=|N\tau|+|d_P\tau|,\\
+ d_2&=|\mathbf R|_{h_T}+|\nabla k|+|\nabla^2n|
+                         +|\nabla_N^P\chi|+|d_P(Nb)|.
+\end{aligned}
+\]
+\end{definition}
+\uses{Definitions~\ref{st:fm096-2:cap-seed},
+\ref{st:fm118-1:cap-exterior}, \ref{st:initial-dyadic:setting}
+and Lemma~\ref{st:a16-transverse-cap:expansions} (data and conventions).}
+
+\begin{lemma}[Cap geometry and first traces]\label{st:fd118-1:cap-traces}
+Fix the preparation and exterior parameters of
+Definition~\ref{st:fd118-1:cap-data}. Fix coefficient witnesses
+$R_b,\eta_b,(C_m)_{m\ge0}$ of Theorem~\ref{st:a16-exterior:coefficients}
+for these exterior parameters. There exist $C>0$ and
+$0<\eta_*\le\eta_b$ depending only on the fixed preparation and
+parameters through $A_0,\ldots,A_{13}$ such that for every cap
+datum of Definition~\ref{st:fd118-1:cap-data} at $\eta\le\eta_*$
+the following hold for every $\omega$.
+The leaves $P_v$ have a jointly smooth graph parametrization
+$(v,y)\mapsto (y,F(v,y))$ over $\omega^\perp$ with metrics uniformly
+$C$-comparable to $I$. One has $|U-x\cdot\omega|\le1/8$ on the
+slice, $U=x\cdot\omega$ when $|x|\ge3/2$, and $|U|\le13/8$ on
+$|x|\le3/2$. With $f$ from the cap datum, one has
+$1/2\le b\le3/2$, $\sup|\tau|\le C\eta$ and
+\[
+ \sup_{v\in\mathbb R}
+  \bigl(\|f\|_{L^4(P_v)}+\|s\|_{L^2(P_v)}
+       +\|Nb\|_{L^2(P_v)}+\|Bb\|_{L^2(P_v)}\bigr)\le C\eta,\qquad
+ \|\nabla^2 n\|_{L^2(d\mu_g)}\le C\eta^2.
+\]
+At points of $P_v$, tensor norms here and below are lengths in
+the screen or in $g$, and all derivatives refer to the ambient
+cap fields before restriction.
+\end{lemma}
+\uses{Theorem~\ref{st:a16-exterior:coefficients} (lapse normalization);
+Proposition~\ref{sc:geometry:lapse} (maximal lapse);
+Lemmas~\ref{st:a16-optical-cap:metric}, \ref{st:a16-optical-cap:lapse}
+and Theorem~\ref{st:a16-optical-cap:traces} (cap input and traces);
+Lemma~\ref{st:initial-cont:cartesian-buffer:leaves} and
+Proposition~\ref{st:initial-cont:cartesian-buffer:derivatives}
+(graph and phase bounds);
+Definitions~\ref{st:planar:norms}(N2) and
+\ref{st:sharp-b:K-functional} (section interpolation);
+Theorem~\ref{sc:geometry:levi-civita} (Hessian).}
+\begin{proof}
+Choose the threshold as the minimum of $\eta_b$, $\varepsilon_{\rm g}$
+of the cap preparation, the cap metric,
+lapse and trace thresholds and the two glued-graph thresholds,
+reducing it also so that $C_{\rm tr}\eta_*\le1/2$ for the trace
+constant. The exterior tuple is a normal prefix by
+Definition~\ref{st:fm118-1:cap-exterior}. For $R\le |x|<2R$
+with dyadic $R\ge R_b$, Theorem~\ref{st:a16-exterior:coefficients}
+at order zero gives $|1-n(0,x)|\le C_0\eta^2/R$, hence $n(0,x)\to1$.
+On the maximal vacuum interior Proposition~\ref{sc:geometry:lapse}
+gives $\Delta_{g_t}n=n|k_t|_{g_t}^2$. Both sides extend continuously
+to zero, where $n\ge1/2$. Apply the cap lapse and trace results to this physical
+pair, with size $\eta_{\rm cap}$, development length $S$, the
+given exact seeds and time signs. For the second branch use the
+last assertion of Theorem~\ref{st:a16-optical-cap:traces} at label
+$-\omega$. Its comparison label for $u_-$ is then $\omega$ and
+the level in both cases is $v$.
+For $\eta_{\rm cap}>0$ use the normalized cutoff input at
+$\varepsilon=\eta_{\rm cap}$, with the same auxiliary graph,
+low constants, heat profile and fixed Cartesian cutoff $\varphi$
+as in the seed. Its positive-size verification of (A1) uses
+$C_{\rm p}$ and its graph is the incoming graph in the buffer
+proposition. The latter gives the scalar phase bounds with
+$C_G\varepsilon\le1/8$ for its buffer constant. Choose an oriented
+orthonormal horizontal basis. Part (2) of
+Lemma~\ref{st:initial-cont:cartesian-buffer:leaves} supplies the
+smooth parametrization $X_v(y)=Q_\omega(y,F(v,y))$ and
+$|D_yF|\le C\varepsilon$. At zero size the affine seed gives all
+the phase bounds directly and $F(v,y)=v$. In both cases use
+$\gamma_v=X_v^*g$ and $dA=\sqrt{\det\gamma_v}\,dy$ for the traces.
+Indeed the slice bounds give
+\[
+ \Lambda^{-1}|Y|^2\le\gamma_v(Y,Y)
+ \le\Lambda\bigl(|Y|^2+|D_yF[Y]|^2\bigr)
+ \le\Lambda(1+C^2)|Y|^2 .
+\]
+
+Use parts (1)--(3) of the cap traces with interior derivatives
+at $t=0$. They give the pointwise bounds for $b,\tau$ and
+the required area norms of $\chi,k_P,\kappa,\zeta,s,d,\nu,Nb,Bb$.
+To use the intrinsic half-order bound on $\bar\kappa$,
+in the quadratic interpolation definition take $1\le r\le2$.
+For every decomposition $V=V_0+V_1$,
+\[
+ \|V\|_2^2\le2(\|V_0\|_2^2+r^2\|V_1\|_{\mathsf H^1}^2).
+\]
+Taking the infimum and integrating with $dr/r^2$ there gives
+$\|V\|_2\le2\|V\|_{H^{1/2}}$. Thus for
+$w=\kappa-\bar\kappa$ we have $\|w\|_2\le C\eta_{\rm cap}$.
+The exterior bound $|\nabla\log n|\le K\eta$ holds everywhere
+on the cap by continuity, since each nonempty open ball has
+positive spatial volume. Restriction gives $|w|\le K\eta$, so
+$\|w\|_4^4\le(K\eta)^2\|w\|_2^2$. All these lengths use the
+physical section metric and $dA$. Finish the list by
+\[
+ \theta=\chi+k_P,\quad \delta=(\nu+d)/2,\quad q=(\nu-d)/2,\quad
+ z=w-\kappa,\quad d_Pb=bs .
+\]
+For the Hessian, metric comparison and the coordinate formula give
+\[
+ \|\nabla^2 n\|_{2,g}
+ \le C_\Lambda\bigl(\|\partial^2n\|_{2,dx}
+       +\|\partial g\|_{2,dx}\|\partial n\|_\infty\bigr).
+\]
+The three factors on the right are bounded by $C\eta_{\rm cap}^2$,
+$C\eta_{\rm cap}$ and $C_\Lambda K\eta$, respectively, by the
+cap lapse and metric lemmas and $dn=n\,d\log n$. Indeed the first
+two norms are subsums in the Cartesian square sums for $dn$ and
+$\partial g$ of the normalized physical data, using $dx$.
+\end{proof}
+
+\begin{lemma}[The spatial quantities on the preserved core]
+\label{st:fd118-1:core}
+Fix the preparation and parameters of Definition~\ref{st:fd118-1:cap-data}.
+There are $C>0$ and $\eta_*\in(0,1]$ depending only on these
+choices such that for every cap datum at $\eta\le\eta_*$ and every
+$\omega$ the following hold. In the auxiliary strip of
+Definition~\ref{st:fm069-2:strip} write $a=|du^{\rm a}|_{\bar g}^{-1}$,
+$A=a\operatorname{grad}_{\bar g}u^{\rm a}$, $Q=Aa$ and
+$\theta^{\rm a}$ for its spatial second form extended by zero
+on $A$. Write $P_v^{\rm a}$ for its graph leaves on $[-2,2]$.
+Their metrics are uniformly $C$-comparable to $I$ in the graph
+coordinates. On $|x|<3/4$ one has
+\[
+ g=\bar g,\quad k=\bar k,\quad U=u^{\rm a},\quad
+ b=a,\quad N=-A,\quad \theta=-\theta^{\rm a},\quad
+ \tau=a-1,\qquad N^2 b=N^2\tau=AQ .
+\]
+On the strip, the first two norms below use pointwise length
+and induced leaf area, the two unadorned $L^2$ norms use auxiliary
+volume, and the final mixed norm uses the auxiliary leaf scale
+and Lebesgue measure $dv$ on $[-2,2]$. One has
+\[
+ \|a\|_\infty\le C,\quad \sup_v\|d_Pa\|_4\le C\eta,\qquad
+ \|d_P Q\|_{2}+\|\bar\nabla\theta^{\rm a}\|_{2}
+       +\|AQ\|_{L^2_vH^{-1/2}(P_v^{\rm a})}\le C\eta .
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:fm096-2:cap-data}, \ref{st:fm096-2:cap-seed}
+(selection and thresholds);
+Theorem~\ref{st:initial-defects:normalized-data:theorem}
+(common core); Theorem~\ref{st:PI-regx:forced-strip:theorem} and
+Definition~\ref{st:x3-067:spatial-bounds} (strip equation and bounds);
+Lemma~\ref{st:geometry:splitting} (spatial projection);
+Theorem~\ref{st:PI-nabla2a:forced-strip:packet} (normal derivative).}
+\begin{proof}
+The cap input of Definition~\ref{st:fm096-2:cap-data} has the three
+vacuum constraints on $O\supset\overline B_1$ and size
+\[
+ \varepsilon=\eta_{\rm cap}
+ =\|g_{\rm in}-I\|_{H^2(B_1)}+\|k_{\rm in}\|_{H^1(B_1)}
+ \le\eta_1
+\]
+with Cartesian squares summed over entries and multi-indices
+before taking each square root. Apply parts (1),(2) of the
+normalized-data theorem to its selected joined pair with the
+single family $(C,(C_m)_{m\ge0},(T_w)_{w\ge2})$ of the preparation
+and dilation $X=4x$.
+The two pairs in this chart agree on $|x|\le3/4$, and
+$I/2\le\bar g\le2I$.
+The seed fixes the scalar, vector, covector, endomorphism and
+covariant two-tensor buffer types and profiles before choosing
+$C_{\rm data}$, $C_0=C_{\rm p}\ge\sqrt2 C_{\rm data}$ and the
+improvement witness $(D_0,C_L,C_G,\varepsilon_L)$. With these
+choices let $\varepsilon_{\rm N}$ be the normal-lapse packet
+threshold and take $\eta_*=\varepsilon_{\rm N}$. Then
+\[
+ 0\le\varepsilon=\eta_{\rm cap}\le\eta\le\varepsilon_{\rm N}
+ \le\varepsilon_{\rm g}
+ =\min\{\varepsilon_L,1,\varepsilon_* /(3C_{\rm p})\}.
+\]
+For $\varepsilon>0$ the seed verifies (A1) at $C_{\rm p}$ for this
+auxiliary pair, including the ordered derivative square sum
+bounded by $2C_{\rm data}^2\varepsilon^2\le C_{\rm p}^2\varepsilon^2$.
+At zero use the affine graph of the graph theorem directly.
+Thus the input, auxiliary pair, profiles, rotation cover and
+witness give the selected strip of Definition~\ref{st:fm069-2:strip}
+at the actual size. In a chart of that cover at
+$\omega$, use the rotated components of $(\bar g,\bar k)$ in
+$x=Q_\omega(y,z)$, $z=x\cdot\omega$. Part (1) of the graph theorem
+gives the regular inverse
+$u^{\rm a}(Q_\omega(y,f(s,y)))=s$ and its equation. This is the
+seed inverse by uniqueness of the incoming graph. Part (2) in
+the same orthonormal basis at endpoint $2$ gives $|f-2|\le1/4$
+on the upper graph, so $B_{7/4}$ lies strictly between the
+bottom and top graphs. It also bounds the graph slope, giving
+metric comparison by the graph lift $Y\mapsto(Y,D_yf[Y])$.
+Its spatial bounds give $a\le9/8$. Write $\lambda_a=da-QA^\flat$
+for the one-form denoted by $v$ in
+Definition~\ref{st:x3-067:spatial-bounds}. It kills $A$ and
+restricts to $d_Pa$ on the leaves. The three sums there give
+\[
+ M_4(\lambda_a),\quad\|d_PQ\|_2,\quad
+ \|\bar\nabla\theta^{\rm a}\|_2\ \le C_L\varepsilon
+\]
+individually, since $Dq$ there denotes the leaf differential.
+The packet uses the smooth sources and profiles of this same
+strip and bounds $Nq$ there, which in the present normal and
+notation is $AQ$ (the packet's $N=A,q=Q$). Its area and scalar form
+are the indicated ones. This includes size zero by the graph
+theorem and packet on the flat input.
+Apply part (4) of the normalized-data theorem on $B_{7/4}$
+with this inverse and the seed's $\varphi$, one through $5/4$
+and zero from $3/2$. This gives $U=u^{\rm a}$ on the core.
+Since $du^{\rm a}\ne0$ and the metrics agree there, $b=a$
+and the opposite sign gives $N=-A$. On the common screen the metric
+connection and $N=-A$ give $\theta=-\theta^{\rm a}$.
+Use $k(X,Y)=-g_4(\mathbf D_X T,Y)$ and the splitting lemma on the
+cap slice to get $\chi=-\theta^{\rm a}-\bar k_P$. The strip equation and
+physical maximality, $\operatorname{tr}_P\bar k=-\bar k(A,A)$,
+now give
+\[
+ \operatorname{tr}\theta^{\rm a}-\bar k(A,A)=1-a,\qquad
+ \tau=-\operatorname{tr}\theta^{\rm a}+\bar k(A,A)=a-1.
+\]
+On the open spatial core $Nb=N\tau=-Aa=-Q$, hence
+$N^2b=N^2\tau=(-A)(-Q)=AQ$.
+\end{proof}
+
+\begin{lemma}[Localized transfer of the leading term]
+\label{st:fd118-1:core-transfer}
+Fix the parameters of Definition~\ref{st:fd118-1:cap-data}.
+There are $C>0$ and $\eta_*\in(0,1]$ depending only on these
+choices through $A_0,\ldots,A_{13}$ such that for every cap datum
+at $\eta\le\eta_*$ and every $\omega$, the smooth real scalar
+$W=4\psi_{45/64,47/64}a\,AQ$ on $|x|<3/4$,
+extended by zero on the slice, satisfies
+$\|W\|_{L^2(\mathbb R,dv;H^{-1/2}(P_v))}\le C\eta$.
+Here $a,A,Q$ are the auxiliary fields of Lemma~\ref{st:fd118-1:core}
+for this datum and angle.
+\end{lemma}
+\uses{Theorem~\ref{st:a16-exterior:coefficients} (trace parameters);
+Definition~\ref{st:transverse:gamma0} (density of compact tests);
+Lemmas~\ref{st:fd118-1:radial}, \ref{st:fd118-1:cap-traces},
+\ref{st:fd118-1:core}, \ref{st:fd118-1:multiplier} and
+\ref{st:fd118-1:borel-field} (support, core estimates and transfer).}
+\begin{proof}
+Choose the coefficient witnesses for the fixed
+$\Lambda,K,\lambda,\alpha,(A_m)$ before taking the trace
+threshold. Take its minimum with the core threshold. Apply both
+lemmas to the given datum at $\eta$, with the physical metric
+and auxiliary graph from its one joined pair at $X=4x$ and
+$0\le\eta_{\rm cap}\le\min\{\eta,\varepsilon_{\rm g}\}$. Put
+$\ell=\psi_{45/64,47/64}$. On $|v|<2$ the portions of $P_v$ and
+$P_v^{\rm a}$ in the common core are identified isometrically by
+the core equalities. The restriction of $h=4\ell a$ is compactly
+supported in this common open subset: the support lies in the
+closed ball of radius $47/64<3/4$, and both leaves there are
+closed level sets relative to the core. On the auxiliary graph
+the projection of $\operatorname{supp}d_P\ell$ lies in the
+disk of radius $47/64$, and its area is bounded by the graph
+metric comparison. Since the Cartesian first derivative of
+$\ell$ is bounded, the auxiliary metric comparison gives a
+uniform bound on $\|d_P\ell\|_4$. Consequently
+\[
+ \|h\|_\infty+\|d_Ph\|_4
+ \le 4\|a\|_\infty+
+       4\|a\|_\infty\|d_P\ell\|_4+4\|d_Pa\|_4\le C .
+\]
+The multiplier lemma with $P_1=P_v,P_2=P_v^{\rm a}$ shows that
+the pairing of $W$ with each physical compact smooth test is
+the bounded functional $T_h^*(AQ)$ for almost every $v$ in $[-2,2]$,
+where the core bound uses the auxiliary negative-space element
+given by the area pairing. Indeed, for a physical test $\phi$,
+\[
+ \int_{P_v} W\overline\phi\,dA
+ =\int_{P_v^{\rm a}}AQ\,\overline{T_h\phi}\,dA^{\rm a}
+ =\langle T_h^*(AQ),\phi\rangle
+\]
+by the common area and reality of $h$. On $|v|\ge2$, $W$ vanishes
+since $|U|\le13/8$ on the ball supporting $\ell$. On each physical
+leaf $W$ is smooth and compactly supported, hence in $L^2$.
+Its injection into $H^{-1/2}$ and the adjoint output agree
+where the latter is defined, by density of the compact tests
+in $H^{1/2}$ as in Definition~\ref{st:transverse:gamma0}.
+Its negative norm is Borel by the graph and
+Lemma~\ref{st:fd118-1:borel-field}. Integration of the squared
+multiplier estimate and the core bound gives the claim.
+\end{proof}
+
+\begin{lemma}[Spatial jet estimates at a point]\label{st:fd118-1:spatial-jets}
+Let $g$ be a smooth Riemannian metric, $k$ a smooth symmetric
+two-tensor and $U$ a smooth submersion on an open subset of
+Cartesian $\mathbb R^3$. For $p=dU$, use $b=|p|_g^{-1}$ and
+$N=-b\operatorname{grad}_g U$. Let $\Pi$ project onto $\ker p$,
+$d_P$ denote the restricted differential and $\nabla^P_N$ denote
+the projected spatial derivative. Set
+$\theta(X,Y)=g(\nabla_XN,Y)$ on $\ker p$, $\chi=\theta-k_P$,
+$\tau=\operatorname{tr}_P\chi$. There is an absolute $C$ such that
+for any point $x$, scale $r>0$, unit Cartesian covector $\omega$
+and $\epsilon\in[0,1/8]$, if
+\[
+ \sum_{j=0}^3 r^j\bigl(|\partial^j(g-I)|+|\partial^j(p-\omega)|\bigr)
+           +\sum_{j=0}^2 r^{j+1}|\partial^j k|\le\epsilon
+ \quad\text{at }x ,
+\]
+then at that point, in metric lengths for the tensors,
+\[
+\begin{aligned}
+ |Nb|+|d_Pb|+|\theta|+|\chi|+|\tau|&\le C\epsilon/r,\\
+ |N\tau|+|d_P\tau|+|\nabla_N^P\chi|+|d_P(Nb)|+|N^2b|
+       &\le C\epsilon/r^2,\qquad
+ |N^2\tau|\le C\epsilon/r^3 .
+\end{aligned}
+\]
+Cartesian derivative arrays on the left of the hypothesis
+are square sums over all ordered derivatives.
+\end{lemma}
+\uses{Theorem~\ref{sc:geometry:levi-civita} (coordinate connection);
+\newline\mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le}
+(mean-value inequality in the finite real jet space).}
+\begin{proof}
+Use coordinates $y=(x'-x)/r$ and the arrays
+$g'(y)=g(x+ry)$, $p'(y)=p(x+ry)$ and $k'(y)=rk(x+ry)$.
+The column $p'$ is the differential of $y\mapsto U(x+ry)/r$.
+With $G=g^{-1}$ the required formulas in either coordinate array are
+\[
+\begin{gathered}
+ b=(p^TGp)^{-1/2},\quad N=-bGp,\quad
+ \Pi_i^{\,a}=\delta_i^a-N_iN^a,\quad N_i=g_{ij}N^j,\\
+ H_{ij}=\partial_iN_j-\Gamma^a_{ij}N_a,\quad
+ \theta_{ij}=\Pi_i^{\,a}\Pi_j^{\,c}H_{ac},\quad
+ \chi_{ij}=\Pi_i^{\,a}\Pi_j^{\,c}(H_{ac}-k_{ac}),\quad
+ \tau=G^{ij}\chi_{ij},\\
+ (\nabla_N^P\chi)_{ij}
+ =\Pi_i^{\,a}\Pi_j^{\,c}N^l
+    (\partial_l\chi_{ac}-\Gamma^h_{la}\chi_{hc}-\Gamma^h_{lc}\chi_{ah}),
+ \qquad (d_P F)_i=\Pi_i^{\,a}\partial_a F,\\
+ NF=N^i\partial_iF,\qquad
+ N^2F=N^iN^j\partial_{ij}F+N^i(\partial_iN^j)\partial_jF
+ \quad(F=b,\tau).
+\end{gathered}
+\]
+Differentiate any jet expression by the chain rule, replacing
+$\partial_i(\partial^\gamma H)$ by $\partial^{\gamma+e_i}H$
+for each input field $H=g,p,k$ (with the corresponding constant
+derivatives of $I,\omega$ zero). The formulas thus use only the
+orders in the hypothesis. In the primed arrays the scalars $b$
+and the arrays $N,\Pi,G$ are unchanged at $y=0$. Each Cartesian
+derivative contributes a factor $r$ and the Christoffel symbols
+also acquire $r$ by their coordinate formula. Thus the outputs
+in the two rows acquire respectively $r,r^2,r^3$ according to
+their displayed orders. Every primed output vanishes at the
+flat jets $(I,\omega,0)$. On the closed jet ball of radius $1/8$
+about each such jet, $g$ is positive definite and $p$ has length
+at least $7/8$ in Euclidean coordinates. The formulas and their
+jet derivatives are smooth there. The union of these closed
+balls over the unit sphere is compact, so the derivative norms
+are bounded uniformly. Apply the cited mean-value inequality on
+each convex ball to the flat and primed jets, then use the
+uniform metric comparison for their lengths and undo the scaling.
+\end{proof}

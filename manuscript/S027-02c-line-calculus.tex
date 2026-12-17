@@ -1,0 +1,384 @@
+\begin{remark}[Background results on the line]\label{st:ce-radial-b:line-calculus}
+All time measures are Lebesgue measures. In (1),(2) let $n\ge1$
+be an integer and use the operator norm for the Euclidean vector
+norm. Use weak time derivatives in each real coordinate.
+\begin{enumerate}
+\item For $K\in L^1(\mathbb R;\mathbb R^{n\times n})$ and
+$F\in L^2(\mathbb R;\mathbb R^n)$ take Borel representatives.
+For each $t\in\mathbb R$ the first integral in
+\[
+ (K*F)(t)=\int_{\mathbb R}K(a)F(t-a)\,da
+        =\int_{\mathbb R}K(t-b)F(b)\,db
+\]
+converges absolutely if and only if the second does, and then
+the equalities hold. This occurs for a.e.\ $t$. The resulting class
+satisfies $\|K*F\|_2\le\|K\|_1\|F\|_2$.
+For $j\in\mathbb N_0$ and $F\in H^j(\mathbb R;\mathbb R^n)$,
+$D_t^j(K*F)=K*D_t^jF$ weakly. This is proved in
+Lemma~\ref{st:fm027-2:convolution}.
+\item On an open interval $I$, if
+$W\in H^1_{\rm loc}(I;\mathbb R^n)$ and $W'=BW$ for a constant real
+$n\times n$ matrix $B$, then $e^{-tB}W(t)$ is constant on the
+continuous representative. If $B$ has a real eigenbasis and all
+eigenvalues are negative, then
+$\|e^{tB}\|\le M_Be^{-\kappa_B t}$ for $t\ge0$, with positive
+$M_B,\kappa_B$ depending only on $B$. These facts are proved in
+Lemma~\ref{st:fm027-2:matrix-exponential}.
+\item The exponential on $\mathbb R$ is differentiable with derivative
+$\exp$, satisfies $1+x\le e^x$, and tends to zero as $x\to-\infty$.
+\mathlib{Real.hasDerivAt_exp}, \mathlib{Real.add_one_le_exp} and
+\mathlib{Real.tendsto_exp_atBot}.
+\par For $a<0$, $e^{at}$ is integrable on $(0,\infty)$ with integral
+$-1/a$. \mathlib{integrableOn_exp_mul_Ioi} and
+\mathlib{integral_exp_mul_Ioi} at endpoint $0$.
+\par For $a>0$, $e^{at}$ is integrable on $(-\infty,0)$ with integral
+$1/a$. \mathlib{integrableOn_exp_mul_Iic} and
+\mathlib{integral_exp_mul_Iic} at endpoint $0$, using that $\{0\}$
+is Lebesgue null.
+\item Let $a\le b$ and let $f,g$ be real $C^1$ functions on $[a,b]$
+with continuous one-sided derivatives at its endpoints if $a<b$.
+Then $\int_a^b f'=f(b)-f(a)$ and
+$\int_a^b fg'=[fg]_a^b-\int_a^b f'g$.
+At $a=b$ both equalities read $0=0$.
+\par \mathlib{intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le}
+\par \mathlib{intervalIntegral.integral_mul_deriv_eq_deriv_mul_of_hasDeriv_right}.
+For $a<b$ the derivatives on the open interval give the right
+derivatives required there, and the functions are continuous
+on the closed interval. The derivatives and products are interval
+integrable by continuity up to the endpoints.
+\item On two $\sigma$-finite measure spaces, for a jointly
+strongly measurable integrand with values in a finite-dimensional
+real normed space, if the iterated \emph{nonnegative} integral of
+its norm is finite, then the integrand is integrable on the
+product. For an integrable function both iterated Bochner integrals
+equal its product integral.
+\par \mathlib{MeasureTheory.lintegral_prod},
+\newline\mathlib{MeasureTheory.integral_prod} and
+\newline\mathlib{MeasureTheory.integral_integral_swap}.
+For joint strong measurability, integrating out the second variable
+gives a strongly measurable function with the Bochner integral
+set to zero on nonintegrable sections.
+\par \mathlib{MeasureTheory.StronglyMeasurable.integral_prod_right'}.
+\item If $f$ is real and integrable on $(a,\infty)$, then
+$\int_a^T f\to\int_{(a,\infty)} f$ as $T\to\infty$.
+\par \mathlib{MeasureTheory.intervalIntegral_tendsto_integral_Ioi}
+with restricted Lebesgue integrals and the identity limit at $+\infty$.
+\end{enumerate}
+\end{remark}
+\uses{Lemmas~\ref{st:fm027-2:convolution} (absolute convergence,
+norm and weak derivatives) and~\ref{st:fm027-2:matrix-exponential}
+(constant matrix equation), and the mathlib declarations in (3)--(6).}
+
+\begin{lemma}[Convolution on the real line]\label{st:fm027-2:convolution}
+Let $n\ge1$ be an integer, $K\in L^1(\mathbb R;\mathbb R^{n\times n})$
+with the Euclidean operator norm, and $F\in L^2(\mathbb R;\mathbb R^n)$,
+all with measure $dt$. The integral $K*F(t)=\int K(a)F(t-a)\,da$
+converges absolutely a.e.\ and defines an $L^2$ class with
+$\|K*F\|_2\le\|K\|_1\|F\|_2$. At each $t$ the defining integral
+converges absolutely if and only if $\int K(t-b)F(b)\,db$ does,
+and in that case their values agree. For $j\in\mathbb N_0$ and
+$F\in H^j$, $D_t^j(K*F)=K*D_t^jF$ weakly.
+If also $K\in L^2$, the integral exists at every $t\in\mathbb R$
+and gives a continuous representative.
+\end{lemma}
+\uses{Lemma~\ref{sc:fourier:density}(b) (translation continuity);
+Remark~\ref{st:fourier:bg-integration}(c),(d),(f) (Tonelli, Fubini,
+measurable section integrals, Cauchy--Schwarz and affine substitution);
+\newline\mathlib{MeasureTheory.norm_integral_le_integral_norm}.}
+\begin{proof}
+Choose Borel representatives of $K,F$ on the two copies of the
+line with $\sigma$-finite Borel volume, and define
+$A=\int_{\mathbb R}\|K(a)\|\,da$ and
+$B(t)=\int_{\mathbb R}\|K(a)\||F(t-a)|^2\,da$ as an extended
+nonnegative integral, using its real value when finite.
+The integrands are Borel since subtraction is continuous.
+Tonelli and translation invariance give
+\[
+ \int_{\mathbb R} B(t)\,dt=A\|F\|_2^2.
+\]
+Thus $B(t)$ is finite a.e.\ and Cauchy--Schwarz in the measure
+$\|K(a)\|\,da$ bounds
+$\bigl(\int \|K(a)\||F(t-a)|\,da\bigr)^2\le A B(t)$
+there, including $A=0$.
+The norm of the Bochner integral is bounded by the integral of
+the norm, so integrating the squared inequality in $t$ gives
+the asserted $L^2$ bound.
+The integral is a Borel function of $t$ with zero assigned
+at nonintegrable sections, by integration of a jointly measurable
+finite-dimensional integrand. For each fixed $t$, a null set of
+$a$ on which $K$ changes remains null, and the set of $a$ for which
+$t-a$ belongs to a null set of changes of $F$ is null by translation
+and reflection invariance. The integral is therefore independent
+of these representatives wherever it is defined. In particular,
+on each absolutely integrable section the affine substitution
+$b=t-a$ gives
+\[
+ (K*F)(t)=\int_{\mathbb R}K(t-b)F(b)\,db .
+\]
+The substitution is the reflection of determinant $-1$ followed
+by translation, so the measure factor is $|-1|=1$ by
+Remark~\ref{st:fourier:bg-integration}(f). The same substitution
+applies to the nonnegative norm integral, so both section
+formulas are absolutely integrable at exactly the same arguments.
+
+For real $\psi\in C^\infty_c(\mathbb R)$ and $F\in H^j$,
+the absolute double integrals with $(F,\psi^{(j)})$ and
+$(F^{(j)},\psi)$ are bounded by $A\|F\|_2\|\psi^{(j)}\|_2$ and
+$A\|F^{(j)}\|_2\|\psi\|_2$, respectively. Indeed, for each $a$
+use $b=t-a$, Cauchy--Schwarz in $b$, and integrate in $a$.
+Fubini followed by testing the weak derivative of $F$ with
+$\psi(\cdot+a)$ gives
+\[
+ \int(K*F)(t)\psi^{(j)}(t)\,dt
+  =(-1)^j\int(K*F^{(j)})(t)\psi(t)\,dt.
+\]
+The displayed estimates apply to each derivative order up to $j$.
+
+When $K\in L^2$, Cauchy--Schwarz using $\int K(t-b)F(b)\,db$
+proves absolute convergence at every $t$. For two arguments
+separated by $h$, the norm of the difference is bounded by
+$\|K(\cdot+h)-K\|_2\|F\|_2$. This tends to zero by
+Lemma~\ref{sc:fourier:density}(b) with $d=1$, $p=2$,
+and the real Hilbert space of matrices with Euclidean component
+length. A matrix $A$ has Euclidean component length between
+$\|A\|$ and $\sqrt n\|A\|$: the lower bound follows from
+Cauchy--Schwarz in each row, and the upper bound follows by
+summing $|Ae_i|^2\le\|A\|^2$ over the $n$ coordinate vectors.
+Thus $K$ is in the Hilbert-valued $L^2$ space of that lemma, and
+its translation convergence there gives the required convergence
+for the operator norm.
+\end{proof}
+
+\begin{lemma}[A constant real matrix equation]
+\label{st:fm027-2:matrix-exponential}
+Let $B$ be a real $n\times n$ matrix, $n\ge1$, with the Euclidean
+operator norm and exponential. On any open interval
+$I\subseteq\mathbb R$ a weak solution
+$W\in H^1_{\rm loc}(I;\mathbb R^n)$ of $W'=BW$ has a continuous
+representative with $e^{-tB}W(t)$ constant.
+When $B=V\operatorname{diag}(b_1,\ldots,b_n)V^{-1}$ for
+$b_i\in\mathbb R$, one has
+$e^{tB}=V\operatorname{diag}(e^{tb_1},\ldots,e^{tb_n})V^{-1}$.
+If all $b_i<0$ there exist $M_B,\kappa_B>0$, depending only
+on $B$, such that $\|e^{tB}\|\le M_Be^{-\kappa_Bt}$ for $t\ge0$.
+\end{lemma}
+\uses{Lemma~\ref{sc:fourier:time-representative}(a) (increments on
+bounded intervals); Lemma~\ref{st:fm027-1:time-product} (products of
+representatives);
+\mathlib{hasDerivAt_exp_smul_const},
+\mathlib{Matrix.exp_neg}, \mathlib{Matrix.exp_diagonal} and
+\mathlib{Matrix.exp_units_conj} (matrix exponential).}
+\begin{proof}
+Work in the real Banach algebra of operators on Euclidean
+$\mathbb R^n$ with its operator norm. For any $a\le t$ in $I$, take a bounded open interval with
+distinct endpoints whose closure is in $I$ and whose interior
+contains $[a,t]$. The local $H^1$ hypothesis puts $W,BW$ in
+$L^2$ there. Each compact real test on this interval extends by
+zero to a real test on $I$, so the derivative identity holds
+on the smaller interval. Apply
+Lemma~\ref{sc:fourier:time-representative}(a) with the separable
+real Hilbert target $\mathbb R^n$. The endpoint representatives
+agree on the interiors of overlapping intervals because a
+continuous difference vanishing a.e.\ there is identically zero.
+This defines the continuous representative on $I$.
+For $A(t)=e^{-tB}$,
+\mathlib{hasDerivAt_exp_smul_const} at the direction $-B$ gives
+$A'=-AB$ and continuity of $A'$. On the chosen bounded interval the entries and first derivatives
+of $A$ are continuous and bounded up to its endpoints, so those
+entries lie in $H^1$. The entries of $W$ lie in $H^1$ by restriction.
+By
+Lemma~\ref{st:fm027-1:time-product} on each entry product of $AW$,
+for $a\le t$ in $I$ we have
+\[
+ A(t)W(t)-A(a)W(a)=\int_a^t A(q)(W'(q)-BW(q))\,dq=0.
+\]
+This handles every pair of points, with the empty interval vacuous.
+The inverse of $e^{-tB}$ is $e^{tB}$ by \mathlib{Matrix.exp_neg}.
+For a real diagonalization,
+\mathlib{Matrix.exp_units_conj} applies to the unit $V$ and
+\mathlib{Matrix.exp_diagonal} evaluates its diagonal argument $t b_i$.
+If all $b_i<0$, the resulting operator norm is at most
+$\|V\|\|V^{-1}\|\max_i e^{t b_i}\le M_Be^{-\kappa_B t}$ with
+$M_B=\|V\|\|V^{-1}\|$ and $\kappa_B=\min_i(-b_i)>0$.
+\end{proof}
+
+\begin{lemma}[A first-order cylinder inverse with its range condition]
+\label{sc:ce-radial:first-order}
+Let $n\geq1$ and $l_0\geq1$ be integers, and let $c_0>0$, $K\geq1$, and for every integer $l\geq0$ let $B_l$ be a real diagonalizable $n\times n$ matrix with real
+eigenvalues. Write $P_{l,b}$ for the projection onto the $b$-eigenspace
+along the other eigenspaces, and use Euclidean operator norms. Assume
+\begin{enumerate}
+\item[(A)] for $l\geq l_0$, every eigenvalue $b$ satisfies $c_0l\leq|b|$, and the spectral projections satisfy $\|P_{l,b}\|\leq K$;
+\item[(B)] for $0\leq l<l_0$, every eigenvalue of $B_l$ is negative.
+\end{enumerate}
+Use Definition~\ref{st:ce-radial-b:notation}(6) with $n$ copies
+of the scalar index family and Euclidean square sums.
+For each $s\in\mathbb N_0$ there is $C_s>0$ depending only on
+$s,n,c_0,K,l_0,B_0,\ldots,B_{l_0-1}$ for the estimates below.
+Let $F^+$ be an array with $F^+_{lm}\in L^2((0,\infty),dt;\mathbb R^n)$
+for every $l\in\mathbb N_0$ and $m\in\mathbb Z$, $|m|\le l$.
+Let $F$ be its zero extension to $\mathbb R$. Define $v_{lm}$ on $\mathbb R$ by $v_{lm}=\sum_bv_{lm,b}$ for $l\geq l_0$, where, with $F_b=P_{l,b}F_{lm}$,
+\[
+ v_{lm,b}(t)=\begin{cases}
+  \displaystyle\int_{-\infty}^te^{b(t-a)}F_b(a)\,da,&b<0,\\[1mm]
+  \displaystyle-\int_t^\infty e^{b(t-a)}F_b(a)\,da,&b>0,
+ \end{cases}
+\]
+and by $v_{lm}(t)=\int_{-\infty}^te^{B_l(t-a)}F_{lm}(a)\,da$ for $l<l_0$. Then:
+\begin{enumerate}
+\item The integrals defining $v_{lm}$ converge absolutely for every $t$.
+They give the continuous representative of a class
+$v_{lm}\in H^1(\mathbb R;\mathbb R^n)$ that is the unique
+$L^2(\mathbb R;\mathbb R^n)$ solution of
+$D_tv_{lm}=B_lv_{lm}+F_{lm}$ with weak derivatives in each coordinate.
+\item For $t<0$: $v_{lm}=0$ if $l<l_0$, and $v_{lm}(t)=-\sum_{b>0}e^{bt}\int_0^\infty e^{-ba}F_b(a)\,da$ if $l\geq l_0$. Hence $v_{lm}=0$ on $(-\infty,0)$ if and only if $\int_0^\infty e^{-ba}F_b(a)\,da=0$ for every positive eigenvalue $b$ of $B_l$; this moment is bounded by $(2b)^{-1/2}K\|F_{lm}\|_{L^2}$.
+\item If $s\geq0$ is an integer and $F$ lies in $\mathcal Z_s(\mathbb R)$, then $v\in\mathcal Z_{s+1}(\mathbb R)$ and
+$\|v\|_{\mathcal Z_{s+1}(\mathbb R)}\le C_s\|F\|_{\mathcal Z_s(\mathbb R)}$.
+\item If $s\ge0$ is an integer, $F^+\in\overline{\mathcal Z}_s$, and all moments in (2) vanish, then $v|_{(0,\infty)}\in\overline{\mathcal Z}_{s+1}$ and $\|v|_{(0,\infty)}\|_{\mathcal Z_{s+1}}\leq C_s\|F^+\|_{\mathcal Z_s}$.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:ce-radial-b:notation}(6) (array norms);
+Lemmas~\ref{st:ce-radial-a:cylinder-hilbert}(4) (scalar synthesis)
+and~\ref{sc:ce-radial:bar-space}(A) (zero extensions);
+Lemma~\ref{st:fm027-2:convolution} (both formulas, continuity,
+norm and derivatives);
+Lemma~\ref{st:fm027-2:matrix-exponential} (diagonalization and homogeneous solutions);
+Remarks~\ref{st:fourier:bg-product-measure} (Borel representatives),
+\ref{st:fourier:bg-bochner} (strong measurability and linear maps under
+the integral) and~\ref{st:fourier:bg-integration}(c),(d),(f)
+(Tonelli, Cauchy--Schwarz and translation);
+Remark~\ref{st:ce-radial-b:line-calculus}(3)--(5)
+(exponential integrals, integration by parts and Fubini).}
+\begin{proof}
+\emph{1. Equation and uniqueness.}
+Fix $(l,m)$. Take a Borel representative of $F^+_{lm}$ by
+Remark~\ref{st:fourier:bg-product-measure} with separable target
+$\mathbb R^n$, and extend by zero on $t\le0$. For each distinct
+eigenvalue $b$, put $F_b=P_{l,b}F_{lm}$, also Borel, with
+$\|F_b\|_2\le\|P_{l,b}\|\|F_{lm}\|_2$. By (A),(B), $b\ne0$.
+Write $k_b(t)=e^{bt}\mathbf1_{t>0}$ for $b<0$ and
+$k_b(t)=-e^{bt}\mathbf1_{t<0}$ for $b>0$.
+Remark~\ref{st:ce-radial-b:line-calculus}(3) with rates $b,2b$
+on the indicated half-line gives
+$\|k_b\|_1=1/|b|$ and $\|k_b\|_2^2=1/(2|b|)$.
+Since $n\ge1$ is an integer, the Borel matrix $k_b I_n$ has
+operator norm $|k_b|$. Thus Lemma~\ref{st:fm027-2:convolution}
+gives a continuous $L^2$ representative satisfying, with absolute
+convergence at every $t$,
+\[
+ v_b(t):=v_{lm,b}(t)=\int k_b(q)F_b(t-q)\,dq
+      =\int k_b(t-a)F_b(a)\,da,\qquad
+ \|v_b\|_2\le |b|^{-1}\|F_b\|_2 .
+\]
+The second integral is unchanged at each fixed $t$ by changing
+$F_{lm}$ on a null set. Its two sign cases give the high-degree
+formulas. For $l<l_0$ all $b<0$, so real diagonalization in
+Lemma~\ref{st:fm027-2:matrix-exponential} gives, for every $q$,
+\[
+ \sum_b k_b(q)P_{l,b}=\mathbf1_{q>0}e^{qB_l}.
+\]
+At $q=0$ both sides vanish. Summing the finitely many absolutely
+convergent integrals at $q=t-a$ gives the low-degree formula.
+
+Take a real $\psi\in C^\infty_c(\mathbb R)$ supported in $(-T,T)$
+with $T>0$. Apply Remark~\ref{st:ce-radial-b:line-calculus}(4)
+on $[-T,0]$ and $[0,T]$ with the smooth extensions of the branches
+to their respective endpoints. The pair of limits
+$(k_b(0^-),k_b(0^+))$ is $(0,1)$ for $b<0$ and $(-1,0)$ for $b>0$.
+Since $k_b'=bk_b$ off zero and $\psi(\pm T)=0$, this gives
+\[
+ -\int k_b\psi'=(k_b(0^+)-k_b(0^-))\psi(0)+b\int k_b\psi
+               =\psi(0)+b\int k_b\psi .
+\]
+For $\phi=\psi,\psi'$ the products below are jointly Borel,
+hence strongly measurable by Remark~\ref{st:fourier:bg-bochner}.
+On the two $\sigma$-finite Lebesgue lines, Tonelli, translation
+$t=q+a$ for fixed $a$, and Cauchy--Schwarz in $a$
+(Remark~\ref{st:fourier:bg-integration}(c),(d),(f)) give
+\[
+ \begin{aligned}
+ \iint |k_b(t-a)|\,|F_b(a)|\,|\phi(t)|\,da\,dt
+ &=\int |k_b(q)|\int |F_b(a)|\,|\phi(q+a)|\,da\,dq\\
+ &\le\|k_b\|_1\|F_b\|_2\|\phi\|_2<\infty .
+ \end{aligned}
+\]
+Also $\int |F_b|\,|\psi|\le\|F_b\|_2\|\psi\|_2$.
+Thus Remark~\ref{st:ce-radial-b:line-calculus}(5) permits Fubini.
+Use the test identity with $q\mapsto\psi(q+a)$ to obtain
+\[
+ -\int v_b\psi'
+ =-\int F_b(a)\int k_b(q)\psi'(q+a)\,dq\,da
+ =\int F_b\psi+b\int v_b\psi .
+\]
+Hence $v_b'=bv_b+F_b\in L^2$. By
+Remark~\ref{st:fourier:bg-bochner} the bounded matrix $B_l$
+passes through the integral, so $B_lv_b=bv_b$ by $B_lP_{l,b}=bP_{l,b}$.
+Summing and using $\sum_bP_{l,b}=I$ gives (1)'s equation in $L^2$.
+If $W\in L^2$ is the difference of two solutions,
+$W'=B_lW\in L^2$, hence $W\in H^1_{\rm loc}(\mathbb R;\mathbb R^n)$.
+Lemma~\ref{st:fm027-2:matrix-exponential} on $\mathbb R$ for the
+constant matrix $B_l$ gives $W(t)=e^{tB_l}W(0)$ and thus
+$P_{l,b}W(t)=e^{bt}P_{l,b}W(0)$ on the continuous representative.
+On the infinite half-line $bt\ge0$ its norm is at least
+$|P_{l,b}W(0)|$. Since $P_{l,b}W\in L^2$, each projection of
+$W(0)$ is zero, so $W=0$.
+
+\emph{2. Support and gain.}
+For $t<0$, the terms with $b<0$ are zero because $F$ is zero for
+$a<0$. In each term with $b>0$ extract $e^{bt}$ from the displayed
+integral. By (3) of the line remark at rate $-2b<0$,
+Cauchy--Schwarz and (A), its moment has norm at most
+$(2b)^{-1/2}\|F_b\|_2\le(2b)^{-1/2}K\|F_{lm}\|_2$.
+Passing $P_{l,b}$ under the moment integrals fixes that moment
+and kills the others since $P_{l,b}P_{l,b'}$ equals $P_{l,b}$
+for $b'=b$ and zero otherwise. Thus projecting the formula for
+$t<0$ and dividing by $-e^{bt}\ne0$ proves necessity in (2).
+Zero moments give sufficiency.
+
+Suppose $F\in\mathcal Z_s(\mathbb R)$. For $0\le j\le s$,
+$F_{lm}\in H^j$ and $D_t^jF_b=P_{l,b}D_t^jF_{lm}\in L^2$
+by linearity of the coordinate test identities.
+Lemma~\ref{st:fm027-2:convolution} gives
+$D_t^jv_b=k_b*D_t^jF_b$. Taking $j$ weak derivatives of
+$v_b'=bv_b+F_b$ yields
+$D_t^{j+1}v_b=bD_t^jv_b+D_t^jF_b$, so
+\[
+ \|D_t^jv_b\|_2\le |b|^{-1}\|D_t^jF_b\|_2,
+ \qquad \|D_t^{j+1}v_b\|_2\le 2\|D_t^j F_b\|_2 .
+\]
+For a single mode, bound the norm squared of order $s+1$ by
+using the first inequality for orders $0$ through $s$ and the
+second for the top order. The result is at most
+\[
+ (\Lambda_l/|b|^2+4)
+       \sum_{j=0}^s\Lambda_l^{s-j}\|D_t^jF_b\|_2^2 .
+\]
+For $l\ge l_0$, use $\Lambda_l=1+l+l^2\le3l^2$ and (A).
+The triangle inequality over at most $n$ eigenvalues bounds the
+norm of the mode by $nK(3/c_0^2+4)^{1/2}$ times the source mode
+norm. For each of the finitely many $l<l_0$ the same triangle
+inequality gives the factor
+$\sum_b \|P_{l,b}\|(\Lambda_l/|b|^2+4)^{1/2}$.
+Take the maximum of these constants and sum the squares over
+$(l,m)$ to get (3).
+
+For (4), Lemma~\ref{st:ce-radial-a:cylinder-hilbert}(4) identifies
+each scalar slot isometrically with a scalar cylinder function
+on the half-line or line at the indicated order, since the slot's
+weighted square sum is finite. Projecting finite smooth approximants
+of $F^+$ to a slot gives compactly supported smooth cylinder
+approximants there, as the harmonics are smooth and projection
+has norm at most one. Lemma~\ref{sc:ce-radial:bar-space}(A)
+with $I=\mathbb N_0$ therefore gives zero extension in order $s$
+with equal norm in each slot. Summing the squares gives
+$\|F\|_{\mathcal Z_s(\mathbb R)}=\|F^+\|_{\mathcal Z_s}$.
+By (3), $v$ has order $s+1$ on the line. Restricting its weak
+identities to tests supported in $(0,\infty)$ gives that order
+on the half-line with no increase of norm. By (2) its zero
+extension equals $v$ a.e. Apply (iii)$\Rightarrow$(i) of the same criterion
+at order $s+1$ with $I=\mathbb N_0$. For $\varepsilon>0$ choose
+the finite smooth approximants it supplies in each slot with error
+less than $\varepsilon/\sqrt n$. Their union of mode sets is finite
+and the sum of squared errors is less than $\varepsilon^2$.
+This proves (4) with the constant of (3).
+\end{proof}

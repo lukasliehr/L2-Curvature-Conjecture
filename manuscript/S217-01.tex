@@ -1,0 +1,476 @@
+\section{Uniqueness of normalized maximal foliations}
+\label{repair:P0-match:section}
+
+\subsection{Local comparison on smooth Cauchy domains}
+\label{st:P0-match:causal:section}
+
+\begin{remark}[Background results]\label{st:P0-match:causal:background}
+\begin{enumerate}
+\item Let $m\ge1$ be an integer and $F$ a smooth real function on
+an open neighbourhood of $(r_0,z_0)$ in $\mathbb R\times\mathbb R^m$.
+If $\partial_rF(r_0,z_0)\ne0$, then $(r,z)\mapsto(F(r,z),z)$
+is a diffeomorphism between open neighbourhoods of $(r_0,z_0)$
+and $(F(r_0,z_0),z_0)$, with smooth inverse $(s,z)\mapsto(H(s,z),z)$.
+For a clock on $r\ge0$ use such a smooth extension $F$ at $r_0=0$.
+If $F(0,z)=0$ near $z_0$ and $\partial_rF(0,z_0)>0$, the
+neighbourhoods can be chosen so the maps restrict to inverse
+maps on $r\ge0$ and $s\ge0$. For a smooth map between
+boundaryless real manifolds of equal finite dimension an
+invertible differential gives a local smooth inverse.
+These are parts (1) and (2) of Lemma~\ref{st:fm217-1:local-inverse}.
+\item For a point $x$ of a charted space with a pseudometric
+model $H$, let $e$ be its chart, with source $U$ and target $V$.
+The source is a neighbourhood of $x$ by
+\mathlib{chart_source_mem_nhds}. In $H$ the balls of radii
+$1/(j+1)$, $j\in\mathbb N$, centred at $e(x)$ form a
+neighbourhood basis by \mathlib{Metric.nhds_basis_ball_inv_nat_succ}.
+The chart identifies the neighbourhood filters at $x$ and $e(x)$
+by \mathlib{OpenPartialHomeomorph.map_nhds_eq}. The same formula
+applies to the inverse chart at $e(x)\in V$ by
+\mathlib{mem_chart_target}. The resulting chart basis at $x$
+consists of $U\cap e^{-1}(B(e(x),1/(j+1))\cap V)$. Here the model
+metric for a boundary chart is the subspace metric on the half-space.
+
+By \mathlib{isSeqClosed_iff_isClosed}, a subset of a sequential
+space is closed exactly when it contains every limit of every
+sequence of its points.
+First-countable spaces are Fréchet--Urysohn by
+\mathlib{FirstCountableTopology.frechetUrysohnSpace}.
+Fréchet--Urysohn spaces are sequential by
+\mathlib{FrechetUrysohnSpace.to_sequentialSpace}.
+If $K$ is compact in a first-countable space $X$ and
+$a:\mathbb N\to X$ has $a(j)\in K$ for all $j$, then there are
+$x\in K$ and a strictly increasing $\phi:\mathbb N\to\mathbb N$
+with $a\circ\phi\to x$ along the natural-number tail filter.
+This is \mathlib{IsCompact.tendsto_subseq}. For any topological
+$X$, convergence of $a:\mathbb N\to X$ to $x$ along that filter
+implies compactness of $\{x\}\cup a(\mathbb N)$ by
+\mathlib{Filter.Tendsto.isCompact_insert_range}.
+
+In topological spaces, the binary product and binary union
+of compact sets are compact by \mathlib{IsCompact.prod} and
+\mathlib{IsCompact.union}, respectively. If $K\subseteq X$ is
+compact and $f:X\to Y$ is continuous between topological
+spaces, then $f(K)$ is compact by \mathlib{IsCompact.image}.
+If $D$ is closed in $X$ and $D\subseteq K$, then $D$ is compact
+by \mathlib{IsCompact.of_isClosed_subset}. For compact $K$,
+a subset closed in the subtype $K$ is compact there by
+\mathlib{isCompact_iff_compactSpace} and \mathlib{IsClosed.isCompact}.
+Compact subsets of Hausdorff spaces are closed by
+\mathlib{IsCompact.isClosed}. If a function to a Hausdorff space
+tends to both $p$ and $q$ along a filter different from the
+bottom filter, then $p=q$ by \mathlib{tendsto_nhds_unique}.
+Compact subsets of a pseudometric space are bounded for its
+metric bornology by \mathlib{IsCompact.isBounded}.
+\item If $X$ is preconnected and $A\subseteq X$ is nonempty,
+open and closed, then $A=X$ by \mathlib{IsClopen.eq_univ}. For a connected
+subset $S$ of a topological space $X$ and a function $f:X\to Y$
+to a topological space that is continuous on $S$, the set $f(S)$
+is connected by \mathlib{IsConnected.image}. For reals $u<v$,
+$(u,v)$ is a connected set by \mathlib{isConnected_Ioo}.
+The subtype of a preconnected set is a preconnected space by
+\mathlib{isPreconnected_iff_preconnectedSpace}.
+
+For any reals $u,v$, $[u,v]$ is compact by \mathlib{isCompact_Icc}.
+If $K$ is a nonempty compact subset of a topological space $X$
+and $f:X\to\mathbb R$ is continuous on $K$, then there are
+$x_-,x_+\in K$ with $f(x_-)\le f(x)\le f(x_+)$ for all $x\in K$.
+Use \mathlib{IsCompact.exists_isMinOn} and
+\mathlib{IsCompact.exists_isMaxOn}.
+
+Let $f:\mathbb R\to\mathbb R$ and $u<v$. If $f$ is
+nondecreasing on $(u,v)$ and $f((u,v))$ is bounded above,
+then $f$ tends to $\sup f((u,v))$ along the neighbourhood
+filter of $v$ within $(-\infty,v)$ by
+\mathlib{MonotoneOn.tendsto_nhdsWithin_Ioo_left}.
+If $f$ is nondecreasing on $[u,v)$ as well, the suprema of
+the two images agree. For a nonempty $A\subseteq\mathbb R$
+and $b\in\mathbb R$ with $b<\operatorname{sSup} A$, where
+$\operatorname{sSup}$ is the real conditional supremum, there
+is $a\in A$ with $b<a$ by \mathlib{exists_lt_of_lt_csSup}.
+
+For $u\le v$ and $f:\mathbb R\to\mathbb R$ continuous on $[u,v]$,
+\[
+ [f(u),f(v)]\subseteq f([u,v]),
+ \qquad [f(v),f(u)]\subseteq f([u,v]).
+\]
+These inclusions are \mathlib{intermediate_value_Icc} and
+\mathlib{intermediate_value_Icc'}, respectively.
+If $u<v$ and $f$ is also differentiable on $(u,v)$, then
+there is $\theta\in(u,v)$ with
+\[
+ f'(\theta)=\frac{f(v)-f(u)}{v-u}
+\]
+by \mathlib{exists_deriv_eq_slope}. Here $f'(\theta)$ is the
+ordinary derivative of the total function at the interior point.
+
+Let $u\le v$ and $f,g:\mathbb R\to\mathbb R$. If $g$ is
+continuous on $[u,v]$, it is interval integrable for Lebesgue
+measure from $u$ to $v$ by
+\mathlib{ContinuousOn.intervalIntegrable_of_Icc}.
+If $f$ is continuous on $[u,v]$, has derivative $g(r)$ at each
+$r\in(u,v)$, and $g$ is interval integrable for that measure
+from $u$ to $v$, then $\int_u^v g(r)\,dr=f(v)-f(u)$ by
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le}.
+\item For the next calculus facts use real charted spaces with
+fixed models with corners and \mathlib{ContMDiff} at order $\infty$.
+For smooth $f:X\to Y$ and $g:Y\to Z$, $g\circ f$ is smooth
+by \mathlib{ContMDiff.comp}. For smooth $f:X\to Y$ and
+$k:X\to W$, $x\mapsto(f(x),k(x))$ is smooth into $Y\times W$
+with the product model by \mathlib{ContMDiff.prodMk}.
+The projections from a product with its product model are
+smooth by \mathlib{contMDiff_fst} and \mathlib{contMDiff_snd}.
+If $f$ has manifold derivative $A:T_xX\to T_{f(x)}Y$
+at $x$ and $g$ has manifold derivative
+$B:T_{f(x)}Y\to T_{g(f(x))}Z$ at $f(x)$, then $g\circ f$
+has manifold derivative $B\circ A$ at $x$ by
+\mathlib{HasMFDerivAt.comp}. Both derivative maps are continuous
+linear. A function $f:E\to\mathbb R$ on a real normed vector
+space with a local maximum at $x\in E$ has totalized Fréchet
+derivative $\operatorname{fderiv}_{\mathbb R} f(x)=0$ by
+\mathlib{IsLocalMax.fderiv_eq_zero}. In an open coordinate
+chart the function can be assigned arbitrary values outside
+the chart, since the local maximum and the derivative at an
+interior point are determined on its neighbourhood.
+
+At faces retain the local extension convention of
+Definition~\ref{st:coarea:conventions}(C1). For full-space or
+half-space charts in finite dimensions, smooth representatives
+compose locally with derivative the composite of the derivatives
+by Lemma~\ref{st:xb-208:smooth-composition}. For a pair of maps,
+pair their extensions on the intersection of their neighbourhoods.
+The chain rule along a time curve at a product face uses the
+derivative within the time interval. The formula in the real
+time coordinate, independent of the extensions, is proved in
+Lemma~\ref{st:xb-217:face-chain}.
+\end{enumerate}
+\end{remark}
+\uses{Lemma~\ref{st:fm217-1:local-inverse} for local inverses.
+Definition~\ref{st:coarea:conventions}(C1) for boundary smoothness.
+Lemmas~\ref{st:xb-208:smooth-composition} for chart extensions
+and~\ref{st:xb-217:face-chain} for within-time derivatives.
+The mathlib declarations in items (2)--(4),
+\mathlib{csSup_le} and \mathlib{le_csSup} for supremum bounds,
+and \mathlib{inter_mem_nhdsWithin} for left limits.}
+\begin{proof}
+For the chart basis in (2), the target $V$ is open and contains
+$e(x)$. Each $B(e(x),1/(j+1))\cap V$ is therefore a neighbourhood
+of $e(x)$. The formula for the image of the neighbourhood filter
+under $e$ makes its preimage a neighbourhood of $x$, and intersecting
+with $U$ preserves this property. Conversely, for a neighbourhood
+$N$ of $x$, the inverse-chart filter formula makes the set
+$\{y\in V:e^{-1}(y)\in N\}$ a neighbourhood of $e(x)$.
+Choose a basis ball inside this set. A point of $U$ whose chart
+value belongs to that ball is in $N$ by the inverse-chart identity.
+
+For the supremum comparison in (3), put $A=f((u,v))$,
+$B=f([u,v))$ and $m=(u+v)/2\in(u,v)$. The set $A$ is
+nonempty and bounded above. For $r\in(u,v)$,
+$f(r)\le\sup A$ by \mathlib{le_csSup}. For the remaining
+point $u$ of $[u,v)$, monotonicity gives $f(u)\le f(m)\le\sup A$.
+Thus $B$ is bounded above by $\sup A$ and nonempty. The bound
+$\sup B\le\sup A$ follows by \mathlib{csSup_le}.
+Since $A\subseteq B$, \mathlib{le_csSup} bounds each member
+of $A$ by $\sup B$, so \mathlib{csSup_le} gives $\sup A\le\sup B$.
+
+For (3) a real function given only on an interval can be extended
+by zero. If its domain contains $[u,v]$, the restriction to
+$[u,v]$ is unchanged, and every interior point of $[u,v]$ has an
+open neighbourhood in the domain. The relative continuity and
+interior derivatives thus agree with the given ones. In the
+mean-value formula, $v-u>0$, so multiplication by $v-u$ gives
+$f(v)-f(u)=(v-u)f'(\theta)$. For the left limit at $v$,
+$(u,v)=(-\infty,v)\cap(u,\infty)$ belongs to the left
+neighbourhood filter by \mathlib{inter_mem_nhdsWithin}, since
+$v>u$. The values assigned off $(u,v)$ do not affect this limit.
+\end{proof}
+
+\begin{lemma}[Chain rule within time at a product face]
+\label{st:xb-217:face-chain}
+Let $E,F$ be real normed vector spaces, $r_0\in\mathbb R$,
+and $O\subseteq\mathbb R$ an open neighbourhood of $r_0$.
+Let $J=S\cap O$, where $S=[r_0,\infty)$ or $S=(-\infty,r_0]$.
+Let $a:\mathbb R\to E$ have derivative $v\in E$ at $r_0$,
+and let $g:E\to F$ have Fréchet derivative $L:E\to F$ at
+$a(r_0)$, with $L$ continuous linear. Suppose $h:\mathbb R\to F$
+agrees with $g\circ a$ on $J\cap W$ for an open neighbourhood
+$W$ of $r_0$. Then $h$ has derivative $L(v)$ within $J$ at $r_0$.
+This derivative is unique and hence independent of the choices
+of $a$ and $g$ satisfying the same agreement for $h$.
+\end{lemma}
+\uses{\mathlib{HasFDerivAt.comp_hasDerivAt} for the chain rule.
+\mathlib{HasDerivAt.hasDerivWithinAt} for restriction.
+\mathlib{inter_mem_nhdsWithin} for agreement near the face.
+\mathlib{HasDerivWithinAt.congr_of_eventuallyEq} for locality.
+\mathlib{uniqueDiffWithinAt_Ici}, \mathlib{uniqueDiffWithinAt_Iic},
+\mathlib{UniqueDiffWithinAt.inter}, and
+\mathlib{HasDerivWithinAt.derivWithin} for uniqueness.}
+\begin{proof}
+The two derivative hypotheses give
+\[
+ \operatorname{HasDerivAt}(g\circ a,L(v),r_0)
+ \quad\Longrightarrow\quad
+ \operatorname{HasDerivWithinAt}(g\circ a,L(v),J,r_0)
+\]
+by \mathlib{HasFDerivAt.comp_hasDerivAt} and then
+\mathlib{HasDerivAt.hasDerivWithinAt}.
+Since $W$ is a neighbourhood of $r_0$,
+$J\cap W$ belongs to the neighbourhood filter of $r_0$ within
+$J$ by \mathlib{inter_mem_nhdsWithin}. The agreement there gives
+eventual equality in this filter and equality at $r_0\in J\cap W$.
+Thus \mathlib{HasDerivWithinAt.congr_of_eventuallyEq} gives
+$\operatorname{HasDerivWithinAt}(h,L(v),J,r_0)$.
+For $S=[r_0,\infty)$, unique differentiability within $S$ at $r_0$
+is \mathlib{uniqueDiffWithinAt_Ici}. For $S=(-\infty,r_0]$, use
+\mathlib{uniqueDiffWithinAt_Iic}. Intersecting with the neighbourhood
+$O$ preserves this unique differentiability
+by \mathlib{UniqueDiffWithinAt.inter}. Any derivative of $h$
+within $J$ at $r_0$ therefore equals
+$\operatorname{derivWithin} h\,J\,r_0$ by
+\mathlib{HasDerivWithinAt.derivWithin}.
+\end{proof}
+
+\begin{lemma}[Local inverses in clock and manifold charts]
+\label{st:fm217-1:local-inverse}
+\begin{enumerate}
+\item Let $m\ge1$ be an integer and $U$ an open subset of
+$\mathbb R\times\mathbb R^m$. Let $F:U\to\mathbb R$ be smooth,
+$(r_0,z_0)\in U$, $s_0=F(r_0,z_0)$ and
+$\partial_r F(r_0,z_0)\ne0$. There are open neighbourhoods
+$U_0\subseteq U$ of $(r_0,z_0)$ and $V_0$ of $(s_0,z_0)$
+in $\mathbb R\times\mathbb R^m$ such that
+$\Phi:U_0\to V_0$, $\Phi(r,z)=(F(r,z),z)$, is a smooth
+diffeomorphism. Its inverse is $(s,z)\mapsto(H(s,z),z)$
+for a smooth $H:V_0\to\mathbb R$. For $(s,z)\in V_0$,
+$H(s,z)$ is the unique $r$ with $(r,z)\in U_0$ and $F(r,z)=s$.
+If $r_0=0$, $F(0,z)=0$ for $z$ in a neighbourhood of $z_0$,
+and $\partial_r F(0,z_0)>0$, the neighbourhoods can be
+chosen so that $\Phi$ and its inverse restrict to a smooth
+diffeomorphism from $U_0\cap\{(r,z):r\ge0\}$ onto
+$V_0\cap\{(s,z):s\ge0\}$.
+\item Let $M,M'$ be smooth boundaryless real manifolds of the
+same finite dimension and $\phi:M\to M'$ a smooth map. If
+$p\in M$ and $d\phi_p$ is an isomorphism, then $\phi$ restricts
+to a smooth diffeomorphism between open neighbourhoods of $p$
+and $\phi(p)$.
+\end{enumerate}
+\end{lemma}
+\uses{Lemmas~\ref{st:fm208-1:time-coordinate} (smooth time
+coordinate) and~\ref{st:fm205-1:chart-inverse} (manifold inverse);
+\mathlib{exists_deriv_eq_slope} (real mean value theorem).}
+\begin{proof}
+For (1), apply Lemma~\ref{st:fm208-1:time-coordinate} with
+spatial dimension $d=m\ge1$ on $U$ at $(r_0,z_0)$. Its hypotheses
+are the smoothness of $F$ on the open neighbourhood $U$
+and the nonzero time derivative there at the base point.
+It gives $\Phi$ and its inverse on open neighbourhoods.
+The second component of $\Phi$ gives the stated inverse form,
+and bijectivity gives the uniqueness on $U_0$.
+
+For the face, shrink $U_0$ to an open box centred at $(0,z_0)$
+where $\partial_rF>0$ by continuity and $F(0,z)=0$ for all
+spatial coordinates of the box. Choose $V_0=\Phi(U_0)$,
+open since the original $\Phi$ was a diffeomorphism.
+For each fixed $z$ of the box and each $r\ne0$ in it,
+$F(\cdot,z)$ is continuous on the closed interval with endpoints
+$0,r$ and differentiable on its interior. The mean value
+theorem gives $F(r,z)=r\partial_rF(\theta,z)$, with $\theta$
+strictly between $0$ and $r$. This formula and $F(0,z)=0$
+give $F(r,z)\ge0$ exactly when $r\ge0$. The restrictions
+are inverse and smooth up to the face by the two open maps.
+
+For (2), apply Lemma~\ref{st:fm205-1:chart-inverse} with
+$k=\infty$ to $\phi$ at $p$. Both manifolds are boundaryless
+and finite-dimensional, $\phi$ is smooth, and its differential
+at $p$ is invertible by hypothesis.
+\end{proof}
+
+\begin{definition}[A normal product in an open spacetime]
+\label{st:fd217-1:product}
+Fix a Hausdorff second-countable smooth time-oriented Lorentzian
+four-manifold $(N,G)$ with spacelike boundary, possibly empty, and a
+nonempty connected smooth boundaryless three-manifold $S$ in
+Definition~\ref{st:coarea:conventions}(C1).
+For $0<B<\infty$ use the real subtype $J=[0,B)$ of
+Definition~\ref{st:zp-s208:intervals}. It is order convex since
+$0\le u\le r\le v<B$ implies $0\le r<B$. It is nonnegative
+and contains the two points $0$ and $B/2>0$, giving the forward
+interval fields.
+Its only attained end is $0$, since $(r+B)/2$ is a larger
+member for each $r\in J$. The time chart at zero is $\rho_J$.
+For a real $r\in J$ write $\langle r\rangle_J$ for the point
+of $J$ with coordinate $r$. In a product or fibre indexed by
+$J$, a time $s:I$ for a subinterval $I\subseteq J$ stands for
+$\langle\rho_I(s)\rangle_J$.
+An open normal product of length $B$ consists of
+an open subset $U\subseteq N$, containing $\partial N$, and a
+smooth diffeomorphism $Y:J\times S\to U$, with the following
+fields. Use the open submanifold structure on the subtype $U$,
+its inclusion $i:U\hookrightarrow N$, and write $\widehat Y=i\circ Y$.
+Put $\bar\tau=\operatorname{pr}_1\circ Y^{-1}:U\to J$.
+The real clock $\tau=\rho_J\circ\bar\tau$
+makes $(U,i^*G,\tau)$ a temporal spacetime in
+Definition~\ref{st:classical-assembly:setting} with the time
+orientation induced from $N$. Thus the future
+timelike cone defined by $-\operatorname{grad}_{i^*G}\tau$ agrees
+with that induced from $N$, and $\tau^{-1}(\{0\})=\partial U$.
+For its lapse $n$ and future unit normal $T$ require
+\[
+ \partial_sY(s,x)=n(Y(s,x))T(Y(s,x))\in T_{Y(s,x)}U,
+\]
+using the tangent of real time value $1$ and the right derivative
+at $0$. For $s:J$ let $C_s=\{p:U\mid\tau(p)=\rho_J(s)\}$ denote
+the full fibre with its spatial charts and inclusion
+$\ell_s:C_s\hookrightarrow U$. Require each $C_s$ to be Cauchy,
+so for every inextendible causal curve $\gamma$ in $U$ there
+is exactly one parameter $\sigma$ with
+$\tau(\gamma(\sigma))=\rho_J(s)$. For $0<s<B$ require the
+second form to have zero trace for $\ell_s^*i^*G$.
+
+Write $\lambda=\operatorname{pr}_2\circ Y^{-1}:U\to S$ for the
+label map. In product charts transported by $Y$ the real clock
+and the label coordinates are projections, smooth also at
+zero by extension of the projections. The ambient level is
+\[
+ L(s)=i[\ell_s[C_s]]=\{\widehat Y(s,x):x\in S\}\subseteq N .
+\]
+Indeed $\bar\tau(Y(s,x))=s$. Conversely, for $p:C_s$,
+$\rho_J(\bar\tau(\ell_s(p)))=\rho_J(s)$, so injectivity of
+$\rho_J$ gives $Y^{-1}(\ell_s(p))=(s,\lambda(\ell_s(p)))$.
+For $p\in N$ with $p\in U$, write $p_U:U$ for the lift of $p$.
+In restricted charts $di$ is the identity. For a smooth map
+$f:U\to Z$ to a smooth manifold $Z$, write
+$d^N f(p)=df(p_U)\circ(di|_{p_U})^{-1}$.
+With the membership $p\in U$ understood, write
+$\widehat n(p)=n(p_U)$ and
+$\widehat T(p)=di|_{p_U}(T(p_U))\in T_pN$.
+\end{definition}
+\uses{Definitions~\ref{st:coarea:conventions}(C1) (smooth structures),
+\ref{st:zp-s208:intervals} (time coordinates and inclusions) and
+\ref{st:classical-assembly:setting} (temporal spacetime, full
+fibres and Cauchy test).}
+
+\begin{lemma}[Transport of a development into an open image]
+\label{st:fd217-1:transport}
+Let $\mathcal D=(M,g,t,\iota;X)$ be a smooth normalized maximal
+development of labelled maximal vacuum data $(S,g_0,k_0)$ over
+$[0,B)$, $0<B<\infty$, in Definitions~\ref{def:maximal-data}
+and~\ref{st:main:development}, with $X$ a smooth diffeomorphism.
+Let $(N,G)$ be a Hausdorff
+second-countable smooth time-oriented Lorentzian four-manifold
+with spacelike boundary. Let $j:M\to N$ be an isometric,
+time-orientation-preserving diffeomorphism onto an open subset
+$U$ with $j[\partial M]=\partial N$. Denote its corestriction
+by $j^U:M\to U$. Then $Y=j^U\circ X$ is an open normal product
+of length $B$ in Definition~\ref{st:fd217-1:product}.
+Its clock satisfies $\tau\circ j^U=t$ and its lapse satisfies
+$n\circ j^U=n^{\rm orig}$, the lapse on $M$.
+\end{lemma}
+\uses{Definitions~\ref{def:maximal-data} (label manifold),
+\ref{st:main:development} (inverse projections and Cauchy levels),
+\ref{st:fd217-1:product} (open product and full fibres),
+\ref{st:classical-assembly:setting} (clock and leaves),
+\ref{st:geometry:hypersurface-def} (trace and second form);
+Theorem~\ref{sc:geometry:levi-civita} (connection in charts);
+Lemma~\ref{st:xb-217:face-chain} (derivative within time);
+Lemma~\ref{st:xb-208:smooth-composition} (smooth composition up to
+the face); Remark~\ref{st:P0-match:causal:background}(4) (interior chain rule).}
+\begin{proof}
+\emph{1. The clock and the cone.}
+Use the nonempty connected boundaryless three-manifold $S$ of the
+datum with its given topology and atlas. Put $J=[0,B)$ as in
+Definition~\ref{st:fd217-1:product}, $D=j^U$ and $h=i^*G$.
+Then $U$ contains $\partial N$ by the boundary hypothesis.
+In restricted charts $\partial U=i^{-1}(\partial N)$ and
+$D^*h=g$, since $i\circ D=j$. Thus $D[\partial M]=\partial U$.
+By hypothesis $D$ and $X$ are diffeomorphisms, so $Y=D\circ X$
+has inverse $X^{-1}\circ D^{-1}$. In the interior use background
+item (4), and at the face apply Lemma~\ref{st:xb-208:smooth-composition}
+to the smooth chart representatives of each pair of maps. The
+inverse projections in Definition~\ref{st:main:development}(6),
+with $P_M=\operatorname{pr}_2\circ X^{-1}$, give for $u\in M$
+\[
+ (\bar\tau(D(u)),\lambda(D(u)))=Y^{-1}(D(u))
+   =X^{-1}(u)=(\bar t(u),P_M(u)).
+\]
+Applying $\rho_J$ to the first components gives $\tau\circ D=t$.
+Hence $\tau=t\circ D^{-1}$ is smooth with image $J$ and zero fibre $\partial U$,
+since $0$ is the only attained end and $t^{-1}(\{0\})=\partial M$.
+For $u\in M$, $p=D(u)$ and $Z\in T_uM$,
+\[
+ h_p(dD_u\operatorname{grad}_g t(u),dD_u Z)
+   =g_u(\operatorname{grad}_g t(u),Z)=dt_u[Z]
+   =d\tau_p[dD_u Z].
+\]
+At a face use the same composition lemma for $\tau\circ D$
+and $D\circ D^{-1}$ in the half-space charts. The latter
+identity gives $dD_u\circ d(D^{-1})_p=1$ there as in the
+interior. Since $dD_u$ is onto, nondegeneracy gives
+$\operatorname{grad}_h\tau(p)=dD_u\operatorname{grad}_g t(u)$.
+The gradient is timelike, and pairing its negative with $dD_u Z$
+gives $-dt_u[Z]$. Thus the clock cone is the image of the
+original clock cone, hence is the one induced from $N$ by the
+orientation hypothesis on $j$. For $T^{\rm orig}$ the original
+future normal, the lapse and normal formulas now give
+\[
+ n(p)=n^{\rm orig}(u),\qquad T(p)=dD_u T^{\rm orig}(u).
+\]
+At $u=X(r,x)$ the ambient velocity of $X$ in $T_uM$ is
+$n^{\rm orig}(u)T^{\rm orig}(u)$ by the given parametrization.
+For $r>0$ use \mathlib{HasMFDerivAt.comp} to apply $dD_u$ to
+this velocity. At zero apply Lemma~\ref{st:xb-217:face-chain}
+with a smooth chart extension of $r\mapsto X(r,x)$ and one of
+$D$, extended arbitrarily outside their open domains. Their
+composite agrees with the coordinate path of $Y$ on $[0,\eta)$
+for some $0<\eta<B$. Thus also at zero,
+$\partial_rY(r,x)=n(p)T(p)$ in $T_pU$.
+
+\emph{2. Fibres and curves.}
+Let $j_s^M:\Sigma_s^M\hookrightarrow M$ include the full
+$t$-fibre. The map $D_s:\Sigma_s^M\to C_s$ induced by $D$
+is bijective by $\tau\circ D=t$, with
+$\ell_s\circ D_s=D\circ j_s^M$. Transport a flattening chart
+by $D^{-1}$, using an inward face chart at zero. In these
+charts $D_s$ is the identity on the spatial coordinates,
+and both inclusion differentials are $v\mapsto(0,v)$. Hence the
+fibres are smooth embedded boundaryless three-manifolds with
+$D_s^*\ell_s^*h=(j_s^M)^*g$ positive definite.
+This verifies the remaining temporal spacetime fields.
+
+Let $\gamma$ be an inextendible causal curve in $U$. On each
+compact subinterval of positive length, $D^{-1}\circ\gamma$
+uses the same finite subdivision and coordinate paths in the
+transported charts. Its tangents, including both one-sided
+tangents at a join, remain nonzero and causal with the same
+direction by $D^*h=g$ and the normal identity. For a future
+curve, every attained endpoint pulls back to $\partial M$.
+A limit of the pullback along any missing-end filter would
+map by continuity of $D$ to a limit of $\gamma$ there. For a
+past curve apply this argument after parameter reversal, which
+commutes with $D^{-1}$. Thus the pullback is inextendible.
+For each $s:J$ and each parameter $\sigma$ of the common domain,
+\[
+ \tau(\gamma(\sigma))=\rho_J(s)
+ \quad\Longleftrightarrow\quad
+ t(D^{-1}(\gamma(\sigma)))=\rho_J(s).
+\]
+The right side holds at exactly one parameter by the Cauchy
+field on $M$. This gives the Cauchy field on $U$.
+
+\emph{3. Maximality.}
+Fix $s:J$ with $s>0$, $z:\Sigma_s^M$ and $v,w\in T_z\Sigma_s^M$.
+Since $s$ is interior, use charts transported by $D$ about
+$j_s^M(z)$ and $D(j_s^M(z))$. In these
+charts the ambient metric matrices agree as functions, hence
+their inverses and first derivatives agree. The two connections
+have equal Christoffel symbols by Theorem~\ref{sc:geometry:levi-civita}.
+The two smooth normal sections along the leaves have identical
+components in the common spatial coordinates, so their spatial
+derivatives agree. Thus the coordinate formula for covariant
+differentiation along the leaf gives identical components
+for $V=dj_s^M(v)$ on $M$ and $dD(V)=d\ell_s(dD_s(v))$ on
+$U$. Pairing with $dj_s^M(w)$ and $d\ell_s(dD_s(w))$,
+respectively, and taking the negative gives identical
+second-form matrices. The trace uses identical
+inverse induced metrics and is zero by maximality in $M$.
+\end{proof}

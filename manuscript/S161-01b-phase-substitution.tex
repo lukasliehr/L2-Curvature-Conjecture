@@ -1,0 +1,411 @@
+\begin{lemma}[Phase substitution and null preimages on an interval]
+\label{st:xb-161:phase-substitution}
+Let $a\le b$ and let $u:[a,b]\to\mathbb R$ be continuous,
+differentiable on $(a,b)$ with continuous derivative, strictly
+monotone if $a<b$. Suppose $|u'(t)|\ge c>0$ for all
+$t\in(a,b)$. If $a<b$, set $J_u$ equal to the open interval
+between $u(a)$ and $u(b)$, and let $w:J_u\to(a,b)$ be the
+inverse. It is $C^1$ with $|w'(v)|=1/|u'(w(v))|$.
+For Borel $k:\mathbb R\to[0,\infty]$,
+\[
+ \int_{[a,b]} k(u(t))\,dt
+   =\int_{J_u}\frac{k(v)}{|u'(w(v))|}\,dv
+   \le c^{-1}\int_{u([a,b])}k(v)\,dv .
+\]
+When $a=b$ take the middle integral over the empty set to
+be zero. Every completed Lebesgue null set in $\mathbb R$
+has completed Lebesgue null preimage in $[a,b]$.
+\end{lemma}
+\uses{Lemma~\ref{st:xb-039:interval-substitution} (compact interval
+formula); \mathlib{MeasureTheory.exists_measurable_superset_of_null}
+(null enclosure for Borel Lebesgue measure).}
+\begin{proof}
+For $a<b$ the continuous nonvanishing derivative has one
+sign on the connected interval $(a,b)$. With that sign,
+Lemma~\ref{st:xb-039:interval-substitution} applies on
+$[a,b]$, gives the inverse on $J_u$ and its derivative, and
+gives the equality for the stated Borel $k$. The expression
+$1/u'(w(v))$ is continuous there because the monotone
+inverse is continuous and $u'$ is continuous and nonzero.
+The lower bound on $|u'|$ gives the inequality. In particular
+for a Borel null set $N$, take $k=\mathbf 1_N$ to get measure
+zero for the Borel preimage. Any completed Lebesgue null
+set lies in a Borel Lebesgue null set, by
+\mathlib{MeasureTheory.exists_measurable_superset_of_null}
+for the Borel measure with outer measure zero on the given
+null set. Its preimage lies in the resulting Borel null
+preimage and so is measurable of measure zero in the
+completion. For $a=b$ every subset of $[a,b]$ has measure
+zero and all the asserted integral relations hold.
+\end{proof}
+
+\begin{lemma}[Dominated chart differentiation including endpoints]
+\label{st:xb-161:parameter-derivatives}
+Let $d\ge1$, $E$ be a finite-dimensional real or complex
+Euclidean space, and $(Y,\nu)$ a measure space. Let $Q$ be
+an open rectangle in $\mathbb R^d$ or its intersection in
+the first coordinate with a nondegenerate compact interval,
+with nonempty interior. Suppose $F:Q\times Y\to E$ has
+measurable sections $F(x,\cdot)$ for all $x\in Q$. Assume
+that outside one measurable $\nu$-null set
+$F(\cdot,y)$ is $C^1$ on $Q$, with first derivatives within
+$Q$ at included endpoints. Suppose locally on $Q$ the
+length of $F$ and operator norm of its derivative are
+bounded by one integrable real function of $y$ for a.e.\
+$y$ simultaneously on each such neighbourhood. Then
+$x\mapsto\int_Y F(x,y)\,d\nu(y)$ is $C^1$ on $Q$ with
+each partial, including the one-sided partial at an endpoint,
+given by integration of the corresponding partial of $F$.
+\end{lemma}
+\uses{\mathlib{measurable_of_tendsto_metrizable} (measurability of
+pointwise limits);
+Lemma~\ref{st:fm147-1:parametric-integral} (dominated chart differentiation).}
+\begin{proof}
+Make $F$ zero on the common null set for differentiability.
+Its sections are still measurable, and for each parameter
+they have the same integral as the original sections.
+Fix $x\in Q$ and a coordinate $i$. Choose a sequence of
+nonzero real $h_j\to0$ with $x+h_j e_i\in Q$, directed
+inward if $x$ is at an endpoint in that coordinate.
+The functions
+\[
+ y\longmapsto h_j^{-1}\big(F(x+h_j e_i,y)-F(x,y)\big)
+\]
+are measurable and converge for every $y$ to the partial of
+the modified $F$. The target has its metrizable Borel
+structure, so \mathlib{measurable_of_tendsto_metrizable}
+proves measurability of that partial. The length of each
+partial is bounded by the hypothesized derivative norm,
+since $|e_i|=1$. Apply
+Lemma~\ref{st:fm147-1:parametric-integral} with $N=1$ and
+the real coordinate components of $E$. Each component and
+each first partial is measurable and dominated by the same
+local integrable bound, also after the null-set change.
+That lemma yields the $C^1$ conclusion and its endpoint
+convention component by component. The integrals of the
+modified partials use the original partials a.e., proving
+the formula.
+\end{proof}
+
+\begin{lemma}[Local integral curves on a closed time interval]
+\label{st:xb-161:one-sided-ode}
+Let $d\ge1$, $\Omega\subset\mathbb R^d$ be open, and
+$I=[a,b]$ with $a\le b$. Assume $V:I\times\Omega\to\mathbb R^d$
+is continuous and has a continuous first spatial derivative on
+that product. For $s\in I$ and $x_0\in\Omega$ there is some
+$\delta>0$ and a continuous $x:I\cap[s-\delta,s+\delta]\to\Omega$
+with $x(s)=x_0$ and $x'(r)=V(r,x(r))$ taken within the
+interval at included endpoints when it is nondegenerate.
+For $a=b$ use the singleton with value $x_0$.
+Two such solutions with the same initial point agree on
+their common interval.
+\end{lemma}
+\uses{Lemma~\ref{st:optical-a:local-ode}(a),(c) (existence and
+uniqueness on open spacetime domains).}
+\begin{proof}
+The singleton assertion is equality at $s$. For $a<b$ put
+$\vartheta(t)=\min(b,\max(a,t))$ on $\mathbb R$.
+The field $\widehat V(t,y)=V(\vartheta(t),y)$ is continuous
+on $\mathbb R\times\Omega$ with continuous derivative
+$D_yV(\vartheta(t),y)$ in space, and equals $V$ for $t\in I$.
+Choose $\rho>0$ with $\overline B(x_0,\rho)\subset\Omega$,
+and use $\tau=1$ and $b=x_0$ as the time radius and birth
+point parameters of Lemma~\ref{st:optical-a:local-ode}(a).
+The cylinder is contained in the open domain of $\widehat V$;
+its compactness and the continuity just shown give the two
+finite suprema of that lemma. It gives a solution through
+$(s,x_0)$ on a closed interval about $s$. Restrict it to $I$.
+The within derivatives at the restricted endpoints agree
+with the old derivatives there on the retained side.
+For uniqueness both solutions restricted to their common
+interval are solutions for $\widehat V$ as required by
+Lemma~\ref{st:optical-a:local-ode}(c), since
+$\widehat V=V$ there and their derivatives are within the
+common interval. They agree at $s$, so (c) gives equality.
+\end{proof}
+
+\begin{lemma}[Weighted mixed norms as Bochner norms]
+\label{st:xb-161:weighted-mixed-norm}
+Let $J=[a,b]$ with $a\le b$, $d\ge1$, $1\le p,q<\infty$
+and let $E$ be a finite-dimensional real or complex Euclidean
+space, with the Euclidean length on arrays. Use Borel
+Lebesgue measure $dt$ on the interval subtype and $dx$ on
+$\mathbb R^d$. Let $m:J\times\mathbb R^d\to(0,\infty)$ be
+Borel with $0<c\le m(t,x)\le C<\infty$ everywhere. The
+space of jointly measurable fields modulo product-a.e.\
+equality, with finite norm
+\[
+ \|f\|_m
+   =\Big(\int_J\Big(\int_{\mathbb R^d}|f(t,x)|^q
+                           m(t,x)\,dx\Big)^{p/q}dt\Big)^{1/p},
+\]
+is isometrically isomorphic to $L^p(J,dt;L^q(dx;E))$ by
+taking the slice classes of $m^{1/q}f$, assigning the zero
+class on the null set of infinite slice norms. The weighted
+space is Banach and
+$c^{1/q}\|f\|_{\rm unweighted}\le\|f\|_m
+ \le C^{1/q}\|f\|_{\rm unweighted}$, where
+$\|f\|_{\rm unweighted}$ is the same mixed norm with density one.
+\end{lemma}
+\uses{Lemma~\ref{st:fm163-1:product-lp} (joint representatives and
+strong measurability of slices).\par
+\mathlib{BorelSpace.countablyGenerated}
+(countably generated Borel structure).\par
+\mathlib{MeasureTheory.isSeparable_of_sigmaFinite} (separable measure).\par
+\mathlib{MeasureTheory.Lp.SecondCountableTopology}
+(second countable spatial space).\par
+\mathlib{TopologicalSpace.SecondCountableTopology.to_separableSpace}\par
+(separable spatial space).\par
+\mathlib{MeasureTheory.Lp.instCompleteSpace} (completeness).\par
+\mathlib{Measurable.lintegral_prod_right} (measurable section norms).\par
+\mathlib{MeasureTheory.lintegral_prod} (nonnegative integrals).}
+\begin{proof}
+The measures are $\sigma$-finite, by compactness of $J$
+and ball exhaustion in space. The Borel space $\mathbb R^d$
+is second countable and hence countably generated by
+\mathlib{BorelSpace.countablyGenerated}. Apply
+\mathlib{MeasureTheory.isSeparable_of_sigmaFinite} to $dx$.
+The target $E$ is separable, so $1\le q<\infty$ gives
+second countability of $L^q(dx;E)$ by
+\mathlib{MeasureTheory.Lp.SecondCountableTopology}. Now
+\linebreak[4]\mathlib{TopologicalSpace.SecondCountableTopology.to_separableSpace}
+gives its separability.
+For $F=m^{1/q}f$ the integrand is jointly measurable and
+\[
+ \int_{\mathbb R^d}|F(t,x)|^q\,dx
+   =\int_{\mathbb R^d}|f(t,x)|^q m(t,x)\,dx .
+\]
+The right side is measurable in $t$ by
+\mathlib{Measurable.lintegral_prod_right}, and finite for a.e.\
+$t$ since $\|f\|_m<\infty$. Apply the slice direction of
+Lemma~\ref{st:fm163-1:product-lp} with $P=J$, $X=\mathbb R^d$,
+exponent $q$ and target $E$. After the stated zero assignment
+it gives a strongly measurable slice map. The displayed
+identity gives its $L^p$ norm as $\|f\|_m$.
+By Tonelli applied to the indicator of the set where two
+jointly measurable fields differ, equality of slice classes
+a.e.\ in time is equivalent to equality product-a.e.
+For an $L^p(J;L^q(dx;E))$ class choose a strongly measurable
+representative, as supplied by the definition of a.e.\
+strong measurability. The other direction of
+Lemma~\ref{st:fm163-1:product-lp}, for the same spaces, gives
+a jointly measurable representative $F$ of its slices.
+Then $f=m^{-1/q}F$ has those weighted slice classes.
+Thus the isometry is onto, and completeness follows by
+\mathlib{MeasureTheory.Lp.instCompleteSpace} with exponent $q$
+and target $E$ and then with exponent $p$ and target
+$L^q(dx;E)$. For the two comparisons multiply $|f|^q$
+by $c\le m\le C$, take $q$th roots of the slice integrals
+and take the $L^p(dt)$ norms. If $J$ is a singleton,
+$dt$ is zero and both spaces are zero.
+\end{proof}
+
+\begin{lemma}[Weak metric divergence in coordinates]
+\label{st:xb-161:weak-divergence}
+Let $O\subset\mathbb R^d$ be open with a smooth Riemannian
+or Lorentzian metric $h$. Set $\rho=\sqrt{|\det h|}$, write
+$h^{\mu\nu}$ for the inverse metric entries and
+$\Gamma^\alpha_{\gamma\beta}$ for the Levi-Civita connection
+coefficients. Then
+\[
+ \sum_\alpha\Gamma^\alpha_{\alpha\beta}=\partial_\beta\log\rho
+       =\tfrac12\sum_{\mu,\nu}h^{\mu\nu}\partial_\beta h_{\mu\nu}.
+\]
+Let $X=(X^1,\ldots,X^d)$ have locally integrable real or
+complex coordinate components for $dx$. In coordinate
+distributions put
+\[
+ D=\rho^{-1}\sum_{\alpha=1}^d\partial_\alpha(\rho X^\alpha).
+\]
+This is the classical $\operatorname{div}_h X$ for a $C^1$
+field. For any compactly supported smooth $\varphi$ on $O$,
+its pairing with volume $\rho\,dx$ is
+\[
+ \langle D,\rho\varphi\rangle
+   =-\sum_{\alpha=1}^d\int_O
+                     \rho X^\alpha\partial_\alpha\varphi\,dx .
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:geometry:divergence-lemma} (classical identity);
+Lemma~\ref{st:fm010-1:det-derivative} (derivative of the density);
+\mathlib{Real.hasDerivAt_log} (logarithmic derivative);
+Lemma~\ref{st:fm161-1:weak-chart} (coordinate distribution convention).}
+\begin{proof}
+The nondegenerate smooth metric makes $\rho$ and $\rho^{-1}$
+positive smooth. Lemma~\ref{st:geometry:divergence-lemma}
+on $O$ gives the contracted connection as
+$\partial_\beta\log\rho$. The derivative of $\log|v|$ at
+$v\ne0$ is $1/v$ by \mathlib{Real.hasDerivAt_log}, using
+mathlib's real logarithm of the absolute value. Applying
+Lemma~\ref{st:fm010-1:det-derivative} to $h$ along the
+$\beta$th coordinate gives
+\[
+ \partial_\beta\log\rho
+ =\frac{\partial_\beta(\det h)}{2\det h}
+ =\tfrac12\operatorname{tr}(h^{-1}\partial_\beta h)
+ =\tfrac12\sum_{\mu,\nu} h^{\mu\nu}\partial_\beta h_{\mu\nu},
+\]
+using symmetry of $h$ in the last equality.
+On the compact support of $\varphi$, $\rho$
+and the derivatives of $\varphi$ are bounded. Local
+integrability of each $X^\alpha$ makes the integrals on the
+right absolutely convergent. Multiplication of a distribution
+by $\rho^{-1}$ replaces the test $\rho\varphi$ by $\varphi$.
+The coordinate definition of each distributional partial
+from Lemma~\ref{st:fm161-1:weak-chart} yields the formula.
+If $X$ is $C^1$, the partials are those of $C^1$ fields,
+and Lemma~\ref{st:geometry:divergence-lemma} on the manifold
+$O$ with metric $h$ identifies their weighted sum with
+classical divergence. Complex components satisfy the same
+identity by applying the real result to their real and
+imaginary parts.
+\end{proof}
+
+\begin{lemma}[Plancherel with the positive unnormalized exponent]
+\label{st:fm161-1:fourier-scale}
+Use Borel Lebesgue measure on each copy of $\mathbb R$. Define the
+complex-linear map $\mathcal F_+:L^2(d\lambda;\mathbb C)\to L^2(dv;\mathbb C)$
+to be $\mathcal A_1$ of Lemma~\ref{st:fm074-1:angular-frequency}
+in dimension one, with input $\lambda$ and output $v$. Thus
+$\mathcal F_+g=[v\mapsto(\mathcal F^{-1}g)(v/(2\pi))]$ on $L^2$.
+For every $g\in L^2(d\lambda;\mathbb C)$,
+\[
+ \|\mathcal F_+g\|_{L^2(dv)}^2=2\pi\|g\|_{L^2(d\lambda)}^2,\qquad
+ (\mathcal F_+\overline g)(-v)=\overline{(\mathcal F_+g)(v)}
+ \quad\text{for a.e. }v.
+\]
+If also $g\in L^1(d\lambda;\mathbb C)$, the absolutely convergent
+integral $\int_{\mathbb R}e^{i\lambda v}g(\lambda)\,d\lambda$ is
+a continuous representative of $\mathcal F_+g$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm074-1:angular-frequency} (scaled inverse);
+Lemma~\ref{st:fm190-1:radial-reflection} (one-dimensional conjugation).}
+\begin{proof}
+In Lemma~\ref{st:fm074-1:angular-frequency} take $d=1$,
+$\epsilon=1$ and the complex scalar spaces with Borel volume.
+Its definition gives the displayed realization, independently
+of the representative. Squaring its norm identity gives the
+factor $2\pi$. Its integral formula applies when $g$ also
+belongs to $L^1$, with $x\cdot\eta=\lambda v$.
+The transform in Lemma~\ref{st:fm190-1:radial-reflection} uses
+this same inverse and dilation, so its conjugation identity
+applies to the full-line input $g$.
+\end{proof}
+
+\begin{lemma}[Pointwise integral inequality on a fixed measure space]
+\label{st:fm161-1:pointwise-minkowski}
+Let $(G,\nu)$ and $(X,\mu)$ be $\sigma$-finite measure spaces and
+$q:G\times X\to\mathbb C$ product-measurable. Fix $1\le p<\infty$
+and assume $B=\int_G\|q(\gamma,\cdot)\|_{L^p(\mu)}\,d\nu<\infty$.
+Then for a.e.\ $x$ the scalar integral $\int_G q(\gamma,x)\,d\nu$
+is absolutely convergent and its $L^p(\mu)$ norm is at most $B$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm149-1:integral-minkowski} (absolute slice integral).}
+\begin{proof}
+Apply Lemma~\ref{st:fm149-1:integral-minkowski} with first space
+$(X,\mu)$, second space $(G,\nu)$ and $G(x,\gamma)=q(\gamma,x)$
+as its integrand. The swapped product map is measurable and both
+measures are $\sigma$-finite. Its integrated slice norm is $B$.
+The lemma gives finiteness of the integral of $|q|$ almost
+everywhere and the asserted bound on the scalar integral
+with value zero at exceptional sections.
+\end{proof}
+
+\begin{lemma}[Weak calculus on a coordinate patch]
+\label{st:fm161-1:weak-chart}
+Let $\Omega\subset\mathbb R^d$ be open, $d\ge1$, with Lebesgue
+measure. For a distribution $U$ on $\Omega$ and smooth $a$,
+$\partial_j(aU)=a\,\partial_jU+(\partial_j a)U$.
+Thus for a smooth field $X=\sum_{j=1}^d X^j\partial_j$,
+$XU=\sum_j X^j\partial_j U$ pairs with a test $\varphi$ as
+$-\langle U,\sum_j\partial_j(X^j\varphi)\rangle$.
+For $C^1$ functions this is the distribution of the classical
+derivative. Local $L^2$ convergence implies convergence on
+tests and uniqueness of distributional limits.
+
+For finite complex arrays, the weak $W^{1,2}(\Omega)$ graph
+is closed in the product of the $L^2$ spaces of the function
+and its partials. If a function is locally in that graph,
+it admits smooth approximants on any relatively compact open
+$V\Subset\Omega$, converging in $W^{1,2}(V)$. If a smooth
+coordinate change is a diffeomorphism on a neighbourhood of
+$\overline V$, the approximants after coordinate change converge
+in the corresponding $W^{1,2}$ norm on the image of $V$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm159-1:weak-L2} (weak equations, including
+coordinate changes); Lemma~\ref{sc:fourier:density}(c),(d)
+(cutoff mollification); Lemma~\ref{st:fm010-1:euclidean-cutoff}
+(compact cutoff); Lemma~\ref{st:fm010-1:compact-integrals}(a)
+(integration by parts); \linebreak[4]\mathlib{Mathlib.MeasureTheory.Function.Jacobian}
+(change of coordinates).}
+\begin{proof}
+The distributional definitions give
+\[
+ \langle\partial_j(aU),\varphi\rangle
+ =-\langle U,a\partial_j\varphi\rangle
+ =-\langle U,\partial_j(a\varphi)\rangle
+       +\langle U,(\partial_ja)\varphi\rangle .
+\]
+Summing the resulting derivative identities with coefficients
+$X^j$ gives the field formula. For $C^1$ functions integrate the partial derivative of
+$UX^j\varphi$, which has compact support. Its integral is zero
+by Lemma~\ref{st:fm010-1:compact-integrals}(a), applied to real
+and imaginary parts. Expanding that derivative gives the same
+pairing.
+For $f_m\to f$ locally in $L^2$, the error against any fixed
+compact test is bounded by $\|f_m-f\|_{L^2(\operatorname{supp}
+\varphi)}\|\varphi\|_2$. Test values therefore converge and
+determine a unique distribution. The same estimate with
+$\partial_j\varphi$ shows that a product $L^2$ limit $(f,G)$
+of weak graphs has $\partial_j f=G_j$.
+
+For approximation use the cutoff lemma on $\overline V$ in
+$\Omega$ to take $\theta\in C_c^\infty(\Omega)$ equal to one
+near $\overline V$. By the weak product formula, $\theta f$
+and its partials $\theta\partial_j f+(\partial_j\theta)f$ are
+in $L^2$ with essential supports contained in $\operatorname{supp}
+\theta$. Extend each by zero. To test the extended weak equations,
+multiply any whole-space test by a second cutoff equal to one on
+a neighbourhood of $\operatorname{supp}\theta$. The tests and
+their partials then agree on all the supports in the equations.
+This proves the whole-space $W^{1,2}$ identities.
+Fix a mollifier $(\rho,r_\rho)$ and take $\delta>0$ tending to
+zero. Apply Lemma~\ref{sc:fourier:density}(c) with $p=2$
+and the finite-dimensional value space of the arrays, to the
+extended product and each partial. It gives the smooth
+representative of the mollified product on all of $\mathbb R^d$,
+with essential support enlarged by at most $r_\rho\delta$.
+Part (d) on $\mathbb R^d$ identifies each classical partial of
+that representative with the convolution of the corresponding
+weak partial. Restricting the $L^2$ convergence of the product
+and partials to $V$ proves the approximation there.
+For a chart change $y=\psi(x)$ the change of
+variables controls the $L^2$ errors there by
+$(\sup_{\overline V}|\det D\psi|)^{1/2}$ times their old values.
+The first derivative errors acquire at most the additional
+factor $\sup_{\overline V}|(D\psi)^{-1}|$ by the smooth chain
+rule. These suprema are finite. The graph closure identifies
+the derivative limit in the new chart.
+\end{proof}
+
+\begin{lemma}[Inverse series for a bounded operator]
+\label{st:fm161-1:neumann}
+For a Banach space $B$ over $\mathbb R$ or $\mathbb C$ and a
+bounded linear map $L:B\to B$ with $\|L\|<1$, the series
+$\sum_{m\ge0}(-L)^m$ converges in the operator norm, has norm
+at most $(1-\|L\|)^{-1}$, and is the two-sided inverse of $I+L$.
+\end{lemma}
+\uses{\mathlib{hasSum_geometric_of_abs_lt_one} (scalar geometric sum);
+completeness of the given space $B$.}
+\begin{proof}
+Writing $S_M=\sum_{m=0}^M(-L)^m$, the operator norm of a tail
+from $M+1$ to $N$ is at most
+$\sum_{m=M+1}^N\|L\|^m\le\|L\|^{M+1}/(1-\|L\|)$.
+For every $x$ the vectors $S_Mx$ are Cauchy in $B$. Their pointwise
+limit $Sx$ is linear by continuity of addition and scalar
+multiplication; the tail estimate gives convergence in operator
+norm and $\|S\|\le(1-\|L\|)^{-1}$. Multiplication on either side
+by $I+L$ is continuous in operator norm, and both finite products
+equal $I-(-L)^{M+1}$. Since $\|L\|^{M+1}\to0$, their limits give
+both inverse identities.
+\end{proof}

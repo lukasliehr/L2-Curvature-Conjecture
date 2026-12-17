@@ -1,0 +1,196 @@
+\subsection{The complete angular sums and the strict exponent margin}
+\label{repair:scalar-assembly:angular-sum}
+
+\begin{lemma}[Two nonnegative summation estimates]
+\label{st:fm085-1:sums}
+Let $I,J$ be finite sets, $K:I\times J\to[0,\infty)$,
+$x:I\to[0,\infty)$ and $y:J\to[0,\infty)$. If every row sum of
+$K$ is at most $R$ and every column sum at most $C$, where
+$R,C\ge0$, then
+\[
+ \sum_{i,j}K_{ij}x_i y_j
+ \le\sqrt{RC}\Bigl(\sum_i x_i^2\Bigr)^{1/2}
+                 \Bigl(\sum_j y_j^2\Bigr)^{1/2}.
+\]
+If $w:[1,\infty)\to[0,\infty)$ is decreasing and integrable
+on each finite interval, then for integers $1\le m\le n$,
+$\sum_{k=m}^n w(k)\le w(m)+\int_m^n w(t)\,dt$.
+\end{lemma}
+\begin{proof}
+Apply finite-dimensional Cauchy--Schwarz to the arrays
+$(\sqrt{K_{ij}}x_i)_{i,j}$ and $(\sqrt{K_{ij}}y_j)_{i,j}$.
+Their squared norms are respectively
+$\sum_i x_i^2\sum_jK_{ij}\le R\sum_i x_i^2$ and
+$\sum_j y_j^2\sum_iK_{ij}\le C\sum_j y_j^2$.
+This also gives the bound for empty sets or zero row bounds.
+For the second assertion, on $[k-1,k]$ one has $w(t)\ge w(k)$
+for every $m<k\le n$. Integrate on each interval, sum, and
+add $w(m)$.
+\end{proof}
+
+\begin{lemma}[The strict exponent margin]\label{st:scalar-assembly:margin}
+Let $\alpha,B,d$ be real, with $0<\alpha<\frac15$ and
+$B\ge2$. Put $\beta=\alpha/2$ and $\theta=1-4\alpha-\beta=1-\frac92\alpha$. Then $\frac1{10}<\theta<1$ and if $0<d\le2$ then
+\[
+ d^{-1-4\alpha}\bigl(1+\log(2B)+\alpha|\log d|\bigr)\le C_{\alpha,B}\,d^{-2+\beta},\qquad C_{\alpha,B}=3+2\log(2B).
+\]
+\end{lemma}
+\uses{\mathlib{Mathlib.Analysis.Calculus.Deriv.MeanValue}
+(derivative sign and monotonicity).}
+\begin{proof}
+Put $e=\exp(1)$. The exponent identity follows by substituting
+$\beta=\alpha/2$, and the range follows from $0<\alpha<1/5$.
+For $d\in(0,1]$ set $t=-\theta\log d\ge0$. The derivative
+of $t\exp(-t)$ is $\exp(-t)(1-t)$, so the function increases
+to $t=1$ and decreases thereafter by the mean value theorem.
+Thus $d^\theta|\log d|\le(e\theta)^{-1}$. Since
+$\alpha/\theta<2$ and $e>2$, its product with $\alpha$ is at
+most one. For $1\le d\le2$ the same product is bounded by
+$(2/5)\log2<1$. Finally $d^\theta\le2$ and
+$d^{-1-4\alpha}=d^{-2+\beta}d^\theta$. Combine the two bounds.
+\end{proof}
+
+\begin{lemma}[Kernel of one separated cap pair]\label{st:scalar-assembly:pair-kernel}
+Assume (P2), (P3) of Definition~\ref{st:scalar-assembly:packet-def} for $b$ at ratio $B$. Let $\Lambda\ge1$, $f\in\mathcal D(\Lambda,B)$ and $(a,a')$ far non-antipodal with $d=d(a,a')$. Then
+\begin{equation}
+ |\langle T_bf_a,T_bf_{a'}\rangle|\le C_{\mathrm{pair}}A_b\,K_1(\Lambda,d)\,\|f_a\|\,\|f_{a'}\|,\qquad C_{\mathrm{pair}}=2L_r+1+2C_{\alpha,B}.
+ \label{repair:scalar-assembly:angular-kernel}
+\end{equation}
+\end{lemma}
+\uses{\eqref{repair:scalar-assembly:tangent}, \eqref{repair:scalar-assembly:mixed};
+ Lemma~\ref{st:scalar-assembly:counting}(iv) ($n_d\le2Bd^{-\alpha}$);
+ Lemma~\ref{st:fm085-1:sums} (harmonic and matrix estimates);
+ Lemma~\ref{st:scalar-assembly:margin} (explicit constant).}
+\begin{proof}
+Write $\gamma_k=\|f_{a,k}\|$, $\gamma'_k=\|f_{a',k}\|$. The $I_k$ are disjoint and cover $[\Lambda/B,B\Lambda)$.
+The omitted sphere has $d\xi$-measure zero by the polar formula, so so $f_a=\sum_{k=1}^{n_d}f_{a,k}$, $\sum_k\gamma_k^2=\|f_a\|^2$, $\sum_k\gamma_k'^2=\|f_{a'}\|^2$, and
+\[
+ \langle T_bf_a,T_bf_{a'}\rangle=\sum_{k,k'=1}^{n_d}\langle T_bf_{a,k},T_bf_{a',k'}\rangle .
+\]
+Extend $\gamma_k,\gamma'_k$ by zero outside $\{1,\ldots,n_d\}$.
+Pairs $|k-k'|\le L_r$: by \eqref{repair:scalar-assembly:tangent} and Cauchy--Schwarz along each diagonal $k'=k+m$,
+\[
+ \sum_{|k-k'|\le L_r}|\langle T_bf_{a,k},T_bf_{a',k'}\rangle|\le A_bK_1(\Lambda,d)\sum_{|m|\le L_r}\sum_k\gamma_k\gamma'_{k+m}\le(2L_r+1)A_bK_1(\Lambda,d)\|f_a\|\,\|f_{a'}\| .
+\]
+Pairs $|k-k'|>L_r$: set $J_{kk'}=1/|k-k'|$ on those
+pairs and $0$ elsewhere. A fixed row has at most two terms at each
+distance $m\in\{1,\ldots,n_d-1\}$, so for $n_d\ge1$
+\[
+ \sum_{k'}J_{kk'}\le2\sum_{m=1}^{n_d}\frac1m
+ \le2(1+\log n_d)\le2(1+\log(2Bd^{-\alpha})).
+\]
+Here use Lemma~\ref{st:fm085-1:sums} with $w(t)=1/t$ and
+Lemma~\ref{st:scalar-assembly:counting}(iv) for $n_d$.
+Symmetry gives the column bound. The matrix inequality of
+Lemma~\ref{st:fm085-1:sums}, applied to $(\gamma_k),(\gamma'_k)$,
+and (P3) give
+\[
+ \sum_{|k-k'|>L_r}|\langle T_bf_{a,k},T_bf_{a',k'}\rangle|
+ \le 2A_b\Lambda^{-1}d^{-1-4\alpha}
+    (1+\log(2Bd^{-\alpha}))\|f_a\|\,\|f_{a'}\|.
+\]
+Since $\log(2Bd^{-\alpha})\le\log(2B)+\alpha|\log d|$,
+Lemma~\ref{st:scalar-assembly:margin} bounds the coefficient by
+$2A_b C_{\alpha,B}\Lambda^{-1}d^{-2+\beta}\le2A_b C_{\alpha,B}K_1(\Lambda,d)$.
+Adding the two diagonal ranges gives $C_{\mathrm{pair}}$ as stated.
+\end{proof}
+
+\begin{lemma}[Row sums on the cap lattice]\label{st:scalar-assembly:row-sums}
+Fix (N5)--(N7) and the function $K_1$ in (P2) of
+Definition~\ref{st:scalar-assembly:packet-def}. Let $\Lambda\ge1$,
+$h=\Lambda^{-1/2}$. For every $\nu\in\mathbb S^2$,
+\[
+ \sum_{\nu'\in Z_h,\ |\nu'-\nu|>Lh}K_1(\Lambda,|\nu-\nu'|)\le C_K:=32\bigl(1+2\beta^{-1}\bigr)+64L^{-1}+32\bigl(1+\log2+(e\gamma)^{-1}\bigr)+64 .
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:scalar-assembly:counting}(ii);
+Lemma~\ref{st:fm085-1:sums} (integral comparison);
+Lemma~\ref{st:scalar-assembly:margin} (maximum of $t e^{-t}$).}
+\begin{proof}
+For $\nu'$ with $rh\le|\nu'-\nu|<(r+1)h$ one has $L\le r\le2/h$ ($L\in\mathbb N$) and, $K_1(\Lambda,\cdot)$ being decreasing, $K_1(\Lambda,|\nu-\nu'|)\le K_1(\Lambda,rh)$. With $\Lambda^{-1}=h^2$:
+\[
+ K_1(\Lambda,rh)=h^\beta r^{-2+\beta}+r^{-3}+h^\gamma r^{-2}+hr^{-1}.
+\]
+By Lemma~\ref{st:scalar-assembly:counting}(ii) the sum is at most $\sum_{r=L}^{\lfloor2/h\rfloor}16(1+r)K_1(\Lambda,rh)$, with the sum zero if its upper bound is below $L$.
+Use $1+r\le2r$ for $r\ge L\ge1$ and
+Lemma~\ref{st:fm085-1:sums} on $w(t)=t^{-1+\beta},t^{-2},t^{-1}$.
+For $t^{-2}$ let the upper endpoint tend to infinity to obtain
+$L^{-2}+L^{-1}\le2/L$. In the third term set
+$t=-\gamma\log h$ and use $t\exp(-t)\le1/e$ as in
+Lemma~\ref{st:scalar-assembly:margin}. Thus, with the upper
+integer part understood in finite sums,
+\begin{align*}
+ &32h^\beta\sum_{r=1}^{2/h}r^{-1+\beta}\le32h^\beta\bigl(1+\beta^{-1}(2/h)^\beta\bigr)\le32(1+2\beta^{-1}),\qquad
+ 32\sum_{r\ge L}r^{-2}\le64L^{-1},\\
+ &32h^\gamma\sum_{r=1}^{2/h}r^{-1}\le32h^\gamma\bigl(1+\log(2/h)\bigr)\le32\bigl(1+\log2+(e\gamma)^{-1}\bigr),\qquad
+ 32h\sum_{r=1}^{2/h}1\le64 .
+\end{align*}
+\end{proof}
+
+\begin{lemma}[Sum over all separated cap pairs]\label{st:scalar-assembly:far-sum}
+Assume (P2)--(P4) for $b$ at ratio $B$ of
+Definition~\ref{st:scalar-assembly:packet-def}. Fix $\Lambda\ge1$
+with $\mathcal C_b(\Lambda,B)<\infty$. For every $f\in\mathcal D(\Lambda,B)$
+\begin{equation}
+\begin{aligned}
+ \Bigl|\sum_{(a,a')\ \text{far non-antipodal}}\langle T_bf_a,T_bf_{a'}\rangle\Bigr|
+ +\Bigl|\sum_{(s,t)\in\mathcal A}\langle T_bf_s,T_bf_t\rangle\Bigr|
+ \le\bigl[(N_cC_{\mathrm{pair}}C_K+C_{\mathrm{opp}})A_b+L_b\,\mathcal C_b(\Lambda,B)\bigr]\|f\|^2 .
+\end{aligned}
+ \label{repair:scalar-assembly:far-angular-sum}
+\end{equation}
+\end{lemma}
+\uses{Lemmas~\ref{st:scalar-assembly:pair-kernel} (pointwise kernel),
+\ref{st:scalar-assembly:row-sums} (row bound),
+\ref{st:scalar-assembly:counting}(i) (input norms),
+\ref{st:fm085-1:sums} (matrix bound); (P4).}
+\begin{proof}
+Set $x_a=\|f_a\|$. Each output on the band is in $L^2$: a nonzero
+input is covered by the finite band supremum, and the zero input
+has zero output. By Lemma~\ref{st:scalar-assembly:pair-kernel},
+each far non-antipodal term has modulus at most $K_{aa'}x_ax_{a'}$,
+where $K=C_{\mathrm{pair}}A_bK_1(\Lambda,d(a,a'))$ on those pairs
+and zero otherwise. For fixed $a$, use
+Lemma~\ref{st:scalar-assembly:row-sums} at $\nu$ for each of the
+$N_c$ choices of $t$. Both row and column sums are bounded by
+$N_cC_{\mathrm{pair}}A_bC_K$, since $K$ is symmetric. The triangle
+inequality, Lemma~\ref{st:fm085-1:sums} with $y=x$, and
+Lemma~\ref{st:scalar-assembly:counting}(i) bound the first modulus
+by $N_cC_{\mathrm{pair}}A_bC_K\|f\|^2$.
+
+For (P4b) use the hypothesis with the finite supremum. For
+(P4a), expand $T_bf_s=\sum_\nu T_bf_{(s,\nu)}$ using (N5)
+and linearity. Extend $K^{\mathrm{opp}}$ by zero outside the
+antipodal sector. Its row and column bounds $R,C$ satisfy
+$\sqrt{RC}\le(R+C)/2\le C_{\mathrm{opp}}$. Apply the same matrix
+inequality and (i) to get $A_b C_{\mathrm{opp}}\|f\|^2$.
+In these branches respectively $C_{\mathrm{opp}}=0$ and $L_b=0$.
+Adding proves the estimate.
+\end{proof}
+
+\begin{theorem}[Finite-band upper bound]\label{st:scalar-assembly:band-upper-thm}
+Assume (P1)--(P4) of Definition~\ref{st:scalar-assembly:packet-def} for $b$ at ratio $B$. Then for every $\Lambda\ge1$ and $f\in\mathcal D(\Lambda,B)$
+\begin{equation}
+ \|T_bf\|_2\le U_b\|f\|_{L^2_\xi},\qquad U_b=\bigl(N_LD_b^2+(N_cC_{\mathrm{pair}}C_K+C_{\mathrm{opp}})A_b\bigr)^{1/2}+L_b .
+ \label{repair:scalar-assembly:band-upper}
+\end{equation}
+In particular $\mathcal C_b(\Lambda,B)\le U_b$; and if $C_A,C_L\ge0$, $A_b\le C_AD_b^2$ and $L_b\le C_LD_b$, then $U_b\le\bigl((N_L+(N_cC_{\mathrm{pair}}C_K+C_{\mathrm{opp}})C_A)^{1/2}+C_L\bigr)D_b$.
+\end{theorem}
+\uses{(P1); Lemmas~\ref{st:scalar-assembly:counting}(i), (ii)
+(partition), \ref{st:fm085-1:sums} (matrix bound),
+and~\ref{st:scalar-assembly:far-sum} (separated Gram terms).}
+\begin{proof}
+Step 1 ($\mathcal C_b(\Lambda,B)<\infty$). By (P1), Lemma~\ref{st:scalar-assembly:counting}(i), (ii) and Cauchy--Schwarz, $\|T_bf\|_2\le\sum_a\|T_bf_a\|_2\le D_b\sum_a\|f_a\|\le D_b(16N_c\Lambda)^{1/2}\|f\|$.
+
+Step 2 (Gram decomposition). $f=\sum_sf_s=\sum_af_a$, hence
+\[
+ \|T_bf\|_2^2=\sum_{(s,t)\in\mathcal A}\langle T_bf_s,T_bf_t\rangle+\sum_{(s,t)\notin\mathcal A}\ \sum_{\nu,\nu'}\langle T_bf_{(s,\nu)},T_bf_{(t,\nu')}\rangle ,
+\]
+and the second sum splits into the neighbouring pairs and the far non-antipodal pairs.
+
+Step 3 (neighbouring pairs). By (P1), $|\langle T_bf_a,T_bf_{a'}\rangle|\le D_b^2x_ax_{a'}$, $x_a=\|f_a\|$; by Lemma~\ref{st:scalar-assembly:counting}(ii) and Lemma~\ref{st:fm085-1:sums} (rows and columns of the
+neighbouring indicator are bounded by $N_L$),
+$\sum_{a\sim a'}D_b^2x_ax_{a'}\le N_LD_b^2\|f\|^2$.
+
+Step 4. With Lemma~\ref{st:scalar-assembly:far-sum}: $\|T_bf\|_2^2\le\bigl(X^2+L_b\mathcal C_b(\Lambda,B)\bigr)\|f\|^2$, $X^2=N_LD_b^2+(N_cC_{\mathrm{pair}}C_K+C_{\mathrm{opp}})A_b$. Taking the supremum over $f$ and using Step 1: $\mathcal C^2\le X^2+L_b\mathcal C$ with $\mathcal C<\infty$, so $\mathcal C\le\frac12(L_b+(L_b^2+4X^2)^{1/2})\le X+L_b$. The last assertion is substitution.
+\end{proof}

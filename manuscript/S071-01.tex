@@ -1,0 +1,149 @@
+\section{Additional estimates for the initial phase}\label{PI:sec:addition}
+
+The following definition records the standing hypotheses for the phase
+comparisons and the strip solution.
+
+\begin{lemma}[Round distance and minimizing arcs]
+\label{st:fm071-1:spherical-arcs}
+Let $V$ be a three-dimensional real inner-product space, and equip
+$S=\{z\in V:|z|=1\}$ with its induced metric. Let $p,q\in S$ and
+$d=\arccos\langle p,q\rangle\in[0,\pi]$. Define the round distance
+as the infimum of $\int_0^1|\beta'(u)|\,du$ over continuous
+$\beta:[0,1]\to S$ with $\beta(0)=p$, $\beta(1)=q$ that are
+$C^1$ up to the endpoints on each interval of a finite partition.
+The speed at the partition points can be set to zero.
+The distance is $d$, and
+\[
+ |p-q|=2\sin(d/2),\qquad d\le\tfrac\pi2|p-q|.
+\]
+If $p=q$ the constant curve realizes the infimum. If $p\ne q$,
+the curve $\gamma(t)=\cos t\,p+\sin t\,e$ on $[0,d]$
+is a minimizing unit-speed geodesic from $p$ to $q$ for
+$e=(q-\cos(d)p)/\sin(d)$ when $0<d<\pi$ and for any unit
+$e\in p^\perp$ when $d=\pi$.
+\end{lemma}
+\uses{Lemma~\ref{st:coarea:foliation-chart} (tangent to a regular level);
+Theorem~\ref{sc:geometry:levi-civita} (uniqueness of the connection);
+\mathlib{abs_real_inner_le_norm} (Cauchy--Schwarz);\newline
+\mathlib{Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse}\newline
+(range and continuity of arccosine and its cosine);
+\mathlib{Real.hasDerivAt_arccos}, \mathlib{Real.mul_le_sin};\newline
+\mathlib{Mathlib.Analysis.Complex.Trigonometric}
+(trigonometric identities);\newline
+\mathlib{Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv}\newline
+(smoothness and differentiation of sine and cosine);
+Lemma~\ref{st:xb-031:commuting-partials} at order two (smooth charts),
+\mathlib{intermediate_value_Icc} (crossings);
+\mathlib{Mathlib.Topology.Order.Compact} (extreme points);\newline
+\mathlib{ContinuousOn.intervalIntegrable} (continuous derivatives);\newline
+\mathlib{intervalIntegral.integral_congr_ae} (null sets);\newline
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le}
+(integration on each smooth piece).}
+\begin{proof}
+\emph{1. Endpoints and chord.}
+Cauchy--Schwarz gives $c=\langle p,q\rangle\in[-1,1]$.
+Thus $0\le d\le\pi$ and $\cos d=c$ by the arccosine
+identities. Expanding the norm and applying the double-angle identity,
+\[
+ |p-q|^2=2-2c=4\sin^2(d/2),\qquad |p+q|^2=2+2c .
+\]
+Since $d/2\in[0,\pi/2]$, its sine is nonnegative, giving
+the chord formula. Apply \mathlib{Real.mul_le_sin} at $d/2$
+and multiply by $\pi$ to get the distance bound.
+The first norm identity gives $p=q$ when $d=0$ and
+$\arccos 1=0$ gives the converse. The second gives $q=-p$
+when $d=\pi$ and $\arccos(-1)=\pi$ gives the converse.
+If $p=q$, the nonnegative length infimum is zero because
+the constant curve has zero speed. Hence assume $d>0$.
+
+\emph{2. Arc and its speed.}
+For $0<d<\pi$, $\sin d>0$,
+$\langle p,q-cp\rangle=c-c=0$, and
+$|q-cp|^2=1-c^2=\sin^2 d$. The proposed $e$ is unit and
+perpendicular to $p$. When $d=\pi$, choose a vector $w$ outside
+$\mathbb R p$ using $\dim V=3$. The vector $w-\langle w,p\rangle p$
+is nonzero and perpendicular to $p$, and dividing by its length
+gives a unit $e$. For either choice,
+\[
+ |\gamma(t)|^2=\cos^2t+\sin^2t=1,\qquad
+ \gamma'(t)=-\sin t\,p+\cos t\,e,\qquad
+ |\gamma'(t)|=1,\quad \gamma''(t)=-\gamma(t).
+\]
+The initial value is $p$. At $t=d$ it is $cp+\sin(d)e=q$
+in the interior case and $-p=q$ in the antipodal case.
+Thus the curve $u\mapsto\gamma(du)$ is admissible and has
+length $\int_0^1 d\,du=d$.
+
+\emph{3. Length lower bound.}
+For an admissible $\beta$, let $r(u)=\langle p,\beta(u)\rangle$
+and $\alpha(u)=\arccos r(u)$. This is continuous, with
+$\alpha(0)=0$ and $\alpha(1)=d$. On an open smooth piece of
+$\beta$ with $0<\alpha(u)<\pi$, differentiating
+$\langle\beta,\beta\rangle=1$ gives
+$\langle\beta,\beta'\rangle=0$. Consequently
+\[
+ \alpha'=-\frac{\langle p-r\beta,\beta'\rangle}{\sqrt{1-r^2}},
+ \qquad |p-r\beta|^2=1-r^2>0,\qquad
+ |\alpha'|\le|\beta'|.
+\]
+For real $0<a<b<d$, the first time $\tau_b$ at which
+$\alpha=b$ exists by the intermediate value theorem and
+because the level set is closed in $[0,1]$ and therefore
+compact. On $[0,\tau_b]$ there is a last time $\tau_a$ at
+which $\alpha=a$, by the same two facts on that interval.
+The intermediate value theorem would force an earlier
+crossing of $b$ if $\alpha>b$ before $\tau_b$, and a later
+crossing of $a$ if $\alpha<a$ between $\tau_a$ and $\tau_b$.
+Thus $\alpha$ takes values in $[a,b]\subset(0,\pi)$ on
+$[\tau_a,\tau_b]$. On each interval of the intersected
+partition, its derivative has a continuous extension to the
+ends by the formula above. Each continuous extension is
+integrable on its closed piece by
+\mathlib{ContinuousOn.intervalIntegrable}. The finitely many
+partition points have measure zero, so each piece integral
+agrees with the integral using $\alpha'=0$ there by
+\mathlib{intervalIntegral.integral_congr_ae}. Apply the
+fundamental theorem on each closed piece, using continuity
+of $\alpha$ there and the derivative identity in its interior.
+The endpoint differences telescope to give
+\[
+ b-a=\int_{\tau_a}^{\tau_b}\alpha'(u)\,du
+ \le\int_{\tau_a}^{\tau_b}|\beta'(u)|\,du
+ \le\int_0^1|\beta'(u)|\,du .
+\]
+Take $a=d/(n+3)$ and $b=d-a$ for $n\in\mathbb N$.
+Then $b-a=d-2d/(n+3)\to d$, so the length is at least $d$.
+Together with Step~2 this proves attainment and the distance formula.
+
+\emph{4. Geodesic equation.}
+In orthonormal coordinates on $V$ apply the regular-level lemma
+to $z\mapsto |z|^2$ on $V\setminus\{0\}$ and level one.
+Its differential $u\mapsto 2\langle z,u\rangle$ is nonzero
+on this domain, so $T_zS=z^\perp$. Write
+$P_z(v)=v-\langle v,z\rangle z$ for the orthogonal projection.
+For tangent fields $X,Y$, the rule $Y\mapsto P_z dY[X]$ is a
+connection by the linearity and product rules for the Euclidean
+differential. It preserves the induced metric because projecting
+either differential in $d\langle Y,Z\rangle[X]$ leaves its
+pairing with the other tangent field unchanged. For a smooth
+local parametrization $z=z(y)$ with coordinate vectors
+$z_i=\partial_i z$, and tangent fields $X=\sum_i X^iz_i$ and
+$Y=\sum_jY^jz_j$, the connection gives
+\[
+ P_zdY[X]=\sum_{i,j}X^i(\partial_iY^j)z_j
+                 +\sum_{i,j}X^iY^jP_z\partial_i\partial_jz .
+\]
+Exchanging $X,Y$ and subtracting cancels the last terms by
+symmetry of the smooth second derivative. The remaining
+coefficients $\sum_i(X^i\partial_iY^j-Y^i\partial_iX^j)$ are
+the coordinate coefficients of $[X,Y]$, giving zero torsion.
+By Levi--Civita uniqueness this is the round connection. Along
+a curve with local coordinates $y(t)$, its velocity is
+$\sum_i \dot y^i z_i$ and its covariant acceleration is
+\[
+ \sum_i\ddot y^i z_i+
+ \sum_{i,j}\dot y^i\dot y^j P_z\partial_i\partial_jz
+ =P_z\frac{d^2}{dt^2}z(y(t)).
+\]
+For the arc of Step~2 this is $P_{\gamma(t)}(-\gamma(t))=0$.
+\end{proof}

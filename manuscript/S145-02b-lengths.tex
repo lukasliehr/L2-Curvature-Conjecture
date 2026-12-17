@@ -1,0 +1,531 @@
+\begin{definition}[Comparable forms and coordinate lengths]
+\label{st:ff145-1:lengths}
+A datum $H=(d,C,h)$ consists of $d\in\mathbb N$, $d\ge1$,
+$C\in\mathbb R$, $C\ge1$, and a smooth map
+\[
+ h:E\longrightarrow \bigl(E\to_L(E\to_L\mathbb R)\bigr),\qquad
+ E=\mathbb R^d,
+\]
+where $E$ is \mathlib{EuclideanSpace} over $\mathbb R$ indexed by
+$\mathrm{Fin}(d)$ with norm $|\cdot|$, $\to_L$ denotes continuous
+real linear maps with operator norm, and smooth means
+\mathlib{ContDiff} of order $\infty$ over $\mathbb R$.
+Write $h_x(u,v)=h(x)(u)(v)$. Require, for all $x,u,v\in E$,
+\[
+ h_x(u,v)=h_x(v,u),\qquad
+ C^{-1}|v|^2\le h_x(v,v)\le C|v|^2 .
+\]
+Write $C^{1/2}=K=\sqrt C$ and $C^{-1/2}=K^{-1}$.
+Put $s_h(x,v)=\sqrt{h_x(v,v)}$ and write
+$\eta:\mathbb R\to[0,\infty]$ for \mathlib{ENNReal.ofReal}.
+
+For $c:\mathbb R\to E$ and $a,b\in\mathbb R$, put $J=[a,b]$.
+Call $c$ a piece on $J$ if $a\le b$ and $c$ satisfies
+\mathlib{ContDiffOn} over $\mathbb R$ of order $1$ on $J$.
+Use $v$ and $f$ for the velocity and speed of this pair $(c,J)$.
+Define for $\tau\in\mathbb R$
+\[
+ v(\tau)=\operatorname{derivWithin}(c,J,\tau),\quad
+ f(\tau)=s_h(c(\tau),v(\tau)),\quad
+ \ell_h(c,a,b)=
+ \begin{cases}
+  \int_J f(\tau)\,d\tau & a<b,\\
+  0 & b\le a .
+ \end{cases}
+\]
+Set integrals use Lebesgue measure restricted to the indicated set,
+with the Bochner convention of zero for nonintegrable functions.
+Only ordered endpoints enter path lengths. For $m\in\mathbb N$ let
+$R_m$ denote \mathlib{Finset.range} at $m$, the indices $j<m$.
+For $x,y\in E$, let $B_h(x,y)\subset\mathbb R$ consist of the
+$\ell_h(c,0,1)$ for pieces on $[0,1]$ with $c(0)=x$, $c(1)=y$.
+Let $A_h(x,y)\subset\mathbb R$ consist of
+\[
+ L_h(c,t,m)=\sum_{j\in R_m}\ell_h(c,t_j,t_{j+1})
+\]
+for $c:\mathbb R\to E$ with the same endpoints, $m\in\mathbb N$,
+$m\ge1$, and $t:\mathbb N\to\mathbb R$ with $t_0=0$, $t_m=1$,
+$t_j\le t_{j+1}$ and $c$ a piece on $[t_j,t_{j+1}]$ for each
+$j<m$. Write $d_h(x,y)=\inf A_h(x,y)$ in $\mathbb R$.
+
+For $F$ equal to $\mathbb R$ or $E$, write $I_F$ for the self model
+\mathlib{modelWithCornersSelf} over $\mathbb R$ on $F$.
+For $z\in F$ take the canonical continuous linear equivalence
+$T_z:\operatorname{TangentSpace}(I_F,z)\simeq_L F$ given by
+\mathlib{NormedSpace.fromTangentSpace}.
+Use the following local \mathlib{ENorm} on the tangent fibres of $E$,
+with the Euclidean norm retained on the model space.
+\[
+ N_x(w)=\eta(s_h(x,T_xw))\qquad
+ (x\in E,\ w\in\operatorname{TangentSpace}(I_E,x)).
+\]
+With this family let $P_h(c,a,b)$ denote \mathlib{Manifold.pathELength}
+at $I_E,c,a,b$ and let $D_h(x,y)$ denote
+\mathlib{Manifold.riemannianEDist} at $I_E,x,y$.
+Both take values in $[0,\infty]$.
+\end{definition}
+\uses{\mathlib{derivWithin} (velocity),
+\mathlib{MeasureTheory.integral_undef} (total integral) and the
+model, fibre and length definitions named above.}
+
+\begin{remark}[Background results for closed coordinate pieces]
+\label{st:ff145-1:interval}
+Let $d\in\mathbb N$, $d\ge1$, and $E=\mathbb R^d$ with the Euclidean
+norm and the convention for pieces of Definition~\ref{st:ff145-1:lengths}.
+\begin{enumerate}
+\item $E$ is complete by \mathlib{PiLp.completeSpace} with exponent
+$2$ and every factor complete by \mathlib{Real.instCompleteSpace}.
+\item For $a<b$ in $\mathbb R$, within derivatives on $J=[a,b]$
+are unique wherever they exist in $J$ by \mathlib{uniqueDiffOn_Icc}.
+For $c:\mathbb R\to E$, being a piece on $J$ is equivalent to
+differentiability within $J$ at each $t\in J$ and continuity on
+$J$ of $v=\operatorname{derivWithin}(c,J,\cdot)$, by
+\mathlib{contDiffOn_one_iff_derivWithin} with this uniqueness.
+\item For $a\le b$ in $\mathbb R$ and a piece $c:\mathbb R\to E$
+on $[a,b]$, the oriented Lebesgue interval integral satisfies
+\[
+ \int_a^b \operatorname{derivWithin}(c,[a,b],t)\,dt=c(b)-c(a)
+\]
+by \mathlib{intervalIntegral.integral_derivWithin_Icc_of_contDiffOn_Icc}
+using (1).
+\item Lebesgue measure on $\mathbb R$ is finite on compact sets by
+\mathlib{instIsAddHaarMeasureVolume} for the one-dimensional real
+inner product space with its Borel structure and the compact
+finiteness field of \mathlib{MeasureTheory.Measure.IsAddHaarMeasure}.
+Thus for $F=\mathbb R$ or $E$ and $a,b\in\mathbb R$, a function
+$g:\mathbb R\to F$ continuous on $[a,b]$ is integrable there by
+\mathlib{ContinuousOn.integrableOn_Icc}. By
+\mathlib{MeasureTheory.IntegrableOn} this means integrability
+for the restriction, including a.e.\ strong measurability.
+\end{enumerate}
+\end{remark}
+\uses{Definition~\ref{st:ff145-1:lengths} (piece and model space)
+and the indicated mathlib declarations.}
+
+\begin{lemma}[Bounds and homogeneity of speed]
+\label{st:ff145-1:speed}
+For every $H$ of Definition~\ref{st:ff145-1:lengths}, $K>0$ and
+\[
+ K^{-1}|v|\le s_h(x,v)\le K|v| \qquad (x,v\in E).
+\]
+For every $x\in E$, $w\in\operatorname{TangentSpace}(I_E,x)$ and
+$r\in\mathbb R$, $N_x(rw)=\|r\|_e N_x(w)$, where $\|r\|_e$ is the
+usual extended norm on $\mathbb R$. Thus these fibre functions
+satisfy \mathlib{ENormSMulClass} over $\mathbb R$.
+\end{lemma}
+\uses{Definition~\ref{st:ff145-1:lengths} (form bounds and $N_x$)
+and the square root and linearity identities below.}
+\begin{proof}
+Since $C\ge1$, \mathlib{Real.sqrt_pos} and \mathlib{Real.sq_sqrt}
+give $K>0$ and $K^2=C$. Thus
+\[
+ (K^{-1}|v|)^2=C^{-1}|v|^2\le h_x(v,v)
+       \le C|v|^2=(K|v|)^2 .
+\]
+Apply \mathlib{Real.sqrt_le_sqrt} twice and \mathlib{Real.sqrt_sq}
+to the outer bases, nonnegative by $K>0$ and \mathlib{norm_nonneg}.
+For $u=T_xw$,
+\mathlib{ContinuousLinearEquiv.map_smul} gives $T_x(rw)=ru$.
+Using \mathlib{ContinuousLinearMap.map_smul} in both slots, then
+\mathlib{Real.sqrt_mul} with $r^2\ge0$ and \mathlib{Real.sqrt_sq_eq_abs},
+\[
+ h_x(ru,ru)=r(rh_x(u,u)),\qquad
+ s_h(x,ru)=\sqrt{r^2h_x(u,u)}=|r|s_h(x,u).
+\]
+By \mathlib{ENNReal.ofReal_mul} with $|r|\ge0$ and
+\mathlib{Real.enorm_eq_ofReal_abs},
+\[
+ N_x(rw)=\eta(|r|s_h(x,u))=\eta(|r|)N_x(w)=\|r\|_e N_x(w).
+\]
+This is the sole required field, also at $r=0$.
+\end{proof}
+
+\begin{lemma}[Conversion of the length of one piece]
+\label{st:ff145-1:piece}
+Let $H$ be as in Definition~\ref{st:ff145-1:lengths},
+$a\le b$ in $\mathbb R$ and $c:\mathbb R\to E$ a piece on
+$J=[a,b]$. Then
+\[
+ 0\le\ell_h(c,a,b),\qquad P_h(c,a,b)=\eta(\ell_h(c,a,b)).
+\]
+If $a<b$, the velocity $v$ and speed $f$ of that definition
+are continuous on $J$ and Bochner integrable on $J$.
+\end{lemma}
+\uses{Definition~\ref{st:ff145-1:lengths} (tangent identifications),
+Remark~\ref{st:ff145-1:interval}(2), (4) (velocity and integrability)
+and the mathlib derivative and integral identities below.}
+\begin{proof}
+If $a=b$, $\ell_h(c,a,a)=0$ by definition.
+By \mathlib{Manifold.pathELength_self} the extended length
+is also zero, which equals $\eta(0)$ by \mathlib{ENNReal.ofReal_zero}.
+Let $a<b$. Remark~\ref{st:ff145-1:interval}(2) gives continuity
+of $v$ on $J$. By \mathlib{ContDiffOn.continuousOn} for $c$,
+\mathlib{ContDiff.continuous} for $h$ and
+\mathlib{Continuous.comp_continuousOn}, $h\circ c$ is continuous
+on $J$. Evaluate first on $v$, then again on $v$ by
+\mathlib{ContinuousOn.clm_apply} twice. Composing with
+\mathlib{Real.continuous_sqrt} gives continuity of $f$ on $J$.
+Apply Remark~\ref{st:ff145-1:interval}(4) to $v,f$ on $J$.
+By \mathlib{Real.sqrt_nonneg}, $f\ge0$ everywhere, so
+\mathlib{MeasureTheory.integral_nonneg} on the restricted measure
+gives $\ell_h(c,a,b)\ge0$.
+
+For $t\in\mathbb R$ let $M_t$ be the manifold derivative of $c$
+within $J$ at $t$ in the two self models. By
+\mathlib{mfderivWithin_eq_fderivWithin},
+\[
+ M_t=T_{c(t)}^{-1}\circ\operatorname{fderivWithin}_{\mathbb R}(c,J,t)
+                  \circ T_t,\qquad
+ T_{c(t)}(M_t1)=\operatorname{fderivWithin}_{\mathbb R}(c,J,t)(1)=v(t).
+\]
+Indeed, \mathlib{instOneTangentSpaceRealModelWithCornersSelf}
+defines the source vector $1$ by the real $1$, so $T_t(1)=1$.
+Cancel the target identification by
+\mathlib{ContinuousLinearEquiv.apply_symm_apply} and use the
+definition of \mathlib{derivWithin}. Now write $\int^-$ for the
+nonnegative extended integral. The formula
+\mathlib{Manifold.pathELength_eq_lintegral_mfderivWithin_Icc} yields
+\[
+ P_h(c,a,b)=\int_J^{\!-}N_{c(t)}(M_t1)\,dt
+           =\int_J^{\!-}\eta(f(t))\,dt=\eta\left(\int_J f(t)\,dt\right).
+\]
+The last step is \mathlib{MeasureTheory.ofReal_integral_eq_lintegral_ofReal}
+for the restricted measure, using integrability and a.e.\
+nonnegativity from \mathlib{MeasureTheory.ae_of_all}.
+\end{proof}
+
+\begin{lemma}[Displacement on a closed piece]
+\label{st:ff145-1:displacement}
+For every $H$ of Definition~\ref{st:ff145-1:lengths}, $a\le b$
+in $\mathbb R$ and piece $c:\mathbb R\to E$ on $J=[a,b]$,
+\[
+ K^{-1}|c(a)-c(b)|\le\ell_h(c,a,b).
+\]
+\end{lemma}
+\uses{Definition~\ref{st:ff145-1:lengths} (length),
+Remark~\ref{st:ff145-1:interval}(3) (integrated velocity),
+Lemmas~\ref{st:ff145-1:piece} (integrability)
+and \ref{st:ff145-1:speed} (lower bound).}
+\begin{proof}
+If $a=b$ both sides vanish. Otherwise $a<b$. Apply
+Remark~\ref{st:ff145-1:interval}(3) to $c$ on $J$. Since Lebesgue
+singletons are null (\mathlib{Real.volume_singleton}),
+\mathlib{MeasureTheory.integral_Icc_eq_integral_Ioc} and
+\mathlib{intervalIntegral.integral_of_le} for $a\le b$ give
+\[
+ \int_J v(t)\,dt=\int_{(a,b]}v(t)\,dt=\int_a^b v(t)\,dt=c(b)-c(a).
+\]
+By Lemma~\ref{st:ff145-1:piece}, $v$ and $f$ are integrable
+on $J$. So are $|v|$ and $Kf$ by \mathlib{MeasureTheory.Integrable.norm}
+and \mathlib{MeasureTheory.Integrable.const_mul} for the restriction.
+Lemma~\ref{st:ff145-1:speed} at $c(t),v(t)$ gives $|v(t)|\le K f(t)$
+as $K>0$. Hence
+\[
+ |c(a)-c(b)|=\left|\int_J v(t)\,dt\right|
+ \le\int_J |v(t)|\,dt\le\int_J Kf(t)\,dt=K\ell_h(c,a,b).
+\]
+The first equality uses \mathlib{norm_sub_rev}. For the first
+inequality use the restricted measure in
+\mathlib{MeasureTheory.norm_integral_le_integral_norm}.
+Apply \mathlib{MeasureTheory.setIntegral_mono_on}
+on $J$ using \mathlib{measurableSet_Icc}, then take out $K$ by
+\mathlib{MeasureTheory.integral_const_mul}. Divide by $K>0$.
+\end{proof}
+
+\begin{lemma}[A one-piece competitor]
+\label{st:ff145-1:segment}
+Let $H$ be as in Definition~\ref{st:ff145-1:lengths} and $x,y\in E$.
+For $c:\mathbb R\to E$, $c(t)=x+t(y-x)$, one has
+\[
+ \ell_h(c,0,1)\in B_h(x,y)\subseteq A_h(x,y),\qquad
+ \ell_h(c,0,1)\le K|x-y|.
+\]
+\end{lemma}
+\uses{Definition~\ref{st:ff145-1:lengths} (competitors),
+Remark~\ref{st:ff145-1:interval}(1), (2), (4) (real completeness,
+piece criterion and integrability),
+Lemmas~\ref{st:ff145-1:speed} (upper bound) and
+\ref{st:ff145-1:piece} (integrability).}
+\begin{proof}
+Put $u=y-x$ and $J=[0,1]$. At every $t\in J$,
+\mathlib{hasDerivAt_id}, \mathlib{HasDerivAt.smul_const} with $u$
+and \mathlib{HasDerivAt.const_add} with $x$ give derivative
+$1\cdot u=u$ by \mathlib{one_smul}. Restrict by
+\mathlib{HasDerivAt.hasDerivWithinAt}. Then
+\mathlib{HasDerivWithinAt.differentiableWithinAt} gives within
+differentiability and \mathlib{HasDerivWithinAt.derivWithin} gives
+$v(t)=u$ by uniqueness in Remark~\ref{st:ff145-1:interval}(2).
+Hence $v$ is continuous on $J$ by \mathlib{continuousOn_const}
+and \mathlib{ContinuousOn.congr} with this equality on $J$.
+Remark~\ref{st:ff145-1:interval}(2) now gives a piece, with
+$c(0)=x$ and $c(1)=x+(y-x)=y$. For any one-piece competitor
+$g$ take $m=1$, $t_0=0$ and $t_j=1$ for $j\ge1$. Its only
+interval is $J$, and \mathlib{Finset.sum_range_one} gives
+$L_h(g,t,1)=\ell_h(g,0,1)$, proving the inclusion.
+
+For $t\in J$, Lemma~\ref{st:ff145-1:speed} and \mathlib{norm_sub_rev}
+give $f(t)\le K|u|=K|x-y|$. Here $f$ is integrable on $J$ by
+Lemma~\ref{st:ff145-1:piece}. The constant is integrable by
+\mathlib{continuousOn_const} and Remark~\ref{st:ff145-1:interval}(4).
+Use \mathlib{MeasureTheory.setIntegral_mono_on} on the measurable
+set $J$ (\mathlib{measurableSet_Icc}). By
+\mathlib{MeasureTheory.setIntegral_const} for the complete real
+target and \mathlib{Real.volume_real_Icc_of_le} with $0\le1$,
+\[
+ \ell_h(c,0,1)\le\int_J K|x-y|\,dt=(1-0)K|x-y|=K|x-y|.
+\]
+\end{proof}
+
+\begin{lemma}[Extended distance along a subdivision]
+\label{st:ff145-1:subdivision}
+Let $H$ be as in Definition~\ref{st:ff145-1:lengths}. For all
+$x,y\in E$ and $l\in A_h(x,y)$ one has
+$0\le l$ and $D_h(x,y)\le\eta(l)$.
+\end{lemma}
+\uses{Definition~\ref{st:ff145-1:lengths} (subdivisions),
+Lemmas~\ref{st:ff145-1:speed} (homogeneity)
+and \ref{st:ff145-1:piece} (nonnegativity and conversion).}
+\begin{proof}
+Choose witnesses $c,t,m$ for $l$. Write $p_i=c(t_i)$,
+$l_j=\ell_h(c,t_j,t_{j+1})$ and $S_i=\sum_{j\in R_i}l_j$.
+Use $N$ and the fibre homogeneity of Lemma~\ref{st:ff145-1:speed}
+throughout. For $j<m$ the piece condition gives manifold $C^1$
+within $[t_j,t_{j+1}]$ by \mathlib{contMDiffOn_iff_contDiffOn}
+for $I_{\mathbb R},I_E$. With $t_j\le t_{j+1}$ and endpoints
+$p_j,p_{j+1}$, \mathlib{Manifold.riemannianEDist_le_pathELength}
+and Lemma~\ref{st:ff145-1:piece} give
+\[
+ 0\le l_j,\qquad
+ D_h(p_j,p_{j+1})\le P_h(c,t_j,t_{j+1})=\eta(l_j).
+\]
+We prove $0\le S_i$ and $D_h(x,p_i)\le\eta(S_i)$ for $i\le m$.
+At $i=0$ use $S_0=0$ by \mathlib{Finset.sum_range_zero}, $p_0=x$,
+\mathlib{Manifold.riemannianEDist_self} and \mathlib{ENNReal.ofReal_zero}.
+For $i<m$, \mathlib{Finset.sum_range_succ} gives $S_{i+1}=S_i+l_i\ge0$.
+By \mathlib{Manifold.riemannianEDist_triangle}, the induction
+bound and \mathlib{ENNReal.ofReal_add} for these nonnegative summands,
+\[
+ D_h(x,p_{i+1})\le D_h(x,p_i)+D_h(p_i,p_{i+1})
+       \le\eta(S_i)+\eta(l_i)=\eta(S_{i+1}).
+\]
+Take $i=m$, where $p_m=y$ and $S_m=l$.
+\end{proof}
+
+\begin{lemma}[Identification of the two infima]
+\label{st:ff145-1:infima}
+For $H$ of Definition~\ref{st:ff145-1:lengths} and $x,y\in E$,
+the sets $A_h(x,y),B_h(x,y)$ are nonempty with lower bound zero,
+and
+\[
+ d_h(x,y)=\inf B_h(x,y),\qquad D_h(x,y)=\eta(d_h(x,y))<\infty .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:ff145-1:lengths} (infima),
+Lemmas~\ref{st:ff145-1:segment} (inclusion and witness),
+\ref{st:ff145-1:subdivision} (lower bounds)
+and \ref{st:ff145-1:piece} (conversion of one-piece length).}
+\begin{proof}
+Write $A=A_h(x,y)$, $B=B_h(x,y)$, $D=D_h(x,y)$ and $b=\inf B$.
+Lemma~\ref{st:ff145-1:segment} gives $l_*\in B\subseteq A$.
+By Lemma~\ref{st:ff145-1:subdivision}, each $l\in A$ satisfies
+$0\le l$ and $D\le\eta(l)$. This gives both lower bounds and
+$D\le\eta(l_*)<\infty$ by \mathlib{ENNReal.ofReal_lt_top}.
+Hence \mathlib{ENNReal.le_ofReal_iff_toReal_le} gives
+$D.\mathrm{toReal}\le l$ for each $l\in A$.
+Also $\inf A\le l$ for every $l\in B$ by \mathlib{csInf_le}
+for $A$. Apply \mathlib{le_csInf} first to $A$, then to $B$, to obtain
+\[
+ D.\mathrm{toReal}\le\inf A\le b .
+\]
+
+If $D<\eta(b)$, \mathlib{Manifold.exists_lt_of_riemannianEDist_lt}
+at $I_E,x,y$ and threshold $\eta(b)$ gives $c:\mathbb R\to E$
+with $c(0)=x$, $c(1)=y$, manifold $C^1$ within $[0,1]$ for
+$I_{\mathbb R},I_E$, and $P_h(c,0,1)<\eta(b)$.
+Thus $c$ is a piece by \mathlib{contMDiffOn_iff_contDiffOn}.
+Since $\ell_h(c,0,1)\in B$, \mathlib{csInf_le} for $B$,
+\mathlib{ENNReal.ofReal_le_ofReal} and Lemma~\ref{st:ff145-1:piece}
+give the contradiction
+\[
+ \eta(b)\le\eta(\ell_h(c,0,1))=P_h(c,0,1)<\eta(b).
+\]
+Thus $\eta(b)\le D$, so $b\le D.\mathrm{toReal}$ by
+\mathlib{ENNReal.ofReal_le_iff_le_toReal} since $D$ is finite.
+This gives equality throughout. Use \mathlib{ENNReal.ofReal_toReal}
+on $D$ to obtain $\eta(\inf A)=D$.
+\end{proof}
+
+\begin{lemma}[Completeness under two distance bounds]
+\label{st:ff145-1:complete}
+Let $d\in\mathbb N$, $d\ge1$, and $E=\mathbb R^d$ with the
+Euclidean norm of Definition~\ref{st:ff145-1:lengths}.
+Let $K\in\mathbb R$, $K>0$, and $\delta:E\to E\to\mathbb R$
+satisfy, for all $x,y,z\in E$,
+\[
+ \begin{gathered}
+ \delta(x,x)=0,\quad\delta(x,y)=\delta(y,x),\quad
+ \delta(x,z)\le\delta(x,y)+\delta(y,z),\\
+ K^{-1}|x-y|\le\delta(x,y)\le K|x-y|.
+ \end{gathered}
+\]
+Then there is a complete metric space structure on $E$ with
+distance $\delta$ and the Euclidean topology.
+\end{lemma}
+\uses{Definition~\ref{st:ff145-1:lengths} (Euclidean model),
+Remark~\ref{st:ff145-1:interval}(1) (completeness) and the metric
+criteria below.}
+\begin{proof}
+Write $\rho(x,y)=|x-y|$ for Euclidean distance by
+\mathlib{dist_eq_norm_sub}. Then $0\le\rho(x,y)\le K\delta(x,y)$.
+Thus $\delta(x,y)=0$ forces $x=y$ by \mathlib{norm_eq_zero}
+and \mathlib{sub_eq_zero}. For $r>0$ the two implications are
+\[
+ \begin{aligned}
+ \delta(x,y)<r/K&\ \Longrightarrow\ \rho(x,y)\le K\delta(x,y)<r,\\
+ \rho(x,y)<r/K&\ \Longrightarrow\ \delta(x,y)\le K\rho(x,y)<r .
+ \end{aligned}
+\]
+By \mathlib{Metric.isOpen_iff}, \mathlib{Metric.mem_ball} and
+\mathlib{dist_comm}, a set $U\subseteq E$ is Euclidean open iff
+for each $x\in U$ some $r>0$ gives $\rho(x,y)<r\Rightarrow y\in U$
+for all $y$. The first implication gives the $\delta$ criterion
+with radius $r/K>0$. Conversely, given the $\delta$ criterion
+with radius $r>0$ at $x$, the second gives the Euclidean criterion
+with radius $r/K$. This supplies the openness equivalence in
+\mathlib{MetricSpace.ofDistTopology}. Use it with $\delta$, the
+three assumed laws and separation above, retaining the Euclidean
+topology. Distinguish the metric instances by their distances.
+
+Let $u:\mathbb N\to E$ be $\delta$-Cauchy. For $\varepsilon>0$,
+use \mathlib{Metric.cauchySeq_iff} for $\delta$ with threshold
+$\varepsilon/K>0$ to get $N\in\mathbb N$ such that for $n,m\ge N$,
+\[
+ \rho(u_n,u_m)\le K\delta(u_n,u_m)< K(\varepsilon/K)=\varepsilon .
+\]
+Thus $u$ is $\rho$-Cauchy by \mathlib{Metric.cauchySeq_iff}.
+The Euclidean space is complete by Remark~\ref{st:ff145-1:interval}(1).
+Hence \mathlib{cauchySeq_tendsto_of_complete} gives a limit
+$x\in E$ in the Euclidean topology. This is the topology of
+the constructed metric, so \mathlib{Metric.complete_of_cauchySeq_tendsto}
+for that metric gives completeness.
+\end{proof}
+
+\begin{lemma}[Length distance in comparable Euclidean coordinates]
+\label{st:fm145-1:length-distance}
+Let $d\in\mathbb N$, $d\ge1$, $E=\mathbb R^d$ Euclidean and
+$C\in\mathbb R$, $C\ge1$. Let $h$ be a smooth field of symmetric
+continuous real bilinear forms on $E$ with
+$C^{-1}|v|^2\le h_x(v,v)\le C|v|^2$ for all $x,v\in E$.
+Use Definition~\ref{st:ff145-1:lengths} for $H=(d,C,h)$.
+The infimum $d_h$ of subdivided $C^1$ lengths is a complete
+metric on $E$. For all $x,y\in E$,
+\[
+ \begin{gathered}
+ d_h(x,y)=\inf B_h(x,y),\qquad
+ \operatorname{riemannianEDist}_{I_E}(x,y)=\eta(d_h(x,y)),\\
+ C^{-1/2}|x-y|\le d_h(x,y)\le C^{1/2}|x-y|.
+ \end{gathered}
+\]
+Here $B_h$ uses just one piece and the extended distance uses
+the fibre functions $N_x$ of that definition.
+\end{lemma}
+\uses{Definition~\ref{st:ff145-1:lengths} (path class and norms),
+Lemmas~\ref{st:ff145-1:infima} (both identifications),
+\ref{st:ff145-1:displacement} and \ref{st:ff145-1:segment} (bounds),
+\ref{st:ff145-1:speed} (homogeneity and positivity of $K$) and
+\ref{st:ff145-1:complete} (metric construction).}
+\begin{proof}
+The assumptions give exactly the datum $H$. For any $x,y$,
+Lemma~\ref{st:ff145-1:infima} gives both equalities and makes
+$B_h(x,y)$ nonempty and bounded below. By
+Lemma~\ref{st:ff145-1:displacement} at $0,1$ every member is at
+least $K^{-1}|x-y|$, and Lemma~\ref{st:ff145-1:segment} gives a
+member at most $K|x-y|$. Apply \mathlib{le_csInf} and
+\mathlib{csInf_le} to $B_h(x,y)$ to get
+\[
+ 0\le K^{-1}|x-y|\le d_h(x,y)=\inf B_h(x,y)\le K|x-y|,
+ \qquad K=\sqrt C>0 .
+\]
+Use Lemma~\ref{st:ff145-1:speed} for $K>0$ and the
+homogeneity of $N$ in \mathlib{Manifold.riemannianEDist_self},
+\mathlib{Manifold.riemannianEDist_comm} and
+\mathlib{Manifold.riemannianEDist_triangle}. Substitution of
+the pointwise identity $D_h(x,y)=\eta(d_h(x,y))$ for each pair,
+\mathlib{ENNReal.ofReal_zero} and
+\mathlib{ENNReal.ofReal_add} for the nonnegative summands give
+\[
+ \begin{aligned}
+ \eta(d_h(x,x))&=\eta(0),&
+ \eta(d_h(x,y))&=\eta(d_h(y,x)),\\
+ \eta(d_h(x,z))&\le\eta(d_h(x,y)+d_h(y,z)) &&(x,y,z\in E).
+ \end{aligned}
+\]
+Use \mathlib{ENNReal.ofReal_eq_ofReal_iff} for the two equalities
+since both arguments in each are nonnegative. For the triangle
+law use \mathlib{ENNReal.ofReal_le_ofReal_iff} since the sum is
+nonnegative.
+Now Lemma~\ref{st:ff145-1:complete} applies to $\delta=d_h$
+with the displayed bounds and gives the asserted complete metric.
+\end{proof}
+
+\begin{remark}[Real set integrals and suprema used below]
+\label{st:fd145-1:integral-background}
+\begin{sloppypar}
+Write $\int^-$ for the extended nonnegative integral. For a Borel
+real function $f$, \mathlib{Measurable.aestronglyMeasurable}
+gives a.e.\ strong measurability for the second-countable real
+target. If $\int^- |f|\,d\mu<\infty$, then $f$ is integrable by
+\mathlib{MeasureTheory.Integrable} and
+\mathlib{MeasureTheory.hasFiniteIntegral_iff_norm}.
+For a nonnegative integrable real function, its real integral
+equals the real projection of its extended integral by
+\mathlib{MeasureTheory.ofReal_integral_eq_lintegral_ofReal}
+and \mathlib{ENNReal.toReal_ofReal}. The projection of a
+Borel extended nonnegative function is Borel by
+\mathlib{Measurable.ennreal_toReal}.
+
+For an integrable real function, use
+\mathlib{MeasureTheory.Integrable.integrableOn}
+on restrictions and \mathlib{MeasureTheory.setIntegral_union} on
+disjoint Borel sets with integrability on both sets.
+For a set of zero measure use
+\mathlib{MeasureTheory.setIntegral_measure_zero}.
+\mathlib{MeasureTheory.abs_integral_le_integral_abs} bounds
+the absolute integral by the integral of the absolute value,
+also for a restricted measure. For an integrable nonnegative
+real function, \mathlib{MeasureTheory.setIntegral_mono_set} gives
+monotonicity under inclusion, which implies the required a.e.\
+inclusion. On a Borel set $B$ of finite measure a Borel real
+function with $0\le f\le M<\infty$ is integrable there by the
+finite integral test and \mathlib{MeasureTheory.lintegral_mono}
+against the constant $M$, whose extended integral is
+$M\mu(B)$ by \mathlib{MeasureTheory.lintegral_const}.
+Its real integral is between $0$ and
+$M\mu(B)$ by \mathlib{MeasureTheory.setIntegral_mono_on}
+with the two constant functions and
+\mathlib{MeasureTheory.setIntegral_const}. For $q\le s$,
+Lebesgue measure of $(q,s]$ is $s-q$ by \mathlib{Real.volume_Ioc}.
+Closed intervals have the same mass by \mathlib{Real.volume_Icc}.
+Singletons have zero measure by \mathlib{Real.volume_singleton}.
+In split Euclidean coordinates, the mass of a box is the product
+of these interval masses by \mathlib{MeasureTheory.Measure.prod_prod}
+and Lemma~\ref{st:xb-032:coordinate-volume}. The Euclidean
+factors are s-finite as in
+Remark~\ref{st:short-null:retained-cuts:background}(3).
+
+On an interval $[a,b]$ with $a\le b$, the increasing-order
+interval integral is the integral on $(a,b]$ by
+\mathlib{intervalIntegral.integral_of_le}. A continuous
+nonpositive integrand on $[a,b]$ has bounded absolute value
+there and is integrable by the finite integral test. Set integral
+comparison with the zero function gives a nonpositive integral.
+For a nonempty bounded-above subset of $\mathbb R$ the supremum
+is its least upper bound by \mathlib{isLUB_csSup}.
+The square root is monotone on $\mathbb R$ by
+\mathlib{Real.sqrt_le_sqrt} and its square equals its argument
+on $[0,\infty)$ by \mathlib{Real.sq_sqrt}.
+\end{sloppypar}
+\end{remark}
+\uses{The mathlib declarations named in the remark;
+Lemma~\ref{st:xb-032:coordinate-volume} (Euclidean product volume);
+Remark~\ref{st:short-null:retained-cuts:background}(3) (s-finiteness).}

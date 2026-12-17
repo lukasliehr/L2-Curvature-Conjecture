@@ -1,0 +1,279 @@
+\subsection{The Hodge estimate}
+
+\begin{lemma}[Hodge identity for traceless symmetric tensors]\label{st:PI-ineq:hodge}
+Assume (F) of Definition~\ref{st:PI-ineq:setting}. For each
+$\tau\in[-2,2]$, let $F$ be a real compactly supported $C^2$ section
+of $(T^*P_\tau)^{\otimes 2}$ with $F(X,Y)=F(Y,X)$ and
+$\operatorname{tr}_\gamma F=0$ at every point. Write $D=\snabla$
+for the leaf connection and $v=\sdiv F$ for the leaf one-form
+$v=\operatorname{tr}_{\gamma,1,2}(DF)$, which contracts the
+derivative slot with the first value slot. With the Hilbert norms
+of Definition~\ref{st:PI-ineq:setting} and the area measure $\mu_\tau$,
+the following identity holds with finite integrals.
+\begin{equation}\label{PI:hodge}
+ \int_{P_\tau} (|DF|^2+2K|F|^2)\,d\mu_\tau
+   =2\int_{P_\tau}|v|^2\,d\mu_\tau .
+\end{equation}
+\end{lemma}
+\uses{Lemma~\ref{st:coarea:foliation-chart} (regular leaf);
+Proposition~\ref{sc:coarea:volume}(v) (finite area on compact sets);
+Definition~\ref{st:geometry:tensor-derivative} and
+Lemma~\ref{st:geometry:tensor-derivative-props} (covariant products
+and contractions);
+Lemmas~\ref{st:geometry:commutation}, \ref{st:fm066-1:surface-curvature}
+(curvature action and sign);
+Lemma~\ref{st:coarea:connection-identities} (divergence trace);
+Corollary~\ref{st:fm066-1:divergence} (integrals of divergences).}
+\begin{proof}
+If $P_\tau$ is empty, the integrals vanish. Otherwise put
+$Q=P_\tau$. On the open regular set $\mathcal U$ of (F), the
+level at $\tau$ equals $Q$. Lemma~\ref{st:coarea:foliation-chart}(ii)
+with one level function gives a smooth surface without boundary,
+since the slice charts have open images in $\mathbb R^2$.
+The induced metric $\gamma$ is smooth and positive definite, so
+Proposition~\ref{sc:coarea:volume}(v),(iii) gives finite area of
+$\operatorname{supp}F$. Off this closed set, $F$ vanishes on an
+open neighborhood and its first and second derivatives vanish
+there. The integrands below are continuous, supported on this
+compact set and bounded there. They are integrable for the
+measure restricted to the support by measurability and
+\mathlib{MeasureTheory.HasFiniteIntegral.of_bounded}. Each is its
+own indicator on the support, so
+\mathlib{MeasureTheory.integrable_indicator_iff} gives integrability on $Q$.
+
+\emph{1. Pointwise contractions.}
+All indices in the proof range over $\{1,2\}$ in an orthonormal
+pair $(e_1,e_2)$ at the point of evaluation. Write
+$D_i F_{jk}=(DF)(e_i,e_j,e_k)$ and
+$D_iD_jF_{kl}=(D^2F)(e_i,e_j,e_k,e_l)$, with the $j$ slot
+included in the covariant derivative.
+We use the tensor derivative and contraction rules of
+Definition~\ref{st:geometry:tensor-derivative} and
+Lemma~\ref{st:geometry:tensor-derivative-props}(2),(3), and the
+curvature commutator of Lemma~\ref{st:geometry:commutation} at
+$C^2$ regularity. To apply the identities given for smooth fields,
+fix a chart centered at the evaluation point and replace each
+coordinate component $f$ of $F$ by the polynomial
+\[
+ f(0)+\sum_a \partial_a f(0)y^a
+     +\tfrac12\sum_{a,b}\partial_a\partial_b f(0)y^a y^b .
+\]
+Its value and first partials at $0$ are $f(0)$ and $\partial_a f(0)$.
+The second partial in directions $a,b$ is
+$\tfrac12(\partial_a\partial_b f(0)+\partial_b\partial_a f(0))
+=\partial_a\partial_b f(0)$ by
+\mathlib{ContDiffAt.isSymmSndFDerivAt} for the $C^2$ real component.
+For this declaration extend the component by zero off the open
+chart image, which contains a neighborhood of $0$.
+The component formula \eqref{sc:geometry:covariant-tensor}
+applied at ranks two and three therefore gives the same values of
+$F,DF,D^2F$ for the smooth replacement at the point. The product
+and contraction identities used below involve these values and
+derivatives of the fixed metric only, and the commutator is an
+identity of tensors. This lets us evaluate them on the chosen pair.
+
+The covariant derivative commutes with the trace because $D\gamma=0$,
+and with exchanging the two value slots by the tensor product rule.
+Thus each $D_iF$ is symmetric and trace-free. Since
+$v_k=D_1F_{1k}+D_2F_{2k}$, this gives
+\[
+\begin{aligned}
+ D_1F_{21}-D_2F_{11} &=D_1F_{12}+D_2F_{22}=v_2,\\
+ D_1F_{22}-D_2F_{12} &=-(D_1F_{11}+D_2F_{21})=-v_1 .
+\end{aligned}
+\]
+Define the scalar contraction $B=\sum_{i,j,k} D_iF_{jk}D_jF_{ik}$.
+Expanding the squares and exchanging the two dummy indices in the
+sum of the second squares gives
+\[
+\begin{aligned}
+ |DF|^2-B
+ &=\tfrac12\sum_{i,j,k}(D_iF_{jk}-D_jF_{ik})^2\\
+ &=\sum_k(D_1F_{2k}-D_2F_{1k})^2=|v|^2 .
+\end{aligned}
+\]
+
+\emph{2. Contracted curvature term.}
+Apply \eqref{sc:geometry:tensor-commutation} to the two covariant
+slots of $F$ on the smooth surface. Let $R$ be its curvature in
+the convention of (F). By Lemma~\ref{st:fm066-1:surface-curvature}
+on the orthonormal pair,
+$R(e_i,e_j)e_l=K(\delta_{jl}e_i-\delta_{il}e_j)$.
+The contributions of the two slots are
+\[
+\begin{aligned}
+ -\sum_i F(R(e_i,e_j)e_i,e_k)
+   &=-K(F_{jk}-2F_{jk})=KF_{jk},\\
+ -\sum_i F(e_i,R(e_i,e_j)e_k)
+   &=-K(\delta_{jk}\operatorname{tr}_\gamma F-F_{kj})=KF_{jk}.
+\end{aligned}
+\]
+Using $D\gamma=0$ to differentiate the contraction defining $v$
+therefore yields
+\[
+ \sum_i D_iD_jF_{ik}
+  =\sum_i D_jD_iF_{ik}+2KF_{jk}=D_j v_k+2KF_{jk}.
+\]
+
+\emph{3. Integration.}
+In a coordinate frame the following contractions with $\gamma^{-1}$
+define $V,W$, with repeated indices summed.
+\[
+ V^i=\gamma^{i\ell}\gamma^{jp}\gamma^{kq}F_{jk}(DF)_{p\ell q},
+ \qquad W^i=\gamma^{ij}\gamma^{k\ell}F_{jk}v_\ell .
+\]
+The contractions give global $C^1$ fields supported on
+$\operatorname{supp}F$. Compute in the orthonormal pair using
+the divergence trace of Lemma~\ref{st:coarea:connection-identities}
+for these $C^1$ fields. The product and contraction rules give
+\[
+\begin{aligned}
+ \operatorname{div}_\gamma V
+   &=B+\sum_{j,k}F_{jk}\sum_i D_iD_jF_{ik}
+     =B+\sum_{j,k}F_{jk}D_jv_k+2K|F|^2,\\
+ \operatorname{div}_\gamma W
+   &=|v|^2+\sum_{j,k}F_{jk}D_jv_k .
+\end{aligned}
+\]
+Subtract the two equalities and use $B=|DF|^2-|v|^2$. The result is
+$\operatorname{div}_\gamma V-\operatorname{div}_\gamma W
+=|DF|^2-2|v|^2+2K|F|^2$. The two compact $C^1$ vector fields on
+the boundaryless $(Q,\gamma)$ meet the hypotheses of
+Corollary~\ref{st:fm066-1:divergence}, so both divergence integrals
+are zero. Linearity of the integral gives \eqref{PI:hodge}.
+\end{proof}
+
+\begin{proposition}[Elliptic estimate for traceless symmetric tensors]\label{PI:p6}
+Assume (F) and (A) of Definition~\ref{st:PI-ineq:setting}. Let $F$
+be the restriction to $\bar S$ of a real compactly supported $C^2$
+covariant two-tensor field on $\Sigma$. Assume that $F$ is symmetric
+on $\bar S$, vanishes if either argument is $N$, and has zero
+trace with the induced metric on each leaf. For $\tau\in[-2,2]$,
+let $F_\tau$ be the section of $(T^*P_\tau)^{\otimes 2}$ given by
+$F_\tau(x)(X,Y)=F(x)(X,Y)$ for $x\in P_\tau$ and $X,Y\in T_xP_\tau$.
+Set $DF(x)=(\snabla F_\tau)(x)$ for $x\in P_\tau$ and let
+$v(x)$ be its contraction in the derivative slot and first value
+slot with $\gamma^{-1}$. Let $E=\{x\in S:|F(x)|>0\}$. With the Hilbert norms
+of Definition~\ref{st:PI-ineq:setting} and the restricted ambient
+volume on $S$ and $E$, all norms are finite and satisfy
+\begin{equation}\label{PI:e3}
+ \|DF\|_{L^2(S)}
+ \le \sqrt6\|v\|_{L^2(S)}
+       +\sqrt6\|K\|_{L^2(E)}^{1/2}\|F\|_{L^4(S)} .
+\end{equation}
+If $K\in L^2(S)$, the right side may use $\|K\|_{L^2(S)}$
+in place of $\|K\|_{L^2(E)}$.
+\end{proposition}
+\uses{Lemma~\ref{st:coarea:foliation-chart} (adapted coordinates);
+Proposition~\ref{sc:coarea:volume}(iii) (finite volume of compact sets);
+Definition~\ref{st:geometry:tensor-derivative}, Theorem~\ref{sc:geometry:levi-civita}
+and Lemma~\ref{st:geometry:curvature-tensor} (leafwise coordinate formulas);
+Lemma~\ref{st:fm066-1:surface-curvature} (coordinate expression for $K$);
+Lemma~\ref{st:PI-ineq:hodge} (identity on each leaf);
+Lemma~\ref{st:PI-ineq:coarea}(i) (slice measurability and volume).}
+\begin{proof}
+\emph{1. Support and finiteness.}
+Let $\widetilde F$ be the ambient extension in the hypothesis
+and $A_F=\operatorname{supp}\widetilde F\cap\bar S$. This is compact
+and lies in $\mathcal U$ since $\bar S$ is closed and regular.
+On an adapted chart $(u,y^1,y^2)$ in $\mathcal U$ from
+Lemma~\ref{st:coarea:foliation-chart}(i), the leaf metric has entries
+$g(\partial_{y^i},\partial_{y^j})$, smooth in $(u,y)$.
+The leaf Christoffel symbols use this metric and its $y$ derivatives
+by \eqref{sc:geometry:christoffel}. The curvature components use these
+symbols and their $y$ derivatives by \eqref{sc:geometry:curvature-components}.
+In particular $K=\gamma(R(\partial_{y^1},\partial_{y^2})
+\partial_{y^2},\partial_{y^1})/\det(\gamma_{ij})$ is smooth there,
+by the surface curvature formula in
+Lemma~\ref{st:fm066-1:surface-curvature}. The denominator is positive
+by the positive definite metric. The components
+$\widetilde F(\partial_{y^i},\partial_{y^j})$ are $C^2$, so the
+coordinate rule \eqref{sc:geometry:covariant-tensor} and contraction
+with $\gamma^{-1}$ give $C^1$ components for $DF$ and $v$ on $\bar S$.
+Consequently their norms and $|F|$ are continuous on $\bar S$ and
+vanish outside $A_F$. Also $K$ is bounded on $A_F$.
+In particular $E$ is Borel and contained in $A_F$. All the
+powers and products needed below are Borel, bounded and zero
+off $A_F\cap S$, or measured on $E$. Use
+Proposition~\ref{sc:coarea:volume}(iii) for $A_F\subset\Sigma$ and
+\mathlib{MeasureTheory.HasFiniteIntegral.of_bounded} on the
+finite-measure restrictions to $A_F\cap S$ and $E$.
+For functions on $S$ supported in $A_F\cap S$, apply
+\mathlib{MeasureTheory.integrable_indicator_iff} to that Borel set
+to obtain integrability on $S$.
+
+\emph{2. Leaf estimate and volume conversion.}
+For fixed $\tau\in(-2,2)$ the section $F_\tau$ is $C^2$ by the
+slice charts in Lemma~\ref{st:coarea:foliation-chart}(ii).
+Its support is contained in $A_F\cap P_\tau$, compact since
+$P_\tau$ is closed in $\bar S$ as a level of the continuous $u$.
+It is symmetric and trace-free by the pointwise assumptions.
+Lemma~\ref{st:PI-ineq:hodge} thus applies, including on an empty
+leaf. Since $-K\le |K|$ and $|F|^2\ge0$, it gives
+\[
+ \int_{P_\tau}|DF|^2\,d\mu_\tau
+ \le 2\int_{P_\tau}|v|^2\,d\mu_\tau
+        +2\int_{P_\tau}|K|\,|F|^2\,d\mu_\tau .
+\]
+Here and in the volume conversion, use monotonicity and linearity
+of the integrals of integrable terms, by
+\mathlib{Mathlib.MeasureTheory.Integral.Bochner.Basic}.
+For a nonnegative integrable Borel scalar $h$ on $S$ put
+$J(h)=\int_{(-2,2)}(\int_{P_\tau}h\,d\mu_\tau)\,d\tau$
+with restricted real Lebesgue measure. The inner function is
+Borel by Lemma~\ref{st:PI-ineq:coarea}(i), using the induced
+Borel area on each interior leaf. By (A), $h/a$ is nonnegative
+Borel and integrable for the restricted ambient volume, since
+$0\le h/a\le2h$. The nonnegative coarea formula for $h/a$ gives
+\[
+ J(h)=\int_S h/a\,d\Sigma,\qquad
+ \int_S h\,d\Sigma\le\tfrac32 J(h),\qquad
+ J(h)\le2\int_S h\,d\Sigma .
+\]
+The two bounds use $h=(a)(h/a)\le\tfrac32 h/a$ and $h/a\le2h$.
+Apply the first bound to $h=|DF|^2$. Integrate the leaf inequality
+in $\tau$ and apply the second bound to the two terms on its right.
+All three $J$ values are finite by step 1 and the second bound. This gives
+\[
+\begin{aligned}
+ \|DF\|_{L^2(S)}^2
+ &\le \tfrac32 J(|DF|^2)
+ \le 3J(|v|^2)+3J(|K|\,|F|^2)\\
+ &\le 6\|v\|_{L^2(S)}^2+6\int_S |K|\,|F|^2\,d\Sigma .
+\end{aligned}
+\]
+
+\emph{3. Curvature norm and square root.}
+The integrand $|K|\,|F|^2$ vanishes off the Borel set $E$,
+so its integral over $S$ equals the integral over $E$
+by \mathlib{MeasureTheory.integral_indicator}.
+Use $p=q=2$ in
+\mathlib{MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg}
+with the measure restricted to $E$ and the nonnegative functions
+$|K|$ and $|F|^2$. The exponents are conjugate since
+$\tfrac12+\tfrac12=1$. Both functions are Borel and their squares
+are integrable by step 1, so
+\mathlib{MeasureTheory.integrable_norm_rpow_iff} at exponent $2$
+gives the two $\mathrm{MemLp}$ hypotheses. Identifying the powers
+$1/2$ with square roots by \mathlib{Real.sqrt_eq_rpow} gives
+\[
+ \int_S |K|\,|F|^2\,d\Sigma
+ \le \|K\|_{L^2(E)}
+     \Bigl(\int_E |F|^4\,d\Sigma\Bigr)^{1/2}
+ =\|K\|_{L^2(E)}\|F\|_{L^4(S)}^2 .
+\]
+The equality uses the vanishing of $|F|^4$ off $E$.
+Set $d=\|v\|_{L^2(S)}$ and $m=\sqrt{\|K\|_{L^2(E)}}\|F\|_{L^4(S)}$.
+Both are nonnegative. By \mathlib{Real.sq_sqrt},
+\[
+ \|DF\|_{L^2(S)}^2\le6d^2+6m^2
+                       \le 6(d+m)^2=(\sqrt6(d+m))^2 ,
+\]
+where the added term is $12dm\ge0$. Apply
+\mathlib{Real.sqrt_le_sqrt} and \mathlib{Real.sqrt_sq} to the
+nonnegative sides to prove
+\eqref{PI:e3}. If $K\in L^2(S)$, integrating the nonnegative
+$|K|^2$ on the subset $E$ gives $\|K\|_{L^2(E)}\le\|K\|_{L^2(S)}$.
+The calculation also applies when $S$ is empty or $F=0$ on $S$,
+since the integrals over $E=\varnothing$ are zero.
+\end{proof}

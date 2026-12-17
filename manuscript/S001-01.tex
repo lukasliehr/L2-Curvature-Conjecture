@@ -1,0 +1,566 @@
+\section{Introduction and main theorems}
+\label{sec:intro}
+
+Let $(\mathcal M,\mathbf g)$ be a four-dimensional Lorentzian manifold. The Einstein vacuum equations are
+\begin{equation}
+ \operatorname{Ric}(\mathbf g)_{\alpha\beta}=0.
+ \label{KRS:EVE}
+\end{equation}
+An initial data set for \eqref{KRS:EVE} consists of a three-dimensional manifold $\Sigma$, a Riemannian metric $g$ on $\Sigma$ and a symmetric $2$-tensor $k$ on $\Sigma$ that satisfy the constraint equations
+\begin{equation}
+ \nabla^jk_{ij}-\nabla_i\operatorname{tr}_gk=0,\qquad
+ \operatorname{Scal}_g-|k|_g^2+(\operatorname{tr}_gk)^2=0.
+ \label{KRS:const}
+\end{equation}
+Here $\nabla$ denotes the Levi-Civita connection of $g$. A development of $(\Sigma,g,k)$ is a solution $(\mathcal M,\mathbf g)$ of \eqref{KRS:EVE} together with an embedding of $\Sigma$ into $\mathcal M$ as a spacelike hypersurface with induced metric $g$ and second fundamental form $k$.
+
+The bounded $L^2$ curvature conjecture of Klainerman \cite{Kl00} asserts, roughly, that the Einstein vacuum equations admit local developments for initial data sets whose curvature and whose first covariant derivative $\nabla k$ are locally square integrable. It was resolved by Klainerman, Rodnianski and Szeftel \cite{KRS15} in the following form: the time of existence of a classical solution, measured in a maximal foliation, depends only on the $L^2$ norms of $\operatorname{Ric}(g)$ and $\nabla k$ and on a lower bound for the volume radius of the initial data set. The proof in \cite{KRS15} rests on the construction and control of a parametrix for the scalar wave equation on such a space-time, carried out by Szeftel in \cite{Sz1,Sz2,Sz3,Sz4}, and on the sharp Strichartz estimate of \cite{SzS}. The reduction to small data uses an extension of initial data from a ball to asymptotically flat data. At the regularity needed here, such an extension was constructed by Czimek \cite{Cz18}.
+
+The two main theorems share the same estimates.
+Theorem~\ref{thm:main} constructs a solution from data with
+finite sizes at all orders. Theorem~\ref{thm:given-development}
+estimates a given solution at any one available order.
+The time scale in each case uses the order-zero size and the
+unit volume radius. We give the arguments in a form intended
+for formalization over the library specified in
+Section~\ref{sc:boundary}. This working draft has not been
+formally verified. See Section~\ref{sec:status} for its scope.
+
+\subsection{Initial data}
+
+\begin{remark}[Background results]
+\label{st:zp-s001:background}
+\begin{enumerate}
+\item In a Hausdorff topological space $X$, a compact set $K\subseteq X$
+is closed by \mathlib{IsCompact.isClosed}. Its complement is open by
+\mathlib{isOpen_compl_iff}. If $X$ also has a measurable structure in
+which every open set is measurable (\mathlib{OpensMeasurableSpace}),
+then each open $U\subseteq X$ is measurable by
+\mathlib{IsOpen.measurableSet}. The Borel structure satisfies this
+hypothesis. In a measurable space $X$, for a measure $\mu$ on $X$ and
+arbitrary subsets $A\subseteq B$ of $X$, \mathlib{MeasureTheory.measure_mono}
+gives $\mu(A)\le\mu(B)$ in $[0,\infty]$.
+\item Let $X$ be a topological and measurable space in which open
+sets are measurable, and give $\mathbb R$ its usual topology and
+Borel measurable structure (\mathlib{BorelSpace}). If $f:X\to\mathbb R$
+is continuous, it is measurable by \mathlib{Continuous.measurable}.
+The map $\operatorname{ofReal}:\mathbb R\to[0,\infty]$ is
+\mathlib{ENNReal.ofReal}, which takes $a$ to $\max(a,0)$ included
+as a finite extended nonnegative real. With the usual topologies
+and Borel measurable structures on $\mathbb R$ and $[0,\infty]$,
+it is continuous by \mathlib{ENNReal.continuous_ofReal} and
+measurable by \mathlib{ENNReal.measurable_ofReal}. On any measurable
+space $X$, if $f:X\to\mathbb R$ is measurable, then
+$x\mapsto\operatorname{ofReal}(f(x))$ is measurable by
+\mathlib{Measurable.ennreal_ofReal}.
+\item For any index type $D$, $f:D\to[0,\infty]$ and $a,b\in[0,\infty]$,
+the complete lattice of extended nonnegative reals has the rules
+\[
+ \begin{aligned}
+ \inf_{d\in D}f(d)&\le f(d_0) &&(d_0\in D),\\
+ f(d_0)&\le\sup_{d\in D}f(d) &&(d_0\in D),\\
+ a&\le \inf_{d\in D}f(d) &&\text{if } a\le f(d)\text{ for all }d\in D,\\
+ \sup_{d\in D}f(d)&\le b &&\text{if } f(d)\le b\text{ for all }d\in D.
+ \end{aligned}
+\]
+These are \mathlib{iInf_le}, \mathlib{le_iSup}, \mathlib{le_iInf}
+and \mathlib{iSup_le}, respectively.
+When $D$ is empty, the third rule with $a=+\infty$ gives
+$+\infty\le\inf_{d\in D}f(d)$, so the infimum is $+\infty$.
+\item For all $a,b\in\mathbb R$, the set $\{s:a<s<b\}$ is open
+in $\mathbb R$ by \mathlib{isOpen_Ioo}. In any topological space
+$X$, the whole space is open by \mathlib{isOpen_univ}. If
+$X,Y$ are topological spaces, $f:X\to Y$ is continuous and
+$V\subseteq Y$ is open, then $f^{-1}(V)$ is open by
+\mathlib{IsOpen.preimage}. For continuous $u,v:X\to\mathbb R$,
+the set $\{x:u(x)<v(x)\}$ is open by \mathlib{isOpen_lt}.
+A constant map between topological spaces is continuous by
+\mathlib{continuous_const}, and $x\mapsto\|x\|$ on a seminormed
+additive group is continuous by \mathlib{continuous_norm}.
+Openness of the norm exterior $\{x:1<\|x\|\}$ is proved in
+Lemma~\ref{st:xb-001:open-norm-exterior}.
+
+If $A\subseteq X$ has the subtype topology, its inclusion
+$i_A:A\to X$ is continuous by \mathlib{continuous_subtype_val}.
+The composition of continuous maps between topological spaces
+is continuous by \mathlib{Continuous.comp}. For a continuous
+$h:A\to Y$ and a subset $B\subseteq Y$, suppose $p_a$ proves
+$h(a)\in B$ for every $a\in A$. The map $a\mapsto(h(a),p_a)$
+into the subtype $B$ is continuous by \mathlib{Continuous.subtype_mk}.
+Take $h=f\circ i_A$ to restrict a continuous $f:X\to Y$ with
+$f(A)\subseteq B$ to a continuous map $A\to B$.
+\item For a measurable space $X$, a measure $\mu$ on $X$ and a
+function $u:X\to[0,\infty]$, $\int_X^-u\,d\mu\in[0,\infty]$
+is \mathlib{MeasureTheory.lintegral} applied to $\mu$ and $u$.
+For $u,v:X\to[0,\infty]$ with $u(x)=v(x)$ for every $x\in X$,
+\mathlib{MeasureTheory.lintegral_congr} gives
+$\int_X^-u\,d\mu=\int_X^-v\,d\mu$. The definition and equality
+allow arbitrary functions and infinite integral values.
+Write $b^{1/2}$ for \mathlib{ENNReal.rpow} with real exponent
+$1/2$. For $b\in[0,\infty]$ and $n\in\mathbb N$ with $n\ne0$,
+\[
+ \bigl(b^{(n:\mathbb R)^{-1}}\bigr)^n=b
+\]
+by \mathlib{ENNReal.rpow_inv_natCast_pow}. Use $n=2$,
+with $2\ne0$ by \mathlib{two_ne_zero} and $2^{-1}=1/2$ by
+\mathlib{one_div}, to get $(b^{1/2})^2=b$. The outer power is
+the natural-number power. For $a\in\mathbb R$ with $0\le a$,
+the natural square of the real square root satisfies
+$(\sqrt a)^2=a$ by \mathlib{Real.sq_sqrt}.
+
+For $b\in[0,\infty]$, $q\in\mathbb R$ and $n\in\mathbb N$,
+$\bigl(b^q\bigr)^n=b^{q(n:\mathbb R)}$ by
+\mathlib{ENNReal.rpow_mul_natCast}. For $a\in\mathbb R$ and
+$m,n\in\mathbb N$, the natural powers satisfy $|a^n|=|a|^n$
+by \mathlib{abs_pow} and $(a^m)^n=a^{mn}$ by \mathlib{pow_mul}.
+For a real base $a$, the real power with exponent $(n:\mathbb R)$
+equals the natural power $a^n$ by \mathlib{Real.rpow_natCast}.
+The resulting identity between the extended $L^2$ size of a square
+and the square of the extended $L^4$ size is proved in
+Lemma~\ref{st:xb-001:fourth-power-size}.
+\item For $a\in\mathbb R$, \mathlib{ENNReal.ofReal_lt_top} gives
+$\operatorname{ofReal}(a)<+\infty$, and \mathlib{ENNReal.ofReal_pos}
+gives $0<\operatorname{ofReal}(a)$ if and only if $0<a$.
+For $0<a$ and $n\in\mathbb N$, the natural-number power $a^n$ in
+$\mathbb R$ is positive by \mathlib{pow_pos}.
+For $b\in[0,\infty]$, the map $\operatorname{toReal}$ of
+\mathlib{ENNReal.toReal} has real values, with
+$0\le\operatorname{toReal}(b)$ by \mathlib{ENNReal.toReal_nonneg}.
+The hypothesis $b\ne+\infty$ gives
+$\operatorname{ofReal}(\operatorname{toReal}(b))=b$ by
+\mathlib{ENNReal.ofReal_toReal}. If $b<+\infty$, then $b\ne+\infty$
+by \mathlib{ne_of_lt}. By \mathlib{ENNReal.toReal_pos_iff},
+$0<\operatorname{toReal}(b)$ if and only if
+$0<b$ and $b<+\infty$.
+
+For $p,q\in\mathbb R$, put $e=\operatorname{ofReal}$.
+The map $e$ is order preserving by \mathlib{ENNReal.ofReal_le_ofReal}.
+If $0\le q$ and $b\le e(q)$ for $b\in[0,\infty]$, then
+$\operatorname{toReal}(b)\le q$ by
+\mathlib{ENNReal.toReal_le_of_le_ofReal}. Arithmetic with $e$
+uses the identities
+\[
+ \begin{aligned}
+ e(p+q)&=e(p)+e(q) &&(0\le p,\ 0\le q),\\
+ e(pq)&=e(p)e(q) &&(0\le p),\\
+ e(p/q)&=e(p)/e(q) &&(0<q).
+ \end{aligned}
+\]
+These are \mathlib{ENNReal.ofReal_add}, \mathlib{ENNReal.ofReal_mul}
+and \mathlib{ENNReal.ofReal_div_of_pos}, respectively.
+
+For $b,c\in[0,\infty]$ with $b<+\infty$ and $c<+\infty$,
+\mathlib{ENNReal.mul_lt_top} gives $bc<+\infty$. For all
+$b,c\in[0,\infty]$, \mathlib{le_self_add} gives $b\le b+c$
+and \mathlib{le_add_self} gives $c\le b+c$.
+For an index type $D$, $f:D\to[0,\infty]$ and a finite index set
+$S$ of type \mathlib{Finset} on $D$, membership $i\in S$ gives
+\[
+ f(i)\le\sum_{j\in S}f(j)
+\]
+by \mathlib{Finset.single_le_sum_of_canonicallyOrdered}.
+For two such finsets $S,T$ with $S\subseteq T$,
+\[
+ \sum_{j\in S}f(j)\le\sum_{j\in T}f(j)
+\]
+by \mathlib{Finset.sum_le_sum_of_subset}.
+
+For $m\in\mathbb N$ write $\{0,\ldots,m\}$ for the finset
+\mathlib{Finset.range}$(m+1)$. Its membership condition for
+$j\in\mathbb N$ is $j<m+1$ by \mathlib{Finset.mem_range},
+equivalently $j\le m$ by \mathlib{Nat.lt_succ_iff}.
+For $m\le n$, use $m+1\le n+1$ by \mathlib{Nat.succ_le_succ}
+and monotonicity of \mathlib{Finset.range} by
+\mathlib{Finset.range_mono} to obtain the inclusion of ranges.
+Finally, $\operatorname{ofReal}(1)=1$ by
+\mathlib{ENNReal.ofReal_one}, and $b/1=b$ in $[0,\infty]$
+by \mathlib{div_one}.
+\item Let $E,F,G$ be normed real vector spaces. A map
+$f:E\to F$ of class $C^\infty$ on $U\subseteq E$ is continuous
+on $U$ by \mathlib{ContDiffOn.continuousOn}. Here continuity on
+$U$ is equivalent to continuity of $f|_U$ with the subtype
+topology by \mathlib{continuousOn_iff_continuous_restrict},
+applied to $f:E\to F$ and the subset $U$. The restricted map
+has domain $U$ and the same codomain $F$.
+For $g:F\to G$ and $x\in E$, if $f$ is $C^\infty$ at $x$ and
+$g$ is $C^\infty$ at $f(x)$, then $g\circ f$ is $C^\infty$ at
+$x$ by \mathlib{ContDiffAt.comp}. For open $U\subseteq E$ and
+$V\subseteq F$, continuity of $f$ on $U$ gives openness of
+$U\cap f^{-1}(V)$ by \mathlib{ContinuousOn.isOpen_inter_preimage}.
+If $f$ is $C^\infty$ on $U$ and $W\subseteq U$, then $f$ is
+$C^\infty$ on $W$ by \mathlib{ContDiffOn.mono}. For sets
+$W\subseteq E$, $V\subseteq F$, if $f$ is $C^\infty$ on $W$,
+$g$ is $C^\infty$ on $V$ and $f(W)\subseteq V$, then
+$g\circ f$ is $C^\infty$ on $W$ by \mathlib{ContDiffOn.comp}.
+Composition of local extensions at chart faces is proved in
+Lemma~\ref{st:xb-001:smooth-local-composition}.
+
+The real square root on $\mathbb R$ is continuous by
+\mathlib{Real.continuous_sqrt}. For a topological space $X$
+and continuous $u,v:X\to\mathbb R$, the pointwise sum $u+v$,
+product $uv$ and natural power $u^n$ for $n\in\mathbb N$ are
+continuous by \mathlib{Continuous.add}, \mathlib{Continuous.mul}
+and \mathlib{Continuous.pow}. For $q,w\in\mathbb R$ with $0<w$,
+$0<w^q$ by \mathlib{Real.rpow_pos_of_pos}.
+If $w\ne0$ or $0\le q$, then $y\mapsto y^q$ is continuous at $w$
+by \mathlib{Real.continuousAt_rpow_const}. If $u:X\to\mathbb R$
+is continuous and for every $x\in X$ either $u(x)\ne0$ or $0\le q$,
+then $x\mapsto u(x)^q$ is continuous by \mathlib{Continuous.rpow_const}.
+In particular, $0<u(x)$ gives $u(x)\ne0$ by \mathlib{ne_of_lt}.
+A positive continuous weight raised to any real exponent
+is therefore positive and continuous.
+For topological spaces $X,Y$, if $X$ is connected in the
+nonempty sense and $f:X\to Y$ is a continuous surjection,
+then $Y$ is connected by
+\mathlib{Function.Surjective.connectedSpace}.
+\end{enumerate}
+\end{remark}
+\uses{The mathlib declarations specified in items (1)--(7) and
+Lemmas~\ref{st:xb-001:open-norm-exterior} (norm exterior),
+\ref{st:xb-001:fourth-power-size} (power identity for sizes)
+and~\ref{st:xb-001:smooth-local-composition} (composition of extensions).}
+
+\begin{lemma}[Open norm exterior]
+\label{st:xb-001:open-norm-exterior}
+For a normed real vector space $E$ with its norm topology,
+the subset $\{x\in E:1<\|x\|\}$ is open.
+\end{lemma}
+\uses{\mathlib{continuous_const} (constant function),
+\mathlib{continuous_norm} (norm), and \mathlib{isOpen_lt} (strict inequality).}
+\begin{proof}
+The functions $u,v:E\to\mathbb R$ given by $u(x)=1$ and
+$v(x)=\|x\|$ are continuous by \mathlib{continuous_const} and
+\mathlib{continuous_norm}, respectively, using the seminormed
+additive group of $E$ for the latter. Apply \mathlib{isOpen_lt}
+to $u,v$ with target the ordered real line to obtain openness
+of $\{x\in E:u(x)<v(x)\}=\{x\in E:1<\|x\|\}$.
+\end{proof}
+
+\begin{lemma}[Extended sizes of a square]
+\label{st:xb-001:fourth-power-size}
+Let $X$ be a measurable space, $\mu$ a measure on $X$ and
+$h:X\to\mathbb R$. For $p\in\{2,4\}\subseteq\mathbb N$,
+write the extended $L^p$ size of a real function $u$ on $X$ as
+\[
+ L_p(u)=\left(\int_X^-\operatorname{ofReal}(|u(x)|^p)\,d\mu(x)\right)
+                    ^{1/(p:\mathbb R)}.
+\]
+The integrand uses natural powers and the outer power is in
+$[0,\infty]$ with a real exponent. Define $h^2:X\to\mathbb R$
+by $h^2(x)=h(x)^2$. Then $L_2(h^2)=L_4(h)^2$, with a natural
+square on the right, including when the sizes are infinite.
+\end{lemma}
+\uses{\mathlib{abs_pow} and \mathlib{pow_mul} (integrands),
+\mathlib{MeasureTheory.lintegral_congr} (equality of integrals),
+and \mathlib{ENNReal.rpow_mul_natCast} (extended power).}
+\begin{proof}
+For each $x\in X$, \mathlib{abs_pow} at $h(x)$ and exponent $2$,
+then \mathlib{pow_mul} at $|h(x)|$ and exponents $2,2$ give
+\[
+ |h(x)^2|^2=(|h(x)|^2)^2=|h(x)|^4.
+\]
+Apply $\operatorname{ofReal}$ to this equality and use
+\mathlib{MeasureTheory.lintegral_congr} for the two pointwise
+equal integrands in the measure $\mu$. Thus both integrals
+are $I_4=\int_X^-\operatorname{ofReal}(|h(x)|^4)\,d\mu(x)$.
+By \mathlib{ENNReal.rpow_mul_natCast} at $I_4$ with real
+exponent $1/4$ and natural exponent $2$,
+\[
+ L_4(h)^2=(I_4^{1/4})^2=I_4^{(1/4)\cdot 2}=I_4^{1/2}=L_2(h^2).
+\]
+In the exponent the multiplication is in $\mathbb R$,
+with $(1/4)\cdot 2=2/4=1/2$.
+\end{proof}
+
+\begin{lemma}[Composition of smooth local extensions]
+\label{st:xb-001:smooth-local-composition}
+Let $E,F,G$ be normed real vector spaces and let
+$A\subseteq E$, $B\subseteq F$, $C\subseteq G$ carry the subtype
+topologies. Let $f:A\to B$, $g:B\to C$ and $a\in A$. Assume
+there are open sets $U\subseteq E$, $V\subseteq F$ containing
+$a$ and $f(a)$ respectively, and maps $\widetilde f:E\to F$,
+$\widetilde g:F\to G$ of class $C^\infty$ on $U,V$ respectively,
+with $\widetilde f(x)=f(x)$ in $F$ for $x\in A\cap U$ and
+$\widetilde g(y)=g(y)$ in $G$ for $y\in B\cap V$.
+Then there is an open neighbourhood $W\subseteq E$ of $a$
+on which $\widetilde g\circ\widetilde f$ is $C^\infty$ and
+agrees in $G$ with $g\circ f$ on $A\cap W$.
+\end{lemma}
+\uses{\mathlib{ContDiffOn.continuousOn} and
+\mathlib{ContinuousOn.isOpen_inter_preimage} (open domain),
+with \mathlib{ContDiffOn.mono} and \mathlib{ContDiffOn.comp}
+(smooth restriction and composition).}
+\begin{proof}
+Set
+\[
+ W=U\cap\widetilde f^{-1}(V).
+\]
+The smoothness of $\widetilde f$ on $U$ gives continuity there
+by \mathlib{ContDiffOn.continuousOn}. With $U,V$ open,
+\mathlib{ContinuousOn.isOpen_inter_preimage} gives that $W$ is open.
+Since $a\in A\cap U$, we have $\widetilde f(a)=f(a)\in V$,
+so $a\in W$.
+The inclusion $W\subseteq U$ gives smoothness of $\widetilde f$
+on $W$ by \mathlib{ContDiffOn.mono}. By the definition of $W$,
+$\widetilde f(W)\subseteq V$. Hence \mathlib{ContDiffOn.comp},
+with inner domain $W$ and outer domain $V$, gives smoothness of
+$\widetilde g\circ\widetilde f$ on $W$. For $x\in A\cap W$ we have
+$x\in A\cap U$ and $\widetilde f(x)=f(x)\in B\cap V$.
+The two agreement hypotheses give
+\[
+ (\widetilde g\circ\widetilde f)(x)
+   =\widetilde g(f(x))=g(f(x))
+\]
+in $G$, as required.
+\end{proof}
+
+\begin{definition}[Maximal vacuum initial data]
+\label{def:maximal-data}
+A \emph{maximal vacuum initial data set} has the following fields.
+\begin{enumerate}
+\item A nonempty connected smooth three-manifold $\Sigma$ without
+boundary in the convention of Definition~\ref{st:coarea:conventions}(C1),
+in particular Hausdorff and second countable.
+\item A smooth positive definite symmetric covariant two-tensor
+$g_0$ on $\Sigma$. Every Cauchy sequence for its Riemannian distance
+of Proposition~\ref{st:geometry:riemannian-distance} converges in
+$\Sigma$.
+\item A smooth symmetric covariant two-tensor $k_0$ on $\Sigma$.
+Write $\nabla$ for the Levi--Civita connection of $g_0$ and use the
+scalar curvature of Definition~\ref{st:geometry:ricci-def}.
+Require the following identities at every point of $\Sigma$.
+\begin{equation}
+ \operatorname{tr}_{g_0}k_0=0,\qquad
+ \operatorname{div}_{g_0}k_0=0,\qquad
+ \operatorname{Scal}_{g_0}=|k_0|_{g_0}^2 .
+ \label{eq:intro:maximal-constraints}
+\end{equation}
+In a chart, write $(g_0^{ij})$ for the inverse metric matrix and
+sum repeated indices over $1,2,3$. The scalar trace, one-form
+divergence and squared norm have the respective components
+\[
+ g_0^{ij}(k_0)_{ij},\qquad
+ (\operatorname{div}_{g_0}k_0)_i=g_0^{ja}(\nabla_a k_0)_{ij},
+ \qquad
+ |k_0|_{g_0}^2=g_0^{ia}g_0^{jb}(k_0)_{ij}(k_0)_{ab}.
+\]
+\end{enumerate}
+Write the data as $(\Sigma,g_0,k_0)$. Its labels are its points
+$x\in\Sigma$. The carrier, topology and atlas in (1) are fields
+of the datum.
+\end{definition}
+\uses{Proposition~\ref{st:geometry:riemannian-distance} (distance and
+completeness); Theorem~\ref{sc:geometry:levi-civita} (connection of
+the smooth metric); Lemmas~\ref{st:geometry:inverse-metric}
+and~\ref{st:geometry:tensor-operations} (inverse and contractions);
+Definitions~\ref{st:geometry:tensor-derivative},
+\ref{st:geometry:ricci-def} and~\ref{st:coarea:conventions}(C1)
+(derivative, scalar curvature and manifold and norm conventions);
+\eqref{KRS:const} (vacuum constraints).}
+\begin{proof}
+The boundaryless charts of (C1) are modelled on open subsets of
+$\mathbb R^3$. Since $\Sigma$ is nonempty and connected, its only
+component is all of $\Sigma$. The smooth positive definite $g_0$
+on that component therefore gives the distance in field (2) by
+Proposition~\ref{st:geometry:riemannian-distance}, with paths
+lying in $\Sigma$. Field (2) is the proposition's completeness
+condition for that metric.
+
+At each point $g_0(v,\cdot)=0$ implies $g_0(v,v)=0$, hence $v=0$
+by positive definiteness. Thus the smooth symmetric $g_0$ is
+nondegenerate. Theorem~\ref{sc:geometry:levi-civita} gives its
+connection $\nabla$ and its restriction on each open chart domain.
+Definition~\ref{st:geometry:tensor-derivative}(2) gives $\nabla k_0$
+type $(0,3)$, with $(\nabla k_0)_{aij}=(\nabla_a k_0)_{ij}$.
+Lemma~\ref{st:geometry:inverse-metric} gives $g_0^{-1}$ of type
+$(2,0)$. Contracting its two upper slots against the first and
+third lower slots of $\nabla k_0$ leaves the one-form with
+component $g_0^{ja}(\nabla_a k_0)_{ij}$. Contracting both slots of
+$k_0$ against $g_0^{-1}$ gives the trace scalar. Both operations
+are chart independent by Lemma~\ref{st:geometry:tensor-operations}.
+The squared norm is the real specialization of the self-pairing in
+Definition~\ref{st:coarea:conventions}(C1), pairing the two
+corresponding pairs of covariant slots. The scalar curvature is
+the inverse-metric contraction of Ricci in
+Definition~\ref{st:geometry:ricci-def} for this smooth metric.
+
+Impose $\operatorname{tr}_{g_0}k_0=0$ at every point. The covariant
+derivative of a scalar is its ordinary differential by
+Definition~\ref{st:geometry:tensor-derivative}(1). Item (2) raises the
+first lower derivative slot using the inverse metric. Thus in any chart
+\[
+ \begin{aligned}
+ \nabla^j(k_0)_{ij}-\nabla_i\operatorname{tr}_{g_0}k_0
+    &=g_0^{ja}(\nabla_a k_0)_{ij}-\partial_i 0
+      =(\operatorname{div}_{g_0}k_0)_i,\\
+ \operatorname{Scal}_{g_0}-|k_0|_{g_0}^2
+       +(\operatorname{tr}_{g_0}k_0)^2
+    &=\operatorname{Scal}_{g_0}-|k_0|_{g_0}^2.
+ \end{aligned}
+\]
+Substitution in \eqref{KRS:const} gives the second and third
+conditions of \eqref{eq:intro:maximal-constraints}, and substitution
+of all three conditions gives \eqref{KRS:const}.
+\end{proof}
+
+\begin{definition}[Asymptotic flatness]
+\label{def:af-data}
+Let $(\Sigma,g_0,k_0)$ be as in Definition~\ref{def:maximal-data}.
+Let $e$ be the Euclidean metric on $\mathbb R^3$ and put
+$E_1=\{x\in\mathbb R^3:|x|>1\}$ with the Euclidean norm and subspace
+charts. The datum is \emph{one-ended
+and asymptotically flat} if there exist a compact set $K\subseteq\Sigma$
+and a smooth diffeomorphism $\Phi:\Sigma\setminus K\to E_1$
+for which the following conditions hold.
+For such an \emph{end chart}, let $F_g,F_k:E_1\to\mathbb R^{3\times3}$
+be the Cartesian component arrays of
+$(\Phi^{-1})^*(g_0|_{\Sigma\setminus K})-e$ and
+$(\Phi^{-1})^*(k_0|_{\Sigma\setminus K})$, respectively.
+Require their classes modulo Lebesgue almost everywhere equality
+on $E_1$ to satisfy
+\begin{equation}
+ [F_g]\in H^2_{-1/2}(E_1;\mathbb R^{3\times3}),
+ \qquad [F_k]\in H^1_{-3/2}(E_1;\mathbb R^{3\times3}).
+ \label{eq:intro:af}
+\end{equation}
+These are the full exterior spaces of
+Definition~\ref{st:weighted:spaces}(5). For $a\in\mathbb N_0$,
+$\delta\in\mathbb R$ and an array $F$ in the local Sobolev class
+of order $a$, the squared norm in $H^a_\delta(E_1;\mathbb R^{3\times3})$
+is
+\[
+ \sum_{\substack{\alpha\in\mathbb N_0^3\\|\alpha|\le a}}
+ \int_{E_1}w(x)^{2(|\alpha|-\delta-3/2)}
+             \sum_{i,j=1}^3|\partial^\alpha F_{ij}(x)|^2\,dx ,
+\]
+where $|\alpha|=\alpha_1+\alpha_2+\alpha_3$, $w(x)=(1+|x|^2)^{1/2}$,
+$\partial^\alpha$ is the weak partial derivative, and $dx$ is
+restricted Lebesgue measure. The $\alpha=0$ term uses $F$ itself.
+\end{definition}
+\uses{Definition~\ref{def:maximal-data} (smooth datum);
+Definitions~\ref{st:coarea:conventions}(C1),(C3)
+(charts, tensor components and Euclidean measure)
+and~\ref{st:weighted:spaces}(2),(5) (weak derivatives and exterior norms);
+Lemma~\ref{st:fm005-1:classical-weak} (smooth representatives);
+Remark~\ref{st:zp-s001:background}(1),(2),(4),(7) (chart domains and
+Borel integrands).}
+\begin{proof}
+Use the topology and atlas of the carrier in
+Definition~\ref{def:maximal-data}(1). It is Hausdorff, so
+Remark~\ref{st:zp-s001:background}(1) makes $K$ closed and
+$\Sigma\setminus K$ open. Item (4) makes $E_1$ open in Euclidean
+space. Give both subtypes their Borel structures by
+Definition~\ref{st:coarea:conventions}(C1), so their open sets
+are measurable. The diffeomorphism
+$\Phi$ gives a compatible chart on the open complement of $K$. For $x\in E_1$,
+put $p=\Phi^{-1}(x)$ and $V_i=d(\Phi^{-1})_x e_i$, where $e_i$
+is the $i$-th Cartesian basis vector. The $V_i$ are the coordinate
+basis at $p$ for the chart $\Phi$. The arrays have entries
+\[
+ (F_g)_{ij}(x)=(g_0)_p(V_i,V_j)-\delta_{ij},\qquad
+ (F_k)_{ij}(x)=(k_0)_p(V_i,V_j).
+\]
+These are smooth in the chart by Definition~\ref{st:coarea:conventions}(C1)
+and smoothness of the datum. Use the nine Cartesian entries to
+identify the target with Euclidean $\mathbb R^9$.
+Thus $F_g\in C^2(E_1;\mathbb R^9)$ and
+$F_k\in C^1(E_1;\mathbb R^9)$. Apply
+Lemma~\ref{st:fm005-1:classical-weak} with $U=E_1$ and
+$(v,m)=(F_g,2)$ and $(F_k,1)$, respectively. All the indicated
+partials belong to $L^2_{\mathrm{loc}}$ and represent the weak
+partials. This verifies the local Sobolev hypotheses of
+Definition~\ref{st:weighted:spaces}(2),(5). Use the Lebesgue
+measure of Definition~\ref{st:coarea:conventions}(C3) restricted
+to $E_1$. The derivative weights in item (5) are
+\[
+ w^{2(|\alpha|-(-1/2)-3/2)}=w^{2(|\alpha|-1)},\qquad
+ w^{2(|\alpha|-(-3/2)-3/2)}=w^{2|\alpha|}.
+\]
+Thus, for these smooth arrays, \eqref{eq:intro:af} is equivalent to
+finiteness of the two sums
+\[
+ \begin{aligned}
+ &\sum_{|\alpha|\le2}\int_{E_1}^-
+      \operatorname{ofReal}\!\left(
+       w^{2(|\alpha|-1)}\sum_{i,j=1}^3
+             |\partial^\alpha_{\rm cl}(F_g)_{ij}|^2\right)\,dx,\\
+ &\sum_{|\alpha|\le1}\int_{E_1}^-
+      \operatorname{ofReal}\!\left(
+       w^{2|\alpha|}\sum_{i,j=1}^3
+             |\partial^\alpha_{\rm cl}(F_k)_{ij}|^2\right)\,dx .
+ \end{aligned}
+\]
+Here $\partial^\alpha_{\rm cl}$ is the ordered classical partial
+derivative, with $\partial^0_{\rm cl}$ the identity. Its components
+are continuous and hence Borel by Remark~\ref{st:zp-s001:background}(2).
+The factor $w$ is continuous by the norm in item (4) and the
+square root, sum and square rules in item (7). It is positive because
+$1+|x|^2\ge1$. Thus each displayed power of $w$ is continuous
+and positive by the positive-base power rules in item (7).
+The sums of nine squared components and their products with the
+weights are continuous real functions on $E_1$ by item (7).
+Item (2) gives measurability into the Borel real line and then
+measurability after composition with $\operatorname{ofReal}$.
+Each summand is the
+squared weighted $L^2$ term of
+item (5) by the weak-derivative identification above, so
+membership gives these finite sums and conversely their finiteness
+and the verified local membership give \eqref{eq:intro:af}.
+\end{proof}
+
+\begin{definition}[Volume radius]
+\label{def:volume-radius}
+Let $(M,g)$ be a smooth Riemannian three-manifold in the convention
+of Definition~\ref{st:coarea:conventions}(C1), allowing $M$ to be
+empty. Let $r\in\mathbb R$ with $r>0$ and use the radius subtype
+$D_r=\{\rho\in\mathbb R:0<\rho\le r\}$. For $p\in M$ let $M_p$
+be its connected component and let $d_g$ be the Riemannian distance
+of Proposition~\ref{st:geometry:riemannian-distance} on $M_p$ with the
+restricted metric. For $\rho\in D_r$ take the ball as a subset of $M$,
+\[
+ B_g(p,\rho)=\{q\in M_p:d_g(p,q)<\rho\}.
+\]
+With $\mu_g$ the Riemannian Borel measure of
+Proposition~\ref{sc:coarea:volume}(i), the \emph{volume radius of $M$
+at scales at most $r$} is
+\begin{equation}
+ v(M,g,r)=\inf_{p\in M}\ \inf_{\rho\in D_r}
+              \frac{\mu_g(B_g(p,\rho))}{\operatorname{ofReal}(\rho^3)}
+             \ \in[0,\infty].
+ \label{eq:intro:volume-radius}
+\end{equation}
+Both infima and the quotient have type $[0,\infty]$. In the
+denominator the cube is taken in $\mathbb R$ before the embedding
+of Remark~\ref{st:zp-s001:background}(2).
+\end{definition}
+\uses{Definition~\ref{st:coarea:conventions}(C1) (manifold, metric
+and Borel conventions);
+Proposition~\ref{st:geometry:riemannian-distance} (component
+distance and open balls); Proposition~\ref{sc:coarea:volume}(i)
+(Borel volume); Remark~\ref{st:zp-s001:background}(1)--(3),(6)
+(Borel sets and extended scalars).}
+\begin{proof}
+For $p\in M$, the first step of
+Proposition~\ref{st:geometry:riemannian-distance} gives openness
+of the connected component $M_p$ using the boundaryless charts
+of $M$. Its restricted charts have smooth transitions and the
+metric $g|_{M_p}$ has the same smooth positive definite matrices
+in these charts. Apply the proposition to this component and
+metric, using finite piecewise-$C^1$ paths in $M_p$ with Lebesgue
+length and zero speed at subdivision points. The proposition gives
+openness of $B_g(p,\rho)$ in $M_p$ for every $\rho\in D_r$. Since
+$M_p$ is open, the ball is open in $M$. The measurable structure
+on $M$ is Borel by Definition~\ref{st:coarea:conventions}(C1),
+so its opens are measurable by Remark~\ref{st:zp-s001:background}(1).
+
+On $M$ itself, the smooth positive definite metric gives the chart
+densities $\sqrt{|\det(g_{ij})|}$ of
+Proposition~\ref{sc:coarea:volume}(i). Use its Borel measure
+$\mu_g$ on the ambient Borel ball just verified.
+Since $\rho>0$, item (6) of the remark gives $\rho^3>0$ and
+$0<\operatorname{ofReal}(\rho^3)<\infty$.
+Each quotient therefore has the stated type even for
+an infinite numerator. The inner index type contains $r$ since
+$0<r\le r$. When $M$ is empty the outer infimum is $+\infty$ by
+Remark~\ref{st:zp-s001:background}(3).
+\end{proof}

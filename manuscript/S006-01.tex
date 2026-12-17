@@ -1,0 +1,514 @@
+\section{Coercive energy equations and their parameter derivatives}
+\label{sc:hilbert:section}
+
+This section constructs the homogeneous energy space of a test differential structure, inverts bounded coercive bilinear forms with the bound $\|S_a\|\le\alpha^{-1}$, solves the normalized lapse equation with measurable coefficients, and differentiates inverses and solutions with respect to a real parameter in operator norm.
+
+\begin{definition}[Conventions]
+\label{st:hilbert-a:conventions}
+\begin{enumerate}
+\item All vector spaces in this section are over $\mathbb R$. For
+real normed spaces $Y_0,Y_1$, let $\mathcal L(Y_0,Y_1)$ be the space
+of continuous linear maps $T:Y_0\to Y_1$, with operator norm
+\[
+ \|T\|_{\mathcal L(Y_0,Y_1)}
+ :=\sup\{\|Ty\|_{Y_1}\mid y\in Y_0,\ \|y\|_{Y_0}\le1\}.
+\]
+For a real normed space $Y$ put $Y^*:=\mathcal L(Y,\mathbb R)$ with
+this norm. For every $\ell\in Y^*$ it gives
+$\|\ell\|_{Y^*}=\sup_{\|y\|_Y\le1}|\ell(y)|$.
+\item Let $X$ be a measurable space, $\mu$ a measure on $X$, and $F$
+a second-countable real normed space with its Borel $\sigma$-algebra.
+Let $p\in[1,\infty]$. For a measurable $f:X\to F$, define $N_p(f)$
+in $[0,\infty]$ by
+\[
+ N_p(f)=
+ \begin{cases}
+ \displaystyle\Bigl(\int_X \|f(x)\|_F^{p_{\mathbb R}}\,
+                      d\mu(x)\Bigr)^{1/p_{\mathbb R}} & p<\infty,\\[4pt]
+ \displaystyle\operatorname*{ess\,sup}_{x\in X}\|f(x)\|_F
+                     & p=\infty .
+ \end{cases}
+\]
+In the finite branch $p_{\mathbb R}$ is the real value of $p$ and
+the integral is the extended nonnegative integral. The essential
+supremum for $\mu$ is the infimum in $[0,\infty]$ of all $M\in[0,\infty]$
+with $\|f(x)\|_F\le M$ for $\mu$-a.e.\ $x$. In particular, it is
+zero when $\mu=0$.
+The space $L^p(\mu;F)$ consists of the $\mu$-a.e.\ equivalence
+classes $[f]$ of such maps with $N_p(f)<\infty$. Its real norm
+$\|[f]\|_p$ is the real value of $N_p(f)$. For $p=\infty$ this
+norm bounds $\|f(x)\|_F$ for $\mu$-a.e.\ $x$. Write
+$L^p(\mu):=L^p(\mu;\mathbb R)$. Equality of classes means equality of
+representatives $\mu$-a.e. Scalar order comparisons are read
+$\mu$-a.e.\ as well.
+
+For a finite-dimensional real inner-product space $E$ use
+$|\xi|=\sqrt{\langle\xi,\xi\rangle_E}$ for the norm of $\xi\in E$
+when $F=E$. For measurable $B:X\to\mathcal L(E,E)$ use
+$F=\mathcal L(E,E)$ with the operator norm. If $N_\infty(B)<\infty$,
+the notation $\|B\|_\infty$ means the real norm of its class in
+$L^\infty(\mu;\mathcal L(E,E))$.
+\item For a set $A\subseteq X$, define $\mathbf 1_A:X\to\mathbb R$
+to be $1$ on $A$ and $0$ off $A$. It is measurable when $A$ is
+measurable. For $s\in\mathbb R$ set $s_+:=\max(s,0)$ and
+$s_-:=\min(s,0)$. For $u:X\to\mathbb R$ and $c\in\mathbb R$ put
+$u_-(x):=(u(x))_-$ and $(u-c)_+(x):=(u(x)-c)_+$. For a class of
+measurable scalar functions the truncations are applied to a
+representative and then viewed as $\mu$-a.e.\ classes.
+\end{enumerate}
+\end{definition}
+\uses{\mathlib{ContinuousLinearMap} (operator and dual spaces).\newline
+\mathlib{MeasureTheory.MemLp} and \mathlib{MeasureTheory.Lp}
+(membership and space of classes).}
+\begin{proof}[Compatibility of the conventions]
+\textit{1. Operator norm.}
+For a linear map $T:Y_0\to Y_1$ with
+$\|Ty\|_{Y_1}\le K\|y\|_{Y_0}$ for all $y\in Y_0$ and some finite
+$K\ge0$, \mathlib{LinearMap.mkContinuous} gives its continuous
+linear map. Conversely, \mathlib{ContinuousLinearMap.le_opNorm}
+gives such a bound for every continuous linear map.
+For $T\in\mathcal L(Y_0,Y_1)$ let $C$ be the supremum in item~1.
+The set contains $0=\|T0\|_{Y_1}$ and is bounded above by the
+Mathlib operator norm by \mathlib{ContinuousLinearMap.unit_le_opNorm}.
+Thus $C$ is finite and nonnegative. Every $y$ with $\|y\|_{Y_0}=1$
+satisfies $\|Ty\|_{Y_1}\le C$ by the supremum property.
+\mathlib{ContinuousLinearMap.opNorm_le_of_unit_norm} gives the
+reverse bound for the Mathlib norm, including when $Y_0=\{0\}$.
+Taking $Y_1=\mathbb R$ gives the dual formula.
+
+\textit{2. Target topologies.}
+For finite-dimensional $E$, a finite basis from
+\mathlib{Module.finBasis} gives a continuous linear equivalence to
+a finite product of copies of $\mathbb R$ by
+\mathlib{Module.Basis.equivFunL}. The real line is second-countable
+and so is the product by\newline
+\mathlib{TopologicalSpace.instSecondCountableTopologyForallOfCountable}.
+Transfer this property along the embedding given by the equivalence
+using \mathlib{Topology.IsEmbedding.secondCountableTopology}.
+The second-countability instance for continuous linear maps with
+finite-dimensional domain and second-countable target, in
+\mathlib{Mathlib.Analysis.Normed.Module.FiniteDimension}, applies to
+$\mathcal L(E,E)$.
+
+\textit{3. Classes and norms.}
+Since $F$ is metric and second-countable, a measurable
+$f:X\to F$ is strongly measurable by
+\mathlib{Measurable.stronglyMeasurable}.
+Using $f$ itself as the strongly measurable representative gives
+$\mu$-a.e.\ strong measurability. By \mathlib{ofReal_norm}, the
+Mathlib extended norm of $f(x)$ is
+$n(x):=\operatorname{ofReal}(\|f(x)\|_F)$ in $[0,\infty]$, where
+$\operatorname{ofReal}$ is Mathlib's map from $\mathbb R$ to
+$[0,\infty]$.
+% S006-01.tex, lines 108--133, in st:hilbert-a:conventions.
+When $p<\infty$ the exponent is nonzero and finite, so
+\mathlib{MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal}
+applies. By \mathlib{ENNReal.ofReal_rpow_of_nonneg},
+\[
+ n(x)^{p_{\mathbb R}}
+  =\operatorname{ofReal}(\|f(x)\|_F^{p_{\mathbb R}}).
+\]
+Thus the extended seminorm equals the displayed $N_p(f)$.
+For $p=\infty$ use \mathlib{MeasureTheory.eLpNorm_exponent_top}
+and \mathlib{MeasureTheory.eLpNormEssSup_eq_essSup_enorm}.
+By \mathlib{essSup_eq_sInf} this is the infimum of all extended
+bounds $M$ with $n(x)\le M$ almost everywhere, again $N_p(f)$.
+Since $f$ is a.e.\ strongly measurable as proved above,
+\mathlib{MeasureTheory.MemLp} now reduces to $N_p(f)<\infty$.
+\mathlib{MeasureTheory.MemLp.toLp} sends $f$ to its class, with
+equality of images precisely for a.e.\ equal functions by
+\mathlib{MeasureTheory.MemLp.toLp_eq_toLp_iff}. Every Mathlib class
+is obtained this way. Its representative is strongly measurable
+by \mathlib{MeasureTheory.Lp.stronglyMeasurable}, hence measurable
+by \mathlib{MeasureTheory.StronglyMeasurable.measurable}, and lies
+in the membership predicate by \mathlib{MeasureTheory.Lp.memLp}.
+Applying the class map to this representative gives back the class
+by \mathlib{MeasureTheory.Lp.toLp_coeFn}. Finally,
+\mathlib{MeasureTheory.Lp.norm_toLp} gives the real value of the
+finite $N_p(f)$ as the norm. For $p=\infty$,
+\mathlib{ENNReal.ae_le_essSup} bounds the extended value of
+$\|f(x)\|_F$ a.e.\ by $N_\infty(f)$. Both values are finite, so
+the bound holds for their real values. Taking $F=\mathcal L(E,E)$
+gives the coefficient norm and its a.e.\ bound.
+
+\textit{4. Indicators and truncations.}
+\mathlib{Measurable.indicator} applied to the constant $1$ on a
+measurable set gives the measurability of $\mathbf 1_A$.
+For measurable $u$, \mathlib{Measurable.sub_const} gives that of
+$u-c$, and \mathlib{Measurable.min} and \mathlib{Measurable.max}
+with the constant $0$ give the two truncations. If representatives
+$u$ and $v$ agree at $x$, then both corresponding truncations agree
+there by substitution. They therefore agree $\mu$-a.e.\ whenever
+$u=v$ $\mu$-a.e.
+\end{proof}
+
+\begin{remark}[Background results]
+\label{st:hilbert-a:background}
+In this remark, write $\int^-$ for the extended nonnegative integral
+and $\int$ for the Bochner integral.
+\begin{enumerate}
+\item\label{bg:003:1}
+Let $V$ be a real inner-product space with its induced norm.
+Its completion $\widehat V$ is complete by\newline
+\mathlib{UniformSpace.Completion.completeSpace}.
+The real inner-product instance on $\widehat V$ is\newline
+\mathlib{UniformSpace.Completion.innerProductSpace}.
+The continuous linear map $\iota:V\to\widehat V$ of\newline
+\mathlib{UniformSpace.Completion.toComplL} is the canonical coercion by\newline
+\mathlib{UniformSpace.Completion.coe_toComplL}.
+For all $v,w\in V$,
+\[
+ \langle\iota v,\iota w\rangle_{\widehat V}=\langle v,w\rangle_V
+\]
+by \mathlib{UniformSpace.Completion.inner_coe}.
+The map has dense range by\newline
+\mathlib{UniformSpace.Completion.denseRange_coe}.
+\item\label{bg:003:2}
+Let $X$ be a measurable space, $\mu$ a measure on $X$,
+$p\in[0,\infty]$ with $1\le p$, and $E$ a complete normed additive
+commutative group. The Mathlib space \mathlib{MeasureTheory.Lp}
+for $(E,p,\mu)$, formed from a.e.\ strongly measurable functions
+with finite extended $L^p$ seminorm, is complete by
+\mathlib{MeasureTheory.Lp.instCompleteSpace}.
+This applies to both real and complex scalar targets.
+If a target has a pseudometrizable second-countable topology and a
+$\sigma$-algebra containing its open sets, a measurable map into it
+is strongly measurable by \mathlib{Measurable.stronglyMeasurable}.
+
+For a real inner-product space $F$, the Mathlib space for $(F,2,\mu)$
+has the real inner-product instance
+\mathlib{MeasureTheory.L2.innerProductSpace}.
+For its elements $f,g$, the function
+$x\mapsto\langle f(x),g(x)\rangle_F$ on the canonical representatives
+is integrable by\newline
+\mathlib{MeasureTheory.L2.integrable_inner}, and
+\mathlib{MeasureTheory.L2.inner_def} gives
+\[
+ \langle f,g\rangle_{L^2}=\int_X\langle f(x),g(x)\rangle_F\,d\mu(x).
+\]
+The integral has the same value for a.e.\ equal representatives by\newline
+\mathlib{MeasureTheory.integral_congr_ae}. If $F$ is also complete,
+this inner-product space is Hilbert by the completeness statement
+above. Finite-dimensional real $F$ is complete by
+\mathlib{FiniteDimensional.complete}.
+\item\label{bg:003:3}
+For a real Hilbert space $H$, $f\mapsto\langle f,\cdot\rangle_H$ is a
+linear isometric equivalence $H\to H^*$. Mathlib:
+\mathlib{InnerProductSpace.toDual} and
+\mathlib{InnerProductSpace.toDual_apply_apply}.
+\item\label{bg:003:4}
+For a measure $\mu$ on a measurable space $X$, let $f,g:X\to\mathbb R$
+be $\mu$-a.e.\ strongly measurable. For $p,q,r\in[0,\infty]$ with
+$p^{-1}+q^{-1}=r^{-1}$ in $[0,\infty]$ (the class
+\mathlib{ENNReal.HolderTriple}), the extended seminorms satisfy
+\[
+ \operatorname{eLpNorm}_{r}(fg)
+ \le\operatorname{eLpNorm}_{p}(f)\operatorname{eLpNorm}_{q}(g),
+\]
+all for the measure $\mu$. This is the real scalar-action case of\newline
+\mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm}.
+For the finite-norm product and domination estimates used in this
+section, see Lemma~\ref{st:xb-006:holder-classes}.
+\item\label{bg:003:5}
+Let $X$ be a measurable space with measure $\mu$ and let
+$f_n,f,g:X\to\mathbb R$ be measurable for $n\in\mathbb N$.
+If $g$ is $\mu$-integrable, $f_n\to f$ $\mu$-a.e., and
+$|f_n|\le g$ $\mu$-a.e.\ for each $n$, then all $f_n$ and $f$
+are integrable and $\int_X f_n\,d\mu\to\int_X f\,d\mu$.
+This is Lemma~\ref{st:fm006-1:dominated-convergence}, using
+\mathlib{MeasureTheory.memLp_one_iff_integrable} for the majorant.
+\item\label{bg:003:6}
+Let $\mu,\nu$ be measures on measurable spaces $X,Y$, respectively.
+Suppose $\nu$ is a countable sum of finite measures
+(\mathlib{MeasureTheory.SFinite}). For a product-measurable
+$f:X\times Y\to[0,\infty]$, the function
+$x\mapsto\int_Y^- f(x,y)\,d\nu(y)$ is measurable by
+\mathlib{Measurable.lintegral_prod_right'}. For
+$f:X\times Y\to[0,\infty]$ with a product-measurable representative
+equal to $f$ $\mu\otimes\nu$-a.e.,
+\mathlib{MeasureTheory.lintegral_prod} gives
+\[
+ \int_{X\times Y}^- f\,d(\mu\otimes\nu)
+   =\int_X^-\left(\int_Y^- f(x,y)\,d\nu(y)\right)d\mu(x).
+\]
+When $\mu$ is also a countable sum of finite measures, the section
+integral in $x$ is measurable in $y$ for product-measurable $f$ by
+\mathlib{Measurable.lintegral_prod_left'}. For $\mu\otimes\nu$-a.e.\
+measurable $f$ as above,\newline
+\mathlib{MeasureTheory.lintegral_prod_symm} gives the equality with
+the $X$ integral inside and the $Y$ integral outside.
+
+\mathlib{MeasureTheory.instSFiniteOfSigmaFinite} supplies the
+countable-sum hypothesis for each $\sigma$-finite measure.
+For counting measure on a measurable space with measurable singletons,
+\mathlib{MeasureTheory.lintegral_count} identifies the nonnegative
+integral of any $[0,\infty]$-valued function with its sum.
+\item\label{st:hilbert-a:bg-lax-milgram}
+On a real Hilbert space $H$, let $a$ be a bilinear form with
+$|a(v,z)|\le M\|v\|\|z\|$ and $a(v,v)\ge\alpha\|v\|^2$ for all
+$v,z\in H$, where $M<\infty$ and $\alpha>0$. Then for each
+$\ell\in H^*$ exactly one $u\in H$ satisfies $a(u,z)=\ell(z)$ for
+all $z\in H$. Proved in Theorem~\ref{sc:hilbert:coercive}, taking the
+bound $\max(M,\alpha)$ there.
+\item\label{st:hilbert-a:bg-calculus}
+Use the following real cases. If $f:E\to F$ has Fr\'echet derivative
+$A$ at $x\in E$ and $g:F\to G$ has Fr\'echet derivative $B$ at
+$f(x)$, then $g\circ f$ has derivative $B\circ A$ at $x$ by
+\mathlib{HasFDerivAt.comp}. Here $E,F,G$ are real topological vector
+spaces with continuous addition and continuous scalar multiplication.
+
+Let $I$ be a finite index type with decidable equality and let
+$E,F_i,G$ be real normed spaces for $i\in I$. Write $\mathcal M$ for
+the normed space of continuous multilinear maps
+$\prod_{i\in I}F_i\to G$. Fix $x\in E$. Suppose $A:E\to\mathcal M$ and
+$v_i:E\to F_i$ have Fr\'echet derivatives $A'$ and $v_i'$ at $x$,
+respectively. The map $y\mapsto A(y)[(v_i(y))_{i\in I}]$ has derivative
+at $x$ with value on $h\in E$ given by
+\[
+ (A'h)[v]+\sum_{i\in I} A(x)[v[i\leftarrow v_i'h]],
+ \qquad v=(v_i(x))_{i\in I}.
+\]
+Here $v[i\leftarrow w]$ replaces coordinate $i$ by $w\in F_i$.
+This is\newline
+\mathlib{HasFDerivAt.continuousMultilinearMap_apply}.
+
+Let $E,G$ be real normed spaces, $S\subset E$ convex,
+$x,x'\in S$, and $M\in\mathbb R$. If $F:E\to G$ is Fr\'echet
+differentiable at every $y\in S$ and $\|DF(y)\|\le M$ for every
+such $y$, then $\|F(x')-F(x)\|\le M\|x'-x\|$ by
+\mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le}.
+For $E=\mathbb R$ the same conclusion follows from
+\mathlib{Convex.norm_image_sub_le_of_norm_deriv_le} with the bound
+$\|F'(y)\|\le M$ on the ordinary derivative and differentiability
+at every point of $S$.
+
+For a map on an open set $O\subset E$, use a total extension, for
+example by zero outside $O$. At $x\in O$,
+\mathlib{HasFDerivWithinAt.congr'} transfers a derivative within
+$O$ to any extension that agrees on $O$.
+\mathlib{IsOpen.mem_nhds} gives that $O$ is a neighbourhood of $x$,
+so \mathlib{HasFDerivWithinAt.hasFDerivAt} turns this within-set
+derivative into a derivative at $x$ of the extension.
+\item\label{st:hilbert-a:bg-measure}
+Let $\mu$ be a measure on a measurable space $X$ and
+$f_j:X\to[0,\infty]$, $j\in\mathbb N$, measurable.
+If the sequence is pointwise nondecreasing,
+\mathlib{MeasureTheory.lintegral_iSup} gives
+$\int_X^-\sup_j f_j\,d\mu=\sup_j\int_X^- f_j\,d\mu$.
+For any such measurable sequence, with the limits inferior taken
+along the natural numbers in their usual order,
+\mathlib{MeasureTheory.lintegral_liminf_le} gives
+\[
+ \int_X^- \liminf_j f_j\,d\mu\le\liminf_j\int_X^- f_j\,d\mu .
+\]
+For a measurable $f:X\to[0,\infty]$ and $\varepsilon\in[0,\infty]$,
+\mathlib{MeasureTheory.mul_meas_ge_le_lintegral} gives
+$\varepsilon\mu(\{x:\varepsilon\le f(x)\})\le\int_X^- f\,d\mu$.
+For the power estimate on strict level sets of nonnegative real
+functions used below, see Lemma~\ref{st:xb-006:power-level-set}.
+\item\label{st:hilbert-a:bg-orthogonal-complement}
+For a real Hilbert space $H$ and a vector subspace $Q\subseteq H$,\newline
+\mathlib{Submodule.orthogonal_orthogonal_eq_closure} gives
+$(Q^\perp)^\perp=\overline Q$. If $Q^\perp=\{0\}$,
+then $\overline Q=\{0\}^\perp=H$ by\newline
+\mathlib{Submodule.bot_orthogonal_eq_top}, so $Q$ is dense.
+\item\label{st:hilbert-a:bg-finite-partition}
+For a compact set covered by open coordinate domains in a Hausdorff
+second-countable smooth manifold, there are finitely many smooth
+functions with compact supports in the domains whose sum is one on an
+open neighbourhood of the compact set. Proved in
+Lemma~\ref{st:fm006-1:finite-partition}.
+\item
+For a real inner-product space $E$ and $v,w\in E$,
+\mathlib{abs_real_inner_le_norm} gives
+$|\langle v,w\rangle_E|\le\|v\|_E\|w\|_E$.
+Let $X$ be a measurable space with a measure $\mu$ and let
+$f,g:X\to\mathbb R$. The real case of \mathlib{MeasureTheory.integral_add}
+gives $\int_X(f+g)\,d\mu=\int_X f\,d\mu+\int_X g\,d\mu$ when
+$f$ and $g$ are integrable. For any real $c$,
+\mathlib{MeasureTheory.integral_smul} gives
+$\int_X cf\,d\mu=c\int_X f\,d\mu$.
+If $f$ and $g$ are integrable and $f\le g$ $\mu$-a.e.,
+\mathlib{MeasureTheory.integral_mono_ae} gives
+$\int_X f\,d\mu\le\int_X g\,d\mu$.
+For any $f$, \mathlib{MeasureTheory.norm_integral_le_integral_norm}
+gives $|\int_X f\,d\mu|\le\int_X|f|\,d\mu$, using the total
+Bochner integral. If $g$ is integrable, $f$ is $\mu$-a.e.\
+strongly measurable and $|f|\le g$ $\mu$-a.e., then $f$ is
+integrable by \mathlib{MeasureTheory.Integrable.mono'}.
+\end{enumerate}
+\end{remark}
+
+\begin{lemma}[H\"older bounds on classes]
+\label{st:xb-006:holder-classes}
+Let $X$ be a measurable space with a measure $\mu$, let
+$p,q,r\in[1,\infty]$ satisfy $p^{-1}+q^{-1}=r^{-1}$ in $[0,\infty]$,
+and let $f,g:X\to\mathbb R$ be measurable with $[f]\in L^p(\mu)$
+and $[g]\in L^q(\mu)$. Let $W$ be a second-countable real normed
+space with its Borel $\sigma$-algebra and $w:X\to W$ measurable.
+If $\|w(x)\|_W\le |f(x)g(x)|$ for $\mu$-a.e.\ $x$, then
+\[
+ [w]\in L^r(\mu;W),\qquad \|[w]\|_r\le\|[f]\|_p\|[g]\|_q .
+\]
+In particular this holds for $W=\mathbb R$ and $w=fg$.
+\end{lemma}
+\uses{Definition~\ref{st:hilbert-a:conventions} (extended seminorms,
+membership, and real norms).\newline
+\mathlib{Measurable.stronglyMeasurable}, \mathlib{Measurable.mul},
+\newline\mathlib{ENNReal.HolderTriple.of},
+\newline\mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm},
+\newline\mathlib{MeasureTheory.eLpNorm_mono_ae}, \mathlib{ENNReal.mul_lt_top},
+\newline\mathlib{ENNReal.toReal_mono}, and \mathlib{ENNReal.toReal_mul}.}
+\begin{proof}
+Write $N_s$ for the extended seminorm at exponent $s$ for $\mu$.
+Since $W$ and $\mathbb R$ are second-countable metric spaces with
+their Borel $\sigma$-algebras, the measurable maps $f,g,w$ are
+strongly measurable by \mathlib{Measurable.stronglyMeasurable}.
+Each is therefore its own strongly measurable representative.
+The product $fg$ is measurable by \mathlib{Measurable.mul} for
+the Borel real multiplication.
+Use \mathlib{ENNReal.HolderTriple.of} for $p,q$. Its third exponent
+is $(p^{-1}+q^{-1})^{-1}=(r^{-1})^{-1}=r$, including for $r=\infty$.
+In \mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm}, take the
+scalar and target both to be $\mathbb R$ with ordinary
+multiplication. Use the a.e.\ strong measurability of $f,g$ and
+the triple just constructed. For $w$, use its a.e.\ strong
+measurability and the assumed norm bound in
+\mathlib{MeasureTheory.eLpNorm_mono_ae}. By the compatibility in
+Definition~\ref{st:hilbert-a:conventions}, these give
+\[
+ N_r(w)\le N_r(fg)\le N_p(f)N_q(g)<\infty .
+\]
+The last step is \mathlib{ENNReal.mul_lt_top} with the two
+finiteness hypotheses. Hence $[w]\in L^r(\mu;W)$.
+The right-hand product is finite, so
+\mathlib{ENNReal.toReal_mono} permits taking real values in the
+bound. By \mathlib{ENNReal.toReal_mul} the real value of the
+product is $\|[f]\|_p\|[g]\|_q$. The left-hand real value is
+$\|[w]\|_r$ by the same norm convention. For $w=fg$ the norm
+bound holds with equality at every $x$.
+\end{proof}
+
+\begin{lemma}[Power estimate on a strict level set]
+\label{st:xb-006:power-level-set}
+Let $X$ be a measurable space with measure $\mu$ and let
+$u:X\to\mathbb R$ be measurable and nonnegative. For real
+$a>0$ and real $1\le p<\infty$, set $B=\{x:u(x)>a\}$.
+With $\operatorname{ofReal}:\mathbb R\to[0,\infty]$ the map
+of Definition~\ref{st:hilbert-a:conventions}, one has
+\[
+ \operatorname{ofReal}(a^p)\,\mu(B)
+  \le \int_X^- \operatorname{ofReal}(u(x)^p)\,d\mu(x).
+\]
+If the integral is finite, $\mu(B)$ is finite and the inequality
+also holds after taking real values of both sides, with
+left side $a^p\operatorname{toReal}(\mu(B))$.
+\end{lemma}
+\uses{Definition~\ref{st:hilbert-a:conventions} (extended integral and casts).\newline
+\mathlib{Real.continuous_rpow_const}, \mathlib{Continuous.measurable},
+\newline\mathlib{Measurable.comp} and \mathlib{Measurable.ennreal_ofReal}
+(measurability).\newline
+\mathlib{Real.rpow_lt_rpow}, \mathlib{Real.rpow_pos_of_pos},
+\newline\mathlib{ENNReal.ofReal_le_ofReal}, \mathlib{ENNReal.ofReal_pos},
+\mathlib{ENNReal.ofReal_ne_top},
+\newline\mathlib{MeasureTheory.OuterMeasureClass.measure_mono},
+\newline\mathlib{ENNReal.mul_le_mul_iff_right}, \mathlib{ENNReal.mul_top},
+\newline\mathlib{MeasureTheory.mul_meas_ge_le_lintegral},
+\newline\mathlib{ENNReal.toReal_mono},
+\mathlib{ENNReal.toReal_mul}, and \mathlib{ENNReal.toReal_ofReal}.}
+\begin{proof}
+Put $F(x)=\operatorname{ofReal}(u(x)^p)$ and
+$b=\operatorname{ofReal}(a^p)$. Since $0\le p$,
+\mathlib{Real.continuous_rpow_const} gives continuity of real
+exponentiation at fixed exponent $p$. This gives Borel
+measurability by \mathlib{Continuous.measurable}.
+Apply \mathlib{Measurable.comp} with the measurable $u$ and then
+\mathlib{Measurable.ennreal_ofReal} to obtain measurability of $F$.
+Because $a>0$, the power $a^p$ is
+positive by \mathlib{Real.rpow_pos_of_pos}, so $b>0$ by
+\mathlib{ENNReal.ofReal_pos}. The real input $a^p$ makes $b$ finite
+by \mathlib{ENNReal.ofReal_ne_top}.
+For $x\in B$, \mathlib{Real.rpow_lt_rpow} applied with
+$0\le a<u(x)$ and $p>0$ gives $a^p<u(x)^p$. Thus $b\le F(x)$
+by \mathlib{ENNReal.ofReal_le_ofReal}. In particular
+$B\subseteq B'=\{x:b\le F(x)\}$, so
+\mathlib{MeasureTheory.OuterMeasureClass.measure_mono} gives
+$\mu(B)\le\mu(B')$. Multiply by $b$ using
+\mathlib{ENNReal.mul_le_mul_iff_right} with the nonzero and finite
+$b$ above. Apply Markov's inequality
+\mathlib{MeasureTheory.mul_meas_ge_le_lintegral} to $F$ at $b$,
+using the measurability just proved. This gives
+\[
+ b\,\mu(B)\le b\,\mu(B')\le\int_X^- F(x)\,d\mu(x).
+\]
+If the right side is finite and $\mu(B)=\infty$, then
+$b\,\mu(B)=\infty$ by \mathlib{ENNReal.mul_top} since $b\ne0$.
+This contradicts the inequality. The right side being finite,
+\mathlib{ENNReal.toReal_mono} gives the inequality in real values.
+The product on the left has real value
+$a^p\operatorname{toReal}(\mu(B))$ by
+\mathlib{ENNReal.toReal_mul} and \mathlib{ENNReal.toReal_ofReal},
+using $a^p>0$.
+\end{proof}
+
+\begin{lemma}[Integrability in dominated convergence]
+\label{st:fm006-1:dominated-convergence}
+Let $(X,\mu)$ be a measure space, $f_j,f,g:X\to\mathbb R$ measurable,
+$g\in L^1(\mu)$, and suppose $f_j\to f$ a.e.\ and $|f_j|\le g$
+a.e.\ for every $j\in\mathbb N$. Then all $f_j$ and $f$ are integrable
+and their integrals converge to $\int_X f\,d\mu$.
+\end{lemma}
+\uses{\mathlib{MeasureTheory.Integrable.mono'} and\newline
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.}
+\begin{proof}
+Intersect the set of convergence with the countably many full-measure
+sets on which $|f_j|\le g$. On the intersection the limit gives
+$|f|=\lim_j|f_j|\le g$. Measurability and these bounds give
+integrability of each $f_j$ and of $f$ by
+\mathlib{MeasureTheory.Integrable.mono'}. The measurable sequence, the
+integrable majorant $g$, the bounds, and the a.e.\ limit are the four
+inputs to {\small \mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}}.
+\end{proof}
+
+\begin{lemma}[Finite smooth cutoffs on a compact set]
+\label{st:fm006-1:finite-partition}
+Let $X$ be a Hausdorff second-countable smooth manifold,
+$K\subset X$ compact and $(U_i)_{i\in J}$ a family of open coordinate
+domains covering $K$. There are $N\in\mathbb N$, indices
+$i_j\in J$ and smooth real functions $\rho_j$ with
+$0\le \rho_j\le1$ and $\operatorname{supp}\rho_j$ compact in
+$U_{i_j}$ for $1\le j\le N$. Their sum is one on an open
+neighbourhood of $K$. For $K=\varnothing$ take $N=0$.
+Moreover $\sum_j\rho_j\le1$ everywhere.
+\end{lemma}
+\uses{Lemma~\ref{st:fm205-1:cutoffs} (Euclidean smooth transition),
+\mathlib{IsCompact.elim_finite_subcover} (finite cover)
+and \mathlib{IsCompact.isClosed} (compact subsets).}
+\begin{proof}
+For each $x\in K$ choose a chart $z$ of the cover with domain
+$U_i$ containing $x$. Choose $0<r_x<R_x$ with the closed ball
+of radius $R_x$ about $z(x)$ contained in the chart image,
+using relative balls in a closed half-space at a boundary.
+This larger closed ball is compact by Euclidean compactness,
+as is its inverse image $L_x$ under the chart inverse.
+Write $D_x$ for the inverse image of the smaller closed ball.
+In the chart take $\chi_x(p)=1-\chi_{r_x,R_x}(z(p)-z(x))$
+from Lemma~\ref{st:fm205-1:cutoffs}. The ambient formula is smooth
+across a flat face. It lies in $[0,1]$ and is one on $D_x$.
+Extending by zero off the chart gives a smooth function on $X$,
+since the extension is zero on the open complement of the compact
+set $L_x\subset U_i$. Its closed support is contained in $L_x$.
+In dimension zero use the singleton chart and its indicator.
+
+The open interiors of the $D_x$ cover $K$. Choose a finite subcover
+with cutoffs $\chi_1,\ldots,\chi_N$ and set
+\[
+ \rho_j=\chi_j\prod_{i<j}(1-\chi_i)\qquad(1\le j\le N).
+\]
+Each $\rho_j$ is smooth and its support is a closed subset of the
+compact support of $\chi_j$. The recurrence
+$\prod_{i\le j}(1-\chi_i)=\prod_{i<j}(1-\chi_i)-\rho_j$ gives
+$\sum_j\rho_j=1-\prod_{i=1}^N(1-\chi_i)$. On the union of the
+selected interiors the product has a zero factor. If $N=0$, take the
+open neighbourhood to be empty.
+\end{proof}

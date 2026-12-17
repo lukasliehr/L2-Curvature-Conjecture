@@ -1,0 +1,424 @@
+\begin{lemma}[Scalar angular derivatives in the cap chart]
+\label{st:fd117-3:coordinates}
+Let $\nu\in\mathbb S^2$ and let $(e_1,e_2)$ be an orthonormal basis
+of $\nu^\perp\subset\mathbb R^3$. Let $\Omega_\nu$ be the image
+of $|s|<1/2$ under $\kappa_\nu$ of Definition~\ref{st:fm117-2:cap}.
+For $a\in\{1,2\}$ let $V_a(\kappa_\nu(s))=\partial_{s_a}\kappa_\nu(s)$.
+For $h\in C^\infty(\Omega_\nu;\mathbb R)$ set
+$Q_a(\kappa_\nu(s))=\partial_{s_a}(h\circ\kappa_\nu)(s)$.
+At every $\alpha=\kappa_\nu(s)\in\Omega_\nu$, $1\le |V_a|\le2$ and
+\[
+ \begin{aligned}
+ Q_a&=d_\alpha h[V_a], & |Q_a|&\le2|d_\alpha h|,\\
+ |d_\alpha Q_a|&\le2|\nabla^\sigma d_\alpha h|+2|d_\alpha h|,\qquad&
+ |\partial_{s_j}\partial_{s_a}(h\circ\kappa_\nu)(s)|
+   &\le4\bigl(|\nabla^\sigma d_\alpha h|+|d_\alpha h|\bigr)
+   \quad(j=1,2).
+ \end{aligned}
+\]
+All tensor lengths are round square-sum lengths.
+\end{lemma}
+\uses{Definition~\ref{st:fm117-2:cap} (chart);
+Lemma~\ref{st:fm114-1:metric-projection} (round connection);
+\mathlib{HasFDerivAt.sqrt}, \mathlib{hasFDerivAt_inv},
+\mathlib{HasFDerivAt.mul}, \mathlib{HasFDerivAt.comp} (chart
+derivatives and chain rule).}
+\begin{proof}
+Put $w=(1-|s|^2)^{1/2}>\sqrt3/2$. The image is the open
+patch $\alpha\cdot\nu>\sqrt3/2$ on the sphere. Indeed there
+$s_j(\alpha)=\alpha\cdot e_j$ gives
+$|s|^2=1-(\alpha\cdot\nu)^2<1/4$ and $w=\alpha\cdot\nu$,
+so this is the smooth inverse.
+For $z\in\mathbb R^2$ the differential of $1-|s|^2$ is
+$-2s\cdot z$. The square-root rule applies at $w^2>0$ and the
+inverse rule at $w>0$. The product and chain rules give
+\[
+ D w[z]=-\frac{s\cdot z}{w},\qquad V_a=e_a-\frac{s_a}{w}\nu,\qquad
+ D(V_a\circ\kappa_\nu)[z]
+   =-\left(\frac{z_a}{w}+\frac{s_a(s\cdot z)}{w^3}\right)\nu .
+\]
+In particular $|V_a|^2=1+s_a^2/w^2\in[1,4/3]$.
+For $Y\in T_\alpha\mathbb S^2$, put $z_j=Y\cdot e_j$.
+Then $|z|\le|Y|$ and $D\kappa_\nu[z]=Y$ by the inverse chart.
+The sphere has the induced positive Euclidean metric, so
+Lemma~\ref{st:fm114-1:metric-projection} makes $\nabla^\sigma_YV_a$
+the tangent projection of $D(V_a\circ\kappa_\nu)[z]$. Hence
+\[
+ |\nabla^\sigma_Y V_a|
+ \le (w^{-1}+|s|^2 w^{-3})|z|=w^{-3}|z|\le 2|Y|.
+\]
+The chain rule gives $Q_a=d_\alpha h[V_a]$. By the definition
+of the dual connection, for $p=d_\alpha h$ one has
+\[
+ d_\alpha Q_a[Y]=(\nabla^\sigma_Yp)[V_a]+p[\nabla^\sigma_YV_a].
+\]
+The contractions have bounds $|p||V_a|$ and
+$|\nabla^\sigma p||Y||V_a|+|p||\nabla^\sigma_YV_a|$, respectively,
+by Cauchy--Schwarz in round orthonormal components. For the
+covector norm take the supremum over $|Y|=1$, which equals its
+square-sum length by testing in the direction of its metric dual
+when it is nonzero. For the coordinate second derivative take
+$Y=V_j$ by the chain rule, and use $|V_j|\le2$.
+\end{proof}
+
+\begin{lemma}[Measurable local area norms of continuous magnitudes]
+\label{st:fd117-3:local-norm}
+Take a datum of Definition~\ref{st:a19-angular-heat:setting},
+$v\in\mathbb R$, $\alpha\in\mathbb S^2$, a bounded Borel set
+$D\subset\mathbb R^3$, and a continuous $F:[0,S]\times\mathbb R^3
+\to[0,\infty)$. Then
+\[
+ t\longmapsto \left(\int_{P_{t,v,\alpha}\cap D}
+                            F(t,x)^2\,dA_{t,v,\alpha}(x)\right)^{1/2}
+\]
+is bounded and Borel on $[0,S]$, with value zero on an empty
+intersection.
+\end{lemma}
+\uses{Lemma~\ref{st:fd117-1:chart} (coordinates and area);
+\mathlib{Measurable.lintegral_prod_right'} (Borel fibre integral).}
+\begin{proof}
+For these $(v,\alpha)$ use Lemma~\ref{st:fd117-1:chart} with the
+given datum. Write $x(t,y)=\Psi_{t,\alpha}^{-1}(v,y)$ and
+$J_t=dA_{t,v,\alpha}/dy$. The squared norm is the integral in
+$y\in\mathbb R^2$ of
+\[
+ (t,y)\longmapsto \mathbf1_D(x(t,y))F(t,x(t,y))^2J_t(y).
+\]
+This is Borel by continuity of $x,F,J$ and the Borel hypothesis
+on $D$. It vanishes off the compact set of planar labels
+$d_\alpha u_-([0,S]\times\overline D,\alpha)$, the image of the
+compact cylinder by the continuous angular differential.
+For an empty $D$ the integral is zero. Otherwise the integrand
+is bounded by $4\max_{[0,S]\times\overline D}F^2$ by the area
+bound from the chart. The compact set of labels has finite $dy$
+measure, so all integrals are finite with a uniform bound in
+$t$. Apply \mathlib{Measurable.lintegral_prod_right'} to the
+nonnegative integrand in the product Borel structure and
+sigma-finite Lebesgue $dy$. Taking the square root of the
+finite value gives a Borel function.
+\end{proof}
+
+\begin{lemma}[Cutoff estimate in the real area dual]
+\label{st:fd117-3:dual-cutoff}
+Let $P$ be a smooth Riemannian surface with area $dA$ and
+$H^1(P;\mathbb R)$ the completion of real compact smooth tests
+in the square-sum norm of the value and leaf differential in
+$L^2(dA)$. Let $\chi,F,G$ be smooth real functions on $P$.
+Suppose $|\chi|\le1$, $|d_P\chi|\le M$ for a real $M\ge0$,
+$F$ extends from its area pairing to $H^{-1}(P)$ and
+$G\in L^2(P,dA)$. Then $\chi F+G$ extends by its area pairing and
+\[
+ \|\chi F+G\|_{H^{-1}(P)}
+   \le(1+M)\|F\|_{H^{-1}(P)}+\|G\|_{L^2(P)} .
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:xb-024:holder} ($L^2$ pairing);
+\mathlib{HasFDerivAt.mul} (product rule).}
+\begin{proof}
+For any real $\phi\in C^\infty_c(P)$, $\chi\phi$ is again a
+compact smooth test. The product rule in the leaf coordinates
+writes its value and differential as
+$(\chi\phi,\chi\,d_P\phi)+(0,\phi\,d_P\chi)$. The triangle
+inequality for the square-sum $L^2$ norm of the pair gives
+\[
+ \|\chi\phi\|_{H^1}\le\|\phi\|_{H^1}+M\|\phi\|_2
+                         \le(1+M)\|\phi\|_{H^1}.
+\]
+The two products in the pairing with $\phi$ are integrable
+on its compact support. Apply the assumed dual bound to
+$\chi\phi$. For $G\phi$ use Lemma~\ref{st:xb-024:holder} with
+the area measure, real fields $G,\phi$ and exponents $2,2$.
+This yields
+\[
+ \left|\int_P(\chi F+G)\phi\,dA\right|
+ \le \bigl((1+M)\|F\|_{H^{-1}}+\|G\|_2\bigr)\|\phi\|_{H^1}.
+\]
+The form domain is the completion of these tests, so the bounded
+linear test pairing extends uniquely with that operator norm
+bound. This also covers the zero form space on an empty surface.
+\end{proof}
+
+\begin{lemma}[Measurability of smooth area pairings in the dual norm]
+\label{st:fd117-3:dual-norm}
+Take a datum of Definition~\ref{st:a19-angular-heat:setting},
+$v\in\mathbb R$, $\alpha\in\mathbb S^2$ and a continuous real
+function $F$ on the slab. On $P_t=P_{t,v,\alpha}$ let $m_F(t)$
+be the real $H^{-1}(P_t)$ norm of $F|_{P_t}$ by area pairing,
+with $+\infty$ if the pairing has no bounded extension to
+$H^1(P_t)$ of Definition~\ref{st:weakother:setting}(N3).
+Then $m_F:[0,S]\to[0,\infty]$ is Borel. If $F$ is smooth
+and vanishes outside $[0,S]\times D$ for a bounded Borel
+$D\subset\mathbb R^3$, $m_F(t)$ is finite at every time.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd117-1:chart} (coordinates and area),
+\ref{st:fd117-3:local-norm} (local norms) and
+\ref{st:fd117-3:dual-cutoff} ($L^2$ pairing);
+\par\noindent{\footnotesize\mathlib{MeasureTheory.tendsto_integral_filter_of_dominated_convergence}}\newline
+(continuity of test integrals); \mathlib{measurable_of_Ioi}
+(Borel extended norm).}
+\begin{proof}
+Use the full chart of Lemma~\ref{st:fd117-1:chart} on this face,
+writing $x(t,y)=\Psi_{t,\alpha}^{-1}(v,y)$, $\gamma_t$ for its
+leaf metric and $J_t$ for its area density. For each nonzero
+$\phi\in C^\infty_c(\mathbb R^2;\mathbb R)$ form the quotient
+\[
+ R_\phi(t)=
+ \frac{|\int_{\mathbb R^2}F(t,x(t,y))\phi(y)J_t(y)\,dy|}
+ {(\int_{\mathbb R^2}(\phi^2+|d_y\phi|_{\gamma_t}^2)J_t\,dy)^{1/2}} .
+\]
+The two integrands are continuous and vanish outside the same
+compact test support, including the $d_y\phi$ term. On the
+product of that support and $[0,S]$ both lengths are bounded
+by their finite maxima. Thus each integrand is strongly
+measurable in $y$, dominated by a constant times the support
+indicator, integrable for $dy$, and converges pointwise in $y$
+as $t\to t_0$ for every $t_0\in[0,S]$. Apply the filter dominated
+convergence theorem with the countably generated neighborhood
+filter in the metric time interval and target $\mathbb R$.
+Both integrals are continuous. The denominator is positive
+since $\phi\ne0$ on an open set and $J_t>0$.
+The chart identifies the tests with all compact smooth real
+tests on $P_t$. Their completion is the real form space of
+(N3), since taking real parts contracts the complex form norm
+and preserves compact smoothness. The real area functional
+has the same norm in the conjugation-fixed dual. Indeed if
+$L$ is its restriction to real tests, then on real tests
+$a,b$ the conjugate-linear pairing satisfies
+\[
+ |L(a)-iL(b)|^2
+ \le\|L\|^2(\|a\|_{H^1}^2+\|b\|_{H^1}^2)
+ =\|L\|^2\|a+ib\|_{H^1}^2
+\]
+when $L$ is bounded, and restriction gives the reverse norm
+inequality. An unbounded restriction rules out a bounded extension.
+Consequently $m_F(t)=\sup_{\phi\ne0}R_\phi(t)$, with the
+supremum in $[0,\infty]$: a finite supremum bounds the test
+functional and is the norm of its unique extension.
+For each $c\in[0,\infty]$ the strict superlevel set is the union
+of the strict superlevel sets of $R_\phi$. It is open, hence
+Borel. Apply \mathlib{measurable_of_Ioi} for the second countable
+order topology on $[0,\infty]$ and the Borel time interval.
+If $F$ is smooth and supported as stated, apply the local norm
+lemma to $|F|$ and $D$. Then the dual-cutoff lemma with multiplier
+zero, zero first dual input and $G=F$ gives the finite norm.
+\end{proof}
+
+\begin{lemma}[Compact angular lapse inputs on the slab and cap]
+\label{st:a19-half-sector:lapse-inputs}
+Fix the preparation constants, cutoffs, radii and profiles of
+Definition~\ref{st:fm117-2:cap}, including its convention for the
+fixed comparison constants. There is a finite $C_R\ge1$ depending
+only on those choices with the following property.
+Take a datum of Definition~\ref{st:a19-angular-heat:setting},
+$\nu\in\mathbb S^2$ and an orthonormal basis $(e_1,e_2)$ of
+$\nu^\perp$. On the open patch
+$\alpha=\kappa_\nu(s)=\sum_{a=1}^2 s_a e_a+(1-|s|^2)^{1/2}\nu$,
+$|s|<1/2$, put $q_a(\alpha)=\partial_{s_a}(b\circ\kappa_\nu)(s)$
+and $q_{*,a}(\alpha)=\partial_{s_a}(b_*\circ\kappa_\nu)(s)$, where
+$b_{*,\alpha}(t,x)=(\alpha^Tg_t^{-1}(x)\alpha)^{-1/2}$. These
+derivatives hold the physical point $(t,x)$ fixed.
+For $a\in\{1,2\}$ let $f_{a,\alpha}=\iota q_a(\alpha)$.
+It is a real family in the compact class of
+Definition~\ref{st:a19-angular-heat:data} on this patch.
+Use $d_P$ on $P_t=P_{t,v,\alpha}$ and $X_\alpha=b_\alpha N_\alpha$
+as in Definition~\ref{st:a19-angular-heat:setting}.
+For $\lambda=dt$ or any $\lambda=\delta_{t_*}$ on $[0,S]$
+(Lebesgue measure or unit mass at $t_*\in[0,S]$),
+$v\in\mathbb R$ and $\alpha$ in the patch,
+\[
+ \|f_{a,\alpha}\|_{\lambda;v,\alpha}
+ +\big\||d_P f_{a,\alpha}|_{g_t}\big\|_{\lambda;v,\alpha}
+ +\big\||d_\alpha f_{a,\alpha}|_\sigma\big\|_{\lambda;v,\alpha}
+ +\left(\int_{[0,S]}\|X_\alpha f_{a,\alpha}(t)\|_{H^{-1}(P_t)}^2
+                               \,d\lambda(t)\right)^{1/2}
+ \le C_R\eta .
+\]
+The first three norms act on scalars as in
+Definition~\ref{st:fm117-2:cap}. The dual norm uses the real
+area pivot of Definition~\ref{st:weakother:setting}(N3).
+Also $\sup_{t,x}|f_{a,\alpha}(t,x)|\le C_R\eta$ on the slab and,
+for all $a,j\in\{1,2\}$ and each exterior $A_r$ of
+Lemma~\ref{st:a19-half-sector:exterior}, everywhere on
+$[0,S]\times A_r$,
+\[
+ \begin{aligned}
+ |(1-\iota)(q_a(\alpha)-q_{*,a}(\alpha))|
+  &\le C_R r^{-3/2}E_r,\\
+ |(1-\iota)\partial_{s_j}\partial_{s_a}
+                  ((b-b_*)\circ\kappa_\nu)(s)|
+  &\le C_R r^{-3/2}E_r
+ \end{aligned}
+\]
+with $E_r$ from that lemma.
+\end{lemma}
+\uses{Definitions~\ref{st:a19-angular-heat:setting},
+\ref{st:fm117-2:cap}, \ref{st:a19-angular-heat:data}
+(datum, cap and compact class), \ref{st:fm093-2:prepared-buffer}(5)
+(output cutoff) and \ref{st:weakother:setting}(N3) (area dual);
+Lemma~\ref{st:fb117-2:angular-input} and
+Theorem~\ref{st:a19-angular-transport:buffered}
+(closed-cut and exterior bounds);
+Propositions~\ref{st:a19-optical-buffer:geometry} (transported cutoff)
+and \ref{st:a19-angular-heat:q} (physical normal derivative);
+Lemmas~\ref{st:fd117-1:chart}, \ref{st:fd117-3:coordinates},
+\ref{st:fd117-3:local-norm}, \ref{st:fd117-3:dual-cutoff}
+and \ref{st:fd117-3:dual-norm} (geometry, contractions and area norms);
+Lemma~\ref{st:a19-half-sector:exterior} (annuli).}
+\begin{proof}
+Fix $\alpha,v$ and let $p=d_\alpha b$ at fixed $(t,x)$.
+Use the original signed input of Lemma~\ref{st:fb117-2:angular-input},
+with $K_{\rm b}=K_{\rm o}$, $u=u_-$, upper size $\eta$ and
+physical cap size $\eta_{\rm cap}$. For $D=\{|x|<3R_*\}$
+Theorem~\ref{st:a19-angular-transport:buffered} gives at
+\emph{every} $t\in[0,S]$
+\[
+ \sup_x|p(t,x)|+\|p(t),\nabla^\sigma p(t)\|_{L^2(P_t\cap D)}
+                +\|d_P p(t)\|_{L^2(P_t)}\le C\eta .
+\]
+Indeed use the level through each point for the pointwise bound.
+For the local terms the transported cutoff is one on $K_2$,
+whose spatial radius $r_2=3R_*a_{\rm buf}^2+a_{\rm buf}+3$ with $a_{\rm buf}=2\sqrt\Lambda$
+exceeds $3R_*$. The last norm uses the second
+row on the full section.
+
+Let $V_a=\partial_{s_a}\kappa_\nu$, $\ell=|V_a|\in[1,2]$,
+$e=V_a/\ell$, and $q_e=p[e]$. Then $q_a=\ell q_e$ with
+$\ell,e$ fixed under spatial differentiation. By (5) the smooth
+cutoff $0\le\iota\le1$ has support in $|x|\le2R_*$, so
+$f=\iota q_a$ is real, jointly smooth on the patch including the
+time caps, and has common compact spatial support. With
+$M=\sqrt\Lambda\sup|d_x\iota|_{\rm Euc}$ the metric comparison
+and $b\le2$ give $|d_P\iota|\le M$, $|X_\alpha\iota|\le2M$.
+The coordinates lemma and the product rule give on $D$
+\[
+ |f|\le2|p|,\qquad
+ |d_P f|\le2|d_Pp|+2M|p|,\qquad
+ |d_\alpha f|\le2|\nabla^\sigma p|+2|p| .
+\]
+The last $2|p|$ includes the round derivative of $V_a$.
+All left sides vanish off $D$. This proves the claimed pointwise
+bound and bounds the three area norms by $C(1+M)\eta$ on every cut.
+
+For the remaining norm use the physical identity
+$X_\alpha f=\iota\,\ell X_\alpha q_e+q_a X_\alpha\iota$.
+Proposition~\ref{st:a19-angular-heat:q} for this unit $e$
+bounds the area dual norm of $X_\alpha q_e$ by $C\eta$
+at every time, including the actual trace at zero.
+Apply Lemma~\ref{st:fd117-3:dual-cutoff} with $\chi=\iota$,
+$F=\ell X_\alpha q_e$ and $G=q_a X_\alpha\iota$. It gives
+\[
+ \|X_\alpha f(t)\|_{H^{-1}(P_t)}
+ \le 2(1+M)C\eta+4M\|p(t)\|_{L^2(P_t\cap D)} .
+\]
+All four norm functions are Borel by the local-norm and dual-norm
+lemmas, using the smooth normal projection for leaf slots.
+Taking $L^2(d\lambda)$ of each bound costs at most one since
+$\lambda([0,S])\le1$. This argument includes the atom without
+taking traces of a Lebesgue equivalence class.
+
+Finally on $A_r$ the first exterior row of the same buffered
+theorem at $(\gamma,m)=(0,1),(0,2)$ bounds the round differential
+and Hessian of $h=b-b_*$ separately by $C r^{-3/2}E_r$.
+It uses exactly $E_r=e_j+\eta^2 r^{-1/2}$ at $r=2^j\ge R_*$
+and the given normal labels. Apply Lemma~\ref{st:fd117-3:coordinates}
+to $h$ at fixed $(t,x)$ and multiply by $1-\iota$. Its first
+derivatives are $q_a-q_{*,a}$ before multiplication, and both
+claimed bounds follow with factor at most $8C$. All constants
+depend only on the stated data.
+\end{proof}
+
+\begin{lemma}[Absolute separation of the exterior lapse increment]
+\label{st:a19-half-sector:star}
+Fix the preparation of Definition~\ref{st:a19-angular-heat:setting},
+including $\Lambda$, the exterior coefficient bounds and the
+buffer radius and profiles. There is a finite $C$
+depending only on those fixed data with the following property.
+Take an original datum of that definition, $\nu\in\mathbb S^2$
+and $0<\delta\le c_F$ for its buffer. Write
+$B_\nu=B_\nu(\delta)$ as in Definition~\ref{st:fm117-2:cap}.
+In the normal labels put
+$b_{*,\alpha}(t,x)=(\alpha^Tg_t(x)^{-1}\alpha)^{-1/2}$
+for each unit angular vector $\alpha$. There are bounded continuous
+real functions $a_{j,\nu}$ on $[0,S]\times\mathbb R^3$ and
+$m_{j,\nu}$ on $B_\nu$, indexed by a countable set, such that
+for every $(t,x)\in[0,S]\times\mathbb R^3$ and $\alpha\in B_\nu$,
+\[
+ \begin{aligned}
+ (1-\iota)(b_{*,\alpha}-b_{*,\nu})
+    &=\sum_j a_{j,\nu}(t,x)m_{j,\nu}(\alpha),\\
+ \sum_j\|a_{j,\nu}\|_\infty\|m_{j,\nu}\|_{L^\infty(B_\nu)}
+    &\le C\eta\delta .
+ \end{aligned}
+\]
+The series converges absolutely and uniformly.
+The norms are pointwise suprema over the stated domains.
+The identity and the same bound hold at $t=0$ with the coefficients
+$a_{j,\nu}(0,\cdot)$ and the same angular functions.
+\end{lemma}
+\uses{Definitions~\ref{st:a19-angular-heat:setting} and
+\ref{st:fm117-2:cap} (common original data and cap),
+\ref{st:fm093-2:prepared-buffer}(5) (radius and cutoff) and
+\ref{st:fm093-2:buffer-input} (metric comparison);
+Lemma~\ref{st:a19-half-sector:exterior} (exterior $g^{-1}-I$);
+Corollary~\ref{st:a19-optical-buffer:original} (typed buffer);
+Proposition~\ref{st:a19-optical-buffer:geometry} (numerical cap radius);
+Remark~\ref{st:a19-angular-heat:background}(7) (absolute binomial series);
+\mathlib{Real.pi_gt_three} (numerical bound),
+\mathlib{exists_nat_pow_near} (dyadic cover) and
+\mathlib{hasSum_geometric_of_lt_one} (majorant).}
+\begin{proof}
+Write $M=g^{-1}$, $H=M-I$, $d=\nu^T M\nu$, $w=\alpha-\nu$.
+The metric comparison gives $\Lambda^{-1}I\le M\le\Lambda I$.
+In detail, for any $z$, with $v=Mz$, one has
+$|v|^2/\Lambda\le v^Tgv=z^TMz\le |z||v|$.
+Also $(v-z/\Lambda)^Tg(v-z/\Lambda)\ge0$ gives
+$z^TMz\ge |z|^2/\Lambda$. Hence $|M\nu|^2\le\Lambda d$.
+Since both directions are unit,
+\[
+ \alpha^T M\alpha=d(1+\rho),\qquad
+ \rho=\sum_i 2(H\nu)_i w_i/d+\sum_{i,j}H_{ij}w_iw_j/d .
+\]
+Write the twelve terms as $u_i(t,x)v_i(\alpha)$, assigning all
+$w$ factors to $v_i$. Set
+$L=\sum_i\|u_i\|_{\infty,|x|\ge R_*}\|v_i\|_{\infty,B_\nu}$,
+using the full time interval. Two bounds play different roles.
+
+First, $|H\nu|/d\le\sqrt{\Lambda/d}+1/d\le2\Lambda$ and
+$|H_{ij}|\le\Lambda$ (use the diagonal interval
+$[\Lambda^{-1}-1,\Lambda-1]$ or the off-diagonal entries of $M$).
+Using the original buffer corollary at $A=2$, the geometry
+proposition gives $a=2\sqrt\Lambda$, $r_2=3R_*a^2+a+3$,
+$B\ge3r_2$, $c_F\le(2\pi aB)^{-1}$. Thus $aB\ge9\Lambda^{3/2}$
+since $R_*\ge1$, and $\Lambda\delta\le1/54$ since $\pi>3$.
+As $|w_i|\le\delta$,
+\[
+ L\le 12\Lambda\delta+9\Lambda^2\delta^2
+       \le 12/54+9/54^2<1/2 .
+\]
+Second, for $|x|\ge R_*$ choose $r=2^kR_*\le |x|<2r$ by the
+cited dyadic cover at $|x|/R_*\ge1$. With the constant $C_E$
+of Lemma~\ref{st:a19-half-sector:exterior} (take $G=\zeta$),
+$\|H\|_{\rm op}\le C_E r^{-1/2}E_r\le C_E^2\eta$. In the
+same twelve terms this gives
+$L\le \Lambda C_E^2\eta(6\delta+9\delta^2)\le15\Lambda C_E^2\eta\delta$.
+
+Index by nonempty words $j=(i_1,\ldots,i_m)$ on these twelve
+letters and take
+\[
+ a_{j,\nu}=(1-\iota)d^{-1/2}\binom{-1/2}{m}
+              \prod_{k=1}^m u_{i_k},\qquad
+ m_{j,\nu}=\prod_{k=1}^m v_{i_k}.
+\]
+These functions are continuous on their full domains since
+$d\ge1/\Lambda$. The spatial coefficients vanish for $|x|\le R_*$
+by (5). Elsewhere $|\rho|\le L$, so by item (7) the desired
+difference is $(1-\iota)d^{-1/2}$ times the binomial series
+for $(1+\rho)^{-1/2}$ with degree zero omitted.
+Finite distributivity gives exactly the words at each degree.
+As $|\binom{-1/2}{m}|\le1$, the sum of products of suprema at
+degree $m$ is at most $\sqrt\Lambda L^m$. Thus the tail beyond
+$n\ge0$ is bounded by $\sqrt\Lambda L^{n+1}/(1-L)$, proving
+absolute uniform convergence and, at $n=0$, the required bound
+with $C=30\Lambda^{3/2}C_E^2$. The words are unchanged at $t=0$
+and restricting the spatial suprema only decreases the sum.
+\end{proof}

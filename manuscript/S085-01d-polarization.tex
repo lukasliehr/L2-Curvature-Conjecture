@@ -1,0 +1,181 @@
+\subsection{The global scalar lower bound}
+\label{repair:scalar-assembly:lower}
+
+\begin{lemma}[Polarization]\label{st:scalar-assembly:polarization}
+Let $V$ be a complex inner product space, $\rho\ge0$ a real number,
+and $H:V\times V\to\mathbb C$ linear in its first argument and
+conjugate-linear in its second. Assume for all $v,w\in V$ that $H(w,v)=\overline{H(v,w)}$ and $|H(v,v)|\le\rho\|v\|^2$. Then $|H(v,w)|\le\rho\|v\|\,\|w\|$ for all $v,w$.
+\end{lemma}
+\begin{proof}
+Fix $v,w\in V$. If $z=H(v,w)=0$ the inequality holds, including
+the cases of a zero vector. Otherwise put $w'=(z/|z|)w$. Then
+$H(v,w')=\overline{z/|z|}z=|z|$ and $\|w'\|=\|w\|$.
+Sesquilinearity and Hermitian symmetry give
+\[
+ 4|z|=H(v+w',v+w')-H(v-w',v-w').
+\]
+By the diagonal hypothesis and
+\mathlib{parallelogram_law_with_norm}, this yields
+$|z|\le\rho(\|v\|^2+\|w\|^2)/2$. Apply this bound to
+$(tv,t^{-1}w)$ with $t=(\|w\|/\|v\|)^{1/2}>0$.
+Its pairing is still $z$, and both squared norms are
+$\|v\|\,\|w\|$. This proves the claimed bound.
+\end{proof}
+
+\begin{lemma}[Pairings of the low ball]\label{st:scalar-assembly:low-ball}
+Use the data of Definition~\ref{st:scalar-assembly:setting}
+with $\sigma=+$. Assume (P8) of
+Definition~\ref{st:scalar-assembly:packet-def},
+$C_{\mathrm{HS}}\varepsilon\le1$, and take $C_M\ge0$ with
+$\|Mg\|_2\le C_M\|g\|$ for all $g\in\mathcal D$. Let $k_0=\lceil\log_2K_0\rceil+1$, $R_1=2^{k_0}$. Then for $f\in\mathcal D$, with $f_{\mathrm{high}}=\sum_{j\ge1}f_j$,
+\[
+ \bigl|\|Mf_0\|_2^2-\|f_0\|^2\bigr|+2|\langle Mf_0,Mf_{\mathrm{high}}\rangle|\le C_{\mathrm{low}}\varepsilon\|f\|^2,\qquad
+ C_{\mathrm{low}}=3C_{\mathrm{HS}}+2(1+C_M)\bigl(C_{\mathrm{HS}}R_1^{5/2}k_0^{1/2}+C_{\mathrm{cr}}\bigr).
+\]
+\end{lemma}
+\uses{(P8)(a), (b);
+Lemma~\ref{st:fm085-1:fourier} (unitarity).}
+\begin{proof}
+Set $e_0=Mf_0-\mathcal F^{-1}f_0$ and $y=C_{\mathrm{HS}}\varepsilon$.
+By (P8)(a) at $R=1$, $\|e_0\|_2\le y\|f_0\|$.
+Expanding the square and using Cauchy--Schwarz and unitarity gives
+\[
+ |\|Mf_0\|_2^2-\|f_0\|^2|
+ =|2\operatorname{Re}\langle e_0,\mathcal F^{-1}f_0\rangle+
+    \|e_0\|_2^2|
+ \le (2y+y^2)\|f_0\|^2\le3y\|f_0\|^2 .
+\] For $1\le k<k_0$, $f_0$ and $f_k$ vanish off $\{\lambda\le R_1\}$ and $\langle f_0,f_k\rangle=0$, so
+\[
+ \langle Mf_0,Mf_k\rangle=\langle(M-\mathcal F^{-1})f_0,Mf_k\rangle+\langle\mathcal F^{-1}f_0,(M-\mathcal F^{-1})f_k\rangle,
+\]
+\[
+ |\langle Mf_0,Mf_k\rangle|\le C_{\mathrm{HS}}R_1^{5/2}\varepsilon(C_M+1)\|f_0\|\|f_k\| ,
+\]
+and $\sum_{1\le k<k_0}\|f_k\|\le k_0^{1/2}\|f_{\mathrm{high}}\|$. The rest $f_{\ge k_0}=\sum_{k\ge k_0}f_k$ vanishes on $\{\lambda<2^{k_0-1}\}$, where $2^{k_0-1}\ge K_0$.
+The equality sphere $\{\lambda=K_0\}$ is null by the polar
+formula, so this sum vanishes a.e. on $\{\lambda\le K_0\}$.
+It belongs to $\mathcal D$ by the original spectral truncation.
+Thus (P8)(b) gives $|\langle Mf_0,Mf_{\ge k_0}\rangle|\le C_{\mathrm{cr}}\varepsilon(1+C_M)\|f_0\|\|f_{\mathrm{high}}\|$. Add the three bounds and use $\|f_0\|^2\le\|f\|^2$, $\|f_0\|\|f_{\mathrm{high}}\|\le\|f\|^2$.
+\end{proof}
+
+\begin{definition}[Scalar data for the Gram estimate]
+\label{st:fm085-1:gram-data}
+Fix the plus data of Definition~\ref{st:scalar-assembly:setting},
+including (A1)--(A3), and integers $J_0,J_1\ge0$. Use $B_1=2^{J_1+2}$.
+The following packet fields are taken in
+Definition~\ref{st:scalar-assembly:packet-def}:
+\begin{enumerate}
+\item at ratio two, (P1)--(P5) for each of
+$1,aN_i,\bar\rho,\bar\rho a^{-1}N_i$ ($1\le i\le3$)
+and (P6) for the scalar pair $(1,1)$, with the finite companion
+sizes $S$ and the scalar divergence split bound $E_1$ of that item;
+\item at ratio $B_1$, (P1)--(P4) for $b=1$ and (P7);
+\item (P8), with constants $C_{\rm HS},C_{\rm cr},K_0$, and
+$C_{\rm HS}(B_1\Lambda_*)^{5/2}\varepsilon\le1$,
+where $\Lambda_*$ uses the parameters at ratio $B_1$.
+\end{enumerate}
+Both ratios use the same phase, metric and size. They may use
+different partition and separation parameters. At each ratio the
+inputs in (P1)--(P4) use its finite angular partitions and its
+common radial partition at positive pair distance. The cap
+amplitude in (P7) uses the derivatives extending to the closed
+cylinder required there.
+Use $C_M=C_b$ of Theorem~\ref{st:scalar-assembly:global-upper-thm}
+with $b=1$ and the ratio-two fields. The constant symbol belongs
+to the family of (N4), and the ratio-two symbols in the first
+item are precisely $\mathcal W_1$. Thus this $C_M$ bounds the
+complex-linear extension $M_+:L^2_\xi\to L^2(dx)$.
+If using the uniform estimate $C_M\le C_*\mathfrak m_1$, take
+the largest antipodal constant of the ratio-two fields in
+$c_U$ and $C_*$. The constants of the ratio-$B_1$ fields for
+$b=1$ are used for their own finite-band estimates.
+Use $C_{\rm low}$ from Lemma~\ref{st:scalar-assembly:low-ball}
+with this $C_M$ and $\rho_{B_1}$ from
+Proposition~\ref{st:scalar-assembly:band-isometry-prop}
+with the ratio-$B_1$ fields. Use $E_1,C_{\rm rad},S$ and
+$A^{\rm rad}_1$ from the ratio-two fields and put
+\[
+ \begin{aligned}
+ R^{(1)}&= C_{\rm rad}E_1\bigl(S(\bar\rho)A^{\rm rad}_1\bigr)^{1/2},\\
+ R^{(2)}&= C_{\rm rad}\Bigl(E_1+\sum_{i=1}^3 S(aN_i)\Bigr)A^{\rm rad}_1.
+ \end{aligned}
+\]
+\end{definition}
+\uses{Definitions~\ref{st:scalar-assembly:setting} and
+\ref{st:scalar-assembly:packet-def} (data);
+Theorem~\ref{st:scalar-assembly:global-upper-thm},
+Proposition~\ref{st:scalar-assembly:band-isometry-prop} and
+Lemma~\ref{st:scalar-assembly:low-ball} (constants).}
+
+\begin{theorem}[Global Gram estimate]\label{st:scalar-assembly:global-Gram-thm}
+Take the scalar Gram data of Definition~\ref{st:fm085-1:gram-data}.
+Then for every $f\in\mathcal D$
+\begin{equation}
+ \bigl|\|Mf\|_2^2-\|f\|^2\bigr|\le\Bigl[(2J_1+1)\rho_{B_1}(\varepsilon)+5R^{(1)}2^{-J_1/2}+2R^{(2)}2^{-J_1}+C_{\mathrm{low}}\varepsilon\Bigr]\|f\|^2 .
+ \label{repair:scalar-assembly:global-Gram}
+\end{equation}
+\end{theorem}
+\uses{Definition~\ref{st:fm085-1:gram-data} (fields);
+Proposition~\ref{st:scalar-assembly:band-isometry-prop} (\eqref{repair:scalar-assembly:band-isometry} at $B_1$);
+Lemma~\ref{st:fm085-1:sums} (short range); Lemma~\ref{st:scalar-assembly:polarization}; \eqref{repair:scalar-assembly:radial} with $b=c=1$; Lemma~\ref{st:scalar-assembly:low-ball} with $C_M$ from \eqref{repair:scalar-assembly:global-upper}.}
+\begin{proof}
+For $f\in\mathcal D$, $\|Mf\|_2^2-\|f\|^2=\sum_{j,k\ge0}E_{jk}$ (finite sum), $E_{jk}=\langle Mf_j,Mf_k\rangle-\langle f_j,f_k\rangle$, $\langle f_j,f_k\rangle=\delta_{jk}\|f_j\|^2$. Write $x_j=\|f_j\|$.
+
+(a) $j,k\ge1$, $|j-k|\le J_1$. With $m=\min(j,k)$ and $\Lambda=2^{m-1}$, the minimum frequency of both blocks is at least $\Lambda$ and
+the upper edge is at most $2^{J_1+1}\Lambda\le B_1\Lambda$.
+Thus $f_j,f_k\in\mathcal D(\Lambda,B_1)$. The ratio-$B_1$
+fields give a linear $M$ taking the band into $L^2(dx)$.
+The form $H(v,w)=\langle Mv,Mw\rangle-\langle v,w\rangle$ is Hermitian on $\mathcal D(\Lambda,B_1)$ with $|H(v,v)|\le\rho_{B_1}(\varepsilon)\|v\|^2$ by \eqref{repair:scalar-assembly:band-isometry}; Lemma~\ref{st:scalar-assembly:polarization} gives $|E_{jk}|\le\rho_{B_1}(\varepsilon)x_jx_k$, and Lemma~\ref{st:fm085-1:sums}, applied to the indicator of
+$|j-k|\le J_1$ on positive indices, gives the factor $2J_1+1$.
+
+(b) $j,k\ge1$, $|j-k|>J_1$. Then $E_{jk}=\langle Mf_j,Mf_k\rangle$; for $j>k$, \eqref{repair:scalar-assembly:radial} with $\Lambda=2^{j-1}$, $K=2^{k-1}$ gives $|E_{jk}|\le(R^{(1)}2^{-(j-k)/2}+R^{(2)}2^{-(j-k)})x_jx_k$. For each $m=j-k>J_1$, Cauchy--Schwarz gives
+$\sum_k x_{k+m}x_k\le\sum_jx_j^2$ over positive indices, with
+zero extension outside the finite support. By \mathlib{tsum_geometric_of_lt_one} at $2^{-1/2}$ and at $1/2$,
+$\sum_{m>J_1}2^{-m/2}\le\frac52 2^{-J_1/2}$ and $\sum_{m>J_1}2^{-m}=2^{-J_1}$.
+Therefore the pairs $j>k+J_1$ contribute at most $(\frac52R^{(1)}2^{-J_1/2}+R^{(2)}2^{-J_1})\sum_jx_j^2$. Exchanging $j,k$ conjugates $E_{jk}$, so the opposite
+ordered pairs contribute at most the same quantity.
+
+(c) Pairs containing $0$: $E_{00}+\sum_{k\ge1}(E_{0k}+E_{k0})=E_{00}+2\operatorname{Re}\langle Mf_0,Mf_{\mathrm{high}}\rangle$, bounded by Lemma~\ref{st:scalar-assembly:low-ball}.
+
+Add (a)--(c), using $\sum_{j\ge1}x_j^2\le\|f\|^2$.
+\end{proof}
+
+\begin{theorem}[Global lower and upper bounds for $M_\pm$]\label{st:scalar-assembly:lower-thm}
+Take the scalar Gram data of Definition~\ref{st:fm085-1:gram-data}.
+\begin{enumerate}
+\item[(i)] Assume $2R^{(2)}2^{-J_1}\le1/8$ and
+\[
+ \text{(H$_\varepsilon$)}\qquad (2J_1+1)\rho_{B_1}(\varepsilon)+5R^{(1)}2^{-J_1/2}+C_{\mathrm{low}}\varepsilon\le\tfrac18 .
+\]
+Then for every $f\in L^2_\xi$ and $\sigma\in\{+,-\}$: $\frac34\|f\|^2\le\|M_\sigma f\|_2^2\le\frac54\|f\|^2$, where $M_+$ is the bounded extension of Theorem~\ref{st:scalar-assembly:global-upper-thm} and $M_-f=\overline{M_+\tilde f}$ (Lemma~\ref{st:scalar-assembly:signs}).
+\item[(ii)] For the numerical smallness test use the Gram data
+with its last smallness inequality omitted. First fix $K_2\ge1$
+and choose $J_1=\lceil\log_2(16K_2)\rceil$, then $B_1=2^{J_1+2}$.
+Fix $K_*\ge1$ and $C_\eta\ge0$. Suppose $R^{(2)}\le K_2$
+and $K_*$ bounds the constants $N_c$, $N_L$, $D_1$, $U_1$, $C_{\mathrm{fr}}$, $C_{\mathrm{pair}}$, $C_K$, $C_{\mathrm{opp}}$, $C_{\mathrm{HS}}$, $C_{\mathrm{low}}$, $C_{\mathrm{rad}}$, $S(\bar\rho)$, $A^{\mathrm{rad}}_1$, and $A_1+L_1+E_1\le C_\eta\varepsilon$ (superscripts for
+the two ratios are suppressed as in the Gram data: $A_1,L_1$
+are at $B_1$ and $E_1$ is at ratio two).
+The same test applies pointwise to a family with uniform
+bounds and fixed partition parameters. Then $2R^{(2)}2^{-J_1}\le\frac18$, and (H$_\varepsilon$) and $C_{\mathrm{HS}}(B_1\Lambda_*)^{5/2}\varepsilon\le1$ hold for $\varepsilon\le\varepsilon_0=\min\{\varepsilon_*,(8[(2J_1+1)Q+5K_*^2C_\eta+K_*])^{-2}\}$, where $Q=K_*^2(3K_*+10C_\kappa)+K_*(2K_*^2+1)C_\eta+3K_*(B_1\Lambda_*)^{5/2}$.
+\end{enumerate}
+\end{theorem}
+\uses{Definition~\ref{st:fm085-1:gram-data};
+Theorem~\ref{st:scalar-assembly:global-Gram-thm}; Theorem~\ref{st:scalar-assembly:global-upper-thm} (bounded extension); Lemma~\ref{st:scalar-assembly:signs}; Proposition~\ref{st:scalar-assembly:band-isometry-prop} (form of $\rho_B$).}
+\begin{proof}
+(i) The smallness bounds in (i) and
+\eqref{repair:scalar-assembly:global-Gram} give $|\|M_+f\|_2^2-\|f\|^2|\le\|f\|^2/4$ on $\mathcal D$.
+For $f\in L^2_\xi$, take $f_n=1_{\{\lambda\le n\}}f$.
+The squared error has majorant $|f|^2$ and tends to zero
+by \mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+The bounded extension satisfies $M_+f_n\to M_+f$ in $L^2(dx)$,
+so the inequality passes to the limit by continuity of the
+two norms. The map $f\mapsto\tilde f$ is a conjugate-linear
+isometry on all $L^2_\xi$ by the same norm substitution as in
+Lemma~\ref{st:scalar-assembly:signs}. The composition with $M_+$
+and output conjugation is a bounded complex-linear extension of
+$M_-$ by that lemma on $\mathcal D$, and has the claimed bound
+since $\|M_- f\|_2=\|M_+\tilde f\|_2$.
+(ii) $2^{J_1}\ge16K_2$ gives $2R^{(2)}2^{-J_1}\le\frac18$. For $\varepsilon\le1$, inserting the bounds into the definition of $\rho_B$ and using $\varepsilon\le\varepsilon^{1/2}$, $K_*\ge1$: $\rho_{B_1}(\varepsilon)\le[3K_*^3+10C_\kappa K_*+(K_*^3+2K_*)C_\eta+3K_*(B_1\Lambda_*)^{5/2}]\varepsilon^{1/2}\le Q\varepsilon^{1/2}$; $R^{(1)}\le K_*^2C_\eta\varepsilon$; $C_{\mathrm{low}}\varepsilon\le K_*\varepsilon^{1/2}$. Hence the left side of (H$_\varepsilon$) is $\le[(2J_1+1)Q+5K_*^2C_\eta+K_*]\varepsilon^{1/2}\le\frac18$ for $\varepsilon\le\varepsilon_0$, and $C_{\mathrm{HS}}(B_1\Lambda_*)^{5/2}\varepsilon\le
+ Q\varepsilon^{1/2}\le1/8\le1$ because $2J_1+1\ge1$.
+This also gives $C_{\mathrm{HS}}\varepsilon\le1$.
+\end{proof}

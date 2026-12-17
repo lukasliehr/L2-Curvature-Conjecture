@@ -1,0 +1,521 @@
+\subsection{Kernel estimates with the actual measures}
+
+\begin{lemma}[Closure properties of compact operators]\label{st:operator-a:compact}
+Let $E,F,Z,W$ be normed spaces over the same field
+$\mathbb K\in\{\mathbb R,\mathbb C\}$.
+\begin{enumerate}
+\item[(i)] Every $K\in L(E,F)$ of finite rank is compact.
+\item[(ii)] If $K,K'\in L(E,F)$ are compact and $\alpha\in\mathbb K$, then $K+K'$ and $\alpha K$ are compact.
+\item[(iii)] If $K\in L(E,F)$ is compact, $B\in L(Z,E)$ and $B'\in L(F,W)$, then $KB\in L(Z,F)$ and $B'K\in L(E,W)$ are compact. In particular the restriction of $K$ to a linear subspace $E_0\subset E$ (with the norm of $E$) is compact.
+\item[(iv)] If $F$ is complete, $K_n\in L(E,F)$ are compact and $K\in L(E,F)$ satisfies $\|K_n-K\|\to0$, then $K$ is compact.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:operator-a:conventions}(1), (4)
+(operator norm and finite rank);
+Lemma~\ref{st:fm009-1:compact-bridge} (property (N));
+Remark~\ref{st:operator-a:background}, (B10), (B16).}
+\begin{proof}
+(i) If $K$ has finite rank, the image of the unit ball is contained
+in the closed ball of radius $\|K\|$ in $\operatorname{ran}K$. That
+ball is compact by (B16), and so is its image under the inclusion
+into $F$. Its preimage under $K$ contains the open unit ball, so
+$K$ has (N) and the bridge gives compactness.
+
+(ii) Apply the bridge to $K,K'$, then (B10) to their sum and to the
+scalar multiple of $K$. Apply the bridge in reverse to these maps.
+
+(iii) Use the bridge on $K:E\to F$, and then (B10) with the bounded
+$B:Z\to E$ and $B':F\to W$. Apply the bridge to $KB:Z\to F$ and
+$B'K:E\to W$. For a restriction take $Z=E_0$ with the inherited
+norm and $B$ the inclusion, so $\|Bx\|_E=\|x\|_{E_0}$.
+
+(iv) Apply the bridge to every $K_n$. The limit $K$ has (N) by
+(B10) because $F$ is complete. Apply the bridge to $K$.
+\end{proof}
+
+\begin{theorem}[Weighted Schur estimate]\label{sc:operator:schur}
+Let $(X,\mathcal A,\mu),(Y,\mathcal B,\nu)$ be $\sigma$-finite
+measure spaces, $K:X\times Y\to\mathbb C$ a kernel, and $w_X,w_Y$
+weights on $X,Y$ in the sense of
+Definition~\ref{st:operator-a:conventions}(3). Assume
+$0<w_X<\infty$ $\mu$-a.e.\ and $0<w_Y<\infty$ $\nu$-a.e.
+Let $0\le A,B<\infty$ and
+\begin{align*}
+ \int_Y|K(x,y)|\,w_Y(y)\,d\nu(y)&\le A\,w_X(x)&&\text{for $\mu$-a.e. }x\in X,\\
+ \int_X|K(x,y)|\,w_X(x)\,d\mu(x)&\le B\,w_Y(y)&&\text{for $\nu$-a.e. }y\in Y.
+\end{align*}
+For every class $f\in L^2(Y,\nu;\mathbb C)$ and every
+$\mathcal B$-measurable representative $f_0:Y\to\mathbb C$ of $f$:
+\begin{enumerate}
+\item[(i)] $G_f(x):=\int_Y|K(x,y)f_0(y)|\,d\nu(y)<\infty$ for
+$\mu$-a.e.\ $x$, and $\int_XG_f^2\,d\mu\le AB\,\|f\|_{L^2(Y)}^2$.
+\item[(ii)] Set $Tf(x):=\int_YK(x,y)f_0(y)\,d\nu(y)$ where
+$G_f(x)<\infty$ and $Tf(x):=0$ elsewhere. This function is
+$\mathcal A$-measurable and its class in $L^2(X,\mu;\mathbb C)$
+is independent of the choice of $f_0$.
+\item[(iii)] The induced map $T:L^2(Y,\nu;\mathbb C)\to L^2(X,\mu;\mathbb C)$
+is linear and $\|Tf\|_{L^2(X)}\le\sqrt{AB}\,\|f\|_{L^2(Y)}$.
+\end{enumerate}
+\end{theorem}
+\uses{Definition~\ref{st:operator-a:conventions}(3) (kernel, weights and
+representatives); Remark~\ref{st:operator-a:background}, (B3) (real
+nonnegative factors), (B4) (Tonelli) and (B15) (section integrals);
+\mathlib{Measurable.ennreal_toReal} (finite weights);
+\mathlib{Mathlib.MeasureTheory.Integral.Bochner.Basic}
+(linearity, a.e.\ equality, norm bound).}
+\begin{proof}
+Step 1. Replace each weight by one on the measurable null set
+where it is zero or infinite. The row integral is unchanged at
+every $x$ because the replacement of $w_Y$ is on a $\nu$-null set.
+The column integral is unchanged at every $y$ because the
+replacement of $w_X$ is on a $\mu$-null set. The right-hand sides
+agree with the original ones off the respective null sets, so
+the inequalities still hold almost everywhere. Use the same symbols
+for the real values of the resulting finite positive weights, measurable
+by \mathlib{Measurable.ennreal_toReal}. In nonnegative integrals we
+embed their values in $[0,\infty]$. Both measures are s-finite by (B4)
+since they are $\sigma$-finite.
+Define the measurable nonnegative extended-real function
+$ I(x)=\int_Y |K(x,y)|\,|f_0(y)|^2/w_Y(y)\,d\nu(y)$.
+By (B4) and the column hypothesis,
+\begin{align*}
+ \int_X w_X(x)I(x)\,d\mu(x)
+ &=\int_Y\frac{|f_0(y)|^2}{w_Y(y)}
+       \left(\int_X |K(x,y)|w_X(x)\,d\mu(x)\right)d\nu(y)\\
+ &\le B\|f\|_2^2 .
+\end{align*}
+Here the integrand before taking sections is nonnegative and
+product-measurable. Positivity of $w_X$ gives $I(x)<\infty$ a.e.
+
+Step 2. Fix $x$ with $I(x)<\infty$ satisfying the row hypothesis.
+The section $K(x,\cdot)$ is measurable, so the two functions
+\[
+ g_1(y)=\sqrt{|K(x,y)|w_Y(y)},\qquad
+ g_2(y)=\sqrt{|K(x,y)|/w_Y(y)}\,|f_0(y)|
+\]
+are measurable and real nonnegative. They are in $L^2(\nu;\mathbb R)$
+since $\int g_1^2\,d\nu\le Aw_X(x)<\infty$ and
+$\int g_2^2\,d\nu=I(x)<\infty$. As $w_Y>0$, their product is
+$|K(x,\cdot)f_0|$. By (B3) it is integrable and
+\[
+ G_f(x)^2=\left(\int_Yg_1g_2\,d\nu\right)^2
+ \le\|g_1\|_2^2\|g_2\|_2^2\le Aw_X(x)I(x).
+\]
+Measurability of $G_f$ is (B4). Integrating the inequality on this
+full-measure set and applying Step 1 gives (i), including $A=0$
+or $B=0$.
+
+Step 3. Apply (B15) with target $\mathbb C$ viewed over $\mathbb R$
+to the product-measurable function $K(x,y)f_0(y)$. Each section is
+strongly measurable and its extended norm integral is $G_f(x)$.
+The section is therefore Bochner integrable exactly where
+$G_f(x)<\infty$, and (B15) gives zero elsewhere and measurability of $Tf$.
+For another measurable representative, the two products agree
+$\nu$-a.e.\ for every $x$, and hence have the same absolute integral
+and the same value of $Tf$. For classes $f,g$ and $\alpha\in\mathbb C$,
+use $f_0+\alpha g_0$ as the representative of $f+\alpha g$. Outside
+the two exceptional sets in (i) for $f,g$, both sections and their
+linear combination are integrable. Linearity of integration gives
+$T(f+\alpha g)=Tf+\alpha Tg$ there. Finally $|Tf|\le G_f$, so (i)
+gives the claimed $L^2$ bound.
+\end{proof}
+
+\begin{corollary}[Discrete Schur estimate]\label{st:operator-a:discrete-schur}
+Let $I,J$ be sets. Sum nonnegative terms over any index set by taking the supremum of its finite partial sums in $[0,\infty]$. Let $k_{ab}\in[0,\infty)$ ($a\in I$, $b\in J$) and $0\le A,B<\infty$ with
+\[
+ \sum_{b\in J}k_{ab}\le A\quad(a\in I),\qquad\sum_{a\in I}k_{ab}\le B\quad(b\in J).
+\]
+Let $s=(s_a)_{a\in I}$, $t=(t_b)_{b\in J}$ with $s_a,t_b\ge0$, $\|s\|_{\ell^2}^2=\sum_as_a^2<\infty$, $\|t\|_{\ell^2}^2=\sum_bt_b^2<\infty$. Then
+\begin{equation}
+ \sum_{a,b}k_{ab}s_at_b
+          \leq\sqrt{AB}\|s\|_{\ell^2}\|t\|_{\ell^2}
+ \quad(s_a,t_b\geq0).
+ \label{sc:operator:matrix-schur}
+\end{equation}
+If $q_{ab}\in\mathbb C$ satisfy $|q_{ab}|\le k_{ab}s_at_b$ for all $a,b$, then $(q_{ab})$ is absolutely summable and $|\sum_{a,b}q_{ab}|\le\sqrt{AB}\|s\|_{\ell^2}\|t\|_{\ell^2}$.
+\end{corollary}
+\uses{Remark~\ref{st:operator-a:background}, (B3) on finite counting
+measure and (B27) for absolute summability;\newline
+\mathlib{MeasureTheory.integral_count} (finite sums).}
+\begin{proof}
+Let $I_0\subset I$, $J_0\subset J$ be finite. Give $I_0\times J_0$
+the power set $\sigma$-algebra and counting measure. The functions
+$k_{ab}^{1/2}s_a$ and $k_{ab}^{1/2}t_b$ are measurable, real
+nonnegative and bounded on this finite measure space, hence in
+$L^2$. Apply (B3) to them, write the integrals as finite sums by
+\mathlib{MeasureTheory.integral_count}, and use the row and column
+bounds to obtain
+\begin{align*}
+ \sum_{a\in I_0,\,b\in J_0}k_{ab}s_at_b
+ &\le \Bigl(\sum_{a\in I_0}s_a^2\sum_{b\in J_0}k_{ab}\Bigr)^{1/2}
+       \Bigl(\sum_{b\in J_0}t_b^2\sum_{a\in I_0}k_{ab}\Bigr)^{1/2}\\
+ &\le \sqrt{AB}\,\|s\|_{\ell^2}\|t\|_{\ell^2}.
+\end{align*}
+For any finite subset of $I\times J$, take its two coordinate
+projections for $I_0,J_0$. Nonnegativity bounds its sum by the
+rectangle sum, so the supremum gives \eqref{sc:operator:matrix-schur}.
+For the last assertion, each finite sum of $|q_{ab}|$ is at most
+the corresponding sum of $k_{ab}s_at_b$. Thus the supremum of the
+finite sums of $|q_{ab}|$ is at most the finite right-hand side of
+\eqref{sc:operator:matrix-schur}. Apply (B27) to the complex family
+indexed by $I\times J$ to obtain absolute summability and the bound
+for $|\sum q_{ab}|$.
+\end{proof}
+
+\begin{theorem}[Square-integrable kernels]\label{sc:operator:hs}
+Let $(X,\mathcal A,\mu),(Y,\mathcal B,\nu)$ be $\sigma$-finite
+measure spaces and $K\in L^2(X\times Y,\mu\otimes\nu)$, with a
+product-measurable representative as in
+Definition~\ref{st:operator-a:conventions}(3).
+\begin{enumerate}
+\item[(i)] For $\mu$-a.e.\ $x$, $K(x,\cdot)\in L^2(Y,\nu)$. For $f\in L^2(Y,\nu)$ and $\mu$-a.e.\ $x$ the integral $T_Kf(x)=\int_YK(x,y)f(y)\,d\nu(y)$ converges absolutely; $T_Kf$ (set $0$ elsewhere) is measurable; $T_K:L^2(Y,\nu)\to L^2(X,\mu)$ is linear and
+\[
+ \|T_K\|_{L^2(Y)\to L^2(X)}\le\|K\|_{L^2(X\times Y)}.
+\]
+$T_K$ depends only on the class of $K$, and $T_{K+\alpha K'}=T_K+\alpha T_{K'}$ for $K'\in L^2(X\times Y)$, $\alpha\in\mathbb C$.
+\item[(ii)] If $K_n\to K$ in $L^2(X\times Y,\mu\otimes\nu)$, then $\|T_{K_n}-T_K\|\to0$.
+\item[(iii)] The finite linear combinations of indicators $1_{E\times F}$ with $E\subset X$, $F\subset Y$ measurable, $\mu(E)<\infty$, $\nu(F)<\infty$, are dense in $L^2(X\times Y,\mu\otimes\nu)$.
+\item[(iv)] $T_K$ is an operator-norm limit of finite-rank operators in $L(L^2(Y),L^2(X))$, and $T_K$ is compact.
+\end{enumerate}
+\end{theorem}
+\uses{Remark~\ref{st:operator-a:background}, (B1)--(B6), (B14), (B15);
+Definition~\ref{st:operator-a:conventions}(3) (representatives);
+Lemma~\ref{st:operator-a:compact}(i), (iv) (finite rank and norm limits);\newline
+\mathlib{MeasureTheory.L2.innerProductSpace},
+\mathlib{MeasureTheory.L2.inner_def};\newline
+\mathlib{MeasureTheory.integrable_norm_iff} (absolute integrability);\newline
+\mathlib{Mathlib.MeasureTheory.Integral.Bochner.Basic} (integral rules).}
+\begin{proof}
+(i) Use a measurable representative for $f$ as in
+Definition~\ref{st:operator-a:conventions}(3). Both measures are
+s-finite by (B4). In this proof, for measurable complex functions,
+(B15) gives strong measurability, so integrability is equivalent
+to integrability of the absolute value by
+\mathlib{MeasureTheory.integrable_norm_iff}.
+By (B4), $\int_X\int_Y|K(x,y)|^2\,d\nu\,d\mu=\|K\|_2^2<\infty$,
+so $k(x):=(\int_Y|K(x,y)|^2\,d\nu(y))^{1/2}<\infty$ for
+$\mu$-a.e.\ $x$. For such $x$ the row is measurable and square
+integrable. Its absolute value and $|f|$ are nonnegative real
+$L^2(\nu)$ functions of norms $k(x)$ and $\|f\|_2$ respectively.
+Thus (B3) gives integrability of their product and
+\[
+ \int_Y|K(x,y)f(y)|\,d\nu(y)\le k(x)\,\|f\|_{L^2(Y)} .
+\]
+The product $(x,y)\mapsto K(x,y)f(y)$ is product-measurable, so (B15) gives
+measurability of $T_Kf$. The bound
+$|T_Kf(x)|^2\le k(x)^2\|f\|_2^2$ holds on the full-measure set
+where $k$ is finite, and integration gives
+$\|T_Kf\|_2^2\le\|K\|_2^2\|f\|_2^2$. If $K=K'$ $\mu\otimes\nu$-a.e.,
+(B4) applied to $|K-K'|$ gives zero inner integral for $\mu$-a.e.\
+$x$. Thus $K(x,\cdot)=K'(x,\cdot)$ $\nu$-a.e.\ for these $x$, so
+$T_Kf=T_{K'}f$ $\mu$-a.e. Changing the measurable representative
+of $f$ preserves each section integral by a.e. equality in $Y$.
+For two input functions use the common full-measure set of
+square-integrable rows of $K$. For two kernels use the intersection
+of their full-measure sets of square-integrable rows, where each
+linear combination is also in $L^2(Y)$. On these sets all integrals
+are absolutely convergent, and linearity of the integral gives the
+two asserted linearities.
+
+(ii) By (i), $\|T_{K_n}-T_K\|=\|T_{K_n-K}\|\le\|K_n-K\|_{L^2(X\times Y)}\to0$.
+
+(iii) Step 1 ($\mu(X),\nu(Y)<\infty$). Applying (B4) to the constant
+$1$ gives $(\mu\otimes\nu)(X\times Y)=\mu(X)\nu(Y)<\infty$. Thus $1$
+and all measurable rectangle indicators belong to $L^2(\mu\otimes\nu)$.
+This $L^2$ is a Hilbert space by (B1) and
+\mathlib{MeasureTheory.L2.innerProductSpace}. Let $V$ be the closed
+linear span of the rectangle indicators and let $g\in V^\perp$,
+represented by a product-measurable function. By (B3) on the real
+nonnegative $L^2$ functions $|g|$ and $1$,
+$\int|g|\,d(\mu\otimes\nu)\le\|g\|_2(\mu(X)\nu(Y))^{1/2}<\infty$,
+so $g$ is integrable.
+For every measurable rectangle $Q=E\times F$,
+$\langle1_Q,g\rangle=0$. By \mathlib{MeasureTheory.L2.inner_def}
+in the linear-first convention, this inner product is the conjugate
+of $\int_Qg\,d(\mu\otimes\nu)$, which therefore vanishes. Let
+\[
+ \mathcal D=\Bigl\{D\in\mathcal A\otimes\mathcal B:\int_Dg\,d(\mu\otimes\nu)=0\Bigr\}.
+\]
+Then $\emptyset$ and every rectangle belong to $\mathcal D$.
+For $D\in\mathcal D$, $\int_{D^c}g=\int_{X\times Y}g-\int_Dg=0$
+since $X\times Y$ is a rectangle. For pairwise disjoint
+$D_i\in\mathcal D$, the measurable sums $\sum_{i\le n}1_{D_i}g$
+converge pointwise to $1_{\bigcup_i D_i}g$ and have absolute value
+at most $|g|$. By (B14),
+$\int_{\bigcup_i D_i}g=\lim_n\sum_{i\le n}\int_{D_i}g=0$.
+Rectangles are closed under intersections by the componentwise
+intersection formula and generate $\mathcal A\otimes\mathcal B$
+by (B6). Thus (B5) gives $\mathcal D=\mathcal A\otimes\mathcal B$.
+The integrable $g$ has zero integral on every measurable
+finite-measure set, hence is zero a.e.\ by (B15).
+Now $V^\perp=\{0\}$ and $V$ is closed in the Hilbert space above.
+By (B2), $V$ is complete and $K-\Pi_VK\in V^\perp$ for every $K$,
+so $K=\Pi_VK\in V$.
+
+Step 2 ($\sigma$-finite case). Take increasing measurable finite-measure
+exhaustions $X_n\uparrow X$, $Y_n\uparrow Y$ by taking successive finite
+unions of the two covers for $\sigma$-finiteness. Put $Z_n=X_n\times Y_n$.
+The measurable functions $|K|^2 1_{Z_n^c}$ tend to zero pointwise
+and are dominated by the integrable $|K|^2$, so (B14) gives
+$\|K-K1_{Z_n}\|_2\to0$. Given $\eta>0$, fix $n$ with this norm
+less than $\eta/2$. Write $\mu_n=\mu|_{X_n}$ and $\nu_n=\nu|_{Y_n}$
+as measures on $X$ and $Y$. Their product is
+$(\mu\otimes\nu)|_{Z_n}$ by (B15). The integral of $|K|^2$
+against this restriction is at most $\|K\|_2^2$, so Step 1 for
+the two finite measures gives a finite linear combination $P$ of
+rectangle indicators with $\|K-P\|_{L^2(\mu_n\otimes\nu_n)}<\eta/2$.
+Multiplication by $1_{Z_n}$ intersects each rectangle's two sides
+with $X_n$ and $Y_n$, so $P1_{Z_n}$ has the required finite-measure
+sides. By the restriction identity and the triangle inequality,
+\[
+ \|K-P1_{Z_n}\|_2
+ \le \|K-K1_{Z_n}\|_2+\|K-P\|_{L^2(\mu_n\otimes\nu_n)}<\eta.
+\]
+
+(iv) For $\mu(E),\nu(F)<\infty$, (B4) gives
+$\|1_{E\times F}\|_2^2=\mu(E)\nu(F)<\infty$. The formula is
+$T_{1_{E\times F}}f=1_E\int_Ff\,d\nu$. Indeed (B3) on $|f|$ and
+the real indicator $1_F$ with squared norm $\nu(F)$ gives
+$\int_F|f|\,d\nu\le \|f\|_2\nu(F)^{1/2}<\infty$.
+The range lies in $\operatorname{span}\{1_E\}$, so by the linearity
+in (i) the range for a combination of $p$ such indicators lies in
+the span of the $p$ left-side indicators. By (iii) take such
+combinations $K'_n$ with $\|K'_n-K\|_2<(n+1)^{-1}$. Then
+$\|T_{K'_n}-T_K\|\to0$ by (ii). Each $T_{K'_n}$ is compact by
+Lemma~\ref{st:operator-a:compact}(i) since it has finite rank.
+Its norm limit $T_K$ is compact by part (iv) of that lemma because
+the codomain $L^2(X,\mu)$ is complete by (B1).
+\end{proof}
+
+\begin{definition}[Integer weak-derivative Sobolev space]
+\label{st:fm009-1:weak-sobolev}
+Let $d,N\in\mathbb N$ with $d\ge1$, and let $X\subset\mathbb R^d$
+be open. Set $J=\{\alpha\in\mathbb N_0^d:|\alpha|\le N\}$, a finite
+index set since every component is at most $N$. With $dx$ the
+restriction of Borel Lebesgue volume to $X$, set
+$F=\prod_{\alpha\in J}L^2(X,dx;\mathbb C)$ with the norm
+$\|U\|_F^2=\sum_{\alpha\in J}\|U_\alpha\|_{L^2(X,dx;\mathbb C)}^2$
+(the \mathlib{PiLp} norm at exponent $2$). As in
+Definition~\ref{st:fourier:conventions}(2), (3), (5), take
+real smooth compactly supported tests on $X$, and let
+$\partial^\alpha=\partial_1^{\alpha_1}\cdots\partial_d^{\alpha_d}$
+on a test denote its classical partial derivative.
+Use as $H^N(X)$ the complex linear subspace of $F$ of tuples $U$ satisfying
+\[
+ \int_X U_\alpha\varphi\,dx
+   =(-1)^{|\alpha|}\int_X U_0\partial^\alpha\varphi\,dx
+ \quad (\alpha\in J,\ \varphi\in C_c^\infty(X;\mathbb R)).
+\]
+The test and each classical derivative are bounded and vanish
+off the compact support of the test, since differentiation is
+local. That support has finite $dx$-measure by (B30). Thus both
+test factors lie in $L^2(X,dx;\mathbb R)$. For
+$(v,\psi)=(U_\alpha,\varphi)$ or $(U_0,\partial^\alpha\varphi)$,
+the factors $|v|,|\psi|$ are nonnegative real $L^2$ functions.
+By (B3),
+\[
+ \int_X |v\psi|\,dx=\int_X |v|\,|\psi|\,dx
+ \le\|v\|_2\|\psi\|_2<\infty .
+\]
+The complex product is a.e.\ strongly measurable by continuity of
+scalar multiplication, so it is integrable by
+\mathlib{MeasureTheory.integrable_norm_iff}. The integrals are independent of
+the representatives by invariance of the Bochner integral under
+a.e.\ equality.
+Take the norm of $H^N(X)$ to be the restriction of $\|\cdot\|_F$.
+For $U\in H^N(X)$ the notation $\partial^\alpha U$ means $U_\alpha$.
+\end{definition}
+\uses{Definition~\ref{st:fourier:conventions}(1)--(3), (5)
+(measure, tests and weak derivatives);
+Remark~\ref{st:operator-a:background}, (B3), (B30)
+(integrable products and finite support measure);
+\mathlib{MeasureTheory.integrable_norm_iff};
+\mathlib{Mathlib.MeasureTheory.Integral.Bochner.Basic}
+(a.e.\ equality);
+\mathlib{PiLp.norm_sq_eq_of_L2}.}
+
+\begin{lemma}[The Sobolev tuple is a closed subspace]
+\label{st:fm009-1:weak-sobolev-closed}
+Let $d,N\in\mathbb N$ with $d\ge1$ and $X\subset\mathbb R^d$ be open.
+Use $J,F,H^N(X)$ and $dx$ from Definition~\ref{st:fm009-1:weak-sobolev}.
+Then $H^N(X)$ is a closed linear subspace of $F$. The linear map
+$H^N(X)\to L^2(X,dx;\mathbb C)$, $U\mapsto U_0$, is injective.
+Its image consists of those $u\in L^2(X,dx;\mathbb C)$ for which,
+for each $\alpha\in J$, there exists $v_\alpha\in L^2(X,dx;\mathbb C)$
+that is the weak partial derivative $\partial^\alpha u$ in the
+sense of Definition~\ref{st:fourier:conventions}(5). These derivatives
+are unique. Under this identification the norm of $u$ in $H^N(X)$
+has square $\sum_{\alpha\in J}\|v_\alpha\|_{L^2(X,dx;\mathbb C)}^2$.
+\end{lemma}
+\uses{Definitions~\ref{st:fm009-1:weak-sobolev} (tuples)
+and \ref{st:fourier:conventions}(1), (5) (measure and weak derivatives);
+Lemma~\ref{st:fourier:test-separation} (uniqueness on $X$);
+Remark~\ref{st:operator-a:background}, (B3), (B30)
+(integrable products and volume of bounded sets);
+\mathlib{Mathlib.MeasureTheory.Integral.Bochner.Basic}
+(linearity, invariance under a.e.\ equality, norm of an integral);
+\mathlib{ContinuousLinearMap.isClosed_ker}; \mathlib{isClosed_iInter}.}
+\begin{proof}
+\emph{1. Closedness.}
+Fix $\alpha\in J$ and a real test $\varphi\in C_c^\infty(X;\mathbb R)$. Let
+$L_{\alpha,\varphi}:F\to\mathbb C$ be the left side minus the
+right side of the defining identity. Integrability was verified
+in Definition~\ref{st:fm009-1:weak-sobolev}; hence linearity of the
+Bochner integral and componentwise operations make this a
+complex-linear functional. With norms restricted to $X$, the
+integral norm bound and the two real (B3) estimates of that
+definition give
+\[
+ \begin{aligned}
+ |L_{\alpha,\varphi}(U)|
+ &\le \|U_\alpha\|_2\|\varphi\|_2
+        +\|U_0\|_2\|\partial^\alpha\varphi\|_2\\
+ &\le (\|\varphi\|_2+\|\partial^\alpha\varphi\|_2)\|U\|_F.
+ \end{aligned}
+\]
+The second inequality uses
+$\|U_\beta\|_2^2\le\sum_{\gamma\in J}\|U_\gamma\|_2^2$ for $\beta=\alpha,0$.
+Applying the displayed bound to differences proves continuity.
+Use \mathlib{ContinuousLinearMap.isClosed_ker} with codomain
+$\mathbb C$ to see that the kernel is closed. The defining identities give
+$H^N(X)=\bigcap_{\alpha,\varphi}\ker L_{\alpha,\varphi}$, a linear
+subspace and closed by \mathlib{isClosed_iInter}.
+
+\emph{2. Identification by component zero.}
+For any $v\in L^2(X,dx;\mathbb C)$ and compact $K_0\subset X$,
+(B3) on $|v|$ and the real indicator of $K_0$ gives
+$\int_{K_0}|v|\,dx\le |K_0|^{1/2}\|v\|_2$, finite by (B30) since
+$K_0$ is bounded and Borel. Thus all tuple components are locally $L^1$
+for the same restricted measure as in
+Definition~\ref{st:fourier:conventions}(1), (5).
+If $U,V\in H^N(X)$ have $U_0=V_0$, subtract their identities to get
+$\int_X(U_\alpha-V_\alpha)\varphi\,dx=0$ for every real test
+and every $\alpha\in J$. Lemma~\ref{st:fourier:test-separation},
+with $\Omega=X$, $E=\mathbb C$ and local $L^1$ function
+$U_\alpha-V_\alpha$, gives $U_\alpha=V_\alpha$ a.e., hence $U=V$.
+For $U\in H^N(X)$, its defining identities give the claimed weak
+derivatives of $U_0$. Conversely, given $u$ in the stated class,
+take $U_0=u$ and choose $U_\alpha=v_\alpha$ for each nonzero
+$\alpha\in J$. All defining identities hold, including the
+identity at $\alpha=0$, where $\partial^0u=u$ by convention.
+Injectivity gives uniqueness, and
+substituting these components in $\|U\|_F^2$ gives the norm formula.
+\end{proof}
+
+\begin{corollary}[Compactness into integer Sobolev spaces]
+\label{st:operator-a:hs-derivative}
+Let $d\ge1$ be an integer and let $X\subset\mathbb R^d$ be open with
+restricted Borel Lebesgue measure $dx$. Let $(Y,\nu)$ be a
+$\sigma$-finite measure space, $N\ge1$ an integer, and take
+$K_\alpha\in L^2(X\times Y,dx\otimes\nu;\mathbb C)$ represented by kernels
+for all multi-indices $|\alpha|\le N$. Put $K=K_0$. Assume that
+for $\nu$-a.e.\ $y$ each $K_\alpha(\cdot,y)$ lies in $L^2(X)$ and
+\[
+ \int_X K_\alpha(x,y)\partial_j\varphi(x)\,dx
+ =-\int_X K_{\alpha+e_j}(x,y)\varphi(x)\,dx
+ \quad(|\alpha|<N,\ 1\le j\le d,\ \varphi\in C_c^\infty(X;\mathbb R)).
+\]
+Here $e_j$ is the $j$-th coordinate multi-index. Take $H^N(X)$
+of Definition~\ref{st:fm009-1:weak-sobolev} with its identification
+via component zero from Lemma~\ref{st:fm009-1:weak-sobolev-closed}.
+Then for $f\in L^2(Y,\nu)$,
+\[
+ \partial^\alpha(T_Kf)=T_{K_\alpha}f\quad (|\alpha|\le N),\qquad
+ \|T_Kf\|_{H^N(X)}
+ \le \left(\sum_{|\alpha|\le N}\|K_\alpha\|_{L^2(X\times Y)}^2\right)^{1/2}
+ \|f\|_{L^2(Y)} .
+\]
+The map $T_K:L^2(Y,\nu)\to H^N(X)$ is compact, as is $BT_K$ for
+every normed space $Z$ and $B\in L(H^N(X),Z)$. For $N=1$ the
+hypothesis is the slice weak-derivative identity for $K$ on $X$.
+\end{corollary}
+\uses{Theorem~\ref{sc:operator:hs}(i), (iv) (norm bound and compactness
+for each $K_\alpha$); Definition~\ref{st:operator-a:conventions}(3)
+(measurable representatives);
+Remark~\ref{st:operator-a:background}, (B3), (B4), (B15), (B30);
+\mathlib{MeasureTheory.integrable_norm_iff} (absolute integrability);
+Definition~\ref{st:fm009-1:weak-sobolev} (weak identities and norm);
+Lemmas~\ref{st:fm009-1:weak-sobolev-closed} (identification and closedness)
+and~\ref{st:operator-a:compact}(ii), (iii).}
+\begin{proof}
+Step 1 (adjacent weak derivatives). The restricted $dx$ is
+$\sigma$-finite by exhaustion with its intersections with bounded
+boxes (B30). Fix $f\in L^2(Y,\nu;\mathbb C)$ and choose a measurable
+representative. Fix $|\alpha|<N$, $1\le j\le d$ and
+$\varphi\in C^\infty_c(X;\mathbb R)$. For either test factor
+$\psi=\varphi,\partial_j\varphi$, its finite $L^2(X)$ norm was
+verified in Definition~\ref{st:fm009-1:weak-sobolev}.
+Put $\tau=dx\otimes\nu$. Both measures are s-finite by (B4).
+For the product-measurable function $h(x,y)=|\psi(x)|\,|f(y)|$,
+Tonelli (B4) gives
+\[
+ \int h^2\,d\tau
+ =\int_X|\psi(x)|^2\left(\int_Y |f(y)|^2\,d\nu(y)\right)dx
+ =\|\psi\|_2^2\|f\|_2^2<\infty .
+\]
+Apply (B3) on $(X\times Y,\tau)$ to $h$ and $|K_\gamma|$, both
+real nonnegative $L^2$ functions, for
+$(\psi,\gamma)=(\partial_j\varphi,\alpha),(\varphi,\alpha+e_j)$.
+This gives
+\begin{align*}
+ \int_{X\times Y}|K_\alpha\,\partial_j\varphi\,f|\,d\tau
+ &\le\|K_\alpha\|_{L^2(X\times Y)}\|\partial_j\varphi\|_{L^2(X)}\|f\|_{L^2(Y)},\\
+ \int_{X\times Y}|K_{\alpha+e_j}\,\varphi\,f|\,d\tau
+ &\le\|K_{\alpha+e_j}\|_{L^2(X\times Y)}\|\varphi\|_{L^2(X)}\|f\|_{L^2(Y)} .
+\end{align*}
+The two complex products are product-measurable, hence strongly
+measurable by (B15) and integrable by the finite bounds and
+\mathlib{MeasureTheory.integrable_norm_iff}. For each kernel the
+row integral against $f$ exists a.e.\ by Theorem~\ref{sc:operator:hs}(i)
+on the two $\sigma$-finite spaces. On the given full-measure set
+of $y$ the slice integrals exist by (B3) on
+$|K_\gamma(\cdot,y)|,|\psi|$ in $L^2(dx;\mathbb R)$. We may thus
+factor out $\psi(x)$ in the row integrals and $f(y)$ in the column
+integrals. Fubini (B15) and the slice identity give
+\begin{align*}
+ \int_X (T_{K_\alpha}f)\partial_j\varphi\,dx
+ &=\int_Y f(y)\int_X K_\alpha(x,y)\partial_j\varphi(x)\,dx\,d\nu(y)\\
+ &=-\int_Y f(y)\int_X K_{\alpha+e_j}(x,y)\varphi(x)\,dx\,d\nu(y)\\
+ &=-\int_X(T_{K_{\alpha+e_j}}f)\varphi\,dx .
+\end{align*}
+Step 2 (all derivatives). Write $u_\alpha=T_{K_\alpha}f$, which
+belongs to $L^2(X)$ by Theorem~\ref{sc:operator:hs}(i).
+Induct on $|\beta|\le N$ for the identity against all real tests.
+At $\beta=0$ it is $\int u_0\varphi\,dx=\int u_0\varphi\,dx$.
+For $\beta\ne0$, take the
+largest $j$ with $\beta_j>0$ and let $\alpha=\beta-e_j$. Then
+$\partial^\alpha\partial_j=\partial^\beta$ in the order of
+Definition~\ref{st:fm009-1:weak-sobolev}, since the exponents
+after $j$ are zero. Since $\partial_j\varphi$ is again a real
+smooth test supported in the support of $\varphi$, Step 1 and
+the induction identity at $\alpha$ give
+\[
+ \int_X u_\beta\varphi\,dx
+ =-\int_X u_\alpha\partial_j\varphi\,dx
+ =(-1)^{|\beta|}\int_X u_0\partial^\beta\varphi\,dx .
+\]
+Thus the tuple $\Phi f=(u_\alpha)_\alpha$ belongs to $H^N(X)$ and its component
+zero is $T_Kf$. Lemma~\ref{st:fm009-1:weak-sobolev-closed} identifies
+its components with the unique weak derivatives of this class.
+By part (i) of the kernel theorem and the tuple norm,
+\[
+ \|\Phi f\|_{H^N(X)}^2
+ =\sum_{|\alpha|\le N}\|u_\alpha\|_{L^2(X)}^2
+ \le\|f\|_{L^2(Y)}^2\sum_{|\alpha|\le N}\|K_\alpha\|_{L^2(X\times Y)}^2 .
+\]
+
+Step 3 (compactness). Each $f\mapsto u_\alpha$ is compact by
+Theorem~\ref{sc:operator:hs}(iv) applied to $K_\alpha\in L^2$.
+The injection into the $\alpha$ component of $F$, with all other
+components zero, is an isometry by the tuple norm. By
+Lemma~\ref{st:operator-a:compact}(iii) each injected
+component operator is compact. Their finite sum $\Phi$ is compact
+into $F$ by repeated application of part (ii), starting from the
+zero map, which sends every sequence to the constant sequence.
+For a bounded input sequence, take a subsequence of
+$\Phi f_n$ converging in $F$. Its limit belongs to $H^N(X)$ by
+Lemma~\ref{st:fm009-1:weak-sobolev-closed}, and convergence holds
+in its norm because it is the restricted product norm.
+Part (iii) of Lemma~\ref{st:operator-a:compact} with this map into
+$H^N(X)$ and the given bounded $B$ gives compactness of $BT_K$.
+\end{proof}

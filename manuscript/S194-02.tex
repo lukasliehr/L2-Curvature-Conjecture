@@ -1,0 +1,516 @@
+\begin{remark}[Background results for forcing products]
+\label{st:a2-spatial-forcing:background}
+\begin{enumerate}
+\item Finite-factor H\"older, the interpolation and finite-volume
+bounds, and the time factors are proved in
+Lemma~\ref{st:fm194-1:holder}.
+\item For nonnegative reals $a,b$ and real H\"older-conjugate
+exponents $p,q$, $ab\le a^p/p+b^q/q$ with real powers.
+Mathlib \mathlib{Real.young_inequality_of_nonneg}.
+For the estimate with $\varepsilon x^{14/13}$ and $y^{14}$,
+use Lemma~\ref{st:xb-194:scaled-young}.
+\item Proposition~\ref{sc:coarea:polar}
+gives round area $4\pi$, the polar formula with Jacobian
+$\lambda^2$ for nonnegative Borel or absolutely integrable complex
+Borel inputs, and measurability of the nonnegative section integrals.
+\item Let $(X,\mu)$ and $(Y,\nu)$ be $\sigma$-finite measured
+spaces with separable $L^2(Y,\nu;\mathbb R)$, and let $E$ be
+a separable real or complex Hilbert space. For jointly measurable
+$F:X\times Y\to E$, the map of $L^2(Y,\nu;E)$ slice classes on
+$X$, with value zero where the slice has infinite norm, is strongly
+measurable. Conversely an a.e.\ strongly measurable map
+$X\to L^2(Y,\nu;E)$ has a jointly measurable representative of
+its slice classes for $\mu$-a.e.\ $x$. Both are proved in
+Lemma~\ref{st:fourier:product-L2}. The scalar $L^2$ spaces on
+the $\sigma$-finite Borel coordinate domains used here are separable
+by Lemma~\ref{st:fm193-1:borel-l2}.
+
+For any measure and any function $H$ into a real normed space,
+$\|\int H\|\le\int\|H\|$ for mathlib's total Bochner integral.
+Mathlib \mathlib{MeasureTheory.norm_integral_le_integral_norm}.
+
+Write $N_p(f;\mu)$ for mathlib's extended seminorm
+\mathlib{MeasureTheory.eLpNorm}, with $p\in[0,\infty]$.
+For two a.e.\ strongly measurable maps into a topological
+extended-seminormed additive monoid with continuous addition,
+and $1\le p\le\infty$,
+\[
+ N_p(f+g;\mu)\le N_p(f;\mu)+N_p(g;\mu).
+\]
+Mathlib \mathlib{MeasureTheory.eLpNorm_add_le}.
+For maps $f,g$ into possibly different normed additive commutative
+groups, if $f$ is a.e.\ strongly measurable and $\|f\|\le\|g\|$
+$\mu$-a.e., then $N_p(f;\mu)\le N_p(g;\mu)$ for $p\in[0,\infty]$.
+Mathlib \mathlib{MeasureTheory.eLpNorm_mono_ae}.
+The resulting triangle inequality for finite mixed norms on the
+weighted Borel cuts is proved in Lemma~\ref{st:xb-194:mixed-triangle}.
+
+For a family of normed additive commutative groups $(E_i)_{i\in I}$,
+a nonzero exponent $p\in[0,\infty]$ and $a\in\ell^p(I;E_i)$,
+one has $\|a_i\|\le\|a\|_{\ell^p}$ for every $i\in I$.
+Mathlib \mathlib{lp.norm_apply_le_norm}, used here at $p=2$
+with the scalar square sum of Definition~\ref{st:sequence:conventions}(2).
+\item The ordered product rule on smooth functions is proved in
+Lemma~\ref{st:fm194-1:ordered-leibniz}.
+\item Let $(X,\mu)$ and $(Y,\nu)$ be measure spaces. An s-finite
+measure is a countable sum of finite measures
+(\mathlib{MeasureTheory.SFinite}).
+Every $\sigma$-finite measure is s-finite by
+the $\sigma$-finite instance in
+\mathlib{Mathlib.MeasureTheory.Measure.Typeclasses.SFinite}.
+If $\nu$ is s-finite and $f:X\times Y\to[0,\infty]$ is
+$(\mu\otimes\nu)$-a.e.\ measurable, then
+\[
+ \int_{X\times Y} f\,d(\mu\otimes\nu)
+   =\int_X\left(\int_Y f(x,y)\,d\nu(y)\right)d\mu(x)
+\]
+for the extended nonnegative integrals. Mathlib
+\mathlib{MeasureTheory.lintegral_prod}.
+With $\mu$ also s-finite, the product integral equals the
+iterated integral in the reverse order by
+\mathlib{MeasureTheory.lintegral_prod_symm}.
+For a jointly measurable $f$, the inner section integral is measurable
+in the remaining variable when the inner measure is s-finite.
+Mathlib \mathlib{Measurable.lintegral_prod_right'} and
+\mathlib{Measurable.lintegral_prod_left'}.
+
+If both measures are s-finite and $F$ into a real normed space
+is Bochner integrable for $\mu\otimes\nu$, then its Bochner
+integral equals both iterated Bochner integrals. For almost
+every value of the outer variable the section is integrable.
+Mathlib \mathlib{MeasureTheory.integral_prod},
+\mathlib{MeasureTheory.integral_prod_symm},
+\mathlib{MeasureTheory.Integrable.prod_right_ae} and
+\mathlib{MeasureTheory.Integrable.prod_left_ae}.
+Use the total integral, zero on nonintegrable sections by
+\mathlib{MeasureTheory.integral_undef}.
+
+For $\sigma$-finite $\mu,\nu$ and product-measurable
+$Q:X\times Y\to\mathbb C$, the map
+$x\mapsto\int_Y Q(x,y)\,d\nu(y)$ is measurable even without
+product integrability, with value zero at each nonintegrable
+section. This is Remark~\ref{st:homrestart:oriented-atoms:background}(O2).
+It also applies with the variables exchanged by composing $Q$
+with the measurable factor swap.
+For integrable maps into real Banach spaces, bounded real-linear
+maps to real Banach spaces commute with the integral by
+\mathlib{ContinuousLinearMap.integral_comp_comm}. This includes
+complex spaces by restriction of scalars. The real and complex
+Bochner $L^2$ spaces used here are complete by (O5) of that remark.
+
+\item Let $U\subseteq\mathbb R\times\mathbb R^3$ be open,
+$F:U\to\mathbb R$ smooth, and $(\tau_*,x_*)\in U$ satisfy
+$F(\tau_*,x_*)=0$ and $\partial_\tau F(\tau_*,x_*)\ne0$.
+On a product of open neighborhoods of $\tau_*$ and $x_*$
+contained in $U$, $F(\tau,x)=0$ exactly when $\tau=s(x)$
+for a unique smooth map $s$ from the spatial neighborhood
+to the time neighborhood, with $s(x_*)=\tau_*$.
+This is Lemma~\ref{st:xb-057:scalar-implicit} with $m=3$ applied
+to $(x,\tau)\mapsto F(\tau,x)$ on the swapped open domain.
+\item Measurability and monotonicity of slice restrictions and
+bounded linearity of $L^2$ restriction are proved in
+Lemma~\ref{st:fm194-1:restricted-norms}.
+\item A strongly measurable map into a metric space with its
+Borel structure is measurable by
+\mathlib{MeasureTheory.StronglyMeasurable.measurable}.
+On a measurable source, composition of a strongly measurable
+map into a topological space with a continuous map into another
+topological space is strongly measurable.
+Mathlib \mathlib{Continuous.comp_stronglyMeasurable}.
+For a fixed source measure the corresponding a.e.\ strong
+measurability implication is mathlib
+\mathlib{Continuous.comp_aestronglyMeasurable}.
+If $A$ is a measurable subset and $f,g$ are strongly measurable
+maps on the whole source into the same topological space, the
+map equal to $f$ on $A$ and $g$ on its complement is strongly
+measurable. Mathlib \mathlib{MeasureTheory.StronglyMeasurable.piecewise}.
+\item Let $\mu$ be a measure on a space with a measurable negation.
+If $\mu$ has the instance
+\linebreak[4]\mathlib{MeasureTheory.Measure.IsNegInvariant},
+then negation preserves $\mu$. Mathlib
+\linebreak[4]\mathlib{MeasureTheory.Measure.measurePreserving_neg}.
+Reflection of the real line with Borel Lebesgue measure is
+measure-preserving by Lemma~\ref{st:fm190-1:measure-transport}.
+For a measurable map $S:X\to Y$ of measurable spaces, a measure
+$\mu$ on $X$, and a measurable $g:Y\to[0,\infty]$,
+\[
+ \int_Y g\,d(S_*\mu)=\int_X g\circ S\,d\mu
+\]
+for the extended nonnegative integral. Mathlib
+\mathlib{MeasureTheory.lintegral_map}.
+\item For $R>0$ the open and closed Euclidean balls of radius
+$R$ about $0$ in $\mathbb R^3$ have Lebesgue volume $4\pi R^3/3$
+by \linebreak[4]\mathlib{EuclideanSpace.volume_ball_fin_three}
+and \linebreak[4]
+\mathlib{EuclideanSpace.volume_closedBall_fin_three}.
+\end{enumerate}
+\end{remark}
+\uses{Lemmas~\ref{st:fm194-1:holder}, \ref{st:fm194-1:ordered-leibniz}
+and~\ref{st:fm194-1:restricted-norms} (analytic and algebraic rules).
+Proposition~\ref{sc:coarea:polar} (polar integration).
+Lemmas~\ref{st:fourier:product-L2} and~\ref{st:fm193-1:borel-l2}
+(product measurability and separability).
+Definition~\ref{st:sequence:conventions}(2) (square sums).
+Remark~\ref{st:homrestart:oriented-atoms:background}(O2),(O5)
+(complex section integrals and completeness).
+Lemmas~\ref{st:xb-057:scalar-implicit}
+and~\ref{st:fm190-1:measure-transport} (graph and reflection).
+Lemmas~\ref{st:xb-194:scaled-young}
+and~\ref{st:xb-194:mixed-triangle} (derived forms).}
+
+\begin{lemma}[Scaled Young inequality for the forcing estimate]
+\label{st:xb-194:scaled-young}
+Let $x,y,\varepsilon$ be real with $x,y\ge0$ and $\varepsilon>0$.
+Set $p=14/13$, $q=14$ and $t=(p\varepsilon)^{1/p}$.
+Then $xy\le\varepsilon x^p+(t^{-q}/q)y^{14}$.
+\end{lemma}
+\uses{\mathlib{Real.young_inequality_of_nonneg},
+\mathlib{Real.holderConjugate_iff} (Young and the exponent condition).
+\mathlib{Real.rpow_pos_of_pos}, \mathlib{Real.rpow_inv_rpow},
+\mathlib{Real.mul_rpow}, \mathlib{Real.inv_rpow},
+\mathlib{Real.rpow_neg}, \mathlib{Real.rpow_natCast} (real powers).}
+\begin{proof}
+Here $1<p$ and $p^{-1}+q^{-1}=13/14+1/14=1$, so $p,q$
+are H\"older conjugates. Since $p\varepsilon>0$, the positive-base
+power gives $t>0$ and $t^p=p\varepsilon$. Both $tx$ and
+$t^{-1}y$ are nonnegative, so Young gives
+\[
+ xy=(tx)(t^{-1}y)
+ \le \frac{(tx)^p}{p}+\frac{(t^{-1}y)^q}{q}
+ =\frac{t^p}{p}x^p+\frac{t^{-q}}q y^q.
+\]
+Use the product rule for powers of nonnegative bases, including
+$x=0$ and $y=0$. The inverse-power and negative-power identities
+apply at the positive base $t$. Substituting $t^p=p\varepsilon$
+and the natural power $y^{14}=y^q$ proves the claim.
+\end{proof}
+
+\begin{lemma}[Triangle inequality on weighted Borel cuts]
+\label{st:xb-194:mixed-triangle}
+Let $J\subseteq\mathbb R$, $U\subseteq\mathbb R^d$ and
+$D\subseteq J\times U$ be Borel sets, and let
+$\rho:J\times U\to(0,\infty)$ be Borel.
+Use restricted Lebesgue time measure on $J$ and
+$d\mu_\tau=\rho(\tau,\cdot)dx$ on $D_\tau$.
+For $1\le q,r\le\infty$ and a Borel map $H:D\to\mathbb R^n$ use
+Euclidean length and write
+\[
+ A_H(\tau)=\|H(\tau,\cdot)\|_{L^q(D_\tau,\mu_\tau)},\qquad
+ \|H\|_{r,q}=\|A_H\|_{L^r(J,d\tau)}.
+\]
+These are extended norms, using the essential supremum at exponent
+$\infty$. If $F_1,\ldots,F_k$ are such maps with finite mixed norms,
+where $k\ge0$ is an integer, then
+$\|\sum_{j=1}^k F_j\|_{r,q}\le\sum_{j=1}^k\|F_j\|_{r,q}$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm194-1:restricted-norms} (section measurability).
+\mathlib{Measurable.aestronglyMeasurable} (Borel maps into Euclidean spaces).
+\newline\mathlib{MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal},
+\newline\mathlib{MeasureTheory.eLpNorm_exponent_top} (extended norms).
+\mathlib{MeasureTheory.eLpNorm_add_le},
+\mathlib{MeasureTheory.eLpNorm_mono_ae} (triangle and monotonicity).
+\mathlib{MeasureTheory.ae_lt_top} (finite representatives).}
+\begin{proof}
+For each Borel $H$ in the claim and for all finite sums of such maps,
+extend $H$ by zero from $D$ to $J\times U$. The preimage of a Borel
+set is its relative preimage in $D$, together with the complement of
+$D$ if the set contains zero. Thus the extension is Borel.
+Lemma~\ref{st:fm194-1:restricted-norms} gives measurability of $A_H$.
+The cited finite-exponent and top-exponent formulas identify the
+slice norms with \mathlib{MeasureTheory.eLpNorm} at $q$: each
+slice is Borel in a Euclidean space and is a.e.\ strongly measurable
+for the slice measure by the cited measurability declaration.
+
+For two summands $F,G$ the slice triangle inequality gives
+$A_{F+G}\le A_F+A_G$ at every $\tau$. The finite mixed norms
+give that $A_F,A_G<\infty$ a.e.\ on $J$. Indeed, if $r<\infty$,
+their $r$th powers are measurable with finite nonnegative integral,
+so the cited finiteness declaration applies. If $r=\infty$,
+each set on which a slice norm exceeds its finite essential supremum
+plus $1/n$ has measure zero, and their union contains the
+infinite-norm set. Hence on the Borel full-measure set
+$J_*=\{A_F<\infty,\ A_G<\infty\}$ all three slice norms are finite.
+Let $a,b,c:J\to\mathbb R$ be their values on $J_*$ in the order
+$F,G,F+G$, and zero on $J\setminus J_*$. They are Borel since the
+finite-value identification $[0,\infty)\hookrightarrow[0,\infty]$
+is a homeomorphism onto its image. They are nonnegative and
+$c\le a+b$ everywhere. The real-valued $c$ is a.e.\ strongly
+measurable by \mathlib{Measurable.aestronglyMeasurable}. The four
+Borel real functions $a,b,c,a+b$ have outer $L^r$ norms given by
+the same cited finite- and top-exponent formulas. Monotonicity
+with $f=c$ and $g=a+b$, followed by the triangle inequality
+for $a,b$, gives
+\[
+ \|c\|_{L^r(J)}\le \|a+b\|_{L^r(J)}
+              \le \|a\|_{L^r(J)}+\|b\|_{L^r(J)}.
+\]
+The identifications $\|a\|_{L^r(J)}=\|F\|_{r,q}$,
+$\|b\|_{L^r(J)}=\|G\|_{r,q}$ and $\|c\|_{L^r(J)}=\|F+G\|_{r,q}$
+follow from equality a.e.\ of the slice norms and their representatives.
+For $r<\infty$ their $r$th powers have the same extended integrals.
+For $r=\infty$ their superlevel sets have the same measures.
+This also proves finiteness for the sum. The empty sum has
+norm zero, and induction using the binary bound on each finite
+partial sum gives the result for all $k$.
+\end{proof}
+
+\begin{lemma}[Products on slices and in time]\label{st:fm194-1:holder}
+Let $(Y,\mu)$ be a $\sigma$-finite measure space and $k\ge1$ an
+integer. For measurable scalar factors $f_1,\ldots,f_k$ with
+finite $L^{p_i}(\mu)$ norms, $1\le p_i,q\le\infty$ with
+$1/q=\sum_i1/p_i$ (where $1/\infty=0$),
+\[
+ \Bigl\|\prod_i f_i\Bigr\|_q\le\prod_i\|f_i\|_{p_i}.
+\]
+This applies to the product of lengths of finite arrays.
+If $f\in L^2\cap L^6$, $2<q<6$, and
+$1/q=\theta/2+(1-\theta)/6$, then
+$\|f\|_q\le\|f\|_2^\theta\|f\|_6^{1-\theta}$.
+At $q=2,6$ use the corresponding norm itself. If $1\le q<p\le\infty$
+and $\mu(Y)=V<\infty$, then
+$\|f\|_q\le V^{1/q-1/p}\|f\|_p$ for $f\in L^p$.
+In particular $q=21/4,p=6$ has exponent $1/42$.
+On a Lebesgue measurable time set of measure $v<\infty$ the
+$L^1$ norm of a scalar is at most $v$ times its $L^\infty$ norm
+or $\sqrt v$ times its $L^2$ norm, for finite input norm.
+\end{lemma}
+\uses{Two-factor H\"older in mathlib
+\newline\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}
+and the finite-exponent seminorm formula
+\newline\mathlib{MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal}.}
+\begin{proof}
+For two real factors apply the cited product bound with real
+multiplication and constant $1$, using $|ab|=|a||b|$.
+For complex factors apply the real result to their lengths.
+Measurability of both factors gives a.e.\ strong
+measurability in the scalar range. The reciprocal relation is the
+H\"older triple, including exponent $\infty$. For $k=1$ the result
+is equality. For $k>1$ define $r$ by $1/r=\sum_{i<k}1/p_i$.
+The sum is at most $1$, so $r\in[1,\infty]$. The induction
+hypothesis gives a finite $L^r$ norm of the first $k-1$ factors;
+apply the two-factor bound to their product and $f_k$.
+
+To interpolate take $|f|^\theta$ and $|f|^{1-\theta}$
+with exponents $2/\theta$ and $6/(1-\theta)$. The defining integrals
+give their norms $\|f\|_2^\theta$ and $\|f\|_6^{1-\theta}$.
+For finite-volume comparison with $V>0$, take the second factor
+to be $1$ with exponent $r=1/(1/q-1/p)$, so its norm is $V^{1/r}$.
+If $V=0$, both norms of $f$ are zero in the measured space.
+This also gives the time statements with $(q,p)=(1,\infty)$ and
+$(1,2)$, including $v=0$.
+\end{proof}
+
+\begin{lemma}[Ordered product rule]\label{st:fm194-1:ordered-leibniz}
+Let $X_1,\ldots,X_n$ be smooth real vector fields on an open
+smooth manifold, $n\ge0$, and $g_1,\ldots,g_k$ smooth real functions,
+$k\ge1$. For a subset $A\subseteq\{1,\ldots,n\}$ let $X_A$ be
+the product of those operators in increasing position order,
+with $X_\varnothing$ the identity. Then
+\[
+ X_1\cdots X_n\Bigl(\prod_{j=1}^k g_j\Bigr)
+  =\sum_{\sigma:\{1,\ldots,n\}\to\{1,\ldots,k\}}
+                  \prod_{j=1}^k X_{\sigma^{-1}(j)}g_j .
+\]
+The rule holds entrywise under constant multilinear contractions.
+\end{lemma}
+\uses{\mathlib{HasFDerivAt.mul} (scalar product rule in a chart).}
+\begin{proof}
+Evaluate the derivative of a binary product on the tangent vector
+$X_x$ in a chart at $x$. This gives
+$X(fg)=(Xf)g+f(Xg)$. Induction on $k$ applies this binary rule
+to the first factor and the product of the other $k-1$ factors:
+the first term assigns $X$ to position $1$, and the second term
+gives one assignment to each position $2,\ldots,k$ by induction.
+The asserted word formula has one summand when $n=0$, from the
+empty assignment. For $n>0$, apply the induction hypothesis to
+positions $2,\ldots,n$, then use the one-letter rule just proved
+for $X_1$. Assigning position $1$ to $j$ places it first in
+$\sigma^{-1}(j)$ and gives each full assignment exactly once.
+A constant multilinear contraction is a finite linear combination
+of products of scalar entries. Apply the formula to each product.
+\end{proof}
+
+\begin{lemma}[Measurable restrictions]\label{st:fm194-1:restricted-norms}
+Let $J\subseteq\mathbb R$ and $U\subseteq\mathbb R^d$ be Borel,
+let $D\subseteq J\times U$ be Borel, and let
+$\rho:J\times U\to(0,\infty)$ be Borel.
+For a Borel function $f$ on $J\times U$ into a finite-dimensional
+Euclidean space, the map
+$\tau\mapsto\|f(\tau,\cdot)\|_{L^q(D_\tau,\rho(\tau,\cdot)dx)}$
+is measurable with values in $[0,\infty]$ for $1\le q\le\infty$.
+Slice norms and then time $L^r$ norms decrease under Borel
+restriction, for $1\le r\le\infty$.
+On any measured space, restriction to a measurable subset induces
+a linear map on $L^2$ of norm at most one. For a Bochner-integrable
+$L^2$-valued map, this restriction commutes with its integral.
+\end{lemma}
+\uses{Measurable sections in mathlib.
+\newline\mathlib{Measurable.lintegral_prod_right}.
+\newline Bochner integration and bounded linear maps.
+\newline\mathlib{ContinuousLinearMap.integral_comp_comm}.}
+\begin{proof}
+For finite $q$ integrate
+$\mathbf1_D(\tau,x)\rho(\tau,x)|f(\tau,x)|^q$ against $dx$.
+It is nonnegative Borel, and $dx$ on $U$ is $\sigma$-finite,
+so the resulting time function is measurable. Take the positive
+$1/q$ power. For $q=\infty$ and a rational $c\ge0$ use the set
+$D\cap\{|f|>c\}$ in place of $D$ and integrate its indicator
+against $\rho(\tau,\cdot)dx$. The essential supremum is greater
+than $c$ exactly when this integral is positive. For the reverse
+direction of this equivalence write
+$\{|f|>c\}=\bigcup_{n\ge1}\{|f|>c+1/n\}$.
+A set of positive measure in this union implies at least one of
+the latter sets has positive measure. The rational superlevels
+therefore prove measurability, with norm zero on empty sections.
+Restriction lowers each nonnegative integral and each essential
+supremum; applying the same observation to time gives monotonicity.
+
+A null set in the original measure is null in the restricted
+measure, so restriction is well-defined on $L^2$ classes. It is
+linear, and its norm bound follows from
+$\int_D|f|^2\le\int|f|^2$. Equivalently, on the full domain,
+multiplication by $\mathbf1_D$ is the restriction followed by
+extension by zero, an isometry on the restricted space.
+The resulting bounded linear map preserves $L^2$ limits.
+Its commutation with a Bochner integral follows from the cited
+declaration applied to the integrable $L^2$-valued map.
+\end{proof}
+
+\begin{lemma}[Rows with undifferentiated coefficients]\label{st:spatial-forcing:p-zero}
+Fix $m\ge2$ and the uniform geometric, coefficient and auxiliary
+constants of Definitions~\ref{st:spatial-forcing:setting}
+and~\ref{st:fm194-1:coefficient-input}. There are constants
+$C$ depending only on the fixed constants and $C_m$ depending
+only on them and on $m$, with the following property.
+Give the coefficient data of Definition~\ref{st:fm194-1:coefficient-input}.
+Assume $\mathsf S_m,\mathcal X_m<\infty$ and, for (c) alone,
+$(\mathrm{Aux}_m)$ of Definition~\ref{st:spatial-forcing:setting}(5).
+Use the Euclidean square-sum length for the array
+$\Gamma=(\Gamma_{ji}{}^h)_{j,i,h=1}^3$.
+For every indicated word and $1\le i\le3$ the following bounds hold.
+\begin{enumerate}
+\item[(a)] (Temporal rotation.) For every entry $c$ of $A_0$ and every word $I'$ with $|I'|=m-1$,
+\[
+ \|c\;T(d_{I'}r)\|_{L^1_tL^2_x(\Omega)}\le\ell_0^{1/2}\|A_0\|_{L^2_tL^\infty_x(\Omega)}\sup_s\|T(d_{I'}r)\|_{L^2(\Omega_s)}\le C\eta\,\ell_0^{1/2}\mathsf S_m .
+\]
+\item[(b)] (Acceleration.) For $|J|=m-2$,
+\[
+ \|a_i\,\Delta(d_Jr)\|_{L^1_tL^2_x(\Omega)}\le\ell_0\|a\|_{L^\infty(\Omega)}\sup_s\|\Delta(d_Jr)\|_{L^2(\Omega_s)}\le C\eta\,\ell_0\bigl(\mathsf S_m+\|\Gamma\|_{L^\infty(\Omega)}\mathsf S_{m-1}\bigr).
+\]
+\item[(c)] (Low contracted rows.) With $\mathsf P^{\mathrm{low}}_m$ as in Lemma~\ref{st:spatial-forcing:contracted-rows},
+\[
+ \|A_jd_j(d^{m-1}r)\|_{L^1_tL^2_x(\Omega)}+\sum_{\beta=0}^3\|A_jd_j(e_\beta d^{m-2}r)\|_{L^1_tL^2_x(\Omega)}\le C_m\eta\,\ell_0^{1/2}\bigl(\mathcal X_m+\mathsf S_m+\mathsf P^{\mathrm{low}}_m+\mathfrak D_1\mathsf S_{m-1}\bigr).
+\]
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:fm194-1:coefficient-input}(D2)--(D3)
+(coefficient and remainder data);
+Lemma~\ref{st:spatial-forcing:temporal} (low coefficients);
+Lemmas~\ref{st:spatial-forcing:contracted-rows}
+(contracted rows and receiver norms),
+\ref{st:spatial-forcing:reference}(ii)--(iii)
+(remainder and connection bounds);
+Lemma~\ref{st:geometry:splitting} (leaf connection);
+Definition~\ref{st:geometry:tensor-derivative} (leaf Hessian);
+Definition~\ref{st:spatial-forcing:setting}(2)--(5),(7)--(8)
+(domains, measures and budgets);
+Remark~\ref{st:a2-spatial-forcing:background}(1),(4)
+(H\"older and triangle inequality);
+Lemma~\ref{st:fd194-1:measure} (slice bounds and time conversion).}
+\begin{proof}
+The supplied coefficient data are those of this comparison,
+so (D2) and (D3) and their consequences measure all arrays
+on the same $\Omega$ as the scalar budgets. The smooth
+coefficients and receivers are Borel there, with finite slice
+norms by compactness and the slice volume bound. Apply
+Lemma~\ref{st:fd194-1:measure} with $\ell=\ell_0$ to these arrays
+for slice measurability and to transfer any finite $dV$ essential
+bound to almost every cut.
+
+\textup{(a)} For the fixed entry $c$ of $A_0$,
+$|c|\le|A_0|$ by the square-sum convention. The Borel lengths
+$|A_0|$ and $|Tr_{I'}|$ have finite slice $L^\infty$ and $L^2$
+norms, respectively. On each finite-measure cut, item (1) with
+$(p_1,p_2,q)=(\infty,2,2)$ bounds the product norm by
+$\|A_0(\tau)\|_\infty\|Tr_{I'}(\tau)\|_2$.
+Take the essential time supremum of the second factor.
+The first factor has finite time $L^2$ norm by (D3), and
+$I_0$ has Lebesgue measure $\ell_0$. Apply the time
+$L^2$ to $L^1$ bound of item (1) to get $\ell_0^{1/2}$.
+The receiver supremum is at most $\mathsf S_m$
+because $|I'|=m-1$. Apply
+\eqref{repair:spatial-forcing:temporal-low} to the supplied
+(D3) data for the low $A_0$ bound.
+
+\textup{(b)} Each reference leaf is a smooth spacelike embedded
+hypersurface with unit normal $T$ by the setting. Applying
+Lemma~\ref{st:geometry:splitting} to its smooth tangent fields
+$e_j$ and using (2) gives $\nabla_{e_j}e_j=\sum_h\Gamma_{jj}{}^h e_h$.
+Trace the leaf Hessian of each smooth entry of $r_J$ over this
+orthonormal spatial frame to obtain
+\[
+ \Delta r_J=\sum_j e_jr_{(j,J)}-\sum_{j,h}\Gamma_{jj}{}^h e_hr_J .
+\]
+The sum of the time suprema of $\|e_jr_{(j,J)}\|_2$ is at
+most $\mathsf S_m$, because the words $(j,J)$ have length
+$m-1$ and are distinct. Also
+$\operatorname*{ess\,sup}_\tau\sum_h\|e_hr_J\|_2
+\le\mathsf S_{m-1}$ because $|J|=m-2$.
+By Lemma~\ref{st:spatial-forcing:reference}(iii) at order
+zero and the matrix entry convention in (2), $\Gamma$ has
+finite $dV$ essential supremum. The measure lemma gives
+$\|\Gamma(\tau)\|_\infty\le\|\Gamma\|_{L^\infty(\Omega)}$
+for almost every $\tau$. Apply item (4) for the slice $L^2$
+triangle inequality to the finite sum and item (1) with exponents
+$\infty,2$ to each connection entry times $e_h r_J$.
+All the factors have finite norms on the cut in these exponents
+by smoothness and finite volume. Using
+$|\Gamma_{jj}{}^h|\le|\Gamma|$ and summing the three choices of $j$ gives
+\[
+ \operatorname*{ess\,sup}_\tau\|\Delta r_J\|_2
+ \le \mathsf S_m+3\|\Gamma\|_{L^\infty(\Omega)}\mathsf S_{m-1}.
+\]
+Use item (1) with the same spatial exponents on $a_i\Delta r_J$
+with the slice bound
+$\|a_i(\tau)\|_\infty\le\|a\|_{L^\infty(\Omega)}$ almost
+everywhere by the measure lemma. The time $L^1$ bound of
+item (1) for the measurable, essentially bounded slice norm
+then gives the factor $\ell_0$. The bound
+for $a$ is \eqref{repair:spatial-forcing:temporal-low}.
+
+\textup{(c)} In every application of
+Lemma~\ref{st:spatial-forcing:contracted-rows}, take the empty
+coefficient word, so $p=0$, $s=m$ and the required
+$\mathsf S_s,\mathcal X_s$ are finite by hypothesis.
+For each fixed receiver word of length $m-1$ in the first
+contracted array, use case (c) of
+Lemma~\ref{st:spatial-forcing:contracted-rows} with $p=0,q=m-1$.
+For each word of length $m-2$ in the other arrays use case (a)
+at $p=0,q=m-2$ for $\beta=1,2,3$. For $\beta=0$, use (b)
+at that order with the supplied $(\mathrm{Aux}_m)$.
+The coefficient data are those of this comparison and the
+empty coefficient word is allowed in all three cases.
+In the table of that lemma,
+each $F_m$ is at most $\mathcal X_m+\mathsf P^{\rm low}_m$,
+and each $G_m$ is at most $\mathsf S_m+\mathfrak D_1\mathsf S_{m-1}$.
+Here $\mathsf S_{m-1}\le\mathsf S_m$ by inclusion of the word
+sums in (5). The bounds are finite by $(\mathrm{Aux}_m)$, (7)
+and the assumed finiteness of $\mathsf S_m,\mathcal X_m$.
+The profile factor obeys $\mathfrak D_0\le K_{\rm low}\eta$,
+and the remainder factor is at most $\sqrt{\Lambda}K_0\eta^2$
+by Lemma~\ref{st:spatial-forcing:reference}(ii) and $n_+\le\Lambda$.
+For each resulting contracted array $f$,
+\[
+ \|f\|_{L^1_tL^2_x}\le\ell_0^{1/2}\Lambda^{1/2}\|f\|_{L^2(\Omega)}
+\]
+by the same measure lemma applied to its finite $L^2(dV)$ norm.
+For each array, the square root of the sum of the squared
+word-slot lengths is at most the sum of those lengths.
+Spatial $L^2$ monotonicity and the triangle inequality in
+item (4), followed by integration in time, bound the mixed
+norm of the array by the sum of its word-slot bounds. There
+are $3^{m-1}$ slots for the first array and $3^{m-2}$ for
+each $\beta$ in the other array. Absorb the finite count
+$3^{m-1}+4\cdot3^{m-2}$ into $C_m$ and use $\eta^2\le\eta$
+to obtain (c).
+\end{proof}

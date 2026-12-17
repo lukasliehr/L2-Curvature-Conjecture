@@ -1,0 +1,268 @@
+\section{Low frequencies in the Strichartz argument}
+\label{repair:low:section}
+
+The estimates below identify the low block of \eqref{KRS:kyoto3}
+with the sum over negative dyadic indices and give its $L^2_tL^7$
+and bilinear null-form bounds. The single-band inputs come
+from the phase estimates of Definition~\ref{st:strichartz-energy-bridge:inputs}
+and (ST). The parametrix and all norm
+conventions are those of Definition~\ref{st:strichartz:setting}.
+
+\begin{lemma}[Radial moments on a bounded frequency ball]
+\label{st:fm153-1:radial-moments}
+Put $\lambda(\xi)=|\xi|$ on $\mathbb R^3$, with Lebesgue measure
+$d\xi$, and $B_R^*=\{\xi:0<\lambda(\xi)\le R\}$ for $R>0$.
+For $s\in\{-2,0,2,4\}$ one has
+\[
+ \int_{B_R^*}\lambda^s\,d\xi=\frac{4\pi R^{s+3}}{s+3}.
+\]
+All four integrals are finite.
+\end{lemma}
+\uses{Proposition~\ref{sc:coarea:polar} (nonnegative Borel formula,
+measurability of the angular integral, and sphere area).
+\mathlib{ContinuousOn.measurable_piecewise} and
+\mathlib{Measurable.ennreal_ofReal} (Borel zero extension and lift).
+\mathlib{Mathlib.MeasureTheory.Integral.Lebesgue.Basic} (constant and indicator
+integrals).
+\mathlib{ENNReal.ofReal_mul} and \mathlib{ENNReal.toReal_ofReal}
+(arithmetic of the lift).
+\mathlib{Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic}
+(integrability of continuous functions, restriction to $(0,R]$, and
+constant factors), and \mathlib{integral_pow} (natural powers).
+\par\noindent
+\mathlib{MeasureTheory.ofReal_integral_eq_lintegral_ofReal}
+and \mathlib{MeasureTheory.integral_toReal} (conversion of integrals).
+\par\noindent
+\mathlib{Measurable.aestronglyMeasurable} (strong measurability).
+\par\noindent
+\mathlib{MeasureTheory.hasFiniteIntegral_iff_ofReal} (integrability).
+\par\noindent
+\mathlib{MeasureTheory.integral_indicator} (restriction to $B_R^*$).}
+\begin{proof}
+Fix $s$ as in the statement and put $k=s+2\in\{0,2,4,6\}$, using
+$k$ as a natural exponent. Write $J=(0,R]$. The set
+$B_R^*=\lambda^{-1}(J)$ is Borel by continuity of $\lambda$.
+Let $g:\mathbb R^3\to\mathbb R$ equal $\lambda^s$ on $B_R^*$ and
+zero elsewhere. On $B_R^*$ the power is $\lambda^k/\lambda^2$,
+continuous there since $\lambda>0$. The constant zero is continuous
+on the complement. Thus $g$ is Borel by
+\mathlib{ContinuousOn.measurable_piecewise}, and $g\ge0$.
+Write $\operatorname{ofReal}$ and $\operatorname{toReal}$ for the
+mathlib maps between $\mathbb R$ and $[0,\infty]$. The lift
+$F=\operatorname{ofReal}\circ g$ is Borel by
+\mathlib{Measurable.ennreal_ofReal} and is finite everywhere.
+
+Apply the nonnegative formula of Proposition~\ref{sc:coarea:polar}
+to $F$, using Lebesgue measure $dr$ on positive radii and the
+induced Euclidean measure $d\omega$ on the unit sphere. Write $\int^-$ for
+the extended nonnegative integral. For $r>0$ and
+$\omega\in\mathbb S^2$ one has $\lambda(r\omega)=r$. Consequently
+the integrand $F(r\omega)r^2$ is constant in $\omega$, equal to
+$\operatorname{ofReal}(r^k)$ on $J$ and zero for $r>R$, using
+\mathlib{ENNReal.ofReal_mul} with nonnegative factors. The proposition
+gives a Borel angular integral in $r$. By the constant integral
+formula and the sphere mass $4\pi$, this integral is
+$\operatorname{ofReal}(4\pi r^k)$ on $J$ and zero for $r>R$.
+The indicator integral formula on the Borel set $J$ gives
+\[
+ \int_{\mathbb R^3}^{-} F(\xi)\,d\xi
+   =\int_J^{-} \operatorname{ofReal}(4\pi r^k)\,dr .
+\]
+
+The polynomial $r\mapsto 4\pi r^k$ is continuous on $\mathbb R$,
+hence interval integrable on $[0,R]$ and integrable for Lebesgue
+measure restricted to $J$. On $J$ it is nonnegative.
+
+By \mathlib{MeasureTheory.ofReal_integral_eq_lintegral_ofReal}
+for this restricted measure,
+\[
+ \int_J^{-}\operatorname{ofReal}(4\pi r^k)\,dr
+  =\operatorname{ofReal}\!\left(\int_J 4\pi r^k\,dr\right).
+\]
+Since $0<R$, the real set integral is the interval integral.
+Pulling out $4\pi$ and using \mathlib{integral_pow} gives
+\[
+ \int_J 4\pi r^k\,dr
+   =4\pi\frac{R^{k+1}-0^{k+1}}{k+1}
+   =\frac{4\pi R^{s+3}}{s+3},
+\]
+where $k+1=s+3>0$.
+
+The extended integral of $F$ is thus finite. Borel measurability
+of the real-valued $g$ gives almost-everywhere strong measurability,
+and $g\ge0$ together with the finite integral of $F$ gives
+integrability by \mathlib{MeasureTheory.hasFiniteIntegral_iff_ofReal}.
+The indicator formula identifies $\int_{B_R^*}\lambda^s\,d\xi$
+with $\int_{\mathbb R^3}g\,d\xi$. Since $F$ is Borel and finite
+everywhere and $g=\operatorname{toReal}\circ F$, this integral is
+$\operatorname{toReal}(\int_{\mathbb R^3}^{-}F\,d\xi)$ by
+\mathlib{MeasureTheory.integral_toReal}. The computed value of the
+extended integral is the lift of $4\pi R^{s+3}/(s+3)\ge0$.
+Applying \mathlib{ENNReal.toReal_ofReal} yields the stated value.
+\end{proof}
+
+\begin{definition}[Homogeneous dyadic pieces]\label{st:low:pieces}
+Use $\lambda(\xi)=|\xi|$ and $\|\cdot\|_2=\|\cdot\|_{L^2(d\xi)}$
+on $\mathbb R^3$. For $p\in\mathbb Z$ put $\mu_p=2^p$ and
+$Z_p=\{\xi:\mu_p/2\le\lambda(\xi)\le2\mu_p\}$. A spectral datum
+is a Lebesgue measurable function $f:\mathbb R^3\to\mathbb C$
+with $\lambda^2f\in L^2(d\xi)$. Use Borel representatives for the
+integrals, and interpret Lebesgue measurability on spectral data
+as almost-everywhere measurability for Borel Lebesgue measure.
+For Borel functions $\psi,\varphi:[0,\infty)\to[0,1]$
+vanishing off $[1/2,2]$ and $[0,2]$, respectively, put
+\[
+ f_p(\xi)=\psi(2^{-p}\lambda(\xi))f(\xi),\qquad
+ a_p=\|\lambda^2 f_p\|_2,\qquad f_{\rm lo}(\xi)=\varphi(\lambda(\xi))f(\xi).
+\]
+The same notation for a second datum $f'$ gives
+$b_\ell=\|\lambda^2 f'_\ell\|_2$. Each $f_p$ is in $L^2(d\xi)$ and
+vanishes off $Z_p$ up to a null set. For any $w\in L^2(d\xi)$
+vanishing almost everywhere off $Z_p$ one has
+\begin{equation}\label{st:low:fp-ap}
+ \|w\|_2\le4\mu_p^{-2}\|\lambda^2 w\|_2,\qquad
+ \|\lambda^r w\|_2\le(2\mu_p)^r\|w\|_2\quad(r=1,2).
+\end{equation}
+The homogeneous partition condition, denoted by \textup{(LP)}, is
+$\sum_{p\in\mathbb Z}\psi(2^{-p}\lambda)=1$ for every real $\lambda>0$.
+The low coefficient uses the separate notation $f_{\rm lo}$, so
+$f_{-1}$ here is the homogeneous band of index $-1$.
+
+For the differentiated low block take a finite-dimensional
+Hausdorff second-countable smooth manifold $X$, possibly with
+boundary, three smooth real vector fields $e_1,e_2,e_3$
+on $X$, and a smooth real function $u$ on $X\times\mathbb S^2$.
+Derivatives at boundary points are those of smooth local
+extensions. Write $q_k=e_ku$ and $H_{mk}=e_m(e_ku)$, acting on
+$X$ with the angle fixed. Put $D^{(1)}=(D^{(1)}_k)_{k=1}^3$
+and, for $m,k\in\{1,2,3\}$ and $x\in X$, define
+\[
+ \begin{aligned}
+ D^{(1)}_k(x)
+ &=\int_{\mathbb R^3} e^{\mathrm i\lambda u(x,\omega)}
+             \mathrm i\lambda q_k(x,\omega) f_{\rm lo}(\xi)\,d\xi,\\
+ D^{(2)}_{mk}(x)
+ &=\int_{\mathbb R^3} e^{\mathrm i\lambda u(x,\omega)}
+    \bigl(\mathrm i\lambda H_{mk}(x,\omega)
+           -\lambda^2 q_m(x,\omega)q_k(x,\omega)\bigr)
+             f_{\rm lo}(\xi)\,d\xi .
+ \end{aligned}
+\]
+Here $\omega=\xi/\lambda$ for $\xi\ne0$, the integrands at $0$
+are zero, and $\mathrm i^2=-1$. Both integrals converge absolutely
+at every $x$ and are independent of the chosen Borel representative.
+\end{definition}
+\uses{Lemma~\ref{st:fm153-1:radial-moments} (ball weights).
+\par\noindent\mathlib{AEMeasurable.measurable_mk} and
+\mathlib{AEMeasurable.ae_eq_mk} (Borel representatives).
+\par\noindent\mathlib{ENNReal.lintegral_mul_le_Lp_mul_Lq} (Cauchy--Schwarz).
+\par\noindent\mathlib{Complex.norm_exp_I_mul_ofReal} (phase modulus).
+\par\noindent\mathlib{MeasureTheory.integral_congr_ae}
+(representative independence).}
+\begin{proof}
+A Lebesgue measurable complex function has an almost-everywhere
+equal Borel representative by the two representative rules
+applied to Borel Lebesgue measure. For the band, the
+argument of $\psi$ is outside $[1/2,2]$ off $Z_p$, and
+$|\lambda^2 f_p|\le|\lambda^2f|$ everywhere. On $Z_p$ one has
+$\mu_p/2\le\lambda\le2\mu_p$ and $\mu_p>0$. Thus
+$|f_p|\le4\mu_p^{-2}|\lambda^2 f_p|$ everywhere, so $f_p\in L^2$.
+For general $w$ as in \eqref{st:low:fp-ap}, the same lower
+bound on $\lambda$ gives $|w|\le4\mu_p^{-2}|\lambda^2w|$
+almost everywhere. The upper bound gives
+$|\lambda^r w|\le(2\mu_p)^r|w|$ for $r=1,2$ almost everywhere. Integrating
+the squares and taking square roots proves both inequalities,
+and the latter one proves the finiteness of both weighted norms.
+
+For $m=1,2$, put $v_m=\mathbf1_{B_2^*}\lambda^{m-2}$,
+with value zero at the origin. Both $v_m$ and $|\lambda^2 f|$
+have finite $L^2$ norm, the former by
+Lemma~\ref{st:fm153-1:radial-moments} with $R=2$ and $s=2m-4$.
+They are nonnegative measurable functions, so the two conjugate
+exponents $2,2$ give
+\begin{equation}\label{st:fm153-1:low-moments}
+ \int \lambda^m |f_{\rm lo}|\,d\xi
+ \le \int v_m |\lambda^2f|\,d\xi
+ \le \|v_m\|_2\|\lambda^2f\|_2.
+\end{equation}
+For each $x$, the three functions $q_k(x,\cdot)$,
+$H_{mk}(x,\cdot)$ and $(q_mq_k)(x,\cdot)$ are continuous on the
+compact sphere and bounded. The integrands are Borel since the
+angular map is continuous off the origin and the extension at
+that singleton is Borel. The exponential has modulus one, so
+\eqref{st:fm153-1:low-moments} gives absolute convergence for
+both integrals. Changing $f$ on a spectral null set changes
+neither of the integrals, by \mathlib{MeasureTheory.integral_congr_ae}.
+\end{proof}
+
+\begin{lemma}[Overlap and the low block]\label{st:low:partition}
+Take $\theta,\varphi,\psi$ of Definition~\ref{st:improve2B:pieces}
+and the frequency notation of Definition~\ref{st:low:pieces}.
+For every spectral datum $f$ of the latter definition:
+\begin{enumerate}
+\item[(a)] The pair satisfies \textup{(LP)}. For each $\lambda>0$
+at most two indices $p\in\mathbb Z$ have $\psi(2^{-p}\lambda)\ne0$,
+and $\sum_{p\in\mathbb Z}a_p^2\le2\|\lambda^2f\|_2^2$.
+\item[(b)] For every $\lambda>0$,
+$\varphi(\lambda)=\sum_{p\le-1}\psi(2^{-p}\lambda)$.
+For the same representative of $f$ in every piece,
+$\sum_{p\le-1}|f_p(\xi)|=|f_{\rm lo}(\xi)|$ for $\xi\ne0$.
+\item[(c)] The weighted integrals satisfy
+\[
+ \int\lambda |f_{\rm lo}|\,d\xi\le(8\pi)^{1/2}\|\lambda^2 f\|_2,
+ \qquad
+ \int\lambda^2 |f_{\rm lo}|\,d\xi
+       \le(32\pi/3)^{1/2}\|\lambda^2 f\|_2.
+\]
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:improve2B:pieces} (cutoffs).
+Definition~\ref{st:low:pieces}, \eqref{st:fm153-1:low-moments}
+(weighted moments). Lemma~\ref{st:fm153-1:radial-moments}
+(values of the moment constants).
+\par\noindent\mathlib{MeasureTheory.lintegral_tsum} (nonnegative sums).
+\par\noindent\mathlib{tendsto_pow_atTop_atTop_of_one_lt} (growth of $2^N$).}
+\begin{proof}
+The named cutoffs are continuous and $0\le\psi,\varphi\le1$
+since $\theta$ is nonincreasing with values in $[0,1]$.
+Their supports meet the requirements of Definition~\ref{st:low:pieces}.
+
+(a) Fix $\lambda>0$. If $\psi(2^{-p}\lambda)\ne0$, then
+$1/2<2^{-p}\lambda<2$, including strictness at both endpoints:
+$\theta(1/2)=\theta(1)=1$ and $\theta(2)=\theta(4)=0$.
+If three indices were active, their least and greatest indices
+$p_1$ and $p_3$ would satisfy $p_3-p_1\ge2$ and hence
+$2^{p_3}\ge4\cdot2^{p_1}$. Strict membership in both shells would
+then give $2^{p_3}/2<\lambda<2\cdot2^{p_1}\le2^{p_3}/2$,
+a contradiction.
+The nonzero indices are therefore contained in $[-N,N]$ for
+all large integers $N$. Telescope there to get
+\[
+ \sum_{p=-N}^N\bigl(\theta(2^{-p}\lambda)
+                   -\theta(2^{1-p}\lambda)\bigr)
+     =\theta(2^{-N}\lambda)-\theta(2^{N+1}\lambda).
+\]
+Since $2^N\to+\infty$, for large $N$ the two arguments
+are at most $1$ and at least $2$, respectively. The right side
+is $1$. For the norm estimate, the nonnegative terms
+$|\lambda^2 f|^2\psi(2^{-p}\lambda)^2$ are measurable.
+Integrating their countable sum gives
+\[
+ \sum_{p\in\mathbb Z}a_p^2
+ =\int |\lambda^2f|^2\sum_{p\in\mathbb Z}\psi(2^{-p}\lambda)^2\,d\xi
+ \le 2\int|\lambda^2 f|^2\,d\xi,
+\]
+using the overlap bound and $\psi\le1$. The sum of integrands
+is zero at $\xi=0$.
+
+(b) For $N\ge1$, the sum over $-N\le p\le-1$ telescopes to
+$\theta(2\lambda)-\theta(2^{N+1}\lambda)$. Once
+$2^{N+1}\lambda\ge2$, the last term is zero and there are no
+further nonzero terms. This gives the identity with $\varphi$.
+Multiplication by $|f(\xi)|$ gives the absolute-value identity
+because the cutoffs are nonnegative.
+
+(c) In \eqref{st:fm153-1:low-moments}, $\|v_1\|_2^2=8\pi$
+and $\|v_2\|_2^2=32\pi/3$ by the radial moment formula with
+$(R,s)=(2,-2)$ and $(2,0)$. Substitution proves the bounds.
+\end{proof}

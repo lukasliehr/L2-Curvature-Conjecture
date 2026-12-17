@@ -1,0 +1,410 @@
+\begin{lemma}[Finite product splitting and output supports]
+\label{st:fd025-1:product-split}
+Use the operators and weight $\lambda_j=2^j$ of
+Definition~\ref{st:sharp-a:resolution-def} for a fixed cutoff
+as in Definition~\ref{st:sharp-a:setting}(6).
+Let $U,V,W$ be finite-dimensional inner-product spaces over one
+field $\mathbb R$ or $\mathbb C$ and let $\beta:U\times V\to W$
+be bounded bilinear, of unit-ball norm $b_\beta$. For
+$f\in L^2(\mathbb R^2;U)$, $g\in L^2(\mathbb R^2;V)$ and
+$J\in\mathbb N_0$, let $f_j=E_jf$, $g_j=E_jg$ and set
+\[
+ L=\sum_{m=4}^J\beta(S_{m-4}f,g_m),\quad
+ R=\sum_{j=4}^J\beta(f_j,S_{j-4}g),\quad
+ N=\sum_{\substack{0\le j,m\le J\\|j-m|\le3}}\beta(f_j,g_m).
+\]
+For all $u\in U$, $v\in V$, $|\beta(u,v)|\le b_\beta|u||v|$,
+and $\beta(f,g)$ is a well-defined a.e.\ class in $L^1$.
+All displayed summands belong to $L^1\cap L^2$ and
+$\beta(S_Jf,S_Jg)=L+R+N$.
+For $k\in\mathbb N_0$, the first and second kinds of summand
+have zero $E_k$ unless $|k-m|\le2$ and $|k-j|\le2$, respectively.
+The third kind has zero $E_k$ if $k>m+5$.
+\end{lemma}
+\uses{Definition~\ref{st:sharp-a:resolution-def} (multipliers);
+Definition~\ref{st:sharp-a:setting}(2) (agreement on $L^1\cap L^2$);
+Lemmas~\ref{st:sharp-a:square-sum-lemma}(a) (supports),
+\ref{st:sharp:block-bounds} (Bernstein),
+\ref{st:sharp-a:product-support} (scalar support);
+Remark~\ref{st:sharp-a:background}(B3), (B10), (B13)
+(Cauchy--Schwarz, Fourier coordinates and Borel representatives);
+\mathlib{Continuous.measurable2}.}
+\begin{proof}
+Bilinearity gives zero at a zero input and scaling the two nonzero
+inputs to unit vectors gives $|\beta(u,v)|\le b_\beta|u||v|$.
+The identity
+$\beta(u,v)-\beta(u',v')=\beta(u-u',v)+\beta(u',v-v')$
+then gives continuity. Take Borel representatives by (B13) for
+the finite-dimensional targets. Apply \mathlib{Continuous.measurable2}
+to the curried map, with Borel and second countable norm topologies
+on the factors. Two choices of representatives agree off the union
+of their null sets. The pointwise bound and (B3) give $L^1$ integrability.
+Each block is bounded by the Bernstein bound of
+Lemma~\ref{st:sharp:block-bounds} on $f,g\in L^2$.
+Finite sums of blocks are bounded too, so each product lies in
+$L^2$ using one bounded and one $L^2$ input.
+The pairs in $[0,J]^2\cap\mathbb Z^2$ fall into
+$j\le m-4$, $m\le j-4$ and $|j-m|\le3$. Summing the two
+partial sums in the first two sets gives the displayed splitting.
+
+Choose orthonormal bases $(u_i),(v_d),(w_c)$ by (B10).
+For any input pair $h,z$ in the splitting, the $c$th output
+coordinate is
+\[
+ [\beta(h,z)]_c=\sum_{i,d}[\beta(u_i,v_d)]_c\,h_i z_d ,
+\]
+with an empty sum when an input has dimension zero. By (B10)
+the Fourier transforms and blocks act by coordinates. For
+real spaces take the same coordinates in the complexifications,
+where the real even symbols preserve the real subspaces.
+The output here is in $L^1\cap L^2$, so its integral transform
+represents its $L^2$ transform by Definition~\ref{st:sharp-a:setting}(2).
+Use Lemma~\ref{st:sharp-a:product-support} for each scalar pair:
+the inputs are $L^2$, and the following closed balls and annuli
+are compact supports by Lemma~\ref{st:sharp-a:square-sum-lemma}(a).
+For either of the first two kinds, call the high index $n\ge4$.
+The telescoped low symbol is supported in the ball of radius
+$2^{n-3}$ and the high one in the annulus $[2^{n-1},2^{n+1}]$
+in radial coordinates. Their sum has radii in
+$[(3/8)2^n,(17/8)2^n]$ by the two triangle inequalities.
+The lower radius exceeds $2^{n-2}\ge4$, excluding $E_0$ and
+$1\le k\le n-3$; the upper radius is less than $2^{n+2}$,
+excluding $k\ge n+3$. For the third kind the support is in the
+ball of radius $2^{j+1}+2^{m+1}\le18\cdot2^m<2^{m+5}$,
+which excludes $k\ge m+6$ by the inner radius $2^{k-1}$.
+\end{proof}
+
+\begin{lemma}[Low and high block products]
+\label{st:fd025-1:product-low-high}
+Let $U,V,W$ be finite-dimensional inner-product spaces over one
+field $\mathbb R$ or $\mathbb C$, $\beta:U\times V\to W$ bounded
+bilinear with unit-ball norm $b_\beta$. Take
+$f\in L^2(\mathbb R^2;U)$, $g\in L^2(\mathbb R^2;V)$, $J\in\mathbb N_0$.
+Use the cutoff and blocks of Definition~\ref{st:sharp-a:resolution-def},
+$L$ of Lemma~\ref{st:fd025-1:product-split}, and
+$B,M$ of Lemma~\ref{st:sharp:block-bounds}.
+For $a,b,r\ge0$ put $A_j=\lambda_j^a\|E_jf\|_2$,
+$D_j=\lambda_j^b\|E_jg\|_2$ on $[0,J]\cap\mathbb Z$, zero
+elsewhere, and $L_r=\sum_{|d|\le2}2^{rd}$.
+Use counting measure for sequence norms. If $b\ge r$ and
+$\delta=a+b-1-r>0$, then
+\[
+ \|(\lambda_k^r\|E_kL\|_2)_{k\ge0}\|_{\ell^2}
+ \le b_\beta B L_r(1-2^{-2\delta})^{-1/2}
+                \|A\|_{\ell^2}\|D\|_{\ell^2}.
+\]
+If $b=r$ and $f\in L^\infty$, the left side is at most
+$b_\beta M L_r\|f\|_\infty\|D\|_{\ell^2}$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd025-1:product-split} (support),
+\ref{st:sharp:block-bounds} (Bernstein and contractions),
+\ref{st:fd025-1:dyadic-tails} (geometric sum),
+\ref{st:fm025-1:sequence-convolution} (counting convolution);
+Remark~\ref{st:sharp-a:background}(B3) (sequence Cauchy--Schwarz).}
+\begin{proof}
+For $4\le m\le J$ write $P_m=\beta(S_{m-4}f,g_m)$. The product
+pointwise bound and the $L^2$ contraction give
+$\|E_k P_m\|_2\le b_\beta\|S_{m-4}f\|_\infty\|g_m\|_2$.
+For $j\le m-4$ in the first case,
+\[
+ \lambda_m^{r-b}\lambda_j^{1-a}
+ = (\lambda_j/\lambda_m)^{b-r}\lambda_j^{-\delta}
+ \le\lambda_j^{-\delta}.
+\]
+Bernstein on $E_j f$ and Cauchy--Schwarz in $j$, using the tail
+with $h=2\delta,l=0$, give
+\[
+ \lambda_m^r\|E_k P_m\|_2
+ \le b_\beta B D_m\sum_{j=0}^{m-4}\lambda_j^{-\delta} A_j
+ \le b_\beta B D_m(1-2^{-2\delta})^{-1/2}\|A\|_{\ell^2}.
+\]
+In the bounded case the low partial sum satisfies
+$\|S_{m-4}f\|_\infty\le M\|f\|_\infty$ since $f\in L^2\cap L^\infty$,
+so the bound is $b_\beta M D_m\|f\|_\infty$.
+In both cases multiply by $2^{r(k-m)}$ and restrict to
+$|k-m|\le2$ by the support lemma. Triangle inequality in $L^2$
+bounds the weighted output pointwise by the respective
+constant times $(c*D)_k$ with
+$c_d=2^{rd}\mathbf1_{|d|\le2}\ge0$. This kernel has
+$\ell^1$ norm $L_r$, and $D$ is a nonnegative finite sequence.
+Apply Lemma~\ref{st:fm025-1:sequence-convolution} on $\mathbb Z$
+and restrict to $k\ge0$.
+\end{proof}
+
+\begin{lemma}[Products with comparable input indices]
+\label{st:fd025-1:product-near}
+Let $U,V,W$ be finite-dimensional inner-product spaces over one
+field $\mathbb R$ or $\mathbb C$, $\beta:U\times V\to W$ bounded
+bilinear with unit-ball norm $b_\beta$. Take
+$f\in L^2(\mathbb R^2;U)$, $g\in L^2(\mathbb R^2;V)$, $J\in\mathbb N_0$.
+Use counting measure for sequence norms, and use the cutoff and blocks of
+Definition~\ref{st:sharp-a:resolution-def}, $N$ of
+Lemma~\ref{st:fd025-1:product-split}, and $B,M$ of
+Lemma~\ref{st:sharp:block-bounds}. For $a,b,r\ge0$ put
+$A_j=\lambda_j^a\|E_jf\|_2$, $D_j=\lambda_j^b\|E_jg\|_2$
+on $[0,J]\cap\mathbb Z$, zero elsewhere. Put
+$Q_h=2^{5h}/(1-2^{-h})$ for $h>0$.
+If $a+b\ge1+r$, then
+\[
+ \|(\lambda_k^r\|E_k N\|_2)_{k\ge0}\|_{\ell^2}
+ \le b_\beta B\,2^{3a}\sqrt7 Q_{r+1}\|A\|_{\ell^2}\|D\|_{\ell^2}.
+\]
+If $b=r>0$ and $f\in L^\infty$, the left side is at most
+$7b_\beta M Q_r\|f\|_\infty\|D\|_{\ell^2}$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd025-1:product-split} (support),
+\ref{st:sharp:block-bounds} (block estimates),
+\ref{st:fd025-1:dyadic-tails} (geometric sum),
+\ref{st:fm025-1:sequence-convolution} (counting convolution);
+Remark~\ref{st:sharp-a:background}(B3) (Cauchy--Schwarz).}
+\begin{proof}
+Write $N_{jm}=\beta(f_j,g_m)$ for $0\le j,m\le J$ and $|j-m|\le3$.
+For $k\le m+5$, the $L^1$ block bound and (B3) give
+\[
+ \lambda_k^r\|E_k N_{jm}\|_2
+ \le b_\beta B\lambda_k^{r+1}\lambda_j^{-a}\lambda_m^{-b} A_jD_m
+ \le b_\beta B 2^{3a}2^{(r+1)(k-m)} A_jD_m .
+\]
+Here $\lambda_j^{-a}\le2^{3a}\lambda_m^{-a}$, and
+$\lambda_m^{r+1-a-b}\le1$. Summing first in $j$ gives the sequence
+$X_m=D_m\sum_{|j-m|\le3}A_j$; by (B3) on at most seven indices,
+$X_m\le\sqrt7\|A\|_{\ell^2}D_m$.
+In the bounded case $\|f_j\|_\infty\le M\|f\|_\infty$ by
+Lemma~\ref{st:sharp:block-bounds} since $f\in L^2\cap L^\infty$.
+The $L^2$ contraction gives
+$\lambda_k^r\|E_k N_{jm}\|_2\le
+ b_\beta M\|f\|_\infty 2^{r(k-m)}D_m$.
+Summing at most seven such terms gives $7D_m$ in place of $X_m$.
+The support lemma allows only $k-m\le5$. In each case the
+triangle inequality gives a convolution bound with nonnegative
+kernel $c_d=2^{hd}\mathbf1_{d\le5}$, where $h=r+1$ and $h=r$,
+respectively. This kernel has $\ell^1$ norm $Q_h$ by
+Lemma~\ref{st:fd025-1:dyadic-tails} at $l=5$; $X$ and $D$ are
+nonnegative finite sequences. Apply the counting convolution
+lemma and restrict to $k\ge0$ to get both bounds.
+\end{proof}
+
+\begin{lemma}[Passage from truncated products to Sobolev products]
+\label{st:fd025-1:product-limit}
+Fix the cutoff of Definition~\ref{st:sharp-a:setting}(6), and use
+$E_k,S_J,\lambda_k$ of Definition~\ref{st:sharp-a:resolution-def}.
+Take $r\ge0$, finite-dimensional inner-product spaces $U,V,W$ over
+one field $\mathbb R$ or $\mathbb C$ and a bounded bilinear
+$\beta:U\times V\to W$ with unit-ball norm $b_\beta$. Take
+$f\in L^2(\mathbb R^2;U)$ and $g\in L^2(\mathbb R^2;V)$.
+If $D\ge0$ bounds
+$\|(\lambda_k^r\|E_k\beta(S_Jf,S_Jg)\|_2)_{k\ge0}\|_{\ell^2}$
+for every $J\ge0$, then the a.e.\ product $\beta(f,g)$ belongs
+to $H^r(\mathbb R^2;W)$ and its norm is at most $\sqrt2\,14^r D$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd025-1:product-split} (product bound),
+\ref{st:sharp-a:square-sum-lemma}(c), (d) (square sum),
+\ref{st:sharp:block-bounds} ($L^1$ block norm);
+Definitions~\ref{st:sharp-a:setting}(2) (injective realization),
+\ref{st:fourier:Hs-def}(2), (3) (Fourier and spatial realizations);
+Proposition~\ref{sc:fourier:hilbert-spaces}(a) (surjectivity);
+Remark~\ref{st:sharp-a:background}(B3) (Cauchy--Schwarz).}
+\begin{proof}
+At $s=0$, Lemma~\ref{st:sharp-a:square-sum-lemma}(d) applies to
+$f,g\in H^0=L^2$ and gives convergence of $S_J$ in $L^2$, with
+$\|S_Jg\|_2\le\|g\|_2$. By the splitting lemma $h=\beta(f,g)\in L^1$.
+Bilinearity, its pointwise product bound and (B3) give
+\[
+ \|\beta(S_Jf,S_Jg)-h\|_1
+ \le b_\beta(\|S_Jf-f\|_2\|S_Jg\|_2+\|f\|_2\|S_Jg-g\|_2)
+ \longrightarrow0 .
+\]
+For each $k$ the $L^1$ block bound applies to the difference,
+giving convergence of the $E_k$ images in $L^2$. For every
+integer $n\ge0$, take the limit in the finite sum over $k\le n$
+of their squared weighted norms to obtain a bound by $D^2$.
+Its supremum over $n$ bounds the full nonnegative series by $D^2$.
+The input $h\in L^1\subset H^{-2}$ thus satisfies the lower
+square-sum inequality at $s=r$, giving $a_2^r\widehat h\in L^2$
+with norm at most $\sqrt2\,14^rD$. Use the Fourier realization
+of the Sobolev spaces and $r\ge0$ to obtain its inverse $L^2$
+representative. By the injective realization of $L^1+L^2$
+its representative agrees a.e.\ with $h$, also for a real
+target under the real-subspace convention of that realization.
+\end{proof}
+
+\begin{theorem}[Sobolev products on the plane]\label{st:sharp:products}
+Let $U,V,W$ be finite-dimensional inner-product spaces over one
+field $\mathbb R$ or $\mathbb C$. Let $\beta:U\times V\to W$ be
+separately linear over that field. Over $\mathbb C$ one may instead
+choose conjugate-linearity in either slot, independently, for
+each fixed value in the other slot. In all cases assume boundedness
+in the sense $b_\beta=\sup_{|u|\le1,\ |v|\le1}|\beta(u,v)|<\infty$.
+Fix the cutoff $\chi$ of Definition~\ref{st:sharp-a:setting}(6).
+All function spaces below use Lebesgue measure on $\mathbb R^2$,
+the pointwise inner-product norms and the Fourier Sobolev norms
+of Definition~\ref{st:fourier:Hs-def}.
+Write $fg=\beta(f,g)$, with the scalar product obtained by
+choosing ordinary multiplication for $\beta$.
+All products are a.e.\ classes of pointwise products of
+measurable representatives. In (a) and (b) the product belongs to
+the Sobolev space on the left of the asserted bound. Define
+\[
+ L_r=\sum_{d=-2}^{2}2^{rd},\qquad
+ Q_t=\frac{2^{5t}}{1-2^{-t}}\ (t>0),\qquad
+ G_\delta=(1-2^{-2\delta})^{-1/2}\ (\delta>0).
+\]
+Let $B,M$ be the constants of Lemma~\ref{st:sharp:block-bounds}.
+\begin{enumerate}
+\item[(a)] If $a,b>0$, $0\le r\le\min(a,b)$ and
+$\delta=a+b-1-r>0$, then for $f\in H^a(\mathbb R^2;U)$,
+$g\in H^b(\mathbb R^2;V)$,
+\[
+ \|fg\|_{H^r}\le b_\beta C_{a,b,r}\|f\|_{H^a}\|g\|_{H^b},
+ \qquad
+ C_{a,b,r}=\sqrt2\,14^{r+a+b}B
+       \bigl(2G_\delta L_r+2^{3a}\sqrt7\,Q_{r+1}\bigr).
+\]
+In particular, for inputs in the indicated spaces,
+\[
+ \begin{aligned}
+ \|fg\|_{H^{1/2}}
+   &\le b_\beta C_{1,1,1/2}\|f\|_{H^1}\|g\|_{H^1},\\
+ \|fg\|_{H^\alpha}
+   &\le b_\beta C_{1/2,1,\alpha}
+     \|f\|_{H^{1/2}}\|g\|_{H^1}
+     &&(0\le\alpha<1/2),\\
+ \|fg\|_{H^s}
+   &\le b_\beta C_{1/2,1+s,s}
+     \|f\|_{H^{1/2}}\|g\|_{H^{1+s}}
+     &&(0\le s\le1/2).
+ \end{aligned}
+\]
+The middle estimate includes $\alpha=1/4$.
+\item[(b)] If $r>0$ and $f\in L^\infty\cap H^r(\mathbb R^2;U)$,
+$g\in L^\infty\cap H^r(\mathbb R^2;V)$, then
+\[
+ \|fg\|_{H^r}\le b_\beta T_r
+ \bigl(\|f\|_\infty\|g\|_{H^r}+\|g\|_\infty\|f\|_{H^r}\bigr),
+ \qquad T_r=\sqrt2\,14^{2r}M(L_r+7Q_r).
+\]
+\end{enumerate}
+\end{theorem}
+\uses{Lemmas~\ref{st:fd025-1:product-split} (splitting),
+\ref{st:fd025-1:product-low-high}, \ref{st:fd025-1:product-near}
+(finite estimates), \ref{st:fd025-1:product-limit} (limit),
+\ref{st:sharp-a:square-sum-lemma}(c) (input square sums);
+Remark~\ref{st:sharp-a:lists} (conjugation).}
+\begin{proof}
+For each conjugate-linear input, conjugate its coordinates in
+an orthonormal basis, both in the map and in the function.
+This gives a bilinear map of the same unit-ball norm, since
+coordinate conjugation is an isometry and its own inverse.
+It leaves the $L^\infty$ norm unchanged pointwise and the Fourier
+Sobolev norms unchanged by Remark~\ref{st:sharp-a:lists}.
+Thus it suffices to prove the estimates for bilinear $\beta$.
+
+In (a) use the splitting for $f,g\in L^2$ at each $J$.
+Apply the low and high block lemma to $L$ with $(a,b,r)$ and
+to $R$ with swapped inputs and map $(v,u)\mapsto\beta(u,v)$,
+using $(b,a,r)$. These applications have $b\ge r$ and $a\ge r$,
+respectively, and the same $\delta>0$ and $b_\beta$.
+The comparable-index lemma applies to $N$ since $a+b>1+r$.
+The sum of the three bounds is
+\[
+ b_\beta B(2G_\delta L_r+2^{3a}\sqrt7 Q_{r+1})
+                \|A\|_{\ell^2}\|D\|_{\ell^2},
+\]
+where $A,D$ have input orders $a,b$. The input square-sum
+upper bounds at these orders give factors $14^a\|f\|_{H^a}$
+and $14^b\|g\|_{H^b}$. The product-limit lemma adds the
+factor $\sqrt2\,14^r$. The three specializations have
+$\delta=1/2,1/2-\alpha,1/2$, respectively, and their output
+orders are at most both input orders in the stated ranges.
+
+In (b), both inputs are in $L^2\cap L^\infty$. Use the two
+bounded low-high estimates (swapping the map and inputs for
+$R$) and the bounded comparable-index estimate with $b=r>0$.
+Their sum is bounded by
+\[
+ b_\beta M(L_r+7Q_r)
+      (\|f\|_\infty\|D\|_{\ell^2}+\|g\|_\infty\|A\|_{\ell^2}).
+\]
+Now both input square sums have order $r$, and the product-limit
+lemma contributes $\sqrt2\,14^r$, giving $T_r$.
+\end{proof}
+
+\begin{corollary}[Three factors on the plane]\label{st:sharp:triple-product}
+Fix the cutoff $\chi$ of Definition~\ref{st:sharp-a:setting} (6).
+Use Lebesgue measure on $\mathbb R^2$ and the Fourier norms of
+Definition~\ref{st:fourier:Hs-def}. Let $0<r<1/2$, and let
+$U_1,U_2,U_3,W$ be finite-dimensional inner-product spaces over
+one field $\mathbb K\in\{\mathbb R,\mathbb C\}$.
+For $\Gamma:U_1\times U_2\times U_3\to W$ linear over $\mathbb K$
+in each slot set
+$b_\Gamma=\sup_{|u_1|,\,|u_2|,\,|u_3|\le1}|\Gamma(u_1,u_2,u_3)|$.
+Take both product constants below from
+Theorem~\ref{st:sharp:products} (a) for this same cutoff.
+For $v_1\in H^1(\mathbb R^2;U_1)$, $v_2\in H^1(\mathbb R^2;U_2)$
+and $v_3\in H^{1/2}(\mathbb R^2;U_3)$, put $c=(r+1/2)/2$.
+Then the a.e.\ class of the pointwise product
+$\Gamma(v_1,v_2,v_3)$ of measurable $L^2$ representatives
+belongs to $H^r(\mathbb R^2;W)$ and satisfies
+\[
+ \|\Gamma(v_1,v_2,v_3)\|_{H^r}
+ \le b_\Gamma \sqrt{\dim U_1}\,C_{c,1,r}C_{1/2,1,c}
+       \|v_1\|_{H^1}\|v_2\|_{H^1}\|v_3\|_{H^{1/2}} .
+\]
+\end{corollary}
+\uses{Definition~\ref{st:sharp-a:setting} (6) (cutoff);
+Definition~\ref{st:fourier:Hs-def} (norms and $L^2$ representatives);
+Theorem~\ref{st:sharp:products} (a) (two bilinear applications);
+Remark~\ref{st:sharp-a:background} (B3) (Cauchy--Schwarz);
+\mathlib{stdOrthonormalBasis}, \mathlib{OrthonormalBasis.sum_repr}
+(isometric coordinates and basis expansion).}
+\begin{proof}
+If an input space has dimension zero then the trilinear product
+is identically zero, so the estimate holds. Otherwise
+$b_\Gamma$ is finite. Indeed, use \mathlib{stdOrthonormalBasis}
+on the three finite-dimensional inputs over $\mathbb K$.
+The coordinate maps are isometries to the Euclidean spaces,
+so each coordinate of a unit-ball input has modulus at most one.
+Expanding all three inputs by \mathlib{OrthonormalBasis.sum_repr}
+and using trilinearity bounds the supremum by the finite sum of
+the norms of the basis outputs. Normalization when the input norms are
+positive and trilinearity when one is zero give the norm bound
+for arbitrary inputs.
+Give the space $D_1$ of $\mathbb K$-linear maps $U_1\to W$ the inner product
+$\langle A,D\rangle=\sum_i\langle Ae_i,De_i\rangle_W$ for a fixed
+orthonormal basis $(e_i)$ of $U_1$. Indeed $A\mapsto(Ae_i)_i$
+is a linear bijection onto the finite product of copies of $W$,
+with inverse given by linear extension on the basis. Thus $D_1$
+is a finite-dimensional inner-product space over $\mathbb K$.
+Define $\sigma:U_3\times U_2\to D_1$ by
+$\sigma(u_3,u_2)u_1=\Gamma(u_1,u_2,u_3)$. By trilinearity this
+is linear over $\mathbb K$ in both inputs, of norm at most
+$b_\Gamma\sqrt{\dim U_1}$ by squaring and summing the estimates
+$|\Gamma(e_i,u_2,u_3)|\le b_\Gamma|u_2||u_3|$.
+Evaluation $(A,u_1)\mapsto Au_1$ is bilinear of norm at most one.
+Expand $u_1=\sum_i u_1^i e_i$ and apply (B3) on the finite index set
+with counting measure to obtain
+\[
+ |Au_1|\le\sum_i |u_1^i||Ae_i|
+ \le\Big(\sum_i|u_1^i|^2\Big)^{1/2}
+     \Big(\sum_i|Ae_i|^2\Big)^{1/2}=|u_1||A|_{D_1}.
+\]
+In both uses of Theorem~\ref{st:sharp:products} (a) choose
+$\mathbb K$-linearity in both slots. Since
+$c-r=1/2-c=(1/2-r)/2>0$, the orders $(1/2,1,c)$ satisfy
+$0<c<\min(1/2,1)$ and have gap $1/2-c>0$. With inputs
+$v_3,v_2$ this gives $A=\sigma(v_3,v_2)\in H^c(\mathbb R^2;D_1)$ and
+\[
+ \|\sigma(v_3,v_2)\|_{H^c}
+ \le b_\Gamma\sqrt{\dim U_1}\,C_{1/2,1,c}
+        \|v_3\|_{H^{1/2}}\|v_2\|_{H^1}.
+\]
+Apply Theorem~\ref{st:sharp:products} (a) to evaluation on
+$D_1\times U_1$ with inputs $A,v_1$ and orders $(c,1,r)$.
+Here $0<r<\min(c,1)$ and the gap is $c-r>0$.
+The output belongs to $H^r(\mathbb R^2;W)$ with norm at most
+$C_{c,1,r}\|A\|_{H^c}\|v_1\|_{H^1}$. By the two a.e.\ product
+identities, on their common conull set it is represented by
+$A(x)v_1(x)=\Gamma(v_1(x),v_2(x),v_3(x))$. Changing the three
+input representatives affects this equality only on a null set.
+Substituting the displayed estimate proves the claim.
+\end{proof}

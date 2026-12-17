@@ -1,0 +1,403 @@
+\begin{lemma}[Commuted current for the truncated spatial gradient]
+\label{st:fd029-6:current}
+For a graph slice datum take the coefficients of
+Lemma~\ref{st:fd029-6:state-equation} and $\lambda,C_1$ there.
+Write $K=K(\Lambda)$ and take the finite operator norm bounds
+\[
+ H_0=\sup_K\|A^0\|,\quad J_0=\sum_{j=1}^3\sup_K\|A^j\|,\quad
+ H_1=\sum_{\mu=0}^3\sup_K\|D_z A^\mu\| .
+\]
+Use $M_1$ of Lemma~\ref{st:fd029-6:vertical} and $s_L$ of
+Lemma~\ref{st:fd029-6:slice-sizes}. For $B\ge1$, $L\in\mathbb N_0$,
+take $m=m_{B,L}$ and define $Z_k=mD_kU$ for $1\le k\le3$,
+$Z=(Z_k)_k$ and the real current on the open strip
+\[
+ e=\sum_k\langle Z_k,A^0(G)Z_k\rangle,\qquad
+ p^j=\sum_k\langle Z_k,A^j(G)Z_k\rangle .
+\]
+The current is $C^1$, and with $H=\partial_t e+\sum_j D_jp^j$,
+\[
+ \begin{gathered}
+ \lambda|Z|^2\le e\le H_0|Z|^2,\qquad |p|\le J_0|Z|^2,\\
+ \|Z(t)\|_2\le s_L(t),\qquad
+ \|H(t)\|_1\le C_H s_L(t)^2\qquad(t\in I),
+ \end{gathered}
+\]
+where $C_H\ge0$ depends only on $\Lambda,M_1$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd029-6:state-equation} (state blocks),
+\ref{st:fd029-6:cutoffs} (weight bounds),
+\ref{st:fd029-6:vertical} (slice envelopes), and
+\ref{st:xb-029:integral-norms}(1) (H\"older);
+\mathlib{HasFDerivAt.comp};\newline
+\mathlib{ContinuousLinearMap.hasFDerivAt_of_bilinear};\newline
+\mathlib{HasFDerivAt.smul}, \mathlib{HasDerivAt.inner};
+\mathlib{ContDiffAt.isSymmSndFDerivAt};\newline
+\mathlib{minSmoothness_of_isRCLikeNormedField}.}
+\begin{proof}
+Use \mathlib{HasFDerivAt.comp} for coefficients along the smooth $G$.
+For $(A,u)\mapsto Au$ and $(T,U)\mapsto T[U,\cdot]$ the product
+of norms bounds each evaluation, so apply\newline
+\mathlib{ContinuousLinearMap.hasFDerivAt_of_bilinear}.
+Differentiate the state equation in $y_k$ and commute the smooth
+partials of $U$ by \mathlib{ContDiffAt.isSymmSndFDerivAt} over
+$\mathbb R$ as in Lemma~\ref{st:fd029-6:state-equation}. Apply
+\mathlib{HasFDerivAt.smul} to the $C^1$ scalar $m$:
+\[
+ \begin{aligned}
+ A^0(Z_k)_t+A^j D_j Z_k&=F_k,\\
+ F_k&=m\big((D_zT[D_kG])[U,U]+T[D_kU,U]+T[U,D_kU]\\
+ &\qquad -(D_k A^0)U_t-(D_k A^j)D_jU\big)+(D_jm)A^j D_kU .
+ \end{aligned}
+\]
+Each coefficient is evaluated at $G$, and indices $j$ are summed.
+Use $D_k A^\mu=D_z A^\mu[D_kG]$,
+$|DG|\le|U|$, and $|U_t|\le C_1(|DU|+|U|^2)$. The square sum
+over $k$ gives
+\[
+ |(F_k)_k|\le C_2(m|U||DU|+m|U|^3+|Dm||DU|),
+ \quad C_2=2\sup_K\|T\|+\sup_K\|D_zT\|+(1+C_1)H_1+J_0 .
+\]
+By the cutoff lemma the three $L^2$ sizes before $C_2$ are
+at most $M_1s_L$, $M_1^2s_L$ and $7s_L$.
+Here the middle uses H\"older on $mU,U,U$ with exponents $6,6,6$
+(apply $6,6$ into $3$, then $3,6$ into $2$). The others use
+$|Dm|\le7\,1_{F_L}$ and $\|U\|_\infty\le M_1$ from the
+vertical lemma, which also bounds the two unweighted $L^6$ factors.
+The cutoff gives $\|Z\|_2\le s_L$. By \mathlib{HasDerivAt.inner}
+on coordinate lines and symmetry of the $A^\mu$,
+\[
+ H=2\sum_k\langle Z_k,F_k\rangle+
+   \sum_k\langle Z_k,(\partial_t A^0+\sum_j D_j A^j)Z_k\rangle .
+\]
+The coefficient chain rule bounds the latter matrix norm by
+$H_1|U|$. Use H\"older with $(2,2)$ for the first term and
+$(\infty,1)$ for the second to get
+$C_H=2C_2(M_1+M_1^2+7)+H_1M_1$. The current bounds follow from
+$\lambda\operatorname{Id}\le A^0\le H_0\operatorname{Id}$
+and $|p|\le\sum_j |p^j|\le J_0 |Z|^2$.
+\end{proof}
+
+\begin{lemma}[An integrated graph estimate for a current]
+\label{st:fd029-6:flux-estimate}
+Let $b>0$, $I=[-b,b]$, and $e,p$ be a real scalar and a real
+three-vector, both $C^1$ on an open neighbourhood of
+$I\times\mathbb R^3$. Let $Z$ be a continuous Euclidean array
+there, let $s:I\to[0,\infty)$ be continuous, and let
+$\lambda>0$, $H_0,J_0,C_H\ge0$ be finite reals. Assume
+$\lambda|Z|^2\le e\le H_0|Z|^2$, $|p|\le J_0|Z|^2$ on the slab,
+$\|Z(t)\|_2\le s(t)$, and
+$\|\partial_t e+\operatorname{div}p\|_1(t)\le C_H s(t)^2$.
+If $f:\mathbb R^3\to[-b/2,b/2]$ is $C^1$ with
+$\sup|Df|\le d$ for $d\ge0$ and $dJ_0\le\lambda/2$, then
+\[
+ \|Z_f\|_2^2
+ \le \frac{2}{\lambda}
+       \left(H_0s(-b)^2+C_H\int_I s(t)^2\,dt\right).
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fm029-4:graph-flux} (compactly supported current),
+\ref{st:fd029-6:cutoffs}, \ref{st:fd029-6:weight-limit};
+\mathlib{MeasureTheory.lintegral_prod} and
+\mathlib{MeasureTheory.lintegral_prod_symm}.}
+\begin{proof}
+At the graph $e_f-Df\cdot p_f\ge(\lambda-dJ_0)|Z_f|^2$.
+Apply the flux identity with times $-b,b$ to
+$(\kappa_R e,\kappa_R p)$, with $\kappa_R$ from the cutoff
+lemma. The height lies strictly between the two times,
+the fields are $C^1$, and their common spatial support on $I$
+is in the closed ball of radius $2R$. With $H=\partial_t e+
+\operatorname{div}p$, the divergence on the cap is
+$\kappa_R H+D\kappa_R\cdot p$. Its absolute value is Borel on
+the closed cap and bounded there by $|H|+(2/R)|p|$.
+The integral of this majorant over $I\times\mathbb R^3$ is at
+most $(C_H+2J_0/R)\int_I s^2$, by the slice bounds and Tonelli
+on the nonnegative measurable majorant for the two sigma-finite
+Lebesgue measures (\mathlib{MeasureTheory.lintegral_prod},
+\mathlib{MeasureTheory.lintegral_prod_symm}). The identity and
+$\int\kappa_R e(-b)\le H_0s(-b)^2$ give
+\[
+ \frac{\lambda}{2}\|\sqrt{\kappa_R}\, Z_f\|_2^2
+ \le H_0s(-b)^2+(C_H+2J_0/R)\int_I s^2 .
+\]
+For each fixed $R_0$, the left side with $R_0$ is bounded
+by the right side for every $R\ge R_0$, by monotonicity.
+Taking the infimum over these $R$ removes the $2J_0/R$ term.
+Apply Lemma~\ref{st:fd029-6:weight-limit} to the square-root
+cutoffs with $p=2$ and the resulting common bound.
+\end{proof}
+
+\begin{lemma}[Weighted spatial derivative traces]
+\label{st:fd029-6:spatial-traces}
+Take a graph slice datum and the coefficients and $C_H$ of
+Lemma~\ref{st:fd029-6:current}. Let $d>0$ satisfy
+$dJ_0\le\lambda/2$. For all global $C^1$ heights
+$f:\mathbb R^3\to[-b/2,b/2]$ with $|Df|\le d$ and all
+$L\in\mathbb N_0$,
+\[
+ \|w\chi_L(DU)_f\|_2\le\mathcal D_L,\qquad
+ \mathcal D_L^2=\frac{2}{\lambda}
+       \left(H_0s_L(-b)^2+C_H\int_I s_L^2\right).
+\]
+Here $\mathcal D_0\le D_*:=S_*\sqrt{2(H_0+2bC_H)/\lambda}$,
+and for each datum $\mathcal D_L\to0$ as $L\to\infty$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd029-6:current}, \ref{st:fd029-6:slice-sizes},
+\ref{st:fd029-6:flux-estimate}, \ref{st:fd029-6:cutoffs} and
+\ref{st:fd029-6:weight-limit}.}
+\begin{proof}
+For each integer $B\ge1$ instantiate the flux estimate with
+the current of Lemma~\ref{st:fd029-6:current} at $B,L$ and
+$s=s_L$. The current is $C^1$ on the open strip containing the
+slab, $Z$ is continuous there, $s_L$ is continuous by the
+slice-size lemma, and the pointwise and slice bounds are the
+current lemma's conclusions. The slope hypothesis gives
+$\|m_{B,L}(DU)_f\|_2\le\mathcal D_L$. By the cutoff lemma
+$m_{B,L}\uparrow w\chi_L$, so the weight limit applies to
+the continuous array $(DU)_f$. The bound for $\mathcal D_0$
+uses $s_0\le S_*$ and $|I|=2b$. The limit uses the
+slice-size lemma and continuity of the square root at zero.
+\end{proof}
+
+\begin{lemma}[Weighted first derivative on a small graph]
+\label{st:fd029-6:graph-sobolev}
+Take a graph slice datum and $C_1,M_1,\lambda,J_0$ from
+Lemmas~\ref{st:fd029-6:state-equation}, \ref{st:fd029-6:vertical}
+and~\ref{st:fd029-6:current}. Let $0<d\le1$ with
+$dJ_0\le\lambda/2$ and $S_3 d C_1 M_1\le1/2$, $S_3=4/\sqrt3$.
+For any global $C^1$ height $f:\mathbb R^3\to[-b/2,b/2]$
+with $|Df|\le d$, and $L\in\mathbb N_0$,
+\[
+ \|w\chi_L U_f\|_6 \le
+ \mathcal W_L :=2S_3(7\|V_U\|_{L^2(F_L)}+(1+C_1)\mathcal D_L).
+\]
+Here $V_U$ comes from Lemma~\ref{st:fd029-6:vertical} and
+$\mathcal D_L$ from Lemma~\ref{st:fd029-6:spatial-traces}.
+In particular $\mathcal W_0\le W_*:=2S_3(7M_1+(1+C_1)D_*)$,
+and $\mathcal W_L\to0$ for the given datum as $L\to\infty$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd029-6:cutoffs}, \ref{st:fd029-6:spatial-traces},
+\ref{st:fd029-6:vertical}, \ref{st:fd029-6:state-equation},
+\ref{st:xb-029:integral-norms}(1) (products),
+\ref{st:fd029-6:weak-jets} (weak derivative),
+\ref{st:fd029-6:weight-limit}, \ref{st:fd029-6:tails};
+Theorem~\ref{sc:fourier:sobolev-three}(c) (homogeneous Sobolev);
+\mathlib{HasFDerivAt.comp} and \mathlib{HasFDerivAt.smul}.}
+\begin{proof}
+Fix $m=m_{B,L}$ with $B\ge1$ an integer. It is $C^1$ and
+$|mU_f|\le B V_U$, so $mU_f\in L^6\cap L^2$. Apply
+\mathlib{HasFDerivAt.comp} to the smooth $U$ and $C^1$ map
+$y\mapsto(f(y),y)$, then \mathlib{HasFDerivAt.smul} to $m,U_f$:
+\[
+ D(mU_f)=(Dm)\otimes U_f+m(DU)_f+(Df)\otimes (mU_t)_f .
+\]
+In the last term $(mU_t)_f=m(U_t)_f$ since the weight is spatial.
+The cutoff and spatial-trace bounds put the first two terms in
+$L^2$ with norms at most $7\|V_U\|_{L^2(F_L)}$ and $\mathcal D_L$.
+The solved state estimate and H\"older with $(6,3)$ give
+\[
+ \|(mU_t)_f\|_2
+ \le C_1(\mathcal D_L+\|mU_f\|_6\|U_f\|_3)
+ \le C_1(\mathcal D_L+M_1\|mU_f\|_6).
+\]
+Thus $mU_f$ is $C^1$ with $L^2$ classical gradient, which is its
+weak gradient by Lemma~\ref{st:fd029-6:weak-jets} at $m=1$.
+Use Theorem~\ref{sc:fourier:sobolev-three}(c) on this Euclidean
+array with the $L^6$ membership and the $L^2$ weak gradient:
+\[
+ \|mU_f\|_6
+ \le S_3\big(7\|V_U\|_{L^2(F_L)}+(1+dC_1)\mathcal D_L
+                 +dC_1 M_1\|mU_f\|_6\big).
+\]
+The norm on the right is finite and its coefficient at most
+$1/2$. Subtract that term and use $d\le1$, then apply the weight
+limit with $p=6$ as $B\to\infty$. The bound for $\mathcal W_0$
+uses $\|V_U\|_2\le M_1$, and the limit uses the tail lemma
+on $V_U\in L^2$ and the convergence of $\mathcal D_L$.
+\end{proof}
+
+\begin{lemma}[Weighted value and jet trace tails]
+\label{st:fd029-6:weighted-traces}
+Take a graph slice datum with bounds $S,N_i$ and coefficients
+$C_1,\lambda,J_0,M_1$ as in Lemma~\ref{st:fd029-6:graph-sobolev}.
+Suppose $0<d\le1$, $dJ_0\le\lambda/2$ and $S_3dC_1M_1\le1/2$.
+For each global $C^1$ height $f:\mathbb R^3\to[-b/2,b/2]$ with
+$|Df|\le d$, the sum of the $L^2,L^6,L^2$ norms of
+$w(\partial^2G)_f,wU_f,w^{-1}(G-\boldsymbol\eta)_f$ is at most
+\[
+ C=1+(1+C_1)D_*+(1+C_1M_1)W_*+S+(b/2)M_1.
+\]
+Here $D_*,W_*$ are from Lemmas~\ref{st:fd029-6:spatial-traces}
+and~\ref{st:fd029-6:graph-sobolev}. For each given datum, the
+three norms restricted to $\{|y|>R\}$ tend uniformly in $f$ to
+zero. For any open $\Omega\subset\mathbb R^3$ and any continuous
+heights $f,g:\Omega\to[-b/2,b/2]$, the weighted value difference
+has $L^2(\Omega)$ norm at most $M_1\|f-g\|_{\infty,\Omega}$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd029-6:state-equation},
+\ref{st:fd029-6:spatial-traces}, \ref{st:fd029-6:graph-sobolev},
+\ref{st:fd029-6:vertical}, \ref{st:fd029-6:tails},
+\ref{st:fd029-6:cutoffs}, \ref{st:xb-029:interval} (time increments)
+and~\ref{st:xb-029:integral-norms}(1) (products).}
+\begin{proof}
+For a global height, $DU$ and $U_t$ concatenate, up to a
+permutation, to the full ordered $\partial^2G$. Use the solved
+equation and the product bound with $(6,3)$:
+\[
+ \begin{aligned}
+ \|w\chi_L(\partial^2G)_f\|_2
+ &\le (1+C_1)\|w\chi_L(DU)_f\|_2+
+       C_1\|w\chi_L U_f\|_6\|U_f\|_3\\
+ &\le (1+C_1)\mathcal D_L+C_1M_1\mathcal W_L .
+ \end{aligned}
+\]
+The right side uses the two weighted trace lemmas and the vertical
+bound. The first-jet norm with $w\chi_L$ is at most $\mathcal W_L$.
+At $L=0$ these give full norms. For $R\ge2$ choose $L=\lfloor R/2\rfloor$,
+so $\chi_L=1$ on $\{|y|>R\}$. The limits of $\mathcal D_L,\mathcal W_L$
+then give the uniform derivative tails for the fixed datum.
+For the value use the time increment from zero on each vertical
+line, with $w^{-1}\le1$ and the envelope of $G_t$:
+\[
+ w^{-1}|(G-\boldsymbol\eta)_f|
+ \le w^{-1}|G(0)-\boldsymbol\eta|+(b/2)V_{G_t}.
+\]
+The initial $L^2$ datum and the envelope norm bound put the
+majorant in $L^2$ with norm at most $S+(b/2)M_1$.
+Its $L^2$ tail tends to zero by Lemma~\ref{st:fd029-6:tails}.
+Adding the estimates with $L=0$ gives the asserted $C$.
+For the difference on $\Omega$, the increment between $f(y)$
+and $g(y)$ gives $w^{-1}|G_f-G_g|\le |f-g|V_{G_t}$ and its
+$L^2(\Omega)$ norm yields the claimed Lipschitz bound.
+\end{proof}
+
+\begin{lemma}[Extension of a small exterior height]
+\label{st:fd029-6:exterior-height}
+Let $b,d>0$ and $L\ge0$. With $E_L=\{y\in\mathbb R^3:|y|>L\}$,
+let $f:E_L\to[-b/2,b/2]$ be $C^1$ with $|Df|\le d/2$.
+Suppose there is $\tau\in[-b/2,b/2]$ with $|f-\tau|\le d/8$
+on $E_L$. Then there is a $C^1$ height $F$ on $\mathbb R^3$
+with the same range, $|DF|\le d$, and $F=f$ on $E_{L+1}$.
+\end{lemma}
+\uses{Lemma~\ref{st:fd029-6:cutoffs} (the scalar cutoff $\theta$).}
+\begin{proof}
+Choose the stated $\tau$ and put $\zeta(y)=\theta(2(|y|-L))$.
+It is zero on $|y|\le L+1/2$, one on $|y|\ge L+1$, and
+$|D\zeta|\le4$ by $|\theta'|\le2$ and $|D|y||=1$ away from
+zero. It is constant near the origin. Set
+\[
+ F(y)=\begin{cases}
+  \tau+\zeta(y)(f(y)-\tau),& |y|> L,\\
+  \tau,& |y|\le L.
+ \end{cases}
+\]
+The two definitions are constant on a neighbourhood of
+the interface, also when $L=0$, so $F$ is $C^1$.
+It takes convex combinations of $\tau$ and $f$ since $0\le\zeta\le1$.
+Where $|y|> L$ its derivative has norm at most
+$|\zeta|\,|Df|+|D\zeta|\,|f-\tau|\le d/2+4d/8=d$.
+On the other region it has zero derivative, and on $E_{L+1}$
+it equals $f$.
+\end{proof}
+
+\begin{theorem}[Uniform weighted traces on graphs in the filled strip]
+\label{st:a15-trace:graphs}
+Fix $a_W>0$, $\Lambda\ge1$, $0<b<a_W$, and a set $\mathcal A$.
+Let $G_\alpha:(-a_W,a_W)\times\mathbb R^3\to K(\Lambda)$,
+$\alpha\in\mathcal A$, be smooth solutions of
+\eqref{sc:einstein:reduced-equation}, with $K(\Lambda)$ from
+Definition~\ref{st:fm029-7:region}. Put $I=[-b,b]$, $D=D_y$,
+$\partial=(\partial_t,D)$, $U_\alpha=\partial G_\alpha$,
+$w=(1+|y|^2)^{1/2}$ and $\boldsymbol\eta=\operatorname{diag}(-1,I_3)$.
+Suppose
+\[
+ w^{-1}(G_\alpha(0)-\boldsymbol\eta)\in L^2,\qquad
+ wDU_\alpha\in C(I;L^2),\qquad
+ \partial^iG_\alpha\in C(I;H^2)\quad(i\ge1).
+\]
+Use Lebesgue measure and Euclidean fibre lengths, with
+$\partial^i$ listing all ordered $i$-fold coordinate derivatives.
+Use the real Fourier $H^2$ of Definition~\ref{st:fourier:Hs-def}.
+Let $S\ge0$ and $(N_i)_{i\ge1}$ be finite nonnegative reals
+such that for all $t\in I$ and $\alpha\in\mathcal A$,
+\[
+ \begin{aligned}
+ \|w^{-1}(G_\alpha(0)-\boldsymbol\eta)\|_2
+   +\|wDU_\alpha(t)\|_2&\le S,\\
+ \|\partial^iG_\alpha(t)\|_{H^2}&\le N_i\qquad(i\ge1).
+ \end{aligned}
+\]
+For any array $A$ on the strip write $A|_f(y)=A(f(y),y)$.
+There are $d>0$ and $C>0$ depending only on
+$b,\Lambda,S,N_1,N_2$,
+such that for every $C^1$ height $f:\mathbb R^3\to[-b/2,b/2]$
+with $|Df(y)|\le d$ for all $y\in\mathbb R^3$,
+\[
+ \|w(\partial^2G_\alpha)|_f\|_2+\|wU_\alpha|_f\|_6
+       +\|w^{-1}(G_\alpha-\boldsymbol\eta)|_f\|_2\le C .
+\]
+Here the norms use Euclidean array lengths and Lebesgue measure in $y$.
+For each fixed $\alpha$ the three norms restricted to
+$E_L=\{y:|y|>L\}$ tend to zero uniformly in $f$ as $L\to\infty$,
+and the three trace maps for this $\alpha$ are continuous in their
+respective norms for the supremum distance on the stated height class.
+For each integer $j\ge1$ and $p\in\{2,3,4,6,\infty\}$,
+$(\partial^jG_\alpha)|_f$ is bounded in $L^p$, uniformly in $f,\alpha$,
+and is Lipschitz in $f$ for the supremum distance for each fixed $\alpha$.
+For each such $j,p$ the norm bound and Lipschitz constant can be
+chosen before $\alpha$ and the heights, depending only on
+$b,j,p,N_j,N_{j+1},N_{j+2}$.
+
+For $L\ge0$ these conclusions hold with norms on $E_{L+1}$ and
+$C^1$ heights defined on $E_L$ with values in $[-b/2,b/2]$.
+Require $|Df(y)|\le d/2$ for all $y\in E_L$, and require a
+$\tau\in[-b/2,b/2]$ with $|f(y)-\tau|\le d/8$ for all $y\in E_L$.
+Tails are measured on
+$E_{L+1}\cap E_R$ as $R\to\infty$, and the distance between exterior
+heights is their supremum distance on $E_L$.
+\end{theorem}
+\uses{Definition~\ref{st:fd029-6:trace-data} (slice data);
+Lemmas~\ref{st:fd029-6:state-equation}, \ref{st:fd029-6:current}
+(coefficient constants), \ref{st:fd029-6:vertical} (unweighted traces),
+\ref{st:fd029-6:weighted-traces} (weighted bounds and tails),
+and~\ref{st:fd029-6:exterior-height} (extension).}
+\begin{proof}
+Use the coefficient constants $\lambda,J_0,C_1$ for $\Lambda$
+and the envelope constant $M_1=\max(1,c_{3,2})(N_1+2bN_2)$.
+Before choosing an index or height, take
+\[
+ d=\min\left\{1,\frac{\lambda}{2(1+J_0)},
+                   \frac{1}{2S_3 C_1(1+M_1)}\right\},
+ \qquad S_3=4/\sqrt3 .
+\]
+Then $d>0$, $dJ_0\le\lambda/2$, and $S_3d C_1M_1\le1/2$.
+Each $G_\alpha$ with the given slice memberships and bounds is a
+datum of Definition~\ref{st:fd029-6:trace-data}. Apply
+Lemma~\ref{st:fd029-6:weighted-traces} with this $d$ to get the
+common $C$ and, separately for each datum, its uniform tails.
+The constants there use only $b,\Lambda,S,N_1,N_2$.
+Apply Lemma~\ref{st:fd029-6:vertical} with $A=\partial^jG_\alpha$
+to get the unweighted bounds and Lipschitz constants $M_j,M_{j+1}$.
+
+For exterior heights use Lemma~\ref{st:fd029-6:exterior-height}
+at the given $L,b,d,\tau$ and restrict the weighted estimates
+and uniform tails to $E_{L+1}$, where the extension equals the
+height. Take the unweighted estimates directly on the exterior
+domain using the vertical lemma. The height distance on
+$E_{L+1}$ is bounded by the distance on $E_L$.
+
+For either working domain $\Omega=\mathbb R^3$ or $E_{L+1}$,
+fix $\alpha$ and a uniformly convergent sequence of admitted
+heights with admitted limit. The weighted value difference
+goes to zero by the Lipschitz estimate of the weighted-trace
+lemma on $\Omega$. On $\Omega\cap\{|y|\le R\}$ the weighted
+jet differences, in powers $6,2$ for the first and second
+jet, are bounded by the unweighted Lipschitz bounds on $\Omega$
+times $\sqrt{1+R^2}$. Off this ball the triangle inequality
+bounds each difference by the sum of two uniform tails.
+For each tolerance first choose $R$ to make the tail sum small,
+then choose the height distance small at this $R$. This proves
+strong continuity for both jets, including exterior sequences
+whose extension parameters vary. If the family is empty the
+same constants satisfy all the quantified conclusions.
+\end{proof}

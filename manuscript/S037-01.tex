@@ -1,0 +1,440 @@
+\section{The Einstein vacuum equations as a Yang--Mills gauge theory}\label{KRS:sec:YMgaugetheory}
+
+The connection one-form $\mathbf A$ of an orthonormal frame of a vacuum space-time has curvature $\mathbf F=\mathbf R$ and satisfies the Yang--Mills equations.
+
+\subsection{Cartan formalism} \label{KRS:sect:Cartan}
+
+\begin{remark}[Background results for frames and the lapse]\label{st:fm037-1:background}
+\begin{enumerate}
+\item Let $V$ be a real vector space and $I$ a finite nonempty
+index type. If $b:I\to V$ is linearly independent over $\mathbb R$
+and $|I|$ equals the real \mathlib{Module.finrank} of $V$, then
+\mathlib{basisOfLinearIndependentOfCardEqFinrank} gives a
+\mathlib{Module.Basis} indexed by $I$ over $\mathbb R$ in $V$.
+Its underlying function is $b$ by
+\mathlib{coe_basisOfLinearIndependentOfCardEqFinrank}.
+
+\item For $r\in\mathbb R$, $0<\sqrt r$ if and only if $0<r$
+(\mathlib{Real.sqrt_pos}), and $(\sqrt r)^2=r$ if $0\le r$
+(\mathlib{Real.sq_sqrt}). Write $C^\infty$ at a point for
+\mathlib{ContDiffAt} over $\mathbb R$ at order $\infty$.
+The map $\sqrt{\cdot}:\mathbb R\to\mathbb R$ is $C^\infty$ at $r$
+if $r\ne0$ (\mathlib{Real.contDiffAt_sqrt}).
+For a real normed vector space $E$, a point $x\in E$ and maps
+$f:E\to\mathbb R$ and $g:\mathbb R\to\mathbb R$, if $f$ is
+$C^\infty$ at $x$ and $g$ is $C^\infty$ at $f(x)$, then
+$y\mapsto g(f(y))$ is $C^\infty$ at $x$
+(\mathlib{ContDiffAt.fun_comp}). If $f$ is $C^\infty$ at $x$ and
+$f(x)\ne0$, its pointwise inverse $y\mapsto f(y)^{-1}$ is
+$C^\infty$ at $x$ (\mathlib{ContDiffAt.inv}).
+Lemma~\ref{st:xb-037:positive-inverse-sqrt} gives the smoothness,
+positivity and square identity for the reciprocal square root of
+a positive radicand.
+
+For real $u,v$ and $m\in\mathbb N$, the real field rules used in
+that lemma are $1/u=u^{-1}$ (\mathlib{one_div}),
+$0<u^{-1}$ if and only if $0<u$ (\mathlib{inv_pos}),
+$(u^{-1})^m=(u^m)^{-1}$ (\mathlib{inv_pow}), $uv=vu$
+(\mathlib{mul_comm}), $u(1/v)=u/v$ (\mathlib{mul_one_div}), and
+$u/u=1$ if $u\ne0$ (\mathlib{div_self}).
+The condition $0<u$ gives $0\le u$ and $u\ne0$ by
+\mathlib{le_of_lt} and \mathlib{ne_of_gt}.
+
+The real logarithm $\log:\mathbb R\to\mathbb R$ is $C^\infty$
+at $r$ if and only if $r\ne0$ (\mathlib{Real.contDiffAt_log}).
+If $r\ne0$, its scalar derivative at $r$ is $r^{-1}$
+(\mathlib{Real.hasDerivAt_log}). The scalar derivative $c$ of a map
+$\mathbb R\to\mathbb R$ at a real point gives the Fr\'echet
+derivative \mathlib{ContinuousLinearMap.toSpanSingleton} applied
+to $\mathbb R$ and $c$ (\mathlib{HasDerivAt.hasFDerivAt}). This map
+sends each $v\in\mathbb R$ to $vc$ by
+\mathlib{ContinuousLinearMap.toSpanSingleton_apply}. Thus the
+Fr\'echet derivative of $\log$ at $r\ne0$ sends $v$ to $vr^{-1}$.
+\end{enumerate}
+\end{remark}
+\uses{Lemma~\ref{st:xb-037:positive-inverse-sqrt} (reciprocal square root).}
+
+\begin{lemma}[Reciprocal square root of a positive radicand]
+\label{st:xb-037:positive-inverse-sqrt}
+Let $E$ be a real normed vector space, $x\in E$ and $a:E\to\mathbb R$.
+Assume $a$ is $C^\infty$ at $x$ and $a(x)>0$. Define
+$n:E\to\mathbb R$ by $n(y)=1/\sqrt{a(y)}$, with real division as
+in mathlib. Then $n$ is $C^\infty$ at $x$, $n(x)>0$ and
+$n(x)^2a(x)=1$.
+\end{lemma}
+\begin{proof}
+Put $r=a(x)$ and $s(y)=\sqrt{a(y)}$ for $y\in E$.
+The hypothesis $r>0$ gives $r\ne0$ by \mathlib{ne_of_gt}, so
+\mathlib{Real.contDiffAt_sqrt} gives smoothness at $r$.
+Since $a$ is smooth at $x$, \mathlib{ContDiffAt.fun_comp} applied
+to $a$ and $\sqrt{\cdot}$ gives smoothness of $s$ at $x$.
+By \mathlib{Real.sqrt_pos}, $s(x)>0$, so $s(x)\ne0$ by
+\mathlib{ne_of_gt}. Apply \mathlib{ContDiffAt.inv} to $s$ at $x$.
+Its conclusion is smoothness of $n$ at $x$ because
+$n(y)=s(y)^{-1}$ for every $y$ by \mathlib{one_div}.
+Applying \mathlib{inv_pos} to $s(x)>0$ gives $n(x)>0$.
+
+Since $0\le r$ by \mathlib{le_of_lt}, \mathlib{Real.sq_sqrt}
+gives $s(x)^2=r$. Hence
+\[
+ \begin{aligned}
+ n(x)^2a(x)
+ &= (s(x)^{-1})^2 r
+  = (s(x)^2)^{-1}r
+  = r^{-1}r \\
+ &= r(1/r)
+  = r/r
+  = 1.
+ \end{aligned}
+\]
+The first line uses $n(x)=s(x)^{-1}$, \mathlib{inv_pow} with
+exponent $2$, and $s(x)^2=r$. The second line uses
+\mathlib{mul_comm} and \mathlib{one_div}, then
+\mathlib{mul_one_div}, then \mathlib{div_self} with $r\ne0$.
+\end{proof}
+
+\begin{definition}[Frames, connection one-form, curvature matrices]\label{st:YMgaugetheory:cartan-def}
+\begin{enumerate}
+\item Let $\mathcal M$ be a Hausdorff second-countable smooth
+four-manifold, possibly with smooth boundary.
+Use Definition~\ref{st:geometry:tensors-def} on the interior.
+In boundary charts use relatively open subsets of
+$\{x\in\mathbb R^4:x^0\ge0\}$, with boundary given by $x^0=0$.
+Smoothness of transitions in both directions and of field components
+means local smooth extendibility to open subsets of $\mathbb R^4$.
+Use the full $\mathbb R^4$ for tangent coordinates also at the boundary,
+with the same dual and tensor powers as in the interior.
+Let $\mathbf g$ be a smooth symmetric nondegenerate metric of signature
+$(-,+,+,+)$, with a continuous timelike reference field specifying the
+future direction. Use
+$\mathbf D$ from the Christoffel formula \eqref{sc:geometry:covariant-vector},
+and use $R(U,V)Y$ and $\mathcal R$ of
+Definition~\ref{st:geometry:curvature-def}. Define the smooth covariant
+four-tensor $\mathbf R$ by
+\[
+ \mathbf R(X,Y,U,V)=\mathbf g(X,R(U,V)Y).
+\]
+All tangent fields and tensor slots are over $\mathbb R$.
+\item Fix an open $\mathcal U\subseteq\mathcal M$. An
+\emph{orthonormal frame} consists of four smooth tangent fields
+$(e_\alpha)_{\alpha\in I}$ on $\mathcal U$, where
+$I=\{0,1,2,3\}$ and
+$\mathbf g(e_\alpha,e_\beta)=\mathbf m_{\alpha\beta}$ with
+$\mathbf m=\operatorname{diag}(-1,1,1,1)$. In each fibre this gives a
+basis. Internal matrix indices label this frame and are raised and
+lowered by $\mathbf m$ and $\mathbf m^{-1}=\mathbf m$. In a local
+chart on any open subset of $\mathcal U$, external indices
+$\mu,\nu,\rho,\sigma$ label the coordinate basis $\partial_\mu$
+and are raised and lowered by $\mathbf g$ and its inverse.
+Repeated dummy indices are summed over their stated ranges.
+\item Define the matrix-valued one-form $\mathbf A$ on $\mathcal U$
+by assigning to each $p\in\mathcal U$ and $X\in T_p\mathcal M$ the matrix
+\begin{align}
+\label{KRS:eq:YM1abstract}
+ (\mathbf A)_{\alpha\beta}(X)&=\mathbf g(\mathbf D_Xe_\beta,e_\alpha).
+\end{align}
+In coordinates its components are
+\begin{align}
+\label{KRS:eq:YM1}
+ (\mathbf A_\mu)_{\alpha\beta}&=(\mathbf A)_{\alpha\beta}(\partial_\mu)
+ =\mathbf g(\mathbf D_{\partial_\mu}e_\beta,e_\alpha).
+\end{align}
+For a lowered matrix $B$ put $B^\lambda{}_{\beta}=\sum_\alpha
+\mathbf m^{\lambda\alpha}B_{\alpha\beta}$ and
+$B_\alpha{}^\lambda=\sum_\beta B_{\alpha\beta}\mathbf m^{\beta\lambda}$.
+The raised external component is $\mathbf A^\mu=\sum_\nu
+\mathbf g^{\mu\nu}\mathbf A_\nu$ in a chart.
+\item Use the lowered realization
+$\mathfrak{so}(3,1)=\{B\in\mathbb R^{I\times I}:B^t=-B\}$, where
+$B^t$ denotes transpose. For two lowered matrices $B,C$, write $BC$
+for the ordinary matrix product of the three matrices $B,\mathbf m^{-1},C$.
+Their bracket is $[B,C]=B\mathbf m^{-1}C-C\mathbf m^{-1}B$, so
+\begin{align}
+\label{KRS:eq:YM2}
+ ([\mathbf A_\mu,\mathbf A_\nu])_{\alpha\beta}
+ &=(\mathbf A_\mu)_\alpha{}^\gamma(\mathbf A_\nu)_{\gamma\beta}
+   -(\mathbf A_\nu)_\alpha{}^\gamma(\mathbf A_\mu)_{\gamma\beta}.
+\end{align}
+A smooth matrix-valued covariant $k$-tensor, $k\in\mathbb N$, is an
+array of smooth real covariant $k$-tensors $U_{\alpha\beta}$ indexed by
+$I\times I$. It is $\mathfrak{so}(3,1)$-valued if
+$U_{\alpha\beta}=-U_{\beta\alpha}$. A form is alternating in the
+external slots. The bracket of tensor values is taken after evaluating
+their external slots.
+\item The external derivative acts by $\mathbf D_X(U_{\alpha\beta})$
+for each fixed internal pair, using
+Definition~\ref{st:geometry:tensor-derivative}. Write
+$\mathbf D_\rho=\mathbf D_{\partial_\rho}$ in a chart and raise this
+derivative index with the inverse spacetime metric. The external
+divergence contracts the first derivative slot with the first external
+covariant slot when $k\ge1$. The wave operator $\square$ is the trace
+with $\mathbf g^{-1}$ of the first two slots of $\mathbf D^2$. This
+also defines $\square$ on vector fields. In smooth vector fields
+$X,Y$ the second derivative in these slots is
+$\mathbf D^2_{X,Y}=\mathbf D_X\mathbf D_Y-\mathbf D_{\mathbf D_XY}$.
+For a smooth matrix-valued covariant tensor $U$ and a smooth vector
+field $X$ on $\mathcal U$, the gauge derivative is
+\begin{align}
+\label{KRS:eq:YM4'}
+ {}^{(\mathbf A)}\mathbf D_X U&=\mathbf D_X U+[\mathbf A(X),U],
+\end{align}
+where the bracket acts on the evaluated slots of $U$. In coordinates
+$X=\partial_\sigma$ gives ${}^{(\mathbf A)}\mathbf D_\sigma$.
+\item The curvature matrix two-form $\mathbf F$ is given at each point by
+\[
+ (\mathbf F(X,Y))_{\alpha\beta}=\mathbf R(e_\alpha,e_\beta,X,Y).
+\]
+In a chart $\mathbf F_{\mu\nu}=\mathbf F(\partial_\mu,\partial_\nu)$
+and $(\mathbf F_{\mu\nu})_{\alpha\beta}=\mathbf R_{\alpha\beta\mu\nu}$
+with the last two slots evaluated on the coordinate fields. If
+$X=X^\mu\partial_\mu$ and $Y=Y^\nu\partial_\nu$, then
+$\mathbf A(X)=X^\mu\mathbf A_\mu$ and
+$\mathbf F(X,Y)=X^\mu Y^\nu\mathbf F_{\mu\nu}$.
+\end{enumerate}
+\end{definition}
+\uses{Definition~\ref{st:geometry:tensors-def}(1)--(3),
+Lemmas~\ref{st:xb-010:chart-differential} and
+\ref{st:geometry:tensor-operations} (coordinate bases and transitions).
+Theorem~\ref{sc:geometry:levi-civita} (connection on local fields).
+Lemma~\ref{st:xb-010:chart-bracket} (vector bracket in coordinates).
+Definition~\ref{st:geometry:curvature-def} and
+Lemma~\ref{st:geometry:curvature-tensor} (pointwise curvature).
+Proposition~\ref{sc:geometry:algebraic-bianchi} (pair symmetries).
+Definition~\ref{st:geometry:tensor-derivative} (tensor derivatives).
+Remark~\ref{st:fm037-1:background}(1) and (2) (basis criterion
+and smooth reciprocal away from zero).
+Items~\ref{st:geometry:bg-bundle}, \ref{st:geometry:bg-chain},
+\ref{st:geometry:bg-linear}(b), \ref{st:geometry:bg-product-rule}
+and \ref{st:weighted-end-change:bg-continuity} of
+Remark~\ref{st:geometry:background} (charts, chain rule, matrix inverse,
+smooth products and limits).}
+\begin{proof}[Verification of the definitions]
+\emph{(1) Charts and fibres.}
+Write $M^\circ=\mathcal M\setminus\partial\mathcal M$. This open
+subspace inherits Hausdorffness and a countable base. Restricting
+a boundary chart to $x^0>0$ gives an open image in $E_4=\mathbb R^4$
+and smooth transitions in both directions by the extension hypothesis.
+Thus these restrictions and the interior charts lie in the smooth
+maximal atlas of $M^\circ$ in the real identity model of
+Definition~\ref{st:geometry:tensors-def}(1). For two such charts
+$x,y$ at $p\in M^\circ$, item~\ref{st:geometry:bg-bundle} gives
+smooth transitions and Lemma~\ref{st:xb-010:chart-differential} gives
+\[
+ (dx_p)^{-1}=d(x^{-1})_{x(p)},\qquad
+ dy_p\circ(dx_p)^{-1}=D(y\circ x^{-1})(x(p)).
+\]
+Here the coordinate index $\mu=0,1,2,3$ denotes the entry
+$\mu\in\operatorname{Fin}(4)$ written $\mu+1$ in
+Definition~\ref{st:geometry:tensors-def}(2). With $b_\mu,b^\mu$
+the standard basis of $E_4$ and its dual, that definition gives
+\[
+ \partial_{x^\mu}|_p=(dx_p)^{-1}b_\mu,\qquad
+ dx^\mu_p=b^\mu\circ dx_p,\qquad
+ dx^\mu_p(\partial_{x^\nu}|_p)=\delta^\mu_\nu .
+\]
+Put $B_{yx}(p)=D(y\circ x^{-1})(x(p))$. By the differential formula
+and Lemma~\ref{st:geometry:tensor-operations}, tangent columns change
+by $B_{yx}$ and covector rows by right multiplication by $B_{xy}$.
+For type $(r,s)$ take the products in the $r$ upper and $s$ lower
+slots of Definition~\ref{st:geometry:tensors-def}(3).
+
+In a boundary chart or overlap let $a=(0,x')$ and $a_j=(1/j,x')$
+for positive integers $j$. Relative openness puts a tail of this
+sequence in the interior, and $|a_j-a|=1/j\to0$. For continuous real
+components $f,g$ on this metric subspace equal on the interior,
+item~\ref{st:weighted-end-change:bg-continuity} gives
+\[
+ |f(a)-g(a)|\le |f(a)-f(a_j)|+|g(a_j)-g(a)|\longrightarrow0 .
+\]
+Two smooth extensions agree on the open interior, hence so do all
+their partials by successive differentiation there. These partials
+are continuous on the common open extension by repeated use of
+item~\ref{st:geometry:bg-chain}, so they agree also at $a$.
+In particular $B_{yx}$ at a boundary point is well defined by
+differentiating a local extension. On double and triple overlaps
+the interior chain rule gives
+\[
+ B_{xy}B_{yx}=B_{yx}B_{xy}=\operatorname{id}_{E_4},\qquad
+ B_{zx}=B_{zy}B_{yx}.
+\]
+After composition with the chart changes, all entries in these
+identities are continuous in $x$ by items~\ref{st:geometry:bg-chain}
+and \ref{st:geometry:bg-product-rule}. They therefore agree up to the
+boundary. Represent a boundary tangent vector by $(x,v)$ with
+$v\in E_4$, identifying it in chart $y$ with $(y,B_{yx}v)$.
+The identities give inverse and transitive identifications, and
+$B_{xx}=\operatorname{id}_{E_4}$ by the identity transition. Thus $dx_p$ taking a vector
+to its $x$-column is an isomorphism here too. The displayed basis,
+dual and tensor rules apply in this fibre.
+
+\emph{(1) Connection and curvature.}
+On $M^\circ$ the metric is smooth, symmetric and nondegenerate, so
+Theorem~\ref{sc:geometry:levi-civita} supplies the connection on all
+open restrictions. Fix any point in a chart. Take $H$ to be the
+metric matrix near that point, using a smooth extension to an
+open neighbourhood at the boundary. The determinant $d=\det H$ and all
+cofactors are smooth by their finite sums of signed products
+(item~\ref{st:geometry:bg-product-rule}). At the point the real matrix
+on $\operatorname{Fin}(4)$ is nondegenerate since its pairing on
+coordinate arrays is precisely $\mathbf g$ in the coordinate basis.
+Thus $d\ne0$ there by \mathlib{Matrix.Nondegenerate.det_ne_zero},
+hence throughout a smaller open neighbourhood by continuity.
+Extend $d$ by zero off this neighbourhood. At each point inside it
+the resulting function on $\mathbb R^4$ is smooth and nonzero, so
+Remark~\ref{st:fm037-1:background}(2) gives smooth $1/d$ there.
+Since $\operatorname{Fin}(4)$ is finite with decidable equality,
+item~\ref{st:geometry:bg-linear}(b) gives the two-sided inverse
+$d^{-1}\operatorname{adj}(H)$ at every point of this neighbourhood.
+Each entry is smooth by the product rule above. On the chart itself
+the metric matrices satisfy $H_y=B_{xy}^t H_x B_{xy}$, so
+$H_y^{-1}=B_{yx} H_x^{-1} B_{yx}^t$ by multiplication in both orders.
+
+Let $U,V,Y$ be smooth local fields. Their restrictions to the open
+interior part of their domain are smooth, in particular $C^1$.
+In the compatible charts above,
+Lemma~\ref{st:xb-010:chart-bracket} gives
+\[
+ [U,V]^\rho=U^\mu\partial_\mu V^\rho-V^\mu\partial_\mu U^\rho .
+\]
+On $M^\circ$ take the curvature of this Levi--Civita connection as in
+Definition~\ref{st:geometry:curvature-def}.
+Lemma~\ref{st:geometry:curvature-tensor} gives smooth pointwise tensors.
+The displayed bracket, \eqref{sc:geometry:christoffel},
+\eqref{sc:geometry:covariant-vector} and
+\eqref{sc:geometry:curvature-components} involve only sums, products
+and partial derivatives of the extended field, metric and inverse
+metric components. Thus they extend smoothly and independently of
+the extensions. The transition identities and the equality of the
+two expressions for $R(U,V)Y$ pass to the boundary by continuity.
+By symmetry of $\mathbf g$ and \eqref{sc:geometry:pair-symmetry} of
+Proposition~\ref{sc:geometry:algebraic-bianchi},
+\[
+ \mathbf R(X,Y,U,V)=\mathcal R(U,V,X,Y)=\mathcal R(X,Y,U,V),
+\]
+and this equality extends by continuity of the components.
+
+For (2), fix $p\in\mathcal U$. For $c:I\to\mathbb R$ with
+$\sum_\alpha c^\alpha e_\alpha(p)=0$, pairing with $e_\beta(p)$ gives
+\[
+ 0=\sum_\alpha\mathbf m_{\beta\alpha}c^\alpha
+   =\mathbf m_{\beta\beta}c^\beta \qquad(\text{no sum over }\beta).
+\]
+Each diagonal entry is $1$ or $-1$, so all $c^\beta$ vanish. This
+proves real linear independence. The index type $I=\operatorname{Fin}(4)$
+is finite and contains $0$. Applying \mathlib{Module.finrank_eq_card_basis}
+to the coordinate basis in (1) gives real finrank $|I|=4$ for
+$T_p\mathcal M$.
+Remark~\ref{st:fm037-1:background}(1) therefore gives a basis whose
+underlying family is exactly $\alpha\mapsto e_\alpha(p)$.
+
+For (3), \eqref{sc:geometry:covariant-vector} is linear in the
+components of $X$ and its coefficients for the smooth field $e_\beta$
+are smooth. Thus $\mathbf A$ is a smooth one-form in each internal
+entry. Expanding $X$ gives the coordinate formula for $\mathbf A(X)$.
+
+For (4), using ordinary products with the intervening inverse
+metric written explicitly, if $B^t=-B$ and $C^t=-C$, then
+$(B\mathbf m^{-1}C)^t=C\mathbf m^{-1}B$, so $[B,C]^t=-[B,C]$.
+Raising the first internal index takes this bracket to the ordinary matrix
+commutator, since $\mathbf m^{-1}(B\mathbf m^{-1}C)
+=(\mathbf m^{-1}B)(\mathbf m^{-1}C)$.
+
+For (5), apply Definition~\ref{st:geometry:tensor-derivative} to the
+smooth tensor of type $(0,k)$ for each fixed pair $\alpha,\beta$ on
+the interior. The new first covariant slot in $\mathbf D U_{\alpha\beta}$
+is the derivative slot. For a coordinate multi-index $J$ of length $k$,
+the second derivative has entries
+\[
+ \begin{aligned}
+ (\mathbf D^2 U_{\alpha\beta})_{\rho\sigma J}
+ &=\bigl(\mathbf D_{\partial_\rho}
+           (\mathbf D_{\partial_\sigma}U_{\alpha\beta})\bigr)_J\\
+ &\quad-\Gamma^\lambda_{\rho\sigma}
+                  (\mathbf D_{\partial_\lambda}U_{\alpha\beta})_J .
+ \end{aligned}
+\]
+The second term acts on the inner derivative slot. The wave trace
+sums these entries against $\mathbf g^{\rho\sigma}$. For $k\ge1$ the
+divergence sums $(\mathbf D U_{\alpha\beta})_{\rho\sigma J'}$ against
+the same inverse metric, with $J'$ of length $k-1$ and $\sigma$ the first
+slot of $U_{\alpha\beta}$. The wave trace for vector fields uses
+the same two derivative slots of a tensor of type $(1,2)$.
+The coordinate expressions for these derivatives and traces extend
+smoothly by the same coefficient argument as in (1). Both summands
+of the gauge derivative are linear in each external slot by the tensor
+derivative rule and matrix bilinearity.
+
+For (6), the two pair antisymmetries of $\mathcal R$ give external
+alternation and internal skew symmetry. The identities of (1) carry
+these symmetries to the boundary.
+Expansion of $X,Y$ in the external coordinate basis gives the
+coordinate formula for $\mathbf F(X,Y)$ by multilinearity.
+\end{proof}
+
+\begin{lemma}[Antisymmetry and frame expansion]\label{st:YMgaugetheory:antisymmetry}
+Let $(e_\alpha)_{\alpha\in I}$ be an orthonormal frame on
+$\mathcal U$ as in Definition~\ref{st:YMgaugetheory:cartan-def}.
+For every smooth vector field $X$ on $\mathcal U$ and all
+$\alpha,\beta\in I$,
+\[
+ \mathbf A(X)_{\alpha\beta}=-\mathbf A(X)_{\beta\alpha},\qquad
+ \mathbf D_Xe_\beta=\sum_{\lambda\in I}\mathbf A(X)^\lambda{}_{\beta}e_\lambda.
+\]
+In particular $\mathbf A$ is a smooth $\mathfrak{so}(3,1)$-valued
+one-form, and ${}^{(\mathbf A)}\mathbf D_X U$ is
+$\mathfrak{so}(3,1)$-valued for every smooth
+$\mathfrak{so}(3,1)$-valued covariant tensor $U$.
+For every smooth $\mathfrak{so}(3,1)$-valued one-form $U$
+on $\mathcal U$ and $\nu\in I$,
+\[
+ (\mathbf D_XU)(e_\nu)=X(U(e_\nu))
+   -\sum_{\lambda\in I}\mathbf A(X)^\lambda{}_{\nu}\,U(e_\lambda).
+\]
+\end{lemma}
+\uses{Definition~\ref{st:YMgaugetheory:cartan-def} (frame, connection
+form and boundary extensions).
+Theorem~\ref{sc:geometry:levi-civita} and
+Definition~\ref{st:geometry:connection-def} (metric compatibility).
+Definition~\ref{st:geometry:tensor-derivative} (one-form derivative).}
+\begin{proof}
+On $\mathcal U\cap\operatorname{int}\mathcal M$ the restricted metric
+is smooth and nondegenerate and $X,e_\beta,e_\alpha$ are smooth
+local fields there. Use the local Levi--Civita connection and its
+compatibility identity with $Y=e_\beta$ and $Z=e_\alpha$ to obtain
+\[
+ \begin{aligned}
+ 0&=X(\mathbf m_{\alpha\beta})=X(\mathbf g(e_\beta,e_\alpha))\\
+  &=\mathbf g(\mathbf D_Xe_\beta,e_\alpha)
+    +\mathbf g(\mathbf D_Xe_\alpha,e_\beta)
+    =\mathbf A(X)_{\alpha\beta}+\mathbf A(X)_{\beta\alpha}.
+ \end{aligned}
+\]
+Every term extends smoothly in a half-space chart by the Cartan
+definition, so the same equality holds at a boundary point by
+continuity along points with positive inward coordinate.
+At a point, write $V=\sum_\lambda v^\lambda e_\lambda$ using the
+frame basis. Pairing with $e_\alpha$ gives
+$\mathbf g(V,e_\alpha)=\sum_\lambda \mathbf m_{\alpha\lambda}v^\lambda$.
+Multiplication by $\mathbf m^{-1}$ gives
+$v^\lambda=\sum_\alpha \mathbf m^{\lambda\alpha}\mathbf g(V,e_\alpha)$.
+Taking $V=\mathbf D_Xe_\beta$ yields the displayed frame expansion.
+Any tangent vector at a point is the value of a smooth local field
+with constant components in a chart through that point. The first
+equality for that field makes the form skew on each tangent vector.
+For a skew covariant $k$-tensor, $k\in\mathbb N$, the tensor derivative
+rule gives
+$\mathbf D_X U_{\alpha\beta}+\mathbf D_X U_{\beta\alpha}
+  =\mathbf D_X(U_{\alpha\beta}+U_{\beta\alpha})=0$.
+The bracket of the skew value $\mathbf A(X)$ with a skew value of $U$
+is skew by item (4) of the Cartan definition. Their sum thus preserves
+skew symmetry. For a one-form, apply the one-form derivative rule with
+$Y=e_\nu$ to each fixed entry on the interior. This gives
+\[
+ (\mathbf D_X U_{\alpha\beta})(e_\nu)
+ =X\bigl(U_{\alpha\beta}(e_\nu)\bigr)
+  -U_{\alpha\beta}(\mathbf D_X e_\nu).
+\]
+The coordinate expressions on both sides extend smoothly to the boundary,
+so the identity holds there also. Substitute the frame expansion into
+the last term and use real linearity in the one-form slot.
+\end{proof}

@@ -1,0 +1,332 @@
+\begin{lemma}[Inverse positive powers]\label{st:xb-008:inverse-powers}
+For any positive real $s$, the $s$-power and $(1/s)$-power are
+increasing maps on $[0,\infty]$ that are inverse to each other.
+\end{lemma}
+\uses{\mathlib{ENNReal.rpow_le_rpow}, \mathlib{ENNReal.rpow_mul},
+and \mathlib{ENNReal.rpow_one}.}
+\begin{proof}
+Both exponents are nonnegative, so \mathlib{ENNReal.rpow_le_rpow}
+gives monotonicity of both maps. Since $s\ne0$, one has
+$s(1/s)=(1/s)s=1$. Thus for every $x\in[0,\infty]$,
+\[
+ (x^s)^{1/s}=x^{s(1/s)}=x^1=x,\qquad
+ (x^{1/s})^s=x^{(1/s)s}=x^1=x
+\]
+by \mathlib{ENNReal.rpow_mul} and \mathlib{ENNReal.rpow_one},
+which apply also at $x=0$ and $x=\infty$.
+\end{proof}
+
+\begin{lemma}[A countable subcover]\label{st:xb-008:countable-subcover}
+Let $X$ be a second countable topological space and let
+$(U_i)_{i\in I}$ be an indexed family of open subsets of $X$
+with $\bigcup_{i\in I}U_i=X$. There is a countable subset
+$J\subseteq I$ with $\bigcup_{i\in J}U_i=X$.
+\end{lemma}
+\uses{\mathlib{SecondCountableTopology.toHereditarilyLindelof},\newline
+\mathlib{HereditarilyLindelofSpace.isLindelof}, and\linebreak[2]
+\mathlib{IsLindelof.elim_countable_subcover}.}
+\begin{proof}
+Obtain the hereditarily Lindel\"of instance from\newline
+\mathlib{SecondCountableTopology.toHereditarilyLindelof}.
+Apply\newline
+\mathlib{HereditarilyLindelofSpace.isLindelof} to the whole set
+$X$. In the countable subcover theorem
+\mathlib{IsLindelof.elim_countable_subcover} take the
+Lindel\"of subset to be $X$ and the family to be $(U_i)$.
+Its openness and covering conditions are hypotheses. The lemma
+gives a countable $J\subseteq I$ with $X\subseteq\bigcup_{i\in J}U_i$.
+The reverse inclusion holds since each $U_i\subseteq X$.
+\end{proof}
+
+\begin{lemma}[Integration of compactly supported functions]
+\label{st:fm008-1:density-integrable}
+Let $M$ be a Hausdorff finite-dimensional smooth real manifold
+without boundary and $\mu$ a Borel measure whose restriction to
+each chart is given by a smooth nonnegative coordinate density
+against Lebesgue measure. Then every compact set has finite
+$\mu$-measure. Every continuous compactly supported real $f$
+is $\mu$-integrable.
+\end{lemma}
+\uses{\mathlib{IsCompact.elim_finite_subcover},
+\mathlib{IsCompact.bddAbove_image}, \mathlib{IsCompact.measure_lt_top},
+\mathlib{MeasureTheory.lintegral_mono}, and
+\mathlib{MeasureTheory.Integrable}.}
+\begin{proof}
+Cover a compact set $K$ by finitely many inverse images of
+open coordinate balls whose closed balls lie in the corresponding
+coordinate images. Each closed ball is compact. Its coordinate
+density $\rho$ is continuous, hence bounded there by some
+finite $A\ge0$. The measure of its inverse image is
+$\int_{\overline B}\rho\,dx\le A\operatorname{vol}(\overline B)<\infty$,
+using finiteness of Lebesgue measure on compact sets
+(\mathlib{IsCompact.measure_lt_top}). Finite subadditivity
+gives $\mu(K)<\infty$. For $K=\operatorname{supp}f$ choose a
+finite upper bound $B\ge0$ for the continuous $|f|$ on $K$
+(take $B=0$ if $K=\emptyset$). Then
+$|f|\le B1_K$ with integral of the right side $B\mu(K)<\infty$.
+The function is Borel measurable by continuity, proving integrability.
+\end{proof}
+
+\begin{lemma}[Finite weighted arithmetic--geometric mean]\label{st:sequence:amgm-finite}
+Let $q\ge1$ be an integer and let $w,x\colon\{1,\ldots,q\}\to
+[0,\infty)$ satisfy $\sum_{\nu=1}^qw_\nu=1$. Then
+\[
+ \prod_{\nu=1}^qx_\nu^{w_\nu}\le\sum_{\nu=1}^qw_\nu x_\nu .
+\]
+\end{lemma}
+\uses{\mathlib{Real.geom_mean_le_arith_mean_weighted}
+(finite weights).}
+\begin{proof}
+Apply \mathlib{Real.geom_mean_le_arith_mean_weighted} to the finite
+set $\{1,\ldots,q\}$, weights $w_\nu$ and entries $x_\nu$. The
+required nonnegativity and the unit sum are the hypotheses.
+\end{proof}
+
+\begin{lemma}[Quantitative homogeneous Young inequality]
+\label{sc:sequence:young}
+\begin{enumerate}
+\item[(a)] Let $\theta\in(0,1)$, $A,X,Y\in[0,\infty)$ and $\delta\in(0,\infty)$ be real. Then
+\begin{equation}
+ A X^\theta Y^{1-\theta}
+ \leq\delta X+
+ (1-\theta)\theta^{\theta/(1-\theta)}
+ A^{1/(1-\theta)}\delta^{-\theta/(1-\theta)}Y.
+ \label{sc:sequence:young-equation}
+\end{equation}
+\item[(b)] Let $\theta\in(0,1)$, $\eta\in(0,1]$, $d\in[1,\infty)$, $A,X\in[0,\infty)$ and $\delta\in(0,\infty)$ be real. Then
+\begin{equation}
+ A\eta^{d-\theta}X^\theta
+       \leq\delta X+C(A,\theta,\delta)\eta,
+ \qquad
+ C(A,\theta,\delta)=(1-\theta)\theta^{\theta/(1-\theta)}A^{1/(1-\theta)}\delta^{-\theta/(1-\theta)}.
+ \label{sc:sequence:young-low}
+\end{equation}
+\item[(c)] Let $\theta=0$, $\eta\in(0,1]$, $d\in[1,\infty)$ and $A,X\in[0,\infty)$ be real. Then $A\eta^{d}X^{0}=A\eta^d\le A\eta$.
+\end{enumerate}
+\end{lemma}
+\uses{\eqref{sc:sequence:amgm} of Remark~\ref{st:sequence:background};
+\mathlib{Mathlib.Analysis.SpecialFunctions.Pow.Real} (products,
+composition and monotonicity of nonnegative-base powers).}
+\begin{proof}
+(a) If one of $A,X,Y$ is zero, the left side is zero
+since both exponents of $X,Y$ are positive. Each term on the right
+is nonnegative; all denominators are positive by hypothesis.
+For $A,X,Y>0$ put
+\[
+ x=\frac{\delta X}{\theta},\qquad
+ y=A^{1/(1-\theta)}
+                \Bigl(\frac{\theta}{\delta}\Bigr)^{\theta/(1-\theta)}Y .
+\]
+Then
+\begin{align*}
+ x^\theta y^{1-\theta}
+ &=\Bigl(\frac{\delta}{\theta}\Bigr)^{\theta}X^\theta\cdot A\Bigl(\frac{\theta}{\delta}\Bigr)^{\theta}Y^{1-\theta}
+ =AX^\theta Y^{1-\theta},\\
+ \theta x+(1-\theta)y
+ &=\delta X+(1-\theta)\theta^{\theta/(1-\theta)}A^{1/(1-\theta)}\delta^{-\theta/(1-\theta)}Y,
+\end{align*}
+where the exponent products use $\theta,\delta>0$ and
+$(\theta/\delta)(\delta/\theta)=1$. Both $x,y$ are nonnegative,
+so \eqref{sc:sequence:amgm} gives \eqref{sc:sequence:young-equation}.
+
+(b) Put $Y=\eta^{(d-\theta)/(1-\theta)}$, so that $Y^{1-\theta}=\eta^{d-\theta}$. By (a),
+\[
+ A\eta^{d-\theta}X^\theta=AX^\theta Y^{1-\theta}\le\delta X+C(A,\theta,\delta)Y .
+\]
+Since $d\ge1$, $(d-\theta)/(1-\theta)\ge1$, and $0<\eta\le1$ gives $Y\le\eta$.
+
+(c) $d\ge1$ and $0<\eta\le1$ give $\eta^d\le\eta$.
+\end{proof}
+
+\begin{lemma}[Norm interpolation and finite products]
+\label{sc:sequence:holder}
+Let $(X,\mathcal A,\mu)$ be a measure space, and let all functions below map $X$ into real or complex normed spaces and have measurable norms (Definition~\ref{st:sequence:conventions}(3)); all norms are taken in $[0,\infty]$ with the conventions of Definition~\ref{st:sequence:conventions}(1).
+\begin{enumerate}
+\item[(a)] If $1\le p_0,p_1\le\infty$, $0\le\theta\le1$ and $p\in[1,\infty]$ is defined by $\frac1p=\frac{1-\theta}{p_0}+\frac\theta{p_1}$, then
+\[
+ \|f\|_p\leq \|f\|_{p_0}^{1-\theta}\|f\|_{p_1}^{\theta}.
+\]
+\item[(b)] If $q\ge1$ is an integer, $r,p_1,\ldots,p_q\in[1,\infty]$ satisfy $r\le p_\nu$ for $1\le\nu\le q$, and $\frac1r=\sum_{\nu=1}^q\frac1{p_\nu}$, then
+\[
+ \Bigl\|\prod_{\nu=1}^q |f_\nu|\Bigr\|_r
+       \leq\prod_{\nu=1}^q\|f_\nu\|_{p_\nu}.
+\]
+\item[(c)] In particular (a) and (b) hold for counting measure on a countable set, i.e.\ for sequences, and for finite sequences.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:sequence:conventions} (extended norms);
+Lemma~\ref{st:sequence:amgm-finite} (finite weights);
+(B8)(iii),(v), (B15), (B18) and (B21) of
+Remark~\ref{st:sequence:background} (integrals, powers,
+essential suprema and counting measure).}
+\begin{proof}
+(b) All integrals here are extended nonnegative integrals. Finite
+products of the real norms and their nonnegative real powers are
+measurable by continuity of multiplication and (B15). We embed
+these nonnegative values in $[0,\infty]$ for integration.
+Write $B_\nu=\|f_\nu\|_{p_\nu}$. If $B_\nu=0$ for some
+finite $p_\nu$, its positive power is
+$B_\nu^{p_\nu}=\int_X|f_\nu|^{p_\nu}=0$ by (B15), so
+$|f_\nu|^{p_\nu}=0$ a.e. by (B8)(iii) and $|f_\nu|=0$ a.e.
+by the inverse power. For $p_\nu=\infty$ and $B_\nu=0$,
+(B18) gives $|f_\nu|\le0$ a.e. In either case the product
+vanishes a.e., so its norm is zero by (B8)(iii) for finite $r$
+and (B18) for $r=\infty$. The right side vanishes even if
+another factor is infinite.
+If no $B_\nu=0$ and some $B_\nu=\infty$, the right side is
+infinite and the inequality holds.
+
+Assume $0<B_\nu<\infty$ for every $\nu$ and identify each
+$B_\nu$ with its positive real value. With
+$\Phi=\{\nu:p_\nu=\infty\}$, apply (B18) to each $\nu\in\Phi$.
+Outside the finite union of exceptional sets one has
+\[
+ \prod_\nu |f_\nu|
+ \le \Bigl(\prod_{\nu\in\Phi} B_\nu\Bigr)
+        \prod_{\nu\notin\Phi}|f_\nu|.
+\]
+If $r=\infty$, all $p_\nu=\infty$ by their reciprocal sum,
+and (B18) applied to the displayed bound gives (b). Otherwise
+$J=\{\nu:p_\nu<\infty\}$ is nonempty. Use real values for
+$r$ and the $p_\nu$ with $\nu\in J$.
+
+For $\nu\in J$ put $g_\nu=|f_\nu|/B_\nu$ and
+$w_\nu=r/p_\nu$. These measurable $g_\nu$ are finite-valued
+and $w_\nu>0$, $\sum_{J} w_\nu=r(1/r)=1$. By (B15) and (B8)(v),
+$\int_X g_\nu^{p_\nu}=B_\nu^{-p_\nu}B_\nu^{p_\nu}=1$.
+Enumerate $J$ in increasing order and apply
+Lemma~\ref{st:sequence:amgm-finite} to the nonnegative real
+$x_\nu=g_\nu^{p_\nu}$ with these weights. Since $p_\nu w_\nu=r$,
+\[
+ \prod_{J} g_\nu^r=\prod_{J}(g_\nu^{p_\nu})^{w_\nu}
+ \le\sum_{J} w_\nu g_\nu^{p_\nu}.
+\]
+All terms are measurable. Integrate the a.e. product bound
+with the factors in $\Phi$ bounded by their essential suprema.
+Using (B15) and (B8)(v) for order, constants and finite sums gives
+\[
+ \int_X\Big(\prod_\nu|f_\nu|\Big)^r
+ \le\Big(\prod_\nu B_\nu\Big)^r\int_X\prod_{J}g_\nu^r
+ \le\Big(\prod_\nu B_\nu\Big)^r
+      \sum_{J}w_\nu\int_Xg_\nu^{p_\nu}
+ =\Big(\prod_\nu B_\nu\Big)^r .
+\]
+Take the increasing inverse power $1/r$ by (B15).
+
+(a) For $\theta=0$ the right side is $\|f\|_{p_0}$ and $p=p_0$;
+for $\theta=1$ it is $\|f\|_{p_1}$ and $p=p_1$.
+For $0<\theta<1$, set $\alpha=1-\theta$, $\beta=\theta$.
+For a positive real $\gamma\le1$ and $1\le s<\infty$, (B15) gives
+\[
+ \bigl\||f|^\gamma\bigr\|_{s/\gamma}
+ =\Bigl(\int_X|f|^s\,d\mu\Bigr)^{\gamma/s}
+ =\|f\|_s^\gamma .
+\]
+For $s=\infty$, write $B=\|f\|_\infty$ and
+$D=\||f|^\gamma\|_\infty$. The a.e. bound by $B$ gives
+$D\le B^\gamma$ and the a.e. bound by $D$ gives
+$B\le D^{1/\gamma}$. The power and its inverse are increasing
+on $[0,\infty]$, including at zero and infinity, so equality
+holds. The scalar functions $|f|^\alpha$, $|f|^\beta$ are
+measurable and have product $|f|$. Their exponents
+$p_0/\alpha,p_1/\beta$ are at least $p$ because their reciprocals
+are nonnegative and sum to $1/p$. Part (b) yields (a).
+
+(c) Apply (a) and (b) with counting measure on the power set
+of the countable index set. Every family of scalar norms is
+measurable for this sigma algebra. By (B21) the finite-exponent
+integrals are the extended sums of powers, and the a.e. bounds
+in (B18) are pointwise bounds. Thus the infinity norm is the
+supremum, also on the empty set. These identities require no
+summability of the families.
+\end{proof}
+
+\begin{definition}[Hypotheses for hierarchy products]
+\label{st:fm008-1:hierarchy}
+Let $m\ge1$ be an integer, $P\colon\{0,\ldots,m\}\to[0,\infty)$,
+and $\eta\in[0,\infty)$. Use the following two predicates.
+\begin{enumerate}
+\item[(I)] Given $K\colon\{0,\ldots,m\}\to[1,\infty)$, require
+$P_0\le\eta\le1$, $P_0\le P_m$, and
+\begin{equation}
+ P_j\le K_jP_0^{1-j/m}P_m^{j/m}\qquad(0\le j\le m).
+ \label{sc:sequence:hierarchy-interpolation}
+\end{equation}
+\item[(P)] Given real $K\ge1$ and $\Lambda\ge0$, require
+$P_0\le\cdots\le P_m$, $P_0\le\Lambda\eta$, and
+$P_aP_b\le KP_0P_{a+b}$ for all integers $a,b\ge0$ with
+$a+b\le m$.
+\end{enumerate}
+\end{definition}
+\uses{Definition~\ref{st:sequence:conventions}(1) (real powers on
+finite nonnegative bases, including $0^0=1$ at the endpoints in (I)).}
+
+\begin{lemma}[Tame products of an interpolating hierarchy]
+\label{sc:sequence:hierarchy-products}
+\begin{enumerate}
+\item[(a)] Let $m,P,\eta,(K_j)_j$ satisfy
+Definition~\ref{st:fm008-1:hierarchy}(I). For integers
+$q,a_1,\ldots,a_q,b\ge0$ with $\sum_{\nu=1}^q a_\nu+b\le m$,
+one has
+\begin{equation}
+ \prod_{\nu=1}^q(P_{a_\nu}+\eta)\,P_b
+          \leq C(K_0,\ldots,K_m,q)\,\eta^q P_m,
+ \qquad C(K_0,\ldots,K_m,q)=2^q\bigl(\max_{0\le j\le m}K_j\bigr)^{q+1}.
+ \label{sc:sequence:hierarchy-product}
+\end{equation}
+\item[(b)] Let $m,P,\eta,K,\Lambda$ satisfy
+Definition~\ref{st:fm008-1:hierarchy}(P). For integers
+$q,a_1,\ldots,a_q,b\ge0$ with $\sum_{\nu=1}^q a_\nu+b\le m$,
+one has
+\[
+ \prod_{\nu=1}^q(P_{a_\nu}+\eta)\,P_b\le2^q\max\{1,K\Lambda\}^q\,\eta^qP_m .
+\]
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:fm008-1:hierarchy} (hypotheses);
+Definition~\ref{st:sequence:conventions}(1) (powers);
+\mathlib{Finset.prod_add}, \mathlib{Finset.card_powerset};
+\mathlib{Mathlib.Analysis.SpecialFunctions.Pow.Real}
+(nonnegative-base powers).}
+\begin{proof}
+(a) Let $K_*=\max_{0\le j\le m}K_j\ge1$. With
+$J=\{1,\ldots,q\}$, \mathlib{Finset.prod_add} expands the product
+by choosing $P_{a_\nu}$ for $\nu\in S$ and $\eta$ for $\nu\notin S$:
+\[
+ \prod_{\nu=1}^q(P_{a_\nu}+\eta)=\sum_{S\subset\{1,\dots,q\}}\eta^{q-|S|}\prod_{\nu\in S}P_{a_\nu}.
+\]
+If $P_0=0$, \eqref{sc:sequence:hierarchy-interpolation} gives $P_j=0$
+for $j<m$ because $1-j/m>0$. If an expansion term after multiplication
+by $P_b$ has at least two hierarchy factors, at least one has index
+strictly below $m$: two indices equal to $m$ would sum to more than
+$m$. The single-factor term is $\eta^qP_b$ and is zero for $b<m$.
+Thus the sum is at most $\eta^qP_m$, also when $\eta=0$ by
+Definition~\ref{st:sequence:conventions}(1).
+
+For $P_0>0$, fix $S$, put $r=|S|$ and $s=\sum_{\nu\in S}a_\nu+b\le m$.
+Apply \eqref{sc:sequence:hierarchy-interpolation} to each of the $r+1$
+factors, and use $P_m\ge P_0>0$:
+\begin{align*}
+ \eta^{q-r}\prod_{\nu\in S}P_{a_\nu}\,P_b
+ &\le K_*^{r+1}\eta^{q-r}P_0^{r+1-s/m}P_m^{s/m}
+ =K_*^{r+1}\eta^{q-r}P_0^rP_m\Bigl(\frac{P_0}{P_m}\Bigr)^{1-s/m}\\
+ &\le K_*^{q+1}\eta^{q-r}\eta^{r}P_m ,
+\end{align*}
+using $(P_0/P_m)^{1-s/m}\le1$ ($P_0\le P_m$, $s\le m$), $P_0\le\eta$ and $K_*\ge1$. Summing over the $2^q$ sets $S$ gives \eqref{sc:sequence:hierarchy-product}.
+
+(b) Use the finite product expansion in (a). Fix
+$S=\{\nu_1,\dots,\nu_r\}$ and put $s_k=b+\sum_{j=1}^k a_{\nu_j}$
+for $0\le k\le r$. The inequality
+$P_b\prod_{j=1}^kP_{a_{\nu_j}}\le(KP_0)^kP_{s_k}$
+is equality at $k=0$. For $k<r$ all factors are nonnegative and
+$s_k+a_{\nu_{k+1}}=s_{k+1}\le m$, so the product hypothesis gives
+\[
+ P_b\prod_{j=1}^{k+1}P_{a_{\nu_j}}
+ \le (KP_0)^kP_{s_k}P_{a_{\nu_{k+1}}}
+ \le (KP_0)^{k+1}P_{s_{k+1}} .
+\]
+At $k=r$, use $P_{s_r}\le P_m$ and $P_0\le\Lambda\eta$.
+After multiplication by $\eta^{q-r}$ the term of $S$ is at most
+$(K\Lambda)^r\eta^qP_m\le\max\{1,K\Lambda\}^q\eta^qP_m$.
+Sum over the $2^q$ sets $S$.
+\end{proof}

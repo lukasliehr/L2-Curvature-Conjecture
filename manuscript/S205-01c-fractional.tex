@@ -1,0 +1,489 @@
+\begin{lemma}[Fractional order from a whole-space derivative]
+\label{st:fd205-1:fractional}
+Let $E$ be a finite-dimensional real Euclidean space and let
+$f:\mathbb R^3\to E$ be smooth with $f,Df\in L^2(dx)$, with the
+Euclidean array norm on $Df$. For $0<\sigma<1$, the nonnegative
+Lebesgue integral with zero diagonal value satisfies
+\[
+ \int_{\mathbb R^3\times\mathbb R^3}
+ \frac{|f(z)-f(x)|^2}{|z-x|^{3+2\sigma}}\,dx\,dz
+ \le 4\pi\left(\frac{\|Df\|_2^2}{2-2\sigma}
+                      +\frac{4\|f\|_2^2}{2\sigma}\right).
+\]
+\end{lemma}
+\uses{Remark~\ref{st:a3-initial-atlas:background}(4), (10) (FTC and H\"older);
+Lemmas~\ref{st:fm004-1:product-volume}, \ref{st:fm011-1:polar},
+\ref{st:xb-205:chart-substitution} (product volume, polar formula,
+translations);\newline
+\mathlib{MeasureTheory.norm_integral_le_integral_norm},\newline
+\mathlib{MeasureTheory.lintegral_prod},
+\mathlib{MeasureTheory.lintegral_prod_symm} (Tonelli);\newline
+\mathlib{intervalIntegral.intervalIntegrable_rpow'},
+\mathlib{integral_rpow},\newline
+\mathlib{integrableOn_Ioi_rpow_of_lt},
+\mathlib{integral_Ioi_rpow_of_lt},\newline
+\mathlib{MeasureTheory.ofReal_integral_eq_lintegral_ofReal}.}
+\begin{proof}
+For fixed $x,h$, the derivative of $t\mapsto f(x+th)$ is
+$Df(x+th)h$. It is continuous and integrable on $[0,1]$ by
+item (10). The FTC in item (4), the integral norm inequality
+and H\"older with exponents $(2,2)$ on the unit interval give
+\[
+ f(x+h)-f(x)=\int_0^1 Df(x+th)h\,dt,\qquad
+ |f(x+h)-f(x)|^2\le |h|^2\int_0^1 |Df(x+th)|^2\,dt .
+\]
+The integrand is Borel by smoothness, and Euclidean Borel volume
+and its interval restriction are $\sigma$-finite. By Tonelli and
+translation of $x$ for each $t$, the right side integrated in
+$x$ is $|h|^2\|Df\|_2^2$. The triangle inequality and translation
+also give $\|f(\cdot+h)-f\|_2^2\le4\|f\|_2^2$.
+Use \mathlib{MeasureTheory.lintegral_prod_symm} and
+\mathlib{MeasureTheory.lintegral_prod} on the nonnegative Borel
+kernels, substituting $z=x+h$ for fixed $x$ by the chart
+substitution lemma (Jacobian one). The left side becomes the
+$h$-integral of $|h|^{-3-2\sigma}\|f(\cdot+h)-f\|_2^2$, with
+value zero at $h=0$. Apply Lemma~\ref{st:fm011-1:polar}
+to the radial majorant, using the derivative bound on $0<|h|\le1$
+and the value bound on $|h|>1$. The radial powers are
+nonnegative on $(0,1]$ and $(1,\infty)$ respectively. The
+first is integrable by the interval power lemma since
+$1-2\sigma>-1$, and its integral is $(2-2\sigma)^{-1}$
+by \mathlib{integral_rpow}. The second is integrable by
+\mathlib{integrableOn_Ioi_rpow_of_lt} since $-1-2\sigma<-1$
+and $1>0$. Its integral is $(2\sigma)^{-1}$ by
+\mathlib{integral_Ioi_rpow_of_lt}. The nonnegative integrands
+give the same values for the extended integrals by\newline
+\mathlib{MeasureTheory.ofReal_integral_eq_lintegral_ofReal}.
+\end{proof}
+
+\begin{lemma}[Buffered restrictions at real Sobolev orders]
+\label{st:fd205-1:buffered-orders}
+Let $E$ be a finite-dimensional real Euclidean space.
+In case (i) let $0<a<b$, $v:B_b\to E$ be smooth and $O=B_a$.
+In case (ii) let $0<a<b$, $v:E_a\to E$ be smooth and
+$O=E_b$, with $v\in H^j(E_s)$ for every $s>a$ and
+$j\in\mathbb N_0$. Then $v|_O\in H^q(O)$ for every real $q\ge0$.
+Here the integer norms are multi-index Lebesgue square sums.
+For $q=m+\sigma$, $m\in\mathbb N_0$, $0<\sigma<1$, add to the
+squared $H^m$ norm the squared difference seminorm of
+Lemma~\ref{st:fd205-1:fractional} on $O\times O$ for each
+order-$m$ weak derivative.
+\end{lemma}
+\uses{Lemmas~\ref{st:fm205-1:cutoffs},
+\ref{st:fm205-1:weak-calculus}, \ref{st:fd205-1:fractional};
+Remark~\ref{st:a3-initial-atlas:background}(1), (2), (6)
+(properness, cutoffs and compact bounds).}
+\begin{proof}
+Closed balls and the closed shell below are compact by (1)
+since they are closed and bounded in $\mathbb R^3$.
+In case (i) use (2) with $\overline B_a\subset B_b$ to obtain
+a smooth real cutoff on $\mathbb R^3$ equal to one near
+$\overline B_a$ with compact support in $B_b$. In case (ii)
+use $\chi_{s,b}$, $s=(a+b)/2$, of Lemma~\ref{st:fm205-1:cutoffs}.
+Here $a<s<b$, so it vanishes for $|x|\le s$ and equals one for
+$|x|\ge b$. Both cutoffs take values in $[0,1]$.
+The product of the cutoff $\chi$ and $v$, extended by zero,
+is a smooth whole-space map $w$ because it vanishes in a
+neighbourhood of the boundary of the source domain. The product
+formula on the source is
+\[
+ \partial^\alpha w=\sum_{\beta\le\alpha}\binom{\alpha}{\beta}
+                            (\partial^\beta\chi)\partial^{\alpha-\beta}v .
+\]
+In case (i) every term is bounded on a compact support of finite
+volume, by smoothness. In case (ii) the $\beta=0$ term is
+bounded in $L^2$ by $\|\partial^\alpha v\|_{L^2(E_s)}$. For
+$\beta\ne0$, bound both factors on the compact shell
+$s\le|x|\le b$ within $E_a$, again of finite volume.
+The derivatives are weak derivatives by
+Lemma~\ref{st:fm205-1:weak-calculus}. On $O$, $w=v$.
+This proves all integer bounds by restriction. At order
+$m+\sigma$ apply Lemma~\ref{st:fd205-1:fractional} with
+$f=\partial^\alpha w$ for every $|\alpha|=m$, using the just
+proved $L^2$ bounds through $m+1$. Restrict the nonnegative
+integrands to $O\times O$ and sum.
+\end{proof}
+
+\begin{lemma}[The controlled atlas on the buffered charts]
+\label{st:fd205-1:controlled}
+Let $(\Sigma,g,k)$ be a maximal vacuum datum of
+Definition~\ref{def:maximal-data}. Let $x:\Sigma\setminus K_0
+\to E_{s_0}$ be a smooth chart with $K_0$ compact, $s_0>1$,
+and $b^{-1}e\le g_{(x)}\le be$, $b\ge1$. Let $R=s_0+5$,
+$K_s=\Sigma\setminus x^{-1}(E_s)$ for $s>s_0$, and assume
+$K_R$ is compact and $x^{-1}(\{|y|\ge R\})$ is closed.
+Let $0<r\le1$ and let $\widehat\phi_i:\widehat U_i\to B_{4r}$,
+$1\le i\le N$, $N\ge1$, be smooth charts whose $B_r$ preimages
+cover $K_{4R}$. Assume the four end norms in
+\eqref{st:wave-atlas:mixed-bound} are finite on $E_R$ in $x$.
+Then the restrictions $\Phi=x|_{x^{-1}(E_R)}$ and
+$\phi_i=\widehat\phi_i|_{\widehat\phi_i^{-1}(B_{2r})}$ form a
+controlled atlas with core $K_R$, some $\Lambda\ge1$ and a
+finite mixed bound $M\ge1$ in Definition~\ref{st:wave-atlas:atlas}.
+\end{lemma}
+\uses{Definitions~\ref{def:maximal-data}, \ref{st:wave-atlas:atlas}
+(labelled manifold and controlled charts);
+Lemmas~\ref{st:fd205-1:transitions}, \ref{st:fd205-1:margin},
+\ref{st:fd205-1:buffered-orders}, \ref{st:fm005-1:matrix-inverse};
+Remark~\ref{st:a3-initial-atlas:background}(1), (6), (9)
+(properness, compact maxima and inversion).}
+\begin{proof}
+All restrictions and translations are smooth charts on the
+datum's own Hausdorff boundaryless manifold. In particular
+$\Sigma\setminus K_R=x^{-1}(E_R)$ is the domain of $\Phi$.
+The required cover follows from
+\[
+ K_R\cup x^{-1}(\{R<|y|\le R+3r\})=K_{R+3r}
+ \subset K_{4R}\subset\bigcup_i\phi_i^{-1}(B_r),
+\]
+since $R>6$ and $r\le1$. For each $|p|\ge R+2r$ the ball
+$B_{2r}(p)\subset E_R$ by the triangle inequality. Translation
+has identity Jacobian, so the end comparison with $b$ holds
+in all translated charts. For the core take the maximum
+of $b$ and the suprema of the Frobenius norms of $g,g^{-1}$
+on the core closed coordinate balls of radius $2r$. These
+balls are nonempty and compact by (1) and lie in $B_{4r}$.
+The metric is smooth positive definite there, so
+Lemma~\ref{st:fm005-1:matrix-inverse} and (6) give finite maxima.
+For either matrix $A$, $|\xi^t A\xi|\le |A|_{\rm F}|\xi|^2$
+by Cauchy--Schwarz. Invert the upper bound for $g^{-1}$ by (9)
+to get the lower bound for $g$. Take $\Lambda$ at least this maximum and
+at least $L$ of Lemma~\ref{st:fd205-1:transitions}, which applies
+with these extended charts and the given closed tail.
+Lemma~\ref{st:fd205-1:margin} now applies to each ordered pair
+of charts, including two translated charts, using comparison
+with this same $\Lambda$.
+In the core, $g-e,k$ are smooth in the extended charts, so
+Lemma~\ref{st:fd205-1:buffered-orders}(i) makes the required
+$H^3,H^2$ sizes finite. Take $M$ to be the maximum of one, the
+finitely many core sums and the end sum in
+\eqref{st:wave-atlas:mixed-bound}, finite by hypothesis.
+\end{proof}
+
+\begin{lemma}[A subordinate partition in the buffered atlas]
+\label{st:fd205-1:ae-partition}
+Let $(\Sigma,g)$ be a connected Hausdorff second-countable smooth
+Riemannian three-manifold without boundary. Let
+$x:\Sigma\setminus K_0\to E_{s_0}$ be a smooth chart with $K_0$
+compact, $R>s_0>1$, $b^{-1}e\le g_{(x)}\le be$ for $b\ge1$ and
+$g_{(x)}-e\in H^2_{-1/2}(E_R)$.
+Put $K_s=\Sigma\setminus x^{-1}(E_s)$ and
+$F_s=x^{-1}(\{|y|\ge s\})$ for $s>s_0$. Assume $K_R$ compact
+and $F_R,F_{3R/2}$ closed. Let $r>0$ and let
+$\widehat\phi_i:\widehat U_i\to B_{4r}$, $1\le i\le N$,
+be smooth charts whose $B_r$ preimages cover $K_{4R}$.
+There is an AE atlas of Definition~\ref{st:weighted-elliptic-b:AE-class}
+with $R_0=R$, one end $x|_{x^{-1}(E_R)}$, and $y_i=\widehat\phi_i/r$
+restricted to $\widehat\phi_i^{-1}(B_{3r})$. Its partition has
+$\operatorname{supp}\zeta_E\subset F_{3R/2}$ and
+$\operatorname{supp}\zeta_i\subset\widehat\phi_i^{-1}(\overline B_{5r/4})$.
+In end coordinates, $\zeta_E=\chi_{3R/2,2R}$ of
+Lemma~\ref{st:fm205-1:cutoffs}.
+\end{lemma}
+\uses{Definition~\ref{st:weighted-elliptic-b:AE-class};
+Lemmas~\ref{st:fm205-1:chart-buffers}, \ref{st:fm205-1:cutoffs},
+\ref{st:fm005-1:matrix-inverse};
+Remark~\ref{st:a3-initial-atlas:background}(1), (2), (6), (9)
+(properness, cutoffs, extrema and inversion).}
+\begin{proof}
+Both radial cutoffs below are real functions on $\mathbb R^3$,
+zero through the smaller radius and one from the larger radius
+by (2), since $0<3R/2<2R$ and $0<r<5r/4$.
+Extend $\chi_{3R/2,2R}\circ x$ from the end to zero outside
+$x^{-1}(E_R)$ and call the result $\zeta_E$. Its support is contained in the closed set
+$F_{3R/2}$ inside that open end, making the extension smooth.
+In each $\widehat\phi_i$ extend $1-\chi_{r,5r/4}$ by zero as
+$\beta_i$ on $\Sigma$. Its support lies in the indicated
+compact ball preimage by Lemma~\ref{st:fm205-1:chart-buffers}.
+Put $b_0=\sum_i\beta_i$ and set
+\[
+ \zeta_i=(1-\zeta_E)\beta_i/b_0\quad(b_0>0),\qquad
+ \zeta_i=0\quad(b_0=0).
+\]
+On $K_{4R}$ one of the $\beta_i$ is one, so $b_0\ge1$ there.
+The factor $1-\zeta_E$ vanishes off the closed set
+$K_{2R}\subset K_{4R}$. Thus the quotient is smooth on
+$\{b_0>0\}$ and its extension vanishes on a neighbourhood of
+each point with $b_0=0$. Each $\zeta_i\in[0,1]$ and their sum
+is $1-\zeta_E$ both where $b_0>0$ and where $b_0=0$.
+Use $w=1+\zeta_E(\langle x\rangle-1)$, with the added term
+extended by zero off the end as for $\zeta_E$. This is smooth,
+at least one and equals $\langle x\rangle$ for $|x|\ge2R$.
+The manifold hypotheses give (A1), and the compact $K_R$ gives
+(A2) with one end. Lemma~\ref{st:fm205-1:chart-buffers} at radius
+$3r<4r$ puts the domain closures inside $\widehat U_i$. Thus the
+$y_i$ extend to radius four and their unit balls cover $K_{4R}$,
+giving (A3). The support
+and sum identities give (A4), since $5r/4<2r$. For (A6) use the
+maximum of $b$ and the Frobenius norms of the metric and its
+inverse on the closed radius-three balls in $y_i$. These nonempty
+balls are compact by (1), and the arrays are continuous by
+smooth positive definiteness on $B_4$ and
+Lemma~\ref{st:fm005-1:matrix-inverse}. Thus (6) gives a finite
+maximum. The Frobenius bound dominates each operator norm and
+(9) converts the inverse bound to the required lower bound.
+For (A7) use the assumed full metric size.
+Use the measure and norm conventions of (A5) for this atlas.
+\end{proof}
+
+\begin{lemma}[Bounds for a zero-extended cutoff piece]
+\label{st:fd205-1:localize}
+Let $O\subset\mathbb R^3$ be open, $\delta\in\mathbb R$ and
+choose weights $\omega_\alpha(x)=1$ for every $\alpha$, or
+$\omega_\alpha(x)=\langle x\rangle^{|\alpha|-\delta-3/2}$
+for every $\alpha$, $|\alpha|\le2$. For a measurable set $L$
+contained in an open set on which $f$ is locally $H^2$, put
+$H_\omega(L)(f)=(\sum_{|\alpha|\le2}
+\|\omega_\alpha\partial^\alpha f\|_{L^2(L,dx)}^2)^{1/2}$.
+Let $\zeta:O\to[0,1]$ be smooth with support closed in
+$\mathbb R^3$ and contained in $O$. Suppose the supports of
+$D\zeta,D^2\zeta$ are in a compact set $S\subset O$.
+For $v\in H^2_{\rm loc}(O;\mathbb R)$ let $v_\zeta$ be the
+zero extension of $\zeta v$. Then $v_\zeta$ is locally
+$H^2$ on $\mathbb R^3$ and there is $C\ge1$ depending only
+on the weights, $\zeta$, $O$ and $S$ such that
+\[
+ H_\omega(\mathbb R^3)(v_\zeta)\le C H_\omega(O)(v),\qquad
+ \|D^2v_\zeta\|_4\le \|D^2v\|_{L^4(O)}+C H_\omega(O)(v).
+\]
+Here and below the Hessian uses the ordered Frobenius norm
+and the sizes may be infinite.
+\end{lemma}
+\uses{Lemmas~\ref{sc:fourier:density}(e) (weak product),
+\ref{st:fm205-1:cutoffs} (test cutoff),
+\ref{st:fm205-1:local-norms}(1) (local $L^4$).}
+\begin{proof}
+The weak pairs $(v,\partial_i v)$ and
+$(\partial_j v,\partial_i\partial_j v)$ are locally $L^1$
+by local $L^2$ and finite volume of compact subsets. Apply
+Lemma~\ref{sc:fourier:density}(e) with each pair and the smooth
+multipliers $\zeta,\partial_i\zeta$ to obtain
+\[
+ \partial_i(\zeta v)=\zeta\partial_i v+v\partial_i\zeta,\qquad
+ \partial_{ij}(\zeta v)=\zeta\partial_{ij}v+
+ \partial_i\zeta\,\partial_j v+\partial_j\zeta\,\partial_i v+
+ v\partial_{ij}\zeta .
+\]
+For a whole-space test, its support meets the closed support
+of $\zeta$ in a compact subset of $O$. Multiply the test by
+a smooth compactly supported cutoff in $O$ equal to one near
+that intersection, using Lemma~\ref{st:fm205-1:cutoffs}.
+The test and its derivatives have the same pairings with
+all zero-extended terms, which vanish a.e.\ off the closed
+support. This verifies the weak formulas for the extensions.
+They are locally square integrable since a compact test
+region meets that support in a compact subset of $O$.
+In the $H_\omega$ estimate the term with no derivatives on
+$\zeta$ has norm at most $H_\omega(O)(v)$.
+On $S$ the weights and their reciprocals and the derivatives
+of $\zeta$ are bounded. The weighted norms of every other
+term are thus bounded by a fixed multiple of $H_\omega(O)(v)$.
+For the Hessian estimate separate $\zeta D^2v$ from the other
+terms. Each remaining term is bounded in $L^4(S)$ by the
+supremum of its cutoff derivative times $\|v\|_{L^4(S)}$
+or $\|Dv\|_{L^4(S)}$. Use Lemma~\ref{st:fm205-1:local-norms}(1)
+on $S\subset O$ and bound its $H^2(V_0)$ input by
+$H_\omega(O)(v)$ times the largest reciprocal weight on the
+compact $\overline V_0\subset O$.
+\end{proof}
+
+\begin{lemma}[Compact coordinate transport of a localized scalar]
+\label{st:fd205-1:transport}
+Let $h:U\to V$ be a smooth diffeomorphism of open subsets of
+$\mathbb R^3$, $L\subset U$ compact and $A\subset L$ Lebesgue
+measurable. Use any of the weights of Lemma~\ref{st:fd205-1:localize}
+on the target and source, denoted by $\omega,\nu$, respectively.
+There exists $C\ge1$, depending only on the two weights, $L$
+and $h$, such that for every $v\in H^2_{\rm loc}(\mathbb R^3;\mathbb R)$,
+\[
+ \begin{split}
+ H_\omega(A)(v\circ h)&\le C H_\nu(\mathbb R^3)(v),\\
+ \|D^2(v\circ h)\|_{L^4(A)}
+ &\le C\bigl(\|D^2v\|_{L^4(\mathbb R^3)}+H_\nu(\mathbb R^3)(v)\bigr).
+ \end{split}
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd205-1:localize} (norms),
+\ref{st:fm205-1:chart-buffers}, \ref{st:xb-205:chart-substitution},
+\ref{st:fm205-1:local-norms}(1),(2)
+(transition bounds and $L^4$ gradient).}
+\begin{proof}
+If $L$ is empty use $C=1$. Otherwise the chart-buffer lemma
+bounds $Dh,D^2h$ on $L$ and the inverse Jacobian on the compact
+image $h(L)$. The local-norms lemma (2) uses those bounds and
+the restriction of $v$ to $V$, which is locally $H^2$ there.
+The inverse Jacobian and chart substitution make $h(A)$
+measurable and preserve the representative class.
+At order two the Lebesgue square sum of the multi-index
+norms is at most the $L^2$ Frobenius size and the latter is
+at most $\sqrt{2}$ times that square sum. Bound $\omega$
+on $L$ and $\nu^{-1}$ on $h(L)$ to obtain the first inequality.
+For the second, the local-norms lemma bounds the target
+Hessian by the source Hessian and gradient on $h(A)$.
+Apply its part (1) on the compact $h(L)\subset\mathbb R^3$
+to $v$ on the whole space. The resulting bounded open $V_0$
+has compact closure, where the source reciprocal weights
+are bounded. Its $H^2(V_0)$ size is thus at most a fixed
+multiple of $H_\nu(\mathbb R^3)(v)$.
+\end{proof}
+
+\begin{definition}[Full-chart and partition sizes]
+\label{st:fd205-1:atlas-sizes}
+Let $(\Sigma,g,\mathfrak A_{\rm AE})$ satisfy
+Definition~\ref{st:weighted-elliptic-b:AE-class} with one end
+$\Phi:\mathcal E\to E_R$, core charts $y_i$, and partition
+$(\zeta_E,\zeta_i)$. Fix $r>0$ and use the core coordinates
+$\phi_i= r y_i$ restricted to $U_i=y_i^{-1}(B_2)$. For a real
+scalar a.e.\ class $u\in H^2_{\rm loc}(\Sigma)$ of that definition,
+put $u_E=u\circ\Phi^{-1}$, $u_i=u\circ\phi_i^{-1}$.
+For $\delta\in\mathbb R$ let
+\[
+\begin{aligned}
+ A_\delta(u)^2
+   &=\|u_E\|_{H^2_\delta(E_R)}^2
+     +\sum_{i=1}^{N}\|u_i\|_{H^2(B_{2r})}^2,\\
+ B(u)&=\|D^2u_E\|_{L^4(E_R)}
+     +\sum_{i=1}^{N}\|D^2u_i\|_{L^4(B_{2r})}.
+\end{aligned}
+\]
+Use Lebesgue measure and the weak multi-index square sums
+on these domains. Define $\mathcal P_\delta(u)$ by (A5) for this
+fixed atlas, and $J(u)$ as the sum of the $L^4(\mathbb R^3)$
+Hessian sizes of the pieces $(\zeta_Eu)\circ\Phi^{-1}$ and
+$(\zeta_i u)\circ y_i^{-1}$, each extended by zero. The Hessian
+norm in $B$ and $J$ is the ordered Frobenius norm as in
+Definition~\ref{st:weighted-elliptic-b:mixed-setting}.
+All these sizes take values in $[0,\infty]$.
+\end{definition}
+\uses{Definitions~\ref{st:weighted-elliptic-b:AE-class},
+\ref{st:weighted-elliptic-b:mixed-setting} (measure and norms).}
+
+\begin{lemma}[Weak and Fourier norms for real core pieces]
+\label{st:fd205-1:core-fourier}
+For $v\in H^2_{\rm loc}(\mathbb R^3;\mathbb R)$ let $P(v)$ be
+the whole-space Fourier $H^2$ size of the complex-valued class
+$v+i0$, and $W(v)$ the weak multi-index $H^2$ size of $v$.
+Set either size to $+\infty$ when its norm is not finite.
+Then $W(v)\le P(v)\le4W(v)$.
+\end{lemma}
+\uses{Proposition~\ref{sc:fourier:hilbert-spaces}(e) ($d=3,m=2,E=\mathbb C$);
+Definition~\ref{st:weighted:spaces}(2) (real Fourier completion).}
+\begin{proof}
+The inclusion $\mathbb R\to\mathbb C$ preserves the absolute
+value, and each weak derivative test identity for $v+i0$
+is the identity for $v$ with zero imaginary part. Conversely
+the real part of each complex weak identity gives the real
+identity, with real derivative norm bounded by the complex one.
+Thus finite weak norm on either side is equivalent and the
+weak sizes coincide. Apply part (e) with the stated parameters:
+its lower factor is one and its upper squared factor is
+$(3+1)^2=16$. The real Fourier convention in
+Definition~\ref{st:weighted:spaces}(2) gives the same size
+by its isometric complexification. The equality of the
+finite-norm domains gives the inequalities with infinite sizes.
+\end{proof}
+
+\begin{lemma}[Partition sizes bounded by full-chart sizes]
+\label{st:fd205-1:norm-upper}
+Use the one-end fixed AE atlas and the full-chart sizes of
+Definition~\ref{st:fd205-1:atlas-sizes}. Assume in end coordinates
+$\zeta_E=0$ on $R<|x|\le3R/2$ and $\zeta_E=1$ on $|x|\ge2R$.
+For each $\delta\in\mathbb R$ there is $C\ge1$ depending only
+on $\delta$, the atlas and $r$, such that for every real scalar
+$u\in H^2_{\rm loc}(\Sigma)$,
+\[
+ \mathcal P_\delta(u)\le C A_\delta(u),\qquad
+ J(u)\le C\bigl(A_\delta(u)+B(u)\bigr).
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:weighted-elliptic-b:AE-class}(A4),(A5),
+\ref{st:fd205-1:atlas-sizes};
+Lemmas~\ref{st:fd205-1:localize}, \ref{st:fm205-1:local-norms}(2),
+\ref{st:xb-205:chart-substitution}, \ref{st:fd205-1:core-fourier}.}
+\begin{proof}
+For the end apply Lemma~\ref{st:fd205-1:localize} with $O=E_R$,
+$v=u_E$, the weighted choice at $\delta$ and $S$ the closed
+shell $3R/2\le |x|\le2R$. The coordinate support is closed in
+$\mathbb R^3$ because it is relatively closed in $E_R$ and
+contained in the closed tail of radius $3R/2$.
+For core $i$ use $O=B_{2r}$, $v=u_i$, the unweighted choice
+and $S$ the coordinate image of $\operatorname{supp}\zeta_i$.
+This support is closed in $\Sigma$ and contained in the
+preimage of $\overline B_2$ in $y_i$ by (A4).
+That preimage is compact by continuity of $y_i^{-1}$ on
+$\overline B_2\subset B_3$. Thus $S$ is compact and contained
+in $B_{2r}$. To express the zero-extended piece in $y_i$, compose
+the whole-space function with the dilation $y\mapsto r y$.
+The weak chain rule of Lemma~\ref{st:fm205-1:local-norms}(2)
+for the smooth dilation gives a factor $r^j$ for order $j\le2$.
+The substitution formula gives $dy=r^{-3}dx$, hence the $L^2$
+factor at order $j$ is $r^{j-3/2}$ and the Hessian $L^4$ factor
+is $r^{2-3/4}$. The core Fourier norm in (A5) is at most four
+times the weak $H^2$ norm by Lemma~\ref{st:fd205-1:core-fourier}.
+The end and core estimates bound each partition weighted
+or Fourier summand by a constant times its own full-chart size.
+Each Hessian summand is bounded by a constant times the sum
+of its own full-chart $H^2$ and Hessian sizes. Square-sum the
+first bounds and sum the second bounds, using that the sum of the
+$N+1$ full-chart $H^2$ sizes is at most $\sqrt{N+1}A_\delta(u)$.
+The weighted estimate is automatic when $A_\delta(u)=\infty$,
+and the Hessian estimate is automatic when either right-hand
+size is infinite.
+\end{proof}
+
+\begin{lemma}[Full-chart sizes bounded by partition sizes]
+\label{st:fd205-1:norm-lower}
+Use the fixed AE atlas and sizes of Definition~\ref{st:fd205-1:atlas-sizes}.
+Assume the end is the restriction of $x:\Sigma\setminus K_0\to
+E_{s_0}$, $0<s_0<R$, where $K_0$ is compact and
+$F_R=x^{-1}(\{|y|\ge R\})$ is closed. For each $\delta\in\mathbb R$
+there is $C\ge1$ depending only on $\delta,r$, the atlas and the
+extended end chart such that for every scalar $u\in H^2_{\rm loc}(\Sigma)$,
+\[
+ A_\delta(u)\le C\mathcal P_\delta(u),\qquad
+ B(u)\le C\bigl(\mathcal P_\delta(u)+J(u)\bigr).
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:weighted-elliptic-b:AE-class}(A3)--(A5),
+\ref{st:fd205-1:atlas-sizes};
+Lemmas~\ref{st:fd205-1:transport}, \ref{st:xb-205:weighted-tests},
+\ref{st:fd205-1:core-fourier};
+\mathlib{IsCompact.of_isClosed_subset}.}
+\begin{proof}
+It suffices to estimate $A_\delta$ for finite $\mathcal P_\delta$
+and $B$ when both right-hand sizes are finite. Each partition
+piece has a whole-space $H^2_{\rm loc}$ zero extension by the
+finite (A5) norm, using Lemma~\ref{st:fd205-1:core-fourier}
+for the core and the bounded
+reciprocal end weights on compact sets. On the end target the
+end piece is a direct restriction and its sizes decrease.
+For all other pairs take the following closed intersections, with
+$U_i=y_i^{-1}(B_2)$:
+\[
+ \overline U_i\cap\operatorname{supp}\zeta_j,\qquad
+ \overline U_i\cap\operatorname{supp}\zeta_E,\qquad
+ F_R\cap\operatorname{supp}\zeta_j.
+\]
+The $\overline U_i$ and core supports are compact inside their
+core charts since their coordinate closures lie in $B_3$.
+In the last intersection $F_R$ is closed by assumption.
+Each intersection is compact by \mathlib{IsCompact.of_isClosed_subset}
+and lies inside the two coordinate domains using $x$ for the
+extended end. In the first two pairs the target coordinate
+extends as $r y_i$ and in the last pair it extends as $x$.
+Use Lemma~\ref{st:fd205-1:transport} with $h$ the
+target-to-source transition in this extended overlap, $L$ the
+compact intersection in target coordinates and $A$ its portion
+in the full target domain. These portions are Borel there.
+On the overlap the source extension represents the partition
+piece, including where the end chart was extended past $E_R$,
+since the piece vanishes off its cutoff support. On the open
+complement of that support the weak derivatives vanish by
+test separation in Lemma~\ref{st:xb-205:weighted-tests}.
+Thus the estimates on $A$ give the target norms on the entire
+target domain. Add the pieces using the partition sum one and
+the triangle inequalities. If $P_j,J_j$ are the respective
+source sizes, then $\sum_j P_j\le\sqrt{N+1}\mathcal P_\delta$
+and $\sum_j J_j=J$. The finite sum over targets bounds both
+the square sum for $A_\delta$ and the sum for $B$.
+\end{proof}

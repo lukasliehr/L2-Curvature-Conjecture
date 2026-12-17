@@ -1,0 +1,2911 @@
+%% SPLIT-CLEAN S137-01 | file 1 of 3 of section 113 "Lapse factors in the angular integrations by parts" (Part 7) | holds subsection 113.1 "Measure, signs, and exact integration operators"; subsection 113.2 "The canonical first null coefficient"; subsection 113.3 "The finite weight tree"; subsection 113.4 "All derivatives of the retained weights"; subsection 113.5 "Coefficient bounds used in the terminal estimates"; subsection 113.6 "Finite term ledger and summation" | begins at the beginning of the section
+%% SPLIT-CLEAN results: 11 statements, definitions and remarks (7 below the main theorem); 8 of them are cited from other files, by this many files: st:retained:setting (7), st:fb137-1:heat-telescope (2), st:retained:phase (1), st:retained:adjoint-lemma (1), st:retained:Lq-lemma (1), st:a31-retained:physical-gradient (1), st:retained:inputs (1), st:a32-retained:cap-count (1)
+%% SPLIT-CLEAN text: lines 5-1051 of this file = work/chunks/S137.tex lines 1-1047
+%% SPLIT-CLEAN context: lines 1057-2911 of this file, after \endinput (not part of the text): 33 statements and definitions cited above from other files, copied without proofs | generated 2026-12-13 19:04 by work/splitclean.py | do not edit here
+% [origin: written for this document; curvature.tex lines 72964--73581]
+\section{Lapse factors in the angular integrations by parts}
+\label{repair:retained:section}
+
+For two eikonal phases this section proves the adjoints of the phase derivatives along $L$, $N-sN'$, $N'-sN$ for the volume $n\,dt\,d\mu_\Sigma$, the transport identity for $\mathbf g(L,L')$, and the exact amplitudes, with their lapse weights, of the first null integration and of the mixed and low--low integration trees of the angular Gram argument. It bounds every term in which a derivative falls on a lapse weight, the lapse-gradient part of the first null coefficient, and the volume-density terms of the tangential integrations, by kernels in $r=\Lambda^{1/2}|\nu-\nu'|$ whose angular row sums are bounded uniformly in $\Lambda$.
+
+\subsection{Measure, signs, and exact integration operators}
+\label{repair:retained:operators}
+
+\begin{lemma}[Telescoping and strong reconstruction of the heat bands]
+\label{st:fb137-1:heat-telescope}
+On a section of the optical slab of Definition~\ref{st:fm136-1:optical-slab},
+use the scalar Friedrichs form and the filters of
+Definition~\ref{st:aggregation:bands}. For each input $F$ in the
+section $L^2$ space and integers $m_0\le M$,
+\[
+ Q_M F=Q_{m_0} F+\sum_{m_0<l\le M}P_l F,
+ \qquad (I-Q_M)F=\lim_{J\to\infty}\sum_{M<l\le J}P_l F
+ \quad\text{in } L^2.
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:fm136-1:optical-slab} and
+\ref{st:aggregation:bands} (section and profiles);
+Theorem~\ref{sc:heat:semigroup}(1), (2) (closed-form semigroup);
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}
+(profile limit).}
+\begin{proof}
+The section form is closed and nonnegative by the band definition.
+For its semigroup $S_\sigma$, substitute $\sigma=4^{-l}v$ in $Q_l$
+and $\sigma=4^{1-l}v$ in $Q_{l-1}$. The profile identity
+$\mathsf m(v)=\mathsf n(v)-\mathsf n(v/4)/4$ then gives
+$P_lF=Q_lF-Q_{l-1}F$. The sums are finite telescopes. Since
+$\int_1^2\mathsf n(v)\,dv=1$,
+\[
+ \|(Q_J-I)F\|_2\le\int_1^2 |\mathsf n(v)|
+                  \|(S_{4^{-J}v}-I)F\|_2\,dv .
+\]
+The norm inside the integral is continuous in $v$, tends to zero
+for each $v$ by part (2) of the semigroup theorem and is bounded by
+$2\|F\|_2$ by part (1). The profile is integrable. Dominated
+convergence gives $Q_JF\to F$ and hence the indicated tail limit.
+All identities hold in the zero space of an empty section.
+\end{proof}
+
+\begin{definition}[Setting]\label{st:retained:setting}
+Fix real constants $0<T_0\le1$, $0<\varepsilon,\eta\le1$,
+$C_A,C_P,C_\Gamma\ge1$ and $0<c_*\le1/2$. The following
+fields specify the setting. The phase identities and adjoints
+use only the indicated geometric fields.
+\begin{enumerate}
+\item[(S1)] \emph{Space-time.}
+Take a normalized maximal development $(\mathcal M,\mathbf g,t,\iota;X)$
+over $J=[0,T_0]$ of Definition~\ref{st:main:development} with smooth
+clock $t$. Use its maximal vacuum datum on the label manifold $\Sigma$.
+Write $\rho_J:J\to\mathbb R$ for inclusion, $\bar t$ for the
+$J$-valued clock and $j_\sigma:\Sigma_\sigma\to\mathcal M$ for
+the inclusion of the level $t=\rho_J(\sigma)$.
+Items (1)--(5) give the temporal spacetime with vacuum metric,
+full Cauchy leaves, componentwise completeness, maximality, initial
+embedding with the prescribed pullbacks by $\iota_0$ and lapse
+limit on each leaf. Since $T_0>0$, $J$ is a forward clock interval.
+Lemma~\ref{st:main:normal-product} thus gives a smooth diffeomorphism
+including the caps. By uniqueness it is the parametrization $X$
+of item (6), which solves the normal equation with $X(0,x)=\iota(x)$.
+With $P_X=\mathrm{pr}_2\circ X^{-1}$ and the leaf corestriction
+$X_\sigma:\Sigma\to\Sigma_\sigma$, the identities are
+\[
+ \begin{aligned}
+ t\circ X&=\rho_J\circ\mathrm{pr}_1,& X^{-1}&=(\bar t,P_X),\\
+ j_\sigma\circ X_\sigma&=X(\sigma,\cdot),&
+ X_\sigma^{-1}&=P_X\circ j_\sigma .
+ \end{aligned}
+\]
+In particular $j_0\circ X_0=\iota=j_0\circ\iota_0$, so $X_0=\iota_0$.
+Write $n=(-\mathbf g(\mathbf Dt,\mathbf Dt))^{-1/2}$ and
+$T_{\mathrm{time}}=-n\mathbf Dt$ for the future unit normal.
+Here $\mathbf D$ is the spacetime Levi-Civita connection and
+$\mathbf Dt$ is the spacetime gradient of $t$. Require
+$C_A^{-1}\le n\le C_A$. The spatial bundle is $\ker dt$ with
+slice metric $g$, slice connection $\nabla$ and slice volume
+$d\mu_{\Sigma_\sigma}$. On it define
+$k(X,Y)=-\mathbf g(\mathbf D_XT_{\mathrm{time}},Y)$ and
+$\mathfrak a=\nabla\log n$. Use $\operatorname{Div}_4$ for the spacetime
+divergence, $\operatorname{div}_\Sigma$ for the slice divergence and
+$d\mu_4=n\,dt\,d\mu_{\Sigma_t}$ for absolute volume, with $dt$ restricted
+Lebesgue measure. These are the conventions of
+Definition~\ref{st:coarea:temporal-slab} and
+Proposition~\ref{st:coarea:temporal-density}. The smooth clock is timelike,
+its interior levels are embedded, and its two cap levels form the boundary
+by the temporal clock in the development. The two bulk measures are
+$\sigma$-finite and the caps have zero bulk mass. For complex integrable
+inputs use convention (C3) for the time integral. In normal labels
+the time vector is $nT_{\mathrm{time}}$, orthogonal to the spatial
+derivatives $dj_\sigma\circ dX_\sigma$ of the parametrization.
+In these coordinates, writing $t$ also for the real product time,
+\[
+ X^*\mathbf g=-(n\circ X)^2dt^2+g_t,\qquad
+ g_\sigma=X_\sigma^*(j_\sigma^*\mathbf g).
+\]
+Thus $g_0$ in the product is the initial datum metric.
+The spatial entries are jointly smooth as entries of $X^*\mathbf g$.
+We suppress composition with $X$ in product formulas and use
+the restriction to $(0,T_0)$ for applications of
+the open-product coarea formula.
+\item[(S2)] \emph{Phases.}
+Take $u\in C^\infty(\mathcal M\times\mathbb S^2;\mathbb R)$ with
+$\mathbf g^{-1}(du_\omega,du_\omega)=0$ and $T_{\mathrm{time}}u_\omega>0$
+for all $\omega\in\mathbb S^2$, where $u_\omega=u(\cdot,\omega)$ and
+$du_\omega$ is the spacetime differential. Define
+\[
+ b=(T_{\mathrm{time}}u_\omega)^{-1},\quad a=b^{-1},\quad
+ N=-b\nabla u_\omega,\quad L=T_{\mathrm{time}}+N,\quad
+ \underline L=T_{\mathrm{time}}-N.
+\]
+For a real label $v$ let $\mathcal H_{v,\omega}=u_\omega^{-1}(v)$
+and $P_{t,v,\omega}=\Sigma_t\cap\mathcal H_{v,\omega}$. At a point
+use the section through it, abbreviating its tangent plane by $TP$.
+The splitting in (S1) gives $|\nabla u_\omega|=b^{-1}$ by the eikonal
+equation. Hence $N$ is unit and $TP=N^\perp$ in $\ker dt$, by
+Definition~\ref{st:coarea:null-setting}(O).
+Use zero area for an empty section. Denote the orthogonal projection
+onto $TP$ by $\Pi$ and the induced connection by $\snabla$. The screen
+bundle is $\ker dt\cap\ker du_\omega$ and on its sections the
+connection is the orthogonal projection of $\mathbf D$ in the
+differentiated screen slots, as in Definition~\ref{st:mainresultpres:phase}(3).
+Angular lengths use the round metric induced from $\mathbb R^3$.
+For a scalar $F$ use $d_PF=dF|_{TP}$, $\snabla F=(d_PF)^\sharp$
+and the induced Hessian $\snabla^2 F$. A screen tensor is extended
+by projection in each covector slot and inclusion in vector slots.
+For $X,Y\in TP$ put
+\[
+ \begin{aligned}
+ \chi(X,Y)&=\mathbf g(\mathbf D_XL,Y),&
+ \zeta(X)&=\tfrac12\mathbf g(\mathbf D_{\underline L}L,X),\\
+ \kappa(X)&=k(N,X),&
+ \Theta(X,Y)&=g(\nabla_XN,Y).
+ \end{aligned}
+\]
+Put $\tau=\operatorname{tr}_{TP}\chi$, $\widehat\chi=\chi-\tfrac12\tau g|_{TP}$,
+$\delta_N=k(N,N)$, $d=\delta_N-N(\log n)$ and $\alpha=\nabla_NN$.
+In frame formulas $\delta_N$ is also written $\delta$.
+The coefficient $d$ equals $\overline\delta$ in \eqref{PIII:newk}.
+Use the prime for the same construction at $\omega'$. Require
+pointwise $|\beta|\le\kappa_0/2$ for $\beta=b-1$, $\kappa_0=1/64$,
+and $|N_\omega-N_{\omega'}|_g\le C_A|\omega-\omega'|$ at every
+point and pair of angles, with Euclidean chord distance on $\mathbb S^2$.
+\item[(S3)] \emph{Two angles.} For $\omega,\omega'\in\mathbb S^2$
+and real $\lambda,\lambda'>0$ put
+\[
+ \Phi=\lambda u_\omega-\lambda'u_{\omega'},\quad s=g(N,N'),\quad
+ q=s-1,\quad h=1-s^2,\quad T=N-sN',\quad V=N'-sN.
+\]
+Here $T$ is the spatial pair field and $T_{\mathrm{time}}$ the time normal.
+\item[(F)] \emph{Frame identities.}
+For each angle and $X\in TP$ the identities used are
+\begin{equation}\label{st:retained:frame}
+ \begin{aligned}
+ \mathbf D_XL&=\chi(X,\cdot)^\sharp-\kappa(X)L,&
+ \mathbf D_LL&=-dL,&
+ \mathbf D_NL&=-\zeta^\sharp-\delta_N L,\\
+ L(b)&=-bd,& \kappa&=\zeta-d_P\log b .
+ \end{aligned}
+\end{equation}
+\item[(S4)] \emph{Frequencies, caps, cap integrals.}
+Take $j\in\mathbb Z_{\ge0}$, $\Lambda=2^j$, $l_0=\lfloor j/2\rfloor$
+and a Borel representative of $\mathsf v\in L^2(\mathbb R^3;\mathbb C)$
+zero off $\Lambda/2\le |\xi|\le2\Lambda$. For $m\in\{0,1,2\}$,
+$\mathsf v_m(\lambda\omega)=(\Lambda/\lambda)^m\mathsf v(\lambda\omega)$
+for $\lambda>0$, with value zero at the origin. Use
+$d\xi=\lambda^2\,d\lambda\,d\omega$ in the polar representation of
+Proposition~\ref{sc:coarea:polar}. Let $\Gamma\subset\mathbb S^2$
+be finite. For each $\nu\in\Gamma$ take a Borel cap weight
+$\eta_\nu\colon\mathbb S^2\to[0,1]$ supported in
+$|\omega-\nu|\le\delta$, $\delta=c_*\Lambda^{-1/2}$ (the cap radius).
+Require $\#\{\nu'\in\Gamma:\sqrt\Lambda|\nu-\nu'|\le R\}
+\le C_\Gamma R^2$ for all $\nu\in\Gamma$, $R\ge1$. Let
+$\gamma_\nu(\mathsf v)\ge0$ and put
+\[
+ \gamma_\nu(\mathsf v)^2=\int\eta_\nu(\omega)
+                |\mathsf v(\lambda\omega)|^2\,d\xi,qquad
+ w_\nu=\Lambda^{1/2}(N_\omega-N_\nu).
+\]
+For a jointly Borel family $H_\omega$ of fixed spatial tensor type
+and an integer $k\ge0$, let $A^{\nu,k}_H\mathsf v$ be the
+fiber integral
+\[
+ \int_{\mathbb S^2}\int_0^\infty e^{i\lambda u_\omega}
+      (H_\omega\otimes w_\nu^{\otimes k})
+      \mathsf v(\lambda\omega)\eta_\nu(\omega)\lambda^2
+                         \,d\lambda\,d\omega .
+\]
+Use the complexification and the convention $w^{\otimes0}=1$.
+This integral is used on its absolute convergence set, with
+value zero elsewhere for a measurable representative. Write
+$A^\nu_H=A^{\nu,0}_H\mathsf v$.
+For $1\le p<\infty$ the own-face norm uses
+\[
+ \|H\|_{\mathrm{own},p}
+   =\sup_{\omega\in\mathbb S^2,\ v\in\mathbb R}
+      \left(\int_0^{T_0}\int_{P_{t,v,\omega}}
+                      |H_\omega|^p\,d\mu_{P_{t,v,\omega}}\,dt\right)^{1/p}.
+\]
+At $p=\infty$ use the same supremum of face essential suprema.
+On the interior, Proposition~\ref{sc:coarea:null-measures}(ii)
+applies in the normal product of (S1) because (S2) gives the nonzero
+slice gradient (O). Extend its measure $\nu_t=dt\,d\mu_{P_{t,v,\omega}}$
+to the full face with zero mass at the caps, since $dt$ gives those
+times zero mass. Use each cap's induced section area for a separate
+fixed-time integral.
+Where mixed norms are used, supply transported product coordinates
+$(t,x')$ on the face and $(t,z_\nu)$ on the slab,
+$z_\nu=(v,x'_\nu)$, using $nL$ as the time coordinate vector, as
+in Definition~\ref{st:coarea:transported} on the open interior, with
+transported charts onto open subsets of the level or slab and with
+the positive definite screen metric. When a chart includes time caps,
+use its actual traces there. The coordinate
+measures are $dt\,dx'$ and $dt\,dz_\nu$. Take the inner norm
+in the rightmost variable first, using essential suprema at
+infinite exponents. The physical face and bulk densities with
+respect to the corresponding coordinate measures are inputs in
+$[C_A^{-1},C_A]$. All spatial tensor lengths are the
+square-sum lengths of Definition~\ref{st:coarea:conventions}(C1).
+For distinct centres put $\theta=|\nu-\nu'|$, $r=\sqrt\Lambda\theta$
+and $M=\lfloor\log_2(\Lambda\theta)\rfloor$. For a Borel complex symbol
+$\mathcal W(x,\lambda,\omega,\lambda',\omega')$ the Gram integral,
+when the bulk integral exists absolutely for almost all spectral
+pairs in the weighted measure and the resulting outer integral
+exists absolutely, is
+\[
+ \mathcal G_{\nu\nu'}[\mathcal W]
+ =\int\left(\int_{\mathcal M}e^{i\Phi}\mathcal W\,d\mu_4\right)
+      \mathsf v(\lambda\omega)\overline{\mathsf v(\lambda'\omega')}
+      \eta_\nu(\omega)\eta_{\nu'}(\omega')\,d\xi\,d\xi',
+ \qquad d\xi'=\lambda'^2\,d\lambda'\,d\omega'.
+\]
+\item[(S5)] \emph{Separated pairs.}
+A pair of distinct centres is separated if $r\ge1$ and, for all
+$\omega\in\operatorname{supp}\eta_\nu$,
+$\omega'\in\operatorname{supp}\eta_{\nu'}$ and all slab points,
+$s\ge0$ and $C_P^{-1}\theta\le|N_\omega-N_{\omega'}|\le C_P\theta$.
+Here support is the closure of the nonzero set.
+\item[(S6)] \emph{Scalar family and blocks.}
+Use an angle-independent smooth $\vartheta_{\mathrm{int}}$ in $[0,1]$.
+For this field require $\varepsilon\le\kappa_0$, fix finite bounds
+$C_\vartheta,C_E\ge0$, and require
+\[
+ T_{\mathrm{time}}\vartheta_{\mathrm{int}}=0,\qquad
+ \sum_{r=1}^3\sup_{\mathcal M}|\nabla^r\vartheta_{\mathrm{int}}|
+ \le C_\vartheta .
+\]
+For each $p\in\mathbb Z_{\ge0}$ require the exterior symbol
+$a^{\mathrm{ext}}_p=(1-\vartheta_{\mathrm{int}})b^{-1}\tau\beta^p$
+to be bounded and require
+\[
+ \|A_{a^{\mathrm{ext}}_p}h\|_{L^2(d\mu_4)}
+ \le C_E \varepsilon\kappa_0^p\|h\|_{L^2(d\xi)}
+\]
+for every Borel $L^2(d\xi)$ datum $h$ vanishing outside a compact
+subset of $\mathbb R^3\setminus\{0\}$. Here $A_ah$ uses the fiber
+integral formula of (S4) with $k=0$ and angular weight identically
+one on the sphere. Absolute convergence follows from boundedness of
+the exterior symbol and Cauchy--Schwarz on the compact spectral support.
+These are the derivative and exterior requirements of
+Definition~\ref{st:aggregation:cutoff} on the optical slab of (S1)--(S2).
+For $p\in\mathbb Z_{\ge0}$ set
+$f_p=\vartheta_{\mathrm{int}}\tau\beta^p$ with $\beta^0=1$,
+$\mathfrak a_p=b^{-1}f_p$, $e_p=\varepsilon\kappa_0^p$,
+and fix $f=f_p$, $e=e_p$. Use the $L^2(P_{t,v,\omega})$ heat
+operators of Definition~\ref{st:aggregation:bands}, with input $f$
+in that space on each section where they are used. In integrated heat
+norms use the zero input on any section with infinite sectional $L^2$
+norm. The normal product and positive optical speed in (S1)--(S2)
+give the geometry of Definition~\ref{st:fm136-1:optical-slab}.
+Use the telescoping and strong $L^2$ identities of
+Lemma~\ref{st:fb137-1:heat-telescope} for
+$f_{l_0}=Q_{l_0}f$, $f_l=P_l f$ for $l>l_0$,
+$f_{>M}=(I-Q_M)f$ for $M\ge l_0$, and $f_{\ge m}=\sum_{l\ge m}f_l$
+for integer $m\ge l_0$.
+For a separated pair, $\Lambda\theta\ge\sqrt\Lambda$ by $r\ge1$,
+so its integer $M$ satisfies $M\ge l_0$. Use jointly measurable
+representatives when integrating heat images in angle or spacetime.
+\item[(S7)] \emph{Constants.}
+Fix $C_H>0$, $A_1>0$, $d_1\ge0$. Fix any positive sequence $C_k$
+with $C_k\le C(A_1c_*)^k(1+k)^{d_1}$ for all $k\ge0$, with the
+prefactor $C$ independent of $j,\nu,\nu',p,l,m,\mathsf v,
+\varepsilon,\eta$. Constants in estimates with these data may depend
+on $C_A,C_P,C_\Gamma,c_*,A_1,d_1,C_H$ and the indicated lapse
+exponent. Input bounds for an estimate are specified separately.
+\end{enumerate}
+\end{definition}
+\uses{Definitions~\ref{st:main:development}, \ref{st:coarea:temporal-slab}
+(slab), \ref{st:coarea:null-setting} (optical sections),
+\ref{st:coarea:transported} (coordinates) and \ref{st:coarea:conventions}
+(tensor and integration conventions); Lemma~\ref{st:main:normal-product}
+(smooth normal coordinates); Propositions~\ref{st:coarea:temporal-density},
+\ref{sc:coarea:null-measures}, \ref{sc:coarea:polar} (measures);
+Definition~\ref{st:mainresultpres:phase}(3) and
+\eqref{PIII:newk} (screen convention and coefficient notation);
+Definition~\ref{st:fm136-1:optical-slab} (optical product);
+Definitions~\ref{st:aggregation:cutoff} and \ref{st:aggregation:bands}
+(cutoff and heat filters); Lemma~\ref{st:fb137-1:heat-telescope}
+(strong reconstruction).}
+\begin{remark}[Frame and cap hypotheses]\label{st:retained:background}
+Under the smoothness of (S1), the phase assumptions of
+(S2) imply (F). The cap systems of Definition~\ref{st:aggregation:caps} satisfy
+the count in (S4) with $C_\Gamma=(1+2/(c_0c_*))^2$, where $c_0$ is
+the centre separation constant of that definition.
+If both caps meet the same macrocap of diameter $d_0$,
+$C_A(d_0+4\delta)\le\sqrt2$, and the normal map has the lower
+chord bound $|N_\omega-N_{\omega'}|\ge K^{-1}|\omega-\omega'|$
+on their supports for a constant $K\ge1$, then (S5) holds
+for $r\ge\max(1,4c_*)$, with
+$C_P=\max(2K,3C_A/2)$. The number of excluded neighbours
+per row is bounded by $C_\Gamma\max(1,4c_*)^2$.
+On a physical prefix satisfying the hypotheses of
+Theorem~\ref{st:active-optical:ray-chart:quantitative} with ray and
+initial size $h'$ and $128h'\le1/800$, take its increasing-time branch
+$u=u_-$. Since $N=b\nabla(-u_-)$, a corollary of the theorem is
+\[
+ (1-128h')|\omega-\omega'|\le |N_\omega-N_{\omega'}|_g
+                      \le (1+128h')|\omega-\omega'|
+\]
+for all angles at every point of the prefix. Use the cap system of
+Definition~\ref{st:aggregation:caps} with $c_*\le1/16$.
+For every two caps meeting one macrocap, (S5) holds with
+$C_P=4$ whenever $r\ge r_*$. The normal dot product is
+nonnegative throughout those two caps, including their centres.
+For one macrocap datum, if the cap outputs $V_\nu$ satisfy
+$\|V_\nu\|_2\le K_V e\gamma_\nu$ in true volume, then the
+absolute Gram sum over $r<r_*$, including the diagonal, is
+at most $K_V^2 e^2 C_\Gamma r_*^2\|\mathsf v\|_2^2$.
+\end{remark}
+\uses{(S1)--(S2) (unit normal, lapse, eikonal and frame definitions);
+Lemma~\ref{st:a29-s137:frame} (the same frame on the physical
+normal product); Definition~\ref{st:aggregation:caps} (cap spacing);
+Lemma~\ref{st:aggregation:lattice}~(a) (cap count);
+Theorem~\ref{st:active-optical:ray-chart:quantitative}
+(normal chord distortion on the increasing-time branch).}
+\begin{proof}
+Write $Z=T_{\mathrm{time}}$. For each angle, the eikonal
+equation and $Zu=b^{-1}>0$ give $|\nabla u|=b^{-1}$ and
+$\mathbf Du=-b^{-1}(Z+N)$. Thus $|N|=1$ and $L$ is null.
+The null gradient $\mathbf Du$ has zero covariant derivative
+in its own direction: for every vector $Y$,
+\[
+ \mathbf g(\mathbf D_{\mathbf Du}\mathbf Du,Y)
+ =\operatorname{Hess}_{\mathbf g}u(Y,\mathbf Du)
+ =\tfrac12 Y\bigl(\mathbf g(\mathbf Du,\mathbf Du)\bigr)=0
+\]
+by Hessian symmetry and the null equation. Applying the product
+rule to $L=-b\mathbf Du$ gives
+$\mathbf D_LL=(L\log b)L$.
+
+Since $Z=-n\mathbf Dt$, for spatial $X$ the acceleration
+satisfies
+\[
+ \mathbf g(\mathbf D_ZZ,X)
+ =-n\operatorname{Hess}_{\mathbf g}t(X,Z)
+ =-nX(n^{-1})=X\log n .
+\]
+The Hessian identity uses $Zt=n^{-1}$ and
+$dt(\mathbf D_XZ)=0$ because $\mathbf D_XZ$ is spatial.
+By unit length of $Z$ and the definition of $k$,
+\[
+ \mathbf g(\mathbf D_LL,Z)
+ =-\mathbf g(L,\mathbf D_L Z)
+ =-N\log n+k(N,N)=d.
+\]
+But $\mathbf g(L,Z)=-1$, so $L\log b=-d$ and
+$Lb=-bd$. Every $\mathbf D_YL$ is perpendicular to
+$L$ by differentiation of the null length, hence is the sum
+of its screen projection and a multiple of $L$. For $X\in TP$
+its screen projection is $\chi(X)$, and
+$\mathbf g(\mathbf D_XL,Z)=-\mathbf g(L,\mathbf D_XZ)=\kappa(X)$,
+so the multiple is $-\kappa(X)$. For $Y=N$,
+$\mathbf g(\mathbf D_NL,Z)=k(N,N)=\delta$.
+Its screen projection has pairing
+\[
+ \mathbf g(\mathbf D_NL,X)=-\kappa(X)+g(\nabla_NN,X)
+ \qquad (X\in TP).
+\]
+On a fixed slice extend $X$ tangent to the levels of $u$.
+From $Nu=-b^{-1}$ and $Xu=0$,
+$g([N,X],N)=-b[N,X]u=b^{-1}Xb$, while metric compatibility
+and zero torsion give
+$g(\nabla_NN,X)=-g([N,X],N)=-X\log b$.
+Since $\underline L=L-2N$, the screen projection of
+$\mathbf D_{\underline L}L/2$ is the negative of that of
+$\mathbf D_NL$ by $\mathbf D_LL=-dL$. This identifies it
+as $\zeta^\sharp$, with $\zeta=\kappa+d_P\log b$.
+It follows that $\mathbf D_NL=-\zeta^\sharp-\delta L$.
+These identities also agree with Lemma~\ref{st:a29-s137:frame}
+on the smooth physical product.
+
+For the count, the centre separation in (K1) is $c_0c_*\Lambda^{-1/2}$.
+Taking $\rho=R\Lambda^{-1/2}$ in Lemma~\ref{st:aggregation:lattice}~(a)
+gives $(1+2R/(c_0c_*))^2\le C_\Gamma R^2$ for $R\ge1$.
+For the macrocap conclusion, a point where each cap meets
+the macrocap is at chord distance at most $\delta$ from its
+centre. The triangle inequality gives $\theta\le d_0+2\delta$.
+For two supported angles the same inequality gives
+\[
+ \theta-2\delta\le|\omega-\omega'|\le\theta+2\delta
+                      \le d_0+4\delta .
+\]
+Since $r\ge4c_*$ gives $2\delta\le\theta/2$, the assumed
+lower chord bound and (S2) give the asserted comparison
+with $\theta$. Also $|N_\omega-N_{\omega'}|\le\sqrt2$
+by (S2) and the upper bound involving $d_0$. Unit length
+follows from the eikonal equality, so
+$s=1-\tfrac12|N_\omega-N_{\omega'}|^2\ge0$. The neighbour
+claim follows by (S4) at $R=\max(1,4c_*)$.
+
+On the stated physical prefix the corollary gives both chord
+inequalities with comparison constant $2$:
+$1-128h'\ge1/2$ and $1+128h'\le2$. The full chord caps
+have diameter at most $2\delta$. For angles in distinct caps
+meeting one macrocap, the preceding triangle inequality gives
+$|\omega-\omega'|\le d_0+4\delta\le1/2$. Thus the normal chord
+is at most one for pairs anywhere in their union, including
+the centres, and $s\ge1/2$ by the unit length identity.
+For $r\ge r_*\ge1$, $2\delta\le\theta/2$, so the supported
+angles give
+\[
+ \theta/4\le \tfrac12|\omega-\omega'|
+ \le |N_\omega-N_{\omega'}|\le2|\omega-\omega'|\le3\theta .
+\]
+This proves (S5) with the stated constant. For the other pairs,
+(S4) with $R=r_*$ and symmetry give a bound of $C_\Gamma r_*^2$
+in each row and column, including the diagonal. By
+Cauchy--Schwarz in true volume and $2xy\le x^2+y^2$,
+\[
+ \sum_{r<r_*}|\langle V_\nu,V_{\nu'}\rangle|
+ \le \frac{K_V^2 e^2}{2}\sum_{r<r_*}
+           (\gamma_\nu^2+\gamma_{\nu'}^2)
+ \le K_V^2 e^2 C_\Gamma r_*^2\|\mathsf v\|_2^2.
+\]
+The last step uses $\sum_\nu\gamma_\nu^2=\|\mathsf v\|_2^2$
+by the finite partition (K1). For general angular data the
+disjoint macrocap restriction preserves the sum of squared data
+norms by (K3), and Cauchy--Schwarz bounds the squared norm of the
+sum of macrocap outputs by $K_0$ times the sum of their squared norms.
+\end{proof}
+
+\begin{lemma}[Phase derivatives and the vectors $T$, $V$]\label{st:retained:phase}
+Let the slab (S1) and phase (S2) fields of
+Definition~\ref{st:retained:setting} be given. For $\omega,\omega'\in\mathbb S^2$
+and $\lambda,\lambda'>0$, use (S3) to define $\Phi,s,q,h,T,V$. Then on
+$\mathcal M$:
+\begin{enumerate}
+\item[(a)] $|N|=1$, $\nabla u=-b^{-1}N$ and $\mathbf Du=-b^{-1}L$;
+\item[(b)] $g(T,N')=g(V,N)=\mathbf g(T,T_{\mathrm{time}})=\mathbf g(V,T_{\mathrm{time}})=0$, so $T\in TP'_{t,u'}$ and $V\in TP_{t,u}$; moreover
+\[
+T=hN-sV,\quad V=hN'-sT,\quad g(T,T)=g(V,V)=h,\quad L=L'+T+qN',
+\]
+\[
+q=\mathbf g(L,L')=-\tfrac12|N-N'|^2,\qquad h=-q(1+s);
+\]
+\item[(c)] $L\Phi=\lambda'q/b'$, $T\Phi=-\lambda h/b$, $V\Phi=\lambda'h/b'$.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:retained:setting} (normal splitting (S1),
+eikonal and screen definitions (S2), and pair definitions (S3)).}
+\begin{proof}
+(a) By the orthogonal splitting in (S1), the component of $\mathbf Du$
+along $T_{\mathrm{time}}$ is $-(T_{\mathrm{time}}u)T_{\mathrm{time}}$
+and its spatial component is $\nabla u$. By (S2), $b>0$ and
+\[
+ \begin{aligned}
+ \mathbf Du&=-b^{-1}T_{\mathrm{time}}+\nabla u,
+ &0&=\mathbf g(\mathbf Du,\mathbf Du)=-b^{-2}+|\nabla u|^2,\\
+ |N|&=b|\nabla u|=1,
+ &\mathbf Du&=-b^{-1}(T_{\mathrm{time}}+N).
+ \end{aligned}
+\]
+The last equality uses $\nabla u=-b^{-1}N$ from (S2). The calculation
+holds at each angle, so $|N'|=1$ and $\mathbf Du'=-b'^{-1}L'$.
+
+(b) By (S3) and unit length, $g(T,N')=s-s|N'|^2=0$ and
+$g(V,N)=s-s|N|^2=0$. Both fields are spatial by (S3), so (S1)
+gives their orthogonality to $T_{\mathrm{time}}$, and the screen
+definitions in (S2) give the asserted tangencies. Expanding (S3)
+gives
+\[
+ \begin{aligned}
+ hN-sV&=N-sN'=T, & hN'-sT&=N'-sN=V,\\
+ g(T,T)&=1-2s^2+s^2=h, & g(V,V)&=1-2s^2+s^2=h,\\
+ L-L'&=N-N'=T+qN', & |N-N'|^2&=2-2s=-2q,\\
+ \mathbf g(L,L')&=-1+s=q, & h&=(1-s)(1+s)=-q(1+s).
+ \end{aligned}
+\]
+
+(c) By (a), $X(u)=-b^{-1}\mathbf g(L,X)$ and
+$X(u')=-b'^{-1}\mathbf g(L',X)$ for every tangent vector $X$.
+The normal splitting, (b), and $g(T,N)=g(V,N')=1-s^2$ from
+(S3) give
+\[
+ \begin{array}{c|cc}
+ X&\mathbf g(L,X)&\mathbf g(L',X)\\ \hline
+ L&-1+|N|^2=0&-1+s=q\\
+ T&h&0\\
+ V&0&h
+ \end{array}
+\]
+These calculations include $N=N'$ and $N=-N'$. Using
+$X\Phi=\lambda X(u)-\lambda'X(u')$ from (S3) gives
+\[
+ (L\Phi,T\Phi,V\Phi)
+ =\left(\frac{\lambda'q}{b'},-\frac{\lambda h}{b},
+                  \frac{\lambda'h}{b'}\right).
+\]
+\end{proof}
+
+\begin{lemma}[Adjoints for the true volume]\label{st:retained:adjoint-lemma}
+Let the slab, phase and pair fields (S1)--(S3) of
+Definition~\ref{st:retained:setting} be given, with $N_\omega\ne N_{\omega'}$
+on $\mathcal M$. Let $H\in C^1(\mathcal M;\mathbb C)$ have compact
+support, which may meet $\Sigma_0$ and $\Sigma_{T_0}$. Define
+\begin{equation}
+ \mathcal B_LH=\frac{i}{\lambda'}\operatorname{Div}_4\left(\frac{b'H}{q}L\right),\qquad
+ \mathcal B_TH=\frac{-i}{\lambda}\operatorname{Div}_4\left(\frac{bH}{h}T\right),\qquad
+ \mathcal B_VH=\frac{i}{\lambda'}\operatorname{Div}_4\left(\frac{b'H}{h}V\right),
+ \label{repair:retained:adjoints}
+\end{equation}
+the last two on $\{h\ne0\}$. Divergence is extended complex linearly. If $h\ne0$ on $\operatorname{supp}H$,
+the two spatial currents are extended by zero to the whole slab,
+and the corresponding divergences are taken after extension. Then:
+\begin{enumerate}
+\item[(a)] \begin{equation}\label{st:retained:L-ibp}
+\int_{\mathcal M}e^{i\Phi}H\,d\mu_4
+ =\int_{\mathcal M}e^{i\Phi}\mathcal B_LH\,d\mu_4
+    -\frac i{\lambda'}
+       \Bigl[\int_{\Sigma_t}e^{i\Phi}\frac{b'H}q\,
+                    d\mu_{\Sigma_t}\Bigr]_{t=0}^{t=T_0};
+\end{equation}
+\item[(b)] if $h\ne0$ on $\operatorname{supp}H$, then $\int_{\mathcal M}e^{i\Phi}H\,d\mu_4=\int_{\mathcal M}e^{i\Phi}\mathcal B_TH\,d\mu_4=\int_{\mathcal M}e^{i\Phi}\mathcal B_VH\,d\mu_4$;
+\item[(c)] under (S1) alone, every $C^1$ vector field $Y$ tangent
+to the leaves $\Sigma_t$ satisfies
+$\operatorname{Div}_4Y=\operatorname{div}_\Sigma Y+Y(\log n)$;
+\item[(d)] for $X\in\{L,T,V\}$ and $w\in C^1(\mathcal M;\mathbb C)$,
+on $\mathcal M$ for $L$ and on $\{h\ne0\}$ for $T,V$,
+\begin{equation}
+ \mathcal B_X(wH)=w\mathcal B_XH+c_X(Xw)H,\quad
+ c_L=\frac{ib'}{\lambda'q},\quad
+ c_T=\frac{-ib}{\lambda h},\quad
+ c_V=\frac{ib'}{\lambda'h}.
+ \label{repair:retained:product-rule}
+\end{equation}
+In case (b) the identity holds everywhere with the whole term
+$c_X(Xw)H$ extended by zero at $h=0$ for $X=T,V$.
+\end{enumerate}
+\end{lemma}
+\uses{Definitions~\ref{st:retained:setting}(S1)--(S3) and
+\ref{st:main:development} (temporal clock and leaves);
+Lemma~\ref{st:retained:phase} (optical normalization, nonvanishing of
+$q$, and phase derivatives);
+Definitions~\ref{st:coarea:temporal-slab} and
+\ref{st:coarea:null-setting} (slab and optical conventions);
+Corollary~\ref{sc:coarea:ambient-null-adjoint}(a), (b) (null divergence and
+signed time faces); Proposition~\ref{sc:coarea:adjoints}(a)
+(closed-slab spatial adjoint and divergence);
+Propositions~\ref{st:coarea:temporal-density} and
+\ref{sc:coarea:volume}(iii) (compact finiteness);
+\mathlib{HasFDerivAt.cexp} (derivative of the phase exponential).}
+\begin{proof}
+The time interval has nonempty interior by $T_0>0$. The smooth
+clock has timelike differential by Definition~\ref{st:main:development}(2).
+Its full embedded leaves are interior levels for $0<t<T_0$ and
+smooth boundary slices at $0,T_0$, which exhaust the boundary.
+For each $\sigma\in[0,T_0]$ the leaf identification in (S1) is
+$X_\sigma$ of item (6), with inverse $P_X\circ j_\sigma$.
+The face integrals below use the volume of $j_\sigma^*\mathbf g$,
+equivalently of its pullback by $X_\sigma$ in the label charts.
+At zero this pullback uses $\iota_0$.
+This gives Definition~\ref{st:coarea:temporal-slab} on the entire
+closed slab, already under (S1). Lemma~\ref{st:retained:phase}(a)
+gives $T_{\mathrm{time}}u=|\nabla u|=b^{-1}>0$, verifying (O) and
+(O$'$) of Definition~\ref{st:coarea:null-setting} and identifying
+its $L,\chi,\tau$ by (S2).
+
+For a $C^1$ scalar $c$ and vector field $Z$, tracing
+$\mathbf D(cZ)=dc\otimes Z+c\mathbf D Z$ gives
+\[
+ \operatorname{Div}_4(cZ)=c\operatorname{Div}_4Z+Z(c),
+\]
+extended complex linearly. By the phase lemma, $q=-|N-N'|^2/2$
+is nonzero. Put
+\[
+ K_L=\frac{-ib'H}{\lambda' q},\qquad
+ K_T=\frac{ibH}{\lambda h},\qquad
+ K_V=\frac{-ib'H}{\lambda' h}.
+\]
+For part (b), $H$ vanishes on an open neighborhood of each point of
+$\{h=0\}$ because this set misses its closed support. Thus $K_T$
+and $K_V$ extend there by zero as $C^1$ functions. Each available
+$K_X$ has support in $\operatorname{supp}H$. All bulk products with
+$K_X$ and their first derivatives are continuous and supported on
+that compact set, and their traces are continuous on its compact
+intersections with the time faces. These products are integrable
+for $d\mu_4$ by compact finiteness in
+Proposition~\ref{st:coarea:temporal-density}, and on the faces by
+compact finiteness of the induced Riemannian volumes in
+Proposition~\ref{sc:coarea:volume}(iii). Apply
+\mathlib{HasFDerivAt.cexp} in real charts to the smooth
+complex scalar $i\Phi$, using smooth extensions at the ends.
+Then $X(e^{i\Phi})=i e^{i\Phi} X\Phi$, so the phase derivatives give
+\[
+ K_X X(e^{i\Phi})=e^{i\Phi}H,
+ \qquad -\operatorname{Div}_4(K_X X)=\mathcal B_XH.
+\]
+
+(a) Apply Corollary~\ref{sc:coarea:ambient-null-adjoint}(b) to
+$f=K_L$, $h=e^{i\Phi}$ and the endpoints $0,T_0$.
+The restricted measure is $d\mu_4$ on the whole closed slab.
+The support intersection is compact and may meet both endpoints,
+so use the identity with the signed face integrals. Part (a) of that
+corollary and the divergence product rule identify the bulk
+coefficient as $-\operatorname{Div}_4(K_LL)=\mathcal B_LH$. The face
+term of the corollary is
+\[
+ \left[\int_{\Sigma_t} e^{i\Phi}K_L\,d\mu_{\Sigma_t}\right]_0^{T_0}
+ =-\frac i{\lambda'}\left[\int_{\Sigma_t}e^{i\Phi}
+             \frac{b'H}{q}\,d\mu_{\Sigma_t}\right]_0^{T_0},
+\]
+which proves \eqref{st:retained:L-ibp}.
+
+(b) For $X\in\{T,V\}$, Lemma~\ref{st:retained:phase}(b) gives
+$dt(X)=0$. Proposition~\ref{sc:coarea:adjoints}(a) applies on
+the closed temporal slab to $f=K_X$ and $h=e^{i\Phi}$ since the intersection
+of their supports is compact. It identifies the bulk adjoint with
+$-\operatorname{Div}_4(K_XX)=\mathcal B_XH$, with zero time flux.
+
+(c) The divergence identity in the same proposition applies to
+the $C^1$ slice-tangent $Y$ on the full temporal slab. This use only
+requires (S1).
+
+(d) On the indicated domains $K_X=-c_XH$ by the formulas above,
+so $\mathcal B_XH=\operatorname{Div}_4(c_XHX)$. The product rule gives
+\[
+ \operatorname{Div}_4(wc_XHX)=w\operatorname{Div}_4(c_XHX)
+                                 +c_XH\,X(w),
+\]
+which is \eqref{repair:retained:product-rule}. In the extension
+case of (b), the entire correction term $c_X(Xw)H$ extends
+by zero near $\{h=0\}$ because $H$ vanishes there locally.
+\end{proof}
+\begin{remark}\label{st:retained:adjoint-remark}
+(i) For the measure $dt\,d\mu_{\Sigma_t}=n^{-1}d\mu_4$ the same computation gives the null adjoint $\frac i{\lambda'}\bigl(\operatorname{Div}_4(b'HL/q)-(b'H/q)L(\log n)\bigr)$ and the spatial adjoints without the terms $T(\log n)$, $V(\log n)$ of (c) (Corollary~\ref{sc:coarea:ambient-null-adjoint}, Proposition~\ref{sc:coarea:adjoints}). (ii) For the phase $-\Phi$ the factors $i$ in \eqref{repair:retained:adjoints}, \eqref{st:retained:L-ibp} and \eqref{repair:retained:product-rule} are replaced by $-i$.
+\end{remark}
+\subsection{The canonical first null coefficient}
+\label{repair:retained:first-null}
+
+\begin{lemma}[Transport of $q$]\label{st:retained:Lq-lemma}
+Take the fields (S1)--(S3) of Definition~\ref{st:retained:setting}
+and assume (F). For every $\omega,\omega'\in\mathbb S^2$ the
+following identities hold pointwise on the slab.
+\begin{equation}
+ Lq=-(d+d')q+\chi'(T,T)
+       -q(\zeta'+\kappa')(T)-q^2k(N',N'),
+ \qquad \operatorname{Div}_4(aL)=a\tau,\qquad \operatorname{Div}_4L=\tau-d .
+ \label{repair:retained:Lq}
+\end{equation}
+\end{lemma}
+\uses{Definition~\ref{st:retained:setting}(F) at both angles;
+Lemma~\ref{st:retained:phase}(b) ($q=\mathbf g(L,L')$, pair decomposition);
+Definition~\ref{st:coarea:conventions}(C1) (connection and trace up
+to the caps).}
+\begin{proof}
+By Lemma~\ref{st:retained:phase}~(b), $q=\mathbf g(L,L')$ and $\mathbf D_LL'=\mathbf D_{L'}L'+\mathbf D_TL'+q\mathbf D_{N'}L'$. By (F) at $\omega'$ ($T\in TP'$):
+\[
+\begin{aligned}
+ \mathbf D_LL'&=-d'L'+\chi'(T,\cdot)^\sharp-\kappa'(T)L'
+                       -q(\zeta')^\sharp-q\delta'_N L',\\
+ \mathbf D_LL&=-dL .
+\end{aligned}
+\]
+For $Z\in TP'$, $\mathbf g(L,Z)=g(N,Z)=g(\Pi'N,Z)=g(T,Z)$, since $\Pi'N=N-sN'=T$. With $\mathbf g(L,L')=q$:
+\[
+\begin{aligned}
+ Lq&=\mathbf g(\mathbf D_LL,L')+\mathbf g(L,\mathbf D_LL')\\
+   &=-(d+d')q+\chi'(T,T)-q\kappa'(T)-q\zeta'(T)-q^2\delta'_N .
+\end{aligned}
+\]
+At the point of evaluation an orthonormal screen basis together
+with $T_{\mathrm{time}},N$ is a Lorentz-orthonormal basis with
+signs $(-1,1,1,1)$. By convention (C1) the connection and the trace
+are computed in the same tangent spaces up to the included caps.
+The two screen terms sum to $\tau$. The Lorentzian trace gives
+\[
+ \operatorname{Div}_4L
+ =-\mathbf g(\mathbf D_{T_{\mathrm{time}}}L,T_{\mathrm{time}})
+       +\mathbf g(\mathbf D_NL,N)+\tau
+ =\mathbf g(\mathbf D_LL,N)+\tau=\tau-d .
+\]
+For the middle equality, differentiating $\mathbf g(L,L)=0$
+along $T_{\mathrm{time}}$ gives
+$-\mathbf g(\mathbf D_{T_{\mathrm{time}}}L,T_{\mathrm{time}})
+=\mathbf g(\mathbf D_{T_{\mathrm{time}}}L,N)$.
+The last equality uses (F) and $\mathbf g(L,N)=1$.
+Finally (F) gives $L(b^{-1})=b^{-1}d$, so
+$\operatorname{Div}_4(aL)=a(\tau-d)+b^{-1}d=a\tau$.
+\end{proof}
+
+\subsection{The finite weight tree}
+\label{repair:retained:tree}
+
+\subsection{All derivatives of the retained weights}
+\label{repair:retained:weight-derivatives}
+
+\subsection{Coefficient bounds used in the terminal estimates}
+\label{repair:retained:norms}
+
+\begin{corollary}[Retained lapse-gradient sector on the original cap]
+\label{st:a31-retained:physical-gradient}
+Fix the preparation and quantitative constants of the record to
+be used below, including its profiles, buffer radius and fixed
+output cutoff $\iota$. Fix $M_\psi=1$ before choosing the datum.
+For case (2), also fix the assembly radius and exterior orders,
+a finite set of real lapse powers containing $0,-1$, $r_*\ge1$
+and $0<d_0\le1/4$. Use the thresholds $h_*,\eta_*,c_{*,0}$ of
+Theorem~\ref{st:a19-angular-assembly:main} at those choices.
+There is a constant $C$ depending only on the fixed preparation
+and comparison constants, buffer radius, profiles, fixed
+preparation cutoffs, $M_\psi$ and the fixed assembly parameters
+where used, with the following property.
+Take the original smooth increasing-time branch $u=u_-$ on
+$[0,S]\times\mathbb R^3$, with $0<S\le1$ and common size
+$0<\eta\le1$, in one of the following prepared records.
+\begin{enumerate}
+\item Take the original face datum of
+Definition~\ref{st:a19-angular-heat:setting}, with its common
+orthonormal frame $E_i$. Use a smooth radial
+$\psi\colon\mathbb R^3\to[0,1]$ equal to one on
+$\operatorname{supp}\iota$ and supported in the spatial ball of
+its region $K$ in the normal labels.
+\item Take the original cap datum of
+Definition~\ref{st:fm115-2:assembly-input}, with that definition's
+cutoffs and common frame. Require $h\le h_*$, $\eta\le\eta_*$
+and $c_*\le c_{*,0}$.
+\end{enumerate}
+In each case choose $c_*\in(0,1]$ before the integer $j\ge0$
+and the centre $\nu\in\mathbb S^2$.
+Put $\Lambda=2^j$ and $\delta=c_*\Lambda^{-1/2}$ and require
+$\delta\le c_F$ for the physical cap threshold of
+Definition~\ref{st:fm117-2:cap}. Put $b_\omega=|\nabla u_\omega|_{g_t}^{-1}$,
+$N_\omega=-b_\omega\nabla u_\omega$, $L_\omega=n^{-1}\partial_t+N_\omega$,
+where $\nabla$, $g_t$ and $n$ are the slice gradient, metric and lapse.
+For $v\in\mathbb R$ use $P_{t,v,\omega}=\{u_\omega=v\}\cap\Sigma_t$
+with induced area $dA_t$ and $H_{v,\omega}=\bigcup_t P_{t,v,\omega}$
+with $dt\,dA_t$. The centre labels $z_\nu=(v,y)$ are transported
+by $nL_\nu$ from the initial section, with outer measure $dv\,dA_{0,v,\nu}$.
+Here $y$ is the initial angular differential of $u$ at $\nu$, in
+coordinates in a round orthonormal basis. In a mixed norm pull back
+the pointwise $g_t$ length by this transport and take the time norm
+first, with restricted Lebesgue measure $dt$.
+
+Let $G_\omega=d_Pb_\omega$ extended as a spatial one-form by
+$G_\omega(N_\omega)=0$. There is a Borel spatial one-form
+$G_{0,\nu}$ on the slab independent of the target angle
+such that $R_{\omega,\nu}=G_\omega-G_{0,\nu}$ satisfies
+\[
+ \begin{aligned}
+ \|G_{0,\nu}\|_{L^8_{z_\nu}L^2_t}&\le C\eta,\\
+ \sup_{|\omega-\nu|\le\delta,\ v\in\mathbb R}
+  \|R_{\omega,\nu}\|_{L^2(H_{v,\omega})}
+   &\le C\eta\delta^{1/2}\le C\eta\Lambda^{-1/4}.
+ \end{aligned}
+\]
+The centre estimate also holds in the outer measure $dv\,dy$.
+Raising each spatial one-form by $g_t$ gives the same estimates
+for $G_\omega^\sharp=G_{0,\nu}^\sharp+R_{\omega,\nu}^\sharp$.
+\end{corollary}
+\uses{Definitions~\ref{st:a19-angular-heat:setting},
+\ref{st:fm115-2:assembly-input} and \ref{st:fm117-2:cap}
+(preparation and cap);
+Corollary~\ref{st:a19-optical-buffer:original} and
+Proposition~\ref{st:a19-optical-buffer:geometry} (common buffer
+constants, optical chart and radial cutoff);
+Lemma~\ref{st:fd093-1:profile-bounds} (smooth cutoff range);
+Lemma~\ref{st:a19-half-sector:exterior}
+($d_Pb$ and initial area labels);
+Theorem~\ref{st:a19-angular-assembly:main} (thresholds) and
+Theorem~\ref{st:a19-half-sector:forms} (centre and error);
+Lemma~\ref{st:a19-angular-heat:inputs} (initial section density);
+Remark~\ref{st:a17-full-gradient:background}(9)
+(norm comparison and duality).}
+\begin{proof}
+Use Definition~\ref{st:a19-angular-heat:setting} directly in
+case (1) and by projection to item (2) of
+Definition~\ref{st:fm115-2:assembly-input} in case (2).
+In the latter case use Theorem~\ref{st:a19-angular-assembly:main}
+only to name the thresholds. We need no estimate at a new broad
+size. Item (2) already supplies the face record with the annulus
+and strip preparation of item (1), including its improvement witness,
+extension, seed and profiles. Its lapse and ordinary witnesses were
+fixed before the prefix at $\Lambda_g$ and $(K_{\rm o},\Lambda_g)$,
+respectively, and the broad record includes
+$\eta\le\eta_{\rm lap}$ and $h+\sqrt\eta\le c_{\rm ord}$.
+The face datum
+uses $\eta_{\rm cap}=\varepsilon\le\eta$ from item (1), the original
+unit-ball $H^2$ plus $H^1$ size counting each weak multi-index once
+in each squared norm. Its initial lapse solves
+$\Delta_{g(0)}n_0=|k(0)|_{g(0)}^2n_0$ on the normalized physical
+pair. This includes the flat pairs and affine seed at zero size.
+In both cases the curvature primitive keeps its ordinary labels
+$y_{\rm o}$. The ray labels below are $y=d_\omega u_-$.
+The branch has $n^{-1}\partial_tu_\omega=|\nabla u_\omega|>0$,
+so $b,N,L$, the screen projection and induced area agree.
+
+Corollary~\ref{st:a19-optical-buffer:original} supplies the buffer
+input at $A=2$ and $C_{\mathcal A}=2\sqrt2$ for the common $u_-$,
+$R_*$ and $\iota$. Use its metric comparison constant, denoted
+by $\Lambda_g$ here to distinguish it from $2^j$.
+Proposition~\ref{st:a19-optical-buffer:geometry} gives $K,c_F$
+and the smooth inverse chart with time vector $nL$.
+Since $0<\delta\le c_F$, Definition~\ref{st:fm117-2:cap} gives
+the closed cap in the chosen round basis and
+$l=\lfloor\log_2(\delta^{-1})\rfloor\ge2$ with
+$2^l\le\delta^{-1}<2^{l+1}$. The projector $Q_l^\nu$ is the
+scalar heat projector on the physical centre section through
+the evaluation point, with the scalar profile of the common
+face record. The centre has the formula
+\[
+ G_{0,\nu}=\psi\sum_{i=1}^3 Q_l^\nu[\iota G_\nu(E_i)]E_i^\flat
+                      +(1-\iota)G_\nu ,
+ \qquad E_i^\flat=g_t(E_i,\cdot).
+\]
+For case (1), the assumed companion $\psi$ has
+$\|\psi\|_\infty\le M_\psi$, has the required support and equals
+one on $\operatorname{supp}\iota$. For case (2), take
+$\psi=\chi_{5R_*/2,3R_*}$ of the buffer proposition, supported
+in the ball of $K$ and one near $\operatorname{supp}\iota$.
+Since $0<5R_*/2<3R_*$, Lemma~\ref{st:fd093-1:profile-bounds}
+gives smoothness and values in $[0,1]$. This choice of $\psi$
+is separate from both the radial $\vartheta$ and the
+transported $\vartheta_\omega$ of the face datum.
+In both cases choose the field name $d_Pb$ throughout the family.
+At each $(t,x)$ and every angle $\alpha$, including $\nu$, put
+\[
+ \Pi_\alpha X=X-g_t(X,N_\alpha)N_\alpha,\qquad
+ G_\alpha(X)=d_x b_\alpha(\Pi_\alpha X).
+\]
+This projects onto the section of level $u_\alpha(t,x)$ and gives
+the zero extension on $N_\alpha$. Thus the exterior convention of
+Lemma~\ref{st:a19-half-sector:exterior} differentiates the whole
+projected field at fixed $(t,x)$. The centre components above
+and the target in the difference use precisely these extensions.
+In a screen orthonormal basis completed by
+$N_\omega$, its squared spatial length is the sum of the two
+squared sectional components. The difference with the centre
+uses both covectors in the common spatial metric.
+Apply Theorem~\ref{st:a19-half-sector:forms} in both cases
+with $G=d_Pb$, the shared frame $E_i$, $M_\psi=1$ and exponent
+$8$. It gives the Borel centre above. Drop the nonnegative
+section term from its centre estimate. Its ray measure in
+Lemma~\ref{st:a19-half-sector:exterior} is $dv\,dA_{0,v,\nu}$,
+and its error estimate uses $dt\,dA_t$ and the supremum in
+$v$ for each $\omega$ in the closed cap. The centre formula uses
+only the fixed centre angle. The constants depend on the
+fixed data and on $M_\psi$ at exponent $8$.
+Because $c_*\le1$,
+$\delta^{1/2}=c_*^{1/2}\Lambda^{-1/4}\le\Lambda^{-1/4}$.
+
+In both records the original angular label chart belongs to
+Definition~\ref{st:a19-angular-heat:setting} (in case (2) it is
+among the fields of the assembly input). Lemma~\ref{st:a19-angular-heat:inputs}
+at $\omega=\nu$, any round unit tangent and every $v$ gives
+$dA_{0,v,\nu}=\rho_{0,v,\nu}(y)\,dy$ with
+$1/4\le\rho_{0,v,\nu}\le4$ at the included time $0$.
+This density is Borel in $(v,y)$ by the smooth optical chart.
+The length of the Borel centre pulled back by the smooth ray
+chart is product-measurable on the labels and $[0,S]$.
+Apply Remark~\ref{st:a17-full-gradient:background}(9) with this
+length, the sigma-finite Lebesgue product $dv\,dy$ and $D=4$.
+This bounds the $dv\,dy$ norm by $4^{1/8}$ times the
+$dv\,dA_{0,v,\nu}$ norm. The same item gives measurability and
+linearity of the metric dual and equality of the pointwise lengths.
+The metric $g_t$ is common to every angle, so raising the
+centre form preserves its angle independence.
+\end{proof}
+
+\begin{definition}[Input bounds]\label{st:retained:inputs}
+Use the setting and the fixed parameter $C_H$ of
+Definition~\ref{st:retained:setting}. The following bounds are
+assumed for every $\omega$, $u$, $\nu\in\Gamma$, $k\ge0$,
+$\kappa\in\{0,1,2\}$, $l>l_0$, $m\ge l_0$, for the family $f=f_p$
+at every angle and for $\mathsf v$ replaced by $\mathsf v_\kappa$.
+\begin{enumerate}
+\item[(I1)] \emph{Shared cap estimates:}
+\begin{gather*}
+\|A^{\nu,k}_H\mathsf v_\kappa\|_{L^2(\mathcal M)}\le C_kC_H\Lambda^{1/2}\gamma_\nu\|H\|_{\mathrm{own},2},\qquad \|A^{\nu,k}_H\mathsf v_\kappa\|_{L^\infty(\mathcal M)}\le C_kC_H\Lambda\gamma_\nu\|H\|_{L^\infty},\\
+\|A^{\nu,k}_{f_l}\mathsf v_\kappa\|_{L^2(\mathcal M)}\le C_kC_He2^{l_0-l}\gamma_\nu,\\
+\|A^{\nu,k}_{Q_mf}\mathsf v_\kappa\|_{L^2_{z_\nu}L^\infty_t}+\|A^{\nu,k}_{f_m}\mathsf v_\kappa\|_{L^2_{z_\nu}L^\infty_t}\le C_kC_He\gamma_\nu,\\
+\|NQ_mf\|_{\mathrm{own},2}+\|Nf_m\|_{\mathrm{own},2}\le C_He,\qquad \|\snabla NQ_mf\|_{\mathrm{own},2}+\|\snabla^2f_m\|_{\mathrm{own},2}\le C_He2^m,\\
+\|f_l\|_{L^2_tL^4(P_{t,u})}\le C_He2^{-l/2};
+\end{gather*}
+in the first line $H$ is any tensor field and the bound for the $L^\infty$ norm holds also with $|H_\omega|$ replaced by a nonnegative majorant inside the $\omega$-integral.
+\item[(I2)] \emph{Weighted strong cap:} $\|A^{\nu,k}_{\mathfrak a_{p'}}\mathsf v_\kappa\|_{L^2_{z_\nu}L^\infty_t}\le C_kC_He_{p'}\gamma_\nu$ for every $p'\ge0$.
+\item[(I3)] \emph{The family on the leaves:} $\|f\|_{L^\infty}+\|f_m\|_{L^\infty}+\|Q_mf\|_{L^\infty}+\|f_{>m}\|_{L^\infty}\le C_He$; $\|f_l\|_{\mathrm{own},2}\le C_He2^{-l}$; $\|\snabla f\|_{\mathrm{own},2}+\|\snabla f_m\|_{\mathrm{own},2}+\|\snabla Q_mf\|_{\mathrm{own},2}+\|Nf\|_{\mathrm{own},2}\le C_He$; $\sum_{l\ge l_0}|f_l(x,\omega)|\le C_He$ for all $(x,\omega)$; $\|f_{l_0}\|_{L^2_tL^4(P_{t,u})}\le C_He$; $\|\snabla f_m\|_{L^2_tL^4(P_{t,u})}+\|Nf_m\|_{L^2_tL^4(P_{t,u})}\le C_He2^{m/2}$.
+\item[(I4)] \emph{Lapses:} $\|\snabla b\|_{L^\infty_tL^4(P_{t,u})}+\|Nb\|_{L^\infty_tL^4(P_{t,u})}+\|\snabla^2b\|_{\mathrm{own},2}\le C_H\eta$; $|d_\omega b|\le C_H\eta$ on $\mathcal M\times\mathbb S^2$; $\|\nabla\log n\|_{L^\infty(\mathcal M)}\le C_H\eta$.
+\item[(I5)] \emph{Sharp ray norms:} $\sup_{\omega,u}\|G_\omega\|_{L^\infty_{x'}L^2_t(\mathcal H_u)}\le C_H\eta$ for $G\in\{\chi,d,\zeta,\kappa,\delta\}$.
+\item[(I6)] \emph{Strong transport bounds:} $\|\snabla Q_mf\|_{L^2_{x'}L^\infty_t}\le C_He$, $\|f_l\|_{L^2_{x'}L^\infty_t}\le C_He2^{-l}$ on every $\mathcal H_u$.
+\item[(I7)] \emph{Weak sector of $\snabla b$} (physical supplier:
+Corollary~\ref{st:a31-retained:physical-gradient}): for
+$\omega\in\operatorname{supp}\eta_\nu$,
+$\snabla b_\omega=G_{0,\nu}+R_{\omega,\nu}$ in the common spatial
+tangent bundle, with $G_{0,\nu}$ independent of $\omega$ and
+extended by zero on $N_\nu$ if it comes from the centre screen, $\|G_{0,\nu}\|_{L^8_{z_\nu}L^2_t}\le C_H\eta$ and $\|R_{\omega,\nu}\|_{L^2(\mathcal H_{u,\omega})}\le C_H\eta\Lambda^{-1/4}$.
+\item[(I8)] \emph{Freezing of $\chi$:} for $\omega\in\operatorname{supp}\eta_\nu$, $\chi_\omega=\chi_{0,\nu}+R^\chi_{\omega,\nu}$ with $\chi_{0,\nu}$ independent of $\omega$, $\|\chi_{0,\nu}\|_{L^\infty_{z_\nu}L^2_t}\le C_H\eta$ and $\|R^\chi_{\omega,\nu}\|_{L^2(\mathcal H_{u,\omega})}\le C_H\eta\delta$.
+\item[(I9)] \emph{Foreign and own rays:} for separated $(\nu,\nu')$,
+\[
+\|A^{\nu,k}_{f_l}\mathsf v_\kappa\|_{L^2_{z_{\nu'}}L^\infty_t}\le C_kC_He\bigl(r2^{l_0-l}+r^{1/2}2^{(l_0-l)/2}\bigr)\gamma_\nu,\qquad \|A^{\nu,k}_f\mathsf v_\kappa\|_{L^2_{z_{\nu'}}L^\infty_t}\le C_kC_He(1+r)\gamma_\nu,
+\]
+and $\|A^{\nu,k}_{f_l}\mathsf v_\kappa\|_{L^2_{z_\nu}L^\infty_t}\le C_kC_He(2^{l_0-l}+2^{(l_0-l)/2})\gamma_\nu$.
+\item[(I10)] \emph{Bounded labels:} there is $R_0$ with $f(x,\omega)=f_l(x,\omega)=0$ whenever $|u_\omega(x)|>R_0$, for all $l\ge l_0$.
+\item[(I11)] \emph{Other coefficients:} $\|k\|_{L^6(\mathcal M)}\le C_H\eta$ and $\|\Theta\|_{L^\infty_tL^4(P_{t,u})}+\|\chi\|_{L^\infty_tL^4(P_{t,u})}\le C_H\eta$.
+\item[(I12)] \emph{Integrability:} for separated pairs, all Gram
+integrals below converge absolutely, the adjoint identities of
+Lemma~\ref{st:retained:adjoint-lemma}(a)--(b) hold for the amplitudes
+below without the hypothesis of compact support, and the sum over
+physical indices may be interchanged with the integrals.
+\end{enumerate}
+\end{definition}
+\uses{The cited displays;
+Corollary~\ref{st:a31-retained:physical-gradient} (physical (I7)).}
+\noindent\emph{[SCOPE]} Corollary~\ref{st:a31-retained:physical-gradient}
+verifies (I7) on the original prepared cap. The general calculus
+of Definition~\ref{st:weakother:inputs} has its own (W) hypotheses.
+
+\subsection{Finite term ledger and summation}
+\label{repair:retained:ledger}
+
+\begin{definition}[Separated terms]\label{st:retained:separated}
+Use a separated pair $(\nu,\nu')$ and cap fields (S4)--(S5) of
+Definition~\ref{st:retained:setting}. Let $a_0\ge0$ and $b_0\in\mathbb R$,
+and let $X_\omega,Y_{\omega'}$ be jointly Borel families of
+fixed real spatial tensor types $E_X,E_Y$. Let $\Omega$ be a
+Borel section of a fixed real spatial tensor type $E_\Omega$,
+independent of angles and frequencies. A complex Borel symbol
+$\mathcal W$ on the slab, supported angles of the two weights and
+$\lambda,\lambda'>0$ is separated of type
+$\Lambda^{-a_0}\theta^{-b_0}(X;Y)$ with output factor $\Omega$ if
+there are $C_0>0$, $\rho_0>0$ and Borel coefficient fields
+$c^{\kappa\kappa'}_{kk'}$ independent of angles and frequencies,
+for $\kappa,\kappa'\in\{0,1,2\}$ and $k,k'\in\mathbb Z_{\ge0}$,
+such that
+\[
+ \begin{aligned}
+ \mathcal W
+ &=\sum_{\kappa,\kappa'=0}^2\sum_{k,k'\ge0}
+   (\Lambda/\lambda)^\kappa(\Lambda/\lambda')^{\kappa'}
+     \big\langle c^{\kappa\kappa'}_{kk'}\Omega,,
+           X_\omega\otimes w_\nu^{\otimes k}
+                 \otimes Y_{\omega'}\otimes(w'_{\nu'})^{\otimes k'}
+         \big\rangle,\\
+ |c^{\kappa\kappa'}_{kk'}|&\le
+      C_0\Lambda^{-a_0}\theta^{-b_0}\rho_0^{k+k'},\\
+ \sum_{k\ge0}\rho_0^k C_k&\le C_0 .
+ \end{aligned}
+\]
+The equality is pointwise with absolute convergence.
+The coefficient is a complex tensor in the dual of the displayed
+product of slots, including the $E_\Omega$ slot. The notation
+$c\Omega$ pairs that slot with $\Omega$ and $\langle\ ,\ \rangle$
+is evaluation of the resulting covector, complex-linearly
+extended; any slots identified by $g$ use its metric dual.
+Use the square-sum length for the coefficient and all tensors.
+The $C_k$ are the positive degree costs in (S7).
+When $E_\Omega=\mathbb R$ and $\Omega=1$, omit the output factor.
+\end{definition}
+\uses{Definition~\ref{st:retained:setting}(S4), (S5), (S7)
+(cap variables, tensor lengths and degree costs).}
+
+\begin{lemma}[Scalar cap count]\label{st:a32-retained:cap-count}
+Let $\Lambda\ge1$, let $\Gamma\subset\mathbb S^2$ be finite, and put
+$r_{\nu\nu'}=\Lambda^{1/2}|\nu-\nu'|$ for $\nu,\nu'\in\Gamma$, using
+Euclidean chord distance. Assume that for some $C_\Gamma>0$, every
+$\nu\in\Gamma$ and every $R\ge1$ satisfy
+\[
+ \#\{\nu'\in\Gamma:r_{\nu\nu'}\le R\}\le C_\Gamma R^2.
+\]
+Fix $a,b_1\ge0$. There is $C_{a,b_1,C_\Gamma}>0$ depending
+only on $a,b_1,C_\Gamma$ such that for every $\Lambda$ and $\Gamma$
+satisfying the count and every $\nu\in\Gamma$,
+\[
+ \sum_{\substack{\nu'\in\Gamma\\r_{\nu\nu'}\ge1}}
+      r_{\nu\nu'}^{-a}(1+\log r_{\nu\nu'})^{b_1}
+ \le C_{a,b_1,C_\Gamma}
+ \begin{cases}
+  1,&a>2,\\
+  (1+\log\Lambda)^{b_1+1},&a=2,\\
+  \Lambda^{(2-a)/2}(1+\log\Lambda)^{b_1},&0\le a<2,
+ \end{cases}
+\]
+where $\log$ is the natural logarithm and the constant depends only
+on the indicated parameters.
+\end{lemma}
+\uses{Remark~\ref{st:a17-full-gradient:background}(10)
+(ratio test and geometric sums).}
+\begin{proof}
+For $\Gamma=\varnothing$ there is no centre to test. Fix
+$\nu\in\Gamma$ and set $J=\lfloor\log_2(2\sqrt\Lambda)\rfloor$.
+The triangle inequality for the two unit vectors gives
+$r_{\nu\nu'}\le2\sqrt\Lambda$. Every $r_{\nu\nu'}\ge1$ therefore
+lies in exactly one shell $[2^i,2^{i+1})$ with $0\le i\le J$.
+The count at $R=2^{i+1}$ bounds its cardinality by
+$C_\Gamma(2^{i+1})^2=4C_\Gamma 4^i$.
+On the shell, $a,b_1\ge0$ imply
+\[
+ r_{\nu\nu'}^{-a}(1+\log r_{\nu\nu'})^{b_1}
+ \le 2^{-ai}(1+(i+1)\log 2)^{b_1}.
+\]
+Consequently the sum in the statement is at most
+\[
+ 4C_\Gamma\sum_{i=0}^J 2^{(2-a)i}(1+(i+1)\log 2)^{b_1}.
+\]
+If $a>2$, the ratio of successive terms of the series is
+\[
+ 2^{2-a}
+ \left(1+\frac{\log 2}{1+(i+1)\log 2}\right)^{b_1}
+ \longrightarrow 2^{2-a}<1 .
+\]
+The fraction inside the parentheses tends to zero since $\log 2>0$.
+The real power is continuous at the resulting argument $1$.
+Item (10) gives summability, and positivity bounds the finite sum
+by that series, so one
+may take $C_{a,b_1,C_\Gamma}$ to be $4C_\Gamma$ times that series.
+
+Put $B=1+\log\Lambda$, $D=1+2\log 2$ and $E=2+(2\log 2)^{-1}$.
+The inequality $J\le1+\log\Lambda/(2\log 2)$ gives
+\[
+ 1+(J+1)\log 2\le D B,\qquad J+1\le E B .
+\]
+If $a=2$, each term is at most $(DB)^{b_1}$ and there are at most
+$EB$ terms, giving the constant $4C_\Gamma E D^{b_1}$.
+If $a<2$, the finite geometric sum and $2^J\le2\sqrt\Lambda$ give
+\[
+ \sum_{i=0}^J 2^{(2-a)i}
+ \le \frac{2^{(2-a)J}}{1-2^{a-2}}
+ \le \frac{2^{2-a}\Lambda^{(2-a)/2}}{1-2^{a-2}} .
+\]
+The first bound is the finite geometric formula applied after
+reversing the index, with ratio $2^{a-2}\in(0,1)$.
+Bounding the logarithmic factor in every term by $(DB)^{b_1}$
+gives the constant $4C_\Gamma D^{b_1}2^{2-a}/(1-2^{a-2})$.
+\end{proof}
+
+\endinput
+%% ====================================================================================================
+%% CONTEXT of S137-01. Nothing below is part of the text (TeX stops at \endinput). It makes the file readable on its own:
+%% every statement, definition or remark that the text above cites from another file is copied here in full, without its proof,
+%% in the order of the document; \label is written \citedlabel in the copies. What the copies cite in turn is not copied: see labels.tsv.
+%% PREAMBLE: theorem environments and macros of the text (from main.tex)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Operators tangential to two-dimensional surfaces are written with a slash.
+\newcommand{\snabla}{{\nabla\mkern-13mu/\,}}
+\newcommand{\slap}{{\Delta\mkern-13mu/\,}}
+\newcommand{\sdiv}{{\operatorname{div}\mkern-17mu/\,}}
+\newcommand{\scurl}{{\operatorname{curl}\mkern-20mu/\,}}
+\newcommand{\srho}{{\rho\mkern-7mu/\mkern2mu}}
+\newcommand{\ssigma}{{\sigma\mkern-9mu/\mkern2mu}}
+\newcommand{\ssigmaN}{{\sigma_N\mkern-11mu/\mkern2mu}}
+\newcommand{\sD}{{\mathcal{D}\mkern-11mu/\mkern3mu}}
+\newcommand{\sLie}{{\mathcal{L}\mkern-9mu/\mkern2mu}}
+\newcommand{\seps}{{\in\mkern-16mu/\mkern4mu}}
+\newcommand{\str}{{\operatorname{tr}\mkern-12mu/\mkern4mu}}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator*{\Curl}{curl}
+\newcommand{\sDiv}{{\Div\mkern-17mu/\mkern4mu}}
+\newcommand{\sCurl}{{\Curl\mkern-17mu/\mkern4mu}}
+% Annotations of the skeleton pass: dependencies, location of the proof text, open points.
+\newcommand{\uses}[1]{\par\smallskip\noindent\textit{Uses.} #1\par}
+\newcommand{\proofsource}[1]{\par\smallskip\noindent\textit{Proof text.} #1\par}
+% a declaration or module of mathlib (Lean 4), printed verbatim: \mathlib{MeasureTheory.integral_add}
+\newcommand{\mathlib}[1]{\texttt{\detokenize{#1}}}
+\newcounter{openpoint}
+\newcommand{\openpoint}[1]{\par\smallskip\noindent\refstepcounter{openpoint}\textbf{Open point~\theopenpoint.} #1\par\smallskip}
+% a reference to a statement that was moved to the folder Removed/ because the proof of the main theorem does not use it
+\newcommand{\removedref}[1]{\textup{(moved to \texttt{Removed})}}
+
+%% CITED sc:heat:semigroup | theorem "Heat semigroup and its energy identities" | S024-02.tex lines 588-615 | below the main theorem: yes
+\begin{theorem}[Heat semigroup and its energy identities]\citedlabel{sc:heat:semigroup}
+Let $(H,V,q)$ be a closed nonnegative form, $R,A$ as in Theorem~\ref{sc:heat:resolvent}, and $S_\tau$ as in
+Definition~\ref{st:heat-a:heat-def} for $\tau\ge0$. Fix $F\in H$.
+Integrals in heat time are Lebesgue integrals. Whenever an integrand
+involving $AS_sF$ is integrated from zero, its values are used on
+$(0,\tau)$ only; for $\tau=0$ the integral is zero.
+\begin{enumerate}
+\item For $\tau,s\ge0$: $S_\tau^*=S_\tau$, $\langle S_\tau F,F\rangle\ge0$, $\|S_\tau\|\le1$, $S_{\tau+s}=S_\tau S_s$.
+\item $\tau\mapsto S_\tau F$ is continuous from $[0,\infty)$ to $H$, and $\|(S_\tau-I)Rh\|\le\tau\|h\|$ for $h\in H$, $\tau\ge0$.
+\item For $\tau>0$ and $k\ge1$: $S_\tau H\subset D(A^k)$, $A^kS_\tau=(a^kf_\tau)(R)$, and
+\[
+ \|A^kS_\tau\|_{H\to H}\le C_k\tau^{-k},\qquad C_k=\sup_{z\ge0}z^ke^{-z}=(k/e)^k .
+\]
+\item For every $k\ge0$ the map $\tau\mapsto A^kS_\tau$ is differentiable on $(0,\infty)$ in operator norm, with $\partial_\tau(A^kS_\tau)=-A^{k+1}S_\tau$; in particular $\partial_\tau S_\tau F=-AS_\tau F$ for $\tau>0$ (also as a strong derivative).
+\item The function $s\mapsto q(S_sF,S_sF)$ is continuous and nonnegative on $(0,\infty)$, and for $\tau>0$
+\begin{align}
+ \|S_\tau F\|^2+2\int_0^\tau q(S_sF,S_sF)\,ds&=\|F\|^2,
+                                      \citedlabel{sc:heat:first-energy}\\
+ \tau\,q(S_\tau F,S_\tau F)+\int_0^\tau s\|AS_sF\|^2ds&\le\Bigl(\frac1{2e}+\frac14\Bigr)\|F\|^2 .
+                                      \citedlabel{sc:heat:weighted-energy}
+\end{align}
+\item If $F\in V$, then for every $\tau\ge0$: $S_\tau F\in V$, $q(S_\tau F,S_\tau F)\le q(F,F)$, and
+\begin{equation}
+ q(S_\tau F,S_\tau F)+2\int_0^\tau\|AS_sF\|^2ds=q(F,F).
+ \citedlabel{sc:heat:second-energy}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+%% CITED st:coarea:conventions | definition "Conventions" | S032-01.tex lines 601-665 | below the main theorem: yes
+\begin{definition}[Conventions]\citedlabel{st:coarea:conventions}
+\begin{enumerate}
+\item[(C1)] A smooth manifold of dimension $m\ge1$ has a Hausdorff
+second-countable topology and a maximal atlas of homeomorphisms
+$x:U\to x(U)$ from open subsets onto open subsets of $\mathbb R^m$,
+with $C^\infty$ transition maps. Where a manifold with boundary is
+allowed, use relatively open subsets of a closed half-space as
+chart images, with $C^k$ maps defined by local $C^k$ extension.
+The Borel $\sigma$-algebra is used on the manifold and on each
+subspace. The tangent space in a chart has basis $(\partial_i)_{i=1}^m$,
+with transition the differential of the coordinate change. Tensor
+fields are sections of the finite tensor powers of these spaces and
+their duals, with $C^k$ coordinate components for fields of class $C^k$.
+A metric $g$ is a smooth symmetric $(0,2)$ tensor with each matrix
+$(g_{ij})=(g(\partial_i,\partial_j))$ invertible. It is Riemannian
+if these matrices are positive definite. Write $(g^{ij})=(g_{ij})^{-1}$.
+For real $C^1$ functions $f,h$ the gradient is the unique vector
+field satisfying $g(\operatorname{grad}_gf,X)=df(X)$. Multiplication
+of the matrix equation by $(g^{ij})$ gives
+$\operatorname{grad}_gf=g^{ij}\partial_j f\,\partial_i$ and
+\begin{equation}\citedlabel{st:coarea:gradient-pairing}
+ g(\operatorname{grad}_gf,\operatorname{grad}_gh)
+     =g^{ij}\partial_if\,\partial_jh .
+\end{equation}
+For Riemannian $g$ write $\nabla f=\operatorname{grad}_gf$ and
+$|X|_g=\sqrt{g(X,X)}$. For complex tensors use the Hermitian pairing
+linear in the first entry, contracting $F\otimes\overline G$ with
+$g$ in vector slots and $g^{-1}$ in covector slots. For Riemannian
+$g$ the tensor norm is the square root of the self-pairing, equivalently
+the square root of the sum of squared component moduli in a real
+$g$-orthonormal basis.
+The symbols $\nabla_XY$ for Riemannian $g$ and $\mathbf D_XY$ for a
+Lorentzian spacetime metric denote the Levi-Civita connection of
+Theorem~\ref{sc:geometry:levi-civita}, applied up to the boundary
+by its coordinate formula when there is a boundary. For a $C^1$
+field $V$, write $\operatorname{Div}_gV$ for $\operatorname{tr}(DV)$,
+also $\operatorname{div}_gV$ in the Riemannian case.
+Its chart expression is \eqref{sc:geometry:divergence}.
+\item[(C2)] For a manifold $M$ without boundary, an embedded
+$k$-dimensional submanifold $S\subset M$, $1\le k\le m$, is a
+subspace with a slice chart at every $p\in S$. In such a chart
+$z:V\to z(V)$, $z(V\cap S)=z(V)\cap(\{c\}\times\mathbb R^k)$
+for some $c\in\mathbb R^{m-k}$. Use the last $k$ coordinates
+as charts on $S$. On overlaps their transition maps are obtained
+by inserting the constant coordinates, applying the smooth
+ambient transition, and projecting. Their inverse maps come
+from the reverse ambient transitions by the same construction.
+The induced tensor $g_S$ has the entries
+$g(\partial_{z^a},\partial_{z^b})$ for $a,b>m-k$.
+\item[(C3)] Measures are positive Borel measures. Nonnegative
+integrals take values in $[0,\infty]$ with $0\cdot\infty=0$.
+Lebesgue measure is normalized by Euclidean box volume. For complex
+integrals we require an absolutely integrable Borel representative.
+For an iterated integral of such a function, take the inner
+Bochner integral on the Borel set of parameters with finite
+absolute integral and assign zero elsewhere. The nonnegative
+disintegration assertions include Borel measurability of the
+inner integrals and imply that this assignment is on an outer
+null set.
+\item[(C4)] For a measure $\nu$, a real $C^1$ field $X$ and a real
+Borel function $\delta$, the notation $X^*_\nu=-X-\delta$ means
+$\int fXh\,d\nu=-\int h(Xf+\delta f)\,d\nu$ for all test pairs
+in the specified class, with both integrands integrable.
+\end{enumerate}
+\end{definition}
+
+%% CITED sc:coarea:volume | proposition "Riemannian and absolute Lorentzian volume densities" | S032-01.tex lines 866-881 | below the main theorem: yes
+\begin{proposition}[Riemannian and absolute Lorentzian volume densities]
+\citedlabel{sc:coarea:volume}
+Let $M$ be a smooth manifold of dimension $m$ with a metric $g$, and $\rho_x$ as in Lemma~\ref{st:coarea:overlap}.
+\begin{enumerate}
+\item[(i)] There is exactly one Borel measure $\mu_g$ on $M$ such that for every chart $(U,x)$ and every Borel set $A\subset U$
+\begin{equation}\citedlabel{st:coarea:chart-measure}
+ \mu_g(A)=\int_{x(A)}\rho_x(\xi)\,d\xi ,\qquad\text{in short}\qquad d\mu_g=\sqrt{|\det(g_{ij})|}\,dx .
+\end{equation}
+\item[(ii)] For every chart $(U,x)$ and every Borel $F\colon M\to[0,\infty]$ with $F=0$ outside $U$: $\int_MF\,d\mu_g=\int_{x(U)}F(x^{-1}(\xi))\rho_x(\xi)\,d\xi$. If $(U_j,x_j)_{j\ge1}$ are charts with $\bigcup_jU_j=M$ and $E_j=U_j\setminus\bigcup_{i<j}U_i$, then $\int_MF\,d\mu_g=\sum_j\int_{x_j(E_j)}F(x_j^{-1}(\xi))\rho_{x_j}(\xi)\,d\xi$ for every Borel $F\ge0$.
+\item[(iii)] $\mu_g(K)<\infty$ for every compact $K\subset M$, and $\mu_g$ is $\sigma$-finite.
+\item[(iv)] If $M=\mathbb R^m$ with the identity chart and $g_{ij}=\delta_{ij}$, then $\mu_g$ is Lebesgue measure.
+\item[(v)] Let $S\subset M$ be an embedded submanifold of dimension $k\ge1$ such that $g_S$ (Definition~\ref{st:coarea:conventions}~(C2)) is nondegenerate at every point of $S$; this holds if $g$ is Riemannian. Then (i)--(iii) hold for $(S,g_S)$. Its measure $\mu_S=\mu_{g_S}$ can be pushed forward to $M$ by
+the continuous inclusion, giving $A\mapsto\mu_S(A\cap S)$
+for Borel $A\subset M$. The empty submanifold has the zero measure.
+\end{enumerate}
+\end{proposition}
+
+%% CITED sc:coarea:polar | proposition "Polar substitution with its actual sphere measure" | S032-01.tex lines 1135-1148 | below the main theorem: yes
+\begin{proposition}[Polar substitution with its actual sphere measure]
+\citedlabel{sc:coarea:polar}
+Let $\mathbb S^2=\{\xi\in\mathbb R^3:|\xi|=1\}$ with the measure $d\omega=\mu_{\mathbb S^2}$ of the metric induced by the Euclidean metric (Proposition~\ref{sc:coarea:volume}(v)). Then $|\mathbb S^2|:=\mu_{\mathbb S^2}(\mathbb S^2)=4\pi$, and for every Borel $f\colon\mathbb R^3\to[0,\infty]$
+\begin{equation}
+ \int_{\mathbb R^3}f(\xi)\,d\xi
+   =\int_0^\infty\int_{\mathbb S^2}
+                       f(\lambda\omega)\lambda^2\,d\omega\,d\lambda
+   =\int_{\mathbb S^2}\int_0^\infty
+                       f(\lambda\omega)\lambda^2\,d\lambda\,d\omega .
+ \citedlabel{sc:coarea:polar-formula}
+\end{equation}
+Both inner integrals are Borel in the remaining variable.
+The same identities hold for Borel $f\colon\mathbb R^3\to\mathbb C$ with $\int|f|\,d\xi<\infty$ in the sense of Definition~\ref{st:coarea:conventions}~(C3).
+\end{proposition}
+
+%% CITED st:coarea:temporal-slab | definition "Temporal slab" | S032-02.tex lines 8-31 | below the main theorem: yes
+\begin{definition}[Temporal slab]\citedlabel{st:coarea:temporal-slab}
+A temporal slab consists of a smooth four-manifold $M$, possibly
+with boundary in the sense of Definition~\ref{st:coarea:conventions},
+a smooth Lorentzian metric $\mathbf g$ of signature $(-,+,+,+)$,
+an interval $I\subset\mathbb R$ with nonempty interior, and a real
+$C^1$ function $t$ up to the boundary with values in $I$ and
+$\mathbf g^{-1}(dt,dt)<0$ everywhere. Assume each nonempty
+$\Sigma_r=t^{-1}(r)$ is smooth and embedded, a hypersurface of
+the interior for $r\in\operatorname{int}I$, or a smooth boundary
+slice for an included endpoint $r$.
+Assume $\partial M=\bigcup_{r\in I\setminus\operatorname{int} I}\Sigma_r$.
+For $t_1<t_2$ in $I$ put $M[t_1,t_2]=t^{-1}([t_1,t_2])$.
+Define the lapse, time normal and slice metric by
+\[
+ n=(-\mathbf g^{-1}(dt,dt))^{-1/2},\qquad
+ T=-n\operatorname{grad}_{\mathbf g}t,\qquad
+ g_r=\mathbf g|_{T\Sigma_r}.
+\]
+Use the induced Riemannian volume $\mu_{\Sigma_r}$ on $\Sigma_r$
+and the zero measure on an empty slice.
+For a Borel set $A\subset M$ the absolute spacetime volume is
+$dV_{\mathbf g}(A)=\mu_{\mathbf g|_{M^\circ}}(A\cap M^\circ)$,
+where $M^\circ$ is the interior.
+\end{definition}
+
+%% CITED st:coarea:temporal-density | proposition "Temporal density in adapted coordinates" | S032-02.tex lines 62-84 | below the main theorem: yes
+\begin{proposition}[Temporal density in adapted coordinates]
+\citedlabel{st:coarea:temporal-density}
+Let $(M,\mathbf g,I,t)$ be a temporal slab of
+Definition~\ref{st:coarea:temporal-slab}. In every $C^1$ chart
+$(t,y)$ on the interior, let $G$ denote the spacetime metric
+matrix and $h$ the slice metric matrix in the restricted $y$
+coordinates. Then $\sqrt{|\det G|}=n\sqrt{\det h}$.
+For each Borel $F:M\to[0,\infty]$ the function
+$r\mapsto\int_{\Sigma_r}F\,d\mu_{\Sigma_r}$ is Borel on $I$.
+The slice integrals of indicators, integrated in $r$ for
+Lebesgue measure restricted to $I$, define a Borel measure
+$dt\,d\mu_\Sigma$ on $M$. The identities are
+\[
+ \int_M F\,dV_{\mathbf g}
+   =\int_I\int_{\Sigma_r} Fn\,d\mu_{\Sigma_r}\,dr,
+ \qquad
+ dV_{\mathbf g}=n\,dt\,d\mu_\Sigma .
+\]
+Both measures are finite on compact sets, are $\sigma$-finite,
+and have the same null sets. The integral identity holds
+also for Borel complex $F$ integrable for $dV_{\mathbf g}$, in the
+sense of Definition~\ref{st:coarea:conventions}~(C3).
+\end{proposition}
+
+%% CITED st:coarea:null-setting | definition "Zero-shift slab and optical function" | S032-02.tex lines 183-220 | below the main theorem: yes
+\begin{definition}[Zero-shift slab and optical function]\citedlabel{st:coarea:null-setting}
+\begin{enumerate}
+\item[(Z)] $I\subset\mathbb R$ is an open interval, $\Sigma$ a smooth manifold of dimension $3$, $M=I\times\Sigma$, $t\colon M\to I$ the projection, $\Sigma_r=\{r\}\times\Sigma$ and $M[t_1,t_2]=[t_1,t_2]\times\Sigma$ for $t_1<t_2$ in $I$. $n\in C^\infty(M)$ with $n>0$, and $(g_t)_{t\in I}$ are Riemannian metrics on $\Sigma$ whose components in the charts of $\Sigma$ are $C^\infty$ on $M$;
+\[
+                 \mathbf g=-n^2dt^2+g_t
+\]
+(the form \eqref{sc:geometry:zero-shift} of S010), i.e.\ in every product chart $(t,x)$ ($x$ a chart of $\Sigma$) $\mathbf g_{tt}=-n^2$, $\mathbf g_{ti}=0$, $\mathbf g_{ij}=(g_t)_{ij}$. $T=n^{-1}\partial_t$. If $I$ is nonempty this is a temporal slab of
+Definition~\ref{st:coarea:temporal-slab}: the matrix is
+Lorentzian, $\mathbf g^{-1}(dt,dt)=-n^{-2}$, the slices are
+smooth and there is no boundary.
+$\Sigma_t$ carries $g_t$ and $\mu_{\Sigma_t}=\mu_{g_t}$, and $dV_{\mathbf g}=\mu_{\mathbf g}$ (Proposition~\ref{sc:coarea:volume}). For $f\in C^1(M)$, $\nabla_\Sigma f$ is the gradient of $f(t,\cdot)$ with respect to $g_t$, a vector field on $M$ tangent to the slices; $\nabla$ and $\operatorname{div}_\Sigma$ are the Levi-Civita connection and the divergence of $g_t$ on $\Sigma_t$; $\mathbf D$, $\operatorname{Div}_{\mathbf g}$, $\operatorname{grad}_{\mathbf g}$ are those of $\mathbf g$.
+\item[(O)] In (Z) or in the setting of
+Definition~\ref{st:coarea:temporal-slab} with $t$ smooth up to the
+boundary, let $u\in C^\infty(M;\mathbb R)$ with nonzero slice
+gradient everywhere. At a point in $\Sigma_r$, the vector
+$\nabla_\Sigma u$ belongs to $T\Sigma_r=\ker dt$ and is determined
+by $g_r(\nabla_\Sigma u,X)=du(X)$ for each slice tangent $X$.
+In (Z) this agrees with the product definition. For a smooth
+temporal slab the slice gradient equals
+$\operatorname{grad}_{\mathbf g}u+(Tu)T$: its pairing with $T$
+is zero, and its pairing with each slice tangent is $du$ there.
+The lapse and time normal are smooth since $t$ is smooth and
+$-\mathbf g^{-1}(dt,dt)>0$. Set
+\[
+ b=|\nabla_\Sigma u|_{g_t}^{-1},\qquad
+ N=-b\nabla_\Sigma u,\qquad L=T+N .
+\]
+These fields are smooth by the positive real powers of the
+squared slice norm.
+For $s\in\mathbb R$ and $r\in I$, write $H_s=u^{-1}(s)$ and
+$P_{r,s}=H_s\cap\Sigma_r$. Each $P_{r,s}$ is empty or a smooth
+surface in its slice by Lemma~\ref{st:coarea:foliation-chart}
+applied to the smooth $u|_{\Sigma_r}$ with nonzero differential.
+Use the induced metric and measure on this surface, and the zero
+measure for an empty section.
+\item[(O$'$)] (Optical.) In addition $Tu=|\nabla_\Sigma u|_{g_t}$, i.e.\ $Tu=b^{-1}$ (in (Z) this is the sign in \eqref{sc:geometry:optical-definition}). For $p\in M$ and $X,Y\in T_pP_{t(p),u(p)}$: $\chi(X,Y)=\mathbf g(\mathbf D_XL,Y)$ and $\tau=\operatorname{tr}_\gamma\chi$, $\gamma$ the induced metric of $P_{t(p),u(p)}$.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:coarea:transported | definition "Transported charts" | S032-02.tex lines 453-464 | below the main theorem: yes
+\begin{definition}[Transported charts]\citedlabel{st:coarea:transported}
+Let $(M,\mathbf g,I,t)$ be a temporal slab with $t$ smooth,
+and let $u\in C^\infty(M;\mathbb R)$ have nonzero slice gradient
+and $Tu=b^{-1}$ everywhere, with $n,T,b,L,\chi$ as in
+Definitions~\ref{st:coarea:temporal-slab} and~\ref{st:coarea:null-setting}.
+Fix $s\in\mathbb R$ and use the smooth manifold $H_s\cap M^\circ$
+given by Lemma~\ref{st:coarea:spacetime-chart}(i). A \emph{transported chart} of $H_s$ is a $C^\infty$ map $\Psi\colon I'\times W\to M$, with $I'\subset I$ an open interval and $W\subset\mathbb R^2$ open, which is a diffeomorphism onto an open subset of $H_s\cap M^\circ$ and satisfies
+\[
+ t(\Psi(t,y))=t,\qquad \partial_t\Psi(t,y)=(nL)(\Psi(t,y)) .
+\]
+Put $E_A=\partial_{y^A}\Psi$, $\gamma_{AB}=\mathbf g(E_A,E_B)$, $J=(\det\gamma)^{1/2}$, $\chi_{AB}=\chi(E_A,E_B)$ on $I'\times W$. A \emph{transported foliation chart} is a $C^\infty$ diffeomorphism $\Phi$ of $I'\times\widetilde W$ ($\widetilde W\subset\mathbb R\times\mathbb R^2$ open) onto an open subset of $M^\circ$ with $t(\Phi(t,s,y))=t$, $u(\Phi(t,s,y))=s$ and $\partial_t\Phi=(nL)\circ\Phi$; $J(t,s,y)$ is then the function $J$ of the transported chart $\Phi(\cdot,s,\cdot)$ of $H_s$ on $I'\times\{y:(s,y)\in\widetilde W\}$.
+\end{definition}
+
+%% CITED sc:coarea:null-measures | proposition "The two null measures and spacetime disintegration" | S032-02.tex lines 563-654 | below the main theorem: yes
+\begin{proposition}[The two null measures and spacetime disintegration]
+\citedlabel{sc:coarea:null-measures}
+Let $(M,\mathbf g,I,t,n)$ be a zero-shift product (Z) of
+Definition~\ref{st:coarea:null-setting}. In assertions involving
+$u$ assume $u\in C^\infty(M;\mathbb R)$ with nonzero slice gradient
+everywhere. Use $b,H_s,P_{r,s}$ of
+Definition~\ref{st:coarea:null-setting}(O) and write
+$\mu_{P_{r,s}}$ for the induced section measure.
+Use Lebesgue measure for the time and level parameters.
+\begin{enumerate}
+\item[(i)] For Borel $F:M\to[0,\infty]$, the functions
+$r\mapsto\int_{\Sigma_r}F\,d\mu_{\Sigma_r}$ on $I$ and
+$(r,s)\mapsto\int_{P_{r,s}}F\,d\mu_{P_{r,s}}$ on $I\times\mathbb R$
+are Borel. The slice integral in $r$ defines the Borel measure
+$dt\,d\mu_\Sigma$ as in Proposition~\ref{st:coarea:temporal-density}.
+With these measures,
+\begin{equation}\citedlabel{sc:coarea:spacetime-density}
+ \begin{aligned}
+ \int_M F\,dV_{\mathbf g}
+ &=\int_I\int_{\Sigma_r}Fn\,d\mu_{\Sigma_r}\,dr
+   =\int_{\mathbb R}\int_I\int_{P_{r,s}} Fnb\,d\mu_{P_{r,s}}\,dr\,ds,\\
+ dV_{\mathbf g}&=n\,dt\,d\mu_\Sigma=nb\,dt\,du\,d\mu_{P_{t,u}} .
+ \end{aligned}
+\end{equation}
+Also
+\[
+ \int_I\int_{\Sigma_r}F\,d\mu_{\Sigma_r}\,dr
+     =\int_{\mathbb R}\int_I\int_{P_{r,s}}Fb\,d\mu_{P_{r,s}}\,dr\,ds.
+\]
+The order of $dr$ and $ds$ can be exchanged in these formulas.
+\item[(ii)] For each $s\in\mathbb R$ and Borel $A\subset H_s$, put
+\[
+ \nu_t(A)=\int_I\mu_{P_{r,s}}(A\cap P_{r,s})\,dr,\qquad
+ \nu_L(A)=\int_I\int_{P_{r,s}}\mathbf 1_A n\,d\mu_{P_{r,s}}\,dr .
+\]
+These define Borel measures on $H_s$, with
+$d\nu_t=dt\,d\mu_{P_{t,s}}$ and $d\nu_L=n\,d\nu_t$. For
+Borel $G:H_s\to[0,\infty]$, their integrals are the corresponding
+iterated integrals with $G$ in place of $\mathbf 1_A$.
+If $G$ vanishes outside an adapted chart $(V,(t,u,y))$ with
+image $D$, the $\nu_t$ integral is
+\[
+ \int_{\{(r,y):(r,s,y)\in D\}}G((t,u,y)^{-1}(r,s,y))\,J(r,s,y)\,dr\,dy ,
+\]
+where $J$ is the density in Lemma~\ref{st:coarea:spacetime-chart};
+the $\nu_L$ integral has the additional factor $n$ pulled
+back to the chart. Both measures are finite on compact subsets.
+\item[(iii)] For Borel $F:M\to[0,\infty]$ the following inner
+integrals are Borel in $s$, and
+\begin{align}
+ \int_M F\,dt\,d\mu_\Sigma
+     &=\int_{\mathbb R}ds\int_{H_s} Fb\,d\nu_t,\notag\\
+ \int_M F\,dV_{\mathbf g}
+     &=\int_{\mathbb R}ds\int_{H_s}Fb\,d\nu_L
+       =\int_{\mathbb R}ds\int_{H_s}Fnb\,d\nu_t .
+ \citedlabel{sc:coarea:null-disintegration}
+\end{align}
+Each row also holds for Borel complex $F$ integrable for the
+measure on its left, in the sense of
+Definition~\ref{st:coarea:conventions}~(C3).
+\item[(iv)] Suppose $Tu=b^{-1}$. Let $s\in\mathbb R$ and
+$\Psi:I'\times W\to H_s$ be a transported chart of
+Definition~\ref{st:coarea:transported}, with density $J$.
+For Borel $G:H_s\to[0,\infty]$ vanishing outside its image,
+\[
+ \begin{aligned}
+ \int_{H_s}G\,d\nu_t&=\int_{I'}\int_W G(\Psi(r,y))\,J(r,y)\,dy\,dr,\\
+ \int_{H_s}G\,d\nu_L&=\int_{I'}\int_W G(\Psi(r,y))\,n(\Psi(r,y))\,J(r,y)\,dy\,dr .
+ \end{aligned}
+\]
+\item[(v)] Under the hypotheses of (iv), fix $t_0\in I'$ and
+put $\sigma(r,y)=\int_{t_0}^r n(\Psi(v,y))\,dv$.
+Then $\Theta(r,y)=(\sigma(r,y),y)$ is a smooth diffeomorphism
+from $I'\times W$ onto an open $\Omega_\sigma\subset\mathbb R^3$
+and $\widetilde\Psi=\Psi\circ\Theta^{-1}$ satisfies
+$\partial_\sigma\widetilde\Psi=L\circ\widetilde\Psi$.
+For every $\sigma_1\in\mathbb R$ the image
+$S_{\sigma_1}=\widetilde\Psi(\Omega_\sigma\cap
+(\{\sigma_1\}\times\mathbb R^2))$ is empty or an embedded
+surface in $H_s$ with positive definite induced metric
+$\gamma\circ\Theta^{-1}(\sigma_1,\cdot)$ in the $y$ coordinates.
+Write $\mu_{\sigma_1,s}$ for its induced metric measure,
+zero for the empty surface. For $G$ as in (iv),
+\[
+ \int_{H_s} G\,d\nu_L
+   =\int_{\mathbb R}\int_{S_\sigma}G\,d\mu_{\sigma,s}\,d\sigma,
+ \qquad d\nu_L=d\sigma\,d\mu_{\sigma,s}
+ \quad\text{on the chart}.
+\]
+The section integral in this display is Borel in $\sigma$.
+\end{enumerate}
+\end{proposition}
+
+%% CITED sc:coarea:adjoints | proposition "The spatial adjoints for the two slab densities" | S032-02.tex lines 1042-1104 | below the main theorem: yes
+\begin{proposition}[The spatial adjoints for the two slab densities]
+\citedlabel{sc:coarea:adjoints}
+Let $(M,\mathbf g,I,t)$ be a temporal slab of
+Definition~\ref{st:coarea:temporal-slab}, with $t$ smooth up to the
+boundary. Use its lapse $n$, the metrics $g_r$ of its slices
+$\Sigma_r=t^{-1}(r)$, and the two measures $dt\,d\mu_\Sigma$ and
+$dV_{\mathbf g}$ of Proposition~\ref{st:coarea:temporal-density}.
+For a slice-tangent real $C^1$ field $X$ on $M$, write
+$\operatorname{div}_\Sigma X(p)$ for the divergence of its
+restriction to $\Sigma_{t(p)}$ in the metric $g_{t(p)}$.
+\begin{enumerate}
+\item[(a)] Let $X$ be such a field and let $f,h\in C^1(M;\mathbb C)$
+with compact support intersection. Then
+\begin{align}
+ \int_M fXh\,dt\,d\mu_\Sigma
+ &=-\int_M h\bigl(Xf+(\operatorname{div}_\Sigma X)f\bigr)\,dt\,d\mu_\Sigma ,
+ &X^*_{dt\,d\mu_\Sigma}&=-X-\operatorname{div}_\Sigma X,
+ \citedlabel{sc:coarea:spatial-adjoint}
+\end{align}
+\begin{equation}
+ \begin{aligned}
+ \int_M fXh\,dV_{\mathbf g}
+ &=-\int_M h\bigl(Xf+(\operatorname{div}_\Sigma X+X(\log n))f\bigr)\,dV_{\mathbf g},\\
+ X^*_{dV_{\mathbf g}}&=-X-\operatorname{div}_\Sigma X-X(\log n).
+ \end{aligned}
+ \citedlabel{sc:coarea:volume-adjoint}
+\end{equation}
+These are formal adjoints in the sense of
+Definition~\ref{st:coarea:conventions}(C4). On $M$,
+$\operatorname{Div}_{\mathbf g}X=\operatorname{div}_\Sigma X+X(\log n)$.
+\item[(b)] For $X$ as in (a) and any two nonnegative integers $k,\ell$,
+let $F,G$ be complex $C^1$ fields of tensor type $(k,\ell)$ in the
+vertical bundle $\ker dt$ and its dual, with compact support
+intersection. Write $\nabla_X$ for the slice covariant derivative
+and $\langle\cdot,\cdot\rangle$ for the Hermitian pairing of the
+slice metric, linear in the first entry. For each of the pairs
+\[
+ (\mu,\delta)=(dt\,d\mu_\Sigma,\operatorname{div}_\Sigma X)
+ \quad\text{or}\quad
+ (dV_{\mathbf g},\operatorname{div}_\Sigma X+X(\log n)),
+\]
+one has
+\[
+ \int_M\langle\nabla_X F,G\rangle\,d\mu
+ =-\int_M\bigl(\langle F,\nabla_XG\rangle
+                     +\delta\langle F,G\rangle\bigr)\,d\mu .
+\]
+\item[(c)] In the zero-shift product (Z) with an optical label as
+in (O) of Definition~\ref{st:coarea:null-setting}, fix $s\in\mathbb R$.
+Let $X$ be a real $C^1$ vector field on $H_s$ tangent at each
+$p$ to $P_{t(p),s}$, and let $\operatorname{div}_P X(p)$ be the
+divergence of the restriction in this section's induced metric.
+For $C^1$ complex test pairs on $H_s$ with compact support
+intersection, the formal adjoints for the measures
+$\nu_t,\nu_L$ of Proposition~\ref{sc:coarea:null-measures}(ii) are
+\[
+ X^*_{\nu_t}=-X-\operatorname{div}_P X,\qquad
+ X^*_{\nu_L}=-X-\operatorname{div}_P X-X(\log n).
+\]
+\end{enumerate}
+If the zero-shift time interval is empty in (Z), the formulas
+are the empty-domain identities.
+\end{proposition}
+
+%% CITED sc:coarea:ambient-null-adjoint | corollary "Ambient null divergence and adjoints" | S032-02.tex lines 1740-1785 | below the main theorem: yes
+\begin{corollary}[Ambient null divergence and adjoints]
+\citedlabel{sc:coarea:ambient-null-adjoint}
+Let $(M,\mathbf g,I,t)$ be a temporal slab of
+Definition~\ref{st:coarea:temporal-slab} with $t$ smooth up to
+the boundary. Let $u\in C^\infty(M;\mathbb R)$ have nonzero
+slice gradient and $Tu=|\nabla_\Sigma u|_{g_t}=b^{-1}$
+everywhere. Use the resulting $b,N,L,\chi,\tau$ of
+Definition~\ref{st:coarea:null-setting}(O), (O$'$).
+\begin{enumerate}
+\item[(a)] On $M$, $\operatorname{Div}_{\mathbf g}L=\tau+L(\log b)$.
+In any transported foliation chart of
+Definition~\ref{st:coarea:transported}, with coordinates $(r,s,y)$
+and section density $J$, the identities are
+\[
+ dV_{\mathbf g}=nbJ\,dr\,ds\,dy,\qquad
+ dt\,d\mu_\Sigma=bJ\,dr\,ds\,dy,\qquad
+ \partial_r J=n\tau J,\qquad L=n^{-1}\partial_r ,
+\]
+where scalar coefficients are pulled back to the chart.
+\item[(b)] Let $t_1<t_2$ in $I$ and $f,h\in C^1(M;\mathbb C)$
+such that $K=\operatorname{supp}f\cap\operatorname{supp}h\cap S$
+is compact, where $S=M[t_1,t_2]$. Then
+\[
+\begin{aligned}
+ \int_S fLh\,dV_{\mathbf g}
+ &=-\int_S h\bigl(Lf+(\tau+L(\log b))f\bigr)\,dV_{\mathbf g}
+      +\Bigl[\int_{\Sigma_r}fh\,d\mu_{\Sigma_r}\Bigr]_{r=t_1}^{r=t_2},\\
+ \int_S fLh\,dt\,d\mu_\Sigma
+ &=-\int_S h\bigl(Lf+(\tau+L(\log b)-L(\log n))f\bigr)\,dt\,d\mu_\Sigma
+      +\Bigl[\int_{\Sigma_r}fh\,n^{-1}\,d\mu_{\Sigma_r}\Bigr]_{r=t_1}^{r=t_2}.
+\end{aligned}
+\]
+For test pairs with $K\subset t^{-1}((t_1,t_2))$ the endpoint
+terms vanish. In the sense of Definition~\ref{st:coarea:conventions}(C4)
+for this test class and the measures restricted to $S$,
+\begin{equation}
+ \begin{aligned}
+ \operatorname{Div}_{\mathbf g}L&=\tau+L(\log b),\\
+ L^*_{dV_{\mathbf g}}&=-L-\tau-L(\log b),&
+ L^*_{dt\,d\mu_\Sigma}&=-L-\tau-L(\log b)+L(\log n).
+ \end{aligned}
+ \citedlabel{sc:coarea:ambient-null}
+\end{equation}
+\item[(c)] On $M$ one has $\mathbf D_LL=L(\log b)\,L$.
+\end{enumerate}
+\end{corollary}
+
+%% CITED st:fd093-1:profile-bounds | lemma "Bounds for the cutoff profiles" | S093-02.tex lines 999-1010 | below the main theorem: yes
+\begin{lemma}[Bounds for the cutoff profiles]
+\citedlabel{st:fd093-1:profile-bounds}
+The functions of Definition~\ref{st:fd093-1:profiles} are smooth
+with values in $[0,1]$. The profile $\beta$ is one on $s\le1$ and
+zero on $s\ge4$, and $b_j=\sup_{\mathbb R}|\beta^{(j)}|<\infty$
+for $j=1,2$. Write $B_c=\{x:|x|\le c\}$. The radial cutoff is one
+on $B_c$ and supported in $B_d$. If $\Lambda\ge1$ and $g$ on
+$\mathbb R^3$ satisfies $\Lambda^{-1}I\le g\le\Lambda I$, then
+\[
+ |\nabla_g\chi_{c,d}|\le \frac{6\sqrt\Lambda\,d b_1}{d^2-c^2}.
+\]
+\end{lemma}
+
+%% CITED st:a19-optical-buffer:geometry | proposition "Fixed phase and frame buffers" | S093-02.tex lines 1336-1400 | below the main theorem: yes
+\begin{proposition}[Fixed phase and frame buffers]
+\citedlabel{st:a19-optical-buffer:geometry}
+Fix an input of Definition~\ref{st:fm093-2:buffer-input}, with
+its chart, angular and frame fields (1)--(3).
+Write $B_a=\{x:|x|\le a\}$ and set
+\[
+ a=A\sqrt\Lambda,\qquad r=3R_*,\qquad
+ r_1=a(ar+1)+1,\qquad r_2=r_1+2 .
+\]
+Set $K=[0,S]\times B_r$, $K_1=[0,S]\times B_{r_1}$, and
+$K_2=[0,S]\times B_{r_2}$. Then $\operatorname{supp}\iota$ is strictly
+inside $B_r$ in the spatial labels. The radial cutoff
+$\psi=\chi_{5R_*/2,r}$ of Definition~\ref{st:fd093-1:profiles} is
+one near $\operatorname{supp}\iota$ and supported in $K$ after
+extension constant in time.
+For each $t,\omega$ the open optical ball
+\[
+ D_{t,\omega}=B(\Psi_{t,\omega}(0),ar+1)
+\]
+contains the open unit neighborhood of $\Psi_{t,\omega}(B_r)$ and
+$\Psi_{t,\omega}^{-1}(D_{t,\omega})\subset B_{r_1}$.
+For fixed $\omega$, $(t,v,y)\mapsto(t,\Psi_{t,\omega}^{-1}(v,y))$
+is a smooth diffeomorphism onto the slab with time vector $nL$.
+The slab, phase and ray fields have the conventions of
+Definition~\ref{st:geometry-scope:setting} with ray cap $P_{0,v,\omega}$.
+Set $\rho=a(r_2+\sqrt\Lambda)$ and define the smooth function
+$\vartheta_\omega:\mathcal M\to[0,1]$ by
+\[
+ \vartheta_\omega(t,x)=\beta\left(
+       \frac{|\Psi_{t,\omega}(x)-\Psi_{0,\omega}(0)|^2}{\rho^2}\right).
+\]
+It satisfies $nL\vartheta_\omega=0$ and $\vartheta_\omega=1$ on $K_2$.
+Its initial support is in $B_{2a\rho}$. On each initial section
+its support in $y$ lies in the disk of radius $2\rho$ about the
+cotangent projection of $\Psi_{0,\omega}(0)$ and has area at most
+$16A^2\rho^2$. Its first and second planar label derivative operator
+norms are bounded by $4b_1/\rho$ and $(2b_1+16b_2)/\rho^2$ with
+$b_j=\sup_{\mathbb R}|\beta^{(j)}|$ for the profile of
+Definition~\ref{st:fd093-1:profiles}.
+The smooth angle-independent and time-independent cutoff
+$\chi_K=\chi_{r_1,r_2-1}$ takes values in $[0,1]$, is one on $K_1$
+and supported in the spatial interior of $K_2$, with
+$|\nabla\chi_K|\le C_\chi$ for a constant depending only on the radii,
+$\Lambda$ and the fixed smooth profile. On $K_2$ one has
+\[
+ |u|+|d_\omega u|+|\nabla^\sigma d_\omega u|\le B,
+ \qquad B=1+3(r_2+\sqrt\Lambda)+I_0+2A^2 .
+\]
+There is $0<C_R<\infty$ depending only on $R_*,\Lambda,A,C_{\mathcal A}$
+and the fixed profile such that for every input with these fixed
+parameters and every $t\in[0,S]$, $v\in\mathbb R$,
+$\omega\in\mathbb S^2$, each of the two sums of $L^2$ norms of
+$\mathcal A,\mathcal A_0$ on $H_{v,\omega}\cap K_2$ and on
+$P_{t,v,\omega}\cap B_{r_2}$ is bounded by $C_R\eta$.
+The support and cutoff bounds depend only on $R_*,\Lambda,A$,
+$C_{\mathcal A}$ and the fixed profile.
+In particular $|\nabla E_i|\le|\mathcal A|$. With
+\[
+ c_F=\min\{1/4,(64A^9)^{-1},(2\pi aB)^{-1}\},
+\]
+(OC) of Definition~\ref{st:geometry-scope:optical-arc} holds with
+$K_0=A$ on every shorter arc with $0<|\omega-\nu|\le c_F$.
+For such an arc the spatial $\pi AB|\omega-\nu|$ neighborhood of
+$K\cap\Sigma_t$ is inside $K_1\cap\Sigma_t$.
+\end{proposition}
+
+%% CITED st:a19-optical-buffer:original | corollary "Buffers on the original prepared slab" | S093-02.tex lines 1852-1864 | below the main theorem: yes
+\begin{corollary}[Buffers on the original prepared slab]
+\citedlabel{st:a19-optical-buffer:original}
+Fix data of Definition~\ref{st:fm093-2:prepared-buffer}. Then
+$u=u_-$ with the same $R_*$ and $\iota$ satisfies the input of
+Definition~\ref{st:fm093-2:buffer-input} with $A=2$,
+$I_0$ as given and $C_{\mathcal A}=2\sqrt2$. In particular the buffers
+of Proposition~\ref{st:a19-optical-buffer:geometry} hold with those
+constants. The phase $-u_+(t,x,-\omega)$ gives the same buffers as a
+function of $(t,x,\omega)$ by the antipodal identity. The same cutoffs, optical labels and buffer radii work on
+each restriction to a closed nonempty subinterval of $[0,S]$, with
+the bounds on sections and restricted faces. On a singleton take
+face integrals in $dt$ to be zero and use the slice estimate there.
+\end{corollary}
+
+%% CITED st:mainresultpres:phase (cited here through its label PIII:newk) | definition "Phase, null pair, null frame, Ricci coefficients, curvature components" | S098-01.tex lines 200-344 | below the main theorem: yes
+\begin{definition}[Phase, null pair, null frame, Ricci coefficients, curvature components]\citedlabel{st:mainresultpres:phase}
+Fix the data and oriented development of
+Definition~\ref{st:mainresultpres:setting}. All constructions below
+other than the angular derivatives are for a fixed $\omega\in\mathbb S^2$.
+Smoothness means smoothness up to the included temporal caps.
+\begin{enumerate}
+\item (Phase.) A \emph{phase} is a function $u\in C^\infty(\mathcal M\times\mathbb S^2)$ such that for every $\omega\in\mathbb S^2$ the function $u(\cdot,\omega)$ satisfies $\mathbf g^{\alpha\beta}\partial_\alpha u\,\partial_\beta u=0$, $\nabla u\neq0$ on $\mathcal M$, and
+\begin{equation}\citedlabel{PIII:it1'}
+T(u)=|\nabla u|,\qquad |\nabla u|^2=\textstyle\sum_{i=1}^3|f_i(u)|^2
+\end{equation}
+for a $g(s)$-orthonormal frame $(f_i)$ of $T\Sigma_s$. Here
+$\nabla u$ is the gradient of $u(j_s(\cdot),\omega)$ in that leaf
+and $f_i(u)=du(dj_s f_i)$ with the angle fixed.
+For fixed $\omega$ (suppressed below) and $u_0\in\mathbb R$ put
+\[
+ \mathcal H_{u_0}=\mathcal H_{u_0,\omega}
+   =\{p\in\mathcal M:u(p,\omega)=u_0\},\qquad
+ P_{s,u_0}=j_s^{-1}(\mathcal H_{u_0})\subseteq\Sigma_s .
+\]
+Identify this cut with its image under $j_s$ in spacetime.
+Use $(t,u)$ in a subscript as shorthand for $(s,u_0)$ at the indicated cut.
+Apply Lemma~\ref{st:coarea:foliation-chart}(ii) with $m=3$, $k=1$
+and $u|_{\Sigma_s}$ on the full boundaryless slice. This function
+is smooth and its differential is nonzero since $\nabla u\ne0$.
+A nonempty cut is thus an embedded surface, with coordinates
+restricted from a slice chart adapted to $u|_{\Sigma_s}$. Since
+$d(u\circ j_s)=du\circ dj_s$ and $\operatorname{im}dj_s=\ker dt$,
+its tangent at $x$ has image
+$\ker dt_{j_s(x)}\cap\ker du_{j_s(x)}$ under $dj_s$.
+Its metric is $\gamma=g(s)|_{TP_{s,u_0}}$,
+its Borel area measure is $\mu_{s,u_0}$, and $K$ is its Gauss
+curvature. An empty cut has zero area measure.
+\item (Null pair.) \citedlabel{PIII:def:nulllapse}
+\begin{equation}\citedlabel{PIII:def:L'0}
+L'=-\mathbf{g}^{\alpha\beta}\partial_\beta u\, \partial_\alpha,
+\end{equation}
+\begin{equation}\citedlabel{PIII:it3}
+b^{-1}=-\mathbf g(L', T)=T(u),
+\end{equation}
+\begin{equation}\citedlabel{PIII:it2}
+L=bL',\qquad \underline{L}=2T-L,\qquad N=L-T .
+\end{equation}
+$b$ is the positive \emph{null lapse}. Splitting the gradient
+into its $T$ and slice parts gives $L'=(Tu)T-\nabla u$,
+hence $N=-b\nabla u$ and $|N|_{g(s)}=1$ by \eqref{PIII:it1'}.
+\item (Null frame, derivatives.) The screen at $p$ is the plane
+$\mathcal P_p=\ker dt_p\cap\ker d(u(\cdot,\omega))_p$ in $T_p\mathcal M$.
+It is the tangent plane of the cut through $p$.
+In particular,
+$\pi Y=Y+\mathbf g(Y,T)T-\mathbf g(Y,N)N$
+is its smooth $\mathbf g$-orthogonal projector, since
+$N=-b\nabla u$ is spatial unit and $T$ is timelike unit.
+A local null frame is $(e_1,e_2,e_3,e_4)$ with $e_4=L$, $e_3=\underline L$
+and $(e_1,e_2)$ smooth orthonormal sections of the screen
+with $\mathrm{vol}(T,N,e_1,e_2)=1$. Indices $A,B,C,D\in\{1,2\}$
+are summed when repeated and raised with $\delta^{AB}$, and
+$\in_{AB}=\mathrm{vol}(T,N,e_A,e_B)$.
+On $P_{t,u}$, $\snabla$ is the induced connection and
+$\slap f=\operatorname{tr}_\gamma\snabla^2 f$ on scalars.
+For a section $F$ of a covariant tensor power of $\mathcal P^*$ and a
+spacetime vector field $W$, at points of differentiability of $F$
+let $\snabla_WF$ be the restriction to screen
+slots of $\mathbf D_W\bar F$, where
+$\bar F(Y_1,\ldots,Y_m)=F(\pi Y_1,\ldots,\pi Y_m)$.
+For a screen field $Y$ put $\snabla_WY=\pi\mathbf D_WY$ where defined.
+Restricting the derivative of the evaluation gives
+\[
+ (\snabla_W F)(Y_1,\ldots,Y_m)
+  =W(F(Y_1,\ldots,Y_m))
+    -\sum_{i=1}^m F(Y_1,\ldots,\snabla_WY_i,\ldots,Y_m).
+\]
+For $F$ defined only on a face, use the same evaluation rule
+for $W$ tangent to the face. The rules for contravariant slots
+follow by duality. In the product rule for $W(\mathbf g(Y_1,Y_2))$,
+the normal parts of $\mathbf D_WY_j$ pair to zero with the screen
+sections. Thus $\snabla_W\gamma=0$, so raising, lowering and tracing
+screen slots commute with $\snabla_W$. For screen fields $W,Y$,
+$[W,Y]$ annihilates $t,u$, so
+$\pi(\mathbf D_W Y-\mathbf D_Y W)=\pi[W,Y]=[W,Y]$.
+Every smooth cut field locally extends to a screen field. Indeed
+in the product of Lemma~\ref{st:fm098-1:smooth-normal-product}
+use spatial label coordinates pulled back by $X_s$ from the
+adapted leaf chart at the given time $s$. Extend its components
+constantly in the two fixed coordinates (time and leaf level)
+and apply $\pi$, which fixes the field on the cut.
+The tangential derivatives use only the restrictions to the cut
+by the curve formula of Theorem~\ref{sc:geometry:levi-civita}
+(use smooth chart extensions at a cap). Thus its uniqueness
+clause on the boundaryless cut gives the induced connection. Write
+$\snabla_A=\snabla_{e_A}$ and $\mathbf D_i=\mathbf D_{e_i}$;
+the remaining derivative conventions are $\snabla_4=\snabla_L$, $\snabla_3=\snabla_{\underline L}$, $\snabla_N=\frac12(\snabla_4-\snabla_3)$, $\snabla_{fW}=f\snabla_W$ for functions $f$, and $\snabla_Wf=W(f)$ on functions.
+\item (Operations.) For screen one-forms $F,G$ and covariant two-tensors $U,V$: $F\cdot G=F_AG_A$, $|F|^2=F\cdot F$, $U\cdot V=U_{AB}V_{AB}$, $(U\cdot F)_A=(F\cdot U)_A=U_{AB}F_B$, ${}^\star F_A=\in_{AB}F_B$, ${}^\star U_{AB}=\in_{AC}U_{CB}$, $(\snabla f)^\star_A=\in_{AB}\snabla_Bf$ for a function $f$, $U\,{}^\star V=U\cdot{}^\star V$, $\sdiv F=\snabla_AF_A$, $(\sdiv U)_A=\snabla_BU_{AB}$, $\scurl F=\in_{AB}\snabla_AF_B$,
+\[
+\begin{aligned}
+(\snabla\widehat\otimes F)_{AB}&=\snabla_AF_B+\snabla_BF_A-\sdiv F\,\delta_{AB},\\
+(F\widehat\otimes G)_{AB}&=F_AG_B+F_BG_A-F\cdot G\,\delta_{AB},\\
+U\wedge V&=\in_{AB}U_{AC}V_{BC}.
+\end{aligned}
+\]
+\item (Ricci coefficients.) These are smooth screen covariant two-tensors $\chi,\underline\chi$
+and screen one-forms $\zeta,\underline\zeta,\underline\xi$.
+Their components in a local null frame are
+\begin{alignat}{2}
+&\chi_{AB}=\mathbf g(\mathbf{D}_{e_A} e_4,e_B), &\quad
+&\underline{\chi}_{AB}=\mathbf g(\mathbf{D}_{e_A} e_3,e_B),\citedlabel{PIII:chi}\\
+&\zeta_{A}=\tfrac{1}{2} \mathbf g(\mathbf{D}_{3} e_4,e_A),&\quad
+&\underline{\zeta}_{A}=\tfrac{1}{2} \mathbf g(\mathbf{D}_{4} e_3,e_A),\qquad
+\underline{\xi}_{A}=\tfrac{1}{2} \mathbf g(\mathbf{D}_{3} e_3,e_A),\nonumber
+\end{alignat}
+\begin{alignat}{2}
+&\operatorname{tr}\chi = \chi_{AA},&\quad &\operatorname{tr}\underline{\chi} = \underline{\chi}_{AA},
+\citedlabel{PIII:trchi}\\
+&\widehat{\chi}_{AB}=\chi_{AB}-\tfrac{1}{2} \operatorname{tr}\chi\, \delta_{AB},&\quad
+&\widehat{\underline{\chi}}_{AB}=\underline{\chi}_{AB}-\tfrac{1}{2} \operatorname{tr}\underline{\chi}\, \delta_{AB}.
+\citedlabel{PIII:chih}
+\end{alignat}
+\item (Decomposition of $k$.) \citedlabel{PIII:def:decompositionk}
+\begin{equation}\citedlabel{PIII:decompositionk}
+\delta=k(N,N),\qquad \epsilon_A=k(e_A,N),\qquad \eta_{AB}=k(e_A,e_B),\qquad \widehat\eta_{AB}=\eta_{AB}-\tfrac12\eta_{CC}\delta_{AB},
+\end{equation}
+\begin{equation}\citedlabel{PIII:newk}
+\overline{\delta}=\delta-n^{-1}N(n),\qquad\overline{\epsilon}_A=\epsilon_A-n^{-1}\snabla_A n ,
+\end{equation}
+and $q=n^{-1}N(n)$, $v_A=n^{-1}\snabla_An$, $\nu=\delta+n^{-1}\nabla_Nn=\delta+q$; thus $\overline\delta=\delta-q$, $\overline\epsilon=\epsilon-v$.
+\item (Null curvature components.) \citedlabel{PIII:def:nullcurv}
+The fields $\alpha,\underline\alpha$ are screen covariant two-tensors,
+$\beta,\underline\beta$ are screen one-forms, and $\rho,\sigma$ are
+real functions. The components are
+\begin{align*}
+&\alpha_{AB} = \mathbf{R}(L,e_A,L, e_B),\qquad \beta_A=\tfrac{1}{2} \mathbf{R}(e_A, L,\underline{L}, L) ,\qquad
+\rho = \tfrac{1}{4}\mathbf{R}(\underline{L}, L, \underline{L},L),\\
+&\sigma=\tfrac{1}{4}\, {}^{\star} \mathbf{R}(\underline{L}, L, \underline{L}, L),\qquad
+\underline{\beta}_A = \tfrac{1}{2} \mathbf{R}(e_A,\underline{L},\underline{L}, L),\qquad \underline{\alpha}_{AB}=\mathbf{R}(\underline{L}, e_A,\underline{L}, e_B).
+\end{align*}
+\item (Angular derivatives.) $P_{t,u}$-tangent tensors are identified with tensors on $\Sigma_t$ that vanish when one argument is $N$; $\Pi F$ is the restriction of a tensor $F$ on $T\Sigma_t$ to $P_{t,u}$-tangent arguments. For a family $F(x,\omega)$ of tensors at $x\in\Sigma_t$,
+$\partial_\omega F(x,\omega)$ is the differential of
+$\omega\mapsto F(x,\omega)$ in the fixed tensor fibre at $x$.
+Set $|\partial_\omega F|=\sup_{|e|_{g_{\mathbb S^2}}=1}
+|\partial_\omega F(e)|$ for $e\in T_\omega\mathbb S^2$,
+with $g_{\mathbb S^2}$ the round metric, and use
+$\partial_\omega^2 F=\nabla^{g_{\mathbb S^2}}\partial_\omega F$, i.e.\
+$(\partial^2_\omega F)_{ab}=\partial_a\partial_bF-
+\Gamma^c_{ab}(g_{\mathbb S^2})\partial_cF$ in coordinates of $\mathbb S^2$. $\mathbf D\partial_\omega N$ is the space-time covariant derivative of the vector-valued $1$-form $\partial_\omega N$ in its spatial vector slot.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:fm115-2:assembly-input | definition "Common input for the angular assembly" | S115-03.tex lines 347-600 | below the main theorem: yes
+\begin{definition}[Common input for the angular assembly]
+\citedlabel{st:fm115-2:assembly-input}
+Fix the cap preparation of Definition~\ref{st:fm096-2:cap-seed},
+including the strip choices and finite tensor collection of
+Theorem~\ref{st:a19-angular-cap:traces}. For the cap, strips and
+selected inverse keep one family
+$(C^{\rm ann},(C_m^{\rm ann})_{m\ge0},(T_w)_{w\ge2})$, the same
+extension and cutoffs, rotation cover and order-$64$ buffer profile.
+Use the strip's $C_{\rm data}$, $C_{\rm p}\ge\sqrt2 C_{\rm data}$
+and one improvement witness $(D_0,C_L,C_G,\varepsilon_L)$ at
+$C_{\rm p}$. Thus the graph threshold is
+$\varepsilon_{\rm g}=\min(\varepsilon_L,1,\varepsilon_* /(3C_{\rm p}))$.
+Fix the full selected inverse preparation of
+Definition~\ref{st:fb091-1:selected-parameters} with these
+buffer parameters. Keep its partition frames $E_\nu$ and the
+coarse and fine partitions in those frames. Choose separations
+for each packet application before the datum. The paired estimates
+there use the auxiliary case $g=\bar g$, $\delta=0$ at radius $3/2$.
+Take one pair of witnesses
+$(C_{\rm sel},\varepsilon_{\rm sel})$ of
+Theorem~\ref{st:active-inverse:selected:main} for these choices.
+Use its uniform pair for all four Cauchy conclusions and both
+seed orderings. This fixes witnesses only. Application to an
+individual datum requires $\varepsilon\le\varepsilon_{\rm sel}$.
+Fix the metric and comparison constants
+$K_0,\Lambda_g,K_{\rm o}\ge1$, the seed bound $I_0$ of the prepared
+buffer, the exterior constants, the
+wave constant $K_w\ge1$, the
+Fourier and heat profiles for the cap and sharp estimates, and the
+scalar heat profile and moment order of
+Definition~\ref{st:weakother:setting}(N4). Thus the separate
+real scalar profile $m_{\rm h}\in C_c^\infty((1,2))$ has integral
+one and vanishing moments of all integer orders $k$ with
+$0<|k|\le N$ for the chosen integer $N\ge2$.
+Use the same Fourier cutoff and sharp heat profile in the
+physical cap, scalar prefix and sharp estimates. For the exterior
+parameters $(\Lambda_g,K_{\rm e},\lambda,\alpha,(a_m)_m)$ of
+Definition~\ref{st:fm093-2:prepared-buffer}(4), fix
+$R_b,\eta_b,(B_\ell)_{\ell\ge0}$ from
+Theorem~\ref{st:a16-exterior:coefficients}. Use those witnesses
+and $R_0=3/2$ in Proposition~\ref{st:a16-exterior:phase} to fix
+$R_{\rm ext},\eta_{\rm ext},(C_m)_{m\ge1}$. Fix the cutoff profiles
+and the dyadic radius in (1) after these choices. Take $C_{\rm cap}\ge1$ to dominate
+the sum of the three sharp cap row constants from
+Theorem~\ref{st:a16-optical-cap:traces} in the common profiles.
+Choose the sharp comparison
+$K_{\rm s}\ge\max(K_0,\Lambda_g,\sqrt{\Lambda_g}C_{\rm cap})$
+as in Definition~\ref{st:a19-angular-heat:setting}.
+Use the scalar thresholds $h_0,\eta_1$ of
+Corollary~\ref{st:a19-leaf-heat:actual} at $K_0,\Lambda_g$ and the
+sharp thresholds $h_{\rm s},\eta_{\rm s}$ of
+Theorem~\ref{st:a16-sharp:main} at $K_{\rm s}$ with these profiles
+and cap preparation. The scalar constants $C_H,C_H(p)$ for finite
+$p\ge2$ in the corollary can be fixed at this stage as well.
+At $\Lambda_g$ fix the provisional lapse threshold
+$\eta_{\rm lap}$ of Definition~\ref{st:fm114-1:broad-inputs},
+and at $(K_{\rm o},\Lambda_g)$ its ordinary witnesses
+$c_{\rm ord},C_{\rm ord}$. All these choices precede the prefix.
+Choose $0<S\le1$, $0\le\varepsilon\le\eta$, $0<\eta\le1$ and
+$0\le h\le\min(1/1000,h_0,h_{\rm s})$ with
+$\eta\le\min(\eta_1,\eta_{\rm s})$. An input consists of the
+following data on $[0,S]\times\mathbb R^3$.
+\begin{enumerate}
+\item Take the cap and seed data of
+Definitions~\ref{st:fm096-2:cap-data} and \ref{st:fm096-2:cap-seed}
+at actual size
+\[
+ \varepsilon=\|g_{\rm in}-I\|_{H^2(B_1)}+\|k_{\rm in}\|_{H^1(B_1)}
+\]
+in the cap datum's completed Cartesian Lebesgue norms. Each
+squared Sobolev norm sums over entries and weak multi-indices
+through the indicated order, counting each multi-index once.
+Require this size to be within
+the physical and angular cap trace thresholds of
+Theorems~\ref{st:a16-optical-cap:traces} and
+\ref{st:a19-angular-cap:traces} for the fixed preparations.
+At $\varepsilon=0$ use the same normalized cap with physical
+and auxiliary pairs $(I,0)$ and seed $U_0=x\cdot\omega$.
+Use the prepared buffer of Definition~\ref{st:fm093-2:prepared-buffer}
+at $(h,\eta)$, with the cap, seed and radial output cutoff there.
+In buffer field (2) use this very cap datum, its normalized
+physical and auxiliary pairs, and its seed. Write $(g_{\rm J},k_{\rm J})$
+for the selected joined fields in $X$. With $x=X/4$ and the cap
+cutoff $\chi_{\rm cut}$, the physical and auxiliary fields are
+\[
+ \begin{aligned}
+ g(0,x)&=g_{\rm J}(4x),& k(0,x)&=4k_{\rm J}(4x),\\
+ \bar g(x)&=I+\chi_{\rm cut}(4x)(g(0,x)-I),&
+ \bar k(x)&=P_{\bar g(x)}(\chi_{\rm cut}(4x)k(0,x)).
+ \end{aligned}
+\]
+Here $P_{\bar g}$ removes the trace. For $\varepsilon>0$ use
+the rotated auxiliary pair in the chosen orthonormal basis of
+$\omega^\perp$ for the strip height $f_\omega$. In the normalized
+chart the inverse satisfies
+$u^{\rm a}(Q_\omega(y,f_\omega(s,y)),\omega)=s$ for $-2<s<2$.
+Use $U_0=x\cdot\omega+\varphi(x)(u^{\rm a}-x\cdot\omega)$
+with the correction extended by zero. The signed values
+are $u_-(0,x,\omega)=U_0(x,\omega)$ and
+$u_+(0,x,\omega)=-U_0(x,-\omega)$. Use the same oriented normal
+product, lapse, signed phases and angle-independent frame in all
+three fields.
+The time-zero lapse is positive, tends to one at
+infinity and solves
+$\Delta_{g(0)} n_0=|k(0)|_{g(0)}^2n_0$ in the normalized labels.
+Thus for the physical trace theorem use $T_0=S$, the maximal
+vacuum normal product and both signed equations from the buffer
+with their local smooth extensions. Compute cap derivatives from
+the interior and extend covariant screen fields by projection in
+each slot. For $U_0=v$ use the glued graph $X_v$ of the physical
+trace theorem at positive size and the affine plane at zero.
+Its metric is $\gamma_0=X_v^*g(0)$ and the initial frame is
+$\gamma_0^{-1/2}\partial_{y_{\rm g}}$ in oriented graph coordinates.
+Use $dy_{\rm g}$ for coordinate norms and inside initial heat
+blocks, and $dA_0=\sqrt{\det\gamma_0}\,dy_{\rm g}$ for physical
+norms and the intrinsic Sobolev pairing.
+For the angular cap theorem use this same
+datum and seed, differentiating at fixed $x$ with spatial cutoffs
+held fixed, taking component square sums in a round orthonormal
+basis and interpreting negative orders by the physical area
+pairing. Both trace theorems use size $\varepsilon$, including
+zero. For the selected inverse the original open neighbourhood,
+constraints and joined extension come from the cap datum.
+The ordering $V(x,\omega)=-U_0(x,-\omega)$ gives
+$p_-=U_0$ and $p_+=V$ in the normalized labels.
+Use a smooth adapted Coulomb frame in the sense of
+Definitions~\ref{st:connection:setting} and
+\ref{st:connection:connection}. Use the frame and mixed norms
+of Definition~\ref{st:strategyoftheproof:setting}(N1),(N2) on
+this normal product with Borel representatives in integrals and
+one-sided restrictions of the smooth fields at the caps.
+The array bounds below use no inverse or energy extension of (N4).
+Use the normal-prefix datum of
+Definition~\ref{st:fm094-1:prefix-input} supplied by the
+prepared buffer, including its lapse time and energy fields
+and initial annular bounds starting at eight. Use its size
+$\eta$ within the exterior phase threshold, which is at most
+the exterior coefficient threshold. With the fixed parameters
+and the envelope $E_R=e_j+\eta^2R^{-1/2}$ at dyadic $R=2^j$,
+use the fixed order-zero witness $C_g$ (one can take $B_0$) for
+$|g_t-I|_e\le C_g R^{-1/2}E_R$ on $R\le |x|\le2R$, $R\ge R_b$, and
+$C_e=K_{\rm e}+\sqrt2$ for $\|E\|_{\ell^2}\le C_e\eta$
+from Theorem~\ref{st:a16-exterior:coefficients}.
+Use the fixed metric comparison constant $\Lambda_g$ also
+for the global symbol theorem. The fixed radius $R_*$ meets the buffer
+and exterior bounds and $R_*\ge(18\Lambda_g C_g C_e)^2$.
+The smooth increasing-time branch has $p=D_xu_-\ne0$ and
+$\partial_tu_-=n(p^{\mathsf T}g_t^{-1}p)^{1/2}$. Its prepared cap
+seed is $x\cdot\omega$ for $|x|>3/2$. These fields supply
+Proposition~\ref{st:a16-exterior:phase} with $R_0=3/2$ on the
+same normal prefix, with $\eta\le\eta_{\rm ext}\le\eta_b$ and
+$R_*\ge R_{\rm ext}\ge2R_b$. Its estimates include $p-\omega$,
+$b-1$, the wave symbol $\Box_{\mathbf g}u_-$ with constant $C_6$
+and $|p-\omega|\le1/4$ on $7R/8\le |x|\le9R/4$ for dyadic
+$R\ge R_*$, up to both caps. Use the round connection on angular
+slots and the trivial connection on Cartesian outputs.
+\item Use the record of Definition~\ref{st:a19-angular-heat:setting}
+with $\eta_{\rm cap}=\varepsilon$, the prepared buffer of (1), and
+its ordinary chart, energy, curvature primitive and directional
+angular cap fields, in their named measures. In particular keep
+$n\rho=\partial_tW_\rho+\mathcal E_\rho$ in the ordinary labels
+$y_{\rm o}$, on interior tests, with the cap value taken from
+the continuous $L^2(dy_{\rm o})$ representative. Keep the
+transported $\vartheta_\omega$ equal to one on $K_2$ separate
+from the radial companion $\vartheta(x)=\phi(|x|/R_*-3)$.
+Use the same
+$K_0,\Lambda_g,K_{\rm o},K_{\rm s}$,
+profiles and thresholds chosen above. In particular give its
+prepared scalar prefix of Definition~\ref{st:fm111-1:optical-prefix}
+with $T_*=S$ and the original normalized cap input at $\varepsilon$,
+seed, initial lapse, signed phases and local extensions at the caps.
+Use its full signed graph straightening with the normal and
+straightened metric comparisons, parallel cap frames and the
+continuous pulled-back Cartesian $H^1$ arrays, including
+projected Cartesian components in the screen slots. With
+$0\le\varepsilon\le\eta\le\eta_1$ and $h\le h_0$, the scalar
+prefix therefore uses the positive-length case of
+Corollary~\ref{st:a19-leaf-heat:actual}, including the physical
+area pairing at $t=0$. In the sharp estimates on this prefix,
+the cap value of a potential $P_F$ is the value of its continuous
+$L^2(dy_{\rm g})$ component representative restored in the
+parallel frame as in Definition~\ref{st:planar:norms}(N3).
+Here $S>0$ throughout. Give the
+broad angular record of Definition~\ref{st:fm114-1:broad-inputs}
+in this heat datum with $(K_{\rm o},\Lambda_g,s,h,\eta)$ and
+$s=S$. Use its signed optical charts, metric, seed and chart
+bounds and all entries of the raised matrices in \texttt{lapseData}.
+Here \texttt{lapseSmall} means $\eta\le\eta_{\rm lap}$ and
+\texttt{ordinarySmall} means $h+\sqrt\eta\le c_{\rm ord}$.
+Keep \texttt{capMetric} in $dy$ and \texttt{bulkChi} in
+$n\,dt\,dA_t$. The four ordinary rows use Lebesgue $dt,dy$ for
+ray norms, $n\,dt\,dA_t$ for bulk energies and fluxes and
+$dA_0$ for cap norms. The
+three transported planar charts refer to the same physical
+sections. All slab bounds use $(h,\eta)$ also for the original
+zero-size cap, with the angular cap bounds there given by its
+flat pair and affine seed.
+\item For the scalar wave estimates put $w_{\sigma,\omega}=-\sigma u_\sigma$.
+Use the embedded level faces with both cap times specified on
+each positive-length restriction and measure $n\,dt\,dA_t$.
+Require the flux identity of Definition~\ref{st:bobo6:setting}(H0)
+on the fixed regions $\{w_{\sigma,\omega}\le c,\ r\le t\le r'\}$
+for every real level $c$ and $0\le r<r'\le S$,
+for real smooth tests with compact differential support on
+the corresponding slab restriction. For each cut $P_t$ and
+each smooth real $f$ on $\Sigma_t$ with $f\in L^6(d\mu_t)$ and
+$\partial f\in L^2(d\mu_t)$ require
+\[
+ \|f|_{P_t}\|_{L^4(dA_t)}^4
+ \le K_w\|f\|_{L^6(d\mu_t)}^3\|\partial f\|_{L^2(d\mu_t)} .
+\]
+Here $\partial=(E_1,E_2,E_3)$ acts on the full slice scalar.
+On each slice require the homogeneous $L^6$ Sobolev inequality
+with constant $K_w$ on compact smooth scalars and slice tensors
+of each fixed type, and on their gradient completions with the
+$L^6$ representatives. Use the spatial metric on tensor slots
+and the scalar complexification for complex wave data.
+In the adapted frame let
+$(A_\mu)_{\alpha\gamma}=\mathbf g(\mathbf D_{e_\mu}e_\gamma,e_\alpha)$
+for $e_0=T$, $e_i=E_i$, and write $A=(A_1,A_2,A_3)$ and
+$a=\partial\log n$. Use the strict upper entries for the norms
+of these lowered connection matrices and their derivatives.
+Use square sums for array lengths, $d\mu_t$ for slice norms,
+and Lebesgue time with essential suprema in mixed norms.
+Choose $\epsilon_w>0$ with $\varepsilon\le\epsilon_w$ and $M\ge1$,
+and put $m=M\epsilon_w$ and $\beta_w=M^2\epsilon_w$. Use
+$\epsilon_w$ only in the wave budgets, including when $\varepsilon=0$.
+Give $\eta_w>0$ with $\eta_w\le(40K_w\cdot10^4 K_w^2)^{-1}$.
+With lists and intersections summed, require
+\[
+\begin{aligned}
+ &\|A\|_{L^\infty_t(L^2\cap L^3\cap L^6)}
+ +\|\partial A\|_{L^\infty_tL^2}
+ +\|A_0\|_{L^\infty_t(L^4\cap L^6)}
+ +\|\partial A_0\|_{L^\infty_tL^2}
+ +\|A_0\|_{L^2_tL^\infty}
+ +\|TA_0\|_{L^2_tL^{42/13}}\\
+ &\qquad+\|a\|_{L^\infty_t(L^3\cap L^\infty)}
+ +\|\partial Tn\|_{L^\infty_tL^2}\le K_w m,qquad
+ \max(\beta_w,K_w m)\le \eta_w.
+\end{aligned}
+\]
+For each pair of frame indices $\alpha,\gamma$ and real smooth
+$f$ with compactly supported spacetime derivatives require
+\[
+ \Big\|\sum_j(A_j)_{\alpha\gamma}E_j f\Big\|_{L^2(dV)}
+ \le \beta_w\left(\sup_H\|d_P f\|_{L^2(n\,dt\,dA_t)}
+                       +\sup_t\|\partial f\|_2\right).
+\]
+Here $H$ ranges over the original signed level faces and their
+restrictions, $dV=n\,dt\,d\mu_t$, and slice $L^p$ norms use
+$d\mu_t$ with square-sum component lengths.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:a19-angular-assembly:main | theorem "Angular sectors and caps on the original prepared slab" | S115-04.tex lines 2074-2121 | below the main theorem: yes
+\begin{theorem}[Angular sectors and caps on the original prepared slab]
+\citedlabel{st:a19-angular-assembly:main}
+Fix the quantitative constants and profiles of
+Definition~\ref{st:fm115-2:assembly-input}, its radius and exterior
+orders, a finite $\mathcal F\subset\mathbb R$ containing $0,-1$,
+and $r_*\ge1$, $0<d_0\le1/4$. There are positive
+$h_*,\eta_*,c_{*,0}\le1$ and finite constants in the following
+estimates depending only on those fixed choices and the
+indicated norm exponents, including $B_0,C_1,K_{\rm ray}\ge1$.
+For every input of
+Definition~\ref{st:fm115-2:assembly-input} with common broad
+size $h_{\rm br}\le h_*$, $0<\eta\le\eta_*$, original cap
+size $0\le\varepsilon\le\eta$ and wave size $\epsilon_w>0$
+as in that definition, choose $0<c_*\le c_{*,0}$ before
+$j\in\mathbb N_0$. Then the record $D$ of
+Definition~\ref{st:fd115-2:notation} at these parameters
+satisfies $c_{*,0}\le c_F$, $|b-1|\le1/128$ and
+$c=-\square_{\mathbf g}u$. Its original angular-prefix datum
+has actual size $a=\varepsilon$ and upper size $\eta$ on
+the same product. Its radial buffer cutoff
+$\psi=\chi_{5R_*/2,3R_*}$ is supported in $K$, equals one near
+$\operatorname{supp}\iota$ and has $\|\psi\|_\infty\le M_\psi=1$.
+The transverse companion is $\vartheta(x)=\phi(|x|/R_*-3)$.
+On the slab $dV\le dt\,d\mu_t\le2dV$.
+The bounds on $c$ and $dc$ in (3) thus also bound
+$-\square_{\mathbf g}u$ and its differential in the same face norms.
+The following estimates hold.
+\begin{enumerate}
+\item Definition~\ref{st:fd115-2:shear-estimates} (massive shear
+and power sectors).
+\item Definition~\ref{st:fd115-2:heat-estimates} (moving-section
+heat and half-sectors, including the initial section).
+\item Definition~\ref{st:fd115-2:symbol-estimates} (scalar and
+normal symbols and cut weights).
+\item Definitions~\ref{st:fd115-2:fixed-estimates},
+\ref{st:fd115-2:ray-estimates}, \ref{st:fd115-2:pair-estimates} and
+\ref{st:fd115-2:initial-estimates} (cap, ray, pair and initial
+estimates). The constant $C_1$ dominates the fixed and initial
+tensor bases.
+\end{enumerate}
+The bounds are uniform in $S,t,v,\omega,\nu,\Lambda,p,k$,
+with the displayed dependence on degree and exponents.
+The same estimates for $-u_+(t,x,\omega)$ use the initial
+section and ray data at $-\omega$ for $u_-$. They use the same
+radii and constants. On a closed nonempty time subinterval
+restrict the fields and estimates with the same phases, cutoffs
+and initial ray labels as in Lemma~\ref{st:fd115-2:restriction}.
+\end{theorem}
+
+%% CITED st:weakother:inputs | definition "Inputs (W)" | S117-01.tex lines 218-293 | below the main theorem: yes
+\begin{definition}[Inputs (W)]\citedlabel{st:weakother:inputs}
+Fix a datum of Definition~\ref{st:weakother:setting}, numbers
+$C_1,C_\Psi,B_R,C_H\ge1$, and a function
+$C_H(\cdot):[2,\infty)\to[1,\infty)$. For $0<\eta\le1$ and
+$0<\delta_g\le1$ the datum has inputs (W) when (W1)--(W9)
+hold at every level, direction and unit angular argument,
+and at every $t\in J$ for each pointwise or fixed-section
+bound.
+\begin{enumerate}
+\item[(W1)] (Lapse, $b$, $A$.) $C_1^{-1}\le n\le1$, $C_1^{-1}\le b\le C_1$ and $|A|\le C_1$ on $\mathcal M$, and $\|\nabla n\|_{L^\infty(\mathcal M)}+\sup_t\|\nabla n\|_{L^2(P_{t,u'})}+\|\tau\|_{L^\infty(\mathcal M)}\le C_1\eta$.
+\item[(W2)] (First geometry.) For $F\in\{\chi,\underline\chi,k|_{TP\times TP},\kappa,\bar\kappa,\zeta,\underline\zeta,d,\upsilon,\snabla b\}$,
+\[
+ \|F\|_{L^\infty_tL^4(P)}+\|F\|_{L^\infty_tL^2(P)}+\|\snabla F\|_{L^2(\mathcal H_{u',\omega})}+\|D_LF\|_{L^2(\mathcal H_{u',\omega})}\le C_1\eta ,
+\]
+and $\|\chi\|_{L^\infty_{x'}L^2_t}+\|d\|_{L^\infty_{x'}L^2_t}+\|\snabla\tau\|_{L^2_{x'}L^\infty_t}+\|B(d)\|_{L^2(\mathcal H_{u',\omega})}\le C_1\eta$.
+\item[(W3)] (Transverse inputs.) With $B=\underline L$,
+\[
+ \|B(b)\|_{L^\infty_tL^4(P)}+\|B(b)\|_{L^2_{x'}L^\infty_t}+\|D_B\kappa\|_{L^2(\mathcal H_{u',\omega})}+\|D_B\bar\kappa\|_{L^2(\mathcal H_{u',\omega})}\le C_1\eta .
+\]
+\item[(W4)] (First angular geometry.) $\|\mathbf DA\|_{L^2_{x'}L^\infty_t}+\|d_\omega\chi\|_{L^2_{x'}L^\infty_t}+\|d_\omega\zeta\|_{L^2_{x'}L^\infty_t}\le C_1\eta$.
+Use the full derivatives of the spatial extensions from (N1)
+and the observer norm for $\mathbf DA$.
+\item[(W5)] (Charts and alignment.) Take distance to the
+empty set to be $+\infty$. (a) For every $t$, $\omega$ and orthonormal basis $(v_1,v_2)$ of $T_\omega\mathbb S^2$, $\Psi=(u_\omega,d_{v_1}u,d_{v_2}u)\colon\Sigma_t\to\mathbb R^3$ is a diffeomorphism with $|d\Psi|\le C_\Psi$ and $|d\Psi^{-1}|\le C_\Psi$ (operator norms between $g(t)$ and the Euclidean metric). (b) $|d_\omega u|+|\nabla^\sigma d_\omega u|\le B_R$ on $K_R'$ for all $\omega$. (c) For every $p\in K_R'$ there is a linear isometry $Q_p$ from Euclidean $\mathbb R^3$ onto $(T_p\Sigma_t,g)$, independent of $\omega$, with
+\[
+ |N_\omega(p)-Q_p\omega|+|d_\omega N[v](p)-Q_pv|\le\delta_g\qquad\text{for all }\omega\in\mathbb S^2,\ v\perp\omega,\ |v|=1 .
+\]
+(d) For every $\Psi$ as in (a) there is a convex open $D\subset\mathbb R^3$ with $\{\xi:\operatorname{dist}(\xi,\Psi(K_R\cap\Sigma_t))<B_R^{-1}\}\subset D\subset\Psi(K_R'\cap\Sigma_t)$.
+\item[(W6)] (Initial angular lapse.)
+\begin{equation}
+ \sup_{\omega,u'}\|N(d_\omega b)(0)\|_{H^{-1/2}(P_{0,u'})}\le C_1\eta,\qquad
+ \sup_{\omega,u'}\|\nabla^\sigma d_\omega b(0)\|_{L^2(P_{0,u'}\cap K_R)}\le C_1\eta .
+ \citedlabel{repair:weakother:initial}
+\end{equation}
+\item[(W7)] (Leaf calculus.) For every $P=P_{t,u',\omega}$, $0<s\le8$,
+$l,m\in\mathbb N_0$, $2\le p<\infty$ and $1\le r\le\infty$,
+use scalar inputs in the domain of each bound: $H^1$ in (a),
+$L^{4/3}$ for the first two bounds of (b) and $H^{-1}$ for
+the third, $H^1$ for the embeddings and $L^{4/3}$ for the
+dual bound in (c), $H^{-1/2}$ in (e), and the domains
+specified in (d). Use extensions agreeing with the
+$L^2$ operators on intersections of domains.
+\begin{enumerate}
+\item[(a)] $\|\snabla S_sf\|_2\le\|\snabla f\|_2$, $\|\slap S_sf\|_2\le C_Hs^{-1/2}\|\snabla f\|_2$, $\|\snabla S_sf\|_4\le C_H(s^{-1/4}+1)\|\snabla f\|_2$;
+\item[(b)] $\|S_sf\|_2\le C_Hs^{-1/4}\|f\|_{4/3}$, $\|\snabla S_sf\|_2\le C_Hs^{-3/4}\|f\|_{4/3}$, $\|S_sf\|_4\le C_Hs^{-3/4}\|f\|_{H^{-1}}$;
+\item[(c)] $\|f\|_4\le C_H(\|f\|_2^{1/2}\|\snabla f\|_2^{1/2}+\|f\|_2)$, $\|f\|_p\le C_H(p)(\|\snabla f\|_2+\|f\|_2)$, $\|f\|_{H^{-1}}\le C_H\|f\|_{4/3}$;
+\item[(d)] $\|Q_lf\|_r+\|Q_{-1}f\|_r\le C_H\|f\|_r$, $\|\snabla Q_lf\|_2\le C_H2^l\|f\|_2$, $\|P_mf\|_2\le C_H2^{-m}\|\snabla f\|_2$, $\|\snabla P_mf\|_2\le C_H\|\snabla f\|_2$, and $(I-Q_l)f=\sum_{m>l}P_mf$ in $L^2$.
+Use $L^r$ for the first bound, $L^2$ for the second
+and for reconstruction, and $H^1$ for the two bounds for
+$P_m$;
+\item[(e)] $\|\snabla(I-\slap)^{-1}f\|_4\le C_H\|f\|_{H^{-1/2}}$.
+\end{enumerate}
+\item[(W8)] (Exterior.) There are $E_k\ge0$ ($k\ge k_0$) with $\sum_kE_k^2\le C_1^2\eta^2$ such that:
+\begin{enumerate}
+\item[(a)] on $A_k\cap\operatorname{supp}\chi_{\mathrm{ext}}$, for all $\omega$: $|F_\omega|+|d_\omega F_\omega|\le C_1r_k^{-3/2}E_k$ for $F\in\{\zeta,\snabla b\}$ (as spatial covectors vanishing on $N$), and $|\partial_x^\alpha \nabla_\omega^c(b-b_*)|\le C_1r_k^{-3/2}E_k$
+for $\alpha\in\mathbb N_0^3$, $c\in\mathbb N_0$, $|\alpha|+c\le2$,
+where $\nabla_\omega^c$ is the round covariant derivative of
+order $c$ and $b_*=(\omega^Tg^{-1}\omega)^{-1/2}$ (\eqref{repair:exterior:star-fields});
+\item[(b)] $h:=\sup_{\operatorname{supp}\chi_{\mathrm{ext}}}\max_{i,j}|(g^{-1}-I)_{ij}|\le C_1\eta$ and $9h\le\frac12$, with supremum zero for an empty support;
+\item[(c)] $\mu_{t,u',\vartheta}(P_{t,u',\vartheta}\cap A_k)\le C_1r_k^2$ for all $t,u',\vartheta$;
+\item[(d)] for every $\nu$ and $k$, the set $Z_k$ of $z$ with $\Phi_\nu(t,z)\in A_k\cap\operatorname{supp}\chi_{\mathrm{ext}}$ for some $t\in J$ has measure $\int\mu_{0,u',\nu}(Z_k\cap\{u'\}\times P_{0,u',\nu})\,du'\le C_1r_k^3$, and $|\chi_{\mathrm{ext}}F_\nu(\Phi_\nu(t,z))|\le C_1r_k^{-3/2}E_k$ for $z\in Z_k$, $t\in J$, $F\in\{\zeta,\snabla b\}$.
+\end{enumerate}
+\item[(W9)] (Frame.) $\sup_{t,u',\omega}\|\mathcal A\|_{L^4(P_{t,u',\omega})}\le C_1\eta$.
+\end{enumerate}
+Two further hypotheses are used only where cited:
+\begin{enumerate}
+\item[(Q)] $\sup_{\omega,u',t}\|q\|_{L^4(P_{t,u',\omega})}+\sup_{\omega,u'}\|\snabla q\|_{L^2(\mathcal H_{u',\omega})}\le C_1\eta$;
+\item[(Q$'$)] $|q|\le C_1\eta$ on $\mathcal M$, and $\sup_{\omega,u'}\bigl(\|q\|_{L^2(\mathcal H_{u',\omega}\cap K_R)}+\|\nabla^\sigma d_\omega b\|_{L^2(\mathcal H_{u',\omega}\cap K_R)}\bigr)\le C_1\eta$.
+\end{enumerate}
+\emph{Constants and order of choices.} $\mathfrak D=(C_1,C_\Psi,B_R,C_H,C_\chi,U_R)$. First the region data (N5) and $\mathfrak D$ are fixed together with the heat
+profile in (N4); $\delta_0,\delta_{g,0}$ are the numbers of (N6). For the abstract sector estimates with these data, the constants
+are chosen as functions of $\mathfrak D$ and the fixed profile
+before $\eta,\delta_g,\delta,j,l,\nu,\omega,u'$ and $t$.
+A constant in an $L^p$ embedding may also use $C_H(p)$.
+Each estimate lists the fields of (W), (Q) or (Q$'$) it uses.
+\end{definition}
+
+%% CITED st:a19-angular-heat:setting | definition "Original faces for the moving-section estimates" | S117-02.tex lines 760-941 | below the main theorem: yes
+\begin{definition}[Original faces for the moving-section estimates]
+\citedlabel{st:a19-angular-heat:setting}
+Fix the preparation of Definition~\ref{st:fm096-2:cap-seed},
+including its strip choices and the finite tensor collection
+of Definition~\ref{st:initial-angular:setting} for the angular
+cap estimates. Fix $\Lambda\ge1$ and the provisional lapse threshold
+$\eta_{\rm lap}$ of Definition~\ref{st:fd109-1:lapse-threshold}
+at $\Lambda$. Fix the metric comparison $K_0\ge1$,
+the common ordinary and broad constant $K_{\rm o}\ge1$,
+the ordinary witnesses $c(K_{\rm o},\Lambda),C(K_{\rm o},\Lambda)$
+of Definition~\ref{st:fm114-1:broad-inputs},
+and Fourier and sharp heat profiles of the scalar prefix.
+Use these profiles for the cap and sharp norms as in
+Definitions~\ref{st:fd096-3:fields} and \ref{st:fd112-2:prefix}.
+Separately fix an integer Laurent moment order $N_m\ge2$ and real
+$m\in C_c^\infty((1,2))$ of mass one and vanishing moments
+of integer orders $0<|k|\le N_m$ by (N4) of
+Definition~\ref{st:weakother:setting}. Fix also the seed
+bound $I_0$ and the exterior parameters of the prepared buffer.
+In its field (4) first take the full coefficient witnesses
+$R_b,\eta_b,(B_\ell)_{\ell\ge0}$, then the phase witnesses
+$R_{\rm ext},\eta_{\rm ext},(C_m)_{m\ge1}$ for those bounds at
+$R_0=3/2$, then the radius and cutoff profiles of field (5).
+Let $C_{\rm cap}\ge1$ bound the sum of the constants for the
+three cap rows supplied by Theorem~\ref{st:a16-optical-cap:traces}
+with these choices. Choose
+$K_{\rm s}\ge\max(K_0,\Lambda,\sqrt{\Lambda}C_{\rm cap})$,
+where $\sqrt{\Lambda}$ covers conversion of a cap block
+from $dy$ to $dA_0$. Let $h_{\rm sc},\eta_{\rm sc}$
+be the thresholds of Corollary~\ref{st:a19-leaf-heat:actual}
+for $K_0,\Lambda$ and these profiles, and let
+$h_{\rm s},\eta_{\rm s}$ be those of
+Theorem~\ref{st:a16-sharp:main} for $K_{\rm s}$ and the sharp
+profiles. These choices precede the slab and its angles and
+levels.
+
+Take $0<S\le1$, $0<\eta\le\min(1,\eta_{\rm sc},\eta_{\rm s})$
+and $0\le h\le\min(1/1000,h_{\rm sc},h_{\rm s})$. Supply the
+following three records on a single oriented smooth normal
+product $[0,S]\times\mathbb R^3_x$ with local cap extensions.
+\begin{itemize}
+\item The prepared buffer of Definition~\ref{st:fm093-2:prepared-buffer},
+with its normal-label metric comparison $\Lambda$, signed phases,
+angle-independent frame $E_i$, exterior choices, $R_*$ and cutoff
+$\iota$. Write $\eta_{\rm cap}$ for the original unit-ball size
+of its cap datum in field (2). Require $0\le\eta_{\rm cap}\le\eta$
+within the prepared graph threshold of
+Definition~\ref{st:fm096-2:cap-seed} and the cap thresholds of
+Theorems~\ref{st:a19-angular-cap:traces} and
+\ref{st:a16-optical-cap:traces}. At actual size zero both pairs
+in the prepared cap are $(I,0)$ and the buffer's selected seed is
+$U_0(x,\omega)=x\cdot\omega$.
+\item The prepared scalar prefix of Definition~\ref{st:fm111-1:optical-prefix}
+with $T_*=S$ and parameters $(K_0,\Lambda,h,\eta)$. Its cap input
+has original size $\varepsilon=\eta_{\rm cap}$. Its two pairs,
+initial lapse, selected seed and signed initial values are in
+the shared normalized Cartesian labels of that definition. Use
+the buffer's very same physical cap input and seed $U_0$,
+normal product and sign pair. Supply its normal and straightened
+metric comparisons, oriented graph cap charts, transported
+straightening and parallel frames, and its time-continuous
+pulled-back Cartesian $H^1$ arrays, including their projected
+screen slots, on the full product.
+\item The broad angular record of Definition~\ref{st:fm114-1:broad-inputs}
+with $s=S$, $K=K_{\rm o}$, and the same $\Lambda,h,\eta$.
+Use the common product, orientation, labels, signed phases, seed
+and angle-independent frame in \texttt{slab},
+\texttt{signedPhases} and \texttt{lapseData}. In particular
+$a_0(x,\omega)=-U_0(x,-\omega)$ for the positive sign.
+Supply \texttt{metricRegularity}, \texttt{seedBounds},
+\texttt{chartRaySize}, \texttt{chartCapSize} and
+\texttt{signedChartBounds} in their Euclidean and round norms.
+Give the \texttt{lapseSmall} and \texttt{ordinarySmall} bounds
+for this record, and \texttt{capMetric}, \texttt{bulkChi},
+\texttt{raySize}, \texttt{firstEnergySize}, \texttt{goodFlux}
+and \texttt{capSize} on the full signed optical faces. The bulk
+energies and fluxes in \texttt{faceData} use $n\,dt\,dA_t$,
+the cap norms use $dA_0$, and the mixed norms use $dt,dy$
+in the signed optical labels.
+\end{itemize}
+Use the common upper size $\eta$ for the slab inequalities
+of these records. A cap estimate with right side proportional
+to $\eta_{\rm cap}$ may be used with the same constant times
+$\eta$. The graph, ordinary and optical planar charts can use
+different initial labels on the same physical section. On the
+increasing-time branch $u=u_-$ the seed is $U_0$ and the signed
+phase for the ordinary estimates is $U=-u_-$. Impose the following
+uniform input fields.
+
+\begin{enumerate}
+\item On each ordinary face of $U=-u_-$, supply a smooth
+transported planar chart with generator $nL$ and with
+$K_{\rm o}^{-1}I\le\gamma\le K_{\rm o}I$, $b\le K_{\rm o}$.
+In this chart use Lebesgue measure $dy_{\rm o}$ in the
+ordinary labels $y_{\rm o}$ for the scalar-potential norms below.
+With $v$ a real level of $u_-$, put
+$P_t=\{u_-=v\}\cap\Sigma_t$, $H=\bigcup_t P_t$, and
+$\upsilon=k(N,N)+N\log n$. Define
+$E_0(F)=\|F\|_{L^2(H)}+\|D_PF\|_{L^2(H)}
++\|D_LF\|_{L^2(H)}+\|F(0)\|_{L^2(P_0)}+\|F(0)\|_{L^4(P_0)}$.
+Require
+\[
+ \begin{aligned}
+ &\sum_{F\in\{\chi,\zeta,k_P,\kappa,\bar\kappa,d,\upsilon\}}E_0(F)
+   +\|B(k(N,N))\|_{L^2(H)}+\|D_B\kappa\|_{L^2(H)}\\
+ &\qquad+\|\nabla Tn\|_{L^2(H)}
+       +\|\nabla^2 n\|_{L^\infty_tL^2(P_t)}\le K_{\rm o}\eta,\\
+ &\|Bb(0)\|_{L^2(P_0)}+
+         \|(Bb-b\upsilon)(0)\|_{L^4(P_0)}\le K_{\rm o}\eta .
+ \end{aligned}
+\]
+Sum over the seven field names even when values coincide.
+Use $dt\,dA_t$ in the three bulk terms of $E_0$, area
+$dA_0$ at the cap, and the slice lengths of the full lapse
+gradient and Hessian restricted to the cuts. The Hessian time
+supremum is essential. The notation for optical fields and
+projections is that of Definition~\ref{st:weakother:setting}(N1).
+Use the mixed curvature component $\rho=\mathbf R(B,L,B,L)/4$
+of Lemma~\ref{st:mainresultpres:retained-null:algebra} and supply
+real distributions represented by fields $W_\rho,\mathcal E_\rho$
+in transported planar labels, with the real inhomogeneous Fourier
+spaces of Definition~\ref{st:fourier:Hs-def}. Require
+$n\rho=\partial_tW_\rho+\mathcal E_\rho$ on compact smooth tests
+on the open time cylinder and
+\[
+ \begin{aligned}
+\|W_\rho\|_{L^2_tH^1_{y_{\rm o}}}+
+ \|\partial_tW_\rho\|_{L^2_{t,y_{\rm o}}}
+ +\|W_\rho(0)\|_{H^{1/2}_{y_{\rm o}}}
+ +\|W_\rho\|_{L^\infty_tL^4_{y_{\rm o}}}
+ +\|\mathcal E_\rho\|_{L^2_tH^{1/2}_{y_{\rm o}}}\le K_{\rm o}\eta ,
+ \end{aligned}
+\]
+where $W_\rho$ uses its continuous $L^2(dy_{\rm o})$ time
+representative for the cap trace and the same cylinder class
+in both mixed norms.
+\item For each unit angular $e$ and every physical cut of $u_-$
+at $t=0$, require $\|A(0)\|_\infty\le K_{\rm o}$ and
+\[
+ \|q(0)\|_\infty+
+ \|\Pi d_\omega\chi[e](0)\|_2+
+ \|\Pi d_\omega\zeta[e](0)\|_2\le K_{\rm o}\eta ,
+\]
+where $A=d_\omega N[e]$, $q=d_\omega b[e]$, and $\Pi$
+projects every screen slot as in (N1). These are
+\texttt{normalCap} and \texttt{angularCap} in the direction
+$e$, with the essential cap supremum and the physical area
+norms. At size zero the flat seed gives $b_0=1$, $N_0=-\omega$,
+$\chi(0)=\zeta(0)=0$ for every angle, and hence both angular
+cap bounds.
+\end{enumerate}
+The ordinary and broad constants can be chosen jointly by
+increasing the uniform low constants of the input records
+and then taking the thresholds for those constants.
+For the transported cutoff take the function
+$\vartheta_\omega$ of Proposition~\ref{st:a19-optical-buffer:geometry}
+at $A_{\rm buffer}=2$, $C_{\mathcal A}=2\sqrt2$. It equals one
+on $K_2$ and $nL\vartheta_\omega=0$. Reserve $\vartheta$ without
+the angular index for the radial companion of $\iota$ in field
+(5) of the prepared buffer.
+Use the output region $K$ of that proposition. Set $N=-b\nabla u$,
+$b=|\nabla u|^{-1}$, $X=bN$, $L=T+N$, $B=T-N$, and use the screen
+projection $\Pi$ and notation of (N1), with $\partial_t=nL$ on the
+generators of each $H=H_{v,\omega}$. Write $P_t=P_{t,v,\omega}$,
+$\partial_t$ on the product $[0,S]\times\mathbb R^2_y$ for this generator
+derivative, and $d_P$ for the leaf differential. Bulk norms use
+$dt\,dA_t$. The labels $y=d_\omega u$ are transported by $nL$ and use
+Euclidean measure after choosing a round orthonormal basis. For a round
+unit vector $e\in T_\omega\mathbb S^2$ put $q=d_\omega b[e]$ and
+$A=d_\omega N[e]$. The symbol $d_\omega$ denotes differentiation at
+fixed spacetime point. $H^1(P_t)$ has squared norm
+$\|\psi\|_2^2+\|d_P\psi\|_2^2$ and $H^{-1}(P_t)$ is its area dual.
+A sum of normed spaces uses the infimum of sums of norms over
+decompositions. Constants $C$ depend only on the fixed quantitative
+comparison constants, low estimate constants, cap preparation
+and tensor collection, Fourier, heat and buffer profiles,
+exterior radius and the finite orders of the exterior
+coefficient and phase bounds used in the estimates.
+Constants $C_R,C_{R,p}$ may also depend on the size and first derivative
+bound of $\iota$ and, for $C_{R,p}$, on $p$. All are independent of
+$S,t,v,\omega,e$ and of high norms of the smooth development.
+\end{definition}
+
+%% CITED st:a19-angular-heat:inputs | lemma "First-order inputs on the complete physical sections" | S117-02.tex lines 1753-1805 | below the main theorem: yes
+\begin{lemma}[First-order inputs on the complete physical sections]
+\citedlabel{st:a19-angular-heat:inputs}
+Fix the preparation parameters of Definition~\ref{st:a19-angular-heat:setting}.
+There exists $C\ge1$ depending only on those parameters such that
+for every datum of that definition, $v\in\mathbb R$,
+$\omega\in\mathbb S^2$ and round unit $e\in T_\omega\mathbb S^2$,
+the following holds on $H=H_{v,\omega}$. Put
+$\nu=k(N,N)+N\log n$, $U=Bb$, $\tau=\operatorname{tr}_{\gamma_t}\chi$,
+$A=d_\omega N[e]$ and $q=d_\omega b[e]$.
+Take the real scalars $d,\nu$, the real screen one-forms
+$\kappa,\bar\kappa,\zeta,\underline\zeta,\underline\xi,d_Pb$,
+and the symmetric covariant real screen two-tensors
+$\chi,\underline\chi,k_P$ of (N1) of
+Definition~\ref{st:weakother:setting}, where
+$k_P=k|_{TP\times TP}$ and $\underline\xi=\kappa+d_P\log n-\zeta$.
+For each of these fields $F$,
+\[
+ \sup_{t\in[0,S]}(\|F(t)\|_2+\|F(t)\|_4)
+ +\|F\|_{L^2(H)}+\|D_P^P F\|_{L^2(H)}
+ +\|D_L^P F\|_{L^2(H)}\le C\eta .
+\]
+Here $D_P^P$ collects the projected derivatives in a screen
+orthonormal basis, and $D_L^P$ is the derivative in direction $L$
+projected to the screen in each tensor slot. A list in a norm denotes
+a sum. Section norms use area $dA_t$ and bulk norms use $dt\,dA_t$.
+For the ray norms take the time norm first with Lebesgue $dt$ and
+the planar norm in the optical labels $y=d_\omega u_-$ with round
+Lebesgue measure. Take the spatial connection norm for $\nabla E_i$
+and the observer norm for $\mathbf DA$. The angular derivative of
+$\zeta$ acts on its spatial extension by projection.
+The bare infinity norms of $\nabla n$ and $q$ are suprema on $H$.
+Then, for every $i\in\{1,2,3\}$,
+\[
+\begin{aligned}
+ &\sup_t(\|U(t)\|_2+\|U(t)\|_4)
+ +\|U\|_{L^2_yL^\infty_t}
+ +\|Bd,D_B^P\kappa,D_B^P\bar\kappa\|_{L^2(H)}\le C\eta ,\\
+ &\|\chi\|_{L^\infty_yL^2_t}
+ +\|d_P\tau\|_{L^2_yL^\infty_t}
+ +\|\mathbf DA,d_\omega\zeta[e]\|_{L^2_yL^\infty_t}\le C\eta ,\\
+ &\|\nabla n\|_\infty+\sup_t(\|\nabla n(t)\|_2+\|\nabla n(t)\|_4)
+  +\|q\|_\infty+\sup_t\|q(t)\|_4+\|d_Pq\|_{L^2(H)}\le C\eta ,\\
+ &\|Nq(0)\|_{H^{-1/2}(P_0)}
+  +\sup_t\big\||\nabla E_i|(t)\big\|_{L^4(P_t)}\le C\eta .
+\end{aligned}
+\]
+The negative norm uses the area pivot dual of (N3) in
+Definition~\ref{st:weakother:setting}. All time suprema outside
+Lebesgue norm notation are over the closed interval $[0,S]$.
+In the optical chart $4^{-1}\le dA_t/dy\le4$ and
+$4^{-1}I_2\le\gamma_t\le4I_2$. Pointwise
+$|A|\le2$, $1/2\le b,n\le 2$.
+\end{lemma}
+
+%% CITED st:fm117-2:cap | definition "Chordal cap and physical sector norms" | S117-04.tex lines 8-51 | below the main theorem: yes
+\begin{definition}[Chordal cap and physical sector norms]
+\citedlabel{st:fm117-2:cap}
+Take an original datum of Definition~\ref{st:a19-angular-heat:setting}.
+Use $K,K_2,A,c_F$ of Proposition~\ref{st:a19-optical-buffer:geometry}
+for its prepared buffer at $A=2$ and $C_{\mathcal A}=2\sqrt2$. For $\nu\in\mathbb S^2$ and $r\ge0$ put
+$B_\nu(r)=\{\omega\in\mathbb S^2:|\omega-\nu|\le r\}$.
+For $0<\delta\le c_F$ set $l=\lfloor\log_2(\delta^{-1})\rfloor$.
+Choose a round
+orthonormal basis $(e_1,e_2)$ of $\nu^\perp$ in $\mathbb R^3$.
+For $|z|<1/2$ in $\mathbb R^2$ set
+$\kappa_\nu(z)=\sum_a z_a e_a+(1-|z|^2)^{1/2}\nu$.
+For $\omega\in B_\nu(\delta)$ set $s_a=\omega\cdot e_a$ and
+$\Gamma(\rho)=\kappa_\nu(\rho s)$, $0\le\rho\le1$.
+Then $l\ge2$, $2^l\le\delta^{-1}<2^{l+1}$, $|s|\le\delta$,
+$\Gamma(0)=\nu$, $\Gamma(1)=\omega$ and
+\[
+ |\Gamma(\rho)-\omega|\le\delta,\qquad
+ |\dot\Gamma(\rho)|^2=\frac{|s|^2}{1-\rho^2|s|^2}\le4\delta^2 .
+\]
+
+For $v\in\mathbb R$ and $\alpha\in\mathbb S^2$, put
+$P_{t,v,\alpha}=\{u_\alpha(t,\cdot)=v\}$ with area $dA_{t,v,\alpha}$.
+For a Borel subset $U$ of the slab, a Borel scalar or spatial
+covector field $F$, and a time measure $\lambda$ equal to $dt$ on
+$[0,S]$ or to a Dirac mass at $t_*\in[0,S]$, put
+\[
+ \|F\|_{\lambda;v,\alpha;U}^2
+ =\int_{[0,S]}\int_{P_{t,v,\alpha}\cap U}
+        |F(t,x)|_{g_t}^2\,dA_{t,v,\alpha}(x)\,d\lambda(t).
+\]
+In the section integral $U$ is evaluated at time $t$ and
+the norm uses absolute value for scalars. Allow $+\infty$
+before finiteness is proved. For sectional or angular
+covectors use the scalar norm of their length in the
+induced or dual round metric, respectively. Omit $U$ for the
+whole slab. Put $\|F\|_{\mathrm{own},\alpha,2}
+=\sup_{v\in\mathbb R}\|F\|_{dt;v,\alpha}$, and write $H_{v,\alpha}$
+for the face with that measure. Leafwise heat operators
+$Q_l^\alpha$ evaluated at $(t,x)$ act on the section of level
+$u_\alpha(t,x)$. For the sector estimates $C_R$ may use the
+fixed comparison and preparation constants, the profiles and radii
+in the setting and the bounds of the two fixed output cutoffs.
+A subscript $p$ allows additional dependence on $p$.
+\end{definition}
+
+%% CITED st:a19-half-sector:exterior | lemma "Exterior fields and measures in the original labels" | S117-04.tex lines 663-694 | below the main theorem: yes
+\begin{lemma}[Exterior fields and measures in the original labels]
+\citedlabel{st:a19-half-sector:exterior}
+Fix the preparation constants, radius and profiles of
+Definition~\ref{st:a19-angular-heat:setting}. There is a finite $C_R$
+depending only on those fixed data with the following property.
+Take any original datum of that definition in its normal labels $x$.
+Let $R_*$ be the dyadic radius of $\iota$, and for each
+dyadic $r=2^j\ge R_*$ set $A_r=\{x:r\le |x|\le2r\}$ and
+$E_r=e_j+\eta^2 r^{-1/2}$ with $e_j$ from the prepared buffer.
+For $\alpha\in\mathbb S^2$ and $(t,x)$ let $\Pi_\alpha$ be the
+$g_t$-orthogonal projection onto $T_xP_{t,u_\alpha(t,x),\alpha}$.
+Choose the field name $G$ to be $\zeta$ or $d_Pb$ for the
+entire family. Extend $G_\alpha$ to spatial slots by $\Pi_\alpha$
+before angular differentiation. On $A_r$, for every $t\in[0,S]$
+and $\alpha$,
+\[
+ |G_\alpha|+|d_\alpha G_\alpha|\le C_R r^{-3/2}E_r,\qquad
+ \|g^{-1}-I\|_{\mathrm{op}}\le C_R r^{-1/2}E_r,\qquad
+ \sum_{r\ge R_*} E_r^2\le C_R^2\eta^2.
+\]
+The first estimate uses $g_t$ on the spatial slot and the
+round square-sum norm for the fixed-point angular derivative. The matrix
+operator norm uses the Cartesian Euclidean metric on both slots.
+For every $(t,v,\alpha)$ the part of the physical section in
+$A_r$ has area at most $C_R r^2$. For any $\nu\in\mathbb S^2$,
+write $z=(v,y)\in\mathbb R\times T_\nu^*\mathbb S^2$ for the
+transported optical label and
+$x(t,z)=\Psi_{t,\nu}^{-1}(v,y)$ for its normal position.
+With $d\mu_\nu(z)=dv\,dA_{0,v,\nu}$ in these labels, for every
+$t\in[0,S]$ the Borel set $\{z:|x(t,z)|\le2r\}$ has measure
+at most $C_R r^3$.
+\end{lemma}
+
+%% CITED st:a19-half-sector:forms | theorem "Global half-sectors for the torsion and lapse gradient" | S117-04.tex lines 828-861 | below the main theorem: yes
+\begin{theorem}[Global half-sectors for the torsion and lapse gradient]
+\citedlabel{st:a19-half-sector:forms}
+Fix the constants and profiles of Definition~\ref{st:fm117-2:cap}
+and a finite bound $M_\psi\ge1$. There are finite $C_R$ and
+for every real $2\le p<\infty$ finite $C_{R,p}$ depending
+only on the fixed data, $M_\psi$ and, for $C_{R,p}$, on $p$.
+On any datum of that definition, take an associated cap
+$B_\nu(\delta)$ with integer $l$ and a smooth real
+$\psi$ on $\mathbb R^3$ with $\|\psi\|_\infty\le M_\psi$,
+supported in the spatial ball of $K$ and equal to one on
+$\operatorname{supp}\iota$. Use the angle-independent spatial
+orthonormal frame $E_1,E_2,E_3$ and dual coframe.
+Choose the field name $G$ to be $\zeta$ or $d_Pb$. At every
+angle $\alpha$ use that ambient family of real spatial covectors
+extended by zero on $N_\alpha$, and set
+\[
+ G_\nu^l=\psi\sum_{i=1}^3 Q_l^\nu[\iota\,G_\nu(E_i)]\,E_i^\flat
+                         +(1-\iota)G_\nu .
+\]
+The Borel spatial one-form $G_\nu^l$ depends on $G$, the centre
+and $l$. For every $\omega\in B_\nu(\delta)$ and $2\le p<\infty$,
+\[
+ \begin{aligned}
+ \|G_\omega-G_\nu^l\|_{\mathrm{own},\omega,2}
+    &\le C_R\eta\delta^{1/2},\\
+ \sup_v\|G_\nu^l\|_{L^2_tL^p(P_{t,v,\nu})}
+   +\|G_\nu^l\|_{L^p_zL^2_t}&\le C_{R,p}\eta .
+ \end{aligned}
+\]
+The second line uses $|G_\nu^l|_{g_t}$, with area at time $t$
+then $dt$ for its first norm. For its second norm use
+$|G_\nu^l(t,x(t,z))|_{g_t}$ with $dt$ first and $d\mu_\nu$ second,
+where $x(t,z),d\mu_\nu$ are as in Lemma~\ref{st:a19-half-sector:exterior}.
+\end{theorem}
+
+%% CITED st:active-optical:ray-chart:quantitative | theorem "Quantitative angular charts from ray bounds" | S119-01.tex lines 1445-1525 | below the main theorem: yes
+\begin{theorem}[Quantitative angular charts from ray bounds]
+\citedlabel{st:active-optical:ray-chart:quantitative}
+Fix real numbers $0<S\le1$, $0<m\le M$, $B_1,B_2,K_0\ge0$, $0<c_0\le C_0$
+and $A_0\ge1$. There exists $c_*>0$ depending only on these numbers
+such that the following holds for every datum $(n,g,a_0)$ of
+Definition~\ref{st:fd031-1:normal-data} with window length $S$ and these
+bounds. Take $I=[0,\tau]$ or $[0,\tau)$ with $0<\tau\le S$ and assume
+$1/2\le n\le2$ on $I\times\mathbb R^3$. Use the normal product
+of Definition~\ref{st:fd119-1:phase} with lower bound $m$, so $T$
+is its future unit normal and $\nabla$ its slice gradient.
+For each $\sigma\in\{+1,-1\}$
+let $u_\sigma:I\times\mathbb R^3\times\mathbb S^2\to\mathbb R$ be
+jointly smooth with local extensions at included time boundaries,
+with $|\nabla u_\sigma|_{g(t)}>0$ and
+\[
+ Tu_\sigma=-\sigma |\nabla u_\sigma|_{g(t)},\qquad
+ u_+(0,x,\omega)=a_0(x,\omega),\qquad
+ u_-(0,x,\omega)=-a_0(x,-\omega).
+\]
+On each branch take the fields of Definition~\ref{st:fd119-1:phase}
+for the normalized phase $U=\sigma u_\sigma$. At fixed branch and
+$\omega\in\mathbb S^2$, let $F_t$ denote the
+flow of $nV$ from zero given by Lemma~\ref{st:fd119-1:prefix-flow}.
+For each $x_0\in\mathbb R^3$, put $p_t=(t,F_t(x_0))$ and use
+$\|H\|_{L^2_t}=(\int_I |H(p_t,\omega)|^2\,dt)^{1/2}$ for each
+field $H$ with continuous magnitude along the ray. Use Borel
+Lebesgue measure restricted to $I$, allowing infinity.
+Fix one branch $\sigma_0\in\{+1,-1\}$ and $h\in[0,1/1000]$.
+Assume on this branch that for every $\omega$ and every $x_0$,
+\begin{equation}\citedlabel{st:active-optical:ray-chart:ray-size}
+ \|\chi\|_{L^2_t}+\|d\|_{L^2_t}
+    +\|\bar\kappa\|_{L^2_t}+\|\zeta\|_{L^2_t}\le h,
+\end{equation}
+and at every $(x,\omega)\in\mathbb R^3\times\mathbb S^2$ at time zero,
+\begin{equation}\citedlabel{st:active-optical:ray-chart:initial-size}
+ |\log b|+|d_\omega\log b|\le h,\qquad
+ \|G-\sigma_{\rm rd}\|_{\mathrm{op}}\le h,\qquad 0\le h\le1/1000.
+\end{equation}
+
+Then the normalized families are antipodal relabellings,
+$-u_-(t,x,\omega)=u_+(t,x,-\omega)$. Each signed solution is
+unique on $I$ among jointly smooth solutions of its displayed
+signed equation with the same seed and nonvanishing spatial gradient.
+On both normalized branches, with $C=128$, the pointwise bound is
+\[
+ |b-1|+|d_\omega b|+\|G-\sigma_{\rm rd}\|_{\mathrm{op}}\le Ch .
+\]
+At each $p=(t,x)\in I\times\mathbb R^3$ the map $V(p,\cdot)$ is a
+smooth diffeomorphism onto the $g_p$-unit sphere in $T_p\Sigma_t$, and
+for all $\omega,\nu\in\mathbb S^2$,
+\[
+ (1-Ch)|\omega-\nu|\le|V(p,\omega)-V(p,\nu)|_{g_p}
+       \le(1+Ch)|\omega-\nu| .
+\]
+For every $\omega$ and $t\in I$ the slice map
+$\Phi_t=(U,d_\omega U)(t,\cdot,\omega)$ equals
+$\Phi_0\circ F_t^{-1}$ and is a diffeomorphism onto $E_\omega$.
+The norms of its differential and inverse differential are at most
+$\sqrt{1+110h}$ and $(1-110h)^{-1/2}$, respectively, using $g(t)$
+on the slice and $e_\omega$ on $E_\omega$. Uniformly on $E_\omega$,
+\[
+ \|(\Phi_t^{-1})^*g(t)-e_\omega\|_{\mathrm{op}}\le Ch .
+\]
+On any $J=[r,s]\subset I$ with $r<s$, assume $n\le1$ on
+$J\times\mathbb R^3$. On either branch and for each $\omega$,
+identify $T_\omega^*\mathbb S^2$ with $\mathbb R^2$ by a round
+orthonormal basis. For every $z\in\mathbb R$ the map
+$(t,y)\mapsto(t,\Phi_t^{-1}(z,y))$ over $J$ is a transported null chart
+for $U=z$, and $\Phi_t^{-1}$ is a spatial leaf chart for $U(t,\cdot,\omega)$
+for every $t\in J$, both of comparison constant $2$ in
+Definition~\ref{st:short-null:setting}. If also
+$\operatorname{Ric}(\mathbf g)=0$ and $\operatorname{tr}_{g(t)}k=0$ on this
+product, the metric, clock, slices and normal product identification give
+items (1) and (2) of Definition~\ref{st:cartan-wave:slab}.
+
+If $Ch\le1/800$, each $U$ satisfies (D1)--(D5) of
+Definition~\ref{st:dispersive:setting} with $\varepsilon=1/800$
+on $I$ and on its interval restrictions. If $I=[0,\tau)$ and $\tau<S$,
+both signed phases extend with their original seed to $[0,\tau+\delta]$,
+where $\delta=\min\{(S-\tau)/2,c_*\}$.
+\end{theorem}
+
+%% CITED st:fm136-1:optical-slab | definition "Smooth optical slab" | S136-01.tex lines 16-52 | below the main theorem: yes
+\begin{definition}[Smooth optical slab]
+\citedlabel{st:fm136-1:optical-slab}
+The data are a second-countable smooth three-manifold $\Sigma$
+without boundary, $S>0$, $\mathcal M=[0,S]\times\Sigma$,
+a smooth positive lapse $n$, smooth slice metrics $g_t$,
+and a jointly smooth real $u$ on $\mathcal M\times\mathbb S^2$.
+Smoothness means local smooth extension at the time endpoints.
+Set $\mathbf g=-n^2dt^2+g_t$, $T=n^{-1}\partial_t$ and require
+$Tu_\omega=|\nabla u_\omega|_{g_t}>0$ everywhere, where
+$u_\omega=u(\cdot,\omega)$ and $\nabla u_\omega$ is the unique
+slice tangent vector with $g_t(\nabla u_\omega,X)=du_\omega(X)$
+for every $X\in T\Sigma_t$. Use induced round area $d\omega$
+and Lebesgue volume $d\xi$ as in Proposition~\ref{sc:coarea:polar}.
+For each angle use $b,N,L,\underline L,d,\Pi,\chi,\tau,\widehat\chi$
+of Definition~\ref{st:geometry:optical-def} and the covariant
+derivative $\mathbf D$ of $\mathbf g$. The screen is $TP_\omega$
+at the point on the section $P_{t,s,\omega}=\{u_\omega=s\}\cap\Sigma_t$,
+and $\mathcal H_{s,\omega}=\{u_\omega=s\}$. In fact $d_xu_\omega$
+is nonzero, and its kernel in $T\Sigma_t$ is the $g_t$-orthogonal
+complement of $N$. The screen derivative uses the smooth extension
+by $\Pi$ in every slot. On the interior, restriction of the
+covariant derivative of another smooth extension differs by the
+extension-difference formula of Definition~\ref{st:geometry:optical-def}(3).
+Use the within-chart limits at the caps.
+Write $\chi Z=\chi(\Pi Z,\cdot)^\sharp$ and
+$\zeta=\bigl(k(N,\cdot)|_{TP_\omega}+d_P\log b\bigr)^\sharp$,
+where $k(X,Y)=-\mathbf g(\mathbf D_XT,Y)$ on slice vectors,
+$d_P$ is the restricted differential and $\sharp$ uses
+the screen metric. Use metric square sums with the positive
+observer metric $\mathbf h=\mathbf g+2T^\flat\otimes T^\flat$,
+its dual and their Hermitian extensions, including on tensor
+powers. Section, face, slice and slab measures are respectively
+$dA_{t,s,\omega}$ induced by the screen metric, $dt\,dA_{t,s,\omega}$,
+$d\mu_{\Sigma_t}$ induced by $g_t$, and $dV_4=n\,dt\,d\mu_{\Sigma_t}$.
+Empty sections have zero measure. Weak derivatives of sectional
+classes are taken in charts and normed by the given bundle metric.
+\end{definition}
+
+%% CITED st:aggregation:cutoff | definition "Interior cutoff" | S136-01.tex lines 284-304 | below the main theorem: yes
+\begin{definition}[Interior cutoff]\citedlabel{st:aggregation:cutoff}
+Use the smooth optical slab of Definition~\ref{st:fm136-1:optical-slab},
+with $0<S\le1$, and fix $0<\varepsilon\le\kappa=1/64$.
+Set $c=b^{-1}\tau$, $\beta=b-1$, and $e_p=\varepsilon\kappa^p$
+for $p\in\mathbb N_0$. Use the spectral data and synthesis
+of Definition~\ref{st:gp1-s136:spectral}.
+For $C_\vartheta,C_E\ge0$, an interior cutoff at these bounds is
+a smooth $\vartheta_{\rm int}:\mathcal M\to[0,1]$ such that
+\[
+ T\vartheta_{\rm int}=0,\qquad
+ \sum_{r=1}^3\sup_{\mathcal M}|\nabla^r\vartheta_{\rm int}|\le C_\vartheta .
+\]
+Here $\nabla^r$ is the $r$-fold slice covariant derivative.
+The exterior symbols $(1-\vartheta_{\rm int})c\beta^p$ are bounded
+for $p\in\mathbb N_0$, and for each such $p$ and each spectral datum $h$,
+\[
+ \text{(X)}\qquad
+ \|A_{(1-\vartheta_{\rm int})c\beta^p}h\|_{L^2(dV_4)}
+       \le C_Ee_p\|h\|_2.
+\]
+\end{definition}
+
+%% CITED st:aggregation:caps | definition "Caps and macrocaps" | S136-01.tex lines 333-346 | below the main theorem: yes
+\begin{definition}[Caps and macrocaps]\citedlabel{st:aggregation:caps}
+Fix constants $c_*\in(0,\frac18]$, $c_0\in(0,1]$, $r_*\ge1$, $d_0\in(0,\frac14]$ and an integer $K_0\ge1$. Let $j\ge0$ be an integer, $\Lambda=2^j$, $\delta=c_*\Lambda^{-1/2}$ and $l_0=\lfloor j/2\rfloor$. $|\cdot|$ on $\mathbb S^2$ is the chordal distance of $\mathbb R^3$, $B(\omega,\rho)=\{\omega':|\omega'-\omega|\le\rho\}$.
+\begin{enumerate}
+\item[(K1)] $\Gamma\subset\mathbb S^2$ is finite; $\eta_\nu\colon\mathbb S^2\to[0,1]$, $\nu\in\Gamma$, are Borel, $\sum_{\nu\in\Gamma}\eta_\nu=1$, $\operatorname{supp}\eta_\nu\subset B_\nu:=B(\nu,\delta)$, and $|\nu-\nu'|\ge c_0\delta$ for $\nu\ne\nu'$.
+\item[(K2)] For the spectral data of Definition~\ref{st:gp1-s136:spectral}
+and $\nu\in\Gamma$, take $\gamma_\nu(h)$ to be the nonnegative
+square root and use
+\[
+\gamma_\nu(h)^2=\int_{\mathbb S^2}\int_0^\infty\eta_\nu(\omega)|h(\lambda\omega)|^2\lambda^2d\lambda\,d\omega,\qquad A^\nu_ah=A_a(\eta_\nu h),\qquad A^\nu_a(t)h=A^\nu_ah|_{\Sigma_t},
+\]
+where $(\phi h)(\lambda\omega)=\phi(\omega)h(\lambda\omega)$ for a function $\phi$ on $\mathbb S^2$. For $\nu\ne\nu'$: $\vartheta_{\nu\nu'}=|\nu-\nu'|$, $r_{\nu\nu'}=\Lambda^{1/2}\vartheta_{\nu\nu'}$, and $M_{\nu\nu'}$ is the integer with $2^{M_{\nu\nu'}}\le\Lambda\vartheta_{\nu\nu'}<2^{M_{\nu\nu'}+1}$. Set $r_{\nu\nu}=0$. A distinct pair is \emph{neighbouring} if $r_{\nu\nu'}<r_*$ and \emph{separated} if $r_{\nu\nu'}\ge r_*$.
+\item[(K3)] (Macrocaps.) $\Omega_1,\dots,\Omega_{K_0}$ are disjoint Borel sets with $\bigcup_k\Omega_k=\mathbb S^2$ and $\operatorname{diam}\Omega_k\le d_0$. For $\Omega\subset\mathbb S^2$, $\Gamma(\Omega)=\{\nu\in\Gamma:B_\nu\cap\Omega\ne\emptyset\}$.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:aggregation:lattice | lemma "Counting caps and row sums" | S136-01.tex lines 387-400 | below the main theorem: yes
+\begin{lemma}[Counting caps and row sums]\citedlabel{st:aggregation:lattice}
+Take the angular data of Definition~\ref{st:aggregation:caps}(K1), (K2) and put $C_L=(1+2/(c_0c_*))^2$. For $\nu\in\Gamma$:
+\begin{enumerate}
+\item[(a)] $\#\{\nu'\in\Gamma:|\nu'-\nu|\le\rho\}\le(1+2\rho/(c_0\delta))^2$ for $\rho>0$; hence $\#\{\nu':r_{\nu\nu'}\le R\}\le C_LR^2$ for $R\ge1$;
+\item[(b)] $\sum_{\nu':R\le r_{\nu\nu'}<S}r_{\nu\nu'}^{-2}\le4C_L(2+\log_2(S/R))$ for $1\le R\le S$;
+\item[(c)] $\sum_{\nu':r_{\nu\nu'}\ge R}r_{\nu\nu'}^{-3}\le8C_LR^{-1}$ for $R\ge1$;
+\item[(d)] with $\sum'$ the sum over $\nu'\ne\nu$ with $r_{\nu\nu'}\ge1$:
+\[
+\textstyle\sum'r_{\nu\nu'}^{-\alpha}\le\dfrac{4C_L}{1-2^{2-\alpha}}\ (\alpha>2),\qquad
+\textstyle\sum'r_{\nu\nu'}^{-2}\le4C_L\bigl(2+\tfrac j2\bigr),\qquad
+\textstyle\sum'r_{\nu\nu'}^{-\alpha}\le\dfrac{4C_L\,2^{2-\alpha}(2\Lambda^{1/2})^{2-\alpha}}{2^{2-\alpha}-1}\ (0\le\alpha<2).
+\]
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:aggregation:bands | definition "Heat bands and companion coefficients" | S136-01.tex lines 1354-1398 | below the main theorem: yes
+\begin{definition}[Heat bands and companion coefficients]\citedlabel{st:aggregation:bands}
+Use a smooth optical slab of Definition~\ref{st:fm136-1:optical-slab}.
+On each section $P=P_{t,s,\omega}$ use the closed form and
+scalar Friedrichs operator $H$ of Lemma~\ref{st:fm136-1:section-energy}
+on complex $L^2(P,dA)$. Set $R=(1+H)^{-1}$ and
+$S_\sigma=e^{-\sigma H}$ for $\sigma>0$ using
+Definition~\ref{st:heat-a:heat-def}, with $S_0=I$.
+For a continuous $\varphi:[0,\infty)\to\mathbb C$ with a finite
+limit at infinity, $\varphi(H)$ means the bounded continuous
+calculus of $R$ in Lemma~\ref{st:heat-a:calculus}, with function
+$r\mapsto\varphi(r^{-1}-1)$ on $(0,1]$ and the given limit at $0$. Fix an integer $N_h\ge2$ and $\mathsf n$, $\mathsf m$ the profiles of \eqref{sc:heat:profile-moments}: $\mathsf n\in C^\infty_c((1,2);\mathbb R)$, $\int\mathsf n=1$, $\int\sigma^k\mathsf n(\sigma)d\sigma=0$ for $0<|k|\le N_h$, $\mathsf m(\sigma)=\mathsf n(\sigma)-\frac14\mathsf n(\sigma/4)$, and $\bar{\mathsf m}(\sigma)=\int_0^\sigma\mathsf m$. For $l,M\in\mathbb Z$ and $\mathsf g\in\{\mathsf m,\mathsf n,\bar{\mathsf m}\}$ put $\mathsf g_l(\sigma)=4^l\mathsf g(4^l\sigma)$, and
+\[
+P_l=\int_0^\infty\mathsf m_l(\sigma)S_\sigma d\sigma,\quad Q_l=\int_0^\infty\mathsf n_l(\sigma)S_\sigma d\sigma,\quad \bar P_l=\int_0^\infty\bar{\mathsf m}_l(\sigma)S_\sigma d\sigma,\quad P_{>M}=I-Q_M,\quad \widetilde P_l=\widetilde p(4^{-l}H),
+\]
+where $\widetilde p(x)=xe^{-x/2}$ for $x\ge0$.
+The three integrals are Bochner integrals applied to sectional $L^2$
+classes. Thus $P_l=p(4^{-l}H)$, $Q_l=q(4^{-l}H)$, $\bar P_l=\bar p(4^{-l}H)$ with $p(x)=\int\mathsf m(\sigma)e^{-\sigma x}d\sigma$, $q(x)=\int\mathsf n(\sigma)e^{-\sigma x}d\sigma$, $\bar p(x)=\int\bar{\mathsf m}(\sigma)e^{-\sigma x}d\sigma$. These act leafwise on functions on $\mathcal M\times\mathbb S^2$.
+
+For coefficients use (K1), (K2) of Definition~\ref{st:aggregation:caps}
+with $l_0=\lfloor j/2\rfloor$, and a datum $h\in L^2(\mathcal A_\Lambda)$
+with $F_h$ from Definition~\ref{st:gp1-s136:spectral}. Let $g$ be
+a Borel complex scalar input on $\mathcal M\times\mathbb S^2$,
+with a Borel representative of its sectional gradient $d_P g$
+where that gradient is used. In applying a heat multiplier, use the
+zero input on sections where the input has infinite $L^2(P)$ norm.
+Define the following coefficients when their indicated face norms
+are finite, using $dt\,dA_{t,s,\omega}$ in those norms.
+For $\nu\in\Gamma$ and $(s,\omega)\in\mathbb R\times\mathbb S^2$ put
+\[
+\begin{aligned}
+ \mu_{\nu,l}[g,h](s,\omega)
+   &=\|\widetilde P_l g(\cdot,\omega)\|_{L^2(\mathcal H_{s,\omega})}
+                         |F_h(s,\omega)|\sqrt{\eta_\nu(\omega)}
+                      &&(l>l_0),\\
+ \mu_{\nu,l_0}[g,h](s,\omega)
+   &=2^{-l_0}\|d_Pg(\cdot,\omega)\|_{L^2(\mathcal H_{s,\omega})}
+                         |F_h(s,\omega)|\sqrt{\eta_\nu(\omega)}.
+\end{aligned}
+\]
+Use $ds\,d\omega$ for the extended $L^2$ norms of the coefficients.
+With the input $g=\mathfrak f_p$ for $p\in\mathbb N_0$,
+write $\mu_{\nu,l}=\mu_{\nu,l}[\mathfrak f_p,h]$.
+Its physical bands are $\mathfrak f_{p,l_0}=Q_{l_0}\mathfrak f_p$
+and $\mathfrak f_{p,l}=P_l\mathfrak f_p$ for $l>l_0$.
+\end{definition}
+
+%% CITED st:a17-full-gradient:background | remark "Background results for the full lapse-gradient correction" | S137-02.tex lines 8-195 | below the main theorem: yes | ONLY the cited items (9), (10) of 12 are copied
+\begin{remark}[Background results for the full lapse-gradient correction]
+\citedlabel{st:a17-full-gradient:background}
+\begin{enumerate}
+%% (items (1)-(8) not copied)
+%% item (9):
+\item Let $(Z,m)$ be $\sigma$-finite, $dm'=\rho\,dm$ for a measurable
+  density $\rho$ and $D^{-1}\le\rho\le D$ $m$-a.e., $D\ge1$.
+  Let $I\subset\mathbb R$ be a bounded time interval with restricted
+  Lebesgue measure $dt$ and $U:Z\times I\to[0,\infty)$ a
+  product-measurable length. The pointwise
+  $L^8_m L^2_t$ and $L^8_{m'} L^2_t$ norms compare in both directions
+  with factor $D^{1/8}$. For a smooth positive definite real metric,
+  raising the index of a measurable covector field is measurable
+  and is a linear isometry on each fiber. Proved in
+  Lemma~\ref{st:fm137-1:density-dual}.
+%% item (10):
+\item Let $B$ be a complete normed additive commutative group,
+  $a:\mathbb N\to B$, and $\ell\in\mathbb R$ with $\ell<1$. If
+  $a_i\ne0$ eventually and $\|a_{i+1}\|/\|a_i\|\to\ell$, then
+  $a$ is summable. Mathlib gives this in
+  \mathlib{summable_of_ratio_test_tendsto_lt_one}. In the real
+  application all $a_i>0$, so $\|a_i\|=a_i$ and $a_i\ne0$ for every $i$.
+  For $0<z<1$ and $J\ge0$ an integer,
+  $\sum_{i=0}^J z^i=(1-z^{J+1})/(1-z)$.
+  For $\sigma>0$ and $b,x\ge0$,
+  $e^{-\sigma x}(1+x)^b\le(1+b/\sigma)^b$.
+  These last two formulas are proved in
+  Lemma~\ref{st:fm137-1:scalar-sums}.
+%% (items (11)-(12) not copied)
+\end{enumerate}
+\end{remark}
+
+%% CITED st:a29-s137:frame | lemma "Retained frame on a physical cut slab" | S137-02.tex lines 605-624 | below the main theorem: yes
+\begin{lemma}[Retained frame on a physical cut slab]
+\citedlabel{st:a29-s137:frame}
+Let $S>0$ and let $[0,S]\times\mathbb R^3$ be a smooth normal
+product with $\mathbf g=-n^2dt^2+g_t$, $n>0$,
+$\operatorname{Ric}(\mathbf g)=0$ and $\operatorname{tr}_{g_t}k=0$.
+Here $Z=n^{-1}\partial_t$ is future unit and
+$k(X,Y)=-\mathbf g(\mathbf D_X Z,Y)$ for spatial $X,Y$.
+Let $u\in C^\infty([0,S]\times\mathbb R^3;\mathbb R)$ with
+$\mathbf g^{-1}(du,du)=0$ and $Zu>0$. Use the spacetime and
+slice Levi-Civita connections $\mathbf D,\nabla$. Put
+$b=(Zu)^{-1}$, $N=-b\nabla u$, $L=Z+N$, $B=Z-N$,
+and use the nonempty section $P=\{u=v\}\cap\Sigma_t$ through
+the point of evaluation. With $X,Y\in TP$, put
+$\chi(X,Y)=\mathbf g(\mathbf D_XL,Y)$, $\kappa(X)=k(N,X)$,
+$\zeta(X)=\mathbf g(\mathbf D_BL,X)/2$,
+$\delta_N=k(N,N)$ and $d=\delta_N-N(\log n)$.
+Then on the closed slab one has the five identities (F) of
+Definition~\ref{st:retained:setting}, and
+$\nabla_NN=-(d_P\log b)^\sharp$.
+\end{lemma}
+
+%% CITED st:main:development | definition "Normalized maximal development" | S208-01.tex lines 219-303 | below the main theorem: yes
+\begin{definition}[Normalized maximal development]
+\citedlabel{st:main:development}
+Let $(\Sigma,g_0,k_0)$ be maximal vacuum initial data as in
+Definition~\ref{def:maximal-data}, with label space $\Sigma$,
+and let $J$ be a forward clock interval. A normalized maximal
+development over $J$ is a record
+$\mathcal D=(\mathcal M,\mathbf g,t,\iota;X)$ with the following fields.
+The notation $(\mathcal M,\mathbf g,t,\iota)$ denotes its underlying
+quadruple when the product projection $X$ is understood.
+\begin{enumerate}
+\item $\mathcal M$ is a Hausdorff second-countable smooth
+four-manifold, possibly with boundary, in the temporal convention of
+Definition~\ref{st:classical-assembly:setting}.
+The smooth time-oriented Lorentzian metric $\mathbf g$ on
+$\mathcal M$ satisfies $\operatorname{Ric}(\mathbf g)=0$ at every
+point, with the ambient curvature convention at included faces.
+\item $t$ is a temporal clock of image $J$ in
+Definition~\ref{st:classical-assembly:setting}. Its named boundary
+identification field is the equality
+\[
+ \partial\mathcal M
+  =\bigcup_{s\in\operatorname{Ends}(J)} t^{-1}(\{s\}).
+\]
+The right side is a subset of $\mathcal M$ with endpoints in the sense of
+Definition~\ref{st:zp-s208:intervals}.
+For every $s\in J$, the full level $\Sigma_s$ is Cauchy in the
+sense of the temporal spacetime definition.
+\item For every $s\in J$, the leaf distance $d_{g_s}$ of
+Proposition~\ref{st:geometry:riemannian-distance}, using finite
+piecewise $C^1$ paths and Lebesgue length, is complete and
+$\operatorname{tr}_{g_s}k_s=0$ pointwise. Completeness is read on
+each connected component, and (6) makes the leaf connected.
+\item $\iota:\Sigma\to\mathcal M$ is a smooth embedding with
+image $j_0(\Sigma_0)$. Write $\iota_0:\Sigma\to\Sigma_0$
+for its corestriction, so $j_0\circ\iota_0=\iota$.
+Under $\iota_0$ the pullbacks of the induced metric $g_0^{\rm leaf}$
+and second form $k_0^{\rm leaf}$ are $g_0$ and $k_0$.
+\item For every $s\in J$ and $\varepsilon>0$ there is a compact
+$K\subseteq\Sigma_s$ such that $|n(j_s(p))-1|<\varepsilon$ for every
+$p\in\Sigma_s\setminus K$.
+\item The normal product field is a parametrization
+$X:J\times\Sigma\to\mathcal M$ of
+Definition~\ref{st:classical-assembly:setting} satisfying
+$X(0,x)=\iota(x)$ for every $x\in\Sigma$.
+Write $P=\mathrm{pr}_2\circ X^{-1}:\mathcal M\to\Sigma$.
+The first projection of $X^{-1}$ is $\bar t$ by the clock
+identity. Hence the smooth corestriction $X_s:\Sigma\to\Sigma_s$
+has inverse $P\circ j_s$, since
+\[
+ P(j_s(X_s(x)))=x,\qquad
+ X^{-1}(j_s(p))=(s,P(j_s(p)))\quad(p:\Sigma_s).
+\]
+In particular $X_0=\iota_0$.
+Differentiating $X_s^{\rm amb}=j_s\circ X_s$ gives
+$dX_s^{\rm amb}=dj_s\circ dX_s$.
+The left side is injective, so $dX_s$ is injective, and both
+spaces for $dX_s$ have dimension three. Hence $dX_s$ is invertible.
+Lemma~\ref{st:fm205-1:chart-inverse}, applied in the boundaryless
+leaf and label charts, gives a smooth local inverse at each image
+point. Each local inverse equals the restriction of the global
+set-theoretic inverse by bijectivity.
+\end{enumerate}
+The development is smooth if $t$ is smooth. Given a forward clock
+interval $J'\subseteq J$, its initial-labelled restriction is the
+record on $\{p\in\mathcal M:t(p)\in J'\}$ with the induced
+smooth cut structure, induced metric and clock, the corestriction
+of $\iota$, and the restriction and corestriction of $X$.
+Here the cut structure is that of
+Lemma~\ref{st:finite-P1:cauchy-restriction}. Each interval has
+the ordered witnesses zero and its positive time, and fields
+(1),(2),(6) give the ambient temporal, Cauchy and normal data
+with real clock. In particular $-\operatorname{grad}_{\mathbf g}t$
+is future timelike by the cone test and $\Sigma$ is smooth
+and boundaryless by Definition~\ref{def:maximal-data}.
+The inclusion of time subtypes preserves that
+clock, so $X$ sends $J'\times\Sigma$ into the cut.
+An isomorphism to a development
+$(\mathcal M',\mathbf g',t',\iota')$ on the same interval and
+with the same labelled datum is a smooth diffeomorphism
+$\Psi:\mathcal M\to\mathcal M'$ satisfying
+\[
+ \Psi^*\mathbf g'=\mathbf g,\qquad t'\circ\Psi=t,\qquad
+ \Psi\circ\iota=\iota'.
+\]
+\end{definition}
+
+%% CITED st:main:normal-product | lemma "Normal product of a smooth development" | S208-01.tex lines 706-731 | below the main theorem: yes
+\begin{lemma}[Normal product of a smooth development]
+\citedlabel{st:main:normal-product}
+Let $(\Sigma,g_0,k_0)$ be maximal vacuum initial data and $J$ a
+forward clock interval. Let $(\mathcal M,\mathbf g,t)$ be a temporal
+spacetime of clock image $J$ with smooth clock and smooth
+time-oriented vacuum metric, with every full leaf Cauchy. Assume
+for every $s\in J$ that $g_s$ is complete on each component,
+$\operatorname{tr}_{g_s}k_s=0$, and for each $\varepsilon>0$ there
+is a compact $K\subseteq\Sigma_s$ with $|n\circ j_s-1|<\varepsilon$ on
+$\Sigma_s\setminus K$. Let $\iota:\Sigma\to\mathcal M$ be a
+smooth embedding onto $j_0(\Sigma_0)$ whose corestriction
+$\iota_0:\Sigma\to\Sigma_0$ pulls back the metric and second
+form to $g_0,k_0$, respectively. Write $\bar t$ for the
+$J$-valued clock. For each $p\in\mathcal M$, $V=nT$ has a unique
+maximal orbit $\gamma_p:J\to\mathcal M$ solving
+$\gamma_p'(s)=V(\gamma_p(s))$, $\gamma_p(\bar t(p))=p$, with the
+within-derivative at each attained end. The map
+$X(s,x)=\gamma_{\iota(x)}(s)$ is a smooth diffeomorphism
+$J\times\Sigma\to\mathcal M$, including the caps, with
+\[
+ \partial_sX=V\circ X,\qquad
+ t\circ X=\rho_J\circ\mathrm{pr}_1,\qquad
+ j_0\circ X_0=\iota .
+\]
+It is the unique normal product of the quadruple.
+\end{lemma}

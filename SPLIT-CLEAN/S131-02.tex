@@ -1,0 +1,2688 @@
+%% SPLIT-CLEAN S131-02 | file 2 of 2 of section 107 "Derivatives of the error and the initial cap estimates" (Part 7) | holds subsection 107.5 "Expansion and symbol estimates on the fixed faces"; subsection 107.6 "Inputs on the prepared prefix"; subsection 107.7 "A flat vacuum test of the transported shear source"; 4 more subsections; subsection 107.12 "The initial value of the two traveling shears"; subsection 107.13 "Screen concentration with the prescribed linearized core shear" | begins with a new subsection
+%% SPLIT-CLEAN results: 20 statements, definitions and remarks (20 below the main theorem); 7 of them are cited from other files, by this many files: st:error:physical-symbol:transport (6), st:fm131-1:density-pullback (2), st:error:physical-symbol:background (1), st:xb-131:lp-products (1), st:xb-131:parameter-integrals (1), st:fm131-1:cap-area (1), st:fm131-1:open-density (1)
+%% SPLIT-CLEAN text: lines 5-1497 of this file = work/chunks/S131.tex lines 1825-3317
+%% SPLIT-CLEAN context: lines 1503-2688 of this file, after \endinput (not part of the text): 27 statements and definitions cited above from other files, copied without proofs | generated 2026-12-13 19:04 by work/splitclean.py | do not edit here
+\subsection{Expansion and symbol estimates on the fixed faces}
+\label{st:error:physical-symbol:section}
+
+\begin{remark}[Background results]\label{st:error:physical-symbol:background}
+\begin{enumerate}
+\item Let $M$ be a smooth manifold of dimension $m\ge2$,
+$U\subset M$ open, and $v:U\to\mathbb R$ smooth with $dv\ne0$
+everywhere on $U$. Lemma~\ref{st:coarea:foliation-chart} with $k=1$
+gives adapted coordinates $(v,y)$ and shows that each level
+$P_z=v^{-1}(z)$ is empty or an embedded hypersurface with
+$T_xP_z=\ker dv_x$ and coordinates $y$ on each nonempty chart
+intersection. Pullback and substitution for Riemannian area
+under a smooth diffeomorphism of positive-dimensional manifolds
+are given by Lemma~\ref{st:fm131-1:density-pullback}.
+
+\item On an open real normed-space domain, if $c,d$ have
+Fr\'echet derivatives $C,D$ at $x$ into $\mathbb R$ or $\mathbb C$
+as a real normed algebra, then $D(cd)_x=c(x)D+d(x)C$ by
+\mathlib{HasFDerivAt.mul}. Sums and finite coordinate arrays
+use \mathlib{HasFDerivAt.add} and \mathlib{HasFDerivAt.prodMk}.
+If $f$ has derivative $F$ at $x$ and $g$ has derivative $G$ at
+$f(x)$, then $D(g\circ f)_x=G\circ F$ by
+\mathlib{HasFDerivAt.comp}. See item (22) for derivatives within a set.
+
+For $a,b\in\mathbb R$, put $J=[\min(a,b),\max(a,b)]$. For
+$f,f':\mathbb R\to E$ into a real Banach space, assume $f'$ is
+interval integrable for Lebesgue measure between $a$ and $b$.
+If $f$ has derivative $f'(s)$ at every $s\in J$, then
+$\int_a^b f'=f(b)-f(a)$ by\newline
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt}.
+The same identity holds if $f$ is continuous on $J$ and has
+derivative $f'(s)$ within $(s,\infty)$ at every interior $s$,
+by\newline \mathlib{intervalIntegral.integral_eq_sub_of_hasDeriv_right}.
+A continuous function on $J$ is interval integrable by
+\mathlib{ContinuousOn.intervalIntegrable}, including when $a=b$.
+For the primitive $u\mapsto\int_a^u f$, the derivative at $b$
+is $f(b)$ if $f$ is interval integrable from $a$ to $b$,
+strongly measurable on a neighborhood of $b$ and continuous
+at $b$, by \mathlib{intervalIntegral.integral_hasDerivAt_right}.
+For a continuous coefficient on a compact real interval
+extend by constant endpoint values to apply this rule.
+The derivative of the real exponential is itself, by
+\mathlib{Real.hasDerivAt_exp}. The derivative of $s\mapsto s^q$
+at $s\in\mathbb R$ is $qs^{q-1}$ for $s\ne0$ or $1\le q$, by
+\mathlib{Real.hasDerivAt_rpow_const}, in particular for $s>0$.
+For finite index sets $I,J$ and real or complex matrices of
+sizes $I\times J$ and $J\times I$, respectively,
+$\operatorname{tr}(UV)=\operatorname{tr}(VU)$ by
+\mathlib{Matrix.trace_mul_comm}.
+
+\item Write $\int^+$ for the extended nonnegative integral.
+For measured spaces $(X,\mu)$ and $(Y,\nu)$, let
+$F:X\times Y\to[0,\infty]$. If $F$ is jointly measurable and $\nu$
+is s-finite (a countable sum of finite measures, in particular
+if $\nu$ is $\sigma$-finite), the map
+$x\mapsto\int_Y F(x,y)\,d\nu(y)$ is measurable by
+\mathlib{Measurable.lintegral_prod_right'}. The other order
+requires s-finiteness of $\mu$ and uses
+\mathlib{Measurable.lintegral_prod_left'}. For $F$ measurable almost
+everywhere for $\mu\times\nu$, its extended integral equals the
+$x$-outer iterated integral when $\nu$ is s-finite, by
+\mathlib{MeasureTheory.lintegral_prod}. It also equals the
+$y$-outer integral if both measures are s-finite, by
+\mathlib{MeasureTheory.lintegral_prod_symm}.
+Pointwise $F\le G$ implies the corresponding extended integral
+inequality by \mathlib{MeasureTheory.lintegral_mono}. In particular
+$0\le w\le C<\infty$ gives $wF\le wG\le CG$. For measurable
+$A$, the extended integral on $A$ equals the integral of the
+indicator-restricted function by \mathlib{MeasureTheory.lintegral_indicator}.
+Apply monotonicity to $1_AF\le F$ to bound the restricted integral.
+
+\item On any measure space, for $r,s>1$ with $1/r+1/s=1$ and
+$F,G:X\to[0,\infty]$ measurable almost everywhere,
+\[
+ \int^+ FG\,d\mu\le
+ \left(\int^+ F^r\,d\mu\right)^{1/r}
+ \left(\int^+ G^s\,d\mu\right)^{1/s}.
+\]
+This is \mathlib{ENNReal.lintegral_mul_le_Lp_mul_Lq}.
+In particular the Cauchy--Schwarz bound holds in the extended
+order at $(r,s)=(2,2)$. The finite $L^2$ product and triangle
+estimates, including $L^4\cdot L^4$ into $L^2$, are in
+Lemma~\ref{st:xb-131:lp-products}.
+
+\item On an open subset $U$ of a smooth Riemannian manifold of
+dimension at least two, let $v:U\to\mathbb R$ be smooth with
+$dv\ne0$ everywhere. For Borel $F:U\to[0,\infty]$,
+Theorem~\ref{sc:coarea:regular-level}(i) gives
+\[
+ \int_U F\,d\mu_g
+  =\int_{\mathbb R}\int_{v^{-1}(z)}
+         F|\nabla v|_g^{-1}\,dA_z\,dz,
+\]
+where $dA_z$ is the induced metric measure and the inner integral
+is Borel in $z$. In the azimuth-height chart on the unit sphere
+the induced area is $d\varphi\,dz$, and a chordal cap of radius
+$0<\delta\le2$ has area $\pi\delta^2$ with null boundary, by
+Lemma~\ref{st:fm131-1:cap-area} and its area computation.
+
+\item For open $U\subset\mathbb R^3$, smooth compactly supported
+complex functions in $U$ are dense in $L^2(U)$ for restricted
+Borel Lebesgue measure, by Lemma~\ref{st:fm131-1:open-density}.
+On an arbitrary measured space and into a pseudometrizable
+Borel target, an a.e.\ strongly measurable $f$ has a measurable
+representative $f^\sharp$ with $f=f^\sharp$ a.e., by\newline
+\mathlib{MeasureTheory.AEStronglyMeasurable.measurable_mk} and
+\newline
+\mathlib{MeasureTheory.AEStronglyMeasurable.ae_eq_mk}.
+For a finite-exponent real or complex $L^p$ element the hypothesis
+follows from \mathlib{MeasureTheory.Lp.memLp} and\newline
+\mathlib{MeasureTheory.MemLp.aestronglyMeasurable}.
+For a Bochner integrable $F:X\times Y\to E$ into a real normed
+space and two s-finite measures, the product integral equals both
+iterated integrals, by \mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm}.
+For a sequence of measurable $F_j:X\to[0,\infty]$, Fatou's
+inequality is $\int^+\liminf_j F_j\le\liminf_j\int^+F_j$, by
+\mathlib{MeasureTheory.lintegral_liminf_le} at the countably
+generated filter $j\to\infty$.
+
+\item Let $U$ be a neighborhood of $x$ in a finite-dimensional
+real normed space. Then\newline
+\mathlib{exists_contDiff_tsupport_subset} gives a real smooth
+function of compact support contained in $U$,
+with values in $[0,1]$ and value one at $x$ (take order $\infty$).
+Apply it to any point of a nonempty open time interval to
+obtain a nonzero test supported in the interval.
+For differentiation of a Euclidean parameter integral with a
+uniform integrable bound at each derivative order, use
+Lemma~\ref{st:xb-131:parameter-integrals}. The jointly smooth
+pullback of area by a smooth family of diffeomorphisms of
+regular sections is in Lemma~\ref{st:fm131-1:density-pullback}.
+
+\item A weakly locally compact, $\sigma$-compact space has compact
+sets $K_j$ with $K_j\subset K_{j+1}$ and $\bigcup_jK_j=X$, by
+\mathlib{CompactExhaustion.choice}, \mathlib{CompactExhaustion.isCompact},
+\mathlib{CompactExhaustion.subset_succ} and \mathlib{CompactExhaustion.iUnion_eq}.
+A second countable finite-dimensional smooth manifold has these
+instances by \mathlib{ChartedSpace.locallyCompactSpace} on its
+Euclidean model and
+\mathlib{sigmaCompactSpace_of_locallyCompact_secondCountable}.
+For measurable $F_j:X\to[0,\infty]$ increasing at every point,
+$\int^+\sup_j F_j=\sup_j\int^+F_j$ by
+\mathlib{MeasureTheory.lintegral_iSup}. The triangle inequality
+for fiber integrals with a countable measurable orthonormal
+trivialization cover and integrable $L^2$ slice norms is
+Lemma~\ref{st:fm131-1:fiber-integral}, with the a.e.\ absolute
+fiber integrability specified there. For $0\le x<1$,
+$\exp x\le 1/(1-x)$ by \mathlib{Real.exp_bound_div_one_sub_of_interval}.
+
+\item For a smooth metric and its Levi--Civita connection on
+an open chart, the Christoffel coefficients and restriction of
+the connection are given by Theorem~\ref{sc:geometry:levi-civita}
+and \eqref{sc:geometry:christoffel}. The curvature components
+of Lemma~\ref{st:geometry:curvature-tensor} are
+$R(\partial_\mu,\partial_\nu)\partial_\sigma
+ =\sum_\rho R^\rho{}_{\sigma\mu\nu}\partial_\rho$.
+Tracing $X\mapsto R(X,\partial_\nu)\partial_\sigma$
+in Definition~\ref{st:geometry:ricci-def} gives
+$\operatorname{Ric}(\partial_\nu,\partial_\sigma)
+ =\sum_\rho R^\rho{}_{\sigma\rho\nu}$.
+The scalar Hessian of Definition~\ref{st:geometry:tensor-derivative}
+in those coordinates is
+\[
+ (\mathbf D^2u)_{\mu\nu}
+   =\partial_\mu\partial_\nu u
+       -\sum_\rho\Gamma^\rho_{\mu\nu}\partial_\rho u.
+\]
+Here $\mu$ is the new first derivative slot and the correction
+in the $\nu$ slot evaluates
+$D_{\partial_\mu}\partial_\nu=\sum_\rho\Gamma^\rho_{\mu\nu}\partial_\rho$.
+
+\item For a complex bilinear form on the complexification of a
+finite-dimensional real inner-product space, the square root of
+the sum of squared moduli in a real orthonormal basis is
+independent of that basis by Lemma~\ref{st:fm131-1:matrix-norm}.
+If $E$ is a real or complex inner-product space and $K\subset E$
+is a linear subspace with an orthogonal projection
+(the instance $K.\mathrm{HasOrthogonalProjection}$), the
+operator norm of the projection $E\to K$ is at most one by
+\mathlib{Submodule.orthogonalProjectionOnto_norm_le}.
+
+\item Polar integration in $\mathbb R^3$ uses $dk=r^2dr\,d\sigma$,
+where $\sigma$ is the induced sphere measure of mass $4\pi$.
+Proposition~\ref{sc:coarea:polar} gives both orders with Borel
+inner integrals for nonnegative Borel input.
+For a finite-dimensional real normed space with its Borel
+sets and additive Haar measure $\mu$, let $A$ be Borel and
+$f$ injective on $A$, with within derivative $D_x$ at each $x\in A$.
+For every $g$ into $[0,\infty]$,
+\[
+ \int_{f(A)}^+ g\,d\mu=\int_A^+ |\det D_x|\,g(f(x))\,d\mu(x)
+\]
+by\newline \mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul}.
+The same formula with Bochner integrals and scalar multiplication
+holds for $g$ into a real normed space by\newline
+\mathlib{MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul}.
+For $f(x)=\lambda x$ on $\mathbb R^d$, $\lambda>0$, the global
+linear derivative $\lambda I$ restricts to each $A$, is injective
+and has determinant $\lambda^d$.
+
+For a sequence $F_j$ into a real normed space on a measured
+space, assume each $F_j$ is a.e.\ strongly measurable, that
+$\|F_j\|\le B$ a.e.\ for each $j$ for one integrable real $B$,
+and that $F_j\to F$ a.e.\ in norm. Then
+$\int F_j\to\int F$ by\newline
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+For a Banach $E$, bounded continuous $E$-valued maps on a
+topological domain form a complete space in the uniform metric
+by \mathlib{BoundedContinuousFunction.instCompleteSpace}.
+On a compact domain all continuous maps are bounded by
+\mathlib{ContinuousMap.equivBoundedOfCompact}, which keeps
+the same function, hence the same uniform metric. This applies
+to $[0,S]$ for $S\ge0$, including $S=0$. Continuous linear maps
+between normed spaces over $\mathbb R$ or $\mathbb C$ with complete
+target form a complete normed space with the operator norm by
+\mathlib{ContinuousLinearMap.instCompleteSpace}.
+
+\item If $a\le b$ are real and $f$ is real and continuous on
+$[a,b]$, the image contains $[f(a),f(b)]$ by
+\mathlib{intermediate_value_Icc} and $[f(b),f(a)]$ by
+\mathlib{intermediate_value_Icc'}. If the endpoint values have
+opposite strict signs, one of these intervals contains zero and
+no endpoint maps to zero, so a zero lies in $(a,b)$.
+A nonempty open set has positive measure for a measure with
+the instance $\mathrm{IsOpenPosMeasure}$ by \mathlib{IsOpen.measure_pos}.
+Borel Euclidean volume is additive Haar measure by
+\mathlib{instIsAddHaarMeasureVolume}, so it has this instance by
+\newline
+\mathlib{MeasureTheory.Measure.IsAddHaarMeasure.toIsOpenPosMeasure}.
+
+\item For $0<r<1$, the series $\sum_{n\ge0}r^n$ is summable by
+\mathlib{summable_geometric_of_norm_lt_one} and has sum $(1-r)^{-1}$
+by \mathlib{tsum_geometric_of_norm_lt_one}, since $\|r\|=r$.
+The shift $n\mapsto n+1$ is injective, so the shifted series
+is summable by \mathlib{Summable.comp_injective}. By
+\mathlib{tsum_eq_zero_add'} its sum is $(1-r)^{-1}-1=r/(1-r)$.
+For Borel $A\subset\mathbb R$, an injection $f$ on $A$ with
+within derivative $f'(u)$ at every $u\in A$ satisfies
+\[
+ \int_{f(A)}^+ g(s)\,ds=\int_A^+ |f'(u)|g(f(u))\,du
+\]
+for every $g:\mathbb R\to[0,\infty]$, by\newline
+\mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_deriv_mul}.
+In particular $u\mapsto au$ with $a>0$ is injective with
+constant derivative $a$, giving the weight $a$. The real
+smooth cutoff between nested concentric open cubes with the
+inner closure in the outer cube is in
+Lemma~\ref{st:fm131-1:cube-cutoff}.
+
+\item In a measurable additive space with measurable addition
+and an additive left invariant measure $\mu$, each left
+translation preserves $\mu$ by
+\mathlib{MeasureTheory.measurePreserving_add_left}. This applies
+to Euclidean Borel Lebesgue measure. A real linear isometric
+equivalence between finite-dimensional real inner-product
+spaces with Borel sets preserves their canonical volume
+measures by \mathlib{LinearIsometryEquiv.measurePreserving}.
+For complex $p\in L^2(\mathbb R^3)$ the dual norm formula using
+$C^\infty_c$ tests of norm at most one is proved in
+Lemma~\ref{st:fm131-1:smooth-duality}.
+
+\item For the spatial normalization
+$\widehat v(k)=(2\pi)^{-3}\int e^{-ik\cdot x}v(x)\,dx$, inversion
+on Schwartz functions has kernel $e^{ik\cdot x}$, the transform
+preserves the Schwartz class, and
+$\widehat{\partial_a v}=ik_a\widehat v$. Plancherel has
+$\|v\|_2=(2\pi)^{3/2}\|\widehat v\|_2$. With either sign, synthesis
+on $L^1\cap L^2$ has $L^2$ norm $(2\pi)^{3/2}$ times the input norm.
+These conventions and facts, also valid entrywise with square-sum
+norms, are proved in Lemma~\ref{st:fm131-1:fourier-scaling}.
+
+\item A smooth complex function $v$ supported in the closed
+unit ball of $\mathbb R^3$ satisfies
+$\|v\|_2\le2\|\partial_1 v\|_2$ for Lebesgue measure, by
+Lemma~\ref{st:fm131-1:supported-line}. The lemma includes finite
+arrays with the square-sum norm. Every derivative of such an
+array is zero on the open complement of the ball because each
+entry is identically zero there, so the lemma applies to the
+derivative array as well.
+
+\item For $S\ge0$ let $f:[0,S]\to L^2(\mathbb R^3;\mathbb C)$
+be norm-continuous. With Borel Lebesgue measure on the spatial
+factor, Lemma~\ref{st:fourier:continuous-slices} on the compact
+metric domain $K=[0,S]$ gives a jointly Borel $F$ with
+$[F(t,\cdot)]=f(t)$ for every $t$. Both time and spatial Borel
+Lebesgue measures are $\sigma$-finite, so Tonelli from item (3)
+applied to the Borel $|F|^2$ gives spacetime squared norm
+$\int_{[0,S]}\|f(t)\|_2^2\,dt$. This is finite since the norm
+is continuous on the compact interval. At $S=0$ the product
+has time measure zero and the representative still represents
+the sole time slice.
+
+\item For real $v$, $|e^{iv}-1|\le |v|$. For
+$a\in C_c^2((1,2);\mathbb C)$, extended by zero to $\mathbb R$,
+and $\theta\in\mathbb R\setminus\{0\}$, the oriented Lebesgue
+interval integral satisfies
+\[
+ \int_1^2 e^{ir\theta}a(r)\,dr
+     =(i\theta)^{-2}\int_1^2 e^{ir\theta}a''(r)\,dr .
+\]
+These identities and the entrywise version of the second are
+proved in Lemma~\ref{st:xb-131:oscillatory-calculus}.
+
+\item For $a\in C_c^\infty(\mathbb R^2;\mathbb C)$, write
+$\check a(y)=\int e^{i\eta\cdot y}a(\eta)\,d\eta$.
+This is Schwartz, $\|\check a\|_2=2\pi\|a\|_2$, and syntheses
+from disjoint supports are orthogonal by
+Lemma~\ref{st:fm131-1:fourier-scaling}. For bounded continuous
+$f:[0,\infty)\to\mathbb C$ and $s>0$, the flat spectral multiplier
+on $\check a$ has density $f(s|\eta|^2)a(\eta)$ by
+Lemma~\ref{st:fm131-1:flat-multiplier}. Its definition uses a
+continuous compactly supported profile on $[0,\infty)$ agreeing
+with $f(s\,\cdot)$ on $\{|\eta|^2:\eta\in\operatorname{supp}a\}$,
+with the real and imaginary parts applied separately in the
+resolvent calculus of that lemma.
+For $D>0$, use item (11) in dimension two with the positive
+dilation $y=v/D$, whose determinant is $D^{-2}$, giving
+$dy=D^{-2}\,dv$.
+
+\item For a finite-dimensional normed space over $\mathbb R$
+or $\mathbb C$, completeness is\newline
+\mathlib{FiniteDimensional.completeSpace}.
+Such a space is proper by \mathlib{FiniteDimensional.proper}
+since the scalar field is locally compact. It is second
+countable by\newline
+\mathlib{secondCountable_of_proper}. Linear maps
+from it into a normed space over the same field are continuous by\newline
+\mathlib{LinearMap.continuous_of_finiteDimensional}.
+Measurable functions into a second countable pseudometrizable
+space with measurable open sets are strongly measurable by
+\mathlib{Measurable.stronglyMeasurable}.
+For a real normed target, Bochner integrability is a.e.\ strong
+measurability and finiteness of the extended integral of the
+norm, by \mathlib{MeasureTheory.Integrable} and
+\mathlib{MeasureTheory.hasFiniteIntegral_iff_enorm}.
+The Bochner integral is additive for integrable summands by
+\mathlib{MeasureTheory.integral_add} and real or complex
+homogeneous on the corresponding normed spaces by
+\mathlib{MeasureTheory.integral_smul}. Almost-everywhere
+equality preserves integrability by \mathlib{MeasureTheory.Integrable.congr}
+and the value by \mathlib{MeasureTheory.integral_congr_ae}.
+For a continuous real linear map between real Banach spaces
+and an integrable input, it commutes with the integral by
+\mathlib{ContinuousLinearMap.integral_comp_comm}.
+The bound $\|\int F\|\le\int\|F\|$ follows from\newline
+\mathlib{MeasureTheory.norm_integral_le_integral_norm}.
+
+\item In a proper pseudometric space,
+\mathlib{ProperSpace.isCompact_closedBall} gives compact closed
+balls and \mathlib{isCompact_sphere} gives compact spheres.
+In particular this covers
+Euclidean spaces by item (20) and nonempty bounded closed
+real intervals as closed balls. Two compact sets have compact
+product by \mathlib{IsCompact.prod}, so finite products are
+compact by induction. If $K$ is compact and a map $f$ into
+a normed additive group is continuous on $K$, there is $C\in\mathbb R$
+with $\|f(x)\|\le C$ for all $x\in K$ by\newline
+\mathlib{IsCompact.exists_bound_of_continuousOn}.
+For real $a,b$, Borel Lebesgue measure of $[a,b]$ is
+$\max(0,b-a)$ by \mathlib{Real.volume_Icc}, so
+$\{r\}=[r,r]$ has measure zero.
+
+\item A convex set in a real normed space with nonempty interior
+has unique within Fr\'echet derivatives by \mathlib{uniqueDiffOn_convex}.
+On a set $A$ with unique within derivatives and for $m\in\mathbb N$,
+$\operatorname{ContDiffOn}(m+1)$ holds exactly when the function
+is differentiable within $A$ on $A$ and its within derivative
+is $\operatorname{ContDiffOn}(m)$ on $A$, by
+\mathlib{contDiffOn_succ_iff_fderivWithin} at finite order.
+Restriction to a subset uses \mathlib{ContDiffOn.mono}.
+If $B$ is a neighborhood of $x$ within $A$, $A$ has unique
+within derivatives at $x$ and the function is differentiable
+within $B$ at $x$, the derivatives within $A$ and $B$ agree
+by \mathlib{fderivWithin_of_mem_nhdsWithin}.
+If each $x\in A$ has an open neighborhood $V$ such that
+$f$ is $\operatorname{ContDiffOn}(m)$ on $A\cap V$, it has
+that regularity on $A$ by \mathlib{contDiffOn_of_locally_contDiffOn}.
+The within chain rule \mathlib{HasFDerivWithinAt.comp} uses
+derivatives of $f$ within $A$ at $x$ and $g$ within $B$ at $f(x)$
+with $f(A)\subset B$. The product and sum rules of item (2)
+on a common set use \mathlib{HasFDerivWithinAt.mul},
+\mathlib{HasFDerivWithinAt.add} and \mathlib{HasFDerivWithinAt.prodMk}.
+If $f$ has real within derivative $L$ into $\mathbb C$, the
+within derivative of $\exp(f)$ is $\exp(f(x))L$ by
+\mathlib{HasFDerivWithinAt.cexp}; the unrestricted version is
+\mathlib{HasFDerivAt.cexp}. For real $s$, $|\exp(is)|=1$ by
+\mathlib{Complex.norm_exp_ofReal_mul_I}.
+If a real coefficient is $\operatorname{ContDiffOn}(m)$ on $A$
+and is nonzero at every point of $A$, its reciprocal is
+$\operatorname{ContDiffOn}(m)$ on $A$ by \mathlib{ContDiffOn.inv}.
+\end{enumerate}
+\end{remark}
+\uses{The cited text statements and mathlib declarations in each item.
+For (15) and (19), Definition~\ref{st:fourier:conventions}(1)--(3)
+(classes, supports and Schwartz bounds),
+Remark~\ref{st:fourier:background}(\ref{bg:001:3}) (volume on compact sets),
+Lemmas~\ref{st:fm131-1:fourier-scaling} (spatial and unitary transforms)
+and~\ref{st:fm131-1:flat-multiplier} (multiplier on classes).}
+\begin{proof}[Verification of the Fourier conventions in (15) and (19)]
+Use Borel volume, write $[h]$ for an $L^2$ class and put $c=2\pi$.
+In (15) take $d=3$ in Lemma~\ref{st:fm131-1:fourier-scaling}, with
+target $\mathbb C$ or a finite complex array with the square-sum
+norm, including real entries by $u\mapsto u+i0$. The forward
+integral has factor $c^{-3}$. The formula
+$\widehat{\partial_j v}(k)=ik_j\widehat v(k)$ for $1\le j\le3$
+and inversion by $S_+$ hold pointwise on Schwartz functions.
+In the Plancherel formula the transform of $V\in L^2$ means the
+bounded complex-linear extension $\mathcal A V$. The lemma gives
+\[
+ \|V\|_2=c^{3/2}\|\mathcal A V\|_2,\qquad
+ \mathcal A[v]=[\widehat v]\quad(v\in L^1\cap L^2).
+\]
+For $a\in L^1\cap L^2$ both $S_\pm a$ are absolutely defined at every
+point, continuous and of norm $c^{3/2}\|a\|_2$ in $L^2$.
+
+In (19) set $K=\operatorname{supp}a$. Each
+$\eta^\beta D^\alpha a(\eta)$ is continuous and vanishes off $K$,
+since $a$ is zero on the open complement. Item (21) bounds it on
+the compact set $K$, so $a$ is Schwartz by
+Definition~\ref{st:fourier:conventions}(3). In particular $|a|\le B$
+for some finite $B\ge0$. For $p=1,2$,
+$\int |a|^p\le B^p\operatorname{vol}(K)<\infty$ by
+Remark~\ref{st:fourier:background}(\ref{bg:001:3}) on the Euclidean
+plane, also when $K$ is empty. The essential support lies in $K$
+by Definition~\ref{st:fourier:conventions}(2). Thus for $d=2$,
+$E=\mathbb C$, Lemma~\ref{st:fm131-1:fourier-scaling} gives
+Schwartz $\check a=S_+a$, norm factor $c^{2/2}=2\pi$ and orthogonality
+for two such inputs of disjoint supports with this same positive sign.
+
+For the given bounded continuous $f$ and $s>0$ the Borel density
+$b(\eta)=f(s|\eta|^2)a(\eta)$ satisfies $|b|\le\|f\|_\infty |a|$,
+so both $a,b$ lie in $L^1\cap L^2$. The unitary transform used
+in the multiplier calculation therefore satisfies
+\[
+ \mathcal F[\check h]=[\,\xi\mapsto c^2h(c\xi)\,]\quad(h=a,b).
+\]
+The multiplier argument at $\eta=c\xi$ is $s c^2|\xi|^2$.
+Thus the density assertion in (19) is the class identity
+$f(sA)[\check a]=[\check b]$ of Lemma~\ref{st:fm131-1:flat-multiplier}
+for the Euclidean scalar generator $A=-\Delta$ on this complex $L^2$.
+\end{proof}
+
+\begin{lemma}[Finite product and fiber norm inequalities]
+\label{st:xb-131:lp-products}
+Let $(X,\mu)$ be a measured space, and for measurable
+$U:X\to[0,\infty)$ and $p=2,4$ write
+$\|U\|_p=(\int^+ U^p\,d\mu)^{1/p}$, with the finite values
+identified with real numbers. Then for measurable
+$U,V:X\to[0,\infty)$ the following hold.
+\begin{enumerate}
+\item[(i)] If $\|U\|_2,\|V\|_2<\infty$, then
+$\int^+ UV\,d\mu\le\|U\|_2\|V\|_2$.
+\item[(ii)] If $\|U\|_4,\|V\|_4<\infty$, then
+$\|UV\|_2\le\|U\|_4\|V\|_4$.
+\item[(iii)] If $W:X\to[0,\infty)$ is measurable,
+$W\le U+V$ and $U,V$ have finite $L^2$ norms, then
+$\|W\|_2\le\|U\|_2+\|V\|_2$. In particular this applies
+to the norm of the sum of two measurable sections in a
+finite-rank Euclidean or Hermitian bundle with a countable
+measurable orthonormal trivialization cover, with $U,V$
+the norms of the summands.
+\end{enumerate}
+\end{lemma}
+\uses{\mathlib{ENNReal.lintegral_mul_le_Lp_mul_Lq} (H\"older);\newline
+\mathlib{ENNReal.ofReal_mul} and \mathlib{ENNReal.ofReal_pow}
+(nonnegative real products and powers);\newline
+\mathlib{ENNReal.toReal_rpow} and \mathlib{ENNReal.toReal_mul}
+(finite powers and products);\newline
+\mathlib{MeasureTheory.lintegral_mono} (order);
+\mathlib{MeasureTheory.eLpNorm_add_le} (scalar triangle);
+\newline\mathlib{MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal}
+(scalar $L^2$ formula);\newline
+\mathlib{Measurable.stronglyMeasurable} (real measurable functions).}
+\begin{proof}
+Apply extended H\"older with both exponents equal to $2$,
+which are conjugate since $1/2+1/2=1$. The nonnegative
+real functions give measurable extended nonnegative functions
+via $\mathrm{ofReal}$, which preserves their products and
+integer powers by the two cited coercion rules.
+For (i), take $F=U$, $G=V$ to give the stated
+bound, with finite right side. For (ii), take $F=U^2$, $G=V^2$,
+which are measurable by continuity of real squaring. This gives
+\[
+ \int^+(UV)^2\,d\mu=\int^+U^2V^2\,d\mu
+ \le \left(\int^+ U^4\,d\mu\right)^{1/2}
+      \left(\int^+ V^4\,d\mu\right)^{1/2}<\infty .
+\]
+Take finite values and then real square roots. The right side
+becomes $(\int^+U^4)^{1/4}(\int^+V^4)^{1/4}$, proving (ii).
+
+For (iii), $U,V,U+V,W$ are measurable real functions, hence
+strongly measurable because the real line has its second
+countable metric topology and its Borel sets. At exponent
+$2\ne0,\infty$, the cited $L^p$ formula identifies each
+extended $L^2$ norm with the scalar $\mathrm{eLpNorm}$.
+The scalar triangle theorem with $1\le2$ therefore gives
+$\|U+V\|_2\le\|U\|_2+\|V\|_2<\infty$. Since $0\le W\le U+V$,
+$W^2\le(U+V)^2$. Integrate by monotonicity and take square roots
+of finite values to get the claimed result. In an orthonormal
+trivialization the fiber norms are Euclidean norms of measurable
+coordinate arrays, and addition is coordinatewise. Thus all three
+norm functions are measurable on every chart and on $X$ by the
+countable cover. The pointwise triangle inequality gives the
+hypothesis on $W$.
+\end{proof}
+
+\begin{lemma}[Integration of parameter derivatives in operator norm]
+\label{st:xb-131:parameter-integrals}
+Let $H,V_0$ be finite-dimensional real normed spaces,
+$(Y,\nu)$ a measured space, $U\subset H$ open, and $m\in\mathbb N_0$.
+Put $V_{j+1}=\mathcal L_{\mathbb R}(H,V_j)$ with operator norm.
+For $0\le j\le m$ let $G_j:U\times Y\to V_j$ satisfy the
+following hypotheses.
+\begin{enumerate}
+\item[(i)] For each $x\in U$, $G_j(x,\cdot)$ is a.e.\ strongly
+measurable for $\nu$. There is an integrable real function $B_j$
+with $\|G_j(x,y)\|\le B_j(y)$ for every $x\in U$ for a.e.\ $y$,
+on a common set of full measure for all $x$.
+\item[(ii)] For a.e.\ $y$, $G_j(\cdot,y)$ is continuous on $U$
+for $0\le j\le m$, and its real Fr\'echet derivative at every
+$x\in U$ is $G_{j+1}(x,y)$ for $j<m$.
+\end{enumerate}
+Then $I_j(x)=\int_Y G_j(x,y)\,d\nu(y)$ exists as a Bochner integral
+for each $x\in U$. It is $C^{m-j}$ on $U$, and
+$D I_j(x)=I_{j+1}(x)$ for $j<m$.
+\end{lemma}
+\uses{\mathlib{MeasureTheory.Integrable.mono} (majorant);
+\newline\mathlib{hasFDerivAt_integral_of_dominated_of_fderiv_le}
+(dominated differentiation);
+\newline\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}
+(continuity);
+\mathlib{IsOpen.uniqueDiffOn} and
+\mathlib{HasFDerivWithinAt.fderivWithin} (uniqueness);
+\mathlib{HasFDerivAt.hasFDerivWithinAt} (restriction);
+\mathlib{contDiffOn_zero} and \mathlib{contDiffOn_succ_iff_fderivWithin}
+(finite regularity).}
+\begin{proof}
+Extend each $G_j$ by zero in the parameter outside $U$.
+Since $U$ is open, this extension preserves the parameter
+derivatives at all points of $U$. The hypotheses and proof
+below only use the functions on $U$.
+For each $j$ the space $V_j$ is finite-dimensional, since a
+linear map on $H$ is determined by its values on a finite basis.
+For each fixed $x$, hypothesis (i) bounds the integrand norm by
+$B_j\le|B_j|$ a.e., so integrability follows from the majorant
+theorem and the stated a.e.\ strong measurability.
+For $x_n\to x$ in $U$, (ii) gives $G_j(x_n,y)\to G_j(x,y)$
+for a.e.\ $y$. The same integrable $B_j$ bounds every $G_j(x_n,y)$
+in norm on the common set, so dominated convergence gives
+$I_j(x_n)\to I_j(x)$. Thus $I_j$ is continuous in the norm metric.
+For $j<m$, at each $x\in U$ apply
+\mathlib{hasFDerivAt_integral_of_dominated_of_fderiv_le} with
+parameter neighborhood $U$, integrand $G_j$ and derivative
+$G_{j+1}$. The integrand is a.e.\ strongly measurable for every
+parameter in $U$ by (i) and integrable at $x$ by the first step.
+The proposed derivative at $x$ is a.e.\ strongly measurable by
+(i) at order $j+1$. Its bound on $U$ is $B_{j+1}$ from (i),
+and its derivative identity on $U$ holds for a.e.\ $y$ by (ii).
+The result gives $D I_j(x)=I_{j+1}(x)$.
+
+Continuity gives $C^0$ of $I_m$. At the induction step assume
+$I_{j+1}$ is $C^{m-j-1}$, with $j<m$. Restrict the derivative of
+$I_j$ to $U$, which has unique within derivatives by openness.
+The within derivative is therefore $I_{j+1}$ at every $x\in U$.
+The finite-order successor criterion gives $I_j\in C^{m-j}(U)$.
+This proves all orders by downward induction, including $m=0$.
+For $U=\varnothing$ the statements on $U$ are vacuous.
+\end{proof}
+
+\begin{lemma}[Oscillatory interval calculus]
+\label{st:xb-131:oscillatory-calculus}
+For $v\in\mathbb R$, $|\exp(iv)-1|\le |v|$. For
+$\theta\in\mathbb R\setminus\{0\}$ and
+$a\in C_c^2((1,2);\mathbb C)$, identify $a$ with its zero
+extension to $\mathbb R$. With oriented Lebesgue interval integrals,
+\[
+ \int_1^2 e^{ir\theta}a(r)\,dr
+     =(i\theta)^{-2}\int_1^2 e^{ir\theta}a''(r)\,dr .
+\]
+For a finite matrix of such entries, the identity holds in
+each entry.
+\end{lemma}
+\uses{\mathlib{hasDerivAt_id}, \mathlib{HasDerivAt.comp_ofReal},
+\mathlib{HasDerivAt.mul_const}, \mathlib{HasDerivAt.const_mul}
+and \mathlib{HasDerivAt.cexp}
+(real-parameter exponential derivative);
+\mathlib{Complex.norm_exp_ofReal_mul_I}, \mathlib{Complex.exp_zero},
+\mathlib{Complex.norm_I} and \mathlib{norm_mul} (values and norms);
+\newline\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt}
+and \mathlib{ContinuousOn.intervalIntegrable} (interval calculus);
+\newline\mathlib{intervalIntegral.norm_integral_le_of_norm_le_const}
+(integral norm);
+\newline\mathlib{intervalIntegral.integral_mul_deriv_eq_deriv_mul_of_hasDerivAt}
+(integration by parts); \mathlib{MeasureTheory.integral_smul}
+(complex constants through integrals).}
+\begin{proof}
+The complex identity has complex derivative one by
+\mathlib{hasDerivAt_id}. Composing with real inclusion by
+\mathlib{HasDerivAt.comp_ofReal} gives derivative one
+for $r\mapsto(r:\mathbb C)$ on $\mathbb R$. Multiply this
+function by the constant $i\theta$, then apply
+\mathlib{HasDerivAt.cexp}. The result is the real derivative
+$E_\theta'(r)=i\theta E_\theta(r)$ for
+$E_\theta(r)=\exp((r\theta)i)$, for every real $\theta$, including
+zero. Its modulus is one by the complex exponential norm rule.
+Take $\theta=1$. The derivative $iE_1$ is continuous and thus
+interval integrable between $0$ and $v$, and $E_1$ is
+differentiable at every point of the unordered closed interval.
+The interval fundamental theorem gives
+$E_1(v)-1=\int_0^v i E_1(r)\,dr$. The integrand has norm one
+everywhere, giving the bound $|v-0|$ by the interval norm
+theorem in either orientation, including $v=0$.
+
+For $\theta\ne0$ take $P=(i\theta)^{-1}E_\theta$, so $P'=E_\theta$.
+This follows from the constant multiplication rule since
+$(i\theta)^{-1}(i\theta)=1$.
+Compact support inside $(1,2)$ makes $a$ and $a'$ identically
+zero on neighborhoods of both endpoints. Thus the zero
+extension is $C^2$ on $\mathbb R$. Apply the interval
+integration by parts theorem with $(u,w)=(a,P)$ and then
+$(u,w)=(a',P)$, so the integrand on the left has form $uw'$.
+In both applications $u,w$ are continuous on $[1,2]$,
+have the indicated derivatives on $(1,2)$, and both
+derivatives are interval integrable by continuity on $[1,2]$.
+Their boundary products vanish. Hence
+\[
+ \int_1^2 a E_\theta
+ =-\int_1^2 a'P
+ =-(i\theta)^{-1}\int_1^2 a'E_\theta
+ =(i\theta)^{-2}\int_1^2 a''E_\theta .
+\]
+Pulling the constant through the integral is complex scalar
+homogeneity of the Bochner integral on the restricted time
+measure. The formula applies to each matrix entry separately.
+\end{proof}
+
+\begin{lemma}[Pullback of Riemannian area]
+\label{st:fm131-1:density-pullback}
+Let $P,Q$ be Hausdorff second countable Riemannian manifolds
+of the same finite positive dimension and $\Phi:P\to Q$
+a smooth diffeomorphism. If $\Phi^*dA_Q=JdA_P$ denotes the
+pullback of the Riemannian area density, then for every nonnegative
+Borel $F$ on $Q$,
+\[
+ \int_Q F\,dA_Q=\int_P (F\circ\Phi)J\,dA_P .
+\]
+If $Q=P_t$ varies in a smooth family of regular sections and
+$\Phi_t:P_0\to P_t$ is smooth jointly in $(t,x)$ with each slice a
+diffeomorphism, $J$ is positive and smooth up to the time caps.
+\end{lemma}
+\uses{Proposition~\ref{sc:coarea:volume}(ii), (v)
+(coordinate densities and restriction to embedded sections);\newline
+\mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul}
+(Euclidean change of variables).}
+\begin{proof}
+For an embedded section the measure here is the intrinsic
+metric measure of Proposition~\ref{sc:coarea:volume}(v).
+An integral of an ambient Borel function over that section
+means the integral of its restriction, equivalently integration
+against the inclusion pushforward. If $P$ is empty then $Q$ is
+empty by bijectivity and both integrals are zero.
+For source and target charts with metric matrices $G_P$ and $G_Q$
+let $\phi$ be the coordinate version of $\Phi$ on the source
+restricted to the inverse image of the target chart. The
+density on this chart is determined by
+\[
+ J(x)\sqrt{\det G_P(x)}
+  =\sqrt{\det\bigl(D\phi(x)^tG_Q(\phi(x))D\phi(x)\bigr)}
+  =|\det D\phi(x)|\sqrt{\det G_Q(\phi(x))}.
+\]
+It is independent of charts because the first expression
+for the numerator is the metric of the pulled-back inner product.
+Partition $P$ into disjoint Borel pieces obtained by successively
+subtracting earlier chart domains from a countable cover by these
+restricted source charts. On each piece apply the cited Jacobian
+formula to $\phi$: it is smooth and injective on its open chart
+domain, the piece is Borel, and the integrand in target coordinates
+is $F\sqrt{\det G_Q}$. Sum over the disjoint pieces, whose images
+partition $Q$. For a smooth family, the pullback of the section
+metric has entries
+$g_t(d_x\Phi_t[\partial_i],d_x\Phi_t[\partial_j])$ in fixed
+initial coordinates. The ratio of the square roots of its
+determinant and of $\det G_{P_0}$ is $J(t,x)$. The entries are
+smooth and both matrices are positive definite, so the ratio
+is smooth and positive, including at the caps.
+\end{proof}
+
+\begin{lemma}[Height and area on a sphere cap]
+\label{st:fm131-1:cap-area}
+For $\nu\in\mathbb S^2$ and $0<\delta\le2$, the area in the induced
+round metric of $\{\omega:|\omega-\nu|\le\delta\}$ is $\pi\delta^2$,
+and its level $\{\omega:|\omega-\nu|=\delta\}$ has area zero.
+\end{lemma}
+\uses{Proposition~\ref{sc:coarea:volume}(ii), (v) (chart area);
+Proposition~\ref{sc:coarea:polar} (induced sphere area in polar measure).}
+\begin{proof}
+The sphere is embedded in $\mathbb R^3$ with its induced metric.
+Thus the area of a Borel subset agrees with the inclusion
+pushforward of its intrinsic metric measure; this is the $d\omega$
+of Proposition~\ref{sc:coarea:polar}. Choose an orthonormal pair
+$e_1,e_2$ in $\nu^\perp$ and use the chart
+\[
+ X(\varphi,z)=\sqrt{1-z^2}(\cos\varphi\,e_1+\sin\varphi\,e_2)+z\nu,
+ \qquad 0<\varphi<2\pi,\quad -1<z<1 .
+\]
+Writing $e=\cos\varphi\,e_1+\sin\varphi\,e_2$ gives
+$\partial_\varphi X=\sqrt{1-z^2}\,\partial_\varphi e$ and
+$\partial_z X=-z(1-z^2)^{-1/2}e+\nu$. Their squared lengths are
+$1-z^2$ and $(1-z^2)^{-1}$, and their inner product is zero.
+Thus the area density is one. The deleted open meridian lies in a
+chart with the angular cut rotated by $\pi$, where it is a
+constant-$\varphi$ line and has zero area. Each pole is a singleton,
+which has measure zero in any regular area chart. Expanding
+$|\omega-\nu|^2=2(1-z)$ gives the area
+$\int_0^{2\pi}\int_{1-\delta^2/2}^{1}dz\,d\varphi=\pi\delta^2$.
+The cap boundary is one height in the chart, hence null.
+For $\delta=2$ it is the deleted south pole.
+\end{proof}
+
+\begin{lemma}[Smooth tests in an open spectral region]
+\label{st:fm131-1:open-density}
+For any open set $U\subset\mathbb R^3$,
+$C_c^\infty(U;\mathbb C)$ is dense in $L^2(U,d\xi;\mathbb C)$.
+\end{lemma}
+\uses{Lemma~\ref{sc:fourier:density}(c) (mollifier approximation
+and control of supports);
+Definition~\ref{st:fourier:conventions} (essential support and mollifier);
+\newline
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}
+(the tail of a squared integrable function).}
+\begin{proof}
+If $U=\varnothing$ the space is zero. Otherwise set
+$K_j=\{|\xi|\le j,\ \operatorname{dist}(\xi,U^c)\ge 1/j\}$
+for integers $j\ge1$, taking distance to $\varnothing$ to be $+\infty$.
+Distance to the nonempty complement is continuous by the triangle
+inequality, so each $K_j$ is closed and bounded, hence compact.
+If the complement is empty $K_j$ is the closed ball of radius $j$,
+which is also compact. Each $K_j$ lies in $U$, and each point of $U$
+has a ball of positive radius contained in $U$, so it belongs to
+some $K_j$. Thus the $K_j$ increase to $U$. Extend $h\in L^2(U)$ by zero, and set $h_j=1_{K_j}h$.
+Then $\|h-h_j\|_2^2=\int_{U\setminus K_j}|h|^2\to0$ by dominated
+convergence for the zero extension. For a fixed $j$, the class
+$h_j$ has essential support contained in $K_j$ since $K_j$
+is closed and $h_j=0$ almost everywhere on its complement.
+It is locally integrable by Cauchy--Schwarz on compact sets.
+Fix a mollifier $(\rho,r_\rho)$ of
+Definition~\ref{st:fourier:conventions}. Apply
+Lemma~\ref{sc:fourier:density}(c) with $p=2$, $E=\mathbb C$ and
+choose a scale $\epsilon_j>0$
+with $r_\rho\epsilon_j<1/(2j)$ and
+$\|\rho_{\epsilon_j}*h_j-h_j\|_2<1/j$.
+The support of this smooth representative lies in the compact
+$r_\rho\epsilon_j$-neighborhood of $K_j$, which is inside $U$.
+If $K_j$ is empty its convolution is zero. Restrict the
+representative to $U$ and use the triangle inequality with the
+two approximation errors to get convergence in $L^2(U)$.
+\end{proof}
+
+\begin{lemma}[Fiber integral triangle inequality in $L^2$]
+\label{st:fm131-1:fiber-integral}
+Let $(X,\mu)$ and $(Y,\nu)$ be $\sigma$-finite measure spaces,
+and $E\to X$ a finite-rank Hermitian bundle with a countable
+measurable orthonormal trivialization cover. Let $F(x,y)\in E_x$
+have jointly measurable coordinates and
+$\int_Y\||F(\cdot,y)|\|_{L^2(\mu)}\,d\nu<\infty$.
+Assume $\int_Y |F(x,y)|\,d\nu<\infty$ for $\mu$-almost every $x$.
+Then the fiber integral, set to zero elsewhere, is a measurable
+section and satisfies
+\[
+ \left\|\int_Y F(\cdot,y)\,d\nu\right\|_{L^2(\mu)}
+   \le \int_Y\|F(\cdot,y)\|_{L^2(\mu)}\,d\nu.
+\]
+\end{lemma}
+\uses{\mathlib{MeasureTheory.lintegral_prod} (nonnegative product integrals);\newline
+\mathlib{MeasureTheory.norm_integral_le_integral_norm} (fiber norm);\newline
+\mathlib{ENNReal.lintegral_mul_le_Lp_mul_Lq} (Cauchy--Schwarz);
+\mathlib{MeasureTheory.lintegral_iSup} (monotone convergence).}
+\begin{proof}
+Use coordinates on the disjoint measurable partition obtained by
+successively subtracting earlier trivializations. The absolute
+integrability set is measurable by Tonelli. On that set the integral is
+measurable because each real and imaginary component is a difference
+of finite nonnegative integrals. Let $r(x)$ be the norm of the
+resulting section. For an increasing cover $X_j$ of $X$ by measurable
+sets of finite measure put $v_j=r1_{X_j\cap\{r\le j\}}$. Then
+$v_j\in L^2$ and $v_j\le r\le\int_Y|F(x,y)|\,d\nu$ almost everywhere.
+Tonelli and Cauchy--Schwarz give
+\[
+ \int_X v_j^2\,d\mu
+ \le \int_Y\int_X v_j(x)|F(x,y)|\,d\mu\,d\nu
+ \le \|v_j\|_2\int_Y\|F(\cdot,y)\|_2\,d\nu.
+\]
+If $\|v_j\|_2=0$ the desired bound for it holds. For
+$\|v_j\|_2>0$ divide by $\|v_j\|_2$. Monotone convergence for $v_j^2$ completes
+the proof. For a smooth Hermitian bundle on a second countable
+manifold, take a countable cover of smooth local frames and
+orthonormalize them by Gram--Schmidt. Each denominator is the
+norm of a nonzero vector by local linear independence.
+\end{proof}
+
+\begin{lemma}[Hilbert--Schmidt component norm]
+\label{st:fm131-1:matrix-norm}
+For any complex bilinear form on the complexification of a
+finite-dimensional real inner-product space, the sum of squared
+moduli of its entries is independent of the real orthonormal basis.
+\end{lemma}
+\uses{\mathlib{Matrix.trace_mul_comm} (cyclic trace).}
+\begin{proof}
+If $F$ is the entry matrix and $O$ is the real orthogonal change
+of basis, the new matrix is $O^tFO$. With $*$ the complex adjoint,
+\[
+ \sum_{i,j}|(O^tFO)_{ij}|^2
+ =\operatorname{tr}(O^t F^* OO^t FO)
+ =\operatorname{tr}(F^* FOO^t)=\operatorname{tr}(F^*F).
+\]
+Here the first and last trace identities use
+$(A^*A)_{ii}=\sum_j|A_{ji}|^2$, and $O^tO=OO^t=I$.
+\end{proof}
+
+\begin{lemma}[Cutoff between nested cubes]
+\label{st:fm131-1:cube-cutoff}
+For concentric open cubes with the smaller closure inside the
+larger cube, there is a real smooth function that is one on the
+smaller cube, has values in $[0,1]$, and is compactly supported in
+the larger cube.
+\end{lemma}
+\uses{\mathlib{Real.exists_contDiff_indicator_Icc_le_le_indicator_Ioo}
+(one-dimensional smooth cutoff between nested intervals).}
+\begin{proof}
+In cube coordinates write $x_0$ for the center, $a$ for the smaller
+half side length, and $b$ for the larger half side length. Choose
+$a<d<b$. Apply the cited theorem to $[-a,a]\subset(-d,d)$ to obtain
+a real smooth $\theta$ with $1_{[-a,a]}\le\theta\le1_{(-d,d)}$.
+The product of $\theta(x_i-x_{0,i})$ over the three coordinates
+has the asserted values and is supported in the closed cube
+of half side length $d$, which is compact inside the larger cube.
+\end{proof}
+
+\begin{lemma}[Duality using smooth compact tests]
+\label{st:fm131-1:smooth-duality}
+If $p\in L^2(\mathbb R^3;\mathbb C)$, then
+\[
+ \|p\|_2=\sup_{\substack{g\in C_c^\infty(\mathbb R^3;\mathbb C)\\
+                          \|g\|_2\le1}}
+                 \left|\int_{\mathbb R^3}p\,\overline g\,d\xi\right|.
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:fm131-1:open-density} (dense tests);
+\mathlib{ENNReal.lintegral_mul_le_Lp_mul_Lq} (Cauchy--Schwarz).}
+\begin{proof}
+Cauchy--Schwarz gives the upper bound and identifies both sides
+as zero if $\|p\|_2=0$. Otherwise put $v=p/\|p\|_2$ and choose
+smooth compact tests $g_j\to v$ in $L^2$. The reverse triangle
+inequality gives $\|g_j\|_2\to1$, so for all sufficiently large $j$
+the normalized tests $w_j=g_j/\|g_j\|_2$ are defined. Then
+$\|w_j-v\|_2\le|1-\|g_j\|_2|+\|g_j-v\|_2\to0$.
+Cauchy--Schwarz gives
+$\bigl|\int p(\overline{w_j}-\overline v)\bigr|
+ \le\|p\|_2\|w_j-v\|_2$. Since $\int p\overline v=\|p\|_2$,
+these tests give the reverse bound.
+\end{proof}
+
+\begin{lemma}[Spatial Fourier scaling]
+\label{st:fm131-1:fourier-scaling}
+Let $d\in\{2,3\}$, $c=2\pi$ and use Borel volume on $\mathbb R^d$.
+Take $E=\mathbb C$ or a finite complex array space with the
+square-sum norm. Include real data by $u\mapsto u+i0$ as in
+Definition~\ref{st:fourier:conventions}. For $v,a\in L^1(\mathbb R^d;E)$ set
+\[
+ \widehat v(k)=c^{-d}\int e^{-ik\cdot x}v(x)\,dx,\qquad
+ S_\pm a(x)=\int e^{\pm ik\cdot x}a(k)\,dk,\qquad \check a=S_+a .
+\]
+On Schwartz functions the forward transform is a bijection of
+the Schwartz class with inverse $S_+$, and
+$\widehat{\partial_j v}(k)=ik_j\widehat v(k)$ for every $k$ and
+$1\le j\le d$. Write $[h]$ for the $L^2$ class of $h$. The unique
+bounded complex-linear extension $\mathcal A$ on $L^2(\mathbb R^d;E)$
+satisfies
+\[
+ \mathcal A[v]=[\widehat v]\quad(v\in L^1\cap L^2),\qquad
+ \|V\|_2=c^{d/2}\|\mathcal A V\|_2\quad(V\in L^2).
+\]
+For $a\in L^1\cap L^2$, each synthesis is absolutely convergent at
+every $x$, is continuous in $x$ and satisfies
+$\|S_\pm a\|_2=c^{d/2}\|a\|_2$. For each fixed sign, disjoint
+essential supports of $a,b\in L^1\cap L^2$ give orthogonal outputs.
+For the unitary transform $\mathcal F$ of
+Theorem~\ref{sc:fourier:plancherel}(a),
+\[
+ \mathcal F[\check a]=[\,\xi\mapsto c^d a(c\xi)\,]\qquad(a\in L^1\cap L^2).
+\]
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions} (classes, supports and kernels),
+Remark~\ref{st:fourier:background}(\ref{bg:001:3}),
+(\ref{st:fourier:bg-bochner}) (Schwartz inclusion and Bochner integration),
+Lemma~\ref{st:xb-004:affine-volume} (dilation),
+\mathlib{HasFDerivAt.comp} (chain rule),
+Lemma~\ref{st:fourier:foundational-fourier} (pointwise Schwartz rules),
+Theorem~\ref{sc:fourier:plancherel}(a) (unitary class maps) and
+Lemma~\ref{st:fourier:integral-plancherel} (integral representatives).}
+\begin{proof}
+1. For $r>0$ and $h:\mathbb R^d\to E$ put $D_r h(z)=r^d h(rz)$.
+For Borel $h$ this is Borel by continuity of both dilations. The map $rI$
+is invertible with determinant $r^d$. By
+Lemma~\ref{st:xb-004:affine-volume} with translation zero,
+preimages of null sets are null, and for $p=1,2$ and $h\in L^p$,
+\[
+ \int |D_r h(z)|^p\,dz
+   =r^{dp-d}\int |h(k)|^p\,dk .
+\]
+Thus $D_r$ induces a bounded complex-linear map on each class
+space, with inverse $D_{1/r}$ by substitution. On smooth maps the
+chain rule for $z\mapsto rz$ gives a factor $r$ at each coordinate
+derivative. Iterating over the $|\alpha|$ derivatives gives
+\[
+ z^\beta D^\alpha(D_r h)(z)
+  =r^{d+|\alpha|-|\beta|}(rz)^\beta (D^\alpha h)(rz).
+\]
+The bounds of Definition~\ref{st:fourier:conventions}(3) therefore
+hold for $D_r h$ whenever they hold for $h$, also for $r=1/c$.
+
+2. Write $T_\pm$ for the integral transforms with phases
+$\pm ic x\cdot \xi$ of Definition~\ref{st:fourier:conventions}(4).
+For each fixed output point the kernels are continuous of modulus
+one, so multiplication preserves measurability and the integrable
+norm of a Borel $L^1$ input. Substitution
+in the forward kernel and then $k=c\xi$ in synthesis give
+\[
+ \widehat v=D_{1/c}T_-v,\qquad
+ S_\pm a(x)=\int e^{\pm ic\xi\cdot x}c^d a(c\xi)\,d\xi
+           =T_\pm(D_c a)(x).
+\]
+Here Lemma~\ref{st:xb-004:affine-volume} applies to the integrable map
+$k\mapsto e^{\pm ik\cdot x}a(k)$ for each $x$, viewing $E$ as a
+real Banach space. Scalar factors commute with the integral by
+Remark~\ref{st:fourier:background}(\ref{st:fourier:bg-bochner}).
+The space $E$ is finite-dimensional with complex inner product
+$\sum_\ell u_\ell\overline{v_\ell}$ in the array case.
+Schwartz maps belong to $L^1\cap L^2$ by
+Remark~\ref{st:fourier:background}(\ref{bg:001:3}) at $p=1,2$
+for Euclidean volume.
+Lemma~\ref{st:fourier:foundational-fourier} applies in both
+dimensions. On Schwartz maps $T_+$ and $T_-$ are mutual inverses,
+so $T_+D_c$ inverts $D_{1/c}T_-$ in both orders. The same lemma
+gives, pointwise,
+\[
+ \widehat{\partial_j v}(k)
+ =c^{-d}ic(k_j/c)(T_-v)(k/c)=ik_j\widehat v(k).
+\]
+The real inclusion is isometric and commutes with these classical
+derivatives by taking the real and imaginary components.
+
+3. Use Theorem~\ref{sc:fourier:plancherel}(a) on this complex $E$
+with $d\ge1$ and Borel volume. Set $\mathcal A=D_{1/c}\mathcal F$
+on classes. Then
+\[
+ \|\mathcal A V\|_2^2=c^{-d}\|\mathcal F V\|_2^2=c^{-d}\|V\|_2^2 .
+\]
+On Schwartz classes $\mathcal F[v]=[T_-v]$,
+so $\mathcal A[v]=[\widehat v]$. For any other bounded
+complex-linear extension $B$, $D_c B$ agrees with $T_-$ on
+Schwartz classes and hence equals $\mathcal F$ by uniqueness in
+part (a). Thus $B=\mathcal A$.
+
+For $v,a\in L^1\cap L^2$ both $v$ and $D_c a$ lie in this
+intersection by Step 1. Lemma~\ref{st:fourier:integral-plancherel}
+and Step 2 give continuous, absolutely convergent representatives
+with
+\[
+ [\widehat v]=\mathcal A[v],\qquad
+ [S_-a]=\mathcal F[D_c a],\qquad
+ [S_+a]=\mathcal F^{-1}[D_c a].
+\]
+Applying $\mathcal F$ to the last identity gives the claimed
+class formula. Both class maps $\mathcal F^{\pm1}$ preserve
+inner products by part (a) and bijectivity. Thus
+$\|S_\pm a\|_2^2=\|D_c a\|_2^2=c^d\|a\|_2^2$.
+If $a,b$ have disjoint essential supports, one of $a(k),b(k)$
+vanishes for a.e.\ $k$ by Definition~\ref{st:fourier:conventions}(2).
+The null-set property in Step 1 then gives
+$\langle S_\pm a,S_\pm b\rangle=\langle D_c a,D_c b\rangle=0$.
+\end{proof}
+
+\begin{lemma}[A supported directional estimate]
+\label{st:fm131-1:supported-line}
+A smooth complex function $v$ supported in the closed unit ball
+of $\mathbb R^3$ has $\|v\|_2\le2\|\partial_1v\|_2$. The same
+inequality holds for a finite array with the square-sum norm.
+\end{lemma}
+\uses{\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt}
+(fundamental theorem);\newline \mathlib{MeasureTheory.lintegral_prod}
+(Tonelli);\newline \mathlib{ENNReal.lintegral_mul_le_Lp_mul_Lq}
+(Cauchy--Schwarz).}
+\begin{proof}
+For fixed $(x_2,x_3)$, continuity and vanishing when $x_1<-1$
+give $v(-1,x_2,x_3)=0$. For $-1\le x_1\le1$, apply the
+fundamental theorem and Cauchy--Schwarz on the interval:
+\[
+ |v(x)|^2
+ \le (x_1+1)\int_{-1}^{x_1}|\partial_1v(s,x_2,x_3)|^2\,ds
+ \le 2\int_{-1}^{1}|\partial_1v(s,x_2,x_3)|^2\,ds .
+\]
+Outside $[-1,1]$ in the first coordinate $v$ is zero. Integrate
+over the interval of length two and the other coordinates, by
+Tonelli, to get $\|v\|_2^2\le4\|\partial_1v\|_2^2$. The quantities
+are finite by smooth compact support. Summing this squared
+estimate over the array proves the array version.
+\end{proof}
+
+\begin{lemma}[Flat spectral multiplier on a compact Fourier support]
+\label{st:fm131-1:flat-multiplier}
+Let $A=-\Delta$ be the generator of Theorem~\ref{sc:heat:resolvent}
+for the Euclidean scalar gradient form on complex $L^2(\mathbb R^2,dy)$
+with Borel volume. Write $[h]$ for an $L^2$ class and
+$\check u(y)=\int e^{i\eta\cdot y}u(\eta)\,d\eta$ for integrable
+complex $u$ on $\mathbb R^2$. Let $a\in C_c^\infty(\mathbb R^2;\mathbb C)$,
+let $f:[0,\infty)\to\mathbb C$ be bounded and continuous, and let $s>0$.
+On this datum define $f(sA)[\check a]$ by taking any continuous
+compactly supported $g:[0,\infty)\to\mathbb C$ equal to
+$f(s\,\cdot)$ on $\{|\eta|^2:\eta\in\operatorname{supp}a\}$ and
+applying $(\operatorname{Re}g)(A)+i(\operatorname{Im}g)(A)$ to
+the class $[\check a]$, with each real profile evaluated by
+Definition~\ref{st:heat-b:setting}(4).
+The value is independent of the profile and equals $[\check b]$
+for the density $b(\eta)=f(s|\eta|^2)a(\eta)$.
+\end{lemma}
+\uses{Remark~\ref{st:fourier:background}(\ref{bg:001:3}),
+(\ref{st:fourier:bg-elementary-spaces}) (Euclidean volume and compact bounds),
+Definitions~\ref{st:heat-a:plane} and~\ref{st:heat-b:setting}(1)--(4)
+(scalar energy and real profiles),
+Lemmas~\ref{st:heat-a:form-domain}(3), (4) and~\ref{st:fm136-1:section-energy}
+(form closure), Theorem~\ref{sc:heat:resolvent}(1), (2) (uniqueness),
+Lemma~\ref{st:fd136-1:flat-resolvent} (real profile multiplier),
+Theorem~\ref{sc:fourier:plancherel}(a) (complex linearity and injectivity)
+and Lemma~\ref{st:fm131-1:fourier-scaling} (synthesis classes).}
+\begin{proof}
+1. The Euclidean plane is a smooth surface without boundary,
+second countable by Remark~\ref{st:fourier:background}(\ref{bg:001:3}).
+In the identity chart the metric has comparison constant one and
+area $dy$. Take the complexified trivial real line with connection
+$d$ in Definitions~\ref{st:heat-a:plane} and~\ref{st:heat-b:setting}.
+On $C_c^\infty(\mathbb R^2;\mathbb C)$ the form is
+\[
+ q(u,v)=\sum_{j=1}^2\int \partial_j u\,\overline{\partial_j v}\,dy .
+\]
+Lemma~\ref{st:heat-a:form-domain}(3), (4) gives its closed
+nonnegative form by closing the graph of $u\mapsto du$ in
+$L^2(dy)\times L^2(dy;\mathbb C^2)$. This is precisely the graph
+and closure of Lemma~\ref{st:fm136-1:section-energy} on this plane.
+The resolvents coincide by uniqueness for the same form equation
+in Theorem~\ref{sc:heat:resolvent}(1). Thus the operator $H$ of
+that surface lemma equals $A$, since both send $Rh$ to $h-Rh$
+on the range of the common resolvent $R$ by part (2).
+
+2. Let $K=\operatorname{supp}a$. If $K$ is nonempty the continuous functions
+$|\eta|^2$ and $|a(\eta)|$ on $K$ have finite maxima $M$ and $B$
+by Remark~\ref{st:fourier:background}(\ref{st:fourier:bg-elementary-spaces}).
+If $K$ is empty then $a=b=0$ and we take $M=B=0$.
+One admissible profile is
+\[
+ g_0(t)=f(st)\max(0,\min(1,M+1-t))\qquad (t\ge0).
+\]
+It is continuous, equals $f(st)$ on $[0,M]$ and vanishes for $t\ge M+1$.
+Both $a$ and $b$ are continuous and vanish off $K$. For $p=1,2$,
+\[
+ \int |a|^p\le B^p\,\operatorname{vol}(K)<\infty,\qquad
+ \int |b|^p\le \|f\|_\infty^p\int |a|^p<\infty
+\]
+by compactness and Remark~\ref{st:fourier:background}(\ref{bg:001:3}).
+With $c=2\pi$ and $\mathcal F$ as in
+Theorem~\ref{sc:fourier:plancherel}(a) for $d=2$, $E=\mathbb C$
+and Borel volume, Lemma~\ref{st:fm131-1:fourier-scaling} gives
+\[
+ \mathcal F[\check u]=[\,\xi\mapsto c^2u(c\xi)\,]\qquad(u=a,b).
+\]
+
+3. For any admissible $g$ put $g_1=\operatorname{Re}g$,
+$g_2=\operatorname{Im}g$. Each is real continuous with limit
+zero at infinity by compact support. Thus each $g_j(A)$ uses
+the profile $r\mapsto g_j(r^{-1}-1)$ for $0<r\le1$ with value
+zero at $0$ in Definition~\ref{st:heat-b:setting}(4).
+Apply Lemma~\ref{st:fd136-1:flat-resolvent} to each $g_j$ and
+the complex $L^2$ class $[\check a]$ on the plane of Step 1.
+Writing $m(\xi)=4\pi^2|\xi|^2=|c\xi|^2$, complex linearity of
+$\mathcal F$ gives
+\[
+ \begin{aligned}
+ \mathcal F\big((g_1(A)+i g_2(A))[\check a]\big)
+  &=(g_1(m)+i g_2(m))\,\mathcal F[\check a]\\
+  &=[\,\xi\mapsto c^2 g(|c\xi|^2)a(c\xi)\,]
+    =\mathcal F[\check b].
+ \end{aligned}
+\]
+Indeed for $c\xi\in K$ the profile agrees with $f(s\,\cdot)$ at
+$|c\xi|^2$, and off $K$ both densities vanish. Injectivity in
+Theorem~\ref{sc:fourier:plancherel}(a) gives the same output
+class $[\check b]$ for every such $g$.
+\end{proof}
+
+\begin{lemma}[Affine generator for a signed optical phase]
+\label{st:fd131-1:affine-generator}
+Take a signed optical product of Definition~\ref{st:fm131-1:signed-product}
+and fix $\omega\in\mathbb S^2$. On the open slab let
+$W=-\operatorname{grad}_{\mathbf g}u_\omega$ and let $A=\mathbf DW$
+be the real tangent endomorphism $X\mapsto\mathbf D_XW$.
+Then $W=b^{-1}L$ is nonzero and null, $AW=0$, $A$ maps into $W^\perp$,
+and $\mathbf g(AX,Y)=\mathbf g(AY,X)$ for tangent vectors $X,Y$.
+\end{lemma}
+\uses{Definition~\ref{st:fm131-1:signed-product} (signed phase and optical fields);
+Theorem~\ref{sc:geometry:levi-civita} (metric compatibility and torsion).}
+\begin{proof}
+For $Y=\alpha T+Y_{\mathrm{sp}}$ with $Y_{\mathrm{sp}}$ spatial, the
+unit timelike normal and the slice gradient give
+\[
+ \mathbf g((Tu_\omega)T-\nabla u_\omega,Y)
+ =-\alpha Tu_\omega-Y_{\mathrm{sp}}u_\omega=-Yu_\omega .
+\]
+Thus $W=b^{-1}(T+N)$. The signed datum has
+$|N|_{g_t}=b|\nabla u_\omega|=1$, so $\mathbf g(W,W)=b^{-2}(-1+1)=0$.
+Its normal coefficient $b^{-1}>0$ makes it nonzero.
+Apply Theorem~\ref{sc:geometry:levi-civita} on the boundaryless open
+slab with its smooth Lorentzian metric. Metric compatibility and
+torsion freeness, for smooth local vector fields, give
+\[
+\begin{aligned}
+ \mathbf g(AX,Y)-\mathbf g(AY,X)
+ &=-X(Yu_\omega)+Y(Xu_\omega)
+                  +du_\omega(\mathbf D_XY-\mathbf D_YX)\\
+ &=-X(Yu_\omega)+Y(Xu_\omega)+[X,Y]u_\omega=0,\\
+ \mathbf g(AX,W)&=\tfrac12 X\mathbf g(W,W)=0,\qquad
+ \mathbf g(AW,X)=\mathbf g(AX,W)=0 .
+\end{aligned}
+\]
+The endomorphism is tensorial in $X$, so these equations hold on
+each tangent fibre. Nondegeneracy of $\mathbf g$ gives $AW=0$.
+\end{proof}
+
+\begin{lemma}[Traces of the affine derivative]\label{st:fd131-1:affine-traces}
+Take a signed optical product of Definition~\ref{st:fm131-1:signed-product}
+and fix $\omega\in\mathbb S^2$. On the open slab set
+$A=\mathbf D(-\operatorname{grad}_{\mathbf g}u_\omega)$.
+Then
+\[
+ c=-\operatorname{tr}A=-b^{-1}\tau,\qquad
+ \operatorname{tr}(A^2)=b^{-2}\bigl(\tfrac12\tau^2+|\widehat\chi|^2\bigr)
+\]
+with the Hilbert--Schmidt norm of the screen metric.
+\end{lemma}
+\uses{Definition~\ref{st:fm131-1:signed-product} (screen and divergence symbol);
+Lemma~\ref{st:fd131-1:affine-generator} (affine derivative);
+Lemma~\ref{st:geometry:divergence-lemma} (trace definition of divergence).}
+\begin{proof}
+The signed product verifies the generator lemma. Write
+$W=b^{-1}L$, $Z=bB/2$ and choose an orthonormal screen basis $(e_1,e_2)$
+at the point. The vectors $W,Z$ span the normal plane because
+$b>0$ and $L=T+N$, $B=T-N$ span the plane of $T,N$.
+Since $\mathbf g(W,Z)=-1$ and the remaining basis vectors pair to
+zero with $W$, $W^\perp=\operatorname{span}(W,e_1,e_2)$.
+The generator lemma gives $AW=0$ and zero last row in this basis.
+For $i,j\in\{1,2\}$,
+\[
+ \mathbf g(Ae_i,e_j)
+ =e_i(b^{-1})\mathbf g(L,e_j)+b^{-1}\mathbf g(\mathbf D_{e_i}L,e_j)
+ =b^{-1}\chi(e_i,e_j).
+\]
+The screen entries are symmetric by the same generator lemma.
+In the ordered basis $(W,e_1,e_2,Z)$, writing $C$ for the symmetric
+screen matrix of $\chi$, block multiplication gives
+\[
+ [A]=\begin{pmatrix}0&*&*\\0&b^{-1}C&*\\0&0&0\end{pmatrix},
+ \qquad
+ [A^2]=\begin{pmatrix}0&*&*\\0&b^{-2}C^2&*\\0&0&0\end{pmatrix}.
+\]
+Thus $\operatorname{tr}A=b^{-1}\operatorname{tr}C=b^{-1}\tau$.
+Symmetry gives $\operatorname{tr}(C^2)=\sum_{i,j}C_{ij}^2$.
+Writing $C=\frac12\tau I+\widehat C$ with $\operatorname{tr}\widehat C=0$,
+the squared sum is $\tau^2/2+\sum_{i,j}\widehat C_{ij}^2$.
+Finally $\operatorname{grad}_{\mathbf g}u_\omega=-W$ is smooth on the
+open Lorentzian slab. The divergence lemma there gives
+$c=\operatorname{tr}(\mathbf D(-W))=-\operatorname{tr}A$.
+\end{proof}
+
+\begin{lemma}[Trace evolution of the affine derivative]
+\label{st:fd131-1:affine-evolution}
+Take a signed optical product of Definition~\ref{st:fm131-1:signed-product}
+and fix $\omega\in\mathbb S^2$. On the open slab set
+$W=-\operatorname{grad}_{\mathbf g}u_\omega$, $A=\mathbf DW$. Then
+\[
+ W(\operatorname{tr}A)
+       =-\operatorname{Ric}_{\mathbf g}(W,W)-\operatorname{tr}(A^2).
+\]
+\end{lemma}
+\uses{Definition~\ref{st:fm131-1:signed-product} (gradient);
+Lemma~\ref{st:fd131-1:affine-generator} (affine equation);
+Theorem~\ref{sc:geometry:levi-civita} (torsion);
+Definitions~\ref{st:geometry:curvature-def}, \ref{st:geometry:ricci-def}
+and \ref{st:geometry:tensor-derivative} (sign, Ricci trace and derivative);
+\mathlib{Matrix.trace_mul_comm} (real matrix trace).}
+\begin{proof}
+The generator lemma gives $\mathbf D_WW=0$. On the open Lorentzian
+slab the Levi--Civita connection is torsion-free. For any smooth
+local $X$, apply the covariant derivative and curvature definitions:
+\[
+\begin{aligned}
+ (\mathbf D_W A)X
+ &=\mathbf D_W\mathbf D_XW-\mathbf D_{\mathbf D_WX}W\\
+ &=R(W,X)W+\mathbf D_X\mathbf D_WW
+             +\mathbf D_{[W,X]-\mathbf D_WX}W\\
+ &=R(W,X)W-\mathbf D_{\mathbf D_XW}W
+ =R(W,X)W-A^2X .
+\end{aligned}
+\]
+Here $[W,X]-\mathbf D_WX=-\mathbf D_XW$. In a local coordinate frame
+let $\Gamma^i{}_j$ denote the connection matrix along $W$.
+The derivative definition for type $(1,1)$ yields
+\[
+ (\mathbf D_W A)^i{}_j
+ =W(A^i{}_j)+\sum_k\Gamma^i{}_k A^k{}_j-\sum_k A^i{}_k\Gamma^k{}_j .
+\]
+Taking the trace commutes with the finite sum differentiated by $W$,
+and the two product traces agree by the cited commutation for real
+square matrices. The curvature definition gives $R(W,X)=-R(X,W)$,
+so the trace of the curvature term is
+$-\operatorname{tr}(X\mapsto R(X,W)W)=-\operatorname{Ric}(W,W)$.
+This proves the formula.
+\end{proof}
+
+\begin{lemma}[A scalar transport estimate on an interval]
+\label{st:fd131-1:scalar-transport}
+Let $0<S\le1$, $U\ge0$, and let $a,q,f:[0,S]\to\mathbb R$ be continuous
+with $|a|\le U$ and $0\le q\le 4f$. Let $\theta:[0,S]\to\mathbb R$
+be continuous, differentiable on $(0,S)$, and satisfy
+$\theta'=-a\theta-q$ there. Then
+\[
+ \sup_{0\le t\le S}|\theta(t)|
+ \le e^U\left(|\theta(0)|+4\int_0^S f(s)\,ds\right).
+\]
+\end{lemma}
+\uses{Remark~\ref{st:error:physical-symbol:background}(2), (20)
+(interval calculus and strong measurability);
+\mathlib{HasDerivAt.hasDerivWithinAt} (right derivatives);\newline
+\mathlib{intervalIntegral.integral_add_adjacent_intervals},\newline
+\mathlib{intervalIntegral.integral_same} (primitive increments);\newline
+\mathlib{intervalIntegral.norm_integral_le_of_norm_le_const},\newline
+\mathlib{intervalIntegral.abs_integral_le_integral_abs} (norm bounds);\newline
+\mathlib{intervalIntegral.integral_mono_on},\newline
+\mathlib{intervalIntegral.integral_const_mul} and\newline
+\mathlib{intervalIntegral.integral_mono_interval} (comparison);
+\mathlib{Real.exp_pos}, \mathlib{Real.exp_le_exp} and
+\mathlib{Real.exp_zero} (exponential bounds).}
+\begin{proof}
+Extend $a,q,f,\theta$ to $\mathbb R$ by their constant endpoint
+values. Each extension is continuous, hence Borel, strongly measurable
+by item (20) and interval integrable on compact intervals by item (2).
+Set $A(s)=\int_0^s a$. In particular $a$ is strongly measurable near
+every $s$ and continuous there, so the primitive rule in item (2)
+gives $A'=a$ on $\mathbb R$.
+
+Fix $t\in[0,S]$ and put $w(s)=\exp(A(s)-A(t))$. For $0\le s\le t$
+add the integrals of $a$ on $[0,s]$ and $[s,t]$ and use $|a|\le U$
+on $(s,t]$. This gives
+\[
+ A(s)-A(t)=-\int_s^t a\le\left|\int_s^t a\right|
+              \le U(t-s)\le U,\qquad 0<w(s)\le e^U .
+\]
+The chain and product rules of item (2) on $(0,t)$ give
+\[
+ (w\theta)'=w(a\theta+\theta')=-wq .
+\]
+At each $s\in(0,t)$ the derivative restricts to a derivative within
+$(s,\infty)$. The product $w\theta$ is continuous on $[0,t]$ and
+$-wq$ is continuous there and thus interval integrable. Since $w(t)=1$,
+the right-derivative fundamental theorem of item (2) gives
+\[
+ \theta(t)-w(0)\theta(0)=\int_0^t -w(s)q(s)\,ds .
+\]
+At $t=0$ both sides are zero. Since $0\le q\le4f$, also $f\ge0$.
+The integrands $|{-wq}|$ and $4e^U f$ are continuous on $[0,t]$,
+so integral comparison and then restriction of the nonnegative
+integral of $f$ on $[0,S]$ give
+\[
+ |\theta(t)-w(0)\theta(0)|
+ \le\int_0^t |{-wq}|\le4e^U\int_0^t f\le4e^U\int_0^S f .
+\]
+Use $w(0)\le e^U$, the triangle inequality and then the supremum in $t$.
+\end{proof}
+
+\begin{lemma}[Integrating along a transported face]
+\label{st:fd131-1:transported-face}
+Take a signed optical product with face transport and comparison
+constant $M\ge1$ of Definition~\ref{st:fm131-1:signed-product}.
+Fix $\omega\in\mathbb S^2$ and $v\in\mathbb R$, let
+$H=H_{v,\omega}$ and $P_0=P_{0,v,\omega}$, and write $\Phi_t$ for this
+face's transport from $P_0$ to $P_{t,v,\omega}$ with area ratio $J$.
+Use the subspace topology of the closed slab on $H$. For any continuous
+$F:H\to\mathbb R$ of finite $L^2(H,dt\,dA_t)$ norm, and any continuous
+$G:H\to\mathbb R$, put
+\[
+ I(x)=\int_0^S|F(\Phi_t(x))|\,dt,\qquad
+ M_G(x)=\sup_{0\le t\le S}|G(\Phi_t(x))|\quad(x\in P_0).
+\]
+Both functions are measurable and $\|I\|_{L^2(P_0,dA_0)}
+\le \sqrt M\,\|F\|_{L^2(H)}$. If $M_G$ has finite $L^2(P_0,dA_0)$
+norm, then $\|G\|_{L^2(H)}\le\sqrt M\,\|M_G\|_{L^2(P_0)}$.
+\end{lemma}
+\uses{Definitions~\ref{st:fm131-1:signed-product} and
+\ref{st:coarea:null-setting}(Z), (O) (transport and regular product);
+Propositions~\ref{sc:coarea:volume}(iii), (v) and
+\ref{sc:coarea:null-measures}(ii) (area and face disintegration);
+Lemma~\ref{st:fm131-1:density-pullback} (change of area);
+Remark~\ref{st:error:physical-symbol:background}(1)--(4), (20), (21)
+(regular sections, time integrals and Cauchy--Schwarz);\newline
+\mathlib{intervalIntegral.integral_of_le},
+\mathlib{MeasureTheory.integral_eq_lintegral_of_nonneg_ae} and
+\mathlib{ENNReal.measurable_toReal} (finite nonnegative integrals);
+\mathlib{Measurable.iSup} (countable supremum).}
+\begin{proof}
+If $P_0$ is empty then every $P_t$ is empty by the diffeomorphisms,
+and all claims hold for zero measures. Otherwise apply item (1)
+on the full open domain of each three-dimensional slice, also at
+$t=0,S$. The slice restriction of $u_\omega$ is smooth with
+nonzero differential everywhere by $|\nabla u_\omega|>0$.
+Thus the sections are embedded two-manifolds with positive
+induced metric and are Hausdorff and second countable in the
+subspace topology. Their measures are $\sigma$-finite by the volume
+proposition. The signed product on $(0,S)$ has positive lapse and
+nonzero slice gradient, so Proposition~\ref{sc:coarea:null-measures}(ii)
+gives the face integral in time and area, extended by zero at the caps.
+For any nonnegative Borel $g$ on $H$, its restriction to $P_t$ is Borel.
+The area pullback lemma for these smooth diffeomorphisms gives
+\[
+ \int_H g\,dt\,dA_t
+       =\int_0^S\int_{P_0}g(\Phi_t(x))J(t,x)\,dA_0(x)\,dt .
+\]
+The smooth family of regular sections and the jointly smooth
+transport give continuous $J$ by the same lemma. The pullbacks are
+jointly measurable since open sets in $[0,S]\times P_0$ are countable
+unions of open rectangles by second countability. The two measures
+are $\sigma$-finite. By item (3) the nonnegative time integral of
+$|F\circ\Phi_t|$ is measurable in the initial point. For each such
+point extend the time integrand constantly past both endpoints.
+It and its square are continuous, hence strongly measurable by
+item (20) and interval integrable by item (2).
+The interval integral over $0$ to $S$ integrates over $(0,S]$,
+and $\{0\}$ is null by item (21). Thus $I$ is the real value of
+that finite nonnegative integral and is measurable.
+For $M_G$, continuity on the compact time interval
+makes the supremum finite and reduces it to a countable dense set of times
+$\{kS/2^j:j,k\in\mathbb N_0,\ k\le2^j\}$, with mesh tending to zero.
+Each evaluation in this set is Borel on $P_0$, so
+\mathlib{Measurable.iSup} gives measurability.
+Apply item (4) in time to $1$ and $|F(\Phi_t(x))|$, with
+$\int_0^S 1\,dt=S$. Tonelli in item (3) and $1\le MJ$ give
+\[
+ \int_{P_0} I^2\,dA_0
+ \le S\int_0^S\int_{P_0}|F(\Phi_t(x))|^2\,dA_0\,dt
+ \le SM\int_H |F|^2\,dt\,dA_t .
+\]
+Apply the same measure identity to $g=|G|^2$ and use $J\le M$:
+\[
+ \int_H |G|^2\,dt\,dA_t
+ \le SM\int_{P_0}M_G^2\,dA_0 .
+\]
+Both conclusions follow from $S\le1$ and taking square roots.
+\end{proof}
+
+\begin{lemma}[Transport of the normalized expansion]
+\label{st:error:physical-symbol:transport}
+Take a signed optical product as in
+Definition~\ref{st:fm131-1:signed-product}. Assume $0<n\le2$,
+$1/2\le b\le2$, $\operatorname{Ric}_{\mathbf g}=0$ and
+$\operatorname{tr}_{g_t}k=0$ for the slice form
+$k(X,Y)=-\mathbf g(\mathbf D_XT,Y)$.
+Then everywhere on $\mathcal M$, for each $\omega$,
+\[
+c=-b^{-1}\tau,\qquad
+L(b^{-1}\tau)=-b^{-1}\bigl(\tfrac12\tau^2+|\widehat\chi|^2\bigr),
+\]
+where screen tensors have the induced Euclidean norm.
+
+For the integral conclusions, supply the face transport field of
+Definition~\ref{st:fm131-1:signed-product} with area comparison
+constant $M\ge1$. At fixed $(\omega,v)\in\mathbb S^2\times\mathbb R$
+write $H=H_{v,\omega}$ and $P_t=P_{t,v,\omega}$.
+Use $dA_t$ on $P_t$ and $dt\,dA_t$ on $H$. Suppose
+$|\tau|\le U$ everywhere for a real $U\ge0$, with
+$\tau|_{P_0}\in L^2(P_0,dA_0)$ and
+$\widehat\chi|_H\in L^4(H,dt\,dA_t)$ on every face.
+For each such face define
+\[
+D_H=2e^U\bigl(\|\tau|_{P_0}\|_{L^2(P_0)}
+                    +2\sqrt M\,\|\widehat\chi\|_{L^4(H)}^2\bigr).
+\]
+Then
+\[
+\begin{aligned}
+ \bigl\|\sup_{0\le t\le S}|(b^{-1}\tau)\circ\Phi_t|
+                   \bigr\|_{L^2(P_0)}&\le D_H,\\
+ \bigl\|\sup_{0\le t\le S}|\tau\circ\Phi_t|
+                   \bigr\|_{L^2(P_0)}&\le 2D_H,\\
+ \|c\|_{L^2(H)}&\le \sqrt M\,D_H,\qquad
+ \|\tau\|_{L^2(H)}\le 2\sqrt M\,D_H .
+\end{aligned}
+\]
+\end{lemma}
+\uses{Definition~\ref{st:fm131-1:signed-product} (optical fields and flow);
+Lemmas~\ref{st:fd131-1:affine-generator}, \ref{st:fd131-1:affine-traces},
+\ref{st:fd131-1:affine-evolution}, \ref{st:fd131-1:scalar-transport}
+and \ref{st:fd131-1:transported-face} (generator, evolution and integration);
+Remark~\ref{st:error:physical-symbol:background}(2)--(4), (22)
+(chain rule, integral inequalities and within regularity).}
+\begin{proof}
+Fix $\omega$ in the given signed product and write $\theta=b^{-1}\tau$.
+On the open slab the affine generator and trace lemmas give
+$W=b^{-1}L$ and $c=-\operatorname{tr}A=-\theta$.
+Use the affine evolution lemma and the assumption $\operatorname{Ric}=0$:
+\[
+ b^{-1}L\theta=W(\operatorname{tr}A)
+     =-\operatorname{tr}(A^2)
+     =-b^{-2}\bigl(\tfrac12\tau^2+|\widehat\chi|^2\bigr).
+\]
+Multiply by $b$. To pass to the caps, write the screen projection
+on the slice as $X\mapsto X-g_t(X,N)N$. Composing both slots of
+$\chi$ with this projection gives a smooth slice form whose slice
+trace is $\tau$ (its $N,N$ entry is zero). Indeed the connection
+uses the smooth metric entries, their first within derivatives and
+the inverse matrix, and $b=(Tu_\omega)^{-1}$ is smooth by item (22)
+since $Tu_\omega>0$. Thus $N,L$, the projected form, $\theta$ and
+its first within derivatives are continuous up to the caps, as are
+$c$ and $|\widehat\chi|^2$. Taking interior times to each endpoint
+at fixed normal label proves both identities there.
+
+For a face with the specified transport put $\theta_t=\theta\circ\Phi_t$
+and $f_t=|\widehat\chi|^2\circ\Phi_t$. Fix $x\in P_0$. Around each
+interior time the smooth curve $t\mapsto\Phi_t(x)$ lies in an open
+spacetime chart. In this chart item (2) gives
+\[
+ \begin{aligned}
+ \partial_t\theta_t(x)
+ &=d\theta_{\Phi_t(x)}[\partial_t\Phi_t(x)]
+   =(nL\theta)(\Phi_t(x))=-a_t(x)\theta_t(x)-q_t(x),\\
+ a_t&=\tfrac12(n\tau)\circ\Phi_t,\qquad
+ q_t=(n b^{-1})\circ\Phi_t\, f_t .
+ \end{aligned}
+\]
+Here $\partial_t\Phi_t(x)=(nL)(\Phi_t(x))$ and $b^{-1}\tau^2=\tau\theta$.
+At each $x\in P_0$ these functions are continuous in $t$, and $\theta_t$
+is differentiable for interior times. From $0<n\le2$, $b^{-1}\le2$
+and $|\tau|\le U$, we get $|a_t|\le U$ and $0\le q_t\le4f_t$.
+Since $\Phi_0$ is the identity, $|\theta_0(x)|\le2|\tau(0,x)|$.
+The scalar transport lemma gives
+\[
+ \sup_{0\le t\le S}|\theta_t(x)|
+ \le 2e^U\bigl(|\tau(0,x)|+2I(x)\bigr),\qquad I(x)=\int_0^S f_t(x)\,dt .
+\]
+The transported-face lemma applies here with continuous
+$F=|\widehat\chi|^2$ of norm $\|F\|_{L^2(H)}=\|\widehat\chi\|_{L^4(H)}^2$
+and continuous $G=\theta$. Thus the supremum is measurable and
+$\|I\|_{L^2(P_0)}\le \sqrt M\,\|\widehat\chi\|_{L^4(H)}^2$.
+By items (3), (4) applied to the measurable pointwise bound with
+both summands in $L^2(P_0)$,
+\[
+ \left\|\sup_t|\theta_t|\right\|_{L^2(P_0)}
+ \le 2e^U\left(\|\tau|_{P_0}\|_{L^2(P_0)}+2\|I\|_{L^2(P_0)}\right)
+ \le D_H .
+\]
+The transported-face lemma also gives measurable suprema for the
+continuous $c,\tau$. Since $|\tau|=b|\theta|\le2|\theta|$, the
+supremum for $\tau$ has $L^2(P_0)$ norm at most $2D_H$, and that
+for $c=-\theta$ has norm at most $D_H$. Apply the other transported-face
+estimate to $G=c=-\theta$ and to $G=\tau$.
+The input suprema are finite by these bounds, giving both bulk
+conclusions with the claimed constants, including on empty faces.
+\end{proof}
+
+\subsection{Inputs on the prepared prefix}
+
+\subsection{A flat vacuum test of the transported shear source}
+
+\subsection{Products of two traveling shears}
+
+\subsection{Joint synthesis at equal ray frequencies}
+
+\subsection{Quadratic sources from the linearized core prescription}
+
+\subsection{Joint synthesis over the carrier radii}
+
+\subsection{The initial value of the two traveling shears}
+\label{st:w1-tt-endpoint:section}
+
+\subsection{Screen concentration with the prescribed linearized core shear}
+
+\endinput
+%% ====================================================================================================
+%% CONTEXT of S131-02. Nothing below is part of the text (TeX stops at \endinput). It makes the file readable on its own:
+%% every statement, definition or remark that the text above cites from another file is copied here in full, without its proof,
+%% in the order of the document; \label is written \citedlabel in the copies. What the copies cite in turn is not copied: see labels.tsv.
+%% PREAMBLE: theorem environments and macros of the text (from main.tex)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Operators tangential to two-dimensional surfaces are written with a slash.
+\newcommand{\snabla}{{\nabla\mkern-13mu/\,}}
+\newcommand{\slap}{{\Delta\mkern-13mu/\,}}
+\newcommand{\sdiv}{{\operatorname{div}\mkern-17mu/\,}}
+\newcommand{\scurl}{{\operatorname{curl}\mkern-20mu/\,}}
+\newcommand{\srho}{{\rho\mkern-7mu/\mkern2mu}}
+\newcommand{\ssigma}{{\sigma\mkern-9mu/\mkern2mu}}
+\newcommand{\ssigmaN}{{\sigma_N\mkern-11mu/\mkern2mu}}
+\newcommand{\sD}{{\mathcal{D}\mkern-11mu/\mkern3mu}}
+\newcommand{\sLie}{{\mathcal{L}\mkern-9mu/\mkern2mu}}
+\newcommand{\seps}{{\in\mkern-16mu/\mkern4mu}}
+\newcommand{\str}{{\operatorname{tr}\mkern-12mu/\mkern4mu}}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator*{\Curl}{curl}
+\newcommand{\sDiv}{{\Div\mkern-17mu/\mkern4mu}}
+\newcommand{\sCurl}{{\Curl\mkern-17mu/\mkern4mu}}
+% Annotations of the skeleton pass: dependencies, location of the proof text, open points.
+\newcommand{\uses}[1]{\par\smallskip\noindent\textit{Uses.} #1\par}
+\newcommand{\proofsource}[1]{\par\smallskip\noindent\textit{Proof text.} #1\par}
+% a declaration or module of mathlib (Lean 4), printed verbatim: \mathlib{MeasureTheory.integral_add}
+\newcommand{\mathlib}[1]{\texttt{\detokenize{#1}}}
+\newcounter{openpoint}
+\newcommand{\openpoint}[1]{\par\smallskip\noindent\refstepcounter{openpoint}\textbf{Open point~\theopenpoint.} #1\par\smallskip}
+% a reference to a statement that was moved to the folder Removed/ because the proof of the main theorem does not use it
+\newcommand{\removedref}[1]{\textup{(moved to \texttt{Removed})}}
+
+%% SETTING: opening of section 107 "Derivatives of the error and the initial cap estimates" | S131-01.tex lines 6-9
+\section{Derivatives of the error and the initial cap estimates}
+\citedlabel{repair:error:section}
+
+This section proves the differentiation identity for the error, the bound of its derivative-of-symbol term, the zero-order trace bound for $\operatorname{tr}\chi$ with the low-frequency error bound, and the bound of the error on one angular cap by a single absorption, each under the geometric inputs listed in its hypotheses.
+
+%% CITED st:fourier:conventions | definition "Conventions" | S004-01.tex lines 14-90 | below the main theorem: yes
+\begin{definition}[Conventions]
+\citedlabel{st:fourier:conventions}
+Fix integers $d,m\ge1$, a scalar field $\mathbb K\in\{\mathbb R,\mathbb C\}$
+and a finite-dimensional $\mathbb K$-inner-product space $E$. Use
+real differentiation on Euclidean domains and an inner product
+linear in its first slot. For a real $E$ put $E_{\mathbb C}=E\oplus iE$,
+with multiplication by $i$ given by $(u,v)\mapsto(-v,u)$ and
+\[
+ \langle u+iv,u'+iv'\rangle
+ =\langle u,u'\rangle+\langle v,v'\rangle
+    +i(\langle v,u'\rangle-\langle u,v'\rangle).
+\]
+Use the isometric inclusion $u\mapsto u+i0$ and the real projection
+$\operatorname{Re}(u+iv)=u$. For complex $E$ put $E_{\mathbb C}=E$.
+\begin{enumerate}
+\item On $\mathbb R^d$ use the Euclidean norm and Borel volume $dx$
+(its completion when using Lebesgue-measurable sets). Write
+$B(c,R)=\{x:|x-c|<R\}$ and $B_R=B(0,R)$. On a Lebesgue-measurable
+$\Omega$, use the restriction of $dx$. The Bochner $L^p(\Omega;E)$
+spaces for $1\le p\le\infty$ consist of a.e.\ equivalence classes
+of a.e.\ strongly measurable maps with finite norm
+$(\int_\Omega |f|^p\,dx)^{1/p}$ for finite $p$, or
+$\operatorname*{ess\,sup}_\Omega |f|$ for $p=\infty$.
+Unsubscripted domain in $\|f\|_p$ means $\mathbb R^d$.
+For open $\Omega$, $L^1_{\mathrm{loc}}(\Omega;E)$ consists of
+a.e.\ classes of such measurable maps integrable on each compact
+subset of $\Omega$. Take Borel representatives in product integrals.
+\item For open $\Omega$, $C^\infty_c(\Omega;E)$ consists of smooth
+maps whose support, the closure in $\Omega$ of their nonzero set,
+is a compact subset of $\Omega$. Write $C^\infty_c(\Omega)$ for
+real tests. For an a.e.\ class on an open set use the essential
+support, the complement in that set of the union of open subsets
+on which the class vanishes a.e. A countable base makes the class
+zero a.e.\ on that union. Distance to the empty set is $+\infty$.
+\item A multi-index is $\alpha\in\mathbb N_0^d$, with
+$|\alpha|=\sum_j\alpha_j$, $x^\alpha=\prod_j x_j^{\alpha_j}$ and
+$D^\alpha=\partial_1^{\alpha_1}\cdots\partial_d^{\alpha_d}$.
+Write $e_j$ for the $j$th unit multi-index (or coordinate vector
+when used as a direction). The Schwartz space
+$\mathcal S(\mathbb R^d;E)$ consists of smooth maps with
+$\sup_x |x^\beta D^\alpha f(x)|<\infty$ for all $\alpha,\beta$.
+The scalar space $\mathcal S(\mathbb R^d)$ has target $\mathbb C$.
+\item For $f,h\in L^1(\mathbb R^d;E_{\mathbb C})$, set
+\begin{equation}
+ \begin{aligned}
+ \widehat f(\xi)&=\int_{\mathbb R^d}e^{-2\pi ix\cdot\xi}f(x)\,dx,\qquad
+ \mathcal F^{-1}h(x)=\int_{\mathbb R^d}e^{2\pi ix\cdot\xi}h(\xi)\,d\xi .
+ \end{aligned}
+ \citedlabel{sc:fourier:normalization}
+\end{equation}
+The integrals are Bochner integrals at each $\xi,x\in\mathbb R^d$,
+using the complex inclusion for real data. Set
+$a_d(\xi)=(1+4\pi^2|\xi|^2)^{1/2}$.
+\item For open $\Omega$, $f,g\in L^1_{\mathrm{loc}}(\Omega;E)$ and
+a multi-index $\alpha$, $D^\alpha f=g$ weakly means
+$\int_\Omega g\varphi\,dx=(-1)^{|\alpha|}\int_\Omega fD^\alpha\varphi\,dx$
+for every real test $\varphi\in C^\infty_c(\Omega)$.
+Use $D^0f=f$. The weak gradient $\nabla f$ is the tuple of first
+weak derivatives when they exist. Its pointwise norm is
+$|\nabla f|=(\sum_j|\partial_jf|^2)^{1/2}$. The same product
+norm convention applies to arrays of ordered derivatives.
+\item Use a fixed cutoff $\chi\in C^\infty_c(\mathbb R^d)$ with
+$0\le\chi\le1$, equal to one for $|x|\le1$ and zero for $|x|\ge2$.
+For $R>0$ put $\chi_R(x)=\chi(x/R)$. A mollifier is a pair
+$(\rho,r_\rho)$, where $r_\rho>0$, $\rho\in C^\infty_c(\mathbb R^d)$,
+$\rho\ge0$, $\int\rho\,dx=1$, and
+$\operatorname{supp}\rho\subset\overline B_{r_\rho}$.
+For $\delta>0$ put $\rho_\delta(x)=\delta^{-d}\rho(x/\delta)$;
+write $(\rho_\delta*f)(x)=\int\rho_\delta(x-y)f(y)\,dy$
+where the Bochner integral exists. The default choice is
+$\chi(x)=\vartheta((4-|x|^2)/3)$ with
+$\vartheta=\mathlib{Real.smoothTransition}$.
+\item A bound with constant $C_{a,b,\dots}$ means there is a finite
+nonnegative constant depending only on $a,b,\dots$ for which it
+holds uniformly in the other data.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:fourier:background (cited here through its labels bg:001:3, st:fourier:bg-bochner, st:fourier:bg-elementary-spaces) | remark "Background results" | S004-01.tex lines 137-492 | below the main theorem: yes
+\begin{remark}[Background results]
+\citedlabel{st:fourier:background}
+In (1)--(3) and (6), $V$ is a finite-dimensional real inner-product
+space with its Borel measurable structure and volume. The target $E$
+is a complex normed space, complete and with a complex inner product
+inducing its norm in (1), and complete in (6). Use
+\mathlib{SchwartzMap} for Schwartz maps and the two kernels of
+\eqref{sc:fourier:normalization} with the inner product of $V$.
+The exponential acts by complex scalar multiplication.
+\begin{enumerate}
+\item\citedlabel{bg:001:1}
+The Fourier operator on $L^2(V;E)$ is a complex-linear isometric
+equivalence. It is the isometry underlying
+\mathlib{MeasureTheory.Lp.instFourierTransform} in
+\mathlib{Mathlib.Analysis.Fourier.LpSpace}. For every Schwartz $f$,
+\mathlib{SchwartzMap.toLp_fourier_eq} identifies the image of its
+$L^2$ class with the class of its Schwartz transform. The latter is
+the integral transform by the forward formula in (6).
+For all $f,g\in L^2(V;E)$, the equality of inner products of
+$\mathcal F f,\mathcal F g$ and of $f,g$ follows from
+\mathlib{MeasureTheory.Lp.inner_fourier_eq} applied with inputs $g,f$
+for the first-slot linear convention.
+
+\item\citedlabel{bg:001:2}
+For a Schwartz map $f:V\to E$ and $m\in V$,
+\mathlib{SchwartzMap.fourier_lineDerivOp_eq} gives the equality of
+Schwartz maps
+\[
+ \mathcal F(\partial_m f)
+   =(2\pi i)\,\mathcal M_m(\mathcal F f),
+ \qquad \mathcal M_m h(\xi)=\langle \xi,m\rangle h(\xi).
+\]
+Here \mathlib{SchwartzMap.lineDerivOp_apply} gives the line derivative
+at each $x$ in direction $m$. This is $Df(x)[m]$ since $f$ is
+differentiable, by \mathlib{DifferentiableAt.lineDeriv_eq_fderiv}. The multiplying real functional $\xi\mapsto\langle\xi,m\rangle$
+is continuous linear, hence of temperate growth by
+\mathlib{ContinuousLinearMap.hasTemperateGrowth}. Thus
+\mathlib{SchwartzMap.smulLeftCLM_apply_apply} gives the displayed
+pointwise description of the Schwartz multiplier.
+
+\item\citedlabel{bg:001:3}
+Take an exponent $p\in[1,\infty)$ and a Borel measure $\mu$ on $V$
+finite on compact sets and of temperate growth.
+\mathlib{SchwartzMap.denseRange_toLpCLM} gives dense range of
+$f\mapsto[f]$ from Schwartz maps $V\to E$ into $L^p(\mu;E)$,
+using the real normed-space structure on $E$. The finite-dimensional
+real normed domain is second countable by
+\mathlib{FiniteDimensional.proper_real} and
+\mathlib{secondCountable_of_proper}. This supplies the theorem's
+second-countability requirement. Volume has these measure properties
+since it is additive Haar. In an orthonormal basis,
+\mathlib{OrthonormalBasis.addHaar_eq_volume} identifies volume
+with the basis measure, which is additive Haar by
+\mathlib{isAddHaarMeasure_basis_addHaar}. This gives finiteness
+on compact sets and temperate growth by
+\newline\mathlib{MeasureTheory.Measure.IsAddHaarMeasure.instHasTemperateGrowth}.
+
+\item\citedlabel{bg:001:4}
+For a finite-dimensional real normed space $W$ of dimension $d>0$
+with Borel additive Haar measure $\mu$, a real inner-product space
+$F$, and a compactly supported $C^1$ map $u:W\to F$, take finite
+nonnegative exponents $p,q$ with $1\le p$ and
+$q^{-1}=p^{-1}-d^{-1}$ in $\mathbb R$, where $0^{-1}=0$.
+\newline\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq_inner}
+bounds the extended $L^q$ seminorm of $u$ by the extended $L^p$
+seminorm of $Du$ times the finite constant
+\newline\mathlib{MeasureTheory.eLpNormLESNormFDerivOfEqInnerConst},
+which takes $\mu,p$ and is independent of $F,u$. The derivative is the real Fr\'echet derivative
+with the operator norm. The extended seminorm uses
+\mathlib{MeasureTheory.eLpNorm}, including its exponent-zero
+convention. The real-norm form for $1\le p<d$ and
+$q=dp/(d-p)$ is proved in Lemma~\ref{st:xb-004:sobolev-norms}.
+
+\item\citedlabel{st:fourier:bg-integration}
+Let $(X,\mu)$ and $(Y,\nu)$ be measure spaces and let $B$ be a
+real or complex Banach space, using the underlying real structure
+for Bochner integration. In (c) the product is the measure on the
+product sigma-algebra and the two measures are $s$-finite (countable
+sums of finite measures, in particular $\sigma$-finite measures).
+\begin{enumerate}
+\item[(a)] For $p\in[1,\infty]$, completeness of $L^p(\mu;B)$
+is \mathlib{MeasureTheory.Lp.instCompleteSpace}.
+\newline\mathlib{MeasureTheory.tendstoInMeasure_of_tendsto_Lp}
+gives convergence in measure of the representatives when a
+sequence of $L^p$ classes converges in norm.
+The convergence in measure is preserved for any choice of
+representatives by \mathlib{MeasureTheory.TendstoInMeasure.congr}.
+\newline\mathlib{MeasureTheory.TendstoInMeasure.exists_seq_tendsto_ae}
+gives an a.e.\ convergent subsequence of a sequence converging in
+measure, with strictly increasing indices and the same limit.
+For any other choice of representatives intersect the countably
+many conull equality sets for the sequence and the limit.
+
+\item[(b)] For $u_n:X\to[0,\infty]$ measurable and increasing
+pointwise, \mathlib{MeasureTheory.lintegral_iSup} gives
+\[
+ \int_X\sup_n u_n\,d\mu=\sup_n\int_X u_n\,d\mu .
+\]
+For a.e.\ measurable $u_n$ with an a.e.\ increasing sequence of
+values, the same equality is
+\mathlib{MeasureTheory.lintegral_iSup'}. When the a.e.\ supremum agrees
+with $u$, replace the left integrand by $u$ using
+\mathlib{MeasureTheory.lintegral_congr_ae}. These integrals are extended.
+Fatou's inequality for any sequence of a.e.\ measurable
+$u_n:X\to[0,\infty]$ is
+$\int_X\liminf_n u_n\,d\mu\le\liminf_n\int_Xu_n\,d\mu$
+by \mathlib{MeasureTheory.lintegral_liminf_le'} at the sequential limit.
+\newline\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}
+gives $\int v_n\to\int v$ for $v_n:X\to B$ a.e.\ strongly measurable,
+converging a.e.\ in norm to $v$ and satisfying $\|v_n\|\le g$ a.e.\
+for every $n$ and a common real integrable $g$.
+Integrability of the terms and limit, and convergence in $L^1$,
+are recorded in Lemma~\ref{st:xb-004:dominated-integration}.
+
+\item[(c)] For a.e.\ measurable $u:X\times Y\to[0,\infty]$,
+both orders of iterated extended integrals equal the product
+integral by \mathlib{MeasureTheory.lintegral_prod}
+and\newline\mathlib{MeasureTheory.lintegral_prod_symm}.
+For an everywhere measurable $u$ the inner integrals are measurable
+by\newline\mathlib{Measurable.lintegral_prod_right'} and
+\mathlib{Measurable.lintegral_prod_left'}.
+For Bochner integrable $f:X\times Y\to B$, the inside sections
+are integrable a.e.\ by
+\newline\mathlib{MeasureTheory.Integrable.prod_right_ae}
+and\newline\mathlib{MeasureTheory.Integrable.prod_left_ae}.
+The section integrals, with value zero on nonintegrable sections,
+are integrable by\newline
+\mathlib{MeasureTheory.Integrable.integral_prod_left}
+and\newline\mathlib{MeasureTheory.Integrable.integral_prod_right}.
+Both iterated integrals equal the product integral by\newline
+\mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm}.
+If $f$ is strongly measurable on the product, its section integrals
+are strongly measurable by
+\newline\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_right'}
+and\newline\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_left'}.
+
+\item[(d)] For a.e.\ measurable $u,v:X\to[0,\infty]$ and real
+conjugate exponents $1<p,p'<\infty$,
+\mathlib{ENNReal.lintegral_mul_le_Lp_mul_Lq} gives
+\[
+ \int_X uv\,d\mu\le
+ (\textstyle\int_Xu^p\,d\mu)^{1/p}
+ (\textstyle\int_Xv^{p'}\,d\mu)^{1/p'} .
+\]
+All operations are in $[0,\infty]$ in this display, with $0\cdot\infty=0$.
+If the two right-hand norms are finite, both factors are finite
+a.e.\ since their exponents are positive. The product integral
+is finite, so the inequality gives the corresponding real bound.
+The $L^1$--$L^\infty$ endpoint for nonnegative factors follows from
+$uv\le u\|v\|_\infty$ a.e.\ and is proved in
+Lemma~\ref{st:xb-004:holder-endpoint}. Apply these scalar bounds
+to the norms of a.e.\ strongly measurable vector-valued factors.
+Minkowski's bound, including existence a.e.\ of the section integrals,
+is Lemma~\ref{st:fm004-1:mixed-integral}.
+
+\item[(e)] The at-point differentiation theorem
+\newline\mathlib{hasDerivAt_integral_of_dominated_loc_of_deriv_le}
+takes functions $F,F':\mathbb R\times Y\to B$, a point $t_0$ and
+a neighbourhood $J$ of $t_0$. It assumes a.e.\ strong measurability
+of $F(t,\cdot)$ for all $t$ in some neighbourhood of $t_0$,
+Bochner integrability of $F(t_0,\cdot)$ and a.e.\ strong
+measurability of $F'(t_0,\cdot)$. It also assumes that for a.e.\ $y$
+and all $t\in J$, $F(\cdot,y)$ has derivative $F'(t,y)$ and
+$\|F'(t,y)\|\le G_0(y)$ for a real integrable $G_0$. It gives
+integrability of $F'(t_0,\cdot)$ and derivative $\int F'(t_0,y)\,d\nu$
+at $t_0$ for the integrated function. The continuous coordinate
+derivative form on an open Euclidean domain is proved in
+Lemma~\ref{st:xb-004:parameter-integral}.
+
+\item[(f)] For a measurable map $T$ of measure spaces and
+pushforward $T_*\mu$,
+\newline\mathlib{MeasureTheory.lintegral_map'} gives
+$\int h\,d(T_*\mu)=\int h\circ T\,d\mu$ for a nonnegative extended
+$T_*\mu$-a.e.\ measurable $h$. For a $B$-valued $h$ a.e.\ strongly
+measurable for $T_*\mu$, \mathlib{MeasureTheory.integrable_map_measure}
+gives equivalence of integrability of $h$ and $h\circ T$ for the
+respective measures, and \mathlib{MeasureTheory.integral_map} gives
+the same integral identity in the Bochner setting.
+In particular, on $\mathbb R^d$ with Borel volume $dx$, $d\ge1$,
+addition is measurable by continuity and volume is left invariant
+under addition since it is additive Haar as in (3). Thus for every
+$b\in\mathbb R^d$, \mathlib{MeasureTheory.measurePreserving_add_left}
+gives measurability of $\tau_b(x)=b+x$ and $(\tau_b)_*dx=dx$.
+This covers $x\mapsto x-y$ by taking $b=-y$ and using commutativity.
+For an invertible linear $A:\mathbb R^d\to\mathbb R^d$, $d\ge1$,
+and $b\in\mathbb R^d$, the map $x\mapsto Ax+b$ sends Borel volume to
+$|\det A|^{-1}dx$ by Lemma~\ref{st:xb-004:affine-volume}.
+The polar map $(r,\theta)\mapsto r\theta$ on $(0,\infty)\times
+\mathbb S^{d-1}$ sends $r^{d-1}dr\,d\sigma$ to Borel volume by
+Lemma~\ref{st:fm004-1:polar-measure}, with Euclidean surface measure
+$\sigma$ and counting measure when $d=1$.
+For completed-measurable inputs use representatives for the
+original measure as in item~\ref{st:fourier:bg-product-measure}
+for separable Banach targets, or Lemma~\ref{st:xb-004:extended-representatives}
+for nonnegative extended values. By
+\mathlib{MeasureTheory.Measure.map_apply}, a measurable null
+superset of the disagreement pulls back to a $\mu$-null set.
+
+\item[(g)] For two vectors in a real or complex inner-product space,
+\mathlib{norm_inner_le_norm} bounds the absolute inner product by
+the product of the norms, also for the reversed slots.
+For real normed spaces, if $f$ is Fr\'echet differentiable at $x$
+and $g$ at $f(x)$, \mathlib{HasFDerivAt.comp} gives
+$D(g\circ f)(x)=Dg(f(x))\circ Df(x)$. If $P:E_1\times E_2\to E_3$
+is continuous bilinear, and $f,g$ have values in $E_1,E_2$
+respectively and are differentiable at $x$,
+\mathlib{ContinuousLinearMap.hasFDerivAt_of_bilinear} gives
+$D(P(f,g))(x)[h]=P(Df(x)[h],g(x))+P(f(x),Dg(x)[h])$.
+If $f$ is differentiable at every point of the real line segment
+$[x,y]$ in its domain and $\|Df\|\le M$ there, then
+$\|f(y)-f(x)\|\le M\|y-x\|$ by
+\newline\mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le}
+on that convex segment.
+For $a\le b$ and $v:\mathbb R\to B$ continuous on $[a,b]$,
+differentiable on $(a,b)$ with interval-integrable derivative,
+\mathlib{intervalIntegral.integral_deriv_eq_sub_uIoo} gives
+$v(b)-v(a)=\int_a^b v'(t)\,dt$. In particular this holds for
+$C^1$ maps on a neighbourhood of $[a,b]$, since their derivative
+is interval-integrable by \mathlib{ContinuousOn.intervalIntegrable_of_Icc}
+for locally finite Borel volume on $\mathbb R$. Extend the map by
+zero outside the neighbourhood for the formula on $\mathbb R$.
+At $a=b$ both sides vanish.
+
+\item[(h)] Let $U\subset\mathbb R^d$ be open, $d\ge1$, and let
+$H:\mathbb R^d\to B$. For $x\in U$ and a continuous real linear
+$L:\mathbb R^d\to B$, the criterion
+\mathlib{hasFDerivAt_iff_isLittleO_nhds_zero}
+for $DH(x)=L$ is $H(x+h)-H(x)-Lh=o(|h|)$ as $h\to0$.
+The derivative within $U$ is the same at $x$ by
+\mathlib{fderivWithin_of_isOpen}. Continuity on $U$ is $C^0$
+by \mathlib{contDiffOn_zero}. For $n\in\mathbb N_0$,
+if $H$ is differentiable on $U$ and $x\mapsto DH(x)[v]$
+is $C^n$ on $U$ for each fixed $v\in\mathbb R^d$, then $H$
+is $C^{n+1}$ on $U$ by \mathlib{contDiffOn_succ_of_fderiv_apply}
+over the complete field $\mathbb R$ with finite-dimensional domain.
+The extra analyticity premise is vacuous for finite $n$.
+Finite real linear combinations of $C^n$ maps are $C^n$ by
+\newline\mathlib{Mathlib.Analysis.Calculus.ContDiff.Operations}.
+Being $C^n$ on $U$ for every finite $n$ is equivalent to being
+smooth there by \mathlib{contDiffOn_infty}.
+
+\item[(i)] For $R>0$ and real $b>0$, $t\mapsto t^{b-1}$ is
+integrable on $(0,R)$ for Borel volume and
+$\int_0^R t^{b-1}\,dt=R^b/b$ by
+\mathlib{intervalIntegral.intervalIntegrable_rpow'} and
+\mathlib{integral_rpow} with $b-1>-1$ (the endpoints are null).
+\end{enumerate}
+
+\item\citedlabel{st:fourier:bg-schwartz}
+The forward and inverse Fourier transforms are mutually inverse
+complex-linear maps on $\mathcal S(V;E)$. For the Schwartz-space
+instances (including
+\mathlib{SchwartzMap.instFourierPair} and
+\mathlib{SchwartzMap.instFourierInvPair}), the linear equivalence
+is\newline\mathlib{FourierTransform.fourierEquiv}. The coercions of the
+two Schwartz maps to functions have the respective integral formulas
+with signs $-$ and $+$, by \mathlib{SchwartzMap.fourier_coe},
+\mathlib{SchwartzMap.fourierInv_coe}, \mathlib{Real.fourier_eq'}
+and \mathlib{Real.fourierInv_eq'}. These integrals are absolute
+because Schwartz maps are integrable by
+\mathlib{SchwartzMap.integrable} for the temperate Borel volume
+of (3), and the complex exponential of a purely imaginary number
+has norm one by \mathlib{Complex.norm_exp_ofReal_mul_I}.
+
+\item\citedlabel{st:fourier:bg-completion}
+Over $\mathbb R$ or $\mathbb C$, a normed space $N$ has a Banach
+completion with dense isometric linear inclusion, and an
+inner-product space has a Hilbert completion preserving the inner
+product. A bounded linear map from a dense linear subspace of a
+normed space into a Banach space over the same field has a unique
+bounded linear extension with the same operator norm. These are
+Lemma~\ref{st:fourier:background-completion}~(a) and (b).
+
+\item\citedlabel{st:fourier:bg-bochner}
+On any measure space $(X,\mu)$, with values in a real or complex
+Banach space $B$,
+\newline\mathlib{MeasureTheory.StronglyMeasurable} means
+pointwise convergence everywhere of a sequence of measurable
+finite-valued simple functions.
+\mathlib{MeasureTheory.AEStronglyMeasurable} means agreement a.e.\
+with a strongly measurable representative. An a.e.\ limit of simple
+functions has this property by
+\mathlib{aestronglyMeasurable_of_tendsto_ae} at the sequential limit.
+For $B$ separable with its Borel sigma-algebra,
+\mathlib{Measurable.stronglyMeasurable} takes a measurable map
+and gives strong measurability, since a separable metric space
+is second countable.
+\newline\mathlib{MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt}
+takes a function in $L^p(\mu;B)$ with $p<\infty$ and a positive
+extended norm tolerance, and gives a simple approximant in $L^p$
+within that tolerance. Density with finite-measure nonzero
+fibres for $1\le p<\infty$ is proved in
+Lemma~\ref{st:xb-004:simple-finite-fibres}.
+The condition \mathlib{MeasureTheory.Integrable} is a.e.\ strong
+measurability and finiteness of the extended integral of the norm.
+For integrable $u:X\to B$, use
+\mathlib{MeasureTheory.integral_congr_ae} for invariance under a.e.\
+equality and \mathlib{MeasureTheory.norm_integral_le_integral_norm}
+for $\|\int u\|\le\int\|u\|$.
+For real bounded linear $L:B\to B'$ with $B'$ a real Banach space,
+\mathlib{ContinuousLinearMap.integral_comp_comm} gives
+$\int L(u)=L(\int u)$ when $u$ is Bochner integrable.
+This includes complex bounded linear maps by restriction of scalars.
+
+\item\citedlabel{st:fourier:bg-product-measure}
+Borel volume on $\mathbb R^{a+b}$ for $a,b\ge1$ is the product of
+the Borel volumes in the two coordinate blocks. The product
+sigma-algebra is Borel by \mathlib{Prod.borelSpace}, since the
+coordinate spaces are second countable. On $I\times\mathbb R^b$
+the first factor is restricted to the Borel set $I\subset\mathbb R$,
+including an empty or singleton interval. Complete the Borel
+product measure for Lebesgue measure. On any completed measure
+space, a measurable map into a separable Banach space has a
+representative measurable for the original measure and equal
+a.e.\ to the map. The measure and representative assertions are
+proved in Lemma~\ref{st:fm004-1:product-volume}. If the two factors
+were completed before taking the product, the same representative
+conclusion holds by Lemma~\ref{st:xb-004:completed-products}.
+
+\item\citedlabel{st:fourier:bg-regularity}
+For $d\ge1$ and Lebesgue measurable $A\subset\mathbb R^d$ of finite measure
+and $\epsilon>0$, there are compact $K\subset A$ and open
+$U\supset A$ with $|U\setminus K|<\epsilon$.
+Proved in Lemma~\ref{st:xb-004:lebesgue-regularity}.
+
+\item\citedlabel{st:fourier:bg-riesz}
+For a real or complex Hilbert space $H$, the onto isometric
+conjugate-linear equivalence \mathlib{InnerProductSpace.toDual}
+takes $w\in H$ to the continuous linear functional given by
+\mathlib{InnerProductSpace.toDual_apply_apply}.
+With the text's first-slot linear convention it is
+$v\mapsto\langle v,w\rangle_H$. Thus each continuous linear
+functional is represented by exactly one $w$ with the same norm.
+Conjugation of scalars in the equivalence is the identity for
+the real field.
+
+\item\citedlabel{st:fourier:bg-elementary-spaces}
+The real and complex scalar fields are complete by
+\mathlib{Real.instCompleteSpace} and \mathlib{Complex.instCompleteSpace}.
+For a finite-dimensional real inner-product space $W$,
+\mathlib{stdOrthonormalBasis} gives an orthonormal basis indexed
+by $\{1,\dots,\dim W\}$ after reindexing from zero-based indices.
+A finite-dimensional real normed space is proper by
+\mathlib{FiniteDimensional.proper_real}, so compactness is equivalent
+to closedness and boundedness by
+\mathlib{Metric.isCompact_iff_isClosed_bounded}.
+For a continuous-on-$K$ real function with $K$ compact and nonempty,
+\mathlib{IsCompact.exists_isMinOn} and \mathlib{IsCompact.exists_isMaxOn}
+give a point of minimum and a point of maximum in $K$.
+For Borel volume on a Euclidean space and its restriction to a
+Borel interval on the line, the scalar $L^2$ spaces are separable,
+also for the completed measures. Proved in
+Lemma~\ref{st:xb-004:separable-l2}.
+\end{enumerate}
+\end{remark}
+
+%% CITED st:xb-004:affine-volume | lemma "Affine pushforward of Euclidean volume" | S004-01.tex lines 670-684 | below the main theorem: yes
+\begin{lemma}[Affine pushforward of Euclidean volume]
+\citedlabel{st:xb-004:affine-volume}
+Let $d\ge1$, let $A:\mathbb R^d\to\mathbb R^d$ be invertible
+and real linear, and let $b\in\mathbb R^d$. For $T(x)=Ax+b$ and
+Borel volume $\mu$ on $\mathbb R^d$,
+$T_*\mu=c\mu$ with $c=|\det A|^{-1}>0$.
+Consequently
+\[
+  \int h(Tx)\,d\mu(x)=c\int h(y)\,d\mu(y)
+\]
+for Borel $h:\mathbb R^d\to[0,\infty]$ with extended integrals,
+or for $h:\mathbb R^d\to B$ Bochner integrable for $\mu$ with
+$B$ a real Banach space. In the latter case the composition is
+Bochner integrable.
+\end{lemma}
+
+%% CITED sc:fourier:density | lemma "Test functions, translations and mollifiers" | S004-02.tex lines 62-75 | below the main theorem: yes
+\begin{lemma}[Test functions, translations and mollifiers]
+\citedlabel{sc:fourier:density}
+Let $d\ge1$, $1\le p<\infty$ and $E$ be as in
+Definition~\ref{st:fourier:conventions}. For convolution fix any
+mollifier $(\rho,r_\rho)$, and take $\delta>0$.
+\begin{enumerate}
+\item[(a)] $C^\infty_c(\mathbb R^d;E)$ is dense in $L^p(\mathbb R^d;E)$.
+\item[(b)] For $f\in L^p(\mathbb R^d;E)$: $\|f(\cdot-y)-f\|_p\to0$ as $y\to0$.
+\item[(c)] Let $\rho$ be a mollifier and $f\in L^1_{\mathrm{loc}}(\mathbb R^d;E)$. Then $\rho_\delta*f\in C^\infty(\mathbb R^d;E)$ with $D^\alpha(\rho_\delta*f)=(D^\alpha\rho_\delta)*f$, and $\rho_\delta*f=0$ outside $\{x:\operatorname{dist}(x,\operatorname{supp}f)\le r_\rho\delta\}$. If $f\in L^p(\mathbb R^d;E)$, then $\|\rho_\delta*f-f\|_p\to0$ as $\delta\to0$.
+\item[(d)] Let $\Omega\subset\mathbb R^d$ be open, $\Omega_\delta:=\{x\in\Omega:\operatorname{dist}(x,\mathbb R^d\setminus\Omega)>r_\rho\delta\}$, $f,g\in L^1_{\mathrm{loc}}(\Omega;E)$ and $\partial_jf=g$ weakly in $\Omega$. Then $\rho_\delta*f$, $\rho_\delta*g$ are defined on $\Omega_\delta$, $\rho_\delta*f\in C^\infty(\Omega_\delta;E)$, and $\partial_j(\rho_\delta*f)=\rho_\delta*g$ on $\Omega_\delta$ (classical derivative).
+\item[(e)] (Weak product rule.) If $\Omega,f,g$ are as in (d) and $\eta\in C^\infty(\Omega)$ is real, then $\partial_j(\eta f)=\eta g+(\partial_j\eta)f$ weakly in $\Omega$.
+\item[(f)] For $f\in L^1_{\mathrm{loc}}(\mathbb R^d;E)$ and compact $K\subset\mathbb R^d$: $\int_K|\rho_\delta*f-f|\,dx\to0$ as $\delta\to0$.
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:fourier:foundational-fourier | lemma "Euclidean Fourier inversion on Schwartz functions" | S004-02.tex lines 312-320 | below the main theorem: yes
+\begin{lemma}[Euclidean Fourier inversion on Schwartz functions]
+\citedlabel{st:fourier:foundational-fourier}
+Let $d\ge1$, and let $E$ be a finite-dimensional complex inner-product
+space. The transforms $T_\pm f(\xi)=\int e^{\pm 2\pi ix\cdot\xi}f(x)\,dx$
+map $\mathcal S(\mathbb R^d;E)$ onto itself, are inverses of one
+another and preserve the $L^2$ inner product. In particular
+$T_-(\partial_jf)(\xi)=2\pi i\xi_jT_-f(\xi)$ for every Schwartz
+$f$ and every $\xi\in\mathbb R^d$.
+\end{lemma}
+
+%% CITED sc:fourier:plancherel | theorem "Plancherel and weak derivatives" | S004-02.tex lines 385-411 | below the main theorem: yes
+\begin{theorem}[Plancherel and weak derivatives]
+\citedlabel{sc:fourier:plancherel}
+Let $d\ge1$ and let $E$ be a finite-dimensional complex inner-product
+space. Use Borel volume and write $[h]$ for the $L^2$ class of
+a square-integrable map $h$. For real $E$, apply (a) in $E_{\mathbb C}$
+and use the isometric real inclusion for the inputs and derivatives
+in (b) and (c).
+\begin{enumerate}
+\item[(a)] There is exactly one bounded complex-linear map
+$\mathcal F:L^2(\mathbb R^d;E)\to L^2(\mathbb R^d;E)$ with
+$\mathcal F[h]=[\widehat h]$ for $h\in\mathcal S(\mathbb R^d;E)$.
+It is bijective, $\|\mathcal Ff\|_2=\|f\|_2$ and
+$\langle\mathcal Ff,\mathcal Fg\rangle_{L^2}=\langle f,g\rangle_{L^2}$.
+Its inverse is the unique bounded complex-linear extension of the
+positive-sign transform of \eqref{sc:fourier:normalization} on
+Schwartz classes. For $f\in L^2$, $\widehat f:=\mathcal Ff$.
+\item[(b)] Let $f\in L^2(\mathbb R^d;E)$ and $j\in\{1,\dots,d\}$. There is $g\in L^2(\mathbb R^d;E)$ with $\partial_jf=g$ weakly in $\mathbb R^d$ if and only if $\xi_j\widehat f\in L^2$; in that case
+\begin{equation}
+ \widehat{\partial_j f}(\xi)=2\pi i\xi_j\widehat f(\xi)\qquad\text{for a.e.\ }\xi .
+ \citedlabel{sc:fourier:derivative}
+\end{equation}
+\item[(c)] Let $m\in\mathbb N_0$ and $f\in L^2(\mathbb R^d;E)$. All $D^\alpha f$, $|\alpha|\le m$, exist weakly in $L^2$ if and only if $a_d^m\widehat f\in L^2$; in that case $\widehat{D^\alpha f}=(2\pi i\xi)^\alpha\widehat f$ and
+\[
+ \sum_{|\alpha|\le m}\|D^\alpha f\|_2^2\le\|a_d^m\widehat f\|_2^2\le(d+1)^m\sum_{|\alpha|\le m}\|D^\alpha f\|_2^2 .
+\]
+\end{enumerate}
+\end{theorem}
+
+%% CITED st:fourier:integral-plancherel | lemma "Integral formulas for the unitary Fourier transforms" | S004-02.tex lines 529-537 | below the main theorem: yes
+\begin{lemma}[Integral formulas for the unitary Fourier transforms]
+\citedlabel{st:fourier:integral-plancherel}
+Let $d\ge1$ and let $E$ be as in Definition~\ref{st:fourier:conventions}. For $u\in L^1(\mathbb R^d;E_{\mathbb C})\cap L^2(\mathbb R^d;E_{\mathbb C})$, set
+\[
+ T_\pm u(v):=\int_{\mathbb R^d}e^{\pm2\pi iz\cdot v}u(z)\,dz
+ \qquad(v\in\mathbb R^d).
+\]
+These are continuous functions, defined by absolutely convergent integrals at every $v$, and $\sup_v|T_\pm u(v)|\le\|u\|_1$. The class of $T_-u$ is $\mathcal Fu$ and the class of $T_+u$ is $\mathcal F^{-1}u$, for the unitary operators on $L^2(\mathbb R^d;E_{\mathbb C})$ of Theorem~\ref{sc:fourier:plancherel}. In particular the forward bound has constant $1$, and the integral inverse of any $h\in L^1\cap L^2$ represents its Plancherel inverse. This applies to real-valued input via the inclusion $E\subset E_{\mathbb C}$.
+\end{lemma}
+
+%% CITED st:fourier:continuous-slices | lemma "Joint representatives of continuous $L^p$-valued maps" | S004-02.tex lines 2375-2385 | below the main theorem: yes
+\begin{lemma}[Joint representatives of continuous $L^p$-valued maps]
+\citedlabel{st:fourier:continuous-slices}
+Let $K$ be a $\sigma$-compact metric space with its Borel
+$\sigma$-algebra $\mathcal B(K)$. Let $(Y,\mathcal A,\nu)$ be a
+measure space, $E$ a separable real or complex Hilbert space,
+and $1\le p<\infty$. Use the Bochner space $L^p(Y,\nu;E)$.
+If $F:K\to L^p(Y,\nu;E)$ is norm-continuous, there is a
+$\mathcal B(K)\otimes\mathcal A$-measurable $f:K\times Y\to E$
+such that $[f(x,\cdot)]=F(x)$ for every $x\in K$.
+This holds in particular for any interval $K\subset\mathbb R$.
+\end{lemma}
+
+%% CITED sc:geometry:levi-civita (cited here through its label sc:geometry:christoffel) | theorem "Coordinate Levi--Civita construction" | S010-01.tex lines 2194-2226 | below the main theorem: yes
+\begin{theorem}[Coordinate Levi--Civita construction]\citedlabel{sc:geometry:levi-civita}
+Let $g$ be a smooth metric as in Definition~\ref{st:geometry:metric-def}
+on a manifold $M$. There is exactly one connection $D$ on $M$
+in the sense of Definition~\ref{st:geometry:connection-def} which
+is torsion free and compatible with $g$, the \emph{Levi-Civita
+connection}. The same chart formulas define its restriction on
+every open subset for local smooth fields. In every chart, for smooth vector fields $X,Y$,
+\begin{align}
+ \Gamma^k_{ij}
+ &=\frac12g^{k\ell}
+   (\partial_ig_{j\ell}+\partial_jg_{i\ell}-\partial_\ell g_{ij}),
+ \citedlabel{sc:geometry:christoffel}\\
+ (D_XY)^k&=X^i\partial_iY^k+\Gamma^k_{ij}X^iY^j ,
+ \citedlabel{sc:geometry:covariant-vector}
+\end{align}
+so that $D_{\partial_i}\partial_j=\Gamma^k_{ij}\partial_k$ and $\Gamma^k_{ij}=\Gamma^k_{ji}$. In particular $(D_XY)(p)$ depends only on $X(p)$ and on the values of $Y$ along any $C^1$ curve $c$ on an interval containing $0$ and
+at least one other point, with $c(0)=p$ and $\dot c(0)=X(p)$,
+using the one-sided derivative at an endpoint; for $X_p\in T_pM$ we write $D_{X_p}Y=(D_XY)(p)$. If $y$ is a second chart, $A^i_a=\partial x^i/\partial y^a$ and $B^c_k=\partial y^c/\partial x^k$, then the coefficients $\widetilde\Gamma^c_{ab}$ of $D$ in the chart $y$ are
+\begin{equation}
+ \widetilde\Gamma^c_{ab}
+ =B^c_k\Bigl(A^i_aA^j_b\Gamma^k_{ij}
+  +\frac{\partial^2x^k}{\partial y^a\partial y^b}\Bigr).
+ \citedlabel{sc:geometry:connection-transition}
+\end{equation}
+For all smooth vector fields $X,Y,Z$ (Koszul identity)
+\begin{equation}
+\begin{split}
+ 2g(D_XY,Z)={}&X\bigl(g(Y,Z)\bigr)+Y\bigl(g(X,Z)\bigr)-Z\bigl(g(X,Y)\bigr)\\
+ &+g([X,Y],Z)-g([X,Z],Y)-g([Y,Z],X).
+\end{split}
+ \citedlabel{sc:geometry:koszul}
+\end{equation}
+\end{theorem}
+
+%% CITED st:geometry:tensor-derivative | definition "Covariant derivative of tensor fields; Hessian" | S010-01.tex lines 2327-2365 | below the main theorem: yes
+\begin{definition}[Covariant derivative of tensor fields; Hessian]
+\citedlabel{st:geometry:tensor-derivative}
+Let $g$ be a smooth metric on $M$ and $D$ its Levi-Civita connection.
+The definitions apply on every open subset, with smooth fields there.
+\begin{enumerate}
+\item For $X\in\mathfrak X(U)$ define $D_Xf=Xf$ for smooth functions,
+use the connection on vector fields, and set
+$(D_X\alpha)(Y)=X(\alpha(Y))-\alpha(D_XY)$ for a smooth one-form
+$\alpha$ and $Y\in\mathfrak X(U)$.
+On fields of type $(r,s)$, $D_X$ is real-linear, follows
+$D_X(fF)=(Xf)F+fD_XF$, and on products has the rule
+$D_X(F\otimes G)=(D_XF)\otimes G+F\otimes D_XG$.
+In a chart write $D_i=D_{\partial_i}$. For a type $(0,s)$ field,
+\begin{equation}
+ (D_iF)_{j_1\cdots j_s}
+  =\partial_iF_{j_1\cdots j_s}
+    -\sum_{a=1}^s\Gamma^k_{ij_a}
+     F_{j_1\cdots j_{a-1}kj_{a+1}\cdots j_s},
+ \citedlabel{sc:geometry:covariant-tensor}
+\end{equation}
+and for type $(r,s)$ the right side has in addition
+$+\Gamma^{i_b}_{ik}F^{i_1\cdots i_{b-1}ki_{b+1}\cdots i_r}{}_{j_1\cdots j_s}$
+for each upper index $i_b$, with the upper indices held
+fixed in the displayed terms.
+\item For a type $(r,s)$ field $F$, $DF$ is the type $(r,s+1)$
+field with a new first lower slot. Inserting a vector field $X$
+there gives $D_XF$. Thus $(DF)^I{}_{iJ}=(D_iF)^I{}_J$.
+Put $D^2F=D(DF)$. Inserting $X,Y$ in its first two lower slots,
+in that order, gives
+\[
+ D^2F(X,Y)=D_X(D_YF)-D_{D_XY}F .
+\]
+The component notation $D_iD_jF^I{}_J$ means
+$(D^2F)^I{}_{ijJ}$, including the connection term on the index $j$.
+The Hessian of a function $f$ is $D^2f(X,Y)=X(Yf)-(D_XY)f$.
+The notation $D^a$ means raising the first lower derivative
+index, namely $g^{ab}D_b$ in components.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:geometry:curvature-def | definition "Curvature convention" | S010-02.tex lines 8-19 | below the main theorem: yes
+\begin{definition}[Curvature convention]\citedlabel{st:geometry:curvature-def}
+Let $g$ be a smooth metric on a manifold $M$ with Levi-Civita
+connection $D$. For every open $U\subset M$ and
+$X,Y,Z,W\in\mathfrak X(U)$, define the vector field $R(X,Y)Z$
+and the scalar function $\mathcal R(X,Y,Z,W)$ by
+\begin{equation}
+ R(X,Y)Z=D_XD_YZ-D_YD_XZ-D_{[X,Y]}Z,
+ \qquad \mathcal R(X,Y,Z,W)=g\bigl(R(X,Y)W,Z\bigr).
+ \citedlabel{sc:geometry:curvature-convention}
+\end{equation}
+In a chart, $R(\partial_i,\partial_j)\partial_\ell=R^k{}_{\ell ij}\partial_k$ and $\mathcal R_{ijk\ell}=\mathcal R(\partial_i,\partial_j,\partial_k,\partial_\ell)=g_{ka}R^a{}_{\ell ij}$.
+\end{definition}
+
+%% CITED st:geometry:curvature-tensor | lemma "Curvature is a tensor; coordinate formula" | S010-02.tex lines 23-39 | below the main theorem: yes
+\begin{lemma}[Curvature is a tensor; coordinate formula]\citedlabel{st:geometry:curvature-tensor}
+Let $g$ be a smooth metric on a manifold $M$ with connection
+$D$ and curvature given by Definition~\ref{st:geometry:curvature-def}.
+In every chart
+\begin{equation}
+ R^k{}_{\ell ij}
+ =\partial_i\Gamma^k_{j\ell}-\partial_j\Gamma^k_{i\ell}
+       +\Gamma^k_{ia}\Gamma^a_{j\ell}
+       -\Gamma^k_{ja}\Gamma^a_{i\ell},
+ \citedlabel{sc:geometry:curvature-components}
+\end{equation}
+and for all smooth local vector fields $X,Y,Z$
+\[
+ \bigl(R(X,Y)Z\bigr)^k=R^k{}_{\ell ij}X^iY^jZ^\ell .
+\]
+Hence $(R(X,Y)Z)(p)$ depends only on $X(p),Y(p),Z(p)$, $R$ is a smooth tensor field of type $(1,3)$, $\mathcal R$ is a smooth tensor field of type $(0,4)$, and $R(fX,Y)Z=R(X,fY)Z=R(X,Y)(fZ)=fR(X,Y)Z$ for $f\in C^\infty(M)$.
+\end{lemma}
+
+%% CITED st:geometry:ricci-def | definition "Ricci tensor, scalar curvature, vacuum" | S010-02.tex lines 155-168 | below the main theorem: yes
+\begin{definition}[Ricci tensor, scalar curvature, vacuum]\citedlabel{st:geometry:ricci-def}
+Let $g$ be a smooth metric on a manifold $M$. Use the
+curvature $R$ of Definition~\ref{st:geometry:curvature-def},
+evaluated on tangent vectors by Lemma~\ref{st:geometry:curvature-tensor}.
+For each $p\in M$ and $Y,W\in T_pM$ take the trace of the real
+linear endomorphism $X\mapsto R(X,Y)W$ of $T_pM$. In a chart
+contract with the inverse metric for the scalar curvature:
+\begin{equation}
+ \operatorname{Ric}(Y,W)=\operatorname{tr}\{X\mapsto R(X,Y)W\},
+ \qquad \operatorname{Scal}=g^{ij}\operatorname{Ric}_{ij}.
+ \citedlabel{sc:geometry:ricci}
+\end{equation}
+A Lorentzian metric $g$ is \emph{vacuum} on an open set $U$ if $\operatorname{Ric}=0$ on $U$.
+\end{definition}
+
+%% CITED st:geometry:divergence-lemma | lemma "Coordinate divergence formula" | S010-03.tex lines 45-67 | below the main theorem: yes
+\begin{lemma}[Coordinate divergence formula]\citedlabel{st:geometry:divergence-lemma}
+Let $M$ be a smooth manifold without boundary, with a smooth
+Riemannian or Lorentzian metric $g$. For a $C^1$ vector field
+$V$ on $M$ let $\operatorname{Div}_gV=\operatorname{tr}(DV)$
+using the coordinate connection of $g$. For every chart $x$ with
+domain $U$, put $|g|=|\det(g_{ij})|$ in that chart. Then
+$\Gamma^a_{ab}=\partial_b\log\sqrt{|g|}$ and
+\begin{equation}
+ \operatorname{Div}_gV
+   =\frac1{\sqrt{|g|}}
+                      \partial_a\bigl(\sqrt{|g|}\,V^a\bigr)
+   \qquad\text{on }U.
+ \citedlabel{sc:geometry:divergence}
+\end{equation}
+If $\varphi\in C^1(M;\mathbb R)$ and
+$K=\operatorname{supp}\varphi\cap\operatorname{supp}V$ is a compact
+subset of $U$, then both integrands below are absolutely
+integrable for Lebesgue measure $dx$ and
+\[
+ \int_{x(U)}\varphi\operatorname{Div}_gV\sqrt{|g|}\,dx=-\int_{x(U)}d\varphi(V)\sqrt{|g|}\,dx ,
+\]
+and both integrals are unchanged if $x$ is replaced by another chart whose domain contains $K$.
+\end{lemma}
+
+%% CITED st:heat-a:plane | definition "Uniformly comparable plane, Hermitian bundle, connection energy" | S024-02.tex lines 24-73 | below the main theorem: yes
+\begin{definition}[Uniformly comparable plane, Hermitian bundle, connection energy]\citedlabel{st:heat-a:plane}
+Let $c\ge1$.
+\begin{enumerate}
+\item A \emph{uniformly comparable plane with constant $c$} is a smooth Riemannian $2$-manifold $(P,\gamma)$ together with a diffeomorphism $x=(x^1,x^2)\colon P\to\mathbb R^2$ (a global chart) in which $\gamma=\gamma_{ij}\,dx^idx^j$ satisfies
+\begin{equation}
+ c^{-1}|\xi|^2\le\gamma_{ij}(x)\xi^i\xi^j\le c|\xi|^2\qquad(x\in\mathbb R^2,\ \xi\in\mathbb R^2).
+ \citedlabel{st:heat-a:comparable}
+\end{equation}
+Identify $P$ with $\mathbb R^2$ by this chart. Coordinate indices
+$i,j$ run from $1$ to $2$, and repeated coordinate and frame indices
+are summed. Write $(\gamma^{ij})=(\gamma_{ij})^{-1}$, $\rho=(\det(\gamma_{ij}))^{1/2}$,
+$d\mu_\gamma=\rho\,dx$ on the Borel sets, with $dx$ Lebesgue measure;
+for complex $1$-forms
+$\omega\cdot\eta=\gamma^{ij}\omega_i\overline{\eta_j}$,
+$|\omega|_\gamma^2=\omega\cdot\omega$; $|\xi|$ and
+$|\partial f|^2=\sum_i|\partial_if|^2$ are Euclidean;
+$B_r=\{|x|<r\}$. Since the eigenvalues of $(\gamma_{ij}(x))$ lie in
+$[c^{-1},c]$,
+\begin{equation}
+ c^{-1}\le\rho\le c,\qquad c^{-1}|\partial f|^2\le|df|_\gamma^2\le c|\partial f|^2 .
+ \citedlabel{st:heat-a:density}
+\end{equation}
+\item A \emph{Hermitian bundle with metric connection} over $P$ is the complexification $E=E_{\mathbb R}\otimes\mathbb C$ of a smooth real vector bundle $E_{\mathbb R}\to P$ of finite rank $m$ with a smooth positive-definite fibre inner product and a compatible
+smooth real connection. On each open set the connection is a real-linear
+map from smooth sections to smooth sections of $T^*P\otimes E_{\mathbb R}$,
+commuting with restriction and satisfying
+$\nabla(fF)=df\otimes F+f\nabla F$ for smooth real $f,F$.
+For its complex-linear extension the Hermitian metric is linear in
+the first slot. Compatibility means
+$X\langle F,G\rangle_E=\langle\nabla_XF,G\rangle_E+
+\langle F,\nabla_XG\rangle_E$ for real smooth vector fields $X$ and
+smooth complex sections $F,G$. Examples: the scalar bundle $P\times\mathbb C$ with $\nabla=d$; the complexified bundle of tensors of a fixed type with the metric induced by $\gamma$ and the Levi-Civita connection. $T^*P\otimes E$ carries the fibre metric $\langle\omega\otimes F,\eta\otimes G\rangle=(\omega\cdot\eta)\langle F,G\rangle_E$ and the connection induced by the Levi-Civita connection of $\gamma$ and $\nabla$; $|\cdot|$ denotes fibre norms.
+\item $\Gamma_c(E)$ is the complex vector space of smooth compactly
+supported sections. A measurable section has Borel measurable
+coefficients in local smooth frames. Use a.e.\ classes of these
+sections for $L^p(P;E)$, $1\le p\le\infty$, with norm
+$\|F\|_p=\||F|\|_{L^p(\mu_\gamma)}$ and the essential supremum for $p=\infty$.
+Finite-dimensional fibre norms use square sums in orthonormal frames.
+Set $H=L^2(P;E)$ with inner product
+$\langle F,G\rangle=\int_P\langle F,G\rangle_E\,d\mu_\gamma$.
+Intersections of spaces are intersections of a.e.\ classes.
+Use the same conventions for $T^*P\otimes E$.
+\item The \emph{formal adjoint} is $\nabla^*Z=-\gamma^{ij}(\nabla_{\partial_i}Z)(\partial_j)$ for smooth sections $Z$ of $T^*P\otimes E$, and $\Delta_\nabla=-\nabla^*\nabla$.
+\item The \emph{connection energy} is $q(F,G)=\int_P\langle\nabla F,\nabla G\rangle\,d\mu_\gamma$ for $F,G\in\Gamma_c(E)$, and $V$ is the Hilbert completion of $\Gamma_c(E)$ for
+$\|F\|_V^2=\|F\|_2^2+q(F,F)$. The form on $V$ is its continuous extension
+in both slots, since $|q(F,G)|\le\|F\|_V\|G\|_V$ by the integrated
+Cauchy--Schwarz inequality. For the scalar bundle write $q^0,V^0$ and
+$q^0(f,g)=\int df\cdot dg\,d\mu_\gamma$, initially on test functions.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:heat-a:form-domain | lemma "The form domain of the connection energy" | S024-02.tex lines 183-211 | below the main theorem: yes
+\begin{lemma}[The form domain of the connection energy]\citedlabel{st:heat-a:form-domain}
+Let $(P,\gamma)$ be a uniformly comparable plane with constant $c$
+and $(E,\nabla)$ a Hermitian bundle with metric connection over it.
+Use the measure $\mu_\gamma$ and the spaces $H$, $V$ of
+Definition~\ref{st:heat-a:plane}, with $q$ its extended connection energy.
+All norms of sections and their gradients use the indicated fibre
+metrics and $\mu_\gamma$.
+\begin{enumerate}
+\item For smooth sections $F$ of $E$ and $Z$ of $T^*P\otimes E$, one of them compactly supported,
+\begin{equation}
+ \int_P\langle\nabla F,Z\rangle\,d\mu_\gamma=\int_P\langle F,\nabla^*Z\rangle\,d\mu_\gamma .
+ \citedlabel{st:heat-a:ibp}
+\end{equation}
+\item For $1\le p<\infty$, $\Gamma_c(E)$ is dense in $L^p(P;E)$ and $\Gamma_c(T^*P\otimes E)$ is dense in $L^p(P;T^*P\otimes E)$.
+\item The inclusion $\Gamma_c(E)\to H$ and $\nabla\colon\Gamma_c(E)\to L^2(P;T^*P\otimes E)$ extend to bounded linear maps $\iota\colon V\to H$ and $\nabla\colon V\to L^2(P;T^*P\otimes E)$ with $\|v\|_V^2=\|\iota v\|_2^2+\|\nabla v\|_2^2$, and $\iota$ is injective. Identifying $V$ with $\iota(V)$,
+\[
+ V=\bigl\{F\in H:\ \exists\,F_n\in\Gamma_c(E),\ G\in L^2(P;T^*P\otimes E)\ \text{with}\ F_n\to F\ \text{in}\ H,\ \nabla F_n\to G\ \text{in}\ L^2\bigr\},\qquad \nabla F=G,
+\]
+and $\langle\nabla v,Z\rangle=\langle v,\nabla^*Z\rangle$ for $v\in V$, $Z\in\Gamma_c(T^*P\otimes E)$.
+\item With $q(u,v)=\langle\nabla u,\nabla v\rangle$ for $u,v\in V$, $(H,V,q)$ is a closed nonnegative form (Definition~\ref{st:heat-a:closed-form}).
+\item If $F\in H$ and $G\in L^2(P;T^*P\otimes E)$ satisfy
+\[
+ \langle G,Z\rangle=\langle F,\nabla^*Z\rangle
+ \qquad(Z\in\Gamma_c(T^*P\otimes E)),
+\]
+then $F\in V$ and $\nabla F=G$. In any smooth orthonormal local frame,
+$F$ has components in the coordinate $H^1_{\mathrm{loc}}$.
+\end{enumerate}
+\end{lemma}
+
+%% CITED sc:heat:resolvent | theorem "The resolvent and its differential generator" | S024-02.tex lines 365-389 | below the main theorem: yes
+\begin{theorem}[The resolvent and its differential generator]\citedlabel{sc:heat:resolvent}
+Let $(H,V,q)$ be a closed nonnegative form
+(Definition~\ref{st:heat-a:closed-form}). Treat operators with image
+in $V$ as operators into $H$ using the inclusion when taking Hilbert
+adjoints or operator norms on $H$. For an unbounded operator with
+domain $D\subset H$, closedness means closedness of its graph in
+$H\times H$ and self-adjointness includes equality of domains
+with the Hilbert adjoint.
+\begin{enumerate}
+\item There is a unique map $R\colon H\to V$ such that
+\begin{equation}
+ \langle Rh,v\rangle+q(Rh,v)=\langle h,v\rangle\qquad(h\in H,\ v\in V).
+ \citedlabel{sc:heat:resolvent-form}
+\end{equation}
+$R$ is complex-linear, $\|Rh\|_V^2=\langle h,Rh\rangle$ and $\|Rh\|_V\le\|h\|$. As an operator on $H$: $R^*=R$, $0\le\langle Rh,h\rangle\le\|h\|^2$, $\|R\|\le1$, $R$ is injective, and $\operatorname{ran}R$ is dense in $H$ and in $(V,\|\cdot\|_V)$.
+\item Put $D(A)=\operatorname{ran}R$ and $A(Rh)=h-Rh$. Then $A\colon D(A)\to H$ is well defined, linear, closed and self-adjoint, $\langle Au,u\rangle\ge0$ for $u\in D(A)$, and
+\begin{equation}
+ q(u,v)=\langle Au,v\rangle\quad(u\in D(A),\ v\in V),
+ \qquad
+ q(Rh,Rk)=\langle h,(R-R^2)k\rangle\quad(h,k\in H).
+ \citedlabel{sc:heat:resolvent-energy}
+\end{equation}
+\item If $(H,V,q)$ is the connection energy of a Hermitian bundle with metric connection over a uniformly comparable plane (Lemma~\ref{st:heat-a:form-domain}(4)), then $\Gamma_c(E)\subset D(A)$ and $AF=\nabla^*\nabla F=-\Delta_\nabla F$ for $F\in\Gamma_c(E)$; for $u\in D(A)$ and $v\in\Gamma_c(E)$, $\langle Au,v\rangle=\langle\nabla u,\nabla v\rangle=\langle u,\nabla^*\nabla v\rangle$.
+\end{enumerate}
+\end{theorem}
+
+%% CITED st:heat-b:setting | definition "Setting and notation of this part" | S024-02.tex lines 2095-2165 | below the main theorem: yes
+\begin{definition}[Setting and notation of this part]
+\citedlabel{st:heat-b:setting}
+\begin{enumerate}
+\item[(1)] $P=\mathbb R^2$ carries a smooth Riemannian metric $\gamma$,
+and $C_\gamma\ge1$ is a comparison constant with
+\[
+ C_\gamma^{-1}|\xi|^2\le\gamma_x(\xi,\xi)\le C_\gamma|\xi|^2
+ \qquad(x\in P,\ \xi\in\mathbb R^2)
+\]
+(the uniformly comparable plane of Definition~\ref{st:heat-a:plane},
+using the identity chart). The metric distance is complete.  $\mu_\gamma$ is the Riemannian
+measure, $d\mu_\gamma=\rho_\gamma\,dx$, $\rho_\gamma=\sqrt{\det\gamma}$,
+so $C_\gamma^{-1}\le\rho_\gamma\le C_\gamma$ and $\mu_\gamma(P)=\infty$.
+\item[(2)] Fix a smooth real metric tensor bundle $E_{\mathbb R}$ of
+finite rank $m$ with a smooth metric connection. Take
+$\mathcal V=E_{\mathbb R}$ or $\mathcal V=E_{\mathbb R}\otimes\mathbb C$
+and take $\mathbb K=\mathbb R$ or $\mathbb K=\mathbb C$, respectively.
+Use the real connection or its complex-linear extension.
+Set $H=L^2(P,\mu_\gamma;\mathcal V)$, with the integrated inner
+product, linear in the first slot over $\mathbb K$.
+Use the connection energy and the domain $V$ of
+Definition~\ref{st:heat-a:plane} and Lemma~\ref{st:heat-a:form-domain}.
+In the real case these mean the restrictions to the fixed
+subspaces of fibrewise conjugation in the complex $H,V$.
+Thus $q(F,G)=\int\langle\nabla F,\nabla G\rangle_x\,d\mu_\gamma$ for
+$F,G\in V$, and $\|F\|_V^2=\|F\|^2+q(F,F)$.
+Write $\|\cdot\|$ for the Hilbert norm of $H$ and for the analogous norm
+of the covector-bundle Hilbert space in (5), as determined by the argument.
+\item[(3)] $R$, $D(A):=\operatorname{ran}R$ and $A(Rh):=h-Rh$ are the
+resolvent and the generator of Theorem~\ref{sc:heat:resolvent};
+$S_\tau:=f_\tau(R)$ with $f_\tau(r)=e^{-\tau(r^{-1}-1)}$ ($0<r\le1$),
+$f_\tau(0)=0$, and $S_0:=I$, is the heat semigroup of
+Theorem~\ref{sc:heat:semigroup}, restricted to real sections in the
+real case. The generator domain and range formula use $H$ over
+$\mathbb K$.
+\item[(4)] $C_\infty$ is the real vector space of continuous
+$g:[0,\infty)\to\mathbb R$ with a finite real limit
+$g(\infty):=\lim_{a\to\infty}g(a)$. Use
+$\|g\|_\infty:=\sup_{a\ge0}|g(a)|$, finite by boundedness near
+infinity and continuity on compact intervals.  For $g\in C_\infty$ put
+$\tilde g(r):=g(r^{-1}-1)$ ($0<r\le1$), $\tilde g(0):=g(\infty)$; then
+$\tilde g\in C([0,1];\mathbb R)$, $\|\tilde g\|_{C([0,1])}=\|g\|_\infty$,
+and $g(A):=\tilde g(R)$ uses the bounded calculus
+\eqref{sc:heat:bounded-calculus} on the complex Hilbert space,
+restricted to $H$ in the real case. The variable $a$ is
+$r^{-1}-1$ of Definition~\ref{st:heat-a:heat-def}.
+\item[(5)] $\mathcal V_1:=T^*P\otimes\mathcal V$ carries the connection
+induced by the Levi-Civita connection of $\gamma$ and $\nabla$.
+$\mathsf H_1:=L^2(P,\mu_\gamma;\mathcal V_1)$, $q_1,V_1,R_1,A_1,S^1_\tau$ and $g(A_1)$ are the objects (2)--(4)
+for $\mathcal V_1$.  For $F\in V$, $\nabla F\in \mathsf H_1$ and
+$\|\nabla F\|^2=q(F,F)$.  For $w\in V_1$,
+$\nabla^*w:=-\operatorname{tr}_\gamma\nabla w$, where
+$(\nabla w)(X,Y):=(\nabla_Xw)(Y)$ and the trace contracts $X$ with $Y$.
+\item[(6)] For $1\le p\le\infty$, $L^p:=L^p(P,\mu_\gamma;\mathcal V)$ with
+$\|F\|_p:=\||F|_x\|_{L^p(\mu_\gamma)}$, and $p'$ is the conjugate
+exponent, with $1'=\infty$ and $\infty'=1$.
+$S^{(p)}_\tau$ ($\tau\ge0$) is the $L^p$ realization of
+Theorem~\ref{sc:heat:Lp-contraction}, restricted to the real classes
+for $\mathbb K=\mathbb R$: for $p<\infty$ a strongly continuous
+contraction semigroup on $L^p$; for $p=\infty$ the contraction of
+$L^\infty$ with $\langle S^{(\infty)}_\tau F,G\rangle=\langle
+F,S^{(1)}_\tau G\rangle$ for $G\in L^1$, using the integrated fibre
+pairing between $L^\infty$ and $L^1$; in both cases
+$S^{(p)}_\tau F=S_\tau F$ for $F\in L^2\cap L^p$.
+\item[(7)] For $2\le p\le\infty$, put $C_p=C_\gamma^{2(1-2/p)}$ with $1/\infty=0$.
+The bound \eqref{sc:heat:smoothing} is
+$\|S_\tau F\|_p\le C_p\tau^{-(1/2-1/p)}\|F\|$ for $F\in H$, $\tau>0$; by
+Theorem~\ref{sc:heat:Bernstein} it depends only on $p$ and the metric and
+density comparability, i.e.\ on $p$ and $C_\gamma$.
+\end{enumerate}
+\end{definition}
+
+%% CITED sc:coarea:volume | proposition "Riemannian and absolute Lorentzian volume densities" | S032-01.tex lines 866-881 | below the main theorem: yes
+\begin{proposition}[Riemannian and absolute Lorentzian volume densities]
+\citedlabel{sc:coarea:volume}
+Let $M$ be a smooth manifold of dimension $m$ with a metric $g$, and $\rho_x$ as in Lemma~\ref{st:coarea:overlap}.
+\begin{enumerate}
+\item[(i)] There is exactly one Borel measure $\mu_g$ on $M$ such that for every chart $(U,x)$ and every Borel set $A\subset U$
+\begin{equation}\citedlabel{st:coarea:chart-measure}
+ \mu_g(A)=\int_{x(A)}\rho_x(\xi)\,d\xi ,\qquad\text{in short}\qquad d\mu_g=\sqrt{|\det(g_{ij})|}\,dx .
+\end{equation}
+\item[(ii)] For every chart $(U,x)$ and every Borel $F\colon M\to[0,\infty]$ with $F=0$ outside $U$: $\int_MF\,d\mu_g=\int_{x(U)}F(x^{-1}(\xi))\rho_x(\xi)\,d\xi$. If $(U_j,x_j)_{j\ge1}$ are charts with $\bigcup_jU_j=M$ and $E_j=U_j\setminus\bigcup_{i<j}U_i$, then $\int_MF\,d\mu_g=\sum_j\int_{x_j(E_j)}F(x_j^{-1}(\xi))\rho_{x_j}(\xi)\,d\xi$ for every Borel $F\ge0$.
+\item[(iii)] $\mu_g(K)<\infty$ for every compact $K\subset M$, and $\mu_g$ is $\sigma$-finite.
+\item[(iv)] If $M=\mathbb R^m$ with the identity chart and $g_{ij}=\delta_{ij}$, then $\mu_g$ is Lebesgue measure.
+\item[(v)] Let $S\subset M$ be an embedded submanifold of dimension $k\ge1$ such that $g_S$ (Definition~\ref{st:coarea:conventions}~(C2)) is nondegenerate at every point of $S$; this holds if $g$ is Riemannian. Then (i)--(iii) hold for $(S,g_S)$. Its measure $\mu_S=\mu_{g_S}$ can be pushed forward to $M$ by
+the continuous inclusion, giving $A\mapsto\mu_S(A\cap S)$
+for Borel $A\subset M$. The empty submanifold has the zero measure.
+\end{enumerate}
+\end{proposition}
+
+%% CITED st:coarea:foliation-chart | lemma "Adapted charts" | S032-01.tex lines 939-950 | below the main theorem: yes
+\begin{lemma}[Adapted charts]\citedlabel{st:coarea:foliation-chart}
+Let $M$ be a smooth manifold of dimension $m\ge2$, $\mathcal U\subset M$ open, $1\le k\le m-1$, and $u_1,\dots,u_k\in C^\infty(\mathcal U)$ such that $du_1(p),\dots,du_k(p)$ are linearly independent for every $p\in\mathcal U$.
+\begin{enumerate}
+\item[(i)] Every $p\in\mathcal U$ lies in a chart $(V,z)$ of $M$ with $V\subset\mathcal U$ and $z=(u_1,\dots,u_k,y^1,\dots,y^{m-k})$ on $V$ (an \emph{adapted chart}).
+\item[(ii)] For every $c\in\mathbb R^k$ the set $Z_c=\{q\in\mathcal U:u_i(q)=c_i,\ i=1,\dots,k\}$ is empty or an embedded submanifold of dimension $m-k$. For every adapted chart $(V,z)$ the set
+$W_c=\{y\in\mathbb R^{m-k}:(c,y)\in z(V)\}$ is open.
+If $V\cap Z_c$ is nonempty then $y|_{V\cap Z_c}$ is a chart of $Z_c$
+with image $W_c$, and its coordinate vector fields are the restrictions of
+$\partial_{y^A}$. At $p\in Z_c$,
+$T_pZ_c=\bigcap_{i=1}^k\ker du_i(p)$.
+\end{enumerate}
+\end{lemma}
+
+%% CITED sc:coarea:regular-level | theorem "Regular spatial coarea" | S032-01.tex lines 1056-1076 | below the main theorem: yes
+\begin{theorem}[Regular spatial coarea]
+\citedlabel{sc:coarea:regular-level}
+Let $(M,g)$ be a smooth Riemannian manifold of dimension $n\ge2$,
+$\mathcal U\subset M$ open, and $u\in C^\infty(\mathcal U;\mathbb R)$
+with $du(p)\ne0$ for every $p\in\mathcal U$. Let $P_s$, its
+induced measure, and $a=|\nabla u|_g^{-1}$ be as in
+Definition~\ref{st:coarea:level-setting}. Use $\mu_g|_{\mathcal U}$
+on the ambient open set and Lebesgue measure $ds$ on $\mathbb R$.
+\begin{enumerate}
+\item[(i)] For every Borel $F\colon\mathcal U\to[0,\infty]$ the function $s\mapsto\int_{P_s}F\,a\,d\mu_{P_s}$ is Borel on $\mathbb R$ and
+\begin{equation}
+                 d\mu_g=a\,ds\,d\mu_{P_s},
+ \qquad
+ \int_{\mathcal U}F\,d\mu_g
+       =\int_{\mathbb R}\int_{P_s}F\,a\,d\mu_{P_s}\,ds .
+ \citedlabel{sc:coarea:single-formula}
+\end{equation}
+\item[(ii)] For Borel $F\colon\mathcal U\to\mathbb C$ with $\int_{\mathcal U}|F|\,d\mu_g<\infty$: $\int_{P_s}|F|a\,d\mu_{P_s}<\infty$ for almost every $s$, and \eqref{sc:coarea:single-formula} holds.
+\item[(iii)] In particular, if $M=\mathcal U=\mathbb R^n$ with the Euclidean metric and $u\in C^\infty(\mathbb R^n)$ has $\nabla u\ne0$ everywhere, then $\int_{\mathbb R^n}F\,dx=\int_{\mathbb R}\int_{P_s}F\,|\nabla u|^{-1}\,d\mu_{P_s}\,ds$ for the level sets $P_s$ of $u$ in all of $\mathbb R^n$.
+\end{enumerate}
+\end{theorem}
+
+%% CITED sc:coarea:polar | proposition "Polar substitution with its actual sphere measure" | S032-01.tex lines 1135-1148 | below the main theorem: yes
+\begin{proposition}[Polar substitution with its actual sphere measure]
+\citedlabel{sc:coarea:polar}
+Let $\mathbb S^2=\{\xi\in\mathbb R^3:|\xi|=1\}$ with the measure $d\omega=\mu_{\mathbb S^2}$ of the metric induced by the Euclidean metric (Proposition~\ref{sc:coarea:volume}(v)). Then $|\mathbb S^2|:=\mu_{\mathbb S^2}(\mathbb S^2)=4\pi$, and for every Borel $f\colon\mathbb R^3\to[0,\infty]$
+\begin{equation}
+ \int_{\mathbb R^3}f(\xi)\,d\xi
+   =\int_0^\infty\int_{\mathbb S^2}
+                       f(\lambda\omega)\lambda^2\,d\omega\,d\lambda
+   =\int_{\mathbb S^2}\int_0^\infty
+                       f(\lambda\omega)\lambda^2\,d\lambda\,d\omega .
+ \citedlabel{sc:coarea:polar-formula}
+\end{equation}
+Both inner integrals are Borel in the remaining variable.
+The same identities hold for Borel $f\colon\mathbb R^3\to\mathbb C$ with $\int|f|\,d\xi<\infty$ in the sense of Definition~\ref{st:coarea:conventions}~(C3).
+\end{proposition}
+
+%% CITED st:coarea:null-setting | definition "Zero-shift slab and optical function" | S032-02.tex lines 183-220 | below the main theorem: yes
+\begin{definition}[Zero-shift slab and optical function]\citedlabel{st:coarea:null-setting}
+\begin{enumerate}
+\item[(Z)] $I\subset\mathbb R$ is an open interval, $\Sigma$ a smooth manifold of dimension $3$, $M=I\times\Sigma$, $t\colon M\to I$ the projection, $\Sigma_r=\{r\}\times\Sigma$ and $M[t_1,t_2]=[t_1,t_2]\times\Sigma$ for $t_1<t_2$ in $I$. $n\in C^\infty(M)$ with $n>0$, and $(g_t)_{t\in I}$ are Riemannian metrics on $\Sigma$ whose components in the charts of $\Sigma$ are $C^\infty$ on $M$;
+\[
+                 \mathbf g=-n^2dt^2+g_t
+\]
+(the form \eqref{sc:geometry:zero-shift} of S010), i.e.\ in every product chart $(t,x)$ ($x$ a chart of $\Sigma$) $\mathbf g_{tt}=-n^2$, $\mathbf g_{ti}=0$, $\mathbf g_{ij}=(g_t)_{ij}$. $T=n^{-1}\partial_t$. If $I$ is nonempty this is a temporal slab of
+Definition~\ref{st:coarea:temporal-slab}: the matrix is
+Lorentzian, $\mathbf g^{-1}(dt,dt)=-n^{-2}$, the slices are
+smooth and there is no boundary.
+$\Sigma_t$ carries $g_t$ and $\mu_{\Sigma_t}=\mu_{g_t}$, and $dV_{\mathbf g}=\mu_{\mathbf g}$ (Proposition~\ref{sc:coarea:volume}). For $f\in C^1(M)$, $\nabla_\Sigma f$ is the gradient of $f(t,\cdot)$ with respect to $g_t$, a vector field on $M$ tangent to the slices; $\nabla$ and $\operatorname{div}_\Sigma$ are the Levi-Civita connection and the divergence of $g_t$ on $\Sigma_t$; $\mathbf D$, $\operatorname{Div}_{\mathbf g}$, $\operatorname{grad}_{\mathbf g}$ are those of $\mathbf g$.
+\item[(O)] In (Z) or in the setting of
+Definition~\ref{st:coarea:temporal-slab} with $t$ smooth up to the
+boundary, let $u\in C^\infty(M;\mathbb R)$ with nonzero slice
+gradient everywhere. At a point in $\Sigma_r$, the vector
+$\nabla_\Sigma u$ belongs to $T\Sigma_r=\ker dt$ and is determined
+by $g_r(\nabla_\Sigma u,X)=du(X)$ for each slice tangent $X$.
+In (Z) this agrees with the product definition. For a smooth
+temporal slab the slice gradient equals
+$\operatorname{grad}_{\mathbf g}u+(Tu)T$: its pairing with $T$
+is zero, and its pairing with each slice tangent is $du$ there.
+The lapse and time normal are smooth since $t$ is smooth and
+$-\mathbf g^{-1}(dt,dt)>0$. Set
+\[
+ b=|\nabla_\Sigma u|_{g_t}^{-1},\qquad
+ N=-b\nabla_\Sigma u,\qquad L=T+N .
+\]
+These fields are smooth by the positive real powers of the
+squared slice norm.
+For $s\in\mathbb R$ and $r\in I$, write $H_s=u^{-1}(s)$ and
+$P_{r,s}=H_s\cap\Sigma_r$. Each $P_{r,s}$ is empty or a smooth
+surface in its slice by Lemma~\ref{st:coarea:foliation-chart}
+applied to the smooth $u|_{\Sigma_r}$ with nonzero differential.
+Use the induced metric and measure on this surface, and the zero
+measure for an empty section.
+\item[(O$'$)] (Optical.) In addition $Tu=|\nabla_\Sigma u|_{g_t}$, i.e.\ $Tu=b^{-1}$ (in (Z) this is the sign in \eqref{sc:geometry:optical-definition}). For $p\in M$ and $X,Y\in T_pP_{t(p),u(p)}$: $\chi(X,Y)=\mathbf g(\mathbf D_XL,Y)$ and $\tau=\operatorname{tr}_\gamma\chi$, $\gamma$ the induced metric of $P_{t(p),u(p)}$.
+\end{enumerate}
+\end{definition}
+
+%% CITED sc:coarea:null-measures | proposition "The two null measures and spacetime disintegration" | S032-02.tex lines 563-654 | below the main theorem: yes
+\begin{proposition}[The two null measures and spacetime disintegration]
+\citedlabel{sc:coarea:null-measures}
+Let $(M,\mathbf g,I,t,n)$ be a zero-shift product (Z) of
+Definition~\ref{st:coarea:null-setting}. In assertions involving
+$u$ assume $u\in C^\infty(M;\mathbb R)$ with nonzero slice gradient
+everywhere. Use $b,H_s,P_{r,s}$ of
+Definition~\ref{st:coarea:null-setting}(O) and write
+$\mu_{P_{r,s}}$ for the induced section measure.
+Use Lebesgue measure for the time and level parameters.
+\begin{enumerate}
+\item[(i)] For Borel $F:M\to[0,\infty]$, the functions
+$r\mapsto\int_{\Sigma_r}F\,d\mu_{\Sigma_r}$ on $I$ and
+$(r,s)\mapsto\int_{P_{r,s}}F\,d\mu_{P_{r,s}}$ on $I\times\mathbb R$
+are Borel. The slice integral in $r$ defines the Borel measure
+$dt\,d\mu_\Sigma$ as in Proposition~\ref{st:coarea:temporal-density}.
+With these measures,
+\begin{equation}\citedlabel{sc:coarea:spacetime-density}
+ \begin{aligned}
+ \int_M F\,dV_{\mathbf g}
+ &=\int_I\int_{\Sigma_r}Fn\,d\mu_{\Sigma_r}\,dr
+   =\int_{\mathbb R}\int_I\int_{P_{r,s}} Fnb\,d\mu_{P_{r,s}}\,dr\,ds,\\
+ dV_{\mathbf g}&=n\,dt\,d\mu_\Sigma=nb\,dt\,du\,d\mu_{P_{t,u}} .
+ \end{aligned}
+\end{equation}
+Also
+\[
+ \int_I\int_{\Sigma_r}F\,d\mu_{\Sigma_r}\,dr
+     =\int_{\mathbb R}\int_I\int_{P_{r,s}}Fb\,d\mu_{P_{r,s}}\,dr\,ds.
+\]
+The order of $dr$ and $ds$ can be exchanged in these formulas.
+\item[(ii)] For each $s\in\mathbb R$ and Borel $A\subset H_s$, put
+\[
+ \nu_t(A)=\int_I\mu_{P_{r,s}}(A\cap P_{r,s})\,dr,\qquad
+ \nu_L(A)=\int_I\int_{P_{r,s}}\mathbf 1_A n\,d\mu_{P_{r,s}}\,dr .
+\]
+These define Borel measures on $H_s$, with
+$d\nu_t=dt\,d\mu_{P_{t,s}}$ and $d\nu_L=n\,d\nu_t$. For
+Borel $G:H_s\to[0,\infty]$, their integrals are the corresponding
+iterated integrals with $G$ in place of $\mathbf 1_A$.
+If $G$ vanishes outside an adapted chart $(V,(t,u,y))$ with
+image $D$, the $\nu_t$ integral is
+\[
+ \int_{\{(r,y):(r,s,y)\in D\}}G((t,u,y)^{-1}(r,s,y))\,J(r,s,y)\,dr\,dy ,
+\]
+where $J$ is the density in Lemma~\ref{st:coarea:spacetime-chart};
+the $\nu_L$ integral has the additional factor $n$ pulled
+back to the chart. Both measures are finite on compact subsets.
+\item[(iii)] For Borel $F:M\to[0,\infty]$ the following inner
+integrals are Borel in $s$, and
+\begin{align}
+ \int_M F\,dt\,d\mu_\Sigma
+     &=\int_{\mathbb R}ds\int_{H_s} Fb\,d\nu_t,\notag\\
+ \int_M F\,dV_{\mathbf g}
+     &=\int_{\mathbb R}ds\int_{H_s}Fb\,d\nu_L
+       =\int_{\mathbb R}ds\int_{H_s}Fnb\,d\nu_t .
+ \citedlabel{sc:coarea:null-disintegration}
+\end{align}
+Each row also holds for Borel complex $F$ integrable for the
+measure on its left, in the sense of
+Definition~\ref{st:coarea:conventions}~(C3).
+\item[(iv)] Suppose $Tu=b^{-1}$. Let $s\in\mathbb R$ and
+$\Psi:I'\times W\to H_s$ be a transported chart of
+Definition~\ref{st:coarea:transported}, with density $J$.
+For Borel $G:H_s\to[0,\infty]$ vanishing outside its image,
+\[
+ \begin{aligned}
+ \int_{H_s}G\,d\nu_t&=\int_{I'}\int_W G(\Psi(r,y))\,J(r,y)\,dy\,dr,\\
+ \int_{H_s}G\,d\nu_L&=\int_{I'}\int_W G(\Psi(r,y))\,n(\Psi(r,y))\,J(r,y)\,dy\,dr .
+ \end{aligned}
+\]
+\item[(v)] Under the hypotheses of (iv), fix $t_0\in I'$ and
+put $\sigma(r,y)=\int_{t_0}^r n(\Psi(v,y))\,dv$.
+Then $\Theta(r,y)=(\sigma(r,y),y)$ is a smooth diffeomorphism
+from $I'\times W$ onto an open $\Omega_\sigma\subset\mathbb R^3$
+and $\widetilde\Psi=\Psi\circ\Theta^{-1}$ satisfies
+$\partial_\sigma\widetilde\Psi=L\circ\widetilde\Psi$.
+For every $\sigma_1\in\mathbb R$ the image
+$S_{\sigma_1}=\widetilde\Psi(\Omega_\sigma\cap
+(\{\sigma_1\}\times\mathbb R^2))$ is empty or an embedded
+surface in $H_s$ with positive definite induced metric
+$\gamma\circ\Theta^{-1}(\sigma_1,\cdot)$ in the $y$ coordinates.
+Write $\mu_{\sigma_1,s}$ for its induced metric measure,
+zero for the empty surface. For $G$ as in (iv),
+\[
+ \int_{H_s} G\,d\nu_L
+   =\int_{\mathbb R}\int_{S_\sigma}G\,d\mu_{\sigma,s}\,d\sigma,
+ \qquad d\nu_L=d\sigma\,d\mu_{\sigma,s}
+ \quad\text{on the chart}.
+\]
+The section integral in this display is Borel in $\sigma$.
+\end{enumerate}
+\end{proposition}
+
+%% CITED st:fm131-1:signed-product | definition "Signed optical product and face transport" | S131-01.tex lines 893-933 | below the main theorem: yes
+\begin{definition}[Signed optical product and face transport]
+\citedlabel{st:fm131-1:signed-product}
+Take $0<S\le1$, a Hausdorff second countable smooth three-manifold
+$\Sigma$ without boundary, and a smooth Lorentzian metric
+$\mathbf g=-n^2dt^2+g_t$ on $\mathcal M=[0,S]\times\Sigma$ with smooth
+positive lapse $n$ and smooth Riemannian slice metrics $g_t$.
+Write $T=n^{-1}\partial_t$ and use the smooth slab calculus of
+Definition~\ref{st:fm064-1:slab-calculus}. For a smooth real
+$u:\mathcal M\times\mathbb S^2\to\mathbb R$ require
+$Tu_\omega=|\nabla u_\omega|_{g_t}>0$ everywhere, where $\nabla$
+is the slice gradient. For each fixed $\omega$ define
+\[
+ b=(Tu_\omega)^{-1},\quad N=-b\nabla u_\omega,\quad L=T+N,\quad
+ B=T-N,\quad c=\operatorname{Div}_{\mathbf g}\operatorname{grad}_{\mathbf g}
+ u_\omega .
+\]
+Let $H_{v,\omega}=u_\omega^{-1}(v)$ and
+$P_{t,v,\omega}=H_{v,\omega}\cap\Sigma_t$, with measures $dt\,dA_t$
+and induced $dA_t$ as in Lemma~\ref{st:error:fixed-cap:coarea}.
+On each slice, including the caps, $d(u_\omega|_{\Sigma_t})\ne0$
+by the gradient hypothesis. The restriction charts of
+Lemma~\ref{st:coarea:foliation-chart} with $k=1$ give the nonempty
+sections with tangents $\ker d(u_\omega|_{\Sigma_t})=N^\perp$:
+$g_t(N,X)=-b\,du_\omega(X)$ for slice vectors $X$.
+On the open product $dt$ and $du_\omega$ are independent for the
+same reason, so the $k=2$ charts give these sections with tangents
+$\ker dt\cap\ker du_\omega$. This plane is the screen.
+Define $\chi(X,Y)=\mathbf g(\mathbf D_XL,Y)$ on the screen using
+the spacetime Levi--Civita connection, let $\tau=\operatorname{tr}_{g_t}\chi$,
+and put $\widehat\chi=\chi-\tfrac12\tau g_t|_{N^\perp}$.
+Use the induced Hilbert--Schmidt norm on screen forms.
+
+The optional \emph{face transport field} is a smooth family in $t$
+of diffeomorphisms $\Phi_t:P_{0,v,\omega}\to P_{t,v,\omega}$ for
+each $(v,\omega)$, with $\Phi_0$ the identity and
+$\partial_t\Phi_t=nL\circ\Phi_t$. Its area multiplier $J$ is the
+positive density ratio defined by $\Phi_t^*dA_t=J(t,\cdot)dA_0$
+as in Lemma~\ref{st:fm131-1:density-pullback}.
+An area comparison constant $M\ge1$ means $M^{-1}\le J\le M$ on all
+these products. Empty sections have zero measure.
+\end{definition}
+
+%% CITED st:fm136-1:section-energy | lemma "Closed scalar section energy" | S136-01.tex lines 1237-1252 | below the main theorem: yes
+\begin{lemma}[Closed scalar section energy]
+\citedlabel{st:fm136-1:section-energy}
+Let $P$ be a second-countable smooth Riemannian surface without
+boundary, with area $\mu$ and metric $\gamma$. On the complex
+$L^2(P,\mu)$ space the form $\int_P\langle d_P f,d_Pg\rangle_\gamma\,d\mu$
+on $C_c^\infty(P;\mathbb C)$ has a closed nonnegative extension
+given by its graph-norm closure, denoted $(V,q)$. On $V$ the
+extended gradient is the weak differential, and
+$q(g,g)=\|d_Pg\|_2^2$. The self-adjoint operator $H$ of
+Theorem~\ref{sc:heat:resolvent} is the Friedrichs realization of
+$-\slap$, and for $g\in D(H)$ one has $Hg=-\slap g$ as a weak identity.
+If $P$ is a closed regular level in a complete second-countable
+Riemannian three-manifold with its induced metric, then every
+$g\in L^2(P)$ with weak $d_Pg\in L^2$ is in $V$.
+For the empty surface use the zero spaces and operators.
+\end{lemma}
+
+%% CITED st:fd136-1:flat-resolvent | lemma "Flat resolvent in Fourier coordinates" | S136-01.tex lines 1926-1934 | below the main theorem: yes
+\begin{lemma}[Flat resolvent in Fourier coordinates]
+\citedlabel{st:fd136-1:flat-resolvent}
+On $P=\mathbb R^2$ with Euclidean metric and Lebesgue measure, use the
+complex scalar form of Lemma~\ref{st:fm136-1:section-energy} and Fourier
+normalization \eqref{sc:fourier:normalization}. Put $a(\xi)=4\pi^2|\xi|^2$.
+For every real continuous $\varphi:[0,\infty)\to\mathbb R$ with a finite
+limit at infinity and every $f\in L^2(P;\mathbb C)$,
+$\widehat{\varphi(H)f}=\varphi(a)\widehat f$ as $L^2$ classes.
+\end{lemma}

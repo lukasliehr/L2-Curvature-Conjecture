@@ -1,0 +1,548 @@
+\begin{lemma}[Second-order Taylor remainder at zero]
+\label{st:xb-023:taylor-two}
+Let $E$ be a real normed space, $J\subset\mathbb R$ open with
+$0\in J$ and $h:J\to E$ of class $C^2$. Then
+\[
+ \lim_{\substack{t\to0\\t\in J,\ t\ne0}}
+ \frac{\|h(t)-h(0)-t h'(0)-\tfrac12t^2h''(0)\|}{t^2}=0 .
+\]
+\end{lemma}
+\uses{\mathlib{taylor_isLittleO} (convex-interval Taylor expansion)
+and the within-derivative and little-$o$ declarations in the proof.}
+\begin{proof}
+Extend $h$ by zero off $J$. This extension is $C^2$ on $J$
+since every point of $J$ has an open neighbourhood inside $J$.
+Since $J$ is open and $0\in J$, take $r>0$ with
+$K=(-r,r)\subset J$. Apply \mathlib{taylor_isLittleO} on $K$
+at $0$ with order two. The interval $K$ is convex by
+\mathlib{convex_Ioo}, contains $0$, and the extension is $C^2$
+on it. If $P(t)$ denotes the within-$K$
+Taylor polynomial there, \mathlib{taylor_within_apply} gives
+\[
+ P(t)=\sum_{j=0}^2\frac{t^j}{j!}\,
+                 \operatorname{iteratedDerivWithin}(j,h,K,0)
+     =h(0)+t h'(0)+\tfrac12t^2h''(0).
+\]
+For the second equality, use
+\mathlib{iteratedDerivWithin_of_isOpen} at $0\in K$ for each
+$j$, then \mathlib{iteratedDeriv_zero} and two applications of
+\mathlib{iteratedDeriv_succ'} to identify the derivatives.
+The coefficients are $1,t,t^2/2$ from $0!=1!=1$ and $2!=2$.
+By \mathlib{Asymptotics.isLittleO_iff}, for every
+$\epsilon>0$ the bound $\|h(t)-P(t)\|\le\epsilon|t^2|$
+holds eventually in the neighbourhood filter of $0$ within
+$K$. Since $K$ contains a neighbourhood of zero, the bound
+also holds eventually within $J\setminus\{0\}$.
+Dividing by $t^2>0$ on that set proves the limit.
+\end{proof}
+
+\begin{lemma}[Bochner primitives and weak derivatives]
+\label{st:fm023-1:primitive}
+Let $0<T<\infty$, let $H$ be a real or complex Hilbert space, and
+let $U\in L^1((0,T);H)$ for Lebesgue measure. Let $P(s)=\int_0^sU$
+for $s\in[0,T]$. Then $P$ is absolutely continuous, has strong
+derivative $U$ a.e. on $(0,T)$, and
+$\int_0^T P\varphi'=-\int_0^T U\varphi$ in $H$ for all real
+$\varphi\in C_c^\infty((0,T))$. A continuous $v:[0,T]\to H$
+satisfying the same test identity equals $v(0)+P$ at every point.
+If $U$ has a continuous representative on $[0,T]$, the strong
+derivative is that representative everywhere, one-sided at $0,T$.
+\end{lemma}
+\uses{Background results~(\ref{st:fourier:bg-bochner})
+(representatives, norm bound and bounded linear maps),
+(\ref{st:fourier:bg-integration})(b),(c),(g)
+(dominated convergence, Tonelli, Fubini and interval calculus),
+(\ref{bg:019:4}) (a.e.\ differentiation);
+Lemmas~\ref{sc:fourier:time-representative}(a)
+(zero weak derivative of a continuous real function) and
+\ref{st:xb-022:continuous-primitive} (continuous integrand).}
+\begin{proof}
+Step 1. Use the underlying real Banach space of $H$ and Borel
+volume on the line. By item~(\ref{st:fourier:bg-bochner}) choose
+a strongly measurable representative of $U$ on $(0,T)$, extended
+by zero. This uses a.e.\ strong measurability of the $L^1$ class
+and requires no separability of $H$. A.e.\ equality preserves
+every interval integral. For finitely many disjoint $(a_i,b_i]$
+in $[0,T]$ of total length $d$, additivity and the Bochner norm
+bound give for positive integers $K$
+\[
+ \sum_i\|P(b_i)-P(a_i)\|
+ \le\sum_i\int_{(a_i,b_i]}\|U\|
+ \le \int_{\{\|U\|>K\}}\|U\|+Kd .
+\]
+The measurable tail integrands tend pointwise to zero and are
+dominated by the integrable $\|U\|$. By
+(\ref{st:fourier:bg-integration})(b), given $\epsilon>0$ choose
+$K$ making the tail integral $<\epsilon/2$, then take
+$d<\epsilon/(2K)$. This proves absolute continuity. The extension
+is integrable, so (\ref{bg:019:4}) with $a=c=0$, $b=T$ gives
+the strong derivative a.e. For a continuous representative on
+$[0,T]$ apply Lemma~\ref{st:xb-022:continuous-primitive} with
+these endpoints and base point in the same real Banach space.
+
+Step 2. Extend a real test $\varphi$ by zero. It is smooth since
+its support is compact in $(0,T)$. On $(0,T)^2$ with the product
+of the two finite restricted measures use
+$G(t,s)=\mathbf 1_{\{t<s\}}\varphi'(s)U(t)$.
+The scalar multiplier is Borel, hence strongly measurable.
+Simple approximants to $U$ pulled back by the first projection
+are still simple, and multiplying them by scalar simple
+approximants gives pointwise convergence to $G$. Tonelli in
+(\ref{st:fourier:bg-integration})(c) bounds the integral of
+$\|G\|$ by $T\|\varphi'\|_\infty\|U\|_1<\infty$.
+Thus Bochner Fubini there gives
+\[
+ \int_0^T \varphi'(s)P(s)\,ds
+ =\int_0^T\left(\int_t^T\varphi'(s)\,ds\right)U(t)\,dt
+ =-\int_0^T\varphi(t)U(t)\,dt .
+\]
+The two inner integrals use bounded real linear maps (scalar
+multiplication by a fixed scalar or multiplication of a scalar
+by a fixed vector). The last equality uses
+(\ref{st:fourier:bg-integration})(g) on $[t,T]$ with continuous
+derivative and $\varphi(T)=0$.
+
+Step 3. Set $h=v-P$. For each $e\in H$ the real linear map
+$z\mapsto\operatorname{Re}\langle z,e\rangle$ has norm at most
+$\|e\|$ by (\ref{st:fourier:bg-integration})(g).
+The product $h\varphi'$ is continuous on $[0,T]$, hence interval
+integrable by (g). The real linear map commutes with its integral
+by (\ref{st:fourier:bg-bochner}). Subtraction of the test identities
+therefore gives $\int_0^T a_e\varphi'=0$ for
+$a_e(s)=\operatorname{Re}\langle h(s),e\rangle$.
+This continuous real function is bounded on $[0,T]$, so both
+$a_e$ and zero are in $L^2(0,T)$. Apply
+Lemma~\ref{sc:fourier:time-representative}(a) in the separable
+space $\mathbb R$ to this pair. Its continuous representative
+is $a_e$ itself by uniqueness, hence $a_e(s)-a_e(0)=0$ for
+every $s$. Taking $e=h(s)-h(0)$ gives $\|h(s)-h(0)\|^2=0$.
+Now $P(0)=0$ gives the assertion.
+\end{proof}
+
+\begin{lemma}[H\"older's inequality for finitely many factors]
+\label{st:paracont-a:holder}
+Let $(X,\mu)$ be a measure space, $k\ge1$ an integer, and
+$\phi_i:X\to[0,\infty)$ measurable for $1\le i\le k$.
+For $p_i\in[1,\infty]$ with $\sum_i1/p_i=1$ and
+$\|\phi_i\|_{p_i}<\infty$, the product is integrable and
+$\int\prod_i\phi_i\,d\mu\le\prod_i\|\phi_i\|_{p_i}$.
+For $r_i\in[2,\infty]$ with $\sum_i1/r_i=1/2$ and
+$\|\phi_i\|_{r_i}<\infty$, the product lies in $L^2$ and
+$\|\prod_i\phi_i\|_2\le\prod_i\|\phi_i\|_{r_i}$.
+Here $1/\infty=0$ and norms use $\mu$.
+\end{lemma}
+\uses{Background result~(\ref{bg:020:1}) (extended finite product);
+Remark~\ref{st:paracont-a:background}(A5),(A9)
+(powers, domination and conversion to a real integral).}
+\begin{proof}
+Let $J=\{i:p_i<\infty\}$. This set is nonempty because the
+reciprocals sum to one. Apply item~(\ref{bg:020:1}) on $J$
+with $h_i=\phi_i^{p_i}$ and $w_i=1/p_i$ for $i\in J$. Indeed
+the real $h_i$ are measurable by continuity of nonnegative
+powers in (A5), and their embeddings in $[0,\infty]$ are
+measurable. Each moment is finite by the norm hypothesis, so
+(A9) identifies its extended integral with the embedding of
+$\int h_i\,d\mu$. The weights are positive and sum to one.
+By (A5) embedding commutes with the powers $w_i$, and
+$(\phi_i^{p_i})^{w_i}=\phi_i$ by $p_iw_i=1$ at positive
+values and by positivity of both exponents at zero. Write
+$v=\prod_{i\in J}\phi_i$, $a=\prod_{i\notin J}\|\phi_i\|_\infty$
+and $u=\prod_i\phi_i$, taking an empty product to be one.
+Intersecting the finitely many conull sets on which
+$\phi_i\le\|\phi_i\|_\infty$ for $i\notin J$ gives $u\le av$ a.e.
+The products are measurable, so by (A9) and the extended bound,
+\[
+ \int^{\!-}u\,d\mu\le a\int^{\!-}v\,d\mu
+ \le a\prod_{i\in J}\left(\int^{\!-}h_i\,d\mu\right)^{w_i}
+ =\prod_i\|\phi_i\|_{p_i}<\infty .
+\]
+Thus (A9) gives integrability and the real inequality. For the
+second claim use the measurable $\phi_i^2$ with exponents
+$r_i/2\ge1$ whose reciprocals sum to one. For finite $r_i$,
+$(\phi_i^2)^{r_i/2}=\phi_i^{r_i}$ by (A5) at positive values
+and directly at zero. Thus
+$\|\phi_i^2\|_{r_i/2}=(\int\phi_i^{r_i}\,d\mu)^{2/r_i}
+=\|\phi_i\|_{r_i}^2$, also when the moment vanishes.
+For $r_i=\infty$ the a.e.\ bound by $\|\phi_i\|_\infty^2$
+suffices. Applying the first claim and $u^2=\prod_i\phi_i^2$ gives
+$\int u^2\,d\mu\le\prod_i\|\phi_i\|_{r_i}^2$ with $u^2$
+integrable. Take square roots.
+\end{proof}
+
+\begin{lemma}[The integration by parts recurrence]
+\label{st:paracont-a:recurrence}
+Let $d,l\ge1$, $m\ge2$ be integers, and $\Omega$ with $f$ as follows: either $\Omega=\mathbb R^d$
+and $f\in C^\infty_c(\mathbb R^d;\mathbb R^l)$, or
+$\Omega=[0,\ell)^d$ for $\ell>0$ and $f:\mathbb R^d\to\mathbb R^l$
+is smooth and $\ell\mathbb Z^d$-periodic. Use the restricted
+Lebesgue measure on $\Omega$ for the norms and put
+\[
+ p_j=\frac{2m}j,\quad I_j=\|D^jf\|_{p_j}\ (1\le j\le m),\qquad I_0=\|f\|_\infty,\qquad K_{d,m}=\sqrt d\,(2m-1).
+\]
+Then for $1\le j\le m-1$
+\begin{equation}
+ I_j^2\le K_{d,m}\,I_{j-1}I_{j+1}.
+ \label{sc:paracont:discrete-interpolation}
+\end{equation}
+\end{lemma}
+\uses{Lemma~\ref{st:paracont-a:holder} (three factors);
+Remark~\ref{st:paracont-a:background}(A5),(A6) (product volume,
+Fubini, interval calculus, powers, compact maxima,
+Cauchy--Schwarz and dominated convergence).}
+\begin{proof}
+Fix $1\le j\le m-1$, $p=p_j>2$. Write multi-indices of $D^jf$ as $(i,I')$ with $i\in\{1,\dots,d\}$, $I'\in\{1,\dots,d\}^{j-1}$, and $\partial_{I'}=\partial_{i_2}\cdots\partial_{i_j}$.
+
+For compact support choose $R>0$ with $\operatorname{supp}f$
+inside $(-R,R)^d$ and take $E=[-R,R]^d$. All derivative arrays
+vanish outside its interior. In the periodic case take
+$E=[0,\ell]^d$. The derivatives are periodic by differentiation
+of the translation identities.
+In both cases $E$ is nonempty and compact by (A6), so each
+continuous array norm is bounded there. Use Borel volume.
+Each closed interval $[a,b]$ has volume $b-a$ for $a\le b$
+by \mathlib{Real.volume_Icc}, so singletons are null and
+line volume is sigma-finite by exhaustion by $[-n,n]$.
+Induct on the dimension of a box. For dimension $k+1$, $k\ge1$,
+the $k$-dimensional volume is sigma-finite by exhaustion by
+$[-n,n]^k$ of finite volume by induction. Split into blocks
+of dimensions $k,1$ in (A5) and integrate the nonnegative
+Borel product of interval indicators to obtain the product
+of the lengths. Thus $E$ has finite volume and each upper
+face is null. We can compute all integrals on $E$
+in both cases and all the stated norms are finite.
+
+Step 1 (regularized identity). For $\eta>0$ put
+$\varrho_\eta=(|D^jf|^2+\eta^2)^{1/2}\ge\eta$. By (A5) the
+positive base permits smooth differentiation even for $p<4$,
+\[
+ \partial_i\varrho_\eta^{p-2}
+ =(p-2)\varrho_\eta^{p-4}\langle D^jf,\partial_iD^jf\rangle .
+\]
+For each $(a,i,I')$, integrate the $x_i$ derivative of
+$\varrho_\eta^{p-2}(\partial_{I'}f^a)(\partial_i\partial_{I'}f^a)$
+over the coordinate interval. The derivative is continuous
+and the endpoint values of the product are both zero or agree
+by periodicity. The interval fundamental theorem in
+Remark~\ref{st:paracont-a:background}(A5) gives zero.
+For $d=1$ this is the full integral. For $d>1$ each expanded
+term times $\mathbf1_E$ is Borel and integrable by boundedness
+on $E$. Split off the first $i-1$ coordinates if $i>1$,
+then the last $d-i$ if $i<d$. The blocks have sigma-finite
+volumes by the box exhaustion. Fubini in (A5) thus permits
+integrating $x_i$ first. Moving the two terms where the
+derivative falls outside $\partial_{I'}f^a$ to the right gives
+\[
+ \int\varrho_\eta^{p-2}\,\partial_i(\partial_{I'}f^a)\,\partial_i\partial_{I'}f^a
+ =-\int\partial_{I'}f^a\Bigl(\varrho_\eta^{p-2}\partial_i\partial_i\partial_{I'}f^a
+   +(p-2)\varrho_\eta^{p-4}\langle D^jf,\partial_iD^jf\rangle\,\partial_i\partial_{I'}f^a\Bigr).
+\]
+Step 2 (summation). Sum over $(a,i,I')$; the left side is $\int\varrho_\eta^{p-2}|D^jf|^2$. By Cauchy--Schwarz over the indices,
+\[
+ \sum_{a,i,I'}|\partial_{I'}f^a|\,|\partial_i\partial_i\partial_{I'}f^a|\le\sqrt d\,|D^{j-1}f|\,|D^{j+1}f|,
+\]
+\[
+ \sum_{a,i,I'}|\partial_{I'}f^a|\,|\langle D^jf,\partial_iD^jf\rangle|\,|\partial_i\partial_{I'}f^a|
+ \le|D^jf|\sum_i|\partial_iD^jf|\,|D^{j-1}f|\,|D^jf|\le\sqrt d\,|D^jf|^2|D^{j-1}f|\,|D^{j+1}f| ,
+\]
+and $\varrho_\eta^{p-4}|D^jf|^2\le\varrho_\eta^{p-2}$. Hence
+\[
+ \int\varrho_\eta^{p-2}|D^jf|^2\le\sqrt d\,(p-1)\int\varrho_\eta^{p-2}|D^{j-1}f|\,|D^{j+1}f| .
+\]
+Step 3 (limit along $\eta=1/n$, $n\ge1$). On $E$ the two
+continuous integrands converge pointwise since $p-2>0$,
+including where $D^jf=0$. They are bounded respectively by
+$(|D^jf|^2+1)^{p/2}$ and
+$(|D^jf|^2+1)^{(p-2)/2}|D^{j-1}f||D^{j+1}f|$ by (A5).
+These continuous functions are bounded on $E$, hence integrable
+for its finite restricted measure. Dominated convergence in (A5)
+gives
+\[
+ I_j^{p}\le\sqrt d\,(p-1)\int|D^{j-1}f|\,|D^{j+1}f|\,|D^jf|^{p-2}.
+\]
+Step 4 (H\"older). The exponents satisfy
+\[
+ \frac1{p_{j-1}}+\frac1{p_{j+1}}+\frac{p_j-2}{p_j}=\frac{j-1}{2m}+\frac{j+1}{2m}+1-\frac jm=1
+\]
+(take $p_0=\infty$). The power factor has norm $I_j^{p-2}$
+in $L^{p/(p-2)}$ since its power in the integral is $p$. Lemma~\ref{st:paracont-a:holder} with the three factors $|D^{j-1}f|$, $|D^{j+1}f|$, $|D^jf|^{p-2}$ gives $I_j^{p}\le\sqrt d\,(p-1)I_{j-1}I_{j+1}I_j^{p-2}$. If $I_j=0$, \eqref{sc:paracont:discrete-interpolation} is trivial; otherwise divide by $I_j^{p-2}<\infty$ and use $p-1\le2m-1$.
+\end{proof}
+
+\begin{lemma}[A discrete maximum argument]
+\label{st:paracont-a:log-convex}
+Let $m\ge2$ be an integer and $J_0,\dots,J_m$ nonnegative reals with $J_0=J_m=1$ and $J_j^2\le J_{j-1}J_{j+1}$ for $1\le j\le m-1$. Then $J_j\le1$ for $0\le j\le m$.
+Consequently, for real $K\ge1$ and nonnegative reals
+$I_0,\ldots,I_m$ with $I_j^2\le K I_{j-1}I_{j+1}$ for
+$0<j<m$, one has
+\[
+ I_j\le K^{m^2/8} I_0^{1-j/m} I_m^{j/m}\qquad(0\le j\le m),
+\]
+with $0^0=1$.
+\end{lemma}
+\uses{Nothing beyond the order of the real numbers.}
+\begin{proof}
+Let $\mu=\max_{0\le j\le m}J_j$ and choose the least index $j$
+attaining it. If $\mu>1$, then $1\le j\le m-1$ and
+$J_{j-1}<\mu$ by minimality. Then
+$J_j^2\le J_{j-1}J_{j+1}\le J_{j-1}\mu<\mu^2=J_j^2$,
+a contradiction.
+
+For the consequence, the endpoint estimates follow from $K\ge1$.
+If either endpoint is zero, the recurrence forces the interior
+neighbour to be zero, and induction from that endpoint forces
+every interior term to be zero. Otherwise set
+$B_j=K^{j(m-j)/2}I_0^{1-j/m}I_m^{j/m}>0$.
+The exponents of $I_0,I_m$ add linearly and
+\[
+ (j-1)(m-j+1)+(j+1)(m-j-1)=2j(m-j)-2,
+\]
+so $B_{j-1}B_{j+1}=B_j^2/K$. The ratios $J_j=I_j/B_j$
+satisfy $J_0=J_m=1$ and $J_j^2\le J_{j-1}J_{j+1}$.
+Apply the first conclusion and use $j(m-j)/2\le m^2/8$.
+\end{proof}
+
+\begin{lemma}[The interpolation needed for tame estimates]
+\label{sc:paracont:gn}
+Let $d,l,m\ge1$ be integers and set
+$K_{d,m}=\sqrt d(2m-1)$ and $C_{d,m}=K_{d,m}^{m^2/8}$.
+For every integer $0\le j\le m$, the norm on the left below is
+finite and
+\begin{equation}
+ \|D^j f\|_{L^{2m/j}}
+ \le C_{d,m}\|f\|_\infty^{1-j/m}
+                         \|D^m f\|_2^{j/m}
+ \label{sc:paracont:gn-bound}
+\end{equation}
+holds in each of the following cases:
+\begin{enumerate}
+\item[(a)] $f\in C^\infty_c(\mathbb R^d;\mathbb R^l)$;
+\item[(b)] $f\in C^\infty(\mathbb R^d;\mathbb R^l)$ with $\|f\|_\infty<\infty$ and $f\in H^m$;
+\item[(c)] $f\in H^m(\mathbb R^d;\mathbb R^l)$ with $\|f\|_\infty<\infty$, $D^jf$ the weak derivatives.
+\end{enumerate}
+\end{lemma}
+\uses{Lemma~\ref{st:paracont-a:recurrence} (\eqref{sc:paracont:discrete-interpolation}); Lemma~\ref{st:paracont-a:log-convex}; Lemma~\ref{sc:fourier:density}(c),(d) (smooth mollifications, weak
+derivatives and $L^2$ convergence); Definitions~\ref{st:paracont-a:interp-notation}(ii)
+(integer norm), \ref{st:fourier:conventions}(1),(2),(5),(6)
+(weak derivatives, cutoff and mollifier);
+Remark~\ref{st:fourier:cutoff-choices} (default cutoff and unit-radius
+mollifier); Lemma~\ref{st:xb-004:affine-volume} (kernel mass);
+background results~(\ref{st:paracont-a:bg-fatou}),
+(\ref{st:paracont-a:bg-subsequence}),
+Remark~\ref{st:paracont-a:background}(A5),(A8),(A9) (calculus,
+dominated convergence, lower limits and Bochner norms).}
+\begin{proof}
+Write $p_j=2m/j$, $I_j=\|D^jf\|_{p_j}$ ($1\le j\le m$),
+$I_0=\|f\|_\infty$. Both endpoint norms are finite by compact
+support and smoothness in (a), and by the assumed supremum bound
+and Definition~\ref{st:paracont-a:interp-notation}(ii) in (b),(c).
+For $j\in\{0,m\}$ the bound is $I_j\le C_{d,m}I_j$ since $0^0=1$
+and $C_{d,m}\ge1$. This covers $m=1$. Let $m\ge2$ and $0<j<m$.
+
+(a) The recurrence of Lemma~\ref{st:paracont-a:recurrence}
+applies in the compact-support case. Apply the second conclusion
+of Lemma~\ref{st:paracont-a:log-convex} to these norms.
+
+For both passages to a limit below, set $p=p_j$ and
+$B(t)=C_{d,m}I_0^{1-j/m}t^{j/m}$ for $t\ge0$. Suppose smooth
+$f_n$ satisfy $\|D^jf_n\|_p\le B(\|D^mf_n\|_2)$ with finite
+right sides, $D^jf_n\to D^jf$ a.e., and $\|D^mf_n\|_2\to I_m$.
+Use extended nonnegative integrals and embed the real bounds
+in $[0,\infty]$. Item~(\ref{st:paracont-a:bg-fatou}) gives
+\[
+ \int^{\!-}|D^jf|^p
+ \le\liminf_n\int^{\!-}|D^jf_n|^p
+ \le B(I_m)^p<\infty .
+\]
+Indeed $|D^jf_n|^p$ is continuous and nonnegative. Its integral
+is finite by the assumed bound, so (A9) identifies the extended
+integral with the embedding of the real integral. That integral
+equals $\|D^jf_n\|_p^p$ by (A5) on positive values and directly
+at zero. Raising the norm bound to $p>0$ preserves order.
+The embedded integrands converge a.e.\ to the indicated limit
+by continuity of the power in (A5) and of the embedding in (A8).
+One may take Borel representatives as in
+Definition~\ref{st:paracont-a:interp-notation}(ii), then use
+the a.e.\ replacement in the Fatou item for any other choice.
+The second inequality uses the extended comparison of (A8)
+with the embeddings of $B(\|D^mf_n\|_2)^p$, convergent by
+(A5),(A8) even at $I_m=0$.
+Taking the finite $p$-th root proves \eqref{sc:paracont:gn-bound}.
+
+(b) Use the default cutoff of Definition~\ref{st:fourier:conventions}(6),
+which meets its smoothness, range and support requirements by
+Remark~\ref{st:fourier:cutoff-choices}. Put
+$f_R=\chi(\cdot/R)f\in C^\infty_c$ for integer $R\ge1$. Then $\|f_R\|_\infty\le\|f\|_\infty$, $D^jf_R=D^jf$ on $\{|x|<R\}$, and by the Leibniz rule
+\[
+ |D^mf_R-D^mf|\le\bigl(1-\chi(x/R)\bigr)|D^mf|+\sum_{k=1}^m\binom mkR^{-k}\|D^k\chi\|_\infty|D^{m-k}f| ,
+\]
+where each choice of $k$ slots on the cutoff contributes the
+product of the two array norms, by summing squares over the two
+disjoint sets of slots. The square of the first term tends to
+zero pointwise and is bounded by the integrable $|D^mf|^2$.
+This square is continuous, so (A5) gives convergence of its
+integral to zero. Use the $L^2$ triangle inequality, since the remaining
+terms have norms tending to zero by $D^{m-k}f\in L^2$ and
+boundedness of the cutoff derivatives. Thus $\|D^mf_R\|_2\to I_m$.
+Apply the preceding passage with $R=n+1$, using (a) and eventual
+pointwise equality of the $j$-th derivatives.
+
+(c) Take a mollifier of radius one from
+Remark~\ref{st:fourier:cutoff-choices} and use $f_\delta=\rho_\delta*f$
+for $\delta>0$.
+For each fixed $x$, the kernel $y\mapsto\delta^{-d}\rho((x-y)/\delta)$
+is nonnegative of integral one by Lemma~\ref{st:xb-004:affine-volume}
+with linear part $-\delta^{-1}I$, translation $x/\delta$ and
+integrable $\rho$ and determinant factor $\delta^d$ cancelling
+$\delta^{-d}$. Use a Borel representative of $f$. The kernel
+times $f$ is strongly measurable with norm bounded a.e.\ by
+$I_0$ times the kernel, hence Bochner integrable.
+Apply (A9) in the real Banach space $\mathbb R^l$ to get
+\[
+ |f_\delta(x)|\le\int\rho_\delta(x-y)|f(y)|\,dy
+       \le I_0\int\rho_\delta(x-y)\,dy=I_0 .
+\]
+Each weak derivative of order $k\le m$ is in $L^2$ and therefore
+in $L^1_{\rm loc}$ by Cauchy--Schwarz on compact sets.
+For $|\alpha|<m$, writing the weak test identity for $D^\alpha f$
+with $\partial_i\varphi$ in place of $\varphi$ gives
+$\int D^\alpha f\,\partial_i\varphi=-\int D^{\alpha+e_i}f\,\varphi$.
+Both classes in this identity are locally integrable.
+Apply Lemma~\ref{sc:fourier:density}(c),(d) with $E=\mathbb R^l$,
+$p=2$, and $\Omega=\mathbb R^d$ (hence $\Omega_\delta=\mathbb R^d$)
+to each successive pair of derivatives to get
+$D^kf_\delta=\rho_\delta*D^kf$, smoothness, and convergence
+$D^kf_\delta\to D^kf$ in $L^2$ for $k\le m$, summing the
+finitely many squared errors. For $\delta=1/(n+1)$ discard
+a finite prefix so that all these errors are finite. Then
+$f_\delta\in H^m$ by Definition~\ref{st:paracont-a:interp-notation}(ii)
+and (b) applies. Item~(\ref{st:paracont-a:bg-subsequence})
+with exponent two and target $\mathbb R^{l d^j}$ gives a
+subsequence on which $D^jf_\delta\to D^jf$ a.e. The top norms
+still tend to $I_m$, so the same passage applied to (b) proves (c).
+\end{proof}
+
+\begin{lemma}[A local product rule with two square-integrable factors]
+\label{st:ff023-1:first}
+Let $d,l_1,l_2,l_3\ge1$ be integers and let $B$ be a product
+of Definition~\ref{st:paracont-a:interp-notation}(iii) with these
+target dimensions. Fix $1\le i\le d$. Suppose that $u,v$ and
+their weak derivatives $u_i=\partial_i u,v_i=\partial_i v$
+on $\mathbb R^d$, with values in $\mathbb R^{l_1},\mathbb R^{l_2}$
+respectively, lie in $L^2_{\rm loc}$ (finite Lebesgue square
+integral on every compact set, using measurable representatives).
+Then $B(u,v)$ has weak derivative
+$\partial_i B(u,v)=B(u_i,v)+B(u,v_i)$ in $L^1_{\rm loc}$.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions}(1),(5),(6) (tests and convolution),
+Remark~\ref{st:fourier:cutoff-choices} (unit mollifier),
+Lemmas~\ref{sc:fourier:density}(c)--(e) (regularization and smooth multipliers)
+and \ref{st:paracont-a:holder} ($L^1$ products),
+Lemma~\ref{st:fm004-1:product-volume} (Borel representatives),
+Remark~\ref{st:paracont-a:background}(A5),(A6),(A9)
+(Haar volume, compact bounds and integration of linear maps).}
+\begin{proof}
+Take Borel representatives by Lemma~\ref{st:fm004-1:product-volume}
+for the separable targets. Products are measurable since
+\[
+ |B(a+h,b+k)-B(a,b)|\le |h||b|+|a||k|+|h||k|.
+\]
+On a closed ball $K=\overline B_R(0)$, $R>0$, H\"older on restricted
+volume with exponents $2,2$ gives
+\[
+ \|B(h,w)\|_{L^1(K)}\le\|h\|_{L^2(K)}\|w\|_{L^2(K)}.
+\]
+Here $K$ is compact by (A6) and has finite measure by (A5)
+and \mathlib{IsCompact.measure_lt_top} for Haar volume.
+H\"older with second factor $1$ gives local integrability as well.
+Use the unit-radius mollifier and write $h_\delta=\rho_\delta*h$.
+For $h=u,u_i$, $0<\delta<1$, and $x\in K$,
+\[
+ h_\delta(x)=(\rho_\delta*({\bf1}_{B_{R+1}}h))(x),
+ \qquad |x-z|\le\delta\ \Longrightarrow\ |z|<R+1 .
+\]
+The truncated input lies in global $L^2$. Thus
+Lemma~\ref{sc:fourier:density}(c) at $p=2$ gives convergence to $h$
+in $L^2(K)$. Part (d) on all of $\mathbb R^d$ gives smooth
+$u_\delta$ with $\partial_i u_\delta=(u_i)_\delta$.
+Apply (e) to each scalar entry of $u_\delta$ multiplying $v$,
+then sum the images under $b\mapsto B(e_a,b)$ over the first
+input basis. These linear maps have norm at most one, so commute
+with the test integrals by (A9). Indeed for every real smooth test
+$\varphi$ supported in $K$, the integrands are locally integrable
+products times bounded compactly supported tests by (A6). This gives
+\[
+ -\int B(u_\delta,v)\partial_i\varphi
+ =\int \big(B((u_i)_\delta,v)+B(u_\delta,v_i)\big)\varphi .
+\]
+For $(h,w)=(u,v),(u_i,v),(u,v_i)$, (A9) bounds the pairing error
+by $\|\psi\|_{\infty,K}\|h_\delta-h\|_{L^2(K)}\|w\|_{L^2(K)}$
+with $\psi=\partial_i\varphi$ or $\varphi$ and its maximum absolute
+value on $K$ from (A6).
+It tends to zero. Every test is covered by such a ball, proving
+the formula.
+\end{proof}
+
+\begin{lemma}[Weak Leibniz expansion including the top commutator]
+\label{st:ff023-1:slots}
+Take integers $d,l_1,l_2,l_3\ge1$, $n\ge0$, a product $B$ as in
+Definition~\ref{st:paracont-a:interp-notation}(iii), and a list
+$I=(i_1,\ldots,i_n)$ of directions from $\{1,\ldots,d\}$.
+Write $[n]=\{1,\ldots,n\}$, $I_A$ for the sublist in slots
+$A\subseteq[n]$, $D_I$ for successive partials (identity for the
+empty list), and $A^c=[n]\setminus A$. Use the weak convention of
+Definition~\ref{st:fourier:conventions}(5), with derivatives of
+functionals on real tests given by $(\partial_i T)(\varphi)=-T(\partial_i\varphi)$.
+Suppose $u,v$ on $\mathbb R^d$ with respective targets
+$\mathbb R^{l_1},\mathbb R^{l_2}$ have weak derivatives in
+$L^2_{\rm loc}$ (square integrable on every compact set) through orders
+$n,\max(n-1,0)$ respectively, including order zero. Set
+\[
+ T_A=B(D_{I_A}u,D_{I_{A^c}}v)\quad(A\ne\varnothing).
+\]
+If $v$ has derivatives in $L^2_{\rm loc}$ also through order $n$,
+then $D_I B(u,v)=\sum_{A\subseteq[n]}T_A$ weakly, with
+$T_\varnothing=B(u,D_Iv)$. Without this extra assumption,
+for $n\ge1$ and any slot $p\in[n]$, put $i=i_p$ and let $J$
+delete slot $p$ from $I$. Then on tests
+\[
+ D_I B(u,v)-\big(\partial_i B(u,D_Jv)-B(\partial_i u,D_Jv)\big)
+ =\sum_{\varnothing\ne A\subseteq[n]}T_A .
+\]
+In particular the parenthesized distribution is independent of
+the slot, even after permuting the list.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions}(5) (weak derivatives),
+Remark~\ref{st:paracont-a:background}(A5) (commuting smooth partials),
+Lemmas~\ref{st:fourier:test-separation} (uniqueness),
+\ref{st:paracont-a:holder} (integrability) and
+\ref{st:ff023-1:first} (one derivative).}
+\begin{proof}
+Each indicated product of functions is locally integrable by
+H\"older at $2,2$ on compact sets. For either input $h$ and
+any available successive orders, on a test $\varphi$,
+\[
+ -\int D^\gamma h\,\partial_i\varphi
+ =(-1)^{|\gamma|+1}\int h\,D^{\gamma+e_i}\varphi
+ =\int D^{\gamma+e_i}h\,\varphi .
+\]
+Here test partials commute by (A5). Adjacent swaps therefore
+leave list derivatives unchanged on tests, and their locally
+integrable representatives agree a.e.\ by test separation on
+$\mathbb R^d$. For the full expansion induct on the length,
+starting with $B(u,v)$ alone at zero. Append one derivative.
+Before it, each factor has order at most the old length so that
+it and its new derivative are locally square integrable.
+Lemma~\ref{st:ff023-1:first} gives the two choices of placing
+the new slot inside or outside the old subset. Deletion of that
+slot recovers the old subset uniquely, giving exactly the sum.
+
+For the other formula apply the full expansion to $J$ at order
+$n-1$, then apply $\partial_i$ on tests. For every nonempty
+old subset there are $n\ge2$ slots in $I$. The order on $v$ is
+at most $n-2$, that on $u$ at most $n-1$. The same first derivative lemma gives the two subsets
+with that deletion. The empty subset instead gives precisely
+$\partial_i B(u,D_Jv)$. Subtract the indicated parentheses,
+leaving $B(\partial_i u,D_Jv)=T_{\{p\}}$ from this term.
+This accounts also for $n=1$. Relabelling slots permutes the
+nonempty subsets and preserves their terms a.e.\ by the test
+identity, proving independence.
+\end{proof}

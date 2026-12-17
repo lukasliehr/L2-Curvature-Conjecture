@@ -1,0 +1,508 @@
+\begin{lemma}[Calculus on a Lipschitz interval]\label{st:fm034-1:lipschitz-interval}
+Let $I=[a,b]$ with $a\le b$ and $f:I\to\mathbb R^m$ be $L$-Lipschitz.
+There is a measurable derivative representative $Df$ with
+$|Df|\le L$ a.e. and $f(v)-f(u)=\int_u^v Df$ for $a\le u\le v\le b$.
+For any $g\in L^1(I;\mathbb R^m)$ the derivative of
+$u\mapsto\int_a^u g$ is $g$ a.e. Scalar Lipschitz maps on $I$ send
+Lebesgue null sets to null sets. If $s:I\to s(I)$ is scalar,
+strictly monotone and bi-Lipschitz with $a<b$, then at an interior
+point where $s'(u)$ exists and is nonzero,
+$(s^{-1})'(s(u))=1/s'(u)$. The chain rule applies at
+differentiability points for compositions with differentiable maps.
+\end{lemma}
+\uses{The following calculus declarations.
+\par\noindent\mathlib{LipschitzOnWith.ae_differentiableWithinAt_of_mem}
+\par\noindent\mathlib{LipschitzOnWith.absolutelyContinuousOnInterval}
+\par\noindent\mathlib{AbsolutelyContinuousOnInterval.integral_deriv_eq_sub}
+\par\noindent\mathlib{LocallyIntegrable.ae_hasDerivAt_integral},
+\mathlib{HasFDerivAt.comp}.}
+\begin{proof}
+When $a=b$, take $Df=0$. All integrals are zero and the single
+point and its image are null. Otherwise extend $f$ to the line by
+clamping the input to $I$. The clamping map is $1$-Lipschitz,
+so the extension is $L$-Lipschitz, differentiable a.e. by
+Rademacher. The limit of the Borel difference quotients at
+increments $1/j$, set to zero on the Borel set where there is
+no limit, is a measurable representative. Its norm is at most
+$L$ by taking the limit in the Lipschitz bound. On $[u,v]$ each
+component is Lipschitz and hence absolutely continuous. The
+scalar absolutely continuous fundamental theorem gives its
+increment, and summing components proves the vector identity.
+A representative of $g$ extended by zero is locally integrable
+on the real line. The cited integral form of the Lebesgue
+differentiation theorem gives the indefinite integral derivative a.e.
+
+Cover a null set by countably many intervals of total length
+less than $\varepsilon$. The image of each intersection with $I$
+lies in a closed interval of length at most $L$ times the original
+interval length. Subadditivity gives outer measure at most
+$L\varepsilon$ for the image. In the inverse quotient, write
+$v=s(u+h)\to s(u)$. By continuity of the inverse, $h\to0$, and
+\[
+ \frac{s^{-1}(v)-u}{v-s(u)}=\frac{h}{s(u+h)-s(u)}\longrightarrow\frac1{s'(u)}.
+\]
+Use the cited chain rule at interior differentiability points.
+Endpoints have measure zero in the a.e. assertions.
+\end{proof}
+
+\begin{lemma}[Compactness on an interval]\label{st:fm034-1:interval-compactness}
+Let $I=[a,b]$, $a\le b$, and let $(D,d)$ be a compact metric space.
+Given $L\ge0$ and $L$-Lipschitz maps $c_j:I\to D$ for $j\in\mathbb N$,
+some subsequence converges uniformly to an $L$-Lipschitz map to $D$.
+For every relatively open cover of $I$, if $a<b$ there is a finite
+subdivision into closed positive-length intervals, each contained
+in a cover member. If $a=b$ use the single point as the sole piece.
+\end{lemma}
+\uses{\mathlib{BoundedContinuousFunction.arzela_ascoli}.
+\par\noindent\mathlib{IsCompact.tendsto_subseq}, \mathlib{lebesgue_number_lemma}.}
+\begin{proof}
+Regard the maps as bounded continuous functions with the supremum
+distance. Their range lies in the compact set $D$, and
+$d(c_j(u),c_j(v))\le L|u-v|$ supplies equicontinuity, with
+$|u-v|<\varepsilon/(1+L)$ sufficient for error $<\varepsilon$.
+The cited Arzela--Ascoli theorem makes the closure of this family
+compact. Sequential compactness there gives a subsequence in the
+supremum distance. Pass to the limit in the Lipschitz inequality
+at any fixed pair $u,v$. For the subdivision, use the Lebesgue
+number lemma in the interval with its induced metric. Its entourage
+contains all pairs at distance less than some $\delta>0$.
+Choose an integer $n>(b-a)/\delta$ with $n\ge1$ and subdivide
+evenly into $n$ pieces. Each piece lies in the $\delta$-ball about
+its left endpoint and thus in a cover member.
+\end{proof}
+
+\begin{lemma}[Flows and cutoffs in a chart]\label{st:fm034-1:chart-localization}
+A smooth field on a Euclidean open set has its unique smooth local
+flow. In a relative chart at a face assume local smooth extensions
+of the field. The short-time flows agree when their trajectories
+remain on that side. For a compact subset of an open or relative
+chart there is a smooth $[0,1]$-valued cutoff equal to one on a
+neighbourhood of the compact subset and supported compactly in
+the chart. It extends by zero to the manifold. Every open cover
+of a second-countable Hausdorff smooth manifold with boundary
+has a countable locally finite smooth partition of unity
+with each support compactly contained in a chart and in a
+member of that cover.
+\end{lemma}
+\uses{Corollary~\ref{st:optical:parameter-flow} (flows on Euclidean
+open sets and restrictions of closed-interval trajectories);
+Lemma~\ref{st:fm007-1:cutoff} (Euclidean compact cutoff),
+\mathlib{CompactExhaustion.choice}.}
+\begin{proof}
+For a smooth field $Z:U\to\mathbb R^N$ use the parameter-flow
+corollary with $P$ a point, $D_P=\mathbb R\times U\times P$,
+$V(s,z,*)=Z(z)$, and initial time zero. The open flow domain
+contains a neighbourhood of $(0,0,z,*)$ for every $z\in U$,
+so there is a jointly smooth local flow for both signs of time.
+At a face, take the Euclidean overlap of the two extension domains.
+On any common closed time interval through the initial time on
+which both trajectories stay in the shared relative chart, both
+solve the equation of the first smooth extension with graph in
+the open ambient overlap. The closed-interval assertion of
+Corollary~\ref{st:optical:parameter-flow} puts both trajectories on
+the same maximal solution. This applies to every such subinterval.
+For different charts, the chain rule for the chart transition on
+the common side gives this comparison in one chart. At an inward
+face short trajectories remain on that side by strict transverse
+direction and continuity. This suffices for the one-sided flow
+uses below.
+
+Write the chart image as $U\cap H$ with $U$ Euclidean open
+and $H$ a closed half-space or the whole space. The coordinate
+image $K$ of the given compact set is compact in $U$. Cover
+it by finitely many balls with closures in $U$, and take
+$K'$ to be the union of their closures. Then $K'$ is compact
+and $K\subset\operatorname{int}K'\subset K'\subset U$.
+Lemma~\ref{st:fm007-1:cutoff} gives a smooth $[0,1]$-valued
+function equal to one on $K'$ with compact support in $U$.
+Its restriction to $U\cap H$ equals one near $K$ and has
+support contained in the intersection of that compact support
+with the closed set $H$. This intersection pulls back to
+a compact subset of the chart, closed in the Hausdorff manifold.
+Extension by zero is therefore smooth, also at the boundary.
+
+For the partition, precompact chart neighbourhoods give local
+compactness. A countable subcover of such neighbourhoods by
+second countability gives sigma compactness on taking their
+closures. Let $(K_j)_{j\ge0}$ be a compact exhaustion with
+$K_j\subset\operatorname{int}K_{j+1}$ and set $K_{-1}=\varnothing$.
+The compact strips $K_{j+1}\setminus\operatorname{int}K_j$
+for $j\ge0$, together with $K_0$, cover the manifold.
+For $j\ge0$ each strip lies in the open set
+$\operatorname{int}K_{j+2}\setminus K_{j-1}$. Cover it by
+finitely many smaller chart boxes whose compact closures lie
+in larger boxes still in that open set and in members of the
+given open cover. Use the same construction for $K_0$ inside
+$\operatorname{int}K_1$. Put on each larger box the cutoff
+just constructed for the closure of its smaller box. The
+supports are locally finite: any point is in
+$\operatorname{int}K_J$ for some $J$, which misses the supports
+from strips $j\ge J+1$, and the other strips contribute only
+finitely many cutoffs. Their sum is smooth, positive everywhere
+because the smaller boxes cover, and locally a finite sum. Divide
+each cutoff by this sum. The quotients are smooth up to faces
+by ambient extension and division by a positive local function.
+They retain the support inclusion and sum to one.
+\end{proof}
+
+\begin{lemma}[Integration of coordinate and time derivatives]
+\label{st:fm034-1:parameter-integral}
+Let $P$ be an open coordinate box in $\mathbb R^d$ or its
+intersection with a coordinate half-space and let
+$B:P\times[0,1]\to\mathbb R^m$ have continuous coordinate derivatives
+through order $r\in\mathbb N_0\cup\{\infty\}$, within the box at a face.
+Then $A(x)=\int_0^1B(x,v)\,dv$ has those derivatives, obtained by
+integration. If $B$ has local extensions across the face with the
+same coordinate regularity, $A$ does too. If $E$ is a real Banach
+space, $a<b$, and $F_j\in C^1([a,b];E)$ converge uniformly to $F$
+and $F'_j$ converge uniformly to $G$, then $F'=G$ continuously,
+with one-sided derivatives at the ends.
+\end{lemma}
+\uses{Lemma~\ref{st:fm032-1:compact-parameter} (continuous
+derivatives under bounded parameter integrals);
+Lemma~\ref{st:fm034-1:chart-localization} (cutoffs);
+\mathlib{intervalIntegral.integral_deriv_eq_sub_uIoo}.
+\par\noindent\mathlib{MeasureTheory.norm_integral_le_integral_norm}.}
+\begin{proof}
+For each coordinate segment in a compact smaller box, freeze the
+other coordinates and use the compact-parameter lemma with
+$K=[0,1]$ for each component. The integrand and coordinate
+derivative are continuous on the compact product, and within-segment
+derivatives exist by hypothesis. This includes a one-sided segment
+at a face. Continuity in all coordinates follows from bounding
+the integral difference by the sup norm of the integrand difference
+on $[0,1]$, which tends to zero by uniform continuity in the compact
+smaller box. Iterate on each already integrated coordinate derivative.
+For the extension assertion at $x_0$, take finitely many extension
+product neighbourhoods covering $\{x_0\}\times[0,1]$. Intersect
+their ambient $x$-neighbourhoods and use a smooth partition on
+$[0,1]$ obtained by normalizing the sum of finitely many cutoffs
+supported in the respective parameter neighbourhoods and positive on
+a cover. The weighted sum of the extensions agrees with $B$ on the
+relative product box. Its integral on the common ambient box is
+the desired extension.
+
+The Banach-valued fundamental theorem gives
+$F_j(v)-F_j(u)=\int_u^v F'_j$. The continuous integrands are Bochner
+integrable and the integral errors are bounded by
+$(b-a)\sup\|F'_j-G\|$. Thus $F(v)-F(u)=\int_u^v G$.
+Subtract $hG(u)$ from $F(u+h)-F(u)$ and divide by $|h|$.
+The resulting norm is bounded by the supremum of $\|G(v)-G(u)\|$
+between $u$ and $u+h$, which tends to zero from every permitted side.
+\end{proof}
+
+\begin{lemma}[Convolution and localization]\label{st:fm034-1:convolution}
+Let $d,m\ge1$. With Euclidean Lebesgue or unit period cell measure,
+translations are isometric and strongly continuous on $L^2$
+of $\mathbb R^m$-valued functions. A smooth compactly supported
+kernel, periodized in the torus case, convolves $L^2$ maps to
+smooth functions. Spatial derivatives may be taken on the kernel.
+Nonnegative kernels of mass one contract $L^2$ and weak-derivative
+$H^r$ for each integer $r\ge0$, and commute with weak
+derivatives. If their Euclidean supports lie in $\overline{B_\varepsilon}$,
+the convolutions converge strongly in these norms as
+$\varepsilon\downarrow0$, uniformly on compact sets in these spaces.
+For a $C^1$ function on a Euclidean open set they converge in
+$C^1$ on compact subsets. An even kernel in a reflected coordinate
+preserves oddness in that coordinate wherever the symmetric
+convolution is defined.
+\end{lemma}
+\uses{Lemma~\ref{sc:fourier:density}(b),(c) (Euclidean translations and
+mollifiers); Remark~\ref{st:fourier:cutoff-choices} (unit mollifier);
+Definition~\ref{st:wave:torus-setting} (periodic tests);
+Lemma~\ref{st:wave:parseval}(1) (periodic squared norms);
+Lemma~\ref{st:wave:sobolev-characterization}(1)--(3) (Sobolev classes);
+\par\noindent\mathlib{Mathlib.MeasureTheory.Measure.Prod} (Tonelli).}
+\begin{proof}
+Translation is isometric by translation invariance of Lebesgue
+measure. In the periodic case integrals over translated unit cells
+agree by splitting each translated coordinate interval at an
+integer and using periodicity on the pieces. For Euclidean strong
+continuity use Lemma~\ref{sc:fourier:density}(b) with $p=2$,
+$E=\mathbb R^m$, and the unit-radius mollifier of
+Remark~\ref{st:fourier:cutoff-choices} at scale $1$. On the unit torus use the isometric inclusion into
+$L^2(\mathbb T^d;\mathbb C^m)$. Substituting $x=z+y$ in the
+coefficient integral multiplies the $k$th coefficient by
+$e^{-2\pi i k\cdot y}$. Lemma~\ref{st:wave:parseval}(1) now gives
+the squared $L^2$ error
+$\sum_k |e^{-2\pi i k\cdot y}-1|^2|\widehat f(k)|^2$.
+On a finite frequency set this tends to zero. The rest is at
+most four times the squared coefficient tail, which can be
+made arbitrarily small. This proves strong continuity.
+
+For a nonnegative kernel $\varphi$ of mass one, Cauchy--Schwarz
+in $\varphi(y)\,dy$ gives, pointwise a.e.,
+\[
+ |(\varphi*f)(x)-f(x)|^2\le
+ \int\varphi(y)|f(x-y)-f(x)|^2\,dy .
+\]
+Use a Borel representative of $f$ and use the Euclidean kernel
+even for the periodic lift of $f$. Tonelli and translation
+invariance bound the integral over $x$ by
+$\sup_{|y|\le\varepsilon}\|f(\cdot-y)-f\|_2^2$. The same
+inequality for $f(x-y)$ alone gives contraction. General
+smooth compactly supported kernels give smooth Euclidean
+convolutions as follows. On a compact set of output points, the
+translated kernels and their difference quotients in $x$ have
+support in one compact set of integration points, where
+$f\in L^1$ by Cauchy--Schwarz. The difference quotients converge
+uniformly there to the differentiated kernel, so the quotients
+of the integrals converge to its convolution with $f$. This
+argument applies to every kernel derivative. In particular for
+the nonnegative unit-mass kernel this is the representative of
+Lemma~\ref{sc:fourier:density}(c) with the kernel as mollifier,
+any positive finite support radius, and scale $1$.
+On the torus the periodized kernel is smooth by local finiteness
+and the same uniform convergence applies on the full compact
+torus, where $\|f\|_1\le\|f\|_2$. In either case use the test
+$y\mapsto\varphi(x-y)$, compactly supported on $\mathbb R^d$ or
+smooth periodic for the periodized kernel. The weak test identity
+gives
+\[
+ \int (\partial^\alpha f)(y)\varphi(x-y)\,dy
+ =(-1)^{|\alpha|}\int f(y)\partial_y^\alpha\varphi(x-y)\,dy
+ =\int f(y)\partial_x^\alpha\varphi(x-y)\,dy .
+\]
+For $\alpha=0$ this is the defining convolution.
+Thus the classical derivatives of the smooth convolution are
+the convolutions of the weak derivatives. Summing the $L^2$
+bounds componentwise over $|\alpha|\le r$ proves contraction
+and strong convergence in the derivative norm. On the torus
+Lemma~\ref{st:wave:sobolev-characterization}(1)--(3) gives the
+same class as the integer Fourier space. For compact sets, take a finite net of
+radius $\eta$ in the relevant norm. The error is at most
+$2\eta$ plus the greatest error at a net point by contraction.
+Take the support radius to zero and then $\eta$ to zero.
+
+For $C^1$ approximation choose a compact neighbourhood of the
+compact subset in the given open set by a finite collection of
+closed balls. For kernels of sufficiently small radius, all
+translates in the convolution stay in this neighbourhood.
+The difference quotients may be integrated there by the
+uniform derivative bound. For the function and each derivative,
+the convolution error is bounded by its largest translation
+error for translations of length at most $\varepsilon$, which
+tends to zero by uniform continuity. If $R$ is the reflection,
+the substitution $y=Rw$ in $(\varphi*f)(Rx)$ uses
+$|\det R|=1$, $\varphi(Rw)=\varphi(w)$ and
+$f(R(x-w))=-f(x-w)$, giving $-(\varphi*f)(x)$.
+\end{proof}
+
+\begin{lemma}[Exchange of one spatial and one time derivative]
+\label{st:registration:asymmetric-mixed}
+Let $d,m\ge1$ be integers, $I\subset\mathbb R$ an interval containing
+two distinct points and $U$ a relatively open subset of
+$I\times\mathbb R^d$. Fix $i\in\{1,\dots,d\}$ and let
+$f:U\to\mathbb R^m$ have continuous derivatives $\partial_s f$,
+$\partial_i f$ and $\partial_s\partial_i f$, with time derivatives
+taken within $I$. Then $\partial_i\partial_s f$ exists everywhere
+on $U$ and equals $\partial_s\partial_i f$ there.
+\end{lemma}
+\uses{\mathlib{intervalIntegral.integral_deriv_eq_sub_uIoo}
+(the fundamental theorem on each coordinate segment).}
+\begin{proof}
+Fix $(s,z)\in U$, and choose a closed coordinate box about it contained
+in $U$, using a half box at an included time endpoint. Write $e_i$ for
+the $i$th coordinate vector and let $h$ be small enough that the segment
+from $z$ to $z+he_i$ is contained in the spatial box. For every time
+$u$ in the box, the fundamental theorem of calculus gives
+\[
+ f(u,z+he_i)-f(u,z)=h\int_0^1\partial_i f(u,z+\theta he_i)\,d\theta.
+\]
+Take the difference quotient in $u$ at $s$ on both sides. On the right,
+the difference quotients of $\partial_i f$ converge uniformly for
+$0\le\theta\le1$ to $\partial_s\partial_i f(s,z+\theta he_i)$: the
+fundamental theorem writes each quotient as an average of this derivative,
+which is uniformly continuous on the closed box. Thus for $h\ne0$,
+\[
+ \frac{\partial_s f(s,z+he_i)-\partial_s f(s,z)}h
+   =\int_0^1\partial_s\partial_i f(s,z+\theta he_i)\,d\theta.
+\]
+As $h\to0$, continuity makes the right side converge to
+$\partial_s\partial_i f(s,z)$, proving the assertion.
+\end{proof}
+
+\begin{definition}[Physical slab, shadows and auxiliary metric]\label{st:registration:slab}
+Let $s_0,s_1\in\mathbb R$ with $s_0<s_1$. For a temporal function
+$t$ write $n=(-\mathbf g(\mathbf Dt,\mathbf Dt))^{-1/2}$ and
+$T=-n\mathbf Dt$. A
+\emph{physical slab over $[s_0,s_1]$} has data
+$(\mathcal M,\mathbf g,t,X,\gamma)$ with the following fields.
+Manifolds here are Hausdorff and second countable, with the
+face convention of Definition~\ref{st:coarea:conventions}(C1).
+For Definition~\ref{st:classical-assembly:setting} use the clock
+$\widehat t=t-s_0$ with image $J=[0,s_1-s_0]$. This is a forward clock
+interval by Definition~\ref{st:zp-s208:intervals}, since $s_1-s_0>0$.
+Write $\overline{\widehat t}:\mathcal M\to J$ for the corestriction.
+For $s\in[s_0,s_1]$ put $\iota(s)=s-s_0\in J$. Then
+\[
+ \overline{\widehat t}(p)=\iota(s)
+ \ \Longleftrightarrow\ \widehat t(p)=\rho_J(\iota(s))
+ \ \Longleftrightarrow\ t(p)=s .
+\]
+
+\begin{enumerate}
+\item[(P1)] $(\mathcal M,\mathbf g)$ is a smooth time-oriented Lorentzian
+four-manifold with boundary of signature $(-,+,+,+)$, and
+$t:\mathcal M\to\mathbb R$ is of class $C^1$ with image
+$[s_0,s_1]$. Its gradient $\mathbf Dt$ is continuous, timelike and
+past directed. Thus the given future timelike cone is exactly
+the set of timelike $V$ with $\mathbf g(-\mathbf Dt,V)<0$,
+or equivalently $dt(V)>0$. Indeed in an orthonormal frame
+with future time axis $T$, $dt(V)=V^0/n$. This also tests the
+future direction for nonzero causal vectors since
+$|V^0|\ge |V^{\mathrm{sp}}|$ there. Each full leaf
+$\Sigma_s=\{p\in\mathcal M:t(p)=s\}$ is the point subtype with
+subspace topology and inclusion $j_s(p)=p$. It is a smooth
+embedded spacelike three-manifold without boundary. The ambient
+boundary is $j_{s_0}(\Sigma_{s_0})\cup j_{s_1}(\Sigma_{s_1})$.
+Use spatial charts $z$ in smooth flattening charts $(w,z)$
+with leaf $w=0$, taking $w$ inward at a face. Each end leaf
+locally fills the boundary by the boundary equality and
+continuity of $t$. Here $dj_s(v)=(0,v)$, with image $\ker dt$
+by $t\circ j_s=s$ and $dt\ne0$. Translation of the clock leaves
+its differential, gradient, lapse and normal unchanged.
+\item[(P2)] For every $s\in[s_0,s_1]$ and every inextendible causal
+curve $c:I_c\to\mathcal M$ of
+Definition~\ref{st:classical-assembly:setting}(1),(2), there is
+exactly one $\sigma\in I_c$ with $t(c(\sigma))=s$.
+\item[(P3)] $\Sigma$ is a connected smooth three-manifold without boundary.
+$X:[s_0,s_1]\times\Sigma\to\mathcal M$ is a homeomorphism with
+$t(X(s,z))=s$. Write $X_s:\Sigma\to\Sigma_s$ for its
+corestriction at $s$, required to be a diffeomorphism.
+Thus $X_s^{\rm amb}=j_s\circ X_s=X(s,\cdot)$ is a smooth
+immersion. Require the ambient velocity identity
+\[
+ \partial_s X(s,z)=n(X(s,z))T(X(s,z))\in T_{X(s,z)}\mathcal M .
+\]
+Use the tangent of real time value $1$, of inward coordinate
+$1$ at $s_0$ and $-1$ at $s_1$. In smooth charts all spatial
+derivatives of $X$, including order zero, are continuous in
+$(s,z)$ with continuous first time derivatives within $[s_0,s_1]$.
+Thus $(u,z)\mapsto X(s_0+\rho_J(u),z)$ on $J\times\Sigma$ is a normal
+parametrization in Definition~\ref{st:classical-assembly:setting}(3).
+\item[(P4)] $\gamma$ is a smooth Riemannian metric on $\Sigma$ such that its Riemannian length distance $d_\gamma$ is complete.
+\end{enumerate}
+The slab is \emph{smooth} if $t$ is smooth and $X$ is a smooth diffeomorphism of manifolds with boundary, and \emph{vacuum} if $\operatorname{Ric}(\mathbf g)=0$. Notation:
+\begin{enumerate}
+\item $dt(V)=-\mathbf g(T,V)/n$ for $V\in T\mathcal M$. The field
+$T|_{\Sigma_s}$ is the smooth future unit normal to the smooth
+spacelike leaf by Definition~\ref{st:classical-assembly:setting}
+at $s-s_0$ for $\widehat t$. For $U,W\in T_p\Sigma_s$ use
+\[
+ g_s=j_s^*\mathbf g,\qquad
+ k_s(U,W)=-\mathbf g\bigl(\mathbf D_U(T\circ j_s),dj_s(W)\bigr),
+\]
+where $\mathbf D_U$ differentiates the section along $j_s$ in
+direction $dj_s(U)$. We identify leaf points, subsets and
+tangents with their images under $j_s$ and $dj_s$ in ambient
+formulas. Use the Riemannian measure $\mu_s$ and positive absolute
+spacetime volume $\mu_{\mathbf g}$. Each smooth chart matrix
+$(\mathbf g_{ab})$ is symmetric and invertible with exactly one
+negative eigenvalue, since it is a matrix of the Lorentzian
+form in a basis. For integers $N\ge1$ and
+$f\in C^2(\mathcal M;\mathbb R^N)$ the coordinate wave operator
+of \eqref{sc:wave:coordinate-wave} has the equivalent expression
+below, with all repeated chart indices in this computation
+summed from $0$ to $3$,
+\[
+ \Box_{\mathbf g} f=\mathbf g^{ab}
+   (\partial_a\partial_b f-\Gamma^\lambda_{ab}\partial_\lambda f)
+ \quad\text{componentwise}.
+\]
+Indeed, for $\rho=|\det\mathbf g|^{1/2}$,
+factor a first-order matrix increment as
+$g+\delta g=g(I+g^{-1}\delta g)$. The linear part of
+$\det(I+B)$ is $\operatorname{tr}B$ by the determinant expansion.
+This gives $\rho^{-1}\partial_a\rho
+=\tfrac12\mathbf g^{ij}\partial_a\mathbf g_{ij}$.
+The Christoffel formula and metric compatibility give
+\[
+ \Gamma^b_{ab}=\tfrac12\mathbf g^{ij}\partial_a\mathbf g_{ij},
+ \qquad
+ \partial_a\mathbf g^{a\lambda}
+ =-\Gamma^a_{ab}\mathbf g^{b\lambda}
+  -\Gamma^\lambda_{ab}\mathbf g^{ab}.
+\]
+In the trace the other two terms cancel by swapping the
+contracted indices. The second identity is the contraction
+of $\mathbf D\mathbf g^{-1}=0$, obtained by differentiating
+$\mathbf g^{-1}\mathbf g=I$. Inserting these in the divergence
+expression gives the displayed formula. At a face use the smooth
+chart derivatives within the slab.
+\item Define $H$ by
+$H_{X(s,z)}(dX(V),dX(W))=(ds^2+\gamma)_{(s,z)}(V,W)$.
+Here $dX$ has the chart columns given by the continuous
+partials in (P3), with the real time tangent at both ends.
+The spatial columns span $\ker dt$ and $dt(nT)=1$, so these
+columns give a linear isomorphism. Its inverse matrix is
+continuous by the cofactor formula. This defines a continuous
+positive definite $H$, smooth in the smooth slab case.
+Write $|V|_H=H(V,V)^{1/2}$; $L_H(c)=\int|c'|_H$ for a piecewise $C^1$ curve $c$; $d_H(p,p')$ is the infimum of $L_H$ over piecewise $C^1$ curves from $p$ to $p'$; $N_L(A)=\{p\in\mathcal M:\inf_{q\in A}d_H(p,q)\le L\}$
+for $A\subset\mathcal M$ and finite $L\ge0$, with empty infimum
+$+\infty$.
+\item An \emph{enlarged directed causal curve} is a locally
+Lipschitz map $c:I\to\mathcal M$ on a real interval $I$ of
+positive length, with $t(c(u))=u$ for the future direction
+or $-t(c(u))=u$ for the past direction. A.e. in Lebesgue measure
+its derivative belongs to the corresponding closed oriented
+causal cone. The time identity excludes zero derivatives a.e. Local Lipschitz regularity is in manifold charts, including one-sided intervals at included endpoints. Inextendibility of a curve of positive time length uses the endpoint condition of Definition~\ref{st:classical-assembly:setting}(2), in its directed time parameter. The length of an enlarged curve is the integral of $|c'|_H$ over its parameter interval. Every piecewise $C^1$ directed causal arc can use this parameter, since $dt$ is strictly signed on its nonzero causal tangents, and the change and its inverse are locally piecewise $C^1$.
+Adding a constant to the parameter is understood before imposing
+the displayed time identities.
+
+For $A\subset\Sigma_{s_1}$, the \emph{enlarged causal shadow} $\mathcal S^-(A)$ consists of $A$ and the endpoints of compact enlarged past directed arcs starting in $A$. The future shadow of a subset of the bottom leaf is defined with the direction reversed. For $p\in\mathcal M$ with $t(p)<s\le s_1$, $\mathcal S^+_s(p)$ is the future shadow of $\{p\}$ in the slab restricted to $[t(p),s]$, and $\mathcal S^+(p)=\mathcal S^+_{s_1}(p)$. For $s_0\le s<t(p)$ use the past shadow of $\{p\}$ in $[s,t(p)]$. If the cap is the leaf of $p$, its shadow is $\{p\}$. Concatenations with matching endpoints in the same time direction belong to the enlarged class, since the triangle inequality adds the two Lipschitz estimates across
+the join, which is a singleton of Lebesgue measure zero.
+\end{enumerate}
+\end{definition}
+\uses{Definitions~\ref{st:coarea:conventions}(C1),
+\ref{st:zp-s208:intervals} and~\ref{st:classical-assembly:setting}
+for charts, clock fibres, directions, endpoints and normal parametrization,
+Lemma~\ref{sc:geometry:observer-norm}(1) for the frame, and
+Definition~\ref{st:wave:wave-setting} for the wave operator,
+\eqref{sc:geometry:christoffel} for the trace of the connection,
+and Theorem~\ref{sc:geometry:levi-civita} for metric compatibility.}
+
+\begin{lemma}[Normal product coordinates]\label{st:fm034-1:normal-coordinates}
+In a physical slab the map $X$ and its inverse are $C^1$ in relative
+charts. In product coordinates $(u,z)$ with $u=t$, write
+$n_X=n\circ X$ and $G(u)=X_u^*g_u$. Then
+\[
+ X^*\mathbf g=-n_X^2du^2+G_{ij}dz^i dz^j,\qquad
+ X^*H=du^2+\gamma_{ij}dz^i dz^j .
+\]
+\end{lemma}
+\uses{Fields (P1),(P3) and the metric of Definition~\ref{st:registration:slab},
+Lemma~\ref{st:xb-007:interval-calculus} (coordinate increments),
+Remark~\ref{st:registration:background}(\ref{st:registration:bg-ift}).}
+\begin{proof}
+The first coordinate partial derivatives of $X$ are continuous by
+(P3). At a time face, a coordinate expression $f(v,z)$ with inward
+coordinate $v\ge0$ extends as $2f(0,z)-f(-v,z)$ for $v<0$.
+Its spatial derivatives at $v=0$ from both sides equal
+$\partial_zf(0,z)$, and its time derivative from both sides equals
+$\partial_vf(0,z)$. On a small open box in either the extended
+or the interior chart, telescope the increment at $p$ along the
+four coordinate segments of a displacement $h$. Integrating
+each continuous partial on its segment gives
+\[
+ \left|f(p+h)-f(p)-\sum_i h_i\partial_i f(p)\right|
+ \le\sum_i|h_i|\sup_{|q-p|\le |h|}
+                |\partial_i f(q)-\partial_i f(p)|=o(|h|).
+\]
+Here the closed ball lies in the box for small $h$. This gives
+a continuous differential. The spatial differential $dj_u\,dX_u$
+has rank three by (P3), with image $\ker dt$ by (P1).
+The column for increasing real time is $nT$ and
+$dt(nT)=-\mathbf g(T,T)=1$. Thus the differential is invertible.
+The inverse function theorem in the cited remark applies with
+$d=4$, $r=1$ on that open box. Near the image point, continuity
+of $X^{-1}$ places its values in the source of the local inverse.
+Thus the inverse supplied there restricts to $X^{-1}$, also
+at a face.
+Write $n_X=n\circ X$. For the metric, the time component is
+$-n_X^2$ since $T$ is unit timelike, and the mixed component
+$\mathbf g(nT,d_zX(w))=-n^2dt(d_zX(w))$ vanishes. The spatial part
+is $G$ by pullback. The formula for $H$ is its defining pullback
+under $X$. Since the inverse is $C^1$, equivalently
+$H=(X^{-1})^*(du^2+\gamma)$.
+\end{proof}

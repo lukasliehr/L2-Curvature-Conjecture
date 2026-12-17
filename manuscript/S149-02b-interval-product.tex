@@ -1,0 +1,541 @@
+\begin{lemma}[Product integration on a closed time interval]
+\label{st:xb-149:interval-product}
+Let $a\le b$ be real and $f,g:[a,b]\to\mathbb R$ be absolutely
+continuous, with respect to the usual real distance and Lebesgue
+time measure. Use their a.e.\ interior derivatives, assigning
+zero at the endpoints and at nondifferentiability points for
+integration. Both summands on the right below are integrable, and
+\[
+ f(b)g(b)-f(a)g(a)
+   =\int_a^b \bigl(f'(t)g(t)+f(t)g'(t)\bigr)\,dt .
+\]
+\end{lemma}
+\uses{{\small\mathlib{AbsolutelyContinuousOnInterval.integral_deriv_mul_eq_sub}}
+(product formula for ambient real functions),\newline
+\mathlib{AbsolutelyContinuousOnInterval.continuousOn}
+and\newline
+\mathlib{AbsolutelyContinuousOnInterval.intervalIntegrable_deriv}
+(continuity and derivative integrability),\newline
+\mathlib{IntervalIntegrable.mul_continuousOn} and
+\mathlib{IntervalIntegrable.continuousOn_mul} (integrable products),
+\newline
+\mathlib{intervalIntegral.integral_of_le} (orientation),
+\mathlib{Real.volume_singleton} (null endpoints).}
+\begin{proof}
+If $a=b$, the increment and the integral are zero. Otherwise
+extend each function to $\mathbb R$ by its constant left and
+right endpoint values. The absolute continuity condition on
+$[a,b]$ tests only increments between points of this interval,
+so it holds on $[a,b]$ for each extension with the same modulus.
+The ambient derivatives agree with the interior derivatives
+at each interior point of differentiability because a neighborhood
+of that point lies in the interval. Mathlib's total derivative
+has value zero at nondifferentiability points, so the interior
+derivatives agree with the stated convention everywhere. The
+extensions are continuous on $[a,b]$ and their ambient derivatives
+are interval integrable by the two absolute-continuity declarations.
+The two interval multiplication declarations then give integrability
+of the products of the two continuous factors with the corresponding
+interval-integrable derivatives. The product formula
+for the extensions has the stated endpoint increment. Its oriented
+integral is over $(a,b]$ because $a\le b$, and replacing the value
+at either endpoint does not change it since singletons are null.
+\end{proof}
+
+\begin{lemma}[Multiplication on a measurable frequency support]
+\label{st:xb-149:multiplication}
+Let $(X,\mu)$ be a measure space, $E\subset X$ measurable and
+$0\le M<\infty$. Let $m:E\to\mathbb C$ be measurable for the
+subspace $\sigma$-algebra and satisfy $|m|\le M$ a.e.\ for
+$\mu|_E$. If $h\in L^2(\mu;\mathbb C)$ vanishes a.e.\ off $E$,
+then the product on $E$ extended by zero defines an $L^2(\mu)$
+class and its squared norm is at most $M^2\|h\|_2^2$.
+For $E=X$, multiplication by $m$ is a bounded complex-linear
+operator on $L^2(\mu)$ with adjoint multiplication by $\overline m$.
+\end{lemma}
+\uses{\mathlib{MeasureTheory.lintegral_mono_ae} (a.e.\ comparison),
+\mathlib{MeasureTheory.lintegral_const_mul} (measurable integrand);
+\mathlib{MeasureTheory.L2.inner_def} and
+\mathlib{MeasureTheory.L2.integrable_inner} ($L^2$ pairing);
+\mathlib{ContinuousLinearMap.adjoint_inner_left} (adjoint identity).}
+\begin{proof}
+Take a measurable representative of $h$ and extend $m$ by zero
+to a measurable map $\widetilde m$ on $X$. Its product with this
+representative is measurable by continuity of complex multiplication.
+Changing either factor on a null set changes the product only
+on the union of the two null sets. In particular for $m$ a null
+set of $\mu|_E$ is null as a subset of $E$ for $\mu$.
+On $E$ the squared pointwise bound holds almost everywhere and
+off $E$ the product is zero. Hence the extended integral satisfies
+\[
+ \int_X|\widetilde m h|^2\,d\mu
+ \le \int_X M^2|h|^2\,d\mu
+ =M^2\int_X|h|^2\,d\mu<\infty .
+\]
+The equality uses the scalar factor $M^2$ and measurability
+of the squared modulus. This proves both membership and the
+bound, also if $M=0$ or $E$ is empty. For $E=X$ the bound proves
+continuity of multiplication, and pointwise distributivity and
+commutation with scalar multiplication give complex linearity.
+The same bound for $\overline m$ shows that it too acts on $L^2$.
+For $f,h\in L^2$, the two $L^2$ pairings below have integrable
+pointwise integrands by \mathlib{MeasureTheory.L2.integrable_inner}.
+With mathlib's first slot conjugate-linear they agree:
+\[
+ \langle \overline m f,h\rangle
+   =\int_X\overline{\overline m f}\,h\,d\mu
+   =\int_X\overline f\,(mh)\,d\mu
+   =\langle f,mh\rangle .
+\]
+Using the adjoint identity, the difference between $\overline m f$
+and the adjoint applied to $f$ pairs to zero with every $h$.
+Choosing that difference for $h$ gives its squared norm zero, as
+required.
+\end{proof}
+
+\begin{lemma}[The angular-frequency gradient norm]
+\label{st:xb-149:angular-gradient}
+Use Borel Lebesgue volume on $\mathbb R^3$ in the physical and
+frequency spaces. Let $\mathbb K\in\{\mathbb R,\mathbb C\}$ and
+$V\in H^1(\mathbb R^3;\mathbb K)$ in Definition~\ref{st:fourier:Hs-def}.
+Include real data isometrically in the complex space.
+For angular frequency $\zeta=2\pi\xi$ use the unitary transform
+on complex $L^2$ classes given a.e.\ by
+$\mathcal F_{\rm ang}V(\zeta)=(2\pi)^{-3/2}\widehat V(\zeta/(2\pi))$.
+The multiplier $|\zeta|\mathcal F_{\rm ang}V$ is in $L^2(d\zeta)$.
+Its inverse transform, denoted by $|D|V$, satisfies
+$\||D|V\|_2^2=\sum_{\ell=1}^3\|\partial_\ell V\|_2^2$.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:Hs-def}(3) ($L^2$ realization);
+Proposition~\ref{sc:fourier:hilbert-spaces}(e) and
+Lemma~\ref{st:fd004-1:real-sobolev} (complex and real weak gradients);
+Theorem~\ref{sc:fourier:plancherel}(a),(b) (transform and multiplier);
+Lemma~\ref{st:xb-004:affine-volume} (pushforward and integral);
+Remark~\ref{st:fourier:background}(\ref{st:fourier:bg-integration})(d)
+(Cauchy--Schwarz).}
+\begin{proof}
+For $c>0$ the linear map $A=c^{-1}I_3$ has determinant $c^{-3}$.
+Lemma~\ref{st:xb-004:affine-volume} with zero translation gives
+$A_*d\zeta=c^3d\xi$. Thus Borel null sets pull back to null sets,
+so any Borel representative of a complex $L^2$ class gives the
+same class under
+\[
+ D_c[h]=[\,\zeta\mapsto c^{-3/2}h(c^{-1}\zeta)\,],\qquad
+ \|D_c[h]\|_2^2=c^{-3}c^3\int |h(\xi)|^2\,d\xi .
+\]
+This map is complex-linear with inverse $D_{1/c}$ by substitution.
+The same integral formula for $h\overline{k}$, integrable by
+Cauchy--Schwarz for $h,k\in L^2$, gives preservation of inner
+products. With $c=2\pi$, Theorem~\ref{sc:fourier:plancherel}(a)
+at $d=3$, $E=\mathbb C$ gives the unitary
+$\mathcal F_{\rm ang}=D_c\mathcal F$ with inverse
+$\mathcal F^{-1}D_{1/c}$.
+
+Use the $L^2$ realization $V=\mathcal F^{-1}\Phi_1 V$, so
+$\widehat V=\Phi_1 V=\mathcal F V$ as $L^2$ classes.
+Its three weak derivatives are in $L^2$ by
+Proposition~\ref{sc:fourier:hilbert-spaces}(e) at $m=1$.
+For real data Lemma~\ref{st:fd004-1:real-sobolev} identifies
+these derivatives with the isometric images of the real ones.
+Apply Theorem~\ref{sc:fourier:plancherel}(b) to $V$ for
+$1\le\ell\le3$ and pull back the three a.e.\ equalities by $A$.
+For a.e.\ $\zeta$ this gives
+\[
+ \mathcal F_{\rm ang}(\partial_\ell V)(\zeta)
+ =c^{-3/2} ic(c^{-1}\zeta)_\ell\,\widehat V(c^{-1}\zeta)
+ =i\zeta_\ell\mathcal F_{\rm ang}V(\zeta).
+\]
+Summing the squares and integrating yields
+\[
+ \int_{\mathbb R^3}|\zeta|^2|\mathcal F_{\rm ang}V|^2\,d\zeta
+  =\sum_{\ell=1}^3\|\mathcal F_{\rm ang}(\partial_\ell V)\|_2^2
+  =\sum_{\ell=1}^3\|\partial_\ell V\|_2^2 <\infty .
+\]
+This proves that the inverse transform in the statement is defined
+and gives its norm by unitarity.
+\end{proof}
+
+\begin{remark}[Integration facts for the optical traces]
+\label{st:fd149-2:background}
+\begin{enumerate}
+\item On $[r,s]$, $r\le s$, a continuous real function with
+derivative $f$ on $(r,s)$ has increment $\int_r^s f$ if $f$ is
+interval-integrable for Lebesgue measure. In particular a
+continuous derivative up to the two endpoints is interval
+integrable. The interval integral for $r\le s$ uses $(r,s]$,
+and the endpoints have zero Lebesgue measure.
+\par\noindent{\small
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le}};
+\par\noindent\mathlib{ContinuousOn.intervalIntegrable};
+\par\noindent\mathlib{intervalIntegral.integral_of_le};
+\mathlib{Real.volume_singleton}.
+The closed interval has measure $s-r$ by \mathlib{Real.volume_Icc}.
+\item For nonnegative Borel integrands in two $\sigma$-finite
+factors the extended product integral equals both iterated
+integrals. For real absolutely integrable Borel integrands Fubini
+gives the iterated integral in the given factor order. A product
+a.e.\ equality gives an a.e.\ equality in the inner variable
+for almost every outer variable. Interchanging the factor order
+uses the map $(x,y)\mapsto(y,x)$.
+\par\noindent\mathlib{MeasureTheory.lintegral_prod},
+\mathlib{MeasureTheory.lintegral_prod_symm};
+\par\noindent\mathlib{MeasureTheory.integral_prod},
+\mathlib{MeasureTheory.Measure.prod_swap};
+\par\noindent\mathlib{MeasureTheory.Measure.ae_ae_of_ae_prod}.
+\item For a.e.\ measurable nonnegative functions on a measure
+space use the extended integral H\"older inequality with conjugate
+exponents greater than one. For a pointwise increasing sequence
+of measurable nonnegative functions the integral of the supremum
+equals the supremum of the integrals. For real Borel functions
+converging pointwise a.e.\ and dominated in absolute value by one
+integrable function, their integrals converge to the limit integral.
+\par\noindent\mathlib{ENNReal.lintegral_mul_le_Lp_mul_Lq};
+\mathlib{MeasureTheory.lintegral_iSup};
+\par\noindent\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+\item For a countably generated measurable space with a
+$\sigma$-finite measure, the measure is separable. The real $L^2$
+space of a separable measure is second countable, hence separable.
+\par\noindent\mathlib{MeasureTheory.isSeparable_of_sigmaFinite};
+\par\noindent\mathlib{MeasureTheory.Lp.SecondCountableTopology};
+\par\noindent\mathlib{TopologicalSpace.SecondCountableTopology.to_separableSpace}.
+\end{enumerate}
+\end{remark}
+\uses{The cited mathlib declarations in items~1--4.}
+
+\begin{definition}[Uniform normal product]
+\label{st:fd149-2:product}
+Fix real $0<S\le1$ and $\Lambda\ge1$. On
+$M=[0,S]\times\mathbb R^3$ use the real first coordinate $t$ and a Lorentzian metric
+$\mathbf g=-n^2dt^2+g(t)$, smooth by local extension at both caps.
+Here $n:M\to\mathbb R$ is smooth and $g(t)$ is a smooth family of Riemannian
+metrics on $\mathbb R^3$. Require $1/2\le n\le1$,
+$\Lambda^{-1}I_3\le g(t)\le\Lambda I_3$ as quadratic forms in the
+product coordinates, and $n(t,x)\to1$ as $|x|\to\infty$ at every
+$t$. Set $T=n^{-1}\partial_t$ and orient time by $T$.
+For $\tau\in[0,S]$ use the full fibre
+$\Sigma_\tau=\{p\in M:t(p)=\tau\}$ with the subspace topology,
+spatial chart $(\tau,x)\mapsto x$ and inclusion $j_\tau$.
+Identify its metric $j_\tau^*\mathbf g$ with $g(\tau)$ and its
+tangents with their images under $dj_\tau:v\mapsto(0,v)$.
+With $\mathbf D$ the spacetime Levi-Civita connection, require
+$\operatorname{Ric}(\mathbf g)=0$ and $\operatorname{tr}_{g(\tau)}k_\tau=0$
+on every slice, where for $p\in\Sigma_\tau$ and $X,Y\in T_p\Sigma_\tau$,
+\[
+ k_\tau(X,Y)=-\mathbf g_{j_\tau(p)}
+ \bigl(\mathbf D_{(dj_\tau)_pX}T,(dj_\tau)_pY\bigr).
+\]
+Write $k$ for this family. Include a smooth orthonormal frame
+$(e_0,e_1,e_2,e_3)$, with $e_0=T$ and $e_i$ tangent to the slices for
+$1\le i\le3$. Write $d\mu_t$ for induced Borel slice volume, $\nabla$ for
+the slice Levi-Civita connection and $a=\nabla\log n$. Define
+$(A_\mu)^\alpha{}_{\beta}$ by
+$\mathbf D_{e_\mu}e_\beta=\sum_{\alpha=0}^3(A_\mu)^\alpha{}_{\beta}e_\alpha$
+for $0\le\mu,\beta\le3$. Put $A=(A_i)_{i=1}^3$ and
+$\Gamma=(g(\nabla_{e_i}e_j,e_l))_{1\le i,j,l\le3}$. Use Euclidean
+square sums for these arrays and their entrywise derivatives $e_i$.
+\end{definition}
+\uses{Definition~\ref{st:global-maximal:slab}(1),(2) and its norm
+convention, and Definition~\ref{st:strichartz:setting}(2),(3)
+for scalar arrays and $\Gamma$. Indeed
+$\operatorname{grad}_{\mathbf g}t=-n^{-2}\partial_t$, and in
+$(T,e_1,e_2,e_3)$ the observer metric
+$\mathbf g+2T^\flat\otimes T^\flat$ has matrix
+$\operatorname{diag}(-1,1,1,1)+2\operatorname{diag}(1,0,0,0)=I_4$.
+Its restriction via $dj_\tau$ has matrix $I_3$ in the lifted spatial
+frame. Thus for each $\mu,\beta$ the observer squared length of
+$\mathbf D_{e_\mu}e_\beta$ is $\sum_\alpha |(A_\mu)^\alpha{}_\beta|^2$.
+Only the conventions are used here.}
+
+\begin{lemma}[Maximal slabs from the normal product]
+\label{st:fd149-2:slab}
+Take a uniform normal product of Definition~\ref{st:fd149-2:product}.
+For every $0\le r<s\le S$ its restriction to $[r,s]$ is a framed
+maximal slab in Definition~\ref{st:bobo6:setting}(F) and a temporal
+slab in Definition~\ref{st:coarea:temporal-slab}, with normal
+product $(\tau,(r,x))\mapsto(\tau,x)$.
+\end{lemma}
+\uses{Definitions~\ref{st:global-maximal:slab},
+\ref{st:zp-s208:intervals}, \ref{st:classical-assembly:setting}(1)--(3),
+\ref{st:bobo6:setting}(F) and~\ref{st:coarea:temporal-slab}
+(slab and endpoint tests);
+Definition~\ref{st:coarea:conventions}(C1), Theorem~\ref{sc:geometry:levi-civita},
+Lemma~\ref{st:geometry:curvature-tensor} and
+Definition~\ref{st:geometry:ricci-def} (local metric formulas);
+Proposition~\ref{sc:coarea:volume}(i) (leaf volume);
+Lemmas~\ref{st:fm203-1:interval-product} (cap charts),
+\ref{st:fd190-1:cartesian-complete} (complete slices),
+\ref{st:fm203-2:causal-clock} (clock parameter and endpoint limits)
+and~\ref{st:fm181-2:piecewise-integral} (displacement bound);
+Remarks~\ref{st:fd149-2:background}(1) (interval length) and
+\ref{st:fd203-3:background}(1),(2),(4) (compact balls, integral
+comparison and real endpoints).}
+\begin{proof}
+1. Put $I=[r,s]$ and $M_I=I\times\mathbb R^3$. Since $r<s$ and
+Euclidean three-space is Hausdorff, second countable, smooth and
+boundaryless, Lemma~\ref{st:fm203-1:interval-product} gives the
+restricted smooth four-manifold with these separation and countability
+properties. Its boundary is exactly the two caps. The metric has
+signature $(-,+,+,+)$ by $n>0$ and positive definiteness of $g$.
+In product coordinates use the original metric germs, also at new
+caps. The connection and Ricci tensor restrict unchanged since
+\eqref{sc:geometry:christoffel}, \eqref{sc:geometry:curvature-components}
+and \eqref{sc:geometry:ricci} use just these germs. Thus the
+restriction is vacuum.
+
+Use the real clock $t$ with image $I$ for the slab, and the real
+clock $q=t-r$ for the Cauchy test in Definition~\ref{st:global-maximal:slab}(2).
+Its image $J=[0,s-r]$ is a forward clock interval with witnesses
+$0<s-r$. Write $\bar q:M_I\to J$ for its corestriction.
+For $h:J$ put $\tau=r+\rho_J(h)$. Its full level
+$\{p\in M_I:q(p)=\rho_J(h)\}$ is the fibre at $\tau$ of $t$,
+also the original fibre at the same real coordinate under
+$I\subseteq[0,S]$. The map $x\mapsto(\tau,x)$ is a homeomorphism
+onto this subspace with inverse spatial projection.
+Use $t-r$ at the lower cap, $s-t$ at the upper cap and $t-\tau$
+at an interior level as first flattening coordinate. Together with
+the spatial chart this gives a smooth embedded boundaryless leaf
+whose inclusion $j_\tau$ has
+\[
+ dj_\tau(v)=(0,v),\qquad \operatorname{im}dj_\tau=\ker dt=\ker dq,
+ \qquad j_\tau^*\mathbf g=g(\tau).
+\]
+The inverse block matrix gives
+\[
+ \operatorname{grad}_{\mathbf g}t=\operatorname{grad}_{\mathbf g}q
+ =-n^{-2}\partial_t=-n^{-1}T,
+ \qquad
+ \mathbf g(-\operatorname{grad}_{\mathbf g}q,Y)
+     =n^{-1}\mathbf g(T,Y).
+\]
+The gradients are past timelike with squared norm $-n^{-2}$. The
+derived lapse and normal are $n,T$ and the future cones agree.
+This proves the temporal slab conditions for $t$ and the temporal
+spacetime conditions for $q$. For leaf tangents $X,Y$, $T$ itself
+extends the normal section. Hence the second form in
+Definition~\ref{st:global-maximal:slab}(2) is
+\[
+ -\mathbf g(\mathbf D_{dj_\tau X}T,dj_\tau Y)
+ =-\mathbf g(\mathbf D_{(0,X)}T,(0,Y))
+ =k_\tau(X,Y)
+\]
+by Definition~\ref{st:fd149-2:product}, and its trace vanishes.
+In the global spatial chart Proposition~\ref{sc:coarea:volume}(i)
+gives the same Borel measure $\sqrt{\det g(\tau,x)}\,dx$ before
+and after restriction. Since both $\mathbf g$ and $T$ restrict
+unchanged, so does $h_T=\mathbf g+2T^\flat\otimes T^\flat$.
+The frame is $h_T$-orthonormal and its spatial lifts are
+$g(\tau)$-orthonormal. Thus the full sums of squared components
+for ambient and leaf tensors respectively agree on the two slabs,
+including on their common cap fibres. The smooth metric
+$\Lambda^{-1}I_3\le g(\tau)\le\Lambda I_3$, $\Lambda\ge1$, is
+complete by Lemma~\ref{st:fd190-1:cartesian-complete}. For each
+$\varepsilon>0$ the lapse limit gives $|n-1|<\varepsilon$ off
+a closed Euclidean ball, whose image in the fibre is compact by
+Remark~\ref{st:fd203-3:background}(1).
+
+2. The map $X:I\times\Sigma_r\to M_I$ in the statement and its
+inverse $(\tau,x)\mapsto(\tau,(r,x))$ are smooth in the product
+charts, being affine there. We have $t\circ X=\rho_I\circ\mathrm{pr}_1$.
+Each fixed-time ambient map is an immersion with derivative
+$v\mapsto(0,v)$ and its corestriction is the identity in spatial
+coordinates. The path $\tau\mapsto(\tau,x)$ through any
+$(\tau_0,x)$ has ambient velocity $\partial_t=nT$ on the whole
+interval. Indeed the real tangent of value $1$ has inward
+coordinate $1$ at $r$ and $-1$ at $s$, giving the required
+within-derivatives. Corestriction gives
+$F_{\tau_0,\tau}(\tau_0,x)=(\tau,x)$ with inverse $F_{\tau,\tau_0}$.
+For $q$ use the affine homeomorphism $J\to I$ given in real
+coordinates by $h\mapsto r+h$. Its derivative is $1$, so
+$X(r+h,(r,x))$ has the same ambient velocity and its $\bar q$
+value is $h$.
+
+3. Let $\gamma:I_\gamma\to M_I$ be inextendible and future causal
+in Definition~\ref{st:classical-assembly:setting}(1),(2).
+The domain contains two distinct points. By step 1 the smooth $q$
+has past timelike gradient and its cone gives the assumed tangent
+tests on every piece. Lemma~\ref{st:fm203-2:causal-clock} therefore
+gives an interval $R=\operatorname{im}(q\circ\gamma)\subseteq J$ with
+two distinct points and a strictly increasing homeomorphism
+$f:I_\gamma\to R$ corestricting $q\circ\gamma$. For the inclusion
+$\iota:R\to J$ preserving the real coordinate,
+\[
+ \lambda=\gamma\circ f^{-1},\qquad q\circ\lambda=\rho_R,\qquad
+ \bar q\circ\lambda=\iota,\qquad
+ \lambda(h)=(r+\rho_R(h),x(h)).
+\]
+Here $x$ is the continuous spatial projection of the future causal
+curve $\lambda$. On $[a,b]\subseteq R$, $a<b$, take its finite
+subdivision from the causal rule. On every closed piece the velocity
+in real product coordinates is $(1,x'(h))$, including the two
+within-derivatives. Thus
+\[
+ \Lambda^{-1}|x'(h)|^2\le g(r+\rho_R(h))(x'(h),x'(h))
+ \le n(\lambda(h))^2\le1 .
+\]
+The projected pieces are $C^1$ with continuous within-derivatives.
+Set the derivative to zero at subdivision points for integration.
+Lemma~\ref{st:fm181-2:piecewise-integral} at $m=3$ gives
+\[
+ |x(b)-x(a)|\le\int_a^b |x'(h)|\,dh\le\sqrt\Lambda(b-a).
+\]
+Interchanging the two points and including equality gives the
+Lipschitz bound on all of $R$ by order convexity.
+
+4. Both real endpoints of $R$ lie in $[0,s-r]$. If $h_*$ is a
+missing one, its one-sided filter in Definition~\ref{st:zp-s208:intervals}
+is nontrivial. For $j\ge1$ take $h_j:R$ in its basic set of radius
+$1/j$. Writing points also for their real coordinates,
+\[
+ |x(h_i)-x(h_j)|\le\sqrt\Lambda(1/i+1/j).
+\]
+This makes the sequence Cauchy, hence convergent to some
+$x_*\in\mathbb R^3$ by the Cartesian lemma for $g=I_3$, $\Lambda=1$.
+For any $h:R$,
+\[
+ |x(h)-x_*|\le\sqrt\Lambda(|h-h_*|+1/j)+|x(h_j)-x_*|.
+\]
+Letting $j$ tend to infinity gives the bound $\sqrt\Lambda|h-h_*|$.
+Thus on the basic set of radius $\varepsilon/(1+\sqrt\Lambda)$
+both component distances to $(r+h_*,x_*)\in M_I$ are below
+$\varepsilon$. This is a limit along the whole missing-end filter.
+The order isomorphism $f$ preserves existence of a first and a last
+point, and the causal clock lemma transfers the limit to the
+corresponding missing end of $\gamma$, contrary to inextendibility.
+
+Both ends are attained, so $\gamma$ at each belongs to the boundary.
+Their $q$ values are strictly ordered and in $\{0,s-r\}$, hence
+are $0,s-r$ respectively. Order convexity gives $R=J$. For each
+$h:J$ there is exactly one $\sigma\in I_\gamma$ with
+$q(\gamma(\sigma))=\rho_J(h)$, namely $f^{-1}(h)$ under this
+identification. For a past-directed curve the prescribed reversal
+$\sigma\mapsto-\sigma$ is a bijection of parameter domains and
+transfers this unique hit back. This proves the translated Cauchy
+test for every fibre. Finally $0<s-r\le1$, the adapted orthonormal
+frame restricts smoothly and $1/2\le n\le1\le3/2$, as required in
+Definition~\ref{st:bobo6:setting}(F).
+
+5. To compare the connection conventions, write $C_{\mu\alpha\beta}$
+for the lowered entries in (F) and put
+$\epsilon_0=-1$, $\epsilon_1=\epsilon_2=\epsilon_3=1$.
+Expansion in the frame and metric compatibility give
+\[
+ C_{\mu\alpha\beta}
+ =\mathbf g(\mathbf D_{e_\mu}e_\beta,e_\alpha)
+ =\epsilon_\alpha(A_\mu)^\alpha{}_\beta,\qquad
+ C_{\mu\alpha\beta}+C_{\mu\beta\alpha}
+ =e_\mu\mathbf g(e_\beta,e_\alpha)=0
+\]
+with no sum on $\alpha$. For $P$ the identity or any spatial
+entrywise derivative $e_i$, the signs are constant and $PC_\mu$
+is again skew. Pairing the off-diagonal entries gives
+\[
+ \sum_{\alpha,\beta=0}^3|P((A_\mu)^\alpha{}_\beta)|^2
+ =2\sum_{0\le\alpha<\beta\le3}|P C_{\mu\alpha\beta}|^2 .
+\]
+Thus the squared connection matrix norms of the product are twice
+those of (F), also after summing over spatial or derivative indices.
+\end{proof}
+
+\begin{definition}[Signed optical faces on a normal product]
+\label{st:fd149-2:faces}
+On a uniform normal product of Definition~\ref{st:fd149-2:product}
+take real smooth $u_\sigma:M\times\mathbb S^2\to\mathbb R$ for
+$\sigma\in\{-1,1\}$, with smooth cap extensions, nonzero slice
+gradient and $Tu_\sigma=-\sigma|\nabla u_\sigma|_g$. For each sign
+put $U=\sigma u_\sigma$, $b=|\nabla U|_g^{-1}$, $V=b\nabla U$,
+$L=T+V$, $B=T-V$. Use the unit round sphere. For every $t,\omega$
+require $Q_{t,\omega}=(U,d_\omega U)|_{\Sigma_t}$ to be a
+diffeomorphism to $\mathbb R\oplus T_\omega^*\mathbb S^2$. Require
+$1/2\le b\le2$, $|d_\omega b|\le2$, and, for all points, angles and
+$Z\in T_\omega\mathbb S^2$,
+\[
+ \tfrac12|Z|^2\le g(t)(d_\omega V[Z],d_\omega V[Z])\le2|Z|^2.
+\]
+The angular differential of the spatial vector $V$ is taken in
+the fixed spatial fibre. For a sign, angle and level $z\in\mathbb R$
+use $H=\{U(\cdot,\omega)=z\}$, $P_t=H\cap\Sigma_t$ and the chart
+$(t,y)\mapsto(t,Q_{t,\omega}^{-1}(z,y))$ in a round orthonormal
+basis of $T_\omega^*\mathbb S^2$, identifying $\Sigma_t$ with
+$\mathbb R^3$. Let $\gamma$ be the section metric in this chart,
+$dA_t$ its area and $d\nu_H=n\,dt\,dA_t$. The label norms use
+Lebesgue $dt,dy$ and essential suprema in $L^\infty$ slots.
+
+Use the screen $\ker dt\cap\ker dU$, its projected connection
+$\nabla^P$ with projection in each tensor slot, and $d_Pb=db|_{TP_t}$.
+For $X,Y\in TP_t$ use $\chi(X,Y)=\mathbf g(\mathbf D_XL,Y)$ and
+$\underline\chi(X,Y)=\mathbf g(\mathbf D_XB,Y)$, and define
+$\theta(X,Y)=g(\nabla_XV,Y)$. Use
+\[
+ \begin{aligned}
+ \kappa&=k(V,\cdot)|_{TP_t}, & v&=g(a,\cdot)|_{TP_t},\\
+ \bar\kappa&=\kappa-v, & d&=k(V,V)-g(a,V),\\
+ \zeta&=\kappa+d_P\log b, & \nu&=d+2g(a,V),\\
+ q_b&=Bb-b\nu .
+ \end{aligned}
+\]
+Orient the screen so that $(T,V,E_1,E_2)$ is positive in the
+orientation of the adapted frame when $(E_1,E_2)$ is a positive
+orthonormal screen frame. Use the curvature quintuple
+$(\alpha,\beta,\rho,\varsigma,\underline\beta)$ of
+Lemma~\ref{st:mainresultpres:retained-null:algebra} in this orientation.
+Tensor lengths use the screen metric on screen slots and $g(t)$
+on spatial slots. For a smooth spacetime vector field $X$ along
+the face and any section orthonormal basis $(E_1,E_2)$ use
+$|\mathbf DX|^2=|\mathbf D_LX|_{h_T}^2+
+\sum_{a=1}^2|\mathbf D_{E_a}X|_{h_T}^2$, where
+$h_T=\mathbf g+2T^\flat\otimes T^\flat$.
+\end{definition}
+\uses{Definition~\ref{st:fd149-2:product} (fibre and tangent inclusion);
+Lemmas~\ref{st:fd149-2:slab} and~\ref{st:coarea:foliation-chart}(i)
+(full slab and adapted coordinates);
+Definition~\ref{st:fm098-1:normal-optical-data} (screen connection);
+Lemma~\ref{st:mainresultpres:retained-null:algebra} (curvature);
+Proposition~\ref{sc:coarea:volume}(i),(v) (section area);
+Lemma~\ref{st:fb039-1:null-face-measure} (face measure);
+Definition~\ref{st:strategyoftheproof:weakly-regular} (observer norm).}
+\begin{proof}[Identification of the section data]
+Fix the sign, angle and level. Write $\pi_t:\Sigma_t\to\mathbb R^3$
+for the spatial chart on the full fibre. The section in that fibre
+is $j_t^{-1}(H)$, the coordinate plane with first coordinate $z$
+in the diffeomorphism $Q_{t,\omega}$. Its inclusion into $M$ in
+the $y$ coordinates is
+\[
+ y\longmapsto j_t(Q_{t,\omega}^{-1}(z,y))
+    =(t,\pi_t(Q_{t,\omega}^{-1}(z,y))).
+\]
+The two $y$ derivatives span the kernel of the first coordinate
+differential on the fibre. Under $dj_t$ this is
+$\ker dt\cap\ker dU$, since $dj_t$ maps onto $\ker dt$.
+Thus each screen argument in $k$ is first a leaf tangent, with
+both arguments inserted by $dj_t$ in its ambient formula.
+Pulling back $g(t)=j_t^*\mathbf g$ to that plane gives $\gamma$,
+so its induced Borel area is $\sqrt{\det\gamma}\,dy$ by the
+volume proposition.
+
+On the open product the positive lapse, vacuum and zero trace
+are given. Also $TU=-|\nabla U|_g=-b^{-1}$ and
+$\mathbf g^{-1}(dU,dU)=-(TU)^2+|\nabla U|_g^2=0$.
+Hence the screen is $V^\perp$ in the leaf and its projection
+is $Y\mapsto Y+\mathbf g(Y,T)T-\mathbf g(Y,V)V$ as in the
+normal optical definition. These formulas extend to the caps
+by smoothness. Since $|V|_g=1$, the positively oriented
+$(T,V,E_1,E_2)$ is Lorentz orthonormal. The curvature convention
+therefore applies at every point by vacuum, using the smooth metric
+germ at a cap.
+
+The slab lemma applies with $r=0$, $s=S>0$. Since $dU$ is
+nonzero on $\ker dt$, $dt,dU$ are independent. In an open product
+chart, extending $U$ across a cap and shrinking to keep a nonzero
+spatial partial, the adapted chart lemma at $m=4$, $k=2$ gives
+coordinates $(t,U,w^1,w^2)$. Restriction to $0\le t\le S$ shows
+that $H$ is embedded with boundary only in the caps and tangent
+space $\ker dU$. Moreover
+\[
+ \mathbf g(L,\cdot)=b\,dU,\qquad
+ \mathbf g(L,L)=-1+|V|_g^2=0,\qquad \mathbf g(T,L)=-1 .
+\]
+Thus $L$ is the normalized future null normal. The face measure
+lemma gives $n\,dt\,dA_t$ and the derivative directions for the
+observer norm are $L,E_1,E_2$ with output measured in the
+$h_T$-orthonormal basis $(T,V,E_1,E_2)$.
+\end{proof}

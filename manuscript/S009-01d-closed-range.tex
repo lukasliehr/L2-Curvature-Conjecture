@@ -1,0 +1,295 @@
+\subsection{What quadratic estimates give, and what they do not give}
+
+\begin{proposition}[Closed range and the adjoint test]\label{sc:operator:closed-range}
+Let $H,G$ be Hilbert spaces and $A\in L(H,G)$.
+\begin{enumerate}
+\item[(i)] $(\operatorname{ran}A)^\perp=\ker A^*$.
+\item[(ii)] Assume there is $c>0$ with
+\begin{equation}
+                          \|Ax\|\geq c\|x\|\quad(x\in H).
+ \label{sc:operator:lower}
+\end{equation}
+Then $\ker A=\{0\}$, $\operatorname{ran}A$ is closed, the inverse $A^{-1}:\operatorname{ran}A\to H$ satisfies $\|A^{-1}y\|\le c^{-1}\|y\|$ ($y\in\operatorname{ran}A$), and $\operatorname{ran}A=G$ if and only if $\ker A^*=\{0\}$.
+\end{enumerate}
+\end{proposition}
+\uses{Definition~\ref{st:operator-a:conventions} (operators and
+adjoints); Remark~\ref{st:operator-a:background}, (B2), (B8), (B9).}
+\begin{proof}
+(i) Apply (B8) to the given bounded operator between Hilbert spaces.
+
+(ii) If $Ax=0$, then $0\ge c\|x\|$ with $c>0$, so $x=0$.
+With $E=H$, $F=G$ and bound $c^{-1}$, (B9) gives closed range.
+Corestrict $A$ to its range to obtain a linear bijection. For
+$y=Ax$ in the range its inverse has
+$\|A^{-1}y\|=\|x\|\le c^{-1}\|y\|$, so is bounded for the subspace norm.
+Put $R=\operatorname{ran}A$. By (B2), $R$ is complete since it
+is closed in the Hilbert space $G$, and $G=R\oplus R^\perp$.
+If $R=G$, then $R^\perp=R\cap R^\perp=\{0\}$. If $R^\perp=\{0\}$,
+then $y-\Pi_R y\in R^\perp$ forces $y\in R$ for every $y\in G$.
+Now use (i) to replace $R^\perp$ by $\ker A^*$.
+\end{proof}
+
+\subsection{Compact parametrices and the Fredholm index}
+
+\begin{lemma}[Finite-rank approximation in Hilbert space]\label{sc:operator:finite-rank}
+Let $H,G$ be Hilbert spaces over the same $\mathbb K\in\{\mathbb R,\mathbb C\}$
+and $K\in L(H,G)$ compact. For every
+$\delta>0$ there is a finite-dimensional linear subspace $F\subset G$
+with $\|K-\Pi_FK\|\le\delta$, where $\Pi_F=J_FP_F\in L(G,G)$.
+Moreover $\|S^*\|=\|S\|$ for every $S\in L(H,G)$, and
+$K^*\in L(G,H)$ is compact.
+\end{lemma}
+\uses{Definition~\ref{st:operator-a:conventions}(1), (2)
+(operator norm and projections);
+Lemma~\ref{st:fm009-1:compact-bridge} (property (N));
+Remark~\ref{st:operator-a:background}, (B2), (B7), (B10), (B16),
+(B19), (B22); Lemma~\ref{st:operator-a:compact}(i), (iv).}
+\begin{proof}
+Step 1. Apply Lemma~\ref{st:fm009-1:compact-bridge} to the compact
+map $K:H\to G$ over the common scalar field of the Hilbert spaces.
+Its property (N) gives a compact set $D\subset G$ containing
+the image of the closed unit ball by (B10). Cover $D$ by
+the open balls of radius $\delta$ about its points. By (B22)
+choose a finite subcover with centres $z_1,\ldots,z_m$.
+Put $F=\operatorname{span}\{z_1,\ldots,z_m\}$, finite-dimensional
+by its finite spanning family, hence closed and complete by (B16).
+By (B2) $\|P_F\|_{G\to F}\le1$. The inclusion preserves lengths,
+so $\|\Pi_Fz\|_G=\|P_Fz\|_F\le\|z\|_G$. For $z\in G$, $w\in F$,
+$z-\Pi_Fz\in F^\perp$ by (B2) and $\Pi_Fz-w\in F$. By (B19),
+\[
+ \|z-w\|^2=\|z-\Pi_Fz\|^2+\|\Pi_Fz-w\|^2\ge\|z-\Pi_Fz\|^2 .
+\]
+For $\|x\|\le1$ take $z=Kx$ and $w=z_i$ from a covering ball.
+This gives $\|Kx-\Pi_FKx\|<\delta$ and hence the operator bound.
+
+Step 2. Adjoint is isometric by (B7), which gives the assertion
+for every $S$. For $z,w\in G$ the residuals $z-\Pi_Fz,w-\Pi_Fw$
+belong to $F^\perp$ by (B2). Orthogonality to $\Pi_Fw,\Pi_Fz\in F$
+and conjugate symmetry give
+$\langle \Pi_F z,w\rangle=\langle\Pi_F z,\Pi_F w\rangle
+=\langle z,\Pi_F w\rangle$.
+Then for $x\in H$, $y\in G$,
+$\langle\Pi_FKx,y\rangle=\langle x,K^*\Pi_Fy\rangle$.
+By (B7), $K^*\Pi_F=(\Pi_FK)^*$ and consequently
+\[
+ \|K^*-K^*\Pi_F\|=\|(K-\Pi_FK)^*\|=\|K-\Pi_FK\|\le\delta .
+\]
+The range of $K^*\Pi_F$ is contained in the finite-dimensional image
+$K^*(F)$, so each approximant is compact by
+Lemma~\ref{st:operator-a:compact}(i). Choose $F$ for
+$\delta=1/(n+1)$ for each $n$. The approximants converge to
+$K^*$ in operator norm, and $H$ is complete. Part (iv) of that lemma
+gives compactness of $K^*$.
+\end{proof}
+
+\begin{lemma}[Projections onto the two summands]
+\label{st:fe009-1:projection-pair}
+Let $K$ be a closed linear subspace of a Hilbert space $H$ and
+put $D=K^\perp$. Then $D$ is closed, both subspaces are complete,
+and in the notation of Definition~\ref{st:operator-a:conventions}(2),
+\[
+ P_KJ_K=I_K,\qquad P_DJ_D=I_D,\qquad P_DJ_K=0,\qquad
+ \Pi_K+\Pi_D=I_H .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:operator-a:conventions}(2) (inclusions);
+Remark~\ref{st:operator-a:background}(B2) (orthogonal components);\newline
+\mathlib{ContinuousLinearMap.isClosed_ker}.}
+\begin{proof}
+For any closed subspace $U\subset H$, (B2) gives completeness and
+the unique decomposition $x=\Pi_Ux+(x-\Pi_Ux)$ in $U\oplus U^\perp$.
+Comparing with $J_Uu=J_Uu+0$ gives $P_UJ_Uu=u$ by injectivity of
+$J_U$. Comparing with $x=0+x$ for $x\in U^\perp$ gives $P_Ux=0$,
+and conversely $P_Ux=0$ gives $x=x-\Pi_Ux\in U^\perp$.
+Thus $D=\ker P_K$ is closed by \mathlib{ContinuousLinearMap.isClosed_ker}
+since $P_K:H\to K$ is bounded and $K$ is Hausdorff. Apply the
+preceding argument to $U=D$ as well. Conjugate symmetry gives
+$K\subset D^\perp$, hence $P_DJ_K=0$. Since $x-\Pi_Kx\in D$,
+\[
+ \Pi_Dx=\Pi_D\Pi_Kx+\Pi_D(x-\Pi_Kx)=0+(x-\Pi_Kx).
+\]
+\end{proof}
+
+\begin{definition}[Fredholm operator, index]\label{st:operator-a:fredholm}
+Let $H,G$ be Hilbert spaces and $A\in L(H,G)$. The operator $A$
+is \emph{Fredholm} if $\operatorname{ran}A$ is closed and the
+subspaces $\ker A$ and $(\operatorname{ran}A)^\perp$ are
+finite-dimensional. For a Fredholm $A$ its \emph{index} is the integer
+\[
+ \operatorname{ind}A=\dim\ker A-\dim(\operatorname{ran}A)^\perp .
+\]
+The dimensions are cast to integers before subtraction. For Fredholm
+$A$ write $N=\ker A$, $M=N^\perp$, $R=\operatorname{ran}A$ and
+$C=R^\perp$, each with its subspace norm. The kernel $N$ is closed
+because $A$ is continuous and $\{0\}$ is closed in $G$. For the
+closed subspaces $N\subset H$ and $R\subset G$, (B2) gives the
+orthogonal sums $H=M\oplus N$ and $G=R\oplus C$.
+Lemma~\ref{st:fe009-1:projection-pair} gives completeness of all
+four summands and identifies their projections.
+Define $A_M=P_RAJ_M\in L(M,R)$, a composition of bounded linear
+maps. For $m\in M$, write $AJ_Mm=J_Rr$ with $r\in R$.
+Then $P_RJ_Rr=r$ by the lemma, so $J_RA_M=AJ_M$.
+\end{definition}
+\uses{Definition~\ref{st:operator-a:conventions} (projections);
+Remark~\ref{st:operator-a:background}, (B2) (orthogonal sums);
+Lemma~\ref{st:fe009-1:projection-pair} (summand identities).}
+
+\begin{theorem}[Two-sided compact parametrix]\label{sc:operator:parametrix}
+Let $H,G$ be Hilbert spaces over the same $\mathbb K\in\{\mathbb R,\mathbb C\}$
+and $A\in L(H,G)$.
+\begin{enumerate}
+\item[(1)] If there are $Q\in L(G,H)$ and compact $K_H\in L(H,H)$, $K_G\in L(G,G)$ with
+\begin{equation}
+                  QA=I_H-K_H,\qquad AQ=I_G-K_G,
+ \label{sc:operator:parametrix-identities}
+\end{equation}
+then $A$ is Fredholm, and there is $c>0$ with $\|Ax\|\ge c\|x\|$ for all $x\in(\ker A)^\perp$.
+\item[(2)] If $A$ is Fredholm, then $A_M:M\to R$ (Definition~\ref{st:operator-a:fredholm}) is bijective with $A_M^{-1}\in L(R,M)$, and $Q:=J_MA_M^{-1}P_R\in L(G,H)$ satisfies \eqref{sc:operator:parametrix-identities} with $K_H=\Pi_N$ and $K_G=\Pi_C$, which have finite rank and are compact.
+\end{enumerate}
+\end{theorem}
+\uses{Definitions~\ref{st:operator-a:fredholm} and
+\ref{st:operator-a:conventions}(2) (projection types);
+Lemma~\ref{st:fe009-1:projection-pair} (closed complements and
+projection identities);
+Remark~\ref{st:operator-a:background},
+(B2), (B11), (B12); Proposition~\ref{sc:operator:closed-range}(ii);
+Lemmas~\ref{st:operator-a:compact}(i), (iii) and
+\ref{st:fm009-1:compact-bridge}.}
+\begin{proof}
+(1) Step 1. Set $N=\ker A$, $M=N^\perp$ and $R=\operatorname{ran}A$.
+The kernel $N$ is closed as a preimage of $\{0\}$ under $A$.
+Lemma~\ref{st:fe009-1:projection-pair} for $N\subset H$ gives
+$P_NJ_N=I_N$, $M$ closed and complete, and $\Pi_M+\Pi_N=I_H$.
+For $x\in N$, $QAJ_Nx=0$ and \eqref{sc:operator:parametrix-identities}
+give $K_HJ_Nx=J_Nx$.
+Thus $P_NK_HJ_N=I_N$. It is compact by
+Lemma~\ref{st:operator-a:compact}(iii) because $K_H$ is compact and
+the two outer maps are bounded by (B2) and the inherited norm.
+The compactness bridge applied to $I_N:N\to N$ over the scalar
+field of $H$ gives (N), so (B11) gives $\dim N<\infty$.
+
+Step 2. If the lower bound on $M$ fails, apply its negation at
+$c=1/(n+1)$ for each $n\in\mathbb N$.
+A vector $u\in M$ with $\|Au\|<\|u\|/(n+1)$ must be nonzero.
+Divide by $\|u\|$ to obtain $x_n\in M$ with $\|x_n\|=1$ and
+$\|Ax_n\|<1/(n+1)$. Choose a subsequence so that $K_Hx_{n_k}\to z$,
+using compactness on the bounded sequence. Then
+\[
+ x_{n_k}=QAx_{n_k}+K_Hx_{n_k},\qquad
+ \|QAx_{n_k}\|\le\|Q\|/(n_k+1)\longrightarrow0 .
+\]
+Thus $x_{n_k}\to z$. Closedness of $M$ and continuity of the norm and
+of $A$ give $z\in M$, $\|z\|=1$ and $Az=0$. But $M\cap N=\{0\}$
+by (B2), a contradiction.
+
+Step 3. Write $x=J_MP_Mx+J_NP_Nx$ by Step 1, so $Ax=AJ_MP_Mx$.
+Thus $\operatorname{ran}A=\operatorname{ran}(AJ_M)$. The domain
+$M$ is Hilbert by Step 1 and $\|J_Mm\|_H=\|m\|_M$. Apply
+Proposition~\ref{sc:operator:closed-range}(ii) to $AJ_M:M\to G$
+with the lower bound of Step 2. It gives closedness of $R$.
+
+Step 4. Set $C=R^\perp$. By Step 3 we may now apply
+Lemma~\ref{st:fe009-1:projection-pair} to $R\subset G$.
+It gives $C$ closed and complete, $P_CJ_C=I_C$ and $P_CJ_R=0$.
+Every $Ax$ is $J_Rr$ for some $r\in R$, so $P_CA=0$.
+Apply $P_C$ on the left and $J_C$ on the right of $AQ=I_G-K_G$
+to obtain $P_CK_GJ_C=I_C$. With the bounded maps $P_C,J_C$ and
+the compact $K_G$, Lemma~\ref{st:operator-a:compact}(iii)
+gives compactness. The bridge and the compact-identity criterion
+of (B11), now on $I_C:C\to C$ over the scalar field of $G$,
+give $\dim C<\infty$. This proves Fredholmness.
+
+(2) Step 5. Now assume only Fredholmness. Use
+Definition~\ref{st:operator-a:fredholm} and apply
+Lemma~\ref{st:fe009-1:projection-pair} to the closed $N,R$.
+Thus $\Pi_M+\Pi_N=I_H$ and $\Pi_R+\Pi_C=I_G$.
+If $A_Mm=0$, then $AJ_Mm=J_RA_Mm=0$, so $J_Mm\in M\cap N=\{0\}$
+and $m=0$. For $r\in R$, take $x$ with $Ax=J_Rr$. Since $AJ_N=0$,
+\[
+ A_MP_Mx=P_RAJ_MP_Mx=P_RAx=P_RJ_Rr=r ,
+\]
+proving surjectivity.
+The closed spaces $M,R$ are Banach by (B2). The map
+$A_M=P_RAJ_M$ is bounded by the projection and inclusion bounds,
+so (B12) gives the bounded inverse. In the composition
+$Q=J_MA_M^{-1}P_R$, the successive spaces are $G,R,M,H$. By (B2)
+for the complete $R$, and the inherited norm on $M$,
+\[
+ \|Qy\|_H=\|A_M^{-1}P_Ry\|_M
+ \le\|A_M^{-1}\|\|P_Ry\|_R\le\|A_M^{-1}\|\|y\|_G.
+\]
+Using $P_RA=A_MP_M$ from the surjectivity calculation and
+$AJ_M=J_RA_M$ gives
+\begin{align*}
+ QAx&=J_M A_M^{-1}A_MP_Mx=\Pi_M x=x-\Pi_N x,\\
+ AQy&=J_R A_M A_M^{-1}P_Ry=\Pi_R y=y-\Pi_C y .
+\end{align*}
+The ranges of $\Pi_N,\Pi_C$ are $N,C$, which are finite-dimensional
+by assumption. By Lemma~\ref{st:operator-a:compact}(i) these two
+endomorphisms are compact.
+\end{proof}
+
+\begin{lemma}[Index zero and a lower bound give the inverse]\label{st:operator-a:index-zero}
+Let $H,G$ be Hilbert spaces and $A\in L(H,G)$.
+\begin{enumerate}
+\item[(i)] If $A$ is bijective, then $A$ is Fredholm and $\operatorname{ind}A=0$.
+\item[(ii)] If $A$ is Fredholm, $\operatorname{ind}A=0$, and $A$ satisfies \eqref{sc:operator:lower} with $c>0$, then $A$ is bijective and $\|A^{-1}\|\le c^{-1}$.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:operator-a:fredholm};
+Proposition~\ref{sc:operator:closed-range}(ii);
+Remark~\ref{st:operator-a:background}, (B2);
+\mathlib{Submodule.finrank_eq_zero} (in both directions).}
+\begin{proof}
+(i) Surjectivity gives $\operatorname{ran}A=G$, which is closed.
+If $y\in G^\perp$, choosing $x=y$ in the definition gives
+$\|y\|^2=0$. Both $G^\perp$ and the kernel of the injective $A$
+are therefore zero subspaces. Each is finite-dimensional since
+the empty family spans it, and each has dimension zero by
+\mathlib{Submodule.finrank_eq_zero} applied from right to left
+over the scalar field. Thus $A$ is Fredholm
+and $\operatorname{ind}A=0$.
+
+(ii) The lower bound with $c>0$ lets us apply
+Proposition~\ref{sc:operator:closed-range}(ii) to the given bounded
+operator between Hilbert spaces. It gives $\ker A=\{0\}$, closed range,
+and $\|A^{-1}y\|\le c^{-1}\|y\|$ on $\operatorname{ran}A$. The kernel
+has dimension zero as in (i). The index equation in the Fredholm
+definition then gives dimension zero for $(\operatorname{ran}A)^\perp$.
+This subspace is finite-dimensional by Fredholmness, so
+\mathlib{Submodule.finrank_eq_zero} makes it the zero subspace.
+The range $R$ is closed in the Hilbert space $G$, hence complete
+by (B2). For $y\in G$ we have $y-\Pi_Ry\in R^\perp=\{0\}$ by (B2),
+so $y\in R$. This proves surjectivity. For $\|y\|\le1$ the inverse
+bound now gives $\|A^{-1}y\|\le c^{-1}$, hence $\|A^{-1}\|\le c^{-1}$.
+\end{proof}
+
+\begin{lemma}[Geometric inversion]\label{sc:operator:neumann}
+Let $E$ be a Banach space over $\mathbb K$ and $T\in L(E,E)$ with $\|T\|<1$. Then the partial sums $R_N=\sum_{n=0}^N(-T)^n$ converge in operator norm to some $R\in L(E,E)$ with $(I+T)R=R(I+T)=I$; that is,
+\[
+           (I+T)^{-1}=\sum_{n=0}^\infty(-T)^n,
+        \qquad \|(I+T)^{-1}\|\leq(1-\|T\|)^{-1}.
+\]
+\end{lemma}
+\uses{\mathlib{ContinuousLinearMap.toNormedRing},
+\mathlib{ContinuousLinearMap.instCompleteSpace},
+\mathlib{instHasSummableGeomSeriesOfCompleteSpace},
+\mathlib{isUnit_one_sub_of_norm_lt_one},
+\mathlib{Ring.inverse_unit}, \mathlib{hasSum_geom_series_inverse},
+\mathlib{HasSum.tendsto_sum_nat},
+\mathlib{tsum_geometric_le_of_norm_lt_one}
+and \mathlib{ContinuousLinearMap.norm_id_le}.}
+\begin{proof}
+Over either $\mathbb R$ or $\mathbb C$, the operator ring
+$L(E,E)$ is complete since $E$ is Banach. Use its geometric
+series instance with $x=-T$, so $\|x\|=\|T\|<1$.
+By \mathlib{isUnit_one_sub_of_norm_lt_one}, $1-x=I_E+T$ is a unit.
+Write $R$ for its two-sided ring inverse. By
+\mathlib{hasSum_geom_series_inverse} the series of $x^n$ has sum $R$.
+By \mathlib{HasSum.tendsto_sum_nat} its sums over $n<m$ converge
+to $R$ in operator norm. Taking $m=N+1$ gives $R_N\to R$.
+The geometric series norm bound and $\|I_E\|\le1$ (also for $E=\{0\}$) give
+\[
+ \|R\|\le\|I_E\|-1+(1-\|x\|)^{-1}\le(1-\|T\|)^{-1}.
+\]
+\end{proof}

@@ -1,0 +1,555 @@
+\section{Fractional integration, interpolation and an abstract Strichartz estimate}
+\label{sc:strichartz:section}
+
+This section proves an $L^1$--$L^2$ to $L^{4/3}$--$L^4$ interpolation estimate, the Hardy--Littlewood maximal and fractional integration inequalities on $\mathbb R^d$, Riesz potential, fractional Sobolev and Lorentz--Sobolev estimates, and an abstract $TT^*$ estimate in $L^4$.
+
+\begin{remark}[Background results]\label{st:strichartz-abs-a:background}
+\begin{enumerate}
+\item\label{bg:030:1}
+Let $E$ be a complex normed space, $F:\mathbb C\to E$, and
+$l,u,M_0,M_1\in\mathbb R$ with $l<u$. Put
+$S=\{z:l<\operatorname{Re}z<u\}$ and
+$S_c=\{z:l\le\operatorname{Re}z\le u\}$.
+Assume $F$ is differentiable within $S$ at each point of $S$
+and continuous on the closure of $S$
+(\mathlib{DiffContOnCl}). Assume the set
+$\{\|F(w)\|:w\in S_c\}$ is bounded above and the bounds
+on $\|F\|$ on the two lines $\operatorname{Re}z=l,u$ are
+$M_0,M_1$, respectively. For every $z\in S_c$,
+\[
+ \|F(z)\|\le M_0^{1-\theta}M_1^\theta,\qquad
+ \theta=\frac{\operatorname{Re}z-l}{u-l},
+\]
+with mathlib real powers, by\newline
+{\footnotesize\mathlib{Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'}}.
+The version with continuity on the entire closed strip and
+pointwise complex differentiability in the open strip follows by
+Lemma~\ref{st:xb-033:three-lines}.
+\item\label{bg:030:2}
+Let $V$ be a finite-dimensional real inner-product space with its
+Borel structure and mathlib volume. Write $d=\dim_{\mathbb R}V$
+and $|x|=\|x\|_V$.
+For $b,c\in\mathbb C$ with $\operatorname{Re}b>0$ and $w\in V$,
+$x\mapsto\exp(-b|x|^2+c\langle w,x\rangle)$ is Bochner integrable by
+\mathlib{GaussianFourier.integrable_cexp_neg_mul_sq_norm_add}.
+The Fourier transform of $x\mapsto\exp(-b|x|^2)$ at $\xi\in V$ is
+$(\pi/b)^{d/2}\exp(-\pi^2|\xi|^2/b)$, using the complex power
+with $d/2\in\mathbb C$, by \mathlib{fourier_gaussian_innerProductSpace}.
+The Fourier integral with phase $e^{-2\pi i\langle x,\xi\rangle}$
+and the integrability of its integrand are recorded in
+Lemma~\ref{st:xb-033:gaussian-integral}.
+For $a\ge0$ and $q\in\mathbb R$, \mathlib{Complex.ofReal_cpow}
+gives $(a^q:\mathbb C)=(a:\mathbb C)^{(q:\mathbb C)}$.
+\item\label{st:strichartz-abs-a:bg-polar}
+Let $d\ge1$, let $dx$ be Borel Euclidean volume, and write
+$\omega_d=|B(0,1)|$ and $\sigma_{d-1}=d\omega_d$.
+For $x\in\mathbb R^d$ and $r>0$, one has $0<\omega_d<\infty$,
+$|B(x,r)|=\omega_d r^d$ and $|\{x\}|=0$.
+For every Borel $\phi:(0,\infty)\to[0,\infty]$, the extended
+radial integral is
+\[
+ \int_{\mathbb R^d}\phi(|x|)\,dx
+   =\sigma_{d-1}\int_0^\infty\phi(\rho)\rho^{d-1}\,d\rho,
+\]
+with any value assigned to the integrand at $x=0$.
+These statements are proved in Lemma~\ref{st:xb-033:radial-volume}.
+\item\label{st:strichartz-abs-a:bg-gamma}
+For real $z>0$, $v\mapsto e^{-v}v^{z-1}$ is integrable for
+Borel Lebesgue measure on $(0,\infty)$, and
+$\Gamma(z)=\int_0^\infty e^{-v}v^{z-1}\,dv>0$. Use
+\mathlib{Real.GammaIntegral_convergent}, \mathlib{Real.Gamma_eq_integral}
+and \mathlib{Real.Gamma_pos_of_pos}.
+\item\label{st:strichartz-abs-a:bg-limit}
+\textit{(a) Weak Hilbert limits.}
+For a real or complex Hilbert space $H$, use the inner product
+linear in the first slot. Given $(u_n)_{n\in\mathbb N}$ in $H$
+with $\|u_n\|\le M$ for every $n$ and some real $M$, there is a
+strictly increasing subsequence converging weakly to a vector of
+norm at most $M$. In particular use the finite supremum of the
+norms as $M$. Weak convergence here means convergence of
+$\langle u_n,h\rangle_H$ for every fixed $h\in H$ to the corresponding
+pairing with the limit. If the bounded sequence converges weakly
+to $v$, then $\|v\|\le\liminf_n\|u_n\|$, with real liminf, and
+$Au_n$ converges weakly to $Av$ for every bounded linear map $A$
+into a Hilbert space over the same field.
+Proved in Lemma~\ref{st:xb-033:weak-first-slot}.
+
+\textit{(b) Almost-everywhere limits from norm convergence.}
+On a measure space $(X,\mathscr A,\mu)$ let $B$ be a real or
+complex Banach space, $1\le p<\infty$ and $f_n,f\in L^p(\mu;B)$
+with $\|f_n-f\|_p\to0$. Use the norm
+$(\int_X\|g(x)\|_B^p\,d\mu(x))^{1/p}$.
+There is a strictly increasing subsequence of indices along
+which representatives of $f_n$ converge a.e.\ in $B$-norm to a
+representative of $f$. This is
+Remark~\ref{st:fourier:background}(\ref{st:fourier:bg-integration})(a)
+with exponent $p$. That item also gives the conclusion for any
+choice of the representatives.
+\item\label{st:strichartz-abs-a:bg-dual}
+Let $(X,\mathscr A,\mu)$ be $\sigma$-finite and $(X_j)_{j\ge1}$
+a countable measurable partition. For each $j$ let $H_j$ be a
+finite-dimensional Hilbert space over the same field
+$\mathbb K\in\{\mathbb R,\mathbb C\}$, with first-slot-linear
+inner product. A section consists of measurable maps $X_j\to H_j$.
+Use a.e.\ classes and the integral and essential supremum of the
+section magnitude for $L^1$ and $L^\infty$, respectively.
+Each bounded $\mathbb K$-linear $\ell:L^1\to\mathbb K$ has a
+unique $w\in L^\infty$ with
+$\ell(u)=\int_X\langle u,w\rangle\,d\mu$ for all $u\in L^1$ and
+$\|\ell\|=\|w\|_\infty$.
+This is Lemma~\ref{st:fm033-1:L1-dual}. For a single target
+$H$, take $X_1=X$, $X_j=\varnothing$ for $j>1$, and $H_j=H$
+for every $j$.
+\item\label{st:fm033-1:bg-measure}
+Use the norm and a.e.\ limit, monotone convergence, and
+H\"older rules of Remark~\ref{st:fourier:background}
+(\ref{st:fourier:bg-integration})(a),(b),(d), the dense extension
+in (\ref{st:fourier:bg-completion}), and the Bochner rules in
+(\ref{st:fourier:bg-bochner}). For a product of two measure spaces
+$(X,\mu)$ and $(Y,\nu)$, use the product sigma-algebra and measure
+$\mu\otimes\nu$. For a product-a.e.\ measurable
+$G:X\times Y\to[0,\infty]$ the product integral equals the
+iterated integral with $Y$ inside for $s$-finite $\nu$, by
+\mathlib{MeasureTheory.lintegral_prod}. It also equals the
+iterated integral with $X$ inside if both measures are $s$-finite,
+by \mathlib{MeasureTheory.lintegral_prod_symm}. Here $s$-finite
+means a countable sum of finite measures and includes $\sigma$-finite
+measures. For Bochner integrable $G:X\times Y\to B$ into a real
+or complex Banach space $B$, both iterated Bochner integrals equal
+the product integral if both measures are $s$-finite, by
+\mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm}. Use
+(\ref{st:fourier:bg-integration})(c) for integrability of the
+inner sections a.e.\ and of the section integrals. Use
+(\ref{st:fourier:bg-product-measure}) for Borel representatives
+of completed Euclidean product inputs with separable Banach targets.
+
+On a measure space $(X,\mathscr A,\mu)$, for an increasing
+sequence $(E_n)_{n\in\mathbb N}$ of subsets of $X$,
+$\mu(\bigcup_n E_n)=\sup_n\mu(E_n)$ by
+\mathlib{Monotone.measure_iUnion}, and $\mu(E_n)$ converges to this
+value in $[0,\infty]$ by\newline
+\mathlib{MeasureTheory.tendsto_measure_iUnion_atTop}.
+For a countable family $(f_j)_{j\in J}$ of nonnegative extended
+$\mu$-a.e.\ measurable functions and a sequence $(g_n)_{n\in\mathbb N}$
+of nonnegative extended measurable functions, respectively,
+\[
+ \begin{aligned}
+  \int_X\sum_{j\in J} f_j\,d\mu&=\sum_{j\in J}\int_X f_j\,d\mu,\\
+  \int_X\liminf_n g_n\,d\mu&\le\liminf_n\int_X g_n\,d\mu .
+ \end{aligned}
+\]
+These are extended nonnegative integrals. Use
+\mathlib{MeasureTheory.lintegral_tsum} and
+\mathlib{MeasureTheory.lintegral_liminf_le}, respectively, with
+the limit inferior along the natural numbers in the second formula.
+\item\label{st:fm033-1:bg-exp}
+The complex exponential is differentiable at every point over
+$\mathbb C$ by\newline\mathlib{Complex.differentiable_exp}.
+For $z\in\mathbb C$, $|\exp z|=\exp(\operatorname{Re}z)$ by
+\mathlib{Complex.norm_exp}. For $c>0$ and $z\in\mathbb C$, in the
+convention $c^z=\exp(z\log c)$ with real $\log c$,
+$|c^z|=c^{\operatorname{Re}z}$, by Lemma~\ref{st:xb-033:exp-power}.
+\item\label{st:fm033-1:bg-limits}
+For a sequence of measurable maps on a measurable space into
+a separable real or complex Banach space with its Borel structure,
+the set of points of norm convergence is measurable, and the
+pointwise limit extended by zero off this set is strongly
+measurable and measurable. Proved in
+Lemma~\ref{st:xb-033:zero-extended-limit}.
+For a real interval $I$ with its subspace topology and Borel sets,
+a continuous map $I\to B$ into any real or complex Banach space
+$B$ is strongly measurable by \mathlib{Continuous.stronglyMeasurable}.
+Here the source has measurable open sets and is second-countable,
+and the target norm topology is metrizable.
+\item\label{st:fm033-1:bg-powers}
+For Borel Lebesgue measure on $\mathbb R$, \mathlib{integral_rpow}
+gives the oriented interval integral of $r\mapsto r^a$ from $s$ to
+$t$ as $(t^{a+1}-s^{a+1})/(a+1)$ if $a>-1$, or if $a\ne-1$
+and the closed interval between $s$ and $t$ omits zero.
+For $R>0$ and $a<-1$, \mathlib{integral_Ioi_rpow_of_lt} gives
+$\int_{(R,\infty)} r^a\,dr=-R^{a+1}/(a+1)$.
+The formula $\int_{(0,R)}r^a\,dr=R^{a+1}/(a+1)$ for $a>-1$
+and the integrability and extended nonnegative versions of these
+positive-ray formulas are proved in
+Lemma~\ref{st:xb-033:positive-power-integrals}.
+For $a,r>0$, the real set integral in
+\mathlib{Real.integral_rpow_mul_exp_neg_mul_Ioi} is
+$\int_{(0,\infty)}t^{a-1}e^{-rt}\,dt=(1/r)^a\Gamma(a)$.
+The same lemma gives integrability and the extended nonnegative
+formula with value $r^{-a}\Gamma(a)$.
+
+For a Borel set $S\subset\mathbb R$, functions $b,b':\mathbb R\to\mathbb R$
+with $b$ injective on $S$ and $b'(v)$ a derivative of $b$ within $S$
+at every $v\in S$, and any $g:\mathbb R\to[0,\infty]$, use\newline
+{\footnotesize\mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_deriv_mul}}.
+It gives the equality of extended integrals of $g$ over $b(S)$
+and of $v\mapsto |b'(v)|g(b(v))$ over $S$. The formulation for
+an injective $C^1$ map defined on $(0,\infty)$ and a Borel
+integrand on its image is proved in
+Lemma~\ref{st:xb-033:ray-substitution}.
+\item\label{st:fm033-1:bg-sections}
+Let $X,Y$ be measurable spaces and let $G:X\times Y\to[0,\infty]$
+be measurable for the product sigma-algebra. For an $s$-finite
+measure $\mu$ on $X$, $y\mapsto\int_X G(x,y)\,d\mu(x)$ is
+measurable by \mathlib{Measurable.lintegral_prod_left'}.
+For an $s$-finite measure $\nu$ on $Y$,
+$x\mapsto\int_Y G(x,y)\,d\nu(y)$ is measurable by
+\mathlib{Measurable.lintegral_prod_right'}.
+On any measure space $(X,\mathscr A,\mu)$, for measurable
+$\rho,g:X\to[0,\infty]$, let $\rho\,d\mu$ be the measure
+\mathlib{MeasureTheory.Measure.withDensity} with density $\rho$.
+Then $\int_X g\,(\rho\,d\mu)=\int_X\rho g\,d\mu$ by\newline
+\mathlib{MeasureTheory.lintegral_withDensity_eq_lintegral_mul}.
+All integrals in this item are extended nonnegative integrals.
+\item\label{st:fm033-1:bg-Hilbert}
+Let $H,K$ be Hilbert spaces over the same field
+$\mathbb K\in\{\mathbb R,\mathbb C\}$. Write $[x,y]$ for the
+mathlib inner product, linear in the second slot, and
+$\langle x,y\rangle=[y,x]$ for the text's product.
+For any measure $\mu$, $L^2(\mu;H)$ has the inner product from
+\mathlib{MeasureTheory.L2.innerProductSpace}, with the same
+slot reversal. By \mathlib{MeasureTheory.L2.inner_def} and
+\mathlib{MeasureTheory.L2.integrable_inner} on the pair $(g,f)$,
+\[
+ \langle f,g\rangle_{L^2}=\int\langle f(x),g(x)\rangle_H\,d\mu(x),
+\]
+where the right side is a Bochner integral of the pairing of
+representatives. The space is complete by
+\mathlib{MeasureTheory.Lp.instCompleteSpace} since $H$ is complete
+and $1\le 2$.
+
+\mathlib{InnerProductSpace.toDual} is a conjugate-linear isometric
+equivalence from $H$ onto its continuous $\mathbb K$-linear dual.
+By \mathlib{InnerProductSpace.toDual_apply_apply}, the image
+of $w\in H$ is $v\mapsto [w,v]=\langle v,w\rangle_H$. Thus a
+continuous linear functional has exactly one such representative
+with the same norm. \mathlib{ContinuousLinearMap.adjoint} is a
+conjugate-linear isometric equivalence from bounded linear maps
+$H\to K$ to bounded linear maps $K\to H$. For $V:H\to K$ in
+its domain, $\|V^*\|=\|V\|$ in operator norm and
+\[
+ \langle Vh,k\rangle_K=[k,Vh]_K=[V^*k,h]_H
+   =\langle h,V^*k\rangle_H\qquad(h\in H,\ k\in K),
+\]
+by\newline\mathlib{ContinuousLinearMap.adjoint_inner_left}.
+A Hilbert basis exists by \mathlib{exists_hilbertBasis}.
+For each Hilbert basis $(e_j)_{j\in J}$ of $H$ and $h\in H$,
+its coefficient at $j$ is $[e_j,h]_H=\langle h,e_j\rangle_H$ by
+\mathlib{HilbertBasis.repr_apply_apply}. By
+\mathlib{HilbertBasis.hasSum_repr}, the sums of
+$\langle h,e_j\rangle_H e_j$ over finite subsets of $J$
+converge in norm to $h$ along inclusion.
+\item\label{st:fm033-1:bg-smooth}
+For a complex Schwartz function $f$ on Euclidean space,
+\mathlib{SchwartzMap.norm_le_seminorm} bounds every $|f(x)|$ by
+$(\mathrm{SchwartzMap.seminorm}\ \mathbb C\ 0\ 0)(f)$, with the
+complex scalar structure on the target and its underlying real
+normed-space structure. On a finite-dimensional real normed
+space with its Borel structure, every additive Haar measure has
+temperate growth by\newline
+{\footnotesize\mathlib{MeasureTheory.Measure.IsAddHaarMeasure.instHasTemperateGrowth}}.
+In particular Borel Euclidean volume is additive Haar by
+\mathlib{instIsAddHaarMeasureVolume} and has temperate growth.
+\mathlib{SchwartzMap.memLp} gives $\mathrm{MemLp}(f,p,dx)$ for
+$p\in(0,\infty]$, since the Euclidean domain is second-countable
+and its open sets are measurable. In particular $f$ represents an
+$L^p$ class for $1\le p<\infty$.
+
+On $\mathbb R$ the function $\mathrm{smoothTransition}$ is $C^n$
+for every $n\in\mathbb N\cup\{\infty\}$ by\newline
+\mathlib{Real.smoothTransition.contDiff}, and is nondecreasing by\newline
+\mathlib{Real.smoothTransition.monotone}. Translation by $-1$ is
+smooth by \mathlib{contDiff_id}, \mathlib{contDiff_const} and
+\mathlib{ContDiff.sub}, and preserves order. Thus
+$a\mapsto\mathrm{smoothTransition}(a-1)$ is smooth by
+\mathlib{ContDiff.comp} and is nondecreasing. It is zero for
+$a\le1$ and one for $a\ge2$. Apply\newline
+\mathlib{Real.smoothTransition.zero_of_nonpos} at $a-1\le0$ and\newline
+\mathlib{Real.smoothTransition.one_of_one_le} at $1\le a-1$.
+\end{enumerate}
+\end{remark}
+\uses{Lemmas~\ref{st:xb-033:three-lines} (strip hypotheses),
+\ref{st:xb-033:gaussian-integral} (integral convention),
+\ref{st:xb-033:radial-volume} (Euclidean volumes),
+\ref{st:xb-033:weak-first-slot} (weak limits),
+\ref{st:fm033-1:L1-dual} (endpoint dual),
+\ref{st:xb-033:exp-power} (power modulus),
+\ref{st:xb-033:zero-extended-limit} (measurable limits),
+\ref{st:xb-033:positive-power-integrals} (positive-ray integrals),
+and \ref{st:xb-033:ray-substitution} (subspace substitution).
+Remark~\ref{st:fourier:background}
+(\ref{st:fourier:bg-integration}), (\ref{st:fourier:bg-completion}),
+(\ref{st:fourier:bg-bochner}), and (\ref{st:fourier:bg-product-measure})
+(integration, completion and representatives).}
+
+\begin{lemma}[Three lines with continuity on the closed strip]
+\label{st:xb-033:three-lines}
+Let $E$ be a complex normed space, $F:\mathbb C\to E$, and let
+$l,u,M_0,M_1\in\mathbb R$ with $l<u$. Assume $F$ is continuous
+and norm-bounded on $S_c=\{z:l\le\operatorname{Re}z\le u\}$ and
+complex differentiable at every point of
+$S=\{z:l<\operatorname{Re}z<u\}$. If $\|F(z)\|\le M_0$ when
+$\operatorname{Re}z=l$ and $\|F(z)\|\le M_1$ when
+$\operatorname{Re}z=u$, then for each $z\in S_c$,
+\[
+ \|F(z)\|\le M_0^{1-\theta}M_1^\theta,\qquad
+ \theta=(\operatorname{Re}z-l)/(u-l),
+\]
+with mathlib real powers.
+\end{lemma}
+\uses{\mathlib{DiffContOnCl} (interior derivatives and continuity on
+the closure), and\newline
+{\footnotesize\mathlib{Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'}}
+(the norm bound with given boundary constants).}
+\begin{proof}
+The set $S_c$ is the preimage of $[l,u]$ under the continuous
+map $\operatorname{Re}$ (\mathlib{Complex.continuous_re}), so it
+is closed by \mathlib{isClosed_Icc} and \mathlib{IsClosed.preimage}.
+Since $S\subset S_c$, \mathlib{closure_minimal} gives
+$\operatorname{cl}(S)\subset S_c$. Restrict the assumed continuity
+by \mathlib{ContinuousOn.mono}. At each point of $S$, the assumed
+derivative gives differentiability within $S$ by
+\mathlib{DifferentiableAt.differentiableWithinAt}. Together these
+give \mathlib{DiffContOnCl} for $F$ on $S$.
+The two sets are the open and closed vertical strips in the
+three-lines theorem. The assumed norm bound bounds above the
+image of $S_c$ by $\|F(\cdot)\|$, and its two boundary hypotheses
+hold by the bounds with $M_0,M_1$. With these inputs, $l<u$
+and the given $z\in S_c$, the theorem gives the inequality.
+\end{proof}
+
+\begin{lemma}[Euclidean Fourier integral of a Gaussian]
+\label{st:xb-033:gaussian-integral}
+Let $V$ be a finite-dimensional real inner-product space with
+Borel structure and mathlib volume. Let $d=\dim_{\mathbb R}V$ and
+$b\in\mathbb C$ with $\operatorname{Re}b>0$. Write $|x|=\|x\|_V$. Then
+$x\mapsto e^{-b|x|^2}$ is Bochner integrable and, for every $\xi\in V$,
+$x\mapsto e^{-2\pi i\langle x,\xi\rangle}e^{-b|x|^2}$ is Bochner
+integrable with
+\[
+ \int_V e^{-2\pi i\langle x,\xi\rangle}e^{-b|x|^2}\,dx
+   =\Bigl(\frac\pi b\Bigr)^{d/2}e^{-\pi^2|\xi|^2/b},
+\]
+using the principal complex power with exponent $d/2\in\mathbb C$.
+\end{lemma}
+\uses{\mathlib{GaussianFourier.integrable_cexp_neg_mul_sq_norm_add}
+(Gaussian integrability), \mathlib{fourier_gaussian_innerProductSpace}
+(the transform), and \mathlib{Real.fourier_eq'} (the integral convention).}
+\begin{proof}
+Use the integrability declaration with $c=0$, $w=0$ and
+$\operatorname{Re}b>0$ to get the first integrability claim.
+For the second apply it with $c=-2\pi i$, $w=\xi$ and the same $b$.
+Real inner-product symmetry gives $\langle\xi,x\rangle=\langle x,\xi\rangle$,
+and \mathlib{Complex.exp_add} changes the integrable function into
+the product in the integrand, commuting the two scalar factors.
+Apply \mathlib{fourier_gaussian_innerProductSpace} with this $V$, $b$
+and $w=\xi$. In \mathlib{Real.fourier_eq'} take scalar target $\mathbb C$
+and $f(x)=e^{-b|x|^2}$. Its scalar action is complex multiplication by
+\mathlib{smul_eq_mul}, so its left hand Fourier value is the integral
+above and the Gaussian transform theorem gives the right hand side.
+\end{proof}
+
+\begin{lemma}[Volumes and nonnegative radial integrals]
+\label{st:xb-033:radial-volume}
+Let $d\ge1$, let $dx$ be Borel Euclidean volume on $\mathbb R^d$,
+and set $\omega_d=|B(0,1)|$ and $\sigma_{d-1}=d\omega_d$.
+Then $0<\omega_d<\infty$, $|\{x\}|=0$ for every $x$, and
+$|B(x,r)|=\omega_dr^d$ for every $x$ and $r>0$.
+If $\phi:(0,\infty)\to[0,\infty]$ is Borel, then
+\[
+ \int_{\mathbb R^d}\phi(|x|)\,dx
+   =\sigma_{d-1}\int_{(0,\infty)}\phi(\rho)\rho^{d-1}\,d\rho,
+\]
+using extended nonnegative integrals and any value at $x=0$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm004-1:polar-measure} (polar pushforward and
+sphere mass), and Remark~\ref{st:fourier:background}
+(\ref{st:fourier:bg-integration})(c),(f) (Tonelli and pushforward).}
+\begin{proof}
+Write $B_1=B(0,1)$. By the polar measure lemma the sphere has
+positive finite mass $d|B_1|$, so $0<\omega_d<\infty$.
+For $r>0$, set $T(y)=x+ry$. It is invertible, has linear part
+$rI$ of determinant $r^d$, and $T^{-1}(B(x,r))=B_1$ since
+$|T(y)-x|=r|y|$. The affine formula in the cited item (f) gives
+$T_*dx=r^{-d}dx$. Evaluating on the Borel ball via
+\mathlib{MeasureTheory.Measure.map_apply} gives
+$\omega_d=r^{-d}|B(x,r)|$. Since $\{x\}\subset B(x,1/n)$ for
+$n\ge1$, $0\le|\{x\}|\le\omega_d/n^d\to0$.
+
+The extension of $\phi$ by the assigned value at zero is Borel,
+since the positive ray and the singleton are Borel. Compose with
+the continuous norm to get a nonnegative Borel integrand on
+$\mathbb R^d$. Take $m(d\rho)=\rho^{d-1}\,d\rho$ on $(0,\infty)$
+and the surface measure $\sigma$ of the polar measure lemma on
+the unit sphere $S^{d-1}$. The sets $[1/n,n]$ exhaust the ray
+and have finite $m$-measure by boundedness of the density there.
+The sphere has finite $\sigma$-measure $\sigma_{d-1}$. Thus the
+product is of two $\sigma$-finite measures. The polar map is
+continuous and its norm is $\rho$ on this product. Apply the
+polar pushforward and the nonnegative integral identity of (f),
+then Tonelli in (c):
+\[
+ \int_{\mathbb R^d}\phi(|x|)\,dx
+ =\int_{(0,\infty)}\int_{S^{d-1}}\phi(\rho)\,d\sigma\,dm(\rho)
+ =\int_{(0,\infty)}\phi(\rho)\sigma_{d-1}\,dm(\rho).
+\]
+The second equality uses \mathlib{MeasureTheory.lintegral_const}
+on each sphere. Pull out the finite constant by
+\mathlib{MeasureTheory.lintegral_mul_const} since $\phi$ is Borel.
+The density formula\newline
+\mathlib{MeasureTheory.lintegral_withDensity_eq_lintegral_mul}
+applies to the Borel density $\rho^{d-1}$ and $\phi$, giving
+the claimed radial integral.
+\end{proof}
+
+\begin{lemma}[Weak limits with the first-slot convention]
+\label{st:xb-033:weak-first-slot}
+Let $H$ be a real or complex Hilbert space with first-slot-linear
+inner product $\langle\cdot,\cdot\rangle_H$, let $M\in\mathbb R$,
+and let $(u_n)_{n\in\mathbb N}$ be a sequence in $H$ with
+$\|u_n\|\le M$ for every $n$. There are a strictly increasing map
+$\sigma:\mathbb N\to\mathbb N$ and $u\in H$ such that $\|u\|\le M$
+and $\langle u_{\sigma(j)},h\rangle_H\to\langle u,h\rangle_H$ for
+all $h\in H$. If the whole sequence has weak limit $v$ in this
+pairing, then $\|v\|\le\liminf_n\|u_n\|$, with real liminf. For
+every bounded linear $A:H\to H'$ into a Hilbert space over the
+same field with first-slot-linear product, this weak convergence
+implies $\langle Au_n,h'\rangle_{H'}\to\langle Av,h'\rangle_{H'}$
+for all $h'\in H'$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm010-1:weak-subsequence}(i)--(iii)
+(the second-slot-linear forms), \mathlib{inner_conj_symm} (symmetry),
+and \mathlib{RCLike.continuous_conj} (continuity of conjugation).}
+\begin{proof}
+Use the second-slot product $[x,y]=\langle y,x\rangle_H$. Then
+$\langle x,y\rangle_H=[y,x]=\overline{[x,y]}$ by
+\mathlib{inner_conj_symm}. Conjugation is involutive over both
+fields, with the identity map over $\mathbb R$. Thus for every
+fixed $h$ the pairings $[u_n,h]$ and $\langle u_n,h\rangle_H$
+have equivalent convergence to the pairings with a given vector.
+In each direction compose the convergent scalar sequence with
+the continuous conjugation map. Apply part (i) of the cited lemma with bound $M$
+to get the subsequence and its norm bound, then use the equivalence
+on that subsequence. If the whole sequence converges weakly to
+$v$, the equivalence gives second-slot-linear convergence with
+unchanged bound $M$. Part (ii) gives the real liminf inequality.
+Part (iii) applies to that sequence, $v$, and the given bounded
+linear $A$ into $H'$ and gives convergence of $[Au_n,h']$ to
+$[Av,h']$ in the scalar field. The slot conversion in $H'$ gives the asserted scalar
+convergence for every $h'\in H'$.
+\end{proof}
+
+\begin{lemma}[Modulus of a positive base to a complex power]
+\label{st:xb-033:exp-power}
+For $c>0$ real and $z\in\mathbb C$, set $c^z=\exp(z\log c)$,
+using the real logarithm included into $\mathbb C$. Then
+$|c^z|=c^{\operatorname{Re}z}$, with real power on the right.
+\end{lemma}
+\uses{\mathlib{Complex.norm_exp} (exponential modulus),
+\mathlib{Complex.mul_re} (real part of a product), and
+\mathlib{Real.rpow_def_of_pos} (positive real power).}
+\begin{proof}
+By \mathlib{Complex.ofReal_re} and \mathlib{Complex.ofReal_im},
+the included logarithm has real part $\log c$ and imaginary part
+zero. Consequently
+\[
+ |c^z|=\exp(\operatorname{Re}(z\log c))
+      =\exp((\operatorname{Re}z)\log c)
+      =c^{\operatorname{Re}z}.
+\]
+The first equality uses the norm formula, the second the real
+part formula with that vanishing imaginary part, and the last
+uses commutativity of real multiplication and $c>0$ in the
+real power formula.
+\end{proof}
+
+\begin{lemma}[Measurable convergence set and zero-extended limit]
+\label{st:xb-033:zero-extended-limit}
+Let $(X,\mathscr A)$ be a measurable space, $B$ a separable real
+or complex Banach space with its norm topology and Borel sets,
+and $(u_n)_{n\in\mathbb N}$ a sequence of measurable maps $X\to B$.
+The set $C=\{x:\exists y\in B,\ u_n(x)\to y\}$ is measurable,
+and the map that equals $\lim_nu_n(x)$ on $C$ and zero on
+$X\setminus C$ is strongly measurable and measurable.
+\end{lemma}
+\uses{\newline\mathlib{MeasureTheory.measurableSet_exists_tendsto}
+(measurability of $C$),\newline\mathlib{Measurable.stronglyMeasurable}
+(strong measurability on a separable target), and\newline
+\mathlib{stronglyMeasurable_of_tendsto} (pointwise limits).}
+\begin{proof}
+The Banach norm gives a compatible complete metric by\newline
+{\footnotesize\mathlib{PseudoMetricSpace.toIsCompletelPseudoMetrizableSpace}}.
+Separability gives a second-countable topology by
+\mathlib{UniformSpace.secondCountable_of_separable} for the norm
+uniformity, whose countable basis uses distance bounds $1/n$.
+The Borel structure makes open sets measurable. The index set
+$\mathbb N$ is countable and
+its sequential filter has the countable basis of tails. With
+these hypotheses, \mathlib{MeasureTheory.measurableSet_exists_tendsto}
+applied to the measurable $u_n$ gives $C\in\mathscr A$.
+For each $n$ define $v_n$ to equal $u_n$ on $C$ and zero off $C$.
+It is measurable by \mathlib{Measurable.ite} with the measurable
+set $C$ and the constant zero map, and strongly measurable by
+\mathlib{Measurable.stronglyMeasurable} for the second-countable
+metric target with measurable open sets. On $C$, $v_n$ has the
+unique limit of $u_n$ by the Hausdorff norm topology, and off $C$
+it is identically zero. This pointwise convergence is convergence
+for the product topology on $B^X$ by \mathlib{tendsto_pi_nhds}.
+The sequential filter is proper since every tail is nonempty.
+Thus \mathlib{stronglyMeasurable_of_tendsto} gives strong
+measurability of the stated limit. Its measurability follows by
+\mathlib{MeasureTheory.StronglyMeasurable.measurable} using the
+Borel metric target.
+\end{proof}
+
+\begin{lemma}[Positive-ray power and Gamma integrals]
+\label{st:xb-033:positive-power-integrals}
+Use Borel Lebesgue measure on $\mathbb R$ and real powers. Each
+of the following integrands is Bochner integrable for the stated
+parameters and restriction of volume, with the indicated integral:
+\[
+ \begin{aligned}
+ \int_{(0,R)} t^a\,dt &= R^{a+1}/(a+1) &&(R>0,\ a>-1),\\
+ \int_{(R,\infty)} t^a\,dt &= R^{a+1}/(-a-1) &&(R>0,\ a<-1),\\
+ \int_{(0,\infty)} t^{a-1}e^{-rt}\,dt &= r^{-a}\Gamma(a) &&(r>0,\ a>0).
+ \end{aligned}
+\]
+The corresponding extended nonnegative integrals, with the
+integrands included into $[0,\infty]$, equal the inclusions of
+the right hand sides.
+\end{lemma}
+\uses{\mathlib{integral_rpow}, \mathlib{integral_Ioi_rpow_of_lt}
+and \mathlib{Real.integral_rpow_mul_exp_neg_mul_Ioi} (real integrals),
+and \mathlib{MeasureTheory.ofReal_integral_eq_lintegral_ofReal}
+(conversion of integrals).}
+\begin{proof}
+For the first identity apply \mathlib{integral_rpow} with endpoints
+$0,R$ and exponent $a>-1$. Because $0<R$, use
+\mathlib{intervalIntegral.integral_of_le} to identify the interval
+integral with the set integral on $(0,R]$. Borel Lebesgue measure
+on $\mathbb R$ has null singletons (\mathlib{Real.volume_singleton}),
+so \mathlib{MeasureTheory.integral_Ioc_eq_integral_Ioo} replaces
+$(0,R]$ by $(0,R)$. Since $a+1>0$, \mathlib{Real.zero_rpow} makes
+the lower endpoint term zero. This gives the first identity.
+For the second, apply \mathlib{integral_Ioi_rpow_of_lt} since
+$a<-1$ and $R>0$, then use $-1/(a+1)=1/(-a-1)$.
+For the third, apply \mathlib{Real.integral_rpow_mul_exp_neg_mul_Ioi}
+with the given positive $a,r$. It gives $(1/r)^a\Gamma(a)$.
+Rewrite $1/r$ as the multiplicative inverse of $r$ and use
+\mathlib{Real.rpow_neg_eq_inv_rpow} to get the stated value.
+
+In the first two formulas $R^{a+1}>0$ by
+\mathlib{Real.rpow_pos_of_pos} and the displayed denominators
+are positive. In the third, $r^{-a}>0$ by the same declaration
+and $\Gamma(a)>0$ by \mathlib{Real.Gamma_pos_of_pos}. Thus all
+three real set integrals are nonzero. On each restriction apply\newline
+\mathlib{MeasureTheory.Integrable.of_integral_ne_zero}
+to the corresponding formula. The integration sets are Borel
+intervals. Each integrand is positive on its interval by the
+positive base power rule and \mathlib{Real.exp_pos} for the
+exponential. By \mathlib{MeasureTheory.ae_restrict_mem} the
+integrand is nonnegative a.e.\ for the restricted measure. Apply\newline
+\mathlib{MeasureTheory.ofReal_integral_eq_lintegral_ofReal}
+to get the extended nonnegative equality in each case.
+\end{proof}

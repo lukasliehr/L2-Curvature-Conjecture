@@ -1,0 +1,511 @@
+\subsection{Smooth normalized Coulomb gauges on a coordinate window}
+
+\begin{remark}[Background results for the slice and window estimates]
+\label{st:coulomb-restart:smooth-family:background}
+Use Borel Lebesgue volume for the coordinate norms and the leaf volume
+for the slice norms of Definition~\ref{st:coulomb-restart:setting}.
+\begin{enumerate}
+\item[(1)] Let $V$ be a finite-dimensional real inner-product space.
+For $v\in C_c^1(\mathbb R^3;V)$ or
+$v\in H^1(\mathbb R^3;V)$ one has
+$\|v\|_6\le(4/\sqrt3)\|Dv\|_2$ by
+Theorem~\ref{sc:fourier:sobolev-three}(a) and
+Corollary~\ref{st:fourier:H1-L6}, respectively.
+The $L^p$ bounds for $2\le p\le6$, the bounded representative map
+$H^{r+2}\to C_b^r$ for $r\in\mathbb N_0$, the density of smooth
+compactly supported functions in $H^m$ for $m\in\mathbb N_0$,
+and their localized forms on nested balls are proved in
+Lemma~\ref{st:xb-043:sobolev-background}.
+
+\item[(3)] Let $V$ be a finite-dimensional real inner-product
+space, $k,l$ integers with $0<k<l$, and $v\in H^l(\mathbb R^3;V)$.
+With the square-sum weak-derivative Sobolev norms one has
+\[
+ \|v\|_{H^k}\le 4^{k/2}\|v\|_2^{1-k/l}\|v\|_{H^l}^{k/l}.
+\]
+Indeed, use the isometric inclusion $\iota:V\to V_{\mathbb C}$
+and $a_3(\xi)=(1+4\pi^2|\xi|^2)^{1/2}$ of
+Definition~\ref{st:fourier:conventions}. Take an a.e.\ strongly
+measurable representative $h$ of $\mathcal F(\iota v)$, where
+$\mathcal F$ is the bounded complex-linear transform on
+$L^2(dx;V_{\mathbb C})$ of Theorem~\ref{sc:fourier:plancherel}(a)
+in dimension three. Thus $\|h\|_2=\|v\|_2$. All real weak
+derivatives through order $l$ are in $L^2$. Part (c) of the
+theorem, including these derivatives by $\iota$, gives
+\[
+ \|v\|_{H^k}\le\|a_3^kh\|_2,\qquad
+ \|a_3^lh\|_2\le 4^{l/2}\|v\|_{H^l}<\infty .
+\]
+The two finite endpoint norms allow
+Proposition~\ref{sc:fourier:embedding}(c) with $d=3$, $E=V$,
+$s_0=0$, $s_1=l$ and $\theta=k/l\in(0,1)$. It gives
+\[
+ \|a_3^kh\|_2\le\|h\|_2^{1-\theta}\|a_3^lh\|_2^\theta
+ \le 4^{k/2}\|v\|_2^{1-\theta}\|v\|_{H^l}^\theta .
+\]
+The weights are finite everywhere, so these norms are independent
+of the representative. At $k=0,l$ use the identity with the single
+norm $\|v\|_2$, $\|v\|_{H^l}$, respectively.
+
+\item[(4)] The finite-order implicit solution for a map on an open
+subset of a product of real Banach spaces is given by
+Lemma~\ref{st:xb-043:implicit-background}.
+
+In a normed ring with summable geometric series, for $\|H\|<1$,
+\mathlib{Units.oneSub} is the unit with value $1-H$ and inverse
+$\sum_{j\ge0}H^j$. The series is summable by\newline
+\mathlib{summable_geometric_of_norm_lt_one}.
+A complete normed ring supplies\newline
+\mathlib{instHasSummableGeomSeriesOfCompleteSpace}.
+In particular this applies to bounded endomorphisms of a real
+Banach space with the operator norm and composition product,
+using \mathlib{ContinuousLinearMap.instCompleteSpace}.
+
+Let $E,F$ be real normed spaces, with $E$ complete, and let
+$A:E\to F$ be a continuous linear map with a continuous
+linear inverse. The total map on continuous linear maps from
+$E$ to $F$ that gives the inverse on invertible maps and zero
+elsewhere is $C^n$ at $A$ for every $n\in\mathbb N_0\cup\{\infty\}$.
+Mathlib: \mathlib{ContinuousLinearMap.inverse} and
+\newline\mathlib{ContinuousLinearMap.IsInvertible.contDiffAt_map_inverse}.
+
+Let $(M,d)$ be a nonempty complete metric space and $f:M\to M$
+have Lipschitz constant $0\le K<1$. The point
+\mathlib{ContractingWith.fixedPoint} satisfies $f(x)=x$ by
+\mathlib{ContractingWith.fixedPoint_isFixedPt}.
+
+Use oriented interval integrals for Lebesgue measure on $\mathbb R$.
+For a real Banach space $E$, a map $f:\mathbb R\to E$ interval
+integrable from $a$ to $b$, a.e.\ strongly measurable for
+Lebesgue measure restricted to some neighborhood of $b$, and
+continuous at $b$, the function
+$u\mapsto\int_a^u f(s)\,ds$ has derivative $f(b)$ at $b$.
+Mathlib: \mathlib{intervalIntegral.integral_hasDerivAt_right}.
+For continuous $f$ on all of $\mathbb R$ the same primitive has
+strict derivative $f(b)$ by \mathlib{Continuous.integral_hasStrictDerivAt}.
+
+For $a\le b$ and $U,V:\mathbb R\to E$, assume $U$ is continuous
+on $[a,b]$, has derivative $V(s)$ within $(s,\infty)$ at every
+$s\in(a,b)$, and $V$ is interval integrable from $a$ to $b$. Then
+\[
+ U(b)-U(a)=\int_a^b V(s)\,ds .
+\]
+Mathlib:
+\newline\mathlib{intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le}.
+For a continuous curve on $[a,b]$ whose ordinary derivative on
+$(a,b)$ extends continuously to $[a,b]$, extend the curve and
+derivative by their respective endpoint values. The derivative
+hypothesis then follows by restricting the interior ordinary
+derivative, and the continuous derivative extension is interval
+integrable by \mathlib{ContinuousOn.intervalIntegrable_of_Icc}.
+For $a=b$ the oriented integral and increment are zero.
+
+\item[(12)] Let $(X,\mu)$ be a measure space, $E,F,G$ normed
+additive commutative groups, and $b:E\times F\to G$ continuous.
+For a.e.\ strongly measurable $f:X\to E$ and $g:X\to F$,
+assume $|b(f(x),g(x))|\le c|f(x)||g(x)|$ a.e., with
+$c\in[0,\infty)$ finite. For $p,q,r\in[0,\infty]$ with
+$p^{-1}+q^{-1}=r^{-1}$ in the extended nonnegative reals,
+H\"older bounds the extended $L^r$ seminorm of $b(f,g)$ by
+$c$ times the extended $L^p,L^q$ seminorms of $f,g$.
+Use $0^{-1}=\infty$ and $\infty^{-1}=0$. The seminorm at
+exponent zero is zero. Mathlib:
+\newline\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}
+with the equivalent bound in nonnegative norms.
+The finite-exponent real-norm form, including the scalar
+integral bound at $r=1$, is proved in
+Lemma~\ref{st:xb-043:finite-holder}.
+
+On measurable spaces $X,Y$, take s-finite measures $\mu,\nu$
+(countable sums of finite measures). Sigma-finite measures meet
+this condition by \mathlib{MeasureTheory.instSFiniteOfSigmaFinite}.
+For $h:X\times Y\to[0,\infty]$ a.e.\ measurable for
+$\mu\otimes\nu$, its extended nonnegative integrals satisfy
+\[
+ \int_X^-\!\int_Y^- h(x,y)\,d\nu(y)\,d\mu(x)
+ =\int_Y^-\!\int_X^- h(x,y)\,d\mu(x)\,d\nu(y).
+\]
+Mathlib: \mathlib{MeasureTheory.lintegral_lintegral_swap}.
+For a nonnegative real integrand use its image in $[0,\infty]$.
+For a.e.\ strongly measurable nonnegative real integrands the
+real integral is \mathlib{ENNReal.toReal} of the extended one by\newline
+\mathlib{MeasureTheory.integral_eq_lintegral_of_nonneg_ae}.
+
+For these same measures and a normed real vector space $E$,
+if $F:X\times Y\to E$ is Bochner integrable for $\mu\otimes\nu$,
+then
+\[
+ \int_{X\times Y}F\,d(\mu\otimes\nu)
+  = \int_X\left(\int_Y F(x,y)\,d\nu(y)\right)d\mu(x).
+\]
+Mathlib: \mathlib{MeasureTheory.integral_prod}.
+For every $f:X\to E$ the total Bochner integral satisfies
+$\left|\int f\,d\mu\right|\le\int |f|\,d\mu$.
+Mathlib: \mathlib{MeasureTheory.norm_integral_le_integral_norm}.
+
+For $f_j,f:X\to E$, $j\in\mathbb N_0$, assume each $f_j$ is
+a.e.\ strongly measurable, $f_j(x)\to f(x)$ a.e., and there is
+an integrable $B:X\to\mathbb R$ with $|f_j|\le B$ a.e.\ for
+each $j$. Then $\int f_j\,d\mu\to\int f\,d\mu$.
+Mathlib:\newline
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+
+For a sequence of a.e.\ measurable $h_j:X\to[0,\infty]$,
+$\int_X^-\liminf_j h_j\,d\mu\le\liminf_j\int_X^-h_j\,d\mu$.
+Mathlib: \mathlib{MeasureTheory.lintegral_liminf_le'} at the
+countably generated sequence filter.
+
+\item[(13)] Take the real-valued function
+$\omega:\mathbb R\to\mathbb R$ given by
+\mathlib{Real.smoothTransition}. It is $C^\infty$ by
+\mathlib{Real.smoothTransition.contDiff} at order $\infty$.
+For all real $x$, $0\le\omega(x)\le1$ by
+\mathlib{Real.smoothTransition.nonneg} and
+\mathlib{Real.smoothTransition.le_one}.
+It equals zero for $x\le0$ by
+\mathlib{Real.smoothTransition.zero_of_nonpos} and equals one for
+$1\le x$ by \mathlib{Real.smoothTransition.one_of_one_le}.
+\end{enumerate}
+\end{remark}
+\uses{Definitions~\ref{st:coulomb-restart:setting} and
+\ref{st:fourier:conventions} (norms, complexification and weight);
+Theorem~\ref{sc:fourier:sobolev-three} and
+Corollary~\ref{st:fourier:H1-L6} (Sobolev);
+Proposition~\ref{sc:fourier:embedding} and
+Theorem~\ref{sc:fourier:plancherel}(a),(c) (integer interpolation);
+Lemmas~\ref{st:xb-043:sobolev-background},
+\ref{st:xb-043:implicit-background} and \ref{st:xb-043:finite-holder}
+(the forms used in the slice and window estimates);
+the mathlib declarations in items (4), (12) and (13).}
+
+\begin{lemma}[H\"older in the finite-exponent norms]
+\label{st:xb-043:finite-holder}
+Let $(X,\mu)$ be a measure space, $E,F,G$ normed additive
+commutative groups and $b:E\times F\to G$ continuous.
+Let $1\le p,q,r<\infty$ satisfy $1/p+1/q=1/r$.
+For a.e.\ strongly measurable $f:X\to E$, $g:X\to F$ with
+$\int^-|f|^p\,d\mu$ and $\int^-|g|^q\,d\mu$ finite, suppose
+$|b(f,g)|\le c|f||g|$ a.e.\ for some finite $c\ge0$.
+Then $b(f,g)$ has finite $L^r$ norm and
+\[
+ \|b(f,g)\|_{L^r(\mu)}
+   \le c\|f\|_{L^p(\mu)}\|g\|_{L^q(\mu)} .
+\]
+Here each finite norm is $(\int |\,\cdot\,|^s\,d\mu)^{1/s}$
+at exponent $s$. In particular, if $r=1$ and $f,g$ are
+nonnegative real functions, their product is integrable and
+$\int fg\,d\mu\le\|f\|_{L^p(\mu)}\|g\|_{L^q(\mu)}$.
+\end{lemma}
+\uses{The mathlib declarations in the proof (extended H\"older
+and conversion to real norms).}
+\begin{proof}
+Put $h(x)=b(f(x),g(x))$. The pair $(f,g)$ is a.e.\ strongly
+measurable by\newline
+\mathlib{MeasureTheory.AEStronglyMeasurable.prodMk}.
+Composition with the continuous $b$ preserves that property by\newline
+\mathlib{Continuous.comp_aestronglyMeasurable}. Regard
+$p,q,r$ as finite extended exponents. The reciprocal identity
+is the field of \mathlib{ENNReal.HolderTriple} since the three
+exponents are positive and finite. The assumed norm inequality
+passes to nonnegative norms, since $c$ and all the norms are
+nonnegative real numbers. Thus
+\[
+ \operatorname{eLpNorm}(h,r,\mu)
+ \le c\,\operatorname{eLpNorm}(f,p,\mu)
+         \operatorname{eLpNorm}(g,q,\mu)
+\]
+by \mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}.
+The finite-exponent seminorm formula\newline
+\mathlib{MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal}
+and the hypotheses make both factors on the right finite.
+The estimate gives finiteness of the left side. Together with
+measurability, this gives $L^p,L^q,L^r$ membership for $f,g,h$.
+For each of those functions,\newline
+\mathlib{MeasureTheory.MemLp.eLpNorm_eq_integral_rpow_norm}
+identifies its extended seminorm with the image of its real norm.
+Apply the real conversion to the displayed inequality, using
+\mathlib{ENNReal.ofReal_mul} for multiplication of nonnegative
+reals and \mathlib{ENNReal.toReal_le_of_le_ofReal} for the bound.
+Here \mathlib{ENNReal.toReal_ofReal} recovers the nonnegative
+real norm on the left.
+For the final assertion take real multiplication and $c=1$.
+At exponent one the product is integrable by
+\mathlib{MeasureTheory.memLp_one_iff_integrable}, and its
+$L^1$ norm equals its integral since it is nonnegative.
+\end{proof}
+
+\begin{lemma}[Coordinate Sobolev representatives and localization]
+\label{st:xb-043:sobolev-background}
+Let $V$ be a finite-dimensional real inner-product space.
+For an open $U\subset\mathbb R^3$ and $m\in\mathbb N_0$ use
+$H^m(U;V)$ for a.e.\ classes for Borel Lebesgue volume restricted
+to $U$, with all weak derivatives through order $m$ in $L^2(U;V)$
+and the square-sum norm of Definition~\ref{st:coulomb-restart:setting}.
+\begin{enumerate}
+\item[(a)] If $v\in H^1(\mathbb R^3;V)$ and $2\le p\le6$, then
+\[
+ \|v\|_p\le \|v\|_2^\theta\|v\|_6^{1-\theta},
+ \qquad 1/p=\theta/2+(1-\theta)/6 .
+\]
+At either endpoint use its single norm.
+\item[(b)] For $r\in\mathbb N_0$ there is a bounded linear
+representative map from $H^{r+2}(\mathbb R^3;V)$ to
+$C_b^r(\mathbb R^3;V)$, with the sum of the suprema of all
+multi-index derivatives through order $r$ as the target norm.
+For every $m\in\mathbb N_0$ the class
+$C_c^\infty(\mathbb R^3;V)$ is dense in $H^m(\mathbb R^3;V)$.
+\item[(c)] Let $B_0,B_1$ be open balls of positive radius
+with $\overline B_0\subset B_1$. For every $m\in\mathbb N_0$
+there is a bounded linear map from $H^m(B_1;V)$ to
+$H^m(\mathbb R^3;V)$ that agrees with the input a.e.\ on $B_0$.
+It is multiplication by a fixed smooth compact cutoff followed by
+extension by zero, with norm bound depending only on the cutoff
+and $m$. Applying (a) and (b) to this map yields the respective
+bounds and representatives on $B_0$, and approximation there
+in $H^m(B_0;V)$ by restrictions of global compact smooth functions.
+\end{enumerate}
+\end{lemma}
+\uses{Lemma~\ref{st:xb-043:finite-holder} (finite-exponent H\"older);
+Corollary~\ref{st:fourier:H1-L6} (finite $L^6$ norm);
+Definition~\ref{st:fourier:conventions} and
+Remark~\ref{st:fourier:background}, item~\ref{st:fourier:bg-bochner}
+(real tests, complexification and Bochner integrals);
+Definition~\ref{st:fourier:Hs-def},
+Theorem~\ref{sc:fourier:plancherel}(a),(c) and
+Propositions~\ref{sc:fourier:embedding},
+\ref{sc:fourier:hilbert-spaces}(a),(b) (weighted norm, representatives
+and complex approximation); Lemma~\ref{st:fm007-1:cutoff} (cutoff).}
+\begin{proof}
+For (a), the $L^2$ norm is finite by hypothesis and the $L^6$
+norm is finite by Corollary~\ref{st:fourier:H1-L6}. If $2<p<6$,
+put $a=2/(p\theta)$ and $b=6/(p(1-\theta))$.
+Both exceed one since their positive reciprocals add to one.
+The nonnegative scalar factors $|v|^{p\theta}$ and
+$|v|^{p(1-\theta)}$ are measurable, their $a$-th and $b$-th
+powers are $|v|^2$ and $|v|^6$, and their product is $|v|^p$.
+Lemma~\ref{st:xb-043:finite-holder} at output exponent one gives
+$\int |v|^p\le\|v\|_2^{p\theta}\|v\|_6^{p(1-\theta)}$.
+Take the $p$-th root. At $p=2,6$ use equality with that norm.
+
+For (b), put $E=V_{\mathbb C}$ and use $\iota u=u+i0$ and
+$P(u+iw)=u$ from Definition~\ref{st:fourier:conventions}.
+These real-linear maps are an isometry and a contraction since
+$|u+iw|^2=|u|^2+|w|^2$. Both commute with weak derivatives.
+Indeed, for either map $A$, a real compact smooth test $\varphi$
+and $w,D^\alpha w\in L^2$, the products with the test or its
+derivatives are integrable by Cauchy--Schwarz. Thus
+item~\ref{st:fourier:bg-bochner} of Remark~\ref{st:fourier:background}
+gives
+\[
+ \int (A D^\alpha w)\varphi
+ =A\left(\int (D^\alpha w)\varphi\right)
+ =(-1)^{|\alpha|}\int (Aw)D^\alpha\varphi .
+\]
+
+Write $N_m(w)=(\sum_{|\alpha|\le m}\|D^\alpha w\|_2^2)^{1/2}$
+for either target. Take $m\in\mathbb N_0$ and $v\in H^m(\mathbb R^3;V)$.
+By Theorem~\ref{sc:fourier:plancherel}(a) in dimension three,
+$\mathcal F$ and its inverse are bounded complex-linear maps on
+$L^2(dx;E)$ agreeing on Schwartz inputs with the respective
+integral transforms as classes. Choose an a.e.\ strongly measurable
+$h$ with $[h]=\mathcal F(\iota v)$. Part (c) applied to $\iota v$
+with the derivatives just obtained yields
+\[
+ N_m(v)=N_m(\iota v)\le \|a_3^mh\|_2\le 4^{m/2}N_m(v).
+\]
+Write $[h]_m$ for the class in $L^2_m$ and identify this space
+with a subspace of $L^2$ by $[h]_m\mapsto[h]$ since $a_3^m\ge1$.
+By Proposition~\ref{sc:fourier:hilbert-spaces}(a) at $s=m$
+there is a unique element $f$ of the complex Fourier space of
+Definition~\ref{st:fourier:Hs-def} with $\Phi_m f=[h]_m$.
+Its norm is $\|a_3^mh\|_2$ and its $L^2$ class by part (3) of
+that definition is $\mathcal F^{-1}[h]=\iota v$.
+
+Now let $m=r+2$. Since $m>r+3/2$,
+Proposition~\ref{sc:fourier:embedding}(a),(b) with $d=3$, $s=m$,
+$k=r$ gives $h\in L^1$ and a $C^r$ representative $\tilde f$
+of $\iota v$. Set
+\[
+ R_r v(x)=P\tilde f(x)
+   =P\left(\int_{\mathbb R^3}e^{2\pi ix\cdot\xi}h(\xi)\,d\xi\right).
+\]
+The integral is absolutely convergent at every $x$ and independent
+of the choice of $h$. Linearity of $\mathcal F$ and the integral
+gives real linearity of $R_r$, and $P\iota v=v$ a.e.
+The constant linear map $P$ passes through classical derivatives,
+so for $|\alpha|\le r$ the same embedding gives
+\[
+ \sup_x|D^\alpha R_r v(x)|\le c_{3,2}\|a_3^mh\|_2
+ \le c_{3,2}4^{m/2}N_m(v).
+\]
+Here $c_{3,2}<\infty$ since $2>3/2$. Sum over the finite set of
+multi-indices for the stated target norm.
+
+For any $m\ge0$, Proposition~\ref{sc:fourier:hilbert-spaces}(b)
+gives $\psi_j\in C_c^\infty(\mathbb R^3;E)$ tending to $f$ in the
+Fourier norm. They are Schwartz, so
+$\Phi_m\psi_j=\mathcal F[\psi_j]$ as $L^2$ classes. Hence
+Theorem~\ref{sc:fourier:plancherel}(c) on the differences gives
+\[
+ N_m(P\psi_j-v)\le N_m(\psi_j-\iota v)
+ \le \|a_3^m(\Phi_m\psi_j-\Phi_m f)\|_2\longrightarrow0 .
+\]
+The first inequality uses $P\iota=1$ and the test identity above.
+Each $P\psi_j$ is smooth with support contained in
+$\operatorname{supp}\psi_j$, as required.
+
+For (c), take a cutoff $\chi$ from Lemma~\ref{st:fm007-1:cutoff}
+with $K=\overline B_0$ and $U=B_1$, independent of the input.
+All its derivatives are bounded and supported in
+$\operatorname{supp}\chi\Subset B_1$. Write $[\,\cdot\,]_0$ for
+extension from $B_1$ by zero. For $\eta=D^\beta\chi$ and
+$w=D^\gamma v$ with $|\gamma|<m$, $D_iw=D^{\gamma+e_i}v$
+weakly by testing $D^\gamma v$ against $D_i\zeta$ for
+$\zeta\in C_c^\infty(B_1)$ and commuting the test derivatives.
+Thus for a global compact
+smooth test $\varphi$,
+\[
+ \int [\eta w]_0D_i\varphi
+ =\int_{B_1}wD_i(\eta\varphi)-\int_{B_1}w(D_i\eta)\varphi
+ =-\int [\eta D_iw+(D_i\eta)w]_0\varphi .
+\]
+Here $\eta\varphi$ is a test in $B_1$, and all products are
+integrable by the $L^2$ hypotheses and compact test supports.
+Starting at $\alpha=0$ this identity gives
+\[
+ D^\alpha[\chi v]_0
+   =\sum_{\beta\le\alpha}\binom{\alpha}{\beta}
+           [D^\beta\chi\,D^{\alpha-\beta}v]_0,\qquad |\alpha|\le m .
+\]
+Indeed, differentiation in direction $i$ puts one derivative
+on either factor and Pascal's identity combines the coefficients
+at $\alpha+e_i$. Each product is in $L^2$ since the cutoff factor
+is bounded. Taking the $L^2$ triangle inequality in each sum
+and bounding the square-sum norm by the sum of the component
+norms gives a bound
+\[
+ \|[\chi v]_0\|_{H^m(\mathbb R^3)}
+ \le
+ \left(\sum_{|\alpha|\le m}\sum_{\beta\le\alpha}
+             \binom{\alpha}{\beta}\|D^\beta\chi\|_\infty\right)
+       \|v\|_{H^m(B_1)} .
+\]
+The extension equals $v$ on $B_0$ as a class. Restriction to
+$B_0$ decreases the $L^p$, Sobolev and supremum norms, so the
+global bounds and the approximating sequences give the asserted
+local versions.
+\end{proof}
+
+\begin{lemma}[The implicit graph on an open Banach domain]
+\label{st:xb-043:implicit-background}
+Let $P,X,Y$ be real Banach spaces, $k\ge1$ a finite integer,
+$U\subset P\times X$ open, $F:U\to Y$ of class $C^k$, and
+$(p_0,x_0)\in U$ with $F(p_0,x_0)=0$.
+If $D_xF(p_0,x_0):X\to Y$ is a bounded linear isomorphism,
+there are open neighborhoods $V$ of $p_0$ and $W$ of $x_0$
+with $V\times W\subset U$ and a $C^k$ map $g:V\to W$
+with $g(p_0)=x_0$ such that
+\[
+ (p,x)\in V\times W\quad\Longrightarrow\quad
+ \bigl(F(p,x)=0\ \Longleftrightarrow\ x=g(p)\bigr).
+\]
+\end{lemma}
+\uses{The mathlib declarations in the proof (local smoothness,
+implicit graph and product neighborhoods).}
+\begin{proof}
+Extend $F$ by zero outside $U$ to a total map $\bar F$.
+On $U$ it is $C^k$ within $U$, since its restriction is $F$.
+As $U$ is a neighborhood of the base point, apply
+\mathlib{ContDiffOn.contDiffAt} to get the $C^k$ germ there.
+It is differentiable at the base point by
+\mathlib{ContDiffAt.differentiableAt} since $k\ge1$.
+The continuous linear inclusion $i(x)=(0,x)$ is
+\mathlib{ContinuousLinearMap.inr}. The affine map
+$x\mapsto(p_0,0)+i(x)$ has derivative $i$ by
+\mathlib{ContinuousLinearMap.hasFDerivAt} and
+\mathlib{HasFDerivAt.const_add}. Composing with $\bar F$ by
+\mathlib{HasFDerivAt.comp} gives the derivative
+$D\bar F(p_0,x_0)\circ i$ of $x\mapsto\bar F(p_0,x)$ at $x_0$.
+It equals the given partial derivative because the two maps
+agree near $x_0$. Thus the composed derivative is invertible.
+The completeness hypotheses are those on $P,X,Y$, and $k\ne0$.
+
+With these inputs \mathlib{ContDiffAt.implicitFunction} gives a
+total $g_0:P\to X$. Its value at $p_0$ is $x_0$ by\newline
+\mathlib{ContDiffAt.implicitFunction_apply_self},
+using the same germ and invertibility inputs.
+
+By \mathlib{ContDiffAt.eventually_apply_eq_iff_implicitFunction},
+on some neighborhood of $(p_0,x_0)$,
+$\bar F(p,x)=\bar F(p_0,x_0)$ if and only if $g_0(p)=x$.
+Intersect this neighborhood with $U$ and apply
+\mathlib{mem_nhds_prod_iff} to take open neighborhoods
+$V_0,W$ whose product is contained in the intersection.
+
+By \mathlib{ContDiffAt.contDiffAt_implicitFunction}, $g_0$ is
+$C^k$ at $p_0$. For \mathlib{ContDiffAt.contDiffOn} take both
+orders equal to $k$. The inequality is equality, and its extra
+condition for smooth order is vacuous because $k$ is finite.
+It gives $C^k$ regularity on some neighborhood of $p_0$.
+The same germ is continuous there at $p_0$ by
+\mathlib{ContDiffAt.continuousAt}, and $g_0(p_0)\in W$.
+Choose an open neighborhood $V$ of $p_0$ inside $V_0$, the
+regularity neighborhood and $g_0^{-1}(W)$. The restriction of
+$g_0$ to $V$ is a $C^k$ map into $W$, and on $V\times W$ the
+graph equivalence reduces to the asserted one because
+$\bar F=F$ there and $F(p_0,x_0)=0$.
+\end{proof}
+
+\begin{lemma}[Smoothing compactly supported weak sections]
+\label{st:fm043-1:compact-mollification}
+Let $m\ge0$ be an integer, $1\le p<\infty$, and $H$ a compactly
+supported $H^m_{\rm loc}$ covariant tensor field with finite-dimensional
+real inner-product values on a slice, possibly a function or
+external form. If $H\in L^p$, there exist smooth tensor fields
+$H_j$ supported in a common compact set with
+\[
+ \|H_j-H\|_p+\sum_{k=0}^m\|\nabla^k(H_j-H)\|_2\longrightarrow0 .
+\]
+Here support for $H$ means it is zero a.e. outside the compact set.
+\end{lemma}
+\uses{Lemma~\ref{st:fm030-1:compact-partition} (finite chart
+partition near a compact set); Lemma~\ref{sc:fourier:density}(c)--(e)
+(Euclidean smoothing and the weak product rule);
+Definition~\ref{st:coulomb-restart:setting} (local weak norms).}
+\begin{proof}
+Let $K$ be a compact set off which the class of $H$ is zero.
+Cover $K$ by finitely many relatively compact open coordinate
+domains. The slice is Hausdorff, second countable and without
+boundary, so Lemma~\ref{st:fm030-1:compact-partition} gives smooth
+summands with compact support in their assigned domains and sum
+one near $K$.
+Multiply by each piece and express the result in that coordinate
+tensor basis. The weak Leibniz rule gives coordinate derivatives
+through order $m$ in $L^2$ by smooth boundedness on this support,
+and metric comparison and volume comparison give the additional
+$L^p(dx)$ norm. Extend by zero to $\mathbb R^3$. This preserves
+the derivative identities by testing with the original test times
+a cutoff equal to one near the support. Each component and its
+weak derivatives vanish a.e.\ off the compact support of that
+partition summand. Choose a mollifier $(\rho,r_\rho)$ of
+Definition~\ref{st:fourier:conventions}(6), and positive scales
+$\delta_j\downarrow0$. Choose $r_\rho\delta_1$ smaller than
+the distances from the finitely many compact supports to their
+chart complements, ignoring empty supports. The essential support
+of each zero extension is contained in the corresponding compact
+support bound. Lemma~\ref{sc:fourier:density}(c) gives smooth
+representatives with supports in the compact enlargements by
+$r_\rho\delta_1$, still in their chart images, and convergence in
+$L^p(dx)$. Apply (d) on $\mathbb R^3$ iteratively to all
+weak derivatives, which are locally integrable by $L^2$.
+Each derivative of the convolution is the convolution of the
+corresponding weak derivative and converges in $L^2(dx)$ by (c).
+Reassemble each smoothed piece in its tensor basis and extend it
+by zero, then sum the pieces. On the fixed chart compacts each
+covariant derivative through order $m$ is a finite sum of
+coordinate derivatives of order at most $m$ times bounded smooth
+coefficients (induct using the slot formula for $\nabla$).
+This gives convergence of the geometric derivatives and, by the
+same norm comparison, of the additional $L^p$ norm. The sum of
+the original pieces equals $H$ a.e., giving the claimed limit.
+\end{proof}

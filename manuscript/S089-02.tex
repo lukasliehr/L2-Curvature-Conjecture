@@ -1,0 +1,553 @@
+\begin{lemma}[Euclidean inversion, density, cutoffs and convolution]
+\label{st:fm089-1:euclidean-bridges}
+\begin{enumerate}
+\item[(a)] If $b:\mathbb R^d\to\mathbb R^d$ is smooth with
+$\sup_x\|Db(x)\|<1$, then $x\mapsto x+b(x)$ is a smooth
+diffeomorphism of $\mathbb R^d$.
+\item[(b)] $C_c^\infty(\mathbb R^3\setminus\{0\};\mathbb C)$
+extended by zero is dense in $L^2(d\xi)$.
+\item[(c)] If $K$ is compact in an open $O\subset\mathbb R^d$,
+there exists $\chi\in C_c^\infty(O;[0,1])$ equal to one on $K$.
+\item[(d)] For $F\in C^\infty(\omega^\perp;\mathbb R)$
+with $\omega\in\mathbb S^2$, the Euclidean induced area on
+$y+F(y)\omega$ pulls back to $\sqrt{1+|D_y F|^2}\,dy$.
+\item[(e)] Let $F:\mathbb R^d\to\mathbb C$ be bounded and Borel,
+and let $G_\alpha\in L^\infty$ represent $\partial^\alpha F$
+for each multi-index in a given finite set. For
+$\rho\in C_c^\infty(\mathbb R^d;\mathbb R)$, $\rho\ge0$,
+$\int\rho=1$, the smooth function $\rho*F$ satisfies
+$\partial^\alpha(\rho*F)=\rho*G_\alpha$ everywhere and
+$\|\partial^\alpha(\rho*F)\|_\infty\le\|G_\alpha\|_\infty$.
+For any sequence of such kernels supported in balls about zero
+with radii tending to zero, $\rho*F(x)\to F(x)$ at each
+continuity point of the given representative.
+\end{enumerate}
+\end{lemma}
+\uses{Proposition~\ref{sc:fourier:hilbert-spaces}(a) (weighted density).
+Proposition~\ref{sc:coarea:volume}(ii),(v) (induced area).
+Lemma~\ref{st:fm007-1:cutoff} (compact cutoff).
+Item~\ref{st:fourier:bg-integration}(b),(f),(g) (dominated convergence,
+affine volume and the segment mean-value inequality). The remaining calculus facts
+are named below.}
+\begin{proof}
+(a) For each $y\in\mathbb R^d$, the map $x\mapsto y-b(x)$
+is a contraction by the segment mean-value inequality at
+$\kappa=\sup_x\|Db(x)\|<1$. Apply
+\mathlib{ContractingWith.fixedPoint_isFixedPt} and
+\mathlib{ContractingWith.fixedPoint_unique} on the nonempty
+complete Euclidean space. This gives one preimage of $y$.
+The map $I+Db$ is injective because
+$|(I+Db)v|\ge(1-\kappa)|v|$ and hence is an isomorphism
+by finite-dimensionality. The smooth local inverses from
+\mathlib{ContDiffAt.to_localInverse} equal the global
+set-theoretic inverse on their common domains by injectivity.
+
+(b) Given a Borel representative of $f\in L^2(d\xi)$ and any
+$\eta>0$, take $g\in C_c^\infty$
+with $\|f-g\|_2<\eta/2$ by Proposition~\ref{sc:fourier:hilbert-spaces}(a)
+at order zero, where the weighted spectral space is $L^2(d\xi)$.
+Use (c) for a cutoff $\chi$ equal to one on the
+closed unit ball and supported in the ball of radius two.
+The function $(1-\chi(n\xi))g(\xi)$, $n\ge1$, has compact
+support away from zero. The Borel squared error
+$|\chi(n\xi)g(\xi)|^2$ is bounded by the integrable $|g|^2$.
+For $\xi\ne0$ it is zero once $n|\xi|>2$. Item
+\ref{st:fourier:bg-integration}(b) therefore gives convergence
+of its $d\xi$ integral to zero. Choose $n$ making the error in norm
+less than $\eta/2$ and use the triangle inequality.
+
+(c) Apply Lemma~\ref{st:fm007-1:cutoff} with $U=O$.
+The resulting smooth function on $\mathbb R^d$ has compact
+support in $O$ and is one on $K$. Its restriction gives the
+claimed test function.
+
+(d) The graph is smoothly embedded, with inverse the projection
+onto $\omega^\perp$. Its induced matrix in orthonormal coordinates
+is $I+(D_yF)^{\mathsf T}D_yF$. For $v=(\partial_1F,\partial_2F)$
+its determinant is $(1+v_1^2)(1+v_2^2)-v_1^2v_2^2=1+|v|^2$.
+This matrix is positive definite because it is $I$ plus the
+nonnegative quadratic form $v\otimes v$. In the global graph
+chart Proposition~\ref{sc:coarea:volume}(ii) uses its determinant
+for the induced Borel density. Part (v) pushes that measure
+forward under the inclusion for ambient integrals on the graph.
+
+(e) Write $(\rho*F)(x)=\int F(z)\rho(x-z)\,dz$ by the affine
+substitution $z\mapsto x-z$ of absolute Jacobian one.
+Use \mathlib{HasCompactSupport.hasFDerivAt_convolution_right}
+with the continuous real bilinear map $(c,t)\mapsto tc$ on
+$\mathbb C\times\mathbb R$, Borel volume, locally integrable
+$F$ (by boundedness), and the compact smooth right factor $\rho$.
+Evaluation on each coordinate differentiates this right factor.
+Each derivative of $\rho$ is again smooth with compact support,
+so iteration gives all continuous derivatives.
+For each fixed $x$, test the distribution
+identity for $G_\alpha$ against $z\mapsto\rho(x-z)$:
+\[
+ \int G_\alpha(z)\rho(x-z)\,dz
+ =(-1)^{|\alpha|}\int F(z)\partial_z^\alpha\rho(x-z)\,dz
+ =\int F(z)(\partial^\alpha\rho)(x-z)\,dz .
+\]
+All integrals are absolutely convergent by boundedness on the
+compact integration set. Since $\rho\ge0$ and has integral one,
+the left side has modulus at most $\|G_\alpha\|_\infty$.
+The pointwise error for kernels supported in $|z|\le r$ is
+at most $\sup_{|z|\le r}|F(x-z)-F(x)|$, which tends to zero
+by continuity at $x$.
+\end{proof}
+
+\begin{lemma}[Smooth extension across a graph-time endpoint]
+\label{st:fm089-1:graph-endpoint}
+Let $O\subset\mathbb R^m$ be open, $d>0$, and let
+$F:(-d,0]\times O\to\mathbb R$ be smooth on $(-d,0)\times O$.
+If all mixed derivatives extend continuously to time zero, with
+the order-zero extension equal to $F$, then $F$ has a smooth local
+extension across every point of $\{0\}\times O$.
+The same assertion applies at a left endpoint by reflection.
+\end{lemma}
+\uses{Lemma~\ref{st:fm089-1:euclidean-bridges}(c) (cutoffs)
+and item~\ref{st:fourier:bg-integration}(g),(h)
+(segment integration and the derivative criterion).
+The smooth series declarations are cited below.}
+\begin{proof}
+Fix $y_0\in O$ and let $q_j(y)=\partial_t^jF(0,y)$ denote the
+continuous trace. Write $q_{j,\alpha}$ for the trace of
+$\partial_y^\alpha\partial_t^jF$. Choose a closed ball about
+$y_0$ contained in $O$. With $y,y+he_i$ in that ball and
+$-d<t<0$, apply the interval formula in item
+\ref{st:fourier:bg-integration}(g) along the segment to the
+interior mixed derivative. The next derivative is continuous
+on the segment, hence integrable. The continuous traces on
+a compact closed cylinder give uniform convergence on the
+segment as $t\uparrow0$, yielding
+\[
+ q_{j,\alpha}(y+he_i)-q_{j,\alpha}(y)
+   =h\int_0^1 q_{j,\alpha+e_i}(y+\tau he_i)\,d\tau .
+\]
+Division by $h\ne0$ and continuity give the coordinate derivative
+of each trace. For finitely many continuous coordinate derivatives,
+telescope the increment along successive coordinate segments.
+After subtracting the linear term at $y$, each integral error
+is bounded by the coordinate increment times the oscillation
+of the next trace near $y$. This is $o(|h|)$ for a vector
+increment $h$, so the derivative is Fr\'echet on the interior
+by item~\ref{st:fourier:bg-integration}(h). If all traces are
+$C^k$, every fixed directional derivative is $C^k$ as a finite
+linear combination of the next traces. The same item then
+gives $C^{k+1}$ for every trace, starting from continuity.
+Multiply $q_j$ by a smooth cutoff supported in that ball and
+equal to one near $y_0$, and extend by zero. Write $a_j$ for
+the resulting compactly supported smooth function on $\mathbb R^m$.
+
+Choose $\chi\in C_c^\infty((-1,1))$ equal to one near zero.
+For each $j\ge1$ choose $0<\delta_j\le1$ so that
+\[
+ B_j(t,y)=\chi(t/\delta_j)\,\frac{t^j}{j!}\,a_j(y)
+\]
+has sup norms at most $2^{-j}$ for all mixed derivatives of
+total order at most $\lfloor j/2\rfloor$. Such a choice exists:
+for $k$ time derivatives and a $y$ multi-index $\alpha$ the
+product rule and $|t|\le\delta_j$ on the support give a bound
+$C(j,k,\chi)\delta_j^{j-k}\|\partial_y^\alpha a_j\|_\infty$.
+There are finitely many requested derivatives and $j-k>0$.
+Take $B_0(t,y)=\chi(t)a_0(y)$.
+For every derivative order the series of sup norms of the
+tail is bounded by the geometric series, while finitely many
+earlier summands are smooth with bounded derivatives.
+For each fixed order, the operator norm of the iterated
+Fr\'echet derivative is bounded by the component maximum times
+a constant depending only on the order and $m+1$.
+Thus $B=\sum_{j\ge0}B_j$ is smooth with termwise derivatives
+by \mathlib{contDiff_tsum} and \mathlib{iteratedFDeriv_tsum}.
+At zero, $\partial_t^kB(0,y)=a_k(y)$ because each cutoff is
+one near zero and the only surviving monomial is $t^k/k!$.
+The same holds after every $y$ derivative. Near $y_0$ these
+are precisely the jets of $F$. Glue $B$ on $t>0$ to $F$ on
+$t\le0$. For each jet, the two continuous traces agree and
+the two one-sided coordinate difference quotients in $t$
+agree with the common next time jet. For the left quotient,
+integrate the next mixed derivative from $t<0$ to $t'<0$ and
+let $t'\uparrow0$. The integral over the remaining interval
+converges because the next derivative is continuous and bounded
+up to zero on that segment. The right quotient uses the
+smooth $B$. The tangential derivatives at zero are the derivatives
+of the common trace. These partial derivatives are continuous,
+so the coordinate-segment argument above gives a continuous
+Fr\'echet derivative at each stage of the induction.
+At a left endpoint precompose with time reflection and then
+reflect the resulting smooth extension.
+\end{proof}
+
+\begin{lemma}[First and second derivatives of a periodic function]
+\label{st:fd089-1:periodic-derivatives}
+Let $T>0$, $M\ge0$ and $F\in C^3(\mathbb R;\mathbb R)$.
+Assume $F(t+T)=F(t)$ and $|F'''(t)|\le M$ for every $t\in\mathbb R$.
+Then for every $t\in\mathbb R$,
+\[
+ |F''(t)|\le 2TM,\qquad |F'(t)|\le 2T^2M .
+\]
+\end{lemma}
+\uses{\mathlib{exists_deriv_eq_slope} (mean value on a real interval)
+and \mathlib{ContDiff.deriv'} (derivative regularity).}
+\begin{proof}
+By \mathlib{ContDiff.deriv'} with orders $2$ and $1$, $F'$ is
+$C^2$ and $F''$ is $C^1$. Thus $F,F',F''$ are continuous and
+differentiable on $\mathbb R$ by \mathlib{ContDiff.continuous}
+and \mathlib{ContDiff.differentiable} at the nonzero orders $3,2,1$.
+Fix $t\in\mathbb R$ and apply \mathlib{exists_deriv_eq_slope} to $F$
+on $[t,t+T]$ and $[t+T,t+2T]$. Both intervals have positive length
+$T$ and inherit the required continuity and differentiability. Periodicity
+makes both slopes zero, so there are $p\in(t,t+T)$ and
+$q\in(t+T,t+2T)$ with $F'(p)=F'(q)=0$.
+Apply the same theorem to $F'$ on $[p,q]$, which has $p<q$.
+Here $F'$ is $C^2$, so the continuity and differentiability
+hypotheses hold, and the slope is zero. It gives
+$r\in(p,q)$ with $F''(r)=0$.
+Apply the theorem to the $C^1$ function $F''$ on $[t,r]$,
+where $t<r<t+2T$. For its output $\xi\in(t,r)$,
+\[
+ |F''(t)|=|F''(r)-F''(t)|=(r-t)|F'''(\xi)|\le 2TM.
+\]
+This holds for every $t$. Finally apply the theorem to the
+$C^2$ function $F'$ on $[t,p]$, where $t<p<t+T$.
+For its output $\zeta\in(t,p)$ the bound just proved gives
+\[
+ |F'(t)|=|F'(p)-F'(t)|=(p-t)|F''(\zeta)|\le 2T^2M .
+\]
+\end{proof}
+
+\begin{lemma}[Great-circle values control the round $C^3$ norm]
+\label{st:fd089-1:round-values}
+Let $B,M\ge0$ and $G\in C^\infty(\mathbb S^2;\mathbb R)$.
+For $\omega\in\mathbb S^2$ and a Euclidean unit $e\in\omega^\perp$
+put $c_{\omega,e}(t)=\cos(t)\omega+\sin(t)e$ on $\mathbb R$ and
+$\delta_e^j G(\omega)=(G\circ c_{\omega,e})^{(j)}(0)$.
+Assume $|G(\omega)|\le B$ and $|\delta_e^3G(\omega)|\le M$
+for every such $\omega,e$. With $T=2\pi$ one has
+\[
+ \|G\|_{C^3(\mathbb S^2)}
+ \le B+\bigl(6T^2+2T+\tfrac92\bigr)M .
+\]
+The norm sums the four suprema in the round multilinear norms of
+Lemma~\ref{st:initial-third:polarization}, with absolute value at
+order zero.
+\end{lemma}
+\uses{Lemmas~\ref{st:fm055-1:round} (smooth great circles),
+\ref{st:fd089-1:periodic-derivatives} (lower derivatives), and
+\ref{st:initial-third:polarization} (round tensor norms).
+The trigonometric and calculus declarations are named in the proof.}
+\begin{proof}
+Fix $\omega,e$ and set $c=c_{\omega,e}$ and $F=G\circ c$.
+The curve $c$ is a smooth round geodesic by
+Lemma~\ref{st:fm055-1:round} since $\omega,e$ are orthonormal.
+Apply \mathlib{ContMDiff.comp} on $\mathbb R\to\mathbb S^2\to\mathbb R$
+and \mathlib{ContMDiff.contDiff} on $\mathbb R\to\mathbb R$
+to obtain ordinary smoothness of $F$.
+Put $v(t)=-\sin(t)\omega+\cos(t)e$. By orthonormality and
+\mathlib{Real.sin_sq_add_cos_sq}, for every $t$,
+\[
+ |c(t)|^2=|v(t)|^2=\sin^2t+\cos^2t=1,\qquad
+ c(t)\cdot v(t)=-\cos t\sin t+\sin t\cos t=0 .
+\]
+The addition formulas \mathlib{Real.cos_add} and \mathlib{Real.sin_add}
+give, for every $\tau\in\mathbb R$,
+\[
+ c(t+\tau)=\cos(\tau)c(t)+\sin(\tau)v(t)=c_{c(t),v(t)}(\tau).
+\]
+Apply \mathlib{deriv_comp_const_add} to $F,F',F''$ at shift $t$,
+successively identifying the derivatives of the translated functions.
+At $\tau=0$ the third derivative identity gives
+$F'''(t)=\delta_{v(t)}^3G(c(t))$, hence $|F'''(t)|\le M$.
+The identities \mathlib{Real.cos_add_two_pi} and
+\mathlib{Real.sin_add_two_pi} give $c(t+T)=c(t)$ and hence
+$F(t+T)=F(t)$. The period is positive by \mathlib{Real.two_pi_pos}.
+Lemma~\ref{st:fd089-1:periodic-derivatives} applied to $F,T,M$
+at $0$ gives $|\delta_eG(\omega)|\le 2T^2M$ and
+$|\delta_e^2G(\omega)|\le 2TM$.
+These hold for every unit tangent. Lemma~\ref{st:initial-third:polarization}
+applies to the smooth $G$ on the round sphere and gives
+\[
+ |dG|\le 2T^2M,\qquad |\nabla^2G|\le 2TM,\qquad
+ |\nabla^3G|\le \tfrac92M+4T^2M.
+\]
+Each supremum is over values on the nonempty sphere. Apply
+\mathlib{csSup_le} to each range with its pointwise bound and sum.
+\end{proof}
+
+\begin{lemma}[Third angular values of the selected glued phase]
+\label{st:initial-bounds:selected-phase:angular}
+Fix the preparation parameters of Definition~\ref{st:fm054-1:cutoff-input}.
+Take a normalized-data low witness $C_{\rm data}$ from
+Theorem~\ref{st:initial-defects:normalized-data:theorem}(2), fix
+$C_{\rm p}\ge\sqrt2 C_{\rm data}$, and fix an improvement witness
+$(D_0,C_L,C_G,\varepsilon_L)$ of
+Definition~\ref{st:x3-067:improvement-witness} at $C_{\rm p}$.
+Write $\varepsilon_{\rm g}$ for the threshold $\varepsilon_1$ of
+Theorem~\ref{st:PI-regx:forced-strip:theorem} at those witnesses.
+Fix the scalar heat profile and spectral cutoff of
+Definition~\ref{st:initial-dyadic:profile-def}(1),(4), using the
+same real order-$64$ profile in Definition~\ref{PI:defLP}.
+Fix $0<\beta<1/2$ and $\varphi\in C^\infty(\mathbb R^3;\mathbb R)$
+with $0\le\varphi\le1$, equal to one for $|x|\le5/4$ and zero
+for $|x|\ge3/2$.
+There are $C\ge1$ and $\varepsilon_0\in(0,\varepsilon_{\rm g}]$
+depending only on these choices with the following property.
+For every cutoff input of Definition~\ref{st:fm054-1:cutoff-input}
+of original size $0<\varepsilon\le\varepsilon_0$, take its
+normalized auxiliary pair $(\bar g,\bar k)$ from
+Theorem~\ref{st:initial-defects:normalized-data:theorem}(2)
+and the incoming graphs
+$f_\omega:[-2,2]\times\omega^\perp\to\mathbb R$ from
+Theorem~\ref{st:PI-regx:forced-strip:theorem}(1).
+For each $\omega\in\mathbb S^2$ put
+$X_\omega(s,y)=y+f_\omega(s,y)\omega$ and
+$S_\omega^\circ=X_\omega((-2,2)\times\omega^\perp)$.
+Define $u(x,\omega)=s$ for $x=X_\omega(s,y)\in S_\omega^\circ$,
+and let the real phase $U$ on $\mathbb R^3\times\mathbb S^2$ be
+\[
+ U(x,\omega)=
+ \begin{cases}
+ x\cdot\omega+\varphi(x)(u(x,\omega)-x\cdot\omega),
+       & x\in S_\omega^\circ,\\
+ x\cdot\omega, & x\notin S_\omega^\circ .
+ \end{cases}
+\]
+Then
+\[
+ \sup_{x\in\mathbb R^3}
+ \|U(x,\cdot)-x\cdot(\cdot)\|_{C^3(\mathbb S^2)}\le C\varepsilon ,
+\]
+where the $C^3$ norm is that of Lemma~\ref{st:fd089-1:round-values}.
+\end{lemma}
+\uses{Definitions~\ref{st:fm055-1:selected} and
+\ref{st:initial-phase:glued} (selection and cutoff),
+Theorems~\ref{st:initial-phase:existence} and
+\ref{st:initial-phase:angular-third}(d) (common strip and remainder),
+Lemma~\ref{st:x3-055:strip-identity} (agreement of the graphs).}
+\begin{proof}
+Use the given extension and annulus witnesses, cutoff and input
+threshold in Definition~\ref{st:fm055-1:selected}. At the stated
+$C_{\rm p}$ and improvement witness let $\varepsilon_F=\varepsilon_{\rm g}$
+and take $\varepsilon_E$ as in Lemma~\ref{st:x3-055:strip-identity}.
+The smooth $\varphi$ has closed support in $\overline B_{3/2}$,
+hence is compactly supported. At the specified profile, $\varphi$
+and $\beta$, take $\varepsilon_*,C_{\rm rem}$ from
+Theorem~\ref{st:initial-phase:angular-third}. Set
+\[
+ \varepsilon_0=\min\{\varepsilon_F,\varepsilon_E,\varepsilon_*\},
+ \qquad C=C_{\rm rem}.
+\]
+A cutoff input of positive size at most $\varepsilon_0$ already
+satisfies $\varepsilon\le\eta_1\le1$. Its selected normalized
+fields are exactly $(\bar g,\bar k)$, since the trace projection
+is linear in the second form. The strip identity gives the same
+height and inverse for every direction. By the existence theorem,
+$\overline B_{3/2}\subset B_{7/4}$ lies in the common interior.
+Thus the two glued corrections are equal there at every angle,
+and both vanish off the support of $\varphi$.
+The asserted bound is now part (d) of the cited theorem.
+\end{proof}
+
+\begin{lemma}[Angular comparison fields for a common-chart phase]
+\label{st:fm089-2:angular-comparison}
+Fix $C_{\mathrm q}\ge1$ and the constants in
+Definition~\ref{st:common-chart:setting}. There is a constant
+depending only on those choices such that for each datum of
+that definition, with $q(x,\omega)=u(x,\omega)-x\cdot\omega$,
+if $\sup_x\|q(x,\cdot)\|_{C^3}+\sup_{x,\omega}|\partial_x q|
+\le C_{\mathrm q}\varepsilon$ in its round and Cartesian norms,
+then the plus phase comparison fields (A1) and (A2) in
+Definition~\ref{st:scalar-assembly:setting}(N2) hold with that
+constant. The spherical
+charts may use any orthonormal frame at each centre.
+\end{lemma}
+\uses{Definitions~\ref{st:common-chart:setting} (common-chart data),
+\ref{st:initial-coercivity:setting}(N2) (coordinate derivative bounds)
+and \ref{st:scalar-assembly:setting}(N2) (comparison fields).
+Lemma~\ref{st:common-chart:remainder} (remainder at every direction).}
+\begin{proof}
+The exterior identity in the common-chart datum is (A1).
+In an orthonormal round frame the square-sum norm of a
+$j$-linear form is bounded by $2^{j/2}$ times the multilinear
+norm, since there are $2^j$ entries. Thus the hypothesis gives
+the sum of the four Hilbert angular suprema and the Cartesian
+$\partial_xq$ supremum in (A2) with constant $2^{3/2}C_{\mathrm q}$.
+Fix $x,\nu$ and $|y|\le1/2$ and set $\omega=\omega_\nu(y)$.
+The explicit chart of Definition~\ref{st:initial-coercivity:setting}(N2)
+in the chosen frame equals the chart in (A2).
+The chord is at most the length $|y|$ of its radial great-circle
+arc, also for $y=0$. The remainder in
+Lemma~\ref{st:common-chart:remainder} uses this same $u$
+and $\Phi_\nu$. Use part (b) with the arbitrary-direction chord
+bound and $C_R=3C_{q,3}$ from that lemma. It gives the value
+bound $(\pi^2/8)C_R\varepsilon |y|^2$, the order-one
+multilinear bound $(\pi/2)C_R\varepsilon |y|$, and the
+global sum bound $C_R\varepsilon$ for orders two and three.
+Apply the coordinate derivative inequality of (N2) on
+$|y|\le1/2\le\pi/2$ with absolute constant $C_E$. Its right
+side, using the Hilbert norms, is at most
+$C_E(\pi/\sqrt2)C_R\varepsilon |y|$ at order one.
+At orders two and three, use $|y|\le1/2$ and
+$2,2^{3/2}\le3$ for the two higher-order norm conversions.
+Then the same right side is at most $5C_E C_R\varepsilon$.
+At $y=0$ the value and first derivative vanish by part (a) and
+the chain rule. Taking the maximum of these constants gives
+(A2), with the zero exponent giving one.
+\end{proof}
+
+\begin{definition}[Graph coordinates for a phase]
+\label{st:fd089-2:graphs}
+A graph datum consists of a smooth metric $g$ on $\mathbb R^3$
+with $I/2\le g\le2I$, a smooth real phase $v$ on
+$\mathbb R^3\times\mathbb S^2$ with $d_xv\ne0$, and the following
+witnesses. At each $\omega$ use a linear isometry
+$L_\omega:\mathbb R^2\to\omega^\perp$ and a smooth real
+$F_\omega:\mathbb R\times\omega^\perp\to\mathbb R$.
+The map $X_\omega(s,y)=L_\omega y+F_\omega(s,L_\omega y)\omega$
+is a smooth diffeomorphism with $v(X_\omega(s,y),\omega)=s$.
+The maps $X_\omega(s,y)$, $X_\omega^{-1}(x)$ and
+$\gamma_{s,\omega}(y)=D_yX_\omega^{\mathsf T}g(X_\omega)D_yX_\omega$
+are Borel in all their displayed variables. Require
+$\|D_y F_\omega\|_\infty\le1/2$ and $1/2\le\partial_sF_\omega\le3/2$.
+Use the formulas for $a,N,P_{s,\omega},\Pi,\theta,H$ from
+Definition~\ref{st:initial-bounds:setting}(3) with $(g,v)$
+in place of $(\bar g,u)$, extending
+$\theta$ to ambient slots by $\Pi$ in each slot.
+Write $d\mu_g$ for metric volume, $d\mu_s$ for induced leaf area,
+$\rho_s=\sqrt{\det\gamma_{s,\omega}}$, and
+$M_p(G)=\sup_s\|G|_{P_{s,\omega}}\|_{L^p(d\mu_s)}$ at fixed $\omega$.
+Use scalar or finite Cartesian arrays with the Euclidean square sum,
+and $g$ in intrinsic slots, including the derivative slot of
+$\nabla_P$. Write $L^p_g$ for volume norms with $d\mu_g$
+and the same slot lengths, $L^p_x$ for Cartesian array norms in $dx$,
+and $H^r_x$ for the unitary Fourier norm in $dx$.
+On each leaf use the complex scalar gradient form
+$q_s(h,h)=\int|\nabla_Ph|_g^2\,d\mu_s$ as in
+Definition~\ref{st:initial-symbol:setting}(3).
+Its pivot is $L^2(d\mu_s;\mathbb C)$ and its domain is the
+completion of $C_c^\infty(P_{s,\omega};\mathbb C)$ in the
+norm $(\|h\|_2^2+\|\nabla_Ph\|_2^2)^{1/2}$.
+The graph metric is comparable to the planar metric:
+$|w|^2\le |D_yX_\omega w|^2\le(5/4)|w|^2$ by perpendicularity,
+so $|w|^2/2\le\gamma_{s,\omega}(w,w)\le(5/2)|w|^2$.
+The length distance is thus comparable to Euclidean distance
+by testing all paths for the lower bound and segments for the
+upper bound. This gives a complete comparable plane.
+Lemma~\ref{st:heat-a:form-domain}(4) for the trivial complex line
+gives a closed nonnegative form. Use its resolvent $R_s$ from
+Theorem~\ref{sc:heat:resolvent}(1) and the negative half norm
+$\|R_s^{1/4}h\|_{L^2(d\mu_s)}$ on pivot classes. This construction
+uses only the leaf geometry in the symbol definition.
+Use the Fourier graph norm of Definition~\ref{st:initial-bounds:setting}(6)
+in the chart $X_\omega$. Real arrays use the complex inclusion
+of Definition~\ref{st:fourier:conventions} for Fourier norms.
+\end{definition}
+\uses{Definitions~\ref{st:initial-bounds:setting}(1),(3),(6)
+(geometry and norms) and \ref{st:initial-symbol:setting}(3)
+(induced scalar form) and \ref{st:fourier:conventions}
+(complex inclusion), Lemma~\ref{st:heat-a:form-domain}(4)
+and Theorem~\ref{sc:heat:resolvent}(1) (scalar form and resolvent).}
+
+\begin{lemma}[Coarea and measurable slice sizes]
+\label{st:fd089-2:slices}
+For a graph datum of Definition~\ref{st:fd089-2:graphs} and a
+nonnegative jointly Borel $G$ on $\mathbb R^3\times\mathbb S^2$,
+$(s,\omega)\mapsto\int_{P_{s,\omega}}G\,d\mu_s$ is Borel into
+$[0,\infty]$. At every $\omega$ one has $d\mu_g=a\,ds\,d\mu_s$
+in the nonnegative Borel integral sense.
+For a jointly Borel finite array $V$ continuous in $x$ for every
+$\omega$, its leaf $L^\infty$ size is jointly Borel into $[0,\infty]$.
+Here the length is a Cartesian length or the $g$ length of
+a fixed tensor type, with tangent slots represented by their
+orthogonal extensions.
+If $V(\cdot,\omega)$ has compact support for each $\omega$, its
+leaf $L^p$ size for $1\le p<\infty$ is continuous in $s$ at
+fixed $\omega$, and its pointwise and essential $s$ suprema agree.
+\end{lemma}
+\uses{Proposition~\ref{sc:coarea:volume}(ii),(v) (area density);
+Theorem~\ref{sc:coarea:regular-level}(i) (coarea);
+Item~\ref{st:fourier:bg-integration}(b),(c) (dominated convergence
+and Borel parameter integral).}
+\begin{proof}
+The diffeomorphism identifies the whole leaf with the slice
+$Y=X_\omega(s,\cdot)$, an embedding. The induced metric in $Y$
+is $\gamma_{s,\omega}$, so Proposition~\ref{sc:coarea:volume}(ii),(v)
+gives the integral of $G(X_\omega(s,y),\omega)\rho_s(y)$ in $dy$.
+Its uncurry on $(\mathbb R\times\mathbb S^2)\times\mathbb R^2$
+is nonnegative Borel, and $dy$ is $\sigma$-finite, hence s-finite.
+Apply item~\ref{st:fourier:bg-integration}(c) on this Borel
+product with $ds\,d\omega$ in the first factor, also
+$\sigma$-finite. This gives measurability for the Borel
+sigma-algebra, including at infinite values.
+Apply Theorem~\ref{sc:coarea:regular-level}(i) on all of $\mathbb R^3$
+to the smooth submersion $v(\cdot,\omega)$; its lapse and induced
+areas are the ones here. For the $L^\infty$ size, the norm pulled
+back to the plane is continuous in $y$. Every strict superlevel
+that is nonempty contains an open disk of positive area because
+$\rho_s>0$. Thus the essential supremum for area equals
+$\sup_{y\in\mathbb Q^2}|V(X_\omega(s,y),\omega)|$, a countable
+supremum of Borel functions (also for intrinsic slot lengths).
+For the finite $p$ size at fixed $\omega$, take a radius $R$
+containing the support of $V$. Since $|L_\omega y|\le |X_\omega|$,
+the integrand of the $p$th power vanishes off $|y|\le R$.
+Near any $s_0$ it is continuous in $(s,y)$ and bounded on
+$[s_0-1,s_0+1]\times\overline B_R$. Dominated convergence there
+gives continuity of the integral and then of its $p$th root.
+Every open nonempty interval has positive $ds$ measure, so a
+strict pointwise superlevel of the resulting size has positive
+measure, giving the equality of suprema.
+\end{proof}
+
+\begin{lemma}[Uniform traces and areas]
+\label{st:fd089-2:traces}
+For a graph datum of Definition~\ref{st:fd089-2:graphs}, take
+$0<\beta<1/2$. For $r\in\{1,1-\beta\}$ there is a constant
+depending only on $r$ such that, for every $(s,\omega)$,
+restriction extends uniquely to a bounded map from $H^r_x$ to
+$L^2(P_{s,\omega},d\mu_s)$ with that bound. The trace of a
+continuous representative is its actual restriction as a leaf class.
+At $r=1$ the same assertion holds with $L^4(d\mu_s)$ in place
+of $L^2(d\mu_s)$. These statements include fixed finite Cartesian
+arrays with the square-sum norm. The induced area of
+$P_{s,\omega}\cap\overline B_R$ is at most $\sqrt5\pi R^2$ for
+every $R>0$.
+\end{lemma}
+\uses{Theorem~\ref{st:fourier:graph-trace}(a),(b) (planar traces);
+Lemma~\ref{st:fm089-1:euclidean-bridges}(d) (Euclidean area);
+Proposition~\ref{sc:coarea:volume}(ii),(v) (metric area);
+Remark~\ref{st:initial-bounds:selected-phase:background}(1)
+(Fourier norms and density);
+Item~\ref{st:fourier:bg-integration}(f),(g)
+(orthogonal substitution and segment bound).}
+\begin{proof}
+The two-dimensional Euclidean Gram determinant of the graph is
+$1+|D_y F_\omega|^2$ by Lemma~\ref{st:fm089-1:euclidean-bridges}(d).
+On the tangent plane the two eigenvalues of $g$ in a Euclidean
+orthonormal basis are in $[1/2,2]$, so the induced area ratio
+is in $[1/2,2]$. Thus $1/2\le\rho_s\le\sqrt5$. For the area in a
+ball, the planar preimage lies in $|y|\le R$ and integration gives
+the stated bound. At each $s$ the graph is $1/2$-Lipschitz by the
+segment bound in item~\ref{st:fourier:bg-integration}(g).
+Put $O(t,y)=t\omega+L_\omega y$, $\sigma(y)=F_\omega(s,L_\omega y)$
+and $Y(y)=O(\sigma(y),y)$. The map $O$ is an orthogonal
+bijection. For compact smooth $F$, substitution by $O$ in the
+Fourier integral gives $\widehat{F\circ O}(\xi)=\widehat F(O\xi)$.
+Its absolute determinant is one and the weight is radial, so
+this preserves the $H^r$ norm. By background item (1) approximate
+any $F$ by compact smooth arrays in $H^r$, hence in $L^2$ since
+$r>0$. The rotated sequence converges in $H^r$ and its $L^2$
+limit is $F\circ O$ by volume preservation. This identifies the
+rotated class, with continuous representative $F_c\circ O$ if
+$F_c$ represents $F$ continuously.
+
+Use Theorem~\ref{st:fourier:graph-trace}(a) with $m=2$, $L=1/2$,
+the given component Hilbert space and $r>1/2$. Define the trace by
+$T_\sigma(F\circ O)\circ Y^{-1}$. On continuous representatives
+this is $F_c|_{P_{s,\omega}}$ as a class. At order one part (b)
+gives the $L^4(dy)$ bound on this same $L^2(dy)$ trace.
+The pulled-back metric on the graph before applying $O$ evaluates
+on $v,w$ as $g_{Y(y)}(Ov,Ow)$, so its matrix on the graph
+coordinate vectors is $\gamma_{s,\omega}(y)$.
+As $d\mu_s=Y_*(\rho_s\,dy)$, null sets correspond and for
+$p=2,4$ the norm transfer costs at most $(\sqrt5)^{1/p}$.
+Uniqueness in either target follows from the same density.
+\end{proof}

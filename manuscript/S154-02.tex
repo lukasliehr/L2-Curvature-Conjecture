@@ -1,0 +1,522 @@
+\begin{definition}[Euclidean scalar energy space]
+\label{st:fm154-1:energy}
+For Euclidean Borel volume $dx$ on $\mathbb R^3$ set
+\[
+ E=\{u\in L^6(dx;\mathbb R):
+       Du\text{ exists weakly in }L^2(dx;\mathbb R^3)\},
+ \qquad \|u\|_E=\|u\|_{L^6(dx)}+\|Du\|_{L^2(dx)} .
+\]
+Here the weak derivative is Definition~\ref{st:fourier:conventions}(5),
+with the Euclidean vector length. Use a.e. strongly measurable
+representatives of the two classes. Both are locally integrable
+by H\"older against indicators of compact sets of finite volume,
+at $(6,6/5)$ and $(2,2)$. Two candidate gradients differ by
+an array pairing to zero with every real compact smooth test,
+so test separation gives uniqueness a.e.
+Equivalently $E$ is the closed graph inside the product of those two
+$L^p$ spaces with the sum norm. Indeed if $(u_j,G_j)$ in the graph
+converges to $(u,G)$, test each entry against a real
+$\varphi\in C_c^\infty(\mathbb R^3)$. In passing to
+$\int G_i\varphi\,dx=-\int uD_i\varphi\,dx$ the errors are at most
+$\|G_{j,i}-G_i\|_2\|\varphi\|_2$ and
+$\|u_j-u\|_6\|D_i\varphi\|_{6/5}$, respectively. The tests and their
+derivatives are bounded on a compact support of finite measure.
+All differences have finite input norms, so item (3) applied to
+absolute values gives these bounds. Both errors tend to zero.
+The graph is thus closed in the complete product.
+\end{definition}
+\uses{Definition~\ref{st:fourier:conventions} (Euclidean norms and tests);
+Lemma~\ref{st:fourier:test-separation} (unique gradient);
+Remark~\ref{st:reference-lapse:low:background}(3),(5) (H\"older and
+completeness).}
+
+\begin{lemma}[Euclidean intersections of two Lebesgue spaces]
+\label{st:fd154-1:intersection}
+Let $W$ be a finite-dimensional real inner-product space and
+$1\le p,q<\infty$. On Borel Euclidean volume $dx$ on $\mathbb R^3$,
+$L^p(dx;W)\cap L^q(dx;W)$ with norm $\|h\|_p+\|h\|_q$ is complete
+and has dense subspace $C_c^\infty(\mathbb R^3;W)$.
+\end{lemma}
+\uses{Lemma~\ref{st:fourier:test-separation} (uniqueness on tests);
+Lemma~\ref{st:xb-154:measure-bounds} (H\"older);
+Lemma~\ref{st:xb-154:cutoffs} (cutoff);
+Remark~\ref{st:fourier:cutoff-choices} (radius-one mollifier);
+Lemma~\ref{sc:fourier:density}(c) (mollification).
+\mathlib{MeasureTheory.Lp.instCompleteSpace} (single exponents);
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}
+(cutoff convergence).}
+\begin{proof}
+A Cauchy sequence $h_j$ has limits $h_p,h_q$ by
+\mathlib{MeasureTheory.Lp.instCompleteSpace}: both exponents
+are at least one, and $W$ is a complete normed additive group.
+If $W=\{0\}$ the zero sequence supplies density as well, so
+assume $W$ has positive dimension.
+For each $r\in\{p,q\}$ and each compact smooth real test $\varphi$,
+\[
+ \left|\int(h_j-h_r)\varphi\,dx\right|
+ \le \|h_j-h_r\|_r\|\varphi\|_{r'}\longrightarrow0,
+ \qquad 1/r'=1-1/r ,
+\]
+by Lemma~\ref{st:xb-154:measure-bounds}, since the test is bounded
+and has compact support of finite measure. The same estimate
+with a compact indicator gives local integrability. Thus test
+separation gives $h_p=h_q$ a.e., and their class is the sum-norm limit.
+
+For density let $b$ be the first cutoff of Lemma~\ref{st:xb-154:cutoffs}
+and $h_j=b(\cdot/j)h$ for $j\ge1$. For $r=p,q$ the Borel
+function $|h_j-h|^r$ tends pointwise to zero and is dominated
+by the integrable $|h|^r$. Use
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}
+with scalar real target and then take the $r$th root.
+Fix a mollifier of radius $1$ from the cutoff conventions.
+At each $j$, the compactly supported $h_j$ is in both spaces and
+is locally integrable by H\"older. Lemma~\ref{sc:fourier:density}(c)
+allows a single $\varepsilon_j\in(0,1]$ with both
+mollification errors at most $1/j$.
+The convolutions are smooth and supported in
+$\overline B_{3j/2+1}$ by that lemma. The sum of the two
+cutoff and two mollification errors tends to zero.
+\end{proof}
+
+\begin{lemma}[First derivatives of the Newton potential]
+\label{st:fd154-1:newton-gradient}
+On $\mathbb R^3$ with Borel Euclidean volume $dx$ define
+$\Phi(x)=(4\pi|x|)^{-1}$ and $K(x)=-x/(4\pi|x|^3)$ off the
+origin, and set both equal to zero at the origin.
+For $1<r<3$ and $1/q=1/r-1/3$, the convolution $K*f$ on Borel
+representatives of $f\in L^r(dx;\mathbb C)$ is absolutely
+convergent a.e. Its zero extension from $\{I_1|f|<\infty\}$ of
+Definition~\ref{st:strichartz-abs-a:riesz-potential}
+is Borel and defines a linear map to $L^q(dx;\mathbb C^3)$ with
+\[
+ |K*f|\le (4\pi)^{-1}I_1|f|\quad\text{a.e.},\qquad
+ \|K*f\|_q\le (4\pi)^{-1}C_{3,1,r}\|f\|_r .
+\]
+Here $C_{3,1,r}$ is the constant of Theorem~\ref{sc:strichartz:HLS}.
+For compact smooth complex $f$ this class represents the classical
+gradient $D(\Phi*f)$.
+\end{lemma}
+\uses{Definitions~\ref{st:cz-a:setting}(1),(4)
+and~\ref{st:fd011-1:gradient-kernel} (kernel normalization);
+Proposition~\ref{sc:cz:newton}(a),(c) (weak kernel derivative
+and smooth convolution);
+Theorem~\ref{sc:strichartz:HLS} (majorant).
+Remark~\ref{st:reference-lapse:low:background}(4)
+(Borel section integrals).}
+\begin{proof}
+Use Borel volume and include real scalars by $a\mapsto a+\mathrm i0$
+as in Definition~\ref{st:cz-a:setting}(1). Its item (4) gives
+$N=-\Phi$. Write $K_i$ here for component $i$ of the vector $K$
+in this lemma. Definition~\ref{st:fd011-1:gradient-kernel} gives
+$G_i=-K_i$ including at zero. Thus Proposition~\ref{sc:cz:newton}(a)
+gives $K$ as the locally integrable weak gradient of $\Phi$.
+With $(d,\alpha,p)=(3,1,r)$, Theorem~\ref{sc:strichartz:HLS}
+applies to the Borel $|f|\in L^r$ and gives the stated $q$,
+Borel extended majorant and its $L^q$ bound.
+Since $|K|=(4\pi)^{-1}k_{3,1}$ also at zero, the norm integral defining
+$K*f$ is finite on $\{I_1|f|<\infty\}$, giving the pointwise
+bound and then the norm bound. The product integrand
+$(x,y)\mapsto K(x-y)f(y)$ is Borel. The Borel section integral
+statement of Remark~\ref{st:reference-lapse:low:background}(4)
+applies with $\sigma$-finite Borel volumes (exhaust by balls)
+and second-countable real Banach target $\mathbb C^3$.
+Only measurability of the section integral is used here.
+Restrict to the Borel finite-majorant set and extend by zero.
+Null changes of $f$ change neither the majorant nor the section
+integral there, since integration in $y$ ignores that same null
+set for each $x$. Linearity follows on the intersection of the
+full-measure finite-majorant sets of the inputs and their linear
+combination by linearity of the Bochner integral.
+
+For compact smooth $f$, Proposition~\ref{sc:cz:newton}(c)
+gives $D_i(\Phi*f)=\Phi*D_i f$ pointwise. At each $x$, the test
+$z\mapsto f(x-z)$ is compact smooth (apply (a) to its real and
+imaginary parts). Its $z_i$ derivative is $-(D_i f)(x-z)$, so
+\[
+ \int K_i(z) f(x-z)\,dz
+ =-\int\Phi(z)D_{z_i}[f(x-z)]\,dz
+ = (\Phi*D_i f)(x).
+\]
+Both integrals converge absolutely since the test and its derivative
+are bounded on the compact translated support and $K_i,\Phi$ are
+locally integrable. The substitution $z=x-y$ of
+Definition~\ref{st:cz-a:setting}(4) applies componentwise. Since
+$|K|\le\sum_i|K_i|$, it also gives
+\[
+ I_1|f|(x)=4\pi\int |K(z)|\,|f(x-z)|\,dz<\infty .
+\]
+Thus the specified representative of $K*f$ agrees with the
+classical gradient at every $x$ for these data.
+\end{proof}
+
+\begin{lemma}[The Newton Hessian on real data]
+\label{st:fd154-1:newton-hessian}
+For $1<p<\infty$ put $H_p=C_p$ of Theorem~\ref{sc:cz:Lp}
+and let $\mathcal H_p:L^p(dx;\mathbb R)\to
+L^p(dx;\mathbb R^{3\times3})$ have entries
+$-\operatorname{Re}(T^{(p)}_{ij}h)$, taking $h$ in the
+complex space by real inclusion. These maps agree on pairwise
+intersections and satisfy $\|\mathcal H_ph\|_p\le H_p\|h\|_p$.
+For real $h\in C_c^\infty(\mathbb R^3)$ they equal
+$D^2(\Phi*h)$ with $\Phi$ of Lemma~\ref{st:fd154-1:newton-gradient}.
+For any $h\in L^2(dx;\mathbb R)$ one has
+$-\Delta_0\mathcal H_2h=D^2h$ componentwise on real compact smooth
+distributional tests, with $\Delta_0=\sum_iD_i^2$.
+\end{lemma}
+\uses{Definition~\ref{st:cz-a:setting}(1)--(3) and
+Definition~\ref{st:fourier:conventions} (complex multipliers,
+real inclusion and ordered array norms);
+Theorem~\ref{sc:cz:Lp}(i)--(ii) (consistent multipliers);
+Proposition~\ref{sc:cz:newton}(c)--(d) (compact inputs and adjoint);
+Lemma~\ref{st:xb-154:measure-bounds} (test pairings).}
+\begin{proof}
+Write $\iota h=h+\mathrm i0$ on Borel-volume classes as in
+Definition~\ref{st:cz-a:setting}(1). It preserves the input norm.
+In (2)--(3) the symbol $m_{ij}$ is Borel, zero at the origin
+and bounded by one since $|\xi_i|,|\xi_j|\le|\xi|$. Thus
+$T_{ij}=\mathcal F^{-1}m_{ij}\mathcal F$ acts complex-linearly
+on $L^2$ classes. For $1<p<\infty$ apply
+Theorem~\ref{sc:cz:Lp}(i)--(ii) to $\iota h$ and discard the
+nonnegative Riesz transform norms. Since
+$\sum_{i,j}|\operatorname{Re}z_{ij}|^2\le\sum_{i,j}|z_{ij}|^2$,
+the negative real projection gives the bound with $H_p=C_p$.
+On intersections the extensions agree a.e. for each of the nine
+entries, hence so do the projected arrays. The real inclusion
+and projection are real-linear, so the resulting map is real-linear.
+A real compact smooth $h$ lies in $L^2\cap L^p$ as its support
+has finite volume and the function is bounded. Thus
+$T_{ij}^{(p)}\iota h=T_{ij}\iota h$ a.e. by (i). Part (d) of
+Proposition~\ref{sc:cz:newton} represents the latter class by
+$D_iD_j(N*\iota h)$. The real kernel and real differentiation
+give $N*\iota h=\iota(N*h)$ and hence the projected entries
+$-D_iD_j(N*h)=D_iD_j(\Phi*h)$.
+
+Now let $h\in L^2(dx;\mathbb R)$ and
+$\varphi\in C_c^\infty(\mathbb R^3;\mathbb R)$. Suppress $\iota$
+in complex pairings and on complex operator inputs. By (i),
+$T_{ij}^{(2)}=T_{ij}$ on all of $L^2$. The test and
+$\Delta_0\varphi$ are compact smooth, hence also in $L^1\cap L^2$
+where Definition~\ref{st:cz-a:setting}(2) allows the Fourier
+integral representatives. For $h$ itself only the $L^2$ class
+is used. Proposition~\ref{sc:cz:newton}(c) gives
+$N*(\Delta_0\varphi)=\Delta_0(N*\varphi)=\varphi$.
+By part (d), $T_{ij}(\Delta_0\varphi)=D_iD_j\varphi$ in $L^2$.
+All test derivatives are bounded with compact support, and
+$T_{ij}$ is bounded on $L^2$, so the pairings below are absolutely
+integrable by H\"older on the measurable lengths. Taking real
+parts in the self-adjointness identity of part (d) yields
+\[
+ \begin{aligned}
+ \int [\mathcal H_2 h]_{ij}(-\Delta_0\varphi)\,dx
+   &=\operatorname{Re}\langle T_{ij}h,\Delta_0\varphi\rangle_{L^2}\\
+   &=\operatorname{Re}\langle h,T_{ij}(\Delta_0\varphi)\rangle_{L^2}
+     =\int hD_iD_j\varphi\,dx .
+ \end{aligned}
+\]
+This is the asserted distributional identity.
+\end{proof}
+
+\begin{lemma}[Poisson potential on the energy space]
+\label{st:fd154-1:poisson}
+Use $E$ of Definition~\ref{st:fm154-1:energy}, $\Phi,K$ of
+Lemma~\ref{st:fd154-1:newton-gradient}, $r_2=6/5$, $r_3=3/2$,
+$Q_p=3H_p$ with $H_p$ of Lemma~\ref{st:fd154-1:newton-hessian},
+and $B_p=(4\pi)^{-1}C_{3,1,r_p}$. There is a real linear map
+\[
+ P:(L^2\cap L^3)(dx;\mathbb R^3)
+       \times(L^{6/5}\cap L^{3/2})(dx;\mathbb R)\longrightarrow E .
+\]
+For each $(A,f)$, the scalar $P(A,f)$ is represented by
+$\sum_j K_j*A^j+\Phi*f$, setting the sum of convolutions to zero
+on the null set where any one fails absolute convergence.
+Its weak gradient satisfies $\|DP(A,f)\|_p\le
+ Q_p\|A\|_p+B_p\|f\|_{r_p}$ for $p=2,3$, and
+$-\Delta_0P(A,f)=\sum_j D_j A^j+f$ on compact smooth real
+distributional tests.
+\end{lemma}
+\uses{Theorem~\ref{sc:strichartz:HLS} ($L^6$ potentials);
+Definition~\ref{st:strichartz-abs-a:riesz-potential} (scalar convolution);
+Lemmas~\ref{st:fd154-1:newton-gradient}
+and~\ref{st:fd154-1:newton-hessian} (derivative bounds);
+Proposition~\ref{sc:cz:newton}(c) (compact Poisson inputs);
+Remark~\ref{st:reference-lapse:low:background}(4),(11),(12)
+(Borel section integrals and array contraction);
+Lemma~\ref{st:geometry:global-parts} (compact tests);
+Lemmas~\ref{st:fd154-1:intersection} (limits and density),
+\ref{st:xb-154:measure-bounds} (test pairings).}
+\begin{proof}
+Use HLS at $(d,\alpha,r,q)=(3,1,2,6)$ on $|A|$ and at
+$(3,2,6/5,6)$ on $|f|$. Both inputs are Borel with the stipulated
+finite norms and have exponents strictly between $1$ and $d/\alpha$.
+For $j=1,2,3$ set $F_j(x,y)=K_j(x-y)A^j(y)$ without summation,
+and set $F_0(x,y)=\Phi(x-y)f(y)$. With the kernels zero at zero,
+Cauchy--Schwarz on the absolute entries gives
+\[
+ \sum_{j=0}^3\int^+ |F_j(x,y)|\,dy
+ \le (4\pi)^{-1}\big(I_1|A|(x)+I_2|f|(x)\big).
+\]
+The four $F_j$ are Borel. By items (12) and (4) of the background
+remark with $\sigma$-finite Euclidean volumes, the left side is
+Borel and so are the real section integrals, valued zero on
+nonintegrable sections. Sum the latter where the left side is
+finite and set the whole sum to zero elsewhere. This implements
+the stated convention even where the majorant is infinite.
+The discarded set is null by HLS. A change of input representatives
+affects only a fixed null set in $y$ for every $x$. On the common
+full-measure set of absolute convergence for two inputs and their
+linear combination, integration is linear. Thus we get a linear
+$L^6$ class with
+\[
+ \|P(A,f)\|_6\le
+ (4\pi)^{-1}\big(C_{3,1,2}\|A\|_2+C_{3,2,6/5}\|f\|_{6/5}\big).
+\]
+For compact smooth inputs, the first derivative lemma identifies
+$K_j*A^j=D_j(\Phi*A^j)$, and
+Proposition~\ref{sc:cz:newton}(c) gives $-\Delta_0(\Phi*h)=h$
+for the complex inclusions of $h=f$ and $h=A^j$, since $N=-\Phi$.
+These convolutions are smooth and real, and the kernels are
+locally integrable, so all four integrals converge at every $x$.
+Commuting smooth derivatives yields the asserted equation, and
+\[
+ \|DP(A,f)\|_p
+ \le \sum_j\|\mathcal H_p A^j\|_p+\|K*f\|_p
+ \le 3H_p\|A\|_p+B_p\|f\|_{r_p}.
+\]
+Indeed each column $j$ of $\mathcal H_p A^j$ has length at most
+the ordered matrix length, $|A^j|\le |A|$, and
+$1/p=1/r_p-1/3$ for both exponents. The classical identities
+hold weakly by integration by parts on $\mathbb R^3$ with compact
+tests, using coordinate fields multiplied by the smooth entries
+(twice for the Laplacian). The support intersections are compact.
+For general inputs use Lemma~\ref{st:fd154-1:intersection} on
+the indicated pairs, obtaining compact smooth $(A_j,f_j)$.
+The $L^6$ bound gives $P(A_j,f_j)\to P(A,f)$ there, and the
+gradient bound on differences gives a common limit $G$ in
+$L^2\cap L^3$ by completeness of that intersection.
+In the first derivative test identity the errors are at most
+$\|P(A_j,f_j)-P(A,f)\|_6\|D_i\varphi\|_{6/5}$ and
+$\|DP(A_j,f_j)-G\|_2\|\varphi\|_2$.
+Thus $DP(A,f)=G$ weakly. In the Poisson pairing against $\varphi$,
+use the same $L^6$ estimate with $\Delta_0\varphi$, then bound
+the source errors by $\|A_j-A\|_2\|D\varphi\|_2$ and
+$\|f_j-f\|_{6/5}\|\varphi\|_6$. All test norms are finite by compact
+support and smoothness. The equation and both gradient bounds
+pass to the limit.
+\end{proof}
+
+\begin{lemma}[$L^2$ harmonic uniqueness on Euclidean space]
+\label{st:fd154-1:harmonic}
+If $F\in L^2(dx;\mathbb R)$ on $\mathbb R^3$ satisfies
+$\int F\Delta_0\varphi\,dx=0$ for every real compact smooth
+$\varphi$, then $F=0$ a.e.
+\end{lemma}
+\uses{Remark~\ref{st:fourier:cutoff-choices} (radius-one mollifier);
+Lemma~\ref{sc:fourier:density}(c) (mollification);
+Lemma~\ref{st:xb-154:cutoffs} (cutoff);
+Lemma~\ref{st:geometry:global-parts} (integration by parts);
+Lemma~\ref{st:xb-154:measure-bounds} (H\"older).}
+\begin{proof}
+The input is locally integrable by H\"older with compact indicators.
+Fix a radius-one mollifier from the cutoff conventions.
+By Lemma~\ref{sc:fourier:density}(c) choose $\varepsilon_j>0$
+tending to zero with $v_j=\rho_{\varepsilon_j}*F\to F$ in
+$L^2$. The same lemma gives the smooth $v_j$ with
+$\Delta_0 v_j(x)=\int F(y)\Delta_{0,y}\rho_{\varepsilon_j}(x-y)\,dy=0$
+by the hypothesis, since that translated mollifier is a real
+compact smooth test. Fix $v=v_j$ and write $b_R=b(\cdot/R)$
+with $b$ from Lemma~\ref{st:xb-154:cutoffs}. Apply the integration
+by parts lemma on Euclidean $\mathbb R^3$ to $Dv$ and the smooth
+test $b_R^2v$, whose support is compact. Its conclusion and
+the product rule give
+\[
+ \begin{aligned}
+ 0&=\int b_R^2v\Delta_0v\,dx
+   =-\int b_R^2|Dv|^2\,dx-2\int b_Rv Db_R\cdot Dv\,dx,\\
+ \|b_RDv\|_2^2
+   &\le\tfrac12\|b_RDv\|_2^2+2\|vDb_R\|_2^2,\qquad
+ \|b_RDv\|_2^2\le4R^{-2}\|Db\|_\infty^2\|v\|_2^2 .
+ \end{aligned}
+\]
+The second line uses $2ab\le a^2/2+2b^2$ and
+$Db_R=R^{-1}(Db)(\cdot/R)$. On any fixed ball about zero,
+$b_R=1$ for every sufficiently large $R$, so the bound implies
+zero squared-gradient integral on that ball. A nonzero value of
+$Dv$ would give a positive lower bound for $|Dv|$ on a small
+open ball by continuity, contradicting the vanishing integral.
+Thus $Dv=0$ everywhere, and the restriction to any line segment
+has zero derivative. It follows that $v$ is constant, and $v\in L^2$
+on the infinite-volume space gives $v=0$. Hence $v_j=0$ for
+every $j$ and their $L^2$ limit $F$ is zero.
+\end{proof}
+
+\begin{lemma}[Absorption for the flat principal part]
+\label{st:fd154-1:principal}
+Let $p\in\{3/2,3\}$ and $H_p,H_2$ be as in
+Lemma~\ref{st:fd154-1:newton-hessian}. Let $M$ be a Borel
+real $3\times3$ matrix field on $\mathbb R^3$ with
+$\|M\|_\infty\le (2\max\{1,H_2,H_p\})^{-1}$ for the Euclidean
+array length. Let $u\in C^\infty(\mathbb R^3;\mathbb R)$ with
+$D^2u\in L^2(dx)$ and let $f\in L^p(dx;\mathbb R)$ satisfy
+$-\Delta_0u=M:D^2u+f$ on compact smooth distributional tests.
+Here $M:X=\sum_{i,j}M_{ij}X_{ij}$. Then $D^2u\in L^p(dx)$
+and $\|D^2u\|_p\le 2H_p\|f\|_p$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd154-1:newton-hessian} (consistent operators),
+\ref{st:fd154-1:harmonic} (uniqueness),
+\ref{st:fd154-1:intersection} (completeness),
+\ref{st:fourier:test-separation} (identify source),
+\ref{st:xb-154:measure-bounds} (dominated products).
+\mathlib{ContractingWith.fixedPoint_isFixedPt} (fixed point).}
+\begin{proof}
+Set $h=-\Delta_0u$, which belongs to $L^2$ since
+$|h|\le\sqrt3|D^2u|$. For each $i,j$,
+\[
+ -\Delta_0(D_iD_j u)=D_iD_jh=-\Delta_0(\mathcal H_2h)_{ij}
+\]
+on compact smooth tests, by commuting the derivatives and applying
+Lemma~\ref{st:fd154-1:newton-hessian} to $h\in L^2$.
+The $L^2$ difference at each entry is harmonic and vanishes by
+Lemma~\ref{st:fd154-1:harmonic}. As $|M:X|\le |M||X|$ and $M$
+is essentially bounded, $h-M:D^2u\in L^2$. The equation
+and test separation identify it with $f$ a.e.: both expressions
+are locally integrable by H\"older on compact sets. Thus
+$f\in L^2\cap L^p$ and $D^2u=\mathcal H_2(M:D^2u+f)$.
+For $X$ in the real matrix $L^2\cap L^p$ with sum norm,
+define $S(X)=\mathcal H_2(M:X+f)$, which has an $L^p$ class
+by agreement with $\mathcal H_p$ there. For $r=2,p$,
+\[
+ \|S(X)-S(Y)\|_r\le H_r\|M\|_\infty\|X-Y\|_r
+                   \le \tfrac12\|X-Y\|_r .
+\]
+The product bound follows from Lemma~\ref{st:xb-154:measure-bounds}
+at $(\infty,r,r)$, since the finite arrays have Borel representatives.
+The sum-norm space is complete by Lemma~\ref{st:fd154-1:intersection}
+and contains zero. The $1/2$-contraction therefore has a fixed
+point $X_*$ by \mathlib{ContractingWith.fixedPoint_isFixedPt}.
+Its equation and the equation for $D^2u$ give
+$\|X_*-D^2u\|_2\le\tfrac12\|X_*-D^2u\|_2$, so the two classes
+agree. The fixed point equation at $p$ now yields
+$\|D^2u\|_p\le\tfrac12\|D^2u\|_p+H_p\|f\|_p$, as required.
+\end{proof}
+
+\begin{lemma}[Flat potential and principal part estimates]
+\label{st:reference-lapse:differentiated:flat}
+Use the real energy space $E$ of Definition~\ref{st:fm154-1:energy}.
+Then $C_c^\infty(\mathbb R^3;\mathbb R)$ is dense in $E$ and
+$\|u\|_6\le S_3\|Du\|_2$ on $E$, where $S_3=4/\sqrt3$.
+Write $\Delta_0=\sum_{i=1}^3D_i^2$. Put
+$\Phi(x)=(4\pi|x|)^{-1}$ and $D\Phi(x)=-x/(4\pi|x|^3)$
+for $x\ne0$, and set both kernels equal to zero at zero.
+If $1<r<3$, $f\in L^r(\mathbb R^3;\mathbb C)$, and
+$1/q=1/r-1/3$, then the
+convolution $D\Phi*f$ with a Borel representative of $f$
+is absolutely convergent a.e. Use the Borel representative
+given by the convolution on $\{I_1|f|<\infty\}$ and zero on
+its complement. On a.e.\ classes it defines a bounded linear map
+$L^r(dx;\mathbb C)\to L^q(dx;\mathbb C^3)$, agreeing with
+$D(\Phi*f)$ for compact smooth inputs, with the pointwise
+inequality understood a.e.:
+\[
+ |D\Phi*f|\le(4\pi)^{-1} I_1|f|,\qquad
+ \|D\Phi*f\|_q\le (4\pi)^{-1}C_{3,1,r}\|f\|_r .
+\]
+Here $I_1|f|$ is the extended nonnegative integral of
+Definition~\ref{st:strichartz-abs-a:riesz-potential} at $d=3$
+and $\alpha=1$, and $C_{3,1,r}$ is as in
+Theorem~\ref{sc:strichartz:HLS}.
+There is a real linear potential map
+\[
+ P:\big(L^2\cap L^3\big)(dx;\mathbb R^3)
+      \times\big(L^{6/5}\cap L^{3/2}\big)(dx;\mathbb R)\to E
+\]
+with the following properties for every input $(A,f)$, where the
+intersections have the sum norm:
+\[
+ \begin{aligned}
+ -\Delta_0P(A,f)&=\operatorname{div}_0 A+f,\qquad
+       \operatorname{div}_0A=\sum_iD_iA^i,\\
+ \|DP(A,f)\|_p&\le Q_p\|A\|_p+B_p\|f\|_{r_p}
+            \quad(p=2,3),\qquad (r_2,r_3)=(6/5,3/2).
+ \end{aligned}
+\]
+Here $H_p$ denotes the constant $C_p$ in \eqref{sc:cz:strong-p},
+$Q_p=3H_p$ and $B_p=(4\pi)^{-1}C_{3,1,r_p}$.
+The equation uses compact smooth scalar distributional tests.
+In particular $P(0,f)$ is the a.e. class of $\Phi*f$ for the
+indicated scalar inputs, extended by zero on the set where it
+is not absolutely convergent. All Euclidean array norms are square sums
+over ordered entries before the $L^p$ norm is taken.
+
+Let $p\in\{3/2,3\}$. Suppose $M:\mathbb R^3\to\mathbb R^{3\times3}$
+is a Borel matrix field with essential Euclidean array norm
+$\|M\|_\infty\le (2\max\{1,H_2,H_p\})^{-1}$, and $u$ is a smooth real
+function on $\mathbb R^3$ with $D^2u\in L^2(dx;\mathbb R^{3\times3})$.
+If $-\Delta_0u=M:D^2u+f$ in distributions with $f\in L^p(dx;\mathbb R)$,
+where $:$ denotes entrywise contraction, then $D^2u\in L^p$ and
+$\|D^2u\|_p\le 2H_p\|f\|_p$.
+\end{lemma}
+\uses{Definition~\ref{st:strichartz-abs-a:riesz-potential}
+(kernel and extended majorant);
+Theorem~\ref{sc:fourier:sobolev-three}(c) (energy density
+and the Sobolev bound);
+Lemmas~\ref{st:fd154-1:newton-gradient} (Borel gradient convolution),
+\ref{st:fd154-1:poisson} (potential) and
+\ref{st:fd154-1:principal} (Hessian absorption).}
+\begin{proof}
+Apply Theorem~\ref{sc:fourier:sobolev-three}(c) with the real
+one-dimensional target. Both required memberships and the
+weak derivative convention are precisely those in the definition
+of $E$. Hence its density and $S_3$ bound hold here.
+For $1<r<3$ and $q=3r/(3-r)$ apply
+Lemma~\ref{st:fd154-1:newton-gradient} to the Borel input.
+Its $K$ equals the specified $D\Phi$ also at zero, so
+$|K(x-y)f(y)|=(4\pi)^{-1}k_{3,1}(x-y)|f(y)|$ everywhere.
+The absolute integral is thus $(4\pi)^{-1}I_1|f|(x)$ in
+$[0,\infty]$. The lemma gives exactly the stated zero extension,
+the two bounds and the gradient identity on compact smooth inputs.
+Lemma~\ref{st:fd154-1:poisson} with the stated scalar and
+vector spaces gives $P$, its equation and both gradient bounds.
+For $A=0$ its kernel formula is $\Phi*f$ a.e.
+Finally the field $M$, smooth $u$ and distributional source
+$f$ satisfy the hypotheses of Lemma~\ref{st:fd154-1:principal}
+at the given $p$, with its array smallness threshold. Its
+conclusion is the stated Hessian bound.
+\end{proof}
+
+\begin{lemma}[A tensor Sobolev bound in a comparable chart]
+\label{st:fm154-1:tensor-six}
+Let $(X,g)$ be a smooth Riemannian three-manifold with a smooth
+diffeomorphism $x:X\to\mathbb R^3$ in which
+$\Lambda^{-1}I\le g\le\Lambda I$ for $\Lambda\ge1$.
+Let $P\to X$ be a smooth real metric bundle of finite rank with
+smooth metric connection $D$ and let $F$ be a smooth section
+with $F,DF\in L^2(d\mu_g)$. With the fiber and covector lengths
+and Riemannian measure,
+\[
+ \|F\|_{L^6(d\mu_g)}\le S_3\Lambda^{3/2}\|DF\|_{L^2(d\mu_g)} .
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:fd154-2:comparable-leaf} (completeness and
+compact scalar inequality);
+Lemma~\ref{st:fm154-2:scalar-lift} (inhomogeneous case with $b=0$);
+Remark~\ref{st:reference-lapse:low:background}(4)
+(integration by parts on open chart images).}
+\begin{proof}
+The diffeomorphism onto $\mathbb R^3$ makes $X$ connected,
+Hausdorff, second countable and without boundary. With the given
+chart and $\Lambda$, Lemma~\ref{st:fd154-2:comparable-leaf}
+gives completeness and, for every $v\in C_c^\infty(X;\mathbb R)$,
+\[
+ \|v\|_6\le S_3\Lambda^{3/2}\|dv\|_2 .
+\]
+In any smooth local frame the classical partials of each component
+$F^a$ are its weak partials by Euclidean integration by parts
+on the open chart image, with vector field $F^a\partial_i$ and a
+compact smooth test. The support intersection is compact. Adding
+the smooth connection term identifies the weak derivative with
+$DF$. Thus the smooth metric bundle with its metric connection and
+the given $F,DF\in L^2$ meet the second part of
+Lemma~\ref{st:fm154-2:scalar-lift} at
+$(p,r,S,b)=(2,6,S_3\Lambda^{3/2},0)$. This gives the claimed
+bound, including $L^6$ membership.
+\end{proof}

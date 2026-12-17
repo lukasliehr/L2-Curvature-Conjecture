@@ -1,0 +1,1847 @@
+%% SPLIT-CLEAN S015-01 | file 1 of 4 of section 15 "Spherical harmonics and Hodge operators on the round sphere" (Part 1) | holds subsection 15.1 "Measure, connection, and integration on the sphere"; subsection 15.2 "Harmonic homogeneous polynomials" | begins at the beginning of the section
+%% SPLIT-CLEAN results: 26 statements, definitions and remarks (26 below the main theorem); 19 of them are cited from other files, by this many files: st:sphere-a:setting (17), st:sphere-a:measure (15), st:fm015-1:continuous-partials (12), st:sphere-a:ibp (8), st:xb-015:smooth-local-inverse (6), st:sphere-a:connection (6), st:sphere-a:eigenvalue (6), sc:sphere:scalar-completeness (6) and 11 more
+%% SPLIT-CLEAN text: lines 5-1684 of this file = work/chunks/S015.tex lines 1-1680
+%% SPLIT-CLEAN context: lines 1690-1847 of this file, after \endinput (not part of the text): 4 statements and definitions cited above from other files, copied without proofs | generated 2026-12-13 19:04 by work/splitclean.py | do not edit here
+% [origin: written for this document; curvature.tex lines 9672--11420]
+\section{Spherical harmonics and Hodge operators on the round sphere}
+\label{sc:sphere:section}
+
+On the unit sphere $S^2\subset\mathbb R^3$ this section constructs complete orthonormal systems of scalar, vector and tracefree symmetric two-tensor harmonics from harmonic homogeneous polynomials, proves the composition identities of the Hodge operators $D_1,D_2$, and derives integer Sobolev, $L^p$ and radially rescaled estimates for their inverses.
+
+\subsection{Measure, connection, and integration on the sphere}
+\label{sc:sphere:geometry}
+
+\begin{remark}[Background results]\label{st:sphere-a:background}
+Euclidean spaces carry their Borel measurable structures and Borel
+volume. In the statements below $\overline{\mathbb R}_+=[0,\infty]$,
+$\operatorname{ofReal}$ is the nonnegative extended-real coercion,
+and $\int^-$ is the extended nonnegative integral. Bochner integrals
+use the totalized convention of \mathlib{MeasureTheory.integral}:
+the value is zero for a nonintegrable function or an incomplete target.
+An oriented interval integral from $a$ to $b$ is the difference of the
+integrals on $(a,b]$ and $(b,a]$ with real Lebesgue measure. Interval
+integrability means integrability on both of these half-open intervals.
+Write $[a,b]_{\mathrm u}=[\min(a,b),\max(a,b)]$.
+\begin{enumerate}
+\item[(B1)] Let $E$ be a finite-dimensional real normed space with its
+Borel measurable structure and additive Haar measure $\mu$. Let
+$s\subset E$ be Borel, $T:E\to E$ be injective on $s$, and let $A_x$
+be a continuous linear endomorphism of $E$ for each $x\in E$ such that
+$T$ has Fr\'echet derivative $A_x$ within $s$ at every $x\in s$.
+For any $g:E\to\overline{\mathbb R}_+$,
+\[
+ \int^-_{T(s)} g(y)\,d\mu(y)
+ =\int^-_s \operatorname{ofReal}(|\det A_x|)\,g(Tx)\,d\mu(x).
+\]
+\mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul}.
+The Bochner version for any $g:E\to F$, with $F$ a real normed space, is
+\[
+ \int_{T(s)} g(y)\,d\mu(y)
+ =\int_s |\det A_x|\,g(Tx)\,d\mu(x),
+\]
+where the factor acts by scalar multiplication.
+\par\noindent
+\mathlib{MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul}.
+\item[(B2)] Let $A$ be a complete normed real algebra
+and let $u,v,u',v':\mathbb R\to A$. For $a,b\in\mathbb R$, assume
+that $u,v$ are continuous on $[a,b]_{\mathrm u}$, have derivatives
+$u',v'$ at every point of $(\min(a,b),\max(a,b))$, and that $u',v'$
+are interval integrable from $a$ to $b$. Then
+\[
+ \int_a^b (u'v+uv')=u(b)v(b)-u(a)v(a).
+\]
+\mathlib{intervalIntegral.integral_deriv_mul_eq_sub_of_hasDerivAt}.
+\item[(B3)] Let $(X,\mu)$ and $(Y,\nu)$ be measurable spaces with
+$s$-finite measures (countable sums of finite measures). Let $F$ be
+a real normed space and $f:X\times Y\to F$ be integrable for the
+product measure on the product measurable structure. Then
+\[
+ \int f\,d(\mu\otimes\nu)
+ =\int_X\left(\int_Y f(x,y)\,d\nu(y)\right)d\mu(x)
+ =\int_Y\left(\int_X f(x,y)\,d\mu(x)\right)d\nu(y).
+\]
+\mathlib{MeasureTheory.integral_prod},
+\mathlib{MeasureTheory.integral_prod_symm}.
+In particular, each $\sigma$-finite measure is $s$-finite.
+\par\noindent
+\mathlib{MeasureTheory.instSFiniteOfSigmaFinite}.
+\item[(B4)] A finite-dimensional real inner-product space $E$ has
+an orthonormal basis indexed by $\operatorname{Fin}(\dim_{\mathbb R}E)$,
+including the empty basis when $\dim_{\mathbb R}E=0$.
+\mathlib{stdOrthonormalBasis}.
+\item[(B5)] Let $X$ be a compact topological space and $A$ a real
+subalgebra of $C(X,\mathbb R)$ containing the constants. If for every
+$x\ne y$ there is $f\in A$ with $f(x)\ne f(y)$, the topological
+closure of $A$ is all of $C(X,\mathbb R)$ for the topology of
+the uniform norm.
+\par\noindent
+\mathlib{ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints}.
+\item[(B6)] Every finite-dimensional real normed space is proper.
+\mathlib{FiniteDimensional.proper_real}.
+In a proper pseudometric space, the closed ball and sphere of
+any centre and real radius are compact.
+\mathlib{ProperSpace.isCompact_closedBall}, \mathlib{isCompact_sphere}.
+A compact set is a compact space with the subtype topology
+(\mathlib{isCompact_iff_compactSpace}). For $a,b\in\mathbb R$,
+$[a,b]$ is compact (\mathlib{CompactIccSpace.isCompact_Icc}), and a
+product of two compact sets is compact (\mathlib{IsCompact.prod}).
+A continuous real function on a nonempty compact set attains
+its maximum by \mathlib{IsCompact.exists_isMaxOn}.
+\item[(B7)] A finite measure $\mu$ on a pseudometrizable space with
+its Borel measurable structure is weakly regular.
+\par\noindent
+{\small\mathlib{MeasureTheory.Measure.WeaklyRegular.of_pseudoMetrizableSpace_of_isFiniteMeasure}}.
+For any $A$, $\mu(A)=\inf\{\mu(U):U\supset A,\ U\text{ open}\}$, and
+for open $U$, $\mu(U)=\sup\{\mu(K):K\subset U,\ K\text{ closed}\}$.
+\mathlib{Set.measure_eq_iInf_isOpen}, \mathlib{IsOpen.measure_eq_iSup_isClosed}.
+\item[(B8)] Let $X$ be a compact normal space with its Borel
+measurable structure and let $\mu$ be a weakly regular finite measure
+on $X$. For $p\in[1,\infty)$ the map $C(X,\mathbb R)\to
+L^p(\mu;\mathbb R)$ taking each function to its a.e.\ class has dense
+range in the $L^p$ norm. Here the second-countability requirement on
+one of the two spaces is supplied by the target $\mathbb R$.
+\mathlib{ContinuousMap.toLp_denseRange}.
+For a compact Hausdorff $X$, the Hausdorff condition supplies $R_1$
+and hence normality by \mathlib{T2Space.r1Space} and
+\mathlib{NormalSpace.of_compactSpace_r1Space}.
+\item[(B9)] Let $\mu$ be a measure on a measurable space, $E$ a
+complete normed additive commutative group and $p\in[1,\infty]$.
+The space $L^p(\mu;E)$ of a.e.\ classes of a.e.\ strongly measurable
+maps of finite $p$-norm is complete.
+\mathlib{MeasureTheory.Lp.instCompleteSpace}.
+\item[(B10)] For $n\in\mathbb N$, $1\le k\le\infty$ and a $C^k$ map
+$f:U\to\mathbb R^n$ on an open $U\subset\mathbb R^n$, an invertible
+derivative at $a\in U$ gives open neighbourhoods of $a$ and $f(a)$
+on which $f$ and a $C^k$ inverse are mutually inverse.
+Proved in Lemma~\ref{st:xb-015:smooth-local-inverse}.
+\item[(B11)] Let $E$ be a real Banach space, $a,b\in\mathbb R$ and
+$f,g:\mathbb R\to E$. If $f$ has derivative $g(t)$ at every
+$t\in[a,b]_{\mathrm u}$ and $g$ is interval integrable from $a$ to $b$,
+then $\int_a^b g(t)\,dt=f(b)-f(a)$.
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt}.
+For $f$ of class $C^1$ on an open neighbourhood of the interval,
+extend $f$ arbitrarily outside that neighbourhood and take $g=f'$.
+The derivative is continuous on the interval by
+\mathlib{ContDiffOn.continuousOn_deriv_of_isOpen}, so
+\mathlib{ContinuousOn.intervalIntegrable} supplies interval
+integrability. These conventions apply also when $a=b$.
+
+For real normed spaces $E,F$, $x\in E$ and $f:E\to F$ of class
+$C^k$ at $x$ with $k\in\{2,3,\ldots\}\cup\{\infty\}$,
+the bilinear second Fr\'echet derivative obeys
+$D^2f(x)(u,v)=D^2f(x)(v,u)$ for every $u,v\in E$.
+The smoothness threshold is
+$\operatorname{minSmoothness}(\mathbb R,2)=2$.
+\par\noindent
+\mathlib{minSmoothness_of_isRCLikeNormedField},\hfil\break
+\mathlib{ContDiffAt.isSymmSndFDerivAt},
+\mathlib{IsSymmSndFDerivAt.eq}.
+For a map from an open Euclidean set to a finite-dimensional real
+normed space, continuous coordinate partials imply $C^1$ regularity
+by Lemma~\ref{st:fm015-1:continuous-partials}.
+\item[(B12)] Let $\mu$ be a measure on a measurable space $X$, $E$ a
+real normed space and $f_n,f:X\to E$ for $n\in\mathbb N$. Assume
+each $f_n$ is a.e.\ strongly measurable, $f_n(x)\to f(x)$ for
+$\mu$-a.e.\ $x$, and there is an integrable $b:X\to\mathbb R$ with,
+for each $n$, $\|f_n\|\le b$ $\mu$-a.e. Then the Bochner integrals
+of $f_n$ converge to that of $f$.
+\par\noindent
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+For a pointwise increasing sequence of measurable functions
+$g_n:X\to\overline{\mathbb R}_+$,
+\[
+ \int^- \sup_n g_n\,d\mu=\sup_n\int^- g_n\,d\mu.
+\]
+\mathlib{MeasureTheory.lintegral_iSup}.
+\item[(B13)] Let $X$ be a subset of a second-countable space
+(in particular a Euclidean space) with its subspace topology.
+The subtype is second countable by the instance
+\par\noindent
+\mathlib{TopologicalSpace.Subtype.secondCountableTopology}.
+For any index type $I$ and family $(U_i)_{i\in I}$ of
+open subsets of $X$, a countable $J\subset I$ satisfies
+$\bigcup_{i\in J}U_i=\bigcup_{i\in I}U_i$.
+\mathlib{TopologicalSpace.isOpen_iUnion_countable}.
+\item[(B14)] Let $n\ge1$, let $F$ be a finite-dimensional real
+normed space, let $1\le p<\infty$ and let $f\in L^p(\mathbb R^n;F)$.
+Take a nonnegative $\eta\in C^\infty_c(\mathbb R^n)$ with support
+in the open unit ball and Lebesgue integral one, and put
+$\eta_\varepsilon(x)=\varepsilon^{-n}\eta(x/\varepsilon)$ for
+$\varepsilon>0$. The convolution defined by the pointwise Bochner
+integral with any Borel representative of $f$ is smooth and satisfies
+$\|\eta_\varepsilon*f-f\|_p\to0$ as $\varepsilon\downarrow0$.
+If $\alpha\in\mathbb N_0^n$ and $D^\alpha f=g$ weakly for
+$g\in L^p(\mathbb R^n;F)$, then
+$D^\alpha(\eta_\varepsilon*f)=\eta_\varepsilon*g$ everywhere.
+Proved in Lemma~\ref{st:fm015-1:mollification}.
+
+For the local first-derivative version, take a finite-dimensional
+real or complex inner-product space $E$, an open
+$\Omega\subset\mathbb R^n$, and $f,g\in L^1_{\rm loc}(\Omega;E)$
+with $\partial_j f=g$ weakly. For a mollifier $(\rho,r_\rho)$
+as in Definition~\ref{st:fourier:conventions}(6) and $\delta>0$,
+the pointwise convolutions $\rho_\delta*f,\rho_\delta*g$ exist
+where $\operatorname{dist}(x,\mathbb R^n\setminus\Omega)>
+r_\rho\delta$. On that open set $\rho_\delta*f$ is smooth and
+$\partial_j(\rho_\delta*f)=\rho_\delta*g$ pointwise.
+Weak derivatives use Definition~\ref{st:fourier:conventions}(5).
+Proved in Lemma~\ref{sc:fourier:density}(d).
+\item[(B15)] Let $X,Y$ be measurable spaces with measures $\mu,\nu$
+and $f:X\times Y\to\overline{\mathbb R}_+$.
+If $\nu$ is $s$-finite and $f$ is a.e.\ measurable for $\mu\otimes\nu$,
+\[
+ \int^- f\,d(\mu\otimes\nu)
+   =\int^-_X\left(\int^-_Y f(x,y)\,d\nu(y)\right)d\mu(x).
+\]
+If $\mu$ is also $s$-finite, this equals the integral in the reverse
+order. When $f$ is measurable for the product measurable structure,
+$x\mapsto\int^-_Y f(x,y)\,d\nu(y)$ is measurable if $\nu$ is $s$-finite,
+and $y\mapsto\int^-_X f(x,y)\,d\mu(x)$ is measurable if $\mu$ is
+$s$-finite.
+\par\noindent
+\mathlib{MeasureTheory.lintegral_prod},
+\mathlib{MeasureTheory.lintegral_prod_symm},\hfil\break
+\mathlib{Measurable.lintegral_prod_right},
+\mathlib{Measurable.lintegral_prod_left}.
+\item[(B16)] Let $(X,\mu)$ be a measured space, $F,G:\mathbb R\times
+X\to\mathbb R$, $t_0\in\mathbb R$ and $I$ a neighbourhood of $t_0$.
+Assume $F(t,\cdot)$ is a.e.\ strongly measurable for all $t$ in
+a neighbourhood of $t_0$, $F(t_0,\cdot)$ is integrable, and
+$G(t_0,\cdot)$ is a.e.\ strongly measurable. For $\mu$-a.e.\ $x$,
+assume for all $t\in I$ that $F(\cdot,x)$ has derivative $G(t,x)$
+at $t$. Assume also that $b:X\to\mathbb R$ is integrable and for
+$\mu$-a.e.\ $x$ one has $|G(t,x)|\le b(x)$ for all $t\in I$.
+Then $G(t_0,\cdot)$ is integrable and
+$t\mapsto\int F(t,x)\,d\mu(x)$ has derivative
+$\int G(t_0,x)\,d\mu(x)$ at $t_0$.
+\par\noindent
+\mathlib{hasDerivAt_integral_of_dominated_loc_of_deriv_le}.
+Measurable real-valued slices are a.e.\ strongly measurable by
+\mathlib{Measurable.aestronglyMeasurable}.
+Two derivatives of the same real function at the same point are
+equal by \mathlib{HasDerivAt.unique}.
+\item[(B17)] Let $\mu$ be a finite measure on a measurable space
+$X$, $E$ a normed additive commutative group, $f:X\to E$, and
+$p,q\in[0,\infty]$ with $p\le q$. If $f$ is a.e.\
+strongly measurable and has finite $q$-seminorm for $\mu$ (the
+$\operatorname{MemLp}(f,q,\mu)$ condition), then it has finite
+$p$-seminorm and is in $\operatorname{MemLp}(f,p,\mu)$.
+\mathlib{MeasureTheory.MemLp.mono_exponent}.
+In particular for $1\le q$, take $p=1$ and use
+\mathlib{MeasureTheory.memLp_one_iff_integrable} to get integrability.
+\item[(B18)] For an index equivalence $\pi:I\to J$, real normed spaces
+$E,F$, and a continuous multilinear map $A:E^I\to F$, reindexing gives
+the continuous multilinear map $E^J\to F$ whose value at
+$v:J\to E$ is $A(i\mapsto v(\pi(i)))$. In the slot permutation
+application $I=J=\operatorname{Fin}(d)$ for $d\in\mathbb N_0$.
+\mathlib{ContinuousMultilinearMap.domDomCongr},
+\mathlib{ContinuousMultilinearMap.domDomCongr_apply}.
+\item[(B19)] Let $E$ be a finite-dimensional real normed space with its
+Borel measurable structure and additive Haar measure $\mu$, let
+$d=\dim_{\mathbb R}E$, and give $P=E\setminus\{0\}$, the unit sphere
+$S$, and $R_+=(0,\infty)$ their subtype Borel structures.
+Write $\mu_P=\operatorname{comap}(\iota_P,\mu)$ and
+$dr_+=\operatorname{comap}(\iota_{R_+},dr)$ for the measures
+on the two subtypes, using their inclusions and real Borel volume $dr$.
+For either measurable subtype $A$, this convention gives
+$\operatorname{comap}(\iota_A,\lambda)(B)=\lambda(\iota_A(B))$
+on measurable $B\subset A$ by
+\mathlib{MeasurableEmbedding.subtypeVal} and
+\mathlib{MeasureTheory.Measure.comap_apply}.
+The polar homeomorphism $P\to S\times R_+$, with coordinates
+$(\|x\|^{-1}x,\|x\|)$, is measurable and its pushforward of
+$\mu_P$ is $\mu.\mathrm{toSphere}\otimes\nu$, where
+$\nu$ is $dr_+$ with density
+$r\mapsto\operatorname{ofReal}(r^{d-1})$. The subtraction in the
+exponent is on $\mathbb N$.
+\par\noindent
+\mathlib{MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd},
+\par\noindent
+\mathlib{MeasureTheory.Measure.volumeIoiPow},
+\mathlib{homeomorphUnitSphereProd_apply_fst_coe},
+\mathlib{homeomorphUnitSphereProd_apply_snd_coe}.
+The angular measure is finite and $\nu$ is $\sigma$-finite by
+\par\noindent
+{\small\mathlib{MeasureTheory.Measure.instIsFiniteMeasureElemSphereOfNatRealToSphere}},
+\par\noindent
+{\small\mathlib{MeasureTheory.Measure.instSigmaFiniteElemRealIoiOfNatVolumeIoiPow}}.
+\end{enumerate}
+\end{remark}
+\uses{Lemmas~\ref{st:xb-015:smooth-local-inverse},
+\ref{st:fm015-1:continuous-partials} and
+\ref{st:fm015-1:mollification} (Euclidean bridges).
+Definition~\ref{st:fourier:conventions}(5),(6) (weak derivatives and
+mollifiers). Lemma~\ref{sc:fourier:density}(d) (interior smoothing).}
+
+\begin{lemma}[Local inverse on open Euclidean neighbourhoods]
+\label{st:xb-015:smooth-local-inverse}
+Let $n\in\mathbb N$, $1\le k\le\infty$, $U\subset\mathbb R^n$ be open,
+$f:U\to\mathbb R^n$ be $C^k$ and $a\in U$. If $Df(a)$ is
+injective, there are open $W\subset U$ and $V\subset\mathbb R^n$
+with $a\in W$ and $f(a)\in V$ such that $f|_W:W\to V$ is
+bijective and its inverse is $C^k$ on $V$.
+\end{lemma}
+\uses{\mathlib{FiniteDimensional.completeSpace} (Euclidean completeness).\par\noindent
+\mathlib{LinearEquiv.ofInjectiveEndo} and
+\mathlib{LinearEquiv.toContinuousLinearEquiv} (bundling the derivative).\par\noindent
+\mathlib{Mathlib.Analysis.Calculus.ContDiff.Defs} (pointwise
+smoothness and continuity of the derivative on an open set).\par\noindent
+\mathlib{ContinuousLinearMap.isOpen_injective} (openness of injectivity).\par\noindent
+\mathlib{Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff}
+(the local homeomorphism and its source).\par\noindent
+\mathlib{Mathlib.Topology.OpenPartialHomeomorph.Basic}
+(open image inside the source).\par\noindent
+\mathlib{Mathlib.Topology.OpenPartialHomeomorph.Defs}
+(image membership and the inverse identity).\par\noindent
+\mathlib{OpenPartialHomeomorph.contDiffAt_symm}
+(smoothness of the inverse at a point of the target).}
+\begin{proof}
+Extend $f$ by zero outside $U$ to a total map $\bar f$.
+At every $x\in U$, its germ is that of $f$ since $U$ is open.
+Thus $\bar f$ is $C^k$ at every $x\in U$ by
+\mathlib{IsOpen.contDiffOn_iff}. As $k\ge1$, it is differentiable
+at each such $x$ by \mathlib{ContDiffAt.differentiableAt}. Put
+$A_x=D\bar f(x)$. By \mathlib{ContDiffOn.continuousOn_fderiv_of_isOpen}
+and the hypotheses on $U,k$, the map $x\mapsto A_x$ is continuous
+on $U$. The set of injective continuous linear endomorphisms of
+$\mathbb R^n$ is open by \mathlib{ContinuousLinearMap.isOpen_injective},
+since the domain is finite dimensional and $\mathbb R$ is complete.
+Its preimage in $U$ is therefore open in $U$, hence open in $\mathbb R^n$.
+Call this open set $U_0$. It contains $a$ by the hypothesis on $Df(a)$.
+For every $x\in U_0$ the linear map $A_x$ is injective on the
+finite-dimensional space $\mathbb R^n$. Applying
+\mathlib{LinearEquiv.ofInjectiveEndo} to its underlying linear map
+and then \mathlib{LinearEquiv.toContinuousLinearEquiv} gives a
+continuous linear equivalence with underlying map $A_x$.
+
+The Euclidean source is complete by \mathlib{FiniteDimensional.completeSpace}.
+At $a$ use $\bar f$, its $C^k$ germ, the continuous linear equivalence
+just obtained with underlying derivative $A_a$, and $k\ne0$ in
+\mathlib{ContDiffAt.toOpenPartialHomeomorph}. The result $e$ has open
+source containing $a$ and forward map $\bar f$ by
+\par\noindent
+\mathlib{ContDiffAt.mem_toOpenPartialHomeomorph_source},
+\mathlib{ContDiffAt.toOpenPartialHomeomorph_coe}.
+Set $W=e.\mathrm{source}\cap U_0$ and $V=e(W)$. The set $W$
+is open, contains $a$, and lies in the source of $e$, so $V$
+is open by \mathlib{OpenPartialHomeomorph.isOpen_image_of_subset_source}.
+It contains $f(a)$ because $a\in W$. For $x\in W$ the identity
+$e^{-1}(e(x))=x$ is \mathlib{OpenPartialHomeomorph.left_inv},
+with $x$ in the source. It implies injectivity on $W$.
+Surjectivity of $e|_W=f|_W$ onto $V$ holds by the definition of $V$.
+For each $y\in V$, take $x\in W$ with $y=e(x)$.
+Then $x=e^{-1}(y)$ by the same identity and $y\in e.\mathrm{target}$
+by \mathlib{OpenPartialHomeomorph.map_source}.
+The forward map $\bar f$ is $C^k$ at $x$, and its derivative
+$A_x$ is the underlying map of the continuous linear equivalence
+constructed on $U_0$. Apply
+\mathlib{OpenPartialHomeomorph.contDiffAt_symm} at $y$ with this
+derivative and the same complete source. It gives $C^k$ regularity
+of $e^{-1}$ at $y$. Since this holds for every $y\in V$, the
+open-set characterization \mathlib{IsOpen.contDiffOn_iff} gives
+$C^k$ regularity on $V$, including when $k=\infty$.
+\end{proof}
+
+\begin{lemma}[Continuous coordinate partials]\label{st:fm015-1:continuous-partials}
+Let $G\subset\mathbb R^n$ be open, $F$ a finite-dimensional real normed
+space and $u:G\to F$. Suppose that each coordinate derivative
+$p_j(x)=\partial_j u(x)$ exists everywhere on $G$ and is continuous.
+Then $u$ is $C^1$ with $Du(x)h=\sum_{j=1}^n h_jp_j(x)$.
+\end{lemma}
+\uses{\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt}
+(the fundamental theorem of calculus on each coordinate segment).}
+\begin{proof}
+For $n=0$, the domain is empty or a singleton and the derivative is the
+unique zero linear map. For $n>0$ and $x\in G$, choose $r>0$ with
+$B(x,r)\subset G$. For $|h|<r$, put $x_j=x+\sum_{i\le j}h_i e_i$
+and $x_0=x$. Each segment $x_{j-1}+t h_j e_j$, $0\le t\le1$, stays
+within distance $|h|$ of $x$. Its $u$-image has continuous derivative
+$h_j p_j(x_{j-1}+t h_j e_j)$ by the definition of the coordinate
+derivative and one-dimensional reparametrization. The fundamental
+theorem componentwise, followed by telescoping, gives
+\[
+ u(x+h)-u(x)-\sum_j h_jp_j(x)
+ =\sum_j h_j\int_0^1
+       [p_j(x_{j-1}+t h_j e_j)-p_j(x)]\,dt .
+\]
+For any $\eta>0$, continuity of the finitely many $p_j$ makes the norm
+of the bracket at most $\eta/\sqrt n$ for all these segments when
+$|h|$ is sufficiently small. Since $\sum_j|h_j|\le\sqrt n|h|$,
+the error is at most $\eta|h|$. This proves the claimed Fr\'echet
+derivative, and the same finite sum bound on its operator norm
+difference at $x,y$ proves continuity of the derivative.
+\end{proof}
+
+\begin{lemma}[Mollification of Euclidean weak derivatives]
+\label{st:fm015-1:mollification}
+Let $n\ge1$, $F$ be a finite-dimensional real normed space,
+$1\le p<\infty$, $f\in L^p(\mathbb R^n;F)$ and
+$\eta\in C_c^\infty(\mathbb R^n)$ be nonnegative of integral one
+with support contained in $B_1$.
+Put $\eta_\varepsilon(x)=\varepsilon^{-n}\eta(x/\varepsilon)$
+for $\varepsilon>0$. The convolution is the pointwise Bochner
+integral using any Borel representative of $f$. It is smooth and
+$\|\eta_\varepsilon*f-f\|_p\to0$. For every multi-index
+$\alpha\in\mathbb N_0^n$ and $g\in L^p(\mathbb R^n;F)$ with
+$D^\alpha f=g$ weakly, $D^\alpha(\eta_\varepsilon*f)
+=\eta_\varepsilon*g$ everywhere.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions}(1),(2),(5),(6)
+(Bochner classes, weak tests and mollifiers);
+Lemma~\ref{sc:fourier:density}(c),(d) (differentiation and strong
+convergence of convolution);
+\mathlib{Mathlib.Analysis.Normed.Module.FiniteDimension}
+(continuity of finite-dimensional linear maps);
+\mathlib{ContinuousLinearMap.integral_comp_comm}
+(integration commutes with continuous linear maps).}
+\begin{proof}
+Choose a linear coordinate isomorphism $T:F\to\mathbb R^{\dim F}$.
+Both $T,T^{-1}$ are continuous by finite dimensionality, so the two
+norms bound one another by fixed positive factors. Continuous linear
+maps commute with the finite-dimensional Bochner integral by
+\mathlib{ContinuousLinearMap.integral_comp_comm},
+and with differentiation by the difference quotient. Thus it suffices to
+work with the real inner-product target $\mathbb R^{\dim F}$.
+The images of $f,g$ are in the stated Euclidean $L^p$ spaces by
+boundedness of $T$, and the weak equation passes to their images
+by commuting $T$ with its two test integrals.
+Both $f,g$ are locally integrable by a.e.\ strong measurability
+and $u\le1+u^p$ for real $u\ge0$
+and $p\ge1$, by considering $u\le1$ and $u>1$. Apply this to
+$u=|f|$ and $u=|g|$ on each compact set of finite Borel volume.
+For each fixed $x$ the integrands in the convolution vanish
+outside $x+\overline B_\varepsilon$ and their norms are bounded
+there by a constant times $|f|$ or $|g|$. Changing representatives
+changes the integrands only on a Lebesgue null set for every $x$.
+The pair $(\eta,1)$ is a mollifier in
+Definition~\ref{st:fourier:conventions}(6), and $\varepsilon>0$.
+Apply Lemma~\ref{sc:fourier:density}(c) in dimension $n$ on
+$\mathbb R^n$ to get the smooth representative, the differentiated
+kernel formula and norm convergence. The support used in (c)
+is the essential support of the input class.
+For a first derivative, item (d) with $\Omega=\mathbb R^n$
+gives the claimed identity on all of $\mathbb R^n$, since
+the distance to the empty complement is infinite.
+For the other multi-indices $\alpha$, the fixed-$x$ function
+$y\mapsto\eta_\varepsilon(x-y)$ is a real smooth test with compact
+support in $x+\overline B_\varepsilon$.
+With the two factors $(-1)^{|\alpha|}$ cancelling, the weak
+derivative identity gives
+\[
+ \int g(y)\eta_\varepsilon(x-y)\,dy
+ =(-1)^{|\alpha|}\int f(y)D_y^\alpha\eta_\varepsilon(x-y)\,dy
+ =\int f(y)(D^\alpha\eta_\varepsilon)(x-y)\,dy .
+\]
+These integrals are finite by local $L^1$ and boundedness of the
+fixed kernel derivatives. The last integral is the claimed
+classical derivative. Apply $T^{-1}$ and its norm bound to recover
+the pointwise identities and norm convergence in $F$.
+\end{proof}
+
+\begin{definition}[Unit sphere, tangent tensors, connection, measure, orientation]\label{st:sphere-a:setting}
+\begin{enumerate}
+\item[(1)] $S^2:=\{x\in\mathbb R^3:|x|=1\}$. $\langle\cdot,\cdot\rangle$, $\times$ and $\det$ are the Euclidean scalar product, the cross product and the determinant of $\mathbb R^3$, and $e_1,e_2,e_3$ is its standard basis.
+Write $O(3)=\{R\in\mathbb R^{3\times3}:R^TR=I\}$ and
+$SO(3)=\{R\in O(3):\det R=1\}$. For $x\in S^2$, $T_xS^2:=x^\perp$ and $P_x:=I-x\otimes x$ is the orthogonal projection onto $T_xS^2$. All functions, tensors and vector spaces are real.
+\item[(2)] Tangent tensors. For $q\in\mathbb N_0$ and $x\in S^2$, $\mathcal T^q_x$ is the space of $q$-linear forms $U$ on $\mathbb R^3$ with $U(v_1,\dots,v_q)=U(P_xv_1,\dots,P_xv_q)$ ($\mathcal T^0_x:=\mathbb R$), with
+\[
+ \langle U,W\rangle:=\sum_{i_1,\dots,i_q=1}^3U(e_{i_1},\dots,e_{i_q})\,W(e_{i_1},\dots,e_{i_q}),
+ \qquad |U|:=\langle U,U\rangle^{1/2}.
+\]
+For an orthonormal basis $(\tau_1,\tau_2)$ of $T_xS^2$ write $U_{a_1\cdots a_q}:=U(\tau_{a_1},\dots,\tau_{a_q})$, $a_i\in\{1,2\}$; then $\langle U,W\rangle=\sum_{a_1,\dots,a_q}U_{a_1\cdots a_q}W_{a_1\cdots a_q}$ (full contraction with $g_{ab}=\delta_{ab}$). In all component formulas the indices refer to such a basis, upper and lower indices coincide, and repeated indices are summed unless a sum over those indices
+is displayed explicitly. $\mathcal T^2_{0,x}$ is the space of $V\in\mathcal T^2_x$ with $V_{ab}=V_{ba}$ and $V_{aa}=0$; if $V_{11}=-V_{22}=a$ and $V_{12}=V_{21}=b$, then $|V|^2=2a^2+2b^2$ (each off-diagonal component is counted twice). A one-form $u\in\mathcal T^1_x$ is identified with the vector $u^\sharp\in T_xS^2$, $u(v)=\langle u^\sharp,v\rangle$. $g_x(v,w):=\langle P_xv,P_xw\rangle$.
+\item[(3)] Smooth fields. A $q$-tensor field is a map $U:x\mapsto U_x\in\mathcal T^q_x$ on $S^2$.
+For $k\in\mathbb N_0\cup\{\infty\}$ it is $C^k$ if it has a $C^k$
+extension $\widetilde U$ to an open $O\supset S^2$ with values in the
+ambient space of $q$-linear forms. Smooth means $C^\infty$. $C^\infty(\mathcal T^q)$ and $C^\infty(\mathcal T^2_0)$ are the smooth fields with values in $\mathcal T^q_x$, resp.\ $\mathcal T^2_{0,x}$; $C^\infty(S^2):=C^\infty(\mathcal T^0)$; smooth tangent vector fields are identified with $C^\infty(\mathcal T^1)$. For a $C^1$ field, $x\in S^2$ and $v\in T_xS^2$, $D_vU:=D\widetilde U(x)v$; it equals $\frac{d}{dt}\big|_{t=0}U_{\gamma(t)}$ for $\gamma(t):=\cos(t|v|)x+\sin(t|v|)v/|v|$ for $v\ne0$, and $\gamma(t)=x$ for $v=0$. In each case
+$|\gamma(t)|=1$ and $\gamma'(0)=v$, so the derivative does not
+depend on $\widetilde U$. For a relatively open set $W\subset S^2$, fields on $W$, the $C^k$ condition on $W$ (with an open $O\subset\mathbb R^3$, $O\cap S^2=W$) and the operators of (4), (5), (8), (9) on $W$ are defined in the same way.
+\item[(4)] Connection. For a $C^1$ field $U$ of rank $q$,
+\[
+ (\nabla U)_x(v_0,v_1,\dots,v_q):=(D_{P_xv_0}U)(P_xv_1,\dots,P_xv_q),
+\]
+Set $\nabla_vU=(\nabla U)(v,\cdot,\dots,\cdot)$ and
+$\nabla^0U=U$. For $k\in\mathbb N_0$ and $U$ of class $C^{k+1}$,
+set $\nabla^{k+1}U=\nabla(\nabla^kU)$.
+In this recursion the connection formula applied to a $C^{k+1}$
+extension and the polynomial $P$ yields a $C^k$ extension of $\nabla U$.
+For $U$ of class $C^2$ write
+$\nabla_a\nabla_bU_{c_1\cdots c_q}=(\nabla^2U)_{abc_1\cdots c_q}$.
+For $C^1$ scalars $f$ put $df=\nabla f$. For $C^1$ tangent vector
+fields, $\nabla_XY=P_xD_XY$.
+\item[(5)] Trace, divergence, Laplacian. For $T\in\mathcal T^{q+2}_x$, $(\operatorname{tr}T)(v_1,\dots,v_q):=T(\tau_a,\tau_a,v_1,\dots,v_q)=\sum_{i=1}^3T(e_i,e_i,v_1,\dots,v_q)$. For $q\ge1$ and a $C^1$ field $U$ of rank $q$, $\operatorname{div}U:=\operatorname{tr}\nabla U$, i.e.\ $(\operatorname{div}U)_{b_2\cdots b_q}=\nabla_aU_{ab_2\cdots b_q}$; for a $C^2$ field $U$ of any rank, $\Delta U:=\operatorname{tr}\nabla^2U=\nabla_a\nabla_aU$ (scalar and rough Laplacian, with the same sign).
+\item[(6)] Measure and norms. Give $S^2$ the subspace topology and its
+Borel $\sigma$-algebra. Let
+$\Phi(\theta,\varphi)=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,
+\cos\theta)$, so $|\Phi|^2=1$ by the two trigonometric square identities.
+Let $Q=(0,\pi)\times(0,2\pi)$ and $m_Q$ be Borel planar volume
+restricted to $Q$, considered as a measure on $\mathbb R^2$.
+Put $w(\theta,\varphi)=\max(0,\sin\theta)$ and define
+$\sigma=\Phi_* (w m_Q)$, with $w m_Q$ the measure with density
+$w$ relative to $m_Q$.
+For $1\le p<\infty$, $L^p(\mathcal T^q)$ is the subspace of
+Bochner $L^p(\sigma)$ with values in the ambient space of
+$q$-linear forms for which the value belongs to $\mathcal T^q_x$
+for $\sigma$-a.e.\ $x$. Use Borel representatives modulo
+$\sigma$-a.e.\ equality. Define $L^p(\mathcal T^2_0)$ by replacing
+the fibre by $\mathcal T^2_{0,x}$. In both spaces the norm is
+$(\int_{S^2}|U|^p\,d\sigma)^{1/p}$, using the full contraction
+from (2). Write $L^p(S^2)=L^p(\mathcal T^0)$.
+For $p=2$, $(U,W)=\int_{S^2}\langle U,W\rangle\,d\sigma$ and
+$\|U\|_2^2=(U,U)$. On pairs of scalars the pairing is
+$((f_1,g_1),(f_2,g_2))=(f_1,f_2)+(g_1,g_2)$, with its induced norm.
+\item[(7)] Orientation. $\epsilon_x(u,v):=\det(x,u,v)=\langle x,u\times v\rangle$ for $u,v\in\mathbb R^3$, i.e.\ $\epsilon_x(u,v)=\det(N,u,v)$ with the outward unit normal $N(x)=x$; $\epsilon\in C^\infty(\mathcal T^2)$. An orthonormal basis $(\tau_1,\tau_2)$ of $T_xS^2$ is oriented if $\epsilon_{12}=1$, equivalently $\tau_1\times\tau_2=x$; for example $(\partial_\theta\Phi,(\sin\theta)^{-1}\partial_\varphi\Phi)$ at $\Phi(\theta,\varphi)$, $(\theta,\varphi)\in Q$.
+\item[(8)] For $u\in\mathcal T^1_x$ and $V\in\mathcal T^2_{0,x}$: $(Ju)(v):=u(x\times v)$ and $(JV)(v,w):=V(x\times v,w)$; in an oriented orthonormal basis $(Ju)_a=\epsilon_{ab}u_b$ and $(JV)_{ab}=\epsilon_{ac}V_{cb}$.
+\item[(9)] Hodge operators. For $X\in C^\infty(\mathcal T^1)$ and $V\in C^\infty(\mathcal T^2_0)$:
+\[
+ \operatorname{curl}X:=\epsilon_{ab}\nabla_aX_b,\qquad
+ D_1X:=(\operatorname{div}X,\operatorname{curl}X),\qquad
+ (D_2V)_b:=(\operatorname{div}V)_b=\nabla_aV_{ab}.
+\]
+\end{enumerate}
+\end{definition}
+\uses{\mathlib{Mathlib.MeasureTheory.Measure.Map} and
+\mathlib{Mathlib.MeasureTheory.Measure.WithDensity}
+(pushforward of a Borel measure with a nonnegative density);
+\mathlib{MeasureTheory.L2.inner_def} (Bochner $L^2$ inner product);
+\mathlib{Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable}
+(choice of a strongly measurable representative).}
+\begin{proof}[Component conventions and representatives]
+For any two ambient $q$-linear forms $U,W$ and any ambient
+orthonormal basis $(b_j)_{j=1}^3$, write
+$b_j=\sum_i O_{ij}e_i$. Expanding both evaluations in the component
+sum with the $b_j$ basis, the sum for each slot contracts a factor
+$\sum_j O_{ij}O_{i'j}=\delta_{ii'}$. Thus the component sum is
+independent of the ambient orthonormal basis. In the basis
+$(\tau_1,\tau_2,x)$ the terms with a normal slot vanish for tangent
+forms, giving the tangent contraction. With the same expansion
+in the two trace slots, the ambient trace is basis independent
+and equals the tangent trace for tangent forms. The case $q=0$
+uses the single empty multi-index and ordinary real multiplication.
+For an oriented tangent basis, $x\times\tau_1=\tau_2$ and
+$x\times\tau_2=-\tau_1$, by the determinant formula in (7).
+Insertion into the definitions in (8) gives the displayed components.
+In particular insertion in the first slot of
+$\left(\begin{smallmatrix}a&b\\b&-a\end{smallmatrix}\right)$ gives
+$\left(\begin{smallmatrix}b&-a\\-a&-b\end{smallmatrix}\right)$,
+so the result is in the declared tracefree symmetric fibre.
+For an $L^p$ class, its a.e.\ strongly measurable representative
+agrees a.e.\ with a strongly measurable map by the cited
+strong-measurability module. The latter is Borel for the
+finite-dimensional target and has the same fibre property a.e.
+\end{proof}
+
+\begin{lemma}[Angular parametrization and its slit]
+\label{st:fd015-1:angular}
+Use $S^2,Q,\Phi,g$ of Definition~\ref{st:sphere-a:setting} and put
+$M=\{x\in S^2:x_2=0,\ x_1\ge0\}$. Then $\Phi|_Q$ is injective,
+$\Phi(Q)=S^2\setminus M$, and on $Q$ its Gram matrix is
+$\operatorname{diag}(1,\sin^2\theta)$ with positive area density
+$\sin\theta$. Moreover $\Phi(Q)$ is dense in $S^2$.
+\end{lemma}
+\uses{Definition~\ref{st:sphere-a:setting}(1),(6) (sphere and angles);
+\par\noindent \mathlib{Real.hasDerivAt_sin}, \mathlib{Real.hasDerivAt_cos},
+\mathlib{HasDerivAt.mul}, \mathlib{Real.sin_sq_add_cos_sq};
+\par\noindent \mathlib{Real.arccos_pos}, \mathlib{Real.arccos_lt_pi},
+\mathlib{Real.arccos_nonneg}, \mathlib{Real.arccos_le_pi};
+\par\noindent \mathlib{Real.cos_arccos}, \mathlib{Real.sin_arccos},
+\mathlib{Real.strictAntiOn_cos}, \mathlib{Real.sin_pi};
+\par\noindent \mathlib{Real.pi_pos}, \mathlib{Real.sin_pos_of_pos_of_lt_pi},
+\mathlib{Real.sin_two_pi_sub}, \mathlib{Real.cos_two_pi_sub}.}
+\begin{proof}
+Differentiation of each factor gives
+\[
+ \begin{aligned}
+ \Phi_\theta&=(\cos\theta\cos\varphi,\cos\theta\sin\varphi,-\sin\theta),\\
+ \Phi_\varphi&=(-\sin\theta\sin\varphi,\sin\theta\cos\varphi,0).
+ \end{aligned}
+\]
+Their squared lengths are $\cos^2\theta+\sin^2\theta=1$ and
+$\sin^2\theta(\sin^2\varphi+\cos^2\varphi)=\sin^2\theta$.
+Their dot product is $\sin\theta\cos\theta(-\cos\varphi\sin\varphi
++\sin\varphi\cos\varphi)=0$. Since $0<\theta<\pi$, the sine is positive.
+For $x\in S^2$ with $|x_3|<1$, put $\theta=\arccos x_3$ and
+$(a,b)=(x_1,x_2)/\sin\theta$. The inverse cosine identities give
+$\theta\in(0,\pi)$, $\cos\theta=x_3$ and $a^2+b^2=1$.
+If $b\ne0$, then $-1<a<1$, $t=\arccos a\in(0,\pi)$ and
+$\sin t=\sqrt{1-a^2}=|b|$. Take $\varphi=t$ for $b>0$ and
+$\varphi=2\pi-t$ for $b<0$, using the two $2\pi-t$ identities.
+For $(a,b)=(-1,0)$ take $\varphi=\pi$.
+On the two open longitude halves the sines have opposite strict signs
+and cosine is injective on each, by strict decrease on $[0,\pi]$
+and reflection. The only longitude in the interval with zero sine
+is $\pi$. Consequently the angles are unique, $(1,0)$ is excluded,
+and the poles are excluded by $\theta\in(0,\pi)$. This gives the slit $M$.
+For $y\in M$ take $\theta_0=\arccos y_3\in[0,\pi]$. Since
+$y_1=\sqrt{1-y_3^2}$ and $y_2=0$, $y=\Phi(\theta_0,0)$.
+For $n\ge1$, the angles
+$((1-1/n)\theta_0+\pi/(2n),1/n)$ belong to $Q$ and tend to
+$(\theta_0,0)$, so their images tend to $y$ by continuity.
+\end{proof}
+
+\begin{lemma}[Integrals in angular coordinates]
+\label{st:fd015-1:angular-integrals}
+Use $\Phi,Q,m_Q,\sigma$ of Definition~\ref{st:sphere-a:setting}(6).
+Write $\int^-$ for the extended nonnegative integral and
+$\operatorname{ofReal}$ for the coercion of a nonnegative real to $[0,\infty]$.
+For Borel $f:S^2\to[0,\infty]$ its extended integral is
+\[
+ \int_{S^2}^- f\,d\sigma
+   =\int_Q^-\operatorname{ofReal}(\sin\theta)
+                       f(\Phi(\theta,\varphi))\,d\theta\,d\varphi.
+\]
+For a real $\sigma$-integrable $f$, the integrand
+$\sin\theta(f\circ\Phi)$ on $Q$ is integrable there and its real
+integral is $\int f\,d\sigma$.
+For every Borel $A\subset S^2$, $\sigma(A)$ equals the weighted
+indicator integral, and $\sigma(S^2\setminus\Phi(Q))=0$.
+\end{lemma}
+\uses{Definition~\ref{st:sphere-a:setting}(6) (pushforward and density);
+Lemma~\ref{st:fd015-1:angular} (Borel slit, positive sine);
+\par\noindent \mathlib{MeasureTheory.lintegral_map},
+\par\noindent
+\mathlib{MeasureTheory.lintegral_withDensity_eq_lintegral_mul};
+\par\noindent \mathlib{MeasureTheory.integrable_map_measure},
+\mathlib{MeasureTheory.integral_map};
+\par\noindent
+\mathlib{MeasureTheory.integrable_withDensity_iff_integrable_smul},
+\par\noindent \mathlib{integral_withDensity_eq_integral_smul},
+\mathlib{MeasureTheory.lintegral_indicator}.}
+\begin{proof}
+Write $w_+:\mathbb R^2\to\mathbb R_{\ge0}$ for $\max(0,\sin\theta)$,
+$\nu=m_Q.\mathrm{withDensity}(\uparrow w_+)$.
+Both $w_+$ and $\Phi$ are continuous and Borel. For Borel extended
+$f$, the pushforward formula with $\Phi,\nu$ followed by the density
+formula with $\uparrow w_+$ and the Borel $f\circ\Phi$ gives
+\[
+ \int_{S^2}^- f\,d\sigma=\int_{\mathbb R^2}^-f\circ\Phi\,d\nu
+   =\int_{\mathbb R^2}^- (\uparrow w_+) (f\circ\Phi)\,dm_Q.
+\]
+On $Q$, $w_+=\sin\theta$. For real integrable $f$ its integrability
+supplies a.e. strong measurability for $\Phi_*\nu$.
+The map integrability equivalence yields $f\circ\Phi\in L^1(\nu)$.
+The integrable density equivalence applied to $w_+$ and $f\circ\Phi$
+yields $w_+(f\circ\Phi)\in L^1(m_Q)$. The real pushforward and
+Bochner density integral formulas give the same displayed chain with
+real integrals. These two uses of the density formulas use the finite
+nonnegative density $w_+$ coerced from $\mathbb R_{\ge0}$.
+Taking $f=\mathbf 1_A$ in the extended formula gives the claimed
+measure by the indicator identity. The complement of $\Phi(Q)$ is
+closed by Lemma~\ref{st:fd015-1:angular}, and its indicator pulled back
+to $Q$ is identically zero.
+\end{proof}
+
+\begin{lemma}[Mass and full support of the angular measure]
+\label{st:fd015-1:full-support}
+The Borel measure $\sigma$ of Definition~\ref{st:sphere-a:setting}(6)
+has mass $4\pi$. Every nonempty relatively open subset of $S^2$
+has positive $\sigma$-measure. For any finite-dimensional real
+normed space $E$, continuous $F_1,F_2:S^2\to E$ that are equal
+$\sigma$-a.e. coincide everywhere.
+\end{lemma}
+\uses{Lemma~\ref{st:fd015-1:angular-integrals} (indicator formula)
+and Lemma~\ref{st:fd015-1:angular} (density and positivity);
+Lemma~\ref{st:fm004-1:product-volume} (planar product volume);
+\par\noindent \mathlib{MeasureTheory.Measure.prod_restrict},
+\mathlib{MeasureTheory.Measure.prod_prod}, \mathlib{Real.volume_Ioo};
+\par\noindent \mathlib{MeasureTheory.Integrable.of_bound},
+\mathlib{MeasureTheory.integral_prod}, \mathlib{Real.abs_sin_le_one};
+\par\noindent \mathlib{MeasureTheory.ofReal_integral_eq_lintegral_ofReal};
+\par\noindent \mathlib{MeasureTheory.setIntegral_const},
+\mathlib{MeasureTheory.integral_const_mul};
+\par\noindent \mathlib{Real.volume_singleton};
+\par\noindent \mathlib{intervalIntegral.integral_of_le},
+\mathlib{MeasureTheory.setIntegral_congr_set};
+\par\noindent \mathlib{integral_sin}, \mathlib{Real.cos_zero},
+\mathlib{Real.cos_pi};
+\par\noindent \mathlib{MeasureTheory.lintegral_mono};
+\par\noindent {\small\mathlib{MeasureTheory.lintegral_indicator_const}}.}
+\begin{proof}
+With $a=b=1$ in the product volume lemma, planar volume is the
+product of two real volumes. The rectangle restriction theorem applies
+since each real volume is $\sigma$-finite (the intervals $(-n,n)$
+cover $\mathbb R$ and have mass $2n$). Thus $m_Q$ is the product of
+the restrictions to $(0,\pi)$ and $(0,2\pi)$, of finite masses
+$\pi,2\pi$ by the interval volume formula. The weighted integrand for
+the sphere indicator is Borel and between $0$ and $1$ a.e.\ for this
+finite product, so the bounded-integrand theorem gives integrability.
+The nonnegative real-to-extended integral formula identifies the
+coercion of its real integral with the indicator formula.
+Fubini with these two finite measures and the constant integral in
+the second variable give, using real values for the finite mass,
+\[
+ \sigma(S^2)=2\pi\int_{(0,\pi)}\sin\theta\,d\theta
+ =2\pi\int_0^\pi\sin\theta\,d\theta
+ =2\pi(\cos0-\cos\pi)=4\pi.
+\]
+The middle equality uses $0\le\pi$ and a.e. equality of $(0,\pi]$
+and $(0,\pi)$, since $\{\pi\}$ is null.
+For $W$ relatively open and nonempty, density of $\Phi(Q)$ gives
+$z_0=(\theta_0,\varphi_0)\in Q\cap\Phi^{-1}(W)$. By continuity of
+sine and positivity at $\theta_0$, the open set
+$Q\cap\Phi^{-1}(W)\cap\{\sin\theta>\sin\theta_0/2\}$ contains a
+ball about $z_0$, hence an open rectangle of positive side lengths.
+The product of its interval volumes is positive. The weighted
+indicator dominates the rectangle indicator times $\sin\theta_0/2$.
+Monotonicity and the integral of a constant on the rectangle give
+$\sigma(W)\ge(\sin\theta_0/2)\operatorname{vol}(\text{rectangle})>0$.
+The disagreement set of $F_1,F_2$ is relatively open by continuity
+of $x\mapsto|F_1(x)-F_2(x)|$ and is null by hypothesis. Thus it is empty.
+\end{proof}
+
+\begin{lemma}[Inverse of an injective sphere parametrization]
+\label{st:fd015-1:chart-inverse}
+Let $1\le k\le\infty$, $G\subset\mathbb R^2$ be open, and
+$\psi:G\to S^2$ be injective with $C^k$ ambient components and
+injective derivative. Then $\psi(G)$ is relatively open, and near
+each $x\in\psi(G)$ the inverse is the restriction to the sphere of a
+$C^k$ map defined on an ambient open neighbourhood of $x$.
+\end{lemma}
+\uses{Definition~\ref{st:sphere-a:setting}(1) (tangent plane);
+Lemma~\ref{st:xb-015:smooth-local-inverse} (planar local inverse);
+\mathlib{Real.contDiffAt_sqrt} (smooth square root at positive arguments).}
+\begin{proof}
+At $y\in G$, put $x=\psi(y)$ and choose $j$ with $x_j\ne0$.
+Differentiating $\langle\psi,\psi\rangle=1$ gives $2x\cdot D\psi(y)v=0$
+for every $v$. Both $\operatorname{im}D\psi(y)$ and $x^\perp$ have
+dimension two, hence are equal. Coordinate deletion $P_j$ on the
+hemisphere $H=\{z\in S^2:z_j x_j>0\}$ has inverse obtained by inserting
+$\operatorname{sgn}(x_j)\sqrt{1-|b|^2}$ in the deleted slot for $|b|<1$.
+It is smooth because $1-|b|^2>0$. Deletion is injective on $x^\perp$:
+if $v=t e_j\in x^\perp$, then $t x_j=0$, giving $v=0$.
+Thus $D(P_j\psi)(y)=P_jD\psi(y)$ is an isomorphism between planes.
+The local inverse lemma applied to $P_j\psi$ on the open
+$\psi^{-1}(H)$ gives open $U\ni y$ and $V\ni P_j x$ with a $C^k$
+inverse $b:V\to U$. Its image chart is
+$\psi(U)=H\cap P_j^{-1}(V)$, since points in $H$ with equal deleted
+coordinates coincide. This is relatively open. The local inverse
+on it is $b\circ P_j$, defined and $C^k$ on the ambient open
+$P_j^{-1}(V)\cap\{z:z_j x_j>0\}$. By injectivity all local inverses
+agree with the set inverse. Their images cover $\psi(G)$.
+\end{proof}
+
+\begin{lemma}[Null set of a regular planar level]
+\label{st:fd015-1:regular-level-null}
+Let $G\subset\mathbb R^2$ be open and $h:G\to\mathbb R$ be $C^1$
+with $Dh(y)\ne0$ whenever $h(y)=0$. Then $h^{-1}(\{0\})$ is
+Borel in $\mathbb R^2$ and has planar Lebesgue measure zero.
+\end{lemma}
+\uses{Lemma~\ref{st:xb-015:smooth-local-inverse} (local inverse);
+Lemma~\ref{st:fm004-1:product-volume} (product volume);
+\par\noindent \mathlib{TopologicalSpace.isOpen_iUnion_countable};
+\par\noindent \mathlib{MeasureTheory.Measure.measurePreserving_swap};
+\par\noindent \mathlib{MeasureTheory.lintegral_prod},
+\mathlib{MeasureTheory.lintegral_indicator};
+\par\noindent \mathlib{Real.volume_singleton},
+\mathlib{MeasureTheory.measure_iUnion_null}.}
+\begin{proof}
+The zero set is relatively closed in the open set $G$, so Borel.
+Fix one of its points $y$. Choose $j$ with $\partial_j h(y)\ne0$
+and let $i$ be the other coordinate. Then $T(z)=(z_i,h(z))$
+has derivative determinant $\pm\partial_j h(y)\ne0$ and is $C^1$
+on $G$. Its local inverse on an open neighbourhood of $(y_i,0)$
+exists by Lemma~\ref{st:xb-015:smooth-local-inverse}. Restrict the
+inverse to an open rectangle $I\times J$ in that neighbourhood,
+with $(y_i,0)\in I\times J$. In its open preimage neighbourhood,
+the zeros have $i$-coordinate $u\in I$ and $j$-coordinate
+$(T^{-1}(u,0))_j$, a continuous function of $u$. This local zero
+set is Borel. For each fixed $i$-coordinate the section in the
+other coordinate is either empty or a singleton, of measure zero.
+The two-dimensional product identification applies in order $(i,j)$:
+when $i=2$, apply the measure-preserving swap to the two
+$\sigma$-finite real volumes. The indicator is measurable and
+Tonelli applies with $\sigma$-finite real volume in the inner
+coordinate. Its inner integral vanishes for every $u$, so the local
+zero set is null. The countable-union theorem for open sets applies
+to these neighbourhoods in second-countable $\mathbb R^2$.
+The selected neighbourhoods still cover the zero set, which is
+therefore a countable union of null local zero sets.
+\end{proof}
+
+\begin{lemma}[Area formula in a sphere chart]
+\label{st:fd015-1:chart-area}
+Let $G\subset\mathbb R^2$ be open and $\psi:G\to S^2$ injective with
+$C^1$ ambient components and injective derivative. Set
+$g^\psi_{ab}=\langle\partial_a\psi,\partial_b\psi\rangle$.
+If a Borel $f:S^2\to[0,\infty]$ vanishes outside $\psi(G)$, then
+\[
+ \int_{S^2}^- f\,d\sigma
+ =\int_G^- f(\psi(y))\operatorname{ofReal}\sqrt{\det g^\psi(y)}\,dy .
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd015-1:angular}, \ref{st:fd015-1:angular-integrals},
+\ref{st:fd015-1:chart-inverse}, \ref{st:fd015-1:regular-level-null};
+\par\noindent \mathlib{HasFDerivAt.comp},
+\mathlib{HasFDerivAt.congr_of_eventuallyEq},
+\mathlib{HasFDerivAt.hasFDerivWithinAt};
+\par\noindent \mathlib{Matrix.det_mul}, \mathlib{Matrix.det_transpose},
+\mathlib{LinearMap.det_toMatrix};
+\par\noindent \mathlib{Real.sqrt_mul}, \mathlib{Real.sqrt_sq_eq_abs},
+\mathlib{ENNReal.ofReal_mul};
+\par\noindent
+{\small\mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul}};
+\par\noindent \mathlib{MeasureTheory.measure_mono_null},
+\mathlib{MeasureTheory.Measure.restrict_congr_set}.}
+\begin{proof}
+Put $s=\psi^{-1}(\Phi(Q))$. By the chart-inverse lemma for $\psi$
+and for $\Phi|_Q$ (its injectivity and rank follow from the angular
+lemma), $s$ is open and $\tau=(\Phi|_Q)^{-1}\circ\psi$ is a $C^1$
+diffeomorphism onto $Q\cap\Phi^{-1}(\psi(G))$.
+On $s$ the chain rule gives the first identity below, and positive
+sine on $Q$ and the determinant rules give the second:
+\[
+ g^\psi=(D\tau)^T \operatorname{diag}(1,\sin^2\tau_1)D\tau,
+ \qquad \sqrt{\det g^\psi}=|\det D\tau|\sin\tau_1.
+\]
+For $y$ with $\psi_2(y)=0$, one has $e_2\in\psi(y)^\perp$
+$=\operatorname{im}D\psi(y)$ by the rank computation of the
+chart-inverse lemma. Hence $D\psi_2(y)v=1$ for some $v$.
+The regular-level lemma for $h=\psi_2$ shows $G\setminus s$ is
+null, since it is contained in this zero set by the slit formula.
+Extend $\tau$ by a constant off $s$. At $y\in s$, openness makes
+this extension locally equal to the chart composition, so its
+derivative within $s$ is $D\tau(y)$, represented in the coordinate
+basis by the same matrix. The extension is injective on $s$.
+Apply the nonnegative Jacobian formula with planar Lebesgue measure
+(Borel additive Haar on the finite-dimensional real plane), this
+Borel set $s$, and integrand $z\mapsto f(\Phi(z))\uparrow w_+(z)$
+where $w_+=\max(0,\sin z_1)$ is nonnegative. By the support
+hypothesis, the angular integral restricts to $\tau(s)$. Thus
+\[
+ \begin{aligned}
+ \int_{S^2}^- f\,d\sigma
+ &=\int_{\tau(s)}^- f(\Phi(z))\operatorname{ofReal}(\sin z_1)\,dz\\
+ &=\int_s^- f(\psi(y))\operatorname{ofReal}(|\det D\tau(y)|\sin\tau_1(y))\,dy\\
+ &=\int_G^- f(\psi(y))\operatorname{ofReal}\sqrt{\det g^\psi(y)}\,dy.
+ \end{aligned}
+\]
+The last equality uses the Gram determinant and equality of the
+volume restrictions to $s$ and $G$. All restrictions also apply
+when $s$ or $G$ is empty.
+\end{proof}
+
+\begin{lemma}[Invariance of the angular measure]
+\label{st:fd015-1:rotation-measure}
+For $R\in SO(3)$ and $\sigma$ of Definition~\ref{st:sphere-a:setting}(6),
+$R_*\sigma=\sigma$. For Borel $f:S^2\to[0,\infty]$ the extended
+integrals of $f\circ R$ and $f$ agree. For real $\sigma$-integrable
+$f$, $f\circ R$ is $\sigma$-integrable with the same integral.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd015-1:angular}, \ref{st:fd015-1:chart-inverse},
+\ref{st:fd015-1:chart-area}, \ref{st:fd015-1:angular-integrals},
+\ref{st:fd015-1:full-support};
+\par\noindent \mathlib{MeasureTheory.Measure.map_apply},
+\mathlib{MeasureTheory.Measure.ext};
+\par\noindent
+\mathlib{MeasureTheory.lintegral_map},
+\mathlib{MeasureTheory.integrable_map_measure};
+\par\noindent \mathlib{MeasureTheory.integral_map}.}
+\begin{proof}
+Set $\psi=R\Phi|_Q$ and $B=\psi(Q)$. Invertibility of $R$ preserves
+injectivity and rank, so the chart-inverse lemma gives a Borel
+image $B$. Orthogonality gives
+$\langle R\partial_a\Phi,R\partial_b\Phi\rangle
+=\langle\partial_a\Phi,\partial_b\Phi\rangle$.
+The chart-area lemma on $\mathbf 1_B$ and the angular integral on
+$1$ give $\sigma(B)=4\pi=\sigma(S^2)$. Finiteness and additivity give
+$\sigma(S^2\setminus B)=0$. For a Borel $A\subset S^2$ apply
+chart area to $\mathbf 1_{A\cap B}$ to obtain
+\[
+ \sigma(A)=\sigma(A\cap B)
+ =\int_Q^-\mathbf 1_{R^{-1}A}(\Phi)\operatorname{ofReal}(\sin\theta)
+                  \,d\theta\,d\varphi=\sigma(R^{-1}A).
+\]
+As $R$ is Borel, the map formula on Borel sets gives $R_*\sigma=\sigma$.
+Apply the nonnegative pushforward formula to Borel $f$. In the real
+case the assumed integrability for $\sigma=R_*\sigma$ supplies a.e.
+strong measurability there, and the two real pushforward declarations
+applied with $R$ give integrability and equality of integrals.
+\end{proof}
+
+\begin{lemma}[Rotated angular charts detect smoothness]
+\label{st:fd015-1:chart-smoothness}
+The smooth charts $R\Phi|_Q$, $R\in SO(3)$, cover $S^2$. For any
+finite-dimensional real normed space $E$ and map $U:S^2\to E$,
+$U$ admits a smooth ambient extension if and only if every
+$U\circ R\Phi|_Q:Q\to E$ is smooth.
+\end{lemma}
+\uses{Definition~\ref{st:sphere-a:setting}(1),(3) (sphere, smoothness);
+Lemmas~\ref{st:fd015-1:angular}, \ref{st:fd015-1:chart-inverse};
+\par\noindent \mathlib{dot_self_cross}, \mathlib{dot_cross_self},
+\mathlib{cross_dot_cross};
+\par\noindent \mathlib{Real.contDiffAt_sqrt}, \mathlib{ContDiffAt.comp},
+\mathlib{contDiff_iff_contDiffAt}.}
+\begin{proof}
+For $x\in S^2$ choose $e_j$ not parallel to $x$ and put
+$u=(e_j-x_jx)/|e_j-x_jx|$ and $v=x\times u$. The numerator of $u$
+is nonzero and perpendicular to $x$. The cross product identities
+give $v\cdot x=v\cdot u=0$ and $|v|^2=|x|^2|u|^2-(x\cdot u)^2=1$.
+Thus $(u,v,x)$ are orthonormal columns and their determinant is
+$\det(x,u,v)=(x\times u)\cdot v=1$ by cyclic permutation.
+Do this also for $p=\Phi(\pi/2,\pi)$. The matrix for $x$ times the
+transpose of that for $p$ is in $SO(3)$ and sends $p$ to $x$.
+The angular and chart-inverse lemmas apply to every $R\Phi|_Q$ as
+rotation preserves rank and injectivity. This proves the cover.
+A smooth ambient extension composed with these smooth parametrizations
+has smooth chart values. Conversely set $n(z)=z/|z|$ on the open
+set $\mathbb R^3\setminus\{0\}$. This is smooth there because
+$|z|=\sqrt{z\cdot z}>0$. If $n(z)$ is in the image of the chart
+$\psi=R\Phi|_Q$, the chart-inverse lemma gives an ambient smooth
+extension $b$ of the local inverse near $n(z)$. In the inverse image
+of that neighbourhood under $n$, $U\circ n=(U\circ\psi)\circ b\circ n$
+is smooth by composition. This holds near every $z\ne0$, so $U\circ n$
+is smooth on its open domain and restricts to $U$ on $S^2$.
+\end{proof}
+
+\begin{lemma}[The surface measure]\label{st:sphere-a:measure}
+Use the measure, metric and angular parametrization of
+Definition~\ref{st:sphere-a:setting}(1),(2),(6). Write $\int^-$ for
+the extended nonnegative integral and $\operatorname{ofReal}$ for
+the coercion from nonnegative reals to $[0,\infty]$.
+\begin{enumerate}
+\item[(i)] $\sigma(S^2)=4\pi$, $\sigma(S^2\setminus\Phi(Q))=0$,
+and for each Borel $A\subset S^2$,
+$\sigma(A)=\int_Q\mathbf 1_A(\Phi(\theta,\varphi))\sin\theta\,d\theta\,d\varphi$.
+For Borel $f:S^2\to[0,\infty]$,
+\[
+ \int_{S^2}^- f\,d\sigma=\int_Q^- (f\circ\Phi)(\theta,\varphi)
+                \operatorname{ofReal}(\sin\theta)\,d\theta\,d\varphi .
+\]
+For a real $\sigma$-integrable $f:S^2\to\mathbb R$, the weighted
+integrand is $m_Q$-integrable and the real integral identity is
+\[
+ \int_{S^2}f\,d\sigma=\int_Q(f\circ\Phi)(\theta,\varphi)
+                                   \sin\theta\,d\theta\,d\varphi .
+\]
+On $Q$: $\langle\partial_\theta\Phi,\partial_\theta\Phi\rangle=1$, $\langle\partial_\theta\Phi,\partial_\varphi\Phi\rangle=0$, $\langle\partial_\varphi\Phi,\partial_\varphi\Phi\rangle=\sin^2\theta$, i.e.\ $\Phi^*g=d\theta^2+\sin^2\theta\,d\varphi^2$ and $\sqrt{\det\Phi^*g}=\sin\theta$.
+\item[(ii)] Let $k\in\mathbb N_{\ge1}\cup\{\infty\}$, let
+$G\subset\mathbb R^2$ be open and let
+$\psi:G\to S^2$ be injective with $C^k$ ambient components and injective
+derivative. Its image is relatively open, and its inverse
+is locally the restriction of a $C^k$ ambient map. Call such a
+parametrization a $C^k$ chart. Write
+$g^\psi_{ab}:=\langle\partial_a\psi,\partial_b\psi\rangle$.
+For every Borel $f:S^2\to[0,\infty]$ with $f=0$ outside $\psi(G)$,
+\[
+ \int_{S^2}^-f\,d\sigma
+   =\int_G^-f(\psi(y))\operatorname{ofReal}\sqrt{\det g^\psi(y)}\,dy .
+\]
+\item[(iii)] For $R\in SO(3)$, $R_*\sigma=\sigma$. For each
+Borel $f:S^2\to[0,\infty]$ the extended integrals of $f\circ R$ and
+$f$ agree. For each $\sigma$-integrable $f:S^2\to\mathbb R$,
+$f\circ R$ is $\sigma$-integrable with the same integral as $f$.
+\item[(iv)] $\Phi(Q)$ is dense in $S^2$ and every nonempty relatively
+open subset of $S^2$ has positive $\sigma$-measure. For any
+finite-dimensional real normed space $E$, two continuous maps
+$S^2\to E$ that agree $\sigma$-a.e.\ agree everywhere.
+\item[(v)] The smooth charts $R\Phi|_Q$, $R\in SO(3)$, cover $S^2$.
+For any finite-dimensional real normed space $E$, $U:S^2\to E$ is
+ambiently smooth as in Definition~\ref{st:sphere-a:setting}(3) if and
+only if every $U\circ(R\Phi|_Q)$ is smooth.
+\end{enumerate}
+\end{lemma}
+\uses{Lemmas~\ref{st:fd015-1:angular}, \ref{st:fd015-1:angular-integrals},
+\ref{st:fd015-1:full-support}, \ref{st:fd015-1:chart-inverse},
+\ref{st:fd015-1:chart-area}, \ref{st:fd015-1:rotation-measure},
+\ref{st:fd015-1:chart-smoothness} (angular geometry, integration,
+charts, invariance, support and smoothness).}
+\begin{proof}
+For (i), apply the angular, angular-integral and full-support lemmas
+for the prescribed sphere and measure. In (ii) an injective $C^k$
+immersion has the inverse from the chart-inverse lemma and is $C^1$
+by $k\ge1$, so the chart-area lemma applies to the stated Borel $f$.
+For (iii) apply the rotation-measure lemma to $R\in SO(3)$.
+For (iv) use angular density and the two full-support conclusions
+for the given open set or pair of maps. For (v) apply the
+chart-smoothness lemma to the prescribed finite-dimensional target.
+\end{proof}
+
+\begin{lemma}[The connection]\label{st:sphere-a:connection}
+Let $q\in\mathbb N_0$, $U,W\in C^\infty(\mathcal T^q)$,
+$f\in C^\infty(S^2)$, and let $X,Y,Z,Y_1,\dots,Y_q$ be smooth
+tangent vector fields on $S^2$. Write $Xh=dh(X)$ for a smooth
+scalar $h$, $D_XU(x)=D_{X(x)}U$, and $[X,Y]=D_XY-D_YX$. Then:
+\begin{enumerate}
+\item[(i)] $\nabla U\in C^\infty(\mathcal T^{q+1})$ and $(\nabla_XU)(Y_1,\dots,Y_q)=X\bigl(U(Y_1,\dots,Y_q)\bigr)-\sum_{a=1}^qU(Y_1,\dots,\nabla_XY_a,\dots,Y_q)$.
+\item[(ii)] $D_XY=\nabla_XY-\langle X,Y\rangle x$.
+\item[(iii)] $[X,Y]$ is tangent, $\nabla_XY-\nabla_YX=[X,Y]$, and $X(Yf)-Y(Xf)=[X,Y]f$.
+\item[(iv)] $X\langle Y,Z\rangle=\langle\nabla_XY,Z\rangle+\langle Y,\nabla_XZ\rangle$, $\nabla g=0$, $X\langle U,W\rangle=\langle\nabla_XU,W\rangle+\langle U,\nabla_XW\rangle$, $\nabla_X(B\otimes T)=\nabla_XB\otimes T+B\otimes\nabla_XT$ for smooth tangent tensor fields $B,T$, and $\nabla_X$ commutes with the contraction of any two slots, in particular $\nabla_X\operatorname{tr}T=\operatorname{tr}\nabla_XT$ for $T\in C^\infty(\mathcal T^{q+2})$.
+\item[(v)] $(\nabla^2f)(X,Y)=(\nabla^2f)(Y,X)$.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:sphere-a:setting}(3)--(5) (ambient derivatives
+and projections); Remark~\ref{st:sphere-a:background}(B11)
+(symmetric second derivative);
+\mathlib{Mathlib.Analysis.Calculus.FDeriv.Bilinear} (derivative of a
+continuous bilinear pairing);
+\mathlib{Mathlib.Analysis.Calculus.ContDiff.Operations}
+(smoothness of products and evaluations).}
+\begin{proof}
+(i) Use $I-y\otimes y$ at every $y\in O$ as the polynomial
+extension of $P_x$. In the connection formula with $D\widetilde U(y)$
+these coefficients and the derivative of the smooth extension are
+smooth. Their finite sums of products give an ambient smooth
+extension of $\nabla U$. Inserting $P_xv_j$ in every slot and using
+$P_x^2=P_x$ proves tangency. The same extension formula gives a
+$C^{k-1}$ field for an input of class $C^k$, $1\le k<\infty$. Differentiating along $X$, and using $U_x=U_x\circ P_x^{\otimes q}$ and $Y_a=P_xY_a$,
+\begin{align*}
+ X\bigl(U(Y_1,\dots,Y_q)\bigr)&=(D_XU)(Y_1,\dots,Y_q)+\sum_aU(Y_1,\dots,P_xD_XY_a,\dots,Y_q)\\
+ &=(\nabla_XU)(Y_1,\dots,Y_q)+\sum_aU(\dots,\nabla_XY_a,\dots).
+\end{align*}
+(ii) $D_Xx=X$ and $\langle Y,x\rangle=0$ on $S^2$, so $0=X\langle Y,x\rangle=\langle D_XY,x\rangle+\langle Y,X\rangle$ and
+\[
+ D_XY=P_xD_XY+\langle D_XY,x\rangle x=\nabla_XY-\langle X,Y\rangle x .
+\]
+(iii) By (ii), $\langle[X,Y],x\rangle=-\langle X,Y\rangle+\langle Y,X\rangle=0$, hence $[X,Y]=P_x[X,Y]=\nabla_XY-\nabla_YX$. With smooth extensions $\widetilde f,\widetilde X,\widetilde Y$ on $O$, $X(Yf)=D^2\widetilde f(X,Y)+D\widetilde f(D_XY)$; the symmetry in (B11) of $D^2\widetilde f$ gives $X(Yf)-Y(Xf)=D\widetilde f([X,Y])=[X,Y]f$, since $[X,Y]$ is tangent.
+
+(iv) $X\langle Y,Z\rangle=\langle D_XY,Z\rangle+\langle Y,D_XZ\rangle=\langle P_xD_XY,Z\rangle+\langle Y,P_xD_XZ\rangle$, since $P_x$ is symmetric and $P_xY=Y$, $P_xZ=Z$; with (i) this is $\nabla g=0$. The pairing $\langle\cdot,\cdot\rangle$ of $q$-linear forms is a constant bilinear form on a fixed vector space and in an ambient orthonormal basis $(\tau_1,\tau_2,x)$ both
+$\langle A\circ P_x^{\otimes q},B\rangle$ and
+$\langle A,B\circ P_x^{\otimes q}\rangle$ are the sum of products
+over the mutually tangent component slots. Thus
+\[
+ X\langle U,W\rangle=\langle D_XU,W\rangle+\langle U,D_XW\rangle=\langle\nabla_XU,W\rangle+\langle U,\nabla_XW\rangle .
+\]
+The product rule for $D_X$ on the evaluations of $B\otimes T$
+gives $(D_XB)\otimes T+B\otimes(D_XT)$. Composing in each
+slot with $P_x$ gives the covariant product rule. To contract
+any pair of slots of a tangent tensor $T$, insert the same
+constant vector $e_i$ in those two slots and sum over $i$.
+Differentiation by $D_X$ differentiates only $T$ in this sum.
+After the covariant projection on the remaining slots, rewrite
+that contraction at $x$ in the orthonormal basis $(\tau_1,\tau_2,x)$.
+The tangent terms are the contraction of $\nabla_XT$ by
+definition. The remaining term inserts $x$ at both contracted
+slots of $D_XT$. Differentiating $T_y(\ldots,y,\ldots,y,\ldots)=0$
+with the other arguments fixed gives that term plus two terms
+evaluating $T_x$ with one of those $x$ arguments replaced by $X$.
+Each of the latter two terms vanishes since the other slot
+still contains $x$. This proves commutation for every pair.
+
+(v) By (i) with $U=df$, $(\nabla^2f)(X,Y)=X(Yf)-(\nabla_XY)f$; by (iii) the antisymmetric part is $[X,Y]f-(\nabla_XY-\nabla_YX)f=0$.
+\end{proof}
+
+\begin{lemma}[Polar coordinates]\label{st:sphere-a:polar}
+Let $W\subset S^2$ be relatively open, $X$ a $C^1$ tangent vector
+field on $W$ and $f$ a $C^2$ scalar on $W$, in the ambient sense
+of Definition~\ref{st:sphere-a:setting}(3). On $\Phi^{-1}(W)\cap Q$ put
+$X^\theta:=\langle X\circ\Phi,\partial_\theta\Phi\rangle$,
+$X^\varphi:=(\sin\theta)^{-2}\langle X\circ\Phi,\partial_\varphi\Phi\rangle$,
+and $f^\Phi:=f\circ\Phi$. Then
+\begin{align*}
+ (\operatorname{div}X)\circ\Phi&=\frac1{\sin\theta}\bigl(\partial_\theta(\sin\theta\,X^\theta)+\partial_\varphi(\sin\theta\,X^\varphi)\bigr),\\
+ (\Delta f)\circ\Phi&=\frac1{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta f^\Phi)+\frac1{\sin^2\theta}\partial_\varphi^2f^\Phi .
+\end{align*}
+Let $O\subset\mathbb R^3\setminus\{0\}$ be open, $F\in C^2(O)$, and $\widehat F(r,\theta,\varphi):=F(r\Phi(\theta,\varphi))$ for $r>0$, $(\theta,\varphi)\in Q$, $r\Phi(\theta,\varphi)\in O$. Then, with $\Delta_{\mathbb R^3}=\sum_i\partial_i^2$,
+\[
+ (\Delta_{\mathbb R^3}F)(r\Phi)=\partial_r^2\widehat F+\frac2r\partial_r\widehat F
+ +\frac1{r^2}\Bigl(\frac1{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta \widehat F)+\frac1{\sin^2\theta}\partial_\varphi^2\widehat F\Bigr).
+\]
+\end{lemma}
+\uses{Definition~\ref{st:sphere-a:setting}(3)--(5) (projection connection
+and traces); Lemma~\ref{st:sphere-a:measure}(i) (angular metric);
+\mathlib{Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv}
+(derivatives of the coordinate functions);
+\mathlib{HasFDerivAt.comp} (chain rule).}
+\begin{proof}
+Write $b=\sin\theta$, $c=\cos\theta$ and
+$E=\partial_\theta\Phi$, $H=b^{-1}\partial_\varphi\Phi$.
+The three vectors $(\Phi,E,H)$ are orthonormal by differentiating
+$|\Phi|=1$ and using Lemma~\ref{st:sphere-a:measure}(i).
+The explicit formulas for $E$ and $H=(-\sin\varphi,\cos\varphi,0)$
+give
+\[
+ \partial_\theta E=-\Phi,\quad \partial_\theta H=0,\quad
+ \partial_\varphi E=c H,\quad
+ \langle\partial_\varphi H,H\rangle=0 .
+\]
+Taking the trace of the projected derivative in $(E,H)$, the
+projections drop out of the scalar products and the chain rule gives
+\[
+ (\operatorname{div}X)\circ\Phi
+ =\langle\partial_\theta(X\circ\Phi),E\rangle
+   +b^{-1}\langle\partial_\varphi(X\circ\Phi),H\rangle .
+\]
+Here $X\circ\Phi=X^\theta E+bX^\varphi H$. In the first summand, $\partial_\theta E=-\Phi$ is orthogonal
+to $E$, and $\partial_\theta H=0$, so only $\partial_\theta X^\theta$
+remains. In the second, the coefficient derivative on $E$ has zero
+pairing with $H$ and $\partial_\varphi H$ is orthogonal to $H$,
+giving $b^{-1}(cX^\theta+\partial_\varphi(bX^\varphi))$. Since $\partial_\theta b=c$, this gives the first identity.
+For $X=(df)^\sharp$, the chain rule and the basis lengths give
+$X^\theta=\partial_\theta f^\Phi$ and
+$X^\varphi=b^{-2}\partial_\varphi f^\Phi$.
+The definition $\Delta f=\operatorname{div}df$ now gives the second.
+
+On the open preimage of $O$ under
+$T:(0,\infty)\times Q\to\mathbb R^3$, $T(r,\theta,\varphi)=r\Phi$,
+the coordinate derivatives of $T$ are $\Phi,rE,rbH$.
+Since $r,b>0$, the chain rule gives, for any $C^1$ vector field $V$
+on $O$, the trace in the orthonormal basis $(\Phi,E,H)$:
+\[
+ \operatorname{tr}DV(T)
+ =\langle\partial_r(V\circ T),\Phi\rangle
+ +r^{-1}\langle\partial_\theta(V\circ T),E\rangle
+ +(rb)^{-1}\langle\partial_\varphi(V\circ T),H\rangle .
+\]
+For
+$V=\operatorname{grad}_{\mathbb R^3}F$ the chart expression is
+\[
+ V(r\Phi)=A\Phi+X,\qquad
+ A=\partial_r\widehat F,\qquad
+ X=r^{-1}\partial_\theta\widehat F\,E
+       +(rb)^{-1}\partial_\varphi\widehat F\,H .
+\]
+This follows by taking the scalar product with each coordinate
+derivative. For the trace of $DV$, the radial term is
+$\langle\partial_r(V\circ T),\Phi\rangle=\partial_r A$ since
+$\Phi,E,H$ are independent of $r$. The two angular terms from $A\Phi$
+are $A/r$ each, since $\partial_\theta\Phi=E$ and
+$\partial_\varphi\Phi=bH$. The angular terms from $X$ are exactly $1/r$
+times the sphere trace just proved, for fixed $r$, with components
+$X^\theta=r^{-1}\partial_\theta\widehat F$ and
+$X^\varphi=(rb^2)^{-1}\partial_\varphi\widehat F$. For each fixed $r$, the vector $X$ is the restriction on the
+sphere of $z\mapsto(I-z\otimes z)V(rz)$ on the open set
+$\{z:rz\in O\}$. This is $C^1$ since $F\in C^2$, hence the first
+formula applies on this sphere domain. The trace of $DV=D^2F$
+is the Cartesian Laplacian, giving the last identity on the
+open chart preimage of $O$.
+\end{proof}
+
+\begin{lemma}[Area form and $J$]\label{st:sphere-a:area-form}
+\begin{enumerate}
+\item[(i)] $\nabla\epsilon=0$.
+\item[(ii)] Let $x\in S^2$, $u,v\in\mathcal T^1_x$ and
+$V,W\in\mathcal T^2_{0,x}$. In an oriented orthonormal basis
+$(\tau_1,\tau_2)$ of $T_xS^2$, $x\times\tau_1=\tau_2$,
+$x\times\tau_2=-\tau_1$, $(Ju)_a=\epsilon_{ab}u_b$,
+$(JV)_{ab}=\epsilon_{ac}V_{cb}$, and
+\[
+ J(u_1,u_2)=(u_2,-u_1),\qquad
+ J\begin{pmatrix}a&b\\b&-a\end{pmatrix}
+           =\begin{pmatrix}b&-a\\-a&-b\end{pmatrix}.
+\]
+Hence $J$ maps $\mathcal T^1_x$ and $\mathcal T^2_{0,x}$ into themselves, $|Ju|=|u|$, $|JV|=|V|$, $J^2=-I$, $\langle Ju,v\rangle=-\langle u,Jv\rangle$ and $\langle JV,W\rangle=-\langle V,JW\rangle$.
+\item[(iii)] In an oriented orthonormal tangent basis, for each
+$a,b,c,d\in\{1,2\}$,
+$\epsilon_{ab}\epsilon_{cd}=\delta_{ac}\delta_{bd}-\delta_{ad}\delta_{bc}$ and $\epsilon_{ab}\epsilon_{bc}=-\delta_{ac}$.
+\item[(iv)] For $U\in C^\infty(\mathcal T^1)$ or
+$U\in C^\infty(\mathcal T^2_0)$, $JU$ is smooth of the same type
+and for every $x\in S^2$, $v\in T_xS^2$,
+$(\nabla_v(JU))_x=J((\nabla_vU)_x)$; for $X\in C^\infty(\mathcal T^1)$, $\operatorname{curl}X=\operatorname{div}(JX)$.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:sphere-a:setting}(7)--(9) (orientation and
+operators); Lemma~\ref{st:sphere-a:connection}(i),(iv) (products and
+contractions); \mathlib{Mathlib.LinearAlgebra.CrossProduct} (cross
+product paired with a third vector equals the determinant).}
+\begin{proof}
+(i) Let $Y,Z$ be smooth tangent fields and $v\in T_xS^2$. Since $v,Y,Z\in T_xS^2$ are linearly dependent and $D_vY-P_xD_vY$ is a multiple of $x$,
+\[
+ v\bigl(\det(x,Y,Z)\bigr)=\det(v,Y,Z)+\det(x,D_vY,Z)+\det(x,Y,D_vZ)=\epsilon(\nabla_vY,Z)+\epsilon(Y,\nabla_vZ),
+\]
+so $(\nabla_v\epsilon)(Y,Z)=0$ by Lemma~\ref{st:sphere-a:connection}(i).
+Every tangent value at $x$ is realized by a field $z\mapsto P_zY_x$
+or $z\mapsto P_zZ_x$, so the tensor vanishes on all tangent slots.
+
+(ii) $(\tau_1,\tau_2,x)$ is a positively oriented orthonormal basis of $\mathbb R^3$, so $x\times\tau_1=\tau_2$ and $x\times\tau_2=-\tau_1$. Hence $(Ju)_1=u_2$, $(Ju)_2=-u_1$, $(JV)_{11}=V_{21}=b$, $(JV)_{12}=V_{22}=-a$, $(JV)_{21}=-V_{11}=-a$, $(JV)_{22}=-V_{12}=-b$; with $\epsilon_{12}=-\epsilon_{21}=1$, $\epsilon_{11}=\epsilon_{22}=0$ these are the index formulas. $Ju$ and $JV$ vanish on $x$ in each slot because $x\times(v+tx)=x\times v\in T_xS^2$. The map on one-form coordinates is $(u_1,u_2)\mapsto(u_2,-u_1)$
+and on tracefree coordinates is $(a,b)\mapsto(b,-a)$. Each map
+preserves the sum of squares and has square minus the identity.
+Use $|V|^2=2(a^2+b^2)$ for the tensor norm. For the skew identities,
+$\langle Ju,v\rangle=u_2v_1-u_1v_2=-\langle u,Jv\rangle$ and,
+for $W$ with entries $(a',b')$,
+$\langle JV,W\rangle=2(ba'-ab')=-\langle V,JW\rangle$.
+
+(iii) Both sides are antisymmetric in $(a,b)$ and in $(c,d)$ and equal $1$ for $(a,b,c,d)=(1,2,1,2)$. Contracting $c$ with $b$: $\epsilon_{ab}\epsilon_{bc}=\delta_{ab}\delta_{bc}-\delta_{ac}\delta_{bb}=-\delta_{ac}$.
+
+(iv) $JU$ is the restriction of the smooth map obtained from
+$\widetilde U(y)$ by inserting $y\times v$ in its first slot.
+Its type is preserved by (ii).
+The derivative $\nabla_v U$ for a tracefree symmetric $U$ is
+symmetric in its original two slots by the projection formula
+and has zero trace by commutation with contraction.
+By Lemma~\ref{st:sphere-a:connection}(iv) and (i),
+$\nabla_v(\epsilon_{ab}U_{b\cdots})=\epsilon_{ab}\nabla_vU_{b\cdots}$.
+Then
+\[
+ \operatorname{curl}X=\epsilon_{ab}\nabla_aX_b=\nabla_a(\epsilon_{ab}X_b)=\nabla_a(JX)_a=\operatorname{div}(JX).
+\]
+\end{proof}
+
+\begin{lemma}[Integration by parts]\label{st:sphere-a:ibp}
+Let $0\le\delta_1\le\delta_2\le\pi$, $R\in SO(3)$ and $X$ be a
+smooth tangent vector field on a relatively open neighbourhood of
+$B:=R\Phi([\delta_1,\delta_2]\times[0,2\pi])$. Put
+$X_R^\theta(\theta,\varphi):=
+\langle X(R\Phi(\theta,\varphi)),R\partial_\theta\Phi(\theta,\varphi)\rangle$
+on that parameter rectangle. Then
+\[
+ \begin{split}
+ \int_{R\Phi((\delta_1,\delta_2)\times(0,2\pi))}
+             \operatorname{div}X\,d\sigma
+   =\int_0^{2\pi}\bigl(&\sin\delta_2\,X_R^\theta(\delta_2,\varphi)\\
+                        &-\sin\delta_1\,X_R^\theta(\delta_1,\varphi)\bigr)\,d\varphi .
+ \end{split}
+\]
+If $0<\varepsilon<\pi$ and $\delta_1=\varepsilon$, $\delta_2=\pi$,
+the left side also equals the integral over
+$\{x:\langle x,Re_3\rangle<\cos\varepsilon\}$.
+For $q\ge0$, $X\in C^\infty(\mathcal T^1)$,
+$U,U'\in C^\infty(\mathcal T^q)$ and $W\in C^\infty(\mathcal T^{q+1})$,
+\begin{equation}
+ \int_{S^2}\operatorname{div}X\,d\sigma=0,\qquad
+ \int_{S^2}\langle\nabla U,W\rangle\,d\sigma
+                   =-\int_{S^2}\langle U,\operatorname{div}W\rangle\,d\sigma .
+ \label{sc:sphere:ibp}
+\end{equation}
+Consequently $\int_{S^2}\operatorname{curl}X\,d\sigma=0$ and
+\[
+ (\Delta U,U')=-(\nabla U,\nabla U')=(U,\Delta U'),\qquad (\Delta U,U)=-\|\nabla U\|_2^2\le0 ;
+\]
+in particular $\Delta U=\mu U$ with $U\ne0$ implies $\mu\le0$.
+\end{lemma}
+\uses{Lemma~\ref{st:sphere-a:polar} (local polar divergence);
+Lemmas~\ref{st:fd015-1:angular} (injectivity) and
+\ref{st:sphere-a:measure}(i)--(iv) (real integral, charts, invariance
+and support); Remark~\ref{st:sphere-a:background}(B3),(B6),(B11),(B16)
+(Fubini, compactness, calculus and measurability);
+Lemma~\ref{st:fm004-1:product-volume} (planar volume);
+\mathlib{IsCompact.image}, \mathlib{IsCompact.isClosed},
+\mathlib{Real.strictAntiOn_cos} (closed band and polar angle);
+\mathlib{MeasureTheory.Measure.prod_restrict}, \mathlib{Real.volume_Ioo}
+(product of finite interval restrictions);
+\mathlib{MeasureTheory.integrable_const},
+\mathlib{MeasureTheory.Integrable.mono'} (bounded integrands);
+\mathlib{MeasureTheory.integral_indicator},
+\mathlib{MeasureTheory.integral_add},
+\mathlib{MeasureTheory.setIntegral_congr_set},
+\mathlib{Real.volume_singleton} (restriction, addition and null endpoints);
+Lemma~\ref{st:sphere-a:connection}(iv) (product rule for contractions);
+Lemma~\ref{st:sphere-a:area-form}(iv) (curl as divergence).}
+\begin{proof}
+Step 1. If $\delta_1=\delta_2$, the integration domain is empty
+and the two boundary terms coincide. Otherwise put
+$Q'=(\delta_1,\delta_2)\times(0,2\pi)\subset Q$ and
+$A=R\Phi(Q')$. The map $R\Phi$ on $Q'$ is smooth and injective
+by Lemma~\ref{st:fd015-1:angular} and orthogonality of $R$.
+Its two derivative columns have positive lengths $1,\sin\theta$
+and are orthogonal by Lemma~\ref{st:sphere-a:measure}(i).
+Thus $A$ is relatively open by (ii). Extend $\operatorname{div}X$
+from $A$ by zero to a real Borel function $f$ on $S^2$.
+It is bounded since the divergence is continuous on the compact
+image $B$ of the closed rectangle (B6). It is integrable since
+$\sigma(S^2)=4\pi$ and a Borel real function bounded by a constant
+on a finite measure space is integrable by (B16) and the cited
+integrable constant and domination results.
+
+On the inverse image under $R$ of the given neighbourhood put
+$Y(x)=R^{-1}X(Rx)$. This is smooth and tangent since $R$ is
+orthogonal and the formula also transports an ambient extension.
+For an orthonormal tangent basis $(\tau_a)$ at $x$, $(R\tau_a)$
+is one at $Rx$. The chain rule and the trace formula give
+\[
+ \operatorname{div}Y(x)
+ =\sum_a\langle R^{-1}D_{R\tau_a}X(Rx),\tau_a\rangle
+ =(\operatorname{div}X)(Rx).
+\]
+By Lemma~\ref{st:sphere-a:measure}(iii), $f\circ R$ is integrable
+with integral $\int f\,d\sigma$. Apply the real formula of (i) to
+$f\circ R$. On $Q$, $R\Phi(\theta,\varphi)\in A$ exactly on $Q'$
+by injectivity. Restricting the weighted integral by this indicator gives
+\[
+ \int_A\operatorname{div}X\,d\sigma
+ =\int_{Q'}\sin\theta\,(\operatorname{div}Y)\circ\Phi\,d\theta\,d\varphi .
+\]
+
+Step 2. On the closed rectangle put
+\[
+ H(\varphi)=(-\sin\varphi,\cos\varphi,0),\qquad
+ p=\sin\theta\,X_R^\theta,\qquad
+ h=\langle Y\circ\Phi,H(\varphi)\rangle .
+\]
+These functions extend smoothly to an open neighbourhood of
+the rectangle, including any pole endpoints. On $Q'$,
+$Y^\theta=X_R^\theta$ and $\partial_\varphi\Phi=\sin\theta\,H$,
+so $\sin\theta\,Y^\varphi=h$. Lemma~\ref{st:sphere-a:polar}
+makes the last integrand $\partial_\theta p+\partial_\varphi h$.
+Both partials are continuous and bounded on the closed rectangle.
+Their restrictions, extended by zero off $Q'$, are Borel.
+By Lemma~\ref{st:fm004-1:product-volume} with $a=b=1$ and the
+product restriction identity, planar volume on $Q'$ is the product
+of the two interval restrictions. Real volume is $\sigma$-finite
+by the cover $(-n,n)$, and the restrictions have finite masses
+$\delta_2-\delta_1$ and $2\pi$. Thus the partials are integrable
+separately by the same domination argument as in Step 1.
+
+Apply (B3) to each partial with these finite measures.
+Open and right-closed intervals give the same integrals since
+singletons are null. On each closed slice use (B11) for the
+smooth real function $p$ or $h$, whose derivative is continuous
+and interval integrable. This gives
+\[
+ \begin{aligned}
+ \int_{Q'}\partial_\theta p
+   &=\int_0^{2\pi}\bigl(p(\delta_2,\varphi)
+                         -p(\delta_1,\varphi)\bigr)\,d\varphi,\\
+ \int_{Q'}\partial_\varphi h
+   &=\int_{\delta_1}^{\delta_2}\bigl(h(\theta,2\pi)
+                              -h(\theta,0)\bigr)\,d\theta=0 .
+ \end{aligned}
+\]
+Indeed $\Phi$ and $H$ have matching azimuthal endpoint values.
+Adding gives the band identity even when a pole occurs.
+For $\delta_1=\varepsilon$, $\delta_2=\pi$, put
+$C=\{x:\langle x,Re_3\rangle<\cos\varepsilon\}$.
+On $Q$, $\langle R\Phi,Re_3\rangle=\cos\theta<\cos\varepsilon$
+is equivalent to $\theta>\varepsilon$ by strict decrease on
+$[0,\pi]$. Thus $A=C\cap R\Phi(Q)$ and $C\setminus A$ lies in
+$R(S^2\setminus\Phi(Q))$, null by
+Lemma~\ref{st:sphere-a:measure}(i),(iii) applied with $R^{-1}$.
+Moreover $C\setminus B$ is relatively open since $B$ is compact
+in the metric sphere. It is null since $A\subset B$, hence empty
+by (iv). Thus the divergence is defined on all of $C$, and the
+two set integrals agree.
+
+Step 3. With $\delta_1=0$, $\delta_2=\pi$ both boundary terms vanish, and $\sigma(S^2\setminus\Phi(Q))=0$ (Lemma~\ref{st:sphere-a:measure}(i)); this is the first identity of \eqref{sc:sphere:ibp}.
+
+Step 4. Define $Z(v)=\langle U,W(v,\cdot,\dots,\cdot)\rangle$.
+It is tangent since $W$ is tangent in its first slot, and smooth
+as a finite component contraction of the smooth ambient extensions.
+With $I$ a list of $q$ tangent indices, the covariant product rule
+and commutation with contractions from Lemma
+~\ref{st:sphere-a:connection}(iv) give
+\[
+ \nabla_a Z_a=\sum_{a,I} (\nabla_a U_I)W_{aI}
+                  +\sum_I U_I\sum_a\nabla_a W_{aI}
+ =\langle\nabla U,W\rangle+\langle U,\operatorname{div}W\rangle .
+\]
+Each term is integrable since it is continuous on the compact
+sphere of finite area. The formula includes $q=0$, when $I$ is empty.
+The first identity applied to $Z$ gives the second identity.
+
+Step 5. $\operatorname{curl}X=\operatorname{div}(JX)$ (Lemma~\ref{st:sphere-a:area-form}(iv)) has integral $0$ by the first identity. The second identity with $W=\nabla U'$ gives $(\nabla U,\nabla U')=-(U,\Delta U')$; exchanging $U,U'$ gives the symmetry, and $U'=U$ the sign. If $\Delta U=\mu U$, then $\mu\|U\|_2^2=-\|\nabla U\|_2^2\le0$, and $\|U\|_2>0$ for continuous $U\ne0$ (Lemma~\ref{st:sphere-a:measure}(iv)).
+\end{proof}
+
+\begin{lemma}[Curvature]\label{st:sphere-a:curvature}
+For smooth tangent vector fields $X,Y,Z$ let $R(X,Y)Z:=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z$ (the convention \eqref{sc:geometry:curvature-convention}). Then
+\[
+ R(X,Y)Z=\langle Z,Y\rangle X-\langle Z,X\rangle Y .
+\]
+Let $q\ge1$, $U\in C^\infty(\mathcal T^q)$, $x\in S^2$, $(\tau_1,\tau_2)$ an orthonormal basis of $T_xS^2$, and $[\nabla_a,\nabla_b]U_{c_1\cdots c_q}:=\nabla_a\nabla_bU_{c_1\cdots c_q}-\nabla_b\nabla_aU_{c_1\cdots c_q}$. Then
+\[
+ [\nabla_a,\nabla_b]U_{c_1\cdots c_q}
+ =\sum_{k=1}^q\bigl(\delta_{ac_k}U_{c_1\cdots c_{k-1}bc_{k+1}\cdots c_q}-\delta_{bc_k}U_{c_1\cdots c_{k-1}ac_{k+1}\cdots c_q}\bigr);
+\]
+in particular, for $u\in C^\infty(\mathcal T^1)$ and $V\in C^\infty(\mathcal T^2)$, with $g_{ab}=\delta_{ab}$,
+\begin{align}
+ [\nabla_a,\nabla_b]u_c
+    &=g_{ac}u_b-g_{bc}u_a,\notag\\
+ [\nabla_a,\nabla_b]V_{cd}
+    &=g_{ac}V_{bd}-g_{bc}V_{ad}
+                      +g_{ad}V_{cb}-g_{bd}V_{ca}.
+ \label{sc:sphere:curvature}
+\end{align}
+\end{lemma}
+\uses{Lemma~\ref{st:sphere-a:connection}(i)--(iv)
+(projected differentiation, bracket, products and contractions);
+Definition~\ref{st:sphere-a:setting}(3) (ambient derivatives);
+Remark~\ref{st:sphere-a:background}(B11) (symmetric ambient second
+derivative); \eqref{sc:geometry:curvature-convention} (sign convention).}
+\begin{proof}
+Step 1. Use smooth extensions $\widetilde X,\widetilde Y,
+\widetilde Z$ on their common ambient open domain. The chain and
+product rules expand $D_{\widetilde X}D_{\widetilde Y}\widetilde Z$
+as $D^2\widetilde Z(\widetilde X,\widetilde Y)
++D\widetilde Z(D\widetilde Y\,\widetilde X)$.
+Subtract the expression with $\widetilde X,\widetilde Y$ exchanged.
+The second derivative terms cancel by (B11). On $S^2$,
+$X,Y$ and $[X,Y]$ are tangent by the connection lemma, so all
+remaining derivatives restrict to the ambient directional
+derivatives of the corresponding sphere fields. Here ambient
+derivatives of vector-valued restrictions, including $D_YZ$,
+are taken along the curves in Definition~\ref{st:sphere-a:setting}(3),
+which also make sense for values in all of $\mathbb R^3$:
+\[
+ D_XD_YZ-D_YD_XZ=D_{[X,Y]}Z .
+\]
+Step 2. By Lemma~\ref{st:sphere-a:connection}(ii) applied twice and $D_Xx=X$,
+\[
+ D_XD_YZ=D_X\bigl(\nabla_YZ-\langle Y,Z\rangle x\bigr)
+ =\nabla_X\nabla_YZ-\langle X,\nabla_YZ\rangle x-\bigl(X\langle Y,Z\rangle\bigr)x-\langle Y,Z\rangle X .
+\]
+Step 3. Insert Step 2 and $D_{[X,Y]}Z=\nabla_{[X,Y]}Z-\langle[X,Y],Z\rangle x$ into Step 1 and apply $P_x$:
+\[
+ 0=R(X,Y)Z-\langle Y,Z\rangle X+\langle X,Z\rangle Y .
+\]
+Step 4. For fixed $X,Y$, on scalar, vector and covariant
+tensor fields write $C=[\nabla_X,\nabla_Y]-\nabla_{[X,Y]}$,
+with $\nabla_Xf=Xf$ on scalars. The scalar action is zero by
+Lemma~\ref{st:sphere-a:connection}(iii), and on vectors
+$CZ_k=R(X,Y)Z_k$ by definition. For any of the bilinear
+operations $b$ given by tensor product or full contraction,
+Lemma~\ref{st:sphere-a:connection}(iv) gives
+\[
+ \nabla_X\nabla_Y b(A,B)
+ =b(\nabla_X\nabla_Y A,B)+b(A,\nabla_X\nabla_Y B)
+   +b(\nabla_Y A,\nabla_X B)+b(\nabla_X A,\nabla_Y B).
+\]
+The last two terms cancel when the $Y,X$ expansion is
+subtracted. Subtracting the $[X,Y]$ product rule then gives
+$Cb(A,B)=b(CA,B)+b(A,CB)$. By metric compatibility,
+$C(Z_k^\flat)=(CZ_k)^\flat$. Set $B=Z_1^\flat\otimes
+\cdots\otimes Z_q^\flat$. Applying the product identity
+successively in its $q$ ordered slots yields
+\[
+ 0=C\langle U,B\rangle
+  =(CU)(Z_1,\ldots,Z_q)
+     +\sum_{k=1}^q U(Z_1,\ldots,R(X,Y)Z_k,\ldots,Z_q).
+\]
+Here full contraction with $B$ gives evaluation on the $Z_k$
+by expanding in the tangent orthonormal basis.
+
+Step 5. The evaluation rule of Lemma~\ref{st:sphere-a:connection}(i)
+gives $(\nabla^2U)(X,Y,\cdot)=
+\nabla_X\nabla_YU-\nabla_{\nabla_XY}U$. Subtraction in $X,Y$
+and zero torsion in (iii) identify the Hessian difference with
+$CU$. At $x$ choose $X,Y,Z_k$ as the fields $y\mapsto P_y\tau$
+for $\tau=\tau_a,\tau_b,\tau_{c_k}$, respectively. They are
+smooth and have the indicated values at $x$. Step 3 gives
+$R(\tau_a,\tau_b)\tau_c=\delta_{bc}\tau_a-\delta_{ac}\tau_b$.
+Substitution in Step 4 gives the rank-$q$ formula, whose
+cases $q=1,2$ give \eqref{sc:sphere:curvature}.
+\end{proof}
+
+\subsection{Harmonic homogeneous polynomials}
+\label{sc:sphere:polynomials}
+
+\begin{definition}[Homogeneous polynomials and their restrictions]\label{st:sphere-a:polynomials}
+For $l\in\mathbb Z$, let
+$I_l=\{\alpha\in\mathbb N_0^3:\sum_i\alpha_i=l\}$,
+where the sum is read in $\mathbb Z$. It is empty if $l<0$.
+In the real polynomial ring in three variables take $\mathcal P_l$
+to be the span of $x^\alpha$, $\alpha\in I_l$, so that
+$\mathcal P_l=\{0\}$ for $l<0$. Put
+$\Delta_{\mathbb R^3}=\sum_{i=1}^3\partial_i^2$ on the polynomial ring,
+where $\partial_i x^\alpha=\alpha_i x^{\alpha-e_i}$ if $\alpha_i>0$,
+and is zero if $\alpha_i=0$. Define
+$\mathcal H_l=\ker(\Delta_{\mathbb R^3}|_{\mathcal P_l})$.
+Evaluation intertwines the polynomial and classical derivatives:
+for the monomial $x^\alpha$, varying coordinate $i$ fixes the other
+factors and differentiates $x_i^{\alpha_i}$ to
+$\alpha_i x_i^{\alpha_i-1}$ for $\alpha_i>0$, or zero otherwise.
+Finite linearity and two applications give the same ambient
+Laplacian on polynomial evaluation maps.
+Denote by $\mathcal H_l|_{S^2}\subset C^\infty(S^2)$ the image of
+$\mathcal H_l$ under evaluation on $S^2$, and set $\lambda_l=l(l+1)$.
+A polynomial is identified with its evaluation map, which is injective
+over $\mathbb R$ by \mathlib{MvPolynomial.funext}.
+\end{definition}
+\uses{\mathlib{MvPolynomial.funext} (injectivity of evaluation);
+\mathlib{MvPolynomial.coeff_monomial} (monomial coordinates);
+\mathlib{MvPolynomial.eval_monomial}, \mathlib{MvPolynomial.pderiv_monomial}
+(evaluation and derivative of a monomial);
+\mathlib{HasFDerivAt.pow} (classical derivative of powers).}
+
+\begin{lemma}[Polynomial harmonic decomposition]
+\label{sc:sphere:fischer}
+For every integer $l\geq0$, $\dim\mathcal P_l=(l+1)(l+2)/2$,
+\begin{equation}
+ \mathcal P_l=\mathcal H_l\oplus |x|^2\mathcal P_{l-2},
+ \qquad
+ \dim\mathcal H_l=2l+1,
+ \label{sc:sphere:fischer-equation}
+\end{equation}
+and every $p\in\mathcal P_l$ has a unique representation $p=\sum_{j=0}^{\lfloor l/2\rfloor}|x|^{2j}h_{l-2j}$ with $h_{l-2j}\in\mathcal H_{l-2j}$.
+\end{lemma}
+\uses{Definition~\ref{st:sphere-a:polynomials} (polynomial coordinates).
+\par\noindent \mathlib{Mathlib.Algebra.MvPolynomial.PDeriv}
+(linearity and Leibniz rule for polynomial differentiation).}
+\begin{proof}
+Step 1 (dimension). The defining spanning family is independent
+because the coefficient of $x^\alpha$ in a linear combination is just
+the multiplier of that monomial. If $\alpha_1=a\in\{0,\dots,l\}$,
+choose $\alpha_2=b\in\{0,\dots,l-a\}$ and then
+$\alpha_3=l-a-b$. Thus $\dim\mathcal P_l=\sum_{a=0}^l(l-a+1)
+=(l+1)(l+2)/2$. The derivative formula for a monomial also shows
+$\Delta_{\mathbb R^3}\mathcal P_d\subset\mathcal P_{d-2}$,
+including $d=0,1$, when each second derivative is zero.
+
+Step 2. In this proof write $\Delta=\Delta_{\mathbb R^3}$ and
+$R_0=\sum_i x_i^2$. For $q\in\mathcal P_d$ with $d\ge0$,
+$\sum_i x_i\partial_i x^\alpha=(\sum_i\alpha_i)x^\alpha$
+on the defining monomials, hence $x\cdot Dq=dq$. For $j\ge1$,
+$\partial_i R_0^j=2jx_iR_0^{j-1}$. If $j\ge2$, summing the
+second derivatives gives
+$6jR_0^{j-1}+4j(j-1)R_0^{j-2}\sum_i x_i^2
+=2j(2j+1)R_0^{j-1}$. For $j=1$ the second derivatives sum to $6$.
+Substitute this and
+$\sum_i(\partial_iR_0^j)(\partial_iq)=2jdR_0^{j-1}q$
+in the twice applied product rule to obtain
+\begin{equation}
+ \Delta(|x|^{2j}q)
+ =2j(2d+2j+1)|x|^{2j-2}q+|x|^{2j}\Delta q.
+ \label{sc:sphere:radial-polynomial}
+\end{equation}
+Step 3 (existence). Let $p\in\mathcal P_l$, $J:=\lfloor l/2\rfloor$, $a_0:=1$ and
+\[
+ a_j:=-\frac{a_{j-1}}{2j(2l-2j+1)}\quad(1\le j\le J),\qquad
+ h:=\sum_{j=0}^{J}a_j|x|^{2j}\Delta^jp\in\mathcal P_l
+\]
+(the denominators are positive since $2j\le l$). By \eqref{sc:sphere:radial-polynomial} with $q=\Delta^jp$, $d=l-2j$, and reindexing,
+\[
+ \Delta h=\sum_{j=0}^{J-1}\bigl(2(j+1)(2l-2j-1)a_{j+1}+a_j\bigr)|x|^{2j}\Delta^{j+1}p+a_J|x|^{2J}\Delta^{J+1}p=0,
+\]
+because each bracket vanishes by the recursion and $\Delta^{J+1}p\in\mathcal P_{l-2J-2}=\{0\}$. Thus $h\in\mathcal H_l$ and $p-h=-\sum_{j\ge1}a_j|x|^{2j}\Delta^jp\in|x|^2\mathcal P_{l-2}$.
+
+Step 4 (uniqueness). On $\mathcal P_d$, $d\ge0$, use the inner
+product $\langle p,q\rangle_F=\sum_{\alpha\in I_d}\alpha!p_\alpha q_\alpha$,
+where $\alpha!=\prod_i\alpha_i!>0$. For $d\ge1$,
+$p\in\mathcal P_{d-1}$ and $q\in\mathcal P_d$,
+\[
+ \langle x_ip,q\rangle_F
+ =\sum_{\beta\in I_{d-1}}(\beta+e_i)!\,p_\beta q_{\beta+e_i}
+ =\langle p,\partial_i q\rangle_F,
+\]
+since $(\beta+e_i)!=(\beta_i+1)\beta!$.
+For $l\ge2$ apply this twice and sum over $i$. If
+$R_0q\in\mathcal H_l$ for $q\in\mathcal P_{l-2}$, then
+\[
+ \langle R_0q,R_0q\rangle_F
+ =\langle q,\Delta(R_0q)\rangle_F=0.
+\]
+Thus the intersection in \eqref{sc:sphere:fischer-equation} is zero.
+If $R_0q=0$, then $q(x)=0$ for every $x\ne0$ since $R_0(x)>0$.
+Continuity gives $q(0)=0$ and injectivity of evaluation gives $q=0$.
+The dimensions in Step 1 give
+$\dim\mathcal H_l=(l+1)(l+2)/2-l(l-1)/2=2l+1$.
+For $l=0,1$, $\mathcal P_{l-2}=0$ and all degree-$l$ polynomials
+are harmonic, giving dimensions $1,3$.
+For the iterated decomposition use induction on $l$: these last two
+degrees are the base cases. When $l\ge2$, the direct sum uniquely
+specifies $h_l$ and $R_0q$ and injectivity uniquely specifies $q$.
+Use the unique decomposition of $q$ in degree $l-2$ and multiply it
+by $R_0$ to obtain and uniquely determine all the remaining terms.
+\end{proof}
+
+\begin{lemma}[Restriction to the sphere]\label{st:sphere-a:restriction}
+\begin{enumerate}
+\item[(i)] For $l\ge0$ the restriction $p\mapsto p|_{S^2}$ is injective on $\mathcal P_l$; $\dim\mathcal H_l|_{S^2}=2l+1$.
+\item[(ii)] For every $l\in\mathbb N_0$, $R\in O(3)$ and $p\in\mathcal H_l$, $p\circ R\in\mathcal H_l$; hence $Y\mapsto Y\circ R$ maps $\mathcal H_l|_{S^2}$ onto itself.
+\item[(iii)] For every $n\in\mathbb N_0$ and real polynomial $p$ on $\mathbb R^3$ of degree at most $n$, $p|_{S^2}\in\mathcal H_0|_{S^2}+\dots+\mathcal H_n|_{S^2}$.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:sphere-a:polynomials} (coefficients and evaluation);
+Lemma~\ref{sc:sphere:fischer} (dimension and harmonic decomposition);
+\mathlib{HasFDerivAt.comp} (chain rule).}
+\begin{proof}
+(i) For $p\in\mathcal P_l$, each of its monomials satisfies
+$x^\alpha(r\omega)=r^l\omega^\alpha$. Thus if the restriction
+vanishes, $p(x)=|x|^lp(x/|x|)=0$ for $x\ne0$ and $p(0)=0$ by
+continuity. Evaluation is injective by Definition
+~\ref{st:sphere-a:polynomials}. The dimension follows from
+\eqref{sc:sphere:fischer-equation}.
+(ii) Each product of $l$ coordinate linear functions is homogeneous
+of degree $l$, so $p\circ R\in\mathcal P_l$. The chain rule twice,
+with $R$ linear, gives
+\[
+ D^2(p\circ R)(x)[u,v]=D^2p(Rx)[Ru,Rv].
+\]
+Taking $u=v=e_i$ and summing gives the trace of $D^2p(Rx)$
+in the basis $(Re_i)$, which is zero. The same argument for $R^{-1}$
+gives surjectivity on restrictions.
+(iii) Grouping the coefficients by $d=|\alpha|$ gives
+$p=\sum_{d=0}^n p_d$. Decompose each $p_d$ by
+Lemma~\ref{sc:sphere:fischer}; at $x\in S^2$ all its factors
+$|x|^{2j}$ are one, giving the asserted span inclusion.
+\end{proof}
+
+\begin{lemma}[Eigenvalues and orthogonality]\label{st:sphere-a:eigenvalue}
+For $l\ge0$ and $Y\in\mathcal H_l|_{S^2}$,
+\begin{equation}
+             \Delta Y=-\lambda_lY,
+             \qquad \lambda_l=l(l+1).
+ \label{sc:sphere:scalar-eigenvalue}
+\end{equation}
+For $l,l'\in\mathbb N_0$ with $l\ne l'$ the spaces $\mathcal H_l|_{S^2}$ and $\mathcal H_{l'}|_{S^2}$ are orthogonal in $L^2(S^2)$, and $(\cdot,\cdot)$ is a scalar product on $\mathcal H_l|_{S^2}$.
+\end{lemma}
+\uses{Definition~\ref{st:sphere-a:polynomials} (homogeneity and evaluation);
+Lemma~\ref{st:sphere-a:polar} (polar Laplacians);
+Lemma~\ref{st:sphere-a:measure}(i),(iv) (area, density and full support);
+Remark~\ref{st:sphere-a:background}(B6) (compactness);
+Lemma~\ref{st:sphere-a:ibp} (symmetry of $\Delta$).}
+\begin{proof}
+Step 1. Choose $p\in\mathcal H_l$ restricting to $Y$.
+Its evaluation is smooth and harmonic on $\mathbb R^3\setminus\{0\}$
+by Definition~\ref{st:sphere-a:polynomials}, and homogeneity gives
+$\widehat p=r^lY\circ\Phi$. At $r=1$ the first two derivatives
+of $r^l$ are $l$ and $l(l-1)$ in $\mathbb R$, also for the
+constant and linear cases $l=0,1$. Apply both Laplacian formulas
+of Lemma~\ref{st:sphere-a:polar} with $F=p$ on the punctured space
+and $f=Y$ on the whole sphere. At $r=1$ and on $Q$,
+\[
+ 0=(\Delta_{\mathbb R^3}p)(\Phi)=\bigl(l(l-1)+2l\bigr)Y(\Phi)+(\Delta Y)(\Phi)
+ =\bigl(\lambda_lY+\Delta Y\bigr)\circ\Phi .
+\]
+So $\Delta Y=-\lambda_lY$ on $\Phi(Q)$; both sides are continuous and $\Phi(Q)$ is dense (Lemma~\ref{st:sphere-a:measure}(iv)), so it holds on $S^2$.
+
+Step 2. Smooth restrictions and their Laplacians are bounded
+on the compact sphere by (B6), hence in $L^2$ by
+Lemma~\ref{st:sphere-a:measure}(i). If $\|Y\|_2=0$, then $Y=0$
+$\sigma$-a.e., hence everywhere by (iv) for continuous real maps.
+Thus the induced scalar product is positive definite.
+For $Y'\in\mathcal H_{l'}|_{S^2}$, Lemma~\ref{st:sphere-a:ibp}
+and Step 1 give
+\[
+ \lambda_l(Y,Y')=-(\Delta Y,Y')=-(Y,\Delta Y')=\lambda_{l'}(Y,Y').
+\]
+For $l\ne l'$ the difference $(l-l')(l+l'+1)$ of the real
+eigenvalue parameters is nonzero, giving orthogonality.
+\end{proof}
+
+\begin{definition}[Scalar spherical harmonics]\label{st:sphere-a:Ylm}
+Let $I=\{(l,m):l\in\mathbb N_0,\ m\in\mathbb Z,\ -l\le m\le l\}$.
+A choice of scalar harmonics is a family $(Y_{lm})_{(l,m)\in I}$ such
+that for each $l$, its degree-$l$ entries form an orthonormal basis
+of $\mathcal H_l|_{S^2}$ with the pairing of Definition
+~\ref{st:sphere-a:setting}(6). Such families exist. In the statements
+using $Y_{lm}$ take an arbitrary such family as a parameter.
+For $f\in L^2(S^2)$ put $f_{lm}=(f,Y_{lm})$.
+\end{definition}
+\uses{Remark~\ref{st:sphere-a:background}(B4) (finite orthonormal
+basis); Lemmas~\ref{st:sphere-a:restriction}(i) and
+\ref{st:sphere-a:eigenvalue} (dimension and positive definite pairing).}
+\begin{proof}[Existence of the family]
+Each degree space is an inner-product space by
+Lemma~\ref{st:sphere-a:eigenvalue}, of dimension $2l+1$ by
+Lemma~\ref{st:sphere-a:restriction}(i). Apply (B4) in degree $l$
+and reindex its basis by the $2l+1$ integers from $-l$ to $l$.
+Choose one such basis for each $l$. The coefficient pairings are
+finite by Cauchy--Schwarz, since each basis vector has norm one.
+\end{proof}
+
+\begin{lemma}[Increasing finite orthogonal projections]
+\label{st:fm015-1:finite-projections}
+Let $H$ be a real inner-product space, $I$ a set, and
+$(u_i)_{i\in I}$ an orthonormal family in $H$. Let $(F_L)_{L\in\mathbb N_0}$
+be increasing finite subsets of $I$ with union $I$.
+For $z\in H$ set $P_Lz=\sum_{i\in F_L}(z,u_i)u_i$.
+If the linear span of the family is dense in $H$, then
+$P_Lz\to z$ in norm and
+$\lim_{L\to\infty}\sum_{i\in F_L}|(z,u_i)|^2=\|z\|^2$.
+\end{lemma}
+\uses{Orthonormality and density in the hypotheses.}
+\begin{proof}
+For $j\in F_L$, $(z-P_Lz,u_j)=(z,u_j)-(z,u_j)=0$.
+Consequently, for each $b$ in the span of that block,
+expanding the square of $z-b=(z-P_Lz)+(P_Lz-b)$ gives
+$\|z-b\|^2=\|z-P_Lz\|^2+\|P_Lz-b\|^2$.
+Given $\eta>0$, density gives a finite linear combination $b$
+with $\|z-b\|<\eta$. Its finitely many indices all belong to
+$F_{L_0}$ for some $L_0$ since the sets increase and exhaust $I$.
+The norm identity gives $\|z-P_Lz\|<\eta$ for each $L\ge L_0$.
+Finally $z=(z-P_Lz)+P_Lz$ is an orthogonal sum and
+$\|P_Lz\|^2=\sum_{i\in F_L}|(z,u_i)|^2$ by orthonormality.
+Taking $L\to\infty$ in this equality and the orthogonal norm
+identity gives the second conclusion.
+\end{proof}
+
+\begin{theorem}[Scalar completeness and Parseval]
+\label{sc:sphere:scalar-completeness}
+\begin{enumerate}
+\item[(i)] $(Y_{lm})_{l\ge0,\,|m|\le l}$ is a complete orthonormal system of $L^2(S^2)$: for every $f\in L^2(S^2)$
+\[
+ f=\lim_{L\to\infty}\sum_{l=0}^L\sum_{m=-l}^l f_{lm}Y_{lm}\quad\text{in }L^2(S^2),
+ \qquad \|f\|_2^2=\sum_{l=0}^\infty\sum_{m=-l}^l|f_{lm}|^2 .
+\]
+\item[(ii)] $\operatorname{span}\{Y_{lm}\}=\{p|_{S^2}:p\text{ a real polynomial}\}$ is dense in $C(S^2)$ for the uniform norm, and $C(S^2)$ is dense in $L^p(S^2,\sigma)$ for every $1\le p<\infty$.
+\end{enumerate}
+\end{theorem}
+\uses{Lemma~\ref{st:sphere-a:restriction}(iii) (polynomial span);
+Lemma~\ref{st:sphere-a:eigenvalue} and Definition~\ref{st:sphere-a:Ylm}
+(orthonormality); Lemma~\ref{st:sphere-a:measure}(i) (finite area);
+Remark~\ref{st:sphere-a:background}(B5)--(B8) (density);
+Lemma~\ref{st:fm015-1:finite-projections} (norm convergence and Parseval).}
+\begin{proof}
+Step 1. Orthonormality: Definition~\ref{st:sphere-a:Ylm} within each degree and Lemma~\ref{st:sphere-a:eigenvalue} between degrees.
+
+Step 2. $\operatorname{span}\{Y_{lm}\}$ consists of restrictions of polynomials, and conversely every restriction of a polynomial lies in it by Lemma~\ref{st:sphere-a:restriction}(iii). These restrictions form a subalgebra of $C(S^2,\mathbb R)$ that contains the constants and separates points (two different points differ in some coordinate $x_i$). $S^2$ is compact by (B6) (a sphere in $\mathbb R^3$). By (B5) the span is uniformly dense in $C(S^2)$.
+
+Step 3. By Lemma~\ref{st:sphere-a:measure}(i), $\sigma$ is a
+finite Borel measure on the compact metric sphere. It is weakly
+regular by (B7). The sphere is Hausdorff, hence normal by (B8).
+Thus (B8) with real target gives density of the continuous classes
+in $L^p(\sigma)$ for $1\le p<\infty$.
+For $f\in L^2(S^2)$ and $\eta>0$, choose a continuous $h$ with
+$\|f-h\|_2<\eta/2$ by this density. Choose $b$ in the polynomial
+span by Step 2 with $\sup|h-b|<\eta/(2\sqrt{4\pi})$.
+Then $\|h-b\|_2\le\sqrt{4\pi}\sup|h-b|<\eta/2$ and the
+triangle inequality gives $\|f-b\|_2<\eta$.
+
+Step 4. In Lemma~\ref{st:fm015-1:finite-projections}, use
+$H=L^2(S^2)$, the orthonormal family of Step 1, and
+$F_L=\{(l,m):0\le l\le L,\ -l\le m\le l\}$. These finite sets
+increase to the full index set and Step 3 supplies density.
+Its two conclusions are exactly (i).
+\end{proof}
+
+\endinput
+%% ====================================================================================================
+%% CONTEXT of S015-01. Nothing below is part of the text (TeX stops at \endinput). It makes the file readable on its own:
+%% every statement, definition or remark that the text above cites from another file is copied here in full, without its proof,
+%% in the order of the document; \label is written \citedlabel in the copies. What the copies cite in turn is not copied: see labels.tsv.
+%% PREAMBLE: theorem environments and macros of the text (from main.tex)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Operators tangential to two-dimensional surfaces are written with a slash.
+\newcommand{\snabla}{{\nabla\mkern-13mu/\,}}
+\newcommand{\slap}{{\Delta\mkern-13mu/\,}}
+\newcommand{\sdiv}{{\operatorname{div}\mkern-17mu/\,}}
+\newcommand{\scurl}{{\operatorname{curl}\mkern-20mu/\,}}
+\newcommand{\srho}{{\rho\mkern-7mu/\mkern2mu}}
+\newcommand{\ssigma}{{\sigma\mkern-9mu/\mkern2mu}}
+\newcommand{\ssigmaN}{{\sigma_N\mkern-11mu/\mkern2mu}}
+\newcommand{\sD}{{\mathcal{D}\mkern-11mu/\mkern3mu}}
+\newcommand{\sLie}{{\mathcal{L}\mkern-9mu/\mkern2mu}}
+\newcommand{\seps}{{\in\mkern-16mu/\mkern4mu}}
+\newcommand{\str}{{\operatorname{tr}\mkern-12mu/\mkern4mu}}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator*{\Curl}{curl}
+\newcommand{\sDiv}{{\Div\mkern-17mu/\mkern4mu}}
+\newcommand{\sCurl}{{\Curl\mkern-17mu/\mkern4mu}}
+% Annotations of the skeleton pass: dependencies, location of the proof text, open points.
+\newcommand{\uses}[1]{\par\smallskip\noindent\textit{Uses.} #1\par}
+\newcommand{\proofsource}[1]{\par\smallskip\noindent\textit{Proof text.} #1\par}
+% a declaration or module of mathlib (Lean 4), printed verbatim: \mathlib{MeasureTheory.integral_add}
+\newcommand{\mathlib}[1]{\texttt{\detokenize{#1}}}
+\newcounter{openpoint}
+\newcommand{\openpoint}[1]{\par\smallskip\noindent\refstepcounter{openpoint}\textbf{Open point~\theopenpoint.} #1\par\smallskip}
+% a reference to a statement that was moved to the folder Removed/ because the proof of the main theorem does not use it
+\newcommand{\removedref}[1]{\textup{(moved to \texttt{Removed})}}
+
+%% CITED st:fourier:conventions | definition "Conventions" | S004-01.tex lines 14-90 | below the main theorem: yes
+\begin{definition}[Conventions]
+\citedlabel{st:fourier:conventions}
+Fix integers $d,m\ge1$, a scalar field $\mathbb K\in\{\mathbb R,\mathbb C\}$
+and a finite-dimensional $\mathbb K$-inner-product space $E$. Use
+real differentiation on Euclidean domains and an inner product
+linear in its first slot. For a real $E$ put $E_{\mathbb C}=E\oplus iE$,
+with multiplication by $i$ given by $(u,v)\mapsto(-v,u)$ and
+\[
+ \langle u+iv,u'+iv'\rangle
+ =\langle u,u'\rangle+\langle v,v'\rangle
+    +i(\langle v,u'\rangle-\langle u,v'\rangle).
+\]
+Use the isometric inclusion $u\mapsto u+i0$ and the real projection
+$\operatorname{Re}(u+iv)=u$. For complex $E$ put $E_{\mathbb C}=E$.
+\begin{enumerate}
+\item On $\mathbb R^d$ use the Euclidean norm and Borel volume $dx$
+(its completion when using Lebesgue-measurable sets). Write
+$B(c,R)=\{x:|x-c|<R\}$ and $B_R=B(0,R)$. On a Lebesgue-measurable
+$\Omega$, use the restriction of $dx$. The Bochner $L^p(\Omega;E)$
+spaces for $1\le p\le\infty$ consist of a.e.\ equivalence classes
+of a.e.\ strongly measurable maps with finite norm
+$(\int_\Omega |f|^p\,dx)^{1/p}$ for finite $p$, or
+$\operatorname*{ess\,sup}_\Omega |f|$ for $p=\infty$.
+Unsubscripted domain in $\|f\|_p$ means $\mathbb R^d$.
+For open $\Omega$, $L^1_{\mathrm{loc}}(\Omega;E)$ consists of
+a.e.\ classes of such measurable maps integrable on each compact
+subset of $\Omega$. Take Borel representatives in product integrals.
+\item For open $\Omega$, $C^\infty_c(\Omega;E)$ consists of smooth
+maps whose support, the closure in $\Omega$ of their nonzero set,
+is a compact subset of $\Omega$. Write $C^\infty_c(\Omega)$ for
+real tests. For an a.e.\ class on an open set use the essential
+support, the complement in that set of the union of open subsets
+on which the class vanishes a.e. A countable base makes the class
+zero a.e.\ on that union. Distance to the empty set is $+\infty$.
+\item A multi-index is $\alpha\in\mathbb N_0^d$, with
+$|\alpha|=\sum_j\alpha_j$, $x^\alpha=\prod_j x_j^{\alpha_j}$ and
+$D^\alpha=\partial_1^{\alpha_1}\cdots\partial_d^{\alpha_d}$.
+Write $e_j$ for the $j$th unit multi-index (or coordinate vector
+when used as a direction). The Schwartz space
+$\mathcal S(\mathbb R^d;E)$ consists of smooth maps with
+$\sup_x |x^\beta D^\alpha f(x)|<\infty$ for all $\alpha,\beta$.
+The scalar space $\mathcal S(\mathbb R^d)$ has target $\mathbb C$.
+\item For $f,h\in L^1(\mathbb R^d;E_{\mathbb C})$, set
+\begin{equation}
+ \begin{aligned}
+ \widehat f(\xi)&=\int_{\mathbb R^d}e^{-2\pi ix\cdot\xi}f(x)\,dx,\qquad
+ \mathcal F^{-1}h(x)=\int_{\mathbb R^d}e^{2\pi ix\cdot\xi}h(\xi)\,d\xi .
+ \end{aligned}
+ \citedlabel{sc:fourier:normalization}
+\end{equation}
+The integrals are Bochner integrals at each $\xi,x\in\mathbb R^d$,
+using the complex inclusion for real data. Set
+$a_d(\xi)=(1+4\pi^2|\xi|^2)^{1/2}$.
+\item For open $\Omega$, $f,g\in L^1_{\mathrm{loc}}(\Omega;E)$ and
+a multi-index $\alpha$, $D^\alpha f=g$ weakly means
+$\int_\Omega g\varphi\,dx=(-1)^{|\alpha|}\int_\Omega fD^\alpha\varphi\,dx$
+for every real test $\varphi\in C^\infty_c(\Omega)$.
+Use $D^0f=f$. The weak gradient $\nabla f$ is the tuple of first
+weak derivatives when they exist. Its pointwise norm is
+$|\nabla f|=(\sum_j|\partial_jf|^2)^{1/2}$. The same product
+norm convention applies to arrays of ordered derivatives.
+\item Use a fixed cutoff $\chi\in C^\infty_c(\mathbb R^d)$ with
+$0\le\chi\le1$, equal to one for $|x|\le1$ and zero for $|x|\ge2$.
+For $R>0$ put $\chi_R(x)=\chi(x/R)$. A mollifier is a pair
+$(\rho,r_\rho)$, where $r_\rho>0$, $\rho\in C^\infty_c(\mathbb R^d)$,
+$\rho\ge0$, $\int\rho\,dx=1$, and
+$\operatorname{supp}\rho\subset\overline B_{r_\rho}$.
+For $\delta>0$ put $\rho_\delta(x)=\delta^{-d}\rho(x/\delta)$;
+write $(\rho_\delta*f)(x)=\int\rho_\delta(x-y)f(y)\,dy$
+where the Bochner integral exists. The default choice is
+$\chi(x)=\vartheta((4-|x|^2)/3)$ with
+$\vartheta=\mathlib{Real.smoothTransition}$.
+\item A bound with constant $C_{a,b,\dots}$ means there is a finite
+nonnegative constant depending only on $a,b,\dots$ for which it
+holds uniformly in the other data.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:fm004-1:product-volume | lemma "Lebesgue products and representatives" | S004-01.tex lines 923-933 | below the main theorem: yes
+\begin{lemma}[Lebesgue products and representatives]
+\citedlabel{st:fm004-1:product-volume}
+For finite Euclidean dimensions $a,b\ge1$, the concatenation
+map identifies Borel volume on $\mathbb R^{a+b}$ with
+the product of Borel volumes on $\mathbb R^a\times\mathbb R^b$.
+For a Borel set $I\subset\mathbb R$ the corresponding identity on
+$I\times\mathbb R^b$ uses $dx|_I$ in the first factor.
+For any measure $\mu$, a map into a separable Banach space,
+measurable for the completion of $\mu$, is a.e.\ equal to a
+map measurable for the original measure.
+\end{lemma}
+
+%% CITED sc:fourier:density | lemma "Test functions, translations and mollifiers" | S004-02.tex lines 62-75 | below the main theorem: yes
+\begin{lemma}[Test functions, translations and mollifiers]
+\citedlabel{sc:fourier:density}
+Let $d\ge1$, $1\le p<\infty$ and $E$ be as in
+Definition~\ref{st:fourier:conventions}. For convolution fix any
+mollifier $(\rho,r_\rho)$, and take $\delta>0$.
+\begin{enumerate}
+\item[(a)] $C^\infty_c(\mathbb R^d;E)$ is dense in $L^p(\mathbb R^d;E)$.
+\item[(b)] For $f\in L^p(\mathbb R^d;E)$: $\|f(\cdot-y)-f\|_p\to0$ as $y\to0$.
+\item[(c)] Let $\rho$ be a mollifier and $f\in L^1_{\mathrm{loc}}(\mathbb R^d;E)$. Then $\rho_\delta*f\in C^\infty(\mathbb R^d;E)$ with $D^\alpha(\rho_\delta*f)=(D^\alpha\rho_\delta)*f$, and $\rho_\delta*f=0$ outside $\{x:\operatorname{dist}(x,\operatorname{supp}f)\le r_\rho\delta\}$. If $f\in L^p(\mathbb R^d;E)$, then $\|\rho_\delta*f-f\|_p\to0$ as $\delta\to0$.
+\item[(d)] Let $\Omega\subset\mathbb R^d$ be open, $\Omega_\delta:=\{x\in\Omega:\operatorname{dist}(x,\mathbb R^d\setminus\Omega)>r_\rho\delta\}$, $f,g\in L^1_{\mathrm{loc}}(\Omega;E)$ and $\partial_jf=g$ weakly in $\Omega$. Then $\rho_\delta*f$, $\rho_\delta*g$ are defined on $\Omega_\delta$, $\rho_\delta*f\in C^\infty(\Omega_\delta;E)$, and $\partial_j(\rho_\delta*f)=\rho_\delta*g$ on $\Omega_\delta$ (classical derivative).
+\item[(e)] (Weak product rule.) If $\Omega,f,g$ are as in (d) and $\eta\in C^\infty(\Omega)$ is real, then $\partial_j(\eta f)=\eta g+(\partial_j\eta)f$ weakly in $\Omega$.
+\item[(f)] For $f\in L^1_{\mathrm{loc}}(\mathbb R^d;E)$ and compact $K\subset\mathbb R^d$: $\int_K|\rho_\delta*f-f|\,dx\to0$ as $\delta\to0$.
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:geometry:curvature-def (cited here through its label sc:geometry:curvature-convention) | definition "Curvature convention" | S010-02.tex lines 8-19 | below the main theorem: yes
+\begin{definition}[Curvature convention]\citedlabel{st:geometry:curvature-def}
+Let $g$ be a smooth metric on a manifold $M$ with Levi-Civita
+connection $D$. For every open $U\subset M$ and
+$X,Y,Z,W\in\mathfrak X(U)$, define the vector field $R(X,Y)Z$
+and the scalar function $\mathcal R(X,Y,Z,W)$ by
+\begin{equation}
+ R(X,Y)Z=D_XD_YZ-D_YD_XZ-D_{[X,Y]}Z,
+ \qquad \mathcal R(X,Y,Z,W)=g\bigl(R(X,Y)W,Z\bigr).
+ \citedlabel{sc:geometry:curvature-convention}
+\end{equation}
+In a chart, $R(\partial_i,\partial_j)\partial_\ell=R^k{}_{\ell ij}\partial_k$ and $\mathcal R_{ijk\ell}=\mathcal R(\partial_i,\partial_j,\partial_k,\partial_\ell)=g_{ka}R^a{}_{\ell ij}$.
+\end{definition}

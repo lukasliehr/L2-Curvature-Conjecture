@@ -1,0 +1,1741 @@
+%% SPLIT-CLEAN S008-02 | file 2 of 2 of section 8 "Interpolation, localization, and the closure of regional energies" (Part 1) | holds subsection 8.6 "One low interval and order-dependent subdivisions" | begins with a new subsection
+%% SPLIT-CLEAN results: 15 statements, definitions and remarks (15 below the main theorem); 2 of them are cited from other files, by this many files: st:sequence:scaling (3), st:sequence:window-recurrence (1)
+%% SPLIT-CLEAN text: lines 5-944 of this file = work/chunks/S008.tex lines 1959-2898
+%% SPLIT-CLEAN context: lines 950-1741 of this file, after \endinput (not part of the text): 20 statements and definitions cited above from other files, copied without proofs | generated 2026-12-13 19:04 by work/splitclean.py | do not edit here
+\subsection{One low interval and order-dependent subdivisions}
+\label{sc:sequence:windows-subsection}
+
+\begin{lemma}[A finite linear recurrence]\label{st:sequence:recurrence}
+Let $N\ge1$ be an integer, $A',B',P\in[0,\infty)$ and
+$(h_j)_{j=0}^N$ a family in $[0,\infty)$. If
+$h_{j+1}\le A'h_j+B'P$ for each integer $0\le j<N$,
+then for every integer $0\le j\le N$
+\[
+ h_j\leq (A')^jh_0+
+                  B'\sum_{a=0}^{j-1}(A')^aP\le\hat A^{N}\bigl(h_0+NB'P\bigr),\qquad\hat A=\max\{1,A'\}.
+\]
+\end{lemma}
+\uses{Definition~\ref{st:sequence:conventions}(1) (zero exponent).}
+\begin{proof}
+At $j=0$ the first bound is equality, since $(A')^0=1$
+and the sum is empty. If it holds at $j<N$, multiply it
+by the nonnegative $A'$ and add $B'P$ to bound $h_{j+1}$:
+\[
+ A'\Bigl((A')^jh_0+B'P\sum_{a=0}^{j-1}(A')^a\Bigr)+B'P
+ =(A')^{j+1}h_0+B'P\Bigl(1+\sum_{a=0}^{j-1}(A')^{a+1}\Bigr).
+\]
+The term $1$ is the $a=0$ term of $\sum_{a=0}^j(A')^a$,
+and the reindexed sum covers $1$ through $j$. For any
+integer $0\le a\le N$, $(A')^a\le\hat A^a\le\hat A^N$
+since $0\le A'\le\hat A$ and $\hat A\ge1$. The sum
+for $h_j$ has $j\le N$ terms. This proves the second bound.
+\end{proof}
+
+\begin{lemma}[Iteration of estimates on given windows]
+\label{st:sequence:window-recurrence}
+Let $T\in(0,\infty)$, let $N\ge1$ be an integer,
+and let $(t_j)_{j=0}^N$ be real with
+$0=t_0<t_1<\cdots<t_N=T$. Let $h\colon[0,T]\to[0,\infty)$
+and $A',B',P\in[0,\infty)$. Take all suprema in $[0,\infty]$.
+If
+\[
+ \sup_{t_j\le t\le t_{j+1}} h(t)\le A'h(t_j)+B'P
+ \qquad(0\le j<N),
+\]
+then
+\[
+ \sup_{[0,T]}h\le\max\{1,A'\}^N(h(0)+NB'P),\qquad
+ \sup_{[0,T]}h\le\max\{1,A'+B'\}^N\max\{h(0),P\}.
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:sequence:recurrence} (endpoint recurrence).}
+\begin{proof}
+Put $u_j=h(t_j)\in[0,\infty)$ for each $0\le j\le N$.
+The bound and membership $t_{j+1}\in[t_j,t_{j+1}]$ give
+$u_{j+1}\le A'u_j+B'P$. This supplies the hypotheses of
+Lemma~\ref{st:sequence:recurrence} for $u$.
+Substitute its first bound in the assumed full-window estimate:
+\[
+ \sup_{[t_j,t_{j+1}]}h
+ \le (A')^{j+1}h(0)+B'\sum_{a=0}^j(A')^aP
+ \le\max\{1,A'\}^N(h(0)+NB'P).
+\]
+The last step uses $0\le j<N$, so every exponent is at most $N$
+and the sum has at most $N$ terms. For $t\in[0,T]$ with
+$t>0$, take the least $k\in\{1,\ldots,N\}$ with $t\le t_k$,
+which exists since $t_N=T$. Then $t\ge t_{k-1}$. The point
+$0$ belongs to the first window. Therefore the same finite
+bound holds at every point, and hence for the supremum.
+For the second, put $D=\max\{1,A'+B'\}$ and $M=\max\{h(0),P\}$.
+At $j=0$ one has $h(t_0)\le M$. If $h(t_j)\le D^jM$, then
+$P\le M\le D^jM$ gives
+\[
+ \sup_{[t_j,t_{j+1}]}h\le (A'+B')D^jM\le D^{j+1}M .
+\]
+This proves the induction hypothesis for the next endpoint and
+bounds every window by $D^NM$.
+\end{proof}
+
+\begin{lemma}[Connection and curvature under constant rescaling]
+\label{st:fd008-1:connection}
+Let $M$ be a smooth Hausdorff second-countable manifold of dimension
+$m\ge1$, possibly with boundary in the sense of
+Definition~\ref{st:coarea:conventions}(C1), and let $h$ be a smooth
+symmetric nondegenerate metric. For $\lambda\in\mathbb R$, $\lambda>0$,
+write $\bar h=\lambda h$. Use the Levi-Civita connection $D_h$, the
+curvature operator $R_h$, the covariant curvature $\mathcal R_h$
+and the covariant Ricci tensor $\operatorname{Ric}_h$ of $h$, and
+the corresponding objects for $\bar h$. Then
+\[
+ D_{\bar h}=D_h,\qquad R_{\bar h}=R_h,\qquad
+ \mathcal R_{\bar h}=\lambda\mathcal R_h,\qquad
+ \operatorname{Ric}_{\bar h}=\operatorname{Ric}_h .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:coarea:conventions}(C1) (boundary convention);
+Theorem~\ref{sc:geometry:levi-civita} (coordinate connection);
+Definitions~\ref{st:geometry:curvature-def}, \ref{st:geometry:ricci-def}
+(curvature and trace);
+Lemmas~\ref{st:geometry:curvature-tensor} (pointwise curvature),
+\ref{st:geometry:tensor-operations} (tensor transition).}
+\begin{proof}
+The multiple $\bar h$ is smooth, symmetric and nondegenerate.
+In an interior chart the inverse matrix is
+$\bar h^{ij}=\lambda^{-1}h^{ij}$ by matrix multiplication.
+The coordinate theorem applies to each of the two metrics on this
+open Euclidean chart and gives
+\[
+ \bar\Gamma^a_{ij}
+ =\tfrac12\lambda^{-1}h^{ab}
+    (\lambda\partial_i h_{jb}+\lambda\partial_j h_{ib}
+       -\lambda\partial_b h_{ij})=\Gamma^a_{ij}.
+\]
+In a half-space chart, at a boundary point with coordinates $x$,
+the points $x+\epsilon e_m$ belong to the chart interior for small
+$\epsilon>0$ (take the half-space $x^m\ge0$). Two local smooth
+extensions of any component and all their partial derivatives
+agree on the common chart interior, hence also at $x$ by continuity
+along these points. This gives unique jets, with the jets of a
+constant multiple equal to the corresponding multiples. By (C1),
+the boundary connection is computed by the same coordinate
+formula from these jets. The transition law
+\eqref{sc:geometry:connection-transition} extends from the dense
+interior of each overlap since both sides have continuous coefficients.
+The vector derivative
+\eqref{sc:geometry:covariant-vector} thus agrees in every chart
+for the two metrics, including at the boundary.
+For local smooth vector fields $X,Y,Z,W$ the curvature definition gives
+\[
+ \begin{aligned}
+ R_{\bar h}(X,Y)W
+   &=D_{h,X}D_{h,Y}W-D_{h,Y}D_{h,X}W-D_{h,[X,Y]}W
+     =R_h(X,Y)W,\\
+ \mathcal R_{\bar h}(X,Y,Z,W)
+   &=\bar h(R_h(X,Y)W,Z)=\lambda\mathcal R_h(X,Y,Z,W).
+ \end{aligned}
+\]
+These equalities give all components on taking coordinate vector
+fields. The smooth formula \eqref{sc:geometry:curvature-components}
+and the tensor transition law on the interior extend to boundary
+points by the same continuity. The trace in \eqref{sc:geometry:ricci}
+is of the same linear endomorphism $X\mapsto R_h(X,Y)W$ for each
+$Y,W$ at each point, so the Ricci tensors agree.
+\end{proof}
+
+\begin{lemma}[Rescaling the positive norm of a covariant tensor]
+\label{st:fd008-1:tensor-norm}
+Let $E$ be a finite-dimensional real vector space with a positive
+definite symmetric bilinear form $h$, let $r>0$ and $a\ge0$ be real,
+and let $p\in\mathbb N$. For $F\in(E^*)^{\otimes p}$ use the full
+contraction norm of Definition~\ref{st:geometry:metric-def}(2),
+including $|F|_h=|F|$ for $p=0$. Then
+\[
+ |aF|_{r^{-2}h}=a r^p |F|_h .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:geometry:metric-def}(2) (full contraction).}
+\begin{proof}
+The inverse of $r^{-2}h$ has entries $r^2 h^{ij}$ because
+$(r^2h^{ij})(r^{-2}h_{jk})=\delta^i_k$ after summing over $j$.
+For ordered $p$-tuples $I=(i_1,\ldots,i_p)$ and
+$J=(j_1,\ldots,j_p)$ of basis indices the defining contraction is
+\[
+ \begin{aligned}
+ |aF|_{r^{-2}h}^{\,2}
+   &=\sum_{I,J}(aF_I)(aF_J)\prod_{\ell=1}^{p}r^2h^{i_\ell j_\ell}\\
+   &=(a r^p)^2\sum_{I,J}F_I F_J\prod_{\ell=1}^{p}h^{i_\ell j_\ell}
+     =(a r^p)^2|F|_h^2 .
+ \end{aligned}
+\]
+For $p=0$ the two index tuples are empty and the product is one.
+Both norms and $a r^p$ are nonnegative, so equality of their
+displayed squares gives the equality of norms.
+\end{proof}
+
+\begin{lemma}[Rescaling an observer form]
+\label{st:fd008-1:observer}
+Let $E$ be a real four-dimensional vector space with a Lorentzian
+form $h$ of signature $(-,+,+,+)$ and a time orientation.
+Let $W\in E$ be future unit timelike and $r>0$ real.
+Put $\bar h=r^{-2}h$ with the same time orientation and
+$\bar W=rW$. Then $\bar W$ is future unit timelike and the
+positive definite observer forms satisfy
+$q^{\bar h}_{\bar W}=r^{-2}q^h_W$. For every $p\in\mathbb N$,
+$F\in(E^*)^{\otimes p}$ and real $a\ge0$ the observer norms satisfy
+$|aF|_{\bar W}=a r^p|F|_W$, with the metric of each observer
+used in its norm.
+\end{lemma}
+\uses{Definitions~\ref{st:geometry:metric-def}(3),
+\ref{st:geometry:observer-def}(1)--(2) (orientation and observer forms);
+Lemmas~\ref{sc:geometry:observer-norm}(1) (positivity),
+\ref{st:fd008-1:tensor-norm} (positive tensor norm).}
+\begin{proof}
+For a future timelike reference vector $V$ the two identities
+$\bar h(rW,V)=r^{-1}h(W,V)<0$ and $\bar h(rW,rW)=h(W,W)=-1$
+give the orientation and length. For $X,Y\in E$,
+\[
+ q^{\bar h}_{\bar W}(X,Y)
+ =r^{-2}h(X,Y)+2r^{-1}h(W,X)r^{-1}h(W,Y)
+ =r^{-2}q^h_W(X,Y).
+\]
+To use Lemma~\ref{sc:geometry:observer-norm}(1), view $E$
+in any linear coordinates as $\mathbb R^4$ with the constant
+Lorentzian metric $h$ and use $W$ for both unit inputs at the origin.
+It gives positivity of $q^h_W$, and the displayed positive
+multiple gives positivity of $q^{\bar h}_{\bar W}$.
+The covariant part of the contraction in
+Definition~\ref{st:geometry:observer-def}(2) is exactly the
+positive norm in Lemma~\ref{st:fd008-1:tensor-norm} with $h$
+there replaced by $q^h_W$. Its hypotheses hold for this form,
+$r>0$ and $a\ge0$.
+\end{proof}
+
+\begin{lemma}[Rescaling the data of a spacelike inclusion]
+\label{st:fd008-1:second-form}
+Let $(M,h)$ be a smooth Hausdorff second-countable time-oriented
+Lorentzian four-manifold, possibly with boundary in the sense of
+Definition~\ref{st:coarea:conventions}(C1). Let
+$\iota:S\hookrightarrow M$ be a smooth embedded hypersurface without
+boundary, with positive induced metric $g=\iota^*h$ and a smooth
+future unit normal $T$ along $\iota$. For $r>0$ real give
+$\bar h=r^{-2}h$ the same time orientation. Its induced metric,
+future unit normal and second fundamental form satisfy
+$\bar g=r^{-2}g$, $\bar T=rT$ and $\bar k=r^{-1}k$,
+where $k$ and $\bar k$ use Definition~\ref{st:geometry:hypersurface-def}.
+\end{lemma}
+\uses{Definition~\ref{st:geometry:hypersurface-def} (second form);
+Lemma~\ref{st:fd008-1:observer} (rescaled future unit vector);
+Lemma~\ref{st:fd008-1:connection} (equality of connections);
+Lemma~\ref{st:xb-032:open-inverse} (local diffeomorphism);
+Theorem~\ref{sc:geometry:levi-civita} (vector derivative).}
+\begin{proof}
+The pullback gives $\bar g(X,Y)=r^{-2}g(X,Y)$. The observer
+rescaling lemma gives the future unit property of $rT$ at each point.
+For $X$ tangent to $S$, $\bar h(rT,d\iota X)=r^{-1}h(T,d\iota X)=0$.
+At any $p\in S$, the map $(X,z)\mapsto d\iota_pX+zT(p)$ has zero
+kernel: pairing with $T(p)$ gives $-z$, then immersion gives $X=0$.
+It is a linear isomorphism by equality of the two dimensions $4$
+and \mathlib{LinearMap.injective_iff_surjective_of_finrank_eq_finrank}.
+If $d\iota_pX+zT(p)$ is $\bar h$-normal, pairing with $d\iota_pX$
+gives $r^{-2}g(X,X)=0$. Thus $X=0$, unit length gives $z=\pm r$,
+and future direction gives $z=r$.
+
+Choose charts $u$ on $S$ at $p$ and $x$ on $M$ at $\iota(p)$,
+with $u$ on a subset of $\iota^{-1}(\operatorname{dom}x)$.
+Let $f=x\circ\iota\circ u^{-1}$ and let $\tau$ be the
+coordinate vector of $T(p)$. On the open Euclidean domain
+$u(\operatorname{dom}u)\times\mathbb R$, the map
+$\Phi(v,z)=f(v)+z\tau$ is smooth even for a half-space chart $x$.
+Its derivative at $(u(p),0)$ is the isomorphism just proved in
+coordinates. Use Lemma~\ref{st:xb-032:open-inverse} with $m=4$
+and smooth regularity to get a smooth inverse near $f(u(p))$.
+Composing the components of $T\circ u^{-1}$ with the first three
+coordinates of $\Phi^{-1}$ extends them to the ambient chart near
+$\iota(p)$ since $\Phi^{-1}(f(v))=(v,0)$ there.
+For any local extension $\widetilde T$, \mathlib{HasFDerivAt.comp}
+applied to its open Euclidean component extension and $f$
+identifies the first term of \eqref{sc:geometry:covariant-vector}
+along the inclusion. At $\iota(p)$ this gives
+\[
+ (D_{d\iota X}\widetilde T)^a
+ =X(\widetilde T^a\circ\iota)(p)
+   +\Gamma^a_{bc}(\iota(p))(d\iota_pX_p)^bT^c(p).
+\]
+The differentiated function is $T^a$ on $S$, independently of the
+extension. The formula also uses the unique jets at a boundary
+point from Lemma~\ref{st:fd008-1:connection}. In particular $k$ is
+smooth from this formula and the smooth pulled-back coefficients.
+With $r\widetilde T$ for the scaled extension, the connection
+lemma and \eqref{sc:geometry:second-form} give
+\[
+ \bar k(X,Y)=-r^{-2}h(rD_XT,d\iota Y)=r^{-1}k(X,Y).
+\]
+\end{proof}
+
+\begin{lemma}[Rescaling a Riemannian three-volume]
+\label{st:fd008-1:volume}
+Let $N$ be a smooth Hausdorff second-countable three-manifold
+without boundary, $h$ a smooth Riemannian metric on $N$ and
+$r>0$ real. Use the Borel volumes of
+Proposition~\ref{sc:coarea:volume}(i). Then
+$\mu_{r^{-2}h}=r^{-3}\mu_h$ as Borel measures on $N$,
+with the positive scalar embedded in $[0,\infty]$.
+\end{lemma}
+\uses{Proposition~\ref{sc:coarea:volume}(i) (chart densities and
+uniqueness).}
+\begin{proof}
+Both metrics are smooth positive definite on $N$.
+In a chart $x:U\to\Omega\subset\mathbb R^3$ let $H$ be the
+coefficient matrix of $h$. With indices $\operatorname{Fin}(3)$,
+the determinant scaling is \mathlib{Matrix.det_smul} over $\mathbb R$.
+Together with \mathlib{Real.sqrt_mul} for the nonnegative factor
+$r^{-6}$ and \mathlib{Real.sqrt_sq} for $r^{-3}>0$ it gives
+\[
+ \sqrt{|\det(r^{-2}H)|}
+   =\sqrt{r^{-6}|\det H|}=r^{-3}\sqrt{|\det H|}.
+\]
+For a Borel $A\subset U$, $x(A)$ is Borel in the open chart image.
+The density is continuous on that image, hence Borel by
+\mathlib{Continuous.measurable}, including after nonnegative
+embedding by \mathlib{ENNReal.continuous_ofReal}. Extend it by
+zero off the open image for integration on $\mathbb R^3$. Thus
+\mathlib{MeasureTheory.lintegral_const_mul}, with measure Lebesgue
+restricted to $x(A)$ and scalar $r^{-3}$, gives
+\[
+ \mu_{r^{-2}h}(A)=r^{-3}\int_{x(A)}\sqrt{|\det H|}\,dx
+                =(r^{-3}\mu_h)(A).
+\]
+The last equality uses \mathlib{smul_apply} for the
+$[0,\infty]$-action on measures and the chart formula for $h$.
+Uniqueness in (i) applies to
+$r^{-3}\mu_h$, which has the chart values for $r^{-2}h$.
+\end{proof}
+
+\begin{lemma}[Rescaling Riemannian length distance]
+\label{st:fd008-1:distance}
+Let $N$ be a smooth Hausdorff second-countable manifold of dimension
+$m\ge1$ without boundary, with smooth Riemannian metric $h$.
+Let $r>0$ be real.
+For all $p,q$ in the same connected component of $N$, the distances
+of Proposition~\ref{st:geometry:riemannian-distance} satisfy
+$d_{r^{-2}h}(p,q)=r^{-1}d_h(p,q)$.
+\end{lemma}
+\uses{Proposition~\ref{st:geometry:riemannian-distance}
+(component paths and their length infimum).}
+\begin{proof}
+The two smooth positive metrics give the same atlas and admissible
+paths in the component. On each open subdivision interval of
+an admissible path $c$, the speed for $r^{-2}h$ has square
+$r^{-2}h(\dot c,\dot c)$, hence equals $r^{-1}|\dot c|_h$ by
+nonnegativity. The equality holds at each subdivision point
+because the assigned speeds are both zero. The length integrals
+are the real integrals in the distance proposition. With the
+speed functions extended by zero off $[0,1]$,
+\mathlib{MeasureTheory.integral_const_mul} with Lebesgue measure
+on $\mathbb R$ gives $L_{r^{-2}h}(c)=r^{-1}L_h(c)$.
+Each length set is nonempty by the admissible-path construction
+of the proposition and bounded below by zero. Write $d$ and
+$\bar d$ for their infima. For each admissible $c$,
+\[
+ r^{-1}d\le r^{-1}L_h(c)=L_{r^{-2}h}(c),
+ \qquad
+ r\bar d\le r L_{r^{-2}h}(c)=L_h(c).
+\]
+Here each infimum is a lower bound by \mathlib{csInf_le},
+using the lower bound zero and membership of the displayed length.
+The two inequalities give $r^{-1}d\le\bar d$ and $r\bar d\le d$
+by \mathlib{le_csInf} on the nonempty length sets.
+\end{proof}
+
+\begin{lemma}[Constant factors in ordered covariant derivatives]
+\label{st:fd008-1:jets}
+Let $M$ be a smooth Hausdorff second-countable manifold of dimension
+$m\ge1$, possibly with boundary as in
+Definition~\ref{st:coarea:conventions}(C1), and let $h,\bar h$ be
+smooth symmetric nondegenerate metrics whose Levi-Civita connections
+have equal coefficients in each chart. Let $p\in\mathbb N$,
+let $F$ be a smooth covariant $p$-tensor field on $M$ and let
+$a\in\mathbb R$. Define $D_h^0 F=F$ and
+$D_h^{j+1}F=D_h(D_h^jF)$ with a new first covariant slot, as in
+Definition~\ref{st:geometry:tensor-derivative}. Then for every
+$j\in\mathbb N$, the identity $D_{\bar h}^j(aF)=aD_h^jF$
+holds as an equality of smooth covariant $(p+j)$-tensor fields.
+\end{lemma}
+\uses{Definition~\ref{st:geometry:tensor-derivative}
+(new first slot and derivative formula);
+Definition~\ref{st:coarea:conventions}(C1) (boundary jets).}
+\begin{proof}
+Order zero is the definition. At order $j$ put $G=D_h^jF$ and
+$q=p+j$. For a lower index tuple $J$ of length $q$ let
+$J[\ell\leftarrow b]$ replace its $\ell$-th entry by $b$.
+The induction hypothesis and the shared coefficients give
+\[
+ \begin{aligned}
+ (D_{\bar h}^{j+1}(aF))_{iJ}
+   &=\partial_i(a G_J)
+      -\sum_{\ell=1}^{q}\sum_{b=1}^{m}
+           \Gamma^b_{i j_\ell}\,aG_{J[\ell\leftarrow b]}\\
+   &=a\left(\partial_iG_J
+      -\sum_{\ell=1}^{q}\sum_{b=1}^{m}
+           \Gamma^b_{i j_\ell}\,G_{J[\ell\leftarrow b]}\right)
+     =(a D_h^{j+1}F)_{iJ}.
+ \end{aligned}
+\]
+In boundary coordinates the partial derivative of a constant
+multiple is computed on the same constant multiple of an
+extension. This formula has $q+1$ lower slots and smooth
+components from the smooth input and connection coefficients.
+It also covers $q=0$, with empty sum zero.
+\end{proof}
+
+\begin{lemma}[Measurability of a squared tensor norm along a map]
+\label{st:fd008-1:borel-norm}
+Let $N,M$ be smooth Hausdorff second-countable manifolds, possibly
+with boundary as in Definition~\ref{st:coarea:conventions}(C1), and
+let $i:N\to M$ be smooth. Let $p\in\mathbb N$, let $F(x)$ be a
+covariant $p$-tensor on $T_{i(x)}M$ for each $x\in N$, and let $h(x)$
+be a symmetric positive definite form on that tangent space.
+Assume the components of $F,h$ in each ambient chart on $U\subset M$
+are continuous on $i^{-1}(U)$. Use the full contraction norm of
+Definition~\ref{st:geometry:metric-def}(2). Then
+$x\mapsto\operatorname{ofReal}(|F(x)|_{h(x)}^2)$
+is measurable from the Borel space of $N$ to $[0,\infty]$.
+\end{lemma}
+\uses{Definition~\ref{st:geometry:metric-def}(2) (full contraction).}
+\begin{proof}
+In an ambient chart let $H(x)$ be the matrix of $h(x)$.
+Positive definiteness makes the associated linear map invertible,
+since a vector in its kernel has square zero. Its determinant is
+nonzero. For the finite matrix over $\mathbb R$ the inverse is
+$(\det H)^{-1}\operatorname{adj}(H)$ by
+\mathlib{Matrix.nonsing_inv_apply}, since a nonzero real is a unit.
+By \mathlib{Matrix.adjugate_apply}, entry $(a,b)$ of the adjugate
+is the determinant of $H$ with row $b$ replaced by the constant
+row $(\delta_{aj})_j$. Thus \mathlib{Matrix.det_apply} writes the
+determinants of both matrices as finite sums of products of
+continuous entries. Inverting the nonzero determinant of $H$
+gives continuous inverse entries.
+The finite contraction of these entries and the components of
+$F$ is continuous on $i^{-1}(U)$. Such open sets cover $N$,
+so the squared norm is continuous on $N$. Composition with
+\mathlib{ENNReal.continuous_ofReal} and use of
+\mathlib{Continuous.measurable} for the Borel source and target
+give the claimed measurability.
+\end{proof}
+
+\begin{lemma}[Rescaling an extended square integral]
+\label{st:fd008-1:square-integral}
+Let $(X,\mathcal A)$ be a measurable space, $A\in\mathcal A$,
+$\mu$ a measure on $X$ and $a,b$ nonnegative reals. Let
+$F:X\to[0,\infty]$ be measurable and
+$\bar F(x)=aF(x)$ for every $x\in X$. With real constants
+embedded in $[0,\infty]$ and roots there given by the power $1/2$,
+\[
+ \left(\int_A\bar F\,d(b\mu)\right)^{1/2}
+   =\sqrt{ab}\left(\int_A F\,d\mu\right)^{1/2},
+\]
+where $\sqrt{ab}$ is a real square root. The identity includes
+zero and infinite integral values. If $r>0$, $j\in\mathbb N$,
+$a=r^{2j+4}$ and $b=r^{-3}$, the factor is $r^{j+1/2}$.
+\end{lemma}
+\uses{Definition~\ref{st:sequence:conventions}(1),(3)
+(extended arithmetic and set integrals).}
+\begin{proof}
+Restriction commutes with scalar multiplication by
+\mathlib{MeasureTheory.Measure.restrict_smul}. Use
+\par\noindent
+\mathlib{MeasureTheory.lintegral_smul_measure} on $\mu|_A$ with $b$,
+then
+\par\noindent
+\mathlib{MeasureTheory.lintegral_const_mul} with $F$ measurable and $a$,
+to obtain
+\[
+ \int_A\bar F\,d(b\mu)
+   =b\int_A aF\,d\mu
+   =ba\int_A F\,d\mu=(ab)\int_A F\,d\mu .
+\]
+The product of the embedded constants is the embedding of their
+real product by \mathlib{ENNReal.ofReal_mul}, since $a\ge0$.
+Use \mathlib{ENNReal.mul_rpow_of_nonneg} with exponent $1/2$
+even if the integral is infinite. On the factor $ab\ge0$,
+\mathlib{ENNReal.ofReal_rpow_of_nonneg} at exponent $1/2$ and
+\mathlib{Real.sqrt_eq_rpow} identify its power with the embedded
+real square root. For the specified $a,b$ set $m=2j+1\in\mathbb N$.
+Since $r^{2j+4}=r^m r^3$ and $r\ne0$, their real product is $r^m$.
+Write $\bar m$ for the image of $m$ in $\mathbb R$. Then
+\[
+ \sqrt{r^m}=\bigl(r^{\bar m}\bigr)^{1/2}
+           =r^{\bar m/2}=r^{j+1/2}.
+\]
+The first equality uses \mathlib{Real.sqrt_eq_rpow} and
+\mathlib{Real.rpow_natCast}. The second uses \mathlib{Real.rpow_mul}
+with $r\ge0$ and exponents $\bar m$ and $1/2$.
+In the third equality $j$ is cast to $\mathbb R$.
+\end{proof}
+
+\begin{lemma}[Changing the unit of a time coordinate]
+\label{st:fd008-1:clock}
+Let $(M,h)$ be a smooth Hausdorff second-countable time-oriented
+Lorentzian four-manifold, possibly with boundary as in
+Definition~\ref{st:coarea:conventions}(C1). Let $\mathcal U\subset M$
+be open and $t:\mathcal U\to\mathbb R$ smooth, with past-directed
+timelike $h$-gradient. Set $n=(-h^{-1}(dt,dt))^{-1/2}$ and
+$T=-n(dt)^{\sharp_h}$. For real $r>0$ and $t_*$, set
+$\widehat t=(t-t_*)/r$, $\bar h=r^{-2}h$, and use the same time
+orientation. Then $n$ is smooth, finite and positive, $T$ is smooth
+future unit timelike, and $dt=-n^{-1}h(T,\cdot)$. The gradient
+of $\widehat t$ for $\bar h$ is past timelike, with lapse $n$
+and future unit normal $rT$.
+\end{lemma}
+\uses{Definition~\ref{st:geometry:metric-def}(2)--(3)
+(dual vector and direction);
+Definition~\ref{st:coarea:conventions}(C1) (gradient convention);
+Lemma~\ref{st:geometry:inverse-metric} (smooth inverse on open charts).}
+\begin{proof}
+Set $u=-h^{-1}(dt,dt)>0$. The inverse coefficients are smooth
+on interior charts by Lemma~\ref{st:geometry:inverse-metric}.
+At a boundary point a symmetric extension of the chart metric
+remains nondegenerate on an open neighbourhood by continuity of
+the determinant there, so the same lemma gives a local extension
+of the inverse. Thus $u$ is smooth. The function $u^{-1/2}$
+is smooth by \mathlib{ContDiffAt.rpow_const_of_ne} at every point
+of a local smooth extension of $u$ on which $u>0$. Such an open
+neighbourhood exists by continuity at each point, including at a
+boundary point. By \mathlib{Real.rpow_neg} and \mathlib{Real.sqrt_eq_rpow}
+for $u>0$, $n=1/\sqrt u$, so $n>0$ and $n^2u=1$ by
+\mathlib{Real.sq_sqrt}. The gradient definition yields
+\[
+ h(T,T)=n^2 h^{-1}(dt,dt)=-1,\qquad
+ h(T,X)=-n\,dt(X)\quad(X\in T M|_{\mathcal U}).
+\]
+The vector $-n(dt)^{\sharp_h}$ is future because $n>0$
+and $(dt)^{\sharp_h}$ is past timelike.
+By constant scaling, $d\widehat t=r^{-1}dt$ and
+$\bar h^{-1}=r^2h^{-1}$, the latter by matrix inversion.
+Consequently
+\[
+ (d\widehat t)^{\sharp_{\bar h}}=r(dt)^{\sharp_h},
+ \qquad
+ \bar h^{-1}(d\widehat t,d\widehat t)=h^{-1}(dt,dt).
+\]
+The first vector is past directed and the second identity yields
+the same lapse. Using it in the definition of the future normal
+gives $-n(d\widehat t)^{\sharp_{\bar h}}=rT$.
+\end{proof}
+
+\begin{lemma}[Observer volume in a time chart on a null hypersurface]
+\label{st:fd008-1:null-density}
+Let $(M,h)$ be a smooth Hausdorff second-countable time-oriented
+Lorentzian four-manifold, possibly with boundary as in
+Definition~\ref{st:coarea:conventions}(C1). Let $H$ be an embedded
+smooth null hypersurface without boundary in an open subset of $M$.
+Let $L$ be a smooth field along $H$ spanning the radical of
+$h|_{TH}$, let $T$ be a smooth future unit timelike field along $H$
+and assume $h(L,T)=-1$. Let
+$s:H\to\mathbb R$ and $n:H\to(0,\infty)$ be smooth with
+$ds=-n^{-1}h(T,\cdot)|_{TH}$. Write $q=q_T^h|_{TH}$
+with $q_T^h$ of Definition~\ref{st:geometry:observer-def}(1).
+Then $ds$ is nowhere zero and $q$ is a smooth Riemannian metric.
+Every point has a chart with coordinates $(s,y^1,y^2)$.
+In every such chart the metric on each nonempty level of $s$
+induced by $h$ is positive definite, and its coordinate matrix
+$\gamma=(\gamma_{AB})$ is the $y$-block of $q$. The Borel volume
+$\mu_q$ of Proposition~\ref{sc:coarea:volume}(i) has chart density
+$\sqrt2\,n\sqrt{|\det\gamma|}$ with respect to Lebesgue measure.
+\end{lemma}
+\uses{Definition~\ref{st:geometry:observer-def}(1) (observer form);
+Lemma~\ref{st:fd008-1:observer} (positivity for $r=1$);
+Lemma~\ref{st:coarea:foliation-chart} (adapted charts and levels);
+Proposition~\ref{sc:coarea:volume}(i) (volume chart formula).}
+\begin{proof}
+The form $q$ is smooth by restriction of its defining formula to
+$TH$ and positive by Lemma~\ref{st:fd008-1:observer} with $r=1$
+at each point. We have $ds(L)=n^{-1}>0$. The adapted-chart lemma
+applies on the open domain $H$ of the boundaryless three-manifold
+$H$, with $k=1$ and function $s$, and identifies the tangent to
+each nonempty level with $\ker ds$. For $Y,Z\in\ker ds$,
+$h(T,Y)=h(T,Z)=0$ by the differential hypothesis.
+Since $L$ is in the radical, $h(L,L)=h(L,Y)=0$. Hence
+\[
+ q(L,L)=2,\qquad q(L,Y)=0,\qquad q(Y,Z)=h(Y,Z).
+\]
+The last equality and positivity of $q$ give the level metric.
+In the chart frame $(\partial_s,\partial_{y^1},\partial_{y^2})$
+write $nL=\partial_s+v^A\partial_{y^A}$ using $ds(nL)=1$.
+Let $G$ be the matrix of $q$ in the chart frame and $B$ the
+matrix with columns $(1,v^1,v^2)^{\mathsf T}$,
+$(0,1,0)^{\mathsf T}$ and $(0,0,1)^{\mathsf T}$.
+By \mathlib{Matrix.det_fin_three}, $\det B=1$. Bilinearity gives
+$B^{\mathsf T}GB=\operatorname{diag}(2n^2,\gamma)$ in block notation.
+Using \mathlib{Matrix.det_mul} twice and \mathlib{Matrix.det_transpose},
+then \mathlib{Matrix.det_fin_three} and \mathlib{Matrix.det_fin_two},
+gives
+\[
+ \det G=\det(B^{\mathsf T}GB)
+       =2n^2(\gamma_{11}\gamma_{22}-\gamma_{12}\gamma_{21})
+       =2n^2\det\gamma .
+\]
+Taking absolute values gives $|\det G|=2n^2|\det\gamma|$.
+Since $n>0$, \mathlib{Real.sqrt_mul} and \mathlib{Real.sqrt_sq}
+give $\sqrt{|\det G|}=\sqrt2\,n\sqrt{|\det\gamma|}$.
+\end{proof}
+
+\begin{lemma}[The two measures in an adapted null chart]
+\label{st:fd008-1:null-chart}
+Let $H$ be a smooth Hausdorff second-countable three-manifold
+without boundary with a smooth Riemannian metric $q$.
+Let $s:H\to\mathbb R$ be smooth with $ds$ nowhere zero, and let
+$n:H\to(0,\infty)$ be smooth. Put
+$\nu_L=2^{-1/2}\mu_q$ and
+$\nu_s=\nu_L.\mathrm{withDensity}(n^{-1})$, using the Borel
+volume and the $[0,\infty]$-valued density.
+Let $z=(s,y)$ on an open $V\subset H$ be an adapted chart with image
+$\Omega\subset\mathbb R\times\mathbb R^2$. For $c\in\mathbb R$
+let $P_c=s^{-1}(\{c\})$, with the area measure $\mu_{P_c}$
+induced by $q$, zero for an empty level. Let $\gamma(c,y)$
+be the $y$-block of $q$ in this chart. Assume the chart
+density of $\mu_q$ at $(c,y)\in\Omega$ equals
+$\sqrt2\,n(z^{-1}(c,y))\sqrt{|\det\gamma(c,y)|}$.
+Then for every Borel $A\subset V$, with extended nonnegative
+integrals and Lebesgue measure $dc$,
+\[
+ \nu_L(A)=\int_{\mathbb R}\int_{A\cap P_c}n\,d\mu_{P_c}\,dc,
+ \qquad
+ \nu_s(A)=\int_{\mathbb R}\mu_{P_c}(A\cap P_c)\,dc .
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:coarea:foliation-chart}(ii) (chart on levels);
+Proposition~\ref{sc:coarea:volume}(i),(ii),(v) (volume and area);
+Lemma~\ref{st:xb-032:coordinate-volume} (product volume);
+Remark~\ref{st:coarea:background}, item~\ref{bg:029:3}
+(nonnegative product integration).}
+\begin{proof}
+Since $V$ is open, $A$ is Borel in $H$. Its image $z(A)$ is
+Borel in the open $\Omega$ by the chart homeomorphism, hence
+also in the ambient product.
+For $w=1,n^{-1}$ use $\nu_L,\nu_s$, respectively. Both weights
+are continuous. Their embeddings are continuous by
+\mathlib{ENNReal.continuous_ofReal}, and
+\mathlib{Continuous.measurable} gives Borel measurability.
+By \mathlib{MeasureTheory.withDensity_apply} for the Borel set
+$A$ in the second case, both values are $\int_A w\,d\nu_L$.
+This equals $\int_H 1_A w\,d\nu_L$ by
+\mathlib{MeasureTheory.lintegral_indicator} for the Borel set $A$.
+
+Use \mathlib{MeasureTheory.lintegral_smul_measure} with scalar
+$2^{-1/2}$ and Proposition~\ref{sc:coarea:volume}(ii) for $1_A w$,
+which is Borel and zero off $V$. The resulting Euclidean
+integrand before multiplication by $2^{-1/2}$ is the product
+of a Borel indicator and continuous nonnegative factors on
+the open chart image, extended by zero. Move the constant inside
+by \mathlib{MeasureTheory.lintegral_const_mul}. It cancels the
+density factor $\sqrt2$ by
+\mathlib{Real.sqrt_eq_rpow} and \mathlib{Real.rpow_neg} at $2>0$,
+using \mathlib{ENNReal.ofReal_mul} on the nonnegative factors.
+The result is the Euclidean integral of
+\[
+ 1_{z(A)}(c,y)\,w(z^{-1}(c,y))\,n(z^{-1}(c,y))
+    \sqrt{|\det\gamma(c,y)|}
+\]
+on $\Omega$, extended by zero off $\Omega$. This extension is
+Borel since $\Omega$ is open, $z(A)$ is Borel and the other
+factors are continuous on $\Omega$. Every open set in the
+product is a countable union of open boxes with rational endpoints,
+and both projections are continuous. Thus the product Borel
+structure equals the Borel structure of the product.
+Lemma~\ref{st:xb-032:coordinate-volume} with the first coordinate
+and the last two identifies the measure with Lebesgue product
+measure on $\mathbb R\times\mathbb R^2$. In each factor the boxes
+$[-j,j]^d$, $j\ge1$, $d=1,2$ respectively, have finite volume
+by that lemma and cover the factor. In particular the inner
+measure is $\sigma$-finite, hence $s$-finite. Item~\ref{bg:029:3}
+of Remark~\ref{st:coarea:background} applies to the measurable
+zero extension. It gives a measurable section integral and the
+iterated nonnegative integral with $c$ outer.
+
+Use Lemma~\ref{st:coarea:foliation-chart}(ii) on $H$ with
+$m=3$, $k=1$ and $u_1=s$, since $ds$ is nowhere zero.
+When $V\cap P_c$ is nonempty, $P_c$ is embedded of dimension
+two, its $y$-chart on that intersection has image
+$\{y:(c,y)\in\Omega\}$, and the coordinate fields are the
+restricted $y$-fields. Thus the induced positive metric has
+matrix $\gamma(c,\cdot)$. On $P_c$ the Borel function
+$1_{A\cap P_c}wn$ vanishes outside that chart, and its coordinate
+indicator is $1_{z(A)}(c,\cdot)$. Hence
+Proposition~\ref{sc:coarea:volume}(v),(ii) identifies the inner
+integral with $\int_{A\cap P_c}wn\,d\mu_{P_c}$ by the indicator
+identity on the level.
+If $V\cap P_c$ is empty, the zero extension gives inner value
+zero, as does $A\cap P_c=\emptyset$. The two choices of $w$ now
+give the asserted formulas since $n^{-1}n=1$.
+\end{proof}
+
+\begin{lemma}[Scaling of curvature norms]\label{st:sequence:scaling}
+Let $(\mathbf M,\mathbf g)$ be a smooth Hausdorff second-countable
+time-oriented Lorentzian four-manifold, possibly with boundary
+as in Definition~\ref{st:coarea:conventions}(C1).
+Use (C1) also for the smooth hypersurfaces below. On manifolds
+without boundary and on the ambient interior use
+Definition~\ref{st:geometry:tensors-def}(1)--(3), with the smooth
+maximal atlas in the real Euclidean identity model. At boundary
+points use the half-space charts of (C1) and local smooth
+extensions of components for the ambient derivative formulas.
+Use the ambient Levi-Civita connection $\mathbf D$ and covariant curvature
+$\mathbf R$ of Definition~\ref{st:geometry:curvature-def}.
+Let $\iota:\Sigma\hookrightarrow\mathbf M$ be a smooth embedded
+spacelike hypersurface without boundary, with smooth future
+unit normal $T$ along $\iota$. Use $g=\iota^*\mathbf g$, its
+Levi-Civita connection $\nabla$, covariant Ricci tensor
+$\operatorname{Ric}(g)$ of Definition~\ref{st:geometry:ricci-def},
+second form $k$ of Definition~\ref{st:geometry:hypersurface-def}
+and Borel volume $\mu_g$ of Proposition~\ref{sc:coarea:volume}(i).
+The norm $|\cdot|_T$ uses the observer form of
+Definition~\ref{st:geometry:observer-def}, and $|\cdot|_g$
+is the full covariant contraction norm of
+Definition~\ref{st:geometry:metric-def}(2).
+
+For $r>0$ real put $\mathbf g^{(r)}=r^{-2}\mathbf g$ with the
+same time orientation. Superscript $(r)$ denotes the corresponding
+data for that metric and the same inclusion. In particular write
+$\mu^{(r)}=\mu_{g^{(r)}}$. For a measurable squared tensor norm
+and a Borel measure $\mu$, the $L^2(A,\mu)$ value is the $1/2$-power
+of the nonnegative integral over the Borel set $A$, in $[0,\infty]$.
+Any positive real multiplying a measure or an extended integral
+is embedded in $[0,\infty]$.
+\begin{enumerate}
+\item[(a)] The connections and geometric data satisfy
+\[
+ \begin{aligned}
+ \mathbf D^{(r)}&=\mathbf D, & \nabla^{(r)}&=\nabla,
+ &\mathbf R^{(r)}&=r^{-2}\mathbf R, &T^{(r)}&=rT,\\
+ g^{(r)}&=r^{-2}g, &\operatorname{Ric}^{(r)}&=\operatorname{Ric}(g),
+ &k^{(r)}&=r^{-1}k, &\mu^{(r)}&=r^{-3}\mu_g .
+ \end{aligned}
+\]
+For every $p\in\mathbb N$, $x\in\Sigma$, and covariant $p$-tensors
+$S\in(T^*_{\iota(x)}\mathbf M)^{\otimes p}$,
+$S'\in(T^*_x\Sigma)^{\otimes p}$,
+$|S|_{T^{(r)}}=r^p|S|_T$ and $|S'|_{g^{(r)}}=r^p|S'|_g$.
+The distance $d_g$ is the component length distance of
+Proposition~\ref{st:geometry:riemannian-distance}. On each
+component $d_{g^{(r)}}=r^{-1}d_g$. The assertions about $g$,
+$\nabla$, $\operatorname{Ric}$, $\mu_g$, $d_g$ and $|\cdot|_g$
+also hold for any smooth Riemannian three-manifold in the sense of
+Definitions~\ref{st:geometry:tensors-def}, \ref{st:geometry:metric-def},
+with $g^{(r)}=r^{-2}g$.
+\item[(b)] Use ordered covariant derivatives with a new first
+slot at each step and the original tensor at order zero.
+For every $j\in\mathbb N$,
+\begin{equation}
+ \| (\mathbf D^{(r)})^j\mathbf R^{(r)}\|_{L^2(\Sigma,\mu^{(r)})}
+ =r^{j+1/2}\|\mathbf D^j\mathbf R\|_{L^2(\Sigma,\mu_g)} ,
+ \label{sc:sequence:curvature-scaling}
+\end{equation}
+using the respective observer norms and forming ambient derivatives
+before restriction along $\iota$. The two intrinsic identities are
+\[
+ \begin{aligned}
+ \| (\nabla^{(r)})^j\operatorname{Ric}^{(r)}\|_{L^2(\Sigma,\mu^{(r)})}
+ &=r^{j+1/2}\|\nabla^j\operatorname{Ric}(g)\|_{L^2(\Sigma,\mu_g)},\\
+ \| (\nabla^{(r)})^{j+1}k^{(r)}\|_{L^2(\Sigma,\mu^{(r)})}
+ &=r^{j+1/2}\|\nabla^{j+1}k\|_{L^2(\Sigma,\mu_g)} .
+ \end{aligned}
+\]
+All three identities also hold with any Borel $A\subset\Sigma$
+in place of $\Sigma$ in the norms.
+\item[(c)] Let $\mathcal H$ be a smooth hypersurface of $\mathbf M$,
+with smooth inclusion $\jmath$, and let $W$ be a smooth future unit
+timelike field along $\jmath$. For Borel measures $\mu_{\mathcal H}$
+and $\mu_{\mathcal H}^{(r)}$ on $\mathcal H$, if
+$\mu_{\mathcal H}^{(r)}=r^{-3}\mu_{\mathcal H}$ and $W^{(r)}=rW$, then
+\[
+ \Big(\int_{\mathcal H}|\mathbf R^{(r)}|_{W^{(r)}}^2
+                         \,d\mu_{\mathcal H}^{(r)}\Big)^{1/2}
+ =r^{1/2}
+   \Big(\int_{\mathcal H}|\mathbf R|_W^2\,d\mu_{\mathcal H}\Big)^{1/2}.
+\]
+\item[(d)] Let $\mathcal U\subset\mathbf M$ be open and
+$t:\mathcal U\to\mathbb R$ smooth with past-directed timelike metric
+gradient. Set $n=(-\mathbf g^{-1}(dt,dt))^{-1/2}$ and
+$T_t=-n(dt)^\sharp$ on $\mathcal U$. Let $\mathcal H\subset\mathcal U$
+be an embedded smooth hypersurface without boundary. Assume the
+radical of the restricted form $\mathbf g|_{T_x\mathcal H}$ is a
+line at each $x\in\mathcal H$, and let $L$ be a smooth future null
+tangent field spanning that line and satisfying $\mathbf g(L,T_t)=-1$.
+Put
+$q_{T_t}=\mathbf g+2T_t^\flat\otimes T_t^\flat$ and let $\mu_q$
+be the Riemannian volume for $q=q_{T_t}|_{T\mathcal H}$. Define
+\[
+ \nu_L=2^{-1/2}\mu_q,\qquad
+\nu_t=\nu_L.\mathrm{withDensity}\bigl((n|_{\mathcal H})^{-1}\bigr).
+\]
+Here the density is $[0,\infty]$-valued by embedding and
+\mathlib{MeasureTheory.Measure.withDensity} multiplies the measure
+by that density.
+In every adapted chart $(s,y)$ on $\mathcal H$ with
+$s=t|_{\mathcal H}$ these are the two measures with respective
+chart values
+\[
+ \int_{\mathbb R}\int_{A\cap P_c}n\,d\mu_{P_c}\,dc,\qquad
+ \int_{\mathbb R}\mu_{P_c}(A\cap P_c)\,dc,
+\]
+for every Borel set $A$ in the chart. Here
+$P_c=\{x\in\mathcal H:t(x)=c\}$, $\mu_{P_c}$ is the area measure
+induced by $\mathbf g$ on the level, zero for an empty level,
+and $dc$ is Lebesgue measure. Let $t_*\in\mathbb R$ and take
+$\widehat t=(t-t_*)/r$. Its lapse for $\mathbf g^{(r)}$ is
+$n$, its future unit normal is $rT_t$, and $L^{(r)}=rL$ is the
+normalized generator. The measures defined by these rescaled
+data satisfy
+\[
+ \nu_{L^{(r)}}^{(r)}=r^{-3}\nu_L,\qquad
+ \nu_{\widehat t}^{(r)}=r^{-3}\nu_t.
+\]
+Thus for each pair the square root of the integral of the squared
+curvature observer norm scales by $r^{1/2}$, using $T_t$ and
+$rT_t$, respectively.
+\end{enumerate}
+\end{lemma}
+\uses{Definitions~\ref{st:geometry:tensors-def}(1)--(3),
+\ref{st:geometry:metric-def}(1)--(2) and~\ref{st:coarea:conventions}(C1)
+(real coordinate frames, contractions and boundary charts).
+Theorem~\ref{sc:geometry:levi-civita} (coordinate connection)
+and Lemma~\ref{st:geometry:curvature-tensor} (smooth curvature).
+Definitions~\ref{st:geometry:ricci-def}, \ref{st:geometry:hypersurface-def}
+and~\ref{st:geometry:observer-def} (trace, second form and observer form).
+Lemmas~\ref{st:fd008-1:connection} (connections and curvatures),
+\ref{st:fd008-1:second-form} (induced data),
+\ref{st:fd008-1:volume}, \ref{st:fd008-1:distance} (intrinsic volume
+and distance), \ref{st:fd008-1:tensor-norm}, \ref{st:fd008-1:observer}
+(pointwise norms), \ref{st:fd008-1:jets} (ordered derivatives),
+\ref{st:fd008-1:borel-norm} (measurability),
+\ref{st:fd008-1:square-integral} (extended integrals),
+\ref{st:fd008-1:clock} (normal and lapse),
+\ref{st:fd008-1:null-density}, \ref{st:fd008-1:null-chart}
+(null chart and measure formulas).}
+\begin{proof}
+(a) First take any Riemannian three-manifold $(N,h)$ of (a).
+By Definition~\ref{st:geometry:tensors-def} it is Hausdorff,
+second countable and without boundary. In each smooth chart $z$
+at $x\in N$ its frame $\partial_i=(dz_x)^{-1}e_i$ and coframe
+$dz^i=e_i^*\circ dz_x$ use the standard Euclidean vectors and
+dual vectors. The transition for $\partial_i$ in that definition
+is precisely the differential transition in (C1). Thus the volume
+density uses the determinant of $(h(\partial_i,\partial_j))$ and
+the covariant norm pairs lower slots with its inverse matrix.
+Since $h$ is smooth positive definite and $r>0$,
+Lemma~\ref{st:fd008-1:connection} with $\lambda=r^{-2}>0$ gives
+the same connection and Ricci tensor. Lemmas~\ref{st:fd008-1:volume}
+and~\ref{st:fd008-1:distance} give the Borel volume factor $r^{-3}$
+and, for points in one component, the distance factor $r^{-1}$.
+Apply Lemma~\ref{st:fd008-1:tensor-norm} on $(T_xN,h_x)$ with
+$a=1$ for every rank $p\in\mathbb N$, including zero.
+
+The embedded $\Sigma$ has dimension three, is without boundary
+and has the subspace topology. It inherits the Hausdorff and
+second-countability properties by \mathlib{Topology.IsEmbedding.t2Space}
+and \mathlib{Topology.IsEmbedding.secondCountableTopology}.
+In charts on $\Sigma$ and $\mathbf M$ write $\iota^a$ for the
+ambient coordinates of the inclusion and $T^a$ for the components
+of its normal in the ambient frame. The metric $g$ is positive
+definite by spacelikeness and smooth by the pullback formula
+$g_{ij}=(\mathbf g_{ab}\circ\iota)\partial_i\iota^a\partial_j\iota^b$
+with smooth factors even in a half-space chart by (C1).
+Thus the intrinsic argument applies to $(\Sigma,g)$.
+With the given smooth future unit normal and unchanged
+time orientation, Lemma~\ref{st:fd008-1:second-form} gives
+$g^{(r)},T^{(r)},k^{(r)}$ as claimed. For the smooth nondegenerate
+$\mathbf g$ use Lemma~\ref{st:fd008-1:connection} with $\lambda=r^{-2}$
+to obtain $\mathbf D^{(r)}=\mathbf D$ and
+$\mathbf R^{(r)}=r^{-2}\mathbf R$ also at boundary points.
+For $x\in\Sigma$ the tangent space at $\iota(x)$ is Lorentzian of dimension four,
+so Lemma~\ref{st:fd008-1:observer} with $W=T(x)$ and $a=1$
+gives the ambient norm formula.
+
+(b) Lemma~\ref{st:geometry:curvature-tensor} gives smooth curvature
+for $g$ and on the ambient interior. Ricci is a finite trace of
+the smooth curvature operator. In a half-space chart extend the
+independent entries of $\mathbf g$ smoothly and reflect the upper
+triangle across the diagonal. The determinant is continuous by
+the finite sum of products in \mathlib{Matrix.det_apply} and is
+nonzero on a neighbourhood of the point by
+\mathlib{ContinuousAt.eventually_ne}. On this open Euclidean
+neighbourhood the same curvature lemma applies to the extended
+smooth metric. Its formulas restrict to the ambient ones by (C1),
+since the jets of any two extensions agree on the interior and
+then at the boundary by continuity. For $k$, the coordinate
+derivative along $\iota$ in the proof of
+Lemma~\ref{st:fd008-1:second-form} gives, with ambient coefficients
+$\mathbf\Gamma^a_{cd}$,
+\[
+ k_{ij}=-(\mathbf g_{ab}\circ\iota)
+ \bigl(\partial_i T^a+
+   (\mathbf\Gamma^a_{cd}\circ\iota)\partial_i\iota^c\,T^d\bigr)
+ \partial_j\iota^b .
+\]
+Indeed, for a local extension $\widetilde T$ as in that proof,
+$\widetilde T^a\circ\iota=T^a$, so the chain rule
+(\mathlib{HasFDerivAt.comp} on open coordinate extensions)
+gives $\partial_iT^a$ for the differentiated component. The
+coefficients are smooth in these interior or extended charts by
+Theorem~\ref{sc:geometry:levi-civita}, so $k$ is smooth.
+By (a) the connections agree on each coordinate pair
+$\partial_i,\partial_j$, hence their coefficients agree in each
+chart. Apply Lemma~\ref{st:fd008-1:jets} to $\mathbf R$ and
+$\operatorname{Ric}(g)$ at order $j$ and to $k$ at order $j+1$.
+The ranks and factors are
+\[
+ \begin{array}{c|c|c|c}
+ \text{original field} &\text{rank}&\text{tensor factor}&
+     \text{norm factor}\\ \hline
+ \mathbf D^j\mathbf R &4+j&r^{-2}&r^{4+j}r^{-2}\\
+ \nabla^j\operatorname{Ric}(g)&2+j&1&r^{2+j}\\
+ \nabla^{j+1}k&3+j&r^{-1}&r^{3+j}r^{-1}
+ \end{array}
+\]
+The last column uses Lemmas~\ref{st:fd008-1:observer}
+and~\ref{st:fd008-1:tensor-norm} with the nonnegative tensor factors.
+Lemma~\ref{st:fd008-1:borel-norm} gives Borel squared norms with
+$(i,h)=(\iota,q_T)$ for the first row and
+$(i,h)=(\mathrm{id}_\Sigma,g)$ for the other rows. The tensor
+components and these positive form components are smooth along
+the indicated maps. The squared norms in the last column scale
+by $a=r^{2j+4}$, also after embedding by \mathlib{ENNReal.ofReal_mul}.
+Thus Lemma~\ref{st:fd008-1:square-integral} applies to each row
+with that $a$, $b=r^{-3}$ from (a) and any Borel $A\subset\Sigma$.
+
+(c) The hypersurface has the topology and charts of (C1).
+Apply Lemma~\ref{st:fd008-1:borel-norm} with $(i,h)=(\jmath,q_W)$
+and $F=\mathbf R\circ\jmath$ along the smooth inclusion. The
+curvature components are smooth by (b), and $q_W$ is smooth by
+its formula in $\mathbf g,W$ and positive definite since $W$ is
+unit timelike. Lemma~\ref{st:fd008-1:observer} with this future $W$,
+$p=4$, $a=r^{-2}$ gives the squared norm factor $r^4$.
+Use \mathlib{ENNReal.ofReal_mul} for this positive factor and apply
+the square-integral lemma with $j=0$, $A=\mathcal H$ and
+$b=r^{-3}$ by hypothesis.
+
+(d) Lemma~\ref{st:fd008-1:clock} applies on the open $\mathcal U$
+since $\operatorname{grad}_{\mathbf g}t$ is past timelike, and
+gives $dt=-n^{-1}\mathbf g(T_t,\cdot)$, the lapse and the two
+unit normals. On the embedded boundaryless three-manifold
+$\mathcal H$, set $s=t|_{\mathcal H}$. The lapse restricts to a
+smooth positive function. Restricting $dt$ to $T\mathcal H$
+gives $ds=-n^{-1}\mathbf g(T_t,\cdot)|_{T\mathcal H}$ and
+$ds(L)=n^{-1}>0$. Since $L$ spans the radical and
+$\mathbf g(L,T_t)=-1$, Lemma~\ref{st:fd008-1:null-density}
+gives a smooth positive metric $q$ and the chart density
+$\sqrt2\,n\sqrt{|\det\gamma|}$ for its volume in every adapted
+chart with $y$-block $\gamma$. On each level, $ds(Y)=0$ implies
+$\mathbf g(T_t,Y)=0$, so $q$ and $\mathbf g$ induce the same
+area metric. Thus Lemma~\ref{st:fd008-1:null-chart} with this
+$s,q,n|_{\mathcal H}$ gives the two asserted chart values for every
+Borel $A$ in the chart, including zero contributions from empty levels.
+The positive constant rescaling preserves the radical and future direction of
+$rL$, and $\mathbf g^{(r)}(rL,rT_t)=\mathbf g(L,T_t)=-1$.
+By Lemma~\ref{st:fd008-1:observer}, $q^{(r)}=r^{-2}q$ on
+$T\mathcal H$. The volume lemma applies to the positive three-metric
+$q$ on the boundaryless $\mathcal H$, so
+$2^{-1/2}\mu_{q^{(r)}}=2^{-1/2}r^{-3}\mu_q=r^{-3}\nu_L$.
+The lapse is $n$ in both clocks. Use
+\mathlib{MeasureTheory.withDensity_smul_measure} with density
+$(n|_{\mathcal H})^{-1}$ and scalar $r^{-3}$ for $\nu_{\widehat t}^{(r)}$.
+Apply (c) with $W=T_t|_{\mathcal H}$ to both Borel measure pairs.
+\end{proof}
+\endinput
+%% ====================================================================================================
+%% CONTEXT of S008-02. Nothing below is part of the text (TeX stops at \endinput). It makes the file readable on its own:
+%% every statement, definition or remark that the text above cites from another file is copied here in full, without its proof,
+%% in the order of the document; \label is written \citedlabel in the copies. What the copies cite in turn is not copied: see labels.tsv.
+%% PREAMBLE: theorem environments and macros of the text (from main.tex)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Operators tangential to two-dimensional surfaces are written with a slash.
+\newcommand{\snabla}{{\nabla\mkern-13mu/\,}}
+\newcommand{\slap}{{\Delta\mkern-13mu/\,}}
+\newcommand{\sdiv}{{\operatorname{div}\mkern-17mu/\,}}
+\newcommand{\scurl}{{\operatorname{curl}\mkern-20mu/\,}}
+\newcommand{\srho}{{\rho\mkern-7mu/\mkern2mu}}
+\newcommand{\ssigma}{{\sigma\mkern-9mu/\mkern2mu}}
+\newcommand{\ssigmaN}{{\sigma_N\mkern-11mu/\mkern2mu}}
+\newcommand{\sD}{{\mathcal{D}\mkern-11mu/\mkern3mu}}
+\newcommand{\sLie}{{\mathcal{L}\mkern-9mu/\mkern2mu}}
+\newcommand{\seps}{{\in\mkern-16mu/\mkern4mu}}
+\newcommand{\str}{{\operatorname{tr}\mkern-12mu/\mkern4mu}}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator*{\Curl}{curl}
+\newcommand{\sDiv}{{\Div\mkern-17mu/\mkern4mu}}
+\newcommand{\sCurl}{{\Curl\mkern-17mu/\mkern4mu}}
+% Annotations of the skeleton pass: dependencies, location of the proof text, open points.
+\newcommand{\uses}[1]{\par\smallskip\noindent\textit{Uses.} #1\par}
+\newcommand{\proofsource}[1]{\par\smallskip\noindent\textit{Proof text.} #1\par}
+% a declaration or module of mathlib (Lean 4), printed verbatim: \mathlib{MeasureTheory.integral_add}
+\newcommand{\mathlib}[1]{\texttt{\detokenize{#1}}}
+\newcounter{openpoint}
+\newcommand{\openpoint}[1]{\par\smallskip\noindent\refstepcounter{openpoint}\textbf{Open point~\theopenpoint.} #1\par\smallskip}
+% a reference to a statement that was moved to the folder Removed/ because the proof of the main theorem does not use it
+\newcommand{\removedref}[1]{\textup{(moved to \texttt{Removed})}}
+
+%% SETTING: opening of section 8 "Interpolation, localization, and the closure of regional energies" | S008-01.tex lines 6-9
+\section{Interpolation, localization, and the closure of regional energies}
+\citedlabel{sc:sequence:section}
+
+This section proves elementary inequalities for numbers, square sums and $L^p$ norms (homogeneous Young inequalities, H\"older, Schur and dyadic sums, bounded overlap), the interpolation inequality $\|\nabla^jU\|_2\le n^{j(m-j)/4}\|U\|_2^{1-j/m}\|\nabla^mU\|_2^{j/m}$ for sections of a vector bundle with a metric connection over an $n$-dimensional Riemannian manifold, and abstract absorption and iteration statements for square sums of regional energies.
+
+%% CITED st:sequence:conventions | definition "Conventions" | S008-01.tex lines 14-48 | below the main theorem: yes
+\begin{definition}[Conventions]\citedlabel{st:sequence:conventions}
+\begin{enumerate}
+\item[(1)] The ordered semiring $[0,\infty]$ is mathlib's
+\mathlib{ENNReal}; exponents and reciprocals use
+\mathlib{ENNReal.rpow} and the reciprocal on $[0,\infty]$.
+Powers of finite nonnegative reals use \mathlib{Real.rpow} for real
+exponents and ordinary powers for natural exponents. The conventions
+include $t+\infty=\infty$; $t\cdot\infty=\infty$ for $t>0$ and $0\cdot\infty=0$; $t^0=1$ for every $t\in[0,\infty]$; $0^s=0$ and $\infty^s=\infty$ for $s>0$; $1/\infty=0$.
+\item[(2)] Let $I$ be a countable set and $a_i\in[0,\infty]$ for $i\in I$. Then
+\[
+ \sum_{i\in I}a_i:=\sup_{J\subset I,\ J\text{ finite}}\ \sum_{i\in J}a_i\in[0,\infty],
+ \qquad
+ \|a\|_{\ell^2(I)}:=\Bigl(\sum_{i\in I}a_i^2\Bigr)^{1/2}\in[0,\infty],
+\]
+and $\sup_{i\in I}a_i\in[0,\infty]$ ($=0$ if $I=\emptyset$). The sum is the
+\mathlib{ENNReal.tsum_eq_iSup_sum} formula for the mathlib sum.
+For a family of normed spaces $(E_i)_{i\in I}$ and $a\in\prod_i E_i$,
+put $\|a\|_{\ell^2(I;E)}=\|(\|a_i\|_{E_i})_i\|_{\ell^2(I)}$.
+The space of families with finite such norm is \mathlib{lp} at
+exponent $2$. When all $E_i$ equal $\mathbb R$ or all equal
+$\mathbb C$, write $\ell^2(I)$ with the indicated scalar field.
+\item[(3)] Let $(X,\mathcal A,\mu)$ be a measure space, $V$ a real or complex normed space and $f\colon X\to V$ a map such that $|f|\colon X\to[0,\infty)$, $|f|(x)=\|f(x)\|_V$, is measurable. For measurable $U\subset X$ and $1\le p<\infty$,
+\[
+ \|f\|_{p,U}=\|f\|_{L^p(U)}:=\Bigl(\int_U|f|^p\,d\mu\Bigr)^{1/p}\in[0,\infty],
+\]
+For $p=\infty$ use the essential supremum of $|f|$ for the
+restricted measure $\mu|_U$, using \mathlib{essSup}.
+Write $\|f\|_p=\|f\|_{p,X}$. A nonnegative integral is taken
+in $[0,\infty]$ (\mathlib{MeasureTheory.lintegral}). When
+$p<\infty$ and $\|f\|_{p,U}<\infty$, the measurable real
+function $1_U|f|^p$ has finite absolute integral and hence
+belongs to $L^1(\mu)$.
+\item[(4)] A constant written $C(a,b,\dots)$ depends only on $a,b,\dots$; in particular it does not depend on the cardinality of a finite index set.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:geometry:tensors-def | definition "Manifolds, charts and tensors" | S010-01.tex lines 1404-1456 | below the main theorem: yes
+\begin{definition}[Manifolds, charts and tensors]\citedlabel{st:geometry:tensors-def}
+\begin{enumerate}
+\item Fix $m\in\mathbb N$. A \emph{manifold} $M$ of dimension $m$
+is a Hausdorff second-countable topological space with a smooth atlas
+modelled on $E_m$ with the identity model with corners, as in
+item~\ref{st:geometry:bg-bundle}. A chart is a member of its
+$C^\infty$ maximal atlas, a homeomorphism from an open subset of
+$M$ onto an open subset of $E_m$.
+A scalar means a real number. For an open subset $U\subset M$ and
+$j\in\mathbb N\cup\{\infty\}$, a real function or a section of a
+tangent tensor bundle over $U$ is of class $C^j$ if its components on
+the intersection of each chart domain with $U$ are $C^j$ as functions
+of chart coordinates. Here smooth means $C^\infty$. Derivatives
+of these components are classical derivatives.
+\item In a chart $x=(x^1,\dots,x^m)$ with domain $U$ and at
+$p\in U$, let $e_i$ denote the standard vectors of $E_m$.
+Set $\partial_i=\partial_{x^i}=(dx_p)^{-1}e_i$ and
+$dx^i=e_i^*\circ dx_p$, with $e_i^*$ the coordinate functionals.
+These are the coordinate basis of $T_pM$ and the dual basis of the real linear dual
+$T_p^*M=\operatorname{Hom}_{\mathbb R}(T_pM,\mathbb R)$. If $y=(y^1,\dots,y^m)$ is a second chart, then on the common domain
+\begin{equation}
+ \partial_{x^i}=\frac{\partial y^a}{\partial x^i}\,\partial_{y^a},
+ \qquad dy^a=\frac{\partial y^a}{\partial x^i}\,dx^i .
+ \citedlabel{sc:geometry:tangent-transition}
+\end{equation}
+Coordinate indices $1,\ldots,m$ stand for $\operatorname{Fin}(m)$
+by sending $i$ to $i-1$.
+A repeated dummy index stands for the finite sum over
+its range.
+\item For $r,s\in\mathbb N$, the tensor fibre of type $(r,s)$ at $p$
+is $(T_pM)^{\otimes r}\otimes(T_p^*M)^{\otimes s}$ over $\mathbb R$.
+The zeroth tensor power is $\mathbb R$ and the $(0,0)$ fibre is
+identified with $\mathbb R$ by scalar multiplication. A tensor field
+on $U$ assigns an element of this fibre to each $p\in U$.
+The components $F^I{}_J=F^{i_1\cdots i_r}{}_{j_1\cdots j_s}$ are
+the coefficients in the product of the coordinate basis and dual
+basis, in that order. Equivalently a mixed tensor can be evaluated on
+$r$ covectors and $s$ vectors: on a basis product evaluate each
+covector on its upper factor and each lower factor on its vector,
+multiply the resulting scalars, and extend linearly.
+For evaluation of a covector on a vector, the tensor product of
+types $(r,s)$ and $(r',s')$ with like slots grouped, and contraction
+of the first upper with the first lower slot for $r,s\ge1$, set
+\[
+ \alpha(X)=\alpha_iX^i,\qquad
+ (F\otimes G)^{I\,I'}{}_{J\,J'}=F^{I}{}_{J}\,G^{I'}{}_{J'},\qquad
+ (CF)^{i_2\cdots i_r}{}_{j_2\cdots j_s}=F^{a\,i_2\cdots i_r}{}_{a\,j_2\cdots j_s},
+\]
+For a contraction of upper slot $b$ with lower slot $c$, insert
+the same summed index in those positions and keep the order of
+all remaining slots. Empty sums and products have values $0$ and $1$.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:geometry:tensor-operations | lemma "Chart independence of the tensor operations" | S010-01.tex lines 1480-1497 | below the main theorem: yes
+\begin{lemma}[Chart independence of the tensor operations]\citedlabel{st:geometry:tensor-operations}
+Let $x,y$ be charts of a manifold $M$, $U$ the intersection of
+their domains and $p\in U$. Put $B^a_i=\partial y^a/\partial x^i$,
+$A^i_a=\partial x^i/\partial y^a$ at $p$.
+For every $r,s\in\mathbb N$ and tensor $F$ of type $(r,s)$
+at $p$, the two transition matrices are inverse, with
+\[
+ A^i_aB^a_j=\delta^i_j,\qquad B^a_iA^i_b=\delta^a_b ,
+\]
+the components of a tensor of type $(r,s)$ in the two charts are related by
+\[
+ \widetilde F^{a_1\cdots a_r}{}_{b_1\cdots b_s}
+ =B^{a_1}_{i_1}\cdots B^{a_r}_{i_r}A^{j_1}_{b_1}\cdots A^{j_s}_{b_s}
+  F^{i_1\cdots i_r}{}_{j_1\cdots j_s},
+\]
+and evaluation, tensor product and contraction computed in the chart $x$ and in the chart $y$ give the same tensor. If $z$ is a third chart whose domain contains $p$, the transition
+from $x$ to $z$ is the composite through $y$.
+\end{lemma}
+
+%% CITED st:geometry:metric-def | definition "Metrics, index operations, time orientation" | S010-01.tex lines 1537-1554 | below the main theorem: yes
+\begin{definition}[Metrics, index operations, time orientation]\citedlabel{st:geometry:metric-def}
+Let $M$ be a manifold of dimension $m$, with tensors as in
+Definition~\ref{st:geometry:tensors-def}.
+\begin{enumerate}
+\item A \emph{smooth metric} is a smooth tensor field $g$ of type $(0,2)$ such that $g_p$ is symmetric and nondegenerate for every $p\in M$. It is \emph{Riemannian} if every $g_p$ is positive definite (a smooth Riemannian metric on $TM$ in the sense of Remark~\ref{st:geometry:background}, item~\ref{st:geometry:bg-bundle}). It is \emph{Lorentzian} ($m\ge2$) if every $T_pM$ has a basis $(e_0,\dots,e_{m-1})$ with
+\[
+ g(e_a,e_b)=\epsilon_a\delta_{ab},\qquad \epsilon_0=-1,\qquad \epsilon_1=\dots=\epsilon_{m-1}=1
+\]
+(signature $(-,+,\dots,+)$). A basis with $g(e_a,e_b)=\epsilon_a\delta_{ab}$, $\epsilon_a\in\{-1,1\}$, is called \emph{$g$-orthonormal}.
+\item In a chart, $g_{ij}=g(\partial_i,\partial_j)$ and $(g^{ij})$ is the inverse matrix, $g^{ia}g_{aj}=\delta^i_j$. Lowering an upper index of a tensor $F$ is $F^{\cdots}{}_{\cdots i\cdots}=g_{ia}F^{\cdots a\cdots}{}_{\cdots}$, raising a lower index is $F^{\cdots i\cdots}{}_{\cdots}=g^{ia}F^{\cdots}{}_{\cdots a\cdots}$; for a vector $X$ and a covector $\alpha$, $X^\flat=g(X,\cdot)$ and $\alpha^\sharp$ is defined by $g(\alpha^\sharp,\cdot)=\alpha$. For tensors $F,G$ of the same type at the same point and
+Riemannian $g$, $\langle F,G\rangle_g$ pairs corresponding upper
+indices with $g_{ij}$ and corresponding lower indices with $g^{ij}$,
+and sums over all those indices. Set $|F|_g=\sqrt{\langle F,F\rangle_g}$.
+In an orthonormal basis the pairing is the usual dot product of
+the component arrays, including scalar multiplication in type $(0,0)$.
+\item For a Lorentzian metric, a vector $X\in T_pM$ is \emph{timelike} if $g(X,X)<0$ and \emph{null} if $X\ne0$ and $g(X,X)=0$. Two timelike vectors $S,T\in T_pM$ have the \emph{same time orientation} if $g(S,T)<0$.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:geometry:riemannian-distance | proposition "Riemannian distance and completeness" | S010-01.tex lines 1590-1608 | below the main theorem: yes
+\begin{proposition}[Riemannian distance and completeness]
+\citedlabel{st:geometry:riemannian-distance}
+Let $M_0$ be a connected component of a manifold $M$ and $g$
+a smooth Riemannian metric for the restricted atlas on $M_0$.
+This component is open, as proved below. For $p,q\in M_0$, admit
+continuous $c:[0,1]\to M_0$ with $c(0)=p$, $c(1)=q$ that have
+a finite subdivision $0=u_0<\cdots<u_N=1$ on each closed piece
+of which $c$ is $C^1$ with continuous one-sided velocities
+at its endpoints. Let $L_g(c)=\int_0^1|\dot c(u)|_g\,du$ for
+Lebesgue measure, assigning speed zero at the subdivision points.
+Let $d_g(p,q)$ be the infimum of these lengths. Then $d_g$ is a
+finite metric inducing the manifold topology on $M_0$. For fixed $p$,
+$d_g(p,\cdot)$ is $1$-Lipschitz for $d_g$. For every $r\in\mathbb R$
+the ball $B_g(p,r)=\{q:d_g(p,q)<r\}$ is open and the ball
+$\overline B_g(p,r)=\{q:d_g(p,q)\le r\}$ is closed in the
+manifold topology.
+If $M_0$ is complete, meaning that every $d_g$-Cauchy sequence
+converges in $M_0$, then every closed $d_g$-ball is compact.
+\end{proposition}
+
+%% CITED st:geometry:inverse-metric | lemma "Inverse metric" | S010-01.tex lines 1740-1752 | below the main theorem: yes
+\begin{lemma}[Inverse metric]\citedlabel{st:geometry:inverse-metric}
+Let $g$ be a smooth metric on a manifold $M$ as in
+Definition~\ref{st:geometry:metric-def}. In every chart the
+functions $g^{ij}$ are $C^\infty$ and
+\begin{equation}
+ \partial_kg^{ij}=-g^{ia}g^{jb}\partial_kg_{ab}.
+ \citedlabel{sc:geometry:inverse-derivative}
+\end{equation}
+The arrays $(g^{ij})$ are the components of a smooth tensor field $g^{-1}$ of type $(2,0)$, and for $r\ge1$ and $s\ge0$, lowering a chosen upper slot and
+inserting it at a chosen lower position is a map on smooth
+fields from type $(r,s)$ to $(r-1,s+1)$. Its inverse raises
+that lower slot and reinserts it at its original upper position.
+\end{lemma}
+
+%% CITED st:geometry:observer-def | definition "Observer forms and observer norms" | S010-01.tex lines 1816-1850 | below the main theorem: yes
+\begin{definition}[Observer forms and observer norms]\citedlabel{st:geometry:observer-def}
+Let $g$ be Lorentzian on $M$, $p\in M$, and $T\in T_pM$ satisfy
+$g(T,T)=-1$.
+\begin{enumerate}
+\item The \emph{observer form} is
+$q_T(X,Y)=g(X,Y)+2g(X,T)g(Y,T)$ on $T_pM$.
+It is positive definite by Lemma~\ref{st:fm010-1:observer-frame}.
+\item For a tensor $F$ of type $(r,s)$ at $p$, use any basis
+of $T_pM$ and its dual; $q_T^{-1}$ is the inverse form on $T_p^*M$.
+Define the nonnegative square root $|F|_T$ by
+\[
+ |F|_T^2=(q_T)_{i_1j_1}\cdots(q_T)_{i_rj_r}
+ (q_T^{-1})^{a_1b_1}\cdots(q_T^{-1})^{a_sb_s}
+ F^{i_1\cdots i_r}{}_{a_1\cdots a_s}
+ F^{j_1\cdots j_r}{}_{b_1\cdots b_s}.
+\]
+This is a full contraction of paired slots and is independent
+of the basis by the inverse-matrix cancellation of
+Lemma~\ref{st:geometry:tensor-operations}.
+\item Let $A\subset M$ carry a sigma-algebra containing the
+relative Borel sets and a measure $\mu$. Let $T,F$ be fields
+on $A$ of the preceding types, with $g(T,T)=-1$ pointwise and
+measurable components on the intersection with each chart domain.
+Define
+$\|F\|_{L^2(A,\mu)}=(\int_A |F|_T^2\,d\mu)^{1/2}\in[0,\infty]$.
+Here $|F|_T^2$ is measurable: each chart formula uses measurable
+coordinates, continuous metric coefficients, and inversion of
+a positive definite matrix, and a countable subcover of chart
+domains glues these formulas on $A$. An $L^2$ field has finite
+value and the norm is on classes modulo equality $\mu$-almost
+everywhere. For fields given on a measurable conull subset of $A$, use
+the same formula there and assign zero to the squared norm
+on its null complement.
+\end{enumerate}
+\end{definition}
+
+%% CITED sc:geometry:observer-norm | lemma "A positive norm in a Lorentzian tangent space" | S010-01.tex lines 1855-1874 | below the main theorem: yes
+\begin{lemma}[A positive norm in a Lorentzian tangent space]\citedlabel{sc:geometry:observer-norm}
+Let $g$ be Lorentzian on a manifold $M$ of dimension $m$,
+$p\in M$, and $S,T\in T_pM$ with $g(S,S)=g(T,T)=-1$.
+Use the forms and norms of Definition~\ref{st:geometry:observer-def}
+for tensors of any type $(r,s)$ with $r,s\in\mathbb N$.
+\begin{enumerate}
+\item $q_T$ is positive definite. There is a $g$-orthonormal basis $(T,e_1,\dots,e_{m-1})$ of $T_pM$; for every such basis and $X=X^0T+X^ae_a$, $q_T(X,X)=(X^0)^2+\sum_{a=1}^{m-1}(X^a)^2$, and $|F|_T^2$ is the sum of the squares of all components of $F$ in this basis and its dual basis.
+\item For tensors $F,G$ at $p$: $|F\otimes G|_T=|F|_T|G|_T$; raising or lowering an index does not change $|F|_T$; if $CF$ is obtained from $F$ by contracting one upper with one lower index, or two lower indices with $g^{-1}$, or two upper indices with $g$, then $|CF|_T\le m^{1/2}|F|_T$. Consequently a tensor obtained from $F^1\otimes\cdots\otimes F^q$ by $j$ such contractions has norm at most $m^{j/2}|F^1|_T\cdots|F^q|_T$.
+\item If $g(S,T)<0$, then $a=-g(S,T)\ge1$ and for all $X\in T_pM$
+\begin{equation}
+ (1+4a^2)^{-1}q_T(X,X)\le q_S(X,X)
+                       \le(1+4a^2)\,q_T(X,X).
+ \citedlabel{sc:geometry:observer-comparison}
+\end{equation}
+For every tensor $F$ of type $(r,s)$ at $p$,
+\[
+ (1+4a^2)^{-(r+s)}|F|_T^2\le|F|_S^2\le(1+4a^2)^{r+s}|F|_T^2 .
+\]
+\end{enumerate}
+\end{lemma}
+
+%% CITED sc:geometry:levi-civita (cited here through its labels sc:geometry:connection-transition, sc:geometry:covariant-vector) | theorem "Coordinate Levi--Civita construction" | S010-01.tex lines 2194-2226 | below the main theorem: yes
+\begin{theorem}[Coordinate Levi--Civita construction]\citedlabel{sc:geometry:levi-civita}
+Let $g$ be a smooth metric as in Definition~\ref{st:geometry:metric-def}
+on a manifold $M$. There is exactly one connection $D$ on $M$
+in the sense of Definition~\ref{st:geometry:connection-def} which
+is torsion free and compatible with $g$, the \emph{Levi-Civita
+connection}. The same chart formulas define its restriction on
+every open subset for local smooth fields. In every chart, for smooth vector fields $X,Y$,
+\begin{align}
+ \Gamma^k_{ij}
+ &=\frac12g^{k\ell}
+   (\partial_ig_{j\ell}+\partial_jg_{i\ell}-\partial_\ell g_{ij}),
+ \citedlabel{sc:geometry:christoffel}\\
+ (D_XY)^k&=X^i\partial_iY^k+\Gamma^k_{ij}X^iY^j ,
+ \citedlabel{sc:geometry:covariant-vector}
+\end{align}
+so that $D_{\partial_i}\partial_j=\Gamma^k_{ij}\partial_k$ and $\Gamma^k_{ij}=\Gamma^k_{ji}$. In particular $(D_XY)(p)$ depends only on $X(p)$ and on the values of $Y$ along any $C^1$ curve $c$ on an interval containing $0$ and
+at least one other point, with $c(0)=p$ and $\dot c(0)=X(p)$,
+using the one-sided derivative at an endpoint; for $X_p\in T_pM$ we write $D_{X_p}Y=(D_XY)(p)$. If $y$ is a second chart, $A^i_a=\partial x^i/\partial y^a$ and $B^c_k=\partial y^c/\partial x^k$, then the coefficients $\widetilde\Gamma^c_{ab}$ of $D$ in the chart $y$ are
+\begin{equation}
+ \widetilde\Gamma^c_{ab}
+ =B^c_k\Bigl(A^i_aA^j_b\Gamma^k_{ij}
+  +\frac{\partial^2x^k}{\partial y^a\partial y^b}\Bigr).
+ \citedlabel{sc:geometry:connection-transition}
+\end{equation}
+For all smooth vector fields $X,Y,Z$ (Koszul identity)
+\begin{equation}
+\begin{split}
+ 2g(D_XY,Z)={}&X\bigl(g(Y,Z)\bigr)+Y\bigl(g(X,Z)\bigr)-Z\bigl(g(X,Y)\bigr)\\
+ &+g([X,Y],Z)-g([X,Z],Y)-g([Y,Z],X).
+\end{split}
+ \citedlabel{sc:geometry:koszul}
+\end{equation}
+\end{theorem}
+
+%% CITED st:geometry:tensor-derivative | definition "Covariant derivative of tensor fields; Hessian" | S010-01.tex lines 2327-2365 | below the main theorem: yes
+\begin{definition}[Covariant derivative of tensor fields; Hessian]
+\citedlabel{st:geometry:tensor-derivative}
+Let $g$ be a smooth metric on $M$ and $D$ its Levi-Civita connection.
+The definitions apply on every open subset, with smooth fields there.
+\begin{enumerate}
+\item For $X\in\mathfrak X(U)$ define $D_Xf=Xf$ for smooth functions,
+use the connection on vector fields, and set
+$(D_X\alpha)(Y)=X(\alpha(Y))-\alpha(D_XY)$ for a smooth one-form
+$\alpha$ and $Y\in\mathfrak X(U)$.
+On fields of type $(r,s)$, $D_X$ is real-linear, follows
+$D_X(fF)=(Xf)F+fD_XF$, and on products has the rule
+$D_X(F\otimes G)=(D_XF)\otimes G+F\otimes D_XG$.
+In a chart write $D_i=D_{\partial_i}$. For a type $(0,s)$ field,
+\begin{equation}
+ (D_iF)_{j_1\cdots j_s}
+  =\partial_iF_{j_1\cdots j_s}
+    -\sum_{a=1}^s\Gamma^k_{ij_a}
+     F_{j_1\cdots j_{a-1}kj_{a+1}\cdots j_s},
+ \citedlabel{sc:geometry:covariant-tensor}
+\end{equation}
+and for type $(r,s)$ the right side has in addition
+$+\Gamma^{i_b}_{ik}F^{i_1\cdots i_{b-1}ki_{b+1}\cdots i_r}{}_{j_1\cdots j_s}$
+for each upper index $i_b$, with the upper indices held
+fixed in the displayed terms.
+\item For a type $(r,s)$ field $F$, $DF$ is the type $(r,s+1)$
+field with a new first lower slot. Inserting a vector field $X$
+there gives $D_XF$. Thus $(DF)^I{}_{iJ}=(D_iF)^I{}_J$.
+Put $D^2F=D(DF)$. Inserting $X,Y$ in its first two lower slots,
+in that order, gives
+\[
+ D^2F(X,Y)=D_X(D_YF)-D_{D_XY}F .
+\]
+The component notation $D_iD_jF^I{}_J$ means
+$(D^2F)^I{}_{ijJ}$, including the connection term on the index $j$.
+The Hessian of a function $f$ is $D^2f(X,Y)=X(Yf)-(D_XY)f$.
+The notation $D^a$ means raising the first lower derivative
+index, namely $g^{ab}D_b$ in components.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:geometry:curvature-def | definition "Curvature convention" | S010-02.tex lines 8-19 | below the main theorem: yes
+\begin{definition}[Curvature convention]\citedlabel{st:geometry:curvature-def}
+Let $g$ be a smooth metric on a manifold $M$ with Levi-Civita
+connection $D$. For every open $U\subset M$ and
+$X,Y,Z,W\in\mathfrak X(U)$, define the vector field $R(X,Y)Z$
+and the scalar function $\mathcal R(X,Y,Z,W)$ by
+\begin{equation}
+ R(X,Y)Z=D_XD_YZ-D_YD_XZ-D_{[X,Y]}Z,
+ \qquad \mathcal R(X,Y,Z,W)=g\bigl(R(X,Y)W,Z\bigr).
+ \citedlabel{sc:geometry:curvature-convention}
+\end{equation}
+In a chart, $R(\partial_i,\partial_j)\partial_\ell=R^k{}_{\ell ij}\partial_k$ and $\mathcal R_{ijk\ell}=\mathcal R(\partial_i,\partial_j,\partial_k,\partial_\ell)=g_{ka}R^a{}_{\ell ij}$.
+\end{definition}
+
+%% CITED st:geometry:curvature-tensor (cited here through its label sc:geometry:curvature-components) | lemma "Curvature is a tensor; coordinate formula" | S010-02.tex lines 23-39 | below the main theorem: yes
+\begin{lemma}[Curvature is a tensor; coordinate formula]\citedlabel{st:geometry:curvature-tensor}
+Let $g$ be a smooth metric on a manifold $M$ with connection
+$D$ and curvature given by Definition~\ref{st:geometry:curvature-def}.
+In every chart
+\begin{equation}
+ R^k{}_{\ell ij}
+ =\partial_i\Gamma^k_{j\ell}-\partial_j\Gamma^k_{i\ell}
+       +\Gamma^k_{ia}\Gamma^a_{j\ell}
+       -\Gamma^k_{ja}\Gamma^a_{i\ell},
+ \citedlabel{sc:geometry:curvature-components}
+\end{equation}
+and for all smooth local vector fields $X,Y,Z$
+\[
+ \bigl(R(X,Y)Z\bigr)^k=R^k{}_{\ell ij}X^iY^jZ^\ell .
+\]
+Hence $(R(X,Y)Z)(p)$ depends only on $X(p),Y(p),Z(p)$, $R$ is a smooth tensor field of type $(1,3)$, $\mathcal R$ is a smooth tensor field of type $(0,4)$, and $R(fX,Y)Z=R(X,fY)Z=R(X,Y)(fZ)=fR(X,Y)Z$ for $f\in C^\infty(M)$.
+\end{lemma}
+
+%% CITED st:geometry:ricci-def (cited here through its label sc:geometry:ricci) | definition "Ricci tensor, scalar curvature, vacuum" | S010-02.tex lines 155-168 | below the main theorem: yes
+\begin{definition}[Ricci tensor, scalar curvature, vacuum]\citedlabel{st:geometry:ricci-def}
+Let $g$ be a smooth metric on a manifold $M$. Use the
+curvature $R$ of Definition~\ref{st:geometry:curvature-def},
+evaluated on tangent vectors by Lemma~\ref{st:geometry:curvature-tensor}.
+For each $p\in M$ and $Y,W\in T_pM$ take the trace of the real
+linear endomorphism $X\mapsto R(X,Y)W$ of $T_pM$. In a chart
+contract with the inverse metric for the scalar curvature:
+\begin{equation}
+ \operatorname{Ric}(Y,W)=\operatorname{tr}\{X\mapsto R(X,Y)W\},
+ \qquad \operatorname{Scal}=g^{ij}\operatorname{Ric}_{ij}.
+ \citedlabel{sc:geometry:ricci}
+\end{equation}
+A Lorentzian metric $g$ is \emph{vacuum} on an open set $U$ if $\operatorname{Ric}=0$ on $U$.
+\end{definition}
+
+%% CITED st:geometry:hypersurface-def (cited here through its label sc:geometry:second-form) | definition "Spacelike hypersurface and second fundamental form" | S010-02.tex lines 718-751 | below the main theorem: yes
+\begin{definition}[Spacelike hypersurface and second fundamental form]\citedlabel{st:geometry:hypersurface-def}
+Let $(\mathcal M,g)$ be a Lorentzian manifold of dimension $m\ge2$
+with Levi-Civita connection $D$. Let $\Sigma$ be a smooth
+embedded submanifold of dimension $m-1$ with inclusion
+$\iota:\Sigma\hookrightarrow\mathcal M$. Assume
+$h_p(X,Y)=g_{\iota(p)}(d\iota_pX,d\iota_pY)$ is positive definite
+on every $T_p\Sigma$.
+Identify $T_p\Sigma$ with its image under $d\iota_p$.
+Choose a smooth section $T(p)\in T_{\iota(p)}\mathcal M$ such
+that $g(T,T)=-1$ and $g(T,X)=0$ for every $X\in T_p\Sigma$
+at every $p$. If a timelike reference field $S$ specifies
+the time orientation, a future choice means $g(T,S)<0$ along
+$\Sigma$. For smooth local tangent
+fields $X,Y$ on $\Sigma$ and a smooth field $V$ along $\iota$,
+form $D_XV$ by extending $V$ locally to $\mathcal M$.
+Then define
+\begin{equation}
+ k(X,Y)=-g(D_XT,Y),\qquad H=\operatorname{tr}_hk,
+ \citedlabel{sc:geometry:second-form}
+\end{equation}
+Set $\Pi_p V=V+g(V,T)T$ for $V\in T_{\iota(p)}\mathcal M$,
+and $\nabla_XY=\Pi D_XY$. Write $k(X,\cdot)^\sharp$ for the
+$h$-dual vector, $(k^2)(X,Y)=k(X,k(Y,\cdot)^\sharp)$ and
+$|k|_h^2=h^{ia}h^{jb}k_{ij}k_{ab}$, using any chart on $\Sigma$.
+Let $\nabla^h$ be the Levi-Civita connection of $h$ on $\Sigma$.
+Define $(\operatorname{div}_h k)(Y)=h^{ij}(\nabla^h_i k)(\partial_j,Y)$.
+Use $\mathcal R^g,\operatorname{Ric}_g,\operatorname{Scal}_g$
+and $\mathcal R^h,\operatorname{Ric}_h,\operatorname{Scal}_h$ for
+the curvatures, Ricci tensors and scalars of $g$ and $h$.
+For $p\in\Sigma$ and $X,Y\in T_p\Sigma$, set
+\[
+ E_p(X,Y)=\mathcal R^g_{\iota(p)}(T,X,T,Y).
+\]
+\end{definition}
+
+%% CITED st:coarea:background (cited here through its label bg:029:3) | remark "Background results" | S032-01.tex lines 11-245 | below the main theorem: yes
+\begin{remark}[Background results]\citedlabel{st:coarea:background}
+\begin{enumerate}
+\item\citedlabel{bg:029:1}
+Let $E$ be a finite-dimensional real normed space with its Borel
+structure and an additive Haar measure $\mu$. Let $S\subset E$
+be Borel, let $\Phi:E\to E$ be injective on $S$, and let
+$A:E\to\mathcal L_{\mathbb R}(E,E)$ be a family of continuous
+linear maps with $\operatorname{HasFDerivWithinAt}(\Phi,A(x),S,x)$
+at each $x\in S$. The image $\Phi(S)$ is Borel by
+\par\noindent\mathlib{MeasureTheory.measurable_image_of_fderivWithin}.
+The function $J(x)=\operatorname{ofReal}|\det A(x)|$ with values in
+$[0,\infty]$ is a.e.\ measurable for $\mu|_S$ by
+\par\noindent
+\mathlib{MeasureTheory.aemeasurable_ofReal_abs_det_fderivWithin}.
+For every $h:E\to[0,\infty]$ the nonnegative integrals satisfy
+\[
+ \int_{\Phi(S)}^{\!-} h(y)\,d\mu(y)
+   =\int_S^{\!-} J(x)h(\Phi(x))\,d\mu(x)
+\]
+by \mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul}.
+The superscript minus denotes the extended nonnegative integral,
+which is defined for arbitrary functions.
+\item\citedlabel{bg:029:2}
+With the same $E,\mu,S,\Phi,A$, let $F$ be a real normed space and
+$h:E\to F$. Integrability of $h$ for $\mu|_{\Phi(S)}$ is equivalent
+to integrability of $x\mapsto|\det A(x)|\,h(\Phi(x))$ for $\mu|_S$.
+The factor acts by real scalar multiplication. This is
+\par\noindent
+{\small\mathlib{MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul}}.
+The Bochner integrals satisfy
+\[
+ \int_{\Phi(S)} h(y)\,d\mu(y)
+   =\int_S |\det A(x)|\,h(\Phi(x))\,d\mu(x)
+\]
+by \mathlib{MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul}.
+Here and in item~\ref{bg:029:4} the total Bochner integral takes
+the value zero for a nonintegrable function or an incomplete target,
+by \mathlib{MeasureTheory.integral_undef} and
+\par\noindent\mathlib{MeasureTheory.integral_of_not_completeSpace}. For the classical
+Bochner integral the applications use complete targets and integrable
+functions.
+\item\citedlabel{bg:029:3}
+Let $X,Y$ be measurable spaces, let $\mu,\nu$ be measures on
+$X,Y$ and use the product measurable structure. An $s$-finite
+measure is a countable sum of finite measures
+(\mathlib{MeasureTheory.SFinite}). Every $\sigma$-finite measure
+is $s$-finite (\mathlib{MeasureTheory.instSFiniteOfSigmaFinite}).
+For a measurable $f:X\times Y\to[0,\infty]$ the section integral
+$x\mapsto\int_Y f(x,y)\,d\nu(y)$ is measurable when $\nu$ is
+$s$-finite, by \mathlib{Measurable.lintegral_prod_right'}.
+The section integral with $y$ as parameter is measurable when $\mu$
+is $s$-finite, by \mathlib{Measurable.lintegral_prod_left'}.
+For $f$ a.e.\ measurable for $\mu\times\nu$ and $\nu$ $s$-finite,
+\[
+ \int_{X\times Y} f\,d(\mu\times\nu)
+    =\int_X\int_Y f(x,y)\,d\nu(y)\,d\mu(x)
+\]
+by \mathlib{MeasureTheory.lintegral_prod}. If $\mu$ is also $s$-finite,
+the same product integral equals the iterated integral with $y$ outer
+by \mathlib{MeasureTheory.lintegral_prod_symm}. All integrals in this
+item are extended nonnegative integrals.
+\item\citedlabel{bg:029:4}
+For measurable spaces $X,Y$, $s$-finite measures $\mu,\nu$ on them
+and a real normed space $F$, let $f:X\times Y\to F$ be integrable
+for $\mu\times\nu$. For $\mu$-a.e.\ $x$ the section $f(x,\cdot)$ is
+$\nu$-integrable by \mathlib{MeasureTheory.Integrable.prod_right_ae}.
+For $\nu$-a.e.\ $y$ the section $f(\cdot,y)$ is $\mu$-integrable by
+\mathlib{MeasureTheory.Integrable.prod_left_ae}. The section assertions
+only require a normed additive commutative group as target.
+The Bochner integral equals either iterated integral by
+\mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm}.
+\item\citedlabel{st:coarea:bg-inverse}
+The mathlib regularity orders are the natural orders, $\infty$
+for smoothness and $\omega$ for analyticity.
+Let $E,F$ be normed spaces over $\mathbb R$ or $\mathbb C$, with
+$E$ complete. For a total map $\Phi:E\to F$ of class $C^k$ at $p$,
+$k\ne0$, with Fr\'echet derivative given by a continuous linear
+equivalence $E\simeq F$, the construction
+\mathlib{ContDiffAt.toOpenPartialHomeomorph} gives an open partial
+homeomorphism. Its forward map is $\Phi$ and its source contains
+$p$, by \mathlib{ContDiffAt.toOpenPartialHomeomorph_coe} and
+\par\noindent\mathlib{ContDiffAt.mem_toOpenPartialHomeomorph_source}.
+Its local inverse is $C^k$ at $\Phi(p)$ by
+\mathlib{ContDiffAt.to_localInverse}. The open-neighbourhood
+$C^k$ diffeomorphism for a $C^k$ map on an open Euclidean domain,
+$1\le k\le\infty$, is proved in Lemma~\ref{st:xb-032:open-inverse}.
+\item\citedlabel{st:coarea:bg-spherical-compactness}
+Closed bounded sets in a proper metric space are compact by
+\par\noindent\mathlib{Metric.isCompact_of_isClosed_isBounded}.
+Finite-dimensional real normed spaces are proper by
+\mathlib{FiniteDimensional.proper}. A real function continuous on
+a nonempty compact set attains its maximum and minimum on it by
+\mathlib{IsCompact.exists_isMaxOn} and \mathlib{IsCompact.exists_isMinOn}.
+For a finite index set $I$ and $a,b\in\mathbb R^I$ in the product
+coordinate model, both the order interval $[a,b]$ and the box
+$\prod_{i\in I}(a_i,b_i)$ have volume
+$\prod_{i\in I}\operatorname{ofReal}(b_i-a_i)$, by
+\mathlib{Real.volume_Icc_pi} and \mathlib{Real.volume_pi_Ioo}.
+The coordinate equivalence from the Euclidean norm model to
+$\mathbb R^I$ with this product measure is measure preserving by
+\mathlib{PiLp.volume_preserving_ofLp}. In the opposite direction
+use \mathlib{PiLp.volume_preserving_toLp}.
+The volume on the product of two measure spaces with their volume
+measures is their product measure by
+\mathlib{MeasureTheory.Measure.volume_eq_prod}.
+The identification with concatenated Euclidean coordinates is proved
+in Lemma~\ref{st:xb-032:coordinate-volume}, including zero-dimensional
+factors. The same lemma gives null singletons in positive dimension,
+finite volume of bounded Borel sets and positive volume of nonempty
+open sets. A continuous map from a topological measurable space
+with measurable open sets to a space with its Borel structure is
+measurable by \mathlib{Continuous.measurable}.
+The induced measurable structure on a subspace of a Borel space
+is its Borel structure by \mathlib{Subtype.borelSpace}.
+Measurable maps on a measurable subspace extend measurably by a
+constant by Lemma~\ref{st:xb-032:constant-extension}.
+\item\citedlabel{st:coarea:bg-spherical-calculus}
+For maps of real normed spaces, the derivative of $g\circ f$
+at $x$ is $Dg(f(x))\circ Df(x)$ when the respective Fr\'echet
+derivatives at $f(x)$ and $x$ exist
+(\mathlib{HasFDerivAt.comp}). For a bounded bilinear map $B:E\times F\to G$
+of real normed spaces, its derivative at $(u,v)$ sends $(h,k)$
+to $B(u,k)+B(h,v)$, by \mathlib{IsBoundedBilinearMap.hasFDerivAt}
+and \mathlib{IsBoundedBilinearMap.deriv_apply}. For differentiable
+maps $f,g$ with a common source, combine
+\mathlib{HasFDerivAt.prodMk} with the chain rule to differentiate
+$x\mapsto B(f(x),g(x))$:
+\[
+ h\longmapsto B(f(x),Dg(x)h)+B(Df(x)h,g(x)).
+\]
+The composition of total $C^k$ maps is $C^k$ by \mathlib{ContDiff.comp}.
+On domains $S,T$ the composition is $C^k$ on $S$ if the inner map
+is $C^k$ on $S$ and maps it into $T$, and the outer map is $C^k$
+on $T$ (\mathlib{ContDiffOn.comp}). Sums of $C^k$ maps into a normed
+space and products into a real normed algebra are $C^k$ on the
+common domain by \mathlib{ContDiffOn.add} and \mathlib{ContDiffOn.mul}.
+For real $\alpha$ use mathlib's real power \mathlib{Real.rpow},
+which agrees with $\exp(\alpha\log t)$ for $t>0$. The map
+$t\mapsto t^\alpha$ is $C^k$ at every $t\ne0$ by
+\mathlib{Real.contDiffAt_rpow_const_of_ne}. Its derivative is
+$\alpha t^{\alpha-1}$ at $t\ne0$ or when $\alpha\ge1$ by
+\mathlib{Real.hasDerivAt_rpow_const}.
+The closed interval rule with a continuous within-interval derivative
+and the real mean-value consequences used below are in
+Lemma~\ref{st:xb-032:interval-calculus}.
+For square real matrices on a finite index set use
+\mathlib{Matrix.det_mul} and \mathlib{Matrix.det_transpose}.
+Linearity in a specified column is
+\mathlib{Matrix.det_updateCol_add} and \mathlib{Matrix.det_updateCol_smul}.
+A real symmetric matrix with strictly positive quadratic form on
+nonzero vectors has positive determinant by \mathlib{Matrix.PosDef.det_pos}.
+The mixed real--complex Euclidean dot-product bound is proved in
+Lemma~\ref{st:xb-032:mixed-dot}.
+\item\citedlabel{st:coarea:bg-spherical-convergence}
+For a measurable space $X$ and $f:X\to[0,\infty]$ let $f_j$ be
+the simple functions given by
+\par\noindent\mathlib{MeasureTheory.SimpleFunc.eapprox}.
+Each $f_j$ is measurable by
+\par\noindent\mathlib{MeasureTheory.SimpleFunc.measurable}.
+The sequence is increasing by
+\par\noindent\mathlib{MeasureTheory.SimpleFunc.monotone_eapprox}.
+If $f$ is measurable, its pointwise value is the supremum of the $f_j$ by
+\par\noindent\mathlib{MeasureTheory.SimpleFunc.iSup_eapprox_apply}.
+For an increasing sequence of measurable $[0,\infty]$-valued
+functions, the integral of the supremum is the supremum of the
+integrals by \mathlib{MeasureTheory.lintegral_iSup}.
+For a countable index set and a family of $[0,\infty]$-valued
+functions a.e.\ measurable for $\mu$, the integral of their sum is
+the sum of their integrals by \mathlib{MeasureTheory.lintegral_tsum}.
+These are extended nonnegative integrals.
+
+Let $F$ be a real normed space, let $\mu$ be a measure on $X$ and
+let $f_j,f:X\to F$. If each $f_j$ is a.e.\ strongly measurable,
+$\|f_j\|\le b$ a.e.\ for every $j$ for some real $b$ integrable
+for $\mu$, and $f_j(x)\to f(x)$ for a.e.\ $x$, then the Bochner
+integrals of $f_j$ tend to the Bochner integral of $f$ by
+\par\noindent\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+For Borel maps into $\mathbb R$ or $\mathbb C$, a.e.\ strong measurability
+follows from \mathlib{Measurable.aestronglyMeasurable}, since these
+targets are second-countable metrizable spaces with Borel structures.
+For $g:X\to F$, the total Bochner integrals satisfy
+$\|\int g\,d\mu\|\le\int\|g\|\,d\mu$ by
+\mathlib{MeasureTheory.norm_integral_le_integral_norm}.
+\item\citedlabel{st:coarea:bg-localization}
+The real exponential is $C^k$ for every $k$ by
+\mathlib{Real.contDiff_exp}. For $j\in\mathbb N$, the function
+$r^j\exp(-r)$ tends to zero as $r\to+\infty$ by
+\par\noindent\mathlib{Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero}.
+In a second-countable topological space every subset is
+Lindel\"of by \mathlib{SecondCountableTopology.toHereditarilyLindelof}
+and \mathlib{HereditarilyLindelofSpace.isLindelof}.
+For a Lindel\"of set $S$, an indexed family of open sets
+whose union contains $S$ has a countable subfamily whose union
+contains $S$, by \mathlib{IsLindelof.elim_countable_subcover}.
+For relatively compact balls in open Euclidean sets use
+Lemma~\ref{st:xb-032:ball-cover}.
+The function $\vartheta=\mathlib{Real.smoothTransition}$ is smooth,
+takes values in $[0,1]$, is zero for $r\le0$ and one for $r\ge1$ by
+\par\noindent\mathlib{Real.smoothTransition.contDiff},
+\mathlib{Real.smoothTransition.nonneg},
+\par\noindent\mathlib{Real.smoothTransition.le_one},
+\mathlib{Real.smoothTransition.zero_of_nonpos} and
+\par\noindent\mathlib{Real.smoothTransition.one_of_one_le}.
+\item\citedlabel{st:coarea:bg-parameter-integral}
+For topological spaces with Borel measurable structures and at
+least one second-countable factor, the product measurable space
+has the Borel structure of the product topology
+(\mathlib{Prod.borelSpace}). The projections are measurable for
+the product measurable structure by \mathlib{measurable_fst}
+and \mathlib{measurable_snd}.
+Use Lemma~\ref{st:xb-032:generated-class} for induction from
+measurable rectangles and Lemma~\ref{st:fm032-1:compact-parameter}
+for differentiation of a compact Euclidean parameter integral.
+In the latter lemma the integrand and candidate derivative are jointly
+continuous on $I\times K$, with $I$ a real interval and $K$ compact,
+and the derivative in $I$ is supplied at each accumulation point of $I$
+that belongs to $I$, for every $y\in K$.
+\item\citedlabel{st:coarea:bg-density-calculus}
+Use item~\ref{st:coarea:bg-inverse} with $k=1$ for $C^1$ coordinates.
+Let $G:U\to\mathbb R^{m\times m}$, with $U$ open in $\mathbb R$, be
+differentiable at $r_0\in U$ and $G(r_0)$ invertible. Then
+\[
+ (\log|\det G|)'(r_0)=\operatorname{tr}\bigl(G(r_0)^{-1}G'(r_0)\bigr).
+\]
+This is proved in Lemma~\ref{st:fm032-1:log-det}.
+\item\citedlabel{st:coarea:bg-logarithm}
+The real logarithm \mathlib{Real.log} uses $\log |z|$ at $z<0$
+and value zero at $z=0$. For every $k$ it is $C^k$ at $z$ if and
+only if $z\ne0$ (\mathlib{Real.contDiffAt_log}).
+At $z\ne0$ its derivative is $z^{-1}$ by
+\mathlib{Real.hasDerivAt_log}. In particular these facts apply
+on the positive ray. The value $\log 1=0$ is \mathlib{Real.log_one}.
+\end{enumerate}
+\end{remark}
+
+%% CITED st:xb-032:open-inverse | lemma "Local diffeomorphism on an open Euclidean domain" | S032-01.tex lines 256-264 | below the main theorem: yes
+\begin{lemma}[Local diffeomorphism on an open Euclidean domain]
+\citedlabel{st:xb-032:open-inverse}
+Let $m\in\mathbb N$, $O\subset\mathbb R^m$ be open, $p\in O$,
+and $\Psi:O\to\mathbb R^m$ be $C^k$, where $k$ is a positive integer
+or $\infty$. If $D\Psi(p)$ is invertible, there are open sets
+$U\subset O$ and $V\subset\mathbb R^m$ with $p\in U$ and
+$\Psi(p)\in V$ such that $\Psi|_U$ is a $C^k$ diffeomorphism
+onto $V$.
+\end{lemma}
+
+%% CITED st:xb-032:coordinate-volume | lemma "Euclidean volume in split coordinates" | S032-01.tex lines 319-331 | below the main theorem: yes
+\begin{lemma}[Euclidean volume in split coordinates]
+\citedlabel{st:xb-032:coordinate-volume}
+For finite index sets $I,J$ write $E_I$ and $E_J$ for their real
+Euclidean coordinate spaces and $\lambda_I,\lambda_J$ for Borel
+Lebesgue volume. Splitting the coordinates of $E_{I\sqcup J}$
+identifies its volume with $\lambda_I\times\lambda_J$. For Borel
+$S\subset E_I$ and $T\subset E_J$, restriction to $S\times T$ in
+these coordinates gives $\lambda_I|_S\times\lambda_J|_T$.
+For an empty index set the volume is unit mass on the sole point.
+In every positive dimension singletons have volume zero. In
+every dimension bounded Borel sets have finite volume. Every
+nonempty open set contains an open coordinate box with positive volume.
+\end{lemma}
+
+%% CITED st:coarea:conventions | definition "Conventions" | S032-01.tex lines 601-665 | below the main theorem: yes
+\begin{definition}[Conventions]\citedlabel{st:coarea:conventions}
+\begin{enumerate}
+\item[(C1)] A smooth manifold of dimension $m\ge1$ has a Hausdorff
+second-countable topology and a maximal atlas of homeomorphisms
+$x:U\to x(U)$ from open subsets onto open subsets of $\mathbb R^m$,
+with $C^\infty$ transition maps. Where a manifold with boundary is
+allowed, use relatively open subsets of a closed half-space as
+chart images, with $C^k$ maps defined by local $C^k$ extension.
+The Borel $\sigma$-algebra is used on the manifold and on each
+subspace. The tangent space in a chart has basis $(\partial_i)_{i=1}^m$,
+with transition the differential of the coordinate change. Tensor
+fields are sections of the finite tensor powers of these spaces and
+their duals, with $C^k$ coordinate components for fields of class $C^k$.
+A metric $g$ is a smooth symmetric $(0,2)$ tensor with each matrix
+$(g_{ij})=(g(\partial_i,\partial_j))$ invertible. It is Riemannian
+if these matrices are positive definite. Write $(g^{ij})=(g_{ij})^{-1}$.
+For real $C^1$ functions $f,h$ the gradient is the unique vector
+field satisfying $g(\operatorname{grad}_gf,X)=df(X)$. Multiplication
+of the matrix equation by $(g^{ij})$ gives
+$\operatorname{grad}_gf=g^{ij}\partial_j f\,\partial_i$ and
+\begin{equation}\citedlabel{st:coarea:gradient-pairing}
+ g(\operatorname{grad}_gf,\operatorname{grad}_gh)
+     =g^{ij}\partial_if\,\partial_jh .
+\end{equation}
+For Riemannian $g$ write $\nabla f=\operatorname{grad}_gf$ and
+$|X|_g=\sqrt{g(X,X)}$. For complex tensors use the Hermitian pairing
+linear in the first entry, contracting $F\otimes\overline G$ with
+$g$ in vector slots and $g^{-1}$ in covector slots. For Riemannian
+$g$ the tensor norm is the square root of the self-pairing, equivalently
+the square root of the sum of squared component moduli in a real
+$g$-orthonormal basis.
+The symbols $\nabla_XY$ for Riemannian $g$ and $\mathbf D_XY$ for a
+Lorentzian spacetime metric denote the Levi-Civita connection of
+Theorem~\ref{sc:geometry:levi-civita}, applied up to the boundary
+by its coordinate formula when there is a boundary. For a $C^1$
+field $V$, write $\operatorname{Div}_gV$ for $\operatorname{tr}(DV)$,
+also $\operatorname{div}_gV$ in the Riemannian case.
+Its chart expression is \eqref{sc:geometry:divergence}.
+\item[(C2)] For a manifold $M$ without boundary, an embedded
+$k$-dimensional submanifold $S\subset M$, $1\le k\le m$, is a
+subspace with a slice chart at every $p\in S$. In such a chart
+$z:V\to z(V)$, $z(V\cap S)=z(V)\cap(\{c\}\times\mathbb R^k)$
+for some $c\in\mathbb R^{m-k}$. Use the last $k$ coordinates
+as charts on $S$. On overlaps their transition maps are obtained
+by inserting the constant coordinates, applying the smooth
+ambient transition, and projecting. Their inverse maps come
+from the reverse ambient transitions by the same construction.
+The induced tensor $g_S$ has the entries
+$g(\partial_{z^a},\partial_{z^b})$ for $a,b>m-k$.
+\item[(C3)] Measures are positive Borel measures. Nonnegative
+integrals take values in $[0,\infty]$ with $0\cdot\infty=0$.
+Lebesgue measure is normalized by Euclidean box volume. For complex
+integrals we require an absolutely integrable Borel representative.
+For an iterated integral of such a function, take the inner
+Bochner integral on the Borel set of parameters with finite
+absolute integral and assign zero elsewhere. The nonnegative
+disintegration assertions include Borel measurability of the
+inner integrals and imply that this assignment is on an outer
+null set.
+\item[(C4)] For a measure $\nu$, a real $C^1$ field $X$ and a real
+Borel function $\delta$, the notation $X^*_\nu=-X-\delta$ means
+$\int fXh\,d\nu=-\int h(Xf+\delta f)\,d\nu$ for all test pairs
+in the specified class, with both integrands integrable.
+\end{enumerate}
+\end{definition}
+
+%% CITED sc:coarea:volume | proposition "Riemannian and absolute Lorentzian volume densities" | S032-01.tex lines 866-881 | below the main theorem: yes
+\begin{proposition}[Riemannian and absolute Lorentzian volume densities]
+\citedlabel{sc:coarea:volume}
+Let $M$ be a smooth manifold of dimension $m$ with a metric $g$, and $\rho_x$ as in Lemma~\ref{st:coarea:overlap}.
+\begin{enumerate}
+\item[(i)] There is exactly one Borel measure $\mu_g$ on $M$ such that for every chart $(U,x)$ and every Borel set $A\subset U$
+\begin{equation}\citedlabel{st:coarea:chart-measure}
+ \mu_g(A)=\int_{x(A)}\rho_x(\xi)\,d\xi ,\qquad\text{in short}\qquad d\mu_g=\sqrt{|\det(g_{ij})|}\,dx .
+\end{equation}
+\item[(ii)] For every chart $(U,x)$ and every Borel $F\colon M\to[0,\infty]$ with $F=0$ outside $U$: $\int_MF\,d\mu_g=\int_{x(U)}F(x^{-1}(\xi))\rho_x(\xi)\,d\xi$. If $(U_j,x_j)_{j\ge1}$ are charts with $\bigcup_jU_j=M$ and $E_j=U_j\setminus\bigcup_{i<j}U_i$, then $\int_MF\,d\mu_g=\sum_j\int_{x_j(E_j)}F(x_j^{-1}(\xi))\rho_{x_j}(\xi)\,d\xi$ for every Borel $F\ge0$.
+\item[(iii)] $\mu_g(K)<\infty$ for every compact $K\subset M$, and $\mu_g$ is $\sigma$-finite.
+\item[(iv)] If $M=\mathbb R^m$ with the identity chart and $g_{ij}=\delta_{ij}$, then $\mu_g$ is Lebesgue measure.
+\item[(v)] Let $S\subset M$ be an embedded submanifold of dimension $k\ge1$ such that $g_S$ (Definition~\ref{st:coarea:conventions}~(C2)) is nondegenerate at every point of $S$; this holds if $g$ is Riemannian. Then (i)--(iii) hold for $(S,g_S)$. Its measure $\mu_S=\mu_{g_S}$ can be pushed forward to $M$ by
+the continuous inclusion, giving $A\mapsto\mu_S(A\cap S)$
+for Borel $A\subset M$. The empty submanifold has the zero measure.
+\end{enumerate}
+\end{proposition}
+
+%% CITED st:coarea:foliation-chart | lemma "Adapted charts" | S032-01.tex lines 939-950 | below the main theorem: yes
+\begin{lemma}[Adapted charts]\citedlabel{st:coarea:foliation-chart}
+Let $M$ be a smooth manifold of dimension $m\ge2$, $\mathcal U\subset M$ open, $1\le k\le m-1$, and $u_1,\dots,u_k\in C^\infty(\mathcal U)$ such that $du_1(p),\dots,du_k(p)$ are linearly independent for every $p\in\mathcal U$.
+\begin{enumerate}
+\item[(i)] Every $p\in\mathcal U$ lies in a chart $(V,z)$ of $M$ with $V\subset\mathcal U$ and $z=(u_1,\dots,u_k,y^1,\dots,y^{m-k})$ on $V$ (an \emph{adapted chart}).
+\item[(ii)] For every $c\in\mathbb R^k$ the set $Z_c=\{q\in\mathcal U:u_i(q)=c_i,\ i=1,\dots,k\}$ is empty or an embedded submanifold of dimension $m-k$. For every adapted chart $(V,z)$ the set
+$W_c=\{y\in\mathbb R^{m-k}:(c,y)\in z(V)\}$ is open.
+If $V\cap Z_c$ is nonempty then $y|_{V\cap Z_c}$ is a chart of $Z_c$
+with image $W_c$, and its coordinate vector fields are the restrictions of
+$\partial_{y^A}$. At $p\in Z_c$,
+$T_pZ_c=\bigcap_{i=1}^k\ker du_i(p)$.
+\end{enumerate}
+\end{lemma}

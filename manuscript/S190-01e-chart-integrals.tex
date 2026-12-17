@@ -1,0 +1,534 @@
+\begin{lemma}[Nonnegative integrals in product and adapted charts]
+\label{st:xb-190:chart-integrals}
+\begin{enumerate}
+\item[(i)] Let $I\subset\mathbb R$, $U\subset\mathbb R^k$, $k\ge1$,
+be Borel sets, $w:I\times U\to[0,\infty)$ Borel and
+$H:I\times U\to[0,\infty]$ Borel. Put $d\mu_s=w(s,x)\,dx$ on $U$
+and $d\rho=w(s,x)\,ds\,dx$ on $I\times U$, using the restricted
+Lebesgue factors and the convention $0\cdot\infty=0$.
+The inner nonnegative integral is Borel in $s$
+and
+\[
+    \int_{I\times U}^- H\,d\rho
+       =\int_I^-\int_U^- H(s,x)\,d\mu_s(x)\,ds .
+\]
+\item[(ii)] Let $O\subset\mathbb R\times\mathbb R^k$ be open,
+$k\ge1$, and $G$ a smooth positive definite metric matrix on $O$
+in the coordinates $(v,y)$. Write $O_v=\{y:(v,y)\in O\}$,
+$G_{yy}$ for the $y$-block, $G^{vv}$ for the inverse $vv$ entry,
+$d\mu_G$ for the volume and $dA_v$ for the induced area on $O_v$.
+For Borel $H:O\to[0,\infty]$,
+\[
+ \begin{aligned}
+ G^{vv}&=\det(G_{yy})/\det G,\qquad
+       dA_v=\sqrt{\det G_{yy}}\,dy,\\
+ \int_O^- H\,d\mu_G
+     &=\int_{\mathbb R}^-\int_{O_v}^-
+                     H(v,y)(G^{vv})^{-1/2}\,dA_v(y)\,dv .
+ \end{aligned}
+\]
+The inner integral is Borel and is zero for an empty fiber.
+\end{enumerate}
+\end{lemma}
+\uses{Lemmas~\ref{st:xb-032:coordinate-volume} (split and restricted
+Lebesgue measures), \ref{st:xb-032:constant-extension} (Borel zero
+extension), \ref{st:coarea:level-density} (determinant identity),
+Proposition~\ref{sc:coarea:volume}(i),(ii),(v) (volume and area),
+\mathlib{Measurable.lintegral_prod_right'} (parameter measurability),
+\mathlib{MeasureTheory.lintegral_prod} (nonnegative integration).\\
+\mathlib{MeasureTheory.lintegral_withDensity_eq_lintegral_mul}
+(measurable densities).}
+\begin{proof}
+(i) The weighted product $Hw$ is Borel on the stated product;
+its zero extension to $\mathbb R^{k+1}$ is Borel by
+Lemma~\ref{st:xb-032:constant-extension}. Here Borel measurability
+is product measurability since Euclidean factors have countable
+bases, whose product gives a countable base. The Lebesgue factors
+are $\sigma$-finite by exhaustion with bounded boxes, including upon
+restriction to $I,U$. Use \mathlib{Measurable.lintegral_prod_right'}
+on the zero extension and integrate against $dx$, giving the
+Borel inner integral. Apply \mathlib{MeasureTheory.lintegral_prod}
+to the same nonnegative Borel function. The split volume is the
+product by Lemma~\ref{st:xb-032:coordinate-volume}. After restriction
+to the rectangle and its fibers, the measurable-density identity
+identifies each weighted Lebesgue integral of $wH$ with the
+integral of $H$ in $\rho$ or $\mu_s$, respectively. Both $H$ and
+$w$ are Borel there, including the restrictions to each fiber.
+
+(ii) In the adapted chart the gradient of $v$ has coefficients
+$G^{iv}$ because $G(\operatorname{grad}_G v,\partial_i)=\partial_i v$.
+Thus its squared length is $G^{vv}$. With a single level coordinate,
+Lemma~\ref{st:coarea:level-density} applies since $G_{yy}$ is
+positive definite, and gives $\det G=\det(G_{yy})/G^{vv}$.
+The volume and level measures use the respective densities by
+Proposition~\ref{sc:coarea:volume}(i),(ii),(v).
+Extend $H$ and $\sqrt{\det G}$ by zero off $O$, with $I=\mathbb R$
+and $U=\mathbb R^k$ in (i). The Borel extension and part (i) give
+the iterated integral of $H\sqrt{\det G}$ on $O_v$ and inner-integral
+measurability. Substitute
+$\sqrt{\det G}=(G^{vv})^{-1/2}\sqrt{\det G_{yy}}$ there.
+When $O_v$ is empty, the extended integrand on the entire fiber is
+zero, giving its stated value.
+\end{proof}
+
+\begin{lemma}[Pointwise, compact and integral bounds]
+\label{st:xb-190:continuous-bounds}
+Use Euclidean length for real finite arrays.
+\begin{enumerate}
+\item[(i)] If $U\subset\mathbb R^d$ is open, $d\ge1$,
+$f:U\to\mathbb R^N$ is continuous and $|f|\le A$ Lebesgue-a.e.
+on $U$, where $0\le A<\infty$, then $|f(x)|\le A$ for every $x\in U$.
+\item[(ii)] Let $(X,\mu)$ be a measure space, $U\subset X$ measurable
+with $\mu(U)<\infty$ and $f:U\to\mathbb R^N$ measurable with
+$|f|\le A<\infty$ almost everywhere, where $A\ge0$. Then
+\[
+    \int_U^- |f|^2\,d\mu\le A^2\mu(U)<\infty .
+\]
+The corresponding ordinary integral has the same bound.
+\item[(iii)] If $K\subset\mathbb R^d$ is compact and $f$ and
+$w\ge0$ are continuous on $K$, then there are finite nonnegative
+$A,B$ bounding $|f|,w$ there. For each Borel $U\subset K$,
+$\int_U^- |f|^2 w\,dx\le A^2 B |K|<\infty$.
+\end{enumerate}
+\end{lemma}
+\uses{Lemma~\ref{st:xb-032:coordinate-volume} (positive open and
+finite bounded volume), \mathlib{IsCompact.bddAbove_image}
+(upper bounds on compact sets), \mathlib{MeasureTheory.lintegral_mono_ae}
+and \mathlib{MeasureTheory.lintegral_const} (constant comparison),
+\mathlib{MeasureTheory.integral_eq_lintegral_of_nonneg_ae}
+(real integral).}
+\begin{proof}
+(i) The relative superlevel set $\{x\in U:|f(x)|>A\}$ is open in
+$\mathbb R^d$ because $U$ is open and $|f|$ is continuous. Its
+measure is zero by hypothesis. If it were nonempty it would
+contain a box of positive Lebesgue measure by
+Lemma~\ref{st:xb-032:coordinate-volume}. Hence it is empty.
+
+(ii) On the restricted measure, squaring preserves the almost
+everywhere inequality since both sides are nonnegative. By
+\mathlib{MeasureTheory.lintegral_mono_ae} we can replace the integrand
+by the constant $A^2$ to obtain an upper bound.
+\mathlib{MeasureTheory.lintegral_const} evaluates that bound as
+$A^2\mu(U)$, including when $A=0$ or $\mu(U)=0$. This is finite.
+The square is a nonnegative measurable real function and therefore
+almost everywhere strongly measurable. The finite nonnegative integral
+just proved makes it Bochner integrable. Its real integral is the
+real value of the nonnegative integral by
+\mathlib{MeasureTheory.integral_eq_lintegral_of_nonneg_ae}.
+
+(iii) Apply \mathlib{IsCompact.bddAbove_image} to the real continuous
+functions $|f|,w$ on $K$ and replace each upper bound by its maximum
+with zero. The inequality $|f|^2w\le A^2B$ holds on $U$. This is a
+Borel integrand since its restriction is continuous, and $K$ is
+Borel and bounded. Comparison to the constant $A^2B$ on $U$ gives
+$\int_U^- |f|^2 w\,dx\le A^2B|U|\le A^2B|K|$ by the same two
+nonnegative-integral declarations as in (ii). The final quantity is
+finite by Lemma~\ref{st:xb-032:coordinate-volume}.
+\end{proof}
+
+\begin{lemma}[Pointwise bounds under an extended supremum]
+\label{st:xb-190:supremum-bound}
+Let $I$ be an index set, $a,b:I\to[0,\infty]$ and $C,s$ finite
+real numbers with $C>0$, $s\ge0$. If $a_i\le C(b_i+s)$ for all
+$i\in I$, then $\sup_{i\in I}a_i\le C(\sup_{i\in I}b_i+s)$.
+\end{lemma}
+\uses{\mathlib{le_iSup}, \mathlib{iSup_le} (complete lattice) and
+\mathlib{add_le_add_left}, \mathlib{mul_le_mul_right} (monotonicity
+for extended nonnegative reals).}
+\begin{proof}
+In the complete lattice of extended nonnegative reals,
+\mathlib{le_iSup} gives $b_i\le \sup_{j\in I}b_j$ for each $i\in I$.
+Addition of $s$ and multiplication by $C$ are monotone in this
+lattice, so
+\[
+     a_i\le C(b_i+s)\le C(\sup_{j\in I}b_j+s) .
+\]
+Apply \mathlib{iSup_le} to $a$ with this common upper bound. This
+application uses exactly the universal pointwise inequality and
+also applies when $I$ is empty.
+\end{proof}
+
+\begin{lemma}[Time increment in a fixed spatial measure]
+\label{st:xb-190:time-increment}
+Let $h\ge0$, let $d\mu=w(x)\,dx$ on $\mathbb R^3$, with $w$
+smooth and positive, and let $F,D:[0,h]\times\mathbb R^3\to\mathbb R^N$
+be continuous with $D(s,x)=\partial_s F(s,x)$ for $0<s<h$.
+Write $J(s)=\int_{\mathbb R^3}^- |D(s,x)|^2\,d\mu(x)$, using
+Euclidean length. This function is Borel. If $F(0)\in L^2(\mu)$
+and $\int_0^h J(s)\,ds<\infty$ as a nonnegative integral, then
+$F(t)\in L^2(\mu)$ for all $0\le t\le h$ and
+\[
+  \|F(t)-F(0)\|_{L^2(\mu)}^2\le t\int_0^t J(s)\,ds .
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:xb-190:chart-integrals}(i) (measurable sections),
+\ref{st:xb-032:interval-calculus}(i) (closed-interval increment),
+\ref{st:xb-032:coordinate-volume} (endpoints are null),
+\ref{sc:sequence:holder}(b) (time Cauchy--Schwarz).\\
+\mathlib{MeasureTheory.abs_integral_le_integral_abs} (scalar integral),\\
+\mathlib{MeasureTheory.integral_finsetSum} (sum of integrals),\\
+\mathlib{MeasureTheory.integral_eq_lintegral_of_nonneg_ae}
+(real and nonnegative integrals),\\
+\mathlib{MeasureTheory.lintegral_prod},
+\mathlib{MeasureTheory.lintegral_prod_symm} (Tonelli),\\
+\mathlib{Measurable.lintegral_prod_left'} (section measurability),\\
+\mathlib{MeasureTheory.lintegral_mono_ae} (comparison),\\
+\mathlib{MeasureTheory.lintegral_const_mul},
+\mathlib{MeasureTheory.lintegral_add_left} (scalar and sum).}
+\begin{proof}
+In Lemma~\ref{st:xb-190:chart-integrals}(i) take $I=[0,h]$,
+$U=\mathbb R^3$, $H(s,x)=|D(s,x)|^2$ and density $w(x)$. The
+functions are continuous on the product, hence Borel, so the lemma
+proves measurability of $J$. The time measure is finite and $\mu$
+is $\sigma$-finite by exhaustion with closed balls, on which the
+smooth density is bounded and Euclidean volume finite. The time
+integral on any $[0,t]$ uses the restricted Lebesgue measure.
+At $t=0$ the difference is zero and the time measure of $\{0\}$
+is zero, giving the result there, including $h=0$.
+
+Fix $0<t\le h$ and $x$. Apply
+Lemma~\ref{st:xb-032:interval-calculus}(i) to each real component
+$F_j(\cdot,x)$ and the continuous candidate $D_j(\cdot,x)$ on
+$[0,t]$. The within-interval derivative agrees in the interior by
+hypothesis. The interval integral equals the integral on $[0,t]$
+since the endpoint discrepancy is a Lebesgue-null singleton.
+The squares of the components of $D$ are integrable in time at this
+$x$, since they are continuous on the compact interval. Using
+\mathlib{MeasureTheory.abs_integral_le_integral_abs} and
+Lemma~\ref{sc:sequence:holder}(b) with $p_1=p_2=2$ on the
+restricted time measure for $|D_j|$ and $1$, we obtain
+\[
+    |F_j(t,x)-F_j(0,x)|
+       \le\int_0^t |D_j(s,x)|\,ds
+       \le\sqrt{t}\left(\int_0^t |D_j(s,x)|^2\,ds\right)^{1/2}.
+\]
+Square and sum over the finite components. By
+\mathlib{MeasureTheory.integral_finsetSum} the sum of the time
+integrals is $\int_0^t |D(s,x)|^2\,ds$, also equal to its
+nonnegative integral as it is finite.
+Integrate the pointwise inequality against $\mu$. The square on
+the time-space product is Borel and remains so upon extension by
+zero from the closed time interval. Both factors are $\sigma$-finite.
+Set $d\lambda_t=1_{[0,t]}\,ds$. For the product $\lambda_t\times\mu$,
+the nonnegative time integral as a function of $x$ is Borel by
+\mathlib{Measurable.lintegral_prod_left'}. Thus nonnegative integral
+monotonicity followed by extraction of the constant $t$ gives
+\[
+ \begin{aligned}
+ \int_{\mathbb R^3}^- |F(t,x)-F(0,x)|^2\,d\mu(x)
+    &\le t\int_{\mathbb R^3}^-\int_{[0,t]}^-
+                           |D(s,x)|^2\,ds\,d\mu(x)\\
+    &=t\int_{[0,t]}^- J(s)\,ds .
+ \end{aligned}
+\]
+The equality identifies both iterated integrals with the product
+integral by the two Tonelli declarations with the verified factors
+and product measurability. The right side is at most
+$t\int_0^h J(s)\,ds<\infty$,
+so the difference
+belongs to $L^2(\mu)$ since it is continuous in $x$ and its square
+has finite integral. The inequality
+$|F(t)|^2\le 2|F(0)|^2+2|F(t)-F(0)|^2$ now gives finiteness of
+$\int^-|F(t)|^2\,d\mu$ by monotonicity and the sum and scalar
+rules for the nonnegative integrals of these measurable squares.
+Continuity gives measurability of the
+slice, so it belongs to $L^2(\mu)$ as claimed.
+\end{proof}
+
+\begin{lemma}[Transport of integral norms]
+\label{st:fm190-1:measure-transport}
+Let $F:(X,\mu)\to(Y,\nu)$ be a measurable equivalence of measure
+spaces with $F_*\mu=\nu$. For a measurable scalar or finite
+Euclidean array $u$ on $Y$ and $1\le p\le\infty$, the extended
+$L^p$ size of $u\circ F$ equals that of $u$. If $u$ takes
+values in a real Banach space, is strongly measurable up to a
+null set, and has integrable norm, its pullback also has these
+properties and the Bochner integrals agree. Reflection of
+$\mathbb R$ preserves Lebesgue measure. A smooth diffeomorphism
+of second-countable Riemannian manifolds that pulls the target
+metric back to the source metric preserves the induced volume,
+including when the manifolds are slices or sections with their
+induced metrics.
+\end{lemma}
+\uses{Proposition~\ref{sc:coarea:volume} (chart measures);
+\mathlib{MeasureTheory.MeasurePreserving.integral_comp'} (Bochner integral);
+\mathlib{Mathlib.MeasureTheory.Function.Jacobian} (Euclidean substitution).}
+\begin{proof}
+For measurable $A\subset Y$ the measures of $A$ and $F^{-1}(A)$
+are equal by the pushforward hypothesis. For $p<\infty$, the function $|u|^p$ is nonnegative measurable.
+Apply \mathlib{MeasureTheory.lintegral_map} to it and the
+measurable $F$, and substitute $F_*\mu=\nu$. Taking the $p$th root
+gives the claim including the infinite case. For $p=\infty$ the measures
+of $\{|u|>b\}$ and its inverse image agree for every $b\ge0$,
+so the sets of essential bounds agree. For Bochner integrable
+$u$, compose a simple-function approximation outside its null
+exceptional set with $F$; the inverse image of that null set
+is null. This gives strong measurability and the scalar
+$L^1$ result applied to $\|u\|$ gives integrability.
+\mathlib{MeasureTheory.MeasurePreserving.integral_comp'} now applies
+to the equivalence and to $u$. For reflection, use the Jacobian
+formula for nonnegative functions with the diffeomorphism
+$x\mapsto -x$ of $\mathbb R$, whose absolute derivative is one.
+
+For the geometric assertion, if either manifold is empty then
+both are empty and both volumes are zero. Otherwise use a source
+chart and the target chart obtained by composing it with the
+inverse diffeomorphism.
+Their metric matrices as functions of the common coordinate
+are identical by pullback. By
+Proposition~\ref{sc:coarea:volume}(i),(v) they give equal measures
+of Borel coordinate sets. By second countability choose countably
+many such source charts covering the source. Subtract earlier
+charts from each member to get disjoint Borel pieces and sum
+the equalities for intersections of any Borel set with these pieces.
+When a manifold here is an embedded submanifold and the integration
+is written in the ambient space, use its inclusion pushforward from
+part (v): the measure of an ambient Borel set is the volume of
+its intersection with that manifold.
+\end{proof}
+
+\begin{lemma}[Area restricted to intersecting surfaces]
+\label{st:fm190-1:surface-intersection}
+Let $S_1,S_2$ be smooth embedded two-dimensional surfaces in an
+open subset of $\mathbb R^3$ with a common smooth positive definite
+metric. Give them the induced measures of
+Proposition~\ref{sc:coarea:volume}(v). The transverse locus in
+$S_1\cap S_2$ has measure zero for each measure, and the two
+measures have equal restrictions to the tangent-plane coincidence
+locus. In particular every Borel subset of the intersection
+has the same area in the two surfaces.
+\end{lemma}
+\uses{Proposition~\ref{sc:coarea:volume}(i),(v) (Borel area density);
+\mathlib{ContDiffAt.toOpenPartialHomeomorph},
+\mathlib{ContDiffAt.to_localInverse} (local smooth straightening);
+\mathlib{MeasureTheory.lintegral_prod} (zero area of a coordinate line).}
+\begin{proof}
+Each embedded surface is locally a graph, hence has a local
+scalar defining function $F_i$ with nonzero differential.
+At a transverse point the two differentials are independent.
+Choose one coordinate $x^j$ with differential independent of
+both. The smooth map $(F_1,F_2,x^j)$ has invertible derivative,
+so it gives coordinates near that point. On either surface the
+intersection is contained in the line with the other defining
+coordinate zero. Its planar Lebesgue measure is zero by Tonelli
+and the zero one-dimensional measure of a singleton.
+The smooth area density therefore gives it zero area on each
+surface.
+
+At a tangent point project onto the common tangent plane along
+a Euclidean transverse direction. The derivative of the projection
+on each tangent plane is invertible, so each surface has a graph
+over this plane on a neighborhood of the point. In a common
+plane-coordinate domain write the graph maps as
+$y\mapsto(y,\varphi_i(y))$. At a point of the intersection
+$\varphi_1(y)=\varphi_2(y)$. On the tangent locus their first
+derivatives also agree: a plane that is the graph of a linear
+map determines that map by projection. Therefore the two Gram
+matrices from the ambient metric evaluated on
+$(e_a,\partial_a\varphi_i)$ for $a=1,2$ agree there, and so do
+the area densities $\sqrt{\det\mathrm{Gram}}$. The two
+induced area measures of any Borel subset of this locus in the
+chart are equal by integrating over its common planar image.
+Each surface is Borel in the ambient open set: a countable
+collection of slice charts covers it, and in each such chart it
+is relatively closed. On the Borel intersection the two tangent
+plane maps are continuous, so their equality locus is relatively
+closed and the two loci are Borel. Use the inclusion pushforwards
+of Proposition~\ref{sc:coarea:volume}(v) to compare their measures
+on these ambient sets. Second countability gives countably many
+neighborhoods of each kind covering the corresponding locus.
+Subtract earlier neighborhoods from each to get disjoint Borel
+pieces and sum their measure identities. This includes the empty
+intersection, whose two restricted measures are zero.
+\end{proof}
+
+\begin{lemma}[Radial Fourier conjugation]
+\label{st:fm190-1:radial-reflection}
+Use Borel Lebesgue measure on both copies of $\mathbb R$.
+For $g\in L^2(d\lambda;\mathbb C)$ take any Borel representative
+$G$ of the inverse class $\mathcal F^{-1}g$ of
+Theorem~\ref{sc:fourier:plancherel}(a). Put
+$\mathcal F_+g=[v\mapsto G(v/(2\pi))]$ in $L^2(dv;\mathbb C)$.
+Then
+\[
+  (\mathcal F_+\overline g)(-v)=\overline{(\mathcal F_+g)(v)}
+  \quad\text{for a.e.\ }v .
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fm074-1:angular-frequency} (scaled inverse),
+\ref{st:fm190-1:measure-transport} (reflection) and
+\ref{sc:fourier:density}(a) (compact smooth approximation);
+item~\ref{st:fourier:bg-bochner} of Remark~\ref{st:fourier:background}
+(real-linear maps and integrals).}
+\begin{proof}
+Take $d=1$ and sign $+1$ in
+Lemma~\ref{st:fm074-1:angular-frequency}. Its complex-linear
+$\mathcal A_1$ uses precisely this inverse and rescaling, hence
+the class is independent of $G$ and
+$\|\mathcal F_+g\|_2=\sqrt{2\pi}\|g\|_2$.
+By Lemma~\ref{sc:fourier:density}(a) at $p=2$ choose complex
+$g_j\in C^\infty_c(\mathbb R;\mathbb C)$ with $\|g-g_j\|_2<1/j$
+for $j\ge1$.
+Both $g_j$ and $\overline{g_j}$ belong to $L^1\cap L^2$ by
+compact support and continuity. Use the integral representatives
+of $\mathcal A_1$ and take the bounded real-linear conjugation
+through the absolutely convergent integral to obtain
+\[
+ (\mathcal F_+\overline{g_j})(-v)
+ =\int e^{-iv\lambda}\overline{g_j(\lambda)}\,d\lambda
+ =\overline{(\mathcal F_+g_j)(v)}
+ \qquad(v\in\mathbb R).
+\]
+Reflection preserves Lebesgue measure and conjugation preserves
+modulus. Thus replacing $g_j$ by $g$ changes each side in $L^2$
+by at most $\sqrt{2\pi}/j$. The two limiting classes coincide.
+\end{proof}
+
+\begin{lemma}[From almost every time to every time]
+\label{st:fm190-1:every-time}
+Let $a<b$ be real, $f:[a,b]\times\mathbb R^3\to\mathbb R^N$
+continuous, $w:[a,b]\times\mathbb R^3\to(0,\infty)$ continuous,
+and $1\le r<\infty$, $0\le K<\infty$. Use Euclidean length on
+$\mathbb R^N$ and the extended $L^r$ size with weight $w(t,\cdot)$.
+If that size is at most $K$ for Lebesgue-almost every $t\in[a,b]$,
+it is at most $K$ for every $t\in[a,b]$.
+\end{lemma}
+\uses{\mathlib{Real.volume_Ioo} (positive interval measure);
+\mathlib{MeasureTheory.lintegral_liminf_le} (Fatou);
+\mathlib{MeasureTheory.lintegral_prod} (measurable parameter integrals).}
+\begin{proof}
+The integrand $|f(t,x)|^r w(t,x)$ is continuous and nonnegative,
+so its spatial integral is measurable in $t$ by Tonelli.
+Fix $t\in[a,b]$. For each positive integer $n$,
+$(t-1/n,t+1/n)\cap(a,b)$ is an open interval of positive
+length since $a<b$. It contains some good $t_n$, since the
+complement of the good set has measure zero. Then $t_n\to t$.
+The spatial integrands at $t_n$ are measurable and converge
+pointwise by continuity. Fatou bounds the time-$t$ spatial
+integral by $\liminf_n K^r=K^r$, since every good integral
+is at most $K^r$. Taking the nonnegative $r$th root proves
+the assertion, including $K=0$.
+\end{proof}
+
+\begin{lemma}[Smooth transport in families]
+\label{st:fm190-1:parallel-transport}
+Let $J$ be an open interval, $s\in J$, $P$ a smooth
+finite-dimensional parameter manifold without boundary,
+and $\gamma:J\times P\to N$ smooth into a smooth manifold.
+Let a finite-rank real vector bundle over $N$ carry a smooth
+connection and let $v_0$ be a smooth section along $\gamma(s,\cdot)$.
+There is a unique smooth section $v$ along $\gamma$ with
+$v(s,\cdot)=v_0$ and zero covariant derivative along $\partial_t\gamma$.
+The statement restricts to closed subintervals of $J$ with
+the same initial point.
+\end{lemma}
+\uses{Definition~\ref{st:fd031-1:solution} (interval solutions);
+Corollary~\ref{st:optical:parameter-flow} (smooth parameter flow);
+Lemma~\ref{st:xb-031:curve-integrals} (integration on a segment);
+Lemma~\ref{sc:optical:ODE-supplier}(a),(e)
+(bound and continuation).}
+\begin{proof}
+Rank zero gives the unique zero section. In rank $r\ge1$, take a
+bundle frame over an open $U\subset N$. The coefficient equation is
+$y'=-C(t,p)y$ in Euclidean $\mathbb R^r$, where $C$ is the connection
+matrix applied to $\partial_t\gamma$. The field is smooth on the open
+set of $(t,y,p)$ with $(t,p)\in\gamma^{-1}(U)$, so
+Corollary~\ref{st:optical:parameter-flow} gives a smooth maximal
+flow. At fixed $p$ its trajectories on subintervals are solutions
+of Definition~\ref{st:fd031-1:solution}, including the one-sided
+derivatives at included endpoints.
+
+Take a segment $t_0+\epsilon[0,h]$ in this time domain of the
+coefficients, $\epsilon=\pm1$, $h>0$. Bound the continuous induced
+operator norm of $C(\cdot,p)$ there by $K\ge0$. For $0<b\le h$
+within the trajectory interval in that direction set
+$z(u)=y(t_0+\epsilon u)$, $0\le u\le b$. Its continuous derivative
+is $-\epsilon C(t_0+\epsilon u,p)z(u)$. Integration and the norm
+bound in Lemma~\ref{st:xb-031:curve-integrals} give, in Lebesgue time,
+\[
+ |z(u)|\le |z(0)|+\int_0^u K|z(v)|\,dv
+ \quad(0\le u\le b).
+\]
+Lemma~\ref{sc:optical:ODE-supplier}(a) with continuous nonnegative
+$f=|z|$, $q=0$, $A=|z(0)|$ and $t_1=b$ gives
+$|z(b)|\le |z(0)|e^{Kb}$. If a maximal endpoint occurred at
+distance $d\in(0,h]$, the entire half-open trajectory to that
+endpoint would lie in the segment times the closed ball centered
+at zero of radius $|y(t_0)|e^{Kh}$. This is a compact subset of
+the open fixed-parameter ODE domain. Part (e), forward for
+$\epsilon=1$ and backward for $\epsilon=-1$, would extend the
+trajectory past that endpoint. The closed-interval clause of the
+flow corollary contradicts maximality. For $h=0$ only the initial
+value is required.
+
+Fix any $(t,p)$ with $t\in J$. The compact segment from $s$ to
+$t$ is covered by open intervals on which the curve at $p$ stays
+in one trivialization. For each point of the segment choose an
+interval of twice some positive radius in this cover. The
+intervals of half these radii still cover the segment and have
+a finite subcover by compactness. Any subsegment of length
+less than the minimum of the finitely many half-radii and
+starting in one smaller interval stays in its larger interval.
+Subdivide the segment with such a mesh. For each closed
+subsegment its containment in the frame domain persists for
+nearby parameters: at each time in it the open preimage
+contains a product neighborhood of that time and $p$, and
+finitely many time neighborhoods cover the subsegment.
+Intersect the finitely many parameter neighborhoods obtained.
+The finitely many subsegments can now be solved in sequence
+from $s$ using the established linear existence bound.
+At a common endpoint the new initial coefficients are the
+old ones transformed by the smooth bundle transition matrix.
+At the first step the initial coefficients are smooth by the
+hypothesis on $v_0$. At each step compose the smooth flow on its
+open flow domain with the fixed starting time, these smooth initial
+coefficients and the parameter. The preceding existence argument
+places the whole subsegment in that domain. At each
+switch both frames exist on a time and parameter neighborhood.
+The transformed fields satisfy the same coefficient ODE there
+by the connection rule and agree at the switching time, so
+uniqueness gives smooth dependence across that time.
+The endpoints themselves lie in the open preimages, so these
+local solutions are smooth up to and across them. Uniqueness
+on each segment makes the constructions for different meshes
+and frames agree wherever they meet along a given curve.
+Since $(t,p)$ was arbitrary, the sections define the claimed
+unique smooth section on $J\times P$.
+\end{proof}
+
+\begin{lemma}[Matrix and tensor norm formulas]
+\label{st:fm190-1:matrix-norm}
+Let $G$ be a real positive definite symmetric $n\times n$ matrix,
+$n\ge1$. There is an orthogonal matrix $Q$ and a positive diagonal
+matrix $D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$
+with $G=QDQ^T$. Then $\det G=\prod_i\lambda_i$ and
+$G^{-1}=QD^{-1}Q^T$. For a covariant $p$-array with components
+$U'_{i_1\ldots i_p}$ in the orthogonal eigenbasis, its squared
+$G$-norm is
+\[
+  \sum_{i_1,\ldots,i_p}
+       (\lambda_{i_1}\cdots\lambda_{i_p})^{-1}|U'_{i_1\ldots i_p}|^2 .
+\]
+The unweighted Euclidean square sum agrees in the original
+basis and the eigenbasis. The formula includes $p=0$.
+\end{lemma}
+\uses{\mathlib{Matrix.IsHermitian.spectral_theorem} (diagonalization).\\
+\mathlib{Matrix.det_mul} and \mathlib{Matrix.det_diagonal}
+(determinants).}
+\begin{proof}
+A real symmetric matrix is Hermitian over $\mathbb R$,
+so the spectral theorem gives real diagonalization by a
+real unitary, hence orthogonal, $Q$. For each unit eigenvector
+$q_i$, $\lambda_i=q_i^TGq_i>0$. Multiplying $QDQ^T$ by
+$QD^{-1}Q^T$ gives $I$ using $Q^TQ=QQ^T=I$.
+The determinant product rule and $\det(Q)\det(Q^T)=1$ give
+the determinant formula. For a change of basis in a single
+slot, with the other indices fixed, the resulting components
+are an orthogonal linear transform of that vector of components.
+Its square sum is preserved by $Q^TQ=I$. Summing over all the
+fixed indices and repeating through the $p$ slots yields
+the unweighted identity. The squared $G$-norm uses one factor
+$G^{-1}$ per covariant slot in the contraction; in the eigenbasis
+each factor is $\lambda_i^{-1}\delta_{ij}$, giving the display.
+For $p=0$ the norms are both the absolute value of the scalar.
+\end{proof}

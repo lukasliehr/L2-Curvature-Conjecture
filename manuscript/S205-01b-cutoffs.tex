@@ -1,0 +1,546 @@
+\begin{lemma}[Smooth cutoffs in Euclidean open sets]
+\label{st:fm205-1:cutoffs}
+For an integer $d\ge1$ and $0<a<b$ the function
+\[
+ \chi_{a,b}(x)=
+   S\left(\frac{|x|^2-a^2}{b^2-a^2}\right),\qquad
+ S=\mathlib{Real.smoothTransition},
+\]
+on $\mathbb R^d$ is smooth, lies in $[0,1]$, is zero for $|x|\le a$,
+and is one for $|x|\ge b$. If $K\subset U\subset\mathbb R^d$
+with $K$ compact and $U$ open, there is a smooth $[0,1]$ function
+equal to one on a neighbourhood of $K$ with compact support in $U$.
+\end{lemma}
+\uses{\mathlib{Mathlib.Analysis.SpecialFunctions.SmoothTransition}
+(smooth step, its range and its values outside $(0,1)$);
+\mathlib{IsCompact.elim_finite_subcover} (finite cover).}
+\begin{proof}
+The argument of $S$ is a polynomial divided by a positive constant.
+The properties follow from $S=0$ on $(-\infty,0]$, $S=1$ on
+$[1,\infty)$ and $0\le S\le1$. For each $p\in K$ choose $r_p>0$
+with $\overline B_{2r_p}(p)\subset U$. Take a finite subcover
+$B_{r_i}(p_i)$ of $K$ and set $\beta_i(x)=1-\chi_{r_i,2r_i}(x-p_i)$.
+Then $1-\prod_i(1-\beta_i)$ equals one on the union of the smaller
+open balls and is zero outside the union of the larger closed balls,
+which is a compact subset of $U$. For $K=\varnothing$ take the zero
+function. These formulas prove smoothness and the range claim.
+\end{proof}
+
+\begin{lemma}[Local weak calculus and mollification]
+\label{st:fm205-1:weak-calculus}
+Use Lebesgue measure on open subsets of $\mathbb R^3$. For a
+smooth finite array $u$, its weak derivatives of every finite
+order are its classical derivatives. For $m\in\mathbb N_0$
+and $u\in H^m(\mathbb R^3)$ of compact essential support, fix a
+mollifier $(\rho,r_\rho)$ of Lemma~\ref{sc:fourier:density}.
+For $\epsilon>0$ denote the smooth representative of
+$\rho_\epsilon*u$ by $u_\epsilon$. Then $u_\epsilon$ is
+smooth with compact support and $u_\epsilon\to u$ in the
+multi-index square-sum $H^m$ norm as $\epsilon\downarrow0$.
+If $U\subset\mathbb R^3$ is open and $u_j,u\in L^2_{\rm loc}(U)$
+with $u_j\to u$ locally in $L^2$ and $D^\alpha u_j\to V_\alpha$
+locally in $L^2$ for all $|\alpha|\le m$, then
+$D^\alpha u=V_\alpha$ weakly. All these assertions apply
+componentwise.
+\end{lemma}
+\uses{Lemma~\ref{sc:fourier:density}(c),(d) (mollification and weak
+derivatives). Lemma~\ref{st:fm205-1:cutoffs} (localization).\newline
+\mathlib{integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable}
+(Euclidean integration by parts).}
+\begin{proof}
+For a smooth scalar $u$ and a test $\varphi\in C_c^\infty(U)$,
+take a smooth cutoff equal to one near $\operatorname{supp}\varphi$
+and supported compactly in $U$. Extend the cutoff times $u$
+and the test by zero to $\mathbb R^3$. These are smooth and
+compactly supported. Their product and each product with
+one factor differentiated are continuous and bounded with
+compact support, so all three are integrable. Apply the stated
+integration-by-parts result for Lebesgue Haar measure in the direction
+of the $i$th coordinate vector. On the test support the cutoff
+is one and its derivatives vanish. Thus
+$\int_U (\partial_i u)\varphi=-\int_U u\partial_i\varphi$.
+Iterate with classical derivatives of $u$ and derivatives of
+the test, which retain compact support, to obtain $(-1)^{|\alpha|}$.
+For the $H^m$ class, all weak derivatives through order $m$
+are in $L^2(\mathbb R^3)$ and therefore in $L^1_{\rm loc}$ by
+Cauchy--Schwarz on compact sets of finite volume.
+For each $\epsilon>0$ part (c) gives a smooth representative
+on all of $\mathbb R^3$ which vanishes outside the closed
+$r_\rho\epsilon$-neighbourhood of the essential support.
+This neighbourhood is closed and bounded for nonempty compact
+support. For empty essential support the class is zero and
+the convolution vanishes everywhere. If $|\beta|<m$, testing
+$D^\beta u$ against $\partial_i\varphi$ gives
+$\partial_i D^\beta u=D^{\beta+e_i}u$ by the weak identities,
+where $e_i$ is the $i$th multi-index unit vector. Apply part (d)
+to this pair on $\mathbb R^3$, whose complement is empty, so
+the interior convolution domain is all of $\mathbb R^3$.
+Induction on $|\alpha|$ gives the classical identity
+$D^\alpha u_\epsilon=\rho_\epsilon*D^\alpha u$ through order $m$.
+Use part (c) with $p=2$ on each of the finitely many
+$D^\alpha u$ and sum the squares of the errors. Finally, for an
+arbitrary test $\varphi$, Cauchy--Schwarz on its compact support
+bounds
+\[
+ \left|\int_U (D^\alpha u_j-V_\alpha)\varphi\right|
+ \le \|D^\alpha u_j-V_\alpha\|_{L^2(\operatorname{supp}\varphi)}
+       \|\varphi\|_2 .
+\]
+The same estimate applies to $(u_j-u)D^\alpha\varphi$ there.
+Both bounds tend to zero. Passing in the weak identity for
+$u_j$ gives exactly the weak identity for $u$.
+\end{proof}
+
+\begin{lemma}[Local inverses in charts]
+\label{st:fm205-1:chart-inverse}
+Let $F:M\to N$ be $C^k$, with $k=1$ or $k=\infty$, between
+boundaryless finite-dimensional smooth manifolds. If $dF_p$ is
+a linear isomorphism at $p\in M$, then $F$ restricts on an open
+neighbourhood of $p$ to a $C^k$ diffeomorphism onto an open
+neighbourhood of $F(p)$.
+\end{lemma}
+\uses{\mathlib{ContDiffAt.toOpenPartialHomeomorph},
+\mathlib{ContDiffAt.to_localInverse} (Euclidean inverse theorem).}
+\begin{proof}
+Take charts $\phi,\psi$ at $p,F(p)$ and restrict the source chart
+to the preimage of the target chart, which is open by continuity.
+The derivative of the coordinate map at $\phi(p)$ is
+$d\psi_{F(p)}dF_p(d\phi_p)^{-1}$. These three factors are
+linear isomorphisms, and the inverse is continuous because the
+spaces are finite dimensional. Apply the Euclidean theorem to
+the $C^k$ coordinate map on its open chart domain at $\phi(p)$,
+at order $1$ or $\infty$ as appropriate. For a map defined on an
+open set, use any extension agreeing there and the derivatives
+of its germs at the two points. Shrink the source of the resulting
+local homeomorphism around $\phi(p)$, within the chart domain,
+so the derivative is invertible throughout by continuity of its
+determinant and nonvanishing at $\phi(p)$. Replace the target by
+the open image of this smaller source. For each target point
+apply \mathlib{ContDiffAt.to_localInverse} at its preimage.
+On overlaps the local inverse agrees with the
+original homeomorphism inverse by injectivity. Conjugate the two
+maps by the charts to get the claimed local diffeomorphism.
+\end{proof}
+
+\begin{lemma}[Positive matrix comparisons]
+\label{st:fm205-1:metric-matrices}
+Let $g,h$ be real symmetric positive definite $n\times n$
+matrices, $n\ge1$. If $h\ge g$ as quadratic forms then
+$h^{-1}\le g^{-1}$. If $b\ge1$ and $b^{-1}g\le h\le b g$,
+then the eigenvalues of $g^{-1}h$ lie in $[b^{-1},b]$,
+$b^{-1}g^{-1}\le h^{-1}\le bg^{-1}$, and
+$b^{-n/2}\le\sqrt{\det h/\det g}\le b^{n/2}$.
+For a differentiable path $A$ of such positive matrices on an
+open interval, $(\log\det A)'=\operatorname{tr}(A^{-1}A')$ there.
+\end{lemma}
+\uses{\mathlib{Matrix.IsHermitian.spectral_theorem} (orthogonal
+diagonalization over $\mathbb R$); Lemmas~\ref{st:fm013-1:spectral-bounds}
+(quadratic form bounds) and \ref{st:fm010-1:det-derivative}
+(determinant derivative); \mathlib{Real.hasDerivAt_log} (logarithm).}
+\begin{proof}
+Diagonalize $g$, whose eigenvalues are positive by testing its
+quadratic form on its unit eigenvectors. Taking the positive
+square root of each eigenvalue and conjugating back gives an
+invertible symmetric matrix $S$ with $S^2=g$. Put
+$T=S^{-1}hS^{-1}$, which is symmetric. Substituting $S^{-1}v$
+in the assumed inequalities gives $T\ge I$ in the first case
+or $b^{-1}I\le T\le bI$ in the second. Diagonalize $T$ by
+the same spectral theorem and apply
+Lemma~\ref{st:fm013-1:spectral-bounds} to its real eigenvalues.
+They are at least one in the first case and lie in
+$[b^{-1},b]$ in the second. Their reciprocals satisfy the
+opposite lower or upper bounds. Since
+\[
+ h^{-1}=S^{-1}T^{-1}S^{-1},\qquad
+ g^{-1}h=S^{-1}TS,\qquad
+ \det T=\det h/\det g,
+\]
+congruence gives the inverse comparisons, similarity preserves
+the eigenvalues, and multiplying the eigenvalue bounds gives
+the determinant ratio bounds before taking the positive square
+root. Cotangent lengths are square roots of the inverse
+quadratic forms. For the derivative, every $A$ is invertible
+and $\det A>0$ by the same diagonalization. Apply
+Lemma~\ref{st:fm010-1:det-derivative} to $A$ at the given time
+and the chain rule with derivative $1/\det A$ for $\log$.
+\end{proof}
+
+\begin{lemma}[Round arcs and chords]
+\label{st:fm205-1:sphere-arc}
+Let $u,v\in\mathbb R^3$ be unit vectors and let $b>0$. Put
+$\alpha=\arccos(u\cdot v)\in[0,\pi]$. There is a piecewise
+$C^1$ path on the Euclidean sphere of radius $b$ from $bu$
+to $bv$ of length $b\alpha$, and
+$|bu-bv|=2b\sin(\alpha/2)\ge 2b\alpha/\pi$.
+\end{lemma}
+\uses{\mathlib{Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse}
+(cosine of arccosine), \mathlib{Real.mul_le_sin} (sine bound), and
+\mathlib{Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic}
+(half-angle and trigonometric identities).}
+\begin{proof}
+By Cauchy--Schwarz, $u\cdot v\in[-1,1]$ and
+$u\cdot v=\cos\alpha$. The squared chord is
+$2b^2(1-\cos\alpha)=4b^2\sin^2(\alpha/2)$.
+The half-angle lies in $[0,\pi/2]$, so taking the positive
+square root and applying the stated sine bound gives the inequality.
+If $\alpha=0$, the chord is zero and the constant path has length
+zero. If $0<\alpha<\pi$, take
+$w=(v-(u\cdot v)u)/\sin\alpha$, which is orthogonal to $u$
+and unit by $1-\cos^2\alpha=\sin^2\alpha$. If $\alpha=\pi$,
+then $|u+v|^2=2+2\cos\pi=0$, so $v=-u$. Take any Euclidean
+coordinate vector outside the line spanned by $u$, subtract
+its projection on $u$ and normalize to get a unit $w\perp u$.
+In both positive-angle cases
+$c(r)=b(\cos(r\alpha)u+\sin(r\alpha)w)$, $0\le r\le1$,
+has norm $b$, endpoints $bu,bv$, and
+$|c'(r)|^2=b^2\alpha^2(\sin^2(r\alpha)+\cos^2(r\alpha))$.
+Integrating the constant speed gives the length.
+\end{proof}
+
+\begin{lemma}[Local $L^4$ and weak chart estimates]
+\label{st:fm205-1:local-norms}
+Let $U,V\subset\mathbb R^3$ be open and use restricted Lebesgue
+measure. Use $H^2$ a.e.\ classes with the spatial multi-index
+square-sum norm. Let $D^2$ denote the ordered Hessian with its
+Frobenius norm.
+\begin{enumerate}
+\item For each compact $A\subset V$ there is an open $V_0$ with
+$A\subset V_0\subset\overline{V_0}\subset V$ and $\overline{V_0}$
+compact, and a finite $C$ depending only on the chosen covering
+balls below, such that for every $v\in H^2_{\rm loc}(V;\mathbb R)$,
+\[
+ \|v\|_{L^4(A)}+\|Dv\|_{L^4(A)}\le C\|v\|_{H^2(V_0)}.
+\]
+\item If $h:U\to V$ is a smooth diffeomorphism, then for every
+$v\in H^2_{\rm loc}(V;\mathbb R)$ we have
+$v\circ h\in H^2_{\rm loc}(U;\mathbb R)$, with the weak identities
+\[
+ D(v\circ h)=(Dv\circ h)Dh,\qquad
+ D^2(v\circ h)=(D^2v\circ h)[Dh,Dh]+(Dv\circ h)D^2h.
+\]
+For each compact $L\subset U$ there is $C\ge1$ depending
+only on the bounds on $L$ for $Dh,D^2h$ and on $h(L)$ for
+$|\det Dh^{-1}|$. For all measurable $A\subset L$ and $v$ as above,
+the sum of the $L^2(A)$ sizes of $v\circ h$ and its first two
+derivative arrays is at most $C$ times the sum of those sizes for
+$v$ on $h(A)$. The $L^4(A)$ Hessian size is at most $C$ times
+$\|D^2v\|_{L^4(h(A))}+\|Dv\|_{L^4(h(A))}$, allowing $+\infty$.
+\end{enumerate}
+\end{lemma}
+\uses{Corollary~\ref{st:fourier:ball-sobolev}(a) ($W^{1,2}$ to $L^6$
+on balls). Lemmas~\ref{st:fm205-1:cutoffs} (localization),
+\ref{st:fm205-1:chart-buffers} (compact derivative bounds),
+\ref{sc:fourier:density}(e) (weak cutoff product), and
+\ref{st:fm205-1:weak-calculus} (mollification and weak closure).
+Compact covers, cutoffs, substitution, chain rule and H\"older are in items (1)--(4)
+of Remark~\ref{st:a3-initial-atlas:background}.}
+\begin{proof}
+Use the $L^p$ norm of the Euclidean length for each array.
+For part (1), apply item (1) in the identity chart of $V$ at
+each point of $A$. Take a finite subcover by the resulting open
+balls $B_j$ and let $V_0$ be their union. Its closure is contained
+in the finite union of the closed balls, hence lies in $V$ and is
+closed and bounded, thus compact by Euclidean properness in (1).
+For $A=\varnothing$ take $V_0=\varnothing$ and $C=1$.
+On each $B_j$, $v$ and each $\partial_i v$ belong to $W^{1,2}$
+by local square integrability on $\overline B_j$ and the weak
+derivative identities. Apply Corollary~\ref{st:fourier:ball-sobolev}(a)
+with $E=\mathbb R$ on $B_j$ to each scalar $f$ in this list.
+Its $Q_1$ is $(\|f\|_{L^2(B_j)}^2+\|Df\|_{L^2(B_j)}^2)^{1/2}$,
+and its $L^6(B_j)$ bound has factor $S_3\sqrt2 M_1$ for that
+ball. H\"older applied to $|f|^4\cdot1$ with
+exponents $3/2$ and $3$ gives
+$\|f\|_{L^4(B_j)}\le |B_j|^{1/12}\|f\|_{L^6(B_j)}$.
+The factors are integrable to the indicated powers by the
+$L^6$ bound and finite ball volume. Each $Q_1(f)$ is bounded
+by the multi-index square-sum $H^2(V_0)$ norm since the indices
+for a fixed $f$ are distinct and $B_j\subset V_0$. Use
+$|Dv|\le\sum_i|\partial_i v|$ and bound each scalar $L^4(A)$ norm
+by the sum of its $L^4(B_j)$ norms, since the balls cover $A$.
+Thus one may take $C=4\sum_j|B_j|^{1/12}S_3\sqrt2 M_1(B_j)$.
+
+For part (2), fix an open $U_0$ with compact closure in $U$.
+The set $h(\overline U_0)$ is compact in $V$. By item (2) choose
+a smooth real cutoff on $\mathbb R^3$ compactly supported inside
+$V$ and equal to one near that set. Restrict it to $V$.
+In Lemma~\ref{sc:fourier:density}(e) use $\Omega=V$.
+The pairs $(v,\partial_i v)$ and
+$(\partial_j v,\partial_i\partial_j v)$ are locally integrable
+by Cauchy--Schwarz on compact sets. Applying the weak product
+rule through order two gives finite $L^2(V)$ derivatives
+because each term is supported on the compact cutoff support
+and its smooth multiplier is bounded there.
+Extend the product and each candidate derivative by zero.
+To test the extension, multiply a whole-space
+test by another smooth cutoff equal to one on a neighbourhood
+of the first cutoff's support and supported compactly in $V$.
+This leaves the integrals of the extended function and of its
+candidate derivatives unchanged, since all are supported on the
+first support. The weak identity then holds using the test in
+$V$. The resulting $H^2(\mathbb R^3)$ class has compact
+essential support inside the support of the cutoff. Apply
+Lemma~\ref{st:fm205-1:weak-calculus} with $m=2$, using the smooth
+mollifications $v_\epsilon$ for positive $\epsilon$. The cutoff
+is one near $h(\overline U_0)$, so their derivatives converge
+to those of $v$ in each $L^2$ norm on $h(U_0)$.
+The substitution formula shows that $h$ and $h^{-1}$
+preserve Lebesgue null sets, so compositions define a.e.\
+classes independently of the representatives. For any measurable
+finite source array $F$ and nonempty compact $L\subset U$,
+the formula of Remark~\ref{st:a3-initial-atlas:background}(3)
+with nonnegative measurable integrand $|F|^p$
+gives, for $p=2,4$,
+\[
+ \|F\circ h\|_{L^p(A)}^p
+ \le \bigl(\max_{h(L)}|\det Dh^{-1}|\bigr)
+             \|F\|_{L^p(h(A))}^p
+ \qquad(A\subset L).
+\]
+If $L$ is empty the asserted estimates are immediate. For $p=2$
+and $L=\overline U_0$, the displayed estimate and the bounds on
+$Dh,D^2h$ give convergence in $L^2(U_0)$ of $v_\epsilon\circ h$
+and both derivatives computed by the classical formulas.
+The limits of the derivative expressions are exactly the stated
+formulas on $U_0$, by linearity and boundedness of the coefficient
+arrays. Weak closure identifies the derivatives. Every compact
+test support in $U$ is contained in some such $U_0$, by taking
+a finite union of coordinate balls, so the identities hold on
+$U$. For general $A\subset L$, bound the first derivative
+pointwise by $|Dh||Dv\circ h|$ and the Hessian by
+$|Dh|^2|D^2v\circ h|+|D^2h||Dv\circ h|$, with Euclidean
+tensor lengths and the operator norm for $Dh$. The same
+change-of-variables estimate and triangle inequalities give
+all the claimed bounds.
+\end{proof}
+
+In the fixed-atlas lemmas use $B_s(p),B_s,E_s,e$ and the
+integer-order chart norms of Definition~\ref{st:wave-atlas:notation}.
+
+\begin{lemma}[Harmonic exterior norms at integer orders]
+\label{st:fd205-1:harmonic-data}
+Let $(\Sigma,g_0,k_0)$ be a maximal vacuum datum of
+Definition~\ref{def:maximal-data} with a one-ended chart of
+Definition~\ref{def:af-data}. There exist $s_0>1$, a compact
+$K_0\subset\Sigma$ and a smooth $g_0$-harmonic diffeomorphism
+$x:\Sigma\setminus K_0\to E_{s_0}$. Its component arrays satisfy
+$(8/25)e\le g_0\le (8/3)e$,
+$g_0-e\in H^2_{-1/2}(E_{s_0})$ and $k_0\in H^1_{-3/2}(E_{s_0})$.
+For every $s>s_0$ and $q\in\mathbb N_0$ with $q\le1$ or with
+$q\ge2$ and $P_{q-1}<\infty$, one has $Dg_0,k_0\in H^q(E_s)$.
+The norms here
+are the Lebesgue multi-index square sums of
+Definition~\ref{st:weighted:spaces}, and $P_j$ is defined in
+Definition~\ref{st:zp-s001:initial-size}.
+\end{lemma}
+\uses{Definitions~\ref{def:maximal-data}, \ref{def:af-data},
+\ref{st:weighted:spaces}, \ref{st:zp-s001:initial-size} (data and sizes),
+\ref{st:green:conventions}(4) (trace formula),
+\ref{st:harmonic-b:notation}(4) (ordered norm);
+Remark~\ref{st:a3-initial-atlas:background}(1), (6), (7)
+(properness, extrema and weak derivatives);
+Propositions~\ref{st:a3-harmonic-end:coordinates}
+and~\ref{st:a3-harmonic-order:coordinates} (harmonic end and orders).}
+\begin{proof}
+Use the carrier, topology and atlas of the original datum throughout.
+This manifold is Hausdorff, second countable, smooth and boundaryless
+of dimension three. Its one component is complete for $g_0$ and
+$k_0$ is smooth and symmetric. Take the compact complement and
+diffeomorphism $\Phi$ of Definition~\ref{def:af-data}. On the open
+subtype $E_1$ the subspace coordinates are Cartesian, so the two
+input arrays for Proposition~\ref{st:a3-harmonic-end:coordinates}
+are precisely $F_g,F_k$ there. Their Lebesgue classes have the
+required full weighted square sums by \eqref{eq:intro:af}.
+Apply the proposition with its fixed fill cutoff.
+Denote the returned radius, compact set and chart by $s_0,K_0,x$.
+The zero Hessian traces are $\Delta_{g_0}x^i=0$ in divergence
+form by Definition~\ref{st:green:conventions}(4) in the chart.
+Since $8/3\le25/8$, take $\Lambda=25/8$. The smooth arrays in
+$x$ have classical weak derivatives by item (7). Restricting
+to any $E_a$, $a>s_0$, decreases each weighted integral.
+
+Apply Proposition~\ref{st:a3-harmonic-order:coordinates} to the
+same maximal vacuum datum with $(K,y,R_*,R)=(K_0,x,s_0,s)$.
+Its $M$ is the finite sum of the two weighted norms at
+$a=(s+s_0)/2$. For $q\le1$ the bound is $CM$. For $q\ge2$
+use the real value of the assumed finite
+$P_{q-1}(\Sigma,g_0,k_0)$ as $p$. Take $T,B$ at
+$(q,s,s_0,\Lambda,M)$ and $(q,s,s_0,\Lambda,M,p)$ respectively.
+The annulus $s\le|y|\le T$ is nonempty since $T\ge s$, closed
+and bounded in $\mathbb R^3$, hence compact by item (1).
+It lies in $E_{s_0}$, so item (6) bounds each continuous derivative
+length in the two finite classical sums. Finally in each ordered
+square sum the multi-index term for $\alpha$ has multiplicity
+$|\alpha|!/\prod_i\alpha_i!\ge1$, giving the claimed memberships.
+\end{proof}
+
+\begin{lemma}[Compact caps and closed exterior tails]
+\label{st:fd205-1:caps}
+Let $(\Sigma,g)$ be a connected Hausdorff second-countable smooth
+Riemannian three-manifold without boundary, complete for its
+Riemannian length metric. Let $K_0\subset\Sigma$ be compact and
+$x:\Sigma\setminus K_0\to E_{s_0}$ a smooth diffeomorphism,
+where $s_0>0$ and $b^{-1}e\le g_{(x)}\le be$ for $b\ge1$.
+For every $s>s_0$ put
+\[
+ K_s=\Sigma\setminus x^{-1}(E_s),\qquad
+ F_s=x^{-1}(\{y\in\mathbb R^3:|y|\ge s\}).
+\]
+Then $K_s$ is nonempty compact and $F_s$ is closed in $\Sigma$.
+\end{lemma}
+\uses{Proposition~\ref{st:geometry:riemannian-distance} (length metric);
+Definition~\ref{st:green:conventions}(1) and
+Lemma~\ref{st:green:proper-comparison} (closed tail);
+Remark~\ref{st:a3-initial-atlas:background}(6) (compact maximum);
+\mathlib{FiniteDimensional.proper_real}, \mathlib{isCompact_sphere},
+\mathlib{IsCompact.union},\newline
+\mathlib{IsCompact.image_of_continuousOn},\newline
+\mathlib{IsCompact.of_isClosed_subset}.}
+\begin{proof}
+The preimage of $E_s$ is open, so $K_s$ is closed.
+In the real finite-dimensional Euclidean space use
+\mathlib{FiniteDimensional.proper_real} and \mathlib{isCompact_sphere}
+for the sphere $S_s=\{|y|=s\}$. This sphere is nonempty since
+$s>0$. Apply \mathlib{IsCompact.image_of_continuousOn}
+to the smooth inverse on the sphere inside its coordinate
+domain. Fix $p_*$ in that compact image.
+The distance from $p_*$ is a finite continuous function by
+Proposition~\ref{st:geometry:riemannian-distance} and the triangle
+inequality. On the union of $K_0$ and $x^{-1}(S_s)$, compact
+by \mathlib{IsCompact.union}, bound the distance
+by $L$, using item (6) of the background remark.
+For $z\in K_s\setminus K_0$ put $y=x(z)$ and use the inverse
+image of the straight radial segment from $y$ to $sy/|y|$.
+The segment has radii in $[|y|,s]\subset(s_0,\infty)$ and its
+$g$-length is at most $\sqrt b(s-|y|)$ by the upper matrix bound.
+Consequently
+\[
+ d_g(p_*,z)\le L+\sqrt b(s-s_0)
+ \qquad(z\in K_s).
+\]
+The ball is compact by the cited proposition and completeness.
+Its closed subset $K_s$ is compact by\newline
+\mathlib{IsCompact.of_isClosed_subset}.
+The sphere preimage witnesses nonemptiness. The manifold meets
+Definition~\ref{st:green:conventions}(1), and the end comparison
+with $R_0=s_0$ and $\Lambda=b$ verifies the hypotheses of
+Lemma~\ref{st:green:proper-comparison} for $F_s$.
+\end{proof}
+
+\begin{lemma}[A common core radius with chart extensions]
+\label{st:fd205-1:core-cover}
+Let $L$ be a nonempty compact subset of a Hausdorff boundaryless
+smooth three-manifold $\Sigma$. There exist $0<r\le1$, $N\ge1$
+and charts $\widehat\phi_i:\widehat U_i\to B_{4r}$ for
+$1\le i\le N$ such that
+$L\subset\bigcup_i\widehat\phi_i^{-1}(B_r)$. For every
+$0<d<4r$ the inverse image of $\overline B_d$ in each chart
+is compact and equals the closure in $\Sigma$ of the inverse
+image of $B_d$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm205-1:chart-buffers} (compact chart balls);
+\mathlib{IsCompact.elim_finite_subcover} (open covers).}
+\begin{proof}
+At every $z\in L$ take a coordinate neighbourhood of $z$ and
+choose $a_z>0$ with the closed radius-$4a_z$ ball about the
+coordinate of $z$ in the image. Restrict to the open ball
+and translate its centre to zero to obtain $\theta_z$.
+Use \mathlib{IsCompact.elim_finite_subcover} on $L$ with the open
+sets $\theta_z^{-1}(B_{a_z})$, indexed by $z\in L$. Let $J$ be the
+resulting finite set and put $r=\min(1,\min_{z\in J}a_z/2)$.
+The covered set is nonempty, so $J$ is nonempty and $r>0$.
+For each $p\in L$ take $z\in J$ with $|\theta_z(p)|<a_z$.
+The closed radius-$4r$ ball about $\theta_z(p)$ lies in $B_{4a_z}$
+since $|\theta_z(p)|+4r<3a_z$. Recenter at $\theta_z(p)$ and
+restrict to $B_{4r}$. Apply the same finite-subcover theorem to
+the inverse images of $B_r$ in these charts, which are open and
+contain their respective centres $p$. Number the finite family
+by $1,\ldots,N$. In each selected chart the closed ball of radius
+$d<4r$ lies in its image, so Lemma~\ref{st:fm205-1:chart-buffers}
+gives the closure and compactness claims.
+\end{proof}
+
+\begin{lemma}[Uniform bounds for transitions meeting the core]
+\label{st:fd205-1:transitions}
+Let $\widehat\phi_i:\widehat U_i\to B_{4r}$, $1\le i\le N$,
+be smooth charts on a Hausdorff boundaryless smooth
+three-manifold, with $r>0$ and $N\ge1$, and write
+$\phi_i:U_i\to B_{2r}$ for their restrictions. Let
+$x:U_0\to E_{s_0}$ be a smooth chart with $0<s_0<R$ and
+$F_R=x^{-1}(\{|y|\ge R\})$ closed in the manifold. For
+$|p|\ge R+2r$ define the translated chart $x-p$ on
+$x^{-1}(B_{2r}(p))$. There is $L\ge1$ depending only on the
+given charts, $R$ and $r$ such that every nonempty overlap of a
+core chart with a core or translated chart has both transition
+maps in $H^4$ with norms at most $L$, using the Lebesgue
+multi-index square-sum norms on the open coordinate overlaps.
+\end{lemma}
+\uses{Lemmas~\ref{st:fm205-1:chart-buffers},
+\ref{st:fm205-1:weak-calculus};
+\mathlib{IsCompact.of_isClosed_subset} (compact intersections).}
+\begin{proof}
+The compact closures $\overline U_i$ lie inside $\widehat U_i$
+by the chart-buffer lemma. The closed sets
+$\overline U_i\cap\overline U_j$ and $\overline U_i\cap F_R$
+are compact by \mathlib{IsCompact.of_isClosed_subset} applied
+inside $\overline U_i$. They lie in the two corresponding
+extended domains, and contain the respective overlaps since
+$B_{2r}(p)\subset E_R$ by the triangle inequality.
+Apply the derivative part of the chart-buffer lemma in the
+coordinates of these compact sets, with the transition on
+the extended overlap and with order four. A translation in
+the end variable shifts the argument of the core-valued map
+and subtracts a constant from the end-valued map. Thus the
+positive-order bounds are unchanged for every $p$. Take $T^2$
+to be the maximum, including zero, of the finite upper bounds
+for $\sum_{1\le|\alpha|\le4}|\partial^\alpha h|^2$ in either
+direction among the nonempty compact intersections.
+Each restricted map takes values in $B_{2r}$ and its domain
+has volume at most $|B_{2r}|$. Its classical derivatives are
+weak derivatives by Lemma~\ref{st:fm205-1:weak-calculus}, so
+\[
+ \|h\|_{H^4}^2\le |B_{2r}|\bigl((2r)^2+T^2\bigr).
+\]
+The maximum of one and the square root of the right side is $L$.
+\end{proof}
+
+\begin{lemma}[Overlap margin from metric comparison]
+\label{st:fd205-1:margin}
+Let $r>0$ and $\Lambda\ge1$. Let $\phi:U\to B_{2r}$ and
+$\psi:V\to B_{2r}$ be smooth charts of a Hausdorff manifold
+with smooth Riemannian metric $g$. If
+$\Lambda^{-1}e\le g\le\Lambda e$ in both charts, then for every
+$z\in\phi^{-1}(B_r)\cap\psi^{-1}(B_r)$,
+$B_{r/\Lambda}(\phi(z))\subset\phi(U\cap V)$.
+\end{lemma}
+\uses{\mathlib{norm_image_sub_le_of_norm_deriv_le_segment}
+(derivative bound on a segment);\newline
+\mathlib{FiniteDimensional.proper_real}, \mathlib{complete_of_proper}
+(Euclidean completeness).}
+\begin{proof}
+Fix $b\in B_{r/\Lambda}(\phi(z))$ and let
+$\gamma(t)=\phi^{-1}(\phi(z)+t(b-\phi(z)))$ for $0\le t\le1$.
+The segment lies in $B_{2r}$ by $|\phi(z)|<r$. Put
+$t_* = \sup\{u\in[0,1]:\gamma([0,u])\subset V\}$.
+Openness gives $t_*>0$ and the definition of supremum gives
+$\gamma(t)\in V$ for $t<t_*$. For those times,
+\[
+ |(\psi\circ\gamma)'(t)|\le \sqrt\Lambda\,|\gamma'(t)|_g
+                              \le\Lambda|b-\phi(z)|.
+\]
+On any closed subinterval of $[0,t_*)$ the path in $\psi$
+is smooth on a neighbourhood, and its within-interval
+derivative is the displayed derivative for a nondegenerate
+interval. The segment inequality
+\mathlib{norm_image_sub_le_of_norm_deriv_le_segment}
+therefore bounds the increment between times $v,w<t_*$ by
+$\Lambda|b-\phi(z)||v-w|$ (it is zero for $v=w$).
+As $t\uparrow t_*$, the Lipschitz coordinate path converges in
+$\mathbb R^3$, complete by the two cited instances.
+Its distance from $\psi(z)$ is at most
+$\Lambda|b-\phi(z)|<r$, so the limit lies in $B_{2r}$.
+Continuity of $\psi^{-1}$ and $\gamma$, and uniqueness of limits
+in the Hausdorff manifold, put $\gamma(t_*)$ in $V$.
+If $t_*<1$, openness would allow a larger endpoint with the
+entire segment still in $V$. Hence $t_*=1$ and $b=\phi(\gamma(1))$
+lies in the claimed image.
+\end{proof}

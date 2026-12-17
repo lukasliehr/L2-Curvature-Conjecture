@@ -1,0 +1,515 @@
+\begin{corollary}[Spherical derivative and harmonic means]
+\label{st:coarea:harmonic-means}
+Let $d\ge2$ be an integer, $c\in\mathbb R^d$, $R>0$, and
+$U\subset\mathbb R^d$ open with $\overline{B_R(c)}\subset U$.
+Let $v:\mathbb R^d\to\mathbb C$ be $C^2$ on $U$. A function given on
+$U$ may be extended by zero to $\mathbb R^d$.
+On $U$ write $\Delta v=\sum_{j=1}^d\partial_j^2v$.
+Let $S=S_1(0)$ and let $\mu_{c,r}$ be the induced Euclidean
+measure on $S_r(c)$ for $r>0$. Put $\sigma=\mu_{0,1}$ and
+$A=\sigma(S)$, regarded as a positive finite real number.
+Use Lebesgue measure $dx$ on $\mathbb R^d$ and real Bochner integrals
+of complex-valued functions. Use real values for the finite measures
+that occur as scalars. Define $M_v:[0,R]\to\mathbb C$ by
+\[
+ M_v(r)=\frac{1}{A}\int_S v(c+r\omega)\,d\sigma(\omega).
+\]
+Then $M_v$ is continuous, $M_v(0)=v(c)$, and for every $0<r\le R$,
+\[
+ M_v(r)=\frac{1}{\mu_{c,r}(S_r(c))}\int_{S_r(c)}v\,d\mu_{c,r},
+ \qquad
+ M_v'(r)=\frac{1}{A r^{d-1}}\int_{B_r(c)}\Delta v\,dx .
+\]
+The derivative is taken within $[0,R]$, so it is the left derivative
+at $R$. If $\Delta v(x)=0$ for every $x\in B_R(c)$, then for every
+$0<r\le R$,
+\[
+ M_v(r)=v(c)=\frac{1}{|B_r(c)|}\int_{B_r(c)}v\,dx ,
+\]
+where $|B_r(c)|$ is the positive finite Lebesgue volume of the ball.
+\end{corollary}
+\uses{Lemma~\ref{st:coarea:sphere-scaling} (surface scaling and polar
+integration). Corollary~\ref{st:coarea:ball-exterior-divergence}(i)
+(ball flux). Remark~\ref{st:coarea:background},
+items~(\ref{st:coarea:bg-spherical-compactness})
+and~(\ref{st:coarea:bg-spherical-calculus})
+(compactness, Borel extension and calculus).
+\par\noindent
+\mathlib{hasDerivAt_integral_of_dominated_loc_of_deriv_le}
+(differentiation under the integral).}
+\begin{proof}
+Step 1 (surface and volume integrals).
+Let $K=\overline{B_R(c)}$. The identity
+$K=\{x:|x-c|\le R\}$ follows from \mathlib{closure_ball}, since $R>0$.
+The sets $K$, $S$ and $S_r(c)$ are closed and bounded, hence compact
+by~(\ref{st:coarea:bg-spherical-compactness}). For $0<r\le R$,
+$\overline{B_r(c)}\subset K$ and $S_r(c)\subset K$.
+The open ball $B_r(c)$ is bounded and contains an open box with all
+side lengths positive. The box volume and bounded set facts in
+(\ref{st:coarea:bg-spherical-compactness}) give $0<|B_r(c)|<\infty$.
+The sphere scaling lemma gives $0<A<\infty$. Its nonnegative formula
+with $G=1$ gives
+\[
+ \mu_{c,r}(S_r(c))=r^{d-1}A>0.
+\]
+The functions $v$ and $\Delta v$ are continuous on $K$ by the $C^2$
+hypothesis. They are integrable on $B_r(c)$ by
+\mathlib{ContinuousOn.integrableOn_of_subset_isCompact}, applied
+with compact set $K$ and the Borel subset $B_r(c)$ of finite measure.
+Also $v|_{S_r(c)}$ and $\omega\mapsto v(c+r\omega)$ on $S$ are
+continuous and integrable by
+\mathlib{Continuous.integrable_of_hasCompactSupport}, since the
+domains are compact and both Borel measures are finite. The same
+integrability at $r=0$ holds for the constant $v(c)$ on $S$.
+Apply the complex sphere formula of Lemma~\ref{st:coarea:sphere-scaling}
+to $G=v|_{S_r(c)}$. Substituting $\mu_{c,r}(S_r(c))=r^{d-1}A$ and
+cancelling $r^{d-1}>0$ proves the surface mean formula.
+\mathlib{MeasureTheory.integral_const} gives $M_v(0)=A^{-1}A v(c)=v(c)$.
+
+Step 2 (differentiate at the radius).
+By \mathlib{IsCompact.exists_thickening_subset_open} applied to
+$K\subset U$, choose $\delta>0$ with the open $\delta$-neighbourhood
+of $K$ contained in $U$. Set $\varepsilon=\delta/2$ and
+$J=(-\varepsilon,R+\varepsilon)$. For $t\in\overline J$ put
+$s=\min(R,\max(0,t))$. For each $\omega\in S$,
+$c+s\omega\in K$ and
+\[
+ |(c+t\omega)-(c+s\omega)|=|t-s|\le\varepsilon<\delta .
+\]
+Thus $c+t\omega\in U$ by \mathlib{Metric.mem_thickening_iff}.
+For $t\in\mathbb R$ and $\omega\in S$ put $F(t,\omega)=v(c+t\omega)$.
+Set $X(x)=(\partial_1v(x),\ldots,\partial_dv(x))$ on $U$ and define
+$P:\mathbb R\times S\to\mathbb C$ on $\overline J\times S$ by
+\[
+ P(t,\omega)=\sum_{j=1}^d X_j(c+t\omega)\omega_j .
+\]
+Set $P(t,\omega)=0$ for $t\notin\overline J$. The increment of
+$t\mapsto c+t\omega$ at $t$ is $h\omega$ for an increment $h$.
+The chain rule in (\ref{st:coarea:bg-spherical-calculus}) gives the
+real derivative of $F(\cdot,\omega)$ at every $t\in J$ as
+$Dv(c+t\omega)[\omega]=P(t,\omega)$, using the coordinate expansion
+of the differential.
+
+Fix $r\in[0,R]$. Apply the differentiation theorem
+\par\noindent
+\mathlib{hasDerivAt_integral_of_dominated_loc_of_deriv_le}
+\par\noindent
+with neighbourhood $J$, measure $\sigma$, real parameter and complex
+target. The sections $F(t,\cdot)$ and $P(t,\cdot)$ are continuous for
+$t\in J$. Since $\mathbb C$ is second countable,
+\mathlib{Continuous.aestronglyMeasurable} gives the required almost
+everywhere strong measurability.
+
+The integrability of $F(r,\cdot)$ was shown in Step 1.
+The function $|P|$ is continuous on the compact set
+$\overline J\times S$ because the first partials of $v$ are continuous
+on $U$. Its finite maximum bounds all the derivatives there and,
+as a constant on $S$, is integrable by
+\mathlib{MeasureTheory.integrable_const} and $\sigma(S)<\infty$.
+The derivative and bound therefore hold for every $\omega$, which
+supplies the almost everywhere hypotheses. The theorem gives the
+derivative of $t\mapsto\int_S F(t,\omega)\,d\sigma(\omega)$ at $r$
+as $\int_S P(r,\omega)\,d\sigma(\omega)$.
+Multiplication by $A^{-1}$ in the difference quotient and restriction
+to $[0,R]$ give
+\[
+ M_v'(r)=A^{-1}\int_S P(r,\omega)\,d\sigma(\omega).
+\]
+Here the derivative is within $[0,R]$. It comes from an ordinary
+derivative of the extended integral at each $r\in[0,R]$, which also
+gives continuity of $M_v$ there.
+For $0<r\le R$, the field $X:U\to\mathbb C^d$ is $C^1$ by the $C^2$
+hypothesis and $\overline{B_r(c)}\subset K\subset U$. In particular
+$X$ is continuous on $S_r(c)$, and the flux there is absolutely
+integrable since $|P(r,\cdot)|$ is bounded and $\sigma$ is finite.
+Also
+$\operatorname{div}X=\sum_j\partial_j X_j=\Delta v$.
+In Corollary~\ref{st:coarea:ball-exterior-divergence}(i), use this
+field, centre $c$, and radius $r$. Its angular flux integrand is
+$X(c+r\omega)\cdot\omega=P(r,\omega)$, so
+\[
+ \int_{B_r(c)}\Delta v\,dx
+   =r^{d-1}\int_S P(r,\omega)\,d\sigma(\omega).
+\]
+Divide by $A r^{d-1}>0$ and use the preceding derivative formula.
+
+Step 3 (harmonic means).
+Assume $\Delta v=0$ on $B_R(c)$ and fix $0<r\le R$.
+The derivative formula gives $M_v'(t)=0$ on $(0,r)$ since
+$B_t(c)\subset B_R(c)$. Each of the real and imaginary parts $g$ of
+$M_v$ is continuous on $[0,r]$ and has real derivative zero on $(0,r)$.
+The real mean value theorem in (\ref{st:coarea:bg-spherical-calculus})
+gives $(g(r)-g(0))/r=0$. Hence $M_v(r)=M_v(0)=v(c)$.
+
+Define $W_r:\mathbb R^d\to\mathbb C$ to equal $v(x)-v(c)$ on
+$B_r(c)$ and zero elsewhere. The restriction is continuous, so its
+extension by zero is Borel by~(\ref{st:coarea:bg-spherical-compactness}).
+It is integrable because it is bounded on $B_r(c)$ by compactness
+of $K$, vanishes elsewhere, and $|B_r(c)|<\infty$.
+For $0<t<r$ the angular integral of $W_r(c+t\omega)$ is
+$A(M_v(t)-v(c))=0$ by integral linearity and the spherical mean
+proved above. For $t\ge r$ the integrand is identically zero because
+$|t\omega|=t$. The complex polar formula of
+Lemma~\ref{st:coarea:sphere-scaling} now gives
+\[
+ 0=\int_{\mathbb R^d}W_r(x)\,dx
+   =\int_{B_r(c)}v\,dx-|B_r(c)|v(c).
+\]
+The last equality uses the integral of a zero extension, subtraction
+of the two integrable functions on the ball, and the integral of a
+constant on the restricted measure. These are in
+\par\noindent
+\mathlib{Mathlib.MeasureTheory.Integral.Bochner.Basic}.
+Dividing by $|B_r(c)|>0$ proves the solid mean identity.
+\end{proof}
+
+\begin{lemma}[Radial Plancherel identity]\label{st:coarea:radial-plancherel}
+\begin{enumerate}
+\item[(i)] Let $\phi\colon(0,\infty)\to\mathbb C$ be Borel with $\int_0^\infty|\phi|\,d\lambda<\infty$ and $\int_0^\infty|\phi|^2d\lambda<\infty$, and $F(s)=\int_0^\infty e^{i\lambda s}\phi(\lambda)\,d\lambda$ for $s\in\mathbb R$. Then $F$ is continuous, $|F|\le\int_0^\infty|\phi|\,d\lambda$, and
+\[
+ \int_{\mathbb R}|F(s)|^2\,ds=2\pi\int_0^\infty|\phi(\lambda)|^2\,d\lambda .
+\]
+\item[(ii)] Let $h:\mathbb R^3\to\mathbb C$ and $m:(0,\infty)\to\mathbb C$
+be Borel. Use $d\omega$ of Proposition~\ref{sc:coarea:polar}.
+For either integrand involving $m(|\xi|)$ set its value at
+$\xi=0$ to zero. Assume
+\[
+ \int_{\mathbb R^3}|m(|\xi|)|\,|h(\xi)|\,d\xi<\infty,\qquad \int_{\mathbb R^3}|m(|\xi|)|^2\,|\xi|^2\,|h(\xi)|^2\,d\xi<\infty ,
+\]
+and $\phi_\omega(\lambda)=m(\lambda)h(\lambda\omega)\lambda^2$. There is a Borel set $Z\subset\mathbb S^2$ with $|Z|=0$ such that $\phi_\omega$ satisfies the hypotheses of (i) for $\omega\notin Z$. Put $F(s,\omega)=\int_0^\infty e^{i\lambda s}\phi_\omega(\lambda)\,d\lambda$ for $\omega\notin Z$ and $F(s,\omega)=0$ for $\omega\in Z$. Choose $Z$ as the set where either radial integral in
+the hypotheses of (i) is infinite. Then $F$ is Borel on
+$\mathbb R\times\mathbb S^2$ and $F(\cdot,\omega)$ is continuous
+for every $\omega$. Moreover
+\begin{equation}\label{st:coarea:radial-identity}
+ \int_{\mathbb S^2}\int_{\mathbb R}|F(s,\omega)|^2\,ds\,d\omega=2\pi\int_{\mathbb R^3}|m(|\xi|)|^2\,|\xi|^2\,|h(\xi)|^2\,d\xi .
+\end{equation}
+\item[(iii)] For fixed Borel $m$, equivalent inputs $h$ in (ii)
+give equal $F(\cdot,\omega)$ for almost every $\omega$, with the
+exceptional set independent of $s$. For two inputs satisfying (ii)
+and complex scalars, the representative of their linear combination
+is the same linear combination of the representatives for every $s$
+off one angular null set.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions} (Lebesgue measure and
+$L^p$ classes);
+Lemma~\ref{st:fm074-1:angular-frequency} (positive exponent,
+continuous representative and scaled norm);
+Proposition~\ref{sc:coarea:polar} (polar integral and Borel sections);
+Remark~\ref{st:coarea:background}(\ref{bg:029:3},
+\ref{st:coarea:bg-spherical-compactness},
+\ref{st:coarea:bg-spherical-convergence},
+\ref{st:coarea:bg-parameter-integral})
+(Borel extension, strong measurability and Tonelli);
+\mathlib{Complex.continuous_exp} and
+\mathlib{Complex.norm_exp_I_mul_ofReal} (phase measurability and modulus).}
+\begin{proof}
+(i) Extend $\phi$ to $g:\mathbb R\to\mathbb C$ by zero on
+$(-\infty,0]$. By (\ref{st:coarea:bg-spherical-compactness})
+this is Borel, hence a.e.\ strongly measurable. For $p=1,2$,
+with Borel Lebesgue measure and its restriction to $(0,\infty)$,
+\[
+ \int_{\mathbb R}|g(\lambda)|^p\,d\lambda
+   =\int_0^\infty|\phi(\lambda)|^p\,d\lambda<\infty .
+\]
+Thus $[g]\in L^1\cap L^2$ in Definition~\ref{st:fourier:conventions}.
+Apply Lemma~\ref{st:fm074-1:angular-frequency} with $d=1$,
+$\epsilon=1$, input $\lambda$ and output $s$. For every real $s$
+its absolutely convergent representative is
+\[
+ R_{1,g}(s)=\int_{\mathbb R}e^{i\lambda s}g(\lambda)\,d\lambda
+           =F(s)
+\]
+by zero extension. Hence $F$ is continuous and bounded in modulus
+by $\|g\|_1=\int_0^\infty|\phi|\,d\lambda$. Squaring the norm
+identity for this representative gives
+\[
+ \int_{\mathbb R}|F(s)|^2\,ds
+ =\|\mathcal A_1[g]\|_2^2
+ =2\pi\|g\|_2^2
+ =2\pi\int_0^\infty|\phi(\lambda)|^2\,d\lambda .
+\]
+(ii) With the zero value at the origin the functions
+$|m(|\xi|)|\,|h(\xi)|$ and $|m(|\xi|)|^2|\xi|^2|h(\xi)|^2$ are
+nonnegative Borel on $\mathbb R^3$. For $\lambda>0$ and
+$\omega\in\mathbb S^2$ one has $|\lambda\omega|=\lambda$, so
+multiplying their polar pullbacks by $\lambda^2$ gives
+$|\phi_\omega|$ and $|\phi_\omega|^2$, respectively.
+Apply \eqref{sc:coarea:polar-formula} with the radial integral inside.
+\[
+ \begin{aligned}
+ \int_{\mathbb S^2}\int_0^\infty|\phi_\omega|\,d\lambda\,d\omega
+   &=\int_{\mathbb R^3}|m(|\xi|)|\,|h|\,d\xi<\infty,\\
+ \int_{\mathbb S^2}\int_0^\infty|\phi_\omega|^2\,d\lambda\,d\omega
+   &=\int_{\mathbb R^3}|m(|\xi|)|^2|\xi|^2|h|^2\,d\xi<\infty .
+ \end{aligned}
+\]
+Both inner integrals are Borel by Proposition~\ref{sc:coarea:polar},
+and their finite angular integrals imply that each is finite almost
+everywhere. Hence the union $Z$ of their infinity sets is Borel and
+angular null. The function
+\[
+ (s,\omega,\lambda)\longmapsto
+ e^{i\lambda s}\phi_\omega(\lambda)\mathbf 1_{\mathbb S^2\setminus Z}(\omega)
+\]
+is product-measurable by the Borel product rule in
+(\ref{st:coarea:bg-parameter-integral}) and continuity of the
+phase factor. Its absolute integral in $\lambda$ is zero on $Z$
+and equals $\int_0^\infty|\phi_\omega|\,d\lambda<\infty$ off $Z$,
+since $|e^{i\lambda s}|=1$ by \mathlib{Complex.norm_exp_I_mul_ofReal}
+at the real number $\lambda s$.
+Apply (\ref{bg:029:3}) with inner measure Lebesgue measure
+restricted to $(0,\infty)$, $\sigma$-finite by exhaustion with
+bounded intervals, to the positive and negative parts of the
+real and imaginary components. Their section integrals are finite Borel
+functions, so their recombination $F$ is Borel.
+For $\omega\in Z$ the representative is identically zero,
+and for $\omega\notin Z$ (i) gives continuity in $s$.
+Since $|F|^2$ is Borel and $ds$ is $\sigma$-finite, its integral in
+$s$ is Borel in $\omega$ by (\ref{bg:029:3}).
+Integrating the $L^2$ identity of (i) over the complement of $Z$
+and using the second radial integral displayed above proves
+\eqref{st:coarea:radial-identity}.
+
+(iii) If $h=h'$ almost everywhere, apply the nonnegative polar
+formula to $\mathbf 1_{\{h\ne h'\}}$. Since $\lambda^2>0$
+for all $\lambda>0$, almost every angular section of this set
+has radial Lebesgue measure zero. Off that angular exceptional
+set and the two sets $Z$, the integrable radial integrands agree
+almost everywhere for every $s$, giving the first assertion.
+A linear combination satisfies the two finiteness conditions
+by the triangle inequality and
+$|z+w|^2\le2(|z|^2+|w|^2)$. Remove the union of the three sets
+$Z$ for the inputs and combination. On its complement
+Bochner integral linearity gives the second assertion for every $s$.
+\end{proof}
+
+\begin{lemma}[Joint measurability of leaf integrals]
+\label{st:coarea:parameter-leaves}
+Let $Q$ be a smooth manifold without boundary with a
+$\sigma$-finite Borel measure $\mu$, $\Omega$ a second-countable
+metric space with its Borel structure, and
+$u:Q\times\Omega\to\mathbb R$ Borel. For each $(s,\omega)$ let
+$\kappa_{s,\omega}$ be a Borel measure on $Q$ supported on
+$\{u(\cdot,\omega)=s\}$ and finite on compact subsets.
+Suppose that, for each fixed $\omega$ and every nonnegative continuous
+compactly supported $\varphi:Q\to\mathbb R$, the function
+$s\mapsto\kappa_{s,\omega}(\varphi):=\int_Q\varphi\,d\kappa_{s,\omega}$
+is continuous and
+\[
+ \int_{\mathbb R}\mathbf 1_D(s)\kappa_{s,\omega}(\varphi)\,ds
+ =\int_Q \mathbf 1_D(u(x,\omega))\varphi(x)\,d\mu(x)
+\]
+for each Borel $D\subset\mathbb R$. Here support on a level
+means that its complement has measure zero.
+Then for every nonnegative Borel
+$G$ on $Q\times\Omega$, the function
+$(s,\omega)\mapsto\int_QG(x,\omega)\,d\kappa_{s,\omega}(x)$ is Borel.
+Also, for any real function $v$ on $Q\times\Omega$ continuous
+in $x$ at every fixed $\omega$ and Borel in $\omega$ at every fixed
+$x$, the map $v$ is jointly Borel. This last assertion needs
+only $Q,\Omega$ and $v$.
+\end{lemma}
+\uses{Lemma~\ref{st:coarea:compact-localization} (increasing
+compactly supported approximations to open sets);
+Lemma~\ref{st:xb-032:generated-class} (induction from open rectangles);
+\mathlib{measurable_of_tendsto_metrizable} (pointwise sequential limits);
+Remark~\ref{st:coarea:background}(\ref{bg:029:3}),
+(\ref{st:coarea:bg-spherical-convergence}),
+(\ref{st:coarea:bg-parameter-integral},\ref{st:coarea:bg-localization})
+(Tonelli, monotone convergence, Borel generators and countable covers).}
+\begin{proof}
+For the last assertion work on a nonempty chart, enumerate the
+rational points of its open image, and for $j\ge1$ let $q_j(x)$ be the inverse
+image of the first point of the sequence within distance $1/j$ of
+the coordinates of $x$. Each choice is Borel, since the sets where
+a given point is first are differences of open balls and their finite
+unions. For a Borel set in the codomain of $v$, the preimage under
+$(x,\omega)\mapsto v(q_j(x),\omega)$ is the union, over the chart
+sequence, of the Borel cell times the preimage under the section
+$\omega\mapsto v(q_j(x),\omega)$ with $q_j(x)$ fixed on that cell.
+The chart approximants converge pointwise to $v$ by continuity
+since the coordinate distances tend to zero. Use
+\mathlib{measurable_of_tendsto_metrizable} for the sequence
+with real target (convergence in the function product topology
+is pointwise). A countable chart cover proves the assertion.
+
+For fixed $\varphi$ as in the hypothesis, for each $(s,\omega)$ continuity
+in $s$ and the measure identity give
+\[
+ \kappa_{s,\omega}(\varphi)=
+ \lim_{j\to\infty}\frac{j}{2}
+ \int_Q\mathbf 1_{\{|u(x,\omega)-s|<1/j\}}\varphi(x)\,d\mu(x).
+\]
+Indeed the right side before taking the limit equals the average
+of $r\mapsto\kappa_{r,\omega}(\varphi)$ over $(s-1/j,s+1/j)$,
+and its difference from $\kappa_{s,\omega}(\varphi)$ is bounded
+by the supremum of the differences on that interval, tending
+to zero by continuity at $s$. These averages are finite by the
+continuous finite values on the closed interval. Each integral is
+Borel in $(s,\omega)$ by Tonelli with the
+$\sigma$-finite integration measure $\mu$, since the displayed
+integrand is nonnegative joint Borel. For the measurability
+assertion the section part of (\ref{bg:029:3}) needs no measure on
+the parameter space. The finite averages are thus real Borel
+functions, and the same sequential limit theorem gives joint
+measurability of $\kappa_{s,\omega}(\varphi)$. For every open $U\subset Q$,
+compact localization and monotone convergence then make
+$\kappa_{s,\omega}(U)$ Borel in $(s,\omega)$.
+Take increasing precompact open sets $U_j$ covering $Q$: choose a
+countable cover by relatively compact coordinate balls and take finite
+unions. Fix $j$. For any open rectangle $A\times B$ in $Q\times\Omega$,
+its integral against the restricted measures
+$\kappa_{s,\omega}|_{U_j}$ is
+$\mathbf 1_B(\omega)\kappa_{s,\omega}(A\cap U_j)$ and is Borel.
+The class of sets with this property contains the whole space and is
+closed under complements, by subtraction from the finite mass on
+$U_j$, and under countable disjoint unions, by countable additivity
+for each fixed $(s,\omega)$ and Borel measurability of nonnegative sums.
+Open rectangles are closed under intersections. They generate
+the product Borel structure since the products of the two
+countable bases form a countable base and each open set is a
+union of members of that base. Thus
+Lemma~\ref{st:xb-032:generated-class} gives the assertion for
+all Borel sets with the restricted measures.
+Let $j$ increase and apply monotone convergence first to the indicators,
+then to increasing nonnegative simple approximations of $G$.
+For a nonnegative simple function measurability follows by
+linearity from the indicator result.
+\end{proof}
+
+\begin{lemma}[Borel derivatives of smooth sections of a parameter family]
+\label{st:fm032-1:borel-partials}
+Let $Q$ be a smooth manifold without boundary, $\Omega$ a
+second-countable metric space, and $v:Q\times\Omega\to\mathbb R$
+Borel in $\omega$ for each point and smooth in the point for each
+$\omega$. In every coordinate chart all first coordinate
+derivatives of $v_\omega$ are jointly Borel. For a finite
+list of coordinate directions and a continuous positive definite
+matrix $H(x)=(H^{ij}(x))$ on those directions, the function
+$S(x,\omega)=\sum_{i,j}H^{ij}(x)\partial_i v_\omega(x)\partial_j v_\omega(x)$
+is jointly Borel and nonnegative. On the Borel set $S>0$ its
+reciprocal square root is Borel.
+\end{lemma}
+\uses{Lemma~\ref{st:coarea:parameter-leaves} (joint Borel
+measurability of $v$);
+Definition~\ref{st:coarea:conventions}(C1) (charts and gradient pairing);
+Remark~\ref{st:coarea:background}
+(\ref{st:coarea:bg-spherical-compactness},\ref{st:coarea:bg-parameter-integral})
+(Borel restrictions, extensions and product structures).}
+\begin{proof}
+The last assertion of Lemma~\ref{st:coarea:parameter-leaves}
+applies to $Q,\Omega,v$: for every $\omega$, smoothness implies
+continuity in the point, and the other sections are Borel by
+hypothesis. Thus $v$ is jointly Borel. For a chart $z:U\to D$,
+the inverse is continuous and $U$ is open, so
+$V(x,\omega)=v(z^{-1}(x),\omega)$ is Borel on $D\times\Omega$
+with the product Borel structure.
+For direction $e_i$ use $j(V(x+e_i/j,\omega)-V(x,\omega))$ on
+the open subset of the chart where both points belong, and zero
+on its complement. Each quotient is Borel by composition with
+coordinate translation and the Borel piecewise definition.
+Openness makes the quotients equal to the true difference
+quotients eventually at each point; their limit is $\partial_iV$.
+For real Borel quotients $q_j$, the limit exceeds any real $a$
+exactly on
+\[
+ \bigcup_{\substack{b\in\mathbb Q\\ b>a}}
+ \bigcup_{N\ge1}\ \bigcap_{j\ge N}\{q_j>b\}.
+\]
+These sets are Borel and the rays $(a,\infty)$ generate the
+real Borel structure. Hence each derivative is Borel.
+The sum defining $S$ combines finitely many Borel products
+with the continuous coefficient functions, and it is nonnegative
+by positive definiteness. Its reciprocal square root is the
+composition with the continuous function $r\mapsto r^{-1/2}$
+on $(0,\infty)$. For the gradient squared the matrix $H$ is
+the inverse metric in the chosen coordinates, by
+\eqref{st:coarea:gradient-pairing}.
+\end{proof}
+
+\begin{lemma}[Continuity of compactly localized fibre integrals]
+\label{st:fm032-1:chart-fibre-continuity}
+Let $Q$ be a smooth manifold of dimension $d\ge2$ without
+boundary, $v:Q\to\mathbb R$ smooth, and $\kappa_s$ Borel
+measures on $Q$ supported on $v^{-1}(s)$.
+Suppose $Q$ has a cover by charts $z:U\to D$ with $z=(v,y)$,
+$D\subset\mathbb R\times\mathbb R^{d-1}$ open, each with a
+continuous nonnegative function $w:D\to\mathbb R$ such that
+for every Borel $G:Q\to[0,\infty]$ vanishing off $U$,
+\[
+ \int_Q G\,d\kappa_s
+   =\int_{\{y:(s,y)\in D\}}G(z^{-1}(s,y))w(s,y)\,dy .
+\]
+Then each $\kappa_s$ is finite on compact subsets of $Q$,
+and $s\mapsto\int_Q\varphi\,d\kappa_s$ is continuous for every
+nonnegative continuous compactly supported $\varphi$.
+\end{lemma}
+\uses{Lemma~\ref{st:coarea:compact-localization} (compact partition);
+Remark~\ref{st:coarea:background}(\ref{st:coarea:bg-spherical-compactness},
+\ref{st:coarea:bg-spherical-convergence}) (compact bounds and
+dominated convergence).}
+\begin{proof}
+Given compact $K\subset Q$, choose finitely many nonnegative cutoffs
+$\psi_i$, bounded by $1$,
+from Lemma~\ref{st:coarea:compact-localization} for the chart cover of
+$K$. Each compact chart support has compact image $C_i\subset D_i$.
+The expression for $\int\mathbf 1_K\psi_i\,d\kappa_s$ is
+bounded by $\sup_{C_i} w_i$ times the Lebesgue measure of the
+$y$-projection of $C_i$ (the term is zero when $C_i$ is empty).
+Both quantities are finite. The sum of the cutoffs is one on
+$K$, so summing the bounds proves compact finiteness.
+For continuous $\varphi$ take $K=\operatorname{supp}\varphi$.
+In the $i$th chart, $(\varphi\psi_i)\circ z_i^{-1}\,w_i$
+extends continuously by zero to all Euclidean coordinates,
+since its support lies in the compact subset $C_i$ of the chart
+image. Denote the extension by $A_i$. If $C_i$ is empty then
+$A_i=0$. Otherwise let $M_i=\max_{C_i}|A_i|$ and let $B_i$ be
+the compact $y$-projection of $C_i$. For every $s$ the section
+$A_i(s,\cdot)$ is continuous, hence Borel, and
+$|A_i(s,y)|\le M_i\mathbf 1_{B_i}(y)$, which is integrable
+for $dy$ by boundedness of $B_i$. The chart formula identifies
+the term with $\int_{\mathbb R^{d-1}} A_i(s,y)\,dy$.
+For every sequence $s_k\to s$, continuity of $A_i$ gives pointwise
+convergence in $y$. Apply dominated convergence from
+(\ref{st:coarea:bg-spherical-convergence}) with this majorant.
+Sequential continuity on $\mathbb R$ gives continuity of the term.
+Summing the finitely many terms
+gives the claimed continuity, with the zero function when $K$
+is empty.
+\end{proof}
+
+\begin{lemma}[Angular integration bound]
+\label{st:fm032-1:angular-bound}
+Let $(Q,\mu)$ be a $\sigma$-finite measure space and
+$G:Q\times\mathbb S^2\to[0,\infty)$ product-measurable.
+If $\int_{\mathbb S^2}\int_Q G(x,\omega)^2\,d\mu\,d\omega
+\le D$ for a finite $D\ge0$, then
+$P(x)=\int_{\mathbb S^2}G(x,\omega)\,d\omega$ is measurable,
+is finite almost everywhere, and
+\[
+ \int_Q P(x)^2\,d\mu(x)\le 4\pi D .
+\]
+\end{lemma}
+\uses{Proposition~\ref{sc:coarea:polar} (angular mass);
+Remark~\ref{st:coarea:background}(\ref{bg:029:3}) (Tonelli);
+\par\noindent
+\mathlib{ENNReal.lintegral_mul_le_Lp_mul_Lq}
+(H\"older with both exponents $2$).}
+\begin{proof}
+The angular measure of Proposition~\ref{sc:coarea:polar} has
+finite mass $4\pi>0$. Both factors are $\sigma$-finite and
+$G,G^2$ are product-measurable. Thus (\ref{bg:029:3}) gives
+measurability of $P$ and $J(x)=\int_{\mathbb S^2}G(x,\omega)^2\,d\omega$.
+For each fixed $x$, the section $G(x,\cdot)$ is Borel by
+measurability of $\omega\mapsto(x,\omega)$. For finite $J(x)$
+apply H\"older to it and the Borel constant $1$ with
+$1/2+1/2=1$. The squared integral of $1$ is $4\pi$, so squaring
+the bound $P(x)\le J(x)^{1/2}(4\pi)^{1/2}$ gives
+$P(x)^2\le4\pi J(x)$.
+If $J(x)=\infty$ the inequality holds in $[0,\infty]$ since
+$4\pi>0$. Integrate the inequality and apply the two orders of
+(\ref{bg:029:3}) to $G^2$ to obtain $\int_Q J\,d\mu\le D$ from
+the assumed order. The finite bound on the integral
+of $P^2$ forces $P<\infty$ almost everywhere.
+\end{proof}

@@ -1,0 +1,2952 @@
+%% SPLIT-CLEAN S069-01 | file 1 of 2 of section 61 "Estimates for $\nabla_N a$ and $\nabla_N^2a$" (Part 4) | holds the opening of the section; subsection 61.1 "The product-forced piece"; subsection 61.2 "The divergence-forced piece"; subsection 61.3 "The normal lapse packet for the compact cutoff data" (part 1 of 2) | begins at the beginning of the section
+%% SPLIT-CLEAN results: 28 statements, definitions and remarks (25 below the main theorem); 10 of them are cited from other files, by this many files: st:fe069-1:smooth-partials (2), st:fd069-1:operator-data (2), st:PI-nabla2a:forced-strip:background (1), st:xb-069:holder (1), st:fm069-1:banach-ode (1), st:fm069-1:level-coordinates (1), st:fm069-1:flat-chart (1), st:PI-nabla2a:setting (1) and 2 more
+%% SPLIT-CLEAN text: lines 5-1758 of this file = work/chunks/S069.tex lines 1-1754
+%% SPLIT-CLEAN context: lines 1764-2952 of this file, after \endinput (not part of the text): 32 statements and definitions cited above from other files, copied without proofs | generated 2026-12-13 19:04 by work/splitclean.py | do not edit here
+% [origin: retained from the cited source paper, partly modified; curvature.tex lines 47327--47625]
+\section{Estimates for $\nabla_N a$ and $\nabla_N^2a$}\label{PI:sec:nabla2a}
+
+For the auxiliary strip of the compact cutoff data, this section proves
+the bound
+\[
+ \|Na\|_{L^\infty_sL^4}+\|N(Na)\|_{L^2_sH^{-1/2}}
+ \le C\varepsilon
+\]
+by separating the product forcing, the tangential divergence and the
+constraint defects in the equation for $Na$.
+
+\begin{remark}[Background results]\label{st:PI-nabla2a:forced-strip:background}
+\raggedright
+\begin{enumerate}
+\item For $m\in\mathbb N_0$, identify the complex scalar $H^m(\mathbb R^2)$
+class $f$ with $\mathcal F^{-1}\Phi_m f$ in Lebesgue $L^2$ by
+Definition~\ref{st:fourier:Hs-def}(2),(3). Here $\Phi_m$ is an isometric
+bijection onto $L^2_m$ by Proposition~\ref{sc:fourier:hilbert-spaces}(a),
+with squared Fourier norm $\int(1+4\pi^2|\xi|^2)^m|\Phi_m f|^2\,d\xi$.
+Part (e) gives the weak derivative characterization and
+\[
+ \sum_{|\nu|\le m}\|\partial^\nu f\|_2^2
+ \le\|f\|_{H^m}^2\le
+ 3^m\sum_{|\nu|\le m}\|\partial^\nu f\|_2^2 .
+\]
+For real classes restrict these inequalities to the isometric
+real subspace of Lemma~\ref{st:fourier:vector-distributions}(b).
+For $R\ge1$, the orthogonal projection $J_R$ on complex Lebesgue
+$L^2$ onto Fourier support $\{2\pi|\xi|\le R\}$ preserves real
+classes and commutes with weak derivatives on their $L^2$ domains.
+It is contractive in $H^m$ and
+$\|(1-J_R)f\|_{H^m}\le R^{-1}\|f\|_{H^{m+1}}$ for $f\in H^{m+1}$.
+On the range, $\|\partial^\nu f\|_2\le R^{|\nu|}\|f\|_2$
+for every multi-index $\nu$. Proved in
+Lemma~\ref{st:fm069-1:fourier-cutoff}.
+\item Let $J=[s_0,s_1]$ with $s_0<s_1$ finite and let $E$ be a
+real or complex Banach space. If $B:J\to B(E)$ is continuous in the
+operator norm and $F:J\to E$ is continuous, then each $h\in E$
+gives a unique $C^1$ solution of $v'=Bv+F$, $v(s_0)=h$ on $J$,
+with one-sided derivatives at the endpoints. Proved in
+Lemma~\ref{st:fm069-1:banach-ode}.
+\item For $m,j\in\mathbb N_0$ with $m>j+1$, the scalar real or complex
+Lebesgue $H^m(\mathbb R^2)$ class has a unique continuous representative
+of class $C^j$. Proposition~\ref{sc:fourier:embedding}(a),(b) at
+$d=2,\ s=m,\ k=j$ gives this representative and bounds each
+classical derivative through order $j$, representing its weak
+derivative, by $c_{2,m-j}\|f\|_{H^m}$ in supremum norm.
+The sum is bounded by that quantity times the number of these
+multi-indices. For every $m\in\mathbb N_0$, compactly supported smooth
+tests are dense in the complex $H^m$ by
+Proposition~\ref{sc:fourier:hilbert-spaces}(b). For the real $H^m$ the
+same proof uses the real Schwartz core of
+Definition~\ref{st:fourier:Hs-def} and the real cutoff
+$\chi_R$ of Definition~\ref{st:fourier:conventions}(6).
+For each real Schwartz function $\varphi$, the approximants
+$\chi_R\varphi$ in that proof are real, and their complex $H^m$
+errors equal their real $H^m$ errors by the isometric inclusion.
+\item Given $f\in C([0,1];\mathbb R)$ and a real $\delta>0$, there
+exists $p\in\mathbb R[X]$ such that
+$\|p|_{[0,1]}-f\|_\infty<\delta$, where $p|_{[0,1]}$ is evaluation
+of $p$ on the interval and the norm is the supremum norm.
+Mathlib: \mathlib{exists_polynomial_near_continuousMap}
+with interval endpoints $0,1$, using the continuous map on that
+closed interval with its subtype topology.
+For a bounded positive self-adjoint contraction $R$ on a complex
+Hilbert space, Lemma~\ref{st:heat-a:calculus}(1) sends
+$\sum_{k=0}^n p_k r^k$ to $\sum_{k=0}^n p_k R^k$ by the unit,
+identity, product and linearity rules. Thus the same part gives
+$\|p(R)-f(R)\|\le\|p-f\|_\infty$ in operator norm. A polynomial
+sequence converging uniformly to $f$ therefore converges at $R$
+to $f(R)$ in operator norm by part (3).
+\item For a separable real or complex Hilbert space $\mathcal H$ and
+$a<b$ finite, let $f,g\in L^2((a,b);\mathcal H)$ be Bochner classes
+with $\int f\psi'=-\int g\psi$ for all real
+$\psi\in C^\infty_c((a,b))$. By
+Lemma~\ref{sc:fourier:time-representative}(a), $f$ has a unique
+continuous representative on $[a,b]$. Its increment for $a\le s\le t\le b$
+is $\int_s^t g(r)\,dr$, with length bounded by
+$(t-s)^{1/2}\|g\|_{L^2((s,t);\mathcal H)}$. Both expressions are zero for $s=t$.
+\item Let $U$ be a smooth section of a finite-rank real metric vector
+bundle over an open subset of $\mathbb R^3$ with a smooth Riemannian
+metric and a compatible bundle connection $\nabla$. If $U,\nabla U$
+are in $L^2$ for the Riemannian volume and fibre norms, then $|U|$
+has a weak gradient in $L^2$ with $|d|U||\le|\nabla U|$ a.e.
+The same statement holds for a finite orthogonal direct sum with
+its sum connection and square-sum fibre norm. Proved in
+Lemma~\ref{st:fm069-1:length}.
+\item Let $u$ and $D$ be a smooth scalar and a smooth vector field
+on an open subset of a smooth $m$-manifold, $m\ge2$, with $Du=1$.
+Every point has smooth local coordinates $(s,y)$ with $s=u$,
+$D=\partial_s$, and $[D,\partial_{y^i}]=0$. Proved in
+Lemma~\ref{st:fm069-1:level-coordinates}.
+\item Set $\eta:\mathbb R\to\mathbb R$ to
+\mathlib{Real.smoothTransition}. It is $C^n$ for every
+$n\in\mathbb N\cup\{\infty\}$ by
+\mathlib{Real.smoothTransition.contDiff}. For each $t\in\mathbb R$,
+$0\le\eta(t)\le1$ by \mathlib{Real.smoothTransition.nonneg}
+and \mathlib{Real.smoothTransition.le_one}, and
+\[
+ \eta(t)=0\quad(t\le0),\qquad \eta(t)=1\quad(t\ge1).
+\]
+The endpoint identities are
+\mathlib{Real.smoothTransition.zero_of_nonpos} and
+\mathlib{Real.smoothTransition.one_of_one_le}, respectively.
+The global bound on $\eta'$ and the properties of the radial
+cutoff $\chi_R(y)=1-\eta((|y|^2/R^2-1)/3)$ for $R>0$ are proved in
+Lemma~\ref{st:xb-069:smooth-cutoff}.
+\item In smooth coordinates $(w_1,w_2,w_3)$ of a Riemannian
+three-manifold with $g_{ij}=\delta_{ij}$ on the chart, the curvature
+vanishes and $\nabla w_3=\partial_{w_3}$ is parallel and unit.
+Proved in Lemma~\ref{st:fm069-1:flat-chart}.
+\item Let $(X,\mu)$ be a measure space, $f,g:X\to[0,\infty]$
+$\mu$-a.e.\ strongly measurable, and $p,q,r\in[0,\infty]$ satisfy
+$p^{-1}+q^{-1}=r^{-1}$ in the extended nonnegative reals.
+The reciprocal identity is the field of
+\mathlib{ENNReal.HolderTriple}. Writing $N_{p,\mu}$ for
+\mathlib{MeasureTheory.eLpNorm} at $p$ and $\mu$, mathlib gives
+\[
+ N_{r,\mu}(fg)\le N_{p,\mu}(f)N_{q,\mu}(g)
+\]
+in $[0,\infty]$ by
+\par\noindent{\small\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_ennreal}}.
+For measurable lengths with $h\le fg$ a.e., the dominated
+real-norm bound when the input norms are finite, and its
+mixed-norm form on graph leaves, are proved in
+Lemma~\ref{st:xb-069:holder}.
+\end{enumerate}
+\end{remark}
+\uses{Definitions~\ref{st:fourier:Hs-def}, \ref{st:fourier:conventions};
+Propositions~\ref{sc:fourier:hilbert-spaces},
+\ref{sc:fourier:embedding};
+Lemma~\ref{st:fourier:vector-distributions}(b) (real classes);
+Lemma~\ref{st:heat-a:calculus}(1),(3) (contractive calculus);
+Lemma~\ref{sc:fourier:time-representative};
+Lemmas~\ref{st:fm069-1:fourier-cutoff}, \ref{st:fm069-1:banach-ode},
+\ref{st:fm069-1:length}, \ref{st:fm069-1:level-coordinates},
+\ref{st:fm069-1:flat-chart} (local results);
+Lemmas~\ref{st:xb-069:smooth-cutoff}, \ref{st:xb-069:holder}
+(cutoff and product bounds).}
+
+\begin{lemma}[Bounds for a smooth step and its cutoff]
+\label{st:xb-069:smooth-cutoff}
+Let $\eta:\mathbb R\to\mathbb R$ be smooth with $0\le\eta\le1$,
+$\eta|_{(-\infty,0]}=0$ and $\eta|_{[1,\infty)}=1$.
+Its derivative vanishes off $[0,1]$ and
+$M=\sup_{\mathbb R}|\eta'|=\max_{[0,1]}|\eta'|<\infty$.
+For every real $R>0$ the function
+\[
+ \chi_R(y)=1-\eta\bigl((|y|^2/R^2-1)/3\bigr),
+ \qquad y\in\mathbb R^2 ,
+\]
+is smooth and compactly supported, has values in $[0,1]$, is one
+on $|y|\le R$ and is zero on $|y|\ge 2R$. Its Euclidean gradient satisfies
+$|\nabla_y\chi_R|\le 4M/(3R)$ everywhere.
+\end{lemma}
+\uses{\ref{st:heat-a:bg-measure}(f) (smooth operations and chain rule).\newline
+\mathlib{ContDiff.continuous_deriv_one},\newline
+\mathlib{Filter.EventuallyEq.deriv_eq}, \mathlib{deriv_const},\newline
+\mathlib{IsCompact.exists_isMaxOn} and \mathlib{isCompact_Icc},
+\newline\mathlib{FiniteDimensional.proper_real},
+\mathlib{ProperSpace.isCompact_closedBall},\newline
+\mathlib{contDiff_norm_sq}, \mathlib{contDiff_const}, \mathlib{ContDiff.sub}.}
+\begin{proof}
+For $t<0$ the function agrees with zero in a neighbourhood of $t$.
+For $t>1$ it agrees with one in a neighbourhood of $t$. In each
+case the local equality of derivatives and the derivative of a
+constant give $\eta'(t)=0$. Smoothness gives $\eta\in C^1$,
+so $\eta'$ is continuous by \mathlib{ContDiff.continuous_deriv_one}.
+Then $|\eta'|$ is continuous. Since $[0,1]$ is compact and contains
+$0$, \mathlib{IsCompact.exists_isMaxOn} gives its maximum $M$
+there. The values of $|\eta'|$ off the interval are zero,
+so this is also its supremum on $\mathbb R$.
+
+Put $z_R(y)=(|y|^2/R^2-1)/3$. Use \mathlib{contDiff_norm_sq}
+over $\mathbb R$, multiplication by the smooth constants
+$R^{-2},1/3$ and \mathlib{ContDiff.sub} for subtraction of one.
+Composition with the smooth $\eta$ by \ref{st:heat-a:bg-measure}(f)
+and subtraction from one give smoothness of $\chi_R$. The values of $\eta$
+give $0\le\chi_R\le1$. If $|y|\le R$ then $z_R(y)\le0$.
+If $|y|\ge2R$ then $z_R(y)\ge1$. These implications give the two
+cutoff identities, including both boundary circles.
+The support is the closure of the nonzero set, which lies in the
+closed ball of radius $2R$. This support is a closed subset of a
+compact set because $\mathbb R^2$ is a finite-dimensional real
+normed space, hence proper by \mathlib{FiniteDimensional.proper_real}.
+For $v\in\mathbb R^2$ the expansion
+$|y+v|^2-|y|^2=2y\cdot v+|v|^2$ gives the Fr\'echet
+derivative of $z_R$ at $y$, since $|v|^2/|v|\to0$.
+The chain rule gives
+\[
+ D\chi_R(y)v=-\eta'(z_R(y))\,\frac{2y\cdot v}{3R^2}.
+\]
+If $\eta'(z_R(y))=0$, the gradient bound holds with left side zero.
+Otherwise $0\le z_R(y)\le1$, so $|y|\le2R$. The gradient equals
+$-2\eta'(z_R(y))y/(3R^2)$ and its length is at most $4M/(3R)$.
+\end{proof}
+
+\begin{lemma}[H\"older bounds for lengths and graph slices]
+\label{st:xb-069:holder}
+For a measurable $u:X\to[0,\infty]$ on a measure space $(X,\mu)$,
+write $N_{p,\mu}(u)$ for $(\int u^p\,d\mu)^{1/p}$ when
+$1\le p<\infty$, using extended nonnegative integration, and for
+$\operatorname*{ess\,sup}_\mu u$ when $p=\infty$.
+\begin{enumerate}
+\item[(a)] Let $u,v,w:X\to[0,\infty]$ be measurable and
+$w\le uv$ $\mu$-a.e. For $p,q,r\in[1,\infty]$ with
+$1/p+1/q=1/r$, one has
+$N_{r,\mu}(w)\le N_{p,\mu}(u)N_{q,\mu}(v)$.
+The reciprocal of infinity is zero and extended multiplication
+uses $0\cdot\infty=0$. If both input norms are finite then the
+output norm is finite and the same inequality holds for their
+real values.
+\item[(b)] Let $I=[a,b]$ with $a\le b$ finite and use Lebesgue
+measures $ds$ on $I$ and $dy$ on $\mathbb R^2$.
+Let $\rho:I\times\mathbb R^2\to(0,\infty)$ be Borel and put
+$d\mu_s(y)=\rho(s,y)\,dy$. Let $u,v,w:I\times\mathbb R^2\to[0,\infty]$
+be Borel with $w(s,\cdot)\le u(s,\cdot)v(s,\cdot)$ $\mu_s$-a.e.\
+for $ds$-a.e.\ $s$. Take $p,q,r\in[1,\infty)$ and
+$A,B,C\in[1,\infty]$ with $1/p+1/q=1/r$ and $1/A+1/B=1/C$.
+For a Borel length $l$ and finite exponent $t\ge1$ put
+$n_t(l)(s)=N_{t,\mu_s}(l(s,\cdot))$.
+These slice norms are measurable and satisfy
+\[
+ N_{C,ds}\bigl(n_r(w)\bigr)
+ \le N_{A,ds}\bigl(n_p(u)\bigr)\,N_{B,ds}\bigl(n_q(v)\bigr).
+\]
+This also gives the real mixed-norm bound when the input norms
+are finite. An output time $L^2$ norm can be replaced by its
+time $L^1$ norm at a cost of $(b-a)^{1/2}$.
+\end{enumerate}
+\end{lemma}
+\uses{Item~\ref{bg:029:3} (measurability of section integrals).\newline
+\mathlib{Measurable.stronglyMeasurable},
+\mathlib{eNorm_eq_self},
+\mathlib{ENNReal.holderTriple_iff},\newline
+{\small\mathlib{MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal}},
+\newline\mathlib{MeasureTheory.eLpNorm_exponent_top},
+\mathlib{MeasureTheory.eLpNormEssSup_eq_essSup_eNorm},\newline
+\mathlib{MeasureTheory.eLpNorm_mono_eNorm_ae},\newline
+{\small\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_ennreal}},
+\newline\mathlib{ENNReal.mul_lt_top}, \mathlib{ENNReal.toReal_mono},
+\mathlib{ENNReal.toReal_mul}, \mathlib{MeasureTheory.ae_lt_top},\newline
+\mathlib{ENNReal.ae_le_essSup}, \mathlib{ENNReal.measurable_ofReal},\newline
+\mathlib{ENNReal.continuous_rpow_const}, \mathlib{Continuous.measurable},\newline
+\mathlib{Measurable.mul}, \mathlib{Real.volume_Icc},\newline
+{\small\mathlib{Mathlib.MeasureTheory.Constructions.BorelSpace.Real}}
+(Borel multiplication on $[0,\infty]$),\newline
+{\small\mathlib{MeasureTheory.lintegral_withDensity_eq_lintegral_mul}}.}
+\begin{proof}
+For (a), the Borel space $[0,\infty]$ is metrizable and second
+countable. Thus $u,v,w$ are strongly measurable by
+\mathlib{Measurable.stronglyMeasurable}. The product $uv$ is measurable
+by \mathlib{Measurable.mul} with Borel multiplication on $[0,\infty]$,
+so it too is strongly measurable. At each finite exponent in
+$\{p,q,r\}$ the formula for $\operatorname{eLpNorm}$ applies
+because that exponent is positive.
+At each infinite exponent use the top-exponent formula
+and the essential supremum of the extended norm. In both formulas
+the extended norm of a value equals the value by \mathlib{eNorm_eq_self},
+so $\operatorname{eLpNorm}$ equals $N$.
+Use monotonicity of $\operatorname{eLpNorm}$ with the a.e.\
+bound on $w$. Use the reciprocal equality as the
+\mathlib{ENNReal.HolderTriple} instance in the product inequality on
+$u,v$. These two steps give
+\[
+ N_{r,\mu}(w)\le N_{r,\mu}(uv)\le N_{p,\mu}(u)N_{q,\mu}(v).
+\]
+When both factors are finite, \mathlib{ENNReal.mul_lt_top}
+makes their product finite. For any of these finite norms at a
+finite exponent $t$, the integral of the $t$th power is finite
+since taking a positive power sends infinity to infinity.
+The power is measurable by continuity, so
+\mathlib{MeasureTheory.ae_lt_top} makes it finite a.e. and hence
+the original length is finite a.e. At $t=\infty$ the length is
+a.e.\ bounded by its essential supremum by \mathlib{ENNReal.ae_le_essSup}.
+Taking real values of the norms uses
+\mathlib{ENNReal.toReal_mono} with this finite upper bound and
+\mathlib{ENNReal.toReal_mul}.
+
+For (b), $\rho$ is embedded in $[0,\infty]$ by
+\mathlib{ENNReal.measurable_ofReal}. Each section of $\rho$ and of
+$l$ is Borel by composition with $y\mapsto(s,y)$. For every $t$
+in the statement the density formula is
+\[
+ n_t(l)(s)=
+ \left(\int_{\mathbb R^2}\rho(s,y)l(s,y)^t\,dy\right)^{1/t}.
+\]
+The integrand is jointly measurable by measurability of
+extended multiplication and continuity of the fixed power.
+Lebesgue $dy$ is $\sigma$-finite and hence $s$-finite, so
+item~\ref{bg:029:3} gives a measurable integral as a function
+of $s$. Its fixed $1/t$ power is measurable by continuity.
+For a.e.\ $s$, apply (a) to the sections for $\mu_s$ at $p,q,r$.
+The resulting inequality of slice norms holds $ds$-a.e.
+Apply (a) to these measurable norms for $ds$ at $A,B,C$.
+If the right-hand time norms are finite, the real-value step
+of (a) applies. For the last assertion of (b), use (a) for
+$ds$ at $(p,q,r)=(2,2,1)$, with the time norm function and
+the constant one. By \mathlib{Real.volume_Icc} the latter has
+$N_{2,ds}=(b-a)^{1/2}$,
+including on a one-point interval where $ds$ is zero.
+\end{proof}
+
+\begin{lemma}[Euclidean Fourier cutoff]\label{st:fm069-1:fourier-cutoff}
+For $R\ge1$ let $J_R$ act on complex $L^2(\mathbb R^2,dy)$ by multiplying
+the Fourier transform by $\mathbf 1_{\{2\pi|\xi|\le R\}}$. This is an
+orthogonal projection, preserves real scalars, commutes with weak
+derivatives on their $L^2$ domains and has norm at most one on $H^m$
+for each integer $m\ge0$. In the Fourier norms
+$\|(1-J_R)f\|_{H^m}\le R^{-1}\|f\|_{H^{m+1}}$ for $f\in H^{m+1}$.
+For $f\in\operatorname{ran}J_R$ and a multi-index $\nu$,
+$\|\partial_y^\nu f\|_2\le R^{|\nu|}\|f\|_2$.
+\end{lemma}
+\uses{Definitions~\ref{st:fourier:conventions}(1),(5),
+\ref{st:fourier:Hs-def}(2),(3) (volume, weak derivatives and realization);
+Proposition~\ref{sc:fourier:hilbert-spaces}(a),(b),(d),(e) (inverse,
+density and derivative bounds);
+Theorem~\ref{sc:fourier:plancherel}(a),(c) (unitary transform and
+integer derivatives); Lemma~\ref{st:fourier:vector-distributions}(b)
+(real subspace); \ref{st:heat-a:bg-measure}(c) (integral pairing);
+Lemma~\ref{st:xb-024:holder} (integrability of products);
+Lemma~\ref{st:fm025-2:classical-weak} (test derivatives).}
+\begin{proof}
+\emph{1. The projection.} Use Borel volume in dimension two. Write
+$B_R=\{\xi:2\pi|\xi|\le R\}$ and $m_R=\mathbf1_{B_R}$.
+This indicator is Borel since the ball is closed, and
+$|m_Rh|\le |h|$ a.e., independently of the representative of $h$.
+Multiplication by $m_R$ has norm at most one on Fourier $L^2$, its
+square is itself and
+$\langle m_Rh,k\rangle=\langle h,m_Rk\rangle$ since $m_R$ is real.
+With the bounded complex-linear transforms of
+Theorem~\ref{sc:fourier:plancherel}(a) for $E=\mathbb C$, set
+$J_R f=\mathcal F^{-1}(m_R\mathcal F f)$ on classes. Unitarity gives
+$J_R^2=J_R=J_R^*$, hence $f-J_R f$ is orthogonal to the range.
+Identify $H^0$ with $L^2$ by Proposition~\ref{sc:fourier:hilbert-spaces}(e)
+and embed real inputs by $t\mapsto t+i0$.
+If $f$ is real then $\widehat f(-\xi)=\overline{\widehat f(\xi)}$ a.e.
+by Lemma~\ref{st:fourier:vector-distributions}(b) at $s=0$.
+$m_R$ is even, so the same criterion gives a real projected class.
+For $f\in H^m$, $m_R\Phi_m f\in L^2_m$ and
+Proposition~\ref{sc:fourier:hilbert-spaces}(a) gives its unique
+$H^m$ inverse. By Definition~\ref{st:fourier:Hs-def}(3) and part (d)
+of that proposition this inverse is $J_R f$ in $L^2$. In particular
+\[
+ \|J_R f\|_{H^m}^2
+   =\int_{B_R}(1+4\pi^2|\xi|^2)^m|\widehat f|^2\,d\xi
+   \le \|f\|_{H^m}^2 .
+\]
+For $f\in H^{m+1}$, the squared tail is the same integral over
+$B_R^c$, where $(1+4\pi^2|\xi|^2)^{-1}\le R^{-2}$. This gives the
+tail bound. For $f\in\operatorname{ran}J_R$ the
+Fourier transform is supported a.e.\ in $B_R$, so all Fourier
+integer weights are square integrable against $|\widehat f|^2$.
+Part (c) of Plancherel gives all its weak derivatives, and
+$|(2\pi i\xi)^\nu|\le R^{|\nu|}$ on $B_R$ gives the last bound
+by part (a).
+
+\emph{2. Individual derivative domains.} Fix $\nu$ and set $m=|\nu|$.
+For $h\in H^m$, Plancherel (c) applies to both $h$ and $J_Rh$
+since their weighted transforms are square integrable. The products
+of $m_R$ and $(2\pi i\xi)^\nu$ commute a.e., so injectivity in (a)
+gives $D^\nu J_Rh=J_RD^\nu h$.
+Now suppose only $f,g\in L^2$ and $D^\nu f=g$ weakly.
+In the $L^2$ pairings below, the products are integrable by
+Lemma~\ref{st:xb-024:holder} with exponents $2,2$ on Borel volume.
+For complex compactly supported smooth $h$ one has
+\[
+ \langle g,h\rangle=(-1)^m\langle f,D^\nu h\rangle
+\]
+by testing against the real and imaginary parts of $\overline h$.
+The complex test $h$ belongs to $H^m$ by successive applications of
+Lemma~\ref{st:fm025-2:classical-weak} on $\mathbb R^2$ to their
+compactly supported smooth derivatives and by
+Proposition~\ref{sc:fourier:hilbert-spaces}(e).
+By (b) take such $h_n\to h$ in $H^m$ for any $h\in H^m$.
+The errors in the two pairings sum to at most
+$(\|g\|_2+\|f\|_2)\|h_n-h\|_{H^m}$ by the same product bound and (e).
+Thus for each real compactly supported smooth $\varphi$, take
+$h=J_R\varphi$ and use self-adjointness to obtain
+\[
+ \langle J_Rg,\varphi\rangle
+ =(-1)^m\langle f,J_RD^\nu\varphi\rangle
+ =(-1)^m\langle J_R f,D^\nu\varphi\rangle .
+\]
+This is the required weak identity, including for real classes by
+the isometric inclusion.
+\end{proof}
+
+\begin{lemma}[Linear Banach evolution]\label{st:fm069-1:banach-ode}
+Let $J=[s_0,s_1]$ with $s_0<s_1$, $E$ a real or complex Banach space,
+$B:J\to B(E)$ continuous in operator norm and $F:J\to E$ continuous.
+For every $h\in E$ there is exactly one $v\in C^1(J;E)$ with
+$v'=Bv+F$, $v(s_0)=h$, using one-sided derivatives at the endpoints.
+\end{lemma}
+\uses{The Banach fixed-point theorem \mathlib{ContractingWith.fixedPoint}
+and the interval integral fundamental theorem
+\mathlib{intervalIntegral.integral_hasDerivWithinAt_right}.}
+\begin{proof}
+Put $K=\sup_J\|B\|$, which is finite by compactness. Partition $J$
+into equal subintervals of length $\delta<(1+K)^{-1}$. On one
+such interval $[t_0,t_1]$, with given left value $h_0$, work in the
+complete sup norm on $C([t_0,t_1];E)$. For the map
+$Tz(t)=h_0+\int_{t_0}^t(B(r)z(r)+F(r))\,dr$, the integrand is continuous and
+$\|Tz-Tw\|_\infty\le\delta K\|z-w\|_\infty$.
+The fixed point is the unique continuous solution of the integral
+equation. The integrand at that fixed point is continuous, so the
+integral has derivative $B(t)z(t)+F(t)$, one-sided at the ends. Take
+its right value as the next left value. The derivatives on both sides
+of each join agree with $Bv+F$ there. Every $C^1$ solution obeys each
+integral equation by the same fundamental theorem, which gives uniqueness.
+\end{proof}
+
+\begin{lemma}[Weak derivative of the length]\label{st:fm069-1:length}
+Let $U$ be a smooth section of a finite-rank real metric vector bundle
+over an open subset of $\mathbb R^3$ with smooth Riemannian metric
+and compatible connection $\nabla$.
+If $U,\nabla U\in L^2$ for the Riemannian volume and fibre norms, then
+the scalar $|U|$ has a weak gradient in $L^2$ and
+$|d|U||\le |\nabla U|$ a.e. This applies to a finite orthogonal direct
+sum with its sum connection and square-sum fibre norm.
+\end{lemma}
+\uses{Lemma~\ref{st:geometry:divergence-lemma} and
+Proposition~\ref{sc:coarea:volume}(i)--(iii) (compactly supported tests);
+\ref{st:heat-a:bg-measure}(a),(f) (dominated convergence and chain rule);
+Lemma~\ref{st:xb-024:holder} (integral Cauchy--Schwarz);
+\mathlib{Measurable.stronglyMeasurable} (real Borel integrands).}
+\begin{proof}
+For $\delta>0$ put $g_\delta=\sqrt{|U|^2+\delta^2}-\delta$.
+Then $0\le g_\delta\le |U|$ by
+$\delta\le\sqrt{|U|^2+\delta^2}\le |U|+\delta$.
+Metric compatibility gives $d(|U|^2)(X)=2\langle U,\nabla_XU\rangle$.
+At $t=|U|^2+\delta^2>0$, the square root is smooth
+by \mathlib{Real.contDiffAt_sqrt} and has derivative $1/(2\sqrt t)$
+by \mathlib{Real.hasDerivAt_sqrt}. The chain rule in
+\ref{st:heat-a:bg-measure}(f) gives
+\[
+ dg_\delta(X)=\frac{\langle U,\nabla_X U\rangle}{\sqrt{|U|^2+\delta^2}},
+ \qquad
+ |dg_\delta|^2\le
+ \frac{|U|^2}{|U|^2+\delta^2}\,|\nabla U|^2 ,
+\]
+where the inequality sums Cauchy--Schwarz over an orthonormal tangent
+basis. Define $G(X)=\langle U,\nabla_XU\rangle/|U|$ on $\{|U|>0\}$
+and $G=0$ on $\{U=0\}$. This covector field is smooth on the first
+set and zero on the second, so it is Borel. At each point $dg_\delta$
+converges to $G$ as $\delta\downarrow0$, and $|G|\le|\nabla U|$.
+Take $\delta_n=1/n$ for $n\ge1$. The real functions
+$|g_{\delta_n}-|U||^2$ and $|dg_{\delta_n}-G|^2$ are Borel, hence
+strongly measurable by \mathlib{Measurable.stronglyMeasurable} for
+the second-countable real target. Their pointwise limits are zero.
+They are bounded by $|U|^2$ and $4|\nabla U|^2$, respectively,
+integrable by hypothesis. Thus \ref{st:heat-a:bg-measure}(a)
+gives convergence in the two $L^2(dV_g)$ norms.
+For a real smooth compactly supported vector field $Z$, apply
+Lemma~\ref{st:geometry:divergence-lemma} with $V=Z$ and
+$\varphi=g_{\delta_n}$. Both are $C^1$ on the open base, and the
+intersection of their supports is a closed subset of
+$\operatorname{supp}Z$, hence compact and contained in the
+Cartesian chart. With $dV_g$ given by
+Proposition~\ref{sc:coarea:volume}(i),(ii), the absolutely
+integrable identity is
+\[
+ \int dg_{\delta_n}(Z)\,dV_g
+ =-\int g_{\delta_n}\operatorname{Div}_g Z\,dV_g .
+\]
+$Z$ and $\operatorname{Div}_g Z$ are in their respective $L^2$
+spaces since they are bounded with compact support of finite
+volume by part (iii). For the two test errors use pointwise
+Cauchy--Schwarz and Lemma~\ref{st:xb-024:holder} at $p=q=2$
+on the Borel real lengths for $dV_g$. The absolute integral
+errors are at most
+\[
+ \|dg_{\delta_n}-G\|_2\|Z\|_2,\qquad
+ \|g_{\delta_n}-|U|\|_2\|\operatorname{Div}_g Z\|_2 ,
+\]
+respectively, and both tend to zero. This gives the weak differential
+$G$ with $|G|\le|\nabla U|$. For a finite orthogonal sum the sum
+connection preserves the sum pairing, by applying the metric rule
+to each summand, so the same calculation uses its square-sum norm.
+\end{proof}
+
+\begin{lemma}[Transported level coordinates]\label{st:fm069-1:level-coordinates}
+Let $u$ be smooth on an open subset of a smooth $m$-manifold,
+$m\ge2$, and let $D$ be a smooth vector field there with $Du=1$.
+At every point there are smooth coordinates $(s,y^1,\ldots,y^{m-1})$
+with $s=u$, $D=\partial_s$, and $[D,\partial_i]=0$.
+\end{lemma}
+\uses{Definition~\ref{st:fd031-1:solution} and
+Lemma~\ref{sc:optical:ODE-supplier}(c),(d) (local smooth trajectories);
+\ref{st:coarea:bg-inverse} via Lemma~\ref{st:xb-032:open-inverse}
+(open charts); Lemmas~\ref{st:xb-032:interval-calculus}(ii)
+(constant increment) and \ref{st:geometry:bracket} (bracket components).}
+\begin{proof}
+In an open Euclidean chart around $p$, choose a coordinate with
+nonzero partial derivative of $u$ at $p$ using $du(D)=1$. The smooth
+map replacing that coordinate by $u$ and keeping the others has
+Jacobian determinant equal up to sign to that partial derivative.
+Apply the open-set inverse statement of \ref{st:coarea:bg-inverse}
+and take its inverse at $u=u(p)$ to obtain a smooth
+parametrization $Y(y)$ of this level, with independent tangents.
+Identify $p$ with its chart point in the open set $O\subset\mathbb R^m$.
+On $\mathbb R\times O$ let $V(t,z)$ be the vector of coefficients
+of $D$ at $z$. This field is jointly smooth. At $(0,p)$,
+Lemma~\ref{sc:optical:ODE-supplier}(d) supplies $h,r>0$ with
+$J_0=[-h,h]$, $C=\overline B(p,r)$ and $J_0\times C\subset\mathbb R\times O$.
+For every $z$ in the open ball $W=B(p,r/2)$ it gives a continuous
+trajectory $\Phi(\cdot,z)$ in $C$, equal to $z$ at zero and solving
+$\partial_t\Phi=V(t,\Phi)$ within $J_0$, one-sided at both ends.
+Thus Definition~\ref{st:fd031-1:solution} holds throughout this
+nondegenerate interval. The Euclidean ball $C$ is compact and convex,
+so part (c) at $t_0=0$, $k=\ell=\infty$ gives joint smoothness on
+$(-h,h)\times W$. Restrict the level parameter to the open set
+$Y^{-1}(W)$. The function $t\mapsto u(\Phi(t,Y(y)))-t$ has derivative
+$Du-1=0$ there. On the segment from zero to any such $t$,
+Lemma~\ref{st:xb-032:interval-calculus}(ii) makes it constant, equal
+to $u(p)$. At $t=0$ the derivative of $(t,y)\mapsto\Phi(t,Y(y))$
+has columns $D$ and the independent level tangent vectors $\partial_iY$.
+Since $du(D)=1$ and $du(\partial_iY)=0$, it is invertible there.
+Apply \ref{st:coarea:bg-inverse} on the open parameter set to this
+smooth map at $(0,Y^{-1}(p))$ and set $s=u(p)+t$.
+The trajectory equation gives $D=\partial_s$. Its components and
+those of each $\partial_{y^i}$ are constant in these coordinates,
+so both terms of the bracket formula in Lemma~\ref{st:geometry:bracket}
+vanish.
+\end{proof}
+
+\begin{lemma}[Flat metric in a chart]\label{st:fm069-1:flat-chart}
+If $(w_1,w_2,w_3)$ are smooth coordinates of a Riemannian
+three-manifold in which $g_{ij}=\delta_{ij}$, the curvature is zero
+on the chart and $\nabla w_3=\partial_{w_3}$ is parallel and unit.
+\end{lemma}
+\uses{Theorem~\ref{sc:geometry:levi-civita} (local connection);
+Lemma~\ref{st:geometry:curvature-tensor} (curvature components).}
+\begin{proof}
+On the open coordinate domain apply \eqref{sc:geometry:christoffel}
+to the smooth metric and its local coordinate fields. Every
+first derivative of $g_{ij}$ vanishes on that domain, so
+$\Gamma^k_{ij}=0$ as functions there and
+$\nabla_{\partial_i}\partial_j=0$. Each derivative and product
+in \eqref{sc:geometry:curvature-components} therefore vanishes,
+so the curvature tensor is zero. Since $g(\partial_{w_3},\partial_j)
+=dw_3(\partial_j)=\delta_{3j}$, $\nabla w_3=\partial_{w_3}$, whose
+length and covariant derivatives have the asserted values.
+\end{proof}
+
+\begin{definition}[Standing hypotheses and notation]\label{st:PI-nabla2a:setting}
+Fix $C_0\ge1$, $0<\varepsilon\le1$ with $C_0\varepsilon\le\frac12$,
+an interval $I=[-2,2]$, and a Euclidean unit vector $\omega\in\mathbb R^3$.
+A standing strip datum has fields (H0)--(H5) below with these parameters.
+For a family indexed by $\omega$, use the same $C_0$ for every member.
+All fields are real unless complexified for the Hilbert space calculus.
+A field smooth on a closed strip has smooth local extensions up to its
+endpoints. Take the norms of tensors to be the square sums of their
+components in an orthonormal frame for the relevant positive metric.
+\begin{enumerate}
+\item[(H0)] (Data.) $\Sigma=\mathbb R^3$ with Cartesian coordinates $x$; $g$ is a smooth Riemannian metric with $\frac12|\xi|^2\le g_{ij}(x)\xi^i\xi^j\le2|\xi|^2$; $k$ is a smooth symmetric two-tensor with $\operatorname{tr}_gk=0$; $(g,k)=(\delta,0)$ on $\{|x|\ge\frac54\}$, and
+\[
+ \|\operatorname{Ric}\|_{L^2(\Sigma)}+\|k\|_{L^2(\Sigma)}+\|\nabla k\|_{L^2(\Sigma)}\le\varepsilon .
+\]
+The defects $\mathcal E=\operatorname{Scal}-|k|_g^2$ and $\mathcal J=\operatorname{div}_gk$ vanish outside $\{|x|\le\frac54\}$ and $\|\mathcal E\|_{C^1}+\|\mathcal J\|_{C^1}\le C_0\varepsilon$.
+Here $\mathcal E$ is a real scalar and $\mathcal J$ a real one-form,
+and $\|F\|_{C^1}=\sup_\Sigma|F|_{\rm Eucl}
++\sup_\Sigma|\partial_x F|_{\rm Eucl}$ uses the fixed Cartesian
+component arrays with Euclidean square-sum lengths.
+Use the Ricci and scalar curvature of \eqref{sc:geometry:ricci}.
+\item[(H1)] (Strip solution.) $u:U\to\mathbb R$ is a smooth submersion on an open $U\subset\Sigma$.
+Put $\bar S=u^{-1}(I)$, $S=u^{-1}((-2,2))$ and
+$P_s=u^{-1}(\{s\})$ for $s\in I$. Define
+\[
+ a=|\nabla u|^{-1},\quad N=a\nabla u,\quad \theta(X,Y)=g(\nabla_XN,Y)\ (X,Y\in TP_s),\quad \theta(N,\cdot)=\theta(\cdot,N)=0 .
+\]
+On $P_s$ let $\gamma=g|_{TP_s}$,
+$\widehat\theta=\theta|_{TP_s}-\frac12(\operatorname{tr}_g\theta)\gamma$
+and $\Pi=\mathrm{id}-g(N,\cdot)N$. A frame $(e_A)_{A=1,2}$ in a pointwise
+calculation means any local orthonormal tangent frame. The symbols $\snabla,\slap,\sdiv$ denote the induced connection, its traced second
+derivative and its divergence contracting the derivative with the first
+covariant slot; for a $P_s$-tangent tensor $F$, $\snabla_{aN}F=\Pi\nabla_{aN}F$ (every slot projected); for a tensor $T$ on $\Sigma$, $T_P$ is its restriction to $TP_s$ and $T_{N\cdot}=T(N,\cdot)|_{TP_s}$; for a scalar $f$, $Nf=df(N)$, $\nabla_{aN}f=aNf$, and
+$\snabla\nabla f(X,Y)=\nabla^2f(X,Y)$ for $X\in TP_s$, $Y\in T\Sigma$.
+For a leaf one-form $v$ write $v^\sharp$ for its metric dual;
+contractions of one-forms use their dual vectors. In particular
+$\snabla f$ in a contraction denotes the leaf differential with this
+metric convention. The trace of $\theta$, written $\operatorname{tr}\theta$,
+is the same for $g$ and for the leaf metric. The phase equation and the incoming collar are
+\[
+ \operatorname{tr}\theta-k(N,N)=1-a\ \text{ on }S,\qquad
+ u(x)=x\cdot\omega\ \text{ on }\{x:-2\le x\cdot\omega\le-\tfrac54\}=\{-2\le u\le-\tfrac54\}.
+\]
+\item[(H2)] (Low spatial bounds.) On $S$ use Riemannian volume
+$dV_g$ and on each leaf use the induced area $d\mu_s$. In mixed
+norm subscripts $u$ denotes integration or suprema in the parameter
+$s$ of this foliation. The mixed norm $\|F\|_{L^p_uL^q}$ is the Lebesgue $L^p(I,ds)$ norm of the
+measurable function $s\mapsto\|F|_{P_s}\|_{L^q(d\mu_s)}$ for
+$1\le p<\infty$ and the pointwise supremum for $p=\infty$ when
+values are given on every leaf. Use the essential supremum for a
+norm on a single measure space. The following bound holds:
+\begin{multline*}
+ \|a-1\|_{L^\infty(S)}+\|a-1\|_{L^\infty_uL^2}+\|\nabla a\|_{L^\infty_uL^2}+\|\snabla a\|_{L^\infty_uL^4}+\|Na\|_{L^4(S)}+\|\snabla\nabla a\|_{L^2(S)}\\
+ +\|\theta\|_{L^\infty_uL^2}+\|\theta\|_{L^\infty_uL^4}+\|\nabla\theta\|_{L^2(S)}+\|k\|_{L^\infty_uL^4}\le C_0\varepsilon .
+\end{multline*}
+\item[(H3)] (Littlewood--Paley calculus.) Choose a single real profile $n$
+of Definition~\ref{PI:defLP} with moment order $64$ for the leaf family
+of (H1),(H4). For every $s\in I$ use that profile on $P_s$. On functions and covariant tensors let $A_s=-\slap$ be the
+nonnegative connection generator of Definition~\ref{st:heat-b:setting}.
+Use the blocks of Definition~\ref{PI:defLP} with
+$m(\tau)=n(\tau)-\tfrac14n(\tau/4)$ and $P_{<0}=Q_{-1}$, with the
+identity and limit $P_{<0}=I-\sum_{j\ge0}P_j$ in the strong $L^2$
+sense of Definition~\ref{st:heat-b:resolutions}(1).
+For $b\in\mathbb R$ and $f\in L^2(P_s)$ set
+\[
+\begin{aligned}
+ \|f\|^2_{H^b(P_u)}&=\sum_{j\ge0}2^{2jb}\|P_jf\|^2_{L^2(P_u)}
+   +\|P_{<0}f\|^2_{L^2(P_u)}\quad\text{(Definition~\ref{PI:def:Hs})},\\
+ \|F\|_{L^p_uH^b}&=\bigl\|s\mapsto\|F(s)\|_{H^b(P_s)}\bigr\|_{L^p(I)}
+ \qquad(1\le p<\infty).
+\end{aligned}
+\]
+Use the finite-norm subspace for $b\ge0$ and the completion of $L^2$
+for $b<0$, as in Definition~\ref{PI:def:Hs}; a fixed block extends
+to each negative space by continuity in the displayed bound.
+For the mixed trace at $p=\infty$ use the same convention as (H2).
+Write $*$ for an index in $J=\{<0\}\sqcup\mathbb N_0$,
+$w_j=2^j$, $w_{<0}=1$, and $\sup_*$ for the supremum on $J$.
+Assume the following on each $P_s$ with norms for $d\mu_s$.
+In (a) and (f) take $f\in L^2(P_s)$. The $H^1$ comparison in (a)
+is an extended norm comparison: the weak gradient norm is $+\infty$
+if there is no weak leaf gradient in $L^2$.
+In (b) use the $L^1$ heat extension of Definition~\ref{PI:defLP}.
+In (e) take $f\in L^2$ with weak leaf gradient in $L^2$.
+For (c) take a smooth one-form $F_1$ in $L^{4/3}$ with
+$\sdiv F_1\in L^2$, and for (d) a smooth covariant two-tensor
+$F_2$ in $L^2$ with $\sdiv\sdiv F_2\in L^2$.
+The spaces in (g) are mixed norms of the a.e. defined slices,
+set to zero on exceptional null sets.
+\begin{enumerate}
+\item[(a)] $\|P_*f\|_{L^2}\le C_0\|f\|_{L^2}$, $\sum_{j\ge0}\|P_jf\|^2_{L^2}\le C_0\|f\|^2_{L^2}$, $C_0^{-1}\|f\|_{L^2}\le\|f\|_{H^0}\le C_0\|f\|_{L^2}$, $C_0^{-1}(\|f\|_{L^2}+\|\snabla f\|_{L^2})\le\|f\|_{H^1}\le C_0(\|f\|_{L^2}+\|\snabla f\|_{L^2})$;
+\item[(b)] $\|P_*f\|_{L^2}\le C_0w_*\|f\|_{L^1}$;
+\item[(c)] $\|P_*\sdiv F_1\|_{L^2}\le C_0w_*^{3/2}\|F_1\|_{L^{4/3}}$;
+\item[(d)] $\|P_*\sdiv\sdiv F_2\|_{L^2}\le C_0w_*^{2}\|F_2\|_{L^2}$;
+\item[(e)] $\|f\|_{L^4}\le C_0(\|\snabla f\|^{1/2}_{L^2}\|f\|^{1/2}_{L^2}+\|f\|_{L^2})$;
+\item[(f)] $\|f\|_{L^4}\le C_0\bigl(\sum_{j\ge0}2^{2j}\|P_jf\|^4_{L^2}+\|P_{<0}f\|^4_{L^2}\bigr)^{1/4}$;
+\item[(g)] for every smooth scalar $F$ on $\bar S$ whose leaf restrictions are
+in $L^2(P_u)$ for almost every $u$: $\sup_*\|P_*(a^{-1}F)\|_{L^2_uL^2}\le C_0\sup_*\|P_*F\|_{L^2_uL^2}$.
+\end{enumerate}
+\item[(H4)] (Parabolic estimates.) There is a smooth real function $\psi$ on $I\times\omega^\perp$
+such that $X(s,y)=y+\psi(s,y)\omega$ maps this product bijectively
+onto $\bar S$, with $u(X(s,y))=s$, $\partial_s\psi>0$, and all
+positive-order derivatives of $\psi$ bounded. Fix an orthonormal
+identification of $\omega^\perp$ with $\mathbb R^2$. The class $\mathscr C$ consists of
+smooth scalars on $\bar S$ whose pullbacks by $X$ and all their
+derivatives belong to $L^2\cap L^\infty(I\times\mathbb R^2,ds\,dy)$, including order zero.
+For $f\in\mathscr C$, $\sigma\in\mathbb R$, put
+\[
+ \Xi_\sigma(f)=\Bigl(\sum_{*\in J}
+   \bigl(w_*^{\sigma+1}\|P_*f\|_{L^\infty_uL^2}
+         +w_*^{\sigma+2}\|P_*f\|_{L^2_uL^2}\bigr)^2\Bigr)^{1/2}.
+\]
+The estimates below hold for every $f\in\mathscr C$ with zero value
+on $P_{-2}$ and $h=(N-a^{-1}\slap)f$ on $S$.
+\begin{enumerate}
+\item[(a)] If $\Xi_{-1/2}(f)<\infty$ and
+$h=\sum_{i=1}^mG_i\cdot F_i$ a.e., where $m\in\mathbb N_0$ and
+each summand is a scalar contraction with
+$G_i\in H^1(S)$ and $F_i\in L^2(S)$ of the indicated tensor types,
+put $B=\sum_{i=1}^m\|G_i\|_{H^1(S)}\|F_i\|_{L^2(S)}$.
+Here $H^1(S)$ is the space of $L^2$ sections with weak covariant
+derivative in $L^2$, with square norm
+$\|G\|^2_{L^2(S)}+\|\nabla G\|^2_{L^2(S)}$. Then $\|f\|_{L^\infty_uL^4}\le C_0B$ and
+\begin{multline*}
+ \|P_{<0}f\|^2_{L^2(S)}+\|P_{<0}f\|^2_{L^\infty_uL^2}+\|P_{<0}Nf\|^2_{L^2(S)}\\
+ +\sum_{j\ge0}\bigl(2^{3j}\|P_jf\|^2_{L^2(S)}+2^j\|P_jf\|^2_{L^\infty_uL^2}+2^{-j}\|P_jNf\|^2_{L^2(S)}\bigr)\le C_0^2B^2 .
+\end{multline*}
+\item[(b)] If $ah=F_1+F_2$ in $H^{-2}(P_s)$ for a.e. $s$,
+with $F_i(s)\in H^{-2}(P_s)$ and strongly measurable graph pullbacks
+of their $L^2$ blocks, take zero on any exceptional null set.
+If $B=\sup_*w_*^{-2}\|P_*F_1\|_{L^2(S)}+\sup_*w_*^{-1}\|P_*F_2\|_{L^1_uL^2}<\infty$, then
+\[
+ \sup_*\bigl(\|P_*f\|_{L^2(S)}+w_*^{-1}\|P_*f\|_{L^\infty_uL^2}\bigr)\le C_0B .
+\]
+\item[(c)] If $E=\|f\|_{L^2_uH^1}$ and
+$M=\sup_*\|P_*(\nabla_{aN}f)\|_{L^2_uL^2}$ are finite, then
+\[
+ \Bigl(\sum_{j\ge0}2^{2j}\|P_jf\|^4_{L^\infty_uL^2}+\|P_{<0}f\|^4_{L^\infty_uL^2}\Bigr)^{1/4}\le C_0\bigl(\sqrt{EM}+\sqrt\varepsilon\,E\bigr).
+\]
+\end{enumerate}
+\item[(H5)] (Defect pieces.) With $F_D=(\nabla_N\mathcal J)(N)+\mathcal J(\nabla_NN)+\frac12N\mathcal E$, the datum includes a real smooth scalar $q_D$ on $\bar S$ with $(N-a^{-1}\slap)q_D=F_D$ on $S$, $q_D=0$ on $\{-2\le u\le-\frac54\}$, and
+\[
+ \|q_D\|_{L^\infty_uH^1}+\|q_D\|_{L^2_uH^2}+\|Nq_D\|_{L^2(S)}\le C_0\varepsilon ;
+\]
+the one-form $K_D=-\snabla_{aN}(\mathcal J_P)-\frac a2\snabla\mathcal E$ satisfies $\|K_D\|_{L^2(S)}+\|K_D\|_{L^2_uL^{4/3}}\le C_0\varepsilon$.
+\item[(H6)] (Conventions.) The following consequences of the earlier fields are used:
+$dV_g=a\,d\mu_u\,du$ and $\frac12\le a\le2$ on $\bar S$, so $2^{-1/p}\|F\|_{L^p_uL^p}\le\|F\|_{L^p(S)}\le2^{1/p}\|F\|_{L^p_uL^p}$ and $\|F\|_{L^p(S)}\le8^{1/p}\|F\|_{L^\infty_uL^p}$ for $1\le p<\infty$; these are used without mention. For tensor fields $T,T_1,\dots,T_m$ on $\bar S$, $T\doteq T_1+\dots+T_m$ means $T=\sum_{i=1}^m\sum_{l=1}^{L_i}c_{il}\,(T_i)_{(l)}$, where $c_{il}=\lambda_{il}a^{p_{il}}$ with universal $L_i\in\mathbb N$, $\lambda_{il}\in\mathbb R$, $p_{il}\in\mathbb Z$, and $(T_i)_{(l)}$ is a contraction of $T_i$ with copies of $g,\gamma,N$; a product $T'\cdot T''$ on the right denotes such contractions of $T'\otimes T''$; a derivative $\sdiv(T_i)$, $\sdiv\sdiv(T_i)$, $\snabla(T_i)$ on the right is applied after multiplication by $c_{il}$.
+\end{enumerate}
+\end{definition}
+\uses{Definitions~\ref{PI:defLP}, \ref{PI:def:Hs},
+\ref{st:heat-b:setting}, \ref{st:heat-b:resolutions}
+(filters, leaf generator and scale);
+\eqref{sc:geometry:ricci} (curvature convention);
+Proposition~\ref{sc:coarea:volume}(i),(ii),(v) (chart densities);
+item~\ref{st:coarea:bg-inverse} via Lemma~\ref{st:xb-032:open-inverse}
+(local invertibility on open sets);
+Lemma~\ref{st:xb-032:coordinate-volume} (open sets and null endpoints);
+Lemma~\ref{st:fm004-1:product-volume} (products and Borel versions);
+item~\ref{bg:029:3} (nonnegative product integration).}
+\begin{proof}[Volume conversion in (H6)]
+The open set $S$ in (H1) has positive volume on every nonempty
+open subset by the strictly positive smooth chart density in
+Proposition~\ref{sc:coarea:volume}(i) and positive Lebesgue volume
+of open boxes by Lemma~\ref{st:xb-032:coordinate-volume}. Hence the continuous
+function $|a-1|$ is bounded pointwise on $S$ by its essential
+bound $C_0\varepsilon$ from (H2). By $\partial_s\psi>0$ the two
+endpoints of each graph curve are limits of points with $s\in(-2,2)$,
+so the same bound holds on $\bar S$ by continuity. In particular
+$1/2\le a\le 3/2\le2$.
+
+Write $\pi$ for horizontal projection and use the coordinates
+$(y,z)$ with $z=x\cdot\omega$. On $(-2,2)\times\mathbb R^2$ the
+smooth map $X$ has derivative
+\[
+ DX(s,y)(t,h)=(h,t\,\partial_s\psi+D_y\psi\,h),
+ \qquad \det DX=\partial_s\psi>0 .
+\]
+Apply item~\ref{st:coarea:bg-inverse} in its open-set form at every
+point of this open product, with dimension three and order $\infty$.
+By (H4) and $u\circ X=s$ this gives a chart on $S$, with inverse
+to $X$ given by $x\mapsto(u(x),\pi x)$. At $s=\pm2$ use a smooth
+local extension of $\psi$ from (H4) on an open neighborhood of
+$(s,y)$. Its time derivative there at the cap is the same positive
+one-sided derivative, and its horizontal derivatives agree by
+restriction to the cap. The displayed derivative is therefore
+invertible also for the extended map at that point. Apply the same
+open-set lemma there. On a sufficiently small relative neighborhood
+in $\bar S$ its inverse agrees with $(u,\pi)$, since this continuous
+pair lands in the local source and $X(u(x),\pi x)=x$ there.
+We use only the interior chart for volume.
+
+On each leaf the map $X(s,\cdot)$ is a smooth graph with inverse
+$\pi$, and the independent horizontal parts of $X_i=\partial_{y^i}X$
+give a tangent basis. Write $\gamma_s=(g(X_i,X_j))$ and
+$\rho_s=\sqrt{\det\gamma_s}$. Since $du(X_s)=1$ and
+$N=a\nabla u$, $g(X_s,N)=a\circ X$ for $X_s=\partial_s X$.
+Subtracting a linear combination of the $X_i$ from $X_s$ to leave
+$(a\circ X)N$ changes the basis by a triangular matrix of determinant
+one. Thus the Gram determinant is $(a\circ X)^2\det\gamma_s$.
+Proposition~\ref{sc:coarea:volume}(i),(ii),(v) gives density
+$(a\circ X)\rho_s$ on the interior product and $\rho_s$ on each
+two-dimensional embedded Riemannian leaf.
+
+For $1\le p<\infty$ take the nonnegative Borel length $l=|F|$.
+Use Lemma~\ref{st:fm004-1:product-volume} in dimensions $1,2$ and
+item~\ref{bg:029:3} for the jointly Borel integrand below, with
+both Lebesgue factors $\sigma$-finite. The two time endpoints
+are null. Hence the inner integral is measurable and
+\[
+ \int_S l^p\,dV_g
+ =\int_I\int_{\mathbb R^2}(l\circ X)^p(a\circ X)\rho_s\,dy\,ds .
+\]
+For a length measurable for completed volume, first take a Borel
+version on $S$ by the same product-volume lemma with real target,
+extending it by zero to the caps. The exceptional set is contained
+in a Borel volume-null set. Applying this identity to its indicator
+and using $a\ge1/2$ gives leaf-null exceptions for almost every
+$s$, so the finite-exponent mixed norm is unchanged. Bounding
+$a$ between $1/2$ and $2$ now compares the volume integral with
+$\int_I\|F|_{P_s}\|_p^p\,ds$. If traces are given at every $s$,
+the latter is at most $4\sup_{s\in I}\|F|_{P_s}\|_p^p$, including
+an infinite supremum. Taking $p$th roots gives (H6).
+\end{proof}
+
+\begin{remark}[A flat strip with a vertical leaf segment]
+\label{st:PI-nabla2a:graph-counterexample}
+Let $C_0\ge1$ and $0<\varepsilon\le1$ with $C_0\varepsilon\le1/2$.
+For the third Cartesian unit vector $\omega=e_3$, there are smooth
+$g,k,u$ on $\mathbb R^3$ satisfying (H0)--(H2) of
+Definition~\ref{st:PI-nabla2a:setting} for these constants, with zero
+defects and all low norms in (H2) equal to zero, such that $P_0$
+contains a nontrivial segment parallel to $\omega$. Thus the
+orthogonal projection of $P_0$ onto $\omega^\perp$ is noninjective.
+\end{remark}
+\uses{Definition~\ref{st:PI-nabla2a:setting} (the hypotheses to verify);
+Remark~\ref{st:PI-nabla2a:forced-strip:background}(8), (9)
+(smooth cutoff and constant-metric coordinates); the chain rule.}
+\begin{proof}
+Take $\eta$ from item (8) and set $M=\sup_{t\in\mathbb R}|\eta'(t)|$,
+$L=1+2\pi M$. For $r>0$ define
+\[
+ \alpha(r)=\frac{\pi}{2}\eta\left(-\frac{\log r}{L}\right).
+\]
+The endpoint values of $\eta$ and the chain rule give
+\[
+ \alpha(r)=\frac{\pi}{2}\quad(0<r\le e^{-L}),\qquad
+ \alpha(r)=0\quad(r\ge1),\qquad
+ r|\alpha'(r)|\le\frac{\pi M}{2L}\le\frac14.
+\]
+For $t\in\mathbb R$ let the orthogonal rotation $R_t$ be given by
+\[
+ R_t x=(x_1\cos t+x_3\sin t,\ x_2,\ -x_1\sin t+x_3\cos t).
+\]
+Set $F(x)=R_{\alpha(|x|)}x$ for $x\ne0$ and $F(0)=0$.
+It is the fixed rotation $R_{\pi/2}$ on $|x|\le e^{-L}$, so it is
+smooth there and, by the formula, smooth off zero. Since $|F(x)|=|x|$
+by orthogonality, its inverse at $w\ne0$ is $R_{-\alpha(|w|)}w$ and
+at zero is zero. The same constant-angle region makes the inverse
+smooth at zero. Define
+\[
+ g_x(v,v')=DF_xv\cdot DF_xv',\qquad k=0,\qquad u(x)=(F(x))_3
+ \quad (v,v'\in\mathbb R^3).
+\]
+The smooth inverse makes $DF_x$ invertible, so $g$ is a smooth
+metric. Write $Jx=(x_3,0,-x_1)$. Differentiating the rotation formula
+gives $\partial_tR_t x=R_tJx$ and $|Jx|\le |x|$. For $r=|x|>0$,
+the chain rule gives
+\[
+ DF_xv=R_{\alpha(r)}\left(v+\alpha'(r)\frac{x\cdot v}{r}Jx\right),
+ \qquad
+ \left|\alpha'(r)\frac{x\cdot v}{r}Jx\right|\le\frac14|v|.
+\]
+Orthogonality and the triangle inequality therefore yield
+\[
+ \frac12|v|^2\le\frac9{16}|v|^2\le g_x(v,v)
+ \le\frac{25}{16}|v|^2\le2|v|^2.
+\]
+At zero $DF_0=R_{\pi/2}$, so the same bounds hold. For $r\ge1$,
+$F(x)=x$ and $DF_x=I$ (at $r=1$ by continuity), giving the
+exterior flatness in (H0).
+
+The global coordinates $w=F(x)$ make $g$ the identity matrix
+by its definition, and $u=w_3$. Thus item (9) gives
+\[
+ \operatorname{Ric}=0,\qquad \nabla u=\partial_{w_3},\qquad
+ a=1,\qquad N=\partial_{w_3},\qquad \nabla N=0,\qquad \theta=0.
+\]
+The curvature and $k$ terms of (H0) vanish, as do the defects and
+their derivatives. The phase equation of (H1) has both sides zero.
+On $|x|<1$, $|u(x)|\le|F(x)|=|x|<1$ and $|x_3|<1$, so neither
+value lies in $[-2,-5/4]$. On $|x|\ge1$, $u=x_3$, which gives the
+collar identity with equality of the two sets. The unit gradient
+gives the submersion on all of $\mathbb R^3$. Every field measured
+in (H2) vanishes pointwise, including all derivatives there of
+$a$ and $\theta$, so the norms are zero.
+
+For $|t|\le e^{-L}$ the constant rotation gives
+\[
+ F(te_3)=te_1,\qquad u(te_3)=0,\qquad
+ te_3-(te_3\cdot e_3)e_3=0.
+\]
+A graph $y+\psi(0,y)e_3$ has exactly one point over each $y$.
+The common projection of the entire segment therefore proves
+the failure of the graph hypothesis of (H4).
+\end{proof}
+
+\begin{definition}[The three pieces of $Na$]\label{st:PI-nabla2a:pieces}
+For a standing strip datum of Definition~\ref{st:PI-nabla2a:setting},
+a triple of pieces consists of real smooth scalars $a_1,a_2,q_D$
+on $\bar S$, with $q_D$ the (H5) field and
+\begin{equation}\label{PI:zoc3}
+ (N-a^{-1}\slap)a_1=h\ \text{ on }S,\qquad a_1=0\ \text{ on }P_{-2},
+\end{equation}
+\begin{equation}\label{PI:zoc4}
+ (N-a^{-1}\slap)a_2=\sdiv H\ \text{ on }S,\qquad a_2=0\ \text{ on }P_{-2},
+\end{equation}
+where the smooth scalar $h$ and the smooth leaf one-form $H$ on
+$\bar S$ are given by the following formulas. Denote the leaf tangent
+bundle by $TP$. Write $d=\snabla$,
+$q=Na$, $v=da$, $\alpha=-a^{-1}v^\sharp$, $\tau=\operatorname{tr}\theta$,
+$\kappa=k(N,N)$, $p=k_{N\cdot}$, $b=a\theta|_{TP\times TP}$ and
+$c=a\tau$. Put $L=k(\alpha,\cdot)|_{TP}-\kappa\alpha^\flat$. The products
+$bv$ and $bp$ contract the first slot of $b$ with the metric dual
+of the indicated one-form, and a colon contracts both tensor slots.
+\[
+ H=-(\nabla_N k)_{N\cdot}-\operatorname{Ric}_{N\cdot}.
+\]
+\[
+\begin{aligned}
+ h={}&a^{-2}\bigl(-\sdiv(2bv)+dc\cdot v+2v\cdot dq\bigr)
+       +2\theta:\nabla_N\theta\\
+    &+a^{-1}\bigl(\sdiv(bp)-dc\cdot p-v\cdot(\nabla_N k)_{N\cdot}
+                           -\sdiv(aL)\bigr)\\
+    &+N\bigl(\theta:k_P-\tau\kappa+2k(\alpha,N)\bigr)
+       +\langle k,\nabla_N k\rangle_g\\
+    &+\theta:\operatorname{Ric}_P-\tau\operatorname{Ric}(N,N)
+       +2\operatorname{Ric}(\alpha,N).
+\end{aligned}
+\]
+The remaining fields of this predicate are
+$a_1,a_2,\nabla_{aN}a_2\in\mathscr C$ and $\Xi_{-1/2}(a_1)<\infty$,
+using (H4).
+\end{definition}
+\uses{Definition~\ref{st:PI-nabla2a:setting} (standing datum and spaces).}
+
+\subsection{The product-forced piece}\label{PI:sec:zoc1}
+
+
+\subsection{The divergence-forced piece}\label{PI:sec:zoc2}
+
+\subsection{The normal lapse packet for the compact cutoff data}
+
+
+\begin{lemma}[Smoothness from a family of coordinate derivatives]
+\label{st:fe069-1:smooth-partials}
+Let $d\ge1$, let $O\subset\mathbb R^d$ be open, and let $\mathcal F$
+be a set of continuous real functions on $O$. If for every
+$F\in\mathcal F$ each coordinate derivative exists everywhere on $O$
+and belongs to $\mathcal F$, then every $F\in\mathcal F$ is smooth.
+\end{lemma}
+\uses{Lemma~\ref{st:fm015-1:continuous-partials} (first derivative);
+\mathlib{contDiffOn_zero}, \mathlib{contDiffOn_infty},
+\mathlib{ContDiffOn.add},\newline
+\mathlib{ContDiffOn.continuousLinearMap_comp},\newline
+{\small\mathlib{contDiffOn_succ_iff_fderiv_of_isOpen}}.}
+\begin{proof}
+Use arbitrary total extensions off $O$. By \mathlib{contDiffOn_zero}
+all members are $C^0$ on $O$. Suppose they are all $C^n$ for a finite
+$n$. The partials of $F$ are continuous by hypothesis, so
+Lemma~\ref{st:fm015-1:continuous-partials} with scalar target gives
+\[
+ DF(x)=\sum_{j=1}^d L_j(\partial_j F(x)),\qquad
+ L_j(c)(h)=c h_j .
+\]
+Each $L_j$ is linear into the continuous dual with
+$\|L_j(c)\|\le |c|$. Its summand is $C^n$ by the induction hypothesis
+and \mathlib{ContDiffOn.continuousLinearMap_comp}. Repeated
+\mathlib{ContDiffOn.add} gives $DF\in C^n$ on $O$. The open-set
+successor criterion in the citations now gives $F\in C^{n+1}$,
+since $F$ is differentiable and finite $n$ has no analyticity
+condition. Induction and \mathlib{contDiffOn_infty} give the result.
+\end{proof}
+
+\begin{lemma}[Smooth extension at a time endpoint]
+\label{st:fm069-1:time-extension}
+Let $J=[a,b]$ with $a<b$, and let $v:J\times\mathbb R^2\to\mathbb R$
+be smooth on the open product, with continuous extensions of all
+mixed partials to the closed product, of which the order-zero
+extension is $v$. Then $v$ is locally the restriction of a smooth
+function at every point of the closed product.
+\end{lemma}
+\uses{Remark~\ref{st:PI-nabla2a:forced-strip:background}(8) (smooth cutoff);
+Lemmas~\ref{st:fd031-1:cap-partials} (one-sided derivatives),
+\ref{st:fe069-1:smooth-partials} (joint smoothness),
+\ref{st:xb-032:interval-calculus}(i) (increments);
+\ref{st:coarea:bg-spherical-compactness} (maxima on closed balls).}
+\begin{proof}
+\emph{1. Traces.} At the right endpoint set $t=s-b$ and at the
+left endpoint set $t=a-s$, so the interval becomes $[a-b,0]$.
+Write $v$ in this coordinate. Apply Lemma~\ref{st:fd031-1:cap-partials}
+to every extended mixed partial on $[a-b,0]\times\mathbb R^2$
+with scalar target. The interval has positive length and its first
+partials in the interior have continuous extensions by hypothesis.
+Thus each extended partial has the next partials at $t=0$, one-sided
+in time. In particular $v_k(y)=\partial_t^k v(0,y)$ has spatial
+partials of every order given by the corresponding traces. They form
+a continuous family closed under spatial differentiation, so
+Lemma~\ref{st:fe069-1:smooth-partials} gives smoothness on $\mathbb R^2$.
+Fix a closed spatial ball of radius one about the point in question.
+
+\emph{2. Extension series.} For $t\ge0$, take $\chi(t)=1-\eta((4t^2-1)/3)$
+with the smooth transition $\eta$ of item (8) of
+Remark~\ref{st:PI-nabla2a:forced-strip:background}.
+It is one when $|t|\le1/2$ and zero when $|t|\ge1$.
+On the half-cylinder over the interior of the closed ball define
+\[
+ v^+(t,y)=\sum_{k=0}^\infty
+       \chi(t/\delta_k)v_k(y)t^k/k!.
+\]
+Choose $0<\delta_k\le2^{-k}$ as follows. For $k\ge1$ and
+$j+|\alpha|\le\lfloor k/2\rfloor$, every term after Leibniz in
+$\partial_t^j\partial_y^\alpha$ of the $k$th summand is bounded
+on the half-cylinder by $C_{k,j,\alpha}\delta_k^{k-j}$:
+it is supported in $0\le t\le\delta_k$, each cutoff derivative of
+order $i$ costs $\delta_k^{-i}$, and the remaining time monomial
+has degree $k-j+i$. Since $k-j>0$, choose $\delta_k$ making
+all these finitely many bounds, including the sum over Leibniz
+terms, at most $2^{-k}$. The constants are finite because the
+spatial derivatives of the traces extend continuously to the
+closed ball and the cutoff derivatives are bounded.
+Set $\delta_0=1$.
+For $j+|\alpha|=n$ the absolute tail starting at $K\ge\max(1,2n)$
+is at most $2^{1-K}$ by summing the geometric series. Completeness
+of $\mathbb R$ gives a pointwise sum $S_{j,\alpha}$ of these
+differentiated terms. The same tail bound gives continuity by
+bounding any difference by the finite-sum difference plus $2^{2-K}$.
+For a coordinate segment $x+r e_i$ from $r=0$ to $r=h$ in the
+half-cylinder, let $S$ be one such sum and $T$ its next formal
+derivative in direction $i$. For the corresponding finite sums
+$S_K,T_K$ with indices below $K$, the summands are smooth and
+Lemma~\ref{st:xb-032:interval-calculus}(i) gives
+\[
+ S_K(x+h e_i)-S_K(x)=\int_0^h T_K(x+r e_i)\,dr .
+\]
+For $K\ge2(n+1)$ the error in replacing $T_K$ by $T$ in this
+integral is at most $|h|2^{1-K}$. Pass to the limit. For $h\ne0$
+the difference quotient of $S$ differs from $T(x)$ by at most
+$\sup_{|r|\le |h|,\,r/h\in[0,1]}|T(x+r e_i)-T(x)|$, tending to
+zero by continuity. This proves all derivative identities, including
+the right time derivatives at zero. Since each cutoff equals one near zero,
+$\partial_t^j\partial_y^\alpha v^+(0,y)=\partial_y^\alpha v_j(y)$.
+
+\emph{3. Joining.} Join $v$ and $v^+$ at zero. Their derivatives agree on the joining
+plane at every order. The derivative in the crossing time
+direction follows from equal one-sided difference quotients, and
+the tangential derivatives are the derivatives of the common trace.
+All joined partials are continuous and closed under the three
+coordinate derivatives. Apply Lemma~\ref{st:fe069-1:smooth-partials}
+on the open product of $(a-b,1)$ with the ball interior.
+\end{proof}
+
+\begin{definition}[Euclidean strip operators]\label{st:fd069-1:operator-data}
+Put $I=[-2,2]$, with restricted Lebesgue measure $ds$. Use real
+$H^m=H^m(\mathbb R^2;\mathbb R)$ for $m\in\mathbb N_0$ with the
+Fourier norm and Lebesgue $L^2(dy)$ realization of
+Definition~\ref{st:fourier:Hs-def}. Write $[f]$ for the slice class
+of a real function $f$ in these spaces when it belongs to the space
+in question. In particular $H^0=L^2(dy)$ isometrically by
+Proposition~\ref{sc:fourier:hilbert-spaces}(e) at $m=0$ and the real
+realization of Lemma~\ref{st:fourier:vector-distributions}(b).
+For a multi-index $\nu\in\mathbb N_0^2$, $D^\nu$ is the spatial partial (the weak
+partial on Sobolev classes). Put
+\[
+ E_m(u)=\sum_{|\nu|\le m}\|D^\nu u\|_2^2,\qquad
+ G_m(u)=\sum_{|\nu|\le m}\sum_{i=1}^2\|\partial_iD^\nu u\|_2^2
+\]
+for $u\in H^m$ and $u\in H^{m+1}$, respectively. All time derivatives
+of Banach-valued curves on $I$ are taken within $I$, including the
+one-sided derivatives at its endpoints. The notation $C^k(I;X)$
+requires continuity through derivative order $k$ in the norm of $X$.
+For interval integrals a continuous curve on $I$ can be extended
+constantly by its endpoint values outside $I$. Smoothness of real functions
+on $I\times\mathbb R^2$ means local smooth extension in
+$\mathbb R\times\mathbb R^2$ at each point.
+For $0<\kappa\le1$, a coefficient tuple of ellipticity $\kappa$
+consists of real smooth functions $M^{ij}=M^{ji}, b^i,e$ on this strip
+($i,j\in\{1,2\}$), with each mixed derivative, including order zero,
+bounded there, and $\kappa|\xi|^2\le M^{ij}\xi_i\xi_j\le
+\kappa^{-1}|\xi|^2$ there for all $\xi\in\mathbb R^2$. Repeated
+spatial indices are summed from $1$ to $2$. Its operators are
+\[
+ L(s)u=M^{ij}\partial_i\partial_j u+b^j\partial_j u+eu,
+ \qquad d^j=b^j-\partial_i M^{ij}.
+\]
+Write $L(s)u=\partial_i(M^{ij}\partial_j u)+d^j\partial_j u+eu$
+when using divergence form.
+\end{definition}
+\uses{Definition~\ref{st:fourier:Hs-def} (norm and realization);
+Proposition~\ref{sc:fourier:hilbert-spaces}(e),
+Lemma~\ref{st:fourier:vector-distributions}(b) (the real $L^2$ identification).}
+
+\begin{lemma}[Differential operators between integer Sobolev spaces]
+\label{st:fd069-1:operator-bounds}
+Let $r,m\in\mathbb N_0$, let $A$ be a finite index set, and for each
+$\alpha\in A$ let $\eta_\alpha\in\mathbb N_0^2$, $|\eta_\alpha|\le r$,
+and let $a_\alpha:I\times\mathbb R^2\to\mathbb R$ be smooth with all
+mixed derivatives bounded. For every $k\in\mathbb N_0$, put
+$T_k(s)=\sum_{\alpha\in A}(\partial_s^k a_\alpha)(s,\cdot)D^{\eta_\alpha}$.
+These are bounded real-linear operators $H^{m+r}\to H^m$ and depend
+smoothly on $s$ in operator norm, with $T_k'=T_{k+1}$. In particular,
+if $B_k=\max_{\alpha,\,|\beta|\le m}\sup_{I\times\mathbb R^2}
+ |D^\beta\partial_s^k a_\alpha|$ (zero for $A=\varnothing$) and
+$n_m=\#\{\nu:|\nu|\le m\}$, then
+$\sup_I\|T_k(s)\|\le 3^{m/2}\sqrt{n_m}\,2^m|A| B_k$.
+\end{lemma}
+\uses{Definition~\ref{st:fd069-1:operator-data} (spaces and derivatives);
+Remark~\ref{st:PI-nabla2a:forced-strip:background}(1),(3)
+(real norm comparison and density);
+Lemma~\ref{st:fm025-2:classical-weak} (classical test derivatives);
+Proposition~\ref{sc:fourier:hilbert-spaces}(a),(e) and
+Lemma~\ref{st:fourier:vector-distributions}(b) (norms and completeness);
+Lemma~\ref{st:xb-032:interval-calculus}(i),(ii) (scalar time estimates);
+\ref{st:heat-a:bg-measure}(f) (product rule).}
+\begin{proof}
+For $A=\varnothing$ all operators vanish. Otherwise take a real
+compact smooth test $u$ and $|\nu|\le m$. Both $u$ and $T_k(s)u$
+have smooth compactly supported derivatives, hence all these
+derivatives are in $L^2(dy)$ and are weak derivatives by successive
+applications of Lemma~\ref{st:fm025-2:classical-weak} on $\mathbb R^2$.
+The product rule, iterated on $\nu$ using Pascal's identity, gives
+\[
+ D^\nu T_k(s)u
+ =\sum_{\alpha\in A}\sum_{\beta\le\nu}{\nu\choose\beta}
+   (D^\beta\partial_s^ka_\alpha)D^{\nu-\beta+\eta_\alpha}u.
+\]
+Each displayed derivative of $u$ has order at most $m+r$. Apply
+background item (1), i.e.\ part (e) of
+Proposition~\ref{sc:fourier:hilbert-spaces} in dimension two on the
+isometric real subspace, at orders $m+r$ and $m$. The binomial sum
+is $2^{|\nu|}$, so
+\[
+ \|D^\nu T_k(s)u\|_2\le |A|2^m B_k\|u\|_{H^{m+r}},\qquad
+ \|T_k(s)u\|_{H^m}^2\le 3^m E_m(T_k(s)u).
+\]
+Summing the first squared bound over the $n_m$ indices in the
+second gives the stated constant.
+For real $u\in H^{m+r}$ take real compact smooth approximants by
+background item (3). The operator estimate gives a Cauchy sequence
+of images in $H^m$, complete by part (a) and the closed real subspace
+of Lemma~\ref{st:fourier:vector-distributions}(b). For every $\nu$
+the displayed right side converges term by term in $L^2$ by (e) and
+bounded coefficients. At $\nu=0$ it identifies the extension with
+the weak expression, and at higher $\nu$ it identifies its
+derivatives by continuity of $D^\nu:H^m\to L^2$.
+For each scalar jet $g=D^\beta\partial_s^k a_\alpha(\cdot,y)$,
+the interval calculus lemma applies on any time subsegment, since
+$g,g',g''$ are continuous there. For $s,s+h\in I$, $h\ne0$, it gives
+\[
+ |g(s+h)-g(s)|\le B_{k+1}|h|,
+ \qquad
+ \left|\frac{g(s+h)-g(s)}h-g'(s)\right|
+ \le B_{k+2}|h|/2.
+\]
+Indeed the second bound integrates $|g'(t)-g'(s)|\le B_{k+2}|t-s|$.
+Use these bounds in place of $B_k$ in the operator estimate for the
+difference and difference quotient. This proves continuity and the
+claimed derivative in operator norm for every $k$, also within $I$.
+\end{proof}
+
+\begin{lemma}[Energy pairing for strip operators]\label{st:fd069-1:pairing}
+Fix a tuple of ellipticity $\kappa$ from
+Definition~\ref{st:fd069-1:operator-data}, and $m\in\mathbb N_0$.
+There is $A_m\ge1$, depending only on $m$ and the sup bounds of the
+spatial derivatives through order $m$ of $M,d,e$, such that for every
+$s\in I$ and $u\in H^{m+2}$,
+\[
+ \sum_{|\nu|\le m}\langle D^\nu u,D^\nu L(s)u\rangle_{L^2(dy)}
+ \le -\tfrac\kappa2 G_m(u)+(A_m+A_m^2/(2\kappa))E_m(u).
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:fd069-1:operator-bounds} (continuity of $L$);
+Lemma~\ref{st:geometry:divergence-lemma} (compact tests);
+Remark~\ref{st:PI-nabla2a:forced-strip:background}(1),(3)
+(real norms and density);
+Proposition~\ref{sc:fourier:hilbert-spaces}(e) (norms);
+\ref{st:heat-a:bg-measure}(c),(f) (real $L^2$ pairing and product rule).}
+\begin{proof}
+First let $u$ be real compact smooth. Use the real integral pairing
+of \ref{st:heat-a:bg-measure}(c) with scalar target and measure $dy$.
+Commute $D^\nu$ through the outer divergence on smooth functions.
+In each coefficient product, the rule of part (f) puts $\beta$
+derivatives on the coefficient in $\prod_i{\nu_i\choose\beta_i}$
+ways. Integrating the flux terms by parts gives
+\[
+\begin{aligned}
+ \langle D^\nu u,D^\nu Lu\rangle
+ &= -\int M^{ij}\partial_jD^\nu u\,\partial_iD^\nu u\,dy \\
+ &\quad-\sum_{0<\beta\le\nu}{\nu\choose\beta}
+     \int (D^\beta M^{ij})\partial_jD^{\nu-\beta}u\,
+                                   \partial_iD^\nu u\,dy\\
+ &\quad+\sum_{\beta\le\nu}{\nu\choose\beta}
+    \int D^\nu u\left((D^\beta d^j)\partial_jD^{\nu-\beta}u
+                       +(D^\beta e)D^{\nu-\beta}u\right)dy .
+\end{aligned}
+\]
+The first two lines use Lemma~\ref{st:geometry:divergence-lemma}
+on the global Euclidean chart with test $D^\nu u$ and the respective
+fluxes $M^{ij}\partial_jD^\nu u$ and
+$(D^\beta M^{ij})\partial_jD^{\nu-\beta}u$. They are smooth and the
+test support is compact, so the support hypothesis holds.
+The first line sums to at most $-\kappa G_m$. In the second line
+$|\nu-\beta|+1\le m$, so each product integral is bounded by the
+coefficient bound times $\sqrt{E_mG_m}$ by Cauchy--Schwarz.
+In the last line the drift term at $\beta=0$ has the same bound;
+for $\beta\ne0$ its derivative has order at most $m$, so it and all
+potential terms are bounded by the coefficient bound times $E_m$.
+Let $B$ be the maximum of one and all the stated sup bounds and
+$n_m$ the number of multi-indices of order at most $m$. For each
+$\nu$ there are four matrix entries, two drift components and one
+potential, each with binomial sum at most $2^m$. Thus
+$A_m=8n_m 2^m B$ bounds both error coefficients. Complete the square using
+$A_m\sqrt{E_mG_m}\le\kappa G_m/2+A_m^2E_m/(2\kappa)$.
+For general real $u$, use real compact smooth approximants from
+background item (3) at order $m+2$.
+The $H^{m+2}$ convergence gives convergence of $E_m,G_m$ by (e)
+on the real subspace of item (1). For $L$ in nondivergence form,
+the tuple has bounded jets of $M,b,e$, so apply
+Lemma~\ref{st:fd069-1:operator-bounds} with $r=2$. Convergence
+of the images in $H^m$ gives convergence of each paired derivative
+in $L^2$ and hence of the pairings by Cauchy--Schwarz.
+\end{proof}
+
+\begin{lemma}[Energy bound with or without projection]\label{st:fd069-1:energy}
+Fix a coefficient tuple of ellipticity $\kappa$ and $m\in\mathbb N_0$.
+There is $C_m>0$ depending only on $m,\kappa$ and the spatial sup
+bounds through order $m$ of $M,d,e$, with the following property.
+Let $P$ be the identity on real $L^2(dy)$ or the real restriction
+of $J_R$ of Lemma~\ref{st:fm069-1:fourier-cutoff} for any $R\ge1$.
+If $f\in C(I;H^m)$ and $u\in C(I;H^{m+2})\cap C^1(I;H^m)$ satisfy
+$Pu(s)=u(s)$, $u'=P(Lu+f)$ in $H^m$ and $u(-2)=0$, then
+\[
+ \sup_{s\in I}\|u(s)\|_{H^m}^2+
+   \int_I\sum_{i=1}^2\|\partial_i u(s)\|_{H^m}^2\,ds
+ \le C_m\int_I\|f(s)\|_{H^m}^2\,ds.
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd069-1:pairing} (energy pairing),
+\ref{st:fd069-1:operator-bounds} (domain of $L$),
+\ref{st:fm069-1:fourier-cutoff} (orthogonality and commutation),
+\ref{st:xb-032:interval-calculus}(i) (integrating factor);
+Remark~\ref{st:PI-nabla2a:forced-strip:background}(1) (real restriction);
+Proposition~\ref{sc:fourier:hilbert-spaces}(e) (norms);
+\ref{st:heat-a:bg-measure}(c),(f) (pairing and derivative rules).}
+\begin{proof}
+Each $D^\nu:H^m\to L^2$ with $|\nu|\le m$ is bounded by (e), so
+applying it to the time difference quotients shows $D^\nu u$ is
+a $C^1$ real $L^2$ curve. Here and below restrict (e) to real
+classes by background item (1). For $z=D^\nu u$ the real
+pairing of \ref{st:heat-a:bg-measure}(c) gives
+\[
+ \frac{\|z(s+h)\|_2^2-\|z(s)\|_2^2}{h}
+ =\left\langle \frac{z(s+h)-z(s)}h,z(s+h)+z(s)\right\rangle
+ \longrightarrow 2\langle z'(s),z(s)\rangle
+\]
+within $I$, by Cauchy--Schwarz. The operator bound at $r=2$ for
+the tuple gives $Lu+f\in C(I;H^m)$. For $P=J_R$ use the cutoff
+lemma at $R\ge1$ and restrict its orthogonality to real classes.
+For both choices of $P$, commutation and $Pu=u$ give
+$P D^\nu u=D^\nu u$. Moving $P$ to this factor by self-adjointness yields
+\[
+ E_m(u)'=2\sum_{|\nu|\le m}\langle D^\nu u,D^\nu(Lu+f)\rangle.
+\]
+Apply Lemma~\ref{st:fd069-1:pairing} to $u(s)\in H^{m+2}$.
+The forcing gives $2\sqrt{E_m(u)E_m(f)}\le E_m(u)+E_m(f)$.
+Put $c=2A_m+A_m^2/\kappa+1$. The product and exponential rules in
+\ref{st:heat-a:bg-measure}(f) then give
+\[
+ (e^{-c(s+2)}E_m(u))'+\kappa e^{-c(s+2)}G_m(u)
+ \le e^{-c(s+2)}E_m(f).
+\]
+All the terms are continuous on $I$ by the stated time classes
+and (e). Integrate by Lemma~\ref{st:xb-032:interval-calculus}(i)
+with $E_m(u(-2))=0$. Since $e^{-4c}\le e^{-c(s+2)}\le1$, this
+bounds each $E_m(u(s))$ by $e^{4c}\int_I E_m(f)$ and, taking $s=2$,
+$\int_I G_m(u)$ by $\kappa^{-1}e^{4c}\int_I E_m(f)$.
+Use $E_m(f)\le\|f\|_{H^m}^2$, $\|u\|_{H^m}^2\le3^m E_m(u)$
+and $\sum_i\|\partial_i u\|_{H^m}^2\le3^m G_m(u)$ from (e).
+This gives the conclusion with
+$C_m=3^m e^{4c}(1+\kappa^{-1})$.
+\end{proof}
+
+\begin{lemma}[Construction with a fixed Fourier cutoff]\label{st:fd069-1:truncated}
+Fix a coefficient tuple of ellipticity $\kappa$, $R\ge1$, and
+$f\in C(I;L^2(\mathbb R^2;\mathbb R))$. There is a real curve $u_R$
+in $C^1(I;H^m)$ for every $m\in\mathbb N_0$, with $J_Ru_R=u_R$,
+$u_R(-2)=0$ and $u_R'=J_R(Lu_R+f)$ in $L^2(dy)$ on $I$.
+\end{lemma}
+\uses{Definition~\ref{st:fd069-1:operator-data} (real spaces and tuple);
+Lemmas~\ref{st:fm069-1:fourier-cutoff} (projection),
+\ref{st:fd069-1:operator-bounds} (operator norm continuity),
+\ref{st:fm069-1:banach-ode} (linear evolution);
+Remark~\ref{st:PI-nabla2a:forced-strip:background}(1) (real Fourier norm);
+Theorem~\ref{sc:fourier:plancherel}(a),(c) (support and derivatives);
+\ref{st:heat-a:bg-measure}(c),(f) (completeness and linear derivative).}
+\begin{proof}
+In real $L^2$ for Borel volume $dy$ let $X_R=\{u:J_Ru=u\}$.
+Here $J_R$ restricts to a real-linear map by the cutoff lemma,
+so $X_R$ is a real subspace. If $u_n\in X_R$ is
+Cauchy, the ambient real $L^2$ is complete by
+\ref{st:heat-a:bg-measure}(c). For its limit $u$, contractivity
+from the cutoff lemma gives
+$\|J_Ru-u\|_2\le 2\|u-u_n\|_2\to0$. Thus $X_R$ is a real Banach
+space with the $L^2$ norm. For $u\in X_R$, take $\widehat u$
+to be the complex $L^2$ transform of the isometric inclusion
+$u+i0$. Applying it to the fixed point equality gives
+$\widehat u=\mathbf1_{\{2\pi|\xi|\le R\}}\widehat u$ a.e.
+Thus by Theorem~\ref{sc:fourier:plancherel}(a) in dimension two,
+\[
+ \int(1+4\pi^2|\xi|^2)^m|\widehat u(\xi)|^2\,d\xi
+ \le(1+R^2)^m\|u\|_2^2<\infty .
+\]
+Part (c) for real inputs now gives all real weak derivatives through
+order $m$ in $L^2$, and
+background item (1) identifies the left side with the squared
+real $H^m$ norm of the same class.
+Apply Lemma~\ref{st:fd069-1:operator-bounds} at $m=0,r=2$ to the
+coefficients of $L$, whose jets are bounded. Composition of its
+continuous $L(s):H^2\to L^2$ with the bounded inclusion of $X_R$
+and $J_R$ gives the operator norm continuous
+$B(s)=J_RL(s)|_{X_R}:X_R\to X_R$. The range condition follows
+from $J_R^2=J_R$, and $J_R f$ is continuous into $X_R$ by
+contractivity. In fact
+$\|B(s)-B(t)\|\le(1+R^2)\|L(s)-L(t)\|_{H^2\to L^2}$.
+Apply Lemma~\ref{st:fm069-1:banach-ode} on $[-2,2]$, of length
+four, with this $B$, forcing $J_R f$ and initial value $0\in X_R$.
+It gives the $C^1(I;X_R)$ solution and the projected equation.
+The bounded inclusions $X_R\to H^m$ preserve the curve and its
+derivative by the linear rule of \ref{st:heat-a:bg-measure}(f),
+since they also carry each within-interval difference quotient
+to the corresponding quotient in $H^m$.
+\end{proof}
+
+\begin{lemma}[Cauchy bound for the cutoff solutions]\label{st:fd069-1:cauchy}
+Fix a coefficient tuple of ellipticity $\kappa$. Let $f:I\to H^0$
+belong to $C(I;H^m)$ for every $m\in\mathbb N_0$. For each positive
+integer $R$ let $u_R:I\to H^0$ lie in $C^1(I;H^m)$ for every $m$,
+with $u_R(-2)=0$, $J_Ru_R=u_R$ and $u_R'=J_R(Lu_R+f)$ in $L^2(dy)$,
+where $J_R$ is the projection of Lemma~\ref{st:fm069-1:fourier-cutoff}.
+For each $m$ there is $D_m\ge0$, depending on the tuple, $m$ and
+$\|f\|_{C(I;H^{m+3})}$ only, such that with
+$r_R=(J_R-\mathrm{Id})(Lu_R+f)$,
+\[
+ \|r_R\|_{C(I;H^m)}\le D_m/R,\qquad
+ \|u_R-u_{R'}\|_{C(I;H^m)}\le D_m(1/R+1/R')\quad(R,R'\ge1).
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd069-1:operator-bounds},
+\ref{st:fd069-1:energy}, \ref{st:fm069-1:fourier-cutoff};
+Proposition~\ref{sc:fourier:hilbert-spaces}(d) (nested norms).}
+\begin{proof}
+The projected equality holds in each $H^j$: both sides are in
+$H^j$ by the operator bound from $H^{j+2}$, boundedness of $J_R$ on
+$H^j$, and the curve hypotheses. The injection in (d) identifies
+this equality with the equality in $L^2$. Use
+Lemma~\ref{st:fd069-1:energy} at $m+3$ with $u_R,P=J_R,f$.
+The continuous forcing has $L^2(I;H^{m+3})$ norm at most twice
+its supremum norm, so $\|u_R\|_{C(I;H^{m+3})}\le
+2\sqrt{C_{m+3}}\|f\|_{C(I;H^{m+3})}$.
+The operator bound at $m+1$ and the Fourier tail estimate give
+\[
+ \|r_R\|_{C(I;H^m)}\le R^{-1}
+   \left(\sup_I\|L\|_{H^{m+3}\to H^{m+1}}
+           \|u_R\|_{C(I;H^{m+3})}+\|f\|_{C(I;H^{m+1})}\right).
+\]
+Denote the bound on the parenthesis from the previous estimate and
+(d) by $K_m$. The difference curve $w=u_R-u_{R'}$ starts at zero
+and obeys $w'=Lw+r_R-r_{R'}$ in $H^m$ by subtraction. Its time
+classes and the continuous error terms give the hypotheses of
+Lemma~\ref{st:fd069-1:energy} with $P=\mathrm{Id}$. Hence
+$\|w\|_{C(I;H^m)}\le 2\sqrt{C_m}\|r_R-r_{R'}\|_{C(I;H^m)}$
+by $|I|=4$. Take $D_m=(1+2\sqrt{C_m})K_m$.
+\end{proof}
+
+\begin{lemma}[Derivative of an integral increment]\label{st:fd069-1:increment}
+Let $X$ be a real Banach space, $g:I\to X$ continuous, and
+$u:I\to X$ satisfy $u(t)-u(s)=\int_s^t g(r)\,dr$ for all
+$s,t\in I$, with oriented Lebesgue Bochner integrals. Then
+$u\in C^1(I;X)$ and $u'=g$ within $I$.
+\end{lemma}
+\uses{\ref{st:heat-a:bg-measure}(d),(f) (Bochner norm bound and
+integrability on a closed interval);\newline
+\mathlib{intervalIntegral.integral_sub} (linearity);\newline
+Lemma~\ref{st:xb-032:interval-calculus}(i) (constant integrand).}
+\begin{proof}
+For $s,t\in I$, let $I_{s,t}=[\min(s,t),\max(s,t)]$. The
+restriction of $g$ to this interval is continuous, hence interval
+integrable by \ref{st:heat-a:bg-measure}(f) for Lebesgue measure.
+The same holds for the constant $g(s)$, whose oriented integral
+is $(t-s)g(s)$ by the interval lemma applied to $r\mapsto r g(s)$.
+For $s\ne t$, use linearity on the restricted Lebesgue measure
+and reverse the sign for $t<s$. The Bochner norm bound gives
+\[
+ \left\|\frac{u(t)-u(s)}{t-s}-g(s)\right\|
+ \le |t-s|^{-1}\int_{I_{s,t}}\|g(r)-g(s)\|\,dr
+ \le \sup_{r\in I_{s,t}}\|g(r)-g(s)\|.
+\]
+The last term tends to zero as $t\to s$ within $I$ by continuity
+of $g$ at $s$. This gives the derivative, which is continuous by
+hypothesis. The same estimate gives continuity of $u$ at $s$.
+\end{proof}
+
+\begin{lemma}[Limit of the projected equations]\label{st:fd069-1:limit}
+Fix a tuple of ellipticity $\kappa$ and $f:I\to H^0$ with
+continuous curves in every $H^m$, $m\in\mathbb N_0$. There is
+$u:I\to H^0$ in $C^1(I;H^m)$ for every $m$, with $u(-2)=0$ and
+$u'=Lu+f$ in each $H^m$ on $I$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd069-1:truncated}, \ref{st:fd069-1:cauchy},
+\ref{st:fd069-1:operator-bounds}, \ref{st:fd069-1:increment};
+Proposition~\ref{sc:fourier:hilbert-spaces}(a),(d) and
+Lemma~\ref{st:fourier:vector-distributions}(b) (real complete nested spaces);
+Lemma~\ref{st:xb-032:interval-calculus}(i) (increments);
+\ref{st:heat-a:bg-measure}(d),(f) (integrals);
+\mathlib{intervalIntegral.integral_sub}.}
+\begin{proof}
+For each positive integer $R$, apply Lemma~\ref{st:fd069-1:truncated}
+to the tuple and $f$ in $C(I;L^2)$. The Cauchy bound then holds for
+these curves since $f$ is continuous in every $H^m$. At each time
+$s$ take the limit in $H^m$, complete by part (a) of
+Proposition~\ref{sc:fourier:hilbert-spaces} and the closed real subspace
+of Lemma~\ref{st:fourier:vector-distributions}(b). Letting $R'\to\infty$
+at each $s$ in the Cauchy bound gives error at most $D_m/R$
+independent of $s$. Thus the limit curve is continuous, since each
+increment is bounded in norm by the corresponding $u_R$ increment
+norm plus $2D_m/R$. The inclusions of part (d) identify
+all the limits with the one in $H^0$, denoted by $u$, and $u(-2)=0$.
+In $H^m$, put $g=Lu+f$; the bounded operator norm continuous
+$L:H^{m+2}\to H^m$ and the continuity of $u$ in $H^{m+2}$ show that
+$g$ is continuous. Indeed $L$ has the required operator bounds
+at $r=2$ by the tuple hypothesis. By definition of $r_R$,
+$u_R'=Lu_R+f+r_R$ in $H^0$, hence also in $H^m$ since each term
+belongs to $H^m$ and the inclusion is injective. Consequently
+\[
+ \|u_R'-g\|_{C(I;H^m)}
+ \le \sup_I\|L\|_{H^{m+2}\to H^m}\,
+                   \|u_R-u\|_{C(I;H^{m+2})}+\|r_R\|_{C(I;H^m)}.
+\]
+The first term tends to zero by uniform convergence and the second
+by the Cauchy bound. For $s,t\in I$, the continuous $H^m$ curve
+$u_R$ with continuous derivative $u_R'$ meets the hypotheses of
+Lemma~\ref{st:xb-032:interval-calculus}(i) on the segment with
+endpoints $s,t$. Its increment is $\int_s^t u_R'(r)\,dr$. Both
+integrands $u_R',g$ are interval integrable by continuity by
+\ref{st:heat-a:bg-measure}(f). The norm of the integral of their
+difference is at most $4\|u_R'-g\|_{C(I;H^m)}$ by part (d).
+Thus $u(t)-u(s)=\int_s^t g(r)\,dr$. Apply
+Lemma~\ref{st:fd069-1:increment} to obtain the asserted derivative.
+\end{proof}
+
+\begin{lemma}[Time derivatives of the forcing in Sobolev norm]
+\label{st:fd069-1:forcing}
+Let $F:I\times\mathbb R^2\to\mathbb R$ be smooth and assume that
+$F_k(s)=[\partial_s^k F(s,\cdot)]$ is in $C(I;H^m)$ for all
+$k,m\in\mathbb N_0$. Then in each $H^m$ the curve $F_0$ has all
+continuous time derivatives, with $\partial_s^k F_0=F_k$ on $I$.
+\end{lemma}
+\uses{Proposition~\ref{sc:fourier:embedding}(a) (slice evaluation);
+Proposition~\ref{sc:fourier:hilbert-spaces}(a),(d) and
+Lemma~\ref{st:fourier:vector-distributions}(b) (complete real spaces and inclusions);
+Lemmas~\ref{st:xb-032:interval-calculus}(i), \ref{st:fd069-1:increment};
+\ref{st:heat-a:bg-measure}(d),(f) (Bochner integration and bounded maps).}
+\begin{proof}
+Fix $k,m$. The real $H^{m+2}$ is complete by the closed real
+inclusion of Lemma~\ref{st:fourier:vector-distributions}(b) into
+the Hilbert space of Proposition~\ref{sc:fourier:hilbert-spaces}(a).
+Part (a) of
+Proposition~\ref{sc:fourier:embedding} at $d=2$, order $m+2>1$,
+gives bounded real-linear evaluation at each $y\in\mathbb R^2$ via
+the unique continuous representative, with norm at most
+$c_{2,m+2}$. Indeed linear combinations of continuous representatives
+are continuous representatives of the linear combinations. It evaluates $F_k$ and
+$F_{k+1}$ to their classical slices because the latter are continuous.
+By the continuity of $F_{k+1}$ in $H^{m+2}$ its interval integrals
+exist by \ref{st:heat-a:bg-measure}(f). Evaluating a difference of
+slices and using the scalar interval rule at fixed $y$ gives
+\[
+ \partial_s^kF(t,y)-\partial_s^kF(s,y)
+ =\int_s^t\partial_s^{k+1}F(r,y)\,dr
+ =\left(\int_s^t F_{k+1}(r)\,dr\right)^{\!\sim}(y).
+\]
+The scalar derivative is continuous up to the segment endpoints by
+smoothness, and the last equality is the bounded linear integral
+rule of \ref{st:heat-a:bg-measure}(d). Equality of the evaluations
+for all $y$ gives equality in $H^{m+2}$ by the representative formula.
+Lemma~\ref{st:fd069-1:increment} gives $F_k'=F_{k+1}$ there. The
+bounded inclusion into $H^m$ preserves this derivative by (f).
+This holds for every $k$, yielding the asserted iterated derivatives.
+\end{proof}
+
+\begin{lemma}[Time regularity of the unprojected solution]
+\label{st:fd069-1:time-jets}
+Fix a tuple of ellipticity $\kappa$. Let $u,f:I\to H^0$ be curves
+with $u\in C^1(I;H^m)$ and $f\in C^k(I;H^m)$ for all
+$k,m\in\mathbb N_0$. Assume $u'=Lu+f$ in every $H^m$ on $I$.
+Then $u\in C^k(I;H^m)$ for all $k,m\in\mathbb N_0$.
+\end{lemma}
+\uses{Lemma~\ref{st:fd069-1:operator-bounds} (differentiation in operator
+norm); \ref{st:heat-a:bg-measure}(f) (bounded bilinear rule).}
+\begin{proof}
+For each $m$ the evaluation map
+$(T,z)\mapsto Tz:\mathcal L_{\mathbb R}(H^{m+2},H^m)\times
+H^{m+2}\to H^m$ is bilinear with $\|Tz\|\le\|T\|\|z\|$.
+The evaluation product rule holds within $I$: if $T,z$ are
+differentiable there, their difference quotient for the product is
+\[
+ \frac{(Tz)(s+h)-(Tz)(s)}{h}
+ =\frac{T(s+h)-T(s)}h\,z(s+h)+T(s)\frac{z(s+h)-z(s)}h.
+\]
+Take limits by bounded evaluation and continuity of $z$.
+If $u$ is $C^k$ in every $H^m$, apply
+Lemma~\ref{st:fd069-1:operator-bounds} with $r=2$ to the finitely
+many coefficients $M^{ij},b^j,e$ with bounded mixed jets. It gives the
+operator jets $L^{(j)}$ through order $k$, and the bilinear rule gives
+\[
+ \partial_s^k(Lu)=\sum_{j=0}^k {k\choose j}
+                         L^{(j)}\partial_s^{k-j}u
+ \quad\text{in }H^m.
+\]
+The formula at $k=0$ is evaluation itself. For the next order,
+apply the bilinear rule to the two differentiable entries of each
+term, using $u$ in $H^{m+2}$, and collect coefficients by Pascal's
+identity. Every term is continuous by bounded evaluation, also at
+the endpoints. Thus whenever $u$ is $C^k$ in every $H^m$, $Lu+f$
+is $C^k$ in every $H^m$. The equation gives $u\in C^{k+1}$ in each
+space. Induct starting with the $C^1$ curves from the hypotheses.
+\end{proof}
+
+\begin{lemma}[Smooth representative of Sobolev curves]
+\label{st:fd069-1:representative}
+Let $u:I\to H^0$ be in $C^k(I;H^m)$ for every $k,m\in\mathbb N_0$.
+There is a unique smooth $U:I\times\mathbb R^2\to\mathbb R$ with
+$[U(s,\cdot)]=u(s)$ for all $s$. For every $i\in\mathbb N_0$ and
+$\nu\in\mathbb N_0^2$, $\partial_s^iD^\nu U(s,\cdot)$ is the
+continuous representative of $D^\nu\partial_s^i u(s)$.
+\end{lemma}
+\uses{Definitions~\ref{st:fd069-1:operator-data},
+\ref{st:fourier:Hs-def}(2),(3) (slice realizations);
+Proposition~\ref{sc:fourier:embedding}(a),(b) (representatives);
+Proposition~\ref{sc:fourier:hilbert-spaces}(d) and
+Lemma~\ref{st:fourier:vector-distributions}(b) (real inclusions);
+Theorem~\ref{sc:fourier:plancherel}(a),(c) (inverse and weak derivatives);
+Lemma~\ref{st:fe069-1:smooth-partials} (joint smoothness);
+Lemma~\ref{st:fm069-1:time-extension} (endpoint extensions);
+\ref{st:heat-a:bg-measure}(f) (bounded linear differentiation).}
+\begin{proof}
+By Proposition~\ref{sc:fourier:hilbert-spaces}(d), restricted to
+the real subspaces of Lemma~\ref{st:fourier:vector-distributions}(b),
+the inclusions preserve the Fourier class and are bounded. They
+pass through limits of difference quotients within $I$, hence
+through every time derivative by induction. Fix $(i,\nu)$ and an
+integer $m>|\nu|+1$. At each $s$ put $h=\partial_s^i u(s)\in H^m$.
+In complex $L^2$ for Borel volume on $\mathbb R^2$ we have
+$\mathcal F(h+i0)=\Phi_m h$ by the slice realization, so
+$a_2^m\mathcal F(h+i0)\in L^2$. By
+Theorem~\ref{sc:fourier:plancherel}(a),(c) the real weak derivative
+$D^\nu h$, included isometrically, equals the class
+$\mathcal F^{-1}((2\pi i\xi)^\nu\Phi_m h)$.
+Define $U_{i,\nu}(s,y)=D^\nu\widetilde h(y)$. By
+Proposition~\ref{sc:fourier:embedding}(b) at $d=2$, $k=|\nu|$,
+this is the continuous representative of that derivative.
+Uniqueness in (a) at $m-|\nu|>1$ gives the same representative
+at all admissible orders $m$.
+The difference of $U_{i,\nu}$ between
+$s,t$ at a common $y$ is bounded uniformly in $y$ by
+$c_{2,m-|\nu|}\|\partial_s^i u(s)-\partial_s^i u(t)\|_{H^m}$.
+Joint continuity follows by splitting a difference in $(s,y)$ into
+this time difference and a spatial difference at fixed time.
+At fixed $y$ the functional $z\mapsto D^\nu\widetilde z(y)$ is
+bounded linear on $H^m$ by (b), so the linear derivative rule gives
+$\partial_s U_{i,\nu}=U_{i+1,\nu}$ within $I$. At fixed $s$ use (b)
+with $m>|\nu|+2$ to get $\partial_j U_{i,\nu}=U_{i,\nu+\mathbf e_j}$,
+where $\mathbf e_j$ is the $j$th unit multi-index.
+On $(-2,2)\times\mathbb R^2$ the continuous functions $U_{i,\nu}$
+are closed under the three coordinate derivatives, so
+Lemma~\ref{st:fe069-1:smooth-partials} gives joint smoothness.
+Taking $(i,\nu)=(0,0)$ and iterating the
+coordinate identities supplies the continuous extensions of all
+mixed derivatives, so Lemma~\ref{st:fm069-1:time-extension} applies
+to $U_{0,0}$ on $I$. The derivatives of every local smooth extension
+agree at the endpoints with these continuous limits from the interior.
+Part (a) gives uniqueness on each slice.
+\end{proof}
+
+\begin{lemma}[Unweighted strip construction]\label{st:fd069-1:unweighted}
+Fix a coefficient tuple of ellipticity $\kappa$. Let
+$F:I\times\mathbb R^2\to\mathbb R$ be smooth with
+$s\mapsto[\partial_s^k F(s,\cdot)]$ in $C(I;H^m)$ for every
+$k,m\in\mathbb N_0$. There is a smooth $U:I\times\mathbb R^2\to\mathbb R$
+with $\partial_sU=L(s)U+F$ on the closed strip, $U(-2,y)=0$ for all
+$y$, and all time jets $[\partial_s^k U]$ in $C(I;H^m)$ for all $k,m$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd069-1:limit}, \ref{st:fd069-1:forcing},
+\ref{st:fd069-1:time-jets}, \ref{st:fd069-1:representative},
+\ref{st:fd069-1:operator-bounds}; Proposition~\ref{sc:fourier:embedding}(a)
+(equality of continuous representatives).}
+\begin{proof}
+With $f(s)=[F(s,\cdot)]$, the $k=0$ hypotheses give the continuous
+forcing for Lemma~\ref{st:fd069-1:limit}. It produces the class curve
+$u$ solving the equation with $u(-2)=0$. With all the jet hypotheses,
+Lemma~\ref{st:fd069-1:forcing} gives smooth time curves $f$ in every
+$H^m$. Thus $u$ satisfies the hypotheses of
+Lemma~\ref{st:fd069-1:time-jets} and then of
+Lemma~\ref{st:fd069-1:representative}. Let $U$ be the supplied
+smooth representative. Its mixed partials represent the class
+partials, so all of its time jets belong to the claimed spaces.
+The operator bound lemma identifies $L(s)u(s)$ with the class
+of the classical expression $L(s)U(s,\cdot)$. At each $s$ use the
+equation in $H^2$. Both sides are continuous representatives of
+that class and hence agree everywhere by
+Proposition~\ref{sc:fourier:embedding}(a) at $d=2$, order $2>1$.
+This also applies to the zero class in $H^2$ at $s=-2$.
+\end{proof}
+
+\begin{lemma}[Uniqueness from continuous $L^2$ slices]
+\label{st:fd069-1:uniqueness}
+Fix a tuple of ellipticity $\kappa$. Suppose that the real function
+$U:I\times\mathbb R^2\to\mathbb R$ is smooth,
+$u(s)=[U(s,\cdot)]$ belongs to $C(I;L^2(dy))$, and
+$\partial_s U=L(s)U$ on $(-2,2)\times\mathbb R^2$ with
+$U(-2,y)=0$ for every $y$. Then $U=0$ on $I\times\mathbb R^2$.
+\end{lemma}
+\uses{Remark~\ref{st:PI-nabla2a:forced-strip:background}(8) (smooth step),
+Lemma~\ref{st:xb-069:smooth-cutoff} (cutoff),
+Lemma~\ref{st:fm032-1:compact-parameter} (compact time derivative),
+\ref{st:heat-a:bg-measure}(d),(f) (real part and integration),
+\ref{st:coarea:bg-spherical-compactness} (finite volume and boundedness),
+Lemma~\ref{st:geometry:divergence-lemma} (compact integration by parts),
+Lemmas~\ref{st:xb-032:interval-calculus}(i), \ref{st:fm024-1:gronwall}
+(integration and Gronwall), and Proposition~\ref{sc:fourier:embedding}(a)
+(continuous representatives of zero).}
+\begin{proof}
+For $R\ge1$ take $\chi_R$ from Lemma~\ref{st:xb-069:smooth-cutoff}
+with the smooth $[0,1]$-valued step of background item (8), zero on
+$(-\infty,0]$ and one on $[1,\infty)$. Write
+$A_R=\|\chi_R U\|_2^2$, $X=\|\chi_R\nabla_y U\|_2$,
+$Y=\|\chi_R U\|_2$ and $Z=\|U\nabla_y\chi_R\|_2$ at each time.
+On the compact support of $\chi_R$ use the complex-valued functions
+$\chi_R^2 U^2$ and $2\chi_R^2 U\partial_s U$ with imaginary part
+zero. They are jointly continuous, the second is the derivative
+of the first within $I$ even at the endpoints by local smooth
+extension, and both vanish off that support. All these slices are
+integrable by boundedness on the compact set of finite measure.
+Apply Lemma~\ref{st:fm032-1:compact-parameter} and take real parts.
+The bounded real-linear real part commutes with the integral and
+the difference quotient limit by \ref{st:heat-a:bg-measure}(d),(f).
+Thus $A_R$ is $C^1$ with $A_R'=2\int\chi_R^2 U\partial_s U\,dy$.
+Use Lemma~\ref{st:geometry:divergence-lemma} with test $\chi_R^2 U$
+and Euclidean flux $M^{ij}\partial_j U$; they are smooth in space
+and the support intersection is compact in the global chart.
+Take $B=2B_0+1$, where $B_0$ is the largest of the sup bounds on the
+components of $M,d,e$. The operator norm of $M$ and the length of $d$
+are at most $2B_0$ by the two-dimensional Cauchy--Schwarz inequality.
+Ellipticity, the product rule
+for the test and Cauchy--Schwarz give at interior times
+\[
+ \tfrac12 A_R'+\kappa X^2\le 2BXZ+BXY+BY^2,
+ \qquad
+ A_R'\le (2B+2B^2/\kappa)A_R+(8B^2/\kappa)Z^2.
+\]
+For the second inequality bound the two cross terms by
+$\kappa X^2/4+4B^2Z^2/\kappa$ and
+$\kappa X^2/4+B^2Y^2/\kappa$, respectively, by completing squares.
+The cutoff bounds yield $Z^2\le C_\chi^2 R^{-2}\|u(s)\|_2^2$ with
+$C_\chi=4\sup|\eta'|/3<\infty$ for this step $\eta$.
+Integrate the inequality by Lemma~\ref{st:xb-032:interval-calculus}(i),
+using continuous $A_R,A_R'$ and $A_R(-2)=0$. This gives
+$A_R(s)\le C R^{-2}\int_I\|u(t)\|_2^2\,dt+C\int_{-2}^s A_R(t)\,dt$
+with $C=2B+2B^2/\kappa+8B^2 C_\chi^2/\kappa$.
+The time integral $J=\int_I\|u(t)\|_2^2\,dt$ is finite by continuity
+on the compact interval. Also $A_R$ is nonnegative, Lebesgue
+measurable by continuity and bounded by $\max_I\|u(t)\|_2^2$
+since $0\le\chi_R\le1$. The preceding integral inequality holds
+at every $s\in I$, including $-2$ with zero left side. Apply
+Lemma~\ref{st:fm024-1:gronwall} on $[-2,2]$ with $c=CR^{-2}J$
+and $d=C$, both nonnegative. Since $s+2\le4$ this gives
+$A_R(s)\le C e^{4C}R^{-2}\int_I\|u(t)\|_2^2\,dt$.
+For each positive integer $n$ and $R\ge n$, $\chi_R=1$ on $B(0,n)$,
+so $\int_{B(0,n)}|U(s,y)|^2\,dy\le A_R(s)$. Letting $R\to\infty$
+gives zero on each such ball for each $s$. The union of the
+exceptional null sets over $n$ is null, so $u(s)=0$.
+The zero class is in $H^2$, and the uniqueness in
+Proposition~\ref{sc:fourier:embedding}(a) gives $U(s,\cdot)=0$.
+\end{proof}
+
+\begin{lemma}[Conjugation by a polynomial weight]\label{st:fd069-1:weight}
+Fix a tuple of ellipticity $\kappa$ and let $\ell\in\mathbb N_0$,
+$Q(y)=1+|y|^2$, $W(y)=Q(y)^{\ell/2}$ and
+$\lambda_i=\ell y_i/Q(y)$ for $y\in\mathbb R^2$. The following
+coefficients form a tuple of the same ellipticity:
+\[
+ \widetilde M^{ij}=M^{ij},\qquad
+ \widetilde b^j=b^j-2M^{ij}\lambda_i,\qquad
+ \widetilde e=e-b^i\lambda_i+
+                   M^{ij}(\lambda_i\lambda_j-\partial_i\lambda_j).
+\]
+Its operator $\widetilde L$ satisfies $W L(s)(W^{-1}Z)=\widetilde L(s) Z$
+pointwise for every real smooth $Z$ on the strip. Multiplication by
+$W^{-1}$ is bounded on each $H^m$, $m\in\mathbb N_0$.
+\end{lemma}
+\uses{Definition~\ref{st:fd069-1:operator-data},
+Lemma~\ref{st:fd069-1:operator-bounds} (order zero),
+\ref{st:coarea:bg-spherical-calculus} (real powers on positive inputs),
+\ref{st:heat-a:bg-measure}(f) (product and chain rules);
+\mathlib{Real.rpow_neg}, \mathlib{Real.rpow_pos_of_pos},
+{\small\mathlib{Real.rpow_le_one_of_one_le_of_nonpos}},
+\mathlib{Real.rpow_sub}, and \mathlib{Real.rpow_one}.}
+\begin{proof}
+Here $Q\ge1$ and $-\ell/2\le0$. The negative power rule gives
+$W^{-1}=Q^{-\ell/2}$. The positive-base and nonpositive-exponent
+bounds give $0<W^{-1}\le1$. The subtraction and exponent-one
+rules give $Q^{-\ell/2-1}=Q^{-\ell/2}/Q$. The smooth real power rule on positive
+inputs in \ref{st:coarea:bg-spherical-calculus} makes $W,W^{-1}$
+smooth. By the chain rule, $\partial_i W^{-1}
+=(-\ell/2)Q^{-\ell/2-1}(2y_i)=-\lambda_i W^{-1}$.
+Every derivative of $\lambda_i$ is a finite sum of $p/Q^{1+h}$,
+$h\in\mathbb N_0$, with real polynomials $p$ of degree at most $1+h$.
+The starting numerator is $\ell y_i$. For the induction, the
+coordinate derivative of a term is
+\[
+ (\partial_j p)/Q^{1+h}-(1+h)2y_jp/Q^{2+h}.
+\]
+The two numerators satisfy the degree bounds at $h$ and $h+1$,
+respectively. Every monomial of degree at most $1+h$ has absolute
+value at most $Q^{(1+h)/2}$ since $|y_i|\le\sqrt Q$ and $Q\ge1$.
+Consequently all the jets of $\lambda_i$ are bounded. The identity
+for $\partial_i W^{-1}$ and Leibniz give, inductively, bounded
+jets of $W^{-1}$: a derivative of order $n+1$ is a sum of products
+of derivatives of $\lambda_i$ and derivatives of $W^{-1}$ of order
+at most $n$. The multiplier assertion is now the operator bound
+lemma with $r=0$ and time-independent coefficient $W^{-1}$.
+The product rule gives the conjugated derivatives
+\[
+\begin{aligned}
+ W\partial_j(W^{-1}Z)&=\partial_j Z-\lambda_j Z,\\
+ W\partial_i\partial_j(W^{-1}Z)
+ &=\partial_i\partial_j Z-\lambda_i\partial_j Z-\lambda_j\partial_i Z
+   +(\lambda_i\lambda_j-\partial_i\lambda_j)Z .
+\end{aligned}
+\]
+Substitution into $L$ and the symmetry of $M$ give the claimed
+coefficients. The product rule and bounded jets just proved give
+all the mixed jet bounds for those coefficients. Each is smooth
+on the closed strip in the specified sense, and $M$ is unchanged,
+so the original quadratic bounds apply.
+\end{proof}
+
+\begin{lemma}[Linear construction on the graph domain]
+\label{st:PI-nabla2a:forced-strip:linear}
+Fix $0<\kappa\le1$ and $I=[-2,2]$. Let $M^{ij}=M^{ji}$, $b^i$,
+$e$ and $F$ be real smooth scalars on $I\times\mathbb R^2$,
+$i,j\in\{1,2\}$, using local smooth extensions at endpoints.
+Assume $M,b,e$ and all their mixed derivatives are bounded there,
+$\kappa I_2\le M(s,y)\le\kappa^{-1}I_2$ as quadratic forms, and
+$\langle y\rangle^\ell\partial_s^k F\in C(I;H^m(\mathbb R^2))$ for every
+integer $\ell,k,m\ge0$, where $\langle y\rangle=(1+|y|^2)^{1/2}$.
+There is a smooth $v:I\times\mathbb R^2\to\mathbb R$ satisfying
+\[
+ \partial_s v=M^{ij}\partial_i\partial_j v+b^i\partial_i v+ev+F
+ \quad\text{on } I\times\mathbb R^2,\qquad v(-2,y)=0
+ \quad(y\in\mathbb R^2),
+\]
+with $\langle y\rangle^\ell\partial_s^k v\in C(I;H^m(\mathbb R^2))$ for
+all $\ell,k,m\ge0$. It is unique among smooth solutions in
+$C(I;L^2(\mathbb R^2))\cap L^2(I;H^1(\mathbb R^2))$.
+The real spatial spaces have the norms and slice class convention
+of Definition~\ref{st:fd069-1:operator-data}; the mixed $L^2$ space
+is Bochner for $ds$.
+\end{lemma}
+\uses{Definition~\ref{st:fd069-1:operator-data} (coefficient tuple);
+Lemmas~\ref{st:fd069-1:unweighted}, \ref{st:fd069-1:uniqueness},
+\ref{st:fd069-1:weight}; \mathlib{Continuous.stronglyMeasurable}
+(strong measurability on the real interval).}
+\begin{proof}
+The coefficient hypotheses give a tuple of ellipticity $\kappa$,
+and the forcing at $\ell=0$ gives all time jets for
+Lemma~\ref{st:fd069-1:unweighted}. Its smooth solution $v$ is
+continuous into $H^1$ and therefore strongly measurable by
+\mathlib{Continuous.stronglyMeasurable}, since the Borel interval
+$I$ is second-countable and $H^1$ is normed. Its squared $H^1$
+norm has integral at most $4\sup_I\|v(s)\|_{H^1}^2<\infty$.
+The difference with any other
+smooth solution in the stated class is smooth, homogeneous, zero
+initially and continuous into real $L^2(dy)$. It vanishes by
+Lemma~\ref{st:fd069-1:uniqueness}.
+
+Fix $\ell\in\mathbb N_0$ and apply Lemma~\ref{st:fd069-1:weight}
+to the tuple with $W=\langle y\rangle^\ell$. The conjugated tuple
+has ellipticity $\kappa$ and bounded mixed coefficient jets. The
+smooth forcing $WF$ has time jets $W\partial_s^k F$ continuous
+in each $H^m$ by hypothesis. Thus the unweighted construction gives
+a smooth solution $Z$ of $\partial_s Z=\widetilde LZ+WF$ with zero
+initial data and all time jets continuous in each $H^m$. Since $W$
+is time independent, the conjugation identity gives
+$\partial_s(W^{-1}Z)=L(W^{-1}Z)+F$. This smooth function starts
+at zero, and multiplication by $W^{-1}$ on $H^0$ makes it continuous
+into $L^2(dy)$. Uniqueness for the difference with $v$ gives
+$Z=Wv$, so $W\partial_s^k v=\partial_s^k Z\in C(I;H^m)$ for all $k,m$.
+\end{proof}
+
+\endinput
+%% ====================================================================================================
+%% CONTEXT of S069-01. Nothing below is part of the text (TeX stops at \endinput). It makes the file readable on its own:
+%% every statement, definition or remark that the text above cites from another file is copied here in full, without its proof,
+%% in the order of the document; \label is written \citedlabel in the copies. What the copies cite in turn is not copied: see labels.tsv.
+%% PREAMBLE: theorem environments and macros of the text (from main.tex)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Operators tangential to two-dimensional surfaces are written with a slash.
+\newcommand{\snabla}{{\nabla\mkern-13mu/\,}}
+\newcommand{\slap}{{\Delta\mkern-13mu/\,}}
+\newcommand{\sdiv}{{\operatorname{div}\mkern-17mu/\,}}
+\newcommand{\scurl}{{\operatorname{curl}\mkern-20mu/\,}}
+\newcommand{\srho}{{\rho\mkern-7mu/\mkern2mu}}
+\newcommand{\ssigma}{{\sigma\mkern-9mu/\mkern2mu}}
+\newcommand{\ssigmaN}{{\sigma_N\mkern-11mu/\mkern2mu}}
+\newcommand{\sD}{{\mathcal{D}\mkern-11mu/\mkern3mu}}
+\newcommand{\sLie}{{\mathcal{L}\mkern-9mu/\mkern2mu}}
+\newcommand{\seps}{{\in\mkern-16mu/\mkern4mu}}
+\newcommand{\str}{{\operatorname{tr}\mkern-12mu/\mkern4mu}}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator*{\Curl}{curl}
+\newcommand{\sDiv}{{\Div\mkern-17mu/\mkern4mu}}
+\newcommand{\sCurl}{{\Curl\mkern-17mu/\mkern4mu}}
+% Annotations of the skeleton pass: dependencies, location of the proof text, open points.
+\newcommand{\uses}[1]{\par\smallskip\noindent\textit{Uses.} #1\par}
+\newcommand{\proofsource}[1]{\par\smallskip\noindent\textit{Proof text.} #1\par}
+% a declaration or module of mathlib (Lean 4), printed verbatim: \mathlib{MeasureTheory.integral_add}
+\newcommand{\mathlib}[1]{\texttt{\detokenize{#1}}}
+\newcounter{openpoint}
+\newcommand{\openpoint}[1]{\par\smallskip\noindent\refstepcounter{openpoint}\textbf{Open point~\theopenpoint.} #1\par\smallskip}
+% a reference to a statement that was moved to the folder Removed/ because the proof of the main theorem does not use it
+\newcommand{\removedref}[1]{\textup{(moved to \texttt{Removed})}}
+
+%% CITED st:fourier:conventions | definition "Conventions" | S004-01.tex lines 14-90 | below the main theorem: yes
+\begin{definition}[Conventions]
+\citedlabel{st:fourier:conventions}
+Fix integers $d,m\ge1$, a scalar field $\mathbb K\in\{\mathbb R,\mathbb C\}$
+and a finite-dimensional $\mathbb K$-inner-product space $E$. Use
+real differentiation on Euclidean domains and an inner product
+linear in its first slot. For a real $E$ put $E_{\mathbb C}=E\oplus iE$,
+with multiplication by $i$ given by $(u,v)\mapsto(-v,u)$ and
+\[
+ \langle u+iv,u'+iv'\rangle
+ =\langle u,u'\rangle+\langle v,v'\rangle
+    +i(\langle v,u'\rangle-\langle u,v'\rangle).
+\]
+Use the isometric inclusion $u\mapsto u+i0$ and the real projection
+$\operatorname{Re}(u+iv)=u$. For complex $E$ put $E_{\mathbb C}=E$.
+\begin{enumerate}
+\item On $\mathbb R^d$ use the Euclidean norm and Borel volume $dx$
+(its completion when using Lebesgue-measurable sets). Write
+$B(c,R)=\{x:|x-c|<R\}$ and $B_R=B(0,R)$. On a Lebesgue-measurable
+$\Omega$, use the restriction of $dx$. The Bochner $L^p(\Omega;E)$
+spaces for $1\le p\le\infty$ consist of a.e.\ equivalence classes
+of a.e.\ strongly measurable maps with finite norm
+$(\int_\Omega |f|^p\,dx)^{1/p}$ for finite $p$, or
+$\operatorname*{ess\,sup}_\Omega |f|$ for $p=\infty$.
+Unsubscripted domain in $\|f\|_p$ means $\mathbb R^d$.
+For open $\Omega$, $L^1_{\mathrm{loc}}(\Omega;E)$ consists of
+a.e.\ classes of such measurable maps integrable on each compact
+subset of $\Omega$. Take Borel representatives in product integrals.
+\item For open $\Omega$, $C^\infty_c(\Omega;E)$ consists of smooth
+maps whose support, the closure in $\Omega$ of their nonzero set,
+is a compact subset of $\Omega$. Write $C^\infty_c(\Omega)$ for
+real tests. For an a.e.\ class on an open set use the essential
+support, the complement in that set of the union of open subsets
+on which the class vanishes a.e. A countable base makes the class
+zero a.e.\ on that union. Distance to the empty set is $+\infty$.
+\item A multi-index is $\alpha\in\mathbb N_0^d$, with
+$|\alpha|=\sum_j\alpha_j$, $x^\alpha=\prod_j x_j^{\alpha_j}$ and
+$D^\alpha=\partial_1^{\alpha_1}\cdots\partial_d^{\alpha_d}$.
+Write $e_j$ for the $j$th unit multi-index (or coordinate vector
+when used as a direction). The Schwartz space
+$\mathcal S(\mathbb R^d;E)$ consists of smooth maps with
+$\sup_x |x^\beta D^\alpha f(x)|<\infty$ for all $\alpha,\beta$.
+The scalar space $\mathcal S(\mathbb R^d)$ has target $\mathbb C$.
+\item For $f,h\in L^1(\mathbb R^d;E_{\mathbb C})$, set
+\begin{equation}
+ \begin{aligned}
+ \widehat f(\xi)&=\int_{\mathbb R^d}e^{-2\pi ix\cdot\xi}f(x)\,dx,\qquad
+ \mathcal F^{-1}h(x)=\int_{\mathbb R^d}e^{2\pi ix\cdot\xi}h(\xi)\,d\xi .
+ \end{aligned}
+ \citedlabel{sc:fourier:normalization}
+\end{equation}
+The integrals are Bochner integrals at each $\xi,x\in\mathbb R^d$,
+using the complex inclusion for real data. Set
+$a_d(\xi)=(1+4\pi^2|\xi|^2)^{1/2}$.
+\item For open $\Omega$, $f,g\in L^1_{\mathrm{loc}}(\Omega;E)$ and
+a multi-index $\alpha$, $D^\alpha f=g$ weakly means
+$\int_\Omega g\varphi\,dx=(-1)^{|\alpha|}\int_\Omega fD^\alpha\varphi\,dx$
+for every real test $\varphi\in C^\infty_c(\Omega)$.
+Use $D^0f=f$. The weak gradient $\nabla f$ is the tuple of first
+weak derivatives when they exist. Its pointwise norm is
+$|\nabla f|=(\sum_j|\partial_jf|^2)^{1/2}$. The same product
+norm convention applies to arrays of ordered derivatives.
+\item Use a fixed cutoff $\chi\in C^\infty_c(\mathbb R^d)$ with
+$0\le\chi\le1$, equal to one for $|x|\le1$ and zero for $|x|\ge2$.
+For $R>0$ put $\chi_R(x)=\chi(x/R)$. A mollifier is a pair
+$(\rho,r_\rho)$, where $r_\rho>0$, $\rho\in C^\infty_c(\mathbb R^d)$,
+$\rho\ge0$, $\int\rho\,dx=1$, and
+$\operatorname{supp}\rho\subset\overline B_{r_\rho}$.
+For $\delta>0$ put $\rho_\delta(x)=\delta^{-d}\rho(x/\delta)$;
+write $(\rho_\delta*f)(x)=\int\rho_\delta(x-y)f(y)\,dy$
+where the Bochner integral exists. The default choice is
+$\chi(x)=\vartheta((4-|x|^2)/3)$ with
+$\vartheta=\mathlib{Real.smoothTransition}$.
+\item A bound with constant $C_{a,b,\dots}$ means there is a finite
+nonnegative constant depending only on $a,b,\dots$ for which it
+holds uniformly in the other data.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:fm004-1:product-volume | lemma "Lebesgue products and representatives" | S004-01.tex lines 923-933 | below the main theorem: yes
+\begin{lemma}[Lebesgue products and representatives]
+\citedlabel{st:fm004-1:product-volume}
+For finite Euclidean dimensions $a,b\ge1$, the concatenation
+map identifies Borel volume on $\mathbb R^{a+b}$ with
+the product of Borel volumes on $\mathbb R^a\times\mathbb R^b$.
+For a Borel set $I\subset\mathbb R$ the corresponding identity on
+$I\times\mathbb R^b$ uses $dx|_I$ in the first factor.
+For any measure $\mu$, a map into a separable Banach space,
+measurable for the completion of $\mu$, is a.e.\ equal to a
+map measurable for the original measure.
+\end{lemma}
+
+%% CITED sc:fourier:plancherel | theorem "Plancherel and weak derivatives" | S004-02.tex lines 385-411 | below the main theorem: yes
+\begin{theorem}[Plancherel and weak derivatives]
+\citedlabel{sc:fourier:plancherel}
+Let $d\ge1$ and let $E$ be a finite-dimensional complex inner-product
+space. Use Borel volume and write $[h]$ for the $L^2$ class of
+a square-integrable map $h$. For real $E$, apply (a) in $E_{\mathbb C}$
+and use the isometric real inclusion for the inputs and derivatives
+in (b) and (c).
+\begin{enumerate}
+\item[(a)] There is exactly one bounded complex-linear map
+$\mathcal F:L^2(\mathbb R^d;E)\to L^2(\mathbb R^d;E)$ with
+$\mathcal F[h]=[\widehat h]$ for $h\in\mathcal S(\mathbb R^d;E)$.
+It is bijective, $\|\mathcal Ff\|_2=\|f\|_2$ and
+$\langle\mathcal Ff,\mathcal Fg\rangle_{L^2}=\langle f,g\rangle_{L^2}$.
+Its inverse is the unique bounded complex-linear extension of the
+positive-sign transform of \eqref{sc:fourier:normalization} on
+Schwartz classes. For $f\in L^2$, $\widehat f:=\mathcal Ff$.
+\item[(b)] Let $f\in L^2(\mathbb R^d;E)$ and $j\in\{1,\dots,d\}$. There is $g\in L^2(\mathbb R^d;E)$ with $\partial_jf=g$ weakly in $\mathbb R^d$ if and only if $\xi_j\widehat f\in L^2$; in that case
+\begin{equation}
+ \widehat{\partial_j f}(\xi)=2\pi i\xi_j\widehat f(\xi)\qquad\text{for a.e.\ }\xi .
+ \citedlabel{sc:fourier:derivative}
+\end{equation}
+\item[(c)] Let $m\in\mathbb N_0$ and $f\in L^2(\mathbb R^d;E)$. All $D^\alpha f$, $|\alpha|\le m$, exist weakly in $L^2$ if and only if $a_d^m\widehat f\in L^2$; in that case $\widehat{D^\alpha f}=(2\pi i\xi)^\alpha\widehat f$ and
+\[
+ \sum_{|\alpha|\le m}\|D^\alpha f\|_2^2\le\|a_d^m\widehat f\|_2^2\le(d+1)^m\sum_{|\alpha|\le m}\|D^\alpha f\|_2^2 .
+\]
+\end{enumerate}
+\end{theorem}
+
+%% CITED st:fourier:Hs-def | definition "The spaces $H^s(\mathbb R^d)$" | S004-02.tex lines 565-627 | below the main theorem: yes
+\begin{definition}[The spaces $H^s(\mathbb R^d)$]
+\citedlabel{st:fourier:Hs-def}
+Let $d\ge1$ and $s\in\mathbb R$. Use $a_d$ and the scalar and vector
+norms of Definition~\ref{st:fourier:conventions}. First let $E$ be
+a finite-dimensional complex inner-product space.
+\begin{enumerate}
+\item For $\varphi\in\mathcal S(\mathbb R^d;E)$,
+\begin{equation}
+ \|\varphi\|_{H^s}^2=\int a_d(\xi)^{2s}|\widehat\varphi(\xi)|^2\,d\xi ,
+ \citedlabel{sc:fourier:Hs}
+\end{equation}
+Use the inner product
+$\langle\varphi,\psi\rangle_{H^s}:=
+\int a_d^{2s}\langle\widehat\varphi,\widehat\psi\rangle_E\,d\xi$.
+The Fourier transforms are Schwartz by
+Lemma~\ref{st:fourier:foundational-fourier}. For an integer
+$N>\max(s,0)+d$, their seminorm bounds give
+$|\widehat\varphi(\xi)|\le C(1+|\xi|)^{-N}$ by bounding
+$|\xi|^N$ by $d^{N/2}$ times the largest $|\xi_j|^N$ for $|\xi|\ge1$
+and using the zeroth seminorm inside the ball. Since
+$a_d^s\le C_s(1+|\xi|)^{\max(s,0)}$, the squared integrand in
+\eqref{sc:fourier:Hs} is integrable by polar coordinates
+(\ref{st:fourier:bg-integration})(f). The inner product is finite
+by Cauchy--Schwarz. If the norm is zero, the continuous
+$\widehat\varphi$ vanishes a.e.\ since $a_d>0$; every nonempty
+open ball has positive measure, so $\widehat\varphi=0$ everywhere.
+Inversion in Lemma~\ref{st:fourier:foundational-fourier} gives
+$\varphi=0$. Define $H^s(\mathbb R^d;E)$ as the Hilbert completion
+in this norm by (\ref{st:fourier:bg-completion}). Denote the image
+of a Schwartz function by the same symbol and abbreviate
+$H^s(\mathbb R^d;\mathbb C)$ by $H^s(\mathbb R^d)$.
+\item $L^2_s(\mathbb R^d;E)$ consists of a.e.\ measurable classes
+$h:\mathbb R^d\to E$ with $\|h\|_{L^2_s}:=\|a_d^sh\|_2<\infty$.
+Multiplication by $a_d^s$ is a linear isometric bijection onto
+$L^2$, with inverse multiplication by $a_d^{-s}$ because both
+weights are positive continuous and have product one. Pull back
+the $L^2$ inner product to give it the Hilbert structure.
+The Fourier realization $\Phi_s:H^s(\mathbb R^d;E)\to L^2_s$
+is the continuous linear extension of $\varphi\mapsto\widehat\varphi$
+by (\ref{st:fourier:bg-completion}); write $\widehat f=\Phi_s f$.
+It is an isometry since norms are continuous and Schwartz functions
+are dense in their completion.
+\item For $s\ge0$ and $f\in H^s$: $\mathcal F^{-1}\Phi_sf\in L^2(\mathbb R^d;E)$ (Theorem~\ref{sc:fourier:plancherel}~(a); $|h|\le a_d^s|h|$), and $f$ is identified with this $L^2$ function.
+\item For $f\in H^s(\mathbb R^d;E)$ and $\varphi\in\mathcal S(\mathbb R^d)$,
+\begin{equation}
+ \langle f,\varphi\rangle:=\int\widehat f(\xi)\,\widehat\varphi(-\xi)\,d\xi\in E
+ \citedlabel{sc:fourier:negative-action}
+\end{equation}
+This is a bilinear action on Schwartz tests. The integrand has
+integrable norm by Cauchy--Schwarz applied to $a_d^s|\widehat f|$
+and $a_d^{-s}|\widehat\varphi(-\cdot)|$; the second factor is
+in $L^2$ by (1) at exponent $-s$ and reflection. In particular
+the action is independent of the representative of $\widehat f$.
+\end{enumerate}
+For a real finite-dimensional $E$, use the real completion of
+$\mathcal S(\mathbb R^d;E)$ in the norm \eqref{sc:fourier:Hs},
+taking Fourier transforms in $E_{\mathbb C}$. The real-linear
+inclusion into $H^s(\mathbb R^d;E_{\mathbb C})$ is obtained by
+extending the Schwartz inclusion by (\ref{st:fourier:bg-completion}).
+It is isometric since the two norms agree on real Schwartz maps.
+Use the Fourier realization and bilinear action inherited from this
+inclusion.
+\end{definition}
+
+%% CITED sc:fourier:hilbert-spaces | proposition "Completeness, density and integer derivatives" | S004-02.tex lines 629-653 | below the main theorem: yes
+\begin{proposition}[Completeness, density and integer derivatives]
+\citedlabel{sc:fourier:hilbert-spaces}
+Let $d\ge1$, $s\in\mathbb R$ and $E$ be a finite-dimensional complex
+inner-product space. Use the spaces and weighted norms of
+Definition~\ref{st:fourier:Hs-def}.
+\begin{enumerate}
+\item[(a)] $C^\infty_c(\mathbb R^d;E)$ is dense in $L^2_s(\mathbb R^d;E)$, and $\Phi_s$ is an isometric linear bijection of $H^s(\mathbb R^d;E)$ onto $L^2_s(\mathbb R^d;E)$. $H^s(\mathbb R^d;E)$ is a Hilbert space with $\langle f,g\rangle_{H^s}=\int a_d^{2s}\langle\widehat f,\widehat g\rangle_E\,d\xi$.
+\item[(b)] $C^\infty_c(\mathbb R^d;E)$ is dense in $H^s(\mathbb R^d;E)$.
+\item[(c)] For $f\in H^{-s}(\mathbb R^d;E)$ and $\varphi\in\mathcal S(\mathbb R^d)$ the integral \eqref{sc:fourier:negative-action} converges absolutely and
+\[
+ |\langle f,\varphi\rangle|\le\|f\|_{H^{-s}}\|\varphi\|_{H^s};\qquad
+ \|\varphi\|_{H^s}\le(d+1)^{k/2}c_d\sum_{|\alpha|\le k}\sup_x(1+|x|)^d|D^\alpha\varphi(x)|
+\]
+for every integer $k\ge\max\{s,0\}$, where $c_d:=(\int(1+|x|)^{-2d}\,dx)^{1/2}<\infty$. If $\langle f,\varphi\rangle=0$ for all $\varphi\in\mathcal S(\mathbb R^d)$, then $f=0$.
+\item[(d)] If $s\ge r$, then $\|\varphi\|_{H^r}\le\|\varphi\|_{H^s}$ for $\varphi\in\mathcal S$, and the identity of $\mathcal S$ extends to an injective bounded linear map $H^s\to H^r$ of norm at most one, with $\Phi_r f=\Phi_s f$; $H^s$ is regarded as a subspace of $H^r$.
+\item[(e)] Let $m\in\mathbb N_0$. Under the identification of Definition~\ref{st:fourier:Hs-def}~(3),
+\[
+ H^m(\mathbb R^d;E)=\{f\in L^2(\mathbb R^d;E):D^\alpha f\in L^2\text{ weakly for all }|\alpha|\le m\},
+\]
+\[
+ \sum_{|\alpha|\le m}\|D^\alpha f\|_2^2\le\|f\|_{H^m}^2\le(d+1)^m\sum_{|\alpha|\le m}\|D^\alpha f\|_2^2,\qquad
+ \|f\|_{H^1}^2=\|f\|_2^2+\|\nabla f\|_2^2 .
+\]
+\end{enumerate}
+\end{proposition}
+
+%% CITED st:fourier:vector-distributions | lemma "A Hausdorff space of vector distributions" | S004-02.tex lines 773-811 | below the main theorem: yes
+\begin{lemma}[A Hausdorff space of vector distributions]
+\citedlabel{st:fourier:vector-distributions}
+Let $d\ge1$ and let $E$ be as in Definition~\ref{st:fourier:conventions}.
+Let $\mathcal D'(\mathbb R^d;E)$ consist of the $\mathbb K$-linear
+maps $u:C^\infty_c(\mathbb R^d;\mathbb K)\to E$ such that for every
+compact $K\subset\mathbb R^d$ there exist $A_K<\infty$ and
+$k_K\in\mathbb N_0$ with
+\[
+ |u(\varphi)|\le A_K\sum_{|\alpha|\le k_K}\sup_x|D^\alpha\varphi(x)|
+       \qquad(\operatorname{supp}\varphi\subset K).
+\]
+Give it the subspace topology of
+$\prod_{\varphi\in C^\infty_c(\mathbb R^d;\mathbb K)} E$ with
+the product topology. It is a Hausdorff topological vector space.
+\begin{enumerate}
+\item[(a)] Integration gives a continuous injection from
+$L^1_{\mathrm{loc}}(\mathbb R^d;E)$ with the seminorms
+$\int_K|f|$ for compact $K$ into $\mathcal D'(\mathbb R^d;E)$.
+For every $s\in\mathbb R$ and complex $E$,
+\eqref{sc:fourier:negative-action} gives a continuous injection
+from $H^s(\mathbb R^d;E)$ into this same space, agreeing with
+integration for $s\ge0$.
+\item[(b)] For real $E$, the natural isometric inclusion of
+$H^s(\mathbb R^d;E)$ into $H^s(\mathbb R^d;E_{\mathbb C})$ has
+image consisting of the elements with
+$\widehat f(-\xi)=\overline{\widehat f(\xi)}$ a.e., where conjugation
+on $E_{\mathbb C}$ is $u+iv\mapsto u-iv$. It is a closed real subspace,
+the completion of $\mathcal S(\mathbb R^d;E)$ in the same norm.
+Restriction of \eqref{sc:fourier:negative-action} to real tests
+embeds it continuously and injectively into the real distribution
+space. For $s\ge0$ this subspace consists exactly of the $E$-valued
+$L^2$ representatives that belong to $H^s$.
+\item[(c)] If normed spaces $X,Y$ have continuous injections
+$i:X\to\mathcal D'(\mathbb R^d;E)$ and
+$j:Y\to\mathcal D'(\mathbb R^d;E)$ into the same distribution space,
+then the pairs $(x,y)$ with
+$i(x)=j(y)$ form a closed subset of $X\times Y$.
+\end{enumerate}
+\end{lemma}
+
+%% CITED sc:fourier:embedding | proposition "Fourier embedding and interpolation" | S004-02.tex lines 1042-1068 | below the main theorem: yes
+\begin{proposition}[Fourier embedding and interpolation]
+\citedlabel{sc:fourier:embedding}
+Let $d\ge1$ and let $E$ be a finite-dimensional real or complex
+inner-product space. For $\sigma\in\mathbb R$ put
+$c_{d,\sigma}=(\int(1+4\pi^2|\xi|^2)^{-\sigma}d\xi)^{1/2}$
+using the extended nonnegative integral, so that
+$c_{d,\sigma}\in[0,\infty]$.
+\begin{enumerate}
+\item[(a)] $c_{d,\sigma}<\infty$ if and only if $\sigma>d/2$. Let $s>d/2$ and $f\in H^s(\mathbb R^d;E)$. Then $\widehat f\in L^1$, $\|\widehat f\|_1\le c_{d,s}\|f\|_{H^s}$, and $\tilde f(x):=\int e^{2\pi ix\cdot\xi}\widehat f(\xi)\,d\xi$ defines a continuous function with $\tilde f(x)\to0$ as $|x|\to\infty$, $\tilde f=f$ a.e., and
+\[
+ \|\tilde f\|_\infty\le c_{d,s}\|f\|_{H^s}.
+\]
+The supremum of its pointwise norm equals the essential
+supremum (every open ball has positive measure), and $\tilde f$
+is the only continuous representative of $f$.
+\item[(b)] Let $k\in\mathbb N_0$, $s>k+d/2$ and $f\in H^s(\mathbb R^d;E)$. Then $\tilde f\in C^k$, and for $|\alpha|\le k$, $D^\alpha\tilde f(x)=\int e^{2\pi ix\cdot\xi}(2\pi i\xi)^\alpha\widehat f(\xi)\,d\xi$ is continuous, tends to $0$ at infinity, is the continuous representative of the element $\mathcal F^{-1}((2\pi i\xi)^\alpha\widehat f)$ of $H^{s-|\alpha|}$, and $\|D^\alpha\tilde f\|_\infty\le c_{d,s-|\alpha|}\|f\|_{H^s}\le c_{d,s-k}\|f\|_{H^s}$.
+\item[(c)] Let $s_0,s_1\in\mathbb R$, $0\le\theta\le1$ and $s=(1-\theta)s_0+\theta s_1$. Every a.e.\ strongly measurable $h:\mathbb R^d\to E_{\mathbb C}$
+with $a_d^{s_0}h,a_d^{s_1}h\in L^2(\mathbb R^d;E_{\mathbb C})$
+satisfies $\|a_d^sh\|_2\le\|a_d^{s_0}h\|_2^{1-\theta}\|a_d^{s_1}h\|_2^\theta$; in particular, for $f\in H^{\max\{s_0,s_1\}}(\mathbb R^d;E)$,
+\begin{equation}
+ \|f\|_{H^s}\le\|f\|_{H^{s_0}}^{1-\theta}\|f\|_{H^{s_1}}^\theta .
+ \citedlabel{sc:fourier:interpolation}
+\end{equation}
+In both inequalities, at $\theta=0$ or $1$ the right side means
+the single norm of the corresponding endpoint.
+\end{enumerate}
+\end{proposition}
+
+%% CITED sc:fourier:time-representative | lemma "Time representatives and gluing" | S004-03.tex lines 1244-1274 | below the main theorem: yes
+\begin{lemma}[Time representatives and gluing]
+\citedlabel{sc:fourier:time-representative}
+Let $\mathcal H$ be a separable real or complex Hilbert space and
+let $a,b\in\mathbb R$ with $a<b$. Use Lebesgue measure and Bochner
+$L^2$. For $f,g\in L^2((a,b);\mathcal H)$,
+$\partial_tf=g$ weakly means
+$\int_a^b f(t)\psi'(t)\,dt=-\int_a^b g(t)\psi(t)\,dt$ in
+$\mathcal H$ for every real $\psi\in C^\infty_c((a,b))$.
+\begin{enumerate}
+\item[(a)] If $\partial_tf=g$ weakly, there is exactly one
+continuous $\tilde f:[a,b]\to\mathcal H$ with $\tilde f=f$ a.e.
+For $a\le s\le t\le b$,
+\[
+ \tilde f(t)-\tilde f(s)=\int_s^t g(r)\,dr,\qquad
+ \|\tilde f(t)-\tilde f(s)\|_{\mathcal H}
+ \le(t-s)^{1/2}\|g\|_{L^2((s,t);\mathcal H)} .
+\]
+When $s=t$, both the integral and the right side are zero.
+\item[(b)] Let $a<c<b$ and set $I_1=(a,c)$, $I_2=(c,b)$.
+For $i=1,2$ let $f_i,g_i\in L^2(I_i;\mathcal H)$ satisfy
+$\partial_t f_i=g_i$ weakly. Let $f,g$ be the classes obtained
+by using $f_i,g_i$ on $I_i$. Then for every real
+$\psi\in C^\infty_c((a,b))$,
+\[
+ \int_a^b f\psi'\,dt+\int_a^b g\psi\,dt
+   =\bigl(\tilde f_1(c)-\tilde f_2(c)\bigr)\psi(c).
+\]
+In particular $\partial_tf=g$ weakly if and only if
+$\tilde f_1(c)=\tilde f_2(c)$.
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:geometry:bracket | lemma "The bracket" | S010-01.tex lines 1935-1942 | below the main theorem: yes
+\begin{lemma}[The bracket]\citedlabel{st:geometry:bracket}
+Let $M$ be a manifold, $U\subset M$ open and $X,Y$ tangent
+fields of class $C^1$ on $U$ in the sense of
+Definition~\ref{st:geometry:tensors-def}. The arrays $[X,Y]^k=X^i\partial_iY^k-Y^i\partial_iX^k$ computed in two charts are related by \eqref{sc:geometry:tangent-transition}; thus $[X,Y]$ is a continuous vector field on $U$, smooth if $X$ and $Y$ are smooth. For every $f\in C^2(U)$, with $Xf=df(X)=X^i\partial_if$,
+\[
+ [X,Y]f=X(Yf)-Y(Xf).
+\]
+\end{lemma}
+
+%% CITED sc:geometry:levi-civita (cited here through its label sc:geometry:christoffel) | theorem "Coordinate Levi--Civita construction" | S010-01.tex lines 2194-2226 | below the main theorem: yes
+\begin{theorem}[Coordinate Levi--Civita construction]\citedlabel{sc:geometry:levi-civita}
+Let $g$ be a smooth metric as in Definition~\ref{st:geometry:metric-def}
+on a manifold $M$. There is exactly one connection $D$ on $M$
+in the sense of Definition~\ref{st:geometry:connection-def} which
+is torsion free and compatible with $g$, the \emph{Levi-Civita
+connection}. The same chart formulas define its restriction on
+every open subset for local smooth fields. In every chart, for smooth vector fields $X,Y$,
+\begin{align}
+ \Gamma^k_{ij}
+ &=\frac12g^{k\ell}
+   (\partial_ig_{j\ell}+\partial_jg_{i\ell}-\partial_\ell g_{ij}),
+ \citedlabel{sc:geometry:christoffel}\\
+ (D_XY)^k&=X^i\partial_iY^k+\Gamma^k_{ij}X^iY^j ,
+ \citedlabel{sc:geometry:covariant-vector}
+\end{align}
+so that $D_{\partial_i}\partial_j=\Gamma^k_{ij}\partial_k$ and $\Gamma^k_{ij}=\Gamma^k_{ji}$. In particular $(D_XY)(p)$ depends only on $X(p)$ and on the values of $Y$ along any $C^1$ curve $c$ on an interval containing $0$ and
+at least one other point, with $c(0)=p$ and $\dot c(0)=X(p)$,
+using the one-sided derivative at an endpoint; for $X_p\in T_pM$ we write $D_{X_p}Y=(D_XY)(p)$. If $y$ is a second chart, $A^i_a=\partial x^i/\partial y^a$ and $B^c_k=\partial y^c/\partial x^k$, then the coefficients $\widetilde\Gamma^c_{ab}$ of $D$ in the chart $y$ are
+\begin{equation}
+ \widetilde\Gamma^c_{ab}
+ =B^c_k\Bigl(A^i_aA^j_b\Gamma^k_{ij}
+  +\frac{\partial^2x^k}{\partial y^a\partial y^b}\Bigr).
+ \citedlabel{sc:geometry:connection-transition}
+\end{equation}
+For all smooth vector fields $X,Y,Z$ (Koszul identity)
+\begin{equation}
+\begin{split}
+ 2g(D_XY,Z)={}&X\bigl(g(Y,Z)\bigr)+Y\bigl(g(X,Z)\bigr)-Z\bigl(g(X,Y)\bigr)\\
+ &+g([X,Y],Z)-g([X,Z],Y)-g([Y,Z],X).
+\end{split}
+ \citedlabel{sc:geometry:koszul}
+\end{equation}
+\end{theorem}
+
+%% CITED st:geometry:curvature-tensor (cited here through its label sc:geometry:curvature-components) | lemma "Curvature is a tensor; coordinate formula" | S010-02.tex lines 23-39 | below the main theorem: yes
+\begin{lemma}[Curvature is a tensor; coordinate formula]\citedlabel{st:geometry:curvature-tensor}
+Let $g$ be a smooth metric on a manifold $M$ with connection
+$D$ and curvature given by Definition~\ref{st:geometry:curvature-def}.
+In every chart
+\begin{equation}
+ R^k{}_{\ell ij}
+ =\partial_i\Gamma^k_{j\ell}-\partial_j\Gamma^k_{i\ell}
+       +\Gamma^k_{ia}\Gamma^a_{j\ell}
+       -\Gamma^k_{ja}\Gamma^a_{i\ell},
+ \citedlabel{sc:geometry:curvature-components}
+\end{equation}
+and for all smooth local vector fields $X,Y,Z$
+\[
+ \bigl(R(X,Y)Z\bigr)^k=R^k{}_{\ell ij}X^iY^jZ^\ell .
+\]
+Hence $(R(X,Y)Z)(p)$ depends only on $X(p),Y(p),Z(p)$, $R$ is a smooth tensor field of type $(1,3)$, $\mathcal R$ is a smooth tensor field of type $(0,4)$, and $R(fX,Y)Z=R(X,fY)Z=R(X,Y)(fZ)=fR(X,Y)Z$ for $f\in C^\infty(M)$.
+\end{lemma}
+
+%% CITED st:geometry:ricci-def (cited here through its label sc:geometry:ricci) | definition "Ricci tensor, scalar curvature, vacuum" | S010-02.tex lines 155-168 | below the main theorem: yes
+\begin{definition}[Ricci tensor, scalar curvature, vacuum]\citedlabel{st:geometry:ricci-def}
+Let $g$ be a smooth metric on a manifold $M$. Use the
+curvature $R$ of Definition~\ref{st:geometry:curvature-def},
+evaluated on tangent vectors by Lemma~\ref{st:geometry:curvature-tensor}.
+For each $p\in M$ and $Y,W\in T_pM$ take the trace of the real
+linear endomorphism $X\mapsto R(X,Y)W$ of $T_pM$. In a chart
+contract with the inverse metric for the scalar curvature:
+\begin{equation}
+ \operatorname{Ric}(Y,W)=\operatorname{tr}\{X\mapsto R(X,Y)W\},
+ \qquad \operatorname{Scal}=g^{ij}\operatorname{Ric}_{ij}.
+ \citedlabel{sc:geometry:ricci}
+\end{equation}
+A Lorentzian metric $g$ is \emph{vacuum} on an open set $U$ if $\operatorname{Ric}=0$ on $U$.
+\end{definition}
+
+%% CITED st:geometry:divergence-lemma | lemma "Coordinate divergence formula" | S010-03.tex lines 45-67 | below the main theorem: yes
+\begin{lemma}[Coordinate divergence formula]\citedlabel{st:geometry:divergence-lemma}
+Let $M$ be a smooth manifold without boundary, with a smooth
+Riemannian or Lorentzian metric $g$. For a $C^1$ vector field
+$V$ on $M$ let $\operatorname{Div}_gV=\operatorname{tr}(DV)$
+using the coordinate connection of $g$. For every chart $x$ with
+domain $U$, put $|g|=|\det(g_{ij})|$ in that chart. Then
+$\Gamma^a_{ab}=\partial_b\log\sqrt{|g|}$ and
+\begin{equation}
+ \operatorname{Div}_gV
+   =\frac1{\sqrt{|g|}}
+                      \partial_a\bigl(\sqrt{|g|}\,V^a\bigr)
+   \qquad\text{on }U.
+ \citedlabel{sc:geometry:divergence}
+\end{equation}
+If $\varphi\in C^1(M;\mathbb R)$ and
+$K=\operatorname{supp}\varphi\cap\operatorname{supp}V$ is a compact
+subset of $U$, then both integrands below are absolutely
+integrable for Lebesgue measure $dx$ and
+\[
+ \int_{x(U)}\varphi\operatorname{Div}_gV\sqrt{|g|}\,dx=-\int_{x(U)}d\varphi(V)\sqrt{|g|}\,dx ,
+\]
+and both integrals are unchanged if $x$ is replaced by another chart whose domain contains $K$.
+\end{lemma}
+
+%% CITED st:fm015-1:continuous-partials | lemma "Continuous coordinate partials" | S015-01.tex lines 345-350 | below the main theorem: yes
+\begin{lemma}[Continuous coordinate partials]\citedlabel{st:fm015-1:continuous-partials}
+Let $G\subset\mathbb R^n$ be open, $F$ a finite-dimensional real normed
+space and $u:G\to F$. Suppose that each coordinate derivative
+$p_j(x)=\partial_j u(x)$ exists everywhere on $G$ and is continuous.
+Then $u$ is $C^1$ with $Du(x)h=\sum_{j=1}^n h_jp_j(x)$.
+\end{lemma}
+
+%% CITED st:heat-a:background (cited here through its label st:heat-a:bg-measure) | remark "Background results" | S024-01.tex lines 14-356 | below the main theorem: yes | ONLY the cited items (6) of 13 are copied
+\begin{remark}[Background results]\citedlabel{st:heat-a:background}
+\raggedright
+Write $\langle x,y\rangle$ for the inner product linear in $x$.
+This is mathlib's inner product evaluated at $(y,x)$.
+For a measure $\mu$, $\int^+$ denotes the extended nonnegative
+integral with values in $[0,\infty]$. Ordinary vector integrals
+are Bochner integrals.
+\begin{enumerate}
+%% (items (1)-(5) not copied)
+%% item (6):
+\item\citedlabel{st:heat-a:bg-measure}
+Use the following measure and analysis facts.
+\begin{enumerate}
+\item On any measure space $(X,\mu)$ let $F_n:X\to G$
+($n\in\mathbb N$) and $F:X\to G$, with $G$ a real normed space
+(including the underlying real space of a complex normed space).
+If every $F_n$ is a.e.\ strongly measurable, $b:X\to\mathbb R$
+is integrable, $\|F_n\|\le b$ a.e.\ for each $n$, and $F_n\to F$
+pointwise a.e., then $\int F_n\,d\mu\to\int F\,d\mu$ in $G$.
+Mathlib:
+\par\noindent{\small\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}}.
+For $h_n:X\to[0,\infty]$ measurable and pointwise nondecreasing,
+$\int^+\sup_n h_n\,d\mu=\sup_n\int^+ h_n\,d\mu$ by
+\mathlib{MeasureTheory.lintegral_iSup}. The same equality for an
+a.e.\ measurable, pointwise directed family with countable index
+set is \mathlib{MeasureTheory.lintegral_iSup_directed}.
+For a.e.\ measurable $h_n:X\to[0,\infty]$ with no monotonicity,
+$\int^+\liminf_n h_n\,d\mu\le\liminf_n\int^+ h_n\,d\mu$
+by \mathlib{MeasureTheory.lintegral_liminf_le'}.
+For a countable family of a.e.\ measurable nonnegative functions,
+the sum commutes with the extended integral by
+\mathlib{MeasureTheory.lintegral_tsum}.
+\item Let $(X,\mu)$ and $(Y,\nu)$ be measure spaces.
+If $\nu$ is $s$-finite (a countable sum of finite measures) and
+$h:X\times Y\to[0,\infty]$ is a.e.\ measurable for $\mu\otimes\nu$,
+then
+\[
+ \int^+ h\,d(\mu\otimes\nu)
+   =\int_X^+\left(\int_Y^+ h(x,y)\,d\nu(y)\right)d\mu(x)
+\]
+by \mathlib{MeasureTheory.lintegral_prod}. The inner integral is
+a.e.\ measurable in $x$ by
+\mathlib{AEMeasurable.lintegral_prod_right'}, and measurable
+if $h$ is measurable by \mathlib{Measurable.lintegral_prod_right'}.
+If $\mu$ is also $s$-finite the reversed order is given by
+\mathlib{MeasureTheory.lintegral_prod_symm}. In particular
+$\sigma$-finite measures meet these hypotheses by
+\mathlib{MeasureTheory.instSFiniteOfSigmaFinite}.
+If both measures are $s$-finite and $F:X\times Y\to G$ is Bochner
+integrable for the product into a real Banach space, the product
+and iterated integrals in both orders agree. Slices are integrable
+a.e.\ in the outer variable and their integrals are integrable in
+the outer variable. Mathlib:
+\mathlib{MeasureTheory.integral_prod},
+\mathlib{MeasureTheory.integral_prod_symm},
+\mathlib{MeasureTheory.Integrable.prod_right_ae},
+\mathlib{MeasureTheory.Integrable.prod_left_ae},
+\mathlib{MeasureTheory.Integrable.integral_prod_right},
+\mathlib{MeasureTheory.Integrable.integral_prod_left}.
+H\"older's estimate for the product of the norms of a.e.\ strongly
+measurable $L^p$ and $L^q$ representatives, including $(1,\infty)$
+and $(\infty,1)$, is proved in Lemma~\ref{st:xb-024:holder}.
+\item On any measure space $(X,\mu)$, let $E$ be a real or complex
+Banach space. For $p\in[1,\infty]$, the space of $\mu$-a.e.\
+classes of a.e.\ strongly measurable $E$-valued maps with finite
+$L^p$ norm is complete. For $p<\infty$ the norm is the
+$1/p$ power of $\int^+\|f\|^p\,d\mu$ and at $p=\infty$ it is
+the essential supremum of $\|f\|$. Mathlib:
+\mathlib{MeasureTheory.Lp.instCompleteSpace}.
+For a real or complex Hilbert target $E$, the $p=2$ space has
+inner product $\langle f,g\rangle=\int_X\langle f(x),g(x)\rangle_E\,d\mu(x)$,
+using the same slot convention on both sides. Mathlib:
+\mathlib{MeasureTheory.L2.innerProductSpace},
+\mathlib{MeasureTheory.L2.inner_def} with both pairs of slots swapped.
+\item For Banach spaces $E,G$ over the same field
+$\mathbb K\in\{\mathbb R,\mathbb C\}$ (using their real scalar
+structures for integration), let $L:E\to G$ be bounded and
+$\mathbb K$-linear. For Bochner integrable $F:X\to E$,
+$L\circ F$ is Bochner integrable and $\int LF=L(\int F)$.
+Mathlib: \mathlib{ContinuousLinearMap.integrable_comp},
+\mathlib{ContinuousLinearMap.integral_comp_comm}.
+When taking $E$ or $G$ to be a bounded operator space between
+Hilbert spaces, completeness for the operator norm follows from
+\mathlib{ContinuousLinearMap.instCompleteSpace} since the source
+is metrizable and the target complete.
+For a Bochner integrable map $F$ into a real Banach space,
+$\|\int F\|\le\int\|F\|$ by
+\mathlib{MeasureTheory.norm_integral_le_integral_norm}.
+For a real or complex Hilbert space $H$ and $\ell$ in its
+continuous $\mathbb K$-linear dual, the conjugate-linear isometric
+equivalence \mathlib{InnerProductSpace.toDual} takes $z$ to
+$y\mapsto\langle y,z\rangle$ in the first-slot convention
+(\mathlib{InnerProductSpace.toDual_apply_apply}). Hence there is
+a unique such $z$ representing $\ell$, with $\|z\|=\|\ell\|$.
+\item For $f:X\to E$ into a Banach space, the predicate
+\mathlib{MeasureTheory.AEStronglyMeasurable} means that there is
+a strongly measurable $g$ with $f=g$ a.e. The definition of
+\mathlib{MeasureTheory.StronglyMeasurable} supplies measurable simple
+maps converging to $g$ at every point. Thus these maps converge to
+$f$ a.e.\ on the same measure space. For finite-dimensional
+real or complex Hilbert $E$, Lemma~\ref{st:fm024-1:measure-limits}(1)
+gives measurable finite-valued approximants with norm bounded by
+$\|f\|$ a.e.\ For a finite list of convergences in $L^p$ on the same
+measure space, with a.e.\ strongly measurable Banach-valued representatives
+and possibly different targets and exponents $1\le p<\infty$,
+part (2) gives one strictly increasing subsequence with a.e.\
+pointwise convergence for every member of the list.
+\item For normed spaces over $\mathbb R$ or $\mathbb C$,
+a bounded linear map is its own Fr\'echet derivative by
+\mathlib{ContinuousLinearMap.hasFDerivAt}. At a common point of
+Fr\'echet differentiability, use \mathlib{HasFDerivAt.add} and
+\mathlib{HasFDerivAt.sub} for sums and differences. If $B$ is a
+curried bounded bilinear map, the derivative of $B(f,g)$ at $x$
+in the direction $v$ is
+$B(Df(x)v,g(x))+B(f(x),Dg(x)v)$ by
+\mathlib{ContinuousLinearMap.hasFDerivAt_of_bilinear}.
+For maps into a normed algebra use \mathlib{HasFDerivAt.mul'}
+for multiplication. For a composition use
+\mathlib{HasFDerivAt.comp} at $x$ for the inner map and at its
+value for the outer map.
+For $C^n$ maps on normed spaces, multiplication in a normed
+algebra and composition of compatible maps preserve $C^n$ by
+\mathlib{ContDiff.mul} and \mathlib{ContDiff.comp}.
+These derivative rules apply over the reals to complex targets
+and in particular to the real and imaginary parts of complex
+pairings, which are bounded real bilinear forms.
+\par
+For $a\le b$ and a real Banach target, if $f:\mathbb R\to E$
+is continuous on $[a,b]$, has derivative $v(t)$ at each
+$t\in(a,b)$ and $v$ is interval integrable, then
+$\int_a^b v=f(b)-f(a)$ by
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le}.
+With derivatives at all points of the unoriented closed interval
+the oriented formula for either order is
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt}.
+A derivative continuous on the closed interval is interval
+integrable by \mathlib{ContinuousOn.intervalIntegrable} for
+Lebesgue measure. If $f$ is differentiable at every point of
+a convex set $S\subset\mathbb R$ and $\|f'(t)\|\le K$ there,
+$K\ge0$, then it is $K$-Lipschitz on $S$ by
+\mathlib{Convex.lipschitzOnWith_of_nnNorm_deriv_le}.
+\par
+The real map $\theta=\operatorname{smoothTransition}$ is smooth,
+nondecreasing, valued in $[0,1]$, zero for $s\le0$ and one for
+$s\ge1$. Mathlib: \mathlib{Real.smoothTransition.contDiff},
+\mathlib{Real.smoothTransition.monotone},
+\mathlib{Real.smoothTransition.nonneg},
+\mathlib{Real.smoothTransition.le_one},
+\mathlib{Real.smoothTransition.zero_of_nonpos},
+\mathlib{Real.smoothTransition.one_of_one_le}.
+The derivative of the real exponential at any $x$ is $e^x$
+(\mathlib{Real.hasDerivAt_exp}). The derivative of the real
+logarithm at $x\ne0$ is $x^{-1}$ (\mathlib{Real.hasDerivAt_log}).
+The real square root is continuous, including at zero
+(\mathlib{Real.continuous_sqrt}).
+\item A bounded real- or complex-linear map extends along a dense
+linear isometry into its normed completion when the target is
+complete, with equal operator norm, by
+Lemma~\ref{st:fourier:background-completion}(a),(b). That lemma
+also gives the Hilbert completion for an inner-product norm.
+A bounded sesquilinear form into $\mathbb C$ extends to the
+Hilbert completion in both slots with the same product bound,
+by Lemma~\ref{st:xb-024:completion}.
+\item On the Euclidean plane the Borel Lebesgue measure of an
+open disk of centre $x$ and radius $R\in\mathbb R$ is
+$(\max\{R,0\})^2\pi$, viewed in $[0,\infty]$.
+Mathlib: \mathlib{EuclideanSpace.volume_ball_fin_two} on
+$\operatorname{EuclideanSpace}(\mathbb R,\operatorname{Fin}(2))$.
+For a Borel map $F:(0,\infty)\to[0,\infty]$ the planar radial
+formula $\int^+F(|x|)\,dx=2\pi\int_{(0,\infty)}^+ F(r)r\,dr$,
+with arbitrary value at $x=0$, is proved in
+Lemma~\ref{st:xb-024:radial-integral}.
+\end{enumerate}
+%% (items (7)-(13) not copied)
+\end{enumerate}
+\end{remark}
+
+%% CITED st:xb-024:holder | lemma "Integrated products of norms" | S024-01.tex lines 405-416 | below the main theorem: yes
+\begin{lemma}[Integrated products of norms]
+\citedlabel{st:xb-024:holder}
+Let $(X,\mu)$ be a measure space, $E,F$ normed spaces over $\mathbb R$
+or $\mathbb C$, and $f:X\to E$, $g:X\to F$ a.e.\ strongly measurable.
+For $p,q\in[1,\infty]$ with $1/p+1/q=1$, use $1/\infty=0$ and the
+$L^p$ norms for $\mu$, with essential supremum for the infinite
+exponent. If $\|f\|_{L^p}$ and $\|g\|_{L^q}$ are finite, then the
+real function $\|f(x)\|\|g(x)\|$ is integrable and
+\[
+ \int_X \|f(x)\|\|g(x)\|\,d\mu\le\|f\|_{L^p}\|g\|_{L^q}.
+\]
+\end{lemma}
+
+%% CITED st:fm024-1:gronwall | lemma "Integral Gronwall inequality" | S024-01.tex lines 1125-1131 | below the main theorem: yes
+\begin{lemma}[Integral Gronwall inequality]\citedlabel{st:fm024-1:gronwall}
+Let $a,b,c,d\in\mathbb R$ with $a\le b$ and $c,d\ge0$, and let
+$u:[a,b]\to[0,\infty)$ be Lebesgue measurable and bounded.
+If $u(t)\le c+d\int_a^t u(s)\,ds$ for every $t\in[a,b]$,
+where the integral uses Lebesgue measure, then
+$u(t)\le ce^{d(t-a)}$ for every $t\in[a,b]$.
+\end{lemma}
+
+%% CITED st:heat-a:calculus | lemma "Continuous calculus of a positive contraction" | S024-01.tex lines 1280-1318 | below the main theorem: yes
+\begin{lemma}[Continuous calculus of a positive contraction]\citedlabel{st:heat-a:calculus}
+Let $\mathcal H$ be a complex Hilbert space and $R\in B(\mathcal H)$ with
+\[
+ R^*=R,\qquad \langle Rx,x\rangle\ge0\quad(x\in\mathcal H),\qquad \|R\|\le1 .
+\]
+Then $\sigma(R)=\operatorname{spec}_{\mathbb R}(R)\subset[0,1]$.
+Using this inclusion, let $\rho_R f$ be the
+restriction of $f\in C([0,1];\mathbb R)$ to $\sigma(R)$ and put
+$f(R)=\Phi_R(\rho_R f)$, where $\Phi_R$ is the real calculus of
+Remark~\ref{st:heat-a:background}(\ref{bg:021:2}) for $R$ in
+$B(\mathcal H)$. For $f=f_1+if_2\in C([0,1];\mathbb C)$ with
+$f_1,f_2$ real, put $f(R)=f_1(R)+if_2(R)$. Use supremum norms
+on the continuous functions and the operator norm on $B(\mathcal H)$.
+The following assertions hold.
+\begin{enumerate}
+\item For $f,g\in C([0,1];\mathbb C)$ and $\lambda\in\mathbb C$,
+\begin{equation}
+\begin{gathered}
+ 1(R)=I,\qquad (r\mapsto r)(R)=R,\qquad (f+\lambda g)(R)=f(R)+\lambda g(R),\qquad (fg)(R)=f(R)g(R),\\
+ (\overline f)(R)=f(R)^*,\qquad \|f(R)\|\le\sup_{0\le r\le1}|f(r)| ;
+\end{gathered}
+ \citedlabel{sc:heat:bounded-calculus}
+\end{equation}
+in particular $f(R)g(R)=g(R)f(R)$.
+\item For $f,g\in C([0,1];\mathbb R)$ and $x\in\mathcal H$,
+$f(R)^*=f(R)$. If $f\ge0$ pointwise, then $\langle f(R)x,x\rangle\ge0$.
+If $f\le g$ pointwise, then
+$\langle f(R)x,x\rangle\le\langle g(R)x,x\rangle$.
+In particular $\langle f(R)x,x\rangle\le(\sup_{[0,1]}f)\|x\|^2$.
+\item If $f_n,f\in C([0,1];\mathbb C)$ and $f_n\to f$ uniformly,
+then $\|f_n(R)-f(R)\|\to0$.
+\item If $(X,\mu)$ is a measure space and $x\mapsto f_x$ is Bochner integrable from $X$ to $C([0,1];\mathbb R)$ with the supremum norm, then $x\mapsto f_x(R)$ is Bochner integrable in $B(\mathcal H)$,
+\[
+ \int_Xf_x(R)\,d\mu(x)=\Bigl(\int_Xf_x\,d\mu(x)\Bigr)(R),\qquad
+ \Bigl(\int_Xf_x\,d\mu(x)\Bigr)(r)=\int_Xf_x(r)\,d\mu(x)\quad(0\le r\le1),
+\]
+and $\int_X\langle f_x(R)y,z\rangle\,d\mu(x)=\langle(\int_Xf_x\,d\mu)(R)y,z\rangle$ for $y,z\in\mathcal H$.
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:heat-b:setting | definition "Setting and notation of this part" | S024-02.tex lines 2095-2165 | below the main theorem: yes
+\begin{definition}[Setting and notation of this part]
+\citedlabel{st:heat-b:setting}
+\begin{enumerate}
+\item[(1)] $P=\mathbb R^2$ carries a smooth Riemannian metric $\gamma$,
+and $C_\gamma\ge1$ is a comparison constant with
+\[
+ C_\gamma^{-1}|\xi|^2\le\gamma_x(\xi,\xi)\le C_\gamma|\xi|^2
+ \qquad(x\in P,\ \xi\in\mathbb R^2)
+\]
+(the uniformly comparable plane of Definition~\ref{st:heat-a:plane},
+using the identity chart). The metric distance is complete.  $\mu_\gamma$ is the Riemannian
+measure, $d\mu_\gamma=\rho_\gamma\,dx$, $\rho_\gamma=\sqrt{\det\gamma}$,
+so $C_\gamma^{-1}\le\rho_\gamma\le C_\gamma$ and $\mu_\gamma(P)=\infty$.
+\item[(2)] Fix a smooth real metric tensor bundle $E_{\mathbb R}$ of
+finite rank $m$ with a smooth metric connection. Take
+$\mathcal V=E_{\mathbb R}$ or $\mathcal V=E_{\mathbb R}\otimes\mathbb C$
+and take $\mathbb K=\mathbb R$ or $\mathbb K=\mathbb C$, respectively.
+Use the real connection or its complex-linear extension.
+Set $H=L^2(P,\mu_\gamma;\mathcal V)$, with the integrated inner
+product, linear in the first slot over $\mathbb K$.
+Use the connection energy and the domain $V$ of
+Definition~\ref{st:heat-a:plane} and Lemma~\ref{st:heat-a:form-domain}.
+In the real case these mean the restrictions to the fixed
+subspaces of fibrewise conjugation in the complex $H,V$.
+Thus $q(F,G)=\int\langle\nabla F,\nabla G\rangle_x\,d\mu_\gamma$ for
+$F,G\in V$, and $\|F\|_V^2=\|F\|^2+q(F,F)$.
+Write $\|\cdot\|$ for the Hilbert norm of $H$ and for the analogous norm
+of the covector-bundle Hilbert space in (5), as determined by the argument.
+\item[(3)] $R$, $D(A):=\operatorname{ran}R$ and $A(Rh):=h-Rh$ are the
+resolvent and the generator of Theorem~\ref{sc:heat:resolvent};
+$S_\tau:=f_\tau(R)$ with $f_\tau(r)=e^{-\tau(r^{-1}-1)}$ ($0<r\le1$),
+$f_\tau(0)=0$, and $S_0:=I$, is the heat semigroup of
+Theorem~\ref{sc:heat:semigroup}, restricted to real sections in the
+real case. The generator domain and range formula use $H$ over
+$\mathbb K$.
+\item[(4)] $C_\infty$ is the real vector space of continuous
+$g:[0,\infty)\to\mathbb R$ with a finite real limit
+$g(\infty):=\lim_{a\to\infty}g(a)$. Use
+$\|g\|_\infty:=\sup_{a\ge0}|g(a)|$, finite by boundedness near
+infinity and continuity on compact intervals.  For $g\in C_\infty$ put
+$\tilde g(r):=g(r^{-1}-1)$ ($0<r\le1$), $\tilde g(0):=g(\infty)$; then
+$\tilde g\in C([0,1];\mathbb R)$, $\|\tilde g\|_{C([0,1])}=\|g\|_\infty$,
+and $g(A):=\tilde g(R)$ uses the bounded calculus
+\eqref{sc:heat:bounded-calculus} on the complex Hilbert space,
+restricted to $H$ in the real case. The variable $a$ is
+$r^{-1}-1$ of Definition~\ref{st:heat-a:heat-def}.
+\item[(5)] $\mathcal V_1:=T^*P\otimes\mathcal V$ carries the connection
+induced by the Levi-Civita connection of $\gamma$ and $\nabla$.
+$\mathsf H_1:=L^2(P,\mu_\gamma;\mathcal V_1)$, $q_1,V_1,R_1,A_1,S^1_\tau$ and $g(A_1)$ are the objects (2)--(4)
+for $\mathcal V_1$.  For $F\in V$, $\nabla F\in \mathsf H_1$ and
+$\|\nabla F\|^2=q(F,F)$.  For $w\in V_1$,
+$\nabla^*w:=-\operatorname{tr}_\gamma\nabla w$, where
+$(\nabla w)(X,Y):=(\nabla_Xw)(Y)$ and the trace contracts $X$ with $Y$.
+\item[(6)] For $1\le p\le\infty$, $L^p:=L^p(P,\mu_\gamma;\mathcal V)$ with
+$\|F\|_p:=\||F|_x\|_{L^p(\mu_\gamma)}$, and $p'$ is the conjugate
+exponent, with $1'=\infty$ and $\infty'=1$.
+$S^{(p)}_\tau$ ($\tau\ge0$) is the $L^p$ realization of
+Theorem~\ref{sc:heat:Lp-contraction}, restricted to the real classes
+for $\mathbb K=\mathbb R$: for $p<\infty$ a strongly continuous
+contraction semigroup on $L^p$; for $p=\infty$ the contraction of
+$L^\infty$ with $\langle S^{(\infty)}_\tau F,G\rangle=\langle
+F,S^{(1)}_\tau G\rangle$ for $G\in L^1$, using the integrated fibre
+pairing between $L^\infty$ and $L^1$; in both cases
+$S^{(p)}_\tau F=S_\tau F$ for $F\in L^2\cap L^p$.
+\item[(7)] For $2\le p\le\infty$, put $C_p=C_\gamma^{2(1-2/p)}$ with $1/\infty=0$.
+The bound \eqref{sc:heat:smoothing} is
+$\|S_\tau F\|_p\le C_p\tau^{-(1/2-1/p)}\|F\|$ for $F\in H$, $\tau>0$; by
+Theorem~\ref{sc:heat:Bernstein} it depends only on $p$ and the metric and
+density comparability, i.e.\ on $p$ and $C_\gamma$.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:heat-b:resolutions | definition "Inhomogeneous heat resolution; families and mixed norms" | S024-04.tex lines 8-25 | below the main theorem: yes
+\begin{definition}[Inhomogeneous heat resolution; families and mixed norms]
+\citedlabel{st:heat-b:resolutions}
+Assume Definitions~\ref{st:heat-b:setting}, \ref{st:heat-b:bands} and
+\ref{st:heat-b:profiles}. For a family as in (2), choose $N$, $n$, and the cutoff $\chi$
+once, before the leaf parameter. Each $H_j$ acts on the Hilbert
+space $H$ of that leaf. Here $H$ is the ambient space and $H_j$
+is an operator, including at the index $j=0$.
+\begin{enumerate}
+\item[(1)] $H_0:=Q_{-1}$ and $H_{j+1}:=P_j$ ($j\ge0$), with symbols $h_0(a)=q_0(4a)$, $h_j(a)=p(4^{1-j}a)$ ($j\ge1$): $H_j=h_j(A)$, $\sum_{j=0}^JH_j=Q_{J-1}$, $\sum_{j\ge0}H_j=I$ strongly on $H$ over the coefficient field of the leaf bundle.
+\item[(2)] A measurable family consists of a Lebesgue measurable set $T\subset\mathbb R$, for each $t\in T$ a plane $(P,\gamma(t))$ and a bundle $\mathcal V(t)$ as in Definition~\ref{st:heat-b:setting}(1), (2) (use Definitions~\ref{st:heat-b:setting}, \ref{st:heat-b:bands},
+\ref{st:heat-b:profiles} and (1) on each leaf, with
+$H(t)$ the resulting Hilbert space, and $\Pi_k(t),H_j(t)$ the
+two operators on it), and a field $F$ with $F(t)\in H(t)$ such that $t\mapsto\|H_j(t)F(t)\|_{H(t)}$ and $t\mapsto\|\Pi_k(t)F(t)\|_{H(t)}$ ($j,k\ge0$) are Lebesgue measurable.  For fields $G(t)\in H(t)$ with $t\mapsto\|G(t)\|_{H(t)}$ measurable and $1\le p\le\infty$: $\|G\|_{L^p_tL^2_x}:=\bigl\|t\mapsto\|G(t)\|_{H(t)}\bigr\|_{L^p(T)}\in[0,\infty]$,
+using Lebesgue measure restricted to $T$ and the essential supremum
+for $p=\infty$. These quantities are zero if $T$ has measure zero,
+including the empty set.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:fm025-2:classical-weak | lemma "Classical partial derivatives as weak derivatives" | S025-02.tex lines 1652-1662 | below the main theorem: yes
+\begin{lemma}[Classical partial derivatives as weak derivatives]
+\citedlabel{st:fm025-2:classical-weak}
+Let $d\ge1$ and let $\Omega\subset\mathbb R^d$ be a
+product of nonempty open real intervals, allowing
+$\mathbb R$ as an interval. Let $V$ be a finite-dimensional
+real or complex inner-product space and $f\in C^1(\Omega;V)$.
+For each coordinate direction $a$, $f$ and its classical
+partial derivative $\partial_af$ are locally integrable
+and satisfy the weak derivative identity of
+Definition~\ref{st:fourier:conventions}(5).
+\end{lemma}
+
+%% CITED st:fd031-1:solution | definition "Trajectories on time intervals" | S031-01.tex lines 833-842 | below the main theorem: yes
+\begin{definition}[Trajectories on time intervals]
+\citedlabel{st:fd031-1:solution}
+Let $m\ge1$ be an integer, $U\subset\mathbb R\times\mathbb R^m$
+open, $V:U\to\mathbb R^m$, and $I\subset\mathbb R$ a nonempty
+interval. A solution for $V$ on $I$ is a continuous
+$z:I\to\mathbb R^m$ such that $(t,z(t))\in U$ for all $t\in I$.
+If $I$ has more than one point, it also satisfies
+$z'(t)=V(t,z(t))$ within $I$ for every $t\in I$, with one-sided
+derivatives at included endpoints.
+\end{definition}
+
+%% CITED st:fd031-1:cap-partials | lemma "Continuous partial derivatives at a time boundary" | S031-01.tex lines 1114-1125 | below the main theorem: yes
+\begin{lemma}[Continuous partial derivatives at a time boundary]
+\citedlabel{st:fd031-1:cap-partials}
+Let $m,d\ge1$ be integers, $J=[a,b]\subset\mathbb R$ with $a<b$,
+$W\subset\mathbb R^m$ open, $J^\circ=(a,b)$, and
+$f:J\times W\to\mathbb R^d$ continuous. Suppose each coordinate
+partial derivative on $J^\circ\times W$ has a continuous extension
+$p_i:J\times W\to\mathbb R^d$ for $i=0,\ldots,m$ (time is index
+$0$). Then $f$ has continuous Fr\'echet derivative within
+$J\times W$ given by $A(t,x)h=\sum_{i=0}^m h_i p_i(t,x)$ for
+$h\in\mathbb R^{m+1}$. In particular the coordinate partials are
+$p_i$, taking one-sided time derivatives at $a,b$.
+\end{lemma}
+
+%% CITED sc:optical:ODE-supplier | lemma "Dependence and continuation of ordinary trajectories" | S031-01.tex lines 1270-1339 | below the main theorem: yes
+\begin{lemma}[Dependence and continuation of ordinary trajectories]
+\citedlabel{sc:optical:ODE-supplier}
+Let $m\ge1$ be an integer, $U\subset\mathbb R\times\mathbb R^m$
+open and $V:U\to\mathbb R^m$. In (b), (d) and (e) assume that
+$V$ is smooth. Solutions are in the sense of
+Definition~\ref{st:fd031-1:solution}.
+Use the Euclidean vector norm and its induced derivative norms.
+\begin{enumerate}
+\item[(a)] (Integral inequality.) Let $t_1>0$, $A,K\ge0$ and
+$f,q\colon[0,t_1]\to\mathbb R$ be continuous and nonnegative.
+Use Lebesgue measure
+in the integrals and suppose
+\[
+ f(t)\leq A+\int_0^t\bigl(Kf(s)+q(s)\bigr)ds\qquad(0\le t\le t_1).
+\]
+Then $f(t)\le\bigl(A+\int_0^tq(s)\,ds\bigr)e^{Kt}$ for $0\le t\le t_1$.
+\item[(b)] (Lipschitz dependence.) Let $t_0\in\mathbb R$, $t_1>0$,
+$\epsilon\in\{1,-1\}$, and let $I_\epsilon$ be the closed interval
+with endpoints $t_0,t_0+\epsilon t_1$. Let $z_0\in\mathbb R^m$,
+$r\ge0$, and $\overline B=\overline B(z_0,r)$ with
+$Z=I_\epsilon\times\overline B\subset U$.
+Set $K=\max_Z|D_zV|$. If $z(\cdot,a),z(\cdot,b)$ are solutions on
+$I_\epsilon$ with $z(t_0,a)=a$, $z(t_0,b)=b$ and values in $\overline B$, then
+\begin{equation}
+ |z(t,a)-z(t,b)|\leq e^{K|t-t_0|}|a-b|\qquad(t\in I_\epsilon).
+ \citedlabel{sc:optical:ODE-Lipschitz}
+\end{equation}
+\item[(c)] (Dependence in a cylinder.) For this part let
+$k\in\{1,2,\ldots,\infty\}$, and assume only that $V$ is continuous
+on $U$ and that its spatial derivatives $D_z^jV$ exist and are
+continuous on $U$ for $1\le j\le k$ (every finite $j$ if $k=\infty$).
+Let $J_0=[t_-,t_+]$ with $t_-<t_+$, let $t_0\in J_0$, let
+$C\subset\mathbb R^m$ be compact and convex with $J_0\times C\subset U$,
+and let $W\subset\mathbb R^m$ be open. Assume each $a\in W$ has a
+solution $z(\cdot,a)$ on $J_0$ with $z(t_0,a)=a$ and values in $C$,
+and write $z:J_0\times W\to\mathbb R^m$ for the resulting family.
+Then $D_a^j z$ and $\partial_tD_a^j z$ exist and are continuous on
+$J_0\times W$ for $0\le j\le k$, with one-sided time derivatives at
+the endpoints. In particular $J(t,a)=D_a z(t,a)$ satisfies
+\[
+ \partial_tJ(t,a)=D_zV(t,z(t,a))\,J(t,a),\qquad J(t_0,a)=I .
+\]
+If $V$ is jointly $C^\ell$ on $U$, $\ell\in\{0,1,\ldots,\infty\}$,
+then $z$ is jointly $C^{\min(k,\ell+1)}$ on
+$(t_-,t_+)\times W$, with all ordered coordinate derivatives through that order existing
+and continuous up to the time endpoints, one-sided in time
+(use $\infty+1=\infty$).
+For an integer $d\ge1$, let $\Lambda_p\subset\mathbb R^d$ be open,
+$\overline B'\subset\Lambda_p$ a closed ball, and
+$V_p\in C^\infty(U\times\Lambda_p;\mathbb R^m)$. Use the above
+$J_0,C,W,t_0$. If for every $(a,\lambda)\in W\times\operatorname{int}\overline B'$
+there is a solution $z_p(\cdot,a,\lambda)$ on $J_0$ for the field
+$V_p(\cdot,\cdot,\lambda)$ with $z_p(t_0,a,\lambda)=a$ and
+values in $C$, the resulting family $z_p$ is jointly smooth
+in $(t,a,\lambda)$ on $(t_-,t_+)\times W\times\operatorname{int}\overline B'$,
+with all ordered coordinate derivatives continuous on the
+closed time slab and one-sided in time at the caps.
+\item[(d)] (Local in the initial point.) For every $(t_0,a_0)\in U$
+there are $\varepsilon,a'>0$ with
+$[t_0-\varepsilon,t_0+\varepsilon]\times\overline B(a_0,a')\subset U$.
+For each $a\in B(a_0,a'/2)$ there is a solution on
+$[t_0-\varepsilon,t_0+\varepsilon]$ with initial value $a$ at
+$t_0$ and values in $\overline B(a_0,a')$.
+\item[(e)] (Continuation.) Let $Q\subset U$ be compact. For
+finite $t_0<t_+$, every solution on $[t_0,t_+)$ with graph in $Q$
+extends to a solution on $[t_0,t_++\delta]$ for some $\delta>0$.
+For finite $t_-<t_0$, every solution on $(t_-,t_0]$ with graph
+in $Q$ extends to a solution on $[t_--\delta,t_0]$ for some $\delta>0$.
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:coarea:background (cited here through its labels bg:029:3, st:coarea:bg-inverse, st:coarea:bg-spherical-compactness, st:coarea:bg-spherical-calculus) | remark "Background results" | S032-01.tex lines 11-245 | below the main theorem: yes | ONLY the cited items (3), (5), (6), (7) of 12 are copied
+\begin{remark}[Background results]\citedlabel{st:coarea:background}
+\begin{enumerate}
+%% (items (1)-(2) not copied)
+%% item (3):
+\item\citedlabel{bg:029:3}
+Let $X,Y$ be measurable spaces, let $\mu,\nu$ be measures on
+$X,Y$ and use the product measurable structure. An $s$-finite
+measure is a countable sum of finite measures
+(\mathlib{MeasureTheory.SFinite}). Every $\sigma$-finite measure
+is $s$-finite (\mathlib{MeasureTheory.instSFiniteOfSigmaFinite}).
+For a measurable $f:X\times Y\to[0,\infty]$ the section integral
+$x\mapsto\int_Y f(x,y)\,d\nu(y)$ is measurable when $\nu$ is
+$s$-finite, by \mathlib{Measurable.lintegral_prod_right'}.
+The section integral with $y$ as parameter is measurable when $\mu$
+is $s$-finite, by \mathlib{Measurable.lintegral_prod_left'}.
+For $f$ a.e.\ measurable for $\mu\times\nu$ and $\nu$ $s$-finite,
+\[
+ \int_{X\times Y} f\,d(\mu\times\nu)
+    =\int_X\int_Y f(x,y)\,d\nu(y)\,d\mu(x)
+\]
+by \mathlib{MeasureTheory.lintegral_prod}. If $\mu$ is also $s$-finite,
+the same product integral equals the iterated integral with $y$ outer
+by \mathlib{MeasureTheory.lintegral_prod_symm}. All integrals in this
+item are extended nonnegative integrals.
+%% (item (4) not copied)
+%% item (5):
+\item\citedlabel{st:coarea:bg-inverse}
+The mathlib regularity orders are the natural orders, $\infty$
+for smoothness and $\omega$ for analyticity.
+Let $E,F$ be normed spaces over $\mathbb R$ or $\mathbb C$, with
+$E$ complete. For a total map $\Phi:E\to F$ of class $C^k$ at $p$,
+$k\ne0$, with Fr\'echet derivative given by a continuous linear
+equivalence $E\simeq F$, the construction
+\mathlib{ContDiffAt.toOpenPartialHomeomorph} gives an open partial
+homeomorphism. Its forward map is $\Phi$ and its source contains
+$p$, by \mathlib{ContDiffAt.toOpenPartialHomeomorph_coe} and
+\par\noindent\mathlib{ContDiffAt.mem_toOpenPartialHomeomorph_source}.
+Its local inverse is $C^k$ at $\Phi(p)$ by
+\mathlib{ContDiffAt.to_localInverse}. The open-neighbourhood
+$C^k$ diffeomorphism for a $C^k$ map on an open Euclidean domain,
+$1\le k\le\infty$, is proved in Lemma~\ref{st:xb-032:open-inverse}.
+%% item (6):
+\item\citedlabel{st:coarea:bg-spherical-compactness}
+Closed bounded sets in a proper metric space are compact by
+\par\noindent\mathlib{Metric.isCompact_of_isClosed_isBounded}.
+Finite-dimensional real normed spaces are proper by
+\mathlib{FiniteDimensional.proper}. A real function continuous on
+a nonempty compact set attains its maximum and minimum on it by
+\mathlib{IsCompact.exists_isMaxOn} and \mathlib{IsCompact.exists_isMinOn}.
+For a finite index set $I$ and $a,b\in\mathbb R^I$ in the product
+coordinate model, both the order interval $[a,b]$ and the box
+$\prod_{i\in I}(a_i,b_i)$ have volume
+$\prod_{i\in I}\operatorname{ofReal}(b_i-a_i)$, by
+\mathlib{Real.volume_Icc_pi} and \mathlib{Real.volume_pi_Ioo}.
+The coordinate equivalence from the Euclidean norm model to
+$\mathbb R^I$ with this product measure is measure preserving by
+\mathlib{PiLp.volume_preserving_ofLp}. In the opposite direction
+use \mathlib{PiLp.volume_preserving_toLp}.
+The volume on the product of two measure spaces with their volume
+measures is their product measure by
+\mathlib{MeasureTheory.Measure.volume_eq_prod}.
+The identification with concatenated Euclidean coordinates is proved
+in Lemma~\ref{st:xb-032:coordinate-volume}, including zero-dimensional
+factors. The same lemma gives null singletons in positive dimension,
+finite volume of bounded Borel sets and positive volume of nonempty
+open sets. A continuous map from a topological measurable space
+with measurable open sets to a space with its Borel structure is
+measurable by \mathlib{Continuous.measurable}.
+The induced measurable structure on a subspace of a Borel space
+is its Borel structure by \mathlib{Subtype.borelSpace}.
+Measurable maps on a measurable subspace extend measurably by a
+constant by Lemma~\ref{st:xb-032:constant-extension}.
+%% item (7):
+\item\citedlabel{st:coarea:bg-spherical-calculus}
+For maps of real normed spaces, the derivative of $g\circ f$
+at $x$ is $Dg(f(x))\circ Df(x)$ when the respective Fr\'echet
+derivatives at $f(x)$ and $x$ exist
+(\mathlib{HasFDerivAt.comp}). For a bounded bilinear map $B:E\times F\to G$
+of real normed spaces, its derivative at $(u,v)$ sends $(h,k)$
+to $B(u,k)+B(h,v)$, by \mathlib{IsBoundedBilinearMap.hasFDerivAt}
+and \mathlib{IsBoundedBilinearMap.deriv_apply}. For differentiable
+maps $f,g$ with a common source, combine
+\mathlib{HasFDerivAt.prodMk} with the chain rule to differentiate
+$x\mapsto B(f(x),g(x))$:
+\[
+ h\longmapsto B(f(x),Dg(x)h)+B(Df(x)h,g(x)).
+\]
+The composition of total $C^k$ maps is $C^k$ by \mathlib{ContDiff.comp}.
+On domains $S,T$ the composition is $C^k$ on $S$ if the inner map
+is $C^k$ on $S$ and maps it into $T$, and the outer map is $C^k$
+on $T$ (\mathlib{ContDiffOn.comp}). Sums of $C^k$ maps into a normed
+space and products into a real normed algebra are $C^k$ on the
+common domain by \mathlib{ContDiffOn.add} and \mathlib{ContDiffOn.mul}.
+For real $\alpha$ use mathlib's real power \mathlib{Real.rpow},
+which agrees with $\exp(\alpha\log t)$ for $t>0$. The map
+$t\mapsto t^\alpha$ is $C^k$ at every $t\ne0$ by
+\mathlib{Real.contDiffAt_rpow_const_of_ne}. Its derivative is
+$\alpha t^{\alpha-1}$ at $t\ne0$ or when $\alpha\ge1$ by
+\mathlib{Real.hasDerivAt_rpow_const}.
+The closed interval rule with a continuous within-interval derivative
+and the real mean-value consequences used below are in
+Lemma~\ref{st:xb-032:interval-calculus}.
+For square real matrices on a finite index set use
+\mathlib{Matrix.det_mul} and \mathlib{Matrix.det_transpose}.
+Linearity in a specified column is
+\mathlib{Matrix.det_updateCol_add} and \mathlib{Matrix.det_updateCol_smul}.
+A real symmetric matrix with strictly positive quadratic form on
+nonzero vectors has positive determinant by \mathlib{Matrix.PosDef.det_pos}.
+The mixed real--complex Euclidean dot-product bound is proved in
+Lemma~\ref{st:xb-032:mixed-dot}.
+%% (items (8)-(12) not copied)
+\end{enumerate}
+\end{remark}
+
+%% CITED st:xb-032:open-inverse | lemma "Local diffeomorphism on an open Euclidean domain" | S032-01.tex lines 256-264 | below the main theorem: yes
+\begin{lemma}[Local diffeomorphism on an open Euclidean domain]
+\citedlabel{st:xb-032:open-inverse}
+Let $m\in\mathbb N$, $O\subset\mathbb R^m$ be open, $p\in O$,
+and $\Psi:O\to\mathbb R^m$ be $C^k$, where $k$ is a positive integer
+or $\infty$. If $D\Psi(p)$ is invertible, there are open sets
+$U\subset O$ and $V\subset\mathbb R^m$ with $p\in U$ and
+$\Psi(p)\in V$ such that $\Psi|_U$ is a $C^k$ diffeomorphism
+onto $V$.
+\end{lemma}
+
+%% CITED st:xb-032:coordinate-volume | lemma "Euclidean volume in split coordinates" | S032-01.tex lines 319-331 | below the main theorem: yes
+\begin{lemma}[Euclidean volume in split coordinates]
+\citedlabel{st:xb-032:coordinate-volume}
+For finite index sets $I,J$ write $E_I$ and $E_J$ for their real
+Euclidean coordinate spaces and $\lambda_I,\lambda_J$ for Borel
+Lebesgue volume. Splitting the coordinates of $E_{I\sqcup J}$
+identifies its volume with $\lambda_I\times\lambda_J$. For Borel
+$S\subset E_I$ and $T\subset E_J$, restriction to $S\times T$ in
+these coordinates gives $\lambda_I|_S\times\lambda_J|_T$.
+For an empty index set the volume is unit mass on the sole point.
+In every positive dimension singletons have volume zero. In
+every dimension bounded Borel sets have finite volume. Every
+nonempty open set contains an open coordinate box with positive volume.
+\end{lemma}
+
+%% CITED st:xb-032:interval-calculus | lemma "Calculus on a closed interval" | S032-01.tex lines 398-417 | below the main theorem: yes
+\begin{lemma}[Calculus on a closed interval]
+\citedlabel{st:xb-032:interval-calculus}
+Let $a\le b$ be real.
+\begin{enumerate}
+\item[(i)] Let $F$ be a real Banach space, let
+$f,D:[a,b]\to F$ be continuous, and suppose that at each
+$a<x<b$ the derivative of $f$ within $[a,b]$ is $D(x)$.
+The same hypotheses may instead supply the derivative within
+$(x,\infty)$ at each interior $x$ for a total extension of $f$.
+Then $\int_a^b D(r)\,dr=f(b)-f(a)$ with the Bochner interval
+integral for Lebesgue measure. In the reverse orientation
+$\int_b^a D(r)\,dr=f(a)-f(b)$.
+\item[(ii)] If $a<b$ and $f:[a,b]\to\mathbb R$ is continuous
+and differentiable on $(a,b)$, some $c\in(a,b)$ satisfies
+$f(b)-f(a)=(b-a)f'(c)$. In particular, if the derivative is
+zero on $(a,b)$ then $f$ is constant on $[a,b]$, also when
+$a=b$. For complex $f$ with zero derivative the same constancy
+holds.
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:fm032-1:compact-parameter | lemma "Differentiation on a compact integration set" | S032-01.tex lines 546-556 | below the main theorem: yes
+\begin{lemma}[Differentiation on a compact integration set]
+\citedlabel{st:fm032-1:compact-parameter}
+Let $I\subset\mathbb R$ be an interval, $K\subset\mathbb R^d$ compact,
+and let $f,D:I\times K\to\mathbb C$ be continuous. At each $r\in I$
+which is an accumulation point of $I$, suppose the derivative of
+$f(\cdot,y)$ within $I$ at $r$ is $D(r,y)$ for all $y\in K$.
+Then $A(r)=\int_K f(r,y)\,dy$ and $B(r)=\int_K D(r,y)\,dy$ are
+continuous, and $A$ has derivative $B$ within $I$ at each accumulation
+point of $I$. If $I$ is empty or a singleton the derivative assertion
+imposes no condition.
+\end{lemma}
+
+%% CITED sc:coarea:volume | proposition "Riemannian and absolute Lorentzian volume densities" | S032-01.tex lines 866-881 | below the main theorem: yes
+\begin{proposition}[Riemannian and absolute Lorentzian volume densities]
+\citedlabel{sc:coarea:volume}
+Let $M$ be a smooth manifold of dimension $m$ with a metric $g$, and $\rho_x$ as in Lemma~\ref{st:coarea:overlap}.
+\begin{enumerate}
+\item[(i)] There is exactly one Borel measure $\mu_g$ on $M$ such that for every chart $(U,x)$ and every Borel set $A\subset U$
+\begin{equation}\citedlabel{st:coarea:chart-measure}
+ \mu_g(A)=\int_{x(A)}\rho_x(\xi)\,d\xi ,\qquad\text{in short}\qquad d\mu_g=\sqrt{|\det(g_{ij})|}\,dx .
+\end{equation}
+\item[(ii)] For every chart $(U,x)$ and every Borel $F\colon M\to[0,\infty]$ with $F=0$ outside $U$: $\int_MF\,d\mu_g=\int_{x(U)}F(x^{-1}(\xi))\rho_x(\xi)\,d\xi$. If $(U_j,x_j)_{j\ge1}$ are charts with $\bigcup_jU_j=M$ and $E_j=U_j\setminus\bigcup_{i<j}U_i$, then $\int_MF\,d\mu_g=\sum_j\int_{x_j(E_j)}F(x_j^{-1}(\xi))\rho_{x_j}(\xi)\,d\xi$ for every Borel $F\ge0$.
+\item[(iii)] $\mu_g(K)<\infty$ for every compact $K\subset M$, and $\mu_g$ is $\sigma$-finite.
+\item[(iv)] If $M=\mathbb R^m$ with the identity chart and $g_{ij}=\delta_{ij}$, then $\mu_g$ is Lebesgue measure.
+\item[(v)] Let $S\subset M$ be an embedded submanifold of dimension $k\ge1$ such that $g_S$ (Definition~\ref{st:coarea:conventions}~(C2)) is nondegenerate at every point of $S$; this holds if $g$ is Riemannian. Then (i)--(iii) hold for $(S,g_S)$. Its measure $\mu_S=\mu_{g_S}$ can be pushed forward to $M$ by
+the continuous inclusion, giving $A\mapsto\mu_S(A\cap S)$
+for Borel $A\subset M$. The empty submanifold has the zero measure.
+\end{enumerate}
+\end{proposition}
+
+%% CITED PI:defLP | definition "Geometric Littlewood--Paley projections" | S068-01.tex lines 861-912 | below the main theorem: yes
+\begin{definition}[Geometric Littlewood--Paley projections]\citedlabel{PI:defLP}
+Choose $N=64$ and one real $\mathsf n\in C^\infty_c((1,2))$
+with $\int_0^\infty\mathsf n(\tau)\,d\tau=1$ and Laurent moments
+$\int_0^\infty\tau^k\mathsf n(\tau)\,d\tau=0$ for all integers
+$0<|k|\le N$. Existence is Lemma~\ref{st:heat-b:profile-existence}
+at $N=64\ge2$. For a leaf family choose this pair before the leaf
+parameter and use it throughout, including the profile of (A7)
+when that field is used. On a comparable plane of
+Definition~\ref{st:fm068-1:leaf}, fix a coefficient field and
+$m_0\in\mathbb N_0$ as tensor order and use $U(\tau)$ of
+Definition~\ref{st:PI-LP:heat} on $\mathcal H_{m_0}$. All profile
+integrals use Lebesgue measure on $(0,\infty)$ and the profiles
+are extended by zero to that interval. Put
+\[
+m(\tau)=\mathsf n(\tau)-\tfrac14\mathsf n(\tau/4),\quad
+m_j(\tau)=4^jm(4^j\tau),\quad \mathsf n_j(\tau)=4^j\mathsf n(4^j\tau)
+\qquad(j\in\mathbb Z).
+\]
+These data instantiate Definition~\ref{st:heat-b:profiles} with
+$n=\mathsf n$ and $N=64$, using the connection calculus over the
+chosen field, including the real restrictions when applicable.
+Lemma~\ref{st:heat-b:moments}(a) gives $m=\mathsf n-\frac14\mathsf n(\cdot/4)
+\in C^\infty_c((1,8))$ and $m_j=\mathsf n_j-\mathsf n_{j-1}$, as well as
+\begin{equation}\citedlabel{PI:eq:moments}
+\int_0^\infty \tau^{k_1}\partial_\tau^{k_2} m(\tau)d\tau=0
+\qquad(k_1\in\mathbb Z,\ k_2\in\mathbb N_0,\ |k_1|+k_2\le N).
+\end{equation}
+For $F\in\mathcal H_{m_0}$ and $j\in\mathbb Z$ set
+\begin{equation}\citedlabel{PI:eq:LP}
+ P_jF=\int_0^\infty m_j(\tau)U(\tau)F\,d\tau.
+\end{equation}
+For an integer $k$ set $P_{\le k}F=\int_0^\infty\mathsf n_k(\tau)U(\tau)F\,d\tau$, $P_{<k}=P_{\le k-1}$, $P_{>k}=I-P_{\le k}$ and $P_{\ge k}=I-P_{<k}$; $I$ here denotes the identity operator. For a finite interval $J\subset\mathbb Z$ set $P_J=\sum_{j\in J}P_j$ (zero for the empty interval). For $J=\{j:j\le k\}$ or $J=\{j:j\ge k\}$ use $P_J=P_{\le k}$ or $P_{\ge k}$ respectively. These are integrals in $\mathcal H_{m_0}$ after application to an input. For $\rho\in C^\infty_c((1,8);\mathbb R)$ set $\rho_j(\tau)=4^j\rho(4^j\tau)$ and $P^\rho_jF=\int_0^\infty\rho_j(\tau)U(\tau)F\,d\tau$, so $P^m_j=P_j$.
+
+On leaf $L^p$, for $1\le p<\infty$ use the Bochner integrals
+of $\rho_j(\tau)S^{(p)}_\tau F$ for each of the real compact
+profiles $\rho,\mathsf n,m$. Here $S^{(p)}_\tau$ is from
+Definition~\ref{st:heat-b:setting}(6), and
+Lemma~\ref{st:heat-b:profile-operators}(b) gives integrability on
+$(0,\infty)$ and agreement on $L^2\cap L^p$.
+On $L^\infty$, for each such profile $\rho$ use
+\[
+ \langle P^{\rho,(\infty)}_j F,G\rangle
+ =\int_0^\infty\rho_j(\tau)\langle F,S^{(1)}_\tau G\rangle\,d\tau
+ \qquad(G\in L^1).
+\]
+The integrated fibre pairing uses $\mu$ and is linear in
+$F$. Part (b) gives the unique $L^\infty$ class and its agreement
+on $L^2\cap L^\infty$. Use the same finite sums and differences
+for intervals in $L^p$, with the identity on the corresponding
+$L^p$ space. On a family of comparable leaves these operators
+act on each specified section in their domain.
+\end{definition}
+
+%% CITED PI:def:Hs | definition "Sobolev spaces on a leaf" | S068-01.tex lines 1073-1100 | below the main theorem: yes
+\begin{definition}[Sobolev spaces on a leaf]\citedlabel{PI:def:Hs}
+Fix a comparable plane, a tensor order and a coefficient field of Definition~\ref{st:fm068-1:leaf}, and the profile of Definition~\ref{PI:defLP}. For $b\in\mathbb R$ and $F\in\mathcal H_m$ use the extended square norm
+\[
+ \|F\|_{H^b(P)}^2=\|P_{<0}F\|_{L^2}^2
+       +\sum_{j\ge0}2^{2jb}\|P_jF\|_{L^2}^2\in[0,\infty],
+\]
+where the nonnegative sum uses counting measure. For $b\ge0$
+take $H^b(P)$ to be the subspace of $\mathcal H_m$ on which
+this norm is finite. For $b<0$ take the completion of $\mathcal H_m$
+in this norm. On the completion use the same formula, with each
+fixed block extended continuously into $\mathcal H_m$.
+
+This defines the norm on a fixed leaf. For a family of comparable
+leaves indexed by $s\in[-2,2]$, with the common profile and
+measurable leaf norm, the mixed norm for $1\le q<\infty$ is
+the Lebesgue $L^q((-2,2),ds)$ norm of $s\mapsto\|F(s)\|_{H^b(P_s)}$.
+For a family specified on every leaf, the closed-strip trace
+convention in this section is
+\[
+ \|F\|_{L^\infty_uH^b(P_u)}
+   =\sup_{s\in[-2,2]}\|F(s)\|_{H^b(P_s)} .
+\]
+One can also use the fixed-leaf norm with the Lebesgue mixed
+norm $\operatorname*{ess\,sup}_{s\in(-2,2)}\|F(s)\|_{H^b(P_s)}$
+for a family specified a.e.\ with measurable leaf norm. In a
+statement using that mixed norm, equality of families a.e.\ in
+leaf time suffices.
+\end{definition}

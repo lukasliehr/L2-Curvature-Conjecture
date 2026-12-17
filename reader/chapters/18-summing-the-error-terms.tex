@@ -1,0 +1,584 @@
+\clearpage
+
+\section*{18. Summing the error terms}
+
+\markboth{Signed angular estimate and optical preparation}{Summing the error terms}
+
+% st:ff136-1:background  S136-05g-weights.tex  8--117
+
+\setcounter{section}{107}\setcounter{theorem}{68}\setcounter{equation}{0}
+
+\begin{remark}[Background results for the signed sum]
+\label{st:ff136-1:background}
+\raggedright
+In (1)--(4) use Borel measures and real or complex functions,
+with modulus as the complex norm.
+\begin{enumerate}
+\item[(1)] For a complex $L^2(\mu)$ class its function coercion
+is strongly measurable and belongs to $\mathrm{MemLp}(\cdot,2,\mu)$
+by \mathlib{MeasureTheory.Lp.stronglyMeasurable} and
+\mathlib{MeasureTheory.Lp.memLp}. Strong measurability implies
+measurability here by
+\mathlib{MeasureTheory.StronglyMeasurable.measurable}.
+Cutting a measurable function to zero outside a measurable set
+preserves measurability by \mathlib{Measurable.indicator}.
+For real or complex functions, measurability gives a.e.\ strong
+measurability by \mathlib{Measurable.aestronglyMeasurable}
+(the targets are second countable metric spaces).
+Membership passes to a.e.\ equal functions by
+\mathlib{MeasureTheory.MemLp.ae_eq} and to restricted measures by
+\mathlib{MeasureTheory.MemLp.restrict}. Converting a square
+integrable function to its class and back recovers it a.e.\ by
+\mathlib{MeasureTheory.MemLp.coeFn_toLp}. For an a.e.\ strongly
+measurable function, membership at exponent two is equivalent to
+integrability of its squared norm by
+\newline{\small\mathlib{MeasureTheory.memLp_two_iff_integrable_sq_norm}}.
+\item[(2)] For complex $L^2$ classes the mathlib inner product
+integrates the pointwise inner product of their coercions, which is
+integrable by \mathlib{MeasureTheory.L2.integrable_inner}
+and \mathlib{MeasureTheory.L2.inner_def}. On scalars it is
+$(z,w)\mapsto w\overline z$ by \mathlib{RCLike.inner_apply}.
+Its real part is symmetric by \mathlib{inner_re_symm} and on
+the diagonal equals the squared norm by
+\mathlib{inner_self_eq_norm_sq}, both on scalars and on $L^2$.
+For integrable complex functions real part commutes with integration
+by \mathlib{integral_re}. A.e.\ equal functions have equal integrals
+by \mathlib{MeasureTheory.integral_congr_ae}, and integrability
+passes across this equality by \mathlib{MeasureTheory.Integrable.congr}.
+\item[(3)] An a.e.\ strongly measurable function with norm bounded
+a.e.\ by an integrable real function is integrable by
+\mathlib{MeasureTheory.Integrable.mono'}.
+A nonnegative real function has nonnegative integral by
+\mathlib{MeasureTheory.integral_nonneg}. Integrable real or complex
+functions are closed under addition, and integration distributes over
+addition and finite sums of integrable functions by
+\mathlib{MeasureTheory.Integrable.add},
+\mathlib{MeasureTheory.integral_add} and
+\mathlib{MeasureTheory.integral_finsetSum}.
+\item[(4)] A $\sigma$-finite measure is s-finite, and restriction,
+products of two s-finite measures and weighting by a nonnegative
+density preserve s-finiteness by
+the instances for a sigma-finite measure and a restriction in
+\mathlib{Mathlib.MeasureTheory.Measure.Typeclasses.SFinite}
+(lines 191 and 76 of the fixed revision),
+\mathlib{MeasureTheory.Measure.prod.instSFinite} and
+\mathlib{MeasureTheory.Measure.withDensity.instSFinite}.
+For two s-finite measures and a Bochner integrable complex function
+on their product, the integral equals either iterated integral by
+\mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm}. The inner integral
+is zero on nonintegrable sections by
+\mathlib{MeasureTheory.integral_undef}.
+\item[(5)] For real sums over finite types, reindexing along an
+equivalence preserves the sum when corresponding values agree
+(\mathlib{Fintype.sum_equiv}). On a product one sums over the
+second factor first (\mathlib{Fintype.sum_prod_type}), and over
+Booleans one adds the true value to the false value
+(\mathlib{Fintype.sum_bool}). Finite real sums preserve termwise
+inequalities and distribute over addition and multiplication by
+a common factor on either side by \mathlib{Finset.sum_le_sum},
+\mathlib{Finset.sum_add_distrib}, \mathlib{Finset.mul_sum} and
+\mathlib{Finset.sum_mul}.
+\item[(6)] For the Borel spaces $\mathbb R^3,\mathbb R,\mathbb C$
+and the unit sphere with its subtype structure, use the following
+measurability rules. Singletons, real closed intervals, intersections
+of two measurable sets and preimages under measurable maps are
+measurable by \mathlib{MeasurableSet.singleton},
+\mathlib{measurableSet_Icc}, \mathlib{MeasurableSet.inter} and
+\mathlib{measurableSet_preimage}. The identity, constant maps,
+selection between two measurable functions by a measurable predicate
+and composition are measurable by \mathlib{measurable_id},
+\mathlib{measurable_const}, \mathlib{Measurable.ite} and
+\mathlib{Measurable.comp}. Norms, real inversion, multiplication
+of real functions and multiplication of vectors by real scalars
+preserve measurability by \mathlib{Measurable.norm},
+\mathlib{Measurable.inv}, \mathlib{Measurable.mul} and
+\mathlib{Measurable.smul}, using the Borel instances for the
+continuous operations and inversion continuous off zero.
+A measurable vector map with unit length lifts measurably to
+the sphere by \mathlib{Measurable.subtype_mk}.
+\item[(7)] In real Euclidean space, closed balls are compact by
+\mathlib{FiniteDimensional.proper_real} and
+\mathlib{ProperSpace.isCompact_closedBall}. A vector has positive
+norm iff it is nonzero, $\|a v\|=|a|\|v\|$ for $a\in\mathbb R$,
+and $\|v-w\|=\|w-v\|$ by \mathlib{norm_pos_iff},
+\mathlib{norm_smul}, \mathlib{Real.norm_eq_abs} and
+\mathlib{norm_sub_rev}. For $a\ge0$, $|a|=a$ and
+$(\sqrt a)^2=a$ by \mathlib{abs_of_nonneg} and
+\mathlib{Real.sq_sqrt}.
+\item[(8)] For $z,w\in\mathbb C$, $|z\pm w|\le|z|+|w|$,
+$\operatorname{Re}(z+w)=\operatorname{Re}z+\operatorname{Re}w$
+and $\operatorname{Re}z\le |z|$ by \mathlib{norm_add_le},
+\mathlib{norm_sub_le}, \mathlib{Complex.add_re} and
+\mathlib{Complex.re_le_norm}. For real $a,b$, $|a|\le b$
+implies $a\le b$ by \mathlib{le_of_abs_le}. For $x\ge1$ and
+$a\le b$ real, $0\le x^a\le x^b$ and $x^0=1$ by
+\mathlib{Real.rpow_nonneg}, \mathlib{Real.rpow_le_rpow_of_exponent_le}
+and \mathlib{Real.rpow_zero}.
+\end{enumerate}
+\end{remark}
+\uses{The mathlib declarations specified in (1)--(8).}
+
+% st:ff136-1:test  S136-05g-weights.tex  119--173
+
+\setcounter{section}{107}\setcounter{theorem}{69}\setcounter{equation}{0}
+
+\begin{definition}[A signed test and its two orders]
+\label{st:ff136-1:test}
+Fix the choices and thresholds of
+Definitions~\ref{st:zp-s136:signed-prefix} and
+\ref{st:p1-pullback:domain}. A test consists of an element of
+the latter uniform domain and a finite complex Borel representative
+$h:\mathbb R^3\to\mathbb C$ of its spectral class $h_0$, zero off
+\[
+ A_\Omega=\{\xi\in\mathcal A_\Lambda:\xi/|\xi|\in\Omega\}.
+\]
+Thus the prefix has $0<\eta\le\eta_0$, either sign and one common
+increasing-time phase $u$ in both slots. Use its $p,j\in\mathbb N_0$,
+$\Lambda=2^j$, cell $\Omega$, $e=\eta\kappa^p$, cap weights and
+masses $\eta_\nu,\gamma_\nu$, $a=b^{-1}$, $f=\chi_0\tau(b-1)^p$
+and cap fields $V_\nu$ formed with $h$. Use Euclidean volume
+$d\xi$ and put $\mathcal E=e^2\|h_0\|_{L^2(d\xi)}^2$.
+Let $\mathcal P$ be the finite set of unordered separated pairs of
+the signed prefix, $\mathcal D$ the set of both orders. For
+$o=(\nu,\nu')\in\mathcal D$ put $\bar o=(\nu',\nu)$ and
+\[
+ r_o=\sqrt\Lambda|\nu-\nu'|,\qquad E_o=e^2\gamma_\nu\gamma_{\nu'},
+ \qquad W_o=E_o(\mathcal R_j+\mathcal K_j)(r_o)
+\]
+using Definition~\ref{st:aggregation:master}. Use the slab, slices,
+$F,G,s,q,U,V,\Phi,c_+,C$ and ordered integrals $I_o,I_{o,t}$ of
+Lemma~\ref{st:p1-adjoint:identity}. In detail, integrate
+\[
+ e^{i\Phi}D\,\eta_\nu(\omega)h(\xi)
+                   \eta_{\nu'}(\omega')\overline{h(\xi')}
+\]
+first over the annular cap product $Y_o=\mathcal A_\nu\times
+\mathcal A_{\nu'}$ for restricted $d\xi\,d\xi'$, then for
+$dV=n\,dt\,d\mu_t$ or $d\mu_t$ respectively. Use zero on
+nonintegrable inner sections. For a Borel complex symbol $D$
+on the corresponding product the notation denotes the total
+Bochner integral, with absolute integrability to be proved
+for each use. Primes refer to the second frequency and angle in the
+current order, and all field derivatives hold the angles fixed.
+Write
+\[
+ \begin{gathered}
+ d'=k(N',N')-N'(\log n),\qquad H=\tau'-d'-2L'q/q,\\
+ Z_o=I_o[c_+F\,U(G)],\qquad X_o=I_o[C(VF)U(G)] .
+ \end{gathered}
+\]
+For Borel functions $v,w:\mathcal M\to\mathbb C$ on the slab use
+$\langle v,w\rangle_1=\int v\overline w\,dV$, with the same
+integrability convention. On $L^2(dV;\mathbb C)$ the argument
+order in the mathlib inner product is $w,v$.
+\end{definition}
+\uses{Definitions~\ref{st:zp-s136:signed-prefix},
+\ref{st:p1-pullback:domain}, \ref{st:aggregation:caps} and
+\ref{st:aggregation:master} (domain, caps and weights),
+Lemma~\ref{st:p1-adjoint:identity} (ordered notation),
+Remark~\ref{st:ff136-1:background}(2) (pairing convention).}
+
+% st:ff136-1:directions  S136-05g-weights.tex  175--217
+
+\setcounter{section}{107}\setcounter{theorem}{70}\setcounter{equation}{0}
+
+\begin{lemma}[Borel directions and supported representatives]
+\label{st:ff136-1:directions}
+Fix the choices of Definition~\ref{st:ff136-1:test}. For every
+element of the uniform domain of Definition~\ref{st:p1-pullback:domain}
+the set $A_\Omega$ is Borel and there exists a representative
+extending that element to a test. For every such representative
+$h$ and $\nu\in\Gamma$, the real function $g_\nu$ on $\mathbb R^3$
+given by
+\[
+ g_\nu(0)=0,\qquad
+ g_\nu(\xi)=\eta_\nu(\xi/|\xi|)|h(\xi)|^2\quad(\xi\ne0)
+\]
+is Borel with $0\le g_\nu\le |h|^2$.
+\end{lemma}
+\uses{Definitions~\ref{st:ff136-1:test},
+\ref{st:p1-pullback:domain}, \ref{st:zp-s136:signed-prefix}
+(test and spectral support) and \ref{st:aggregation:caps}(K1),(K3)
+(weights and cell),
+Remark~\ref{st:ff136-1:background}(1),(6),(7) (representatives,
+Borel operations and norms).}
+\begin{proof}
+Put $v(0)=(1,0,0)$ and $v(\xi)=\xi$ for $\xi\ne0$. By (6)
+this is a Borel map into $\mathbb R^3$. For $w=v(\xi)\ne0$
+one has $|w|>0$ and, by (7),
+\[
+ \big|\,|w|^{-1}w\big|=\big|\,|w|^{-1}\big|\,|w|
+                         =|w|^{-1}|w|=1 .
+\]
+Thus $\omega_0(\xi)=|v(\xi)|^{-1}v(\xi)$ is Borel into
+the unit sphere by (6).
+The annulus is the preimage of $[\Lambda/2,2\Lambda]$ by the
+norm and excludes zero. By (6) and (K3),
+$A_\Omega=\mathcal A_\Lambda\cap\omega_0^{-1}(\Omega)$ is Borel.
+The uniform domain retains the signed prefix's $L^2(d\xi)$
+class $h_0$ with almost everywhere support on this intersection,
+even when there is no separated pair. For its function coercion
+$h_c$, item (1) gives a Borel function $\mathbf1_{A_\Omega}h_c$,
+equal to $h_c$ a.e.\ by that support condition and hence in the
+same $L^2$ class. For any test $h(0)=0$, so on all of
+$\mathbb R^3$ we have
+$g_\nu=(\eta_\nu\circ\omega_0)|h|\,|h|$.
+Apply (6) and the Borel $[0,1]$ bounds in (K1).
+\end{proof}
+
+% st:ff136-1:mass  S136-05g-weights.tex  219--270
+
+\setcounter{section}{107}\setcounter{theorem}{71}\setcounter{equation}{0}
+
+\begin{lemma}[Cap masses and the ordered kernel sum]
+\label{st:ff136-1:mass}
+Fix the choices of Definition~\ref{st:ff136-1:test}. There is
+$C_{RK}\ge0$ depending only on $c_0,c_*$ such that for every test
+\[
+ \sum_{\nu\in\Gamma}\gamma_\nu^2=\|h_0\|_{L^2(d\xi)}^2,\qquad
+ 0\le W_o=W_{\bar o}\quad(o\in\mathcal D),\qquad
+ \sum_{o\in\mathcal D}W_o\le C_{RK}\mathcal E .
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:ff136-1:test} and
+\ref{st:aggregation:caps}(K1)--(K3) (test and partition),
+Lemma~\ref{st:ff136-1:directions} (Borel weights),
+Remark~\ref{st:ff136-1:background}(1)--(3),(5),(7)
+(representatives, integrals, sums and norms), Definition~\ref{st:aggregation:master}
+(nonnegative kernels), Lemma~\ref{st:aggregation:schur-remainder}(b)
+(ordered estimate).}
+\begin{proof}
+Choose $C_{RK}$ as the nonnegative enlargement of the constant
+in Lemma~\ref{st:aggregation:schur-remainder}(b) for
+$0<c_*\le1/8$, $0<c_0\le1$.
+Take a test and write $h_c$ for the function coercion of $h_0$.
+As $h=h_c$ a.e., item (1) of Remark~\ref{st:ff136-1:background}
+gives integrability of $|h|^2$.
+Use (2) first in $L^2$, then on scalars, with the integrable
+diagonal inner product, to get
+\[
+ \|h_0\|_2^2=\operatorname{Re}\int\langle h_c(\xi),h_c(\xi)\rangle_{\mathbb C}
+        \,d\xi=\int |h_c|^2\,d\xi=\int |h|^2\,d\xi .
+\]
+By Lemma~\ref{st:ff136-1:directions} each $g_\nu$ is Borel
+with $\|g_\nu(\xi)\|=g_\nu(\xi)\le |h(\xi)|^2$ by (7).
+Hence (1),(3) give integrability and nonnegative integrals.
+Squaring the nonnegative square root in the prefix by (7)
+gives $\gamma_\nu^2=\int g_\nu\,d\xi$. Items (3),(5) now give
+\[
+ \sum_\Gamma\gamma_\nu^2=\int\sum_\Gamma g_\nu\,d\xi
+   =\int |h|^2\,d\xi ,
+\]
+since the weights sum to one off zero and $h(0)=0$.
+By (K1) the full finite $\Gamma$
+has separation $c_0c_*\Lambda^{-1/2}$ or greater.
+The symmetric $\mathcal D\subset\Gamma^2$ has distinct entries
+and $r_o\ge r_*\ge1$. Thus the kernel there is precisely
+$(\mathcal R_j+\mathcal K_j)(r_o)$, nonnegative and unchanged
+under exchange by (7). Also
+$E_{\bar o}=e^2\gamma_{\nu'}\gamma_\nu=E_o\ge0$.
+Apply (b) to the nonnegative $\gamma_\nu$ on all of $\Gamma$
+and multiply by $e^2\ge0$.
+By (5) the left side becomes $\sum_{\mathcal D}W_o$ and the
+right side is $C_{RK}e^2\sum_\Gamma\gamma_\nu^2=C_{RK}\mathcal E$.
+\end{proof}
+
+% st:ff136-1:adjoint  S136-05h-ordered-comparison.tex  1--72
+
+\setcounter{section}{107}\setcounter{theorem}{72}\setcounter{equation}{0}
+
+\begin{lemma}[Product and iterated forms of the second adjoint]
+\label{st:ff136-1:adjoint}
+For every test of Definition~\ref{st:ff136-1:test} and every
+$o\in\mathcal D$ put
+\[
+ \begin{aligned}
+ T_o(t)&=I_{o,t}[CF\,U(G)]\qquad(t=0,S),\\
+ D_o&=T_o(0)-T_o(S)+I_o[Cq(NF)U(G)]\\
+    &\quad + I_o[C(LF)U(G)]+I_o[CF\,U(L'G)]\\
+    &\quad + I_o[CF[L',U]G]+I_o[CHF\,U(G)] .
+ \end{aligned}
+\]
+All integrands here and in $Z_o,X_o$ are absolutely integrable
+on their products. Each iterated integral equals the corresponding
+product integral with the physical variable first, and also the
+product integral with the spectral pair first whenever given
+absolute integrability in that order. One has $Z_o=X_o+D_o$ in
+$\mathbb C$.
+\end{lemma}
+\uses{Definition~\ref{st:ff136-1:test} (test),
+Definition~\ref{st:p1-pullback:domain}(3),(4) (chords and fields),
+Lemma~\ref{st:angular:pair-bounds} (denominators on the full product),
+Lemma~\ref{st:p1-adjoint:identity} (second identity and convergence),
+Proposition~\ref{sc:coarea:volume}(i),(iii),(iv) (densities and
+Euclidean measures), Remark~\ref{st:ff136-1:background}(1),(3),(4),(7)
+(restriction, addition, Fubini and compactness).}
+\begin{proof}
+The prefix supplies the smooth normal product, $0<S\le1$,
+$1/2\le n\le1$ and the same jointly smooth phase up to both
+faces with $Tu_\omega=|\nabla u_\omega|>0$. For the adjoint
+lemma's $K_0$ take the closed ball of radius $2R$ about zero,
+compact by Remark~\ref{st:ff136-1:background}(7). The smooth real
+normal-label cutoff $\chi_0$ vanishes for $|x|\ge2R$.
+We use its time-independent lift and the full inputs of field (4),
+so the integer $p\ge0$ gives precisely
+$F=f_\omega$, $G=f_{\omega'}$. Induction from $2^0=1$ by doubling
+gives $\Lambda\ge1$. We have $r_o\ge r_*\ge1>2c_*$,
+$0<c_*\le1/8$, and field (3) gives both chord bounds on the
+entire cap union throughout the slab with $K=K_{\rm ch}\ge1$.
+Take the Borel weights in $[0,1]$ supported on those closed caps
+and restrict $h$ to the annulus, preserving square integrability
+by Remark~\ref{st:ff136-1:background}(1).
+Lemma~\ref{st:angular:pair-bounds} gives $-q>0$ on this
+product. Thus $C,c_+$ are defined since
+$\lambda,\lambda'\ge\Lambda/2$.
+Use its second current $-CF\,U(G)L'$ with the $k,\tau'$ of the
+prefix. The lemma gives absolute integrability term by term.
+By Proposition~\ref{sc:coarea:volume}(iii),(iv) Euclidean volumes
+are $\sigma$-finite. By (i) the slice density is $\sqrt{\det g_t}$
+against $dx$, so the slab density is $n\sqrt{\det g_t}$ against
+$dt\,dx$ with $dt$ restricted to $[0,S]$. For the spectral
+variables use the two annular cap subtypes with their restricted
+volumes as in field (4). Each is finite by containment in the
+compact annulus and (iii),(iv), so the product on $Y_o$ is
+s-finite as are the physical measures by
+Remark~\ref{st:ff136-1:background}(4). For each of the integrable densities $J(x,y)$
+above, with $y\in Y_o$ and physical variable $x$, item (4) gives
+\[
+ \int J\,d(\mu\times\rho)=\int\!\left(\int J(x,y)\,d\rho(y)\right)d\mu(x)
+\]
+for $(\mu,\rho)=(dV,d\xi\,d\xi')$ or $(d\mu_t,d\xi\,d\xi')$
+with the cap restrictions in both cases.
+The inner integral is the pointwise Borel section of the adjoint
+lemma, zero where the absolute section integral is infinite,
+also when evaluated on an actual endpoint slice.
+For integrable $(y,x)\mapsto J(x,y)$ use the other order in
+(4) on $\rho\times\mu$ to get the same right side.
+Expand the second bulk by distributivity and item (3) on the
+integrable product terms. Its first term is $X_o$, its remaining
+five terms are the bulk terms of $D_o$, and the negative endpoint
+difference is $T_o(0)-T_o(S)$. This gives the identity.
+\end{proof}
+
+% st:ff136-1:rows  S136-05h-ordered-comparison.tex  74--171
+
+\setcounter{section}{107}\setcounter{theorem}{73}\setcounter{equation}{0}
+
+\begin{lemma}[Ordered comparison with the angular gradient]
+\label{st:ff136-1:rows}
+Fix the choices of Definition~\ref{st:ff136-1:test}. There are
+$K_S,K_G\ge0$ depending only on those choices such that for every
+test and every $o\in\mathcal D$,
+\[
+ \operatorname{Re} Z_o\le\operatorname{Re} X_o+(2K_S+4K_G)W_o .
+\]
+One may take any nonnegative uniform bounds for the constants
+of Theorem~\ref{st:p1-source:tests} and
+Proposition~\ref{st:p1-geometry:rows}, respectively.
+\end{lemma}
+\uses{Definitions~\ref{st:ff136-1:test} and
+\ref{st:p1-pullback:domain} (physical test and shear split),
+Lemma~\ref{st:ff136-1:adjoint} (identity and product convention),
+Theorem~\ref{st:p1-source:tests} (two source estimates),
+Definition~\ref{st:fd137-2:data} and
+Proposition~\ref{st:p1-geometry:rows} (four geometry estimates),
+Definition~\ref{st:aggregation:master} (kernel terms),
+Remark~\ref{st:ff136-1:background}(8) (moduli and powers).}
+\begin{proof}
+Choose the two uniform bounds as stated, enlarging to zero if
+negative. Write $o=(\nu,\nu')$, $r=r_o$. The caps meet $\Omega$,
+$r\ge r_*$ and the prefix is prepared at $0<\eta\le\eta_0$ with
+the same increasing-time branch in both slots. Use its $p,j$ and
+Borel $h$ zero off $A_\Omega$. Field (1) supplies the localized
+shear split for the same $\chi_0$ and phase, with the own faces
+measured by $dt\,dA_t$. Thus Theorem~\ref{st:p1-source:tests}
+applies with $L,N,f$ of the prefix to the two terms containing
+$LF$ and $U(L'G)$ in Lemma~\ref{st:ff136-1:adjoint}.
+For Definition~\ref{st:fd137-2:data} use the common face records
+of field (2), with $dv\,dy$ in transported coordinates. A ray
+bound given in $dv\,dA_0$ retains this measure. Indeed for the
+same initial point the chart follows $nL$ and
+$dv\,dA_0=J(0,v,y)\,dv\,dy$ with $K_f^{-1}\le J(0,v,y)\le K_f$.
+Thus an outer $L^s$ bound in initial area gives the coordinate
+bound at cost $K_f^{1/s}$ for $1\le s<\infty$ by integrating
+the $s$-th power, and the two essential suprema agree.
+The exterior cutoff is $1-\chi_0$ with the one bound $B_q$ through
+order four including order zero. Keep the actual section versions
+at both ends and the support of $f$ in the common closed
+interval of labels, by field (4).
+Keep the common angle-independent frame of (1) for the supplied
+fields as in the geometry datum. For separated components in
+the frame of (4) the change of coordinates at a point is a
+smooth orthogonal matrix $O$ independent of angle. Indeed its
+entries are the spatial inner products of the two frames.
+Thus $|Ow|=|w|$ and
+$O(I-NN^{\mathsf T})O^{\mathsf T}=I-(ON)(ON)^{\mathsf T}$.
+Acting in each slot preserves the tensor lengths, and the scalar
+contractions agree. Take components after geometric differentiation. In the two series of (1)
+keep the extended pointwise suprema, including the endpoints.
+A zero factor contributes zero to the charge even against an
+infinite supremum. Otherwise both suprema are positive and their
+product is finite by the sum bound, so both are finite.
+Restriction to $t=0$ only decreases the slab supremum.
+
+Use our $h$ for the unweighted $h_0$ there. Its auxiliary
+$(\Lambda/\lambda)h$ on the annulus, zero elsewhere, is precisely
+the radial input of exponent $-1$ in field (4), with masses still
+computed from $h$. Its multiplier is at most two. The cap increments
+satisfy $|w_\alpha|\le\sqrt\Lambda K_{\rm ch}\delta=K_{\rm ch}c_*$
+by (3). The cap slot permutation preserves the square sum.
+Specifically move the increment slots after the symbol and
+conjugate the second cap, including its radial factor. The
+increments are real, so the permutation commutes with conjugation.
+In both estimates use the product of the
+two annular cap subtype measures on $Y_o$, and the Borel sections
+of Lemma~\ref{st:ff136-1:adjoint} with the same zero convention.
+Then $m_\nu m_{\nu'}=(e\gamma_\nu)(e\gamma_{\nu'})=E_o$,
+$q=s-1$ and $g_t(\nabla\log n,N')=N'(\log n)$, hence the same
+$d',H,U,C$. Apply Proposition~\ref{st:p1-geometry:rows} to the
+$NF$ term, $T_o(t)$ at each actual endpoint, and the sum of the
+commutator and $H$ moduli. Both results use the test phase,
+weights and measures and give absolute convergence, so the product
+equalities apply. By Remark~\ref{st:ff136-1:background}(8),
+\[
+ \begin{aligned}
+ |D_o|\le{}&K_SE_o[2r^{-3}+(\Lambda^{-1/22}+\Lambda^{-3/22})r^{-2}]\\
+ &+K_GE_o[\Lambda^{-1/2}r^{-1}+2r^{-3}
+                  +(1+\Lambda^{-1/12})r^{-3}\\
+ &\hspace{58pt}+(\Lambda^{-1/4}+\Lambda^{-1/6})r^{-2}] .
+ \end{aligned}
+\]
+For $\Lambda=2^j\ge1$, (8) gives $\Lambda^{-1/12}\le\Lambda^0=1$
+and $\Lambda^{-\alpha}\le\Lambda^{-1/24}$ for
+$\alpha\in\{1/22,3/22,1/4,1/6\}$, all at least $1/24$.
+Put $w_1=r^{-3}$, $w_2=\Lambda^{-1/24}r^{-2}$,
+$w_3=\Lambda^{-1/2}r^{-1}$. These are nonnegative summands
+of $\mathcal R_j(r)$ by (8), $r\ge1$ and the master definition, so
+\[
+ |D_o|\le E_o[K_S(2w_1+2w_2)+K_G(w_3+4w_1+2w_2)]
+       \le (2K_S+4K_G)W_o .
+\]
+Here $\mathcal K_j(r),E_o\ge0$. Since $Z_o=X_o+D_o$, (8) gives
+$\operatorname{Re} Z_o=\operatorname{Re} X_o+\operatorname{Re}D_o
+\le\operatorname{Re} X_o+|D_o|$.
+\end{proof}
+
+% st:ff136-1:orders  S136-05h-ordered-comparison.tex  173--216
+
+\setcounter{section}{107}\setcounter{theorem}{74}\setcounter{equation}{0}
+
+\begin{lemma}[Passing from one comparison per pair to a sum in both orders]
+\label{st:ff136-1:orders}
+For any test of Definition~\ref{st:ff136-1:test} let
+$Y:\mathcal P\to\mathbb R$, $x:\mathcal D\to\mathbb R$ and
+$k_*\in\mathbb R$. Suppose that for each $o=(\nu,\nu')\in\mathcal D$,
+\[
+ Y(\{\nu,\nu'\})\le x(o)+x(\bar o)+k_*W_o .
+\]
+Then
+\[
+ \sum_{P\in\mathcal P}Y(P)\le\sum_{o\in\mathcal D}x(o)
+                        +\frac{k_*}{2}\sum_{o\in\mathcal D}W_o .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:ff136-1:test} (pairs),
+Lemma~\ref{st:ff136-1:mass} (weight symmetry),
+Remark~\ref{st:ff136-1:background}(5) (finite sums).}
+\begin{proof}
+For each $P\in\mathcal P$ choose a listing $o_P=(a_P,b_P)$
+of its two distinct elements. The map
+\[
+ \mathcal P\times\{\mathrm{true},\mathrm{false}\}\longrightarrow
+ \mathcal D,\qquad
+ (P,\mathrm{true})\mapsto o_P,\quad
+ (P,\mathrm{false})\mapsto\bar o_P
+\]
+is an equivalence. Indeed both images are separated, and the
+inverse at $(a,b)$ takes $P=\{a,b\}$ and the truth value of
+$a=a_P$. If true then $b=b_P$ by distinctness, and if false
+then $a=b_P$, $b=a_P$. Conversely the two images recover $P$
+and respectively true and false since $a_P\ne b_P$.
+For $z:\mathcal D\to\mathbb R$, apply item (5) with this
+equivalence and the pullback of $z$, then sum over the Boolean
+factor. Thus
+\[
+ \sum_{o\in\mathcal D}z(o)=\sum_{P\in\mathcal P}
+                        \bigl(z(o_P)+z(\bar o_P)\bigr).
+\]
+Use $z(o)=x(o)+(k_*/2)W_o$. By Lemma~\ref{st:ff136-1:mass},
+$W_{\bar o_P}=W_{o_P}$, so each parenthesis is
+$x(o_P)+x(\bar o_P)+k_*W_{o_P}\ge Y(P)$.
+Sum the inequalities and distribute the sum of $z$ by item (5).
+This also applies to the empty sets.
+\end{proof}
+
+% st:ff136-1:comparison  S136-05h-ordered-comparison.tex  218--282
+
+\setcounter{section}{107}\setcounter{theorem}{75}\setcounter{equation}{0}
+
+\begin{lemma}[Summed comparison of the full caps]
+\label{st:ff136-1:comparison}
+Fix the choices of Definition~\ref{st:ff136-1:test}. There are
+$K_F,K_S,K_G\ge0$ depending only on these choices such that for
+every test all $V_\nu$ belong to $L^2(dV;\mathbb C)$ and
+\[
+ \begin{aligned}
+ &\sum_{\{\nu,\nu'\}\in\mathcal P}
+      2\operatorname{Re}\langle V_\nu,V_{\nu'}\rangle_1\\
+ &\quad\le\sum_{o\in\mathcal D}\operatorname{Re} X_o
+       +(K_F/2+2K_S+4K_G)\sum_{o\in\mathcal D}W_o .
+ \end{aligned}
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:ff136-1:test}, \ref{st:p1-pullback:domain}
+and~\ref{st:fd144-2:pair} (one common datum in two orders),
+Lemma~\ref{st:a25-tangential:physical-caps} (individual caps),
+Proposition~\ref{st:p1-first:full} (first comparison),
+Remark~\ref{st:ff136-1:background}(1),(2),(4),(8)
+(pairing, Fubini and real parts),
+Lemmas~\ref{st:ff136-1:adjoint}, \ref{st:ff136-1:rows},
+\ref{st:ff136-1:mass} and~\ref{st:ff136-1:orders}.}
+\begin{proof}
+Fix $K_F$ from Proposition~\ref{st:p1-first:full} and
+$K_S,K_G$ from Lemma~\ref{st:ff136-1:rows} at the given
+parameters before taking a test. For each centre the individual
+bound of Lemma~\ref{st:a25-tangential:physical-caps} gives
+$\|V_\nu\|_2\le C_{\rm cap}e\gamma_\nu<\infty$ even when the
+centre belongs to no separated pair. Here $\gamma_\nu$ is finite
+by the mass lemma. By (1),(2) the pairing is the integral of
+$V_\nu\overline{V_{\nu'}}$, and its real part is symmetric.
+Thus $Y(\{\nu,\nu'\})=2\operatorname{Re}\langle V_\nu,V_{\nu'}\rangle_1$
+is independent of the listing.
+
+For $o=(\nu,\nu')\in\mathcal D$ use the prefix, its chosen
+increasing phase, $p,j,\Omega$ and $h$ in
+Definition~\ref{st:fd144-2:pair}. The two centres lie in
+$\Gamma(\Omega)$ with $r_o\ge r_*$. Preparation supplies the
+two ordered records with the same bound on the derivatives of
+$1-\chi_0$, actual section versions at both ends, common label
+interval and zero extensions. The threshold is unchanged since
+$\Lambda|\nu-\nu'|=\sqrt\Lambda r_o$. The real weights are
+unchanged and the second spectral factor is conjugated in
+each order. The mass product in the proposition is precisely
+$E_o$, with the same $r_o$ in both orders. Its two seed integrals
+use the spectral product followed by the physical measure.
+By Lemma~\ref{st:ff136-1:adjoint} they are absolutely integrable
+and by Fubini equal $Z_o,Z_{\bar o}$, respectively. In particular
+one recomputes $c_+,U(G)$ on exchange. The proposition gives,
+for $P=\{\nu,\nu'\}$,
+\[
+ |Y(P)-(\operatorname{Re}Z_o+\operatorname{Re}Z_{\bar o})|
+       \le K_FW_o .
+\]
+Apply item (8) to the real difference, then
+Lemma~\ref{st:ff136-1:rows} to each order and use
+$W_{\bar o}=W_o$ from Lemma~\ref{st:ff136-1:mass}. This gives
+\[
+ Y(P)\le\operatorname{Re}X_o+\operatorname{Re}X_{\bar o}
+           +(K_F+2(2K_S+4K_G))W_o .
+\]
+Use Lemma~\ref{st:ff136-1:orders} with $x(o)=\operatorname{Re}X_o$
+and $k_*=K_F+2(2K_S+4K_G)$. Dividing this coefficient by two
+gives the claimed coefficient.
+\end{proof}

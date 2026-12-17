@@ -1,0 +1,42 @@
+\begin{lemma}[Norm of a cutoff extension]\label{st:fd005-1:cutoff-bound}
+Let $s\in\mathbb N_0$, $\delta\in\mathbb R$, $0<R<a<b$ and
+$E=\mathbb K^n$ with $n\ge1$, $\mathbb K=\mathbb R$ or $\mathbb C$.
+Suppose $f\in H^s_\delta(E_R;E)$ and $\theta\in C^\infty(\mathbb R^3;\mathbb R)$
+takes values in $[0,1]$, is zero on $B_a$ and one on $E_b$.
+Set $M=\max(1,\max_{|\gamma|\le s}\sup_{\mathbb R^3}|\partial^\gamma\theta|)$
+and $W=(1+b^2)^{1/2}$. Then $M$ is finite and the zero extension satisfies
+\[
+ \|U_\theta(f)\|_{H^s_\delta}\le
+ 2^s\sqrt{\binom{s+3}{3}}\,MW^s\|f\|_{H^s_\delta(E_R)} .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:weighted:spaces}(3),(5) (weighted norms);
+Lemma~\ref{st:fd005-1:zero-extension} (partial formula);
+Remark~\ref{st:weighted:background}(B7), (B11) (compactness and $L^2$ triangle inequality).}
+\begin{proof}
+Every positive-order partial of $\theta$ vanishes off the compact
+annulus $\{a\le r\le b\}$ and is bounded there by continuity and (B7).
+At order zero $|\theta|\le1$. Apply
+Lemma~\ref{st:fd005-1:zero-extension} at $t=a$. In its formula,
+put $p_\alpha=|\alpha|-\delta-\frac32$ and $d=|\alpha|-|\beta|$.
+Since $\beta\le\alpha$, $d$ is a nonnegative integer and
+$w^{p_\alpha}=w^d w^{p_\beta}$ by \mathlib{Real.rpow_add} at $w>0$
+and \mathlib{Real.rpow_natCast}. For $d>0$, the coefficient vanishes
+where $w>W$, and elsewhere $w^d\le W^s$. For $d=0$ use
+$|\theta|\le1\le MW^s$. Thus each extended weighted summand without
+its binomial coefficient has $L^2$ norm at most
+$MW^s\|w^{p_\beta}\partial^\beta f\|_{L^2(E_R)}$, finite by hypothesis.
+Using (B11) and bounding this norm by the full exterior norm gives
+\[
+ \|w^{p_\alpha}\partial^\alpha U_\theta(f)\|_2
+ \le MW^s\|f\|_{H^s_\delta(E_R)}
+      \prod_{j=1}^3 \sum_{k=0}^{\alpha_j}\binom{\alpha_j}{k}
+ = MW^s\|f\|_{H^s_\delta(E_R)}\,2^{|\alpha|}.
+\]
+The product expands to the sum over $\beta\le\alpha$ and each row sum
+is \mathlib{Nat.sum_range_choose}. The number of indices $|\alpha|\le s$
+is $\binom{s+3}{3}$ by \mathlib{Finset.card_powersetCard}
+on $\{0,\dots,s+2\}$: the bijection takes $\alpha$ to the set with
+ordered entries $\alpha_1,\alpha_1+\alpha_2+1,|\alpha|+2$ and has
+inverse $(i,j,k)\mapsto(i,j-i-1,k-j-1)$. Square and sum, using $|\alpha|\le s$.
+\end{proof}

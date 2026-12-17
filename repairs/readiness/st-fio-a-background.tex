@@ -1,0 +1,298 @@
+\begin{remark}[Background results]\label{st:fio-a:background}
+The measures on Euclidean spaces are Lebesgue volume. Vector-valued
+integrals below are Bochner integrals. All differentiations of
+complex-valued functions in real coordinates use the underlying
+real vector space.
+\begin{enumerate}
+\item[(B1)] Let $V$ be a finite-dimensional real inner-product space
+with its Borel structure and Euclidean volume, and let $E$ be a
+complete complex inner-product space. The Fourier and inverse Fourier
+instances on $L^2(V;E)$ are the two directions of a complex-linear
+isometric equivalence in \mathlib{Mathlib.Analysis.Fourier.LpSpace}.
+Mathlib: \mathlib{MeasureTheory.Lp.instFourierTransform} and
+\mathlib{MeasureTheory.Lp.instFourierTransformInv}.
+On each $f\in\mathcal S(V;E)$ they send the $L^2$ class of $f$ to
+the classes of the corresponding Schwartz transforms in (B4), by
+\mathlib{SchwartzMap.toLp_fourier_eq} and
+\mathlib{SchwartzMap.toLp_fourierInv_eq}. Conjugating both sides of
+\mathlib{MeasureTheory.Lp.inner_fourier_eq} for $E=\mathbb C^n$ gives
+preservation of the inner product in the convention of
+Definition~\ref{st:fio-a:conventions}(2).
+\item[(B2)] Let $V$ be a finite-dimensional real normed space with
+its Borel structure and an additive Haar measure $\mu$. Let $S\subset V$
+be Borel, let $F:V\to V$ be injective on $S$, and let $A:V\to L(V,V)$
+assign a Fr\'echet derivative of $F$ within $S$ at each $x\in S$.
+Then $F(S)$ is Borel by
+\mathlib{MeasureTheory.measurable_image_of_fderivWithin}.
+For a map $g:V\to E$ into a real normed space, mathlib's totalized
+Bochner integral satisfies
+\[
+ \int_{F(S)}g\,d\mu
+   =\int_S |\det A(x)|\,g(F(x))\,d\mu(x).
+\]
+Both integrands are integrable for their respective restricted
+measures as soon as either is. Mathlib:
+\newline{\scriptsize\mathlib{MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul}},
+\newline{\scriptsize\mathlib{MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul}}.
+In Cartesian coordinates take $\mu$ to be product Lebesgue
+volume, an additive Haar measure by
+\newline\mathlib{MeasureTheory.isAddHaarMeasure_volume_pi}.
+An ambient derivative gives the required within derivative by
+\mathlib{HasFDerivAt.hasFDerivWithinAt}. For complex targets the
+factor $|\det A(x)|$ acts by real scalar multiplication.
+\item[(B3)] Let $V$ and $\mu$ be as in (B2), $E_1,E_2,E_3$ real
+normed spaces, and $B:E_1\times E_2\to E_3$ a continuous
+real-bilinear map, written in mathlib as a continuous linear map
+into the space of continuous linear maps $E_2\to E_3$.
+Fix $v\in V$ and maps $f,f_v:V\to E_1$
+and $g,g_v:V\to E_2$. Assume that $f_v(x)$ is the derivative at
+$s=0$ of $s\mapsto f(x+sv)$ for $x$ in the topological support of
+$g$, and that $g_v(x)$ is the derivative at $s=0$ of
+$s\mapsto g(x+sv)$ for $x$ in the topological support of $f$.
+If $B(f,g),B(f_v,g),B(f,g_v)$ are Bochner integrable for $\mu$, then
+\[
+ \int_V B(f,g_v)\,d\mu=-\int_V B(f_v,g)\,d\mu .
+\]
+Mathlib:
+\newline{\scriptsize\mathlib{integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable}}.
+For Fr\'echet differentiable maps at the specified points, take
+$f_v(x)=Df(x)[v]$ and $g_v(x)=Dg(x)[v]$ by
+\mathlib{HasFDerivAt.hasLineDerivAt}.
+\item[(B4)] Let $V$ be as in (B1) and $E$ a complete complex normed
+space. In \mathlib{SchwartzMap}, the decay bounds for a smooth map
+$f:V\to E$ are uniform bounds on $|x|^M\|D^j f(x)\|$ for each
+$M,j\in\mathbb N_0$. Lemma~\ref{st:xb-028:schwartz-seminorms}
+identifies this class in Cartesian coordinates with the class
+defined by the seminorms of Definition~\ref{st:fio-a:conventions}(2).
+The forward and inverse transforms on \mathlib{SchwartzMap} are
+the two directions of \mathlib{FourierTransform.fourierEquiv},
+using \mathlib{SchwartzMap.instFourierPair} and
+\mathlib{SchwartzMap.instFourierInvPair}. Their underlying functions
+agree with the respective transforms on functions by
+\mathlib{SchwartzMap.fourier_coe} and \mathlib{SchwartzMap.fourierInv_coe}.
+The latter transforms are Bochner integrals over $V$ against
+$e^{-2\pi i\langle x,\xi\rangle}$ and $e^{2\pi i\langle x,\xi\rangle}$,
+by \mathlib{Real.fourier_eq'} and \mathlib{Real.fourierInv_eq'}.
+\item[(B5)] For an integer $m\ge1$, an open $O\subset\mathbb R^m$, a $C^k$ map
+$F:O\to\mathbb R^m$ with $k\in\{1,2,\ldots,\infty\}$, and
+$a\in O$ with $DF(a)$ invertible, there are open neighbourhoods
+$U\subset O$ of $a$ and $W$ of $F(a)$ such that $F:U\to W$
+is a bijection with $C^k$ inverse. Proved in
+Lemma~\ref{st:xb-010:smooth-local-inverse}, using the open partial
+homeomorphism and pointwise inverse regularity declarations.
+\item[(B6)] Let $(X,\mu)$ and $(Y,\nu)$ be measure spaces.
+Write s-finite for a measure that is a countable sum of finite
+measures, as in \mathlib{MeasureTheory.SFinite}. The measures in the
+applications are $\sigma$-finite and hence s-finite by
+\newline\mathlib{MeasureTheory.instSFiniteOfSigmaFinite}.
+If $w:X\times Y\to[0,\infty]$ is a.e.\ measurable for
+$\mu\otimes\nu$ and $\nu$ is s-finite, its extended nonnegative
+integral over the product equals the iterated integral in the
+order $d\nu\,d\mu$, by \mathlib{MeasureTheory.lintegral_prod}.
+If $\mu$ is also s-finite, it equals the integral in the order
+$d\mu\,d\nu$, by \mathlib{MeasureTheory.lintegral_prod_symm}.
+A property holding $\mu\otimes\nu$-a.e.\ holds $\nu$-a.e.\ for
+$\mu$-a.e.\ section when $\nu$ is s-finite, by
+\mathlib{MeasureTheory.Measure.ae_ae_of_ae_prod}. When $\mu$ is also s-finite, reversing the factors uses
+\mathlib{MeasureTheory.Measure.prod_swap}, which
+pushes $\mu\otimes\nu$ forward to $\nu\otimes\mu$.
+
+For $F:X\times Y\to E$ with real normed target $E$, assume $F$
+is Bochner integrable for $\mu\otimes\nu$ and both measures
+are s-finite. The sections are
+Bochner integrable a.e.\ in each order and the integral equals
+either iterated Bochner integral. Mathlib:
+\newline{\small\mathlib{MeasureTheory.Integrable.prod_right_ae},
+\mathlib{MeasureTheory.Integrable.prod_left_ae}},
+\newline{\small\mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm}}.
+
+On a measure space $(X,\mu)$, let $F_i,F:X\to E$ for $i$ in
+an index set with countably generated filter $\ell$. Suppose that
+eventually along $\ell$, $F_i$ is a.e.\ strongly measurable and
+$\|F_i\|\le b$ a.e.\ for one integrable $b:X\to\mathbb R$.
+If $F_i(x)\to F(x)$ along $\ell$ for a.e.\ $x$, then
+$\int F_i\,d\mu\to\int F\,d\mu$ along $\ell$. Mathlib:
+\newline{\small\mathlib{MeasureTheory.tendsto_integral_filter_of_dominated_convergence}}.
+For convergence in $L^1$ or $L^2$ under the corresponding majorant
+use Lemma~\ref{st:xb-028:dominated-norm}. At a metric parameter
+limit one can apply it to every convergent parameter sequence,
+since the neighbourhood filter has a countable basis of balls.
+Mathlib: \mathlib{Filter.tendsto_iff_seq_tendsto}.
+\item[(B7)] For a $C^1$ map into a real Banach space on a
+neighbourhood of a Euclidean segment, the integral of the derivative
+along the segment gives the difference of the endpoint values.
+For a Banach-valued integrand on $[0,1]\times O$, with $O$ open
+Euclidean and $N\in\mathbb N_0$, joint continuity of the
+integrand and its parameter partials through order $N$ gives
+continuous derivatives of the integral through order $N$ by
+integrating those partials. If a parameter factor is the interior
+of a nondegenerate closed interval, the formulas extend to the
+endpoints when the integrand and partials extend jointly
+continuously there.
+Both facts are proved in Lemma~\ref{st:fm028-1:interval}.
+\item[(B8)] For a Borel measure finite on compact sets on a
+finite-dimensional real normed space $V$, a real normed space $E$
+and $1\le p<\infty$, the subset of $L^p(V;E)$ consisting of classes
+with a compactly supported $C^\infty$ representative is dense
+in the $L^p$ norm. Mathlib:
+\newline{\small\mathlib{MeasureTheory.Lp.dense_hasCompactSupport_contDiff}}.
+Each such representative gives a Schwartz map by
+\mathlib{HasCompactSupport.toSchwartzMap}. Here use $V=\mathbb R^d$
+with Lebesgue volume, $E=\mathbb C^n$ with its real normed-space
+structure, $p=2$, and the seminorm comparison in
+Lemma~\ref{st:xb-028:schwartz-seminorms}.
+\item[(B9)] For smooth maps $G:U\to V$ and $H:V\to E$ of
+finite-dimensional real normed spaces, with $U,V$ open in their
+ambient spaces, the $j$th derivative of $H\circ G$, for $j\ge1$,
+is the sum over partitions of its $j$ slots as in
+Lemma~\ref{st:fm028-1:chain}. The derivative of $G$ on each block
+is taken at the source point, and the derivative of $H$ is
+taken at its image under $G$.
+\item[(B10)] Let $(X,\mu),(Y,\nu)$ be $\sigma$-finite, $E$
+finite-dimensional real or complex normed, and $F:X\times Y\to E$
+product measurable. If $\int_Y\|F(\cdot,y)\|_{L^2(\mu)}\,d\nu(y)$
+is finite (with the extended nonnegative section norm), then the
+integral of $F(x,\cdot)$ is absolutely convergent for $\mu$-a.e.\ $x$.
+The $L^2(\mu;E)$ norm of $x\mapsto\int_YF(x,y)\,d\nu(y)$ is bounded
+by that integral of the section norms. Proved in
+Lemma~\ref{st:fm028-1:mixed-integral}.
+\item[(B11)] Let $U\subset\mathbb R^b$ be open, $(Z,\nu)$ a
+measure space, and $E$ a finite-dimensional real or complex normed
+space. Suppose $G:U\times Z\to E$ is measurable in $z$ at each
+$p\in U$ and $C^N$ in $p$ on one measurable conull set of $z$,
+where $N\in\mathbb N_0\cup\{\infty\}$. On each closed ball in $U$
+require an integrable majorant in $z$ for each parameter partial
+through order $N$, including order zero, uniformly on the ball for
+a.e.\ $z$. Then $p\mapsto\int_ZG(p,z)\,d\nu(z)$ is $C^N$ with
+partials given by integration. Proved in
+Lemma~\ref{st:fm028-1:dominated-derivatives}.
+\item[(B12)] On a measure space $(X,\mu)$, let $f:X\to E_1$ and
+$g:X\to E_2$ be a.e.\ strongly measurable into real or complex
+normed spaces. For $p,q,r\in[1,\infty]$ satisfying
+$1/p+1/q=1/r$ with $1/\infty=0$, use \mathlib{ENNReal.HolderTriple}
+for $(p,q,r)$ and multiplication on the real-valued functions
+$\|f(\cdot)\|,\|g(\cdot)\|$. Their a.e.\ strong measurability follows
+by taking norms, and multiplication preserves it by
+\mathlib{MeasureTheory.AEStronglyMeasurable.mul}. The bound on
+the norm of multiplication has coefficient one.
+Writing $\|\cdot\|_{p,\mathrm{ext}}$ for mathlib's extended
+seminorm \mathlib{MeasureTheory.eLpNorm}, taking the pointwise
+norm of a map preserves its extended seminorm. Thus the bound is
+\[
+ \big\|\|f(\cdot)\|\|g(\cdot)\|\big\|_{r,\mathrm{ext}}
+ \le \|f\|_{p,\mathrm{ext}}\,\|g\|_{q,\mathrm{ext}} .
+\]
+Mathlib:
+\newline{\small\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}}.
+For $p=q=2$, $r=1$, the left side is the nonnegative integral of
+$\|f\|\|g\|$ by \mathlib{MeasureTheory.eLpNorm_one_eq_lintegral_enorm}.
+If both $L^2$ norms are finite, the product has finite extended
+$L^1$ norm by the bound, so it is Bochner integrable by
+\mathlib{MeasureTheory.memLp_one_iff_integrable}. Taking the
+finite extended nonnegative numbers to real numbers gives the
+same inequality for the real integral and the real
+$L^2$ norms, by \mathlib{MeasureTheory.Lp.norm_def} and
+\newline{\small\mathlib{MeasureTheory.integral_eq_lintegral_of_nonneg_ae}}.
+\item[(B13)] For a sequence of measurable functions
+$f_j:X\to[0,\infty]$ on a measure space $(X,\mu)$,
+\[
+ \int_X\liminf_{j\to\infty} f_j\,d\mu
+ \le\liminf_{j\to\infty}\int_X f_j\,d\mu
+\]
+in the extended nonnegative reals. This is
+\mathlib{MeasureTheory.lintegral_liminf_le} with the countably
+generated sequence filter on $\mathbb N$. For a continuous map
+$[0,1]\to E$ into a Banach space, the norm convergence of tagged
+Riemann sums to the Bochner integral is proved in
+Lemma~\ref{st:fm028-1:interval}.
+\item[(B14)] For $a,b\in\mathbb R$ with $a\le b$ and
+$F:\mathbb R\to\mathbb R$ continuous on $[a,b]$,
+$[F(a),F(b)]\subset F([a,b])$ by \mathlib{intermediate_value_Icc},
+and $[F(b),F(a)]\subset F([a,b])$ by \mathlib{intermediate_value_Icc'}.
+\item[(B15)] Let $E,E_1,E_2,E_3$ be real normed spaces,
+$B:E_1\times E_2\to E_3$ continuous real-bilinear, and
+$f:E\to E_1$, $g:E\to E_2$ Fr\'echet differentiable at $x$.
+The map $y\mapsto B(f(y),g(y))$ has derivative at $x$ taking
+$u\in E$ to $B(Df(x)[u],g(x))+B(f(x),Dg(x)[u])$.
+Mathlib: \mathlib{ContinuousLinearMap.hasFDerivAt_of_bilinear}.
+
+For $f:E\to E_1$ differentiable at $x$ and $H:E_1\to E_2$
+differentiable at $f(x)$, the derivative of $H\circ f$ at $x$ is
+$DH(f(x))\circ Df(x)$ by \mathlib{HasFDerivAt.comp}.
+Let $k\in\mathbb N_0\cup\{\infty\}$.
+If two functions are $C^k$ at a point, so are their sum and
+difference in a normed vector space, their product in a normed
+real algebra and their pointwise scalar multiplication
+$x\mapsto f(x)g(x)$ for $f$ real or complex scalar and $g$ in a
+normed space over that scalar field.
+Mathlib: \mathlib{ContDiffAt.add}, \mathlib{ContDiffAt.sub},
+\mathlib{ContDiffAt.mul} and \mathlib{ContDiffAt.smul}.
+A composition is $C^k$ at $x$ when the inner map is $C^k$ at
+$x$ and the outer map is $C^k$ at the inner value, by
+\mathlib{ContDiffAt.comp}. A real or complex scalar $C^k$ function
+$f$ has a $C^k$ reciprocal at $x$ if $f(x)\ne0$, by
+\mathlib{ContDiffAt.inv}. For a differentiable real-parameter
+scalar function the derivative there is $-f'(x)/f(x)^2$, by
+\mathlib{HasDerivAt.inv}.
+
+For $u,p\in\mathbb R$, the derivative of $s\mapsto s^p$ at $u$ is
+$pu^{p-1}$ if $u\ne0$ or $1\le p$, by
+\mathlib{Real.hasDerivAt_rpow_const}. At $u\ne0$ both the
+power and the real square root are $C^k$, by
+\newline{\small\mathlib{Real.contDiffAt_rpow_const_of_ne} and
+\mathlib{Real.contDiffAt_sqrt}}.
+
+For $f:E\to\mathbb C$ Fr\'echet differentiable over $\mathbb R$
+at $x$, the derivative of $y\mapsto\exp(f(y))$ is
+$u\mapsto \exp(f(x))Df(x)[u]$, by \mathlib{HasFDerivAt.cexp}.
+For $f(u)=iu$ on $\mathbb R$, the input derivative is $v\mapsto iv$
+by
+\newline\mathlib{ContinuousLinearMap.hasFDerivAt}, so
+$(e^{iu})'=ie^{iu}$.
+The complex exponential is $C^k$ over $\mathbb R$ for every $k$
+by \mathlib{Complex.contDiff_exp}.
+\item[(B16)] For a real inner-product space $V$ of dimension $m$
+and a linear $T:V\to V$ satisfying
+$\langle Tu,v\rangle=\langle u,Tv\rangle$ for all $u,v\in V$,
+there is an orthonormal basis $(v_i)_{i\in\operatorname{Fin}(m)}$
+with $Tv_i=\lambda_i v_i$, $\lambda_i\in\mathbb R$, and
+$\det T=\prod_i\lambda_i$. Mathlib:
+\newline{\small\mathlib{LinearMap.IsSymmetric.eigenvectorBasis},
+\mathlib{LinearMap.IsSymmetric.apply_eigenvectorBasis}},
+\newline{\small\mathlib{LinearMap.IsSymmetric.det_eq_prod_eigenvalues}}.
+
+The determinant of $T$ in any basis is $\det T$ by
+\mathlib{LinearMap.det_toMatrix}. For square real or complex
+matrices on a finite index type $I$ with decidable equality,
+the determinant equals
+$\sum_{\pi}\operatorname{sgn}(\pi)\prod_{i\in I}A_{\pi(i),i}$
+over all permutations of $I$, is multiplicative, and is invariant
+under transposition. Mathlib: \mathlib{Matrix.det_apply},
+\mathlib{Matrix.det_mul} and \mathlib{Matrix.det_transpose}.
+For such a matrix with $\det A\ne0$, the unit hypothesis on
+$\det A$ holds and $A^{-1}=(\det A)^{-1}\operatorname{adj}A$ is a
+two-sided inverse by \mathlib{Matrix.nonsing_inv_apply},
+\mathlib{Matrix.mul_nonsing_inv} and \mathlib{Matrix.nonsing_inv_mul}.
+The adjugate entry $(i,j)$ is the determinant of $A$ with row $j$
+replaced by the $i$th coordinate row, by
+\mathlib{Matrix.adjugate_apply}. For $2\times2$ matrices the
+explicit formula is \mathlib{Matrix.adjugate_fin_two}.
+\item[(B17)] The function given by $0$ for $u\le0$ and $e^{-1/u}$ for
+$u>0$ is smooth. Mathlib: \newline\mathlib{expNegInvGlue.contDiff}.
+\item[(B18)] Let $E,F$ be complete inner-product spaces over
+$\mathbb R$ or $\mathbb C$ and let $A:E\to F$ be continuous linear.
+\mathlib{ContinuousLinearMap.adjoint} is the linear or
+conjugate-linear isometric equivalence taking $A$ to $A^*:F\to E$.
+In particular $\|A^*\|=\|A\|$ for the operator norm. For $u\in E$,
+$v\in F$, \mathlib{ContinuousLinearMap.adjoint_inner_right} gives
+$\langle u,A^*v\rangle_{\rm ml}=\langle Au,v\rangle_{\rm ml}$ with
+mathlib's inner product. Conjugate both sides for the convention of
+Definition~\ref{st:fio-a:conventions}(2).
+\end{enumerate}
+\end{remark}
+\uses{Definition~\ref{st:fio-a:conventions} (inner product);
+Lemmas~\ref{st:fm028-1:interval}, \ref{st:fm028-1:chain},
+\ref{st:fm028-1:mixed-integral}, \ref{st:fm028-1:dominated-derivatives};
+Lemmas~\ref{st:xb-028:schwartz-seminorms}, \ref{st:xb-010:smooth-local-inverse},
+\ref{st:xb-028:dominated-norm}.}

@@ -1,0 +1,542 @@
+\section{Classical continuation with finite higher-order data}
+\label{repair:finite-P1:section}
+
+\begin{remark}[Background results for the fixed-atlas construction]
+\label{st:a3-initial-atlas:background}
+\begin{enumerate}
+\item In a chart of a boundaryless Hausdorff smooth manifold, for
+each point in the chart domain there is a positive radius such
+that the closed ball about its coordinates lies in the chart
+image and has compact inverse image by
+Lemma~\ref{st:fm205-1:chart-buffers}.
+On a connected component of a smooth Riemannian manifold take the
+infimum of Lebesgue lengths of continuous paths on $[0,1]$ that
+are $C^1$ on each piece of a finite closed subdivision, with
+continuous one-sided velocities on each piece. Set the speed to
+zero at the subdivision points. This is a finite metric inducing
+the component topology. Its closed balls are compact if every
+Cauchy sequence for this metric converges in the component.
+These statements are Proposition~\ref{st:geometry:riemannian-distance}.
+
+A compact subset of a first-countable space is sequentially compact
+by\newline
+\mathlib{IsCompact.isSeqCompact}.
+
+A sequentially compact subset of a pseudometrizable space is
+compact by\newline
+\mathlib{IsSeqCompact.isCompact}.
+
+If $K$ is compact in a topological space $X$, $U_i\subset X$ are
+open for every $i\in I$, and $K\subset\bigcup_{i\in I}U_i$, then
+there is a finite $J\subset I$ with $K\subset\bigcup_{i\in J}U_i$
+by \mathlib{IsCompact.elim_finite_subcover}.
+In a proper pseudometric space (one with compact closed balls),
+a closed bounded set is compact by
+\mathlib{Metric.isCompact_of_isClosed_isBounded}.
+Every finite-dimensional real normed space is proper by
+\mathlib{FiniteDimensional.proper_real}.
+\item For $K$ compact in an open $U\subset\mathbb R^3$, there is a
+smooth $\chi:\mathbb R^3\to\mathbb R$ taking values in $[0,1]$,
+equal to one near $K$ and compactly supported in $U$.
+For any $0<a<b$ there is a smooth radial $\chi$ with this
+range, zero on $|x|\le a$ and one on $|x|\ge b$.
+These are proved in Lemma~\ref{st:fm205-1:cutoffs}.
+\item Use Borel volume $\mu$ on the finite-dimensional real
+Euclidean space $E=\mathbb R^3$. It is an additive Haar measure
+by \mathlib{instIsAddHaarMeasureVolume}. Let $S\subset E$ be Borel,
+let $u:E\to E$ be injective on $S$, and suppose that for every
+$x\in S$, $u$ has Fr\'echet derivative $L_x:E\to E$ within $S$
+at $x$, with $L_x$ continuous linear. For any $g:E\to[0,\infty]$,
+the extended-integral formula is
+\[
+ \int_{u(S)} g\,d\mu
+ =\int_S |\det L_x|\,g(u(x))\,d\mu(x)
+\]
+by \mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul}.
+The determinant factor is included in $[0,\infty]$ and both
+integrals use the restrictions of $\mu$. For open
+$U,V\subset\mathbb R^3$, a smooth diffeomorphism $h:U\to V$,
+completed Lebesgue measurable $A\subset U$ and nonnegative
+completed Lebesgue measurable $F$ on $V$, Lemma~\ref{st:xb-205:chart-substitution}
+proves the formula
+\[
+ \int_A F(h(x))\,dx
+ =\int_{h(A)}|\det Dh^{-1}(y)|\,F(y)\,dy
+\]
+and its integrable real version, including preservation of
+null sets and of representative classes in both directions.
+
+For maps $f:E_1\to E_2$ and $g:E_2\to E_3$ between real normed
+spaces with Fr\'echet derivatives $A$ at $x$ and $B$ at $f(x)$,
+respectively, $g\circ f$ has derivative $B\circ A$ at $x$ by
+\mathlib{HasFDerivAt.comp}. For real-valued maps $c,d$ on a real
+normed space with derivatives $C,D$ at $x$, their product has
+derivative $c(x)D+d(x)C$ by \mathlib{HasFDerivAt.mul}.
+For $m\in\mathbb N_0$, an $H^m(\mathbb R^3)$ class of compact
+essential support and the mollifier fixed in
+Lemma~\ref{st:fm205-1:weak-calculus},
+convolution at scales $\epsilon\downarrow0$ converges in the
+multi-index square-sum $H^m$ norm. That lemma also proves local
+$L^2$ closedness of the weak derivative identities.
+\item Let $a\le b$ be real, and $F,G:\mathbb R\to E$ for a real
+Banach space $E$. Assume $F$ is continuous on $[a,b]$,
+$F$ has derivative $G(s)$ at each $s\in(a,b)$, and $G$ is
+integrable for Lebesgue measure restricted to $(a,b]$. Then
+$\int_a^bG(s)\,ds=F(b)-F(a)$ by\newline
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le}.
+Its integrability hypothesis is the given one by\newline
+\mathlib{intervalIntegrable_iff_integrableOn_Ioc_of_le}.
+Both sides are zero for $a=b$. For a compact time segment
+of an open interval, a map defined on that interval can be
+extended by zero outside it to apply this assertion.
+
+Let $(X,\mu),(Y,\nu)$ be measure spaces and
+$f:X\times Y\to[0,\infty]$ be a.e.\ measurable for $\mu\otimes\nu$.
+If $\nu$ is s-finite, meaning a countable sum of finite measures,
+then
+\[
+ \int_{X\times Y} f\,d(\mu\otimes\nu)
+ =\int_X\left(\int_Y f(x,y)\,d\nu(y)\right)d\mu(x)
+\]
+as extended integrals by \mathlib{MeasureTheory.lintegral_prod}.
+If both measures are s-finite, then
+\[
+ \int_{X\times Y} f\,d(\mu\otimes\nu)
+ =\int_Y\left(\int_X f(x,y)\,d\mu(x)\right)d\nu(y)
+\]
+by \mathlib{MeasureTheory.lintegral_prod_symm}.
+
+A $\sigma$-finite measure is s-finite by\newline
+\mathlib{MeasureTheory.instSFiniteOfSigmaFinite}.
+The Euclidean Borel volume identifications, including a Borel
+restriction of the real factor, are proved in
+Lemma~\ref{st:fm004-1:product-volume}.
+
+For a measure space $(X,\mu)$ and a.e.\ strongly measurable real
+$f,g$ on it, let $p,q,r\in[1,\infty]$ satisfy
+$1/p+1/q=1/r$, with $1/\infty=0$. With the extended
+$L^s$ seminorm $\operatorname{eLpNorm}_s$ for $\mu$,
+\[
+ \operatorname{eLpNorm}_r(fg)
+ \le \operatorname{eLpNorm}_p(f)\operatorname{eLpNorm}_q(g).
+\]
+Use \mathlib{ENNReal.holderTriple_iff} and apply\newline
+\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}
+with the continuous real multiplication map and norm bound one.
+For measurable real factors with finite input norms, the
+ordinary $L^r$ inequality is Lemma~\ref{st:fm010-1:holder}
+with two factors. At $r=1$ the left norm is the integral of
+$|fg|$, including the conjugate cases $(p,q)=(1,\infty)$ and
+$(\infty,1)$.
+\item A smooth map of boundaryless smooth finite-dimensional
+manifolds with invertible differential at a point has a smooth
+local inverse on an open neighbourhood of its image. This is
+proved in Lemma~\ref{st:fm205-1:chart-inverse}, also for $C^1$ maps.
+\item For a nonempty compact subset $K$ of a topological space
+$X$, a map $f:X\to\mathbb R$ continuous on $K$ attains both its
+maximum and its minimum on $K$ by \mathlib{IsCompact.exists_isMaxOn}
+and \mathlib{IsCompact.exists_isMinOn}.
+
+For uniform spaces $X,Y$, a compact set $K\subset X$ and
+$f:X\to Y$ continuous on $K$, $f$ is uniformly continuous on
+$K$ by\newline
+\mathlib{IsCompact.uniformContinuousOn_of_continuous}.
+For compact $K\subset X$ and $L\subset Y$ in topological spaces
+$X,Y$, $K\times L$ is compact by \mathlib{IsCompact.prod}.
+If $L\subset K\subset X$, $K$ is compact and $L$ is closed
+in $X$, $L$ is compact by \mathlib{IsCompact.of_isClosed_subset}.
+For real $a\le b$ and $f:\mathbb R\to\mathbb R$ continuous on
+$[a,b]$, $\operatorname{im}(f|_{[a,b]})$ contains $[f(a),f(b)]$
+by \mathlib{intermediate_value_Icc} and $[f(b),f(a)]$ by
+\mathlib{intermediate_value_Icc'}. These assertions include
+$a=b$ and use the empty interval when the displayed lower
+bound exceeds the upper bound.
+\item For a smooth scalar or finite array on an open subset of
+$\mathbb R^3$, the classical derivatives are the local weak
+derivatives. The test integrals use Lebesgue measure. See
+Lemma~\ref{st:fm205-1:weak-calculus}.
+\item On a Euclidean ball $B=B(c,R)\subset\mathbb R^3$ of
+radius $R>0$, a finite-array $H^2$ class for Lebesgue measure
+with the multi-index square-sum norm has a unique continuous
+representative, with supremum at most $c_{3,2}\sqrt{12} M_2$
+times that norm. Here $M_2$ uses the default cutoff, $d=3$ and
+$p=2$ in Lemma~\ref{st:fourier:ball-extension} and depends only
+on $R$. The ordered-array estimate and the conversion are in
+Lemma~\ref{st:xb-205:ball-supremum}.
+For any measure $\mu$ on a topological space with the
+\mathlib{MeasureTheory.Measure.IsOpenPosMeasure} instance,
+a nonempty open set $U$ satisfies $0<\mu(U)$ by
+\mathlib{IsOpen.measure_pos}. In this setting two maps to a
+Hausdorff space, continuous on $U$ and equal a.e.\ for
+$\mu|_U$, agree on $U$ by
+\mathlib{MeasureTheory.Measure.eqOn_open_of_ae_eq}.
+\item For real symmetric positive definite $3\times3$ matrices
+$g,h$, $g\le h$ as quadratic forms implies $h^{-1}\le g^{-1}$.
+If $b\ge1$ and $b^{-1}g\le h\le b g$, the eigenvalues of
+$g^{-1}h$ lie in $[b^{-1},b]$. For every covector $\xi$, the
+norm $|\xi|_h=(\xi^{\mathsf T}h^{-1}\xi)^{1/2}$ lies between
+$b^{-1/2}|\xi|_g$ and $b^{1/2}|\xi|_g$, and the density
+ratio $\sqrt{\det h/\det g}$ lies in $[b^{-3/2},b^{3/2}]$.
+For a differentiable path $A$ of real symmetric positive
+definite matrices on an open real interval,
+$(\log\det A)'=\operatorname{tr}(A^{-1}A')$.
+These are proved in Lemma~\ref{st:fm205-1:metric-matrices}.
+\item For $a,b\in\mathbb R$ and a map $F:\mathbb R\to E$
+to a real normed space, continuity on $[a,b]$ implies
+integrability for the restricted Lebesgue measure by
+\mathlib{ContinuousOn.integrableOn_Icc}, using that this
+measure on $\mathbb R$ is finite on compact sets.
+For real Banach spaces $E,H$, a continuous linear map $L:E\to H$,
+a measure space $(X,\mu)$, and a Bochner integrable $\varphi:X\to E$,
+\[
+ \int_X L(\varphi(x))\,d\mu(x)=L\left(\int_X\varphi(x)\,d\mu(x)\right)
+\]
+by \mathlib{ContinuousLinearMap.integral_comp_comm}.
+For a real Banach space $E$, a continuous $F:\mathbb R\to E$
+and $a,b\in\mathbb R$, the oriented interval integral
+$s\mapsto\int_a^s F(u)\,du$ has strict derivative $F(b)$ at $b$
+by \mathlib{Continuous.integral_hasStrictDerivAt}.
+
+Let $E_i,H$ be real normed spaces, with $i$ in a finite index
+set $I$ with decidable equality. Let $B:\prod_{i\in I}E_i\to H$
+be continuous multilinear, and $u_i:\mathbb R\to E_i$ have
+derivative $v_i$ at $t$. Write $u(t)=(u_i(t))_{i\in I}$ and
+$u(t)[i\leftarrow v_i]$ for the tuple with slot $i$ replaced.
+The path $s\mapsto B(u(s))$ has derivative at $t$
+\[
+ \sum_{i\in I} B\bigl(u(t)[i\leftarrow v_i]\bigr).
+\]
+Apply \mathlib{HasFDerivAt.continuousMultilinearMap_apply}
+to the constant path with value $B$ and to the paths $u_i$.
+The derivative of the constant path is zero by
+\mathlib{hasFDerivAt_const}. Evaluate the resulting real-source
+Fr\'echet derivative on $1$ to obtain the displayed derivative.
+For derivatives within a set $S\subset\mathbb R$ at $t\in S$,
+the same formula follows from\newline
+\mathlib{HasFDerivWithinAt.continuousMultilinearMap_apply},
+with the constant path's derivative restricted to $S$.
+\item Let $(X,\mu)$ be a measure space and $E$ a real normed
+space. For maps $F_n,F:X\to E$ with $n\in\mathbb N$, suppose
+each $F_n$ is a.e.\ strongly measurable, $F_n(x)\to F(x)$
+a.e., and there is a real integrable $H:X\to\mathbb R$ such
+that for each $n$, $\|F_n(x)\|\le H(x)$ a.e. Then the Bochner
+integrals $\int F_n\,d\mu$ converge to $\int F\,d\mu$ by\newline
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+For an incomplete $E$ these integrals use mathlib's zero
+convention by \mathlib{MeasureTheory.integral_of_not_completeSpace}.
+For pointwise increasing $f_n:X\to[0,\infty]$ with every
+$f_n$ measurable, the extended integral of their pointwise
+supremum is the supremum of their extended integrals by
+\mathlib{MeasureTheory.lintegral_iSup}.
+\item Let $U\subset\mathbb R^3$ be open, let $E=\mathbb R^q$
+for $q\ge1$, and let $\rho:U\to(0,\infty)$ be smooth.
+Two locally integrable maps for $\rho\,dx$ with the same
+integrals against every smooth compactly supported scalar test
+on $U$ agree a.e.\ for both $\rho\,dx$ and $dx$. This is
+Lemma~\ref{st:xb-205:weighted-tests}, including the unweighted
+case $\rho=1$. For either measure, the same lemma gives the
+bound $\|\varphi\|_{p'}$ for the operator norm of the
+test map $u\mapsto\int_U\varphi u$ on $L^p$,
+for $1\le p\le\infty$ and conjugate $p'$.
+\item For unit $u,v\in\mathbb R^3$ and $b>0$, put
+$\alpha=\arccos(u\cdot v)$. The chord $|bu-bv|$ has length
+$2b\sin(\alpha/2)$ and a piecewise $C^1$ path on the sphere from
+$bu$ to $bv$ has length $b\alpha\le(\pi/2)|bu-bv|$, by
+Lemma~\ref{st:fm205-1:sphere-arc}. The $C^1$ inverse theorem
+in finite dimension is covered by item (5).
+\item Derivatives of a smooth coordinate change on a compact
+subset of its domain, and of its inverse on the compact image,
+are bounded at each order. The absolute Jacobians are bounded
+away from zero on those sets. See Lemma~\ref{st:fm205-1:chart-buffers}.
+For real $a\le b$, if a continuous path $F:[a,b]\to E$ in
+a real Banach space has derivative $G$ on $(a,b)$ with a
+continuous extension to $[a,b]$, its increment equals the
+integral of the extension.
+Indeed extend the path and the derivative extension as functions
+by zero off $[a,b]$. Item (10) gives integrability on $[a,b]$
+and hence on $(a,b]$ by restriction. These functions meet
+the continuity and interior derivative hypotheses of item (4).
+
+Every real interval $J$ is order connected. Hence $J$ is
+preconnected by\newline
+\mathlib{isPreconnected_iff_ordConnected}.
+The interval subtype is then a preconnected space by
+\mathlib{isPreconnected_iff_preconnectedSpace}. A nonempty
+clopen subset of that space is the whole subtype by
+\mathlib{IsClopen.eq_univ}.
+\end{enumerate}
+\end{remark}
+\uses{Proposition~\ref{st:geometry:riemannian-distance} (length distance).
+Lemmas~\ref{st:fm205-1:chart-buffers}, \ref{st:fm205-1:cutoffs},
+\ref{st:fm205-1:weak-calculus}, \ref{st:fm205-1:chart-inverse},
+\ref{st:fm205-1:metric-matrices}, and \ref{st:fm205-1:sphere-arc}
+(chart and calculus assertions).
+Lemmas~\ref{st:fm004-1:product-volume} (Euclidean product measures),
+\ref{st:fm010-1:holder} (finite H\"older norms),
+\ref{st:fourier:ball-extension} (ball constant),
+\ref{st:xb-205:chart-substitution} (completed substitution),
+\ref{st:xb-205:ball-supremum} (ball estimate), and
+\ref{st:xb-205:weighted-tests} (weighted test pairings).}
+
+\begin{lemma}[Completed substitution on chart subsets]
+\label{st:xb-205:chart-substitution}
+Let $U,V\subset\mathbb R^3$ be open, let $h:U\to V$ be a
+$C^1$ diffeomorphism, and use completed Lebesgue measure $dx$.
+Both $h$ and $h^{-1}$ map Lebesgue measurable sets to
+Lebesgue measurable sets and null sets to null sets. Pullback
+of measurable functions to $[0,\infty]$ or to finite Euclidean
+arrays is measurable and respects equality a.e.
+For every Lebesgue measurable $A\subset U$ and measurable
+$F:V\to[0,\infty]$, put $J(y)=|\det Dh^{-1}(y)|$. Then
+\[
+ \int_A F(h(x))\,dx=\int_{h(A)} J(y)F(y)\,dy
+ \quad\text{in }[0,\infty].
+\]
+For measurable $F:V\to\mathbb R$, $F\circ h$ is integrable on
+$A$ if and only if $JF$ is integrable on $h(A)$. In this case
+the same identity holds for real integrals.
+\end{lemma}
+\uses{Lemma~\ref{st:fm010-1:completed-substitution}
+(completed substitution on open domains and pullback of a.e.\ classes).
+\mathlib{MeasureTheory.lintegral_indicator} (restriction
+by a measurable indicator).}
+\begin{proof}
+Apply the pullback assertion of
+Lemma~\ref{st:fm010-1:completed-substitution} to $h$ and to
+$h^{-1}$. These are $C^1$ diffeomorphisms on their respective
+open domains. For each measurable subset of either domain,
+pulling back its real indicator by the inverse map gives
+the indicator of its image. If the set is null its indicator
+is zero a.e., so the image indicator is zero a.e.\ as well.
+This proves the two image assertions. The scalar pullback
+assertion gives the finite-array assertion componentwise.
+
+Fix $A$ and $F$ as in the nonnegative case. Define
+$G:U\to[0,\infty]$ to equal $F(h(x))$ on $A$ and zero
+elsewhere. It is measurable by the pullback assertion and
+measurability of $A$. Apply Lemma~\ref{st:fm010-1:completed-substitution}
+with source $V$, target $U$, map $h^{-1}$ and integrand $G$.
+For $y\in h(A)$, $G(h^{-1}(y))=F(y)$ by mutual inverseness.
+For $y\notin h(A)$ the factor $G(h^{-1}(y))$ is zero.
+Thus
+\[
+ \int_U G(x)\,dx
+   =\int_V J(y)G(h^{-1}(y))\,dy
+   =\int_{h(A)} J(y)F(y)\,dy.
+\]
+The first integral is $\int_A F(h(x))\,dx$.
+Both set integrals use \mathlib{MeasureTheory.lintegral_indicator}
+for the completed measure, since $A$ and $h(A)$ are measurable.
+
+For real $F$, apply the nonnegative identity to $|F|$.
+The right integrand is $J|F|=|JF|$ since $J\ge0$, and both
+unweighted and weighted products are measurable since $J$
+is continuous. Finiteness of either absolute integral is
+therefore equivalent to finiteness of the other. In that case
+each positive and negative part has finite integral. Apply the
+same identity to $\max(F,0)$ and $\max(-F,0)$ and subtract,
+using $JF=J\max(F,0)-J\max(-F,0)$.
+\end{proof}
+
+\begin{lemma}[Ball supremum in the weak multi-index norm]
+\label{st:xb-205:ball-supremum}
+Let $B=B(c,R)\subset\mathbb R^3$ with $R>0$ and let $q\ge1$
+be an integer. Let $f$ be an a.e.\ class of maps $B\to\mathbb R^q$
+whose weak derivatives $D^\alpha f$ of orders $|\alpha|\le2$
+are in $L^2(B)$, using Lebesgue measure and Euclidean array
+lengths. Set $H_2(f)^2=\sum_{|\alpha|\le2}\|D^\alpha f\|_2^2$
+and $Q_2(f)^2=\sum_{j=0}^2\|D^jf\|_2^2$ with ordered derivative
+arrays in $Q_2$. With $M_2$ as in
+Lemma~\ref{st:fourier:ball-extension} for $d=3$, $p=2$ and
+the default cutoff, $f$ has a unique continuous representative
+$\widetilde f:B\to\mathbb R^q$, and
+\[
+ \sup_{x\in B}|\widetilde f(x)|
+ \le c_{3,2}\sqrt6 M_2 Q_2(f)
+ \le c_{3,2}\sqrt{12} M_2 H_2(f),
+\]
+where $c_{3,2}$ is the constant in
+Corollary~\ref{st:fourier:ball-sobolev}(a).
+\end{lemma}
+\uses{Lemma~\ref{st:fourier:balls-density} (weak derivative spaces),
+Lemma~\ref{st:fourier:test-separation} (uniqueness of weak derivatives),
+Lemma~\ref{st:fourier:ball-extension} and
+Corollary~\ref{st:fourier:ball-sobolev}(a) (ordered norm bound).
+\mathlib{MeasureTheory.Measure.eqOn_open_of_ae_eq}
+(uniqueness of continuous representatives on open sets).
+\mathlib{instIsAddHaarMeasureVolume} and
+\mathlib{MeasureTheory.Measure.IsAddHaarMeasure}
+(positive measure of nonempty Euclidean open sets).}
+\begin{proof}
+For coordinate indices $i,j$ and a smooth compactly supported
+test $\varphi$ on $B$, the weak identities give
+\[
+ -\int_B(\partial_j f)\,\partial_i\varphi\,dx
+ =\int_B f\,\partial_j\partial_i\varphi\,dx
+ =\int_B (D^{e_i+e_j}f)\,\varphi\,dx .
+\]
+The two orders of differentiation of $\varphi$ agree because
+$\varphi$ is smooth. All displayed integrals are finite by
+Cauchy--Schwarz on the compact test support. This verifies
+that the ordered derivative $\partial_i\partial_j f$ is
+represented by $D^{e_i+e_j}f$. Uniqueness follows by applying
+test separation to the difference of any two locally
+integrable representatives of that weak derivative.
+Consequently
+\[
+ Q_2(f)^2
+   =H_2(f)^2+\sum_{1\le i<j\le3}\|D^{e_i+e_j}f\|_2^2
+   \le 2H_2(f)^2 .
+\]
+Here $e_i$ denotes the coordinate multi-index with one in slot
+$i$. In particular $f\in W^{2,2}(B;\mathbb R^q)$ with finite
+ordered derivative norm. The ball has positive radius and the
+target $\mathbb R^q$ is a finite-dimensional real inner-product
+space. Corollary~\ref{st:fourier:ball-sobolev}(a) gives the
+continuous representative and the first estimate with the
+stated $M_2$. Its defining formula in the ball-extension lemma
+depends on the radius and the fixed cutoff in this dimension.
+The displayed norm comparison gives the second estimate.
+
+For two continuous representatives, extend each by zero off $B$.
+The extensions are continuous on $B$ and equal a.e.\ for
+restricted Borel volume, which has the same a.e.\ equality as
+its completion. Euclidean Borel volume is additive Haar, so it
+is positive on every nonempty open set. The target $\mathbb R^q$
+is Hausdorff. The representatives agree on $B$ by\newline
+\mathlib{MeasureTheory.Measure.eqOn_open_of_ae_eq}.
+\end{proof}
+
+\begin{lemma}[Test separation and pairing for a positive density]
+\label{st:xb-205:weighted-tests}
+Let $U\subset\mathbb R^3$ be open, $E=\mathbb R^q$ with $q\ge1$,
+$\rho:U\to(0,\infty)$ smooth, and $\mu=\rho\,dx$ for Lebesgue
+measure $dx$ on $U$. Local $L^1$ for maps to $E$ is equivalent
+for $dx$ and $\mu$, and the two measures have the same a.e.\
+classes. If $f,g\in L^1_{\rm loc}(U,\mu;E)$ and
+$\int_U\varphi f\,d\mu=\int_U\varphi g\,d\mu$ for every
+$\varphi\in C^\infty_c(U;\mathbb R)$, then $f=g$ a.e.\ for
+either measure. For each such $\varphi$, every $p\in[1,\infty]$,
+and $\nu=dx$ or $\mu$, the linear map
+$u\mapsto\int_U\varphi u\,d\nu$ from $L^p(U,\nu;E)$ to $E$
+has operator norm at most $\|\varphi\|_{L^{p'}(U,\nu)}$, where
+$1/p+1/p'=1$ with $1/\infty=0$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fourier:test-separation} (unweighted separation)
+and \ref{st:fm010-1:holder} (finite H\"older norms).
+\mathlib{IsCompact.exists_isMinOn} and \mathlib{IsCompact.exists_isMaxOn}
+(density extrema).\newline
+\mathlib{MeasureTheory.withDensity_ae_eq} (equality a.e.).\newline
+\mathlib{MeasureTheory.lintegral_withDensity_eq_lintegral_mul_non_measurable}
+(nonnegative density formula).\newline
+\mathlib{integral_withDensity_eq_integral_smul} (Bochner density formula).\newline
+\mathlib{MeasureTheory.lintegral_indicator} (restriction).\newline
+\mathlib{MeasureTheory.norm_integral_le_integral_norm} (test pairing).}
+\begin{proof}
+Take the measure space to be the open subtype $U$ with
+its restricted Lebesgue measure. The density is measurable,
+pointwise finite and positive, so
+\mathlib{MeasureTheory.withDensity_ae_eq} gives the same
+a.e.\ equality for $dx$ and $\mu$. It also identifies the
+completed measurable sets via their Borel representatives.
+On each nonempty compact $K\subset U$, its minimum $m_K$ and
+maximum $M_K$ are attained by continuity. In particular
+$0<m_K\le M_K<\infty$.
+For any measurable map $u:U\to E$, the nonnegative density
+formula on the indicator of $K$ times $|u|$ gives
+\[
+ m_K\int_K |u|\,dx
+ \le \int_K |u|\,d\mu
+ =\int_K \rho|u|\,dx
+ \le M_K\int_K |u|\,dx.
+\]
+The density formula applies since $\rho$ is measurable and
+finite everywhere, and $K$ is Borel in the Hausdorff subtype.
+On the empty compact set all these integrals are zero.
+This proves the claimed equivalence of local integrability.
+
+For $w=f-g$, local integrability and the compact support of
+a smooth test $\varphi$ give integrability of $\varphi w$
+in $\mu$: its norm is at most $\sup|\varphi|$ times $|w|$
+on the support and is zero off it. In $dx$ this gives
+integrability of $\rho\varphi w$ by the nonnegative density
+formula. Also $\rho w$ is locally integrable in $dx$ by the
+same formula on compacts. Use
+\mathlib{integral_withDensity_eq_integral_smul} with the
+measurable nonnegative real density $\rho$, the real Banach
+target $E$ and integrand $\varphi w$. It gives
+\[
+ \int_U\varphi\,(\rho w)\,dx
+   =\int_U\varphi w\,d\mu
+   =\int_U\varphi f\,d\mu-\int_U\varphi g\,d\mu=0.
+\]
+These equalities are unchanged under a.e.\ choice of
+representatives. Apply Lemma~\ref{st:fourier:test-separation}
+on the open $U$ with $d=3$, $E=\mathbb R^q$ and input $\rho w$.
+It follows that $\rho w=0$ a.e.\ in $dx$. Since $\rho>0$
+at every point, $w=0$ a.e.\ for both measures.
+
+For the pairing, $\varphi$ is bounded and supported in
+a compact set $K$ of finite Lebesgue volume. The inequality for
+$K$ with $u$ equal to a constant unit vector shows
+$\mu(K)\le M_K\int_K1\,dx$ if $K$ is nonempty, and for empty
+$K$ both measures are zero. Thus $\varphi$ has finite
+$L^{p'}(\nu)$ norm, also when $p'=1$ or $p'=\infty$.
+For $u\in L^p(\nu;E)$, apply the two-factor case of
+Lemma~\ref{st:fm010-1:holder} to $|u|$ and $|\varphi|$ on
+the same measure space. These factors are measurable and have
+finite norms at the conjugate exponents. The product
+$\varphi u$ is measurable into the finite-dimensional target
+and its integrable norm is $|\varphi||u|$. Therefore
+\[
+ \left|\int_U\varphi u\,d\nu\right|
+ \le \int_U|\varphi||u|\,d\nu
+ \le \|\varphi\|_{L^{p'}(\nu)}\|u\|_{L^p(\nu;E)} .
+\]
+The first inequality is
+\mathlib{MeasureTheory.norm_integral_le_integral_norm}.
+The integral is linear in $u$ and invariant under a.e.\
+equality, giving the asserted operator bound.
+\end{proof}
+
+\begin{lemma}[Compact chart buffers and bounds]
+\label{st:fm205-1:chart-buffers}
+Let $\psi:V\to O$ be a chart of a boundaryless Hausdorff smooth
+$n$-manifold, with $O$ open in $\mathbb R^n$. If $p\in V$ there is
+$\epsilon>0$ with $\overline B_\epsilon(\psi(p))\subset O$.
+For every such $\epsilon$, its inverse image equals the closure
+in the manifold of $\psi^{-1}(B_\epsilon(\psi(p)))$ and is compact.
+If $h:U\to W$ is a smooth diffeomorphism of open subsets of
+$\mathbb R^n$ and $A\subset U$ is compact, all derivatives through
+any fixed order of $h$ on $A$ and $h^{-1}$ on $h(A)$ are bounded,
+and both absolute Jacobian determinants have positive lower bounds
+on their respective sets.
+\end{lemma}
+\uses{\mathlib{IsCompact.image} (continuous images),
+\mathlib{IsCompact.isClosed} (Hausdorff closedness),
+\mathlib{IsCompact.exists_isMaxOn} and \mathlib{IsCompact.exists_isMinOn}
+(extrema).\newline
+\mathlib{ContDiffOn.continuousOn_iteratedFDerivWithin}
+(continuity of finite derivatives on open domains) and
+\mathlib{HasFDerivAt.comp} (differentiation of inverses).}
+\begin{proof}
+Choose an open coordinate ball of radius $2\epsilon$ around
+$\psi(p)$ inside $O$, using openness. The closed ball of radius
+$\epsilon$ is compact in Euclidean space. Its image under the
+continuous $\psi^{-1}$ is compact and thus closed in the Hausdorff
+manifold. Each point of the closed coordinate ball is a limit of
+points on the radial segment strictly inside the ball (its centre
+already belongs to the open ball). Applying $\psi^{-1}$ gives the
+reverse inclusion in the asserted equality of closures.
+For the jet bounds, the image $h(A)$ is compact by continuity.
+When $A$ is empty use zero upper bounds and lower bounds one.
+Otherwise the iterated Fr\'echet derivatives are continuous
+by the stated result, applied on the respective open chart
+domains at each finite order. Evaluation in the coordinate
+directions gives the continuous partial derivatives. Each
+derivative array's norm therefore attains a finite maximum
+on the corresponding compact set. The identity
+$Dh^{-1}(h(x))Dh(x)=I$ follows by differentiating $h^{-1}h=\mathrm{id}$.
+Hence both absolute determinants are everywhere positive on their
+compact sets. Each is continuous and attains a positive minimum.
+\end{proof}

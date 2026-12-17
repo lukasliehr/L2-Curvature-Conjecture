@@ -1,0 +1,535 @@
+\begin{lemma}[Integrability and norm convergence under domination]
+\label{st:xb-004:dominated-integration}
+Let $(X,\mu)$ be a measure space, $B$ a real Banach space, and
+$v_n,v:X\to B$ for $n\in\mathbb N$. Assume the $v_n$ are
+a.e.\ strongly measurable, $v_n\to v$ in norm a.e., and
+for a single real integrable $g:X\to\mathbb R$,
+$\|v_n\|\le g$ a.e.\ for each $n$. Then all $v_n$ and $v$ are
+Bochner integrable and $\int\|v_n-v\|\,d\mu\to0$.
+\end{lemma}
+\uses{\mathlib{aestronglyMeasurable_of_tendsto_ae}
+(a.e.\ limit measurability);
+\newline\mathlib{MeasureTheory.Integrable.mono'} (integrability under a
+real majorant);
+\newline\mathlib{MeasureTheory.AEStronglyMeasurable.sub} and
+\newline\mathlib{MeasureTheory.AEStronglyMeasurable.norm}
+(measurability of norm differences);
+\newline\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}
+(scalar integral convergence).}
+\begin{proof}
+Intersect the conull convergence set with all conull bound sets.
+There $g\ge0$ and $\|v\|\le g$ by continuity of the norm.
+The a.e.\ limit theorem at the sequential limit gives a.e.\
+strong measurability of $v$. Apply the majorant criterion to each
+$v_n$ and to $v$ with $g$. The functions $w_n=\|v_n-v\|$ are
+a.e.\ strongly measurable, converge to zero on the same conull set
+and satisfy $0\le w_n\le2g$ there by the triangle inequality.
+The real function $2g$ is integrable. Apply the integral convergence
+theorem with $F_n=w_n$, limit zero and bound $2g$.
+\end{proof}
+
+\begin{lemma}[The integrable and essentially bounded endpoint]
+\label{st:xb-004:holder-endpoint}
+Let $(X,\mu)$ be a measure space and $u,v:X\to[0,\infty)$ be
+a.e.\ measurable. If $\int_Xu\,d\mu<\infty$ and
+$L=\operatorname*{ess\,sup}_X v<\infty$, then $uv$ is integrable
+and $\int_Xuv\,d\mu\le L\int_Xu\,d\mu$.
+\end{lemma}
+\uses{\mathlib{ENNReal.ae_le_essSup} (a.e.\ essential bound);
+\mathlib{MeasureTheory.lintegral_mono_ae} (integral comparison)
+and \mathlib{MeasureTheory.lintegral_const_mul''} (constant factor).}
+\begin{proof}
+The product $uv$ is a.e.\ measurable by multiplication of
+measurable representatives. Embed the nonnegative values in
+$[0,\infty]$. The essential bound gives $v\le L$ a.e., so
+$uv\le Lu$ there. Integrating gives
+\[
+  \int_X uv\,d\mu\le\int_X Lu\,d\mu
+             =L\int_Xu\,d\mu<\infty .
+\]
+The final equality uses a.e.\ measurability of $u$ and includes
+$L=0$. Finiteness lets us read the inequality as one of real
+integrals.
+\end{proof}
+
+\begin{lemma}[Continuous coordinate derivatives of parameter integrals]
+\label{st:xb-004:parameter-integral}
+Let $(Y,\nu)$ be a measure space, $B$ a real Banach space,
+$U\subset\mathbb R^d$ open with $d\ge1$ and $1\le j\le d$.
+Let $G:U\times Y\to B$. Assume that $G(\cdot,y)$ is $C^1$ on $U$
+for every $y$, that $G(x,\cdot)$ is Bochner integrable for every $x$,
+and that some real integrable $G_0:Y\to\mathbb R$ satisfies
+\[
+ \text{for a.e. }y,\qquad
+ \|\partial_{x_j}G(x,y)\|\le G_0(y)\quad\text{for every }x\in U .
+\]
+Then $\partial_{x_j}G(x,\cdot)$ is Bochner integrable for each $x$.
+The function $H(x)=\int_Y G(x,y)\,d\nu(y)$ has continuous
+$j$th partial derivative $\partial_{x_j}H(x)=
+\int_Y\partial_{x_j}G(x,y)\,d\nu(y)$ on $U$.
+\end{lemma}
+\uses{\mathlib{HasFDerivAt.comp} (restriction to a line);
+\mathlib{MeasureTheory.AEStronglyMeasurable.sub} and
+\mathlib{MeasureTheory.AEStronglyMeasurable.const_smul}
+(measurability of difference quotients);
+\mathlib{aestronglyMeasurable_of_tendsto_ae}
+(measurability from quotient limits);
+\newline\mathlib{hasDerivAt_integral_of_dominated_loc_of_deriv_le}
+(dominated differentiation at a point);
+\newline\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}
+(continuity of the derivative integral).}
+\begin{proof}
+Fix $x\in U$ and choose $r>0$ with $x+te_j\in U$ for $|t|<r$.
+On $(-r,r)$ put $F(t,y)=G(x+te_j,y)$ and
+$F'(t,y)=\partial_{x_j}G(x+te_j,y)$. Extend both by zero for
+$|t|\ge r$. The chain rule along the line gives derivative $F'(t,y)$
+for every $y$ and $|t|<r$. The integrability hypothesis on $G$
+gives a.e.\ strong measurability of $F(t,\cdot)$ on that
+neighbourhood and integrability of $F(0,\cdot)$.
+With $t_n=r/(n+2)$ the sections
+\[
+ y\longmapsto \frac{F(t_n,y)-F(0,y)}{t_n}
+\]
+are a.e.\ strongly measurable by linear operations. They converge
+in norm for every $y$ to $F'(0,y)$ by the line derivative.
+The a.e.\ limit theorem gives the required measurability of that
+derivative section. The norm domination holds for all $|t|<r$ on
+the given conull set, and $G_0$ is integrable. Apply the at-point
+theorem at $0$. It proves integrability of $F'(0,\cdot)$ and the
+asserted derivative in direction $e_j$ at $x$.
+
+For any sequence $x_n\to x$ in $U$, the derivative sections
+$\partial_{x_j}G(x_n,\cdot)$ tend pointwise in norm to
+$\partial_{x_j}G(x,\cdot)$ by the $C^1$ assumption.
+They are a.e.\ strongly measurable by the integrability just proved
+at each $x_n$, and their norms have the common bound $G_0$ a.e.
+Dominated convergence gives convergence of their integrals.
+Sequential continuity on the metric domain gives continuity.
+\end{proof}
+
+\begin{lemma}[Representatives of extended nonnegative integrands]
+\label{st:xb-004:extended-representatives}
+Let $(X,\mu)$ be a measure space, $\bar\mu$ its completion,
+and $h:X\to[0,\infty]$ measurable for the completed
+sigma-algebra and the Borel sigma-algebra of $[0,\infty]$.
+There is an original measurable representative of $h$ modulo
+$\bar\mu$-a.e.\ equality.
+\end{lemma}
+\uses{\newline\mathlib{ENNReal.aemeasurable_of_exist_almost_disjoint_supersets}
+(a.e.\ measurability criterion);
+\newline\mathlib{MeasureTheory.NullMeasurableSet.exists_measurable_superset_ae_eq}
+(measurable hulls);
+\mathlib{MeasureTheory.Measure.ae_completion} (equality a.e.).}
+\begin{proof}
+For $p<q$ in $[0,\infty]$, the sets $\{h<p\}$ and $\{q<h\}$
+are disjoint and measurable for the completed sigma-algebra.
+Each is therefore null-measurable for $\mu$ and has an original
+measurable superset agreeing with it $\mu$-a.e. The intersection
+of these supersets is $\mu$-null because off the union of the
+two discrepancy sets it is the intersection of the disjoint
+original sets. The criterion gives a.e.\ measurability of $h$
+for $\mu$, which by definition gives an original measurable
+representative. The a.e.\ filters agree under completion, so the
+same representative works for $\bar\mu$.
+\end{proof}
+
+\begin{lemma}[Affine pushforward of Euclidean volume]
+\label{st:xb-004:affine-volume}
+Let $d\ge1$, let $A:\mathbb R^d\to\mathbb R^d$ be invertible
+and real linear, and let $b\in\mathbb R^d$. For $T(x)=Ax+b$ and
+Borel volume $\mu$ on $\mathbb R^d$,
+$T_*\mu=c\mu$ with $c=|\det A|^{-1}>0$.
+Consequently
+\[
+  \int h(Tx)\,d\mu(x)=c\int h(y)\,d\mu(y)
+\]
+for Borel $h:\mathbb R^d\to[0,\infty]$ with extended integrals,
+or for $h:\mathbb R^d\to B$ Bochner integrable for $\mu$ with
+$B$ a real Banach space. In the latter case the composition is
+Bochner integrable.
+\end{lemma}
+\uses{\mathlib{OrthonormalBasis.addHaar_eq_volume} and
+\newline\mathlib{isAddHaarMeasure_basis_addHaar} (Borel volume);
+\newline\mathlib{MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar}
+(linear determinant scaling);
+\mathlib{MeasureTheory.Measure.IsAddLeftInvariant}
+(translation invariance of additive Haar measure);
+\mathlib{MeasureTheory.Measure.map_map} and
+\mathlib{MeasureTheory.Measure.map_smul} (pushforward);
+\mathlib{MeasureTheory.lintegral_map},
+\mathlib{MeasureTheory.integral_map} and
+\newline\mathlib{MeasureTheory.integrable_map_measure} (change of measure);
+\newline\mathlib{MeasureTheory.lintegral_smul_measure} and
+\newline\mathlib{MeasureTheory.integral_smul_measure} (scaling integrals).}
+\begin{proof}
+The Euclidean coordinate basis is orthonormal, so volume is its
+basis measure and is additive Haar by the two cited declarations.
+Since $A$ is invertible, $\det A\ne0$, so the linear pushforward
+theorem yields $A_*\mu=c\mu$.
+The translation $\tau(y)=b+y$ is continuous, hence measurable,
+and $\tau_*\mu=\mu$ by additive Haar invariance. The linear map
+$A$ is continuous in finite dimension and hence measurable as well.
+Composition and scaling of the pushforwards give
+\[
+  T_*\mu=\tau_*(A_*\mu)=\tau_*(c\mu)=c\tau_*\mu=c\mu .
+\]
+For nonnegative measurable $h$, apply the extended pushforward
+formula and the extended scaling formula. For Bochner integrable $h$,
+$\mu$ and $c\mu$ have the same null sets since $0<c<\infty$.
+Thus an everywhere strongly measurable representative of $h$
+for $\mu$ is also a representative for $c\mu$. The extended
+integral of its norm for $c\mu$ is $c$ times that for $\mu$,
+so $h$ is integrable for $c\mu$. Now the pushforward integrability
+criterion gives integrability of $h\circ T$, and the Bochner
+pushforward and scaling formulas give the claimed equality.
+\end{proof}
+
+\begin{lemma}[Simple approximation with finite-measure fibres]
+\label{st:xb-004:simple-finite-fibres}
+Let $(X,\mu)$ be any measure space and $B$ a real or complex
+Banach space. If $1\le p<\infty$, $f$ represents an element of
+$L^p(\mu;B)$ and $\epsilon>0$, there is a measurable finite-valued
+simple function $s:X\to B$ with $\|f-s\|_p<\epsilon$ and
+$\mu(s^{-1}(\{b\}))<\infty$ for each $b\ne0$.
+\end{lemma}
+\uses{\newline\mathlib{MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt}
+(simple approximant);
+\newline\mathlib{MeasureTheory.eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top}
+(finite $p$th power integral);
+\mathlib{MeasureTheory.lintegral_mono_ae} and
+\mathlib{MeasureTheory.lintegral_indicator_const} (fibre bound).}
+\begin{proof}
+Apply the approximation theorem to $f$, using $p<\infty$ and the
+positive tolerance $\epsilon$ embedded in $[0,\infty]$.
+It gives $s$ in $L^p$ and the strict extended norm inequality,
+hence the strict real norm inequality. Since $p\ge1$ and $p$ is
+finite, the finite $p$th power criterion gives
+$\int_X\|s\|^p\,d\mu<\infty$. For $b\ne0$ the fibre
+$D=s^{-1}(\{b\})$ is measurable and
+$\|b\|^p\mathbf1_D\le\|s\|^p$ pointwise. Integration gives
+$\|b\|^p\mu(D)\le\int_X\|s\|^p\,d\mu$.
+Since $0<\|b\|^p<\infty$, this forces $\mu(D)<\infty$.
+\end{proof}
+
+\begin{lemma}[Compact and open approximation for completed volume]
+\label{st:xb-004:lebesgue-regularity}
+For $d\ge1$ let $\mu$ be Borel volume on $\mathbb R^d$ and
+$\bar\mu$ its completion. For each $\bar\mu$-measurable set $A$
+with $\bar\mu(A)<\infty$ and each $\epsilon>0$, there are compact
+$K\subset A$ and open $U\supset A$ with $\mu(U\setminus K)<\epsilon$.
+\end{lemma}
+\uses{\mathlib{MeasureTheory.Measure.completion_apply} (volume);
+\newline\mathlib{MeasureTheory.NullMeasurableSet.exists_measurable_subset_ae_eq}
+and\newline\mathlib{MeasureTheory.NullMeasurableSet.exists_measurable_superset_ae_eq}
+(Borel inner and outer sets);
+\newline\mathlib{MeasureTheory.Measure.Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure}
+(Borel regularity);
+\mathlib{MeasurableSet.exists_isCompact_sdiff_lt} and
+\mathlib{MeasurableSet.exists_isOpen_sdiff_lt} (finite Borel sets).}
+\begin{proof}
+By the definition of the completion, $A$ is null-measurable
+for $\mu$. Apply the two Borel approximation declarations to get
+$A_-\subset A\subset A_+$ with $A_-,A_+$ Borel and both a.e.\ equal
+to $A$. Then $\mu(A_+\setminus A_-)=0$, and both Borel sets have
+measure $\bar\mu(A)<\infty$. The Euclidean domain is a Borel
+metric space and is sigma-compact by exhaustion by closed balls.
+Borel volume is locally finite because it is finite on compact
+closed balls, each containing an open neighbourhood of its
+centre. The regularity instance gives outer regularity and inner
+regularity by compact sets for finite Borel measure. Apply the
+compact approximation to $A_-$ and the open approximation to
+$A_+$ with the positive tolerance $\epsilon/2$ each. This gives
+compact $K\subset A_-$ and open $U\supset A_+$ with
+\[
+  \mu(A_-\setminus K)<\epsilon/2,\qquad
+  \mu(U\setminus A_+)<\epsilon/2.
+\]
+The three disjoint differences $U\setminus A_+$,
+$A_+\setminus A_-$ and $A_-\setminus K$ have union $U\setminus K$.
+Their measures add to less than $\epsilon$.
+\end{proof}
+
+\begin{lemma}[Separability of Euclidean scalar slice spaces]
+\label{st:xb-004:separable-l2}
+For $d\ge1$, use Borel volume on $\mathbb R^d$. Also, for any
+Borel interval $I\subset\mathbb R$, use Borel volume restricted
+to $I$ on the line. In either case let $\mu$ denote the given
+measure and $\bar\mu$ its completion. For
+$\mathbb K\in\{\mathbb R,\mathbb C\}$, both $L^2(\mu;\mathbb K)$ and
+$L^2(\bar\mu;\mathbb K)$ are separable.
+\end{lemma}
+\uses{\mathlib{BorelSpace.countablyGenerated} (Euclidean Borel sets);
+\newline\mathlib{MeasureTheory.isSeparable_of_sigmaFinite}
+(separability of a countably generated measure);
+\newline\mathlib{MeasureTheory.instIsSeparableNullMeasurableSpaceCompletion}
+(separability of the completion);
+\mathlib{MeasureTheory.Lp.SecondCountableTopology}
+(second countability in finite $L^p$).}
+\begin{proof}
+Euclidean space has a countable base of balls with rational
+centres and positive rational radii. Its Borel sigma-algebra is
+therefore countably generated. Each measure $\mu$ is
+$\sigma$-finite by exhaustion with bounded closed cubes, since
+Borel volume of a compact cube is finite and restriction cannot
+increase it. This also covers a null or empty $I$. If one works
+on the subtype $I$, intersect the base and the exhaustion with
+$I$. These give countable generation and sigma-finiteness there.
+By the separable-measure theorem, $\mu$ is separable, and its
+completion is separable by the completion instance.
+In the $L^p$ second-countability theorem take $p=2$, so
+$1\le p<\infty$, and take the separable target $\mathbb K$,
+with dense rational scalars or rational real and imaginary parts.
+This yields second countability of each $L^2$, which implies
+separability by selecting a point from every nonempty basic
+open set.
+\end{proof}
+
+\begin{lemma}[Products of completed factors]
+\label{st:xb-004:completed-products}
+Let $(X,\mathcal A,\mu)$ and $(Y,\mathcal B,\nu)$ be
+$\sigma$-finite measure spaces. Write $\bar\mu$ and $\bar\nu$
+for the factor completions and $\lambda$ for the completion of
+$\mu\otimes\nu$. The product of the completed factor
+sigma-algebras is contained in the sigma-algebra of $\lambda$.
+On this smaller sigma-algebra $\lambda$ agrees with
+$\bar\mu\otimes\bar\nu$. Consequently a map measurable for
+the product of the completed sigma-algebras into a separable
+Banach space has an $\mathcal A\otimes\mathcal B$-measurable
+representative equal a.e.\ for $\bar\mu\otimes\bar\nu$.
+\end{lemma}
+\uses{\newline\mathlib{MeasureTheory.NullMeasurableSet.exists_measurable_superset_ae_eq}
+(measurable hulls);
+\mathlib{MeasureTheory.Measure.prod_prod} (rectangle measure);
+\newline\mathlib{MeasureTheory.Measure.completion_apply} (measure on the completion);
+\newline\mathlib{MeasureTheory.Measure.map_apply}
+(pushforward to a smaller sigma-algebra);
+\newline\mathlib{MeasureTheory.Measure.prod_eq} (uniqueness on rectangles);
+\mathlib{Prod.borelSpace} (measurable diagonal);
+Lemma~\ref{st:fm004-1:product-volume} (representatives).}
+\begin{proof}
+Let $A$ and $B$ be measurable for the completions on $X$ and
+$Y$. Choose original measurable supersets $A_0,B_0$ agreeing
+a.e.\ with $A,B$ respectively. The differences $A_0\setminus A$
+and $B_0\setminus B$ lie in original measurable null sets $N,M$,
+by the same measurable hull theorem applied to those null sets.
+Then the symmetric difference of $A\times B$ and $A_0\times B_0$
+is contained in $(N\times Y)\cup(X\times M)$. This is an original
+measurable product-null set by the rectangle measure formula,
+with $0\cdot\infty=\infty\cdot0=0$.
+Thus every completed-factor rectangle is $\lambda$-measurable.
+These rectangles generate the product of the completed
+sigma-algebras, giving the containment.
+
+Let $\lambda_0$ be the pushforward of $\lambda$ by the identity
+map to that smaller sigma-algebra. The containment proves this
+map measurable. On the rectangle just considered,
+\[
+  \lambda_0(A\times B)=\lambda(A_0\times B_0)
+    =\mu(A_0)\nu(B_0)=\bar\mu(A)\bar\nu(B).
+\]
+The factor completions are $\sigma$-finite because the original
+finite-measure exhaustions remain measurable and keep their measures.
+Rectangle uniqueness gives $\lambda_0=\bar\mu\otimes\bar\nu$.
+For the representative conclusion, apply
+Lemma~\ref{st:fm004-1:product-volume} to the original product
+measure and the given map, which is measurable for $\lambda$
+by the containment. Its disagreement with the representative
+is measurable for the product of the completed sigma-algebras:
+both maps are measurable there, and the diagonal of the
+separable metric target is Borel in the product sigma-algebra.
+The disagreement is $\lambda$-null, hence
+$\bar\mu\otimes\bar\nu$-null by equality on that sigma-algebra.
+\end{proof}
+
+\begin{lemma}[The integral of a mixed-norm kernel]
+\label{st:fm004-1:mixed-integral}
+Let $(X,\mu)$ and $(Y,\nu)$ be $\sigma$-finite measure spaces and
+$B$ a real or complex Banach space. Use the underlying real
+space for a complex Bochner integral. Assume $G:X\times Y\to B$
+is a.e.\ strongly measurable for $\mu\times\nu$, $1\le p<\infty$,
+and that the extended nonnegative integrals satisfy
+\[
+ M=\int_Y\left(\int_X\|G(x,y)\|^p\,d\mu(x)\right)^{1/p}
+              d\nu(y)<\infty .
+\]
+Then for $\mu$-a.e.\ $x$ the Bochner integral
+$g(x)=\int_Y G(x,y)\,d\nu(y)$ exists. Its class belongs to
+$L^p(\mu;B)$ and $\|g\|_{L^p(\mu)}\le M$.
+\end{lemma}
+\uses{\mathlib{Mathlib.MeasureTheory.Measure.Prod} for Tonelli;
+\mathlib{Mathlib.MeasureTheory.Integral.Prod} for measurability of
+section integrals; \mathlib{Mathlib.MeasureTheory.Integral.MeanInequalities}
+for H\"older; \mathlib{Mathlib.MeasureTheory.Integral.Bochner.Basic}
+for the Bochner norm bound.}
+\begin{proof}
+Choose an everywhere strongly measurable representative of $G$.
+Tonelli applied to the indicator of a measurable null set containing
+the discrepancy shows that this changes almost no $x$-sections or
+$y$-sections as a.e.\ classes. Use this representative below.
+Set $w(x)=\int_Y|G(x,y)|\,d\nu(y)$, allowing $+\infty$. Tonelli
+gives measurability of $w$ and of the section $p$-norms.
+For $p=1$, Tonelli gives $\int_Xw\,d\mu=M<\infty$.
+For $p>1$, let $X_n$ be an increasing measurable exhaustion
+with $\mu(X_n)<\infty$. Put $w_n=1_{X_n}\min(w,n)$ and
+$p'=p/(p-1)$. Both $w_n\in L^p$ and $w_n^{p-1}\in L^{p'}$.
+By Tonelli and H\"older in $x$,
+\[
+ \int_X w_n^p\,d\mu
+ \le \int_Y\int_X w_n^{p-1}|G(x,y)|\,d\mu(x)\,d\nu(y)
+ \le \|w_n\|_p^{p-1} M .
+\]
+At $w_n=0$ the product with the extended value $w=+\infty$
+is interpreted as zero. If $\|w_n\|_p=0$, the bound
+$\|w_n\|_p\le M$ holds directly; otherwise divide. Since
+$w_n\uparrow w$, monotone convergence gives $\|w\|_p\le M$.
+In either case $w<\infty$ a.e. Each section of the strongly measurable
+representative is strongly measurable by restriction of its simple
+approximants. The Bochner integral is therefore defined on the
+full-measure set where $w<\infty$. The section integral with
+value zero when nonintegrable is strongly measurable by
+\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_right'}.
+Its norm is at most $w$ by the Bochner norm bound, proving the result.
+\end{proof}
+
+\begin{lemma}[Lebesgue products and representatives]
+\label{st:fm004-1:product-volume}
+For finite Euclidean dimensions $a,b\ge1$, the concatenation
+map identifies Borel volume on $\mathbb R^{a+b}$ with
+the product of Borel volumes on $\mathbb R^a\times\mathbb R^b$.
+For a Borel set $I\subset\mathbb R$ the corresponding identity on
+$I\times\mathbb R^b$ uses $dx|_I$ in the first factor.
+For any measure $\mu$, a map into a separable Banach space,
+measurable for the completion of $\mu$, is a.e.\ equal to a
+map measurable for the original measure. More generally, an
+a.e.\ strongly measurable map for the completion with values
+in any Banach space has an originally strongly measurable
+representative. If the map is Bochner integrable, that
+representative is integrable for $\mu$ with the same integral.
+\end{lemma}
+\uses{\mathlib{PiLp.volume_preserving_ofLp} (coordinate volume),
+\newline\mathlib{Mathlib.MeasureTheory.Constructions.Pi} (products),
+\newline\mathlib{MeasureTheory.Measure.prod_restrict} (restrictions),
+\newline\mathlib{MeasureTheory.Measure.ae_completion} (completion),
+\newline\mathlib{Measurable.stronglyMeasurable} (simple approximants).}
+\begin{proof}
+By \mathlib{PiLp.volume_preserving_ofLp}, Borel Euclidean volume
+in coordinates is the finite product of the one-dimensional
+volumes. Apply the split-coordinate identity\newline
+\mathlib{MeasureTheory.volume_measurePreserving_sumPiEquivProdPi}
+to the disjoint union of the two coordinate-index sets, followed
+by the coordinate relabeling. Thus the product equals the
+restriction of the full Lebesgue measure to Borel sets.
+For the second assertion restrict on the first factor and use
+\mathlib{MeasureTheory.Measure.prod_restrict} with the second
+set equal to the full space. The completions agree because the
+measures have the same Borel null sets. In particular restriction
+to an empty set or a singleton gives the zero measure, by the
+zero volume of points on the line.
+
+For the remaining assertions choose a strongly measurable version
+$u$ on the completion. For a measurable map into a separable
+Banach space one may take the map itself. In general use the
+version in the definition of a.e.\ strong measurability. There
+are completed-measurable simple functions converging to $u$
+everywhere. In each
+of these simple maps, replace each of its finitely many level
+sets by an original measurable set differing by a null set;
+use a disjoint refinement and put zero on the leftover set.
+Off a single null set the resulting sequence agrees with the
+original sequence at every index. Its Cauchy set is measurable
+by the countable Cauchy criterion using thresholds $1/k$,
+$k=1,2,\ldots$. Define the new representative to be the limit on
+that set and zero elsewhere. Completeness gives the limit there,
+and it is a measurable limit of the simple maps multiplied by the
+indicator of the Cauchy set. The a.e.\ filters agree under
+completion by \mathlib{MeasureTheory.Measure.ae_completion},
+so the representative $v$ is strongly measurable for $\mu$ and
+agrees with the given function almost everywhere.
+
+For an integrable input, the integral of $\|v\|$ is finite
+also for $\mu$, since the two measures agree on original
+measurable sets and hence on nonnegative measurable functions
+by simple approximation. To compare the vector integrals, take
+original simple approximants $s_j\to v$ everywhere, as just
+constructed. Replace $s_j$ by zero where
+$\|s_j\|>2\|v\|$. These are still original simple functions
+converging to $v$ (including when $v=0$), dominated by the
+common integrable function $2\|v\|$. Their integrals agree for
+the two measures by the finite sum over nonzero fibres. Apply
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}
+to the modified sequence for each measure and use uniqueness of
+the norm limit.
+\end{proof}
+
+\begin{lemma}[Euclidean polar measure]
+\label{st:fm004-1:polar-measure}
+Let $d\ge1$ and let $S=\{x\in\mathbb R^d:|x|=1\}$ carry
+Euclidean surface measure $\sigma$. For $d\ge2$ its local density
+in a smooth one-to-one chart parametrization $u$ is
+$\sqrt{\det((Du)^tDu)}$ in the parameter coordinates.
+For $d=1$ it is counting measure.
+The map $(r,\theta)\mapsto r\theta$ sends
+$r^{d-1}dr\,d\sigma(\theta)$ on $(0,\infty)\times S$ to Borel
+volume on $\mathbb R^d$. In particular $\sigma(S)=d|B_1|\in(0,\infty)$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm004-1:product-volume} (Euclidean coordinates),
+\mathlib{MeasureTheory.Measure.toSphere_apply'} and
+\mathlib{MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd}
+(cones and polar coordinates),
+\mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul}
+(injective changes of variables),
+\mathlib{MeasureTheory.lintegral_prod} and
+\mathlib{MeasureTheory.Measure.measurePreserving_swap}
+(Tonelli and product order),
+\mathlib{Mathlib.MeasureTheory.Measure.Lebesgue.Basic}
+(box volumes and affine changes).}
+\begin{proof}
+For $d=1$ split the line at zero. The change of variable $r=-x$
+on the negative half-line gives the two counting-measure terms,
+and $\{0\}$ has measure zero. The sphere mass is $2=|B_1|$.
+
+For $d\ge2$, let $\sigma_0$ be volume's sphere measure
+\mathlib{MeasureTheory.Measure.toSphere}.
+On a Borel subset $C$ of the sphere,
+$\sigma_0(C)=d\,|\{r\theta:0<r<1,\ \theta\in C\}|$.
+The polar product theorem applies to additive Haar volume.
+The homeomorphism of punctured space onto $S\times(0,\infty)$
+pushes volume to $\sigma_0$ times $r^{d-1}dr$. Both factors are
+sigma-finite, since the total sphere mass from the cone is finite
+and the radial density is integrable on bounded intervals.
+Swap the factors and use the inverse homeomorphism to obtain
+the asserted image measure with $\sigma_0$. The excluded origin
+is null.
+
+Let $u:V\to S$ be a smooth chart parametrization on an open
+$V\subset\mathbb R^{d-1}$, with open image and continuous inverse.
+For a Borel $C\subset u(V)$ use
+$F(y,r)=r u(y)$ on $u^{-1}(C)\times(0,1)$, identified with
+a Borel subset of $\mathbb R^d$ by coordinate concatenation.
+Its image is precisely the cone of $C$. Its norm determines
+$r>0$, then division by $r$ determines $u(y)$ and hence $y$.
+The smooth formula on $V\times(0,1)$ gives a derivative within
+the indicated Borel subset, independently of any extension off
+the open domain. Differentiating $u^tu=1$ gives $u^tDu=0$.
+Consequently
+\[
+ DF=[\,rDu\ \ u\,],\qquad
+ (DF)^tDF=
+ \begin{pmatrix}r^2(Du)^tDu&0\\0&1\end{pmatrix}.
+\]
+Taking determinants and the nonnegative square root gives
+$|\det DF|=r^{d-1}\sqrt{\det((Du)^tDu)}$.
+Apply the injective change of variables to the constant one
+on the cone. Tonelli and $\int_0^1r^{d-1}dr=1/d$ give
+\[
+ \sigma_0(C)=d\,|F(u^{-1}(C)\times(0,1))|
+   =\int_{u^{-1}(C)}\sqrt{\det((Du)^tDu)}\,dy .
+\]
+The coordinate hemispheres give a finite cover by such charts,
+using $\pm\sqrt{1-|y|^2}$ for the missing coordinate on the
+open unit ball. Subtract earlier hemispheres from each later
+one to obtain a disjoint Borel cover. Thus $\sigma_0=\sigma$
+on all Borel sets. The cone of $S$ gives total mass
+$d|B_1|$, positive and finite since the ball contains a box of
+positive volume and lies in a bounded box.
+\end{proof}

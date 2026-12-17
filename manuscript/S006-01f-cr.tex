@@ -1,0 +1,521 @@
+\subsection{Differentiating the inverse in its actual operator norm}
+\label{sc:hilbert:parameter-section}
+
+\begin{definition}[Norm-differentiable families]
+\label{st:hilbert-a:Cr}
+Let $I\subset\mathbb R$ be an interval containing two distinct
+points and $Y$ a real Banach space. Let $C^0(I;Y)$ consist of
+the maps $w:I\to Y$ continuous for the subspace topology.
+The derivative $w_1(t)=\partial_tw(t)\in Y$ at $t\in I$ is the
+vector, if it exists, for which
+\[
+ \lim_{\substack{h\to0, h\ne0\\t+h\in I}}
+ \left\|h^{-1}(w(t+h)-w(t))-w_1(t)\right\|_Y=0 .
+\]
+For uniqueness choose $a\in I$ with $a\ne t$. The increments
+$(a-t)/(j+1)$ for $j\ge1$ lie in the domain of the limit by
+the interval property and converge to zero. Uniqueness of the
+norm limit along this sequence proves uniqueness of $w_1(t)$.
+At included endpoints the limit is one-sided.
+In mathlib the above limit is
+\mathlib{hasDerivWithinAt_iff_tendsto_slope} after substituting
+$s=t+h$ for the variable of the punctured within-set limit.
+
+For $r\in\mathbb N$, $C^r(I;Y)$ consists of maps $w$ with
+$w_0=w$ and successive derivatives $w_j=\partial_tw_{j-1}$
+for $1\le j\le r$, defined at every $t\in I$, with every
+$w_j$ continuous for $0\le j\le r$. Write
+$\partial_t^jw=w_j$ and
+$C^\infty(I;Y)=\bigcap_{r\in\mathbb N}C^r(I;Y)$.
+When $r=\infty$, a range $j\le r$ for a natural index $j$
+means every such finite $j$.
+\end{definition}
+
+\begin{lemma}[Leibniz rule for bounded bilinear maps]
+\label{st:hilbert-a:leibniz}
+Let $Y_1,Y_2,Y_3$ be real Banach spaces,
+$b:Y_1\times Y_2\to Y_3$ bilinear, and $c_b\ge0$ with
+$\|b(v,w)\|\le c_b\|v\|\|w\|$ for all $(v,w)\in Y_1\times Y_2$.
+Let $I\subset\mathbb R$ be an interval with two distinct points,
+$r\in\mathbb N\cup\{\infty\}$, $x\in C^r(I;Y_1)$ and
+$y\in C^r(I;Y_2)$ as in Definition~\ref{st:hilbert-a:Cr}.
+Then $b(x,y):t\mapsto b(x(t),y(t))$ belongs to $C^r(I;Y_3)$,
+and for each finite $0\le m\le r$
+\[
+ \partial_t^m\,b(x,y)=\sum_{j=0}^m\binom mj\,b(x_j,y_{m-j}) .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:hilbert-a:Cr} (norm-derivative limit);
+\mathlib{Mathlib.Data.Nat.Choose.Basic} (Pascal's identity
+and the two extremal binomial coefficients).}
+\begin{proof}
+Step 1 (continuity). At $t\in I$, bilinearity and the bound give
+\begin{align*}
+ \|b(x(s),y(s))-b(x(t),y(t))\|
+ &\le c_b\|x(s)-x(t)\|\|y(s)\|\\
+ &\quad+c_b\|x(t)\|\|y(s)-y(t)\| .
+\end{align*}
+As $s\to t$ in $I$, the convergence of $y(s)$ makes its norm
+bounded near $t$ and both terms tend to zero.
+
+Step 2 (one derivative). For $h\ne0$ with $t+h\in I$, set
+$X_h=h^{-1}(x(t+h)-x(t))$ and $Y_h=h^{-1}(y(t+h)-y(t))$.
+Subtracting the two products and dividing by $h$ gives the quotient
+$b(X_h,y(t+h))+b(x(t),Y_h)$. If $r\ge1$, its difference from
+$b(x_1(t),y(t))+b(x(t),y_1(t))$ has norm bounded by
+\begin{align*}
+ &c_b\|X_h-x_1(t)\|\|y(t+h)\|
+ +c_b\|x_1(t)\|\|y(t+h)-y(t)\|\\
+ &\qquad+c_b\|x(t)\|\|Y_h-y_1(t)\| .
+\end{align*}
+Each term tends to zero by the norm derivatives and continuity
+in Definition~\ref{st:hilbert-a:Cr}. This proves the first derivative
+on all of $I$, with the same argument for one-sided limits.
+
+Step 3 (induction). The formula for $m=0$ is the definition.
+At an order $m<r$, differentiate each summand of that formula
+using Step~2, since $x_j$ and $y_{m-j}$ have continuous first
+derivatives $x_{j+1}$ and $y_{m-j+1}$. In the resulting sum the
+coefficient of $b(x_l,y_{m+1-l})$ is
+$\binom m{l-1}+\binom ml=\binom{m+1}l$ for $1\le l\le m$.
+For $l=0$ and $l=m+1$ only one of the two sums contributes and
+its coefficient is one. This proves the next formula.
+At every finite order $m\le r$, each summand is continuous by
+Step~1 applied to the two continuous derivatives in that term.
+\end{proof}
+
+\begin{lemma}[Resolvent identity and local inversion]
+\label{sc:hilbert:resolvent}
+Let $E_0,E_1$ be real Banach spaces and
+$A,\widetilde A\in\mathcal L(E_0,E_1)$.
+All products of operators denote composition, and all norms are
+the operator norms on the indicated domain and target.
+\begin{enumerate}
+\item If $A$ and $\widetilde A$ are bijective with inverses $S,\widetilde S\in\mathcal L(E_1,E_0)$, then
+\begin{equation}
+ \widetilde S-S=-\widetilde S(\widetilde A-A)S .
+ \label{sc:hilbert:resolvent-identity}
+\end{equation}
+\item If $A$ is bijective with inverse $S\in\mathcal L(E_1,E_0)$ and $\|S(\widetilde A-A)\|_{\mathcal L(E_0,E_0)}<1$, then $\widetilde A$ is bijective, its inverse $\widetilde S$ belongs to $\mathcal L(E_1,E_0)$, and
+\[
+ \|\widetilde S\|\le\frac{\|S\|}{1-\|S(\widetilde A-A)\|} .
+\]
+\end{enumerate}
+\end{lemma}
+\uses{Lemma~\ref{sc:operator:neumann} (geometric inversion,
+over the real field).}
+\begin{proof}
+(1) Using $\widetilde S\widetilde A=\mathrm{id}_{E_0}$ and $AS=\mathrm{id}_{E_1}$: $-\widetilde S(\widetilde A-A)S=-\widetilde S\widetilde AS+\widetilde SAS=-S+\widetilde S$.
+
+(2) Put $I_0=\mathrm{id}_{E_0}$ and $K=S(\widetilde A-A)$,
+a bounded operator on the real Banach space $E_0$ with
+$q=\|K\|<1$. Geometric inversion gives $R=(I_0+K)^{-1}$ and
+$\|R\|\le (1-\|K\|)^{-1}$. Since $AS=\mathrm{id}_{E_1}$,
+$\widetilde A=A(I_0+K)$. Put $\widetilde S=RS$. Then $SA=I_0$ gives
+\[
+ \widetilde A\widetilde S=A(I_0+K)RS=AS=\mathrm{id}_{E_1},
+ \qquad \widetilde S\widetilde A=RSA(I_0+K)=R(I_0+K)=I_0 .
+\]
+Finally $\|\widetilde S\|\le\|R\|\|S\|\le\|S\|/(1-q)$.
+\end{proof}
+
+\begin{theorem}[Actual parameter derivatives]
+\label{sc:hilbert:parameter-inverse}
+Let $E_0,E_1$ be real Banach spaces and $I\subset\mathbb R$ an
+interval containing two distinct points. Fix
+$r\in\mathbb N\cup\{\infty\}$, $A\in C^r(I;\mathcal L(E_0,E_1))$
+and $f\in C^r(I;E_1)$ in the sense of Definition~\ref{st:hilbert-a:Cr}.
+For each $t\in I$ assume $A(t)$ is bijective with bounded
+linear inverse $S(t)\in\mathcal L(E_1,E_0)$. Define
+$u:I\to E_0$ by $u(t)=S(t)f(t)$. Then
+\[
+ S\in C^r(I;\mathcal L(E_1,E_0)),\qquad u\in C^r(I;E_0).
+\]
+With $A_j:=\partial_t^jA$, $f_j:=\partial_t^jf$, $u_j:=\partial_t^ju$, for every integer $1\le m\le r$ and $t\in I$
+\begin{equation}
+ A(t)u_m(t)=f_m(t)-\sum_{j=1}^m\binom mjA_j(t)u_{m-j}(t),
+ \label{sc:hilbert:parameter-recursion}
+\end{equation}
+Furthermore, for every $I'\subseteq I$ and real $K\ge0$ with
+$\|S(t)\|\le K$ for all $t\in I'$, for each such $m$ and each $t\in I'$,
+\[
+ \|u_m(t)\|_{E_0}\le K\Bigl(\|f_m(t)\|_{E_1}+\sum_{j=1}^m\binom mj\|A_j(t)\|\,\|u_{m-j}(t)\|_{E_0}\Bigr).
+\]
+\end{theorem}
+\uses{Lemma~\ref{sc:hilbert:resolvent} (both parts);
+Lemma~\ref{st:hilbert-a:leibniz} (operator composition and evaluation);
+Definition~\ref{st:hilbert-a:Cr};
+\mathlib{ContinuousLinearMap.instCompleteSpace} (operator spaces).}
+\begin{proof}
+Step 1 (continuity of $S$). Fix $t_0\in I$. By continuity of $A$ at $t_0$ there is $\rho>0$ such that $\|S(t_0)\|\|A(t)-A(t_0)\|\le\frac12$ for all $t\in I$ with $|t-t_0|<\rho$. Lemma~\ref{sc:hilbert:resolvent}(2) applies with $A=A(t_0)$,
+$\widetilde A=A(t)$ and $S=S(t_0)$, since the norm of
+$S(t_0)(A(t)-A(t_0))$ is at most $1/2$. By uniqueness of inverses
+it bounds $\|S(t)\|$ by $2\|S(t_0)\|$ there. Using
+\eqref{sc:hilbert:resolvent-identity} then gives
+\[
+ \|S(t)-S(t_0)\|
+ \le\|S(t)\|\|A(t)-A(t_0)\|\|S(t_0)\|
+ \le2\|S(t_0)\|^2\|A(t)-A(t_0)\|\longrightarrow0.
+\]
+
+Step 2 (first derivative, $r\ge1$). For $h\ne0$ with $t+h\in I$
+write $Q_h=h^{-1}(A(t+h)-A(t))$. By
+\eqref{sc:hilbert:resolvent-identity},
+$h^{-1}(S(t+h)-S(t))=-S(t+h)Q_hS(t)$. Hence
+\begin{align*}
+ \left\|\frac{S(t+h)-S(t)}h+S(t)A_1(t)S(t)\right\|
+ &\le\|S(t+h)\|\|Q_h-A_1(t)\|\|S(t)\|\\
+ &\quad+\|S(t+h)-S(t)\|\|A_1(t)\|\|S(t)\|.
+\end{align*}
+The right side tends to zero by Step~1 and the norm derivative
+of $A$. Thus $S_1=-SA_1S$.
+
+Step 3 (induction). Operator spaces here are Banach because their
+targets are complete. Assume $S\in C^k$ with $k+1\le r$.
+Then $A_1\in C^k$ by the definition of $C^r$.
+Apply Lemma~\ref{st:hilbert-a:leibniz} to composition on
+$\mathcal L(E_0,E_1)\times\mathcal L(E_1,E_0)$ to get
+$A_1S\in C^k(I;\mathcal L(E_1,E_1))$. Apply it to composition
+on $\mathcal L(E_1,E_0)\times\mathcal L(E_1,E_1)$ to get
+$S(A_1S)\in C^k(I;\mathcal L(E_1,E_0))$. Both products are
+bilinear with bound $c_b=1$ from the operator norm.
+Thus $S_1\in C^k$ and $S\in C^{k+1}$.
+Start at $k=0$ by Step~1. If $r=\infty$, use every finite $k$.
+
+Step 4. Evaluation $(P,y)\mapsto Py$ on
+$\mathcal L(E_1,E_0)\times E_1$ is bilinear with
+$\|Py\|\le\|P\|\|y\|$. Lemma~\ref{st:hilbert-a:leibniz}
+applied to $S,f$ gives $u\in C^r(I;E_0)$.
+
+Step 5 (recursion). $A(t)u(t)=f(t)$ for all $t$. Differentiating $m$ times by Lemma~\ref{st:hilbert-a:leibniz} with $(P,y)\mapsto Py$ on $\mathcal L(E_0,E_1)\times E_0$:
+\[
+ \sum_{j=0}^m\binom mjA_ju_{m-j}=f_m ;
+\]
+isolating the term $j=0$ gives \eqref{sc:hilbert:parameter-recursion}.
+
+Step 6 (bound). $u_m(t)=S(t)A(t)u_m(t)$, so by \eqref{sc:hilbert:parameter-recursion}, for $t\in I'$,
+\[
+ \|u_m(t)\|\le K\|A(t)u_m(t)\|\le K\Bigl(\|f_m(t)\|+\sum_{j=1}^m\binom mj\|A_j(t)\|\|u_{m-j}(t)\|\Bigr).
+\]
+\end{proof}
+
+\subsection{Coefficient regularity and the exact differentiated source}
+\label{sc:hilbert:lapse-jets}
+
+\begin{definition}[Fixed-measure energy equations and parameter notation]
+\label{st:hilbert-b:setting}
+Fix a test differential structure $(X,\mu,E,\mathcal T,d,\mathcal Q,\delta,S)$
+(Definition~\ref{st:hilbert-a:test-structure}) together with a real
+Hilbert space and dense linear inner-product-preserving map from
+$\mathcal T$ as in Definition~\ref{st:hilbert-a:energy-completion}.
+Write $\mathcal H$ for the realized real Hilbert space of
+Definition~\ref{st:hilbert-a:identification}. In particular
+$\mathcal H\subset L^6(\mu)$, $d:\mathcal H\to L^2(\mu;E)$ is linear, and
+$\|v\|_{\mathcal H}=\|dv\|_2$, $\|v\|_6\le S\|v\|_{\mathcal H}$.
+Alternatively fix bundle test data $(X,P,\mu,\mathcal T,d,\mathcal Q,
+\delta,S)$ and an energy completion as in
+Definition~\ref{st:fd006-1:bundle-data}. The bundle, its fibre
+metric and the measure are fixed throughout the parameter interval.
+For $m=\operatorname{rank}P$ choose once the measurable isometries
+of Lemma~\ref{st:hilbert-a:bundle-realization}. Write $U_2$ for
+transport of $L^2(\mu;P)$ and $U_\infty$ for conjugation on
+$L^\infty(\mu;\operatorname{End}P)$. Use the fixed-fibre structure
+\[
+ (X,\mu,\mathbb R^m,\mathcal T,U_2d,U_2\mathcal Q,
+             \delta\circ U_2^{-1}|_{U_2\mathcal Q},S)
+\]
+with the same completion. For its completion maps $J,D'$, the bundle
+differential on the realized space is $dv=U_2^{-1}D'J^{-1}v$.
+In (1)--(6) read $B\in L^\infty(\mu;\operatorname{End}P)$ and
+$F\in L^2(\mu;P)$ as $U_\infty B$ and $U_2F$ in fixed fibres.
+With $V\in L^{3/2}(\mu)$,
+$G\in L^{6/5}(\mu)$ and $v,z\in\mathcal H$, the lemma identifies
+all four integrands a.e. as well as the norms of the transported data.
+For (4) the lower bound is equivalent in both descriptions since
+$a=U_x\xi$ ranges over the entire Euclidean fibre and
+$\langle U_x B(x)U_x^{-1}a,a\rangle=\langle B(x)\xi,\xi\rangle_{P_x}$.
+All $L^p$ spaces are a.e.\ classes for $\mu$ and all operator and dual
+norms use Definition~\ref{st:hilbert-a:conventions}. In particular
+$\mathcal H^*=\mathcal L(\mathcal H,\mathbb R)$.
+\begin{enumerate}
+\item $L^\infty_E=L^\infty(\mu;\mathcal L(E,E))$ uses the essential
+supremum of the fibre operator norm. For any measure $\mu$ let
+$Y=L^{3/2}(\mu)\cap L^{6/5}(\mu)$ consist of scalar a.e.\ classes
+belonging to both spaces, with $\|V\|_Y=\|V\|_{3/2}+\|V\|_{6/5}$.
+\item For $B\in L^\infty_E$, $V\in L^{3/2}(\mu)$ and $v,z\in\mathcal H$ use the
+form $a_{B,V}$ of \eqref{sc:hilbert:measurable-form},
+\[
+ a_{B,V}(v,z)=\int_X\langle B\,dv,dz\rangle\,d\mu+\int_X Vvz\,d\mu .
+\]
+Set $\mathcal A_{B,V}\in\mathcal L(\mathcal H,\mathcal H^*)$ by
+$(\mathcal A_{B,V}v)(z)=a_{B,V}(v,z)$, using
+the finite nonnegative bilinear bound
+$\|B\|_\infty+S^2\|V\|_{3/2}$ from Lemma~\ref{st:hilbert-a:form-bounds}
+and the currying in Definition~\ref{st:hilbert-a:form-operator}.
+\item For $F\in L^2(\mu;E)$ and $G\in L^{6/5}(\mu)$ let
+$\ell_{F,G}\in\mathcal H^*$ be the source functional of
+Definition~\ref{st:hilbert-a:source}
+and Lemma~\ref{st:hilbert-a:source-bound},
+\[
+ \ell_{F,G}(z)=-\int_X\langle F,dz\rangle\,d\mu+\int_X Gz\,d\mu .
+\]
+The source bound is applied to the given realized $\mathcal H$
+and the two source classes $F,G$.
+For $w\in\mathcal H$ the weak equation
+$-\operatorname{div}(B\,dw)+Vw=\operatorname{div}F+G$ means
+$\mathcal A_{B,V}w=\ell_{F,G}$.
+\item For $\alpha>0$, $B\in L^\infty_E$ is $\alpha$-elliptic if on
+one full-measure set $\langle B(x)\xi,\xi\rangle\ge\alpha|\xi|^2$
+for all $\xi$ in the fibre there.
+\item For $\alpha$-elliptic $B$ and $V\in Y$ with $V\ge0$ a.e.,
+$u_{B,V}\in\mathcal H$ is the solution
+$\mathcal A_{B,V}u_{B,V}=\ell_{0,V}$ from
+Lemma~\ref{st:hilbert-a:normalized-existence}, with $\beta=\|B\|_\infty$
+in Definition~\ref{st:hilbert-a:coefficients}. Indeed the bound on $B$,
+the common ellipticity set from (4) and $V\ge0$ a.e.\ verify the
+coefficient requirements, and $V\in Y$ gives both scalar norms.
+The notation $n=1-u_{B,V}$ denotes an a.e.\ class of measurable
+scalar functions. For $W\in Y$ the class $nW=W-u_{B,V}W$ belongs
+to $L^{6/5}(\mu)$. Indeed $W$ belongs to that space, and
+Lemma~\ref{st:xb-006:holder-classes} at $(6,3/2,6/5)$ applies to
+$u_{B,V}\in L^6(\mu)$ and $W\in L^{3/2}(\mu)$.
+\item For a real normed space $Z$, an interval $I\subset\mathbb R$ and
+$r\in\mathbb N\cup\{\infty\}$, if $I$ has two distinct points,
+define $C^r(I;Z)$ by the continuous list of within-interval norm
+derivatives in Definition~\ref{st:hilbert-a:Cr}, with the limits
+taken in $Z$. Uniqueness uses the same sequence of increments
+and uniqueness of a limit in a normed space.
+If $I$ is empty or a singleton, use all maps for $C^r(I;Z)$ and set
+all positive-order derivatives to zero. Write $h_j=\partial_t^jh$,
+$h_0=h$. For $h=B,V,u$ these are derivatives in $L^\infty_E,Y,\mathcal H$,
+respectively.
+\end{enumerate}
+\end{definition}
+\uses{Definition~\ref{st:fd006-1:bundle-data} (fixed bundle spaces);
+Lemma~\ref{st:hilbert-a:bundle-realization} (linear isometries and
+norm limits).}
+\begin{proof}[Compatibility of (6) with bundle transport]
+Let $T$ be $U_\infty$ or $U_2$ and let $A$ be a path in its domain.
+Both $T$ and its inverse preserve distances, hence continuity.
+For $t,t+h\in I$, $h\ne0$, and $a$ in the domain of $T$, linearity
+and isometry give, with the respective target and domain norms,
+\[
+ \left\|\frac{T A(t+h)-T A(t)}h-Ta\right\|
+ =\left\|\frac{A(t+h)-A(t)}h-a\right\|.
+\]
+For $I$ with two distinct points, this transfers each norm derivative
+in both directions, including at the endpoints. Starting with $A$
+and applying the identity to each successive derivative gives
+$(TA)_j=T A_j$ for every finite order under consideration.
+On a singleton the same formula holds since $T0=0$ at positive
+orders, and on the empty interval it is vacuous.
+\end{proof}
+
+\begin{lemma}[Coefficient maps]
+\label{st:hilbert-b:coefficient-maps}
+Fix the energy data and spaces of Definition~\ref{st:hilbert-b:setting}.
+\begin{enumerate}
+\item For $B,\widetilde B\in L^\infty_E$, $V,\widetilde V\in L^{3/2}(\mu)$ and $W,\widetilde W\in L^{6/5}(\mu)$ one has $\mathcal A_{B,V}\in\mathcal L(\mathcal H,\mathcal H^*)$ and $\ell_{0,W}\in\mathcal H^*$; the maps $(B,V)\mapsto\mathcal A_{B,V}$ and $W\mapsto\ell_{0,W}$ are linear, and
+\begin{align}
+ \|\mathcal A_{B,V}-\mathcal A_{\widetilde B,\widetilde V}\|_{\mathcal L(\mathcal H,\mathcal H^*)}
+ &\le \|B-\widetilde B\|_\infty+S^2\|V-\widetilde V\|_{3/2},\notag\\
+ \|\ell_{0,W}-\ell_{0,\widetilde W}\|_{\mathcal H^*}
+ &\le S\|W-\widetilde W\|_{6/5}.
+ \label{sc:hilbert:coefficient-maps}
+\end{align}
+\item Let $I\subset\mathbb R$ be an interval, $r\in\{0,1,2,\dots\}\cup\{\infty\}$, $B\in C^r(I;L^\infty_E)$ and $V\in C^r(I;Y)$. Then $\mathcal A(t)=\mathcal A_{B(t),V(t)}$ and $f(t)=\ell_{0,V(t)}$ satisfy $\mathcal A\in C^r(I;\mathcal L(\mathcal H,\mathcal H^*))$ and $f\in C^r(I;\mathcal H^*)$, and for finite $j\le r$ and $t\in I$
+\[
+ \mathcal A_j(t)=\mathcal A_{B_j(t),V_j(t)},\qquad f_j(t)=\ell_{0,V_j(t)} .
+\]
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:hilbert-b:setting} (fixed transport, pairings,
+norms and interval derivatives),
+Lemmas~\ref{st:hilbert-a:form-bounds} and~\ref{st:hilbert-a:source-bound}
+(bounds), Lemma~\ref{st:fe006-1:pairings} (integrability),
+Remark~\ref{st:hilbert-a:background} (linearity of the integral).}
+\begin{proof}
+Step 1 (bundle data). Use the fixed bundle metric, measure and
+measurable fibre isometries of Definition~\ref{st:hilbert-b:setting}.
+In its fixed-fibre structure with $E=\mathbb R^{\operatorname{rank}P}$,
+the realized space and $S$ are unchanged and the realized differential
+is $d'v=U_2dv$ for $v\in\mathcal H$. In (1) use
+$B\in L^\infty(\mu;\operatorname{End}P)$, $V\in L^{3/2}(\mu)$,
+$F=0\in L^2(\mu;P)$ and $G=W\in L^{6/5}(\mu)$.
+For each $v,z\in\mathcal H$ the definition identifies the integrands
+a.e., so the bundle operator and functional equal the fixed-fibre
+ones with data $U_\infty B,V,U_2(0),W$. Here $U_2(0)=0$ and
+\[
+ \|U_\infty B-U_\infty\widetilde B\|_\infty
+ =\|U_\infty(B-\widetilde B)\|_\infty=\|B-\widetilde B\|_\infty .
+\]
+Thus linearity and the estimates in (1) transfer by the linear
+isometry $U_\infty$. In (2) this same isometry acts at every time,
+so by (6) of the definition the path $U_\infty B$ is $C^r$ with
+$(U_\infty B)_j=U_\infty B_j$ also at included endpoints.
+Applying the pairing identification to $B_j,V_j,0,V_j$ is legitimate
+since $V_j\in Y$ lies in both scalar spaces. This transfers the
+derivative formulas as well. It remains to prove both parts in fixed fibres.
+
+Step 2 (linearity and bounds). For $v,z\in\mathcal H$, the two
+form integrands are integrable by Lemma~\ref{st:hilbert-a:form-bounds}
+for arbitrary $B\in L^\infty_E$, $V\in L^{3/2}(\mu)$.
+In Definition~\ref{st:hilbert-b:setting}(3) the vector source is
+$0\in L^2(\mu;E)$, and Lemma~\ref{st:fe006-1:pairings}(1) at
+$(6/5,6)$ gives integrability of $Wz$ for $W\in L^{6/5}(\mu)$
+and $z\in\mathcal H\subset L^6(\mu)$. These facts apply also to the
+tilded data and real multiples of either triple. For $b,c\in\mathbb R$,
+distribute the fibre pairing and scalar products on measurable
+representatives. Integral linearity (last item of
+Remark~\ref{st:hilbert-a:background}) gives
+\[
+ \begin{aligned}
+ a_{bB+c\widetilde B,bV+c\widetilde V}(v,z)
+ &=b\,a_{B,V}(v,z)+c\,a_{\widetilde B,\widetilde V}(v,z),\\
+ \ell_{0,bW+c\widetilde W}(z)
+ &=b\,\ell_{0,W}(z)+c\,\ell_{0,\widetilde W}(z).
+ \end{aligned}
+\]
+By (2)--(3) of the definition these are evaluations of the asserted
+operators and functionals, hence prove linearity. Taking the
+supremum in the form bound first over $\|z\|_{\mathcal H}\le1$
+and then over $\|v\|_{\mathcal H}\le1$, and applying
+Lemma~\ref{st:hilbert-a:source-bound} to $(0,W)$ on this same
+energy space, gives
+\[
+ \|\mathcal A_{B,V}\|\le\|B\|_\infty+S^2\|V\|_{3/2},
+ \qquad \|\ell_{0,W}\|\le S\|W\|_{6/5}.
+\]
+With $b=1,c=-1$ the differences are the maps evaluated on
+$B-\widetilde B,V-\widetilde V,W-\widetilde W$ in the same three
+spaces. The bounds give \eqref{sc:hilbert:coefficient-maps}.
+
+Step 3 (paths). Equip the coefficient pair with the sum norm on
+$L^\infty_E\times Y$. By Step~2 the maps sending $(B,V)$ to
+$\mathcal A_{B,V}$ and to $\ell_{0,V}$ are bounded linear with
+norms at most $1+S^2$ and $S$ respectively. For any bounded linear
+map $T$ and each pair of successive coefficient jets $h_j,h_{j+1}$,
+\[
+ \left\|\frac{Th_j(t+\tau)-Th_j(t)}{\tau}-Th_{j+1}(t)\right\|
+ \le\|T\|\left\|\frac{h_j(t+\tau)-h_j(t)}{\tau}-h_{j+1}(t)\right\|.
+\]
+For $\tau\ne0$ with $t,t+\tau\in I$ the right side tends to zero
+by the within-interval convention whenever $I$ contains two
+distinct points. Boundedness gives continuity of each image jet,
+so induction gives the asserted formulas at every finite order
+through $r$. On a singleton all positive jets are zero by (6)
+and linearity. On the empty interval the assertion is vacuous.
+\end{proof}
+
+\begin{theorem}[Normalized lapse jets in the energy space]
+\label{sc:hilbert:lapse-jets-theorem}
+Fix the energy data and spaces of Definition~\ref{st:hilbert-b:setting}. Let $I\subset\mathbb R$ be an interval containing two distinct points, $r\in\{0,1,2,\dots\}\cup\{\infty\}$, $\alpha>0$,
+\[
+ B\in C^r(I;L^\infty_E),\qquad V\in C^r(I;Y),
+\]
+with $B(t)$ $\alpha$-elliptic and $V(t)\ge0$ $\mu$-a.e.\ for every $t\in I$. Put $u(t)=u_{B(t),V(t)}\in\mathcal H$ and let $n(t)=1-u(t)$ be the a.e.\ class of Definition~\ref{st:hilbert-b:setting}(5). Then:
+\begin{enumerate}
+\item $\mathcal A_{B(t),V(t)}:\mathcal H\to\mathcal H^*$ is bijective with $\|\mathcal A_{B(t),V(t)}^{-1}\|_{\mathcal L(\mathcal H^*,\mathcal H)}\le\alpha^{-1}$ for $t\in I$, and $u\in C^r(I;\mathcal H)$.
+\item For every finite $j$ with $1\le j\le r$ and every $t\in I$, $u_j(t)$ is the unique element of $\mathcal H$ that solves, in the sense of Definition~\ref{st:hilbert-b:setting}(3), with all coefficients at time $t$,
+\begin{align}
+ -\operatorname{div}(B\,du_j)+Vu_j
+     &=\operatorname{div}F_j+G_j,\notag\\
+ F_j&=\sum_{i=0}^{j-1}\binom ji B_{j-i}\,du_i,\notag\\
+ G_j&=V_j-\sum_{i=0}^{j-1}\binom ji V_{j-i}u_i
+     =nV_j-\sum_{i=1}^{j-1}\binom ji V_{j-i}u_i ;
+ \label{sc:hilbert:exact-source}
+\end{align}
+that is, for all $z\in\mathcal H$,
+\[
+ a_{B,V}(u_j,z)=\int_XV_jz\,d\mu-\sum_{i=0}^{j-1}\binom ji\Bigl(\int_X\langle B_{j-i}\,du_i,dz\rangle\,d\mu+\int_XV_{j-i}u_iz\,d\mu\Bigr).
+\]
+\item For finite $1\le j\le r$: $F_j\in C(I;L^2(\mu;E))$, $G_j\in C(I;L^{6/5}(\mu))$, and for $t\in I$
+\[
+ \|F_j\|_2\le\sum_{i=0}^{j-1}\binom ji\|B_{j-i}\|_\infty\|du_i\|_2,\qquad
+ \|G_j\|_{6/5}\le\|V_j\|_{6/5}+S\sum_{i=0}^{j-1}\binom ji\|V_{j-i}\|_{3/2}\|du_i\|_2 .
+\]
+\item With $L=-\operatorname{div}(B\,d\,\cdot)+V$: if $r\ge1$, then $Lu_1=\operatorname{div}(B_1du_0)+nV_1$; if $r\ge2$, then $Lu_2=\operatorname{div}(B_2du_0+2B_1du_1)+nV_2-2V_1u_1$.
+\end{enumerate}
+\end{theorem}
+\uses{Definition~\ref{st:hilbert-b:setting}; Lemma~\ref{st:hilbert-b:coefficient-maps}
+(operator and source paths); Lemma~\ref{st:hilbert-a:form-bounds}
+(coercivity); Theorems~\ref{sc:hilbert:coercive} and
+\ref{sc:hilbert:parameter-inverse} (inverse and jets);
+Lemma~\ref{st:xb-006:holder-classes} (vector and scalar products);
+\newline\mathlib{ContinuousLinearMap.instCompleteSpace}.}
+\begin{proof}
+Step 1. The energy realization in Definition~\ref{st:hilbert-b:setting}
+is a real Hilbert space. For $t\in I$, write $B=B(t)$ and $V=V(t)$.
+These are coefficients with constants $(\alpha,\|B\|_\infty)$:
+the ellipticity hypothesis gives a common full-measure set for
+all fibre vectors at this fixed time, and $V\in Y$ is nonnegative
+a.e.\ and in $L^{3/2}$. The values in $Y$ also give $\ell_{0,V}\in
+\mathcal H^*$. Lemma~\ref{st:hilbert-a:form-bounds} gives the
+diagonal lower bound and a form bound by
+$M=\max\{\alpha,\|B\|_\infty+S^2\|V\|_{3/2}\}<\infty$.
+Since $0<\alpha\le M$, Theorem~\ref{sc:hilbert:coercive} gives
+the bounded linear inverse $\mathcal A(t)^{-1}$ and
+\eqref{sc:hilbert:inverse-bound}. This choice of $M$ also applies
+if $\mathcal H=\{0\}$. The defining equation of $u$ then gives
+$u(t)=\mathcal A(t)^{-1}f(t)$ where $f(t)=\ell_{0,V(t)}$.
+
+Step 2. Lemma~\ref{st:hilbert-b:coefficient-maps}(2) applies with the
+given $C^r$ paths and gives $\mathcal A_j=\mathcal A_{B_j,V_j}$ and
+$f_j=\ell_{0,V_j}$. Apply Theorem~\ref{sc:hilbert:parameter-inverse}
+with $E_0=\mathcal H$, $E_1=\mathcal H^*$ and $A=\mathcal A$.
+The first space is complete by the energy realization, and the
+dual is complete because its scalar target is complete
+(\mathlib{ContinuousLinearMap.instCompleteSpace}).
+The bounded inverses are from Step~1, and $I$ has two distinct points.
+This gives $u\in C^r$ and the recursion
+\[
+ \mathcal A_{B,V}u_j
+     =\ell_{0,V_j}-\sum_{l=1}^j\binom jl\mathcal A_{B_l,V_l}u_{j-l}
+       \qquad(1\le j\le r).
+\]
+
+Step 3. Fix a finite $j$ in this range and $0\le i<j$. Use measurable
+representatives at the given $t$. For $B_{j-i}\,du_i$ the pointwise
+norm is bounded by $\|B_{j-i}(\cdot)\|_{\rm op}|du_i|$.
+These scalar factors are in $L^\infty,L^2$ by the coefficient
+and energy norms. Apply Lemma~\ref{st:xb-006:holder-classes} with
+target $E$ at $(\infty,2,2)$, then with real target at $(3/2,6,6/5)$
+to $V_{j-i}\in Y\subset L^{3/2}$ and $u_i\in\mathcal H\subset L^6$.
+This yields
+\[
+ \|B_{j-i}\,du_i\|_2\le\|B_{j-i}\|_\infty\|du_i\|_2,\qquad
+ \|V_{j-i}u_i\|_{6/5}
+ \le\|V_{j-i}\|_{3/2}\|u_i\|_6
+ \le S\|V_{j-i}\|_{3/2}\|du_i\|_2 .
+\]
+Evaluation and products are measurable, and a null change in a
+factor changes the product only on a null set. These are bounded
+bilinear operations on the coefficient and energy spaces, since
+$\|du_i\|_2=\|u_i\|_{\mathcal H}$. For a bilinear map $P$ of bound $b$,
+\[
+ \|P(x',y')-P(x,y)\|
+ \le b\bigl(\|x'-x\|\|y'\|+\|x\|\|y'-y\|\bigr);
+\]
+this proves continuity along each pair of paths. Finite sums and
+the continuous projection $Y\to L^{6/5}(\mu)$ give the asserted
+continuity and bounds for $F_j,G_j$.
+For bundle data use the fixed isometries of
+Definition~\ref{st:hilbert-b:setting}. At each $t$, the transported
+coefficient derivative is $U_\infty B_{j-i}$ by (6), and
+$(U_\infty B_{j-i})(U_2du_i)=U_2(B_{j-i}du_i)$ a.e.\ by conjugation.
+Thus the sum for $F_j$ transfers by $U_2$, preserving continuity
+and the bound. The scalar sum for $G_j$ is unchanged.
+
+Step 4. Evaluate the recursion from Step~2 at $z\in\mathcal H$ and
+reindex $i=j-l$, using $\binom j{j-i}=\binom ji$. By linearity of the
+integrals the resulting functional is $\ell_{F_j,G_j}$.
+The form bound applies to each signed $V_l\in L^{3/2}(\mu)$ and
+$B_l\in L^\infty_E$, so every term can be evaluated at $u_{j-l},z$.
+The source pair is in $L^2(\mu;E)\times L^{6/5}(\mu)$ by Step~3.
+The $i=0$ term of
+the scalar sum has coefficient one and gives $V_j-V_ju_0=nV_j$.
+Invertibility gives uniqueness. At $j=1$ the only coefficient is
+$\binom10=1$. At $j=2$ the two coefficients are $\binom20=1$ and
+$\binom21=2$. Inserting these in \eqref{sc:hilbert:exact-source}
+gives (4).
+\end{proof}

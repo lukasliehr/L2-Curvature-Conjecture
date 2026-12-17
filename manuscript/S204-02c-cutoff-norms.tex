@@ -1,0 +1,534 @@
+\begin{lemma}[Filling arrays in fixed exterior coordinates]
+\label{st:fd204-2:cutoff-norms}
+Use Definition~\ref{st:fd204-2:norms}. Let $A>R\ge1$, let
+$V$ be a finite-dimensional real Euclidean array space, and
+let $u_s:E_R\to V$ ($s\in S$, with $S$ any index set) be smooth.
+Put $u_s^A=\chi_Au_s$ on $E_R$ and $0$ off $E_R$.
+If $\|u_s\|_{2,B_{3A}\cap E_R}$ and each $\|D^j u_s\|_{2,E_R}$
+for $j\ge1$ are uniformly bounded, then each $\|D^ju_s^A\|_2$ for
+$j\ge1$ is uniformly bounded. If also $\|u_s\|_{2,E_R}$ is uniformly
+bounded, then $\|u_s^A\|_2$ is uniformly bounded. For every
+$m\in\mathbb N_0$ there is $C_m<\infty$ depending only on $m,A,\chi$
+such that whenever $u_s-u_t\in H^m(E_R)$,
+\[
+ \|u_s^A-u_t^A\|_{H^m(\mathbb R^3)}
+ \le C_m\|u_s-u_t\|_{H^m(E_R)} .
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:fd204-2:smooth-norms} (weak partials).
+Mathlib \mathlib{HasFDerivAt.mul}, \mathlib{HasFDerivAt.comp}
+(product and chain rules), \mathlib{FiniteDimensional.proper_real},
+\mathlib{ProperSpace.isCompact_closedBall} and
+\mathlib{IsCompact.exists_isMaxOn} (cutoff suprema).}
+\begin{proof}
+The source formula vanishes on $R<|x|<A$, giving smoothness of the
+extension. For each multi-index $\alpha$, iterating the scalar
+product rule gives
+\[
+ \partial^\alpha u_s^A
+ =\sum_{\gamma\le\alpha}\binom{\alpha}{\gamma}
+     (\partial^\gamma\chi_A)\,(\partial^{\alpha-\gamma}u_s)
+ \qquad\text{on }E_R .
+\]
+Indeed the next derivative differentiates either of the two factors,
+and Pascal's identity adds the two resulting coefficients. If
+$|\gamma|\ge1$, the cutoff derivative is zero unless $A\le|x|\le2A$.
+The chain rule gives the factor $A^{-|\gamma|}$ in its supremum.
+For a positive order, the derivative of $\chi$ vanishes outside
+$\overline B_2$, a nonempty compact ball by properness in the
+finite-dimensional Euclidean space. Its length is continuous,
+so \mathlib{IsCompact.exists_isMaxOn} bounds it there.
+At order zero use $|\chi|\le1$.
+For $|\alpha|>0$ the terms with $|\gamma|<|\alpha|$ have a positive
+derivative of $u_s$ in $L^2$. The remaining term is bounded in
+$L^2$ by $\|\partial^\alpha\chi_A\|_\infty\|u_s\|_{2,B_{3A}\cap E_R}$.
+At order zero use $|\chi_Au_s|\le |u_s|$.
+For the difference all terms are bounded in $L^2$ by the cutoff
+supremum times $\|\partial^{\alpha-\gamma}(u_s-u_t)\|_{2,E_R}$.
+Sum the bounds over the finite derivative index sets and use
+Lemma~\ref{st:fd204-2:smooth-norms} to read the classical partials
+as weak partials. The ordered norms add only the finite
+multiplicities of the multi-indices.
+\end{proof}
+
+\begin{lemma}[A common radius for small filled coefficients]
+\label{st:fd204-2:small-fill}
+Use Definition~\ref{st:fd204-2:norms}. Let $R\ge1$ and
+$g_s:E_R\to\operatorname{Sym}_3(\mathbb R)$, indexed by a nonempty
+set $S$, be smooth metrics with $\lambda^{-1}I\le g_s\le\lambda I$
+for a common $\lambda\ge1$. Suppose
+$\sup_s\|Dg_s\|_{2,E_R}<\infty$ and
+\[
+ \lim_{a\to\infty}\sup_s
+    (\|g_s-I\|_{\infty,E_a}+\|Dg_s\|_{3,E_a})=0.
+\]
+For every $\eta>0$ there exists $A>2R+2$ such that the smooth
+metrics $G_s=I+(g_s-I)^A$ of Lemma~\ref{st:fd204-2:cutoff-norms}
+have the same comparison constant, and with
+$a_s=G_s^{-1}$, $\beta_s^j=-a_s^{i\ell}\Gamma^j_{i\ell}(G_s)$
+one has $\|a_s-I\|_\infty+\|\beta_s\|_3\le\eta$ and
+$\sup_s\|\beta_s\|_2<\infty$.
+\end{lemma}
+\uses{Lemma~\ref{st:fd204-2:smooth-norms} (pointwise bounds);
+Theorem~\ref{sc:geometry:levi-civita} (Christoffel formula);
+Definition~\ref{st:mixed-coordinates:fill-def}
+and Lemma~\ref{st:mixed-coordinates:fill}(1),(2) (filled coefficients).}
+\begin{proof}
+For every candidate $A>2R+2$, set
+$\check g_s=I+\chi_{A/2}(g_s-I)$ on $E_R$ and $I$ off $E_R$.
+It is smooth since $A/2>R$, positive definite as a convex
+combination of $I$ and $g_s$, and equals $g_s$ on $E_A$.
+Its restriction to $E_2$ is a permitted input for filling at $A>2$,
+and the result is $G_s$ pointwise. The common comparison also holds
+for $G_s$, by the same convexity calculation.
+In the Christoffel formula each of the three derivative arrays
+has the same Euclidean length as $Dg_s$ by a permutation of slots.
+The inverse matrix acts in one slot with operator norm at most
+$\lambda$, so $|\Gamma(g_s)|\le(3\lambda/2)|Dg_s|$ on $E_R$.
+Put $C_\lambda=3\lambda/2$. Put
+$\epsilon_A=\sup_s\|g_s-I\|_{\infty,E_A}$, which also bounds the
+pointwise supremum by Lemma~\ref{st:fd204-2:smooth-norms}.
+Choose $A$ by the assumed limit so that $\epsilon_A\le1/2$ and
+\[
+ (2+C_\chi)\epsilon_A+
+ C_\chi C_\lambda\sup_s\|Dg_s\|_{3,E_A}\le\eta ,
+\]
+using the constant of Lemma~\ref{st:mixed-coordinates:fill}.
+Its parts (1),(2) for $\check g_s$ now give the smallness estimate,
+since $A^{3/3-1}=1$. Part (2) for $p=2$ applies since
+$\|\Gamma(\check g_s)\|_{2,E_A}\le C_\lambda\|Dg_s\|_{2,E_R}$.
+It gives the common finite $L^2$ bound with the fixed term
+$C_\chi A^{1/2}\epsilon_A$.
+\end{proof}
+
+\begin{lemma}[Derivatives of inverse matrices with bounded coefficients]
+\label{st:fd204-2:inverse-jets}
+Use Definition~\ref{st:fd204-2:norms}. Let $U\subset\mathbb R^3$
+be open, and let $B:U\to \mathrm{GL}_3(\mathbb R)$ be smooth with
+$\|B^{-1}\|_{\infty,U}<\infty$. For each $j\ge1$, every component
+of $D^j B^{-1}$ is a finite sum of signed products of entries of
+$B^{-1}$ and $D^{r_i} B$ with $r_i\ge1$, $\sum_i r_i=j$.
+Consequently if all $\|D^r B\|_{\infty,U}+\|D^r B\|_{2,U}$ for
+$1\le r\le j$ are finite, then the same is true of $D^j B^{-1}$,
+with bounds depending only on $j$ and these bounds and the
+bound on $B^{-1}$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fm005-1:matrix-inverse} (inverse derivative)
+and~\ref{st:fm010-1:holder} (product norm).
+Mathlib \mathlib{HasFDerivAt.mul} (product rule).}
+\begin{proof}
+The matrix inverse lemma gives
+$\partial_i B^{-1}=-B^{-1}(\partial_i B)B^{-1}$, proving the
+first-order claim by multiplying matrices. For the next derivative
+apply the product rule to each scalar factor. When the differentiated
+factor is an inverse entry, this inserts a first derivative of $B$;
+when it is a derivative entry, its order increases by one.
+Both operations increase the sum of positive orders by one.
+In each resulting product take one derivative factor in $L^2$
+and the other factors in $L^\infty$. All are measurable since
+they are continuous. Use Lemma~\ref{st:fm010-1:holder} with one
+exponent $2$ and the rest $\infty$ for the $L^2$ bound, and
+all $\infty$ for the supremum. The number of operations and
+terms depends only on $j$ and the matrix dimension.
+\end{proof}
+
+\begin{lemma}[Regularity and time differences of filled coefficients]
+\label{st:fd204-2:coefficient-jets}
+Use Definition~\ref{st:fd204-2:norms}. Let $b>0$, and let $G_s$
+for $s\in[0,b)$ be smooth metrics on $\mathbb R^3$, with
+$\lambda^{-1}I\le G_s\le\lambda I$ for a fixed $\lambda\ge1$.
+Suppose $\|DG_s\|_{H^m}$ is bounded uniformly in $s$ for every
+$m\in\mathbb N_0$, and for each $m$ there is a finite $L_m\ge0$
+with $\|G_s-G_t\|_{H^m}\le L_m|s-t|$ for all $s,t$.
+Set $a_s=G_s^{-1}$, $\beta_s^j=-a_s^{i\ell}\Gamma^j_{i\ell}(G_s)$
+and $f_s=-\beta_s$. Then $\|f_s\|_{H^m}$ and
+$\|D^j a_s\|_\infty+\|D^j\beta_s\|_\infty+\|D^j\beta_s\|_3$
+are uniformly bounded for each $m,j\in\mathbb N_0$ with $j\ge1$.
+There is $L<\infty$
+such that
+\[
+ \|a_s-a_t\|_\infty+\|\beta_s-\beta_t\|_3+\|f_s-f_t\|_2
+ \le L|s-t|\qquad(s,t\in[0,b)).
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fm204-1:whole-space-norms} (Sobolev supremum),
+\ref{st:fd204-2:inverse-jets} (inverse derivatives),
+\ref{st:fd204-2:smooth-norms} (weak partials)
+and~\ref{st:fm010-1:holder} (products);
+Theorem~\ref{sc:geometry:levi-civita} (Christoffel symbols).
+Mathlib \mathlib{HasFDerivAt.mul}.}
+\begin{proof}
+Each positive derivative $D^rG_s$ is bounded in $H^2$ by the
+order $r+1$ bound on $DG_s$, allowing the finite ordered
+multiplicities. Apply Lemma~\ref{st:fm204-1:whole-space-norms} on
+$\mathbb R^3$ to obtain its supremum bound, and
+Lemma~\ref{st:fd204-2:inverse-jets} with $B=G_s$ to bound the
+positive derivatives of $a_s$ in $L^\infty$ and $L^2$.
+In the Christoffel formula each drift term is a constant multiple
+of a product of two inverse entries and one first metric derivative.
+Differentiating $j$ times by the product rule keeps one factor a
+positive metric derivative, including when $j=0$. Take that factor
+in $L^2$ to bound each term by Lemma~\ref{st:fm010-1:holder}, or
+all factors in $L^\infty$. For any such array $U$, direct integration
+gives $\|U\|_3^3\le\|U\|_\infty\|U\|_2^2$. This gives the
+$L^3$ bounds and the $H^m$ bounds by the smooth derivative identity.
+Now $a_s-a_t=a_s(G_t-G_s)a_t$. The $m=2$ difference estimate
+and the whole-space embedding give its supremum bound by a
+constant times $|s-t|$. For each drift product use the identity
+\[
+ A_1A_2U-B_1B_2V
+ =(A_1-B_1)A_2U+B_1(A_2-B_2)U+B_1B_2(U-V)
+\]
+with $A_i,B_i$ inverse entries and $U,V$ first metric derivatives.
+For $p=2,3$ the first two terms are bounded in $L^p$ by
+a constant times $\|a_s-a_t\|_\infty\|DG_s\|_p$ by H\"older.
+For the last term the $m=1$ difference bound controls its $L^2$
+derivative factor, and $m=3$ and the embedding control its supremum.
+The displayed $L^3$ interpolation therefore bounds its $L^3$
+size by a constant times $|s-t|$ as well.
+\end{proof}
+
+\begin{lemma}[Uniform tails on a finite time interval]
+\label{st:fd204-2:time-tails}
+Use Definition~\ref{st:fd204-2:norms}. Let $b>0$, $1\le p<\infty$,
+and let $u:[0,b)\to L^p(\mathbb R^3;V)$ be Lipschitz with
+finite constant $L\ge0$, with $V$ a finite-dimensional real
+Euclidean space. Then $\lim_{\rho\to\infty}\sup_s\|u_s\|_{p,E_\rho}=0$.
+\end{lemma}
+\uses{Lemma~\ref{st:xb-204:l2-cutoffs} (tails of a single integrable class).}
+\begin{proof}
+For fixed $t$, choose a measurable representative and apply the
+bounded-cutoff lemma to the scalar $|u_t|^{p/2}\in L^2$ and the
+indicators of $\{|x|\le n\}$. These indicators lie in $[0,1]$
+and tend pointwise to one. The squared error is $\|u_t\|_{p,E_n}^p$,
+so the $p$-norm tail tends to zero, also for real radii by inclusion of the exterior sets.
+For $\epsilon>0$ take $n\ge1$ with $Lb/n<\epsilon/2$. Every
+$s\in[0,b)$ has an index $0\le i<n$ with
+$i b/n\le s<(i+1)b/n$. For the finitely many $t_i=i b/n$, choose a
+common $\rho$ such that $\|u_{t_i}\|_{p,E_\rho}<\epsilon/2$.
+Restriction decreases the $L^p$ size, so for all $\rho'\ge\rho$,
+\[
+ \|u_s\|_{p,E_{\rho'}}\le
+ \|u_s-u_{t_i}\|_p+\|u_{t_i}\|_{p,E_\rho}<\epsilon .
+\]
+\end{proof}
+
+\begin{lemma}[Anchored corrections with uniform derivatives and tails]
+\label{st:fd204-2:anchored-family}
+Use Definition~\ref{st:fd204-2:norms} and the scalar $\mathcal V,C_0$
+of Definition~\ref{st:restart-coordinates:space}. Let $b>0$. Let $G_s$ ($s\in[0,b)$) be smooth metrics on
+$\mathbb R^3$ with one comparison constant $\lambda\ge1$,
+$\lambda^{-1}I\le G_s\le\lambda I$. Suppose each $\|DG_s\|_{H^m}$
+is uniformly bounded and each $\|G_s-G_t\|_{H^m}\le L_m|s-t|$
+for some finite $L_m\ge0$, $m\in\mathbb N_0$. With
+$a_s=G_s^{-1}$ and $\beta_s^j=-a_s^{i\ell}\Gamma^j_{i\ell}(G_s)$
+assume $\|a_s-I\|_\infty+\|\beta_s\|_3\le(2C_0)^{-1}$.
+Then there are smooth $v_s:\mathbb R^3\to\mathbb R^3$,
+each component in $\mathcal V$, with $\Delta_{G_s}(x^j+v_s^j)=0$
+everywhere for $1\le j\le3$, where $\Delta_G=\operatorname{tr}_G\nabla^G d$. The sizes
+$\|w^{-1}Dv_s\|_2$, $\|Dv_s\|_6$ and
+$\|D^jv_s\|_2+\|D^jv_s\|_\infty$ for $j\ge2$ are uniformly bounded, and
+\[
+ \lim_{\rho\to\infty}\sup_s
+  \left(\|Dv_s\|_{6,E_\rho}+\|D^2v_s\|_{2,E_\rho}\right)=0 .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:fm200-1:coefficients} (coefficient norm);
+Proposition~\ref{st:restart-coordinates:perturbed-inverse}
+(inverse and pointwise Laplacian);
+Lemmas~\ref{st:fd204-2:coefficient-jets} (coefficients),
+\ref{st:fm204-2:anchored-derivatives} (smooth solution)
+and~\ref{st:fd204-2:time-tails} (tails).}
+\begin{proof}
+Apply Lemma~\ref{st:fd204-2:coefficient-jets} to $G_s$ with
+the given ellipticity, $H^m$ and difference bounds, and set
+$f_s=-\beta_s$. The smooth symmetric $a_s$ and smooth drift
+belong to $\mathcal C_0$, since $C_0\varepsilon(a_s,\beta_s)\le1/2$.
+Thus $M(a_s,\beta_s)\le2C_0$. Write $L_s=L_{a_s,\beta_s}$.
+Part (1) of Proposition~\ref{st:restart-coordinates:perturbed-inverse}
+applies to each $f_s^j\in L^2$, giving $v_s^j=L_s^{-1}f_s^j$ with
+$|||v_s^j|||\le2C_0\|f_s^j\|_2$. With $c_s=(a_s,\beta_s)$,
+apply parts (1),(2) to the decomposition
+$L_s^{-1}(f_s^j-f_t^j)+(L_s^{-1}-L_t^{-1})f_t^j$ to obtain
+\[
+ |||v_s^j-v_t^j|||
+ \le 2C_0\|f_s^j-f_t^j\|_2+4C_0^2 d_{\mathcal C}(c_s,c_t)\|f_t^j\|_2 .
+\]
+The right sides give bounded norms and Lipschitz differences by
+the coefficient lemma. The sum over $j$ controls each array
+norm in the conclusion at orders one and two. Apply
+Lemma~\ref{st:fd204-2:time-tails} to $Dv_s$ in $L^6$ and $D^2v_s$
+in $L^2$. The $L^2$ equality $L_sv_s^j=f_s^j$ gives the test
+identity, since the smooth compactly supported tests are in $L^2$.
+For Lemma~\ref{st:fm204-2:anchored-derivatives} the finite common
+bounds of the coefficient lemma give a sequence $B_m$, and the
+smallness is the assumed $(2C_0)^{-1}$ bound. It gives the smooth
+representative, satisfying the equation pointwise, and all the
+higher bounds. The representative still vanishes at zero by
+uniqueness of the continuous representative in $\mathcal V$.
+Apply the Laplacian formula in part (3) of the inverse proposition
+to the smooth positive metric $G_s$ and $x^j+v_s^j$. The linear
+coordinate contributes $\beta_s^j$ and the correction contributes
+$f_s^j=-\beta_s^j$, so their sum is zero.
+\end{proof}
+
+\begin{lemma}[Pointwise bounds from a Lipschitz gradient and an integral tail]
+\label{st:fd204-2:pointwise-tails}
+Use Definition~\ref{st:fd204-2:norms}. Let $S$ be a nonempty index
+set, and let $v_s:\mathbb R^3\to\mathbb R^3$ be smooth with
+$\|Dv_s\|_6\le B_{\rm grad}$ and $\|D^2v_s\|_\infty\le B_{\rm Hess}$
+for finite $B_{\rm grad},B_{\rm Hess}\ge0$. If $\lim_{\rho\to\infty}\sup_s\|Dv_s\|_{6,E_\rho}=0$,
+then $\|Dv_s\|_\infty$ is uniformly bounded and
+$\lim_{\rho\to\infty}\sup_s\|Dv_s\|_{\infty,E_\rho}=0$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd204-2:smooth-norms} (pointwise bounds)
+and~\ref{st:xb-077:segment} (segment integrals).\par\noindent
+Mathlib \mathlib{EuclideanSpace.volume_ball_fin_three} (ball volume).\par\noindent
+Mathlib {\footnotesize\mathlib{intervalIntegral.norm_integral_le_integral_norm}}.}
+\begin{proof}
+Set $B=\max(1,B_{\rm Hess})$. The segment formula for the smooth matrix
+$Dv_s$ gives a $B$-Lipschitz bound in the Euclidean array norm
+by the integral norm inequality on $[0,1]$ and the pointwise
+bound on $D^2v_s$ from Lemma~\ref{st:fd204-2:smooth-norms}.
+Therefore $|Dv_s(z)|\ge\max(0,|Dv_s(x)|-B)$ for $z\in B_1(x)$.
+Integrating the sixth power gives
+$|Dv_s(x)|\le B+|B_1(0)|^{-1/6}B_{\rm grad}$, using
+$|B_1(0)|=|B_1(x)|=4\pi/3$. For $\epsilon>0$, if
+$|Dv_s(x)|\ge\epsilon$, the same Lipschitz bound implies
+$|Dv_s|\ge\epsilon/2$ on $B_{\epsilon/(2B)}(x)$.
+For $|x|>\rho+\epsilon/(2B)$ this ball lies in $E_\rho$, giving
+\[
+ \|Dv_s\|_{6,E_\rho}\ge
+ (\epsilon/2)\bigl(4\pi(\epsilon/(2B))^3/3\bigr)^{1/6}.
+\]
+The assumed uniform limit rules out this inequality for large
+$\rho$, for every $s$. This is the asserted supremum limit.
+\end{proof}
+
+\begin{lemma}[One cutoff radius for the coordinate maps]
+\label{st:fd204-2:global-maps}
+Use Definition~\ref{st:fd204-2:norms}. Let $A>1$, let $S$ be
+a nonempty index set and let $v_s:\mathbb R^3\to\mathbb R^3$
+be smooth with $v_s(0)=0$. Suppose $\|Dv_s\|_\infty$,
+and $\|D^j v_s\|_2+\|D^j v_s\|_\infty$ for every $j\ge2$,
+are uniformly bounded, and
+$\lim_{a\to\infty}\sup_s\|Dv_s\|_{\infty,E_a}=0$.
+There exists $L>2A$ such that with $p_s=\chi_L v_s$ and
+$F_s=\operatorname{id}+p_s$ each $F_s$ is a smooth diffeomorphism
+of $\mathbb R^3$, fixes $\overline B_L$, and $\|Dp_s\|_\infty\le1/4$.
+Every $\|D^jp_s\|_2+\|D^jp_s\|_\infty$ for $j\ge2$ is uniformly bounded.
+For all $s,x,\xi$,
+\[
+ \tfrac34|\xi|\le |DF_s(x)\xi|\le\tfrac54|\xi|,\qquad
+ |\det DF_s(x)|\le 6(5/4)^3,\qquad
+ \tfrac12 w(x)\le w(F_s(x))\le\tfrac32 w(x).
+\]
+Also $|F_s(x)|\le3|x|/2$, and on $F_s^{-1}(E_{R_2})$ for every
+$R_2>3L$ one has $|x|>2L$ and $F_s=x+v_s$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd204-2:cutoff-norms} (cutoff product rule),
+\ref{st:fd204-2:smooth-norms} (pointwise bounds),
+\ref{st:fd204-1:exterior-cutoff} (first derivative of cutoff),
+\ref{st:xb-077:segment} (segment integrals)
+and~\ref{st:fd010-2:global-inverse} (inverse).
+Mathlib {\footnotesize\mathlib{intervalIntegral.norm_integral_le_integral_norm}},
+\mathlib{EuclideanSpace.volume_ball_fin_three} and
+\mathlib{Matrix.det_apply}.}
+\begin{proof}
+Take $B_D\ge0$ bounding $\|Dv_s\|_\infty$, and take $c\ge1$
+at least the cutoff constant of Lemma~\ref{st:fd204-1:exterior-cutoff}.
+Choose $\delta>0$ with $(1+c)\delta\le1/8$, then $U>2A$ with
+$\sup_s\|Dv_s\|_{\infty,E_U}\le\delta$.
+Use the segment formula on each piece of the ray from $0$ to $x$,
+split at radius $U$. The derivative bounds hold pointwise by
+Lemma~\ref{st:fd204-2:smooth-norms} and at radius $U$ by continuity.
+The integral norm inequality on $[0,1]$ for each segment gives
+$|v_s(x)|\le B_DU+\delta|x|$ for $|x|\ge U$.
+Choose $L>U$ with $cB_DU/L\le1/8$. The cutoff product rule and
+$|D\chi_L(x)|\le c/w(x)\le c/|x|$ on its support give
+\[
+ \|Dp_s\|_\infty\le\delta+c(B_DU/L+\delta)\le1/4.
+\]
+At order $j\ge2$ the product rule has the term $\chi_LD^jv_s$.
+Every other term has a cutoff derivative supported on $L\le|x|\le2L$.
+There $v_s$ is bounded by the ray estimate, $Dv_s$ by $B_D$ and
+higher derivatives by the given suprema. All positive cutoff
+derivatives are bounded by the cutoff-norm proof. The annulus lies
+in $B_{3L}$ of finite volume, so these terms have common $L^2$
+and supremum bounds.
+The Frobenius bound on $Dp_s$ gives the operator bound $1/4$,
+and $p_s(0)=0$. Lemma~\ref{st:fd010-2:global-inverse} applies to
+$p_s$, giving the smooth diffeomorphism and
+$|x|/2\le |F_s(x)|\le 3|x|/2$. Squaring and adding one yields the
+weight comparison. The differential bound follows from
+$|Dp_s\xi|\le|\xi|/4$. Each entry of $DF_s$ has magnitude at
+most $5/4$, so \mathlib{Matrix.det_apply} over $\mathbb R$ with
+three indices gives at most six terms of magnitude $(5/4)^3$.
+The cutoff is zero on $\overline B_L$. If $|F_s(x)|>R_2>3L$,
+the upper length bound gives $|x|>2L$, where $\chi_L=1$.
+\end{proof}
+
+\begin{lemma}[Unweighted tensor estimates after a change of coordinates]
+\label{st:fd204-2:pushforward-jets}
+Use Definition~\ref{st:fd204-2:norms}. Let $F:\mathbb R^3\to\mathbb R^3$
+be a smooth diffeomorphism with $\|DF-I\|_\infty\le1/4$ and
+$|\det DF|\le J_0$ pointwise for a finite $J_0\ge0$. Let
+$U:\mathbb R^3\to\operatorname{Sym}_3(\mathbb R)$ be smooth and bounded.
+For each $m\ge1$ assume all $\|D^jU\|_2+\|D^jU\|_\infty$ for
+$1\le j\le m$ and $\|D^\ell F\|_2+\|D^\ell F\|_\infty$ for
+$2\le\ell\le m+1$ are finite. For $\widetilde U=(F^{-1})^*U$,
+the sizes $\|\widetilde U\|_\infty$ and
+$\|D^j\widetilde U\|_2+\|D^j\widetilde U\|_\infty$ for
+$1\le j\le m$ are bounded in terms of these bounds, $m$ and $J_0$.
+If also $U\in L^2$, then $\|\widetilde U\|_2$ is bounded in
+terms of $\|U\|_2,J_0$. If $\lambda^{-1}I\le U\le\lambda I$
+pointwise for $\lambda\ge1$, then
+\[
+  \lambda^{-1}(4/5)^2 I\le \widetilde U\le\lambda(4/3)^2 I .
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd204-2:inverse-jets} (inverse derivatives),
+\ref{st:fd204-2:smooth-norms} (coordinate representatives),
+\ref{st:fm010-1:holder} (product bounds) and
+\ref{st:fm010-1:completed-substitution} (Jacobian).
+Mathlib \mathlib{HasFDerivAt.mul} and \mathlib{HasFDerivAt.comp}.}
+\begin{proof}
+Put $J(x)=DF(x)^{-1}$. The operator bound on $DF-I$ comes
+from its pointwise Frobenius bound. For every $\xi$,
+$3|\xi|/4\le|DF\xi|\le5|\xi|/4$, hence
+$4|\xi|/5\le|J\xi|\le4|\xi|/3$. Apply the inverse-jets lemma
+to $DF$: its positive derivatives through order $m$ have
+the stated bounds by the assumptions on $D^\ell F$.
+Evaluation of the pulled-back tensor and the chain rule give
+\[
+ \widetilde U(F(x))=J(x)^{\mathsf T}U(x)J(x),\qquad
+ (\partial_{y^a}\widetilde U)\circ F
+     =\sum_i J^i{}_a\,\partial_{x^i}(\widetilde U\circ F).
+\]
+The second formula holds with $\widetilde U$ replaced by each
+of its partials, since $JDF=I$ and $DFJ=I$.
+In the first formula there is one $U$ factor. Each application of
+the second formula differentiates one factor by the product rule
+and multiplies by a $J$ entry. Hence there stays one factor
+$D^rU$ for some $r\ge0$, and after the first differentiation each
+term has a positive derivative of $J$ or $U$. This property
+persists since differentiating a positive derivative only raises
+its order, while differentiating another factor leaves it unchanged.
+Use H\"older on the smooth terms with all exponents $\infty$,
+or with $2$ on one positive derivative and $\infty$ on the rest.
+At order zero take the $L^2$ factor to be $U$ if it belongs to
+$L^2$. The supremum is preserved by composition with $F$,
+and substitution between the two whole spaces for each squared
+derivative length multiplies the squared bound by at most $J_0$.
+For the comparison evaluate $U$ on $J\xi$ and use the two bounds
+on $|J\xi|$.
+\end{proof}
+
+\begin{lemma}[Changing the labels on the end]
+\label{st:fd204-2:relabel}
+Use Definition~\ref{st:fd204-2:norms}. Let $\Sigma$ be a
+smooth three-manifold without boundary, $K\subset\Sigma$ compact,
+and let $\Phi:\Sigma\setminus K\to E_R$ be a smooth diffeomorphism
+with $R\ge1$. Let $L>R$ with $\mathcal T(L)
+=\Phi^{-1}(\{|x|\ge L\})$ closed in $\Sigma$. Let
+$F:\mathbb R^3\to\mathbb R^3$ be a smooth diffeomorphism fixing
+$\overline B_L$. Then there is a smooth diffeomorphism $\Psi$ of
+$\Sigma$ given by $\Phi^{-1}\circ F\circ\Phi$ on the end and
+equal to the identity on the fixed open set
+$\Sigma\setminus\mathcal T(L)$. If $g$ is a smooth Riemannian
+metric and $k$ a smooth symmetric two-tensor on $\Sigma$, set
+$\hat g=(\Psi^{-1})^*g$ and $\hat k=(\Psi^{-1})^*k$. For any
+$a>R$ and any $G,Q$ smooth on $\mathbb R^3$ agreeing with
+$g^\Phi,k^\Phi$ on $F^{-1}(E_a)\subset E_R$, the components of
+$\hat g,\hat k$ in $\Phi$ on $E_a$ are
+$(F^{-1})^*(G,Q)$ there. If also the three scalar functions
+$F^j$ satisfy $\Delta_{g^\Phi}F^j=0$ on $F^{-1}(E_a)$, then
+the components of $\Phi|_{\Phi^{-1}(E_a)}$ are $\hat g$-harmonic.
+\end{lemma}
+\uses{Lemma~\ref{st:fm208-1:isometric-pullbacks}
+(covariant differentiation and metric traces).
+Mathlib \mathlib{HasFDerivAt.comp} (scalar chain rule).}
+\begin{proof}
+Bijectivity and the identity on $\overline B_L$ imply that
+$F,F^{-1}$ preserve $E_R$. Thus the two inverse conjugations
+on $\Sigma\setminus K$ are well-defined and both equal the
+identity on $\{p\notin K:|\Phi(p)|<L\}$. Extending both by
+the identity on $K$ gives inverse maps, smooth on the open
+cover by the end and $\Sigma\setminus\mathcal T(L)$.
+For $y\in E_a$ the map $\Psi^{-1}$ in $\Phi$ coordinates
+takes $y$ to $F^{-1}(y)$, so evaluation on the inverse images
+of coordinate vectors gives exactly the stated tensor pullback.
+For the smooth diffeomorphism $\Psi:(\Sigma,g)\to(\Sigma,\hat g)$
+the metric identity is $g=\Psi^*\hat g$. Its restriction to
+the preimage of $\Phi^{-1}(E_a)$ has the same identity.
+Apply Lemma~\ref{st:fm208-1:isometric-pullbacks} there to the Hessian
+of $\Phi^j$ (the covariant derivative of its differential)
+and its metric trace. The differential pulls back to
+$d(\Phi^j\circ\Psi)$ by the scalar chain rule in charts. In the source
+chart $\Phi$, the pulled-back scalar is $F^j$. Thus its
+vanishing Laplacian gives the vanishing target Laplacian.
+\end{proof}
+
+\begin{lemma}[Small tails in the new exterior coordinates]
+\label{st:fd204-2:new-tails}
+Use Definition~\ref{st:fd204-2:norms}. Fix $R_2>R\ge1$ and
+a nonempty index set $S$. Let $g_s$ be smooth metrics on
+$E_R$, with one comparison constant, and suppose
+\[
+ \sup_s\|w^{-1}(g_s-I)\|_{2,E_R}<\infty,\qquad
+ \lim_{\rho\to\infty}\sup_s
+    (\|g_s-I\|_{\infty,E_\rho}+\|Dg_s\|_{3,E_\rho})=0 .
+\]
+Let $F_s:\mathbb R^3\to\mathbb R^3$ be smooth diffeomorphisms with
+$\Omega_s=F_s^{-1}(E_{R_2})\subset E_R$ and
+$F_s|_{\Omega_s}=\operatorname{id}+v_s|_{\Omega_s}$ for smooth
+$v_s:\mathbb R^3\to\mathbb R^3$. Assume $|Dv_s|\le1/4$ on
+$\Omega_s$, $|F_s(x)|\le 3|x|/2$, $w(F_s(x))\ge w(x)/2$,
+and $|\det DF_s|\le J_0$ for a common finite $J_0\ge1$.
+Suppose $\|w^{-1}Dv_s\|_2$ and $\|D^2v_s\|_\infty$ are uniformly
+bounded and
+\[
+ \lim_{\rho\to\infty}\sup_s
+   (\|Dv_s\|_{\infty,E_\rho}+\|D^2v_s\|_{2,E_\rho})=0 .
+\]
+Let $\tilde g_s=((F_s|_{\Omega_s})^{-1})^*g_s$ on $E_{R_2}$.
+Then $\sup_s\|w^{-1}(\tilde g_s-I)\|_{2,E_{R_2}}<\infty$ and
+\[
+ \lim_{\rho\to\infty}\sup_s
+    (\|\tilde g_s^{-1}-I\|_{\infty,E_\rho}
+             +\|D\tilde g_s\|_{3,E_\rho})=0 .
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fm204-1:tensor-change} (zeroth and first orders),
+\ref{st:fm010-1:completed-substitution} (Jacobian) and
+\ref{st:fd204-2:smooth-norms} (pointwise bounds).}
+\begin{proof}
+Apply Lemma~\ref{st:fm204-1:tensor-change} to the smooth
+diffeomorphism $F_s|_{\Omega_s}:\Omega_s\to E_{R_2}$ with
+$h=g_s$ and the pointwise bound on $Dv_s$ there.
+The estimates for $\tilde g_s-I$ and $D\tilde g_s$ composed
+with $F_s$ are respectively bounded by
+\[
+ C(|g_s-I|+|Dv_s|),\qquad C(|Dg_s|+|D^2v_s|),
+\]
+with a constant using the common supremum of $g_s$.
+For the first weighted $L^2$ bound, substitute by $F_s$ with
+the squared weighted array length, a Borel function.
+The Jacobian bound and $w(F_s(x))^{-1}\le2w(x)^{-1}$
+give at most $2\sqrt{J_0}C$ times the sum of the two assumed
+weighted $L^2$ norms.
+For $\rho>R_2$, the preimage of $E_\rho$ lies in $E_{2\rho/3}$,
+so the first pointwise inequality proves the uniform supremum
+tail there. Apply substitution with the third power of the
+second array length on $E_\rho$. For its correction term use
+\[
+ \|D^2v_s\|_{3,E_{2\rho/3}}^3
+ \le\|D^2v_s\|_\infty\|D^2v_s\|_{2,E_{2\rho/3}}^2 .
+\]
+Together with the $Dg_s$ tail this gives the $L^3$ limit.
+The matrices $\tilde g_s$ have a common lower bound, since
+$DF_s=I+Dv_s$ on $\Omega_s$ and
+$|(DF_s)^{-1}\xi|\ge4|\xi|/5$. Hence
+$\tilde g_s^{-1}-I=-\tilde g_s^{-1}(\tilde g_s-I)$ gives the
+inverse matrix tail.
+\end{proof}

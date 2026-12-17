@@ -1,0 +1,513 @@
+\begin{lemma}[Exterior slice estimate from spatial derivatives]
+\label{st:x3-133:spatial-exterior}
+There is an absolute $\delta_*>0$ and a finite absolute constant
+$C$ with the following property. Take smooth
+$\rho:\mathbb R^3\times\mathbb S^2\to\mathbb R$ and
+$a:\mathbb R^3\times\mathbb S^2\to\mathbb C$ with
+\[
+ \begin{aligned}
+ |\partial_x^\gamma\rho(x,\omega)|
+       +|d_\omega\partial_x^\gamma\rho(x,\omega)|_{\mathbb S^2}
+       &\le\delta_* &&(1\le|\gamma|\le5),\\
+ \sup_\omega\|\partial_x^\gamma a(\cdot,\omega)\|_{L^2(dx)}
+       &\le A &&(|\gamma|\le4)
+ \end{aligned}
+\]
+for some finite $A\ge0$, with $\gamma\in\mathbb N_0^3$,
+$|\cdot|_{\mathbb S^2}$ the round covector norm and $dx$ Lebesgue
+measure. For $0<s_0<s_1<\infty$ set
+$D=\{\xi:s_0\le|\xi|\le s_1\}\subseteq\mathbb R^3$.
+For any $t\in\mathbb R$ and $h\in L^2(D,d\xi;\mathbb C)$,
+the integral
+\[
+ Vh(x)=\int_D e^{i(t|\xi|+x\cdot\xi+|\xi|\rho(x,\hat\xi))}
+                      a(x,\hat\xi)h(\xi)\,d\xi
+\]
+converges absolutely at each $x$ and satisfies
+$\|Vh\|_{L^2(dx)}\le CA\|h\|_{L^2(d\xi)}$.
+\end{lemma}
+\uses{Lemma~\ref{st:foundation-caps:coordinate-decay} (spatial decay),
+Lemma~\ref{st:coarea:foliation-chart}(i),(ii) (sphere coordinates and tangent),
+Remark~\ref{st:lapse:fixed-exterior:background}(1),(2),(4),(9),(19)
+(calculus, Tonelli, volume, H\"older, representatives and translation),
+\mathlib{Complex.norm_exp_ofReal_mul_I} (unit modulus);
+\mathlib{Complex.exp_add}, \mathlib{Complex.exp_conj},
+\mathlib{Complex.conj_ofReal}, \mathlib{Complex.conj_I} (phase algebra);
+\newline\mathlib{MeasureTheory.norm_integral_le_integral_norm} (segment estimate);
+\mathlib{IsCompact.bddAbove_image} (angular bound);
+\mathlib{Real.hasDerivAt_sqrt}, \mathlib{ContDiffOn.inv}
+(radial derivative and reciprocal);
+Remark~\ref{st:PI-intro:background}(12) (smooth positive square root);
+\mathlib{Real.rpow_intCast} (negative integral exponent);
+Remark~\ref{st:lapse:fixed-exterior:background}(22) (Schur majorant).}
+\begin{proof}
+\emph{1. Phase differences.}
+Choose $\delta_*=1/(4\sqrt3)$. Fix $x$ and $1\le|\gamma|\le5$.
+Define $G_\gamma(\xi)=|\xi|\partial_x^\gamma\rho(x,\hat\xi)$
+for $\xi\ne0$ and $G_\gamma(0)=0$. This is continuous at zero by
+$|G_\gamma(\xi)|\le\delta_*|\xi|$.
+For $\xi\ne0$ and $v\in\mathbb R^3$, apply the real power rule
+of item (1) with $m=2$ on the line $\xi+s v$ near $s=0$.
+The derivative of $\sum_i(\xi_i+s v_i)^2$ at zero is $2\xi\cdot v$.
+Thus $z\mapsto |z|^2$ has nonzero differential $v\mapsto 2z\cdot v$
+on the open punctured space. Lemma~\ref{st:coarea:foliation-chart}
+with $m=3,k=1$ gives slice charts at level one and
+$T_\omega\mathbb S^2=\omega^\perp$. The positive square root
+of this polynomial and its reciprocal are smooth there by
+Remark~\ref{st:PI-intro:background}(12) and \mathlib{ContDiffOn.inv}.
+Thus $\xi\mapsto\hat\xi$ is smooth into the sphere, since its
+coordinates in each slice chart are the last two components
+of the ambient chart applied to $\hat\xi$.
+Since the sum at $s=0$ is $|\xi|^2>0$, applying \mathlib{Real.hasDerivAt_sqrt}
+gives $D|\xi|[v]=(2\xi\cdot v)/(2|\xi|)=\hat\xi\cdot v$.
+Differentiating $|\xi|\hat\xi=\xi$ by the product rule gives
+$D\hat\xi[v]=(v-(\hat\xi\cdot v)\hat\xi)/|\xi|$. Hence
+\[
+ DG_\gamma(\xi)[v]=
+  (\hat\xi\cdot v)\partial_x^\gamma\rho(x,\hat\xi)
+  +d_\omega\partial_x^\gamma\rho(x,\hat\xi)
+       [v-(\hat\xi\cdot v)\hat\xi].
+\]
+The vector in the second term has dot product zero with $\hat\xi$
+and squared length $|v|^2-(\hat\xi\cdot v)^2$, so it is tangent
+and has length at most $|v|$. The assumed sum bound gives
+$|DG_\gamma(\xi)[v]|\le\delta_*|v|$.
+On the open punctured space $G_\gamma$ is smooth. For a segment
+contained there, item (1) and the norm bound on the continuous
+segment integral bound its endpoint difference by $\delta_*$
+times its length. If the segment meets zero, either an endpoint
+is zero or $(1-s)\xi+s\xi'=0$ for some $0<s<1$, giving
+$\xi'=-(1-s)\xi/s$. In both cases
+\[
+ |G_\gamma(\xi')-G_\gamma(\xi)|\le\delta_*(|\xi|+|\xi'|)
+ =\delta_*|\xi'-\xi|.
+\]
+
+For $\xi,\xi'\in D$ let $\Psi(x)$ be the phase at $\xi'$ minus the
+phase at $\xi$, and put $l=|\xi'-\xi|$.
+The gradient differs from $\xi'-\xi$ by the vector of the three
+differences of $G_\gamma$ at order one. Each has modulus
+at most $\delta_*l$. Thus $|\nabla_x\Psi|\ge(1-\sqrt3\delta_*)l$,
+and $|\nabla_x\Psi|\le(1+\sqrt3\delta_*)l$.
+For $2\le|\gamma|\le5$ only the differences of $G_\gamma$ contribute,
+so $|\partial_x^\gamma\Psi|\le\delta_*l$.
+
+\emph{2. Kernel representation.}
+Since $D$ is Borel in $B(0,2s_1)$, item (4) gives finite
+measure. Choose a Borel representative of $h$ by item (19).
+Item (9) gives $\|h\|_1\le |D|^{1/2}\|h\|_2$. Write $\varphi$
+for the real phase in $V$ and $b(x,\xi)=e^{i\varphi(x,\xi)}a(x,\hat\xi)$
+on $\mathbb R^3\times D$. It is continuous since $s_0>0$,
+hence product measurable since both factors have countable bases.
+At each $x$ the continuous modulus of $a(x,\cdot)$ is bounded
+on the compact sphere. Thus the row integral against $h$ is
+absolute at every $x$ and independent of the representative.
+Each column has $L^2(dx)$ norm at most $A$ by unit modulus
+and the order zero assumption. At each pair $\xi,\xi'\in D$ put
+\[
+ B(x)=\overline{a(x,\hat\xi)}a(x,\widehat{\xi'}),\qquad
+ K(\xi,\xi')=\int_{\mathbb R^3} e^{i\Psi(x)}B(x)\,dx .
+\]
+For any coordinate derivative $\partial$, its product rule and
+Cauchy--Schwarz give
+\[
+ \|\partial^j B\|_1\le
+ \sum_{a'=0}^j\binom j{a'}
+ \|\partial^{a'}a(\cdot,\hat\xi)\|_2
+ \|\partial^{j-a'}a(\cdot,\widehat{\xi'})\|_2
+ \le 2^j A^2\qquad(0\le j\le4).
+\]
+In particular the kernel is absolutely defined and Borel by
+item (2). The absolute triple integral for the square of $Vh$
+is at most $A^2\|h\|_1^2$ by the same bound at $j=0$ and Tonelli.
+Fubini for the Borel factors on these $\sigma$-finite spaces
+therefore gives
+\[
+ \|Vh\|_2^2=\iint_{D\times D}
+        K(\xi,\xi')\overline{h(\xi)}h(\xi')\,d\xi\,d\xi' .
+\]
+
+\emph{3. Uniform kernel bound.}
+For $l=|\xi'-\xi|\ge1$ choose a coordinate $i$ with
+$|\xi'_i-\xi_i|\ge l/\sqrt3$. This choice is fixed for the
+entire spatial integral. Step 1 gives
+\[
+ |\partial_i\Psi|\ge(1/\sqrt3-\delta_*)l\ge l/4,
+ \qquad |\partial_i^j\Psi|\le 2l\quad(1\le j\le5).
+\]
+Apply the coordinate decay lemma at $d=l$. For $l<1$ use
+$\|B\|_1\le A^2$ directly. Thus in both cases
+$|K(\xi,\xi')|\le C A^2(1+|\xi'-\xi|)^{-4}$.
+Each row and column of this majorant has integral at most
+$C' A^2$ by translation and item (22) at $4>3$.
+Apply $2|h(\xi)h(\xi')|\le|h(\xi)|^2+|h(\xi')|^2$
+in the last pairing. Tonelli and the two integral bounds
+give $\|Vh\|_2^2\le C'A^2\|h\|_2^2$. The positive square
+root is independent of the two annulus radii and the time.
+\end{proof}
+
+\begin{lemma}[Smooth optical coefficients and angular partials on an exterior chart]
+\label{st:fd133-1:exterior-regularity}
+Let $J=[0,S]$, $0<S\le1$, and $O\subset\mathbb R^3$ be open.
+Let $G:J\times O\to\mathbb R^{3\times3}$ be smooth positive definite
+symmetric, $n:J\times O\to(0,\infty)$ smooth, and
+$u:J\times O\times\mathbb S^2\to\mathbb R$ smooth, in the
+sense of Definition~\ref{st:fm064-1:slab-calculus}. Assume
+$|\nabla u|_G>0$ for the slice gradient. For the metric
+$-n^2dt^2+G$, the coefficients $b=|\nabla u|_G^{-1}$,
+$c=\Box u$ and the components of $N=-b\nabla u$ in the columns of
+$G^{-1/2}$ are smooth on the slab. For any smooth real function
+$f$ on this product and $\gamma\in\mathbb N_0^3$, $|\gamma|\le5$,
+the spatial derivative $\partial_x^\gamma(d_\omega f)$ of its
+round differential equals $d_\omega(\partial_x^\gamma f)$,
+at every $t,x,\omega$.
+\end{lemma}
+\uses{Definition~\ref{st:fm064-1:slab-calculus} (charts, basis and wave operator);
+Definition~\ref{st:geometry:tensors-def}(1),(2) (coordinate changes);
+Remark~\ref{st:lapse:fixed-exterior:background}(1) (within composition and products);
+Remark~\ref{st:PI-intro:background}(7)
+(iterated within derivatives and chain rule);
+Lemma~\ref{st:fm096-1:matrix-roots} (matrix smoothness);
+Lemma~\ref{st:xb-031:commuting-partials} (slice derivatives);
+\mathlib{ContinuousLinearMap.contDiff}, \mathlib{ContDiff.contDiffOn},
+\mathlib{contDiffOn_const}, \mathlib{ContDiffOn.prodMk}
+(evaluation, projections and insertions);
+\mathlib{ContDiffOn.sum} (finite sums);
+\mathlib{Real.contDiffAt_rpow_const_of_ne} (positive scalar powers).}
+\begin{proof}
+Use the identity chart $x$ on $O$ and any sphere chart in the
+smooth maximal atlas with coordinate $z$ in an open $W\subset E_2$, in the real
+identity models of Definition~\ref{st:fm064-1:slab-calculus}.
+For scalar regularity it suffices to work on $J\times O\times W$.
+Indeed for another spatial chart $\chi$ in the smooth maximal
+atlas on $O$, the change back to these coordinates is
+\[
+ (t,y,z)\longmapsto(t,X(y),z),\qquad X=x\circ\chi^{-1}.
+\]
+The transition $X$ is smooth on its open domain by
+Definition~\ref{st:geometry:tensors-def}(1). Its lift is smooth
+by projections and pairing, with image in the indicated product.
+Apply the composition rule of
+Remark~\ref{st:lapse:fixed-exterior:background}(1) at each finite
+order. In the $x$ slab basis $(1,0),(0,u_i)$ the metric has
+matrix $\operatorname{diag}(-n^2,G)$. By the spatial basis change
+of Definition~\ref{st:geometry:tensors-def}(2), in the $\chi$ basis
+the spatial block becomes
+$DX(y)^T G(t,X(y))DX(y)$ and the time basis vector is unchanged.
+Thus the metric has smooth components in all these charts.
+
+The nondegenerate interval and the open
+factors give uniqueness of within derivatives by the product
+and interval assertions in Remark~\ref{st:PI-intro:background}(7),
+since $0<S$ and $O,W$ are open. For every $m\ge0$ the inputs
+are $C^{m+1}$ there, so their within derivatives are $C^m$
+by the successor-order formula. Evaluation on a fixed direction
+is continuous linear, hence smooth. Iterate for each finite order.
+For fixed $t\in J$ the affine inclusion $(x,z)\mapsto(t,x,z)$
+maps $O\times W$ into this product. Its derivative inserts zero
+in the time slot. Applying the within chain rule in item (7)
+to this inclusion and each successive derivative identifies the
+spatial and angular partials with ordinary slice partials,
+including at $t=0,S$. Fixing the angle instead inserts zero in
+the angular slot and gives the spacetime partials used in $\Box$.
+
+Write $p=(\partial_{x_i}u)_{i=1}^3$. By the definition of the
+metric gradient, $\nabla u=G^{-1}p$, and $p^T G^{-1}p>0$ by the
+hypothesis. The inverse and the inverse square root are smooth
+on the positive cone by Lemma~\ref{st:fm096-1:matrix-roots}.
+The scalar negative half-power gives smoothness of
+$b=(p^T G^{-1}p)^{-1/2}$ and consequently of the frame components
+$-bG^{-1/2}p$, since multiplying this column by $G^{-1/2}$
+gives $-bG^{-1}p$. The inverse spacetime metric has blocks
+$-n^{-2}$ and $G^{-1}$. These are smooth by the power and matrix
+facts. Each Christoffel coefficient is a finite sum of products
+of inverse coefficients and first metric partials, and $c$ is
+the stated trace of second partials of $u$ minus Christoffel
+terms. All these factors are smooth by the within derivative rule,
+and products and finite sums preserve this at every finite order.
+Here the frame components are scalar functions in the fixed
+$x$ frame, so the scalar transition above applies to them too.
+
+On the open slice $O\times W$, $f(t,\cdot,\cdot)$ is
+$C^{|\gamma|+1}$. Apply Lemma~\ref{st:xb-031:commuting-partials}
+to the constant directions for $\gamma$ followed by one chart
+direction in $W$. Moving that direction to the front gives
+$\partial_x^\gamma\partial_{z_i}f=\partial_{z_i}\partial_x^\gamma f$.
+The angular covector components in the sphere chart are those
+first angular partials, and the coordinate coframe is independent
+of $x$. This gives the covector equality.
+\end{proof}
+
+\begin{lemma}[Fixed radial phase cutoff]
+\label{st:fd133-1:phase-cutoff}
+For real $R_0\ge1$ and $R_1>2R_0$, let $U_0=\{x\in\mathbb R^3:|x|>R_0\}$
+and set $\zeta(x)=\theta(|x|/R_1)$ using the transition of
+Lemma~\ref{st:xb-133:shifted-cutoff}. There is a finite $C\ge1$ depending
+only on $R_1$ such that for every smooth real
+$\rho:U_0\times\mathbb S^2\to\mathbb R$ and finite $D\ge0$ with
+\[
+ |\partial_x^\gamma\rho|+|d_\omega\partial_x^\gamma\rho|_{\mathbb S^2}
+ \le D\qquad(|\gamma|\le5),
+\]
+the zero extension $\widetilde\rho$ of $\zeta\rho$ is smooth on
+$\mathbb R^3\times\mathbb S^2$, agrees with $\rho$ for $|x|\ge2R_1$,
+and satisfies the same derivative bound with $CD$ on all of
+$\mathbb R^3\times\mathbb S^2$. The angular derivative is the
+round differential of the spatial partial. For a smoothly
+time-dependent $\rho$ on a closed slab in the sense of
+Definition~\ref{st:fm064-1:slab-calculus}, the same extension is
+jointly smooth on the slab.
+\end{lemma}
+\uses{Lemma~\ref{st:xb-133:shifted-cutoff} (profile);
+Lemma~\ref{st:fm133-1:calculus} (spatial product);
+Definition~\ref{st:fm064-1:slab-calculus} (product charts);
+Remark~\ref{st:lapse:fixed-exterior:background}(1) (composition and locality);
+\mathlib{Real.sqrt_eq_rpow}, \mathlib{Real.contDiffAt_rpow_const_of_ne}
+(smooth radius off zero);
+\mathlib{IsCompact.bddAbove_image} (bound on the transition annulus);\newline
+\mathlib{ContinuousLinearMap.contDiff}, \mathlib{ContDiff.contDiffOn}
+(coordinate projections).}
+\begin{proof}
+Off the origin, $\sum_i x_i^2$ maps smoothly into $(0,\infty)$,
+where the two real power facts give a smooth square root.
+Composition gives a smooth radius there. Since $R_1>0$ and
+$\theta$ is smooth on $\mathbb R$, $\zeta$ is smooth there too.
+The cutoff is constant on $|x|\le R_1$ and on $|x|\ge2R_1$,
+so is smooth also at zero. Its derivatives of positive
+orders through five vanish off the compact transition annulus
+and are bounded on that annulus by continuity. Set $M_0=1$
+and choose bounds $M_\nu$ there for $1\le|\nu|\le5$.
+The extension agrees with $\zeta\rho$ on $U_0$ and vanishes
+on the open ball of radius $R_1$. These open sets cover
+$\mathbb R^3$ since $R_1>R_0$. For the slab assertion write
+$J$ for its time interval and take any spatial and sphere charts of
+Definition~\ref{st:fm064-1:slab-calculus}, with open images
+$V\subset E_3$, $W\subset E_2$. For the spatial chart $\chi$
+the two sets pull back under $(t,y,z)\mapsto\chi^{-1}(y)$
+to relatively open sets covering $J\times V\times W$.
+On the first, the chart restricts to a smooth chart on $U_0$,
+and $\zeta(\chi^{-1}(y))$ is smooth by the transition to
+identity coordinates. Thus the product with the given chart
+function for $\rho$ is $C^k$ there for every finite $k$ by
+item (1). On the second set the zero formula has this regularity.
+The locality rule in that item gives joint smoothness, including
+the caps. Omitting the time factor gives the spatial and
+angular assertion. On $U_0$
+apply Lemma~\ref{st:fm133-1:calculus} to the two smooth real
+factors at fixed angle in the sorted word for $\gamma$,
+with $\binom{\gamma}{\nu}=\prod_i\binom{\gamma_i}{\nu_i}$.
+Take the round differential of this finite sum. Each
+$\partial_x^\nu\zeta$ is independent of the angle, giving
+\[
+ (1,d_\omega)\partial_x^\gamma\widetilde\rho
+ =\sum_{\nu\le\gamma}\binom{\gamma}{\nu}
+   (\partial_x^\nu\zeta)(1,d_\omega)
+                \partial_x^{\gamma-\nu}\rho,
+\]
+where $(1,d_\omega)f$ denotes $(f,d_\omega f)$ with sum norm.
+The triangle inequality gives the bound with
+$C=\max_{|\gamma|\le5}\sum_{\nu\le\gamma}\binom{\gamma}{\nu}M_\nu$.
+On the other open set the derivatives are zero. The cutoff
+equals one at and above $2R_1$, as required.
+\end{proof}
+
+\begin{lemma}[Uniform derivatives of small powers]
+\label{st:fd133-1:small-powers}
+For each $K\ge1$ there is $C_K<\infty$ such that for every
+open $U\subseteq\mathbb R^3$, real $\beta\in C^4(U)$ with
+$|\beta|\le\kappa/2$ for $\kappa=1/64$ and
+$|\partial_x^\nu\beta|\le K$ for $1\le|\nu|\le4$, every
+$m\in\mathbb N_0$ and every $|\gamma|\le4$,
+$|\partial_x^\gamma(\beta^m)|\le C_K\kappa^m$ on $U$, using
+$\beta^0=1$ also at its zeros.
+\end{lemma}
+\uses{Lemma~\ref{st:fm133-1:calculus} (assignments of word positions
+to factors).}
+\begin{proof}
+For order zero use $|\beta|^m\le\kappa^m$, including $m=0$.
+For $1\le j=|\gamma|\le4$, write $\beta^m$ as the product of
+$m$ copies of $\beta$ on the open set $U$. Apply
+Lemma~\ref{st:fm133-1:calculus} at $k=4$ to the sorted word for
+$\gamma$. For $m=0$ the empty product has zero derivative
+since there are no assignments. For $m\ge1$ there are $m^j$
+assignments. If $\ell$ factors are hit, then
+$1\le\ell\le\min(j,m)$. Each nonempty subword is sorted and
+gives a derivative bounded by $K$. Each untouched factor has
+modulus at most $\kappa/2$. Thus each term is bounded by
+\[
+ K^\ell(\kappa/2)^{m-\ell}
+ =\kappa^m 2^{-m}(2K/\kappa)^\ell
+ \le\kappa^m 2^{-m}(2K/\kappa)^4 .
+\]
+Since $m^j\le m^4$ and the ratio of successive values of
+$m^4 2^{-m}$ for $m\ge16$ is at most $(17/16)^4/2<1$, take
+$C_K=1+(2K/\kappa)^4\max_{1\le m\le16} m^4 2^{-m}$.
+\end{proof}
+
+\begin{lemma}[Bounded spatial derivatives of the volume half-density]
+\label{st:fd133-1:metric-density}
+For each $K\ge1$ there is $C_K<\infty$ such that for every
+smooth positive definite real symmetric $3$ by $3$ matrix field
+$G$ on an open $U\subseteq\mathbb R^3$ with
+$|G^{-1}|\le K$ and $|\partial_x^\nu G|\le K$ for $|\nu|\le4$
+in square-sum norm, $H_G=(\det G)^{1/4}$ is positive smooth,
+$|\partial_x^\nu H_G|\le C_K$ for $|\nu|\le4$, and
+$H_G^2=\sqrt{\det G}$. The columns of the smooth symmetric
+$G^{-1/2}$ are orthonormal in the inner product with matrix $G$.
+These constructions are jointly smooth also for a smooth family
+on a closed slab as in Definition~\ref{st:fm064-1:slab-calculus}.
+\end{lemma}
+\uses{Definition~\ref{st:fm064-1:slab-calculus} (slab chart domains);
+Remark~\ref{st:lapse:fixed-exterior:background}(1),(5),(9)
+(matrix bounds and Cauchy--Schwarz),
+Lemma~\ref{st:fm096-1:matrix-roots} (matrix smoothness and compact interval),
+Lemma~\ref{st:fm133-1:calculus} (composition),
+\mathlib{Real.contDiffAt_rpow_const_of_ne} (positive power);
+\mathlib{Real.sqrt_eq_rpow}, \mathlib{Real.rpow_add},
+\mathlib{Real.rpow_pos_of_pos} (density value and positivity);
+\mathlib{IsCompact.bddAbove_image} (compact bounds).}
+\begin{proof}
+Every eigenvalue $\lambda$ of $G$ is positive by item (5).
+For a corresponding unit eigenvector $v$, row Cauchy--Schwarz
+gives $|Gv|\le|G|$ and $|G^{-1}v|\le|G^{-1}|$ in the given
+square-sum norms. Thus $\lambda,\lambda^{-1}\le K$. In the
+space of symmetric matrices the field takes values in the
+compact interval $K^{-1}I_3\le G\le K I_3$ of the matrix
+lemma, inside the open positive cone.
+
+On this cone $H(G)=(\det G)^{1/4}$ is smooth since the
+determinant is polynomial and positive. Its value and the
+operator norms of its differentials of orders one through four
+are bounded by $M_K$ on the compact interval. Apply the
+composition formula with inner map the matrix field and
+outer map $H$. For a coordinate word of length $1\le j\le4$
+each partition into $l$ blocks contributes at most $M_KK^l$.
+Indeed each nonempty subword differentiates $G$ at order at
+most four, with norm at most $K$. Sum over the finitely many
+partitions and include $M_K$ for order zero. The positive
+power identity gives $H(G)^2=\sqrt{\det G}$.
+
+With $S=G^{1/2}$ the columns of $S^{-1}$ have Gram matrix
+$(S^{-1})^{\mathsf T}G S^{-1}=I_3$ since $S$ is symmetric.
+The inverse square root is smooth on the cone by the matrix
+lemma. Composing both smooth maps with the smooth symmetric
+entry array in each slab parameter chart gives joint smoothness
+by item (1), including the within derivatives at the caps.
+\end{proof}
+
+\begin{lemma}[Half-density amplitude on exterior shells]
+\label{st:fd133-1:shell-amplitude}
+Fix real $K,B_q,R_0\ge1$ and $R_1>2R_0$. Let
+$U_0=\{|x|>R_0\}\subset\mathbb R^3$, $J=[0,S]$ with $0<S\le1$,
+and use the smoothness of Definition~\ref{st:fm064-1:slab-calculus}.
+Let $G:J\times U_0\to\mathbb R^{3\times3}$ be smooth positive definite
+symmetric with $|G^{-1}|\le K$ and $|\partial_x^\nu G|\le K$ for
+$|\nu|\le4$ in square-sum norm. Let $c,\beta,v:J\times U_0\times
+\mathbb S^2\to\mathbb C$ be smooth, with $\beta$ real,
+$|\beta|\le\kappa/2$, $\kappa=1/64$, and $|\partial_x^\nu\beta|,
+|\partial_x^\nu v|\le K$ for $|\nu|\le4$. Let $q:U_0\to\mathbb C$
+be smooth, supported in $|x|\ge2R_1$, with $|\partial_x^\nu q|\le B_q$
+for $|\nu|\le4$. Let $E_R\ge0$ for the dyadic numbers
+$R=2^j\ge R_0/2$, $j\in\mathbb Z$, with $\sum_R E_R^2<\infty$.
+On $R\le |x|<2R$ in $U_0$ assume
+$|\partial_x^\nu c(t,x,\omega)|\le K R^{-3/2-|\nu|}E_R$
+for $|\nu|\le4$ at every $t,\omega$.
+Define the nonnegative function
+\[
+ M(x)=\sum_{R\ge R_0/2} R^{-3/2}E_R\,
+             \mathbf 1_{\{R\le |x|<2R\}}(x)
+\]
+where the sum uses just the indicated dyadic indices.
+Every $x\in U_0$ lies in exactly one of these half-open shells.
+The function $M$ is bounded, Borel, and satisfies
+\[
+ \|M\|_{L^2(dx)}\le (32\pi/3)^{1/2}\Big(\sum_R E_R^2\Big)^{1/2}.
+\]
+The zero extension of $a=qH_Gc\beta^m v$ from $U_0$ to
+$J\times\mathbb R^3\times\mathbb S^2$ is smooth for $m\in\mathbb N_0$.
+For a constant $C'$ depending only on $K,B_q$, it satisfies
+$|\partial_x^\nu a(t,x,\omega)|\le C'\kappa^m M(x)$ for $|\nu|\le4$.
+\end{lemma}
+\uses{Definition~\ref{st:fm064-1:slab-calculus} (spatial and joint charts);
+Lemmas~\ref{st:fd133-1:metric-density} (density derivatives),
+\ref{st:fd133-1:small-powers} (power derivatives) and
+\ref{st:fm133-1:calculus} (product rule);
+Remark~\ref{st:PI-intro:background}(7) (restriction of derivatives);
+Remark~\ref{st:lapse:fixed-exterior:background}(1),(2),(4)
+(composition, locality, counting measure, Tonelli and volume);
+\mathlib{ContinuousLinearMap.contDiff}, \mathlib{ContDiff.contDiffOn},
+\mathlib{contDiffOn_const}, \mathlib{ContDiffOn.prodMk}
+(real inclusion, projections and fixed-parameter maps);\newline
+\mathlib{Int.floor_le}, \mathlib{Int.lt_floor_add_one},
+\mathlib{Real.rpow_logb},\newline
+\mathlib{Real.rpow_add}, \mathlib{Real.rpow_intCast}, \mathlib{Real.rpow_one},\newline
+\mathlib{Real.rpow_le_rpow_of_exponent_le} and\newline
+\mathlib{Real.rpow_lt_rpow_of_exponent_lt} (dyadic shell coverage).}
+\begin{proof}
+\emph{1. The shell majorant.}
+For $r=|x|>R_0$, put $j=\lfloor\log_2 r\rfloor$. The floor
+bounds give $j\le\log_2 r<j+1$. Exponentiate with base $2>1$
+by the two monotonicity facts. Since $r>0$, the base-log identity
+gives $2^{\log_2 r}=r$, and the exponent addition law and integer
+power conversion give $R=2^j\le r<2R$. Thus $R>R_0/2$.
+For any two allowed indices $j<k$, the inequality $k\ge j+1$
+implies $2^k\ge 2\cdot 2^j$ by the same
+monotonicity and conversion, so the two half-open shells
+are disjoint.
+Give the countable set of allowed indices counting measure
+with all subsets measurable. The shell indicators are jointly
+measurable in the index and $x$, since the shells are Borel
+and a union over the indices is countable. The counting measure
+is $\sigma$-finite by item (2) and $dx$ by ball exhaustion using
+item (4). Thus $M$ is Borel by the section rule of item (2) and
+$M\le2^{3/2}(\sum_R E_R^2)^{1/2}$ since $R\ge1/2$.
+Each shell sits in the open ball of radius $2R$, of volume
+$(32\pi/3)R^3$ by item (4). Disjointness gives $M^2$ as the sum
+of the squares of the summands. Item (2) in the two orders gives
+\[
+ \int M^2\,dx
+ =\sum_R R^{-3}E_R^2 |\{R\le |x|<2R\}|
+ \le (32\pi/3)\sum_R E_R^2 .
+\]
+
+\emph{2. Amplitude estimates and extension.}
+Use the identity chart of $U_0$ and a smooth maximal-atlas
+sphere chart with open image $W\subset E_2$. At fixed $t$ and
+angular coordinate $z\in W$ the map $x\mapsto(t,x,z)$ is smooth
+into $J\times U_0\times W$ by pairing constants and the identity.
+Its derivative inserts zero in the fixed slots. The source
+and target domains have unique derivatives by openness, $S>0$
+and the product rule for uniqueness in
+Remark~\ref{st:PI-intro:background}(7). Its within chain rule
+and composition by Remark~\ref{st:lapse:fixed-exterior:background}(1)
+at each order give a smooth slice with the stated spatial partials,
+also at the caps. For $G$ omit the sphere factor. For the real-valued
+$\beta$ take the real part, a continuous real-linear map which
+acts as the identity on the real axis.
+Apply the density lemma to each positive definite $G(t,\cdot)$
+with both matrix bounds $K$, and the power lemma to the real
+$\beta(t,\cdot,\omega)$ with $|\beta|\le\kappa/2$ and derivative
+bound $K$. On the open set $U_0$ apply the word formula to the
+five smooth complex factors $q,H_G,c,\beta^m,v$, including the
+real factors by the real-linear isometry into $\mathbb C$,
+which preserves their derivative bounds. For the sorted word
+of $\nu$ there are $5^{|\nu|}$ assignments, and each factor
+receives a sorted subword. In each term a spatial
+derivative of $c$ of order $b\le4$ contributes
+$K R^{-3/2-b}E_R\le16K R^{-3/2}E_R$. The other factors have
+bounds $B_q,C_K,C_K\kappa^m,K$ for the respective differentiated
+functions. Multiplying the five bounds and summing at most
+$5^4$ terms gives $C'\kappa^m M(x)$ with $C'$ depending
+only on $K,B_q$.
+On the open ball of radius $2R_1$ the extension is identically zero,
+and the ball and $U_0$ cover $\mathbb R^3$. The derivatives are
+zero on the ball. In any spatial and sphere charts of
+Definition~\ref{st:fm064-1:slab-calculus}, the two regions give
+relatively open sets in the product domain. Over $U_0$ restrict
+the spatial chart to $U_0$. Precompose $q$ and the smooth slab function $H_G$
+with the projections forgetting their unused variables. The
+five factors are then jointly smooth there by item (1),
+including the finite product of $m$ copies of $\beta$ (constant
+one for $m=0$). The product and locality rules of item (1)
+apply at each finite order to this formula and zero on the ball.
+\end{proof}

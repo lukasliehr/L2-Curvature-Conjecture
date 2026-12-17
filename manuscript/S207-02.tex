@@ -1,0 +1,510 @@
+\subsection{Actual time derivatives by a triangular inverse induction}
+\label{repair:classical-lapse:induction}
+
+\begin{definition}[Metric path regularity]
+\label{st:x3-207:metric-paths}
+For an NF-family on $I\times\Sigma$ and $r\in\mathbb N_0$,
+write $\mathrm M_r$ for the conjunction
+\[
+ g\in C^r(I,L^\infty(\mathcal A)),\qquad
+ \partial g,\ k\in C^r(I,H^q(\mathcal A))
+       \quad\text{for every }q\in\mathbb N_0 .
+\]
+The chart spaces and derivatives are those of
+Definitions~\ref{st:classical-lapse:family}
+and~\ref{st:classical-lapse:notation}.
+\end{definition}
+
+\begin{definition}[Jet property of order $r$]
+\label{st:classical-lapse:jet-property}
+Let $(\mathcal A,g,k,n)$ be an NF-family of Definition~\ref{st:classical-lapse:family} on $I\times\Sigma$ and let $r\ge0$ be an integer. The family has the \emph{jet property} $(\mathrm J_r)$ if:
+\begin{enumerate}
+\item[(a)] The metric paths satisfy $\mathrm M_r$ of
+Definition~\ref{st:x3-207:metric-paths};
+\item[(b)] $u\in C^r(I,\mathcal H)$;
+\item[(c)] For every integer $0\le j\le r$ and $t\in I$, the
+energy derivative $u_j(t)$ from (b) has a smooth real representative.
+The $L^\infty(\Sigma,\mu_0)$ class of each representative forms a
+continuous path. The differential of the representative, which
+agrees with the energy differential, forms a continuous path in
+$H^q(\mathcal A)$ for every integer $q\ge0$. These representatives
+are unique, since each nonempty coordinate open set has positive
+$\mu_0$ measure by (F4).
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Background results for the ADM step]
+\label{st:classical-lapse:adm-background}
+Here $D\subset\mathbb R^3$ is open with restricted Lebesgue measure.
+In items (2) and (3), $I=[a,b]\subset\mathbb R$ with $a<b$.
+Within-interval derivatives use difference quotients with both
+times in $I$.
+\begin{enumerate}
+\item A real $f$ on $D$ integrable on each compact subset of $D$
+vanishes a.e.\ on $D$ if its integrals against all real tests in
+$C_c^\infty(D)$ vanish. Proved in Lemma~\ref{st:fourier:test-separation}.
+For a finite-dimensional real Euclidean target, compact test
+integration by parts for $C^1$ functions and bounded test pairings
+on $L^p(D)$ for $1\le p\le\infty$ are proved in
+Lemma~\ref{st:fm207-1:test-pairings}.
+\item Let $E$ be a real Banach space and $F:I\to E$ be continuous.
+For $s,t\in I$, $F$ is interval integrable between $s$ and $t$
+for Lebesgue measure, and $t\mapsto\int_s^t F(r)\,dr$ has
+derivative $F(t)$ within $I$. Bounded linear maps from $E$
+to real Banach spaces commute with this oriented integral. If
+$u:I\to E$ is continuous and has ordinary derivative $F$ on
+$(a,b)$, then $u(t)-u(s)=\int_s^t F(r)\,dr$ for $s,t\in I$.
+Proved in Lemma~\ref{st:xb-007:interval-calculus}.
+\item Let $d\ge1$ and $m\ge0$ be integers, let $E_1,\ldots,E_d,F$
+be real Banach spaces, and let $P:E_1\times\cdots\times E_d\to F$
+be bounded $d$-linear. For paths $f_i\in C^m(I,E_i)$ the
+path $P(f_1,\ldots,f_d)$ is $C^m$. For each integer $0\le j\le m$
+its $j$-th derivative is
+\[
+ \sum_{\substack{e_1,\ldots,e_d\ge0\\e_1+\cdots+e_d=j}}
+ \frac{j!}{e_1!\cdots e_d!}\,P(f_1^{(e_1)},\ldots,f_d^{(e_d)}),
+\]
+where each $e_i$ is an integer and $f_i^{(0)}=f_i$.
+Proved in Lemma~\ref{st:fm207-1:multilinear-paths}.
+\item Let $E,F,G$ be real normed vector spaces, $f:E\to F$,
+$g:F\to G$ and $x\in E$. For an integer $m\ge0$, if $f$ is
+$C^m$ at $x$ and $g$ is $C^m$ at $f(x)$ in the sense of
+\mathlib{ContDiffAt}, then $g\circ f$ is $C^m$ at $x$ by
+\mathlib{ContDiffAt.comp}. If bounded real-linear maps $A:E\to F$
+and $B:F\to G$ are the Fr\'echet derivatives of $f$ at $x$ and
+$g$ at $f(x)$, respectively, then $g\circ f$ has derivative
+$B\circ A$ at $x$ by
+\mathlib{HasFDerivAt.comp}. If $u,v:E\to\mathbb R$ have
+Fr\'echet derivatives $U,V$ at $x$, respectively, then $uv$
+has derivative $u(x)V+v(x)U$ at $x$ by
+\mathlib{HasFDerivAt.mul}. On open domains, extend each map
+arbitrarily off its domain. The extensions agree with the given
+maps on neighborhoods of the points of differentiation. For the
+composition rule, the inner map must take values in the domain
+of the outer map.
+
+If $f$ is $C^2$ at $x$, then for all $v,w\in E$,
+\[
+ (D(Df)(x)v)w=(D(Df)(x)w)v .
+\]
+Here $Df$ is the Fr\'echet derivative map. This is
+\mathlib{ContDiffAt.isSymmSndFDerivAt}, with the smoothness threshold
+over $\mathbb R$ given by \mathlib{minSmoothness_of_isRCLikeNormedField}.
+The Frobenius product bound and cyclic two-factor trace identity
+are proved in Lemma~\ref{st:fd005-1:metric-contraction}.
+\item Let $D$ be a ball of positive radius, an annulus with
+$0<r<R<\infty$, or the exterior of a closed ball of positive radius.
+There is a constant $C_D\ge1$ depending only on the radii such that
+for every finite-dimensional real Euclidean space $E$, elements of
+$H^2(D;E)$ and $W^{1,6}(D;E)$ admit bounded continuous representatives
+with supremum norm at most $C_D$ times their respective norms.
+The norms are the sums of the restricted Lebesgue $L^2$ norms of
+the weak partials through order two and of the $L^6$ norms of the
+weak partials through order one, respectively, including order zero.
+Proved in Lemma~\ref{st:fm207-1:domain-estimates}.
+\item If a real $C^2$ function on a connected boundaryless smooth
+Riemannian three-manifold satisfies $\Delta f\ge0$ and attains
+its maximum, it is constant. Proved in
+Lemma~\ref{st:fm207-1:maximum-principle}.
+\item Let $0<b<\infty$ and $a,d\ge0$. Let $h:[0,b)\to[0,\infty)$
+be Lebesgue measurable and locally bounded, with
+$h(s)\le a+d\int_0^s h(r)\,dr$ for every $s\in[0,b)$, where the
+integral uses Lebesgue measure. Then $h(s)\le ae^{ds}$ for every
+$s\in[0,b)$.
+Indeed, compactness of $[0,s]$ gives a finite subcover by
+neighborhoods with finite bounds. Their maximum bounds $h$
+on this segment. Apply Lemma~\ref{st:fm024-1:gronwall}
+there with the same $a,d$, also when $s=0$.
+\item Let $(X,\mu)$ be a measure space, $E$ a real normed vector
+space and $f,g:X\to E$. Use mathlib's total Bochner integral.
+Its value is zero for a nonintegrable function by
+\newline\mathlib{MeasureTheory.integral_undef}.
+Its value is zero for an incomplete target by
+\newline\mathlib{MeasureTheory.integral_of_not_completeSpace}.
+Then
+\[
+ \left\|\int_X f\,d\mu\right\|\le\int_X\|f\|\,d\mu
+\]
+by \mathlib{MeasureTheory.norm_integral_le_integral_norm}.
+For integrable $f,g$, the integral of $f+g$ is the sum of
+the integrals by \mathlib{MeasureTheory.integral_add}. For every
+$c\in\mathbb R$, the integral of $cf$ is $c$ times that of $f$
+by \mathlib{MeasureTheory.integral_smul}. If $f=g$ $\mu$-a.e.,
+their integrals are equal by \mathlib{MeasureTheory.integral_congr_ae}.
+
+Let $(Y,\nu)$ be another measure space. Suppose $\mu,\nu$ are
+$s$-finite, meaning each is a countable sum of finite measures.
+If $h:X\times Y\to E$ is integrable for the product measure
+$\mu\times\nu$ on the product sigma-algebra, then
+\[
+ \int_{X\times Y}h\,d(\mu\times\nu)
+ =\int_X\left(\int_Yh(x,y)\,d\nu(y)\right)d\mu(x)
+ =\int_Y\left(\int_Xh(x,y)\,d\mu(x)\right)d\nu(y).
+\]
+The equalities with the product integral are
+\newline\mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm}, respectively.
+Each $\sigma$-finite measure supplies $s$-finiteness by
+\newline\mathlib{MeasureTheory.instSFiniteOfSigmaFinite}.
+\end{enumerate}
+\end{remark}
+
+\begin{lemma}[Compact test pairings]
+\label{st:fm207-1:test-pairings}
+Let $D\subset\mathbb R^3$ be open with Lebesgue measure, $E$ a
+finite-dimensional real Euclidean space and $\phi\in C_c^\infty(D;\mathbb R)$.
+For every $f\in C^1(D;E)$ and coordinate $i$,
+$\int_D(\partial_i f)\phi=-\int_D f\partial_i\phi$.
+For each $p\in[1,\infty]$ the map $T_\phi:L^p(D;E)\to E$,
+$T_\phi(f)=\int_D\phi f$, is bounded real-linear with
+$\|T_\phi\|_{\mathrm{op}}\le\|\phi\|_{p'}$, where
+$1/p+1/p'=1$ with $1/\infty=0$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm005-1:classical-weak} (first weak identity);
+Lemma~\ref{st:fm010-1:holder} (product integrability);
+\par\mathlib{Mathlib.MeasureTheory.Integral.Bochner.Basic}
+(Bochner integral).}
+\begin{proof}
+Lemma~\ref{st:fm005-1:classical-weak} with $U=D$ and $m=1$
+gives the first identity for the stated $C^1$ function and test.
+For the pairing, $\phi$ belongs to $L^{p'}$ by compact support
+and boundedness, also at $p'=1,\infty$. Choose a strongly measurable representative of $f$, available
+by a.e.\ strong measurability. Its product with
+the continuous scalar $\phi$ is a.e.\ strongly measurable.
+H\"older gives
+$\int_D|\phi f|\le\|\phi\|_{p'}\|f\|_p$ including the endpoints.
+Thus the product is Bochner integrable. The integral is invariant
+under a.e.\ changes of $f$ and linear on these integrable
+products, by the cited module. Its norm inequality
+\mathlib{MeasureTheory.norm_integral_le_integral_norm} gives
+$\|T_\phi(f)\|\le\int_D|\phi f|\le\|\phi\|_{p'}\|f\|_p$.
+\end{proof}
+
+\begin{lemma}[Multilinear differentiation on a closed interval]
+\label{st:fm207-1:multilinear-paths}
+Let $I$ be a compact real interval with distinct endpoints,
+$d\ge1$, $m\ge0$, $E_1,\ldots,E_d,F$ real Banach spaces,
+$P$ a bounded $d$-linear map from their indicated product to $F$,
+and $f_i\in C^m(I,E_i)$. Then $P(f_1,\ldots,f_d)$ is $C^m$;
+its $j$-th derivative for $0\le j\le m$ is
+\[
+ \sum_{e_1+\cdots+e_d=j}\frac{j!}{e_1!\cdots e_d!}
+                P((f_1)_{e_1},\ldots,(f_d)_{e_d}).
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:fm029-4:multilinear-time} (one-slot recursion).}
+\begin{proof}
+Write $I=[a,b]$ with $a<b$. Lemma~\ref{st:fm029-4:multilinear-time}
+applies with $J=I$, $n=d$, $k=m$, $X_i=E_i$, $Y=F$ and $L=P$:
+the assumed boundedness gives its product norm bound and the
+paths have its one-sided endpoint convention. The order-zero
+formula is the single term with all $e_i=0$. If it holds at
+$j<m$, its recursion differentiates one slot in each term.
+For a tuple $(e_i)$ with sum $j+1$, its predecessors are
+$(e_b-\mathbf 1_{b=i})_b$ with $e_i>0$. Each contributes
+$j!e_i/(\prod_b e_b!)$. Summing gives
+$j!\sum_i e_i/(\prod_b e_b!)=(j+1)!/(\prod_b e_b!)$.
+\end{proof}
+
+\begin{lemma}[Maximum principle for the scalar Laplacian]
+\label{st:fm207-1:maximum-principle}
+Let $(M,h)$ be a connected smooth Riemannian three-manifold
+without boundary, and let $f:M\to\mathbb R$ be $C^2$. If
+$\Delta_h f\ge0$ and some point maximizes $f$, then $f$ is constant.
+\end{lemma}
+\uses{Definition~\ref{st:geometry:tensor-derivative} (coordinate Hessian);
+\mathlib{IsCompact.exists_isMaxOn} and \mathlib{IsCompact.exists_isMinOn}
+(attainment on compact sets).}
+\begin{proof}
+Write $m=\max_M f$ and let $S=\{f=m\}$. This set is closed and
+nonempty. If it is proper, connectedness implies that it has
+a boundary point $x_*$ in $S$. Use coordinates centered at $x_*$
+containing a closed Euclidean ball of radius $R>0$ and choose
+$y$ with $|y|<R/4$ and $f(y)<m$. The distance $r$ from $y$ to
+$S\cap\overline B_R$ is attained and is positive, since this
+intersection is nonempty compact and $y\notin S$.
+Also $r\le |y|<R/4$. Thus $\overline B(y,r)\subset B_{R/2}$,
+$f<m$ in $B(y,r)$, and there is a point $z$ on its outer sphere
+with $f(z)=m$.
+
+The first-slot convention in Definition~\ref{st:geometry:tensor-derivative}
+gives $(\nabla^2f)_{ij}=\partial_i\partial_jf-\Gamma^a_{ij}\partial_a f$.
+For a $C^2$ function these entries are defined by the same
+formula: at a point the quadratic coordinate Taylor polynomial
+has the same partials through order two, so the trace there
+equals the trace for that smooth local function. Thus in
+coordinates $\Delta_h=a^{ij}\partial_i\partial_j+b^i\partial_i$
+with $a=(h^{ij})$ symmetric positive definite, and
+$b^i=-h^{jk}\Gamma^i_{jk}$. On $\overline B_{R/2}$ choose
+$\lambda>0$ with $a\ge\lambda I$ and finite bounds for
+$\operatorname{tr}a$ and $|b|$. On the shell $r/2\le|x-y|\le r$
+let $v(x)=e^{-\alpha|x-y|^2}-e^{-\alpha r^2}$. Directly,
+\[
+ \Delta_h v=e^{-\alpha|x-y|^2}\bigl(4\alpha^2 a[x-y,x-y]
+                      -2\alpha\operatorname{tr}a-2\alpha b\cdot(x-y)\bigr).
+\]
+Take $\alpha>2(\sup\operatorname{tr}a+r\sup|b|)/(\lambda r^2)$
+and $\alpha>0$. The displayed expression is strictly positive.
+On the inner sphere $m-f$ has a positive minimum by compactness.
+Choose $\varepsilon>0$ with $\varepsilon\sup v$ on that sphere
+less than that minimum. On the outer sphere $v=0$. Hence
+$f+\varepsilon v\le m$ on both boundaries. An interior maximum
+larger than $m$ would have zero first derivative and nonpositive
+second derivative on every line through that point. Hence the
+coordinate gradient would vanish and the Hessian would be negative
+semidefinite. Taking its trace in an orthonormal eigenbasis of
+$a$, weighted by the positive eigenvalues, would imply $\Delta_h(f+\varepsilon v)\le0$ by positivity
+of $a$. The strict inequality for the Laplacian excludes this.
+Thus $f+\varepsilon v\le m$ throughout the shell with equality
+at $z$. Its outward radial derivative at $z$ from inside is
+nonnegative. But $df(z)=0$ because $f$ has an interior manifold
+maximum there, and the radial derivative of $\varepsilon v$ is
+$-2\varepsilon\alpha r e^{-\alpha r^2}<0$. This contradiction
+proves $S=M$.
+\end{proof}
+
+\begin{lemma}[Completeness of the chart Sobolev norms]
+\label{st:fe207-1:chart-completeness}
+Let $D\subset\mathbb R^3$ be open with restricted Lebesgue measure,
+$E$ finite-dimensional real Euclidean and $q\in\mathbb N_0$.
+In $H^q(D;E)$ of Definition~\ref{st:classical-lapse:family}
+each weak partial of order at most $q$ is uniquely determined
+as an $L^2$ class, independently of the order of iteration.
+This space is Banach in the sum norm, as is the corresponding
+finite chart product $H^q(\mathcal A)$ for any NF-family.
+\end{lemma}
+\uses{Remark~\ref{st:classical-lapse:adm-background}(1),(4)
+(test separation and commuting smooth partials);
+Lemma~\ref{st:fm207-1:test-pairings} (bounded pairings);
+\mathlib{MeasureTheory.Lp.instCompleteSpace} ($L^2$ limits).}
+\begin{proof}
+For $f\in H^q$ and a multi-index $\beta$ of order at most $q$,
+iteration of the first weak identities gives
+\[
+ T_\phi(\partial^\beta f)=(-1)^{|\beta|}T_{\partial^\beta\phi}(f)
+ \qquad(\phi\in C_c^\infty(D;\mathbb R)).
+\]
+Every differentiated test is again a compact test. Adjacent
+partial derivatives on a smooth test commute by item (4) applied
+to the remaining differentiated test in the two coordinate
+directions. Hence the right side is independent of the order.
+Two candidates differ by an $L^2$ array, integrable on each compact
+set by Cauchy--Schwarz. Each real component has vanishing test
+pairings, so item (1) gives equality a.e. Conversely, if $L^2$
+arrays $h_\beta$ satisfy these identities with $f=h_0$, use
+$\partial_i\phi$ at order $\beta$ and $\phi$ at $\beta+e_i$,
+where $e_i$ is the unit multi-index. For $|\beta|<q$ this gives
+$T_\phi(h_{\beta+e_i})=-T_{\partial_i\phi}(h_\beta)$.
+Thus they also give all the iterated first weak partials.
+
+For a Cauchy sequence $(f_n)$ every $\partial^\beta f_n$ has
+an $L^2(D;E)$ limit $h_\beta$ by completeness at exponent two
+with complete target $E$. Lemma~\ref{st:fm207-1:test-pairings}
+bounds the error for each test $\psi$ above by
+\[
+ |T_\psi(\partial^\beta f_n-h_\beta)|
+ \le\|\psi\|_2\|\partial^\beta f_n-h_\beta\|_2\longrightarrow0 .
+\]
+Passing to the limit gives the identities just used, so $h_0$
+belongs to $H^q$ and the finite sum of the errors in $L^2$ tends
+to zero. In the finite chart product take these limits chart by
+chart and add the finitely many norm errors.
+\end{proof}
+
+\begin{lemma}[Lapse derivatives in the chart norms]
+\label{st:classical-lapse:lapse-chart-jets}
+Let $(\mathcal A,g,k,n)$ be an NF-family on $I\times\Sigma$ and let
+$m\ge0$ be an integer. Assume the energy and lapse fields (b),(c) of
+Definition~\ref{st:classical-lapse:jet-property} at order $m$.
+Then $n\in C^m(I,L^\infty(\Sigma))$ and
+$dn\in C^m(I,H^q(\mathcal A))$ for every integer $q\ge0$, with
+derivatives $n_j$ and $dn_j$ as defined in (N4).
+\end{lemma}
+\uses{Definitions~\ref{st:classical-lapse:family},
+\ref{st:classical-lapse:notation} and
+\ref{st:classical-lapse:jet-property} ((F4), (N4), fields (b),(c));
+Lemmas~\ref{st:classical-lapse:energy-space}(1) (differential),
+\ref{st:fe207-1:chart-completeness} (Banach chart spaces) and
+\ref{st:fm207-1:test-pairings} (operator bounds);
+Remark~\ref{st:classical-lapse:adm-background}(1),(2)
+(test separation and oriented integrals);
+\mathlib{MeasureTheory.Lp.instCompleteSpace} (scalar $L^\infty$).}
+\begin{proof}
+Fix $q\ge0$. For $j\le m$ write $v_j$ for the scalar
+$L^\infty(\mu_0)$ class of the smooth representative of $u_j$
+and $z_j$ for its chart differential in $H^q(\mathcal A)$.
+These paths are continuous by field (c). The two targets are
+Banach by completeness of scalar $L^\infty$ and
+Lemma~\ref{st:fe207-1:chart-completeness}. We use only (b),(c)
+of the jet property.
+
+Fix a chart and let $R_a$ be restriction in coordinates to
+$D=\Omega_a$. For $v\in\mathcal H$, the energy-space lemma and
+(F4) give
+\[
+ \|R_av\|_6\le c^{1/4}S_0\|v\|_{\mathcal H},\qquad
+ \|R_a(dv)\|_2\le c^{5/4}\|v\|_{\mathcal H}.
+\]
+Indeed $dy\le c^{3/2}d\mu_0$ and
+$|R_a(dv)|\le c^{1/2}|dv|_{g_0}$. For a real compact smooth
+test $\phi$ on $D$, pairing these restrictions against $\phi$
+gives bounded linear functionals on $\mathcal H$, componentwise
+for $dv$. The additional factors are $\|\phi\|_{6/5}$ and
+$\|\phi\|_2$, respectively, by Lemma~\ref{st:fm207-1:test-pairings}.
+There are also bounded linear functionals on the two target spaces,
+with bounds
+\[
+ |T_\phi(R_a v)|\le\|\phi\|_1\|v\|_{L^\infty(\mu_0)},\qquad
+ |T_\phi((z^{(a)})_i)|\le\|\phi\|_2\|z\|_{H^q(\mathcal A)} .
+\]
+Here (F4) identifies the null sets for the scalar restriction.
+At each $j,t$ these target pairings of $v_j,z_j$ equal the
+respective energy pairings of $u_j$, by (c).
+
+For $0\le j<m$ the latter pairings have derivatives given by
+$u_{j+1}$ by (b) and bounded linearity. On the compact interval
+$I$ with distinct endpoints, item (2) of
+Remark~\ref{st:classical-lapse:adm-background} gives the scalar
+increment identities. Commuting the target pairings with the
+oriented integrals of the continuous paths shows that
+\[
+ v_j(t)-v_j(s)-\int_s^t v_{j+1}(\tau)\,d\tau,\qquad
+ z_j(t)-z_j(s)-\int_s^t z_{j+1}(\tau)\,d\tau
+\]
+have zero pairings in every chart. The first expression is
+locally integrable there by boundedness, the second componentwise
+by $L^2$ and finite volume of compacts. Item (1) gives zero
+a.e.\ for restricted Lebesgue measure. The charts cover $\Sigma$
+and (F4) transfers the null sets, so the first expression vanishes
+in $L^\infty(\mu_0)$. Uniqueness of weak partials gives zero in
+$H^q(\mathcal A)$ for the second. Item (2) now gives the norm
+derivatives $v_{j+1},z_{j+1}$ including at the endpoints.
+Since $n=1-v_0$ and $dn=-z_0$, the asserted jets follow, also
+for $m=0$ by the initial continuity.
+\end{proof}
+
+\begin{lemma}[Bounded spatial derivatives on the chart domains]
+\label{st:classical-lapse:bounded-chart-jets}
+Let $D=B_1$ or $D=\mathbb R^3\setminus\overline{B_2}$ and let
+$p\ge0$ be an integer. For a finite-dimensional Euclidean space $E$, let $X_p=C_b^p(D;E)$,
+the space of $E$-valued $C^p$ functions with all partial
+derivatives of orders at most $p$ bounded, with norm
+\[
+ \|f\|_{X_p}=\sum_{|\beta|\le p}
+         \frac{\|\partial^\beta f\|_{L^\infty(D)}}{\beta!},
+ \qquad \beta!=\beta_1!\beta_2!\beta_3!.
+\]
+Use the sum of the $L^2$ norms of the weak derivatives for $H^p(D)$.
+Fix $E_0\ge1$ equal to the maximum of the two constants $C_D$
+in Lemma~\ref{st:fm207-1:domain-estimates} for these domains.
+Put $E_p=E_0\binom{p+3}{3}$, consistent also at $p=0$.
+Then $X_p$ is Banach and the following hold.
+\begin{enumerate}
+\item The closure of $C^\infty(D)\cap H^{p+3}(D)$ in $H^{p+3}(D)$
+embeds by a bounded linear map into $X_p$, with norm at most $E_p$.
+\item The map $f\mapsto(f,\partial_1 f,\partial_2 f,\partial_3 f)$
+from $X_p$ into $L^\infty(D)\times X_{p-1}^3$ for $p\ge1$, or
+$f\mapsto f$ into $L^\infty(D)$ for $p=0$, has closed image and
+bounded inverse on that image. For $p\ge1$,
+\[
+ \|f\|_{X_p}\le\|f\|_{L^\infty(D)}
+                     +\sum_{i=1}^3\|\partial_i f\|_{X_{p-1}} .
+\]
+\item Write $\|f\|_{2,p}=\sum_{|\beta|\le p}
+\|\partial^\beta f\|_2/\beta!$. For a multilinear map $P:E_1\times\cdots\times E_d\to F$ of operator norm
+$A$, where $d\ge1$ and the targets are finite-dimensional Euclidean,
+pointwise application gives a map from the product of the $E_i$-valued
+$X_p$ spaces to the $F$-valued $X_p$ of norm at most $A$, and a map into $H^p(D)$ of norm at most $A$
+in the weighted norms when one input is in $X_p\cap H^p(D)$
+(measured in $\|\cdot\|_{2,p}$) and the other inputs are in $X_p$.
+The latter estimate extends to an $H^p$-valued map when the
+distinguished input is in the $H^p$-closure of $X_p\cap H^p(D)$.
+\end{enumerate}
+\end{lemma}
+\uses{Remark~\ref{st:classical-lapse:adm-background}(1),(2)
+(test separation and compact-segment fundamental theorem);
+Lemma~\ref{st:fm015-1:continuous-partials} (continuous coordinate derivatives);
+Lemma~\ref{st:fe207-1:chart-completeness} (Sobolev limits);
+Lemmas~\ref{st:fm207-1:domain-estimates} (uniform embedding),
+\ref{st:fm207-1:test-pairings} (test pairing and integration by parts)
+and~\ref{st:fourier:background-completion}(b) (linear extension).}
+\begin{proof}
+\emph{1. Completeness and the graph.} The $L^\infty$ norm of a
+continuous function equals its supremum since each open ball in
+$D$ has positive measure. For a Cauchy sequence $(f_n)$ in $X_p$
+each $\partial^\beta f_n$ is uniformly Cauchy, with pointwise
+limit $v_\beta$ by completeness of $E$. Passing to the limit in
+one index of the uniform Cauchy bound gives uniform convergence,
+so each limit is bounded and continuous. Fix $x\in D$ and a
+coordinate segment $x+se_i$, $|s|\le\delta$, in $D$, $\delta>0$.
+For $|\beta|<p$ item (2) of the background remark applied to
+$\partial^\beta f_n$ along this segment gives in the limit
+\[
+ v_\beta(x+se_i)-v_\beta(x)
+   =\int_0^s v_{\beta+e_i}(x+ue_i)\,du .
+\]
+The integral error is at most
+$|s|\|\partial^{\beta+e_i}f_n-v_{\beta+e_i}\|_\infty$.
+The continuous integrand gives $\partial_i v_\beta=v_{\beta+e_i}$.
+Lemma~\ref{st:fm015-1:continuous-partials} on the open $D$
+therefore gives $Dv_\beta(x)h=\sum_i h_i v_{\beta+e_i}(x)$.
+Descending in $|\beta|$ from $p$, the right side as a map into
+linear operators is $C^{p-|\beta|-1}$ at each step, being a
+fixed linear combination of the next entries. Hence $v_0$ is
+$C^p$ with these partials. The finite weighted sum gives
+$f_n\to v_0$ in $X_p$.
+The inequality in (2) follows by choosing one $i$ with
+$\beta_i\ge1$ in each positive-order derivative, since
+$1/\beta!\le1/(\beta-e_i)!$. The forward map is bounded
+because $1/(\beta-e_i)!\le p/\beta!$ for $|\beta|\le p$.
+Completeness and the bounds show that every converging sequence
+in its image has its limit in the image. For $p=0$ the map is
+isometric and the same closedness follows.
+
+\emph{2. Embedding.} For $f\in C^\infty(D;E)\cap H^{p+3}(D;E)$
+and $|\beta|\le p$ the classical partial $\partial^\beta f$
+represents the weak one by compact testing and test separation.
+Apply Lemma~\ref{st:fm207-1:domain-estimates} to it. Its continuous
+representative is the classical partial, as both are continuous
+and agree a.e. Thus
+\[
+ \|\partial^\beta f\|_\infty
+ \le E_0 \|\partial^\beta f\|_{H^2(D)}
+ \le E_0 \|f\|_{H^{p+3}(D)} .
+\]
+Indeed $\gamma\mapsto\beta+\gamma$ embeds the derivative terms
+of the middle sum into the last one.
+There are $\binom{p+3}3$ indices and $1/\beta!\le1$. This gives
+the asserted bound. Apply Lemma~\ref{st:fourier:background-completion}(b)
+to the smooth subspace in its indicated closure and the Banach
+target $X_p$. For smooth approximants $f_n$ converging to $w$
+in $H^{p+3}$ with image limit $v$ in $X_p$, the pairing lemma gives
+for every real compact smooth $\phi$
+\[
+ \left|\int_D\phi(v-w)\,dy\right|\le \|\phi\|_1\|v-f_n\|_\infty
+                    +\|\phi\|_2\|f_n-w\|_2\longrightarrow0 .
+\]
+Each component of $v-w$ is integrable on compacts by boundedness
+and Cauchy--Schwarz. Item (1) gives $v=w$ a.e.\ for restricted
+Lebesgue measure. This identifies the extension and proves injectivity.
+
+\emph{3. Products.} For (3), the spatial Leibniz rule gives for each $\beta$ a sum
+over $\beta_1+\cdots+\beta_d=\beta$ with coefficients
+$\beta!/(\prod_i\beta_i!)$. The derivatives are classical and
+also weak by compact integration by parts up to order $p$.
+Take $L^\infty$ norms of all factors, or $L^2$ of the
+distinguished factor and $L^\infty$ of every other factor.
+Dividing by $\beta!$ and summing bounds the result by $A$ times
+the product of those norms, since the resulting sum is contained
+in the unrestricted product of sums. The weighted Sobolev norm
+lies between $1/p!$ times the sum norm and the sum norm, since
+$1\le\beta!\le p!$. Its space is complete by
+Lemma~\ref{st:fe207-1:chart-completeness}. With the remaining inputs
+fixed use Lemma~\ref{st:fourier:background-completion}(b) on the
+dense distinguished subspace in the stated closure. The bound
+persists and linearity in every other input passes to the limit
+using the same approximants.
+The $L^2$ limit represents the same pointwise product by the
+order-zero estimate, so this extension identifies the weak
+derivatives as well.
+\end{proof}

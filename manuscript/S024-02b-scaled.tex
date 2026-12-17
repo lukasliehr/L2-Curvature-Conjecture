@@ -1,0 +1,492 @@
+\begin{proposition}[Resolvents of the scaled forms]\label{st:heat-a:scaled}
+For every closed nonnegative form $(H,V,q)$ of
+Definition~\ref{st:heat-a:closed-form}, with $R,A$ constructed in
+Theorem~\ref{sc:heat:resolvent}, let $h\in(0,\infty)$. There is a unique map $R_h\colon H\to V$ with
+\[
+ \langle R_hf,v\rangle+h\,q(R_hf,v)=\langle f,v\rangle\qquad(f\in H,\ v\in V),
+\]
+and it is
+\begin{equation}
+ R_h=g_h(R),\qquad
+ g_h(r)=\frac{r}{h+(1-h)r}=\frac1{1+h(r^{-1}-1)}\quad(0<r\le1),\qquad g_h(0)=0 .
+ \label{sc:heat:scaled-resolvent}
+\end{equation}
+Moreover $R_1=R$, $R_h^*=R_h$, $\langle R_hf,f\rangle\ge0$, $\|R_h\|\le1$, $R_hH\subset D(A)$ and $(I+hA)R_h=I$ on $H$. Here $R_h^*$ is the adjoint of the composite
+$H\xrightarrow{R_h}V\hookrightarrow H$.
+\end{proposition}
+\uses{Lemma~\ref{st:heat-a:calculus} (\eqref{sc:heat:bounded-calculus}, positivity); Theorem~\ref{sc:heat:resolvent} (definition of $A$; \eqref{sc:heat:resolvent-energy}).}
+\begin{proof}
+Let $k_h(r)=(h+(1-h)r)^{-1}$. The denominator is affine in $r$ with values $h$ at $r=0$ and $1$ at $r=1$, so it is $\ge\min\{1,h\}>0$ on $[0,1]$ and $k_h\in C([0,1])$; $g_h=rk_h$, and $0\le g_h\le1$ because $r\le h+(1-h)r\iff h(1-r)\ge0$. Put $T=g_h(R)$. Then, for $f\in H$,
+by \eqref{sc:heat:bounded-calculus}, the definition of $A$ and \eqref{sc:heat:resolvent-energy},
+\begin{align*}
+ Tf&=R\,k_h(R)f\in D(A),\qquad ATf=k_h(R)f-Rk_h(R)f=((1-r)k_h)(R)f,\\
+ (I+hA)Tf&=\bigl((r+h(1-r))k_h\bigr)(R)f=1(R)f=f,\\
+ \langle Tf,v\rangle+h\,q(Tf,v)&=\langle Tf+hATf,v\rangle=\langle f,v\rangle\qquad(v\in V).
+\end{align*}
+Uniqueness: if $w\in V$ and $\langle w,v\rangle+hq(w,v)=0$ for all $v\in V$, then $v=w$ gives $\|w\|^2+hq(w,w)=0$, so $w=0$. Hence $R_h=T$. Since $g_h$ is real with $0\le g_h\le1$, Lemma~\ref{st:heat-a:calculus}(1),(2) give $R_h^*=R_h$, $\langle R_hf,f\rangle\ge0$, $\|R_h\|\le1$; $g_1(r)=r$ gives $R_1=R$.
+\end{proof}
+
+\subsection{Heat evolution constructed without unbounded spectral calculus}
+\label{sc:heat:semigroup-section}
+
+\begin{definition}[Heat multipliers]\label{st:heat-a:heat-def}
+Let $(H,V,q)$ be a closed nonnegative form with $R$, $A$ as in Theorem~\ref{sc:heat:resolvent}. For $\tau>0$ let
+\[
+ f_\tau(r)=
+ \begin{cases}\exp[-\tau(r^{-1}-1)],&0<r\le1,\\0,&r=0,\end{cases}
+ \qquad S_\tau=f_\tau(R),\qquad S_0=I ;
+\]
+$f_\tau\in C([0,1];\mathbb R)$. For $0<r\le1$ write
+$a=a(r)=r^{-1}-1\in[0,\infty)$. A function of $a$ is a function of
+$r\in(0,1]$ and enters the calculus of Lemma~\ref{st:heat-a:calculus}
+after its continuous extension to $r=0$ is specified.
+Let $A^0=I$ on $H$ and, for $k\in\mathbb N$, define the domain and action by
+$D(A^{k+1})=\{u\in D(A^k):A^ku\in D(A)\}$ and $A^{k+1}u=A(A^ku)$.
+Each power is linear on its domain. For $k\ge1$ this recursion also gives
+$u\in D(A^{k+1})$ precisely when $u\in D(A)$ and $Au\in D(A^k)$,
+with $A^{k+1}u=A^k(Au)$, by induction. For the connection energy of Lemma~\ref{st:heat-a:form-domain} the operators $S_\tau$ and $R_h$ (Proposition~\ref{st:heat-a:scaled}) are denoted $S^\nabla_\tau$, $R^\nabla_h$, and $S^0_\tau$, $R^0_h$ for the scalar bundle.
+\end{definition}
+\uses{Definition~\ref{st:heat-a:closed-form} (input form);
+Theorem~\ref{sc:heat:resolvent} (generator and resolvent);
+Lemma~\ref{st:heat-a:calculus} (continuous calculus for $R$);
+Lemma~\ref{st:heat-a:form-domain} and Proposition~\ref{st:heat-a:scaled}
+(connection form and scaled resolvent).}
+\begin{proof}
+For $\tau>0$, continuity of $f_\tau$ at positive $r$ follows by
+composition. At zero, for $z=\tau/r>0$ the bound $z\le e^z$
+from \mathlib{Real.pow_div_factorial_le_exp} gives
+$0\le e^\tau e^{-\tau/r}\le e^\tau r/\tau$, which tends to zero.
+This justifies applying the continuous calculus. Each power is
+linear by induction, since its domain is the subspace on which
+the preceding power maps to $D(A)$. For $k=1$ the alternate recursion
+is the defining recursion for $A^2$. If the alternate recursion
+holds at $k$, the definition and the induction hypothesis give
+\[
+\begin{split}
+ u\in D(A^{k+2})
+ &\iff u\in D(A),\ Au\in D(A^k),\ A^k(Au)\in D(A)\\
+ &\iff u\in D(A),\ Au\in D(A^{k+1}).
+\end{split}
+\]
+The action is $A(A^k(Au))=A^{k+1}(Au)$ as claimed.
+\end{proof}
+
+\begin{lemma}[Range factorization]\label{st:heat-a:factorization}
+Let $(H,V,q)$, $R$, $A$ be as in Theorem~\ref{sc:heat:resolvent}, $F\in H$ and $g\in C([0,1];\mathbb C)$.
+\begin{enumerate}
+\item $R\,g(R)F\in D(A)$ and $A\,R\,g(R)F=((1-r)g)(R)F$.
+\item Let $k\ge1$ and suppose that $g_k(r)=r^{-k}g(r)$, $0<r\le1$, extends continuously to $[0,1]$. Then $g(R)H\subset D(A^k)$ and $A^kg(R)=(a^kg)(R)$, where $a^kg:=(1-r)^kg_k\in C([0,1])$.
+\item If $F\in D(A)$, then $g(R)F\in D(A)$ and $A\,g(R)F=g(R)AF$.
+\item If $g$ is real and $g_1$ extends continuously, then
+\[
+ q(g(R)F,g(R)F)=\langle(ag^2)(R)F,F\rangle,\qquad \|A\,g(R)F\|^2=\langle(a^2g^2)(R)F,F\rangle,
+\]
+with $ag^2=(1-r)g_1g$ and $a^2g^2=(1-r)^2g_1^2$.
+\end{enumerate}
+In particular, use $f_\tau$ of Definition~\ref{st:heat-a:heat-def}.
+For $\tau>0$ and $k\ge1$ all the functions $a^j f_\tau$ and
+$a^j f_\tau^2$ used below have value zero at $r=0$ by continuous
+extension. Then $S_\tau H\subset D(A^k)$, $A^kS_\tau=(a^kf_\tau)(R)$, and
+\begin{equation}
+ q(S_\tau F,S_\tau F)=\langle(af_\tau^2)(R)F,F\rangle,\qquad
+ \|A^kS_\tau F\|^2=\langle(a^{2k}f_\tau^2)(R)F,F\rangle .
+ \label{sc:heat:heat-form-multiplier}
+\end{equation}
+\end{lemma}
+\uses{Lemma~\ref{st:heat-a:calculus} (\eqref{sc:heat:bounded-calculus}); Theorem~\ref{sc:heat:resolvent} (definition of $A$; \eqref{sc:heat:resolvent-energy}).}
+\begin{proof}
+(1) With $x=g(R)F$: $Rx\in\operatorname{ran}R=D(A)$ and $A(Rx)=x-Rx=((1-r)g)(R)F$ by \eqref{sc:heat:bounded-calculus}.
+
+(2) Induction on $k$. For $k=1$: $g(R)=R\,g_1(R)$ by \eqref{sc:heat:bounded-calculus}, and (1) with $g_1$ gives $g(R)F\in D(A)$, $Ag(R)F=((1-r)g_1)(R)F$. For $k\ge2$: $g(R)=R\,(r^{k-1}g_k)(R)$, so by (1)
+\[
+ g(R)F\in D(A),\qquad A\,g(R)F=\widetilde g(R)F,\qquad \widetilde g=r^{k-1}\bigl((1-r)g_k\bigr),
+\]
+and $r^{-(k-1)}\widetilde g=(1-r)g_k$ is continuous; the case $k-1$ gives $\widetilde g(R)F\in D(A^{k-1})$ and $A^{k-1}\widetilde g(R)F=((1-r)^{k-1}(1-r)g_k)(R)F$. Hence $g(R)F\in D(A^k)$ and $A^kg(R)F=((1-r)^kg_k)(R)F$.
+
+(3) Write $F=Rh$. Then $g(R)F=R\,g(R)h\in D(A)$ by (1), and $A\,g(R)F=((1-r)g)(R)h=g(R)(h-Rh)=g(R)AF$.
+
+(4) $u=g(R)F\in D(A)\subset V$, and by \eqref{sc:heat:resolvent-energy}, (2) with $k=1$, and $g(R)^*=g(R)$:
+\[
+ q(u,u)=\langle Au,u\rangle=\langle((1-r)g_1)(R)F,g(R)F\rangle=\langle(g(1-r)g_1)(R)F,F\rangle,\qquad
+ \|Au\|^2=\langle((1-r)^2g_1^2)(R)F,F\rangle .
+\]
+For $g=f_\tau$, put $z=\tau/r>0$ and use
+\mathlib{Real.pow_div_factorial_le_exp} with $n=k+1$. Then
+\[
+ e^z\ge\frac{z^{k+1}}{(k+1)!},\qquad
+ 0\le r^{-k}f_\tau(r)\le e^\tau(k+1)!\,\tau^{-k-1}r.
+\]
+The right side tends to zero. Apply (2), and then (4) with $g=f_\tau$
+for the form identity. For the power norm put $B=(a^kf_\tau)(R)$.
+By \eqref{sc:heat:bounded-calculus}, $B^*=B$ and
+$B^2=(a^{2k}f_\tau^2)(R)$; hence $\|BF\|^2=\langle B^2F,F\rangle$.
+\end{proof}
+
+\begin{theorem}[Heat semigroup and its energy identities]\label{sc:heat:semigroup}
+Let $(H,V,q)$ be a closed nonnegative form, $R,A$ as in Theorem~\ref{sc:heat:resolvent}, and $S_\tau$ as in
+Definition~\ref{st:heat-a:heat-def} for $\tau\ge0$. Fix $F\in H$.
+Integrals in heat time are Lebesgue integrals. Whenever an integrand
+involving $AS_sF$ is integrated from zero, its values are used on
+$(0,\tau)$ only; for $\tau=0$ the integral is zero.
+\begin{enumerate}
+\item For $\tau,s\ge0$: $S_\tau^*=S_\tau$, $\langle S_\tau F,F\rangle\ge0$, $\|S_\tau\|\le1$, $S_{\tau+s}=S_\tau S_s$.
+\item $\tau\mapsto S_\tau F$ is continuous from $[0,\infty)$ to $H$, and $\|(S_\tau-I)Rh\|\le\tau\|h\|$ for $h\in H$, $\tau\ge0$.
+\item For $\tau>0$ and $k\ge1$: $S_\tau H\subset D(A^k)$, $A^kS_\tau=(a^kf_\tau)(R)$, and
+\[
+ \|A^kS_\tau\|_{H\to H}\le C_k\tau^{-k},\qquad C_k=\sup_{z\ge0}z^ke^{-z}=(k/e)^k .
+\]
+\item For every $k\ge0$ the map $\tau\mapsto A^kS_\tau$ is differentiable on $(0,\infty)$ in operator norm, with $\partial_\tau(A^kS_\tau)=-A^{k+1}S_\tau$; in particular $\partial_\tau S_\tau F=-AS_\tau F$ for $\tau>0$ (also as a strong derivative).
+\item The function $s\mapsto q(S_sF,S_sF)$ is continuous and nonnegative on $(0,\infty)$, and for $\tau>0$
+\begin{align}
+ \|S_\tau F\|^2+2\int_0^\tau q(S_sF,S_sF)\,ds&=\|F\|^2,
+                                      \label{sc:heat:first-energy}\\
+ \tau\,q(S_\tau F,S_\tau F)+\int_0^\tau s\|AS_sF\|^2ds&\le\Bigl(\frac1{2e}+\frac14\Bigr)\|F\|^2 .
+                                      \label{sc:heat:weighted-energy}
+\end{align}
+\item If $F\in V$, then for every $\tau\ge0$: $S_\tau F\in V$, $q(S_\tau F,S_\tau F)\le q(F,F)$, and
+\begin{equation}
+ q(S_\tau F,S_\tau F)+2\int_0^\tau\|AS_sF\|^2ds=q(F,F).
+ \label{sc:heat:second-energy}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\uses{Lemma~\ref{st:heat-a:calculus} (all items);
+Theorem~\ref{sc:heat:resolvent} (density and \eqref{sc:heat:resolvent-energy});
+Lemma~\ref{st:heat-a:factorization} (\eqref{sc:heat:heat-form-multiplier});
+Lemma~\ref{st:fm024-1:measure-limits}(2) ($L^2$ subsequences);
+Remark~\ref{st:heat-a:background}, item~(\ref{st:heat-a:bg-measure})
+(integration and calculus).}
+\begin{proof}
+(1) By Theorem~\ref{sc:heat:resolvent}(1) the composite $H\to V\to H$
+is a positive self-adjoint contraction on the complex Hilbert space
+$H$. Thus Lemma~\ref{st:heat-a:calculus} applies to $R$ throughout,
+with real continuous symbols on $[0,1]$. For $\tau,s>0$ and $0<r\le1$,
+$f_{\tau+s}(r)=f_\tau(r)f_s(r)$, and both sides vanish at $r=0$.
+Since $0\le f_\tau\le1$, parts (1),(2) of the lemma give the assertions.
+If a time is zero, use $S_0=I$, which is a positive self-adjoint
+contraction and is the identity for composition.
+
+(2) For $h\in H$ and $\tau>0$, use $0\le 1-e^{-x}=\int_0^x e^{-v}dv\le x$ for $x\ge0$:
+\begin{align*}
+ (S_\tau-I)Rh&=\bigl(r(f_\tau-1)\bigr)(R)h &&\text{\eqref{sc:heat:bounded-calculus}},\\
+ \sup_{0\le r\le1}r|f_\tau(r)-1|&\le\sup_{0<r\le1}r\,\tau(r^{-1}-1)=\sup_{0<r\le1}\tau(1-r)\le\tau &&\text{the function vanishes at }r=0,\\
+ \|(S_\tau-I)Rh\|&\le\tau\|h\| .
+\end{align*}
+For $F\in H$ and $\eta>0$ choose $h$ with $\|F-Rh\|\le\eta$ (density of $\operatorname{ran}R$); then $\|(S_\tau-I)F\|\le2\eta+\tau\|h\|$, so $S_\tau F\to F$ as $\tau\downarrow0$. For $\tau_0>0$, by (1),
+\[
+ \|S_\tau F-S_{\tau_0}F\|\le\|(S_{|\tau-\tau_0|}-I)F\|\to0\qquad(\tau\to\tau_0).
+\]
+
+(3) Lemma~\ref{st:heat-a:factorization} with $g=f_\tau$ gives $S_\tau H\subset D(A^k)$ and $A^kS_\tau=(a^kf_\tau)(R)$; by \eqref{sc:heat:bounded-calculus}
+\[
+ \|A^kS_\tau\|\le\sup_{a\ge0}a^ke^{-\tau a}=\tau^{-k}\sup_{z\ge0}z^ke^{-z}=(k/e)^k\tau^{-k}.
+\]
+Indeed the derivative of $z^ke^{-z}$ at $z>0$ is
+$z^{k-1}e^{-z}(k-z)$, and the function vanishes at $z=0$ for $k\ge1$.
+For $k=0$ use the contraction and set $C_0=1$.
+
+(4) Let $\tau>0$, $0<|\delta|\le\tau/2$, $k\ge0$. For real $x$ put
+$p(v)=e^{-vx}$. By item~(\ref{st:heat-a:bg-measure})(f),
+$[(1-v)p'(v)+p(v)]'=(1-v)x^2p(v)$ is continuous on $[0,1]$.
+Integrating gives $e^{-x}-1+x=x^2\int_0^1(1-v)e^{-vx}dv$.
+Thus $|e^{-x}-1+x|\le\frac{x^2}2e^{\max(-x,0)}$ for real $x$.
+For $0<r\le1$
+\[
+ \bigl|a^kf_{\tau+\delta}-a^kf_\tau+\delta a^{k+1}f_\tau\bigr|
+ =a^ke^{-\tau a}\bigl|e^{-\delta a}-1+\delta a\bigr|
+ \le\frac{\delta^2}2a^{k+2}e^{-\tau a/2}\le\frac{\delta^2}2C_{k+2}\Bigl(\frac\tau2\Bigr)^{-k-2},
+\]
+and the left side vanishes at $r=0$. By (3) and
+\eqref{sc:heat:bounded-calculus}, the corresponding operator error is
+at most $\delta^2 C_{k+2}(\tau/2)^{-k-2}/2$. Divide by $|\delta|$
+and send it to zero. Evaluation on $F$ has norm at most $\|F\|$,
+so the operator derivative gives the asserted strong derivative.
+
+(5) By \eqref{sc:heat:heat-form-multiplier}, $q(S_sF,S_sF)=\langle(af_s^2)(R)F,F\rangle\ge0$. The map $s\mapsto af_s^2=ae^{-2sa}\in C([0,1])$ is continuous on $(0,\infty)$ in the supremum norm ($|\partial_s(ae^{-2sa})|=2a^2e^{-2sa}\le2C_2s^{-2}$), so $s\mapsto q(S_sF,S_sF)$ is continuous by
+Lemma~\ref{st:heat-a:calculus}(3). On $[\epsilon,\tau]$ the continuous
+multiplier map is Bochner integrable by boundedness on that compact
+interval. For $0<\epsilon<\tau$, the pointwise integral is
+\[
+ \int_\epsilon^\tau2ae^{-2sa}\,ds=e^{-2\epsilon a}-e^{-2\tau a}=f_\epsilon^2-f_\tau^2\qquad(0<r\le1;\ \text{both sides }0\text{ at }r=0),
+\]
+and Lemma~\ref{st:heat-a:calculus}(4) gives
+\[
+ 2\int_\epsilon^\tau q(S_sF,S_sF)\,ds=\langle(f_\epsilon^2-f_\tau^2)(R)F,F\rangle=\|S_\epsilon F\|^2-\|S_\tau F\|^2 .
+\]
+For this and the next two limits at zero take
+$\epsilon_n=\tau/(n+2)$. The time integrands are nonnegative and
+continuous for positive time by (4) and the continuity of the
+form energy just proved. Their products with
+$\mathbf 1_{[\epsilon_n,\tau]}$ increase on $(0,\tau]$ to the
+respective integrands. Item~(\ref{st:heat-a:bg-measure})(a) therefore
+identifies each limiting integral, and the finite bounds prove
+integrability. Here $\|S_{\epsilon_n}F\|\to\|F\|$ by (2), giving
+\eqref{sc:heat:first-energy}. Next,
+\begin{align*}
+ \tau q(S_\tau F,S_\tau F)&=\langle(\tau af_\tau^2)(R)F,F\rangle\le\sup_{a\ge0}\tau ae^{-2\tau a}\,\|F\|^2=\tfrac1{2e}\|F\|^2 &&\text{Lemma~\ref{st:heat-a:calculus}(2)},\\
+ \int_\epsilon^\tau s\|AS_sF\|^2ds&=\Bigl\langle\Bigl(\int_\epsilon^\tau sa^2e^{-2sa}ds\Bigr)(R)F,F\Bigr\rangle\le\tfrac14\|F\|^2 &&\text{\eqref{sc:heat:heat-form-multiplier}, Lemma~\ref{st:heat-a:calculus}(2),(4)},
+\end{align*}
+The $C([0,1];\mathbb R)$-valued integrand $s\mapsto sa^2e^{-2sa}$
+is norm continuous on $[\epsilon,\tau]$, since its derivative for
+$r>0$ is bounded uniformly there by
+$C_2(2\epsilon)^{-2}+2\tau C_3(2\epsilon)^{-3}$, and it vanishes at
+$r=0$. This verifies Bochner integrability in (4) of the calculus lemma.
+For $a>0$, set $z=sa$. The antiderivative
+$-(z/2+1/4)e^{-2z}$ gives
+$0\le\int_\epsilon^\tau sa^2e^{-2sa}ds\le1/4$.
+For $a=0$ and at $r=0$ the integrand is zero. Monotone convergence as $\epsilon\downarrow0$ gives \eqref{sc:heat:weighted-energy}.
+
+(6) First let $F=Rh$. By \eqref{sc:heat:heat-form-multiplier} and \eqref{sc:heat:bounded-calculus}, for $s>0$,
+\[
+ q(S_sRh,S_sRh)=\langle(r^2af_s^2)(R)h,h\rangle=\langle(r(1-r)f_s^2)(R)h,h\rangle,\qquad
+ \|AS_sRh\|^2=\langle((1-r)^2f_s^2)(R)h,h\rangle .
+\]
+For $0<\epsilon<\tau$ and $0<r<1$, $\int_\epsilon^\tau2(1-r)^2e^{-2sa}ds=(1-r)^2a^{-1}(f_\epsilon^2-f_\tau^2)=r(1-r)(f_\epsilon^2-f_\tau^2)$, and both sides vanish at $r=0,1$. The derivative of the multiplier $(1-r)^2f_s^2$ is bounded
+on $[\epsilon,\tau]$ by $2C_1/(2\epsilon)$, since $|1-r|\le1$.
+Thus it is continuous in the supremum norm and Bochner integrable
+on $[\epsilon,\tau]$. Lemma~\ref{st:heat-a:calculus}(4) gives
+\[
+ 2\int_\epsilon^\tau\|AS_sRh\|^2ds=q(S_\epsilon Rh,S_\epsilon Rh)-q(S_\tau Rh,S_\tau Rh).
+\]
+For $0<r\le1$, the exponential bound in (2) gives
+\[
+ 0\le r(1-r)(1-f_\epsilon^2)\le r(1-r)\cdot2\epsilon a
+ =2\epsilon(1-r)^2\le2\epsilon .
+\]
+At $r=0$ the difference on the left vanishes. Hence
+$r(1-r)f_\epsilon^2\to r-r^2$ uniformly on $[0,1]$.
+By Lemma~\ref{st:heat-a:calculus}(3) and \eqref{sc:heat:resolvent-energy},
+$q(S_\epsilon Rh,S_\epsilon Rh)\to\langle(R-R^2)h,h\rangle=q(Rh,Rh)$.
+Monotone convergence as in (5) gives \eqref{sc:heat:second-energy}
+for $F\in\operatorname{ran}R$.
+
+For $F\in V$ choose $F_n=Rh_n\to F$ in $V$ (density of $\operatorname{ran}R$ in $V$). By linearity, \eqref{sc:heat:second-energy} for $F_n-F_m=R(h_n-h_m)$ gives
+\[
+ 2\int_0^\tau\|AS_s(F_n-F_m)\|^2ds\le q(F_n-F_m,F_n-F_m)\to0 .
+\]
+The functions $s\mapsto AS_s F_n$ are continuous by (4) and
+square integrable on $(0,\tau)$ by the identity for $F_n$.
+Completeness gives an $L^2((0,\tau);H)$ limit $G$.
+Apply Lemma~\ref{st:fm024-1:measure-limits}(2) on $(0,\tau)$
+with Lebesgue measure, Banach target $H$, exponent $2$ and an
+a.e.\ strongly measurable representative of $G$. On the
+resulting subsequence $AS_s F_{n_j}\to G(s)$ a.e. For every $s>0$
+the operator bound in (3) gives $AS_sF_n\to AS_sF$ in $H$,
+so $G$ is represented by $s\mapsto AS_sF$ on $(0,\tau)$.
+The integral therefore converges by continuity of the squared
+$L^2$ norm. For $\tau>0$, $q(S_\tau F_n,S_\tau F_n)=\langle(af_\tau^2)(R)F_n,F_n\rangle\to q(S_\tau F,S_\tau F)$, and $q(F_n,F_n)\to q(F,F)$. This proves \eqref{sc:heat:second-energy}. By (3), $S_\tau F\in D(A)\subset V$ for $\tau>0$. The form contraction
+is the resulting equality with its nonnegative integral dropped.
+At $\tau=0$ use $S_0F=F$ and the zero integral.
+\end{proof}
+
+\begin{lemma}[Buffered regularity for a planar elliptic system]
+\label{st:heat-a:local-elliptic}
+Let $U\subset\mathbb R^2$ be open and $m,r\in\mathbb N$, allowing
+zero. Let $Q=(Q^{ij})$ be a smooth real symmetric positive-definite
+$2\times2$ matrix field on $U$ and $B^1,B^2,C$ smooth complex
+$m\times m$ matrix fields on $U$. For any open $W\subset U$, $H^k(W;\mathbb C^m)$ means the
+Lebesgue $L^2(dx)$ classes whose distribution derivatives $D^\beta$,
+$|\beta|\le k$, are in $L^2(dx)$, with the square sum norm over
+$\beta$ and the Euclidean square sum in $\mathbb C^m$.
+The local space uses restriction to every relatively compact open set.
+Suppose $w\in H^1_{\rm loc}(U;\mathbb C^m)$ and
+$f\in H^r_{\rm loc}(U;\mathbb C^m)$ obey the following weak equation:
+\[
+ -\int_U\sum_{i,j=1}^2 Q^{ij}\partial_i w\cdot
+                 \overline{\partial_j\phi}\,dx
+   =\int_U(f+B^i\partial_i w+Cw)\cdot\overline\phi\,dx
+ \qquad(\phi\in C_c^\infty(U;\mathbb C^m)).
+\]
+Here the dot with a conjugated vector is the complex Euclidean
+pairing. Then $w\in H^{r+2}_{\rm loc}(U;\mathbb C^m)$.
+For every pair of bounded open sets $U_0\Subset U_1\Subset U$, every
+$\lambda>0$ with $Q\ge\lambda I$ on $U_1$, and every finite upper
+bound $M$ for the coefficient suprema through orders $r+1$ for $Q$
+and $r$ for $B^i,C$ on $U_1$, there exists
+$C_*=C_*(m,r,U_0,U_1,\lambda,M)>0$ with
+\[
+ \|w\|_{H^{r+2}(U_0)}
+ \le C_*\bigl(\|f\|_{H^r(U_1)}+\|w\|_{H^1(U_1)}\bigr).
+\]
+Compact containment means that the closure of the first set is compact
+and contained in the second. Empty-set norms are zero.
+\end{lemma}
+\uses{Lemma~\ref{sc:fourier:density}(c)--(e) (mollifiers and weak
+products); Lemma~\ref{st:fourier:test-separation} (uniqueness of weak
+derivatives); Lemma~\ref{st:fm024-1:weak-subsequence}(1),(2)
+(weak compactness and the norm lower bound); background items
+(\ref{st:heat-c:bg-approximation}) (smooth cutoffs) and
+(\ref{st:heat-a:bg-measure})(b),(f) (Tonelli and segment integration).}
+\begin{proof}
+The norm bound on an empty $U_0$ is zero, and for $m=0$
+all coefficient vectors vanish. Assume $U_0\ne\varnothing$ and $m\ge1$.
+First suppose $\partial_j(Q^{ij}\partial_i w)=g\in L^2(U_1)$
+componentwise. Choose a smooth $0\le\eta\le1$ supported compactly in
+$U_1$, equal to one near $\overline U_0$, and choose $0<|h|<\tfrac12\operatorname{dist}(\operatorname{supp}\eta,
+\mathbb R^2\setminus U_1)$, which is positive by compact support.
+For either unit coordinate direction $e$ write
+$\delta_h v=(v(\cdot+he)-v)/h$. For $v\in H^1(U_1;\mathbb C^m)$
+and a measurable region $D$ whose segments $D+[0,1]he$ lie in a
+compact subset of $U_1$,
+$\|\delta_h v\|_{L^2(D)}\le\|\partial_e v\|_{L^2(U_1)}$.
+We may enlarge $D$ to its closure since the segment constraint
+holds in a compact set. For smooth $v$, integrate the derivative
+of $t\mapsto v(x+the)$ and apply Cauchy--Schwarz on $[0,1]$.
+The squared derivative in the next integral is nonnegative and
+continuous on $\overline D\times[0,1]$, with finite Borel volumes
+on both factors. Tonelli and translation invariance give
+\[
+ \int_D|\delta_h v|^2\,dx
+ \le\int_0^1\int_D|\partial_e v(x+the)|^2\,dx\,dt
+ \le\|\partial_e v\|_{L^2(U_1)}^2 .
+\]
+For $v\in H^1(U_1)$, first multiply by
+a smooth cutoff supported in $U_1$ and equal to one near the
+compact set containing the segment region. Part (e) of
+Lemma~\ref{sc:fourier:density} gives the weak derivatives of this
+product with $v$. The product and derivatives are in $L^2(dx)$
+and vanish off the cutoff support. Testing with a second
+cutoff equal to one near that support shows that the weak
+identity holds for their zero extensions to $\mathbb R^2$.
+Fix a mollifier $(\varrho,r_\varrho)$ on $\mathbb R^2$.
+Part (d) on $\mathbb R^2$ identifies the derivatives of the
+smooth convolutions, and part (c), with $p=2$ and target
+$\mathbb C^m$, gives convergence of the convolutions and their
+derivatives in $L^2(dx)$ as $\delta\downarrow0$, $\delta>0$.
+For fixed $h$
+their difference quotient converges in $L^2(D)$, since its error
+is bounded by $|h|^{-1}$ times the sum of the $L^2$ errors on
+$D$ and $D+he$. In the preceding integral estimate the translated
+sets all lie inside the region of cutoff equality, so taking the
+limit there proves the bound for $v$.
+For the translated identity, the term
+$\int a(x)\overline{b(x-he)}\,dx$ equals
+$\int a(x+he)\overline{b(x)}\,dx$ by translation,
+after extending the functions by zero off their domains.
+Mathlib: \mathlib{MeasureTheory.integral_add_right_eq_self}.
+Subtract the unshifted term and divide by $-h$ to get
+$\int a\,\overline{\delta_{-h}b}=-\int\delta_h a\,\overline b$.
+The cutoff keeps all the supports and shifts inside $U_1$.
+
+For an $H^1$ test with essential support $K_1$ compactly in
+$U_1$, extend the test and its weak gradient by zero.
+The weak derivative vanishes off the test support by
+Lemma~\ref{st:fourier:test-separation}, applied to each derivative
+with tests in its open complement. For a test on the full plane
+multiply it by a smooth cutoff equal to one near that support and
+supported in $U_1$. The weak derivative identity in $U_1$ for
+this product gives the identity for the zero extensions, since
+the cutoff derivative vanishes near the support. If $K_1$ is empty
+the weak identity is trivial. Otherwise take positive $\delta$
+with $r_\varrho\delta<\tfrac12\operatorname{dist}
+(K_1,\mathbb R^2\setminus U_1)$. For the zero extensions,
+parts (c),(d) of Lemma~\ref{sc:fourier:density} on $\mathbb R^2$
+give smooth convolutions compactly supported in $U_1$ that
+converge together with their gradients in $L^2(dx)$.
+The weak equation passes to this limit by Cauchy--Schwarz with
+$QDw,g\in L^2(U_1)$.
+Put $K=\operatorname{supp}\eta$. For a compact smooth test $\phi$ on
+$U_1\cap(U_1-he)$, changing variables $y=x+he$ replaces the test
+by its translate $\phi(y-he)$ supported inside $U_1$.
+Applying the weak derivative identity there and changing back gives
+$D(\delta_h w)=\delta_h Dw$ on this intersection. Thus
+$b=\eta^2\delta_h w$ is $H^1$ by the weak product rule and zero
+extension from this open neighbourhood of $K$. Translating the
+zero extension by $-he$ gives the same derivative identity with
+step $-h$. The test $-\delta_{-h}b$ is therefore $H^1$ with
+support in $D_h=K\cup(K+he)$. All segments from $D_h$ of step $-he$
+lie in $K+[-1,1]he\Subset U_1$ by the choice of $h$. In particular
+$\|\delta_{-h}b\|_{L^2(U_1)}\le\|Db\|_{L^2(U_1)}$.
+The translated identity
+moves $\delta_{-h}$ to $\delta_h$ on $QDw$.
+For $z=\delta_hw$ and $Q_h=Q(\cdot+he)$, expand
+$\delta_h(QDw)=Q_hDz+(\delta_h Q)Dw$. The weak equation gives
+\[
+ \int (Q_h Dz+(\delta_h Q)Dw)\cdot
+                 \overline{D(\eta^2 z)}
+   =\int g\,\overline{\delta_{-h}(\eta^2 z)} .
+\]
+All integrals are over the test region in $U_1$ and pair component arrays
+using their Euclidean norms. Let $A_*=\|\eta Dz\|_2$,
+$N=\|w\|_{H^1(U_1)}+\|g\|_{L^2(U_1)}$,
+$L_*=\|D\eta\|_\infty$, and take
+$M\ge1$ bounding the operator norms of $Q$ and its differential there
+(enlarge the given bound by a fixed dimension factor and one).
+On $K$, $Q_h\ge\lambda I$ and $\|\delta_h Q\|\le M$ by segment
+integration. Use the real part of the test identity and
+$\|D(\eta^2z)\|_2\le A_*+2L_*N$.
+Expanding $D(\eta^2 z)=\eta^2 Dz+2\eta zD\eta$ and using
+$\|z\|_{L^2(\operatorname{supp}\eta)}\le N$ gives
+\[
+ \lambda A_*^2
+ \le (2ML_*+M+1)NA_*+2L_*(M+1)N^2 .
+\]
+Indeed the cutoff term with $Q_h$ costs $2ML_*NA_*$, the two
+$\delta_h Q$ terms cost $MNA_*+2ML_*N^2$, and the test's difference quotient costs $N(A_*+2L_*N)$.
+Apply $Ba\le(\lambda/2)a^2+B^2/(2\lambda)$ with
+$a=A_*$ and $B=(2ML_*+M+1)N$, obtained by expanding
+$(\sqrt{\lambda}a-B/\sqrt{\lambda})^2\ge0$. This yields
+\[
+ A_*^2\le
+ \left(\frac{(2ML_*+M+1)^2}{\lambda^2}
+       +\frac{4L_*(M+1)}{\lambda}\right)N^2 .
+\]
+Choose any sequence of nonzero $h$ tending to zero within the cutoff
+constraint. Since $\eta=1$ on $U_0$, the preceding bound gives a
+norm-bounded sequence of $\delta_h Dw$ in
+$L^2(U_0,dx;\mathbb C^{2m})$. Lemma~\ref{st:fm024-1:weak-subsequence}(1)
+applies in that Hilbert space.
+For a compact smooth $\mathbb C^{2m}$-valued test $\phi$ on $U_0$,
+conjugate the weak convergence pairing to put the sequence in the
+first slot. Its pairing with $\phi$ equals
+$-\int Dw\,\overline{\delta_{-h}\phi}$ by the translated identity.
+The difference quotients of $\phi$ converge uniformly to $\partial_e\phi$
+on a fixed compact subset of $U_1$ by the segment integral formula.
+Cauchy--Schwarz on that compact shows convergence of the right side to
+$-\int Dw\,\overline{\partial_e\phi}$. Thus the limit represents
+$\partial_e Dw$; identification of any two representatives follows
+from Lemma~\ref{st:fourier:test-separation}.
+Part (2) of Lemma~\ref{st:fm024-1:weak-subsequence} bounds its norm
+by the extended lower limit of the norms along the subsequence,
+which is at most the preceding finite bound. Summing over the
+two directions and adding the $H^1$ terms
+proves the asserted $H^2$ bound for $g$.
+
+For the system with lower order terms, $g=f+B^i\partial_iw+Cw$ is
+locally in $L^2$, with its $L^2$ norm bounded by the coefficient
+suprema times $\|w\|_{H^1}$ plus $\|f\|_2$. For the higher order step,
+suppose $w\in H^{l+1}$ on a buffered set and $f\in H^l$ there,
+$1\le l\le r$. For a complex coefficient use the weak product rule
+on its real and imaginary parts separately. Weak partials commute
+because both orders differentiate the smooth test with the same sign.
+Iterating the product rule for $|\alpha|=l$ gives
+\[
+ \partial_j(Q^{ij}\partial_iD^\alpha w)
+ =D^\alpha(f+B^i\partial_i w+Cw)
+ -\sum_{0<\beta\le\alpha}\binom\alpha\beta
+   \partial_j\bigl((D^\beta Q^{ij})\partial_iD^{\alpha-\beta}w\bigr).
+\]
+On expanding the final derivative, all derivatives of $w$ have order
+at most $l+1$, and the coefficient orders are bounded by $l+1$ for $Q$
+and $l$ for $B^i,C$. More explicitly, on the larger buffer let $M$ bound the indicated
+coefficient derivatives. For each $\beta$ the $L^2$ norm of a
+coefficient times a derivative of $w$ is at most
+$M\|w\|_{H^{l+1}}$ by the pointwise operator-norm bound, and
+$\|D^\alpha f\|_2\le\|f\|_{H^l}$. Summing the finitely many
+Leibniz terms, with their binomial coefficients, bounds the
+right-hand side in $L^2$ by a constant depending on $m,l,M$
+times $\|w\|_{H^{l+1}}+\|f\|_{H^l}$. Apply the preceding
+$H^2$ estimate to every $D^\alpha w$ on a smaller buffered set.
+Every derivative of order $l+2$ occurs among those estimates.
+Take bounded opens $W_{r+1}=U_0\Subset W_r\Subset\cdots
+\Subset W_0=U_1$, by taking successive sufficiently small open
+neighbourhoods of $\overline U_0$ within $U_1$. The order-zero
+estimate bounds $H^2(W_1)$ by the right side of the desired
+estimate. For $1\le l\le r$ the estimate just proved bounds
+$H^{l+2}(W_{l+1})$ by a constant times
+$\|w\|_{H^{l+1}(W_l)}+\|f\|_{H^l(W_l)}$. The first term is bounded
+at the preceding stage and the second by $\|f\|_{H^r(U_1)}$.
+This gives the displayed estimate by induction. Since any relatively
+compact open subset of $U$ is contained in a larger bounded open
+subset compactly inside $U$, the estimate also proves local membership.
+\end{proof}

@@ -1,0 +1,472 @@
+\section{Moving-leaf and heat identities on the initial slice}
+\label{repair:PI-calculus:section}
+
+For level sets transported by $aN$, with $a=|\nabla u|^{-1}$,
+the section derives moving-leaf energy identities and parabolic
+estimates. It also proves a weighted forced heat identity, applies
+the moving-leaf heat commutator in initial and null charts,
+and checks the endpoints in the primitive identity of heat profiles.
+
+\subsection{Moving-leaf energy with the correct lapse factors}
+\label{repair:PI-calculus:energy}
+
+\begin{remark}[Background results]\label{st:PI-calculus:background}
+\raggedright
+\begin{enumerate}
+\item For $n\ge1$, an open $U\subset\mathbb R^n$ and compact
+$K\subset U$, there is a smooth $\zeta:\mathbb R^n\to[0,1]$
+equal to one near $K$ with closed support compact and
+contained in $U$, by Lemma~\ref{st:fm010-1:euclidean-cutoff}.
+
+Let $E$ be a finite-dimensional real normed space, $I$ a
+model with corners over $E$, and $M$ a Hausdorff,
+$\sigma$-compact smooth manifold modeled on $I$.
+For any closed $A\subset M$ and family $(U_i)_{i\in\iota}$
+of open sets covering $A$, there is a
+\mathlib{SmoothPartitionOfUnity} on $A$ indexed by $\iota$,
+subordinate to $(U_i)$.
+Mathlib \mathlib{SmoothPartitionOfUnity.exists_isSubordinate}.
+Its functions $p_i:M\to\mathbb R$ are smooth and nonnegative,
+the sets $\{p_i\ne0\}$ are locally finite, and the sum is one
+on $A$ and at most one everywhere. At each point the sum
+uses the finite set of indices with nonzero value. Subordination means
+$\overline{\{p_i\ne0\}}\subset U_i$ by
+\mathlib{SmoothPartitionOfUnity.IsSubordinate}.
+In the identity models on real normed spaces, manifold
+smoothness gives ordinary smoothness by \mathlib{ContMDiff.contDiff}.
+The pointwise product of a smooth real function with a smooth
+complex function is smooth over $\mathbb R$ by \mathlib{ContDiff.smul}.
+For the finite decomposition of a compactly supported test on
+the Euclidean plane, use Lemma~\ref{st:xb-060:partition-tests}.
+
+\item Use Borel Lebesgue measure on $\mathbb R^n$, $n\ge1$,
+and a finite-dimensional complex inner-product target $E$.
+With the norms and weak derivatives of
+Definitions~\ref{st:fourier:conventions} and~\ref{st:fourier:Hs-def},
+Proposition~\ref{sc:fourier:hilbert-spaces}(b),(d),(e) gives
+$C_c^\infty$ density in $H^m$, the norm-at-most-one inclusion
+$H^{m'}\subset H^m$ for integers $m'\ge m\ge0$, and the
+identification of $H^m$ with the $L^2$ classes having all
+weak derivatives through order $m$ in $L^2$. If
+$B_m=(\sum_{|\alpha|\le m}\|D^\alpha f\|_2^2)^{1/2}$, then
+$B_m\le\|f\|_{H^m}\le(n+1)^{m/2}B_m$.
+For integers $m,j\ge0$ with $m>j+n/2$,
+Proposition~\ref{sc:fourier:embedding}(a),(b) gives the unique
+$C^j$ representative $\widetilde f$ of each $f\in H^m$ and
+\[
+ \sup_x|D^\alpha\widetilde f(x)|
+    \le c_{n,m-|\alpha|}\|f\|_{H^m},\qquad |\alpha|\le j .
+\]
+Here $c_{n,\sigma}$ is the square root of the extended integral
+of $(1+4\pi^2|\xi|^2)^{-\sigma}$, finite for $\sigma>n/2$.
+For inversion and the weighted $L^1$ bounds in the angular
+frequency convention, including the Bochner inversion in
+$C([0,1];\mathbb C)$, use Lemma~\ref{st:xb-060:angular-inversion}.
+This supremum-norm space is complete by
+{\small\mathlib{ContinuousMap.instCompleteSpaceOfCompactlyCoherentSpace}}
+since the interval is compact Hausdorff and $\mathbb C$ is complete.
+
+\item For $l\le r$, a real $g:\mathbb R\to\mathbb R$ interval
+integrable for Lebesgue measure on $l..r$, and $c\in[l,r]$,
+$t\mapsto\int_c^t g$ is absolutely continuous on $[l,r]$.
+Mathlib
+{\small\mathlib{IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral}}.
+For any real Banach space $E$ and $g:\mathbb R\to E$ interval
+integrable for Lebesgue measure on $l..r$, for almost every
+$t\in[l,r]$ the ordinary derivative of $x\mapsto\int_c^x g$
+at $t$ is $g(t)$ for every $c\in[l,r]$.
+Mathlib \mathlib{IntervalIntegrable.ae_hasDerivAt_integral}.
+For the scalar primitive with an initial value and an
+$L^1([l,r])$ integrand, use Lemma~\ref{st:xb-060:scalar-primitive}.
+
+\item Let $E$ be a real Banach space, $a\le b$, and
+$F,G:\mathbb R\to E$. If $F$ is continuous on $[a,b]$,
+$\operatorname{HasDerivWithinAt}(F,G(t),(t,\infty),t)$ holds
+for every $t\in(a,b)$, and $G$ is interval integrable for
+Lebesgue measure on $a..b$, then $\int_a^bG=F(b)-F(a)$.
+Mathlib \mathlib{intervalIntegral.integral_eq_sub_of_hasDeriv_right}.
+The two quotient estimates used for the time-dependent
+coefficients are proved in Lemma~\ref{st:xb-060:taylor-bounds}.
+
+\item On a measure space $(X,\mu)$, let $E$ be a normed real
+vector space and $v_j,v:X\to E$ a.e.\ strongly measurable.
+If $v_j\to v$ a.e.\ along a countably generated filter and
+$\|v_j\|,\|v\|\le G$ a.e.\ for a common nonnegative real
+$L^2(\mu)$ representative $G$, then all these maps give $L^2$
+classes and $\|v_j-v\|_{L^2(\mu)}\to0$, proved in
+Lemma~\ref{st:xb-060:dominated-square}.
+
+\item Let $(X,\mu)$ and $(Y,\nu)$ be measure spaces with
+$s$-finite measures, that is, countable sums of finite
+measures. This includes $\sigma$-finite measures by
+\mathlib{MeasureTheory.instSFiniteOfSigmaFinite}.
+For Borel spaces with second-countable topologies the product
+measurable space is Borel by \mathlib{Prod.borelSpace}.
+On a Borel space with measure finite on compact sets, a
+continuous compactly supported map into a normed real space
+is integrable by \mathlib{Continuous.integrable_of_hasCompactSupport}.
+An a.e.\ strongly measurable map into a normed real space whose
+norm is bounded a.e.\ by an integrable real function is integrable
+by \mathlib{MeasureTheory.Integrable.mono'}.
+For measurable $h:X\times Y\to[0,\infty]$ the maps
+$x\mapsto\int_Y^+ h(x,y)\,d\nu(y)$ and
+$y\mapsto\int_X^+ h(x,y)\,d\mu(x)$ are measurable.
+Mathlib \mathlib{Measurable.lintegral_prod_right'} and
+\mathlib{Measurable.lintegral_prod_left'}, respectively, each
+requiring $s$-finiteness of its inner measure.
+The equality of the two iterated extended integrals with the
+integral for $\mu\otimes\nu$ is given in
+Remark~\ref{st:heat-a:background}, item~\ref{st:heat-a:bg-measure}(b),
+which also gives Fubini with Bochner integrability on the
+product into a real Banach space (or a complex Banach space
+with scalars restricted to $\mathbb R$). In Fubini each
+section is integrable for almost every outer variable, and
+its integral, assigned zero when the section is nonintegrable,
+is integrable for the outer measure. In particular
+\mathlib{MeasureTheory.Integrable.integral_prod_left} gives
+integrability of $x\mapsto\int_Y F(x,y)\,d\nu(y)$ from
+integrability of $F$ on the product, with just the inner
+measure $\nu$ required to be $s$-finite.
+If $F:X\times Y\to E$ is strongly measurable, with $E$ a
+real normed vector space, the two maps obtained by taking
+the total Bochner integral over each section are strongly measurable.
+Mathlib
+{\small\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_right'}}
+and
+{\small\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_left'}},
+each requiring $s$-finiteness of its inner measure.
+
+For H\"older on one measure space, take $p,p'\in[1,\infty]$
+and a.e.\ strongly measurable representatives in real or complex
+normed spaces with finite $L^p$ and $L^{p'}$ norms and apply
+Lemma~\ref{st:xb-024:holder} to their pointwise norms, with
+$1/p+1/p'=1$ and $1/\infty=0$. The $(2,2)$ case is
+Cauchy--Schwarz. For Fatou use
+Remark~\ref{st:heat-a:background}, item~\ref{st:heat-a:bg-measure}(a),
+on a.e.\ measurable $[0,\infty]$-valued sequences. The same
+item gives sequential dominated convergence for a.e.\ strongly
+measurable maps into a real normed space converging a.e.\ with
+a common integrable real majorant of their norms.
+For the parameter limits, let $\mathcal F$ be a countably
+generated filter on an index set $\Lambda$, $E$ a real normed
+vector space, $(Z,\omega)$ a measure space, and
+$F_\lambda,F:Z\to E$ for $\lambda\in\Lambda$. Assume that
+$F_\lambda$ is eventually a.e.\ strongly measurable for
+$\omega$, $B:Z\to\mathbb R$ is integrable,
+$\|F_\lambda\|\le B$ holds a.e.\ for eventually all $\lambda$,
+and $F_\lambda(z)\to F(z)$ along $\mathcal F$ for $\omega$-a.e.\
+$z$. Then $\int F_\lambda\,d\omega\to\int F\,d\omega$
+along $\mathcal F$.
+Mathlib
+{\small\mathlib{MeasureTheory.tendsto_integral_filter_of_dominated_convergence}}.
+The real parameter in a closed interval can use the
+neighbourhood filter within that interval, or its punctured
+version for a difference quotient.
+
+For Banach spaces over the same field $\mathbb R$ or $\mathbb C$,
+item~\ref{st:heat-a:bg-measure}(d) gives integrability of $L\circ F$
+and $\int L\circ F=L(\int F)$ for $L$ bounded linear and
+$F$ Bochner integrable. For real-linear $L$ between complex
+Banach spaces restrict both scalar structures to $\mathbb R$.
+Use part (f) for products and compositions at points of
+Fr\'echet differentiability. On $x>0$ the square root has
+derivative $1/(2\sqrt{x})$ by \mathlib{Real.hasDerivAt_sqrt}.
+For $a\le b$ a continuous function into a real Banach space
+on $[a,b]$ with a continuous extension
+of its interior derivative to $[a,b]$ has increment equal to
+the integral of that extension by (f), since the extension
+is interval integrable. For a smooth $F:\Omega\to\mathbb R^q$ on
+open $\Omega\subset\mathbb R^q$ and $x\in\Omega$ with
+invertible $DF(x)$, apply Lemma~\ref{st:xb-010:smooth-local-inverse}
+for the two open neighbourhoods and the smooth inverse.
+
+\item Let $A$ be a complete unital normed algebra over
+$\mathbb K=\mathbb R$ or $\mathbb C$. For every $x\in A$,
+$\sum_{n\ge0}(n!)^{-1}x^n$ has sum $\exp x$ in norm.
+Mathlib \mathlib{NormedSpace.exp_series_hasSum_exp'}.
+The map $\exp:A\to A$ is $\mathbb K$-analytic at each
+$x\in A$ by \mathlib{NormedSpace.exp_analytic}. For commuting
+$x,y\in A$ the identity $\exp(x+y)=\exp(x)\exp(y)$ uses
+\mathlib{NormedSpace.exp_add_of_commute}, with the induced
+normed $\mathbb Q$-algebra structure. For fixed $x\in A$
+and $t\in\mathbb R$, the derivative of $u\mapsto\exp(ux)$
+at $t$ is $\exp(tx)x=x\exp(tx)$ by
+\mathlib{hasDerivAt_exp_smul_const} and
+\mathlib{hasDerivAt_exp_smul_const'}, both over $\mathbb R$.
+\end{enumerate}
+\end{remark}
+\uses{Lemmas~\ref{st:fm010-1:euclidean-cutoff} and
+\ref{st:xb-060:partition-tests} (cutoffs and test decomposition).
+Definitions~\ref{st:fourier:conventions}, \ref{st:fourier:Hs-def}
+and Propositions~\ref{sc:fourier:hilbert-spaces}(b),(d),(e),
+\ref{sc:fourier:embedding}(a),(b) (Sobolev norms and representatives).
+Lemmas~\ref{st:xb-060:angular-inversion},
+\ref{st:xb-060:scalar-primitive},
+\ref{st:xb-060:taylor-bounds} and
+\ref{st:xb-060:dominated-square} (items (2)--(5)).
+Remark~\ref{st:heat-a:background}, item~\ref{st:heat-a:bg-measure}
+(a),(b),(d),(f), and Lemmas~\ref{st:xb-024:holder} and
+\ref{st:xb-010:smooth-local-inverse} (item (6)).}
+
+\begin{lemma}[Finite decomposition of a compact test]
+\label{st:xb-060:partition-tests}
+Let $(U_i)_{i\in\iota}$ be an open cover of $\mathbb R^2$
+and let $\phi\in C_c^\infty(\mathbb R^2;\mathbb C)$.
+There are a finite set $J\subset\iota$ and smooth complex
+functions $\phi_i$ on $\mathbb R^2$ for $i\in J$, each with
+compact closed support contained in $U_i$, such that
+$\phi=\sum_{i\in J}\phi_i$.
+\end{lemma}
+\begin{proof}
+Take $A=M=\mathbb R^2$ in
+\mathlib{SmoothPartitionOfUnity.exists_isSubordinate}, with the
+identity model on the finite-dimensional real Euclidean plane.
+The whole space is closed and the given $U_i$ are open and
+cover it. The plane is Hausdorff and its closed balls of integer
+radii about zero are compact and cover it.
+The resulting smooth functions $p_i$
+have $\sum_i p_i(x)=1$ at every $x$, a finite sum at each point.
+By \mathlib{SmoothPartitionOfUnity.locallyFinite}, each $x$
+in the compact support $K$ of $\phi$ has an open neighbourhood
+meeting only finitely many sets $\{p_i\ne0\}$.
+By \mathlib{IsCompact.elim_finite_subcover} finitely many
+of these neighbourhoods cover $K$. Their finite index sets
+have finite union $J$, which contains every $i$ for which
+$\{p_i\ne0\}$ meets $K$. For $i\in J$ put $\phi_i=p_i\phi$.
+In the identity models \mathlib{ContMDiff.contDiff} makes $p_i$
+smooth over $\mathbb R$. Apply \mathlib{ContDiff.smul} to $p_i$
+and $\phi$, using the real normed space $\mathbb C$.
+The closed support of $\phi_i$ is contained in the
+intersection of $K$ and the closed support of $p_i$, since it
+vanishes on the open complement of each closed set. It is
+therefore compact and lies in $U_i$ by subordination.
+At $x\in K$, all $p_i(x)$ for $i\notin J$ vanish, so
+$\sum_{i\in J}\phi_i(x)=\phi(x)\sum_i p_i(x)=\phi(x)$.
+For $x\notin K$ both sides vanish. This includes the zero
+test, for which $J$ can be empty.
+\end{proof}
+
+\begin{lemma}[Angular-frequency inversion for a compact smooth function]
+\label{st:xb-060:angular-inversion}
+Let $b\in C_c^\infty(\mathbb R;\mathbb C)$, with Borel
+Lebesgue measure on $\mathbb R$. Define
+$\widehat b(\xi)=\int_{\mathbb R}e^{-i\xi r}b(r)\,dr$.
+For every integer $j\ge0$,
+$(1+|\xi|)^j\widehat b(\xi)$ is in $L^1(d\xi;\mathbb C)$,
+and for each $r\in\mathbb R$,
+\[
+ b(r)=\frac{1}{2\pi}\int_{\mathbb R}e^{i\xi r}\widehat b(\xi)\,d\xi .
+\]
+Set $J=[0,1]$ and give $C(J;\mathbb C)$ the supremum norm.
+The map $F:\mathbb R\to C(J;\mathbb C)$ given by
+$F(\xi)(r)=e^{i\xi r}\widehat b(\xi)$ is Bochner integrable and
+$b|_J=(2\pi)^{-1}\int_{\mathbb R}F(\xi)\,d\xi$ in $C(J;\mathbb C)$.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions} (Schwartz seminorms);
+Lemma~\ref{st:fourier:foundational-fourier} (inversion);
+Proposition~\ref{sc:fourier:embedding}(a) (integrable frequency weight);
+Remark~\ref{st:geometry:background}, item~\ref{st:geometry:bg-integral}(b)
+(change of variables);
+Remark~\ref{st:heat-a:background}, item~\ref{st:heat-a:bg-measure}(d)
+(evaluation of the Bochner integral).}
+\begin{proof}
+Every monomial times a derivative of $b$ is continuous and
+supported in the compact support of $b$, so is bounded.
+In particular $b$ is Schwartz in the coordinate seminorms
+of Definition~\ref{st:fourier:conventions}. It is integrable by
+\mathlib{Continuous.integrable_of_hasCompactSupport} since
+Lebesgue measure is finite on compact sets. Multiplication by
+the phase preserves the modulus by
+\mathlib{Complex.norm_exp_I_mul_ofReal} at $-\xi r$.
+Apply Lemma~\ref{st:fourier:foundational-fourier} with
+$d=1$ and $E=\mathbb C$. It gives the Schwartz function
+$g(\eta)=\int e^{-2\pi i\eta r}b(r)\,dr$ and the pointwise
+inverse $b(r)=\int e^{2\pi i\eta r}g(\eta)\,d\eta$.
+The defining integrals give $\widehat b(\xi)=g(\xi/(2\pi))$.
+For an integer $j\ge0$ put
+$A_k=\sup_{\eta\in\mathbb R}|\eta^k g(\eta)|$ for
+$k=0,j+2$, both finite. The weighted modulus is bounded by
+$2^j A_0$ when $|\xi|\le1$. When $|\xi|\ge1$, it is bounded
+by $2^j(2\pi)^{j+2}A_{j+2}|\xi|^{-2}$.
+Using
+$1+4\pi^2|\xi|^2\le(1+4\pi^2)\max\{1,|\xi|^2\}$,
+these bounds give a finite constant times
+$(1+4\pi^2|\xi|^2)^{-1}$ on all of $\mathbb R$.
+This last function is integrable by
+Proposition~\ref{sc:fourier:embedding}(a), since $1>1/2$.
+The weighted transform is continuous by the formula in terms
+of $g$, hence strongly measurable on the Borel line by
+\mathlib{Continuous.stronglyMeasurable}. The bound now gives
+integrability by \mathlib{MeasureTheory.Integrable.mono'}.
+For fixed $r$, apply the Bochner substitution in
+Remark~\ref{st:geometry:background}, item~\ref{st:geometry:bg-integral}(b),
+on the measurable whole real line with Borel Lebesgue Haar
+measure and target $\mathbb C$ over $\mathbb R$.
+The continuous integrand $\xi\mapsto e^{i\xi r}\widehat b(\xi)$
+is integrable by $j=0$ and the unit modulus of the phase.
+Take $s=\mathbb R$ and $\Phi(\eta)=2\pi\eta$. The inverse
+$\xi\mapsto\xi/(2\pi)$ gives injectivity and $\Phi(s)=\mathbb R$.
+At each $\eta\in s$ the within-$s$ derivative is the continuous
+real-linear map $A(h)=2\pi h$, since
+$\Phi(\eta+h)-\Phi(\eta)-A(h)=0$. In the basis $1$ its absolute
+determinant is $2\pi$. Thus the pullback is integrable too.
+Pulling the constant out by \mathlib{MeasureTheory.integral_smul} gives
+\[
+ \int_{\mathbb R}e^{i\xi r}\widehat b(\xi)\,d\xi
+ =2\pi\int_{\mathbb R}e^{2\pi i\eta r}g(\eta)\,d\eta=2\pi b(r).
+\]
+
+The function $(\xi,r)\mapsto F(\xi)(r)$ is continuous
+on $\mathbb R\times J$ by continuity of $\widehat b$,
+complex multiplication and \mathlib{Complex.continuous_exp}.
+Thus $F$ is continuous into the compact-open topology
+by \mathlib{ContinuousMap.continuous_of_continuous_uncurry}.
+Since $J$ is compact, this is the topology of the supremum norm.
+Since $\mathbb R$ is second countable with its Borel
+measurable space, \mathlib{Continuous.stronglyMeasurable}
+makes $F$ strongly measurable.
+
+By \mathlib{Complex.norm_exp_I_mul_ofReal} at the real
+argument $\xi r$, every $|F(\xi)(r)|$ equals $|\widehat b(\xi)|$.
+Since $J$ is nonempty, $\|F(\xi)\|_\infty=|\widehat b(\xi)|$.
+The integrability of this norm at $j=0$ gives integrability
+of $F$ by \mathlib{MeasureTheory.integrable_norm_iff}.
+The target is complete by
+\par\noindent{\small\mathlib{ContinuousMap.instCompleteSpaceOfCompactlyCoherentSpace}},
+\par\noindent since $\mathbb C$ is complete and $J$ is compact Hausdorff
+(testing continuity on compact subsets includes $J$).
+For each $r\in J$, evaluation at $r$ is bounded complex-linear
+into $\mathbb C$ by \mathlib{ContinuousMap.evalCLM} and commutes with the
+Bochner integral by Remark~\ref{st:heat-a:background},
+item~\ref{st:heat-a:bg-measure}(d). At $r$ the scaled
+integral is therefore $b(r)$ by the scalar inversion just
+proved. Equality at every $r$ is equality in $C(J;\mathbb C)$.
+\end{proof}
+
+\begin{lemma}[Primitive of a scalar interval integrand]
+\label{st:xb-060:scalar-primitive}
+Let $l,r,u_0\in\mathbb R$ with $l\le r$ and let
+$g:\mathbb R\to\mathbb R$ be integrable for Lebesgue measure
+restricted to $[l,r]$. The function
+$U(t)=u_0+\int_l^t g$ is absolutely continuous on $[l,r]$,
+and $U'(t)=g(t)$ for Lebesgue-almost every $t\in[l,r]$.
+An integrand initially given only on $[l,r]$ is extended by zero.
+\end{lemma}
+\begin{proof}
+By \mathlib{intervalIntegrable_iff_integrableOn_Icc_of_le},
+$g$ is interval integrable for Lebesgue measure on $l..r$,
+since $l\le r$, Lebesgue measure has null singletons, and
+$g(l)$ has finite norm. This applies to any representative
+of the given integrable class. In the case $l=r$,
+$U(l)=u_0$, the absolute continuity condition has only
+zero increments and the derivative assertion is on a null set.
+For $l<r$, apply
+{\small\mathlib{IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral}}
+with base $c=l\in[l,r]$. Adding $u_0$ preserves absolute
+continuity because each increment is unchanged, as in the
+finite-interval characterization
+\mathlib{absolutelyContinuousOnInterval_iff}.
+For the same interval integrable $g$,
+\mathlib{IntervalIntegrable.ae_hasDerivAt_integral} with $c=l$
+gives the derivative of the primitive a.e.\ on $[l,r]$.
+Use \mathlib{HasDerivAt.const_add} for the derivative of $U$.
+\end{proof}
+
+\begin{lemma}[Taylor bounds on a real segment]
+\label{st:xb-060:taylor-bounds}
+Let $s,h\in\mathbb R$ with $h\ne0$, let $q$ be real-valued
+and $C^2$ on the closed segment joining $s$ and $s+h$
+(with derivatives from within the segment at its endpoints),
+and let $M\ge0$ with $|q''|\le M$ there. Then
+\[
+ |q'(s+h)-q'(s)|\le M|h|,\qquad
+ \left|\frac{q(s+h)-q(s)}{h}-q'(s)\right|\le\frac{M|h|}{2}.
+\]
+\end{lemma}
+\uses{Remark~\ref{st:heat-a:background}, item~\ref{st:heat-a:bg-measure}(f)
+(chain rule and fundamental theorem on ordered intervals).}
+\begin{proof}
+On $[0,1]$ set $F_0(w)=q(s+wh)$ and $F_1(w)=q'(s+wh)$.
+Both are continuous there. For $0<w<1$ the affine argument
+lies strictly between the two endpoints for either sign of $h$,
+and its derivative is $h$. The chain rule of
+Remark~\ref{st:heat-a:background}, item~\ref{st:heat-a:bg-measure}(f),
+gives the interior derivatives
+$G_0(w)=hq'(s+wh)$ and $G_1(w)=hq''(s+wh)$, continuous
+on the closed interval. Extend the functions and their
+displayed derivatives by zero outside $[0,1]$ when calling
+mathlib. At any interior point these extensions agree
+locally with the indicated functions. By the same item both
+$G_i$ are interval integrable for Lebesgue measure on $[0,v]$
+for each $0\le v\le1$. Apply its fundamental theorem with
+target $\mathbb R$ to $F_1$ on $[0,v]$ and $F_0$ on $[0,1]$. For $v=0$
+the first identity is the zero increment. This yields
+\[
+ q'(s+vh)-q'(s)=\int_0^v G_1(w)\,dw,\qquad
+ q(s+h)-q(s)=\int_0^1 hq'(s+wh)\,dw .
+\]
+The bound $|G_1|\le |h|M$ on $[0,v]$, the interval norm bound
+\par\noindent\mathlib{intervalIntegral.norm_integral_le_integral_norm},
+\par\noindent and \mathlib{intervalIntegral.integral_mono_on} for
+the continuous functions $|G_1|$ and the constant $|h|M$
+give $|q'(s+vh)-q'(s)|\le v|h|M$, using
+\mathlib{intervalIntegral.integral_const}.
+Set $v=1$ for the first assertion. In the second identity
+take the constant $h$ outside the integral by
+\mathlib{intervalIntegral.integral_const_mul}, divide by $h$,
+and subtract the integral of the constant $q'(s)$ over $[0,1]$.
+By \mathlib{intervalIntegral.integral_sub}
+the quotient error equals $\int_0^1(q'(s+wh)-q'(s))\,dw$.
+The same norm and monotonicity inequalities give an absolute
+bound of $\int_0^1 w|h|M\,dw$ since the majorant and the
+integrand's absolute value are continuous. By
+\mathlib{intervalIntegral.integral_mul_const} and
+\mathlib{integral_id}, the bound is $|h|M/2$.
+\end{proof}
+
+\begin{lemma}[Dominated convergence in the square norm]
+\label{st:xb-060:dominated-square}
+Let $(X,\mu)$ be a measure space, $E$ a real normed vector
+space, $\mathcal F$ a countably generated filter on a set
+$\Lambda$, and $v_j,v:X\to E$ for $j\in\Lambda$. Assume all
+these maps are a.e.\ strongly measurable and that
+$v_j(x)\to v(x)$ along $\mathcal F$ for $\mu$-a.e.\ $x$.
+If $G:X\to\mathbb R$ is a nonnegative $L^2(\mu)$ representative
+with $\|v_j\|\le G$ a.e.\ for every $j$ and $\|v\|\le G$
+a.e., then each map gives an $L^2$ class, and
+$\|v_j-v\|_{L^2(\mu)}\to0$ along $\mathcal F$.
+The norm here is $(\int\|f\|^2\,d\mu)^{1/2}$.
+\end{lemma}
+\begin{proof}
+The real function $G^2$ is integrable by
+\mathlib{MeasureTheory.MemLp.integrable_sq} for the exponent
+$2$. Use \mathlib{MeasureTheory.Integrable.const_mul} with
+the constant $4$ to obtain integrability of $4G^2$.
+The squared norms of $v_j$, $v$ and $v_j-v$ are a.e.\
+strongly measurable using
+\mathlib{MeasureTheory.AEStronglyMeasurable.sub},
+\mathlib{MeasureTheory.AEStronglyMeasurable.norm} and
+\mathlib{MeasureTheory.AEStronglyMeasurable.pow}.
+For $v_j$ and $v$ the squared norms are bounded a.e.\ by
+$G^2$. For each $j$, the triangle inequality gives
+\[
+ \|v_j(x)-v(x)\|^2
+ \le(\|v_j(x)\|+\|v(x)\|)^2\le 4G(x)^2
+ \qquad\text{for $\mu$-a.e.\ }x .
+\]
+By \mathlib{MeasureTheory.Integrable.mono'}, the squared
+norms are integrable. This is equivalent to membership in
+$L^2$ for the given representatives by
+\mathlib{MeasureTheory.memLp_two_iff_integrable_sq_norm}.
+On the conull set of pointwise convergence,
+$\|v_j(x)-v(x)\|^2\to0$ by continuity of the norm and
+of squaring. For the real functions
+$H_j(x)=\|v_j(x)-v(x)\|^2$ use
+\par\noindent{\small\mathlib{MeasureTheory.tendsto_integral_filter_of_dominated_convergence}}.
+\par\noindent The verified a.e.\ strong measurability and domination hold
+for every $j$, hence eventually in $\mathcal F$, and
+$4G^2$ is the integrable real majorant.
+This gives $\int H_j\,d\mu\to0$. Each integral is
+nonnegative. Apply \mathlib{Real.continuous_sqrt} at zero
+to obtain the claimed norm convergence.
+\end{proof}

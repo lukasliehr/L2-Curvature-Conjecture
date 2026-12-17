@@ -1,0 +1,104 @@
+\subsection{Weighted changes of end coordinates}
+\label{st:weighted-end-change:section}
+
+\begin{lemma}[Smooth arrays in derivative norms]
+\label{st:fm010-3:ordered}
+Let $T\subset\mathbb R^3$ be open, $E=\mathbb R^q$ with its Euclidean
+norm, $q\ge1$, and $F:T\to E$ smooth. For each integer $d\ge0$, let
+$D^dF$ be the array of coordinate derivatives with an ordered string
+of $d$ indices in $\{1,2,3\}$ and the $E$ component index.
+Take $D^0F=F$ and use the square sum of array components. These
+classical derivatives represent the weak derivatives. For $m\ge0$
+and nonnegative measurable functions $a_0,\ldots,a_m:T\to[0,\infty)$,
+\[
+ \begin{aligned}
+ \sum_{|\alpha|\le m}\int_T a_{|\alpha|}|\partial^\alpha F|^2
+ &\le\sum_{d=0}^m\int_T a_d|D^dF|^2\\
+ &\le m!\sum_{|\alpha|\le m}\int_T a_{|\alpha|}|\partial^\alpha F|^2 .
+ \end{aligned}
+\]
+All integrals are nonnegative Lebesgue integrals. Use $H^m(T;E)$
+and $H^m_\delta(T;E)$ for the multi-index norms of
+Definition~\ref{st:weighted:spaces}. Write $H^m_{\rm ord}$ and
+$H^m_{\delta,\rm ord}$ for the norms given by the middle sum with
+$a_d=1$ and with $a_d=w^{2(d-\delta-3/2)}$, respectively, after taking
+square roots. The latter conventions give the same finiteness and
+convergence criteria on smooth arrays as their multi-index versions.
+\end{lemma}
+\uses{Definition~\ref{st:weighted:spaces} (norms and weak derivatives),
+Lemma~\ref{st:fm005-1:classical-weak} (classical representatives),
+items~\ref{st:geometry:bg-chain} and~\ref{st:geometry:bg-schwarz}
+(smooth partials and their interchange),
+\mathlib{MeasureTheory.lintegral_finsetSum} (nonnegative sums).}
+\begin{proof}
+For each $d\ge0$, $F$ is $C^d$ on the open $T$ with finite real
+Euclidean target. Lemma~\ref{st:fm005-1:classical-weak} at order
+$d$ gives locally square integrable classical representatives of
+the weak partials in Definition~\ref{st:weighted:spaces}.
+To exchange adjacent derivative slots, first apply all the
+inner partials to a component of $F$. The result is smooth on
+$T$ by item~\ref{st:geometry:bg-chain} at order $\infty$.
+Item~\ref{st:geometry:bg-schwarz} gives equality of the two
+second partials throughout $T$, so applying the remaining outer
+partials preserves equality. Sorting by adjacent exchanges gives
+$\partial^\alpha F$ for every string with counts $\alpha$.
+The multiplicity is $\binom{d}{\alpha_1}\binom{d-\alpha_1}{\alpha_2}
+=d!/(\alpha_1!\alpha_2!\alpha_3!)\in[1,d!]$, including $d=0$.
+Group the squared entries by these counts and multiply by $a_d$.
+The summands are measurable and nonnegative since the partials
+are continuous and $a_d$ is measurable. Integrate the finite sums
+termwise by \mathlib{MeasureTheory.lintegral_finsetSum} on the
+restricted Lebesgue measure and use $1\le d!\le m!$ for $d\le m$.
+The weights $a_d=1$ and $a_d=w^{2(d-\delta-3/2)}$ are measurable
+for every real $\delta$, since $w(x)=(1+|x|^2)^{1/2}$ is positive
+and continuous and we can use \mathlib{Continuous.rpow_const}
+and \mathlib{Continuous.measurable}. Taking square roots compares
+the indicated finite norms with factor $\sqrt{m!}$.
+Apply it to differences of smooth representatives to obtain
+the norm convergence criterion.
+\end{proof}
+
+\begin{lemma}[Global inverse of a small perturbation of the identity]
+\label{st:fd010-2:global-inverse}
+Let $u:\mathbb R^3\to\mathbb R^3$ be smooth with $u(0)=0$ and
+$\|Du(x)\|_{\rm op}\le1/2$ for all $x$. Then $B=\mathrm{id}+u$
+has a global smooth inverse $Q$, and for all $x,x',y\in\mathbb R^3$,
+\[
+ \tfrac12|x-x'|\le |B(x)-B(x')|\le\tfrac32|x-x'|,\qquad
+ \tfrac23|y|\le |Q(y)|\le 2|y|.
+\]
+\end{lemma}
+\uses{Item~\ref{st:weighted-end-change:bg-fixed-point}
+(mean value and contraction), item~\ref{st:geometry:bg-product-rule}
+(sums), Lemma~\ref{st:xb-010:smooth-local-inverse}
+(smooth local inverses).}
+\begin{proof}
+Apply item~\ref{st:weighted-end-change:bg-fixed-point} on the convex
+whole space to the differentiable $u$ with derivative bound $b=1/2$.
+It gives $|u(x)-u(x')|\le |x-x'|/2$. The triangle and reverse
+triangle inequalities applied to
+$B(x)-B(x')=(x-x')+(u(x)-u(x'))$ give the bounds for $B$.
+For each $y$, the self-map $x\mapsto y-u(x)$ of nonempty
+complete Euclidean space has Lipschitz constant $1/2<1$ by the
+same estimate. Its unique fixed point $Q(y)$ from that item is
+the unique solution of $B(x)=y$. Thus $B(Q(y))=y$ and taking
+$y=B(x)$ gives $Q(B(x))=x$.
+
+The identity is smooth with derivative $I_3$ by
+\mathlib{contDiff_id} and \mathlib{hasFDerivAt_id}. The sum rule
+gives smooth $B$ with $DB(x)=I_3+Du(x)$. For every $v,v'$,
+\[
+ |DB(x)v-DB(x)v'|
+ \ge |v-v'|-\|Du(x)\|_{\rm op}|v-v'|\ge |v-v'|/2 .
+\]
+This endomorphism is injective, hence gives a linear equivalence by
+\mathlib{LinearEquiv.ofInjectiveEndo} in finite dimension and a
+continuous linear equivalence by \mathlib{LinearEquiv.toContinuousLinearEquiv}
+over complete $\mathbb R$ on Hausdorff Euclidean space.
+The smooth local inverse lemma now applies at every $x$ to
+the smooth $B$ on $\mathbb R^3$. Its inverse near $B(x)$ agrees
+with $Q$ by uniqueness. Taking $x=Q(y)$ gives smoothness near
+every $y$. Finally
+$B(0)=0$, so apply the first inequalities at $x=Q(y),x'=0$
+and solve for $|Q(y)|$.
+\end{proof}

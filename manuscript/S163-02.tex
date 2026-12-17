@@ -1,0 +1,516 @@
+\subsection{Bilinear and L7 estimates on the completed fixed-phase representation}
+
+\begin{remark}[Background results for fixed-phase summation]
+\label{st:improve2B:fixed:background}
+\begin{enumerate}
+\item On a smooth Hausdorff second-countable Riemannian
+manifold without boundary, take a smooth finite-rank Hermitian
+bundle with smooth metric connection $D$, complexifying a real
+bundle. In $H=L^2(d\mu_g)$ of sections, the closed gradient
+form has form norm $(\|v\|_2^2+\|Dv\|_2^2)^{1/2}$ by
+Lemma~\ref{st:fm039-1:closed-gradient-form}. Viewed in $B(H)$,
+its form resolvent $R$ is a positive self-adjoint contraction.
+Its generator on $R(H)$ is self-adjoint, including equality
+of the domains of the generator and its adjoint. These facts
+are Theorem~\ref{sc:heat:resolvent}(1)--(2). Apply
+Lemma~\ref{st:heat-a:calculus} to this $R$ with the supremum
+norm on $C([0,1];\mathbb C)$ and the operator norm on $B(H)$.
+In particular $f(R)^*=(\bar f)(R)$. The form reconstruction
+in Lemma~\ref{st:fm163-1:form-resolvents} requires
+$q(v,v)=0\Rightarrow v=0$ on the form domain.
+
+On a real or complex Hilbert space, the map
+$y\mapsto(x\mapsto\langle y,x\rangle_{\rm lib})$ is an onto
+isometry to the continuous linear dual, conjugate linear
+in the complex case. Here the library inner product is
+linear in its second slot. This is
+\mathlib{InnerProductSpace.toDual} with evaluation by
+\mathlib{InnerProductSpace.toDual_apply_apply}.
+In the text's convention the functional is
+$x\mapsto\langle x,y\rangle_H$, with the same norm as $y$.
+For $B\in B(H)$ self-adjoint, $y\perp B(H)$ holds exactly
+when $\langle Bx,y\rangle_H=\langle x,By\rangle_H=0$ for all
+$x\in H$. Taking $x=By$ gives $(B(H))^\perp=\ker B$.
+
+\item On a measure space $(X,\mu)$, use $L^p$ of a.e.\ strongly
+measurable classes with norm $(\int_X\|f\|^p\,d\mu)^{1/p}$
+for $1\le p<\infty$ and the essential supremum for $p=\infty$.
+If the value group is a complete normed additive commutative
+group, $L^p$ is complete for $1\le p\le\infty$ by
+\mathlib{MeasureTheory.Lp.instCompleteSpace}.
+For a normed additive commutative group, the classes represented
+by simple functions in $L^p$ are dense when $1\le p<\infty$ by
+\mathlib{MeasureTheory.Lp.simpleFunc.dense}. The simple
+representative is in $L^p$ by
+\newline\mathlib{MeasureTheory.Lp.simpleFunc.memLp}. Since $p<\infty$,
+it is integrable by
+\newline\mathlib{MeasureTheory.SimpleFunc.memLp_iff_integrable}.
+
+On a finite-dimensional real normed vector space with its
+Borel measure space, take a measure finite on compact sets.
+For a real normed target and $1\le p<\infty$, the classes
+having a compact smooth representative are dense by
+\mathlib{MeasureTheory.Lp.dense_hasCompactSupport_contDiff}.
+On an open $U\subset\mathbb R^d$, $d\ge1$, with smooth positive
+measure $\rho\,dx$, use Lemma~\ref{st:fm111-1:compact-density}
+for scalar density in $L^p(U,\rho\,dx)$ with support compact
+in $U$. The metric $g_{ij}=\rho^{2/d}\delta_{ij}$ on $U$ has
+$\sqrt{\det g}=\rho$ by Proposition~\ref{sc:coarea:volume}(i).
+
+On a Hausdorff $\sigma$-compact smooth manifold modeled on a
+finite-dimensional real space (with its Borel $\sigma$-algebra),
+take locally Bochner integrable $f,g$ with values in a real
+Banach space, including $\mathbb C$ over $\mathbb R$.
+If $\int vf\,d\mu=\int vg\,d\mu$ for all real compact smooth
+$v$, then $f=g$ $\mu$-a.e.\ by
+\mathlib{ae_eq_of_integral_contMDiff_smul_eq}.
+
+For normed targets, an everywhere pointwise limit of a
+sequence of strongly measurable maps is strongly measurable
+by \mathlib{stronglyMeasurable_of_tendsto} with the sequence
+filter $\mathrm{atTop}$. For a.e.\ strongly measurable maps
+and a.e.\ convergence to a given limit, use
+\mathlib{aestronglyMeasurable_of_tendsto_ae} with that filter.
+If $F$ is Bochner integrable (a.e.\ strongly measurable with
+integrable norm) and $T$ is bounded linear between real or
+complex Banach spaces over the same field, then
+$\int TF=T(\int F)$ by \mathlib{ContinuousLinearMap.integral_comp_comm}.
+For a real normed target the norm bound
+$\|\int F\|\le\int\|F\|$ is
+\mathlib{MeasureTheory.norm_integral_le_integral_norm},
+also applied to complex spaces over $\mathbb R$.
+If $(F_j)$ is a countable family of integrable maps with
+$\sum_j\int\|F_j\|<\infty$, then $\sum_j\int F_j=\int\sum_j F_j$
+by
+\par\noindent\mathlib{MeasureTheory.integral_tsum_of_summable_integral_norm}.
+
+For a.e.\ measurable $h:X\times Y\to[0,\infty]$
+for $\mu\otimes\nu$ with $\nu$ $s$-finite, its nonnegative
+product integral equals the iterated integral with $\nu$
+first by \mathlib{MeasureTheory.lintegral_prod}. Here
+$s$-finite means a countable sum of finite measures and
+includes $\sigma$-finite measures. For jointly measurable
+$h$ the inner integral is measurable in $x$ by
+\mathlib{Measurable.lintegral_prod_right'}. A relation holding
+$\mu\otimes\nu$-a.e.\ holds for $\mu$-a.e.\ $x$ and then
+$\nu$-a.e.\ $y$ by \mathlib{MeasureTheory.Measure.ae_ae_of_ae_prod}
+with $\nu$ $s$-finite. For Bochner integrable $F$ on the
+product with both measures $s$-finite, and with a real
+normed target, the same integral equality is
+\mathlib{MeasureTheory.integral_prod}.
+
+For measurable $h_m:X\to[0,\infty]$ increasing pointwise,
+$\int^-\sup_m h_m=\sup_m\int^-h_m$ by
+\mathlib{MeasureTheory.lintegral_iSup}. For a.e.\ measurable $h_m$
+without monotonicity,
+$\int^-\liminf_m h_m\le\liminf_m\int^-h_m$ by
+\mathlib{MeasureTheory.lintegral_liminf_le'} with $\mathrm{atTop}$.
+For a.e.\ strongly measurable $F_m$ into a real normed
+space, assume $F_m\to F$ a.e.\ and that there is a real
+integrable $b$ with $\|F_m\|\le b$ a.e.\ for each $m$.
+Then $\int F_m\to\int F$ by
+\par\noindent\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+
+\item For $p,q,r\in[1,\infty]$ with $1/p+1/q=1/r$ and
+$1/\infty=0$, use Lemma~\ref{st:xb-083:holder} for a.e.\ strongly
+measurable normed-space fields $f,g,h$ with $f\in L^p$,
+$g\in L^q$ and $\|h(x)\|\le\|f(x)\|\|g(x)\|$ a.e.\ Then $h\in L^r$
+with $\|h\|_r\le\|f\|_p\|g\|_q$ for these finite real norms.
+In the scalar case this includes ordinary multiplication as
+well as multiplication of the lengths of the two inputs.
+The extended norm comparison declaration
+\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ}
+is for $p\le q$ and an a.e.\ strongly measurable field with
+continuous extended norm. Its factor is
+$\mu(X)^{1/\mathrm{toReal}(p)-1/\mathrm{toReal}(q)}$ multiplying
+$\operatorname{eLpNorm}(f,q,\mu)$, with $\infty.\mathrm{toReal}=0$
+and real division by zero equal to zero. For comparison in
+real norms on a finite measure space and for interpolation
+including an $L^\infty$ factor, use
+Lemma~\ref{st:xb-163:lp-comparisons}. For interpolation of two
+finite exponents in a finite-dimensional target, use
+Lemma~\ref{st:xb-086:holder}(ii). For convolution on $\mathbb Z$
+use Lemma~\ref{st:fm163-1:discrete-young}.
+
+\item For a real $C^1$ field $X$ on a boundaryless Riemannian
+leaf and $C^1$ complex tests with compact intersection of
+supports, integration by parts for $w\,d\mu_g$ is
+Lemma~\ref{st:coarea:ibp}. The positive $C^1$ weight is
+$w=1$ or the smooth positive lapse $w=n$. The adjoint in
+this bilinear pairing is $-X-\operatorname{div}_g X-X(\log w)$,
+with all test integrands absolutely integrable.
+For the smooth Levi--Civita connection use
+Theorem~\ref{sc:geometry:levi-civita}. We give the pointwise
+argument also for a $C^2$ real manifold modeled on a finite-dimensional
+normed space, with a $C^1$ Riemannian metric on its tangent bundle.
+At $p$ use the chart based at $p$ and a linear basis of its model.
+Fields differentiable at $p$ have differentiable coordinate components
+by \mathlib{Bundle.Trivialization.mdifferentiableAt_section_iff} and
+\mathlib{TangentBundle.continuousLinearMapAt_trivializationAt}.
+The bracket at $p$ has components
+$X^i\partial_iY^k-Y^i\partial_iX^k$. Indeed
+\mathlib{VectorField.mlieBracketWithin_apply} on the whole space
+takes the coordinate bracket back by the inverse chart differential.
+By \mathlib{VectorField.mpullbackWithin_apply}, the fields in that
+bracket are the coordinate fields since the differentials of the
+chart and its inverse are inverse by the chain rule on open sets.
+The identity model has full range, so the two derivatives in
+\mathlib{VectorField.lieBracketWithin} are ordinary derivatives.
+
+For a field $Y$ differentiable at $p$ define
+\[
+  (\nabla_vY)^k=v^i\partial_iY^k+
+      \Gamma^k_{ij}v^iY^j,\qquad v\in T_pM,
+\]
+with \eqref{sc:geometry:christoffel} at $p$. Set the map of $v$ to
+zero when $Y$ is not differentiable at $p$. This gives a continuous
+linear map in $v$ by finite dimensionality. At differentiability
+points, linearity of differentiation gives additivity in $Y$ and
+the product rule gives $\nabla_v(fY)=df_p(v)Y(p)+f(p)\nabla_vY$.
+These are exactly the tests of \mathlib{IsCovariantDerivativeOn}
+on the whole manifold for \mathlib{CovariantDerivative}.
+By symmetry in $i,j$ the difference
+$\nabla_{X(p)}Y-\nabla_{Y(p)}X$ equals $[X,Y](p)$ for fields
+differentiable there, giving zero torsion by
+\mathlib{CovariantDerivative.torsion_eq_zero_iff}.
+Lowering the upper index gives
+$\Gamma_{kij}+\Gamma_{jik}=\partial_i g_{jk}$, so the product rule
+for $g_{jk}Y^jZ^k$ gives
+\[
+  d(g(Y,Z))_p(v)=g_p(\nabla_vY,Z(p))+g_p(Y(p),\nabla_vZ).
+\]
+Thus \mathlib{CovariantDerivative.isMetricCompatible_iff} gives
+metric compatibility. These tests use a $C^1$ tangent bundle
+and a $C^1$ metric, available since the chart transitions are
+$C^2$ and the metric has the stated regularity.
+
+For any other derivative satisfying these two tests, adding the
+compatibility identities in directions $X,Y$ and subtracting the one
+in direction $Z$, then substituting the torsion identity, gives
+\eqref{sc:geometry:koszul} at $p$ for all three fields differentiable
+there. Its right side is independent of the derivative. We can
+prescribe $X(p)=v$ and $Z(p)$ arbitrarily by constant coordinate
+components near $p$ extended by zero off the chart. These fields
+are differentiable at $p$. Nondegeneracy therefore gives the same
+$\nabla_vY$ at every point of differentiability of $Y$. In the
+smooth case the construction agrees there with the coordinate
+formula of Theorem~\ref{sc:geometry:levi-civita}.
+
+For $F(x,a)$ with $a$ in a measure space $(A,\nu)$ and $x$ in
+a real normed parameter space $P$, take a real normed target
+$E$ and a family $D(x,a)\in\mathcal L(P,E)$.
+Suppose $F(x,\cdot)$ is a.e.\ strongly measurable for all
+$x$ in a neighborhood of $x_0$, $F(x_0,\cdot)$ is integrable,
+and $D(x_0,\cdot)$ is a.e.\ strongly measurable. Suppose
+there is a neighborhood $U$ of $x_0$ and an integrable real
+$b$ such that for a.e.\ $a$, at every $x\in U$ the Fr\'echet
+derivative of $F(\cdot,a)$ is $D(x,a)$ and $\|D(x,a)\|\le b(a)$.
+Then the derivative of $x\mapsto\int_A F(x,a)\,d\nu(a)$ at
+$x_0$ is $\int_A D(x_0,a)\,d\nu(a)$, by
+\mathlib{hasFDerivAt_integral_of_dominated_of_fderiv_le}.
+Lemma~\ref{st:fm149-1:parametric} applies this type of
+argument to the phase kernels with integrable radial moments.
+For a complex-valued differentiable $f$ on a real normed
+space, \mathlib{HasFDerivAt.cexp} gives
+$D(\exp f)(x)=(\exp f(x))Df(x)$ as a real-linear derivative.
+
+\item For a locally compact second-countable space $K$ and a
+second-countable space $Y$, $C(K,Y)$ in its compact-open
+topology is second-countable and separable. Use
+\par\noindent\mathlib{ContinuousMap.instSecondCountableTopology} and
+\mathlib{ContinuousMap.instSeparableSpace}. For compact
+metric $K$ and $Y=\mathbb C$, both spaces are second-countable
+and $K$ is locally compact. The norm on compact $K$ with
+this topology is the supremum norm by
+\mathlib{ContinuousMap.instNormedAddCommGroup} and
+\mathlib{ContinuousMap.norm_eq_iSup_norm}. A finite product
+has a countable base of products of basic open sets, and a
+subspace has the countable base of restrictions of those sets.
+Selecting one point of every nonempty basic open set gives
+a countable dense subset.
+
+On a smooth Hausdorff $\sigma$-compact real manifold with a
+finite-dimensional model, a closed set covered by open sets
+admits a smooth partition of unity on the closed set
+subordinate to those open sets. Use
+\mathlib{SmoothPartitionOfUnity.exists_isSubordinate}, with the
+closed set equal to the whole leaf or charted manifold in
+the applications.
+
+For $1\le p<\infty$, a separable normed additive commutative
+value group and a separable measure, the $L^p$ topology is
+second-countable by \mathlib{MeasureTheory.Lp.SecondCountableTopology}.
+A countably generated measurable space with an $s$-finite
+measure supplies the separable-measure instance by
+\mathlib{MeasureTheory.instIsSeparableOfCountablyGeneratedOfSFinite}.
+For the coordinate and slab measures here, the Borel space
+is generated by a countable base, and the smooth volume is
+finite on compact sets by Proposition~\ref{sc:coarea:volume}(iii).
+A countable cover by relatively compact coordinate patches
+supplies $\sigma$-finiteness. Use
+Lemma~\ref{st:fm163-1:product-lp} on $\sigma$-finite parameter
+and spatial spaces with finite-dimensional real or complex
+Euclidean targets, $1\le p<\infty$, and a separable spatial
+$L^p$ space for the two directions of product representation.
+
+\item A smooth map on an open Euclidean domain with invertible
+derivative at a point has a smooth local inverse there, by
+Lemma~\ref{st:xb-059:smooth-inverse}. For a measurable subset
+$S$ of a finite-dimensional real normed vector space $E$ with
+Borel additive Haar measure, let $f:E\to E$ be injective on $S$.
+Let $A_y\in\mathcal L(E,E)$ be a given derivative of $f$
+within $S$ at each $y\in S$.
+For a real normed space $F$ and function $G:E\to F$, the
+Bochner integral of $G$ over $f(S)$ equals that of
+$|\det A_y|G(f(y))$ over $S$ by
+\par\noindent\mathlib{MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul}.
+For the inverse chart, including the transformed smooth density
+and integrability, use Lemma~\ref{st:xb-163:weighted-substitution}.
+Use the Bochner Fubini formula in item 2 on products with both
+measures $s$-finite and with the integrability hypothesis there.
+
+\item For real or complex scalar functions differentiable at
+$x$ on a real normed domain, the product derivative is
+$D(fg)(x)=f(x)Dg(x)+g(x)Df(x)$ by \mathlib{HasFDerivAt.mul}.
+For composable maps between real normed spaces, if $f$ is
+differentiable at $x$ and $g$ at $f(x)$ then
+$D(g\circ f)(x)=Dg(f(x))\circ Df(x)$ by \mathlib{HasFDerivAt.comp}.
+For $a,b\in\mathbb R$ and a real Banach target, if $F$ has
+derivative $F'$ at each point of the closed segment with
+endpoints $a,b$ and $F'$ is interval integrable, then its
+oriented interval integral satisfies
+$\int_a^b F'(t)\,dt=F(b)-F(a)$ by
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt}.
+This includes $a=b$, where both sides are zero.
+
+In Lemma~\ref{st:coarea:ibp} on an open Euclidean chart domain
+with its Euclidean metric, take a real $C^1$ field $X$ and
+$w=\rho>0$ of class $C^1$. With compact intersection of the
+$C^1$ test supports the adjoint is
+$-X-\rho^{-1}\sum_i\partial_i(\rho X^i)$ since
+\[
+ \operatorname{div}_{dx}X+X(\log\rho)
+ =\sum_i\big(\partial_i X^i+\rho^{-1}X^i\partial_i\rho\big)
+ =\rho^{-1}\sum_i\partial_i(\rho X^i).
+\]
+For a metric chart of a boundaryless manifold, the coordinate
+identity with $\rho=\sqrt{|\det(g_{ij})|}$ is
+Lemma~\ref{st:geometry:divergence-lemma}. Its real test
+identity applies when the real $C^1$ test and real $C^1$ field
+have compact intersection of supports in the chart. Apply it
+to the two real components for a complex test. Absolute
+integrability in each formula is part of the cited lemma.
+
+For a smooth Euclidean graph $x^3=h(x^1,x^2)$ over an open
+plane domain, the induced metric has matrix
+$I+Dh\otimes Dh$, from the tangent vectors $(1,0,\partial_1h)$
+and $(0,1,\partial_2h)$. Writing $h_i=\partial_i h$, its determinant
+is $(1+h_1^2)(1+h_2^2)-(h_1h_2)^2=1+h_1^2+h_2^2$.
+Thus Proposition~\ref{sc:coarea:volume}(v) gives the density
+$\sqrt{1+|Dh|^2}$ and its inclusion pushforward to ambient
+Borel sets. The empty graph has zero measure.
+
+On a real inner-product space use
+\mathlib{hasContDiffBump_of_innerProductSpace} for smooth bumps.
+A \mathlib{ContDiffBump} with center $c$ and radii $1<3/2$
+has value one on $\overline B(c,1)$ by
+\mathlib{ContDiffBump.one_of_mem_closedBall} and topological
+support $\overline B(c,3/2)$ by \mathlib{ContDiffBump.tsupport_eq}.
+Its smoothness is \mathlib{ContDiffBump.contDiff}.
+\end{enumerate}
+\end{remark}
+\uses{Theorem~\ref{sc:heat:resolvent} (gradient operator).
+Lemmas~\ref{st:fm039-1:closed-gradient-form} (form),
+\ref{st:heat-a:calculus} (continuous calculus),
+\ref{st:fm163-1:form-resolvents} (slice reconstruction),
+\ref{st:fm111-1:compact-density} (open-chart density),
+\ref{st:xb-083:holder} (product estimates),
+\ref{st:xb-086:holder} (finite-exponent interpolation),
+\ref{st:xb-163:lp-comparisons} (norm comparisons),
+\ref{st:fm163-1:discrete-young} (convolution),
+\ref{st:coarea:ibp} (adjoint),
+\ref{st:fm149-1:parametric} (phase kernels),
+\ref{st:fm163-1:product-lp} (representatives),
+\ref{st:xb-059:smooth-inverse} (chart inversion),
+\ref{st:xb-163:weighted-substitution} (weighted substitution) and
+\ref{st:geometry:divergence-lemma} (coordinate divergence).
+Theorem~\ref{sc:geometry:levi-civita} (metric connection).
+Proposition~\ref{sc:coarea:volume} (induced volume).}
+\begin{proof}
+The items give the hypotheses and sources of the results,
+with the coordinate and pairing conventions specified there.
+\end{proof}
+
+\begin{lemma}[Finite-measure comparison and interpolation with $L^\infty$]
+\label{st:xb-163:lp-comparisons}
+Let $(X,\mu)$ be a measure space, $E$ a real or complex normed
+space and $f:X\to E$ a.e.\ strongly measurable. Use the integral
+of the $p$th power of $\|f\|$ and its $p$th root for finite $p$,
+and the essential supremum of $\|f\|$ for $p=\infty$.
+\begin{enumerate}
+\item[(i)] If $\mu(X)<\infty$, $1\le p\le q\le\infty$ and
+$\|f\|_q<\infty$, then $f\in L^p$. If $\mu(X)>0$, then
+$\|f\|_p\le\mu(X)^{1/p-1/q}\|f\|_q$, with $1/\infty=0$.
+If $\mu(X)=0$, both norms are zero.
+\item[(ii)] If $1\le p<\infty$, $\|f\|_p,\|f\|_\infty<\infty$
+and $0<\theta<1$, then $f\in L^{p/\theta}$ and
+$\|f\|_{p/\theta}\le\|f\|_p^\theta\|f\|_\infty^{1-\theta}$.
+At $\theta=0$ and $\theta=1$ the corresponding single norm
+is $\|f\|_\infty$ and $\|f\|_p$, respectively.
+\end{enumerate}
+\end{lemma}
+\uses{\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ}
+(extended comparison) and \mathlib{MeasureTheory.lintegral_mul_const''}
+(integration against a constant).}
+\begin{proof}
+For (i), when the measure is zero both norms vanish by their
+definitions. For positive measure and $p=q$ the bound is
+an equality. Otherwise $p<\infty$. The norm on $E$ is continuous,
+$f$ is a.e.\ strongly measurable, and $p\le q$. The extended
+comparison therefore gives
+\[
+ \operatorname{eLpNorm}(f,p,\mu)
+ \le \operatorname{eLpNorm}(f,q,\mu)\,\mu(X)^{1/p-1/q}<\infty .
+\]
+The reciprocal factor is the usual one for finite $p,q$
+and gives $1/q=0$ when $q=\infty$. The right side is finite
+because the $q$ norm and the measure are finite. The extended
+bound gives $L^p$ membership since $f$ is a.e.\ strongly
+measurable. All quantities are finite, so the inequality is
+also valid between their corresponding real values.
+
+For (ii) put $r=p/\theta$ and $M=\|f\|_\infty$.
+When $M=0$, $f=0$ a.e.\ by the essential-supremum bound and
+both sides are zero. When $M>0$, $r-p>0$ and $\|f(x)\|\le M$
+a.e.\ imply
+\[
+ \|f(x)\|^r=\|f(x)\|^p\|f(x)\|^{r-p}
+ \le \|f(x)\|^p M^{r-p}\quad\text{a.e.}
+\]
+The nonnegative function $\|f\|^p$ is a.e.\ measurable and
+has finite integral. Monotonicity and the constant-factor
+formula give $\int\|f\|^r\le M^{r-p}\|f\|_p^p<\infty$.
+Take the $r$th root and use $p/r=\theta$.
+The endpoint statements are identities by their single-norm
+conventions.
+\end{proof}
+
+\begin{lemma}[Weighted chart substitution]
+\label{st:xb-163:weighted-substitution}
+Let $U,V\subset\mathbb R^d$ be open, let $\Phi:U\to V$ be a
+smooth diffeomorphism and write $\Psi=\Phi^{-1}$. Give the
+coordinate spaces Borel Lebesgue measure. Let $\rho:U\to(0,\infty)$
+be smooth and put $\widetilde\rho(y)=\rho(\Psi(y))|\det D\Psi(y)|$.
+Then $\widetilde\rho$ is positive, smooth and bounded on compact
+subsets of $V$. If $F:U\to\mathbb C$ is Borel and integrable
+for $\rho\,dx$, then $F\circ\Psi$ is integrable for
+$\widetilde\rho\,dy$ and
+\[
+ \int_U F(x)\rho(x)\,dx=\int_V F(\Psi(y))\widetilde\rho(y)\,dy .
+\]
+\end{lemma}
+\uses{\mathlib{HasFDerivAt.comp} (chain rule).
+\newline\mathlib{MeasureTheory.integrable_withDensity_iff_integrable_coe_smul}
+(weight integrability).
+\newline\mathlib{MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul}
+(Jacobian integrability).
+\newline\mathlib{MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul}
+(Jacobian substitution).}
+\begin{proof}
+The chain rule on $\Phi\circ\Psi=\mathrm{id}_V$ gives
+$D\Phi(\Psi(y))D\Psi(y)=I$, so $\det D\Psi(y)\ne0$ on $V$.
+Since $\det D\Psi$ is continuous and nonzero, its sign is
+constant in a neighborhood of each point. On that neighborhood
+its absolute value is the smooth determinant times the fixed
+sign. Products and composition give smoothness and positivity
+of $\widetilde\rho$. Its continuity gives boundedness on compact
+subsets.
+
+For the integration, extend $G=\rho F$ by zero off $U$.
+It is Borel since $U$ is open and both factors are Borel there.
+The weight integrability equivalence for Lebesgue measure
+restricted to $U$, with the nonnegative real density $\rho$,
+says $G$ is integrable on $U$. In the two Jacobian declarations
+use the measurable set $V$ and the map $\Psi$ extended by zero
+off $V$. It is injective on $V$ and has derivative within $V$
+given by $D\Psi$ at every point of the open set $V$. Its image
+of $V$ is $U$ and Lebesgue measure is additive Haar measure.
+Use $\mathbb C$ as a real normed target. The transformed
+integrand is $|\det D\Psi(y)|G(\Psi(y))=F(\Psi(y))\widetilde\rho(y)$.
+The first Jacobian declaration proves integrability on $V$
+and the second gives the displayed integral equality.
+Composition with $\Psi$ is Borel and $\widetilde\rho$ is a
+measurable nonnegative real density, so the same weight
+integrability equivalence with Lebesgue measure restricted
+to $V$ proves the claimed weighted membership.
+\end{proof}
+
+\begin{lemma}[Discrete convolution]\label{st:fm163-1:discrete-young}
+For $k\in\ell^1(\mathbb Z;\mathbb C)$ and
+$b\in\ell^2(\mathbb Z;\mathbb C)$,
+$(k*b)_p=\sum_q k_{p-q}b_q$ is absolutely defined at every $p$,
+and $\|k*b\|_2\le\|k\|_1\|b\|_2$.
+\end{lemma}
+\uses{Corollary~\ref{st:operator-a:discrete-schur} (matrix bound).}
+\begin{proof}
+The row series converges absolutely by $\sup_q|b_q|\le\|b\|_2$.
+For the Schur estimate take both index sets to be $\mathbb Z$
+and $k_{pq}=|k_{p-q}|\in[0,\infty)$. For a fixed $p$ or $q$,
+the map from the other index to $p-q$ is a bijection of
+$\mathbb Z$. It preserves the supremum of finite subsums,
+so both row and column bounds are $\|k\|_1$.
+For a finite set of rows $E$ use the nonnegative test sequences
+$s_p=\mathbf1_E(p)|(k*b)_p|$ and $t_q=|b_q|$. The first has
+finite support and finite entries, and the second has
+$\ell^2$ norm $\|b\|_2$. The triangle inequality in each row
+and then Schur give
+\[
+ \sum_{p\in E}|(k*b)_p|^2\le
+ \left(\sum_{p\in E}|(k*b)_p|^2\right)^{1/2}\|k\|_1\|b\|_2 .
+\]
+If the left side is zero the bound is immediate; otherwise
+divide by its square root and take the supremum of finite sums.
+\end{proof}
+
+\begin{lemma}[Product representatives for finite $p$]
+\label{st:fm163-1:product-lp}
+Let $(P,\varpi)$ and $(X,\mu)$ be $\sigma$-finite measure spaces,
+$1\le p<\infty$, and $E$ a finite-dimensional real or complex
+Euclidean space. Suppose $L^p(X,\mu;E)$ is separable. A strongly
+measurable map into this $L^p$ space has a jointly measurable
+representative, up to completion and equality for almost every
+parameter. Conversely a jointly measurable field with finite
+slice $L^p$ norm for almost every parameter gives a strongly
+measurable $L^p$ map after a null-set modification.
+\end{lemma}
+\uses{\mathlib{stronglyMeasurable_of_tendsto} (norm limits).\par
+\noindent\mathlib{MeasureTheory.lintegral_liminf_le} (Fatou).\par
+\noindent\mathlib{MeasureTheory.lintegral_prod} (nonnegative sections).}
+\begin{proof}
+Choose a countable dense sequence of $L^p$ classes, including
+zero, and measurable representatives $v_j$ for them. For the
+forward implication choose, for each parameter and integer
+$m\ge1$, the first index at distance less than $2^{-m}$ from
+the given class. These choices are measurable, and evaluating
+the corresponding representatives gives joint measurable
+fields $v^{(m)}$. The sum of the $L^p$ norms of consecutive
+differences is at most $\sum_{m\ge1}(2^{-m}+2^{-m-1})$. For
+each parameter where the approximations hold, Minkowski on
+finite sums and Fatou put the sum of absolute differences
+in $L^p(X)$. Hence the pointwise limit exists almost everywhere
+on each such section. Define it as zero where the sequence does
+not converge. Its $L^p$ error from $v^{(m)}$ is bounded by the
+tail of the same series, by Fatou, so it represents the given
+class. The argument can use measurable versions before
+completion since a countable family of exceptional sets has
+a measurable null cover.
+
+Conversely, for a jointly measurable field $G$, the distances
+to these classes are measurable by integrating
+$|G(\alpha,x)-v_j(x)|^p$ in $x$. Assign zero where the norm
+is infinite. Use the first index within $2^{-m}$ to get
+countably valued measurable approximations. A countably valued
+map is strongly measurable by replacing all values beyond the
+first $L$ by zero and taking $L\to\infty$. Taking $m\to\infty$
+gives the claimed map.
+\end{proof}

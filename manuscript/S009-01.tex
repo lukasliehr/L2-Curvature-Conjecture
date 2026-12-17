@@ -1,0 +1,501 @@
+\section{Operator estimates, Fredholm inversion, and completion}
+\label{sc:operator:section}
+
+This section proves norm bounds and compactness for integral operators, almost-orthogonality and lower-bound criteria, and the Fredholm theory of bounded operators between Hilbert spaces (compact parametrices, invariance and local constancy of the index, inversion under a lower bound). It also proves a two-norm Neumann series and the completion and graph-norm statements for the homogeneous initial inverse.
+
+\begin{definition}[Standing conventions; compact operators]\label{st:operator-a:conventions}
+\begin{enumerate}
+\item[(1)] Use $\mathbb K\in\{\mathbb R,\mathbb C\}$, with $\mathbb K=\mathbb C$
+for the kernel estimates. A Hilbert space is a complete inner product
+space over $\mathbb K$. We take the inner product linear in its first
+argument (swap the arguments of the complex mathlib inner product)
+and $\|x\|=\sqrt{\operatorname{Re}\langle x,x\rangle}$.
+For normed spaces $E,F$ over $\mathbb K$, $L(E,F)=\mathcal B(E,F)$ is
+the space of bounded linear maps, with
+$\|A\|=\sup_{\|x\|\le1}\|Ax\|$. An operator is an element of this
+space. Write $I_E$ for the identity, $\ker A=\{x:Ax=0\}$ and
+$\operatorname{ran} A=A(E)$.
+\item[(2)] For a subset $S$ of a Hilbert space $H$ set
+$S^\perp=\{y\in H:\langle x,y\rangle=0\text{ for all }x\in S\}$.
+For a closed linear subspace $K\subset H$ use the inherited norm, so
+the inclusion $J_K:K\to H$ has $\|J_Ku\|_H=\|u\|_K$.
+Then $K$ is complete by (B2). Thus (B2) supplies
+$P_K\in L(H,K)$ with $\|P_K\|\le1$. Write
+$\Pi_K=J_KP_K\in L(H,H)$, so $x-\Pi_Kx\in K^\perp$ and
+$\|\Pi_Kx\|_H=\|P_Kx\|_K\le\|x\|_H$. An ambient-valued expression
+containing $P_K$ uses the inclusion $J_K$. For $A\in L(H,G)$
+between Hilbert spaces, $A^*\in L(G,H)$ is the adjoint of (B7).
+\item[(3)] The measure spaces in the kernel estimates are
+$\sigma$-finite. A kernel is a complex-valued function measurable for
+the product $\sigma$-algebra, and a weight is a measurable function
+with values in the extended nonnegative reals. Use Bochner $L^p$,
+the a.e. classes of a.e.\ strongly measurable functions with finite
+$(\int\|f\|^p)^{1/p}$ for $1\le p<\infty$, or finite essential supremum
+for $p=\infty$. Pointwise formulas for scalar kernel estimates use
+measurable representatives. For an a.e.\ strongly measurable
+scalar function, the strongly measurable version given by
+\mathlib{MeasureTheory.AEStronglyMeasurable.stronglyMeasurable_mk}
+agrees a.e.\ by \mathlib{MeasureTheory.AEStronglyMeasurable.ae_eq_mk}
+and is measurable by (B15). For nonnegative integrands use the
+extended integral, identifying finite values with real numbers.
+For a nonnegative integrable real function this gives its Bochner
+integral by \mathlib{MeasureTheory.integral_eq_lintegral_of_nonneg_ae}.
+The $L^2$ inner product is $\int f\overline g$
+for scalar functions, and all product integrals use the product measure.
+\item[(4)] An operator $K\in L(E,F)$ is \emph{compact} if for every
+bounded sequence $(x_n)_{n\ge0}$ in $E$ there is a strictly increasing
+$\sigma:\mathbb N\to\mathbb N$ for which $Kx_{\sigma(n)}$ converges in
+$F$. It has \emph{finite rank} if its range is finite-dimensional.
+\end{enumerate}
+\end{definition}
+\uses{Remark~\ref{st:operator-a:background}, (B2) (completeness and
+projection), (B7) (adjoint), (B15) (measurability) and the mathlib
+declarations in (3).}
+
+\begin{remark}[Background results]\label{st:operator-a:background}
+The scalar field of each normed space below is $\mathbb R$ or
+$\mathbb C$ unless otherwise specified. The norm on $L^p(\mu;E)$
+is the real value of the extended $L^p$ seminorm of an a.e.\
+strongly measurable representative for which that seminorm is finite.
+\begin{enumerate}
+\item[(B1)] For a Banach space $E$, a measure $\mu$ and $1\le p\le\infty$,
+the Bochner space $L^p(\mu;E)$ is complete.
+Mathlib: \mathlib{MeasureTheory.Lp.instCompleteSpace}.
+\item[(B2)] Let $K$ be a complete linear subspace of a real or
+complex inner product space $H$, with the inherited norm.
+\mathlib{Submodule.HasOrthogonalProjection.ofCompleteSpace} supplies
+the projection instance on $K$.
+\mathlib{Submodule.isCompl_orthogonal} gives $H=K\oplus K^\perp$.
+Write $P_K:H\to K$ for \mathlib{Submodule.orthogonalProjectionOnto}.
+By\newline \mathlib{Submodule.coe_orthogonalProjectionOnto_apply} and\newline
+\mathlib{Submodule.sub_starProjection_mem_orthogonal},
+$x-P_Kx\in K^\perp$, viewing $P_Kx$ in $H$. Thus $P_Kx$ is the
+$K$-component in this direct sum.\newline
+\mathlib{Submodule.orthogonalProjectionOnto_norm_le} gives
+$\|P_K\|\le1$. A closed subspace of a Hilbert space is complete by \mathlib{IsClosed.completeSpace_coe}.
+\item[(B3)] For nonnegative real $f,g\in L^2(\mu)$, their product is
+integrable and $\int fg\,d\mu\le\|f\|_2\|g\|_2$.
+Proved in Lemma~\ref{st:xb-009:holder}(b).
+\item[(B4)] Let $\mu,\nu$ be measures on measurable spaces $X,Y$
+and assume both are s-finite (countable sums of finite measures).
+For product-measurable $F:X\times Y\to[0,\infty]$, the two maps
+obtained by taking the nonnegative integral over one coordinate
+are measurable by \mathlib{Measurable.lintegral_prod_right'} and
+\mathlib{Measurable.lintegral_prod_left'}. The assumption for
+each of these is s-finiteness of its inner measure.
+\mathlib{MeasureTheory.lintegral_prod} and
+\mathlib{MeasureTheory.lintegral_prod_symm} give
+\[
+ \int F\,d(\mu\otimes\nu)
+ =\int_X\int_Y F(x,y)\,d\nu(y)\,d\mu(x)
+ =\int_Y\int_X F(x,y)\,d\mu(x)\,d\nu(y).
+\]
+The two identities take a.e.\ measurability for the product
+measure, supplied here by measurability. The first requires
+$\nu$ s-finite and the second requires both factors s-finite.
+For a $\sigma$-finite measure use \mathlib{MeasureTheory.instSFiniteOfSigmaFinite}.
+\item[(B5)] Let a $\sigma$-algebra be generated by $\mathcal S$ closed
+under nonempty binary intersections. A property of measurable sets
+holding for $\varnothing$ and each $S\in\mathcal S$, and preserved under
+complement and countable pairwise disjoint union, holds for every
+measurable set. Mathlib: \mathlib{MeasurableSpace.induction_on_inter}.
+\item[(B6)] The product $\sigma$-algebra is generated by the
+measurable rectangles $E\times F$.
+Mathlib: \mathlib{generateFrom_prod}.
+\item[(B7)] For Hilbert spaces $H,G$ over the same field and
+$A\in L(H,G)$, \mathlib{ContinuousLinearMap.adjoint} is a
+linear isometric equivalence over $\mathbb R$ and a conjugate-linear
+isometric equivalence over $\mathbb C$, in each case onto $L(G,H)$.
+In particular it is additive and preserves the operator norm.
+For $x\in H$, $y\in G$, the identity
+$\langle x,A^*y\rangle=\langle Ax,y\rangle$ is
+\mathlib{ContinuousLinearMap.adjoint_inner_right}. Taking the
+complex conjugate of both sides gives the identity in the
+linear-first convention. The identity characterizes $A^*$ by
+\mathlib{ContinuousLinearMap.eq_adjoint_iff} with the two
+spaces exchanged and the two inner-product arguments reversed
+using conjugate symmetry.
+\mathlib{ContinuousLinearMap.adjoint_comp} gives
+$(AB)^*=B^*A^*$ for composable maps between Hilbert spaces.
+\item[(B8)] For $A\in L(H,G)$ between Hilbert spaces,
+$(\operatorname{ran}A)^\perp=\ker A^*$.\newline
+Mathlib: \mathlib{ContinuousLinearMap.orthogonal_range}.
+\item[(B9)] If $E$ is Banach, $F$ is normed, $A\in L(E,F)$ and
+$\|x\|\le c\|Ax\|$ for all $x\in E$ for a real $c\ge0$, then
+$\operatorname{ran}A$ is closed. The bound applied to $x-x'$ is the
+antilipschitz bound and $A$ is uniformly continuous.
+Mathlib: \mathlib{AntilipschitzWith.isClosed_range}.
+\item[(B10)] For a bounded linear map $T:E\to F$ of normed spaces
+over the same field, property (N) means that there are a neighbourhood
+$V$ of $0$ in $E$ and a compact $D\subset F$ with $T(V)\subset D$.
+It is equivalent to \mathlib{IsCompactOperator} by the declaration\newline
+\mathlib{isCompactOperator_iff_exists_mem_nhds_image_subset_compact}.
+For a map with (N), the image of the closed ball of any radius
+$r\ge0$ about $0$ is contained in a compact set by
+\mathlib{IsCompactOperator.image_closedBall_subset_compact}.
+For maps with (N), sums and scalar multiples have (N) by
+\mathlib{IsCompactOperator.add} and \mathlib{IsCompactOperator.smul}.
+Precomposition and postcomposition with bounded linear maps preserve
+(N) by \mathlib{IsCompactOperator.comp_clm} and
+\mathlib{IsCompactOperator.clm_comp}, respectively.
+If $F$ is complete, convergence in operator norm along a nontrivial
+filter of maps eventually having (N) gives (N) for the limit by
+\mathlib{isCompactOperator_of_tendsto}. In the sequence case the
+filter is the natural-number tail filter.
+\item[(B11)] If a positive-radius closed ball about zero in a real
+or complex normed space is compact, the space is finite-dimensional.
+Mathlib: \mathlib{FiniteDimensional.of_isCompact_closedBall}.
+Equivalently, if the identity of a normed space is a compact
+operator in the sense of (B10), the space is finite-dimensional.
+Mathlib: \mathlib{isCompactOperator_id_iff_finiteDimensional}.
+\item[(B12)] A bounded linear bijection between Banach spaces has a
+bounded inverse. Mathlib: \mathlib{ContinuousLinearEquiv.ofBijective}.
+\item[(B13)] For a linear map $A:V\to W$ over a field with $V$
+finite-dimensional, $\dim\operatorname{ran}A+\dim\ker A=\dim V$.
+Mathlib: \mathlib{LinearMap.finrank_range_add_finrank_ker}.
+\item[(B14)] Let $(X,\mu)$ be a measure space. If $F_n:X\to[0,\infty]$
+are measurable with $F_n\le F_{n+1}$ a.e.\ for every $n\in\mathbb N$,
+then $\int\sup_n F_n\,d\mu=\sup_n\int F_n\,d\mu$ for the
+nonnegative integral, by \mathlib{MeasureTheory.lintegral_iSup_ae}.
+The same integral on the left is obtained with any measurable
+a.e.\ representative of the supremum by \mathlib{MeasureTheory.lintegral_congr_ae}. For Bochner dominated
+convergence, let $G:X\to\mathbb R$ be integrable and let $f_n$
+be a.e.\ strongly measurable with values in a real Banach space.
+If $\|f_n\|\le G$ a.e.\ for each $n$ and $f_n\to f$ a.e., then
+$\int f_n\,d\mu\to\int f\,d\mu$ by
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+Complex targets are viewed as real normed spaces for this purpose.
+The additional $L^1$ conclusion and vanishing $L^p$ tails of
+finite-exponent functions are proved in
+Lemma~\ref{st:xb-009:dominated-norm}.
+\item[(B15)] Let $X,Y$ be measurable spaces with s-finite measures
+$\mu,\nu$ and let $E$ be a real Banach space. Use the underlying
+real space for a complex Banach target.
+For a strongly measurable $F:X\times Y\to E$ the section integrals
+are strongly measurable in the outer variable, by
+\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_right'} and
+\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_left'},
+with the inner measure s-finite in each case. For a finite-dimensional
+$E$ with its Borel $\sigma$-algebra, product measurability gives
+strong measurability by \mathlib{Measurable.stronglyMeasurable},
+and strong measurability gives measurability by
+\mathlib{MeasureTheory.StronglyMeasurable.measurable}.
+The Bochner integral of a nonintegrable section is zero by
+\mathlib{MeasureTheory.integral_undef}.
+If $F$ is Bochner integrable for $\mu\otimes\nu$, then the
+sections in either order are integrable a.e., by
+\mathlib{MeasureTheory.Integrable.prod_right_ae} and
+\mathlib{MeasureTheory.Integrable.prod_left_ae}. Both iterated
+integrals equal the product integral by
+\mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm}.
+For measurable $D\subset X$, $S\subset Y$,
+$(\mu\otimes\nu)|_{D\times S}=\mu|_D\otimes\nu|_S$ by
+\mathlib{MeasureTheory.Measure.prod_restrict}.
+For an integrable $E$-valued function on a measure space, if
+its integral over every measurable finite-measure set vanishes,
+it is zero a.e.\ by
+\mathlib{MeasureTheory.Integrable.ae_eq_zero_of_forall_setIntegral_eq_zero}.
+For Fubini on the completion of a product of $\sigma$-finite
+measures, use Lemma~\ref{st:xb-009:completed-fubini}. For coordinate
+sections in Euclidean space, the Borel volume is product volume by
+\mathlib{PiLp.volume_preserving_ofLp} and
+\mathlib{MeasureTheory.volume_preserving_piFinSuccAbove}, using the
+chosen coordinate as the first factor.
+\item[(B16)] A finite-dimensional real or complex normed space is complete by\newline \mathlib{FiniteDimensional.complete} and is proper by\newline
+\mathlib{FiniteDimensional.proper}, using the respective complete and
+locally compact scalar field. On the resulting proper metric space,
+compact subsets are exactly the closed bounded subsets by
+\mathlib{Metric.isCompact_iff_isClosed_bounded}.
+A finite-dimensional linear subspace of a real or complex normed space
+is closed by \mathlib{Submodule.closed_of_finiteDimensional}.
+\item[(B17)] In a metric space a set is compact exactly when every
+sequence in it has a subsequence converging to a point of the set.
+Mathlib: \mathlib{isCompact_iff_isSeqCompact}.
+\item[(B18)] A real interval $I$ is preconnected by
+\mathlib{isPreconnected_iff_ordConnected}, since if $a,b\in I$ and
+$a\le y\le b$, then $y\in I$. A nonempty $I$ is therefore connected.\newline
+By \mathlib{isPreconnected_iff_preconnectedSpace} the subtype $I$
+is a preconnected space. For any locally constant map on a
+preconnected space $X$, and any $x_0\in X$, the map equals the
+constant with its value at $x_0$ by \mathlib{IsLocallyConstant.eq_const}.
+\item[(B19)] For $x,y$ in a real or complex inner product space,
+\mathlib{norm_inner_le_norm} gives
+$|\langle x,y\rangle|\le\|x\|\|y\|$. By \mathlib{norm_add_sq} and
+\mathlib{norm_sub_sq},
+\[
+ \|x\pm y\|^2=\|x\|^2\pm2\operatorname{Re}\langle x,y\rangle+\|y\|^2 .
+\]
+This holds in either convention since conjugation preserves the
+real part. For orthogonal vectors the middle term is zero.
+\item[(B20)] Let $1\le p,q,r\le\infty$ with $p^{-1}+q^{-1}=r^{-1}$
+and $\infty^{-1}=0$. If $f\in L^p(\mu;\mathbb K)$ and $g\in L^q(\mu;E)$
+for a normed $\mathbb K$-space $E$, then $fg\in L^r(\mu;E)$ and
+$\|fg\|_r\le\|f\|_p\|g\|_q$. The corresponding estimate for the
+real product of two pointwise norms also holds for normed targets.
+Proved in Lemma~\ref{st:xb-009:holder}(a).
+\item[(B21)] Let $E$ be a real Banach space (including the underlying
+real space of a complex Banach space), and $t,x\in\mathbb R$.
+For $f:\mathbb R\to E$ differentiable at every point of the closed
+interval with endpoints $t,x$, assume its derivative is integrable
+on $(\min(t,x),\max(t,x)]$. Then
+\[
+ f(x)-f(t)=\int_t^x f'(s)\,ds
+\]
+with the oriented interval integral, which is zero for $t=x$.\newline
+Mathlib: \mathlib{intervalIntegral.integral_deriv_eq_sub}.
+A $C^1$ function on a neighbourhood of the closed interval has
+the required interval integrability by
+\mathlib{ContinuousOn.intervalIntegrable} with Lebesgue measure.
+For $d\ge1$, $b\in\mathbb R^d$, $R>0$ the map $T(y)=b+Ry$ sends
+Borel sets to Borel sets and Lebesgue-measurable sets to
+Lebesgue-measurable sets. On either measure the set formula is
+$|T(A)|=R^d|A|$. For nonnegative measurable $h$, or
+Bochner integrable real or complex $h$ on $T(A)$, the substitution is
+$\int_A h(T(y))\,dy=R^{-d}\int_{T(A)}h(x)\,dx$.
+Proved in Lemma~\ref{st:xb-009:lebesgue-substitution}.
+\item[(B22)] If a family of open sets covers a compact subset of a
+topological space, a finite subfamily covers it by
+\mathlib{IsCompact.elim_finite_subcover}.
+For a connected subset $K$, the image under a function continuous
+on $K$ is connected by \mathlib{IsConnected.image}.
+A nonempty subset whose points can be joined in it by continuous
+paths is path-connected, hence connected by
+\mathlib{IsPathConnected.isConnected}.
+In a Hausdorff space, two limits of the same map along a nontrivial
+filter are equal by \mathlib{tendsto_nhds_unique}; this includes
+limits of sequences along the natural-number tail filter.
+A product of Hausdorff topological vector spaces over a common field
+has the product topology and pointwise operations. Its Hausdorff,
+topological additive group and continuous scalar action instances
+are \mathlib{Pi.t2Space}, \mathlib{Pi.topologicalAddGroup} and
+\mathlib{instContinuousSMulForall}. These structures restrict to a
+linear subspace with the subspace topology by
+\mathlib{instT2SpaceSubtype}, \mathlib{Submodule.topologicalAddGroup}
+and \mathlib{continuousSMul_induced} for the linear inclusion.
+\item[(B23)] Let $G$ be a real symmetric matrix indexed by a finite
+set with decidable equality. Symmetry is the Hermitian condition by \mathlib{Matrix.isHermitian_iff_isSymm},
+since conjugation over $\mathbb R$ is the identity.\newline
+\mathlib{Matrix.IsHermitian.eigenvectorBasis} gives an orthonormal basis
+of the real Euclidean coordinate space. Its eigenvector equations\newline
+are \mathlib{Matrix.IsHermitian.mulVec_eigenvectorBasis}.\newline
+\mathlib{Matrix.IsHermitian.det_eq_prod_eigenvalues} gives the determinant
+as the product of those eigenvalues. If $G$ is positive definite
+then each eigenvalue is positive by \mathlib{Matrix.PosDef.eigenvalues_pos}.
+In this case the determinant is nonzero, hence a unit by
+\mathlib{isUnit_iff_ne_zero}. By \mathlib{Matrix.nonsing_inv_mul},
+$G^{-1}G=I$. So for a basis vector $e$ with eigenvalue $a$,
+$e=G^{-1}(Ge)=aG^{-1}e$ and $G^{-1}e=a^{-1}e$.
+\item[(B24)] Let all spaces be normed over a common field.
+If $f:E\to F$ has Fr\'echet derivative $A$ at $x$ and $g:F\to G$
+has derivative $D$ at $f(x)$, then $g\circ f$ has derivative
+$D\circ A$ at $x$ by \mathlib{HasFDerivAt.comp}.
+If $B:E_1\to L(E_2,G)$ is a bounded linear map and
+$f_i:E\to E_i$ have derivatives $A_i$ at $x$, then
+$y\mapsto B(f_1(y))(f_2(y))$ has derivative
+\[
+ h\longmapsto B(A_1h)(f_2(x))+B(f_1(x))(A_2h).
+\]
+Mathlib: \mathlib{ContinuousLinearMap.hasFDerivAt_of_bilinear}.
+For maps given on open subsets these rules apply at interior points
+by arbitrary extension outside the domains and
+\mathlib{HasFDerivAt.congr_of_eventuallyEq} on a neighbourhood of
+each derivative point.
+\item[(B25)] For normed spaces $D,X,Y$ over a common field with $Y$
+Banach, let $e:D\to X$ be linear with dense range and $f:D\to Y$
+linear. Suppose $C\ge0$ and $\|f(x)\|\le C\|e(x)\|$ for all $x\in D$.
+The map $F=\mathlib{LinearMap.extendOfNorm}(f,e)$ belongs to $L(X,Y)$.
+By \mathlib{LinearMap.extendOfNorm_eq} it satisfies $F\circ e=f$,
+and \mathlib{LinearMap.extendOfNorm_unique} gives uniqueness among
+bounded linear maps agreeing with $f$ along $e$. For every $z\in X$,
+$\|Fz\|\le C\|z\|$ by \mathlib{LinearMap.norm_extendOfNorm_apply_le}.
+Then $\|F\|\le C$ by \mathlib{ContinuousLinearMap.opNorm_le_bound}
+using $C\ge0$ and this pointwise bound.
+\item[(B26)] Singletons have Lebesgue measure zero on $\mathbb R^d$
+for $d\ge1$. In Cartesian coordinates, the singleton $\{x\}$ is
+$\prod_{i=1}^d\{x_i\}$, so \mathlib{MeasureTheory.volume_pi_pi} for
+the finite product of $\sigma$-finite real Lebesgue measures
+gives volume $\prod_{i=1}^d|\{x_i\}|=0$ by
+\mathlib{Real.volume_singleton} and $d\ge1$.
+The Euclidean norm and Cartesian product presentations use the
+same volume via \mathlib{PiLp.volume_preserving_ofLp}.
+If using the completed measure, the value agrees by
+\mathlib{MeasureTheory.Measure.completion_apply}.
+\item[(B27)] For a complex family $(z_i)_{i\in I}$ with all finite
+sums of $|z_i|$ bounded by a real $M$, it is absolutely summable
+and $|\sum_i z_i|\le M$. The sum is the limit over finite subsets
+of $I$. Proved in Lemma~\ref{st:xb-009:absolute-sums}.
+\item[(B28)] For a Banach space $E$, $L(E,E)$ with the operator norm
+and composition is a complete normed ring by
+\mathlib{ContinuousLinearMap.toNormedRing} and
+\mathlib{ContinuousLinearMap.instCompleteSpace}.
+In a complete normed ring $S$,
+\mathlib{instHasSummableGeomSeriesOfCompleteSpace} supplies the
+geometric series instance. For $x\in S$ with $\|x\|<1$,
+$1-x$ is a unit by\newline \mathlib{isUnit_one_sub_of_norm_lt_one}.
+\mathlib{hasSum_geom_series_inverse} sums $(x^n)_{n\ge0}$
+to the ring inverse of $1-x$, which is its two-sided
+inverse by \mathlib{Ring.inverse_unit} applied to the unit.
+The finite initial sums converge by \mathlib{HasSum.tendsto_sum_nat}.
+The norm of the sum is at most
+$\|1\|-1+(1-\|x\|)^{-1}$ by
+\mathlib{tsum_geometric_le_of_norm_lt_one}.
+For $S=L(E,E)$, $\|1\|\le1$ by \mathlib{ContinuousLinearMap.norm_id_le},
+including when $E=\{0\}$.
+\item[(B29)] For a linear map $S:N\to C$ of finite-dimensional
+complex inner product spaces,
+\[
+ \dim\ker S-\dim(\operatorname{ran}S)^\perp=\dim N-\dim C
+ \quad\text{in }\mathbb Z .
+\]
+Indeed \mathlib{LinearMap.finrank_range_add_finrank_ker} gives
+$\dim N=\dim\operatorname{ran}S+\dim\ker S$. The range is a
+finite-dimensional subspace, hence complete. Apply (B2) in $C$.
+The orthogonal projection onto $\operatorname{ran}S$ is surjective
+since it fixes all elements of that subspace. Its kernel is precisely
+$(\operatorname{ran}S)^\perp$ by uniqueness of the decomposition.
+Applying the same dimension formula to this projection gives
+$\dim C=\dim\operatorname{ran}S+\dim(\operatorname{ran}S)^\perp$.
+Cast the equalities to integers and subtract.
+\item[(B30)] For $a,b\in\mathbb R^d$ with $a_i\le b_i$ for all $i$,
+the Cartesian box $\prod_i[a_i,b_i]$ has volume
+$\prod_i(b_i-a_i)$ by \mathlib{Real.volume_Icc_pi}, with the
+Euclidean measure identification of (B26).
+A bounded Borel set has finite volume and a nonempty open set
+has positive volume. These volume facts, including the box formula
+on the completion, are given in Lemma~\ref{st:xb-009:volume}.
+\end{enumerate}
+\end{remark}
+\uses{The mathlib declarations and lemmas identified in (B1)--(B30).}
+
+\begin{lemma}[Products of extended nonnegative lengths]
+\label{st:common:extended-holder}
+On a measure space $(X,\mu)$ write $N_p(f)$ for the extended
+seminorm \mathlib{MeasureTheory.eLpNorm} of
+$f:X\to[0,\infty]$. Suppose $f,g$ are a.e.\ measurable.
+For $a,p,q,r\in[0,\infty]$ with $1/p+1/q=1/r$,
+\[
+ N_p(af)=aN_p(f),\qquad N_r(fg)\le N_p(f)N_q(g).
+\]
+Here $1/0=\infty$, $1/\infty=0$ and $0\cdot\infty=0$.
+\end{lemma}
+\uses{\mathlib{MeasureTheory.eLpNorm_exponent_zero},
+\mathlib{MeasureTheory.eLpNorm_exponent_top},
+\mathlib{MeasureTheory.eLpNormEssSup_eq_essSup_enorm},
+\mathlib{MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal},
+\mathlib{enorm_eq_self}, \mathlib{ENNReal.essSup_const_mul},
+\mathlib{ENNReal.essSup_mul_le}, \mathlib{ENNReal.ae_le_essSup},
+\mathlib{MeasureTheory.lintegral_const_mul''},
+\mathlib{ENNReal.mul_rpow_of_nonneg}, \mathlib{ENNReal.rpow_mul},
+\mathlib{ENNReal.continuous_rpow_const},
+\mathlib{MeasureTheory.eLpNorm_mono_enorm_ae},
+\mathlib{ENNReal.lintegral_Lp_mul_le_Lq_mul_Lr}.}
+\begin{proof}
+The seminorm at zero is zero for every function. At infinity
+it is the essential supremum because the extended norm of
+a nonnegative extended real equals that real. Constant scaling
+at these endpoints follows from absorption by zero and the
+essential supremum scaling formula, respectively.
+For $0<p<\infty$ use its positive finite real value in powers.
+The function $f^p$ is a.e.\ measurable by continuity of this
+power. The power and integral formulas give
+\[
+ N_p(af)=\left(\int^- a^p f^p\,d\mu\right)^{1/p}
+        =\left(a^p\int^- f^p\,d\mu\right)^{1/p}=aN_p(f).
+\]
+The rule for pulling out a constant allows infinite constants
+because the other factor is a.e.\ measurable. Both powers are
+positive, so distribution over products and composition of
+powers hold also at zero and infinity.
+
+For the product, $r=0$ is immediate. Otherwise $p,q>0$. If
+both are infinite use the essential supremum product inequality.
+If exactly one is infinite, say $p$, then $r=q$ and
+$f\le N_\infty(f)$ almost everywhere. Monotonicity and scaling
+give $N_q(fg)\le N_q(N_\infty(f)g)=N_\infty(f)N_q(g)$.
+Exchanging factors covers $q=\infty$. In the remaining case
+all exponents are positive and finite. In real values we have
+$1/r=1/p+1/q>1/p$, so $0<r<p$. The integral product inequality
+in the last citation, with its three arguments in the order
+$r,p,q$, applies to $f,g$ by a.e.\ measurability and gives
+\[
+ \left(\int^- (fg)^r\,d\mu\right)^{1/r}
+ \le\left(\int^- f^p\,d\mu\right)^{1/p}
+    \left(\int^- g^q\,d\mu\right)^{1/q}.
+\]
+This is the asserted bound by the finite exponent formula.
+\end{proof}
+
+\begin{lemma}[H\"older in the real $L^p$ norm]\label{st:xb-009:holder}
+Let $(X,\mu)$ be a measure space, write $e_s(u)$ for the extended
+seminorm \mathlib{MeasureTheory.eLpNorm} of a function $u$ at
+exponent $s$ for $\mu$, and use
+$\|u\|_s=e_s(u).\mathrm{toReal}$ when $u$ represents a class in
+$L^s(\mu)$.
+\begin{enumerate}
+\item[(a)] Let $1\le p,q,r\le\infty$ with $p^{-1}+q^{-1}=r^{-1}$ and
+$\infty^{-1}=0$. For $f\in L^p(\mu;\mathbb K)$ and $g\in L^q(\mu;E)$, with $E$ a
+normed $\mathbb K$-space over $\mathbb K=\mathbb R$ or $\mathbb C$,
+the pointwise scalar product $fg$ belongs to $L^r(\mu;E)$ and
+$\|fg\|_r\le\|f\|_p\|g\|_q$. If $u\in L^p(\mu;U)$ and
+$v\in L^q(\mu;V)$ for normed real or complex spaces $U,V$, then
+$\|u(\cdot)\|\|v(\cdot)\|\in L^r(\mu;\mathbb R)$ with norm
+at most $\|u\|_p\|v\|_q$.
+\item[(b)] For nonnegative real $f,g\in L^2(\mu;\mathbb R)$,
+$fg$ is integrable and $\int fg\,d\mu\le\|f\|_2\|g\|_2$.
+\end{enumerate}
+\end{lemma}
+\uses{\newline
+\mathlib{ENNReal.holderTriple_iff};\newline
+\mathlib{MeasureTheory.Lp.memLp},\newline
+\mathlib{MeasureTheory.Lp.norm_def};\newline
+\mathlib{MeasureTheory.MemLp.smul},\newline
+\mathlib{MeasureTheory.MemLp.norm};\newline
+\mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm};\newline
+\mathlib{MeasureTheory.eLpNorm_norm};\newline
+\mathlib{ENNReal.mul_ne_top},\newline
+\mathlib{ENNReal.toReal_mono},\newline
+\mathlib{ENNReal.toReal_mul};\newline
+\mathlib{MeasureTheory.memLp_one_iff_integrable};\newline
+\mathlib{MeasureTheory.eLpNorm_one_eq_lintegral_enorm},\newline
+\mathlib{MeasureTheory.integral_norm_eq_lintegral_enorm};\newline
+\mathlib{MeasureTheory.integral_congr_ae}.}
+\begin{proof}
+(a) Choose the $L^p,L^q$ representatives; each satisfies the
+respective \mathlib{MeasureTheory.MemLp} by \mathlib{MeasureTheory.Lp.memLp}.
+This supplies a.e.\ strong measurability and $e_p(f),e_q(g)<\infty$.
+Changing either factor on a null set only changes the product
+on the union of the two null sets. The scalar action of $\mathbb K$
+on $E$ is a bounded action with zero, since
+$\|az\|=|a|\|z\|$ and $0z=0$. The reciprocal identity gives
+\mathlib{ENNReal.HolderTriple} by \mathlib{ENNReal.holderTriple_iff}.
+Apply \mathlib{MeasureTheory.MemLp.smul} with these data to get
+the asserted membership. Apply
+\mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm} with the same
+exponents and the a.e.\ strong measurability just verified to get
+$e_r(fg)\le e_p(f)e_q(g)$. The right side is finite by
+\mathlib{ENNReal.mul_ne_top}. Thus \mathlib{ENNReal.toReal_mono},
+\mathlib{ENNReal.toReal_mul} and \mathlib{MeasureTheory.Lp.norm_def}
+give the estimate in the real norms, including an exponent $\infty$.
+For the product of lengths, \mathlib{MeasureTheory.MemLp.norm}
+puts the lengths in the corresponding real $L^p,L^q$ spaces, and
+\mathlib{MeasureTheory.eLpNorm_norm} gives their unchanged seminorms
+using the a.e.\ strong measurability of $u,v$. Apply the scalar
+estimate with $\mathbb K=E=\mathbb R$ to those lengths.
+
+(b) Take $p=q=2$, $r=1$ in (a). Then
+\mathlib{MeasureTheory.memLp_one_iff_integrable} gives integrability.
+With $w=fg$, the $L^1$ norm convention and the two norm-integral
+declarations give
+\[
+ \|w\|_1
+ =e_1(w).\mathrm{toReal}
+ =\left(\int \|w\|_{\mathrm e}\,d\mu\right)_{\mathrm{toReal}}
+ =\int |w|\,d\mu
+ =\int fg\,d\mu .
+\]
+Here the second integral is nonnegative extended-valued,
+$\|w\|_{\mathrm e}$ is the extended norm, and the final equality
+uses $fg\ge0$ a.e.\ and \mathlib{MeasureTheory.integral_congr_ae}.
+The bound is the one from (a).
+\end{proof}

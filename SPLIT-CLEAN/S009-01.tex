@@ -1,0 +1,2080 @@
+%% SPLIT-CLEAN S009-01 | file 1 of 2 of section 9 "Operator estimates, Fredholm inversion, and completion" (Part 1) | holds the opening of the section; subsection 9.1 "Kernel estimates with the actual measures"; subsection 9.2 "What quadratic estimates give, and what they do not give"; subsection 9.3 "Compact parametrices and the Fredholm index"; subsection 9.4 "The exact role of canonical normalization"; subsection 9.5 "One perturbation inverse at two regularity levels" | begins at the beginning of the section
+%% SPLIT-CLEAN results: 31 statements, definitions and remarks (29 below the main theorem); 23 of them are cited from other files, by this many files: st:xb-009:holder (20), sc:operator:neumann (15), sc:operator:hs (10), st:xb-009:volume (8), st:operator-a:discrete-schur (6), sc:operator:schur (4), st:operator-a:conventions (3), st:operator-a:background (3) and 15 more
+%% SPLIT-CLEAN text: lines 5-1917 of this file = work/chunks/S009.tex lines 1-1913
+%% SPLIT-CLEAN context: lines 1923-2080 of this file, after \endinput (not part of the text): 4 statements and definitions cited above from other files, copied without proofs | generated 2026-12-13 19:04 by work/splitclean.py | do not edit here
+% [origin: written for this document; curvature.tex lines 5168--6083]
+\section{Operator estimates, Fredholm inversion, and completion}
+\label{sc:operator:section}
+
+This section proves norm bounds and compactness for integral operators, almost-orthogonality and lower-bound criteria, and the Fredholm theory of bounded operators between Hilbert spaces (compact parametrices, invariance and local constancy of the index, inversion under a lower bound). It also proves a two-norm Neumann series and the completion and graph-norm statements for the homogeneous initial inverse.
+
+\begin{definition}[Standing conventions; compact operators]\label{st:operator-a:conventions}
+\begin{enumerate}
+\item[(1)] Use $\mathbb K\in\{\mathbb R,\mathbb C\}$, with $\mathbb K=\mathbb C$
+for the kernel estimates. A Hilbert space is a complete inner product
+space over $\mathbb K$. We take the inner product linear in its first
+argument (swap the arguments of the complex mathlib inner product)
+and $\|x\|=\sqrt{\operatorname{Re}\langle x,x\rangle}$.
+For normed spaces $E,F$ over $\mathbb K$, $L(E,F)=\mathcal B(E,F)$ is
+the space of bounded linear maps, with
+$\|A\|=\sup_{\|x\|\le1}\|Ax\|$. An operator is an element of this
+space. Write $I_E$ for the identity, $\ker A=\{x:Ax=0\}$ and
+$\operatorname{ran} A=A(E)$.
+\item[(2)] For a subset $S$ of a Hilbert space $H$ set
+$S^\perp=\{y\in H:\langle x,y\rangle=0\text{ for all }x\in S\}$.
+For a closed linear subspace $K\subset H$ use the inherited norm, so
+the inclusion $J_K:K\to H$ has $\|J_Ku\|_H=\|u\|_K$.
+Then $K$ is complete by (B2). Thus (B2) supplies
+$P_K\in L(H,K)$ with $\|P_K\|\le1$. Write
+$\Pi_K=J_KP_K\in L(H,H)$, so $x-\Pi_Kx\in K^\perp$ and
+$\|\Pi_Kx\|_H=\|P_Kx\|_K\le\|x\|_H$. An ambient-valued expression
+containing $P_K$ uses the inclusion $J_K$. For $A\in L(H,G)$
+between Hilbert spaces, $A^*\in L(G,H)$ is the adjoint of (B7).
+\item[(3)] The measure spaces in the kernel estimates are
+$\sigma$-finite. A kernel is a complex-valued function measurable for
+the product $\sigma$-algebra, and a weight is a measurable function
+with values in the extended nonnegative reals. Use Bochner $L^p$,
+the a.e. classes of a.e.\ strongly measurable functions with finite
+$(\int\|f\|^p)^{1/p}$ for $1\le p<\infty$, or finite essential supremum
+for $p=\infty$. Pointwise formulas for scalar kernel estimates use
+measurable representatives. For an a.e.\ strongly measurable
+scalar function, the strongly measurable version given by
+\mathlib{MeasureTheory.AEStronglyMeasurable.stronglyMeasurable_mk}
+agrees a.e.\ by \mathlib{MeasureTheory.AEStronglyMeasurable.ae_eq_mk}
+and is measurable by (B15). For nonnegative integrands use the
+extended integral, identifying finite values with real numbers.
+For a nonnegative integrable real function this gives its Bochner
+integral by \mathlib{MeasureTheory.integral_eq_lintegral_of_nonneg_ae}.
+The $L^2$ inner product is $\int f\overline g$
+for scalar functions, and all product integrals use the product measure.
+\item[(4)] An operator $K\in L(E,F)$ is \emph{compact} if for every
+bounded sequence $(x_n)_{n\ge0}$ in $E$ there is a strictly increasing
+$\sigma:\mathbb N\to\mathbb N$ for which $Kx_{\sigma(n)}$ converges in
+$F$. It has \emph{finite rank} if its range is finite-dimensional.
+\end{enumerate}
+\end{definition}
+\uses{Remark~\ref{st:operator-a:background}, (B2) (completeness and
+projection), (B7) (adjoint), (B15) (measurability) and the mathlib
+declarations in (3).}
+
+\begin{remark}[Background results]\label{st:operator-a:background}
+The scalar field of each normed space below is $\mathbb R$ or
+$\mathbb C$ unless otherwise specified. The norm on $L^p(\mu;E)$
+is the real value of the extended $L^p$ seminorm of an a.e.\
+strongly measurable representative for which that seminorm is finite.
+\begin{enumerate}
+\item[(B1)] For a Banach space $E$, a measure $\mu$ and $1\le p\le\infty$,
+the Bochner space $L^p(\mu;E)$ is complete.
+Mathlib: \mathlib{MeasureTheory.Lp.instCompleteSpace}.
+\item[(B2)] Let $K$ be a complete linear subspace of a real or
+complex inner product space $H$, with the inherited norm.
+\mathlib{Submodule.HasOrthogonalProjection.ofCompleteSpace} supplies
+the projection instance on $K$.
+\mathlib{Submodule.isCompl_orthogonal} gives $H=K\oplus K^\perp$.
+Write $P_K:H\to K$ for \mathlib{Submodule.orthogonalProjectionOnto}.
+By\newline \mathlib{Submodule.coe_orthogonalProjectionOnto_apply} and\newline
+\mathlib{Submodule.sub_starProjection_mem_orthogonal},
+$x-P_Kx\in K^\perp$, viewing $P_Kx$ in $H$. Thus $P_Kx$ is the
+$K$-component in this direct sum.\newline
+\mathlib{Submodule.orthogonalProjectionOnto_norm_le} gives
+$\|P_K\|\le1$. A closed subspace of a Hilbert space is complete by \mathlib{IsClosed.completeSpace_coe}.
+\item[(B3)] For nonnegative real $f,g\in L^2(\mu)$, their product is
+integrable and $\int fg\,d\mu\le\|f\|_2\|g\|_2$.
+Proved in Lemma~\ref{st:xb-009:holder}(b).
+\item[(B4)] Let $\mu,\nu$ be measures on measurable spaces $X,Y$
+and assume both are s-finite (countable sums of finite measures).
+For product-measurable $F:X\times Y\to[0,\infty]$, the two maps
+obtained by taking the nonnegative integral over one coordinate
+are measurable by \mathlib{Measurable.lintegral_prod_right'} and
+\mathlib{Measurable.lintegral_prod_left'}. The assumption for
+each of these is s-finiteness of its inner measure.
+\mathlib{MeasureTheory.lintegral_prod} and
+\mathlib{MeasureTheory.lintegral_prod_symm} give
+\[
+ \int F\,d(\mu\otimes\nu)
+ =\int_X\int_Y F(x,y)\,d\nu(y)\,d\mu(x)
+ =\int_Y\int_X F(x,y)\,d\mu(x)\,d\nu(y).
+\]
+The two identities take a.e.\ measurability for the product
+measure, supplied here by measurability. The first requires
+$\nu$ s-finite and the second requires both factors s-finite.
+For a $\sigma$-finite measure use \mathlib{MeasureTheory.instSFiniteOfSigmaFinite}.
+\item[(B5)] Let a $\sigma$-algebra be generated by $\mathcal S$ closed
+under nonempty binary intersections. A property of measurable sets
+holding for $\varnothing$ and each $S\in\mathcal S$, and preserved under
+complement and countable pairwise disjoint union, holds for every
+measurable set. Mathlib: \mathlib{MeasurableSpace.induction_on_inter}.
+\item[(B6)] The product $\sigma$-algebra is generated by the
+measurable rectangles $E\times F$.
+Mathlib: \mathlib{generateFrom_prod}.
+\item[(B7)] For Hilbert spaces $H,G$ over the same field and
+$A\in L(H,G)$, \mathlib{ContinuousLinearMap.adjoint} is a
+linear isometric equivalence over $\mathbb R$ and a conjugate-linear
+isometric equivalence over $\mathbb C$, in each case onto $L(G,H)$.
+In particular it is additive and preserves the operator norm.
+For $x\in H$, $y\in G$, the identity
+$\langle x,A^*y\rangle=\langle Ax,y\rangle$ is
+\mathlib{ContinuousLinearMap.adjoint_inner_right}. Taking the
+complex conjugate of both sides gives the identity in the
+linear-first convention. The identity characterizes $A^*$ by
+\mathlib{ContinuousLinearMap.eq_adjoint_iff} with the two
+spaces exchanged and the two inner-product arguments reversed
+using conjugate symmetry.
+\mathlib{ContinuousLinearMap.adjoint_comp} gives
+$(AB)^*=B^*A^*$ for composable maps between Hilbert spaces.
+\item[(B8)] For $A\in L(H,G)$ between Hilbert spaces,
+$(\operatorname{ran}A)^\perp=\ker A^*$.\newline
+Mathlib: \mathlib{ContinuousLinearMap.orthogonal_range}.
+\item[(B9)] If $E$ is Banach, $F$ is normed, $A\in L(E,F)$ and
+$\|x\|\le c\|Ax\|$ for all $x\in E$ for a real $c\ge0$, then
+$\operatorname{ran}A$ is closed. The bound applied to $x-x'$ is the
+antilipschitz bound and $A$ is uniformly continuous.
+Mathlib: \mathlib{AntilipschitzWith.isClosed_range}.
+\item[(B10)] For a bounded linear map $T:E\to F$ of normed spaces
+over the same field, property (N) means that there are a neighbourhood
+$V$ of $0$ in $E$ and a compact $D\subset F$ with $T(V)\subset D$.
+It is equivalent to \mathlib{IsCompactOperator} by the declaration\newline
+\mathlib{isCompactOperator_iff_exists_mem_nhds_image_subset_compact}.
+For a map with (N), the image of the closed ball of any radius
+$r\ge0$ about $0$ is contained in a compact set by
+\mathlib{IsCompactOperator.image_closedBall_subset_compact}.
+For maps with (N), sums and scalar multiples have (N) by
+\mathlib{IsCompactOperator.add} and \mathlib{IsCompactOperator.smul}.
+Precomposition and postcomposition with bounded linear maps preserve
+(N) by \mathlib{IsCompactOperator.comp_clm} and
+\mathlib{IsCompactOperator.clm_comp}, respectively.
+If $F$ is complete, convergence in operator norm along a nontrivial
+filter of maps eventually having (N) gives (N) for the limit by
+\mathlib{isCompactOperator_of_tendsto}. In the sequence case the
+filter is the natural-number tail filter.
+\item[(B11)] If a positive-radius closed ball about zero in a real
+or complex normed space is compact, the space is finite-dimensional.
+Mathlib: \mathlib{FiniteDimensional.of_isCompact_closedBall}.
+Equivalently, if the identity of a normed space is a compact
+operator in the sense of (B10), the space is finite-dimensional.
+Mathlib: \mathlib{isCompactOperator_id_iff_finiteDimensional}.
+\item[(B12)] A bounded linear bijection between Banach spaces has a
+bounded inverse. Mathlib: \mathlib{ContinuousLinearEquiv.ofBijective}.
+\item[(B13)] For a linear map $A:V\to W$ over a field with $V$
+finite-dimensional, $\dim\operatorname{ran}A+\dim\ker A=\dim V$.
+Mathlib: \mathlib{LinearMap.finrank_range_add_finrank_ker}.
+\item[(B14)] Let $(X,\mu)$ be a measure space. If $F_n:X\to[0,\infty]$
+are measurable with $F_n\le F_{n+1}$ a.e.\ for every $n\in\mathbb N$,
+then $\int\sup_n F_n\,d\mu=\sup_n\int F_n\,d\mu$ for the
+nonnegative integral, by \mathlib{MeasureTheory.lintegral_iSup_ae}.
+The same integral on the left is obtained with any measurable
+a.e.\ representative of the supremum by \mathlib{MeasureTheory.lintegral_congr_ae}. For Bochner dominated
+convergence, let $G:X\to\mathbb R$ be integrable and let $f_n$
+be a.e.\ strongly measurable with values in a real Banach space.
+If $\|f_n\|\le G$ a.e.\ for each $n$ and $f_n\to f$ a.e., then
+$\int f_n\,d\mu\to\int f\,d\mu$ by
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+Complex targets are viewed as real normed spaces for this purpose.
+The additional $L^1$ conclusion and vanishing $L^p$ tails of
+finite-exponent functions are proved in
+Lemma~\ref{st:xb-009:dominated-norm}.
+\item[(B15)] Let $X,Y$ be measurable spaces with s-finite measures
+$\mu,\nu$ and let $E$ be a real Banach space. Use the underlying
+real space for a complex Banach target.
+For a strongly measurable $F:X\times Y\to E$ the section integrals
+are strongly measurable in the outer variable, by
+\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_right'} and
+\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_left'},
+with the inner measure s-finite in each case. For a finite-dimensional
+$E$ with its Borel $\sigma$-algebra, product measurability gives
+strong measurability by \mathlib{Measurable.stronglyMeasurable},
+and strong measurability gives measurability by
+\mathlib{MeasureTheory.StronglyMeasurable.measurable}.
+The Bochner integral of a nonintegrable section is zero by
+\mathlib{MeasureTheory.integral_undef}.
+If $F$ is Bochner integrable for $\mu\otimes\nu$, then the
+sections in either order are integrable a.e., by
+\mathlib{MeasureTheory.Integrable.prod_right_ae} and
+\mathlib{MeasureTheory.Integrable.prod_left_ae}. Both iterated
+integrals equal the product integral by
+\mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm}.
+For measurable $D\subset X$, $S\subset Y$,
+$(\mu\otimes\nu)|_{D\times S}=\mu|_D\otimes\nu|_S$ by
+\mathlib{MeasureTheory.Measure.prod_restrict}.
+For an integrable $E$-valued function on a measure space, if
+its integral over every measurable finite-measure set vanishes,
+it is zero a.e.\ by
+\mathlib{MeasureTheory.Integrable.ae_eq_zero_of_forall_setIntegral_eq_zero}.
+For Fubini on the completion of a product of $\sigma$-finite
+measures, use Lemma~\ref{st:xb-009:completed-fubini}. For coordinate
+sections in Euclidean space, the Borel volume is product volume by
+\mathlib{PiLp.volume_preserving_ofLp} and
+\mathlib{MeasureTheory.volume_preserving_piFinSuccAbove}, using the
+chosen coordinate as the first factor.
+\item[(B16)] A finite-dimensional real or complex normed space is complete by\newline \mathlib{FiniteDimensional.completeSpace} and is proper by\newline
+\mathlib{FiniteDimensional.proper}, using the respective complete and
+locally compact scalar field. On the resulting proper metric space,
+compact subsets are exactly the closed bounded subsets by
+\mathlib{Metric.isCompact_iff_isClosed_bounded}.
+A finite-dimensional linear subspace of a real or complex normed space
+is closed by \mathlib{Submodule.isClosed_of_finiteDimensional}.
+\item[(B17)] In a metric space a set is compact exactly when every
+sequence in it has a subsequence converging to a point of the set.
+Mathlib: \mathlib{isCompact_iff_isSeqCompact}.
+\item[(B18)] A real interval $I$ is preconnected by
+\mathlib{isPreconnected_iff_ordConnected}, since if $a,b\in I$ and
+$a\le y\le b$, then $y\in I$. A nonempty $I$ is therefore connected.\newline
+By \mathlib{isPreconnected_iff_preconnectedSpace} the subtype $I$
+is a preconnected space. For any locally constant map on a
+preconnected space $X$, and any $x_0\in X$, the map equals the
+constant with its value at $x_0$ by \mathlib{IsLocallyConstant.eq_const}.
+\item[(B19)] For $x,y$ in a real or complex inner product space,
+\mathlib{norm_inner_le_norm} gives
+$|\langle x,y\rangle|\le\|x\|\|y\|$. By \mathlib{norm_add_sq} and
+\mathlib{norm_sub_sq},
+\[
+ \|x\pm y\|^2=\|x\|^2\pm2\operatorname{Re}\langle x,y\rangle+\|y\|^2 .
+\]
+This holds in either convention since conjugation preserves the
+real part. For orthogonal vectors the middle term is zero.
+\item[(B20)] Let $1\le p,q,r\le\infty$ with $p^{-1}+q^{-1}=r^{-1}$
+and $\infty^{-1}=0$. If $f\in L^p(\mu;\mathbb K)$ and $g\in L^q(\mu;E)$
+for a normed $\mathbb K$-space $E$, then $fg\in L^r(\mu;E)$ and
+$\|fg\|_r\le\|f\|_p\|g\|_q$. The corresponding estimate for the
+real product of two pointwise norms also holds for normed targets.
+Proved in Lemma~\ref{st:xb-009:holder}(a).
+\item[(B21)] Let $E$ be a real Banach space (including the underlying
+real space of a complex Banach space), and $t,x\in\mathbb R$.
+For $f:\mathbb R\to E$ differentiable at every point of the closed
+interval with endpoints $t,x$, assume its derivative is integrable
+on $(\min(t,x),\max(t,x)]$. Then
+\[
+ f(x)-f(t)=\int_t^x f'(s)\,ds
+\]
+with the oriented interval integral, which is zero for $t=x$.\newline
+Mathlib: \mathlib{intervalIntegral.integral_deriv_eq_sub}.
+A $C^1$ function on a neighbourhood of the closed interval has
+the required interval integrability by
+\mathlib{ContinuousOn.intervalIntegrable} with Lebesgue measure.
+For $d\ge1$, $b\in\mathbb R^d$, $R>0$ the map $T(y)=b+Ry$ sends
+Borel sets to Borel sets and Lebesgue-measurable sets to
+Lebesgue-measurable sets. On either measure the set formula is
+$|T(A)|=R^d|A|$. For nonnegative measurable $h$, or
+Bochner integrable real or complex $h$ on $T(A)$, the substitution is
+$\int_A h(T(y))\,dy=R^{-d}\int_{T(A)}h(x)\,dx$.
+Proved in Lemma~\ref{st:xb-009:lebesgue-substitution}.
+\item[(B22)] If a family of open sets covers a compact subset of a
+topological space, a finite subfamily covers it by
+\mathlib{IsCompact.elim_finite_subcover}.
+For a connected subset $K$, the image under a function continuous
+on $K$ is connected by \mathlib{IsConnected.image}.
+A nonempty subset whose points can be joined in it by continuous
+paths is path-connected, hence connected by
+\mathlib{IsPathConnected.isConnected}.
+In a Hausdorff space, two limits of the same map along a nontrivial
+filter are equal by \mathlib{tendsto_nhds_unique}; this includes
+limits of sequences along the natural-number tail filter.
+A product of Hausdorff topological vector spaces over a common field
+has the product topology and pointwise operations. Its Hausdorff,
+topological additive group and continuous scalar action instances
+are \mathlib{Pi.t2Space}, \mathlib{Pi.isTopologicalAddGroup} and
+\mathlib{instContinuousSMulForall}. These structures restrict to a
+linear subspace with the subspace topology by
+\mathlib{instT2SpaceSubtype}, \mathlib{Submodule.isTopologicalAddGroup}
+and \mathlib{continuousSMul_induced} for the linear inclusion.
+\item[(B23)] Let $G$ be a real symmetric matrix indexed by a finite
+set with decidable equality. Symmetry is the Hermitian condition by \mathlib{Matrix.isHermitian_iff_isSymm},
+since conjugation over $\mathbb R$ is the identity.\newline
+\mathlib{Matrix.IsHermitian.eigenvectorBasis} gives an orthonormal basis
+of the real Euclidean coordinate space. Its eigenvector equations\newline
+are \mathlib{Matrix.IsHermitian.mulVec_eigenvectorBasis}.\newline
+\mathlib{Matrix.IsHermitian.det_eq_prod_eigenvalues} gives the determinant
+as the product of those eigenvalues. If $G$ is positive definite
+then each eigenvalue is positive by \mathlib{Matrix.PosDef.eigenvalues_pos}.
+In this case the determinant is nonzero, hence a unit by
+\mathlib{isUnit_iff_ne_zero}. By \mathlib{Matrix.nonsing_inv_mul},
+$G^{-1}G=I$. So for a basis vector $e$ with eigenvalue $a$,
+$e=G^{-1}(Ge)=aG^{-1}e$ and $G^{-1}e=a^{-1}e$.
+\item[(B24)] Let all spaces be normed over a common field.
+If $f:E\to F$ has Fr\'echet derivative $A$ at $x$ and $g:F\to G$
+has derivative $D$ at $f(x)$, then $g\circ f$ has derivative
+$D\circ A$ at $x$ by \mathlib{HasFDerivAt.comp}.
+If $B:E_1\to L(E_2,G)$ is a bounded linear map and
+$f_i:E\to E_i$ have derivatives $A_i$ at $x$, then
+$y\mapsto B(f_1(y))(f_2(y))$ has derivative
+\[
+ h\longmapsto B(A_1h)(f_2(x))+B(f_1(x))(A_2h).
+\]
+Mathlib: \mathlib{ContinuousLinearMap.hasFDerivAt_of_bilinear}.
+For maps given on open subsets these rules apply at interior points
+by arbitrary extension outside the domains and
+\mathlib{HasFDerivAt.congr_of_eventuallyEq} on a neighbourhood of
+each derivative point.
+\item[(B25)] For normed spaces $D,X,Y$ over a common field with $Y$
+Banach, let $e:D\to X$ be linear with dense range and $f:D\to Y$
+linear. Suppose $C\ge0$ and $\|f(x)\|\le C\|e(x)\|$ for all $x\in D$.
+The map $F=\mathlib{LinearMap.extendOfNorm}(f,e)$ belongs to $L(X,Y)$.
+By \mathlib{LinearMap.extendOfNorm_eq} it satisfies $F\circ e=f$,
+and \mathlib{LinearMap.extendOfNorm_unique} gives uniqueness among
+bounded linear maps agreeing with $f$ along $e$. For every $z\in X$,
+$\|Fz\|\le C\|z\|$ by \mathlib{LinearMap.norm_extendOfNorm_apply_le}.
+Then $\|F\|\le C$ by \mathlib{ContinuousLinearMap.opNorm_le_bound}
+using $C\ge0$ and this pointwise bound.
+\item[(B26)] Singletons have Lebesgue measure zero on $\mathbb R^d$
+for $d\ge1$. In Cartesian coordinates, the singleton $\{x\}$ is
+$\prod_{i=1}^d\{x_i\}$, so \mathlib{MeasureTheory.volume_pi_pi} for
+the finite product of $\sigma$-finite real Lebesgue measures
+gives volume $\prod_{i=1}^d|\{x_i\}|=0$ by
+\mathlib{Real.volume_singleton} and $d\ge1$.
+The Euclidean norm and Cartesian product presentations use the
+same volume via \mathlib{PiLp.volume_preserving_ofLp}.
+If using the completed measure, the value agrees by
+\mathlib{MeasureTheory.Measure.completion_apply}.
+\item[(B27)] For a complex family $(z_i)_{i\in I}$ with all finite
+sums of $|z_i|$ bounded by a real $M$, it is absolutely summable
+and $|\sum_i z_i|\le M$. The sum is the limit over finite subsets
+of $I$. Proved in Lemma~\ref{st:xb-009:absolute-sums}.
+\item[(B28)] For a Banach space $E$, $L(E,E)$ with the operator norm
+and composition is a complete normed ring by
+\mathlib{ContinuousLinearMap.toNormedRing} and
+\mathlib{ContinuousLinearMap.instCompleteSpace}.
+In a complete normed ring $S$,
+\mathlib{instHasSummableGeomSeriesOfCompleteSpace} supplies the
+geometric series instance. For $x\in S$ with $\|x\|<1$,
+$1-x$ is a unit by\newline \mathlib{IsUnit.one_sub_of_norm_lt_one}.
+\mathlib{hasSum_geom_series_inverse} sums $(x^n)_{n\ge0}$
+to the ring inverse of $1-x$, which is its two-sided
+inverse by \mathlib{Ring.inverse_unit} applied to the unit.
+The finite initial sums converge by \mathlib{HasSum.tendsto_sum_nat}.
+The norm of the sum is at most
+$\|1\|-1+(1-\|x\|)^{-1}$ by
+\mathlib{tsum_geometric_le_of_norm_lt_one}.
+For $S=L(E,E)$, $\|1\|\le1$ by \mathlib{ContinuousLinearMap.norm_id_le},
+including when $E=\{0\}$.
+\item[(B29)] Let $X,Y$ be normed spaces over a common complete
+nontrivially normed field, and $A\in L(X,Y)$. If $Q\in L(Y,X)$ and
+the underlying linear maps satisfy \mathlib{LinearMap.IsQuasiInverse}
+of $Q$ to $A$ (both $QA-I_X$ and $AQ-I_Y$ have finite-dimensional
+range), then $A$ satisfies \mathlib{ContinuousLinearMap.IsFredholm}
+by\newline \mathlib{ContinuousLinearMap.IsFredholm.of_isQuasiInverse}.
+If $X$ is complete and $A$ satisfies that predicate, then along
+the neighbourhood filter of $A$ for the operator norm, it holds
+eventually by \mathlib{ContinuousLinearMap.IsFredholm.eventually_nhds}
+and the algebraic indices of the underlying linear maps are
+eventually equal to that of $A$ by
+\mathlib{ContinuousLinearMap.IsFredholm.eventually_nhds_index_eq}.
+For Fredholm maps the algebraic index is the integer difference
+of the finite dimensions of the kernel and the quotient by the
+range, by \mathlib{LinearMap.index_eq_finrank_sub}.
+\item[(B30)] For $a,b\in\mathbb R^d$ with $a_i\le b_i$ for all $i$,
+the Cartesian box $\prod_i[a_i,b_i]$ has volume
+$\prod_i(b_i-a_i)$ by \mathlib{Real.volume_Icc_pi}, with the
+Euclidean measure identification of (B26).
+A bounded Borel set has finite volume and a nonempty open set
+has positive volume. These volume facts, including the box formula
+on the completion, are given in Lemma~\ref{st:xb-009:volume}.
+\end{enumerate}
+\end{remark}
+\uses{The mathlib declarations and lemmas identified in (B1)--(B30).}
+
+\begin{lemma}[H\"older in the real $L^p$ norm]\label{st:xb-009:holder}
+Let $(X,\mu)$ be a measure space, write $e_s(u)$ for the extended
+seminorm \mathlib{MeasureTheory.eLpNorm} of a function $u$ at
+exponent $s$ for $\mu$, and use
+$\|u\|_s=e_s(u).\mathrm{toReal}$ when $u$ represents a class in
+$L^s(\mu)$.
+\begin{enumerate}
+\item[(a)] Let $1\le p,q,r\le\infty$ with $p^{-1}+q^{-1}=r^{-1}$ and
+$\infty^{-1}=0$. For $f\in L^p(\mu;\mathbb K)$ and $g\in L^q(\mu;E)$, with $E$ a
+normed $\mathbb K$-space over $\mathbb K=\mathbb R$ or $\mathbb C$,
+the pointwise scalar product $fg$ belongs to $L^r(\mu;E)$ and
+$\|fg\|_r\le\|f\|_p\|g\|_q$. If $u\in L^p(\mu;U)$ and
+$v\in L^q(\mu;V)$ for normed real or complex spaces $U,V$, then
+$\|u(\cdot)\|\|v(\cdot)\|\in L^r(\mu;\mathbb R)$ with norm
+at most $\|u\|_p\|v\|_q$.
+\item[(b)] For nonnegative real $f,g\in L^2(\mu;\mathbb R)$,
+$fg$ is integrable and $\int fg\,d\mu\le\|f\|_2\|g\|_2$.
+\end{enumerate}
+\end{lemma}
+\uses{\newline
+\mathlib{ENNReal.holderTriple_iff};\newline
+\mathlib{MeasureTheory.Lp.memLp},\newline
+\mathlib{MeasureTheory.Lp.norm_def};\newline
+\mathlib{MeasureTheory.MemLp.smul},\newline
+\mathlib{MeasureTheory.MemLp.norm};\newline
+\mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm};\newline
+\mathlib{MeasureTheory.eLpNorm_norm};\newline
+\mathlib{ENNReal.mul_ne_top},\newline
+\mathlib{ENNReal.toReal_mono},\newline
+\mathlib{ENNReal.toReal_mul};\newline
+\mathlib{MeasureTheory.memLp_one_iff_integrable};\newline
+\mathlib{MeasureTheory.eLpNorm_one_eq_lintegral_enorm},\newline
+\mathlib{MeasureTheory.integral_norm_eq_lintegral_enorm};\newline
+\mathlib{MeasureTheory.integral_congr_ae}.}
+\begin{proof}
+(a) Choose the $L^p,L^q$ representatives; each satisfies the
+respective \mathlib{MeasureTheory.MemLp} by \mathlib{MeasureTheory.Lp.memLp}.
+This supplies a.e.\ strong measurability and $e_p(f),e_q(g)<\infty$.
+Changing either factor on a null set only changes the product
+on the union of the two null sets. The scalar action of $\mathbb K$
+on $E$ is a bounded action with zero, since
+$\|az\|=|a|\|z\|$ and $0z=0$. The reciprocal identity gives
+\mathlib{ENNReal.HolderTriple} by \mathlib{ENNReal.holderTriple_iff}.
+Apply \mathlib{MeasureTheory.MemLp.smul} with these data to get
+the asserted membership. Apply
+\mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm} with the same
+exponents and the a.e.\ strong measurability just verified to get
+$e_r(fg)\le e_p(f)e_q(g)$. The right side is finite by
+\mathlib{ENNReal.mul_ne_top}. Thus \mathlib{ENNReal.toReal_mono},
+\mathlib{ENNReal.toReal_mul} and \mathlib{MeasureTheory.Lp.norm_def}
+give the estimate in the real norms, including an exponent $\infty$.
+For the product of lengths, \mathlib{MeasureTheory.MemLp.norm}
+puts the lengths in the corresponding real $L^p,L^q$ spaces, and
+\mathlib{MeasureTheory.eLpNorm_norm} gives their unchanged seminorms
+using the a.e.\ strong measurability of $u,v$. Apply the scalar
+estimate with $\mathbb K=E=\mathbb R$ to those lengths.
+
+(b) Take $p=q=2$, $r=1$ in (a). Then
+\mathlib{MeasureTheory.memLp_one_iff_integrable} gives integrability.
+With $w=fg$, the $L^1$ norm convention and the two norm-integral
+declarations give
+\[
+ \|w\|_1
+ =e_1(w).\mathrm{toReal}
+ =\left(\int \|w\|_{\mathrm e}\,d\mu\right)_{\mathrm{toReal}}
+ =\int |w|\,d\mu
+ =\int fg\,d\mu .
+\]
+Here the second integral is nonnegative extended-valued,
+$\|w\|_{\mathrm e}$ is the extended norm, and the final equality
+uses $fg\ge0$ a.e.\ and \mathlib{MeasureTheory.integral_congr_ae}.
+The bound is the one from (a).
+\end{proof}
+
+\begin{lemma}[Dominated convergence in norm and finite-exponent tails]
+\label{st:xb-009:dominated-norm}
+Let $(X,\mu)$ be a measure space and $E$ a real or complex Banach space.
+\begin{enumerate}
+\item[(a)] Suppose $f_n:X\to E$ are a.e.\ strongly measurable,
+$f_n\to f:X\to E$ a.e., and $G:X\to\mathbb R$ is nonnegative a.e.,
+integrable and satisfies $\|f_n\|\le G$ a.e.\ for every $n\in\mathbb N$.
+Then $f,f_n$ are integrable and $\|f_n-f\|_1\to0$.
+\item[(b)] Let $1\le p<\infty$, let $f$ represent a class in
+$L^p(\mu;E)$, and let $A_n\subset X$ be measurable sets such
+that for a.e.\ $x$, $x\notin A_n$ for all sufficiently large $n$.
+Then $\|\mathbf1_{A_n}f\|_p\to0$. In particular, for either Borel
+or completed Lebesgue measure on $\mathbb R^d$, $d\ge1$,
+$\|\mathbf1_{\{|x|>R\}}f\|_p\to0$ as real $R\to\infty$.
+\end{enumerate}
+\end{lemma}
+\uses{\newline
+\mathlib{aestronglyMeasurable_of_tendsto_ae};\newline
+\mathlib{MeasureTheory.ae_all_iff};\newline
+\mathlib{MeasureTheory.Integrable.mono'},\newline
+\mathlib{MeasureTheory.Integrable.sub};\newline
+\mathlib{MeasureTheory.Integrable.aestronglyMeasurable};\newline
+\mathlib{MeasureTheory.memLp_one_iff_integrable};\newline
+\mathlib{MeasureTheory.AEStronglyMeasurable.norm},\newline
+\mathlib{MeasureTheory.AEStronglyMeasurable.indicator};\newline
+\mathlib{MeasureTheory.Integrable.smul};\newline
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence};\newline
+\mathlib{MeasureTheory.Lp.memLp},\newline
+\mathlib{MeasureTheory.Lp.norm_def};\newline
+\mathlib{MeasureTheory.eLpNorm_one_eq_lintegral_enorm},\newline
+\mathlib{MeasureTheory.integral_norm_eq_lintegral_enorm};\newline
+\mathlib{MeasureTheory.MemLp.integrable_norm_rpow},\newline
+\mathlib{MeasureTheory.integrable_norm_rpow_iff};\newline
+\mathlib{MeasureTheory.MemLp.eLpNorm_eq_integral_rpow_norm};\newline
+\mathlib{Real.continuousAt_rpow_const}.}
+\begin{proof}
+(a) Use the natural-number tail filter in
+\mathlib{aestronglyMeasurable_of_tendsto_ae}: it is nontrivial and
+countably generated, and the sequence has the required a.e.\
+limit in the norm topology. Hence $f$ is a.e.\ strongly measurable.
+By \mathlib{MeasureTheory.ae_all_iff}, the bounds hold simultaneously
+on a set of full measure. On its intersection with the convergence
+set, continuity of the norm yields
+$\|f\|=\lim_n\|f_n\|\le G$. The monotone majorant test
+\mathlib{MeasureTheory.Integrable.mono'} with $G$ gives integrability
+of $f,f_n$. Their differences are integrable by
+\mathlib{MeasureTheory.Integrable.sub} and hence represent $L^1$
+classes by \mathlib{MeasureTheory.memLp_one_iff_integrable}. The functions
+$H_n=\|f_n-f\|$ are a.e.\ strongly measurable by applying the
+norm to the a.e.\ strongly measurable differences, and
+$0\le H_n\le 2G$ a.e.\ by the triangle inequality.
+The majorant $2G$ is integrable by \mathlib{MeasureTheory.Integrable.smul}
+with the real constant $2$. On the convergence set $H_n\to0$. Apply
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}
+to the real-valued $H_n$ with majorant $2G$ and limit $0$.
+Because the integrals of $H_n$ equal $\|f_n-f\|_1$ by
+\mathlib{MeasureTheory.eLpNorm_one_eq_lintegral_enorm},\newline
+\mathlib{MeasureTheory.integral_norm_eq_lintegral_enorm} and
+\mathlib{MeasureTheory.Lp.norm_def}, this gives the conclusion.
+
+(b) By \mathlib{MeasureTheory.MemLp.integrable_norm_rpow} with
+$p\ne0,\infty$, $H=\|f\|^p$ is integrable. Each
+$H_n=\mathbf1_{A_n}H$ is a.e.\ strongly measurable because $A_n$
+is measurable and $H$ is a.e.\ strongly measurable by integrability.
+Also $0\le H_n\le H$ and $H_n\to0$ a.e.\ by the hypothesis on $A_n$.
+Part (a) for target $\mathbb R$ gives $\int H_n\,d\mu\to0$.
+The function $\mathbf1_{A_n}f$ is a.e.\ strongly measurable and
+its norm to the $p$ power is $H_n$, since $p>0$. It is therefore in
+$L^p$ by \mathlib{MeasureTheory.integrable_norm_rpow_iff}. By
+\mathlib{MeasureTheory.MemLp.eLpNorm_eq_integral_rpow_norm}
+and the real $L^p$ norm convention,
+\[
+ \|\mathbf1_{A_n}f\|_p=\left(\int H_n\,d\mu\right)^{1/p}\longrightarrow0.
+\]
+Use continuity of $t\mapsto t^{1/p}$ at zero for $1/p>0$
+(\mathlib{Real.continuousAt_rpow_const}). For the Lebesgue tail
+take $A_n=\{|x|>n\}$, which are Borel and eventually omit every
+fixed point. For $R\ge n$, $\mathbf1_{\{|x|>R\}}\le\mathbf1_{A_n}$,
+so the $p$-power integral at radius $R$ is at most that at $n$.
+\end{proof}
+
+\begin{lemma}[Fubini on a completed product]\label{st:xb-009:completed-fubini}
+Let $(X,\mu),(Y,\nu)$ be $\sigma$-finite measure spaces, let
+$\tau=\mu\otimes\nu$ and let $\bar\tau,\bar\mu,\bar\nu$ denote the
+respective completions. Let $E$ be a separable real Banach space.
+If $F:X\times Y\to E$ is measurable and integrable for $\bar\tau$,
+then it has a product-measurable representative $F_0$ integrable
+for $\tau$. For $\mu$-a.e.\ $x$, $F(x,\cdot)$ is measurable and
+integrable for $\bar\nu$, and its integral is the $\nu$-integral
+of $F_0(x,\cdot)$. For $\nu$-a.e.\ $y$, $F(\cdot,y)$ is measurable
+and integrable for $\bar\mu$ and its integral is the $\mu$-integral
+of $F_0(\cdot,y)$. Both iterated integrals with the completed factors
+equal the $\bar\tau$-integral of $F$, with each inner integral
+understood as the a.e.\ class of the stated representative.
+\end{lemma}
+\uses{\newline
+Lemma~\ref{st:fm004-1:product-volume} (representatives);\newline
+\mathlib{MeasureTheory.Measure.completion_apply},\newline
+\mathlib{MeasureTheory.Measure.map_apply};\newline
+\mathlib{MeasureTheory.NullMeasurableSet.exists_measurable_superset_ae_eq};\newline
+\mathlib{MeasureTheory.measure_congr};\newline
+\mathlib{MeasureTheory.integrable_map_measure},\newline
+\mathlib{MeasureTheory.integral_map};\newline
+\mathlib{Measurable.stronglyMeasurable},\newline
+\mathlib{MeasureTheory.integral_congr_ae};\newline
+\mathlib{MeasureTheory.Integrable.congr},\newline
+\mathlib{MeasureTheory.Measure.prod_apply},\newline
+\mathlib{MeasureTheory.Measure.prod_apply_symm};\newline
+\mathlib{measurable_measure_prodMk_left}, \mathlib{measurable_measure_prodMk_right};\newline
+\mathlib{MeasureTheory.lintegral_eq_zero_iff};\newline
+\mathlib{MeasureTheory.Integrable.prod_right_ae},\newline
+\mathlib{MeasureTheory.Integrable.prod_left_ae};\newline
+\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_right'},\newline
+\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_left'};\newline
+\mathlib{MeasureTheory.integral_prod},\newline
+\mathlib{MeasureTheory.integral_prod_symm}.}
+\begin{proof}
+For each of $\rho=\tau,\mu,\nu$, the identity from the completed to
+the original measurable space is measurable by inclusion of the
+sigma-algebras. Its pushforward is $\rho$, since on every original
+measurable set the identity has the same preimage and the same
+measure by \mathlib{MeasureTheory.Measure.map_apply} and
+\mathlib{MeasureTheory.Measure.completion_apply}. Thus a function
+measurable for the original measure, with values in $E$, is strongly
+measurable by \mathlib{Measurable.stronglyMeasurable} (the norm
+topology is second-countable since $E$ is separable). Its two
+integrability predicates and integrals agree by
+\mathlib{MeasureTheory.integrable_map_measure} and
+\mathlib{MeasureTheory.integral_map} for this identity map.
+
+By Lemma~\ref{st:fm004-1:product-volume}, applied to $\tau$ and $E$,
+choose the stated representative $F_0$. By a.e.\ equality for
+$\bar\tau$, integrability and the integral are preserved when
+$F$ is replaced by $F_0$. The identity argument gives those
+same conclusions for $F_0$ with $\tau$.
+
+The discrepancy of the two functions is a $\bar\tau$-null set.\newline
+By \mathlib{MeasureTheory.NullMeasurableSet.exists_measurable_superset_ae_eq}
+for $\tau$, take a product-measurable superset $N$ agreeing with
+the discrepancy $\tau$-a.e. By \mathlib{MeasureTheory.measure_congr},
+$\tau(N)$ equals the discrepancy's $\tau$-measure, which is zero by
+\mathlib{MeasureTheory.Measure.completion_apply}.
+Write $N_x=\{y:(x,y)\in N\}$ and
+$N^y=\{x:(x,y)\in N\}$. By \mathlib{MeasureTheory.Measure.prod_apply}
+and \mathlib{MeasureTheory.Measure.prod_apply_symm},
+\[
+  \int_X\nu(N_x)\,d\mu(x)=0,\qquad
+  \int_Y\mu(N^y)\,d\nu(y)=0
+\]
+as nonnegative integrals. The section measure functions are
+measurable by\newline
+\mathlib{measurable_measure_prodMk_left} and
+\mathlib{measurable_measure_prodMk_right} with measurable $N$
+and the respective s-finite inner measures, and
+\mathlib{MeasureTheory.lintegral_eq_zero_iff} gives
+$\nu(N_x)=0$ for $\mu$-a.e.\ $x$ and $\mu(N^y)=0$ for $\nu$-a.e.\ $y$.
+On these respective full-measure sets, each section of $F$
+differs from the section of $F_0$ only on a subset of a measurable
+null set, so preimages of Borel sets are measurable in the
+respective completed factor. The integrability of the sections of
+$F_0$ a.e.\ in each order follows from its product integrability
+by \mathlib{MeasureTheory.Integrable.prod_right_ae} and
+\mathlib{MeasureTheory.Integrable.prod_left_ae}. Intersect these
+full-measure sets with the ones for null sections of $N$. The
+factor identity arguments and a.e.\ congruence now give the
+section integral equalities. The section integrals of $F_0$ are
+strongly measurable by
+\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_right'}
+and \mathlib{MeasureTheory.StronglyMeasurable.integral_prod_left'},
+since $F_0$ is strongly measurable and both measures are s-finite.
+Thus applying \mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm} to $F_0$, followed by
+the outer factor identity arguments, proves the final equalities.
+\end{proof}
+
+\begin{lemma}[Affine Lebesgue substitution]\label{st:xb-009:lebesgue-substitution}
+Let $d\ge1$, $b\in\mathbb R^d$, $R>0$ and $T(y)=b+Ry$.
+Choose either Borel or completed Lebesgue measure on $\mathbb R^d$.
+If $A$ is measurable, so is $T(A)$ and $|T(A)|=R^d|A|$,
+where $|\cdot|$ denotes extended nonnegative volume.
+For nonnegative measurable $h:T(A)\to[0,\infty]$, or Bochner integrable
+real or complex $h$ on $T(A)$, one has
+\[
+ \int_A h(T(y))\,dy=R^{-d}\int_{T(A)} h(x)\,dx .
+\]
+For an integrable $h$ the pullback is integrable on $A$.
+\end{lemma}
+\uses{Lemma~\ref{st:xb-012:affine-volume} (restricted pushforward and
+nonnegative substitution);\newline
+\mathlib{MeasureTheory.Integrable.smul_measure},
+\mathlib{MeasureTheory.Integrable.aestronglyMeasurable};\newline
+\mathlib{MeasureTheory.integrable_map_measure},
+\mathlib{MeasureTheory.integral_map};\newline
+\mathlib{MeasureTheory.integral_smul_measure}.}
+\begin{proof}
+Write $m$ for the chosen measure and $B=T(A)$.
+Apply Lemma~\ref{st:xb-012:affine-volume} with this $m$ and scale $r=R$.
+It gives measurability of $T$, the volume formula, the nonnegative
+substitution and the restricted pushforward $T_*(m|_A)=c(m|_B)$,
+where $c=\operatorname{ofReal}(R^{-d})<\infty$ since $R>0$.
+
+For an integrable real or complex $h$, use its zero extension from
+$B$ in the ambient restricted measure $m|_B$. Apply
+\mathlib{MeasureTheory.Integrable.smul_measure} since $c$ is finite.
+This gives integrability for $T_*(m|_A)$ by the pushforward identity,
+and thus a.e.\ strong measurability for that measure.
+\mathlib{MeasureTheory.integrable_map_measure} with measurable $T$
+now gives integrability of $h\circ T$ for $m|_A$.
+\mathlib{MeasureTheory.integral_map} and
+\mathlib{MeasureTheory.integral_smul_measure} give
+\[
+ \int_A h\circ T\,dm
+ =\int h\,d(T_*(m|_A))
+ =\int h\,d(c(m|_B))
+ =R^{-d}\int_B h\,dm .
+\]
+The real scalar multiplier is $c.\mathrm{toReal}=R^{-d}$.
+\end{proof}
+
+\begin{lemma}[Absolute sums from bounds on finite subsets]
+\label{st:xb-009:absolute-sums}
+Let $I$ be a set, $z:I\to\mathbb C$ and $M\in\mathbb R$.
+If $\sum_{i\in J}|z_i|\le M$ for every finite subset $J\subset I$,
+then $\sum_i|z_i|$ and $\sum_i z_i$ exist as limits of finite sums
+over $I$, and $|\sum_i z_i|\le M$.
+\end{lemma}
+\uses{\newline
+\mathlib{summable_of_sum_le},\newline
+\mathlib{Summable.of_norm};\newline
+\mathlib{norm_tsum_le_tsum_norm},\newline
+\mathlib{Summable.tsum_le_of_sum_le}.}
+\begin{proof}
+Apply \mathlib{summable_of_sum_le} to the nonnegative real
+family $|z_i|$ and its assumed bound $M$. Then
+\mathlib{Summable.of_norm} gives summability of $z$ because
+$\mathbb C$ is complete. Using the established summability of
+$|z_i|$ for both inequalities yields
+\[
+  \left|\sum_i z_i\right|
+   \le \sum_i |z_i|
+   \le M
+\]
+by \mathlib{norm_tsum_le_tsum_norm} and
+\mathlib{Summable.tsum_le_of_sum_le}, respectively.
+\end{proof}
+
+\begin{lemma}[Coordinate boxes and volume]\label{st:xb-009:volume}
+Let $d\ge1$ and use either Borel or completed Lebesgue measure
+on $\mathbb R^d$ with the Euclidean norm. For $a,b\in\mathbb R^d$
+with $a_i\le b_i$ for each $i$, the volume of the closed box
+$\prod_i[a_i,b_i]$ is $\prod_i(b_i-a_i)$, as a finite value.
+Every bounded Borel set has finite volume and every nonempty
+open set has positive volume.
+\end{lemma}
+\uses{\newline
+\mathlib{PiLp.volume_preserving_ofLp} (Cartesian coordinates);\newline
+\mathlib{MeasureTheory.Measure.map_apply};\newline
+\mathlib{Real.volume_Icc_pi};\newline
+\mathlib{MeasureTheory.Measure.completion_apply};\newline
+\mathlib{MeasureTheory.measure_mono}.}
+\begin{proof}
+The coordinate map from the Euclidean norm space to the
+Cartesian product of $d$ real lines pushes Borel volume to
+product volume by \mathlib{PiLp.volume_preserving_ofLp}. The
+Euclidean box is the preimage of the product box, which is Borel.
+Thus by \mathlib{MeasureTheory.Measure.map_apply} its volume is
+the product-box volume, $\prod_i(b_i-a_i)$ by
+\mathlib{Real.volume_Icc_pi}. Each factor is finite and nonnegative.
+\mathlib{MeasureTheory.Measure.completion_apply} gives the same
+value for completed volume.
+
+For a bounded Borel set choose $M>0$ with $\|x\|\le M$ on it.
+Each $|x_i|\le\|x\|$, so the set lies in $[-M,M]^d$ of volume
+$(2M)^d$. Measure monotonicity gives finiteness, including for
+the empty set. For a nonempty open set $U$, take $x\in U$ and
+$r>0$ with $B(x,r)\subset U$. Put $\delta=r/(2\sqrt d)>0$.
+If $|y_i-x_i|\le\delta$ for each $i$, then
+$\|y-x\|^2=\sum_i|y_i-x_i|^2\le d\delta^2=r^2/4$, so the
+corresponding closed box is contained in $U$. Its volume is
+$(2\delta)^d>0$, and monotonicity gives $|U|>0$.
+\end{proof}
+
+\begin{lemma}[Compactness conventions agree]\label{st:fm009-1:compact-bridge}
+Let $\mathbb K\in\{\mathbb R,\mathbb C\}$, let $E,F$ be normed spaces
+over $\mathbb K$, and let $K\in L(E,F)$. Then compactness in
+Definition~\ref{st:operator-a:conventions}(4) is equivalent to property
+(N) of Remark~\ref{st:operator-a:background}(B10), that is,
+\mathlib{IsCompactOperator} applied to the underlying function $K:E\to F$.
+\end{lemma}
+\uses{Definition~\ref{st:operator-a:conventions}(1), (4)
+(operator and sequential compactness);
+Remark~\ref{st:operator-a:background}, (B10), (B17)
+(compact ball images and compact subsequences);
+\mathlib{IsCompactOperator}; \mathlib{Metric.mem_closure_iff}.}
+\begin{proof}
+In \mathlib{IsCompactOperator}, the input is the underlying function
+of $K$ and the witness is a compact set $D\subset F$ with
+$K^{-1}(D)$ a neighbourhood of zero in $E$. This is (N) of (B10).
+
+Suppose $K$ has (N). For any sequence $(x_n)$ in $E$ with
+$\|x_n\|\le b$ for all $n$, $b\ge0$, use (B10) with radius $b+1$.
+It gives a compact subset of $F$ containing every $Kx_n$.
+Apply (B17) in $F$ to this set and sequence to obtain the
+subsequence of Definition~\ref{st:operator-a:conventions}(4).
+
+Conversely, assume that sequential property. Set
+$D=\overline{K(\{x\in E:\|x\|\le1\})}$ in $F$, and take a sequence
+$(y_n)$ in $D$. By \mathlib{Metric.mem_closure_iff} with radius
+$1/(n+1)>0$, choose $x_n\in E$ for each $n$ such that
+$\|x_n\|\le1$ and $\|Kx_n-y_n\|<1/(n+1)$. The assumed property
+applies to $(x_n)$, giving a strictly increasing
+$\sigma:\mathbb N\to\mathbb N$ and a limit $z\in F$ of
+$Kx_{\sigma(n)}$. These image points belong to $D$, so $z\in D$ by
+closedness. Since $\sigma(n)\ge n$, the estimate
+\[
+ \|y_{\sigma(n)}-z\|\le (\sigma(n)+1)^{-1}+\|Kx_{\sigma(n)}-z\|
+\]
+gives convergence to $z$. This proves compactness of $D$ by (B17).
+Its preimage contains the open unit ball of $E$, so this $D$
+witnesses (N).
+\end{proof}
+
+\subsection{Kernel estimates with the actual measures}
+
+\begin{lemma}[Closure properties of compact operators]\label{st:operator-a:compact}
+Let $E,F,Z,W$ be normed spaces over the same field
+$\mathbb K\in\{\mathbb R,\mathbb C\}$.
+\begin{enumerate}
+\item[(i)] Every $K\in L(E,F)$ of finite rank is compact.
+\item[(ii)] If $K,K'\in L(E,F)$ are compact and $\alpha\in\mathbb K$, then $K+K'$ and $\alpha K$ are compact.
+\item[(iii)] If $K\in L(E,F)$ is compact, $B\in L(Z,E)$ and $B'\in L(F,W)$, then $KB\in L(Z,F)$ and $B'K\in L(E,W)$ are compact. In particular the restriction of $K$ to a linear subspace $E_0\subset E$ (with the norm of $E$) is compact.
+\item[(iv)] If $F$ is complete, $K_n\in L(E,F)$ are compact and $K\in L(E,F)$ satisfies $\|K_n-K\|\to0$, then $K$ is compact.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:operator-a:conventions}(1), (4)
+(operator norm and finite rank);
+Lemma~\ref{st:fm009-1:compact-bridge} (property (N));
+Remark~\ref{st:operator-a:background}, (B10), (B16).}
+\begin{proof}
+(i) If $K$ has finite rank, the image of the unit ball is contained
+in the closed ball of radius $\|K\|$ in $\operatorname{ran}K$. That
+ball is compact by (B16), and so is its image under the inclusion
+into $F$. Its preimage under $K$ contains the open unit ball, so
+$K$ has (N) and the bridge gives compactness.
+
+(ii) Apply the bridge to $K,K'$, then (B10) to their sum and to the
+scalar multiple of $K$. Apply the bridge in reverse to these maps.
+
+(iii) Use the bridge on $K:E\to F$, and then (B10) with the bounded
+$B:Z\to E$ and $B':F\to W$. Apply the bridge to $KB:Z\to F$ and
+$B'K:E\to W$. For a restriction take $Z=E_0$ with the inherited
+norm and $B$ the inclusion, so $\|Bx\|_E=\|x\|_{E_0}$.
+
+(iv) Apply the bridge to every $K_n$. The limit $K$ has (N) by
+(B10) because $F$ is complete. Apply the bridge to $K$.
+\end{proof}
+
+\begin{theorem}[Weighted Schur estimate]\label{sc:operator:schur}
+Let $(X,\mathcal A,\mu),(Y,\mathcal B,\nu)$ be $\sigma$-finite
+measure spaces, $K:X\times Y\to\mathbb C$ a kernel, and $w_X,w_Y$
+weights on $X,Y$ in the sense of
+Definition~\ref{st:operator-a:conventions}(3). Assume
+$0<w_X<\infty$ $\mu$-a.e.\ and $0<w_Y<\infty$ $\nu$-a.e.
+Let $0\le A,B<\infty$ and
+\begin{align*}
+ \int_Y|K(x,y)|\,w_Y(y)\,d\nu(y)&\le A\,w_X(x)&&\text{for $\mu$-a.e. }x\in X,\\
+ \int_X|K(x,y)|\,w_X(x)\,d\mu(x)&\le B\,w_Y(y)&&\text{for $\nu$-a.e. }y\in Y.
+\end{align*}
+For every class $f\in L^2(Y,\nu;\mathbb C)$ and every
+$\mathcal B$-measurable representative $f_0:Y\to\mathbb C$ of $f$:
+\begin{enumerate}
+\item[(i)] $G_f(x):=\int_Y|K(x,y)f_0(y)|\,d\nu(y)<\infty$ for
+$\mu$-a.e.\ $x$, and $\int_XG_f^2\,d\mu\le AB\,\|f\|_{L^2(Y)}^2$.
+\item[(ii)] Set $Tf(x):=\int_YK(x,y)f_0(y)\,d\nu(y)$ where
+$G_f(x)<\infty$ and $Tf(x):=0$ elsewhere. This function is
+$\mathcal A$-measurable and its class in $L^2(X,\mu;\mathbb C)$
+is independent of the choice of $f_0$.
+\item[(iii)] The induced map $T:L^2(Y,\nu;\mathbb C)\to L^2(X,\mu;\mathbb C)$
+is linear and $\|Tf\|_{L^2(X)}\le\sqrt{AB}\,\|f\|_{L^2(Y)}$.
+\end{enumerate}
+\end{theorem}
+\uses{Definition~\ref{st:operator-a:conventions}(3) (kernel, weights and
+representatives); Remark~\ref{st:operator-a:background}, (B3) (real
+nonnegative factors), (B4) (Tonelli) and (B15) (section integrals);
+\mathlib{Measurable.ennreal_toReal} (finite weights);
+\mathlib{Mathlib.MeasureTheory.Integral.Bochner.Basic}
+(linearity, a.e.\ equality, norm bound).}
+\begin{proof}
+Step 1. Replace each weight by one on the measurable null set
+where it is zero or infinite. The row integral is unchanged at
+every $x$ because the replacement of $w_Y$ is on a $\nu$-null set.
+The column integral is unchanged at every $y$ because the
+replacement of $w_X$ is on a $\mu$-null set. The right-hand sides
+agree with the original ones off the respective null sets, so
+the inequalities still hold almost everywhere. Use the same symbols
+for the real values of the resulting finite positive weights, measurable
+by \mathlib{Measurable.ennreal_toReal}. In nonnegative integrals we
+embed their values in $[0,\infty]$. Both measures are s-finite by (B4)
+since they are $\sigma$-finite.
+Define the measurable nonnegative extended-real function
+$ I(x)=\int_Y |K(x,y)|\,|f_0(y)|^2/w_Y(y)\,d\nu(y)$.
+By (B4) and the column hypothesis,
+\begin{align*}
+ \int_X w_X(x)I(x)\,d\mu(x)
+ &=\int_Y\frac{|f_0(y)|^2}{w_Y(y)}
+       \left(\int_X |K(x,y)|w_X(x)\,d\mu(x)\right)d\nu(y)\\
+ &\le B\|f\|_2^2 .
+\end{align*}
+Here the integrand before taking sections is nonnegative and
+product-measurable. Positivity of $w_X$ gives $I(x)<\infty$ a.e.
+
+Step 2. Fix $x$ with $I(x)<\infty$ satisfying the row hypothesis.
+The section $K(x,\cdot)$ is measurable, so the two functions
+\[
+ g_1(y)=\sqrt{|K(x,y)|w_Y(y)},\qquad
+ g_2(y)=\sqrt{|K(x,y)|/w_Y(y)}\,|f_0(y)|
+\]
+are measurable and real nonnegative. They are in $L^2(\nu;\mathbb R)$
+since $\int g_1^2\,d\nu\le Aw_X(x)<\infty$ and
+$\int g_2^2\,d\nu=I(x)<\infty$. As $w_Y>0$, their product is
+$|K(x,\cdot)f_0|$. By (B3) it is integrable and
+\[
+ G_f(x)^2=\left(\int_Yg_1g_2\,d\nu\right)^2
+ \le\|g_1\|_2^2\|g_2\|_2^2\le Aw_X(x)I(x).
+\]
+Measurability of $G_f$ is (B4). Integrating the inequality on this
+full-measure set and applying Step 1 gives (i), including $A=0$
+or $B=0$.
+
+Step 3. Apply (B15) with target $\mathbb C$ viewed over $\mathbb R$
+to the product-measurable function $K(x,y)f_0(y)$. Each section is
+strongly measurable and its extended norm integral is $G_f(x)$.
+The section is therefore Bochner integrable exactly where
+$G_f(x)<\infty$, and (B15) gives zero elsewhere and measurability of $Tf$.
+For another measurable representative, the two products agree
+$\nu$-a.e.\ for every $x$, and hence have the same absolute integral
+and the same value of $Tf$. For classes $f,g$ and $\alpha\in\mathbb C$,
+use $f_0+\alpha g_0$ as the representative of $f+\alpha g$. Outside
+the two exceptional sets in (i) for $f,g$, both sections and their
+linear combination are integrable. Linearity of integration gives
+$T(f+\alpha g)=Tf+\alpha Tg$ there. Finally $|Tf|\le G_f$, so (i)
+gives the claimed $L^2$ bound.
+\end{proof}
+
+\begin{corollary}[Discrete Schur estimate]\label{st:operator-a:discrete-schur}
+Let $I,J$ be sets. Sum nonnegative terms over any index set by taking the supremum of its finite partial sums in $[0,\infty]$. Let $k_{ab}\in[0,\infty)$ ($a\in I$, $b\in J$) and $0\le A,B<\infty$ with
+\[
+ \sum_{b\in J}k_{ab}\le A\quad(a\in I),\qquad\sum_{a\in I}k_{ab}\le B\quad(b\in J).
+\]
+Let $s=(s_a)_{a\in I}$, $t=(t_b)_{b\in J}$ with $s_a,t_b\ge0$, $\|s\|_{\ell^2}^2=\sum_as_a^2<\infty$, $\|t\|_{\ell^2}^2=\sum_bt_b^2<\infty$. Then
+\begin{equation}
+ \sum_{a,b}k_{ab}s_at_b
+          \leq\sqrt{AB}\|s\|_{\ell^2}\|t\|_{\ell^2}
+ \quad(s_a,t_b\geq0).
+ \label{sc:operator:matrix-schur}
+\end{equation}
+If $q_{ab}\in\mathbb C$ satisfy $|q_{ab}|\le k_{ab}s_at_b$ for all $a,b$, then $(q_{ab})$ is absolutely summable and $|\sum_{a,b}q_{ab}|\le\sqrt{AB}\|s\|_{\ell^2}\|t\|_{\ell^2}$.
+\end{corollary}
+\uses{Remark~\ref{st:operator-a:background}, (B3) on finite counting
+measure and (B27) for absolute summability;\newline
+\mathlib{MeasureTheory.integral_count} (finite sums).}
+\begin{proof}
+Let $I_0\subset I$, $J_0\subset J$ be finite. Give $I_0\times J_0$
+the power set $\sigma$-algebra and counting measure. The functions
+$k_{ab}^{1/2}s_a$ and $k_{ab}^{1/2}t_b$ are measurable, real
+nonnegative and bounded on this finite measure space, hence in
+$L^2$. Apply (B3) to them, write the integrals as finite sums by
+\mathlib{MeasureTheory.integral_count}, and use the row and column
+bounds to obtain
+\begin{align*}
+ \sum_{a\in I_0,\,b\in J_0}k_{ab}s_at_b
+ &\le \Bigl(\sum_{a\in I_0}s_a^2\sum_{b\in J_0}k_{ab}\Bigr)^{1/2}
+       \Bigl(\sum_{b\in J_0}t_b^2\sum_{a\in I_0}k_{ab}\Bigr)^{1/2}\\
+ &\le \sqrt{AB}\,\|s\|_{\ell^2}\|t\|_{\ell^2}.
+\end{align*}
+For any finite subset of $I\times J$, take its two coordinate
+projections for $I_0,J_0$. Nonnegativity bounds its sum by the
+rectangle sum, so the supremum gives \eqref{sc:operator:matrix-schur}.
+For the last assertion, each finite sum of $|q_{ab}|$ is at most
+the corresponding sum of $k_{ab}s_at_b$. Thus the supremum of the
+finite sums of $|q_{ab}|$ is at most the finite right-hand side of
+\eqref{sc:operator:matrix-schur}. Apply (B27) to the complex family
+indexed by $I\times J$ to obtain absolute summability and the bound
+for $|\sum q_{ab}|$.
+\end{proof}
+
+\begin{theorem}[Square-integrable kernels]\label{sc:operator:hs}
+Let $(X,\mathcal A,\mu),(Y,\mathcal B,\nu)$ be $\sigma$-finite
+measure spaces and $K\in L^2(X\times Y,\mu\otimes\nu)$, with a
+product-measurable representative as in
+Definition~\ref{st:operator-a:conventions}(3).
+\begin{enumerate}
+\item[(i)] For $\mu$-a.e.\ $x$, $K(x,\cdot)\in L^2(Y,\nu)$. For $f\in L^2(Y,\nu)$ and $\mu$-a.e.\ $x$ the integral $T_Kf(x)=\int_YK(x,y)f(y)\,d\nu(y)$ converges absolutely; $T_Kf$ (set $0$ elsewhere) is measurable; $T_K:L^2(Y,\nu)\to L^2(X,\mu)$ is linear and
+\[
+ \|T_K\|_{L^2(Y)\to L^2(X)}\le\|K\|_{L^2(X\times Y)}.
+\]
+$T_K$ depends only on the class of $K$, and $T_{K+\alpha K'}=T_K+\alpha T_{K'}$ for $K'\in L^2(X\times Y)$, $\alpha\in\mathbb C$.
+\item[(ii)] If $K_n\to K$ in $L^2(X\times Y,\mu\otimes\nu)$, then $\|T_{K_n}-T_K\|\to0$.
+\item[(iii)] The finite linear combinations of indicators $1_{E\times F}$ with $E\subset X$, $F\subset Y$ measurable, $\mu(E)<\infty$, $\nu(F)<\infty$, are dense in $L^2(X\times Y,\mu\otimes\nu)$.
+\item[(iv)] $T_K$ is an operator-norm limit of finite-rank operators in $L(L^2(Y),L^2(X))$, and $T_K$ is compact.
+\end{enumerate}
+\end{theorem}
+\uses{Remark~\ref{st:operator-a:background}, (B1)--(B6), (B14), (B15);
+Definition~\ref{st:operator-a:conventions}(3) (representatives);
+Lemma~\ref{st:operator-a:compact}(i), (iv) (finite rank and norm limits);\newline
+\mathlib{MeasureTheory.L2.innerProductSpace},
+\mathlib{MeasureTheory.L2.inner_def};\newline
+\mathlib{MeasureTheory.integrable_norm_iff} (absolute integrability);\newline
+\mathlib{Mathlib.MeasureTheory.Integral.Bochner.Basic} (integral rules).}
+\begin{proof}
+(i) Use a measurable representative for $f$ as in
+Definition~\ref{st:operator-a:conventions}(3). Both measures are
+s-finite by (B4). In this proof, for measurable complex functions,
+(B15) gives strong measurability, so integrability is equivalent
+to integrability of the absolute value by
+\mathlib{MeasureTheory.integrable_norm_iff}.
+By (B4), $\int_X\int_Y|K(x,y)|^2\,d\nu\,d\mu=\|K\|_2^2<\infty$,
+so $k(x):=(\int_Y|K(x,y)|^2\,d\nu(y))^{1/2}<\infty$ for
+$\mu$-a.e.\ $x$. For such $x$ the row is measurable and square
+integrable. Its absolute value and $|f|$ are nonnegative real
+$L^2(\nu)$ functions of norms $k(x)$ and $\|f\|_2$ respectively.
+Thus (B3) gives integrability of their product and
+\[
+ \int_Y|K(x,y)f(y)|\,d\nu(y)\le k(x)\,\|f\|_{L^2(Y)} .
+\]
+The product $(x,y)\mapsto K(x,y)f(y)$ is product-measurable, so (B15) gives
+measurability of $T_Kf$. The bound
+$|T_Kf(x)|^2\le k(x)^2\|f\|_2^2$ holds on the full-measure set
+where $k$ is finite, and integration gives
+$\|T_Kf\|_2^2\le\|K\|_2^2\|f\|_2^2$. If $K=K'$ $\mu\otimes\nu$-a.e.,
+(B4) applied to $|K-K'|$ gives zero inner integral for $\mu$-a.e.\
+$x$. Thus $K(x,\cdot)=K'(x,\cdot)$ $\nu$-a.e.\ for these $x$, so
+$T_Kf=T_{K'}f$ $\mu$-a.e. Changing the measurable representative
+of $f$ preserves each section integral by a.e. equality in $Y$.
+For two input functions use the common full-measure set of
+square-integrable rows of $K$. For two kernels use the intersection
+of their full-measure sets of square-integrable rows, where each
+linear combination is also in $L^2(Y)$. On these sets all integrals
+are absolutely convergent, and linearity of the integral gives the
+two asserted linearities.
+
+(ii) By (i), $\|T_{K_n}-T_K\|=\|T_{K_n-K}\|\le\|K_n-K\|_{L^2(X\times Y)}\to0$.
+
+(iii) Step 1 ($\mu(X),\nu(Y)<\infty$). Applying (B4) to the constant
+$1$ gives $(\mu\otimes\nu)(X\times Y)=\mu(X)\nu(Y)<\infty$. Thus $1$
+and all measurable rectangle indicators belong to $L^2(\mu\otimes\nu)$.
+This $L^2$ is a Hilbert space by (B1) and
+\mathlib{MeasureTheory.L2.innerProductSpace}. Let $V$ be the closed
+linear span of the rectangle indicators and let $g\in V^\perp$,
+represented by a product-measurable function. By (B3) on the real
+nonnegative $L^2$ functions $|g|$ and $1$,
+$\int|g|\,d(\mu\otimes\nu)\le\|g\|_2(\mu(X)\nu(Y))^{1/2}<\infty$,
+so $g$ is integrable.
+For every measurable rectangle $Q=E\times F$,
+$\langle1_Q,g\rangle=0$. By \mathlib{MeasureTheory.L2.inner_def}
+in the linear-first convention, this inner product is the conjugate
+of $\int_Qg\,d(\mu\otimes\nu)$, which therefore vanishes. Let
+\[
+ \mathcal D=\Bigl\{D\in\mathcal A\otimes\mathcal B:\int_Dg\,d(\mu\otimes\nu)=0\Bigr\}.
+\]
+Then $\emptyset$ and every rectangle belong to $\mathcal D$.
+For $D\in\mathcal D$, $\int_{D^c}g=\int_{X\times Y}g-\int_Dg=0$
+since $X\times Y$ is a rectangle. For pairwise disjoint
+$D_i\in\mathcal D$, the measurable sums $\sum_{i\le n}1_{D_i}g$
+converge pointwise to $1_{\bigcup_i D_i}g$ and have absolute value
+at most $|g|$. By (B14),
+$\int_{\bigcup_i D_i}g=\lim_n\sum_{i\le n}\int_{D_i}g=0$.
+Rectangles are closed under intersections by the componentwise
+intersection formula and generate $\mathcal A\otimes\mathcal B$
+by (B6). Thus (B5) gives $\mathcal D=\mathcal A\otimes\mathcal B$.
+The integrable $g$ has zero integral on every measurable
+finite-measure set, hence is zero a.e.\ by (B15).
+Now $V^\perp=\{0\}$ and $V$ is closed in the Hilbert space above.
+By (B2), $V$ is complete and $K-\Pi_VK\in V^\perp$ for every $K$,
+so $K=\Pi_VK\in V$.
+
+Step 2 ($\sigma$-finite case). Take increasing measurable finite-measure
+exhaustions $X_n\uparrow X$, $Y_n\uparrow Y$ by taking successive finite
+unions of the two covers for $\sigma$-finiteness. Put $Z_n=X_n\times Y_n$.
+The measurable functions $|K|^2 1_{Z_n^c}$ tend to zero pointwise
+and are dominated by the integrable $|K|^2$, so (B14) gives
+$\|K-K1_{Z_n}\|_2\to0$. Given $\eta>0$, fix $n$ with this norm
+less than $\eta/2$. Write $\mu_n=\mu|_{X_n}$ and $\nu_n=\nu|_{Y_n}$
+as measures on $X$ and $Y$. Their product is
+$(\mu\otimes\nu)|_{Z_n}$ by (B15). The integral of $|K|^2$
+against this restriction is at most $\|K\|_2^2$, so Step 1 for
+the two finite measures gives a finite linear combination $P$ of
+rectangle indicators with $\|K-P\|_{L^2(\mu_n\otimes\nu_n)}<\eta/2$.
+Multiplication by $1_{Z_n}$ intersects each rectangle's two sides
+with $X_n$ and $Y_n$, so $P1_{Z_n}$ has the required finite-measure
+sides. By the restriction identity and the triangle inequality,
+\[
+ \|K-P1_{Z_n}\|_2
+ \le \|K-K1_{Z_n}\|_2+\|K-P\|_{L^2(\mu_n\otimes\nu_n)}<\eta.
+\]
+
+(iv) For $\mu(E),\nu(F)<\infty$, (B4) gives
+$\|1_{E\times F}\|_2^2=\mu(E)\nu(F)<\infty$. The formula is
+$T_{1_{E\times F}}f=1_E\int_Ff\,d\nu$. Indeed (B3) on $|f|$ and
+the real indicator $1_F$ with squared norm $\nu(F)$ gives
+$\int_F|f|\,d\nu\le \|f\|_2\nu(F)^{1/2}<\infty$.
+The range lies in $\operatorname{span}\{1_E\}$, so by the linearity
+in (i) the range for a combination of $p$ such indicators lies in
+the span of the $p$ left-side indicators. By (iii) take such
+combinations $K'_n$ with $\|K'_n-K\|_2<(n+1)^{-1}$. Then
+$\|T_{K'_n}-T_K\|\to0$ by (ii). Each $T_{K'_n}$ is compact by
+Lemma~\ref{st:operator-a:compact}(i) since it has finite rank.
+Its norm limit $T_K$ is compact by part (iv) of that lemma because
+the codomain $L^2(X,\mu)$ is complete by (B1).
+\end{proof}
+
+\begin{definition}[Integer weak-derivative Sobolev space]
+\label{st:fm009-1:weak-sobolev}
+Let $d,N\in\mathbb N$ with $d\ge1$, and let $X\subset\mathbb R^d$
+be open. Set $J=\{\alpha\in\mathbb N_0^d:|\alpha|\le N\}$, a finite
+index set since every component is at most $N$. With $dx$ the
+restriction of Borel Lebesgue volume to $X$, set
+$F=\prod_{\alpha\in J}L^2(X,dx;\mathbb C)$ with the norm
+$\|U\|_F^2=\sum_{\alpha\in J}\|U_\alpha\|_{L^2(X,dx;\mathbb C)}^2$
+(the \mathlib{PiLp} norm at exponent $2$). As in
+Definition~\ref{st:fourier:conventions}(2), (3), (5), take
+real smooth compactly supported tests on $X$, and let
+$\partial^\alpha=\partial_1^{\alpha_1}\cdots\partial_d^{\alpha_d}$
+on a test denote its classical partial derivative.
+Use as $H^N(X)$ the complex linear subspace of $F$ of tuples $U$ satisfying
+\[
+ \int_X U_\alpha\varphi\,dx
+   =(-1)^{|\alpha|}\int_X U_0\partial^\alpha\varphi\,dx
+ \quad (\alpha\in J,\ \varphi\in C_c^\infty(X;\mathbb R)).
+\]
+The test and each classical derivative are bounded and vanish
+off the compact support of the test, since differentiation is
+local. That support has finite $dx$-measure by (B30). Thus both
+test factors lie in $L^2(X,dx;\mathbb R)$. For
+$(v,\psi)=(U_\alpha,\varphi)$ or $(U_0,\partial^\alpha\varphi)$,
+the factors $|v|,|\psi|$ are nonnegative real $L^2$ functions.
+By (B3),
+\[
+ \int_X |v\psi|\,dx=\int_X |v|\,|\psi|\,dx
+ \le\|v\|_2\|\psi\|_2<\infty .
+\]
+The complex product is a.e.\ strongly measurable by continuity of
+scalar multiplication, so it is integrable by
+\mathlib{MeasureTheory.integrable_norm_iff}. The integrals are independent of
+the representatives by invariance of the Bochner integral under
+a.e.\ equality.
+Take the norm of $H^N(X)$ to be the restriction of $\|\cdot\|_F$.
+For $U\in H^N(X)$ the notation $\partial^\alpha U$ means $U_\alpha$.
+\end{definition}
+\uses{Definition~\ref{st:fourier:conventions}(1)--(3), (5)
+(measure, tests and weak derivatives);
+Remark~\ref{st:operator-a:background}, (B3), (B30)
+(integrable products and finite support measure);
+\mathlib{MeasureTheory.integrable_norm_iff};
+\mathlib{Mathlib.MeasureTheory.Integral.Bochner.Basic}
+(a.e.\ equality);
+\mathlib{PiLp.norm_sq_eq_of_L2}.}
+
+\begin{lemma}[The Sobolev tuple is a closed subspace]
+\label{st:fm009-1:weak-sobolev-closed}
+Let $d,N\in\mathbb N$ with $d\ge1$ and $X\subset\mathbb R^d$ be open.
+Use $J,F,H^N(X)$ and $dx$ from Definition~\ref{st:fm009-1:weak-sobolev}.
+Then $H^N(X)$ is a closed linear subspace of $F$. The linear map
+$H^N(X)\to L^2(X,dx;\mathbb C)$, $U\mapsto U_0$, is injective.
+Its image consists of those $u\in L^2(X,dx;\mathbb C)$ for which,
+for each $\alpha\in J$, there exists $v_\alpha\in L^2(X,dx;\mathbb C)$
+that is the weak partial derivative $\partial^\alpha u$ in the
+sense of Definition~\ref{st:fourier:conventions}(5). These derivatives
+are unique. Under this identification the norm of $u$ in $H^N(X)$
+has square $\sum_{\alpha\in J}\|v_\alpha\|_{L^2(X,dx;\mathbb C)}^2$.
+\end{lemma}
+\uses{Definitions~\ref{st:fm009-1:weak-sobolev} (tuples)
+and \ref{st:fourier:conventions}(1), (5) (measure and weak derivatives);
+Lemma~\ref{st:fourier:test-separation} (uniqueness on $X$);
+Remark~\ref{st:operator-a:background}, (B3), (B30)
+(integrable products and volume of bounded sets);
+\mathlib{Mathlib.MeasureTheory.Integral.Bochner.Basic}
+(linearity, invariance under a.e.\ equality, norm of an integral);
+\mathlib{ContinuousLinearMap.isClosed_ker}; \mathlib{isClosed_iInter}.}
+\begin{proof}
+\emph{1. Closedness.}
+Fix $\alpha\in J$ and a real test $\varphi\in C_c^\infty(X;\mathbb R)$. Let
+$L_{\alpha,\varphi}:F\to\mathbb C$ be the left side minus the
+right side of the defining identity. Integrability was verified
+in Definition~\ref{st:fm009-1:weak-sobolev}; hence linearity of the
+Bochner integral and componentwise operations make this a
+complex-linear functional. With norms restricted to $X$, the
+integral norm bound and the two real (B3) estimates of that
+definition give
+\[
+ \begin{aligned}
+ |L_{\alpha,\varphi}(U)|
+ &\le \|U_\alpha\|_2\|\varphi\|_2
+        +\|U_0\|_2\|\partial^\alpha\varphi\|_2\\
+ &\le (\|\varphi\|_2+\|\partial^\alpha\varphi\|_2)\|U\|_F.
+ \end{aligned}
+\]
+The second inequality uses
+$\|U_\beta\|_2^2\le\sum_{\gamma\in J}\|U_\gamma\|_2^2$ for $\beta=\alpha,0$.
+Applying the displayed bound to differences proves continuity.
+Use \mathlib{ContinuousLinearMap.isClosed_ker} with codomain
+$\mathbb C$ to see that the kernel is closed. The defining identities give
+$H^N(X)=\bigcap_{\alpha,\varphi}\ker L_{\alpha,\varphi}$, a linear
+subspace and closed by \mathlib{isClosed_iInter}.
+
+\emph{2. Identification by component zero.}
+For any $v\in L^2(X,dx;\mathbb C)$ and compact $K_0\subset X$,
+(B3) on $|v|$ and the real indicator of $K_0$ gives
+$\int_{K_0}|v|\,dx\le |K_0|^{1/2}\|v\|_2$, finite by (B30) since
+$K_0$ is bounded and Borel. Thus all tuple components are locally $L^1$
+for the same restricted measure as in
+Definition~\ref{st:fourier:conventions}(1), (5).
+If $U,V\in H^N(X)$ have $U_0=V_0$, subtract their identities to get
+$\int_X(U_\alpha-V_\alpha)\varphi\,dx=0$ for every real test
+and every $\alpha\in J$. Lemma~\ref{st:fourier:test-separation},
+with $\Omega=X$, $E=\mathbb C$ and local $L^1$ function
+$U_\alpha-V_\alpha$, gives $U_\alpha=V_\alpha$ a.e., hence $U=V$.
+For $U\in H^N(X)$, its defining identities give the claimed weak
+derivatives of $U_0$. Conversely, given $u$ in the stated class,
+take $U_0=u$ and choose $U_\alpha=v_\alpha$ for each nonzero
+$\alpha\in J$. All defining identities hold, including the
+identity at $\alpha=0$, where $\partial^0u=u$ by convention.
+Injectivity gives uniqueness, and
+substituting these components in $\|U\|_F^2$ gives the norm formula.
+\end{proof}
+
+\begin{corollary}[Compactness into integer Sobolev spaces]
+\label{st:operator-a:hs-derivative}
+Let $d\ge1$ be an integer and let $X\subset\mathbb R^d$ be open with
+restricted Borel Lebesgue measure $dx$. Let $(Y,\nu)$ be a
+$\sigma$-finite measure space, $N\ge1$ an integer, and take
+$K_\alpha\in L^2(X\times Y,dx\otimes\nu;\mathbb C)$ represented by kernels
+for all multi-indices $|\alpha|\le N$. Put $K=K_0$. Assume that
+for $\nu$-a.e.\ $y$ each $K_\alpha(\cdot,y)$ lies in $L^2(X)$ and
+\[
+ \int_X K_\alpha(x,y)\partial_j\varphi(x)\,dx
+ =-\int_X K_{\alpha+e_j}(x,y)\varphi(x)\,dx
+ \quad(|\alpha|<N,\ 1\le j\le d,\ \varphi\in C_c^\infty(X;\mathbb R)).
+\]
+Here $e_j$ is the $j$-th coordinate multi-index. Take $H^N(X)$
+of Definition~\ref{st:fm009-1:weak-sobolev} with its identification
+via component zero from Lemma~\ref{st:fm009-1:weak-sobolev-closed}.
+Then for $f\in L^2(Y,\nu)$,
+\[
+ \partial^\alpha(T_Kf)=T_{K_\alpha}f\quad (|\alpha|\le N),\qquad
+ \|T_Kf\|_{H^N(X)}
+ \le \left(\sum_{|\alpha|\le N}\|K_\alpha\|_{L^2(X\times Y)}^2\right)^{1/2}
+ \|f\|_{L^2(Y)} .
+\]
+The map $T_K:L^2(Y,\nu)\to H^N(X)$ is compact, as is $BT_K$ for
+every normed space $Z$ and $B\in L(H^N(X),Z)$. For $N=1$ the
+hypothesis is the slice weak-derivative identity for $K$ on $X$.
+\end{corollary}
+\uses{Theorem~\ref{sc:operator:hs}(i), (iv) (norm bound and compactness
+for each $K_\alpha$); Definition~\ref{st:operator-a:conventions}(3)
+(measurable representatives);
+Remark~\ref{st:operator-a:background}, (B3), (B4), (B15), (B30);
+\mathlib{MeasureTheory.integrable_norm_iff} (absolute integrability);
+Definition~\ref{st:fm009-1:weak-sobolev} (weak identities and norm);
+Lemmas~\ref{st:fm009-1:weak-sobolev-closed} (identification and closedness)
+and~\ref{st:operator-a:compact}(ii), (iii).}
+\begin{proof}
+Step 1 (adjacent weak derivatives). The restricted $dx$ is
+$\sigma$-finite by exhaustion with its intersections with bounded
+boxes (B30). Fix $f\in L^2(Y,\nu;\mathbb C)$ and choose a measurable
+representative. Fix $|\alpha|<N$, $1\le j\le d$ and
+$\varphi\in C^\infty_c(X;\mathbb R)$. For either test factor
+$\psi=\varphi,\partial_j\varphi$, its finite $L^2(X)$ norm was
+verified in Definition~\ref{st:fm009-1:weak-sobolev}.
+Put $\tau=dx\otimes\nu$. Both measures are s-finite by (B4).
+For the product-measurable function $h(x,y)=|\psi(x)|\,|f(y)|$,
+Tonelli (B4) gives
+\[
+ \int h^2\,d\tau
+ =\int_X|\psi(x)|^2\left(\int_Y |f(y)|^2\,d\nu(y)\right)dx
+ =\|\psi\|_2^2\|f\|_2^2<\infty .
+\]
+Apply (B3) on $(X\times Y,\tau)$ to $h$ and $|K_\gamma|$, both
+real nonnegative $L^2$ functions, for
+$(\psi,\gamma)=(\partial_j\varphi,\alpha),(\varphi,\alpha+e_j)$.
+This gives
+\begin{align*}
+ \int_{X\times Y}|K_\alpha\,\partial_j\varphi\,f|\,d\tau
+ &\le\|K_\alpha\|_{L^2(X\times Y)}\|\partial_j\varphi\|_{L^2(X)}\|f\|_{L^2(Y)},\\
+ \int_{X\times Y}|K_{\alpha+e_j}\,\varphi\,f|\,d\tau
+ &\le\|K_{\alpha+e_j}\|_{L^2(X\times Y)}\|\varphi\|_{L^2(X)}\|f\|_{L^2(Y)} .
+\end{align*}
+The two complex products are product-measurable, hence strongly
+measurable by (B15) and integrable by the finite bounds and
+\mathlib{MeasureTheory.integrable_norm_iff}. For each kernel the
+row integral against $f$ exists a.e.\ by Theorem~\ref{sc:operator:hs}(i)
+on the two $\sigma$-finite spaces. On the given full-measure set
+of $y$ the slice integrals exist by (B3) on
+$|K_\gamma(\cdot,y)|,|\psi|$ in $L^2(dx;\mathbb R)$. We may thus
+factor out $\psi(x)$ in the row integrals and $f(y)$ in the column
+integrals. Fubini (B15) and the slice identity give
+\begin{align*}
+ \int_X (T_{K_\alpha}f)\partial_j\varphi\,dx
+ &=\int_Y f(y)\int_X K_\alpha(x,y)\partial_j\varphi(x)\,dx\,d\nu(y)\\
+ &=-\int_Y f(y)\int_X K_{\alpha+e_j}(x,y)\varphi(x)\,dx\,d\nu(y)\\
+ &=-\int_X(T_{K_{\alpha+e_j}}f)\varphi\,dx .
+\end{align*}
+Step 2 (all derivatives). Write $u_\alpha=T_{K_\alpha}f$, which
+belongs to $L^2(X)$ by Theorem~\ref{sc:operator:hs}(i).
+Induct on $|\beta|\le N$ for the identity against all real tests.
+At $\beta=0$ it is $\int u_0\varphi\,dx=\int u_0\varphi\,dx$.
+For $\beta\ne0$, take the
+largest $j$ with $\beta_j>0$ and let $\alpha=\beta-e_j$. Then
+$\partial^\alpha\partial_j=\partial^\beta$ in the order of
+Definition~\ref{st:fm009-1:weak-sobolev}, since the exponents
+after $j$ are zero. Since $\partial_j\varphi$ is again a real
+smooth test supported in the support of $\varphi$, Step 1 and
+the induction identity at $\alpha$ give
+\[
+ \int_X u_\beta\varphi\,dx
+ =-\int_X u_\alpha\partial_j\varphi\,dx
+ =(-1)^{|\beta|}\int_X u_0\partial^\beta\varphi\,dx .
+\]
+Thus the tuple $\Phi f=(u_\alpha)_\alpha$ belongs to $H^N(X)$ and its component
+zero is $T_Kf$. Lemma~\ref{st:fm009-1:weak-sobolev-closed} identifies
+its components with the unique weak derivatives of this class.
+By part (i) of the kernel theorem and the tuple norm,
+\[
+ \|\Phi f\|_{H^N(X)}^2
+ =\sum_{|\alpha|\le N}\|u_\alpha\|_{L^2(X)}^2
+ \le\|f\|_{L^2(Y)}^2\sum_{|\alpha|\le N}\|K_\alpha\|_{L^2(X\times Y)}^2 .
+\]
+
+Step 3 (compactness). Each $f\mapsto u_\alpha$ is compact by
+Theorem~\ref{sc:operator:hs}(iv) applied to $K_\alpha\in L^2$.
+The injection into the $\alpha$ component of $F$, with all other
+components zero, is an isometry by the tuple norm. By
+Lemma~\ref{st:operator-a:compact}(iii) each injected
+component operator is compact. Their finite sum $\Phi$ is compact
+into $F$ by repeated application of part (ii), starting from the
+zero map, which sends every sequence to the constant sequence.
+For a bounded input sequence, take a subsequence of
+$\Phi f_n$ converging in $F$. Its limit belongs to $H^N(X)$ by
+Lemma~\ref{st:fm009-1:weak-sobolev-closed}, and convergence holds
+in its norm because it is the restricted product norm.
+Part (iii) of Lemma~\ref{st:operator-a:compact} with this map into
+$H^N(X)$ and the given bounded $B$ gives compactness of $BT_K$.
+\end{proof}
+
+\subsection{What quadratic estimates give, and what they do not give}
+
+\begin{proposition}[Closed range and the adjoint test]\label{sc:operator:closed-range}
+Let $H,G$ be Hilbert spaces and $A\in L(H,G)$.
+\begin{enumerate}
+\item[(i)] $(\operatorname{ran}A)^\perp=\ker A^*$.
+\item[(ii)] Assume there is $c>0$ with
+\begin{equation}
+                          \|Ax\|\geq c\|x\|\quad(x\in H).
+ \label{sc:operator:lower}
+\end{equation}
+Then $\ker A=\{0\}$, $\operatorname{ran}A$ is closed, the inverse $A^{-1}:\operatorname{ran}A\to H$ satisfies $\|A^{-1}y\|\le c^{-1}\|y\|$ ($y\in\operatorname{ran}A$), and $\operatorname{ran}A=G$ if and only if $\ker A^*=\{0\}$.
+\end{enumerate}
+\end{proposition}
+\uses{Definition~\ref{st:operator-a:conventions} (operators and
+adjoints); Remark~\ref{st:operator-a:background}, (B2), (B8), (B9).}
+\begin{proof}
+(i) Apply (B8) to the given bounded operator between Hilbert spaces.
+
+(ii) If $Ax=0$, then $0\ge c\|x\|$ with $c>0$, so $x=0$.
+With $E=H$, $F=G$ and bound $c^{-1}$, (B9) gives closed range.
+Corestrict $A$ to its range to obtain a linear bijection. For
+$y=Ax$ in the range its inverse has
+$\|A^{-1}y\|=\|x\|\le c^{-1}\|y\|$, so is bounded for the subspace norm.
+Put $R=\operatorname{ran}A$. By (B2), $R$ is complete since it
+is closed in the Hilbert space $G$, and $G=R\oplus R^\perp$.
+If $R=G$, then $R^\perp=R\cap R^\perp=\{0\}$. If $R^\perp=\{0\}$,
+then $y-\Pi_R y\in R^\perp$ forces $y\in R$ for every $y\in G$.
+Now use (i) to replace $R^\perp$ by $\ker A^*$.
+\end{proof}
+
+\begin{remark}[A lower bound does not give surjectivity]\label{st:operator-a:shift}
+On $\ell^2(\mathbb N)$ let $S(x_0,x_1,\dots)=(0,x_0,x_1,\dots)$. Then $\|Sx\|=\|x\|$, so \eqref{sc:operator:lower} holds with $c=1$, while $\operatorname{ran}S=\{y:y_0=0\}$, $S^*(y_0,y_1,\dots)=(y_1,y_2,\dots)$, $\ker S^*=\operatorname{span}\{(1,0,0,\dots)\}$ and $\dim(\operatorname{ran}S)^\perp=1$. Hence the condition $\ker A^*=\{0\}$ in Proposition~\ref{sc:operator:closed-range}(ii), or $\operatorname{ind}A=0$ in Lemma~\ref{st:operator-a:index-zero}(ii), cannot be omitted.
+\end{remark}
+
+\subsection{Compact parametrices and the Fredholm index}
+
+\begin{lemma}[Finite-rank approximation in Hilbert space]\label{sc:operator:finite-rank}
+Let $H,G$ be Hilbert spaces over the same $\mathbb K\in\{\mathbb R,\mathbb C\}$
+and $K\in L(H,G)$ compact. For every
+$\delta>0$ there is a finite-dimensional linear subspace $F\subset G$
+with $\|K-\Pi_FK\|\le\delta$, where $\Pi_F=J_FP_F\in L(G,G)$.
+Moreover $\|S^*\|=\|S\|$ for every $S\in L(H,G)$, and
+$K^*\in L(G,H)$ is compact.
+\end{lemma}
+\uses{Definition~\ref{st:operator-a:conventions}(1), (2)
+(operator norm and projections);
+Lemma~\ref{st:fm009-1:compact-bridge} (property (N));
+Remark~\ref{st:operator-a:background}, (B2), (B7), (B10), (B16),
+(B19), (B22); Lemma~\ref{st:operator-a:compact}(i), (iv).}
+\begin{proof}
+Step 1. Apply Lemma~\ref{st:fm009-1:compact-bridge} to the compact
+map $K:H\to G$ over the common scalar field of the Hilbert spaces.
+Its property (N) gives a compact set $D\subset G$ containing
+the image of the closed unit ball by (B10). Cover $D$ by
+the open balls of radius $\delta$ about its points. By (B22)
+choose a finite subcover with centres $z_1,\ldots,z_m$.
+Put $F=\operatorname{span}\{z_1,\ldots,z_m\}$, finite-dimensional
+by its finite spanning family, hence closed and complete by (B16).
+By (B2) $\|P_F\|_{G\to F}\le1$. The inclusion preserves lengths,
+so $\|\Pi_Fz\|_G=\|P_Fz\|_F\le\|z\|_G$. For $z\in G$, $w\in F$,
+$z-\Pi_Fz\in F^\perp$ by (B2) and $\Pi_Fz-w\in F$. By (B19),
+\[
+ \|z-w\|^2=\|z-\Pi_Fz\|^2+\|\Pi_Fz-w\|^2\ge\|z-\Pi_Fz\|^2 .
+\]
+For $\|x\|\le1$ take $z=Kx$ and $w=z_i$ from a covering ball.
+This gives $\|Kx-\Pi_FKx\|<\delta$ and hence the operator bound.
+
+Step 2. Adjoint is isometric by (B7), which gives the assertion
+for every $S$. For $z,w\in G$ the residuals $z-\Pi_Fz,w-\Pi_Fw$
+belong to $F^\perp$ by (B2). Orthogonality to $\Pi_Fw,\Pi_Fz\in F$
+and conjugate symmetry give
+$\langle \Pi_F z,w\rangle=\langle\Pi_F z,\Pi_F w\rangle
+=\langle z,\Pi_F w\rangle$.
+Then for $x\in H$, $y\in G$,
+$\langle\Pi_FKx,y\rangle=\langle x,K^*\Pi_Fy\rangle$.
+By (B7), $K^*\Pi_F=(\Pi_FK)^*$ and consequently
+\[
+ \|K^*-K^*\Pi_F\|=\|(K-\Pi_FK)^*\|=\|K-\Pi_FK\|\le\delta .
+\]
+The range of $K^*\Pi_F$ is contained in the finite-dimensional image
+$K^*(F)$, so each approximant is compact by
+Lemma~\ref{st:operator-a:compact}(i). Choose $F$ for
+$\delta=1/(n+1)$ for each $n$. The approximants converge to
+$K^*$ in operator norm, and $H$ is complete. Part (iv) of that lemma
+gives compactness of $K^*$.
+\end{proof}
+
+\begin{lemma}[Projections onto the two summands]
+\label{st:fe009-1:projection-pair}
+Let $K$ be a closed linear subspace of a Hilbert space $H$ and
+put $D=K^\perp$. Then $D$ is closed, both subspaces are complete,
+and in the notation of Definition~\ref{st:operator-a:conventions}(2),
+\[
+ P_KJ_K=I_K,\qquad P_DJ_D=I_D,\qquad P_DJ_K=0,\qquad
+ \Pi_K+\Pi_D=I_H .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:operator-a:conventions}(2) (inclusions);
+Remark~\ref{st:operator-a:background}(B2) (orthogonal components);\newline
+\mathlib{ContinuousLinearMap.isClosed_ker}.}
+\begin{proof}
+For any closed subspace $U\subset H$, (B2) gives completeness and
+the unique decomposition $x=\Pi_Ux+(x-\Pi_Ux)$ in $U\oplus U^\perp$.
+Comparing with $J_Uu=J_Uu+0$ gives $P_UJ_Uu=u$ by injectivity of
+$J_U$. Comparing with $x=0+x$ for $x\in U^\perp$ gives $P_Ux=0$,
+and conversely $P_Ux=0$ gives $x=x-\Pi_Ux\in U^\perp$.
+Thus $D=\ker P_K$ is closed by \mathlib{ContinuousLinearMap.isClosed_ker}
+since $P_K:H\to K$ is bounded and $K$ is Hausdorff. Apply the
+preceding argument to $U=D$ as well. Conjugate symmetry gives
+$K\subset D^\perp$, hence $P_DJ_K=0$. Since $x-\Pi_Kx\in D$,
+\[
+ \Pi_Dx=\Pi_D\Pi_Kx+\Pi_D(x-\Pi_Kx)=0+(x-\Pi_Kx).
+\]
+\end{proof}
+
+\begin{definition}[Fredholm operator, index]\label{st:operator-a:fredholm}
+Let $H,G$ be Hilbert spaces and $A\in L(H,G)$. The operator $A$
+is \emph{Fredholm} if $\operatorname{ran}A$ is closed and the
+subspaces $\ker A$ and $(\operatorname{ran}A)^\perp$ are
+finite-dimensional. For a Fredholm $A$ its \emph{index} is the integer
+\[
+ \operatorname{ind}A=\dim\ker A-\dim(\operatorname{ran}A)^\perp .
+\]
+The dimensions are cast to integers before subtraction. For Fredholm
+$A$ write $N=\ker A$, $M=N^\perp$, $R=\operatorname{ran}A$ and
+$C=R^\perp$, each with its subspace norm. The kernel $N$ is closed
+because $A$ is continuous and $\{0\}$ is closed in $G$. For the
+closed subspaces $N\subset H$ and $R\subset G$, (B2) gives the
+orthogonal sums $H=M\oplus N$ and $G=R\oplus C$.
+Lemma~\ref{st:fe009-1:projection-pair} gives completeness of all
+four summands and identifies their projections.
+Define $A_M=P_RAJ_M\in L(M,R)$, a composition of bounded linear
+maps. For $m\in M$, write $AJ_Mm=J_Rr$ with $r\in R$.
+Then $P_RJ_Rr=r$ by the lemma, so $J_RA_M=AJ_M$.
+\end{definition}
+\uses{Definition~\ref{st:operator-a:conventions} (projections);
+Remark~\ref{st:operator-a:background}, (B2) (orthogonal sums);
+Lemma~\ref{st:fe009-1:projection-pair} (summand identities).}
+
+\begin{theorem}[Two-sided compact parametrix]\label{sc:operator:parametrix}
+Let $H,G$ be Hilbert spaces over the same $\mathbb K\in\{\mathbb R,\mathbb C\}$
+and $A\in L(H,G)$.
+\begin{enumerate}
+\item[(1)] If there are $Q\in L(G,H)$ and compact $K_H\in L(H,H)$, $K_G\in L(G,G)$ with
+\begin{equation}
+                  QA=I_H-K_H,\qquad AQ=I_G-K_G,
+ \label{sc:operator:parametrix-identities}
+\end{equation}
+then $A$ is Fredholm, and there is $c>0$ with $\|Ax\|\ge c\|x\|$ for all $x\in(\ker A)^\perp$.
+\item[(2)] If $A$ is Fredholm, then $A_M:M\to R$ (Definition~\ref{st:operator-a:fredholm}) is bijective with $A_M^{-1}\in L(R,M)$, and $Q:=J_MA_M^{-1}P_R\in L(G,H)$ satisfies \eqref{sc:operator:parametrix-identities} with $K_H=\Pi_N$ and $K_G=\Pi_C$, which have finite rank and are compact.
+\end{enumerate}
+\end{theorem}
+\uses{Definitions~\ref{st:operator-a:fredholm} and
+\ref{st:operator-a:conventions}(2) (projection types);
+Lemma~\ref{st:fe009-1:projection-pair} (closed complements and
+projection identities);
+Remark~\ref{st:operator-a:background},
+(B2), (B11), (B12); Proposition~\ref{sc:operator:closed-range}(ii);
+Lemmas~\ref{st:operator-a:compact}(i), (iii) and
+\ref{st:fm009-1:compact-bridge}.}
+\begin{proof}
+(1) Step 1. Set $N=\ker A$, $M=N^\perp$ and $R=\operatorname{ran}A$.
+The kernel $N$ is closed as a preimage of $\{0\}$ under $A$.
+Lemma~\ref{st:fe009-1:projection-pair} for $N\subset H$ gives
+$P_NJ_N=I_N$, $M$ closed and complete, and $\Pi_M+\Pi_N=I_H$.
+For $x\in N$, $QAJ_Nx=0$ and \eqref{sc:operator:parametrix-identities}
+give $K_HJ_Nx=J_Nx$.
+Thus $P_NK_HJ_N=I_N$. It is compact by
+Lemma~\ref{st:operator-a:compact}(iii) because $K_H$ is compact and
+the two outer maps are bounded by (B2) and the inherited norm.
+The compactness bridge applied to $I_N:N\to N$ over the scalar
+field of $H$ gives (N), so (B11) gives $\dim N<\infty$.
+
+Step 2. If the lower bound on $M$ fails, apply its negation at
+$c=1/(n+1)$ for each $n\in\mathbb N$.
+A vector $u\in M$ with $\|Au\|<\|u\|/(n+1)$ must be nonzero.
+Divide by $\|u\|$ to obtain $x_n\in M$ with $\|x_n\|=1$ and
+$\|Ax_n\|<1/(n+1)$. Choose a subsequence so that $K_Hx_{n_k}\to z$,
+using compactness on the bounded sequence. Then
+\[
+ x_{n_k}=QAx_{n_k}+K_Hx_{n_k},\qquad
+ \|QAx_{n_k}\|\le\|Q\|/(n_k+1)\longrightarrow0 .
+\]
+Thus $x_{n_k}\to z$. Closedness of $M$ and continuity of the norm and
+of $A$ give $z\in M$, $\|z\|=1$ and $Az=0$. But $M\cap N=\{0\}$
+by (B2), a contradiction.
+
+Step 3. Write $x=J_MP_Mx+J_NP_Nx$ by Step 1, so $Ax=AJ_MP_Mx$.
+Thus $\operatorname{ran}A=\operatorname{ran}(AJ_M)$. The domain
+$M$ is Hilbert by Step 1 and $\|J_Mm\|_H=\|m\|_M$. Apply
+Proposition~\ref{sc:operator:closed-range}(ii) to $AJ_M:M\to G$
+with the lower bound of Step 2. It gives closedness of $R$.
+
+Step 4. Set $C=R^\perp$. By Step 3 we may now apply
+Lemma~\ref{st:fe009-1:projection-pair} to $R\subset G$.
+It gives $C$ closed and complete, $P_CJ_C=I_C$ and $P_CJ_R=0$.
+Every $Ax$ is $J_Rr$ for some $r\in R$, so $P_CA=0$.
+Apply $P_C$ on the left and $J_C$ on the right of $AQ=I_G-K_G$
+to obtain $P_CK_GJ_C=I_C$. With the bounded maps $P_C,J_C$ and
+the compact $K_G$, Lemma~\ref{st:operator-a:compact}(iii)
+gives compactness. The bridge and the compact-identity criterion
+of (B11), now on $I_C:C\to C$ over the scalar field of $G$,
+give $\dim C<\infty$. This proves Fredholmness.
+
+(2) Step 5. Now assume only Fredholmness. Use
+Definition~\ref{st:operator-a:fredholm} and apply
+Lemma~\ref{st:fe009-1:projection-pair} to the closed $N,R$.
+Thus $\Pi_M+\Pi_N=I_H$ and $\Pi_R+\Pi_C=I_G$.
+If $A_Mm=0$, then $AJ_Mm=J_RA_Mm=0$, so $J_Mm\in M\cap N=\{0\}$
+and $m=0$. For $r\in R$, take $x$ with $Ax=J_Rr$. Since $AJ_N=0$,
+\[
+ A_MP_Mx=P_RAJ_MP_Mx=P_RAx=P_RJ_Rr=r ,
+\]
+proving surjectivity.
+The closed spaces $M,R$ are Banach by (B2). The map
+$A_M=P_RAJ_M$ is bounded by the projection and inclusion bounds,
+so (B12) gives the bounded inverse. In the composition
+$Q=J_MA_M^{-1}P_R$, the successive spaces are $G,R,M,H$. By (B2)
+for the complete $R$, and the inherited norm on $M$,
+\[
+ \|Qy\|_H=\|A_M^{-1}P_Ry\|_M
+ \le\|A_M^{-1}\|\|P_Ry\|_R\le\|A_M^{-1}\|\|y\|_G.
+\]
+Using $P_RA=A_MP_M$ from the surjectivity calculation and
+$AJ_M=J_RA_M$ gives
+\begin{align*}
+ QAx&=J_M A_M^{-1}A_MP_Mx=\Pi_M x=x-\Pi_N x,\\
+ AQy&=J_R A_M A_M^{-1}P_Ry=\Pi_R y=y-\Pi_C y .
+\end{align*}
+The ranges of $\Pi_N,\Pi_C$ are $N,C$, which are finite-dimensional
+by assumption. By Lemma~\ref{st:operator-a:compact}(i) these two
+endomorphisms are compact.
+\end{proof}
+
+\begin{lemma}[Index under bounded invertible factors]\label{st:operator-a:invertible-factors}
+\begin{enumerate}
+\item[(i)] Let $G$ be a Hilbert space and $R\subset G$ a closed subspace. Then $R^\perp\to G/R$, $c\mapsto c+R$, is a linear bijection; in particular $\dim R^\perp=\dim G/R$.
+\item[(ii)] Let $H,H',G,G'$ be Hilbert spaces, $A\in L(H,G)$ Fredholm, and $S\in L(H,H')$, $T\in L(G,G')$ bijective with $S^{-1}\in L(H',H)$, $T^{-1}\in L(G',G)$. Then $TAS^{-1}\in L(H',G')$ is Fredholm,
+\[
+ \ker(TAS^{-1})=S(\ker A),\qquad\operatorname{ran}(TAS^{-1})=T(\operatorname{ran}A),\qquad\operatorname{ind}(TAS^{-1})=\operatorname{ind}A .
+\]
+In particular this holds for unitary $S,T$.
+\end{enumerate}
+\end{lemma}
+\uses{Remark~\ref{st:operator-a:background}, (B2);
+Definition~\ref{st:operator-a:fredholm}.\newline
+\mathlib{LinearEquiv.lift_rank_eq}, \mathlib{LinearEquiv.finiteDimensional},
+\mathlib{LinearEquiv.finrank_eq}.}
+\begin{proof}
+(i) The map is the restriction of the linear quotient map.
+Since $R$ is closed in the Hilbert space $G$, (B2) gives
+completeness of $R$ and $G=R\oplus R^\perp$. A vector $c\in R^\perp$
+maps to zero precisely when $c\in R$, hence precisely when $c=0$.
+For $y\in G$, (B2) gives $c=y-\Pi_Ry\in R^\perp$ and
+$y+R=c+R$ since $\Pi_Ry\in R$. This linear bijection gives equality of the cardinal
+dimensions by \mathlib{LinearEquiv.lift_rank_eq}.
+
+(ii) Put $U=TAS^{-1}$, $R=\operatorname{ran}A$ and
+$R'=\operatorname{ran}U$. Injectivity of $T$ and the inverse identities
+for $S$ give
+\[
+ x'\in\ker U\ \Longleftrightarrow\ AS^{-1}x'=0\
+ \Longleftrightarrow\ S^{-1}x'\in\ker A\
+ \Longleftrightarrow\ x'\in S(\ker A).
+\]
+The restrictions of $S$ and $S^{-1}$ give inverse linear maps
+between $\ker A$ and $\ker U$. Since $\ker A$ is finite-dimensional,
+\mathlib{LinearEquiv.finiteDimensional} and \mathlib{LinearEquiv.finrank_eq}
+give finite-dimensionality of $\ker U$ and equality of their dimensions.
+
+Since $S^{-1}$ is onto $H$, $R'=T(R)=\{y'\in G':T^{-1}y'\in R\}$.
+This is closed because $R$ is closed and $T^{-1}$ is continuous.
+The map $G/R\to G'/R'$, $y+R\mapsto Ty+R'$, is well defined since
+$T(R)=R'$. It is linear by linearity of $T$ and the quotient operations.
+The inverse is induced by $T^{-1}$, since $T^{-1}(R')=R$. Both
+composites fix every coset by the inverse identities. Apply (i) to
+the closed subspaces $R\subset G$ and $R'\subset G'$ and compose
+their quotient equivalences with the one induced by $T$. This gives
+a linear equivalence $R^\perp\to(R')^\perp$. As $R^\perp$ is
+finite-dimensional, transfer finite-dimensionality and dimension by
+the same two mathlib results, obtaining
+\[
+ \dim (R')^\perp=\dim R^\perp.
+\]
+Thus $U$ is Fredholm. The kernel and orthogonal-complement dimension
+equalities give $\operatorname{ind}U=\operatorname{ind}A$.
+Unitary $S,T$ satisfy the hypotheses since they and their inverses
+preserve norms.
+\end{proof}
+
+\begin{lemma}[Index zero and a lower bound give the inverse]\label{st:operator-a:index-zero}
+Let $H,G$ be Hilbert spaces and $A\in L(H,G)$.
+\begin{enumerate}
+\item[(i)] If $A$ is bijective, then $A$ is Fredholm and $\operatorname{ind}A=0$.
+\item[(ii)] If $A$ is Fredholm, $\operatorname{ind}A=0$, and $A$ satisfies \eqref{sc:operator:lower} with $c>0$, then $A$ is bijective and $\|A^{-1}\|\le c^{-1}$.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:operator-a:fredholm};
+Proposition~\ref{sc:operator:closed-range}(ii);
+Remark~\ref{st:operator-a:background}, (B2);
+\mathlib{Module.finrank_subsingleton}, \mathlib{Submodule.finrank_eq_zero}.}
+\begin{proof}
+(i) Surjectivity gives $\operatorname{ran}A=G$, which is closed.
+If $y\in G^\perp$, choosing $x=y$ in the definition gives
+$\|y\|^2=0$. Both $G^\perp$ and the kernel of the injective $A$
+are therefore zero subspaces. Each is finite-dimensional since
+the empty family spans it, and each has dimension zero by
+\mathlib{Module.finrank_subsingleton}. Thus $A$ is Fredholm
+and $\operatorname{ind}A=0$.
+
+(ii) The lower bound with $c>0$ lets us apply
+Proposition~\ref{sc:operator:closed-range}(ii) to the given bounded
+operator between Hilbert spaces. It gives $\ker A=\{0\}$, closed range,
+and $\|A^{-1}y\|\le c^{-1}\|y\|$ on $\operatorname{ran}A$. The kernel
+has dimension zero as in (i). The index equation in the Fredholm
+definition then gives dimension zero for $(\operatorname{ran}A)^\perp$.
+This subspace is finite-dimensional by Fredholmness, so
+\mathlib{Submodule.finrank_eq_zero} makes it the zero subspace.
+The range $R$ is closed in the Hilbert space $G$, hence complete
+by (B2). For $y\in G$ we have $y-\Pi_Ry\in R^\perp=\{0\}$ by (B2),
+so $y\in R$. This proves surjectivity. For $\|y\|\le1$ the inverse
+bound now gives $\|A^{-1}y\|\le c^{-1}$, hence $\|A^{-1}\|\le c^{-1}$.
+\end{proof}
+
+\begin{lemma}[Geometric inversion]\label{sc:operator:neumann}
+Let $E$ be a Banach space over $\mathbb K$ and $T\in L(E,E)$ with $\|T\|<1$. Then the partial sums $R_N=\sum_{n=0}^N(-T)^n$ converge in operator norm to some $R\in L(E,E)$ with $(I+T)R=R(I+T)=I$; that is,
+\[
+           (I+T)^{-1}=\sum_{n=0}^\infty(-T)^n,
+        \qquad \|(I+T)^{-1}\|\leq(1-\|T\|)^{-1}.
+\]
+\end{lemma}
+\uses{Remark~\ref{st:operator-a:background}, (B28) (complete
+operator ring and geometric inversion).}
+\begin{proof}
+Use (B28) with the Banach space $E$, its complete normed operator
+ring $L(E,E)$ and $x=-T$, so $\|x\|=\|T\|<1$.
+By \mathlib{IsUnit.one_sub_of_norm_lt_one}, $1-x=I_E+T$ is a unit.
+Write $R$ for its two-sided ring inverse. By
+\mathlib{hasSum_geom_series_inverse} the series of $x^n$ has sum $R$.
+By \mathlib{HasSum.tendsto_sum_nat} its sums over $n<m$ converge
+to $R$ in operator norm. Taking $m=N+1$ gives $R_N\to R$.
+The bound in (B28) and $\|I_E\|\le1$ (also for $E=\{0\}$) give
+\[
+ \|R\|\le\|I_E\|-1+(1-\|x\|)^{-1}\le(1-\|T\|)^{-1}.
+\]
+\end{proof}
+
+\begin{lemma}[Fredholm convention and index in mathlib]
+\label{st:fm009-1:fredholm-bridge}
+Let $\mathbb K\in\{\mathbb R,\mathbb C\}$, let $H,G$ be Hilbert spaces
+over $\mathbb K$, and let $A\in L(H,G)$. Write $A_{\rm lin}:H\to G$
+for its underlying $\mathbb K$-linear map. Then $A$ is Fredholm in
+Definition~\ref{st:operator-a:fredholm} if and only if $A$ satisfies
+\mathlib{ContinuousLinearMap.IsFredholm}. In this case the integer
+$\operatorname{ind}A$ equals \mathlib{LinearMap.index} of $A_{\rm lin}$.
+\end{lemma}
+\uses{Definition~\ref{st:operator-a:fredholm} (Fredholmness and index);
+Definition~\ref{st:operator-a:conventions}(2)
+(projections and inclusions);
+Theorem~\ref{sc:operator:parametrix}(2) (finite-rank defects);
+Lemma~\ref{st:operator-a:invertible-factors}(i) (orthogonal quotient);
+\newline
+\mathlib{Mathlib.Algebra.Module.LinearMap.FiniteRange}
+(quasi-inverse modulo finite-dimensional range over a field);\newline
+\mathlib{ContinuousLinearMap.IsFredholm.of_isQuasiInverse};\newline
+\mathlib{ContinuousLinearMap.IsFredholm} (the fields);
+\mathlib{Submodule.CoFG}; \mathlib{FiniteDimensional};\newline
+\mathlib{LinearEquiv.finiteDimensional};\newline
+\mathlib{LinearEquiv.finrank_eq};
+\mathlib{LinearMap.index_eq_finrank_sub}.}
+\begin{proof}
+Suppose $A$ is Fredholm in Definition~\ref{st:operator-a:fredholm}.
+With $N,M,R,C$ from that definition, apply
+Theorem~\ref{sc:operator:parametrix}(2) on the same Hilbert spaces.
+It gives the bounded $Q=J_MA_M^{-1}P_R:G\to H$ and the identities
+\[
+ QA-I_H=-J_NP_N,\qquad AQ-I_G=-J_CP_C .
+\]
+The two right sides are endomorphisms of $H$ and $G$ with ranges
+$N$ and $C$ in their respective ambient spaces. Both ranges are
+finite-dimensional by Fredholmness and therefore finitely
+generated. Since $\mathbb K$ is a field, these ranges are
+Noetherian. This verifies the two conditions of
+\mathlib{LinearMap.IsQuasiInverse} for the underlying linear
+maps, with $Q_{\rm lin}$ the quasi-inverse of $A_{\rm lin}$.
+The spaces are Hausdorff topological vector spaces by their
+normed structures and $\mathbb K$ is nontrivially normed and complete.
+Apply \mathlib{ContinuousLinearMap.IsFredholm.of_isQuasiInverse}
+to the continuous linear maps $A,Q$ to obtain library Fredholmness.
+
+Conversely, from \mathlib{ContinuousLinearMap.IsFredholm} take the
+fields \texttt{isClosed\_range}, \texttt{finite\_ker},
+and \texttt{finite\_coker}. The range $R$ is therefore closed and
+$\ker A$ is finite-dimensional. The last field is
+\mathlib{Submodule.CoFG} for $R$, which means $G/R$ is finitely
+generated over $\mathbb K$, hence finite-dimensional
+(\mathlib{FiniteDimensional} over a field). Apply
+Lemma~\ref{st:operator-a:invertible-factors}(i) in the Hilbert space
+$G$ to the closed subspace $R$ to obtain a linear equivalence
+$R^\perp\to G/R$. This transfers finite dimension back to $R^\perp$
+by \mathlib{LinearEquiv.finiteDimensional} applied to the inverse
+equivalence. Thus the three requirements in
+Definition~\ref{st:operator-a:fredholm} hold.
+
+When these predicates hold, applying \mathlib{LinearEquiv.finrank_eq}
+to the same equivalence gives
+$\dim_{\mathbb K}(G/R)=\dim_{\mathbb K}(R^\perp)$.
+The coercion to $A_{\rm lin}$ preserves the kernel and range because
+it preserves all values. Thus \mathlib{LinearMap.index_eq_finrank_sub} gives
+\[
+ \operatorname{index}(A_{\rm lin})
+ =(\dim_{\mathbb K}\ker A)_{\mathbb Z}
+ -(\dim_{\mathbb K}(G/R))_{\mathbb Z}
+ =\operatorname{ind}A ,
+\]
+where the subscripts denote the casts to integers before subtraction.
+\end{proof}
+
+\begin{theorem}[Local constancy of the Fredholm index]\label{sc:operator:index}
+Let $H,G$ be Hilbert spaces over the same $\mathbb K\in\{\mathbb R,\mathbb C\}$.
+\begin{enumerate}
+\item[(i)] For every Fredholm $A\in L(H,G)$ there is $\epsilon_A>0$
+such that every $B\in L(H,G)$ with $\|B-A\|<\epsilon_A$ is Fredholm
+and $\operatorname{ind}B=\operatorname{ind}A$. In particular the
+Fredholm operators form an open set and the index is locally constant
+on it, both for the operator norm.
+\item[(ii)] If $[0,1]\ni t\mapsto A_t\in L(H,G)$ is norm-continuous
+and every $A_t$ is Fredholm, then $\operatorname{ind}A_t
+=\operatorname{ind}A_0$ for every $t\in[0,1]$.
+\end{enumerate}
+\end{theorem}
+\uses{Lemma~\ref{st:fm009-1:fredholm-bridge}; Remark~\ref{st:operator-a:background},
+(B18) (connectedness) and (B29) (Fredholm neighbourhood).}
+\begin{proof}
+(i) Apply Lemma~\ref{st:fm009-1:fredholm-bridge} to the Fredholm
+operator $A:H\to G$ over the common scalar field $\mathbb K$.
+This gives the library Fredholm predicate and
+$\operatorname{ind}A=\operatorname{index}(A_{\rm lin})$.
+The field $\mathbb K$ is nontrivially normed and complete, and
+$H$ is complete since it is Hilbert. Use (B29) via\newline
+\mathlib{ContinuousLinearMap.IsFredholm.eventually_nhds} and\newline
+\mathlib{ContinuousLinearMap.IsFredholm.eventually_nhds_index_eq}.
+These give neighbourhoods of $A$ on which the predicate holds and the
+index of the underlying linear map equals
+$\operatorname{index}(A_{\rm lin})$, respectively. Their intersection
+contains a norm ball of radius $\epsilon_A>0$ about $A$.
+For every $B$ in this ball, the predicate and the bridge give
+Fredholmness in the Hilbert convention; the bridge then identifies
+$\operatorname{ind}B$ with $\operatorname{index}(B_{\rm lin})$.
+The library equality on the ball gives
+$\operatorname{ind}B=\operatorname{ind}A$.
+These balls give openness and local constancy in the induced topology.
+
+(ii) Fix $t_0\in[0,1]$. The preimage of the ball of (i) about
+$A_{t_0}$ is relatively open by norm continuity and contains $t_0$.
+On it $t\mapsto\operatorname{ind}A_t$ equals
+$\operatorname{ind}A_{t_0}$. By (B18) for the closed interval, the
+index is constant on $[0,1]$, with value $\operatorname{ind}A_0$.
+\end{proof}
+
+\begin{corollary}[Compact perturbations preserve the index]\label{st:operator-a:compact-perturbation}
+Let $H,G$ be Hilbert spaces, $A\in L(H,G)$ Fredholm and $F\in L(H,G)$ compact. Then $A+F$ is Fredholm and $\operatorname{ind}(A+F)=\operatorname{ind}A$.
+\end{corollary}
+\uses{Definition~\ref{st:operator-a:conventions}(2); Theorem~\ref{sc:operator:parametrix}(1), (2); Lemma~\ref{st:operator-a:compact}(i)--(iii); Theorem~\ref{sc:operator:index}(ii).}
+\begin{proof}
+Let $Q$ be as in Theorem~\ref{sc:operator:parametrix}(2): $QA=I_H-\Pi_N$, $AQ=I_G-\Pi_C$. For $s\in[0,1]$,
+\[
+ Q(A+sF)=I_H-(\Pi_N-sQF),\qquad(A+sF)Q=I_G-(\Pi_C-sFQ).
+\]
+$QF$ and $FQ$ are compact (Lemma~\ref{st:operator-a:compact}(iii)), $\Pi_N,\Pi_C$ are compact (finite rank, Lemma~\ref{st:operator-a:compact}(i)), and so are $\Pi_N-sQF$, $\Pi_C-sFQ$ (Lemma~\ref{st:operator-a:compact}(ii)). By Theorem~\ref{sc:operator:parametrix}(1), $A+sF$ is Fredholm for every $s\in[0,1]$. Since $\|(A+sF)-(A+s'F)\|=|s-s'|\|F\|$, the path is norm-continuous, and Theorem~\ref{sc:operator:index}(ii) gives $\operatorname{ind}(A+F)=\operatorname{ind}A$.
+\end{proof}
+
+\subsection{The exact role of canonical normalization}
+
+\begin{definition}[Operator families and compact parametrices]\label{st:operator-b:families}
+Let $\mathbb K\in\{\mathbb R,\mathbb C\}$ and let $H,G$ be Hilbert
+spaces over $\mathbb K$. Use $\mathcal B(H,G)=L(H,G)$, its operator
+norm, the adjoint, and identity operators from
+Definition~\ref{st:operator-a:conventions}(1), (2).
+\begin{enumerate}
+\item[(1)] An operator $T\in L(H,G)$ is \emph{invertible} if there is
+$S\in L(G,H)$ with $ST=I_H$ and $TS=I_G$ (then $S=T^{-1}$).
+An operator $U\in L(H,H)$ is \emph{unitary} if
+$U^*U=I_H$ and $UU^*=I_H$.
+\item[(2)] Let $I\subset\mathbb R$ be an interval with the subspace
+topology. A family is a function $T:I\to L(H,G)$, with $T_t=T(t)$.
+It is \emph{strongly continuous} if for each $x\in H$ the function
+$I\to G$, $t\mapsto T_tx$, is continuous in the norm of $G$.
+It is \emph{operator-norm continuous} if $T$ is continuous in the
+operator norm of $L(H,G)$. These definitions include an empty interval
+or a singleton.
+\item[(3)] Compactness of $K\in L(H,G)$ means the sequential property
+in Definition~\ref{st:operator-a:conventions}(4).
+\item[(4)] An operator $T\in L(H,G)$ has a \emph{two-sided compact
+parametrix} if there exist $Q\in L(G,H)$ and compact
+$K_H\in L(H,H)$, $K_G\in L(G,G)$ with
+\[
+ QT=I_H-K_H,\qquad TQ=I_G-K_G .
+\]
+\end{enumerate}
+\end{definition}
+\uses{Definition~\ref{st:operator-a:conventions}(1), (2), (4)
+(operator spaces, adjoint and compactness).}
+
+\subsection{One perturbation inverse at two regularity levels}
+
+\begin{theorem}[Two-norm Neumann transfer]\label{sc:operator:two-norm}
+Let $X_0,Y_0$ be Banach spaces over $\mathbb K$, let $X_1\subset X_0$ and $Y_1\subset Y_0$ be linear subspaces, and let $p:X_1\to[0,\infty)$, $q:Y_1\to[0,\infty)$ be seminorms such that
+\[
+ \|x\|_{X_1}:=\|x\|_{X_0}+p(x),\qquad \|y\|_{Y_1}:=\|y\|_{Y_0}+q(y)
+\]
+are complete norms on $X_1$ and $Y_1$. Let $A_0\in\mathcal B(X_0,Y_0)$ be bijective with inverse $R:=A_0^{-1}\in\mathcal B(Y_0,X_0)$, and let $K\in\mathcal B(X_0,Y_0)$. For fixed real $C_0,C_1,\delta_0,\delta_1\ge0$ assume
+\begin{enumerate}
+\item[(a)] $A_0(X_1)\subset Y_1$, $R(Y_1)\subset X_1$ and $K(X_1)\subset Y_1$;
+\item[(b)] $\|Ry\|_{X_0}\le C_0\|y\|_{Y_0}$ for all $y\in Y_0$ and $p(Ry)\le C_1q(y)$ for all $y\in Y_1$;
+\item[(c)] $\|Kx\|_{Y_0}\le\delta_0\|x\|_{X_0}$ for all $x\in X_0$ and $q(Kx)\le\delta_1p(x)$ for all $x\in X_1$;
+\item[(d)] $C_0\delta_0<1$ and $C_1\delta_1<1$.
+\end{enumerate}
+Then $A:=A_0+K\in\mathcal B(X_0,Y_0)$ is bijective, $A^{-1}=\sum_{n\ge0}(-RK)^nR$ with convergence in $\mathcal B(Y_0,X_0)$, $A(X_1)\subset Y_1$ and $A^{-1}(Y_1)\subset X_1$, so that $A|_{X_1}:X_1\to Y_1$ is bijective with inverse $A^{-1}|_{Y_1}$, and
+\begin{equation}
+ \|A^{-1}y\|_{X_0}\le\frac{C_0}{1-C_0\delta_0}\|y\|_{Y_0}\quad(y\in Y_0),\qquad
+ p(A^{-1}y)\le\frac{C_1}{1-C_1\delta_1}\,q(y)\quad(y\in Y_1).
+ \label{sc:operator:two-norm-bounds}
+\end{equation}
+\end{theorem}
+\uses{Lemma~\ref{sc:operator:neumann} on $X_0$ and $X_1$.}
+\begin{proof}
+Step 1. Put $T=RK\in L(X_0,X_0)$,
+$a_0=C_0\delta_0$ and $a_1=C_1\delta_1$. By (b) and (c),
+$\|Tx\|_{X_0}\le C_0\|Kx\|_{Y_0}\le a_0\|x\|_{X_0}$ for
+$x\in X_0$. By (a), $T(X_1)\subset X_1$, and for $x\in X_1$,
+$p(Tx)\le C_1q(Kx)\le a_1p(x)$. Thus the corestriction
+$T_1:X_1\to X_1$ is bounded:
+\[
+ \|T_1 x\|_{X_1}\le a_0\|x\|_{X_0}+a_1p(x)
+             \le\max\{a_0,a_1\}\|x\|_{X_1}.
+\]
+
+Step 2. Since $A_0R=I_{Y_0}$, $A=A_0(I_{X_0}+T)$.
+Apply geometric inversion on the Banach space $X_0$, since
+$\|T\|\le a_0<1$. This gives the inverse
+$A^{-1}=(I_{X_0}+T)^{-1}R$ with the claimed expansion. Multiplication
+on the right by $R$ preserves operator-norm convergence since
+$\|(S-S')R\|\le\|S-S'\|\|R\|$. From the lemma and (b),
+\[
+ \|A^{-1}y\|_{X_0}\le (1-a_0)^{-1}\|Ry\|_{X_0}
+           \le C_0(1-a_0)^{-1}\|y\|_{Y_0}.
+\]
+
+Step 3. By completeness of $X_1$ and
+$\|T_1\|\le\max\{a_0,a_1\}<1$, geometric inversion gives
+$(I_{X_1}+T_1)^{-1}$. For $y\in Y_1$, (a) gives $Ry\in X_1$;
+set $z=(I_{X_1}+T_1)^{-1}Ry$. Its identity
+$z+T_1 z=Ry$ is also the identity $z+Tz=Ry$ in $X_0$ after
+inclusion. Uniqueness of the solution there gives $z=A^{-1}y$.
+The same identity and (b), (c) give
+\[
+ p(z)\le p(Ry)+p(T_1 z)\le C_1 q(y)+a_1 p(z).
+\]
+Dividing by $1-a_1>0$ proves the upper bound. By (a) the sum
+$A=A_0+K$ maps $X_1$ to $Y_1$. Restrict the two base inverse
+identities to these subspaces to obtain the asserted bijection.
+\end{proof}
+
+\begin{remark}[Two-norm bounds restricted to the upper spaces]
+\label{st:operator:two-norm-base-counterexample}
+Keep the hypotheses of Theorem~\ref{sc:operator:two-norm} except
+that the base inequalities in (b), (c) are tested only on $Y_1$,
+$X_1$, respectively, with the same constants $C_0,\delta_0$.
+If $Y_1$ is dense in $Y_0$ for $\|\cdot\|_{Y_0}$ and $X_1$ is
+dense in $X_0$ for $\|\cdot\|_{X_0}$, then the theorem's conclusion
+holds with its stated constants. Without the density hypotheses
+either base inequality can hold only on the indicated upper space,
+with the other holding on the entire base space, while $A_0+K$
+is singular.
+\end{remark}
+\uses{Theorem~\ref{sc:operator:two-norm} (inverse and bounds);
+Remark~\ref{st:operator-a:background}, (B16).}
+\begin{proof}
+In the dense case, given $y\in Y_0$ and $x\in X_0$, take
+$y_n\in Y_1$ and $x_n\in X_1$ converging to them in the respective
+base norms. The boundedness of $R$ and $K$ on the base spaces gives
+$Ry_n\to Ry$ in $X_0$ and $Kx_n\to Kx$ in $Y_0$. The reverse
+triangle inequality gives continuity of the norms, so the two
+restricted inequalities imply
+\[
+ \begin{aligned}
+ \|Ry\|_{X_0}&=\lim_n\|Ry_n\|_{X_0}
+    \le C_0\lim_n\|y_n\|_{Y_0}=C_0\|y\|_{Y_0},\\
+ \|Kx\|_{Y_0}&=\lim_n\|Kx_n\|_{Y_0}
+    \le\delta_0\lim_n\|x_n\|_{X_0}=\delta_0\|x\|_{X_0}.
+ \end{aligned}
+\]
+These are precisely the full base estimates in (b), (c), so
+Theorem~\ref{sc:operator:two-norm} gives the claimed conclusion.
+
+Take $X_0=Y_0=\mathbb R^2$ with its Euclidean norm and
+$X_1=Y_1=\mathbb R\times\{0\}$, with $p(x)=|x|$, $q(y)=|y|$.
+The resulting upper norms are twice the Euclidean norms and all spaces
+are complete by (B16). Let $A_0=R=I$ and $K(x_1,x_2)=(0,-x_2)$.
+All three maps preserve the line, and $K$ vanishes there. Thus the
+restricted inequalities hold with $C_0=C_1=1$, $\delta_0=\delta_1=0$.
+The base estimate for $R=I$ also holds on $Y_0$ with $C_0=1$.
+Both products in (d) are zero, but
+\[
+ (A_0+K)(x_1,x_2)=(x_1,0),\qquad (A_0+K)(0,1)=0 .
+\]
+Since $(0,1)$ is nonzero, this exhibits a nontrivial kernel.
+
+For the other restriction, keep the same spaces and seminorms and take
+\[
+ A_0(x_1,x_2)=(x_1,x_2/2),\qquad
+ R(y_1,y_2)=(y_1,2y_2),\qquad K(x_1,x_2)=(0,-x_2/2).
+\]
+These are bounded linear maps, $R$ is the inverse of $A_0$, and
+each map preserves the line. There $R$ acts as the identity and
+$K$ vanishes, giving the restricted estimate with $C_0=1$ and the
+seminorm estimates with $C_1=1$, $\delta_1=0$. On all of $X_0$,
+$\|Kx\|_{Y_0}=|x_2|/2\le\|x\|_{X_0}/2$, so (c) holds with
+$\delta_0=1/2$. The products in (d) are $1/2$ and $0$, yet the
+displayed formulas give $(A_0+K)(0,1)=0$.
+\end{proof}
+
+\endinput
+%% ====================================================================================================
+%% CONTEXT of S009-01. Nothing below is part of the text (TeX stops at \endinput). It makes the file readable on its own:
+%% every statement, definition or remark that the text above cites from another file is copied here in full, without its proof,
+%% in the order of the document; \label is written \citedlabel in the copies. What the copies cite in turn is not copied: see labels.tsv.
+%% PREAMBLE: theorem environments and macros of the text (from main.tex)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Operators tangential to two-dimensional surfaces are written with a slash.
+\newcommand{\snabla}{{\nabla\mkern-13mu/\,}}
+\newcommand{\slap}{{\Delta\mkern-13mu/\,}}
+\newcommand{\sdiv}{{\operatorname{div}\mkern-17mu/\,}}
+\newcommand{\scurl}{{\operatorname{curl}\mkern-20mu/\,}}
+\newcommand{\srho}{{\rho\mkern-7mu/\mkern2mu}}
+\newcommand{\ssigma}{{\sigma\mkern-9mu/\mkern2mu}}
+\newcommand{\ssigmaN}{{\sigma_N\mkern-11mu/\mkern2mu}}
+\newcommand{\sD}{{\mathcal{D}\mkern-11mu/\mkern3mu}}
+\newcommand{\sLie}{{\mathcal{L}\mkern-9mu/\mkern2mu}}
+\newcommand{\seps}{{\in\mkern-16mu/\mkern4mu}}
+\newcommand{\str}{{\operatorname{tr}\mkern-12mu/\mkern4mu}}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator*{\Curl}{curl}
+\newcommand{\sDiv}{{\Div\mkern-17mu/\mkern4mu}}
+\newcommand{\sCurl}{{\Curl\mkern-17mu/\mkern4mu}}
+% Annotations of the skeleton pass: dependencies, location of the proof text, open points.
+\newcommand{\uses}[1]{\par\smallskip\noindent\textit{Uses.} #1\par}
+\newcommand{\proofsource}[1]{\par\smallskip\noindent\textit{Proof text.} #1\par}
+% a declaration or module of mathlib (Lean 4), printed verbatim: \mathlib{MeasureTheory.integral_add}
+\newcommand{\mathlib}[1]{\texttt{\detokenize{#1}}}
+\newcounter{openpoint}
+\newcommand{\openpoint}[1]{\par\smallskip\noindent\refstepcounter{openpoint}\textbf{Open point~\theopenpoint.} #1\par\smallskip}
+% a reference to a statement that was moved to the folder Removed/ because the proof of the main theorem does not use it
+\newcommand{\removedref}[1]{\textup{(moved to \texttt{Removed})}}
+
+%% CITED st:fourier:conventions | definition "Conventions" | S004-01.tex lines 14-90 | below the main theorem: yes
+\begin{definition}[Conventions]
+\citedlabel{st:fourier:conventions}
+Fix integers $d,m\ge1$, a scalar field $\mathbb K\in\{\mathbb R,\mathbb C\}$
+and a finite-dimensional $\mathbb K$-inner-product space $E$. Use
+real differentiation on Euclidean domains and an inner product
+linear in its first slot. For a real $E$ put $E_{\mathbb C}=E\oplus iE$,
+with multiplication by $i$ given by $(u,v)\mapsto(-v,u)$ and
+\[
+ \langle u+iv,u'+iv'\rangle
+ =\langle u,u'\rangle+\langle v,v'\rangle
+    +i(\langle v,u'\rangle-\langle u,v'\rangle).
+\]
+Use the isometric inclusion $u\mapsto u+i0$ and the real projection
+$\operatorname{Re}(u+iv)=u$. For complex $E$ put $E_{\mathbb C}=E$.
+\begin{enumerate}
+\item On $\mathbb R^d$ use the Euclidean norm and Borel volume $dx$
+(its completion when using Lebesgue-measurable sets). Write
+$B(c,R)=\{x:|x-c|<R\}$ and $B_R=B(0,R)$. On a Lebesgue-measurable
+$\Omega$, use the restriction of $dx$. The Bochner $L^p(\Omega;E)$
+spaces for $1\le p\le\infty$ consist of a.e.\ equivalence classes
+of a.e.\ strongly measurable maps with finite norm
+$(\int_\Omega |f|^p\,dx)^{1/p}$ for finite $p$, or
+$\operatorname*{ess\,sup}_\Omega |f|$ for $p=\infty$.
+Unsubscripted domain in $\|f\|_p$ means $\mathbb R^d$.
+For open $\Omega$, $L^1_{\mathrm{loc}}(\Omega;E)$ consists of
+a.e.\ classes of such measurable maps integrable on each compact
+subset of $\Omega$. Take Borel representatives in product integrals.
+\item For open $\Omega$, $C^\infty_c(\Omega;E)$ consists of smooth
+maps whose support, the closure in $\Omega$ of their nonzero set,
+is a compact subset of $\Omega$. Write $C^\infty_c(\Omega)$ for
+real tests. For an a.e.\ class on an open set use the essential
+support, the complement in that set of the union of open subsets
+on which the class vanishes a.e. A countable base makes the class
+zero a.e.\ on that union. Distance to the empty set is $+\infty$.
+\item A multi-index is $\alpha\in\mathbb N_0^d$, with
+$|\alpha|=\sum_j\alpha_j$, $x^\alpha=\prod_j x_j^{\alpha_j}$ and
+$D^\alpha=\partial_1^{\alpha_1}\cdots\partial_d^{\alpha_d}$.
+Write $e_j$ for the $j$th unit multi-index (or coordinate vector
+when used as a direction). The Schwartz space
+$\mathcal S(\mathbb R^d;E)$ consists of smooth maps with
+$\sup_x |x^\beta D^\alpha f(x)|<\infty$ for all $\alpha,\beta$.
+The scalar space $\mathcal S(\mathbb R^d)$ has target $\mathbb C$.
+\item For $f,h\in L^1(\mathbb R^d;E_{\mathbb C})$, set
+\begin{equation}
+ \begin{aligned}
+ \widehat f(\xi)&=\int_{\mathbb R^d}e^{-2\pi ix\cdot\xi}f(x)\,dx,\qquad
+ \mathcal F^{-1}h(x)=\int_{\mathbb R^d}e^{2\pi ix\cdot\xi}h(\xi)\,d\xi .
+ \end{aligned}
+ \citedlabel{sc:fourier:normalization}
+\end{equation}
+The integrals are Bochner integrals at each $\xi,x\in\mathbb R^d$,
+using the complex inclusion for real data. Set
+$a_d(\xi)=(1+4\pi^2|\xi|^2)^{1/2}$.
+\item For open $\Omega$, $f,g\in L^1_{\mathrm{loc}}(\Omega;E)$ and
+a multi-index $\alpha$, $D^\alpha f=g$ weakly means
+$\int_\Omega g\varphi\,dx=(-1)^{|\alpha|}\int_\Omega fD^\alpha\varphi\,dx$
+for every real test $\varphi\in C^\infty_c(\Omega)$.
+Use $D^0f=f$. The weak gradient $\nabla f$ is the tuple of first
+weak derivatives when they exist. Its pointwise norm is
+$|\nabla f|=(\sum_j|\partial_jf|^2)^{1/2}$. The same product
+norm convention applies to arrays of ordered derivatives.
+\item Use a fixed cutoff $\chi\in C^\infty_c(\mathbb R^d)$ with
+$0\le\chi\le1$, equal to one for $|x|\le1$ and zero for $|x|\ge2$.
+For $R>0$ put $\chi_R(x)=\chi(x/R)$. A mollifier is a pair
+$(\rho,r_\rho)$, where $r_\rho>0$, $\rho\in C^\infty_c(\mathbb R^d)$,
+$\rho\ge0$, $\int\rho\,dx=1$, and
+$\operatorname{supp}\rho\subset\overline B_{r_\rho}$.
+For $\delta>0$ put $\rho_\delta(x)=\delta^{-d}\rho(x/\delta)$;
+write $(\rho_\delta*f)(x)=\int\rho_\delta(x-y)f(y)\,dy$
+where the Bochner integral exists. The default choice is
+$\chi(x)=\vartheta((4-|x|^2)/3)$ with
+$\vartheta=\mathlib{Real.smoothTransition}$.
+\item A bound with constant $C_{a,b,\dots}$ means there is a finite
+nonnegative constant depending only on $a,b,\dots$ for which it
+holds uniformly in the other data.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:fm004-1:product-volume | lemma "Lebesgue products and representatives" | S004-01.tex lines 923-933 | below the main theorem: yes
+\begin{lemma}[Lebesgue products and representatives]
+\citedlabel{st:fm004-1:product-volume}
+For finite Euclidean dimensions $a,b\ge1$, the concatenation
+map identifies Borel volume on $\mathbb R^{a+b}$ with
+the product of Borel volumes on $\mathbb R^a\times\mathbb R^b$.
+For a Borel set $I\subset\mathbb R$ the corresponding identity on
+$I\times\mathbb R^b$ uses $dx|_I$ in the first factor.
+For any measure $\mu$, a map into a separable Banach space,
+measurable for the completion of $\mu$, is a.e.\ equal to a
+map measurable for the original measure.
+\end{lemma}
+
+%% CITED st:fourier:test-separation | lemma "Test separation" | S004-02.tex lines 283-287 | below the main theorem: yes
+\begin{lemma}[Test separation]
+\citedlabel{st:fourier:test-separation}
+Let $d\ge1$ and $E$ be as in Definition~\ref{st:fourier:conventions}.
+Let $\Omega\subset\mathbb R^d$ be open and $u\in L^1_{\mathrm{loc}}(\Omega;E)$ with $\int_\Omega u\varphi\,dx=0$ for every $\varphi\in C^\infty_c(\Omega)$. Then $u=0$ a.e.\ in $\Omega$.
+\end{lemma}
+
+%% CITED st:xb-012:affine-volume | lemma "Affine volume on the Borel space and its completion" | S012-01.tex lines 185-205 | below the main theorem: yes
+\begin{lemma}[Affine volume on the Borel space and its completion]
+\citedlabel{st:xb-012:affine-volume}
+Let $d\ge1$ be an integer, $b\in\mathbb R^d$ and $r\in\mathbb R$
+with $r>0$, and put $T(y)=b+ry$.
+Let $m$ be either Borel Lebesgue measure $\mu$ or its
+completion $\bar\mu$, with the corresponding sigma-algebra.
+Both $T$ and $T^{-1}$ preserve measurability and carry null sets
+to null sets. For every $m$-measurable $A\subset\mathbb R^d$,
+write $B=T(A)$ and $c=\operatorname{ofReal}((r^d)^{-1})$.
+Then $m(B)=\operatorname{ofReal}(r^d)m(A)$ and
+\[
+ T_*(m|_A)=c\,m|_B .
+\]
+Here $m|_A$ denotes restriction as a measure on the ambient space.
+For every measurable $h:B\to[0,\infty]$,
+$\int_A h\circ T\,dm=c\int_B h\,dm$ in $[0,\infty]$.
+For every integrable real $h$ on $B$, the pullback is
+integrable on $A$ and $\int_A h\circ T\,dm=(r^d)^{-1}\int_B h\,dm$.
+On a Borel set the Borel and completed integrals of Borel data agree,
+with the same convention for the nonnegative and integrable real cases.
+\end{lemma}

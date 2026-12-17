@@ -1,0 +1,238 @@
+\subsection{A quantitative coercive inverse}
+\label{sc:hilbert:coercive-section}
+
+\begin{lemma}[Contraction principle]
+\label{st:hilbert-a:contraction}
+Let $Y$ be a Banach space, $C\subset Y$ a nonempty closed subset, $q\in[0,1)$, and $T:C\to C$ with $\|Tx-Ty\|\le q\|x-y\|$ for all $x,y\in C$. Then $T$ has exactly one fixed point $x\in C$. For every $x_0\in C$ the sequence $x_{j+1}:=Tx_j$ satisfies, for all integers $0\le j<m$,
+\[
+ \|x_{j+1}-x_j\|\le q^j\|Tx_0-x_0\|,\qquad\|x_m-x_j\|\le\frac{q^j}{1-q}\|Tx_0-x_0\|,
+\]
+\begin{equation}
+ \|x-x_j\|\le\frac{q^j}{1-q}\|Tx_0-x_0\| .
+ \label{sc:hilbert:contraction-bound}
+\end{equation}
+\end{lemma}
+\uses{\mathlib{IsClosed.isComplete};
+\mathlib{Mathlib.Topology.MetricSpace.Contracting}.}
+\begin{proof}
+With the induced metric $\operatorname{dist}(x,y)=\|x-y\|$, $C$
+is complete because it is closed in $Y$. It is nonempty by
+hypothesis. Use $q$, regarded as a nonnegative real, as the
+contraction coefficient. The inequality for $T$ and $q<1$
+make $T$ a contraction on the subtype $C$, so its fixed-point and
+uniqueness theorems apply. For $x_0\in C$ the a priori estimate\newline
+\mathlib{ContractingWith.apriori_dist_iterate_fixedPoint_le}
+on $T^j x_0=x_j$ gives \eqref{sc:hilbert:contraction-bound}
+by symmetry of distance.
+
+For the first increment bound at $j=0$ the two sides are equal
+with $q^0=1$, including $q=0$. Given the bound at $j$, the
+contraction estimate gives
+\[
+ \|x_{j+2}-x_{j+1}\|
+ \le q\|x_{j+1}-x_j\|
+ \le q^{j+1}\|Tx_0-x_0\|.
+\]
+For $j<m$ sum the increments using the triangle inequality.
+The finite sum satisfies
+$(1-q)\sum_{i=j}^{m-1}q^i=q^j-q^m\le q^j$ by telescoping.
+Division by $1-q>0$ proves the second bound.
+\end{proof}
+
+\begin{definition}[Operator of a bounded bilinear form]
+\label{st:hilbert-a:form-operator}
+Let $H$ be a real Hilbert space, $M\ge0$ a real number and
+$a:H\times H\to\mathbb R$ bilinear with
+$|a(v,z)|\le M\|v\|_H\|z\|_H$ for all $v,z\in H$.
+Define $\mathcal A_a\in\mathcal L(H,H^*)$ by
+$(\mathcal A_av)(z)=a(v,z)$. For each $v$, linearity of the second
+slot and its bound make this a functional of norm at most
+$M\|v\|_H$. Linearity of the first slot gives linearity into $H^*$.
+Taking the supremum for $\|v\|_H\le1$ gives
+$\|\mathcal A_a\|\le M$. This is the construction of the
+bounded curried bilinear map in
+\mathlib{Mathlib.Analysis.Normed.Operator.Bilinear}.
+\end{definition}
+
+\begin{theorem}[Uniform implicit function on a fixed ball]
+\label{st:hilbert-a:implicit-ball}
+Let $X,Y,Z$ be real Banach spaces, with the sum norm on
+$X\times Y$. Fix $k\in\mathbb N_{\ge1}\cup\{\infty\}$, an open
+ball $P\subset X$, $y_*\in Y$, $R>0$,
+$C=\{y\in Y:\|y-y_*\|\le R\}$, and an open set $O\supseteq P\times C$.
+Let $F:O\to Z$ be $C^k$, and let $L\in\mathcal L(Y,Z)$ and
+$Q\in\mathcal L(Z,Y)$ be two-sided inverses. Write $D^jF$
+for the $j$-th Fr\'echet derivative with its multilinear operator norm.
+The symbols $D_xF$ and $D_yF$ denote $DF$ precomposed with
+the inclusions of $X$ and $Y$, respectively. For $1\le j\le k$ finite fix $M_j\ge0$ with $\|D^jF\|\le M_j$
+on $P\times C$. Suppose $0\le q<1$ and for all $(x,y)\in P\times C$
+\[
+ \|\mathrm{id}_Y-QD_yF(x,y)\|_{\mathcal L(Y,Y)}\le q,\qquad
+ \|QF(x,y_*)\|\le(1-q)R.
+\]
+Put $K=\|Q\|/(1-q)$. There exists a map $s:P\to Y$ such that
+for every $x\in P$, $s(x)$ is the unique element of $C$ satisfying
+$F(x,s(x))=0$. The map is Lipschitz with constant $KM_1$, is
+$C^k$ on $P$, and satisfies
+\[
+ Ds(x)=-(D_yF(x,s(x)))^{-1}D_xF(x,s(x)).
+\]
+Explicit bounds are $C_1=KM_1$ and, for $2\le j\le k$,
+\[
+ C_j=K\sum_{\pi:\,|\pi|\ge2}M_{|\pi|}
+                   \prod_{A\in\pi} b_{|A|},\qquad
+ b_1=1+C_1,\quad b_i=C_i\ (2\le i<j),
+\]
+where $\pi$ runs through the partitions of $\{1,\ldots,j\}$ into nonempty blocks. Then $\|D^js(x)\|\le C_j$ for all finite $1\le j\le k$ on $P$.
+\end{theorem}
+\uses{Lemma~\ref{st:hilbert-a:contraction} (fixed point on $C$);
+Lemma~\ref{sc:hilbert:resolvent}(2) (partial inverse bound);
+item~\ref{st:hilbert-a:bg-calculus} (segment inequality and
+differentiation of composition and evaluation);
+\mathlib{Mathlib.Analysis.Normed.Lp.ProdLp} (sum-norm product);
+\newline\mathlib{Mathlib.Analysis.Calculus.ContDiff.Defs} and
+\mathlib{Mathlib.Analysis.Calculus.ContDiff.Comp}, with smooth
+inversion from\newline
+\mathlib{Mathlib.Analysis.Calculus.ContDiff.Operations}.}
+\begin{proof}
+Step 1 (existence and Lipschitz bound). The sum-norm product is
+the $p=1$ product of \mathlib{WithLp.prod_norm_eq_of_L1}.
+Its continuous linear equivalence with the ordinary product is
+\mathlib{WithLp.prodContinuousLinearEquiv}. Use its inverse
+when viewing pairs and the coordinate inclusions in the sum-norm
+product. The inclusions preserve the norm by the sum formula.
+
+Use a total extension of $F$ by zero outside $O$. Since $O$ is
+open, item~\ref{st:hilbert-a:bg-calculus} gives its prescribed
+derivatives at all points of $P\times C$, including the boundary
+of each closed ball in the $Y$ variable.
+For $x\in P$ set
+$T_x(y)=y-QF(x,y)$. For $y,y'\in C$, the segment in $Y$ lies
+in $C$ by convexity. Composing with $y\mapsto(x,y)$ gives
+$DT_x(y)=\mathrm{id}_Y-QD_yF(x,y)$, of norm at most $q$
+at every point of the segment. The segment inequality gives
+$\|T_x(y)-T_x(y')\|\le q\|y-y'\|$. Taking $y'=y_*$ and using
+$\|T_x(y_*)-y_*\|=\|QF(x,y_*)\|$ gives
+$\|T_x(y)-y_*\|\le qR+(1-q)R=R$. Thus the closed nonempty
+$C$ in the Banach space $Y$ is mapped into itself.
+Lemma~\ref{st:hilbert-a:contraction} gives the unique fixed point
+$s(x)\in C$, equivalent to $F(x,s(x))=0$ since $Q$ is injective.
+For $x,x'\in P$, the segment at fixed $y\in C$ lies in $P\times C$
+and the derivative in $x$ of $T_x(y)$ has norm at most $\|Q\|M_1$.
+Apply the segment inequality and insert $T_x(s(x'))$ between
+the two fixed-point values. The result is
+\[
+ (1-q)\|s(x)-s(x')\|\le\|Q\|M_1\|x-x'\|.
+\]
+
+Step 2 (derivative). For $x\in P$ put $A_x=D_yF(x,s(x))$ and
+$B_x=D_xF(x,s(x))$. In Lemma~\ref{sc:hilbert:resolvent}(2) take
+$E_0=Y$, $E_1=Z$, $A=L$, $S=Q$ and $\widetilde A=A_x$.
+Then $\|Q(A_x-L)\|\le q<1$ and $\|A_x^{-1}\|\le K$.
+For $h\to0$ with $x+h\in P$ put $\Delta s=s(x+h)-s(x)$.
+Fr\'echet differentiability at $(x,s(x))\in O$ and the two
+zero values of $F$ give
+\[
+ 0=B_xh+A_x\Delta s+o(\|h\|+\|\Delta s\|).
+\]
+Step~1 bounds $\|h\|+\|\Delta s\|$ by $(1+KM_1)\|h\|$.
+Applying $A_x^{-1}$ gives the stated derivative with
+$\|Ds(x)\|\le K\|B_x\|\le KM_1$.
+
+Step 3 (higher regularity). On $P$, $x\mapsto(x,s(x))$ takes
+values in $O$. If $s$ is $C^m$ on $P$ with $0\le m<k$, then
+$DF$ is $C^m$ on $O$, and composing with this graph and with
+the two fixed coordinate inclusions gives $A_x,B_x$ of class
+$C^m$. The graph is $C^m$ since its two components are $C^m$
+and the product equivalence is continuous linear. At each $x$, $A_x$ has the bounded two-sided inverse
+of Step~2. Hence
+{\small \mathlib{ContinuousLinearMap.IsInvertible.contDiffAt_map_inverse}}
+applies at $A_x$, with domain Banach space $Y$. The inverse
+map in this declaration agrees with $A_x^{-1}$ when evaluated
+on these invertible operators. Composing with $x\mapsto A_x$
+gives $C^m$ regularity there for $x\mapsto A_x^{-1}$.
+By \mathlib{ContDiffOn.clm_comp}, $x\mapsto -A_x^{-1}B_x$
+is $C^m$. The differentiability in Step~2 and
+\mathlib{contDiffOn_succ_iff_fderiv_of_isOpen} show that
+$s$ is $C^{m+1}$. Start at $m=0$ by Step~1. For $k=\infty$
+the induction gives every finite order on $P$.
+
+Step 4 (constants). Put $H(x)=(x,s(x))$. For each finite $1\le j\le k$
+and directions $v_1,\ldots,v_j\in X$, the chain rule gives the case
+$j=1$ of
+\[
+ D^j(F\circ H)(x)[v_1,\ldots,v_j]
+ =\sum_{\pi}D^{|\pi|}F(H(x))
+      \bigl[D^{|A|}H(x)[v_i:i\in A]:A\in\pi\bigr].
+\]
+Use increasing index order in each block and increasing least index
+to order the blocks. Use the derivative convention in which the new
+direction is in the last slot of the iterated derivative. For the
+induction keep $v_1,\ldots,v_j$
+fixed and differentiate each evaluation in direction $v_{j+1}$.
+Differentiating its outer $F$ derivative gives one additional
+argument $DH(x)v_{j+1}$. This is the new singleton (last in the
+chosen block order). Differentiating a block argument adds
+$v_{j+1}$ in that block. These operations enumerate every
+partition of $\{1,\ldots,j+1\}$ exactly once, by deleting $j+1$.
+The derivative of the finite sum and the evaluation rule in
+item~\ref{st:hilbert-a:bg-calculus} justify this induction.
+
+For $j\ge2$ the left side is zero because $F\circ H=0$ on $P$.
+The term with one block is
+$A_xD^js(x)[v_1,\ldots,v_j]$ because the first component of $H$
+is linear. The other terms use derivative orders $|A|<j$ of $H$.
+For $\|v_i\|\le1$, the sum norm gives $\|DH\|\le1+C_1$
+and $\|D^iH\|=\|D^is\|$ for $i\ge2$. The induction hypothesis
+at the smaller orders bounds every block argument by $b_{|A|}$.
+Use $\|D^{|\pi|}F(H(x))\|\le M_{|\pi|}$, apply $A_x^{-1}$
+and take the supremum over these directions. This gives
+$\|D^js(x)\|\le C_j$.
+\end{proof}
+
+\begin{theorem}[Quantitative coercive inversion]
+\label{sc:hilbert:coercive}
+Let $H$ be a Hilbert space, $a:H\times H\to\mathbb R$ bilinear, and $0<\alpha\le M<\infty$ with
+\[
+ |a(v,z)|\le M\|v\|_H\|z\|_H,\qquad a(v,v)\ge\alpha\|v\|_H^2\qquad(v,z\in H).
+\]
+Then for every $\ell\in H^*$ there is exactly one $u\in H$ with
+\begin{equation}
+ a(u,z)=\ell(z)\qquad(z\in H).
+ \label{sc:hilbert:variational-equation}
+\end{equation}
+The map $S_a:H^*\to H$, $S_a\ell:=u$, is linear, $\mathcal A_aS_a=\mathrm{id}_{H^*}$, $S_a\mathcal A_a=\mathrm{id}_H$, and
+\begin{equation}
+ \|S_a\ell\|_H\le\alpha^{-1}\|\ell\|_{H^*}\quad(\ell\in H^*),\qquad\text{i.e.}\quad\|S_a\|_{\mathcal L(H^*,H)}\le\alpha^{-1}.
+ \label{sc:hilbert:inverse-bound}
+\end{equation}
+\end{theorem}
+\uses{Definition~\ref{st:hilbert-a:form-operator} (currying);
+\mathlib{Mathlib.Analysis.InnerProductSpace.Dual} (real Riesz isometry);
+\mathlib{Mathlib.Analysis.InnerProductSpace.LaxMilgram}
+(coercive linear equivalence and its evaluation).}
+\begin{proof}
+Step 1 (invertibility). Write $R:H\to H^*$ for the real Riesz
+isometry $Rv=\langle v,\cdot\rangle_H$. The bound for $a$
+makes $\mathcal A_a$ a bounded linear map into $H^*$ by
+Definition~\ref{st:hilbert-a:form-operator}. With the witness
+$\alpha>0$, the given diagonal inequality is the predicate
+\mathlib{IsCoercive} on this curried map. Apply
+\mathlib{IsCoercive.continuousLinearEquivOfBilin} to get an
+equivalence $U:H\to H$ with $\langle Uv,z\rangle_H=a(v,z)$
+by the evaluation formula in that module. Thus $\mathcal A_a=RU$.
+Both factors are invertible, so $S_a=U^{-1}R^{-1}$ is linear
+and is the two-sided inverse. For every $\ell\in H^*$ this proves
+existence and uniqueness in \eqref{sc:hilbert:variational-equation}.
+
+Step 2 (coercivity estimate). For $u=S_a\ell$, test the
+equation with $z=u$:
+\[
+ \alpha\|u\|_H^2\le a(u,u)=\ell(u)
+             \le\|\ell\|_{H^*}\|u\|_H .
+\]
+If $u=0$ the bound holds since the right side of the desired
+bound is nonnegative. Otherwise divide by $\alpha\|u\|_H>0$.
+Taking the supremum over $\|\ell\|_{H^*}\le1$ gives
+\eqref{sc:hilbert:inverse-bound}, also on the zero space.
+\end{proof}

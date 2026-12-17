@@ -1,0 +1,38 @@
+\begin{lemma}[Positive square root and orthogonal factor]\label{st:fm005-1:polar-factor}
+Every real symmetric positive definite $3\times3$ matrix $M$ has a unique
+symmetric positive definite square root $S(M)$, continuous in $M$ on this
+cone. For any invertible real $3\times3$ matrix $P$, $PS(P^TP)^{-1}$
+is orthogonal.
+\end{lemma}
+\uses{\mathlib{Matrix.IsHermitian.eigenvectorBasis},
+\mathlib{Matrix.IsHermitian.mulVec_eigenvectorBasis}
+(real symmetric eigendecomposition);
+\mathlib{FiniteDimensional.proper_real},\newline
+\mathlib{Metric.isCompact_iff_isClosed_bounded} and
+\mathlib{IsCompact.tendsto_subseq} (compactness).}
+\begin{proof}
+On the eigenbasis of $M$ define $S$ with eigenvalues $\sqrt{\lambda_i(M)}$.
+It is positive definite and $S^2=M$. For any other symmetric
+positive definite root $Q$ and each basis vector $e_i$, write
+$a_i=\sqrt{\lambda_i(M)}>0$. Then
+\[
+  (Q+a_i I)(Q-a_i I)e_i=(M-\lambda_i(M)I)e_i=0.
+\]
+The first factor has trivial kernel since its quadratic form
+is strictly positive on nonzero vectors. Hence $Qe_i=a_i e_i$
+for each $i$, proving uniqueness.
+For $M_n\to M$, take $a=\min_i\lambda_i(M)>0$,
+$b=\max_i\lambda_i(M)$. The coordinate Cauchy--Schwarz bound
+$|\xi\cdot(M_n-M)\xi|\le|M_n-M|\,|\xi|^2$ gives quadratic bounds
+$a/2$ and $b+a/2$ for $M_n$ eventually. Testing on eigenvectors gives
+the root eigenvalue bounds $\sqrt{a/2},\sqrt{b+a/2}$.
+The roots belong to a bounded set since
+$|S(M_n)|^2=\sum_i\lambda_i(M_n)$. Every convergent subsequence
+of roots has a symmetric limit with quadratic lower bound $\sqrt{a/2}$
+and square $M$, by entrywise continuity of matrix multiplication.
+If the roots failed to converge to $S(M)$, a subsequence at distance at
+least some $\epsilon>0$ would have a convergent further subsequence in a compact closed ball,
+contradicting uniqueness. Finally $P^TP$ is positive definite since
+$\xi\cdot P^TP\xi=|P\xi|^2$, and
+$(PS^{-1})^T PS^{-1}=S^{-1}P^TP S^{-1}=I$.
+\end{proof}

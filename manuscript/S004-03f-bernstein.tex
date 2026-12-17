@@ -1,0 +1,223 @@
+\subsection{Scalar Euclidean dyadic estimates}
+\label{sc:fourier:dyadic}
+
+\begin{proposition}[Bernstein and a scalar square sum]
+\label{sc:fourier:bernstein}
+Let $d\ge1$ be an integer. Use complex scalar $L^p$ spaces for
+Lebesgue measure on $\mathbb R^d$, with $1/\infty=0$ and the
+essential supremum norm at $p=\infty$. Write $\widehat f$ for the
+$L^2$ Fourier transform of Theorem~\ref{sc:fourier:plancherel}(a),
+and use any Borel representative of this class in integrals.
+\begin{enumerate}
+\item[(a)] Fix a real $C_0>0$. For every $p\in[2,\infty]$ and
+$\alpha\in\mathbb N_0^d$ define
+\[
+ C_{d,p,\alpha,C_0}
+ =(2\pi C_0)^{|\alpha|} \bigl(|B_1|C_0^d\bigr)^{1/2-1/p},
+\]
+where $|B_1|$ is the volume of the open unit ball.
+For every $\Lambda>0$ and every $f\in L^2(\mathbb R^d;\mathbb C)$
+with $\widehat f=0$ a.e.\ outside $\{|\xi|\le C_0\Lambda\}$,
+there is a $C^\infty$ representative $\widetilde f$ of $f$. For
+every multi-index $\alpha$ and every $x\in\mathbb R^d$,
+\[
+ D^\alpha\widetilde f(x)
+ =\int_{\mathbb R^d}
+     e^{2\pi ix\cdot\xi}(2\pi i\xi)^\alpha\widehat f(\xi)\,d\xi .
+\]
+The integral is absolutely convergent, and the classical
+derivative represents the weak derivative $D^\alpha f$.
+For every $p\in[2,\infty]$ one has
+\[
+ \|D^\alpha f\|_p
+ \le C_{d,p,\alpha,C_0}\Lambda^{|\alpha|+d(1/2-1/p)}\|f\|_2 .
+\]
+\item[(b)] Let $0<c_0\le C_0$ be real, $N\in\mathbb N$, and
+$\Lambda_j=2^j$ for $j\in\mathbb Z$. Let
+$p_j:\mathbb R^d\to\mathbb C$ be Lebesgue measurable and
+$M=\sup_{j\in\mathbb Z}\|p_j\|_\infty<\infty$. For each $j$
+assume $p_j(\xi)=0$ outside
+$\{c_0\Lambda_j\le|\xi|\le C_0\Lambda_j\}$. For every $\xi\ne0$
+assume $\#\{j:p_j(\xi)\ne0\}\le N$ and that the sum of the
+nonzero $p_j(\xi)$ equals $1$. These assumptions imply $N\ge1$.
+For each $f\in L^2(\mathbb R^d;\mathbb C)$ put
+$P_j f=\mathcal F^{-1}(p_j\widehat f)$ using the inverse on $L^2$
+of Theorem~\ref{sc:fourier:plancherel}(a). Then
+$\sum_{|j|\le J}P_j f\to f$ in $L^2$ as $J\to\infty$ in $\mathbb N$.
+For $s\in\mathbb R$ write
+$I_s(f)=\int_{\mathbb R^d\setminus\{0\}}|\xi|^{2s}|\widehat f(\xi)|^2\,d\xi$
+as an extended nonnegative integral. For every $s$ with
+$I_s(f)<\infty$,
+\[
+ \frac{\min\{c_0^{-2s},C_0^{-2s}\}}{N}\,I_s(f)
+ \le\sum_{j\in\mathbb Z}\Lambda_j^{2s}\|P_j f\|_2^2
+ \le NM^2\max\{c_0^{-2s},C_0^{-2s}\}\,I_s(f).
+\]
+\end{enumerate}
+\end{proposition}
+\uses{Definitions~\ref{st:fourier:conventions} (weight and multi-indices)
+and~\ref{st:fourier:Hs-def} (the Fourier realization in $L^2$);
+Theorem~\ref{sc:fourier:plancherel}(a),(c) (isometry and multipliers);
+Propositions~\ref{sc:fourier:hilbert-spaces}(e) (integer orders)
+and~\ref{sc:fourier:embedding}(a),(b) (pointwise representatives);
+Lemmas~\ref{st:fm004-1:product-volume} (Borel representatives)
+and~\ref{st:fm004-1:polar-measure} (unit ball volume);
+background items~\ref{st:fourier:bg-elementary-spaces}
+(scalar completeness), \ref{st:fourier:bg-integration}(b),(d),(g)
+(convergence and Cauchy--Schwarz) and~\ref{st:fourier:bg-bochner}
+(Bochner norm bound);
+\newline\mathlib{Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar}
+(ball volumes and null singletons);
+\newline\mathlib{ENNReal.ae_le_essSup} (a.e.\ essential bound);
+\newline\mathlib{Complex.norm_exp_ofReal_mul_I} (unit modulus);
+\newline\mathlib{Real.continuousAt_rpow_const} (powers off zero);
+\newline\mathlib{Mathlib.Analysis.SpecialFunctions.Pow.Real}
+(real powers and their order laws).}
+\begin{proof}
+In both parts use Theorem~\ref{sc:fourier:plancherel} on
+$\mathbb R^d$ with Borel volume and the one-dimensional complex
+Hilbert target $\mathbb C$, complete by
+item~\ref{st:fourier:bg-elementary-spaces}. For data measurable
+for the completion take Borel versions by
+Lemma~\ref{st:fm004-1:product-volume} since $\mathbb C$ is separable.
+The completion agrees on Borel sets, so squared norms of these
+versions and a.e.\ equalities between them are unchanged.
+Write $H$ for any Borel version of $\mathcal F f$, so
+$\|H\|_2=\|f\|_2$ by Theorem~\ref{sc:fourier:plancherel}(a).
+
+Step 1 ((a), frequency bounds). Put $R=C_0\Lambda>0$ and
+$B=\{\xi:|\xi|\le R\}$. For Lebesgue volume, the additive Haar
+measure of the $d$-dimensional Euclidean space,
+\newline\mathlib{MeasureTheory.Measure.addHaar_real_closedBall}
+gives $|B|=R^d|B_1|$ at center zero. Here $0<d|B_1|<\infty$ by
+Lemma~\ref{st:fm004-1:polar-measure} in dimension $d\ge1$.
+For $Q_\alpha(\xi)=(2\pi i\xi)^\alpha H(\xi)$,
+the coordinate bounds $|\xi_j|\le R$ on $B$ give
+$|Q_\alpha|\le (2\pi R)^{|\alpha|}|H|\mathbf1_B$ a.e.,
+with the empty product equal to one for $|\alpha|=0$.
+The polynomial multiplier is Borel. Squaring and integrating gives
+the first of the bounds
+\[
+ \|Q_\alpha\|_2\le(2\pi R)^{|\alpha|}\|f\|_2,\qquad
+ \|Q_\alpha\|_1\le(2\pi R)^{|\alpha|}|B|^{1/2}\|f\|_2.
+\]
+For the second, apply Cauchy--Schwarz to $|H|$ and $\mathbf1_B$,
+using $\int\mathbf1_B^2=|B|$. In particular both norms are finite.
+
+Step 2 ((a), derivatives). For every integer $n\ge0$,
+\[
+ \|a_d^n H\|_2^2
+ =\int_B(1+4\pi^2|\xi|^2)^n|H|^2\,d\xi
+ \le (1+4\pi^2 R^2)^n\|f\|_2^2 .
+\]
+Theorem~\ref{sc:fourier:plancherel}(c) applies at order $n$ and
+gives the $L^2$ weak derivatives with Fourier classes $[Q_\alpha]$
+for $|\alpha|\le n$. Their existence puts $f$ in $H^n$ by
+Proposition~\ref{sc:fourier:hilbert-spaces}(e).
+By Definition~\ref{st:fourier:Hs-def}~(3),
+$\mathcal F^{-1}\Phi_n f=f$ in $L^2$. Applying $\mathcal F$
+gives $\Phi_n f=[H]$ in $L^2$, hence also in $L^2_n$ since
+both functions have finite weighted norm and agree a.e.
+For each $k\in\mathbb N_0$ choose $n=k+d+1$, so $n>k+d/2$.
+Proposition~\ref{sc:fourier:embedding}(a),(b) at $s=n$ gives
+a $C^k$ representative for the element of $H^n$ whose Fourier
+class is $[H]$. The constant in (a) is finite since $n>d/2$.
+All the $C^k$ representatives are the same function, given
+pointwise by the integral with $H$. Thus it is $C^\infty$.
+For $|\alpha|\le k$ the proposition gives the pointwise derivative
+integral. In $L^2$ the two identities give
+\[
+ [D^\alpha\widetilde f]=\mathcal F^{-1}[Q_\alpha]=D^\alpha f .
+\]
+All these integrals are absolute by Step 1 and
+\mathlib{Complex.norm_exp_ofReal_mul_I}, which says
+$|e^{it}|=1$ for $t\in\mathbb R$.
+
+Step 3 ((a), the $L^p$ bound). Plancherel gives
+$\|D^\alpha f\|_2=\|Q_\alpha\|_2$, and the pointwise integral gives
+$\|D^\alpha f\|_\infty\le\|Q_\alpha\|_1$ by the Bochner norm bound
+in background item~\ref{st:fourier:bg-bochner}. These give the
+endpoint estimates from Step 1. For $2<p<\infty$, put
+$v=D^\alpha\widetilde f$ and $L=\|v\|_\infty<\infty$. Since
+$|v|\le L$ a.e.\ by the essential supremum bound, integrating
+$|v|^p\le L^{p-2}|v|^2$ gives
+$\|v\|_p^p\le L^{p-2}\|v\|_2^2<\infty$. The nonnegative
+$p$th root gives the bound including $L=0$. Substituting
+the two bounds from Step~1 yields
+\[
+ \|v\|_p\le (2\pi R)^{|\alpha|}|B|^{1/2-1/p}\|f\|_2.
+\]
+Using $R=C_0\Lambda$ and $|B|=R^d|B_1|$ gives the claimed constant
+for every stated $p$.
+
+Step 4 ((b), reconstruction). At $\xi=(1,0,\ldots,0)$ the sum
+equals one, so there is a nonzero summand and $N\ge1$. Choose
+Borel versions $q_j$ of $p_j$ as above.
+For each $j$ apply \mathlib{ENNReal.ae_le_essSup} to the extended
+norm of $q_j$. Its essential supremum is that of $|p_j|$ by
+a.e.\ equality, and is finite by hypothesis. Passing to real
+values gives $|q_j|\le\|p_j\|_\infty\le M$ a.e. Intersect these conull
+sets with the countably many sets where $q_j=p_j$. Removing
+$\{0\}$ still leaves a conull set by
+\mathlib{MeasureTheory.Measure.addHaar_sphere} at center and
+radius zero in the nontrivial space $\mathbb R^d$.
+For each $j$, $q_jH$ is Borel and
+$\int|q_jH|^2\le M^2\|f\|_2^2$, so the inverse defining $P_j f$
+is applied to an $L^2$ class. Write $S_J=\sum_{|j|\le J}q_j$.
+On the common conull set $|S_J|\le NM$, and
+$S_J(\xi)=1$ once $J\ge\max\{|j|:q_j(\xi)\ne0\}$, since this
+index set is finite and nonempty. By linearity and the isometry of
+Theorem~\ref{sc:fourier:plancherel}(a),
+\[
+ \Bigl\|f-\sum_{|j|\le J}P_j f\Bigr\|_2^2
+ =\int_{\mathbb R^d}|1-S_J(\xi)|^2|H(\xi)|^2\,d\xi .
+\]
+The Borel integrands tend to zero a.e.\ and are bounded a.e.\ by
+the integrable function $(1+NM)^2|H|^2$. Dominated convergence
+in background item~\ref{st:fourier:bg-integration}(b) gives
+convergence of the squared norms to zero.
+
+Step 5 ((b), the weighted sum). At $\xi$ in the common conull set,
+write $J_\xi=\{j:q_j(\xi)\ne0\}$. Cauchy--Schwarz on the finite
+tuple $(q_j(\xi))_{j\in J_\xi}$ against the all-ones vector gives
+\[
+ 1=\Bigl|\sum_{j\in J_\xi}q_j(\xi)\Bigr|^2
+ \le \#J_\xi\sum_j|q_j(\xi)|^2\le N\sum_j|q_j(\xi)|^2 .
+\]
+Also $\sum_j|q_j(\xi)|^2\le NM^2$, by the same cardinality bound.
+For $j\in J_\xi$ the annulus condition gives
+$C_0^{-1}\le\Lambda_j/|\xi|\le c_0^{-1}$. On positive real numbers
+the $2s$ power is increasing for $s>0$, constant for $s=0$ and
+decreasing for $s<0$, by the real-power order laws cited above.
+Hence with $a=\min\{c_0^{-2s},C_0^{-2s}\}$ and
+$b=\max\{c_0^{-2s},C_0^{-2s}\}$,
+\[
+ a|\xi|^{2s}
+ \le (\Lambda_j/|\xi|)^{2s}|\xi|^{2s}
+ = \Lambda_j^{2s}
+ \le b|\xi|^{2s}
+ \qquad(j\in J_\xi).
+\]
+Multiply by $|q_j(\xi)|^2|H(\xi)|^2$ and sum on $J_\xi$ to obtain
+\[
+ \frac aN|\xi|^{2s}|H(\xi)|^2
+ \le\sum_j\Lambda_j^{2s}|q_j(\xi)H(\xi)|^2
+ \le bNM^2|\xi|^{2s}|H(\xi)|^2 .
+\]
+By \mathlib{Real.continuousAt_rpow_const} at $|\xi|>0$ the weight
+is continuous on the punctured frequency space for every real $s$.
+The summands are Borel and nonnegative there.
+Monotone convergence
+in background item~\ref{st:fourier:bg-integration}(b) for their
+finite sums over $|j|\le J$, followed by the $L^2$ isometry,
+gives
+\[
+ \int_{\mathbb R^d\setminus\{0\}}
+      \sum_j\Lambda_j^{2s}|q_jH|^2\,d\xi
+ =\sum_j\Lambda_j^{2s}\int_{\mathbb R^d}|q_jH|^2\,d\xi
+ =\sum_j\Lambda_j^{2s}\|P_j f\|_2^2 .
+\]
+The null singleton has no effect on each integral. Integrating the
+two pointwise bounds gives the claimed estimates and finiteness
+when $I_s(f)<\infty$.
+\end{proof}

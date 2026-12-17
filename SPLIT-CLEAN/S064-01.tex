@@ -1,0 +1,2066 @@
+%% SPLIT-CLEAN S064-01 | file 1 of 1 of section 56 "The initial phase and the common parametrix" (Part 4) | holds the whole section | begins at the beginning of the section
+%% SPLIT-CLEAN results: 10 statements, definitions and remarks (8 below the main theorem); 4 of them are cited from other files, by this many files: st:PI-intro:background (10), st:fm064-1:slab-calculus (9), st:fm064-1:closed-integral (2), st:PI-intro:parametrix (1)
+%% SPLIT-CLEAN text: lines 5-1121 of this file = work/chunks/S064.tex lines 1-1117
+%% SPLIT-CLEAN context: lines 1127-2066 of this file, after \endinput (not part of the text): 22 statements and definitions cited above from other files, copied without proofs | generated 2026-12-13 19:04 by work/splitclean.py | do not edit here
+% [origin: retained from the cited source paper, partly modified; curvature.tex lines 45489--45543]
+\section{The initial phase and the common parametrix}
+
+This section identifies the selected initial data, defines the half-wave
+integral, and relates its initial Cauchy map and wave error to the
+conventions of the later estimates.
+
+\begin{remark}[Background results]\label{st:PI-intro:background}
+All $L^p$ spaces are complex Bochner spaces of a.e. classes unless a
+real or tensor target is specified. The measures on Euclidean spaces
+are Borel volume, with the same a.e. classes for completed volume.
+\begin{enumerate}
+\item A symmetric bilinear form on a finite-dimensional real inner
+  product space is diagonal in an orthonormal basis for the given
+  inner product. Proved in Lemma~\ref{st:xb-064:diagonal-form}.
+\item Let $d\omega$ be the Borel area measure of the Euclidean
+  induced metric on $\mathbb S^2$ and let $d\nu=d\mu_r\otimes d\omega$,
+  where $d\mu_r=\lambda^2\,d\lambda$ on $(0,\infty)$. Both factors
+  are $\sigma$-finite, $\int_{\mathbb S^2}d\omega=4\pi$, and the
+  measurable map $P(\lambda,\omega)=\lambda\omega$ satisfies
+  $P_*\nu=d\xi$, with $d\xi$ Borel Lebesgue measure on $\mathbb R^3$.
+  Proved in Lemma~\ref{st:xb-064:polar-product}.
+
+  On a Borel measure space a complex a.e.\ measurable map has a
+  Borel representative by \mathlib{AEMeasurable.measurable_mk} and
+  \mathlib{AEMeasurable.ae_eq_mk}. A Bochner integrable map into
+  $\mathbb C$ is a.e.\ strongly measurable by
+  \mathlib{MeasureTheory.Integrable.aestronglyMeasurable}, and hence
+  a.e.\ measurable with the Borel structure on $\mathbb C$ by\newline
+  \mathlib{MeasureTheory.AEStronglyMeasurable.aemeasurable}.
+  For functions into a real normed space, a.e.\ equality gives
+  equality of the totalized Bochner integrals by\newline
+  \mathlib{MeasureTheory.integral_congr_ae}.
+
+  Let $(X,\mu)$ and $(Y,\eta)$ be measurable spaces with s-finite
+  measures (countable sums of finite measures). For a real normed
+  space $E$ and $H:X\times Y\to E$ integrable for $\mu\otimes\eta$,
+  the sections $H(\cdot,y)$ and $H(x,\cdot)$ are integrable for
+  $\eta$-a.e.\ $y$ and $\mu$-a.e.\ $x$, respectively. These are
+  \mathlib{MeasureTheory.Integrable.prod_left_ae} and
+  \mathlib{MeasureTheory.Integrable.prod_right_ae}.
+  The equality of the product integral with the two iterated
+  integrals is given by\newline
+  \mathlib{MeasureTheory.integral_prod} and
+  \mathlib{MeasureTheory.integral_prod_symm}. The inner integrals
+  are totalized, with value zero on nonintegrable sections by
+  \mathlib{MeasureTheory.integral_undef}.
+  For an a.e.\ measurable $H:X\times Y\to[0,\infty]$ with respect
+  to $\mu\otimes\eta$, \mathlib{MeasureTheory.lintegral_prod}
+  identifies the nonnegative product integral with the iterated
+  integral with $\eta$ inside, requiring $\eta$ s-finite.
+  For a $\sigma$-finite measure the s-finite instance is\newline
+  \mathlib{MeasureTheory.instSFiniteOfSigmaFinite}.
+\item Let $(A,\mu)$ be a measure space, $E$ a real Banach space,
+  $F_n,F:A\to E$ for $n\in\mathbb N$, and $g:A\to\mathbb R$ integrable.
+  Suppose each $F_n$ is a.e.\ strongly measurable, $\|F_n\|\le g$
+  $\mu$-a.e.\ for each $n$, and $F_n\to F$ in norm $\mu$-a.e.\ as
+  $n\to\infty$. Then $\int F_n\,d\mu\to\int F\,d\mu$ by
+  \mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+  Integrability of $F_n$ and $F$ under these same assumptions is
+  proved in Lemma~\ref{st:xb-004:dominated-integration}.
+  For a single a.e.\ strongly measurable $V:A\to E$, the
+  bound $\|V\|\le g$ $\mu$-a.e.\ implies $V$ is integrable by
+  \mathlib{MeasureTheory.Integrable.mono'}.
+\item Let $E$ be a real normed space, $K\subset E$, and assume
+  $\operatorname{UniqueDiffOn}_{\mathbb R}(K)$. Let $v:E\to\mathbb R$ be $C^2$ on $K$
+  and $\lambda\in\mathbb R$. For $G=\exp(i\lambda v)$ and
+  $e_a,e_b\in E$, the within derivatives at each point of $K$ satisfy
+  \[
+    \partial_a G=i\lambda G\partial_a v,\qquad
+    \partial_b\partial_a G
+      =G(i\lambda\partial_b\partial_a v
+                   -\lambda^2\partial_b v\,\partial_a v).
+  \]
+  The operator-valued formulas are proved in
+  Lemma~\ref{st:xb-064:phase-derivatives}.
+  For $f,g:E\to\mathbb C$ with within derivatives $L,M$ on $K$
+  at $x$, the product has within derivative $f(x)M+g(x)L$ by
+  \mathlib{HasFDerivWithinAt.mul}, with complex multiplication
+  on the values of the real linear maps.
+  For every $t\in\mathbb R$,
+  $\|\exp((t:\mathbb C)i)\|=1$ by
+  \mathlib{Complex.norm_exp_ofReal_mul_I}, applied with $t=\lambda v$.
+\item For a smooth Riemannian metric $h$ on a manifold without
+  boundary and a real
+  constant $c>0$, $ch$ has the same Levi-Civita connection and
+  covariant Ricci tensor as $h$. Proved in
+  Lemma~\ref{st:fm064-1:metric-scaling}.
+\item Set $\lambda(\xi)=|\xi|$. Use complex pairs modulo Borel
+  $d\xi$-a.e.\ equality. The core of pairs of
+  $C_c^\infty(\mathbb R^3\setminus\{0\};\mathbb C)$ functions extended
+  by zero at the origin is dense in each of
+  \[
+  X^0=L^2(d\xi;\mathbb C)^2,qquad
+  \dot X_1=\{f:\lambda f\in X^0\}.
+  \]
+  The respective norms are
+  $(\sum_\sigma\|f_\sigma\|_2^2)^{1/2}$ and
+  $(\sum_\sigma\|\lambda f_\sigma\|_2^2)^{1/2}$, where
+  $\sigma\in\{+,-\}$ and the scalar norms use $d\xi$.
+  Proved in Lemma~\ref{st:operator-b:spectral-core}(c), with the
+  spaces of Definition~\ref{st:operator-b:spectral-spaces}(1)--(3).
+\item Write $\operatorname{UniqueDiffOn}_{\mathbb R}(K)$ for mathlib's
+  predicate for uniqueness of within Fr\'echet derivatives on $K$.
+  It holds for $[a,b]\subset\mathbb R$ when $a<b$ by
+  \mathlib{uniqueDiffOn_Icc}, for open sets in real normed spaces by
+  \mathlib{IsOpen.uniqueDiffOn}, for the Cartesian product of two
+  sets with this predicate by \mathlib{UniqueDiffOn.prod}, and for
+  a real convex set with nonempty interior by
+  \mathlib{uniqueDiffOn_convex}.
+
+  Let $E,F$ be real normed spaces, $f:E\to F$,
+  $K\subset E$, and $n\in\mathbb N$. If
+  $\operatorname{UniqueDiffOn}_{\mathbb R}(K)$, then
+  \[
+    \begin{aligned}
+      f\in C^{n+1}(K)
+      \ \Longleftrightarrow\quad&
+      f\text{ is differentiable within }K\text{ at every }x\in K\\
+      &\text{and }D_K f\in C^n(K),
+    \end{aligned}
+  \]
+  Here $D_K f$ is \texttt{fderivWithin} and $C^n$ means
+  \texttt{ContDiffOn}. Apply\newline
+  \mathlib{contDiffOn_succ_iff_fderivWithin} at finite order,
+  where its analytic-order condition is vacuous. The order zero
+  condition is continuity on $K$ by \mathlib{contDiffOn_zero}.
+  Restriction to any subset uses \mathlib{ContDiffOn.mono}.
+  If for every $x\in K$ an ambient open set $U$ contains $x$
+  and $f\in C^n(K\cap U)$, then $f\in C^n(K)$ by
+  \mathlib{contDiffOn_of_locally_contDiffOn}.
+  Suppose $B$ belongs to the neighborhood filter of $x$ within $K$,
+  $\operatorname{UniqueDiffWithinAt}_{\mathbb R}(K,x)$ holds, and
+  $f$ is differentiable within $B$ at $x$. Then
+  \mathlib{fderivWithin_of_mem_nhdsWithin} gives
+  $D_K f(x)=D_B f(x)$.
+
+  For real normed spaces $E,F,H$, if $f:E\to F$ has derivative $L$
+  within $K$ at $x$, $g:F\to H$ has derivative $M$ within $B$ at
+  $f(x)$, and $f(K)\subset B$, then $g\circ f$ has derivative
+  $M\circ L$ within $K$ at $x$ by \mathlib{HasFDerivWithinAt.comp}.
+\item Let $E,F$ be real normed spaces, $K\subset E$ convex,
+  $f:E\to F$, and $A:K\to\mathcal L_{\mathbb R}(E,F)$ a
+  within derivative of $f$ at every point of $K$. If
+  $L\in\mathcal L_{\mathbb R}(E,F)$ and $c\in\mathbb R$ satisfy
+  $\|A(z)-L\|\le c$ for every $z\in K$, then for all $x,y\in K$,
+  \[
+    \|f(y)-f(x)-L(y-x)\|\le c\|y-x\|.
+  \]
+  Mathlib: \mathlib{Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le'}.
+\item Let $(A,\mu)$ be a measure space and $E,F$ real Banach spaces.
+  If $V:A\to E$ is integrable and $L:E\to F$ is continuous real
+  linear, then
+  $\int_A L(V(a))\,d\mu(a)=L(\int_A V\,d\mu)$ by
+  \mathlib{ContinuousLinearMap.integral_comp_comm}.
+  Addition and subtraction pass under the integral for two
+  integrable functions by \mathlib{MeasureTheory.integral_add} and
+  \mathlib{MeasureTheory.integral_sub}. For $c\in\mathbb R$ and
+  integrable $V$, $\int_A cV\,d\mu=c\int_A V\,d\mu$ by
+  \mathlib{MeasureTheory.Integrable.integral_smul}. For any $V$
+  the totalized integrals satisfy
+  $\|\int_A V\,d\mu\|\le\int_A\|V\|\,d\mu$ by
+  \mathlib{MeasureTheory.norm_integral_le_integral_norm}, and
+  for a.e.\ strongly measurable $V$, integrability of $V$ is
+  equivalent to integrability of its norm by
+  \mathlib{MeasureTheory.integrable_norm_iff}.
+
+  If $P:A\to B$ is a.e.\ measurable into a measurable space $B$
+  and $W:B\to E$ is a.e.\ strongly measurable for $P_*\mu$, then
+  \[
+    \int_B W\,d(P_*\mu)=\int_A W\circ P\,d\mu,qquad
+    W\in L^1(P_*\mu)\ \Longleftrightarrow\ W\circ P\in L^1(\mu),
+  \]
+  with $L^1$ membership here referring to Bochner integrability
+  of the given functions. These are \mathlib{MeasureTheory.integral_map}
+  and \mathlib{MeasureTheory.integrable_map_measure}, respectively.
+  The first identity uses the totalized integral. A measurable map
+  into a second-countable normed space with its Borel structure
+  is strongly measurable by \mathlib{Measurable.stronglyMeasurable},
+  hence a.e.\ strongly measurable for any measure on its source by
+  \mathlib{MeasureTheory.StronglyMeasurable.aestronglyMeasurable}.
+\item For complex normed spaces $E,F$ use
+  $\operatorname{WithLp}(1,E\times F)$ for their sum product.
+  Its norm at $(v,w)$ is $\|v\|_E+\|w\|_F$ by
+  \mathlib{WithLp.prod_norm_eq_of_L1}.
+  For $d\in\mathbb N$ and a real Banach space $B$,
+  $\mathcal L_{\mathbb R}(\mathbb R^d,B)$ is complete
+  in operator norm by \mathlib{ContinuousLinearMap.instCompleteSpace}
+  with the sequential normed domain $\mathbb R^d$ and complete
+  normed codomain $B$. The lower bound $3<\pi$ is
+  \mathlib{Real.pi_gt_three}.
+\item In a proper pseudometric space the closed ball and sphere of any
+  center and real radius are compact by
+  \mathlib{ProperSpace.isCompact_closedBall} and
+  \mathlib{isCompact_sphere}. Use
+  \mathlib{FiniteDimensional.proper_rclike} over $\mathbb R$
+  to supply properness of each Euclidean coordinate space.
+  The product of two compact sets is compact by
+  \mathlib{IsCompact.prod}. For a compact set $K$ in a topological
+  space and a map $f$ into a seminormed additive group continuous on
+  $K$, there is $C\in\mathbb R$ with $\|f(x)\|\le C$ for every
+  $x\in K$ by \mathlib{IsCompact.exists_bound_of_continuousOn}.
+\item Let $E$ be a real normed space, $K\subset E$, and $f:E\to\mathbb R$.
+  For each $n\in\mathbb N$, if $f\in C^n(K)$ and $f(x)\ne0$ for all
+  $x\in K$, then $x\mapsto\sqrt{f(x)}$ is in $C^n(K)$ by
+  \mathlib{ContDiffOn.sqrt}. This gives the smooth positive case
+  by applying it for every finite order.
+\end{enumerate}
+\end{remark}
+\uses{Lemmas~\ref{st:xb-064:diagonal-form} (orthonormal diagonalization),
+\ref{st:xb-064:polar-product} (round area and polar measure),
+\ref{st:xb-004:dominated-integration} (integrability under domination),
+\ref{st:xb-064:phase-derivatives} (within exponential derivatives),
+and \ref{st:fm064-1:metric-scaling} (constant metric scaling).
+Definition~\ref{st:operator-b:spectral-spaces} and
+Lemma~\ref{st:operator-b:spectral-core} (spectral density).}
+
+\begin{lemma}[Orthonormal diagonalization of a bilinear form]
+\label{st:xb-064:diagonal-form}
+Let $E$ be a finite-dimensional real inner product space, put
+$d=\dim_{\mathbb R}E$, and let $Q:E\times E\to\mathbb R$ be a
+symmetric bilinear form. There are an orthonormal basis $(e_j)$ of
+$E$ and a real family $(a_j)$, both indexed by $\operatorname{Fin}(d)$,
+such that $Q(e_j,e_k)=a_j\delta_{jk}$ for all $j,k$.
+\end{lemma}
+\uses{\mathlib{FiniteDimensional.complete} (completeness).
+\newline
+\mathlib{LinearMap.continuous_of_finiteDimensional} (continuity of
+linear functionals).
+\newline
+\mathlib{InnerProductSpace.toDual} and
+\mathlib{InnerProductSpace.toDual_symm_apply} (Riesz representation).
+\newline
+\mathlib{LinearMap.IsSymmetric.eigenvectorBasis} and\newline
+\mathlib{LinearMap.IsSymmetric.apply_eigenvectorBasis} (spectral basis).
+\newline
+\mathlib{OrthonormalBasis.inner_eq_ite} (orthonormality).}
+\begin{proof}
+Over the complete field $\mathbb R$, finite dimension makes $E$
+complete. For $x\in E$, the map $\ell_x=Q(x,\cdot)$ is linear
+by bilinearity and continuous by finite dimension of its source.
+It therefore belongs to the continuous real dual of $E$. Define
+$Ax$ by applying the inverse of the Riesz isometry to $\ell_x$.
+Over $\mathbb R$ the scalar conjugation is the identity,
+so the inverse is real linear. Also
+$\ell_{rx+sy}=r\ell_x+s\ell_y$ by bilinearity for $r,s\in\mathbb R$,
+so $A:E\to E$ is real linear. The Riesz identity and symmetry give
+\[
+  \langle Ax,y\rangle=\ell_x(y)=Q(x,y)=Q(y,x)=\langle x,Ay\rangle .
+\]
+Thus $A$ is symmetric. The finite-dimensional spectral basis
+applied to $A$ with index size $d$ gives an orthonormal basis $e_j$
+and real eigenvalues $a_j$ with $Ae_j=a_j e_j$ for each $j$.
+The Riesz identity and orthonormality give
+\[
+   Q(e_j,e_k)=\langle Ae_j,e_k\rangle
+       =a_j\langle e_j,e_k\rangle=a_j\delta_{jk}.
+\]
+This uses the basis on $\operatorname{Fin}(0)$ when $E=\{0\}$.
+\end{proof}
+
+\begin{lemma}[Borel polar product in dimension three]
+\label{st:xb-064:polar-product}
+Let $R=(0,\infty)\subset\mathbb R$ and
+$S=\{\omega\in\mathbb R^3:|\omega|=1\}$ carry their Borel
+subspace structures. Give $S$ the Euclidean induced area measure
+$\eta=d\omega$. Let $d\lambda$ be the restriction of Lebesgue
+measure to $R$, regarded as a measure on the subtype $R$, and let
+$\mu_r$ have density $\lambda^2$ with respect to it. Then
+$\mu_r$ and $\eta$ are $\sigma$-finite, $\eta(S)=4\pi$, and the map
+$P:R\times S\to\mathbb R^3$, $P(\lambda,\omega)=\lambda\omega$,
+is measurable for the product $\sigma$-algebra and sends
+$\nu=\mu_r\otimes\eta$ to Borel Lebesgue measure $d\xi$.
+\end{lemma}
+\uses{Proposition~\ref{sc:coarea:polar} (sphere area and the
+nonnegative Borel polar formula).
+\par\noindent
+\mathlib{MeasurableEmbedding.subtype_coe} and
+\mathlib{MeasurableEmbedding.comap_apply} (volume on the radial subtype).
+\par\noindent
+\mathlib{Real.volume_Ioc}, \mathlib{MeasureTheory.withDensity_apply},
+\mathlib{MeasureTheory.setLIntegral_mono}, and
+\mathlib{MeasureTheory.setLIntegral_const} (finite radial pieces).
+\par\noindent
+\mathlib{MeasureTheory.Measure.sigmaFinite_of_countable},\newline
+\mathlib{Set.countable_range}, and\newline
+\mathlib{MeasureTheory.instSFiniteOfSigmaFinite} (measure instances).
+\par\noindent
+\mathlib{measurable_fst}, \mathlib{measurable_snd},
+\mathlib{Measurable.subtype_coe}, and \mathlib{Measurable.smul}
+(measurability of $P$).
+\par\noindent
+\mathlib{Mathlib.MeasureTheory.Constructions.BorelSpace.Basic}
+(joint measurability of continuous scalar multiplication).
+\par\noindent
+\mathlib{MeasureTheory.Measure.map_apply},\newline
+\mathlib{MeasureTheory.lintegral_indicator_one},\newline
+\mathlib{MeasureTheory.lintegral_prod_symm},
+\newline\mathlib{MeasureTheory.lintegral_withDensity_eq_lintegral_mul}, and
+\mathlib{MeasureTheory.Measure.ext} (polar pushforward).}
+\begin{proof}
+Proposition~\ref{sc:coarea:polar} gives $\eta(S)=4\pi$, so the single
+set $S$ is a countable cover by sets of finite $\eta$-measure.
+Let $E_m=\{\lambda\in R:\lambda\le m+1\}$ for $m\in\mathbb N$.
+The inclusion of the open radial half-line is a measurable
+embedding by the subtype lemma for the Borel set $(0,\infty)$.
+The preimage of the Borel interval $(0,m+1]$ is $E_m$, so $E_m$
+is measurable. Its image is $(0,m+1]$, giving
+$d\lambda(E_m)=m+1$ by the measure pullback rule and
+\mathlib{Real.volume_Ioc}. On $E_m$ the nonnegative
+density is at most $(m+1)^2$, a measurable constant. Applying
+the with-density formula to $E_m$ and then the two stated
+set-integral rules gives
+\[
+  \mu_r(E_m)=\int_{E_m}\lambda^2\,d\lambda
+      \le (m+1)^2d\lambda(E_m)=(m+1)^3<\infty .
+\]
+The family of $E_m$ is countable as the range of a map on
+$\mathbb N$, and it covers $R$ since each positive real lies below
+a positive integer. Hence the two covers give $\sigma$-finiteness
+by\newline
+\mathlib{MeasureTheory.Measure.sigmaFinite_of_countable}.
+Both measures are therefore s-finite.
+
+The two product projections, followed by the measurable
+subtype inclusions, are measurable real and Euclidean vector maps.
+The continuous real scalar action on Euclidean space is jointly
+measurable for these second-countable Borel spaces by the stated
+instance, and \mathlib{Measurable.smul} gives measurability of $P$.
+Fix a Borel set $B\subset\mathbb R^3$. Its preimage under
+$P$ is measurable. The function $H=\mathbf1_{P^{-1}B}$ with
+values in $[0,\infty]$ is measurable, as the indicator of the
+constant one on a measurable set. The map-apply and indicator
+identities give
+\[
+  (P_*\nu)(B)=\nu(P^{-1}B)=\int H\,d\nu .
+\]
+Measurability of $H$ gives a.e.\ measurability for $\nu$ by
+\mathlib{Measurable.aemeasurable}. Since both factors are s-finite,
+the product integral theorem in sphere-outer order gives
+\[
+  \int H\,d\nu=\int_S\int_R\mathbf1_B(\lambda\omega)\,d\mu_r\,d\eta .
+\]
+At fixed $\omega$ the integrand is Borel by continuity of
+$\lambda\mapsto\lambda\omega$. The density $\lambda^2$ is Borel
+by continuity and is nonnegative, so the with-density integral
+identity converts the inner integral to
+$\int_R\mathbf1_B(\lambda\omega)\lambda^2\,d\lambda$.
+The nonnegative Borel polar formula and the indicator integral
+identify this iterated integral with $d\xi(B)$.
+Measure extensionality on Borel sets gives $P_*\nu=d\xi$.
+In particular $P^{-1}(\{0\})=\varnothing$ since
+$|\lambda\omega|=\lambda>0$, so $d\xi(\{0\})=0$.
+\end{proof}
+
+\begin{lemma}[Within derivatives of the complex phase factor]
+\label{st:xb-064:phase-derivatives}
+Let $E$ be a real normed space, $K\subset E$ satisfy
+$\operatorname{UniqueDiffOn}_{\mathbb R}(K)$, and
+$v:E\to\mathbb R$ be $\operatorname{ContDiffOn}_{\mathbb R}(2)$ on
+$K$. For $\lambda\in\mathbb R$, let $G:E\to\mathbb C$ be
+$G(x)=\exp(i\lambda v(x))$, where $i$ is the imaginary unit.
+Write $D=D_K$ for the real Fr\'echet derivative within $K$,
+evaluating each linear map in brackets. Then $G$ is twice
+differentiable within $K$ and for $x\in K$ and $h,k\in E$,
+\[
+  \begin{aligned}
+   DG(x)[k]&=i\lambda G(x)Dv(x)[k],\\
+   D(DG)(x)[h][k]
+     &=G(x)\bigl(i\lambda D(Dv)(x)[h][k]
+                  -\lambda^2 Dv(x)[h]Dv(x)[k]\bigr).
+  \end{aligned}
+\]
+\end{lemma}
+\uses{\mathlib{contDiffOn_succ_iff_fderivWithin} and
+\mathlib{DifferentiableWithinAt.hasFDerivWithinAt} (derivatives of $v$).
+\mathlib{Complex.ofRealCLM} and \mathlib{Complex.ofRealCLM_apply}
+(real-to-complex inclusion).
+\mathlib{ContinuousLinearMap.compL} and
+\mathlib{ContinuousLinearMap.compL_apply} (postcomposition).\newline
+\mathlib{ContinuousLinearMap.hasFDerivWithinAt}, and\newline
+\mathlib{HasFDerivWithinAt.comp} (linear compositions).
+\mathlib{HasFDerivWithinAt.cexp} (complex exponential over $\mathbb R$).
+\mathlib{HasFDerivWithinAt.smul} and
+\mathlib{ContinuousLinearMap.smulRight_apply} (derivative of a scalar
+times a continuous-linear-map-valued field).
+\mathlib{HasFDerivWithinAt.congr} and
+\mathlib{HasFDerivWithinAt.fderivWithin} (agreement and uniqueness).}
+\begin{proof}
+The finite-order criterion with $n=1$ gives differentiability of
+$v$ within $K$ and $C^1$ regularity of $A=Dv$. With $n=0$ it also
+gives differentiability of $A$ within $K$. Write $B=DA$, so
+$B(x)[h]\in\mathcal L_{\mathbb R}(E,\mathbb R)$. In each use of
+the criterion $K$ has unique derivatives and the analytic-order
+condition is vacuous. The within derivative terms for $v,A$ are
+therefore $A(x),B(x)$, respectively.
+
+Set $\alpha=i\lambda\in\mathbb C$ and let
+$\ell:\mathbb R\to\mathbb C$ be $\alpha$ times the continuous
+real linear inclusion \mathlib{Complex.ofRealCLM}. Thus
+$\ell(t)=\alpha(t:\mathbb C)$. Denote by $M$ postcomposition
+with $\ell$ on $\mathcal L_{\mathbb R}(E,\mathbb R)$.
+It is continuous real linear, given by
+\mathlib{ContinuousLinearMap.compL_apply} with the three real
+normed spaces $E,\mathbb R,\mathbb C$. In particular
+$M(U)[k]=\ell(U[k])$ for $U\in\mathcal L_{\mathbb R}(E,\mathbb R)$.
+Set $w=\ell\circ v$ and $W=M\circ A$. The within chain rule with
+outer continuous linear map $\ell$ on all of $\mathbb R$ gives
+$Dw=W$ on $K$. The same rule with outer map $M$ on the whole
+operator space gives the within derivative $DW(x)=M\circ B(x)$.
+
+Apply \mathlib{HasFDerivWithinAt.cexp} to $w$ over $\mathbb R$,
+using $\mathbb C$ as a real normed algebra. It gives the within
+derivative $G(x)\,W(x)$. By uniqueness the fields $DG$ and $GW$
+agree on $K$. Evaluating at $k$ gives the first identity.
+
+At $x\in K$, apply the within scalar multiplication rule to
+$G$ and $W$, with scalar algebra $\mathbb C$ over $\mathbb R$ and
+target $\mathcal L_{\mathbb R}(E,\mathbb C)$. The action on a
+linear map is pointwise multiplication of the values. Its bound is
+$\|cU\|\le |c|\|U\|$, from $|(cU)[k]|=|c|\,|U[k]|$ and the
+operator norm, and it commutes with real scalars by multiplication
+in $\mathbb C$. This gives the within derivative of $GW$ as
+$G(x)\,DW(x)+DG(x)\mathbin{\mathrm{smulRight}} W(x)$, where the
+second term evaluated at $h$ is $DG(x)[h]W(x)$.
+The fields $DG$ and $GW$ agree on $K$, hence also at $x\in K$.
+Thus \mathlib{HasFDerivWithinAt.congr} gives the same derivative
+for $DG$, and uniqueness identifies it with $D(DG)(x)$. At
+$h,k\in E$ its value is
+\[
+ \begin{aligned}
+  D(DG)(x)[h][k]
+   &=G(x)\ell(B(x)[h][k])+DG(x)[h]\,\ell(A(x)[k])\\
+   &=G(x)\bigl(\alpha B(x)[h][k]+\alpha^2 A(x)[h]A(x)[k]\bigr).
+ \end{aligned}
+\]
+Since $\alpha^2=-\lambda^2$, this is the second formula.
+\end{proof}
+
+\begin{lemma}[Constant metric scaling]\label{st:fm064-1:metric-scaling}
+Let $h$ be a smooth Riemannian metric on a smooth manifold without
+boundary, and let $c\in(0,\infty)$ be constant. Then the Levi-Civita
+connections of $h$ and $ch$ agree, and $\operatorname{Ric}_{ch}$ and
+$\operatorname{Ric}_h$ agree as covariant two-tensors.
+\end{lemma}
+\uses{Definition~\ref{st:geometry:connection-def} (compatibility and
+ torsion). Theorem~\ref{sc:geometry:levi-civita} (local uniqueness).
+ Definitions~\ref{st:geometry:curvature-def} and
+ \ref{st:geometry:ricci-def} (curvature and endomorphism trace).}
+\begin{proof}
+Let $W$ be an open subset of the manifold. The restrictions of $h$
+and $ch$ to $W$ are smooth metrics because \(h\) is smooth and
+positive definite and $c>0$ is constant. By the local assertion
+of Theorem~\ref{sc:geometry:levi-civita}, the connection $D$
+of $h$ restricts to its Levi-Civita connection on $W$. For local
+smooth fields $X,Y,Z$ there, constancy of $c$ gives
+\[
+ X((ch)(Y,Z))=cX(h(Y,Z))=(ch)(D_XY,Z)+(ch)(Y,D_XZ).
+\]
+The torsion identity for $D$ on $W$ is independent of the metric,
+so uniqueness on $W$ identifies it with the connection for $ch$.
+The common connection gives the same curvature on local fields
+by Definition~\ref{st:geometry:curvature-def}. At each point it
+therefore gives the same endomorphism $X\mapsto R(X,Y)Z$ for each
+tangent pair $Y,Z$. Its real linear trace is the covariant Ricci
+tensor in Definition~\ref{st:geometry:ricci-def}, so the two Ricci
+tensors agree.
+\end{proof}
+
+\begin{remark}[The selected auxiliary pair]\label{PI:rem:reducsmallisok}
+Let $e$ be the Euclidean metric on $\mathbb R^3$ and let $B_r$ be the
+open Cartesian ball of radius $r$. Take smooth maximal vacuum data
+$(g_{\rm in},k_{\rm in})$ on a neighborhood of $\overline B_1$ as in
+Definition~\ref{st:annulus:setting}(2), with Cartesian size
+\[
+  \eta=\|g_{\rm in}-e\|_{H^2(B_1)}+\|k_{\rm in}\|_{H^1(B_1)}.
+\]
+Use the extension and trace-free cutoff of
+Theorem~\ref{st:initial-defects:normalized-data:theorem}, with its
+constant $C_{\rm data}$ and its size threshold $\eta_1$.
+Assume $\eta\le a\le\min\{\eta_1,(2C_{\rm data})^{-1}\}$ for some $a>0$.
+In the coordinates $y=x/4$ of that theorem, its cutoff pair
+$(\bar g,\bar k)$ is auxiliary initial data in
+Definition~\ref{st:PI-main:data} with constants
+\[
+  (\varepsilon,C_d,r_c,R_g)=(2C_{\rm data}a,1,3/4,1).
+\]
+Its physical pair in these coordinates is the scaled vacuum extension
+$(g_{\rm ph},k_{\rm ph})$, and the two pairs agree on $B_{3/4}$.
+\end{remark}
+\uses{Definition~\ref{st:annulus:setting} (local data and Cartesian norms);
+Lemma~\ref{st:nonlinear:all-centers:small-balls} (local harmonic data);
+Theorem~\ref{repair:annulus:theorem} (buffer);
+Lemma~\ref{st:annulus:cutoff-properties} (size threshold);
+Definition~\ref{st:initial-defects:setting} (unscaled cutoff);
+Theorem~\ref{st:initial-defects:normalized-data:theorem} (scaled pairs
+and their estimates);
+Lemma~\ref{st:harmonic-a:three-curvature} (curvature in dimension three);
+Definition~\ref{st:PI-main:data} (conditions to verify);
+Remark~\ref{st:PI-intro:background}(1), (5)
+(diagonalization and constant metric scaling).}
+\begin{proof}
+For data obtained from Lemma~\ref{st:nonlinear:all-centers:small-balls},
+its chart contains $\overline B_1$ in the open ball $B_L$. For the
+metric and second form before that coordinate change, put
+$g'=r^{-2}g$ and $k'=r^{-1}k$. The connection is preserved by
+Remark~\ref{st:PI-intro:background}(5), so contraction with
+$(g')^{-1}=r^2g^{-1}$ gives
+\[
+ \begin{aligned}
+  \operatorname{tr}_{g'} k'&=r\,\operatorname{tr}_g k,&
+  \operatorname{div}_{g'} k'&=r\,\operatorname{div}_g k,\\
+  \operatorname{Scal}_{g'}&=r^2\operatorname{Scal}_g,&
+  |k'|_{g'}^2&=r^2|k|_g^2 .
+ \end{aligned}
+\]
+Thus the constraints hold in the rescaled chart. Its bound by $\delta$
+on $B_L$ implies $\eta\le\delta$ by restriction to $B_1$.
+Indeed each component derivative in the Cartesian Sobolev norm on
+$B_1$ occurs at least once in the ordered derivative array on $B_L$.
+Thus one can take $\delta\le\min\{\eta_1,(2C_{\rm data})^{-1}\}$ in
+that harmonic preparation.
+
+For the data of the remark, $\eta\le\eta_1$ verifies the input size of
+Theorem~\ref{st:initial-defects:normalized-data:theorem}. The buffer
+$\mathrm{SB}_3$ of Definition~\ref{st:initial-defects:setting}(2)
+follows from Theorem~\ref{repair:annulus:theorem}(3) with $m=3$:
+its input size condition holds since $\eta\le\eta_1\le\eta_0$ by
+Lemma~\ref{st:annulus:cutoff-properties}, the closed annulus
+is the same in both, and the $C^2$ norm of $k_0$ is bounded by its
+$C^3$ norm. With $(g_0,k_0)$ the selected extension
+and $\chi$ the fixed cutoff of the normalized-data theorem, its
+formulas are
+\[
+ \begin{aligned}
+ g_{\rm ph}(y)&=g_0(4y), & k_{\rm ph}(y)&=4k_0(4y),\\
+ \bar g(y)&=e+\chi(4y)(g_{\rm ph}(y)-e),&
+ \bar k(y)&=P_{\bar g}\bigl(\chi(4y)k_{\rm ph}(y)\bigr),
+ \end{aligned}
+\]
+where $P_h W=W-\tfrac13\operatorname{tr}_h(W)h$. Thus the cutoff is
+performed on the auxiliary pair, and the coordinate rescaling sends
+the cutoff radii $3,4$ of Definition~\ref{st:initial-defects:setting}
+to $3/4,1$. Items (1)--(3) of the normalized-data theorem give
+smoothness and symmetry, the metric comparison, zero trace, the
+vacuum constraints on the open core, flat data on $\{|y|\ge1\}$, and
+\[
+ \begin{aligned}
+ \|\bar g-e\|_{H^2}&\le C_{\rm data}\eta,\\
+ \|E\|_{C^1}+\|J\|_{C^1}&\le C_{\rm data}\eta,\\
+ \|\operatorname{Ric}_{\bar g}\|_2+\|\bar k\|_2+
+       \|\bar\nabla\bar k\|_2&\le C_{\rm data}\eta.
+ \end{aligned}
+\]
+Here $E,J$ are its scalar and one-form defects, the first two bounds
+are Cartesian, and the last bound uses $\bar g$ and its volume.
+
+At any point, diagonalize $\operatorname{Ric}_{\bar g}$ in a
+$\bar g$-orthonormal basis, with eigenvalues $\rho_1,\rho_2,\rho_3$
+and sum $s$. In the curvature formula of
+Lemma~\ref{st:harmonic-a:three-curvature} the terms vanish unless the
+first two indices are distinct and the last two are the same pair in
+one of its two orders. Each unordered pair $i<j$ therefore contributes
+four squares with magnitude squared $(\rho_i+\rho_j-s/2)^2$. Using
+$\rho_i+\rho_j=s-\rho_k$ for the remaining index $k$ gives
+\[
+  |\operatorname{Riem}(\bar g)|^2
+   =4\sum_{k=1}^3(s/2-\rho_k)^2
+   =4\sum_{k=1}^3\rho_k^2-s^2
+   \le4|\operatorname{Ric}_{\bar g}|^2 .
+\]
+Taking $L^2(d\mu_{\bar g})$ norms, the curvature, second form and
+covariant derivative sum is at most $2C_{\rm data}\eta\le\varepsilon$.
+The two Cartesian bounds are each at most $\varepsilon$ as well.
+Since $0<\varepsilon\le1$ and $0<3/4<1<5/4$, these are all six
+conditions of Definition~\ref{st:PI-main:data}.
+\end{proof}
+
+\begin{definition}[Half-wave parametrix]\label{st:PI-intro:parametrix}
+Let $t_-\le t_+$ be real, $J=[t_-,t_+]$, $\Sigma$ a smooth
+three-manifold without boundary, and $\mathcal M=J\times\Sigma$.
+Let $u:\mathcal M\times\mathbb S^2\to\mathbb R$ have Borel angular
+sections at each $(t,x)$. For $\xi\ne0$ write $\lambda=|\xi|$
+and $\omega=\xi/\lambda$. Use $\nu$ and $d\xi$ of
+Remark~\ref{st:PI-intro:background}(2). The map
+$S_u:L^1(d\xi;\mathbb C)\to(\mathcal M\to\mathbb C)$ is defined by
+\begin{equation}
+ S_u f(t,x)=\int_{\mathbb S^2}\int_0^\infty
+ e^{i\lambda u(t,x,\omega)}f(\lambda\omega)
+                               \lambda^2\,d\lambda\,d\omega .
+ \label{PI:param}
+\end{equation}
+Use any Borel representative of $f$ in the integrals, with the
+inner integral set to zero on directions where its integrand is
+not integrable.
+Write $\Sigma_s=\{(t,x)\in\mathcal M:t=s\}$ for real $s$.
+For any $s\in J$, the restriction to $\Sigma_s$ is
+\begin{equation}
+ S_u f(s,x)=\int_{\mathbb S^2}\int_0^\infty
+ e^{i\lambda u(s,x,\omega)}f(\lambda\omega)
+                               \lambda^2\,d\lambda\,d\omega .
+ \label{PI:parami}
+\end{equation}
+In particular $s=0$ gives the initial integral when $0\in J$.
+Where the phase is bound, write $S=S_u$. Let $\mathcal D$ be the
+subtype of $L^1(d\xi;\mathbb C)$ whose Borel representatives satisfy
+$(1+|\xi|)^2 f\in L^1(d\xi;\mathbb C)$.
+\end{definition}
+\uses{Remark~\ref{st:PI-intro:background}(2), (4), (9) (Borel
+ representatives, polar product, Fubini, exponential modulus,
+ strong measurability and integrability under pushforward).
+ \mathlib{MeasureTheory.integrable_congr} and
+ \mathlib{MeasureTheory.ae_of_ae_map} (a.e.\ equality).
+ \mathlib{MeasureTheory.Integrable.integral_prod_right}
+ (integrability of the outer integrand).}
+\begin{proof}
+\textit{1. Representatives.}
+For $f\in L^1(d\xi;\mathbb C)$ its function representative is
+integrable by \mathlib{MeasureTheory.Lp.memLp} and
+\mathlib{MeasureTheory.memLp_one_iff_integrable}.
+It is thus a.e.\ measurable and has a Borel version by
+Remark~\ref{st:PI-intro:background}(2).
+By \mathlib{MeasureTheory.integrable_congr}, every Borel version
+$f_0$ is integrable. The same rule applies to the products with
+$(1+|\xi|)^2$, since these agree wherever the versions agree.
+Hence membership in $\mathcal D$ is independent of the version.
+
+\textit{2. Product integrability.}
+Fix $p=(t,x)\in\mathcal M$. Use the Borel factors
+$R=(0,\infty)$ and $\mathbb S^2$ of item (2), in this order, with
+$\nu=\mu_r\otimes d\omega$. On their product put
+\[
+ F=f_0\circ P,\qquad
+ G(\lambda,\omega)=e^{i\lambda u(p,\omega)},\qquad H=GF .
+\]
+By item (2), $P_*\nu=d\xi$ and $P$ is measurable.
+By \mathlib{Measurable.aemeasurable} it is a.e.\ measurable for $\nu$.
+Since $f_0$ is integrable for $P_*\nu$, it is a.e.\ strongly
+measurable for that measure by item (2). The integrability
+equivalence in item (9) gives $F\in L^1(\nu)$.
+
+The real radial coordinate, $u(p,\cdot)$ on the second projection
+and $F$ are measurable by \mathlib{measurable_fst},
+\mathlib{measurable_subtypeVal}, \mathlib{measurable_snd}
+and \mathlib{Measurable.comp}, using the assumed Borel section.
+Apply \mathlib{Continuous.measurable2} first to
+$(r,s)\mapsto e^{i r s}$ on $\mathbb R^2$ and then to complex
+multiplication on $(G,F)$. These operations are continuous by
+\mathlib{Continuous.mul}, \mathlib{Complex.continuous_ofReal}
+and \mathlib{Complex.continuous_exp}. Both scalar spaces are
+second countable with their Borel structures.
+Thus $H$ is measurable. Both $H$ and $F$ are a.e.\ strongly
+measurable by item (9) since $\mathbb C$ is second countable.
+By \mathlib{Complex.norm_mul} and item (4) at the real number
+$\lambda u(p,\omega)$,
+\[
+ |H|=|G|\,|F|=|F|.
+\]
+By the norm criterion in item (9), $|F|$ is integrable, hence
+$|H|$ is integrable and so is $H$. Also $|f_0|$ is Borel by
+\mathlib{Measurable.norm}, hence a.e.\ strongly measurable for
+$P_*\nu$ by item (9). Its pushforward integral formula gives
+\[
+ \int |H|\,d\nu=\int |f_0\circ P|\,d\nu
+    =\int_{\mathbb R^3}|f_0|\,d\xi .
+\]
+
+\textit{3. Order of integration.}
+Both factors are $\sigma$-finite and hence s-finite by item (2).
+Apply that item's Fubini rules to $H$ with $\mathbb C$ viewed
+as a real Banach space. The radial section is $\mu_r$-integrable
+for $d\omega$-a.e.\ $\omega$. Set
+$I(\omega)=\int_R H(\lambda,\omega)\,d\mu_r(\lambda)$, zero on
+nonintegrable sections. By
+\mathlib{MeasureTheory.Integrable.integral_prod_right},
+$I$ is integrable for $d\omega$. With the radial variable
+integrated first, \mathlib{MeasureTheory.integral_prod_symm}
+of item (2) gives
+\[
+ \int_{R\times\mathbb S^2}H\,d\nu
+   =\int_{\mathbb S^2} I(\omega)\,d\omega .
+\]
+Here $d\mu_r$ is precisely the measure denoted by
+$\lambda^2\,d\lambda$ in \eqref{PI:param}.
+For another Borel version $f_1$, the equality $f_0=f_1$ holds
+$P_*\nu$-a.e. By \mathlib{MeasureTheory.ae_of_ae_map} for $P$,
+$G(f_0\circ P)=G(f_1\circ P)$ $\nu$-a.e. Item (2) gives equal
+product integrals, hence equal iterated integrals at this $p$.
+Evaluation at $p=(s,x)$ gives \eqref{PI:parami} for each $s\in J$,
+including $J=\{s\}$.
+\end{proof}
+
+\begin{remark}[Integral normalization]\label{st:PI-intro:normalization}
+In Definition~\ref{st:PI-intro:parametrix}, let $S_{\rm sym}$ denote
+the same integral with the prefactor $\kappa=(2\pi)^{-3/2}$. Then
+$S_{\rm sym}f=S(\kappa f)$ for all $f\in L^1(d\xi)$. The same
+identity holds on $\Sigma_0$ and after any linear differentiation
+for which the derivatives exist.
+\end{remark}
+\uses{Definition~\ref{st:PI-intro:parametrix} (absolutely convergent
+integral); Definition~\ref{st:fourier-integrals:operators}(4)
+(initial integral convention).}
+\begin{proof}
+Since $\|\kappa f\|_1=\kappa\|f\|_1$, linearity of the integral gives
+$S(\kappa f)=\kappa Sf=S_{\rm sym}f$ pointwise. Restriction and
+linear differentiation preserve this equality. In particular
+\eqref{PI:parami} uses the prefactor of
+Definition~\ref{st:fourier-integrals:operators}(4), namely $1$.
+\end{proof}
+
+\begin{definition}[Derivatives on a closed slab]
+\label{st:fm064-1:slab-calculus}
+Let $t_-<t_+$ be real, $J=[t_-,t_+]$, and let $\Sigma$ be a smooth
+three-manifold without boundary. Use Definition~\ref{st:geometry:tensors-def}(1)
+for $\Sigma$ and the usual smooth $\mathbb S^2$, with charts from
+their smooth maximal atlases in the real identity models on the
+Euclidean spaces $E_3$ and $E_2$, respectively.
+For each spatial chart $\chi:U_\chi\to O\subset E_3$ write
+$x(t,p)=(t,\chi(p))$ on $J\times U_\chi$ and $K=J\times O$.
+For $m\in\mathbb N$, a real or complex function $v$ on $J\times\Sigma$
+is $C^m$ on the slab if $v_x=v\circ x^{-1}$ is
+$\operatorname{ContDiffOn}_{\mathbb R}(m)$ on $K$ for every $\chi$.
+For joint regularity with $\omega\in\mathbb S^2$ use every such $x$
+paired with every sphere chart, on $K$ times its open coordinate image.
+Chart functions may be extended by zero off the set on which
+their within regularity is evaluated.
+Smooth means $C^m$ for every $m\in\mathbb N$. The spacetime
+partials use the real Fr\'echet derivative $D_K$ within $K$,
+at fixed $\omega$ if present. In $\mathbb R\times E_3$ write
+$e_0=(1,0)$ and $e_i=(0,u_i)$ for the standard vectors $u_i$ of
+$E_3$, $1\le i\le3$. With $x^0=t$ and indices $a,b,c$ from $0$ to
+$3$, write in this chart
+\[
+ \partial_a v=D_Kv_x[e_a],\qquad
+ \partial_b\partial_a v=D_K(D_Kv_x)[e_b][e_a].
+\]
+
+At $(t,p)$, including the caps, use the real vector space
+$V_p=\mathbb R\times T_p\Sigma$. For $p\in U_\chi$ put
+$C_\chi:V_p\to\mathbb R\times E_3$, $C_\chi(s,Y)=(s,d\chi_pY)$,
+and use the basis $C_\chi^{-1}e_a$.
+A smooth Lorentzian metric $\mathbf g$ on the slab assigns to each
+$(t,p)$ a symmetric bilinear form on $V_p$ of signature $(-,+,+,+)$
+with smooth components $\mathbf g_{ab}$ in these bases. Write
+$(\mathbf g^{ab})=(\mathbf g_{ab})^{-1}$. Let $\Gamma^c_{ab}$
+be the real coefficients given by the coordinate
+Christoffel formula \eqref{sc:geometry:christoffel}, with the same
+within-set derivatives. For $C^2$ functions define the wave operator
+by the complex-linear extension of the real covariant Hessian trace,
+\[
+ \Box_{\mathbf g}v
+  =\sum_{a,b}\mathbf g^{ab}
+       \left(\partial_a\partial_bv-\sum_c\Gamma^c_{ab}\partial_cv\right).
+\]
+\end{definition}
+\uses{Definitions~\ref{st:geometry:tensors-def}(1)--(3) and
+ \ref{st:geometry:metric-def}(1),(2) (coordinate bases, metric
+ and inverse). Items~\ref{st:geometry:bg-bundle} and
+ \ref{st:geometry:bg-chain} (smooth transitions and their derivatives).
+ \mathlib{isManifold_of_contDiffOn} (smooth product atlas on the
+ interior) and \mathlib{IsManifold.subset_maximalAtlas} (inclusion).
+ Lemma~\ref{st:xb-010:chart-differential} (tangent coordinates).
+ Theorem~\ref{sc:geometry:levi-civita} (local Christoffel formula
+ and change of charts on the interior).
+ Definition~\ref{st:geometry:tensor-derivative}(2) (new first lower
+ slot and smooth scalar Hessian).
+ Remark~\ref{st:PI-intro:background}(7) (unique within derivatives,
+ restriction, regularity of the derivative and chain rule).
+ \mathlib{HasFDerivWithinAt.clm_comp} (differentiating composition
+ of linear maps). \mathlib{Set.EqOn.of_subset_closure}
+ (extension of equality to the caps).}
+\begin{proof}
+\textit{1. Within derivatives.}
+Write $v$ also for its expression in the chart in use.
+By Remark~\ref{st:PI-intro:background}(7),
+$J$ has unique within derivatives since $t_-<t_+$, and $O$ and
+any sphere chart image $W\subset\mathbb R^2$ do by openness.
+The product rule for this property gives it on $K$ and $K\times W$.
+Extensions agreeing on the chart set give the same regularity by
+\mathlib{ContDiffOn.congr} in both directions. They give the same
+within derivatives there by \mathlib{fderivWithin_congr'}, first
+for the functions and then for their derivative fields.
+For $w\in W$ the map $p\mapsto(p,w)$ on $K$ is $C^m$ by
+\mathlib{contDiffOn_id}, \mathlib{contDiffOn_const} and
+\mathlib{ContDiffOn.prodMk}. It maps into $K\times W$, so
+\mathlib{ContDiffOn.comp} gives the claimed regularity at fixed angle.
+
+For $v$ of class $C^2$ on $K$, item (7) with $n=1,0$ gives
+within differentiability of $v$ and $D_Kv$, with
+$D_Kv\in C^1(K)$ and $D_K(D_Kv)\in C^0(K)$.
+Both fields are continuous by \mathlib{ContDiffOn.continuousOn}.
+Evaluation at a coordinate vector preserves continuity since
+$\|(L-N)e_a\|\le\|L-N\|\|e_a\|$ by
+\mathlib{ContinuousLinearMap.le_opNorm}.
+The constant map $p\mapsto e_b$ has zero derivative by
+\mathlib{hasFDerivWithinAt_const}. Applying
+\mathlib{HasFDerivWithinAt.clm_apply} to the derivative field
+$D_Kv$ and this constant map gives, by uniqueness,
+\[
+ D_K(\partial_b v)(p)[e_a]
+   =D_K(D_Kv)(p)[e_a][e_b]+D_Kv(p)[0]
+   =\partial_a\partial_b v(p).
+\]
+
+Use \mathlib{DifferentiableWithinAt.hasFDerivWithinAt} for each
+of $F=v$ and $F=D_Kv$. At a cap point $p$ take $0<|h|<t_+-t_-$ with
+$h>0$ at $t_-$ and $h<0$ at $t_+$. Then $p+h e_0\in K$, so
+\mathlib{hasFDerivWithinAt_iff_isLittleO} gives
+\[
+ \begin{aligned}
+ &\left\|\frac{F(p+h e_0)-F(p)}{h}-D_KF(p)[e_0]\right\|\\
+ &\qquad=\frac{\|F(p+h e_0)-F(p)-D_KF(p)[h e_0]\|}{|h|}
+ \longrightarrow0
+ \end{aligned}
+\]
+on that side, since $\|h e_0\|=|h|$. For $F=D_Kv$ the quotient
+uses real scalar multiplication by $1/h$. Evaluation at $e_a$
+gives the outer time derivative of $\partial_a v$.
+
+Let $U\subset K$ be any ambient open subset. For $p\in U$,
+$U$ is a neighborhood of $p$ within $K$. Both $v$ and $D_Kv$
+are differentiable within $U$ by restriction in item (7).
+Hence $D_Kv=D_Uv$ on $U$ and there
+\[
+ D_K(D_Kv)=D_U(D_Kv)=D_U(D_Uv)
+\]
+by the neighborhood rule of (7) and \mathlib{fderivWithin_congr'}.
+On the open set $U$ these are ordinary derivatives by
+\mathlib{fderivWithin_of_mem_nhds}. This also applies to the metric
+components. Each smooth component restricts to a $C^\infty$
+function on $U$ by (7) at every finite order and
+\mathlib{contDiffOn_infty}.
+
+\textit{2. Composition at order two.}
+Take real normed spaces $F_1,F_2,F_3$
+and maps $q:F_1\to F_2$, $f:F_2\to F_3$ of class $C^2$ on
+$U_1\subset F_1$, $U_2\subset F_2$, respectively. Assume unique
+within derivatives on both sets and $q(U_1)\subset U_2$.
+Write $D$ for the respective
+within derivatives. At $z\in U_1$ put $A=Dq(z)$ and evaluate
+derivatives of $f$ at $q(z)$. Item (7) gives
+$D(f\circ q)(z)=Df(q(z))\circ A$ and, since $Df$ is $C^1$,
+$D(Df\circ q)(z)[h]=D(Df)(q(z))[Ah]$.
+Thus $Df\circ q$ and $Dq$ are differentiable within $U_1$.
+The first derivative identity holds throughout $U_1$, so
+\mathlib{fderivWithin_congr'} allows us to differentiate it there.
+Differentiating the pointwise composition by
+\mathlib{HasFDerivWithinAt.clm_comp} gives
+\[
+ D(D(f\circ q))[h][k]
+ =D(Df)[Ah][Ak]+Df[D(Dq)[h][k]] .
+\]
+Here we use uniqueness on $U_1$ to identify each derivative
+by \mathlib{HasFDerivWithinAt.fderivWithin}.
+
+For a continuous real linear map $P$, \mathlib{ContinuousLinearMap.contDiff}
+gives smoothness, hence smoothness on any set by
+\mathlib{ContDiff.contDiffOn}. On a set with unique within derivatives,
+\mathlib{ContinuousLinearMap.hasFDerivWithinAt} gives $DP=P$.
+This derivative field is constant there, so $D(DP)=0$ by
+\mathlib{fderivWithin_congr'} and \mathlib{hasFDerivWithinAt_const}.
+Take $q=v$ on $K$ with complex values and $f$ one of
+\mathlib{Complex.reCLM}, \mathlib{Complex.imCLM} on all of
+$\mathbb C$. This open target set has unique within derivatives.
+Then $f\circ v$ is $C^2$ on $K$ by \mathlib{ContDiffOn.comp},
+and the two derivative formulas show that both orders of partials
+commute with either projection. Since all metric and connection
+coefficients are real, the formula acts on the two parts separately.
+
+\textit{3. Product charts and their bases.}
+For spatial charts $\chi,\eta$ at $p$,
+Lemma~\ref{st:xb-010:chart-differential} applies in the identity
+model of $\Sigma$. Thus $d\chi_p$ is invertible and
+\[
+ C_\chi^{-1}e_0=(1,0),\qquad C_\chi^{-1}e_i=(0,(d\chi_p)^{-1}u_i),
+ \qquad D(\chi\circ\eta^{-1})(\eta(p))=d\chi_p(d\eta_p)^{-1}.
+\]
+The last equality uses the lemma for the identity of $\Sigma$.
+This gives the spatial basis of Definition~\ref{st:geometry:tensors-def}(2)
+at every time.
+
+Put $I=(t_-,t_+)$ and $N=I\times\Sigma$. It is Hausdorff and
+second countable since subspaces and binary products preserve
+these properties (\mathlib{Mathlib.Topology.Separation.Hausdorff}
+and \mathlib{Mathlib.Topology.Bases}).
+Use the linear bijection $L:\mathbb R\times E_3\to E_4$ appending
+the three spatial entries after time. Thus $Le_a$ is standard
+vector number $a+1$ in the numbering of
+Definition~\ref{st:geometry:tensors-def}(2).
+Both $L$ and its inverse are continuous by
+\mathlib{LinearMap.continuous_of_finiteDimensional} over $\mathbb R$.
+Thus even on the closed slab, step~2 and \mathlib{ContDiffOn.comp}
+give
+\[
+ v_x\in C^m(K)\quad\Longleftrightarrow\quad
+ v_x\circ L^{-1}\in C^m(L(K)),
+\]
+by composing with $L^{-1}$ into $K$ and with $L$ into $L(K)$,
+respectively.
+Take as atlas on $N$ the maps $X=L\circ x$ on $I\times U_\chi$.
+Each is a homeomorphism onto the open set $L(I\times O)$, with
+inverse $(\operatorname{id}_I\times\chi^{-1})\circ L^{-1}$.
+For \mathlib{ChartedSpace} at $(t,p)$ take $\chi$ to be the
+preferred spatial chart at $p$. It contains $p$ in its domain
+and belongs to the smooth maximal atlas by
+\mathlib{IsManifold.subset_maximalAtlas}.
+
+For $y=(t,\eta)$ and $Y=L\circ y$ the transition from $Y$ to $X$
+is $L\circ\phi\circ L^{-1}$, where
+\[
+ \phi(t,z)=(t,(\chi\circ\eta^{-1})(z)),\qquad
+ (t,z)\in I\times\eta(U_\chi\cap U_\eta).
+\]
+The spatial transition is smooth on this spatial image by
+item~\ref{st:geometry:bg-bundle}. The projections are continuous
+linear and the second maps the displayed domain into that image.
+Thus step~2, \mathlib{ContDiffOn.comp} and \mathlib{ContDiffOn.prodMk}
+give smoothness of $\phi$ and of the conjugate on their open
+domains. This holds for every ordered pair. By
+\mathlib{isManifold_of_contDiffOn} with the identity model on $E_4$
+at order $\infty$ and \mathlib{IsManifold.subset_maximalAtlas},
+$N$ is smooth and every $X$ belongs to its smooth maximal atlas.
+
+At $r=(t,p)\in N$ in the overlap, the chain rule of
+item~\ref{st:geometry:bg-chain} and \mathlib{HasFDerivAt.prodMk}
+give
+\[
+ A=D\phi(y(r))=\operatorname{diag}(1,d\chi_p(d\eta_p)^{-1})
+   =C_\chi C_\eta^{-1},\qquad
+ B=D(\phi^{-1})(x(r))=C_\eta C_\chi^{-1}.
+\]
+In particular $BA=AB=1$. Apply
+Lemma~\ref{st:xb-010:chart-differential} to the identity of $N$
+in $Y,X$. Differentiating the conjugate gives
+\[
+ dX_r(dY_r)^{-1}=LAL^{-1},\qquad
+ (dX_r)^{-1}LC_\chi=(dY_r)^{-1}LC_\eta .
+\]
+The common isomorphism $V_p\to T_rN$ takes $C_\chi^{-1}e_a$ to
+$(dX_r)^{-1}Le_a=\partial_{X^a}$, where $X^0$ denotes time.
+
+\textit{4. The interior metric.}
+Transport $\mathbf g$ by this isomorphism. In what follows all
+spacetime indices run from $0$ to $3$. The matrix $M_X$ in $X$
+has entries $(M_X)_{ab}=\mathbf g_{ab}\circ L^{-1}$ on $L(I\times O)$,
+where $\mathbf g_{ab}$ is read in $x$. These are smooth by step~1
+and \mathlib{ContDiffOn.comp} with the smooth linear map $L^{-1}$
+into $I\times O$. In an arbitrary smooth maximal-atlas chart $Z$ of
+$N$, set $\psi=X\circ Z^{-1}$ on the open overlap in $Z$ coordinates.
+By Definition~\ref{st:geometry:tensors-def}(2),(3),
+\[
+ (M_Z)_{ab}
+   =\sum_{i,j}(\partial_a\psi^i)(\partial_b\psi^j)
+                     ((M_X)_{ij}\circ\psi).
+\]
+Indeed $(dZ_r)^{-1}Le_a$ has $X$ components $\partial_a\psi^i$.
+Both $\psi$ and its first partials are smooth there by
+items~\ref{st:geometry:bg-bundle} and~\ref{st:geometry:bg-chain}.
+Thus the entries are smooth by \mathlib{ContDiffOn.comp},
+\mathlib{ContDiffOn.mul} and \mathlib{ContDiffOn.sum}.
+The overlaps cover the $Z$ image, so (7) gives smoothness there
+at every finite order. For a smooth real scalar this follows from
+$v_Z=(v_x\circ L^{-1})\circ\psi$ on each overlap by composition
+and the same locality criterion. The coordinate field $\partial_{X^a}$
+is smooth on its domain since its $Z$ components are the $a$-th
+partials of $Z\circ X^{-1}$ composed with $\psi$.
+
+The transported form is symmetric and nondegenerate by its
+signature. This verifies Definition~\ref{st:geometry:metric-def}(1)
+on $N$. Theorem~\ref{sc:geometry:levi-civita} now supplies the
+connection $\nabla$ and its transition law on the interior.
+The partials in $X$ of any $C^2$ component $w\circ L^{-1}$ evaluated
+on $Le_a$, or on $Le_a,Le_b$ in order, are the corresponding
+partials of $w$ in $x$ by step~2, since $L^{-1}Le_a=e_a$ and
+$D(DL^{-1})=0$. Hence \eqref{sc:geometry:christoffel} gives
+exactly the coefficients of the slab formula. For smooth real $v$,
+Definition~\ref{st:geometry:tensor-derivative}(2) gives, with
+the first lower slot occupied by $\partial_{X^a}$,
+\[
+ H_{ab}=\partial_{X^a}(\partial_{X^b}v)
+       -(\nabla_{\partial_{X^a}}\partial_{X^b})v
+       =\partial_a\partial_bv-\Gamma^c_{ab}\partial_cv .
+\]
+
+\textit{5. Chart independence in the interior.}
+For real or complex $C^2$ functions use the last expression for $H$.
+Take $q=\phi$ from step~3 and $f=v_x$ restricted to the open
+$x$-overlap as in step~1. Both open sets have unique within
+derivatives by (7). The map $\phi$ takes the $y$-overlap onto the
+$x$-overlap and $v_y=v_x\circ\phi$ on the $y$-overlap.
+The coordinate entries of $L\circ\phi\circ L^{-1}$ have the same
+first and second partials in the transported basis as $\phi$ by
+step~2. Taking $h=e_a$, $k=e_b$ in that step and using
+\eqref{sc:geometry:connection-transition} gives, with repeated
+indices summed,
+\[
+ \begin{aligned}
+ \partial_{y^a}\partial_{y^b}v_y
+   &= A^i_a A^j_b\,\partial_{x^i}\partial_{x^j}v_x
+        +(\partial_{y^a}\partial_{y^b}x^k)\partial_{x^k}v_x,\\
+ \widetilde\Gamma^c_{ab}\partial_{y^c}v_y
+   &= B^c_k\bigl(A^i_a A^j_b\,\Gamma^k_{ij}
+        +\partial_{y^a}\partial_{y^b}x^k\bigr)A^\ell_c
+          \partial_{x^\ell}v_x .
+ \end{aligned}
+\]
+Since $A^\ell_c B^c_k=\delta^\ell_k$, subtraction gives
+$\widetilde H_{ab}=A^i_aA^j_bH_{ij}$. At corresponding points the
+metric matrices $M=M_X$ and $\widetilde M=M_Y$ satisfy
+$\widetilde M=A^{\mathsf T} M A$ by step~4 with $Z=Y$.
+Multiplying by $BM^{-1}B^{\mathsf T}$ on either side gives
+the identity, so by Definition~\ref{st:geometry:metric-def}(2)
+\[
+ \widetilde{\mathbf g}^{ab}\widetilde H_{ab}
+   =(A\widetilde M^{-1}A^{\mathsf T})^{ij} H_{ij}
+   =\mathbf g^{ij}H_{ij}.
+\]
+
+\textit{6. Time caps.}
+In either product chart take $M=(\mathbf g_{ab})$ on the whole
+of $K$. It is invertible there by the signature assumption. Thus
+$\det(M^{-1})\det M=1$ by \mathlib{Matrix.det_mul} and
+\mathlib{Matrix.det_one}. Multiplying
+$M\operatorname{adj}M=(\det M)I_4$ from \mathlib{Matrix.mul_adjugate}
+on the left by $M^{-1}$ gives
+$(M^{-1})_{ij}=(\operatorname{adj}M)_{ij}/\det M$.
+By \mathlib{Matrix.adjugate_apply} the numerator is the determinant
+with row $j$ replaced by the $i$-th coordinate row. Both determinants
+are continuous by the finite expansion \mathlib{Matrix.det_apply},
+\mathlib{continuousOn_finsetProd} and \mathlib{continuousOn_finsetSum}.
+The denominator never vanishes, so \mathlib{ContinuousOn.div} gives
+continuity of the inverse entries. Now \eqref{sc:geometry:christoffel}
+and the trace formula are finite sums of products of continuous
+entries and the continuous partials from step~1.
+Fix a spatial point common to both charts. In each chart the map
+$t\mapsto(t,z)$ for its fixed spatial coordinates $z$ is continuous by
+\mathlib{Continuous.prodMk_left} and sends $J$ into $K$.
+By \mathlib{ContinuousOn.comp} both traces are continuous functions
+of time on $J$. They agree on $I$ by step~5.
+Since $t_-<t_+$, \mathlib{closure_Ioo} gives
+$I\subset J=\overline I$. The target $\mathbb R$ or
+$\mathbb C$ is Hausdorff, so \mathlib{Set.EqOn.of_subset_closure}
+gives equality on $J$.
+\end{proof}
+
+\begin{lemma}[Differentiation under an integral on a convex set]
+\label{st:fm064-1:closed-integral}
+Let $d\ge1$, let $K\subset\mathbb R^d$ be convex with nonempty
+interior, and let $(A,\mathcal B,\mu)$ be a measure space. Fix
+$m\in\mathbb N$ and a real Banach space $E_0$. Recursively set
+$E_{j+1}=\mathcal L_{\mathbb R}(\mathbb R^d,E_j)$, the space of
+continuous real linear maps with operator norm. For $0\le j\le m$
+let $F_j:K\times A\to E_j$. Assume for all $j$ and $p\in K$ that
+$F_j(p,\cdot)$ is a.e. strongly measurable. For all $a\in A$ and
+$j$, $F_j(\cdot,a)$ is continuous on $K$ and, for $j<m$, has within
+Fr\'echet derivative $F_{j+1}(p,a)$ at every $p\in K$. Assume
+$\|F_j(p,a)\|\le G(a)$ for all $p,a,j$, where $G:A\to[0,\infty)$
+is real integrable. Then each $I_j(p)=\int_A F_j(p,a)\,d\mu(a)$
+is well-defined and continuous on $K$, and its within Fr\'echet
+derivative is $I_{j+1}(p)$ for $j<m$. In particular $I_0$ is
+$\operatorname{ContDiffOn}_{\mathbb R}(m)$ on $K$.
+\end{lemma}
+\uses{Remark~\ref{st:PI-intro:background}(3), (7)--(10)
+ (dominated convergence, within differentiation, integral operations
+ and completeness).}
+\begin{proof}
+\emph{1. Integrability and continuity.}
+Each $E_{j+1}$ is Banach by (10), since $E_j$ is Banach and the
+$E_0$ hypothesis starts the induction. For fixed
+$p,j$, apply \mathlib{MeasureTheory.Integrable.mono'} from (3)
+to the a.e. strongly measurable map $F_j(p,\cdot)$, dominated by
+the integrable real function $G$. For any sequence $p_n\to p$ in
+$K$, all the sections $F_j(p_n,\cdot)$ are a.e. strongly measurable
+and satisfy the same bound $G$. Continuity in $p$ gives convergence
+to $F_j(p,\cdot)$ at every $a$. Hence (3) applies in $E_j$ and
+gives $I_j(p_n)\to I_j(p)$.
+The metric topology on $K$ is determined by sequences. Indeed, if
+continuity at $p$ fails, some ball about the proposed limit misses
+an image from each ball of radius $1/(n+1)$ about $p$ in $K$,
+contradicting sequential continuity.
+
+\emph{2. Fr\'echet remainder.}
+Fix $p,q\in K$ with $q\ne p$ and $j<m$. For each $a$ apply the
+cited convex mean-value inequality to $F_j(\cdot,a)$, its derivative
+$F_{j+1}(\cdot,a)$ and the fixed linear map $F_{j+1}(p,a)$. Their
+operator-norm difference is at most $2G(a)$ throughout $K$. Thus
+\[
+ R_q(a)=\frac{F_j(q,a)-F_j(p,a)-F_{j+1}(p,a)[q-p]}{\|q-p\|}
+ \qquad\text{satisfies}\qquad \|R_q(a)\|\le 2G(a).
+\]
+Evaluation at $q-p$ is continuous linear with operator norm at most
+$\|q-p\|$, so each term of $R_q$ is a.e. strongly measurable by
+the sectional hypotheses and continuity of evaluation and the
+vector-space operations. The bound by $2G$ makes $R_q$ integrable
+by (3). The assumed within derivative
+makes $R_q(a)\to 0$ at every $a$ as $q\to p$ in $K\setminus\{p\}$.
+By linearity of the integral and its commutation with this evaluation,
+\[
+ \frac{\|I_j(q)-I_j(p)-I_{j+1}(p)[q-p]\|}{\|q-p\|}
+ \le\int_A\|R_q(a)\|\,d\mu(a).
+\]
+Along each sequence of such $q$ tending to $p$, the norms are
+a.e. strongly measurable by continuity of the norm, bounded by the
+integrable real function $2G$ and converge pointwise to zero.
+Item (3) in the real Banach space $\mathbb R$ sends the right hand
+side to zero. The ball argument in step 1 gives the defining within
+Fr\'echet remainder limit.
+
+\emph{3. Order of regularity.}
+The convex set $K$ has nonempty interior, so its derivatives are
+unique by (7). By step 2 the within
+derivative of $I_j$ equals $I_{j+1}$ on $K$. Start with the
+continuity of $I_m$ and apply the cited $C^{n+1}$ criterion with
+$n=m-j-1$ for $j=m-1$ down to zero. This proves the claimed finite
+regularity, including the case $m=0$ from step 1 alone.
+\end{proof}
+
+\endinput
+%% ====================================================================================================
+%% CONTEXT of S064-01. Nothing below is part of the text (TeX stops at \endinput). It makes the file readable on its own:
+%% every statement, definition or remark that the text above cites from another file is copied here in full, without its proof,
+%% in the order of the document; \label is written \citedlabel in the copies. What the copies cite in turn is not copied: see labels.tsv.
+%% PREAMBLE: theorem environments and macros of the text (from main.tex)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Operators tangential to two-dimensional surfaces are written with a slash.
+\newcommand{\snabla}{{\nabla\mkern-13mu/\,}}
+\newcommand{\slap}{{\Delta\mkern-13mu/\,}}
+\newcommand{\sdiv}{{\operatorname{div}\mkern-17mu/\,}}
+\newcommand{\scurl}{{\operatorname{curl}\mkern-20mu/\,}}
+\newcommand{\srho}{{\rho\mkern-7mu/\mkern2mu}}
+\newcommand{\ssigma}{{\sigma\mkern-9mu/\mkern2mu}}
+\newcommand{\ssigmaN}{{\sigma_N\mkern-11mu/\mkern2mu}}
+\newcommand{\sD}{{\mathcal{D}\mkern-11mu/\mkern3mu}}
+\newcommand{\sLie}{{\mathcal{L}\mkern-9mu/\mkern2mu}}
+\newcommand{\seps}{{\in\mkern-16mu/\mkern4mu}}
+\newcommand{\str}{{\operatorname{tr}\mkern-12mu/\mkern4mu}}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator*{\Curl}{curl}
+\newcommand{\sDiv}{{\Div\mkern-17mu/\mkern4mu}}
+\newcommand{\sCurl}{{\Curl\mkern-17mu/\mkern4mu}}
+% Annotations of the skeleton pass: dependencies, location of the proof text, open points.
+\newcommand{\uses}[1]{\par\smallskip\noindent\textit{Uses.} #1\par}
+\newcommand{\proofsource}[1]{\par\smallskip\noindent\textit{Proof text.} #1\par}
+% a declaration or module of mathlib (Lean 4), printed verbatim: \mathlib{MeasureTheory.integral_add}
+\newcommand{\mathlib}[1]{\texttt{\detokenize{#1}}}
+\newcounter{openpoint}
+\newcommand{\openpoint}[1]{\par\smallskip\noindent\refstepcounter{openpoint}\textbf{Open point~\theopenpoint.} #1\par\smallskip}
+% a reference to a statement that was moved to the folder Removed/ because the proof of the main theorem does not use it
+\newcommand{\removedref}[1]{\textup{(moved to \texttt{Removed})}}
+
+%% CITED st:xb-004:dominated-integration | lemma "Integrability and norm convergence under domination" | S004-01.tex lines 535-543 | below the main theorem: yes
+\begin{lemma}[Integrability and norm convergence under domination]
+\citedlabel{st:xb-004:dominated-integration}
+Let $(X,\mu)$ be a measure space, $B$ a real Banach space, and
+$v_n,v:X\to B$ for $n\in\mathbb N$. Assume the $v_n$ are
+a.e.\ strongly measurable, $v_n\to v$ in norm a.e., and
+for a single real integrable $g:X\to\mathbb R$,
+$\|v_n\|\le g$ a.e.\ for each $n$. Then all $v_n$ and $v$ are
+Bochner integrable and $\int\|v_n-v\|\,d\mu\to0$.
+\end{lemma}
+
+%% CITED st:operator-b:spectral-spaces | definition "Spectral and energy spaces of the initial data map" | S009-02.tex lines 745-775 | below the main theorem: yes
+\begin{definition}[Spectral and energy spaces of the initial data map]
+\citedlabel{st:operator-b:spectral-spaces}
+Put $\lambda(\xi)=|\xi|$ on $\mathbb R^3$, with Borel Lebesgue measure
+$d\xi$. Use the polar formula of Proposition~\ref{sc:coarea:polar}
+on nonnegative Borel representatives of integrands for this measure.
+In that formula $d\omega$ is the Euclidean induced measure of
+$\mathbb S^2$ and the radial measure is $t^2\,dt$ on $(0,\infty)$.
+Spectral pairs are a.e.\ classes of measurable
+maps $h=(h_+,h_-):\mathbb R^3\to\mathbb C^2$.
+\begin{enumerate}
+\item[(1)] $X^0=L^2(d\xi;\mathbb C)\oplus L^2(d\xi;\mathbb C)$ with
+$\|h\|_2^2=\|h_+\|_2^2+\|h_-\|_2^2$.
+\item[(2)] $\dot X_1=\{h:\lambda h\in X^0\}$ with
+$\|h\|_{\dot X_1}=\|\lambda h\|_2$, where multiplication is
+componentwise; $X^1=X^0\cap\dot X_1$.
+\item[(3)] Let $\mathcal D$ be the subspace of spectral pairs
+obtained by extending each of a pair of complex smooth compactly
+supported functions on $\mathbb R^3\setminus\{0\}$ by zero at
+zero and taking its a.e.\ class. Equivalently, the core consists
+of classes represented by pairs of smooth functions on $\mathbb R^3$
+with compact supports disjoint from zero.
+\item[(4)] $\mathcal E=\dot H^1(\mathbb R^3;\mathbb C)\times
+L^2(\mathbb R^3,dx;\mathbb C)$. In the first factor use the
+realization of Theorem~\ref{sc:fourier:homogeneous-completion}(c)
+with $E=\mathbb C$, namely the classes $v\in L^6(dx;\mathbb C)$
+with weak gradient in $L^2(dx;\mathbb C^3)$. Its test identities
+and Euclidean gradient norm are those of
+Definition~\ref{st:fm009-1:local-sobolev}, so that
+$\|(v,w)\|_{\mathcal E}=\|dv\|_2+\|w\|_2$.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:operator-b:spectral-core | lemma "The spectral core" | S009-02.tex lines 781-791 | below the main theorem: yes
+\begin{lemma}[The spectral core]\citedlabel{st:operator-b:spectral-core}
+Use the spaces of Definition~\ref{st:operator-b:spectral-spaces}.
+\begin{enumerate}
+\item[(a)] $\|\cdot\|_{\dot X_1}$ is a norm, $h\mapsto\lambda h$
+is an isometric linear bijection $\dot X_1\to X^0$, and $\dot X_1$
+is a Banach space.
+\item[(b)] For every $h\in X^1$ there is a sequence $(h_n)_{n\ge0}$
+in $\mathcal D$ with $\|h_n-h\|_2+\|\lambda(h_n-h)\|_2\to0$.
+\item[(c)] $\mathcal D$ is dense in $X^0$ and in $\dot X_1$.
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:geometry:background (cited here through its labels st:geometry:bg-bundle, st:geometry:bg-chain) | remark "Background results" | S010-01.tex lines 14-432 | below the main theorem: yes | ONLY the cited items (1), (2) of 16 are copied
+\begin{remark}[Background results]\citedlabel{st:geometry:background}
+For $q\in\mathbb N$, write $E_q=\mathbb R^q$ for the Euclidean
+space \mathlib{EuclideanSpace} over $\mathbb R$ indexed by
+$\operatorname{Fin}(q)$, with its square-sum norm. Write
+$\Omega,\Omega'\subset E_q$ for open sets and $dx$ for Borel
+Lebesgue volume or its restriction to the displayed domain.
+Completed measurability refers to the completion of that measure.
+\begin{enumerate}
+%% item (1):
+\item\citedlabel{st:geometry:bg-bundle}
+\begin{sloppypar}
+(Chart conventions.) For a $C^\infty$ manifold in the identity
+model on $E_q$, compatible charts belong to the $C^\infty$
+maximal atlas. Two members $x,y$ of this atlas have transition
+$x^{-1}$ followed by $y$ in the smooth groupoid by
+\mathlib{IsManifold.compatible_of_mem_maximalAtlas}. The smoothness
+of the transition on its open source is
+\mathlib{ModelWithCorners.contDiffOn_extendCoordChange} in the
+identity model. For atlas indices $i,j$ on a $C^1$ manifold,
+\mathlib{tangentBundleCore_coordChange} gives the fibre
+transition as the derivative of the extended chart transition
+within the range of the model map. That range is all of $E_q$
+in the identity model. For a $C^{n+1}$ manifold the core is
+$C^n$ by \mathlib{tangentBundleCore.isContMDiff}. The tangent
+coordinates and differential formula for any compatible charts
+are given in Lemma~\ref{st:xb-010:chart-differential}.
+
+A smooth symmetric fibre form is a family of bilinear forms
+whose coefficient functions in local smooth frames are smooth.
+On $TM$ the positive definite case is represented by
+\mathlib{Bundle.ContMDiffRiemannianMetric} at order $\infty$.
+Its fields are continuous bilinear forms on the fibres, fibrewise
+symmetry and strict positivity on nonzero vectors, von Neumann
+boundedness of each set $\{v:g_p(v,v)<1\}$, and $C^\infty$
+regularity of the section of the bundle of continuous bilinear
+forms. The finite-dimensional identification with smooth positive
+definite coefficient matrices is proved in
+Lemma~\ref{st:xb-010:chart-differential}.
+\end{sloppypar}
+%% item (2):
+\item\citedlabel{st:geometry:bg-chain}
+\begin{sloppypar}
+(Chain rule.) For differentiable maps at $p$ and $f(p)$, respectively,
+$d(f'\circ f)_p=df'_{f(p)}\circ df_p$
+(\mathlib{mfderiv_comp}). In Euclidean charts this is
+\mathlib{HasFDerivAt.comp}. For a curve $c$ with derivative $v$
+within a real interval at $u$ and a map $P$ Fr\'echet
+differentiable at $c(u)$, the derivative of $P\circ c$ within
+that interval at $u$ is $DP(c(u))v$ by
+\mathlib{HasFDerivAt.comp_hasDerivWithinAt}. For Euclidean
+maps $C^j$ at the respective points the composite is $C^j$
+by \mathlib{ContDiffAt.comp}. On an open set the partials
+of a $C^{j+1}$ map are $C^j$, including $j=\infty$.
+Use \mathlib{ContDiffOn.fderiv_of_isOpen} and evaluate the
+derivative on each constant basis vector by
+\mathlib{ContDiffAt.clm_apply} and \mathlib{contDiffAt_const}.
+\end{sloppypar}
+%% (items (3)-(16) not copied)
+\end{enumerate}
+\end{remark}
+
+%% CITED st:xb-010:chart-differential | lemma "Tangent coordinates and smooth metric coefficients" | S010-01.tex lines 434-454 | below the main theorem: yes
+\begin{lemma}[Tangent coordinates and smooth metric coefficients]
+\citedlabel{st:xb-010:chart-differential}
+Let $m,n\in\mathbb N$, and let $M,N$ be smooth real manifolds
+in the identity models on $\mathbb R^m,\mathbb R^n$. If $\chi$ is
+a compatible chart of $M$ containing $p$ in its source, then
+$C_\chi(p)=d\chi_p:T_pM\to\mathbb R^m$ is a linear isomorphism
+with inverse $d(\chi^{-1})_{\chi(p)}$, using the identity model to
+identify tangent spaces of Euclidean space with the model space.
+For a map $f$ defined near $p$ that is manifold differentiable at
+$p$ and a compatible chart $\psi$ of $N$ at $f(p)$, the coordinate
+matrix of $df_p$ in these identifications is the Fr\'echet
+derivative of $\psi\circ f\circ\chi^{-1}$ at $\chi(p)$. In
+particular, the change from $\chi$ to another tangent chart of
+$M$ at $p$ is the derivative of the base chart transition.
+
+For a family of positive definite symmetric bilinear forms $g_p$
+on $T_pM$, the coefficient functions in tangent charts are smooth
+if and only if $g$ supplies the fields of
+\mathlib{Bundle.ContMDiffRiemannianMetric} on $TM$ at order
+$\infty$.
+\end{lemma}
+
+%% CITED st:geometry:tensors-def | definition "Manifolds, charts and tensors" | S010-01.tex lines 1404-1456 | below the main theorem: yes
+\begin{definition}[Manifolds, charts and tensors]\citedlabel{st:geometry:tensors-def}
+\begin{enumerate}
+\item Fix $m\in\mathbb N$. A \emph{manifold} $M$ of dimension $m$
+is a Hausdorff second-countable topological space with a smooth atlas
+modelled on $E_m$ with the identity model with corners, as in
+item~\ref{st:geometry:bg-bundle}. A chart is a member of its
+$C^\infty$ maximal atlas, a homeomorphism from an open subset of
+$M$ onto an open subset of $E_m$.
+A scalar means a real number. For an open subset $U\subset M$ and
+$j\in\mathbb N\cup\{\infty\}$, a real function or a section of a
+tangent tensor bundle over $U$ is of class $C^j$ if its components on
+the intersection of each chart domain with $U$ are $C^j$ as functions
+of chart coordinates. Here smooth means $C^\infty$. Derivatives
+of these components are classical derivatives.
+\item In a chart $x=(x^1,\dots,x^m)$ with domain $U$ and at
+$p\in U$, let $e_i$ denote the standard vectors of $E_m$.
+Set $\partial_i=\partial_{x^i}=(dx_p)^{-1}e_i$ and
+$dx^i=e_i^*\circ dx_p$, with $e_i^*$ the coordinate functionals.
+These are the coordinate basis of $T_pM$ and the dual basis of the real linear dual
+$T_p^*M=\operatorname{Hom}_{\mathbb R}(T_pM,\mathbb R)$. If $y=(y^1,\dots,y^m)$ is a second chart, then on the common domain
+\begin{equation}
+ \partial_{x^i}=\frac{\partial y^a}{\partial x^i}\,\partial_{y^a},
+ \qquad dy^a=\frac{\partial y^a}{\partial x^i}\,dx^i .
+ \citedlabel{sc:geometry:tangent-transition}
+\end{equation}
+Coordinate indices $1,\ldots,m$ stand for $\operatorname{Fin}(m)$
+by sending $i$ to $i-1$.
+A repeated dummy index stands for the finite sum over
+its range.
+\item For $r,s\in\mathbb N$, the tensor fibre of type $(r,s)$ at $p$
+is $(T_pM)^{\otimes r}\otimes(T_p^*M)^{\otimes s}$ over $\mathbb R$.
+The zeroth tensor power is $\mathbb R$ and the $(0,0)$ fibre is
+identified with $\mathbb R$ by scalar multiplication. A tensor field
+on $U$ assigns an element of this fibre to each $p\in U$.
+The components $F^I{}_J=F^{i_1\cdots i_r}{}_{j_1\cdots j_s}$ are
+the coefficients in the product of the coordinate basis and dual
+basis, in that order. Equivalently a mixed tensor can be evaluated on
+$r$ covectors and $s$ vectors: on a basis product evaluate each
+covector on its upper factor and each lower factor on its vector,
+multiply the resulting scalars, and extend linearly.
+For evaluation of a covector on a vector, the tensor product of
+types $(r,s)$ and $(r',s')$ with like slots grouped, and contraction
+of the first upper with the first lower slot for $r,s\ge1$, set
+\[
+ \alpha(X)=\alpha_iX^i,\qquad
+ (F\otimes G)^{I\,I'}{}_{J\,J'}=F^{I}{}_{J}\,G^{I'}{}_{J'},\qquad
+ (CF)^{i_2\cdots i_r}{}_{j_2\cdots j_s}=F^{a\,i_2\cdots i_r}{}_{a\,j_2\cdots j_s},
+\]
+For a contraction of upper slot $b$ with lower slot $c$, insert
+the same summed index in those positions and keep the order of
+all remaining slots. Empty sums and products have values $0$ and $1$.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:geometry:metric-def | definition "Metrics, index operations, time orientation" | S010-01.tex lines 1537-1554 | below the main theorem: yes
+\begin{definition}[Metrics, index operations, time orientation]\citedlabel{st:geometry:metric-def}
+Let $M$ be a manifold of dimension $m$, with tensors as in
+Definition~\ref{st:geometry:tensors-def}.
+\begin{enumerate}
+\item A \emph{smooth metric} is a smooth tensor field $g$ of type $(0,2)$ such that $g_p$ is symmetric and nondegenerate for every $p\in M$. It is \emph{Riemannian} if every $g_p$ is positive definite (a smooth Riemannian metric on $TM$ in the sense of Remark~\ref{st:geometry:background}, item~\ref{st:geometry:bg-bundle}). It is \emph{Lorentzian} ($m\ge2$) if every $T_pM$ has a basis $(e_0,\dots,e_{m-1})$ with
+\[
+ g(e_a,e_b)=\epsilon_a\delta_{ab},\qquad \epsilon_0=-1,\qquad \epsilon_1=\dots=\epsilon_{m-1}=1
+\]
+(signature $(-,+,\dots,+)$). A basis with $g(e_a,e_b)=\epsilon_a\delta_{ab}$, $\epsilon_a\in\{-1,1\}$, is called \emph{$g$-orthonormal}.
+\item In a chart, $g_{ij}=g(\partial_i,\partial_j)$ and $(g^{ij})$ is the inverse matrix, $g^{ia}g_{aj}=\delta^i_j$. Lowering an upper index of a tensor $F$ is $F^{\cdots}{}_{\cdots i\cdots}=g_{ia}F^{\cdots a\cdots}{}_{\cdots}$, raising a lower index is $F^{\cdots i\cdots}{}_{\cdots}=g^{ia}F^{\cdots}{}_{\cdots a\cdots}$; for a vector $X$ and a covector $\alpha$, $X^\flat=g(X,\cdot)$ and $\alpha^\sharp$ is defined by $g(\alpha^\sharp,\cdot)=\alpha$. For tensors $F,G$ of the same type at the same point and
+Riemannian $g$, $\langle F,G\rangle_g$ pairs corresponding upper
+indices with $g_{ij}$ and corresponding lower indices with $g^{ij}$,
+and sums over all those indices. Set $|F|_g=\sqrt{\langle F,F\rangle_g}$.
+In an orthonormal basis the pairing is the usual dot product of
+the component arrays, including scalar multiplication in type $(0,0)$.
+\item For a Lorentzian metric, a vector $X\in T_pM$ is \emph{timelike} if $g(X,X)<0$ and \emph{null} if $X\ne0$ and $g(X,X)=0$. Two timelike vectors $S,T\in T_pM$ have the \emph{same time orientation} if $g(S,T)<0$.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:geometry:connection-def | definition "Connections" | S010-01.tex lines 2172-2189 | below the main theorem: yes
+\begin{definition}[Connections]\citedlabel{st:geometry:connection-def}
+Let $M$ be a manifold and $U\subset M$ open. Write
+$\mathfrak X(U)$ for the $C^\infty(U;\mathbb R)$-module of smooth
+tangent fields, where $U$ is regarded as a manifold with the
+restricted atlas. A \emph{connection} on $U$ is a map
+$\mathfrak X(U)\times\mathfrak X(U)\to\mathfrak X(U)$,
+$(X,Y)\mapsto D_XY$, such that for every
+$X,X',Y,Y'\in\mathfrak X(U)$, $f\in C^\infty(U;\mathbb R)$
+and $c\in\mathbb R$
+\[
+ D_{fX+X'}Y=fD_XY+D_{X'}Y,\qquad D_X(Y+cY')=D_XY+cD_XY',\qquad D_X(fY)=(Xf)\,Y+fD_XY .
+\]
+It is \emph{torsion free} if $D_XY-D_YX=[X,Y]$ for every
+$X,Y\in\mathfrak X(U)$. For a smooth metric $g$ on $U$, it is
+\emph{compatible} with $g$ if
+$X(g(Y,Z))=g(D_XY,Z)+g(Y,D_XZ)$ for every
+$X,Y,Z\in\mathfrak X(U)$.
+\end{definition}
+
+%% CITED sc:geometry:levi-civita (cited here through its labels sc:geometry:christoffel, sc:geometry:connection-transition) | theorem "Coordinate Levi--Civita construction" | S010-01.tex lines 2194-2226 | below the main theorem: yes
+\begin{theorem}[Coordinate Levi--Civita construction]\citedlabel{sc:geometry:levi-civita}
+Let $g$ be a smooth metric as in Definition~\ref{st:geometry:metric-def}
+on a manifold $M$. There is exactly one connection $D$ on $M$
+in the sense of Definition~\ref{st:geometry:connection-def} which
+is torsion free and compatible with $g$, the \emph{Levi-Civita
+connection}. The same chart formulas define its restriction on
+every open subset for local smooth fields. In every chart, for smooth vector fields $X,Y$,
+\begin{align}
+ \Gamma^k_{ij}
+ &=\frac12g^{k\ell}
+   (\partial_ig_{j\ell}+\partial_jg_{i\ell}-\partial_\ell g_{ij}),
+ \citedlabel{sc:geometry:christoffel}\\
+ (D_XY)^k&=X^i\partial_iY^k+\Gamma^k_{ij}X^iY^j ,
+ \citedlabel{sc:geometry:covariant-vector}
+\end{align}
+so that $D_{\partial_i}\partial_j=\Gamma^k_{ij}\partial_k$ and $\Gamma^k_{ij}=\Gamma^k_{ji}$. In particular $(D_XY)(p)$ depends only on $X(p)$ and on the values of $Y$ along any $C^1$ curve $c$ on an interval containing $0$ and
+at least one other point, with $c(0)=p$ and $\dot c(0)=X(p)$,
+using the one-sided derivative at an endpoint; for $X_p\in T_pM$ we write $D_{X_p}Y=(D_XY)(p)$. If $y$ is a second chart, $A^i_a=\partial x^i/\partial y^a$ and $B^c_k=\partial y^c/\partial x^k$, then the coefficients $\widetilde\Gamma^c_{ab}$ of $D$ in the chart $y$ are
+\begin{equation}
+ \widetilde\Gamma^c_{ab}
+ =B^c_k\Bigl(A^i_aA^j_b\Gamma^k_{ij}
+  +\frac{\partial^2x^k}{\partial y^a\partial y^b}\Bigr).
+ \citedlabel{sc:geometry:connection-transition}
+\end{equation}
+For all smooth vector fields $X,Y,Z$ (Koszul identity)
+\begin{equation}
+\begin{split}
+ 2g(D_XY,Z)={}&X\bigl(g(Y,Z)\bigr)+Y\bigl(g(X,Z)\bigr)-Z\bigl(g(X,Y)\bigr)\\
+ &+g([X,Y],Z)-g([X,Z],Y)-g([Y,Z],X).
+\end{split}
+ \citedlabel{sc:geometry:koszul}
+\end{equation}
+\end{theorem}
+
+%% CITED st:geometry:tensor-derivative | definition "Covariant derivative of tensor fields; Hessian" | S010-01.tex lines 2327-2365 | below the main theorem: yes
+\begin{definition}[Covariant derivative of tensor fields; Hessian]
+\citedlabel{st:geometry:tensor-derivative}
+Let $g$ be a smooth metric on $M$ and $D$ its Levi-Civita connection.
+The definitions apply on every open subset, with smooth fields there.
+\begin{enumerate}
+\item For $X\in\mathfrak X(U)$ define $D_Xf=Xf$ for smooth functions,
+use the connection on vector fields, and set
+$(D_X\alpha)(Y)=X(\alpha(Y))-\alpha(D_XY)$ for a smooth one-form
+$\alpha$ and $Y\in\mathfrak X(U)$.
+On fields of type $(r,s)$, $D_X$ is real-linear, follows
+$D_X(fF)=(Xf)F+fD_XF$, and on products has the rule
+$D_X(F\otimes G)=(D_XF)\otimes G+F\otimes D_XG$.
+In a chart write $D_i=D_{\partial_i}$. For a type $(0,s)$ field,
+\begin{equation}
+ (D_iF)_{j_1\cdots j_s}
+  =\partial_iF_{j_1\cdots j_s}
+    -\sum_{a=1}^s\Gamma^k_{ij_a}
+     F_{j_1\cdots j_{a-1}kj_{a+1}\cdots j_s},
+ \citedlabel{sc:geometry:covariant-tensor}
+\end{equation}
+and for type $(r,s)$ the right side has in addition
+$+\Gamma^{i_b}_{ik}F^{i_1\cdots i_{b-1}ki_{b+1}\cdots i_r}{}_{j_1\cdots j_s}$
+for each upper index $i_b$, with the upper indices held
+fixed in the displayed terms.
+\item For a type $(r,s)$ field $F$, $DF$ is the type $(r,s+1)$
+field with a new first lower slot. Inserting a vector field $X$
+there gives $D_XF$. Thus $(DF)^I{}_{iJ}=(D_iF)^I{}_J$.
+Put $D^2F=D(DF)$. Inserting $X,Y$ in its first two lower slots,
+in that order, gives
+\[
+ D^2F(X,Y)=D_X(D_YF)-D_{D_XY}F .
+\]
+The component notation $D_iD_jF^I{}_J$ means
+$(D^2F)^I{}_{ijJ}$, including the connection term on the index $j$.
+The Hessian of a function $f$ is $D^2f(X,Y)=X(Yf)-(D_XY)f$.
+The notation $D^a$ means raising the first lower derivative
+index, namely $g^{ab}D_b$ in components.
+\end{enumerate}
+\end{definition}
+
+%% CITED st:geometry:curvature-def | definition "Curvature convention" | S010-02.tex lines 8-19 | below the main theorem: yes
+\begin{definition}[Curvature convention]\citedlabel{st:geometry:curvature-def}
+Let $g$ be a smooth metric on a manifold $M$ with Levi-Civita
+connection $D$. For every open $U\subset M$ and
+$X,Y,Z,W\in\mathfrak X(U)$, define the vector field $R(X,Y)Z$
+and the scalar function $\mathcal R(X,Y,Z,W)$ by
+\begin{equation}
+ R(X,Y)Z=D_XD_YZ-D_YD_XZ-D_{[X,Y]}Z,
+ \qquad \mathcal R(X,Y,Z,W)=g\bigl(R(X,Y)W,Z\bigr).
+ \citedlabel{sc:geometry:curvature-convention}
+\end{equation}
+In a chart, $R(\partial_i,\partial_j)\partial_\ell=R^k{}_{\ell ij}\partial_k$ and $\mathcal R_{ijk\ell}=\mathcal R(\partial_i,\partial_j,\partial_k,\partial_\ell)=g_{ka}R^a{}_{\ell ij}$.
+\end{definition}
+
+%% CITED st:geometry:ricci-def | definition "Ricci tensor, scalar curvature, vacuum" | S010-02.tex lines 155-168 | below the main theorem: yes
+\begin{definition}[Ricci tensor, scalar curvature, vacuum]\citedlabel{st:geometry:ricci-def}
+Let $g$ be a smooth metric on a manifold $M$. Use the
+curvature $R$ of Definition~\ref{st:geometry:curvature-def},
+evaluated on tangent vectors by Lemma~\ref{st:geometry:curvature-tensor}.
+For each $p\in M$ and $Y,W\in T_pM$ take the trace of the real
+linear endomorphism $X\mapsto R(X,Y)W$ of $T_pM$. In a chart
+contract with the inverse metric for the scalar curvature:
+\begin{equation}
+ \operatorname{Ric}(Y,W)=\operatorname{tr}\{X\mapsto R(X,Y)W\},
+ \qquad \operatorname{Scal}=g^{ij}\operatorname{Ric}_{ij}.
+ \citedlabel{sc:geometry:ricci}
+\end{equation}
+A Lorentzian metric $g$ is \emph{vacuum} on an open set $U$ if $\operatorname{Ric}=0$ on $U$.
+\end{definition}
+
+%% CITED st:harmonic-a:three-curvature | lemma "Three-dimensional curvature" | S019-02.tex lines 352-362 | below the main theorem: yes
+\begin{lemma}[Three-dimensional curvature]\citedlabel{st:harmonic-a:three-curvature}
+Let $(M,g)$ be a Riemannian three-manifold and $\mathcal R_{ijkl}=\mathcal R(\partial_i,\partial_j,\partial_k,\partial_l)$ in a chart. Then at every point
+\begin{equation}
+ \mathcal R_{ijkl}
+ =g_{ik}\operatorname{Ric}_{jl}+g_{jl}\operatorname{Ric}_{ik}
+   -g_{il}\operatorname{Ric}_{jk}-g_{jk}\operatorname{Ric}_{il}
+   -\tfrac12\operatorname{Scal}\,(g_{ik}g_{jl}-g_{il}g_{jk}).
+ \citedlabel{sc:harmonic:three-dimensional-curvature}
+\end{equation}
+In particular, if $\operatorname{Ric}(g)=0$ on an open set $U$, then $\mathcal R=0$ on $U$.
+\end{lemma}
+
+%% CITED sc:coarea:polar | proposition "Polar substitution with its actual sphere measure" | S032-01.tex lines 1135-1148 | below the main theorem: yes
+\begin{proposition}[Polar substitution with its actual sphere measure]
+\citedlabel{sc:coarea:polar}
+Let $\mathbb S^2=\{\xi\in\mathbb R^3:|\xi|=1\}$ with the measure $d\omega=\mu_{\mathbb S^2}$ of the metric induced by the Euclidean metric (Proposition~\ref{sc:coarea:volume}(v)). Then $|\mathbb S^2|:=\mu_{\mathbb S^2}(\mathbb S^2)=4\pi$, and for every Borel $f\colon\mathbb R^3\to[0,\infty]$
+\begin{equation}
+ \int_{\mathbb R^3}f(\xi)\,d\xi
+   =\int_0^\infty\int_{\mathbb S^2}
+                       f(\lambda\omega)\lambda^2\,d\omega\,d\lambda
+   =\int_{\mathbb S^2}\int_0^\infty
+                       f(\lambda\omega)\lambda^2\,d\lambda\,d\omega .
+ \citedlabel{sc:coarea:polar-formula}
+\end{equation}
+Both inner integrals are Borel in the remaining variable.
+The same identities hold for Borel $f\colon\mathbb R^3\to\mathbb C$ with $\int|f|\,d\xi<\infty$ in the sense of Definition~\ref{st:coarea:conventions}~(C3).
+\end{proposition}
+
+%% CITED st:nonlinear:all-centers:small-balls | lemma "Small rescaled harmonic data at every center" | S036-01.tex lines 1960-2003 | below the main theorem: yes
+\begin{lemma}[Small rescaled harmonic data at every center]
+\citedlabel{st:nonlinear:all-centers:small-balls}
+For every $P\in[0,\infty)$, $v>0$, $0<\delta<1/10$ and
+real $L\ge4$ there exists $r_*>0$ with the following property.
+Let $(\Sigma,g)$ be a connected Riemannian three-manifold complete
+for the length distance of Definition~\ref{st:harmonic-a:conventions}(1), (2).
+Let $k$ be a smooth symmetric covariant two-tensor satisfying the
+pointwise equalities $\operatorname{tr}_g k=0$, $\operatorname{div}_g k=0$
+and $\operatorname{Scal}_g=|k|_g^2$ of Definition~\ref{def:maximal-data}.
+Use the volume radius in
+Definition~\ref{def:volume-radius} and assume
+\[
+ v(\Sigma,g,1)\ge\operatorname{ofReal}(v),\qquad
+ \|\operatorname{Ric}(g)\|_{L^2(\Sigma,g)}
+ +\|\nabla k\|_{L^2(\Sigma,g)}+\|k\|_{L^4(\Sigma,g)}^2
+ \le\operatorname{ofReal}(P).
+\]
+Both inequalities are in $[0,\infty]$. Here $\nabla$ is the
+Levi-Civita connection and the three sizes use metric lengths and
+Borel Riemannian measure as in Definition~\ref{st:harmonic-a:conventions}(1).
+Let $B_a$ denote the Euclidean open ball about zero of radius $a$.
+For every $p\in\Sigma$ and $0<r\le r_*$ there are an open $W$
+containing $p$ and a smooth coordinate diffeomorphism
+$y:W\to y(W)\subset\mathbb R^3$ onto an open set with
+$y(p)=0$ and $\overline B_L\subset y(W)$, with
+$\Delta_{r^{-2}g}y^i=0$ on $W$ for $i=1,2,3$ in the convention of
+Definition~\ref{st:harmonic-a:conventions}(3).
+Write $\widehat g,\widehat k$ for the component arrays in $y$
+of $r^{-2}g,r^{-1}k$, respectively.
+Here the local Sobolev norm is the ordered one,
+$\|f\|_{H^m(B_L)}^2=\sum_{j=0}^m\|D_y^j f\|_{L^2(B_L,dy)}^2$,
+with the weak derivative arrays and Euclidean component norms.
+Then
+\[
+ \|\widehat g-I\|_{H^2(B_L)}+\|\widehat k\|_{H^1(B_L)}\le\delta,
+ \qquad (1-\delta)I\le\widehat g\le(1+\delta)I\quad\text{on }B_L .
+\]
+For every $0<a\le L/2$ one has
+\[
+ B_g(p,ar/2)\subset y^{-1}(B_a)\subset B_g(p,2ar).
+\]
+In particular the estimates apply on $B_L$, which contains
+$\overline B_1$.
+\end{lemma}
+
+%% CITED st:annulus:setting | definition "Annulus, norms, data, selected extension" | S054-01.tex lines 15-119 | below the main theorem: yes
+\begin{definition}[Annulus, norms, data, selected extension]
+\citedlabel{st:annulus:setting}
+\begin{enumerate}
+\item Let $r=|x|$ be the Euclidean norm on $\mathbb R^3$, let
+$B_\rho=\{x:r<\rho\}$ for $\rho>0$, set $A=\{x:3\le r\le4\}$, and
+write $e$ for the identity matrix. Tensor fields are Cartesian arrays
+with indices in $\{1,2,3\}$. Denote the subspace of symmetric real
+$3$-by-$3$ matrices by $\operatorname{Sym}_3(\mathbb R)$.
+Write $|F|_e$ for the square root of the
+sum of squares of all entries of an array. For symmetric matrices,
+$G_1\le G_2$ means $v^{\mathsf T}G_1v\le v^{\mathsf T}G_2v$ for all
+$v\in\mathbb R^3$. For $\alpha\in\mathbb N_0^3$ put
+$|\alpha|=\alpha_1+\alpha_2+\alpha_3$, and let $\partial^\alpha$ be
+the iterated Cartesian derivative, with $\partial^0 F=F$.
+Use coordinate order for the derivative word, with each coordinate
+repeated the indicated number of times.
+
+For $m\in\mathbb N_0$ and a compact $K\subset\mathbb R^3$, a field $F$
+of class $C^m$ on an open neighbourhood of $K$ has norm
+\[
+ \|F\|_{C^m(K)}=\sum_{|\alpha|\le m}\sup_{x\in K}|\partial^\alpha F(x)|_e.
+\]
+Use zero for the supremum of nonnegative values over the empty set.
+On $\mathbb R^3$ the same formula defines the norm of $C^m$ fields
+whose derivatives through order $m$ are bounded.
+
+For a measurable $D\subset\mathbb R^3$ use
+$\|F\|_{L^2(D)}^2=\int_D|F|_e^2\,dx$ for square-integrable arrays,
+where $dx$ is completed Lebesgue measure and the integral uses $dx|_D$.
+Write $|D|$ for its extended measure, using the real value in
+estimates when it is finite.
+For an open set $O$, take
+$H^s(O)$, $s\in\mathbb N_0$, to consist of $L^2(O)$ arrays with
+all weak derivatives up to order $s$ in $L^2(O)$, taken modulo
+equality almost everywhere for $dx|_O$. Use the weak
+multi-index derivatives of Definition~\ref{st:weighted:spaces}(2),
+with real tests and the identity at order zero. Set
+\[
+ \|F\|_{H^s(O)}^2=\sum_{|\alpha|\le s}\|\partial^\alpha F\|_{L^2(O)}^2 .
+\]
+For $\nu\in\mathbb R$ the weighted space $H^s_\nu(O)$ consists of
+the $H^s_{\rm loc}(O)$ classes for which all the extended sizes
+\[
+ a_\alpha(F;O,\nu)=
+ \big\|(1+r)^{-\nu-3/2+|\alpha|}\partial^\alpha F\big\|_{L^2(O)}
+ \quad (|\alpha|\le s)
+\]
+are finite. Here the square of a size is the extended integral of
+the squared weighted length. On the finite class use real values and
+write $\|F\|_{H^s_\nu(O)}=\sum_{|\alpha|\le s}a_\alpha(F;O,\nu)$
+and $\|F\|_{W_{s,\nu}(O)}=(\sum_{|\alpha|\le s}a_\alpha(F;O,\nu)^2)^{1/2}$.
+For the same domain and Euclidean array target, the weights and
+weak derivatives in these formulas agree with those of
+Definition~\ref{CE:def:WeightedSobolevSpaces1}. The first norm is its
+sum norm, also denoted there by $\|\cdot\|_{\mathcal H^s_\nu(O)}$.
+The second is the norm induced by its
+inner product, which is also the square-sum norm of
+Definition~\ref{st:classical-extension:notation}(2).
+Omit $O$ in the weighted notation when $O=\mathbb R^3$.
+\item An input datum consists of an open $O\supset\overline{B_1}$,
+a smooth positive definite symmetric matrix field $\bar g$ on $O$,
+and a smooth symmetric matrix field $\bar k$ on $O$. Require
+\[
+ \operatorname{tr}_{\bar g}\bar k=0,\qquad
+ \Div_{\bar g}\bar k=0,\qquad R(\bar g)=|\bar k|_{\bar g}^2
+ \quad\text{pointwise on }O .
+\]
+For a positive definite symmetric matrix $G$ and any symmetric
+matrix $K$, write $B=G^{-1}$ and set
+\[
+ \operatorname{tr}_G K=B^{ij}K_{ij},\qquad
+ |K|_G^2=B^{ia}B^{jb}K_{ij}K_{ab}.
+\]
+Here repeated indices are summed and $|K|_G$ is the nonnegative
+square root of the slot-paired quantity shown.
+For a smooth Riemannian metric $G$ on an open subset of $\mathbb R^3$
+and a smooth symmetric covariant $2$-tensor $K$ there, use the same
+pointwise operations, let $R(G)$ be the scalar curvature and
+put $(\Div_G K)_l=B^{ij}(DK)_{ijl}$.
+Apply Theorem~\ref{sc:geometry:levi-civita} to $G$ on this open set for $D$.
+The covariant derivative $DK$ has its new lower slot first, so
+$(DK)_{ijl}=(D_{\partial_i}K)_{jl}$ by
+Definition~\ref{st:geometry:tensor-derivative}.
+Use the classical derivatives in computing the size
+$\eta=\|\bar g-e\|_{H^2(B_1)}+\|\bar k\|_{H^1(B_1)}$.
+\item Fix the choices of Definition~\ref{st:classical-extension:notation}(6).
+Use $\delta_*>0$, $C_{\rm ext}$, and the tame and annular constant
+families of Theorem~\ref{repair:classical-extension:theorem} for those
+choices. For an input with $\eta<\delta_*$, put
+$g_f=e+E(\bar g-e)$, $K_f=E\bar k$ and
+$\mathfrak a=(g_f-e,K_f)|_\Omega$ as in
+Definition~\ref{st:classical-extension:coupled}(1).
+Here $\Omega=\{r>1\}$, and $E$ of
+Definition~\ref{st:classical-extension:inverses}(1) acts on the
+$H^2(B_1)$ metric perturbation and the $H^1(B_1)$ second form.
+Use $(V,U_{\rm ext})=\mathcal S(\mathfrak a)$ with
+$V=(\varphi,\beta)$ from the closed-ball selection of
+Proposition~\ref{st:classical-extension:selection}(1).
+Take $g,k:\mathbb R^3\to\operatorname{Sym}_3(\mathbb R)$ to be the
+smooth Cartesian representatives of the joined data in
+Definition~\ref{st:fm053-2:selected-data}, using the continuous
+metric and the smooth representative of the joined second-form
+class of Definition~\ref{st:classical-extension:coupled}(6).
+\end{enumerate}
+\end{definition}
+
+%% CITED repair:annulus:theorem | theorem "Controlled annulus for the selected extension" | S054-01.tex lines 739-792 | below the main theorem: yes
+\begin{theorem}[Controlled annulus for the selected extension]
+\citedlabel{repair:annulus:theorem}
+Fix the choices of Definition~\ref{st:classical-extension:notation}(6).
+There are a constant $C\ge1$ and positive families $(C_m)_{m\ge0}$,
+$(T_w)_{w\ge2}$ depending only on those choices and, for the families,
+the indicated order, with the following properties. For every
+$\eta_0\in(0,\delta_*)$ and input datum of
+Definition~\ref{st:annulus:setting}(2) with $\eta\le\eta_0$, take
+$(g,k)$ and $(\varphi,U_{\rm ext})$ from
+Definition~\ref{st:annulus:setting}(3). Then:
+\begin{enumerate}
+\item $g$ is a smooth complete Riemannian metric on $\mathbb R^3$,
+$\frac12e\le g\le\frac32e$, and $k$ is a smooth symmetric $2$-tensor.
+Completeness is for the Riemannian length distance.
+On $\mathbb R^3$, $\operatorname{tr}_g k=0$, $\Div_g k=0$ and
+$R(g)=|k|_g^2$, pointwise. On $B_1$, $(g,k)=(\bar g,\bar k)$.
+\item $g-e\in H^2_{-1/2}$, $k\in H^1_{-3/2}$, and
+\[
+ \|g-e\|_{H^2_{-1/2}}+\|k\|_{H^1_{-3/2}}\le C\eta,\qquad
+ \sup_{\mathbb R^3}(1+r)^{1/2}|g-e|_e\le C\eta .
+\]
+\item For every $m\in\mathbb N_0$,
+\begin{equation}
+ \|g-e\|_{C^m(A)}+\|k\|_{C^m(A)}\le C_m\eta.
+ \citedlabel{repair:annulus:cm-bound}
+\end{equation}
+\item The tame bound in the square-sum convention is, for $w\ge2$,
+\[
+ \begin{aligned}
+ \|g-e\|_{W_{w,-1/2}}+\|k\|_{W_{w-1,-3/2}}
+ \le T_w\bigl(\|\bar g-e\|_{H^w(B_1)}+\|\bar k\|_{H^{w-1}(B_1)}\bigr).
+ \end{aligned}
+\]
+For $j\ge3$, take $R_j=2^j$, $\check A_1=\{y:\frac12\le |y|\le4\}$
+and $e_j=e_j(\varphi,U_{\rm ext})$ from
+Definition~\ref{st:classical-extension:annuli-def}. The two inputs
+of $e_j$ are the exterior scalar and Euclidean trace-free tensor
+slots of the selection in Definition~\ref{st:annulus:setting}(3).
+Use ordered derivative arrays and restricted Lebesgue measure
+on $\widetilde A_{R_j}=\{R_j/4<r<8R_j\}$.
+For every $m\in\mathbb N_0$, with $\alpha$ the fixed H\"older exponent
+and $C^{m,\alpha}$ as in
+Definition~\ref{st:classical-extension:notation}(2),(6),
+\[
+ \begin{aligned}
+ \|g(R_j\cdot)-e\|_{C^{m,\alpha}(\check A_1)}
+       +\|R_j k(R_j\cdot)\|_{C^{m,\alpha}(\check A_1)}
+     &\le C_m R_j^{-1/2}e_j \quad(j\ge3),\\
+ \sum_{j\ge3} e_j^2&\le C\eta^2 .
+ \end{aligned}
+\]
+The rescalings in the first line act on Cartesian component functions.
+\end{enumerate}
+\end{theorem}
+
+%% CITED st:annulus:cutoff-properties | lemma "Properties of the cutoff data" | S054-01.tex lines 1244-1265 | below the main theorem: yes
+\begin{lemma}[Properties of the cutoff data]\citedlabel{st:annulus:cutoff-properties}
+Fix the extension choices, the annulus constants, $\chi$ and
+$\eta_0\in(0,\delta_*)$ as in Definition~\ref{st:fm054-1:cutoff-input}.
+The threshold there is
+$\eta_1=\min\{\eta_0,1,(2\|\chi\|_{C^0(\mathbb R^3)}C_0)^{-1}\}>0$.
+There is $C'>0$ depending only on $\chi,C,C_0,C_2$ such that for every
+cutoff input of Definition~\ref{st:fm054-1:cutoff-input}:
+\begin{enumerate}
+\item $g^{\mathrm a}$ is a smooth Riemannian metric on $\mathbb R^3$
+and $\frac12e\le g^{\mathrm a}\le\frac32e$ on $A$.
+\item $(g^{\mathrm a},k^{\mathrm a})=(g,k)$ on $\{r\le3\}$ and
+$(g^{\mathrm a},k^{\mathrm a})=(e,0)$ on $\{r\ge4\}$.
+\item $k^{\mathrm a}$ is smooth and $\operatorname{tr}_{g^{\mathrm a}}k^{\mathrm a}=0$
+pointwise on $\mathbb R^3$.
+\item $g^{\mathrm a}-e\in H^2(\mathbb R^3)$ and
+$k^{\mathrm a}\in H^1(\mathbb R^3)$, with
+\[
+ \|g^{\mathrm a}-e\|_{H^2(\mathbb R^3)}
+   +\|k^{\mathrm a}\|_{H^1(\mathbb R^3)}\le C'\eta .
+\]
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:initial-defects:setting | definition "Buffer hypothesis, trace-free cutoff, auxiliary data, defects" | S059-01.tex lines 14-58 | below the main theorem: yes
+\begin{definition}[Buffer hypothesis, trace-free cutoff, auxiliary data, defects]\citedlabel{st:initial-defects:setting}
+Fix the extension choices, then take the uniform witnesses
+$C,(C_m)_{m\ge0}$ of Theorem~\ref{repair:annulus:theorem}.
+Fix a cutoff $\chi$ and $\eta_0$ as in
+Definition~\ref{st:fm054-1:cutoff-input}.
+Let $(g_{\rm in},k_{\rm in})$ on $O\supset\overline{B_1}$ be a cutoff
+input of that definition, and put $\varepsilon=\eta$. Write $e$ for
+the Euclidean metric, $r=|x|$ and $\mathcal A_0=\{3\le r\le4\}$.
+The Cartesian $C^m$ and $H^m$ norms are those of
+Definition~\ref{st:annulus:setting}(1).
+\begin{enumerate}
+\item (Extension.) Let $(g_0,k_0)$ be the joined pair on
+$\mathbb R^3_x$ specified by Definition~\ref{st:annulus:setting}(3).
+It is a smooth metric and a smooth symmetric covariant two-tensor,
+agrees with the input on $B_1$, has $\frac12e\le g_0\le\frac32e$,
+and has $\operatorname{tr}_{g_0}k_0=0$, $\Div_{g_0}k_0=0$ and
+$\operatorname{Scal}_{g_0}=|k_0|_{g_0}^2$ everywhere.
+\item (Buffer hypothesis $\mathrm{SB}_3$.) With $C_*=C_3$, the
+order-three witness of Theorem~\ref{repair:annulus:theorem} used in
+\eqref{repair:annulus:cm-bound},
+\begin{equation}\citedlabel{repair:initial-defects:SB3}
+ \|g_0-e\|_{C^3(\mathcal A_0)}+\|k_0\|_{C^2(\mathcal A_0)}\leq C_*\varepsilon .
+\end{equation}
+\item (Trace-free cutoff.) With $\chi$ and $P_hW=W-\frac13\operatorname{tr}_h(W)\,h$ of Definition~\ref{st:annulus:cutoff-data} ($\chi=1$ on $\{r\le3\}$, $\chi=0$ on $\{r\ge4\}$),
+\begin{equation}\citedlabel{repair:initial-defects:cutoff-data}
+ g^{\mathrm a}=e+\chi(g_0-e),\qquad
+ k^{\mathrm a}=P_{g^{\mathrm a}}(\chi k_0)=\chi k_0-\tfrac13
+       \operatorname{tr}_{g^{\mathrm a}}(\chi k_0)\,g^{\mathrm a}.
+\end{equation}
+\item (Rescaling.) For the normalized Cartesian coordinate $y$, let
+$\lambda=4$ and $\Psi(y)=\lambda y$. The auxiliary data are
+$(g,k)=(\lambda^{-2}\Psi^*g^{\mathrm a},\lambda^{-1}\Psi^*k^{\mathrm a})$.
+Thus $g_{ij}(y)=g^{\mathrm a}_{ij}(\lambda y)$ and
+$k_{ij}(y)=\lambda k^{\mathrm a}_{ij}(\lambda y)$.
+The normalized tensor transition annulus is
+$\mathcal A=\{\frac34\le |y|\le1\}$. In the strip formulas $x$
+denotes a point of the normalized Euclidean space.
+\item (Defects.) These are a smooth scalar $\mathcal E$ and a smooth
+covariant one-form $\mathcal J$ on the normalized $\mathbb R^3$:
+\begin{equation}\citedlabel{repair:initial-defects:defects}
+ \mathcal E=\operatorname{Scal}_g-|k|_g^2,
+ \qquad \mathcal J=\Div_g k .
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+%% CITED st:initial-defects:normalized-data:theorem | theorem "Physical and auxiliary initial data in the same chart" | S059-01.tex lines 1457-1576 | below the main theorem: yes
+\begin{theorem}[Physical and auxiliary initial data in the same chart]
+\citedlabel{st:initial-defects:normalized-data:theorem}
+Fix the extension choices, $\chi$ and $\eta_0$ of
+Definition~\ref{st:fm054-1:cutoff-input} with a single choice of annulus
+witnesses $C,(C_m)_{m\ge0},(T_w)_{w\ge2}$ from
+Theorem~\ref{repair:annulus:theorem}. There exist $C_{\rm data}\ge1$
+and a family $(C_w^{\rm ph}>0)_{w\in\mathbb N,\,w\ge2}$ depending only
+on those fixed choices and the dimension, with $C_w^{\rm ph}$ also
+depending on $w$, with the following property.
+Let $e$ be the Cartesian Euclidean metric, $B_r$ the open
+Euclidean ball of radius $r>0$ in the indicated chart, and
+$O\subset\mathbb R^3_x$ open with $\overline B_1\subset O$.
+Let $g_{\rm in}$ be a smooth Riemannian metric on $O$ and
+$k_{\rm in}$ a smooth symmetric covariant two-tensor on $O$.
+Assume
+$\operatorname{tr}_{g_{\rm in}}k_{\rm in}=0$,
+$\Div_{g_{\rm in}}k_{\rm in}=0$ and
+$\operatorname{Scal}_{g_{\rm in}}=|k_{\rm in}|_{g_{\rm in}}^2$ there.
+In the Cartesian square-sum norms on $B_1$ from
+Definition~\ref{st:annulus:setting}(1), set
+\[
+ \varepsilon=\|g_{\rm in}-e\|_{H^2(B_1)}
+                  +\|k_{\rm in}\|_{H^1(B_1)}
+\]
+and assume $\varepsilon\le\eta_1$ of the cutoff-input definition.
+Let $(g_0,k_0)$ be the
+joined pair of Definition~\ref{st:annulus:setting}(3) for this input.
+Set $\Psi(y)=4y$ and use Cartesian components to define
+\[
+\begin{aligned}
+ g_{\rm ph}(y)&=g_0(4y),& k_{\rm ph}(y)&=4k_0(4y),\\
+ \bar g(y)&=e+\chi(4y)(g_{\rm ph}(y)-e),&
+ \bar k(y)&=P_{\bar g}\bigl(\chi(4y)k_{\rm ph}(y)\bigr),
+\end{aligned}
+\]
+where $P_hW=W-\frac13(h^{ij}W_{ij})h$ for a positive definite $h$,
+so the formula for $\bar k$ initially applies on the positive locus
+of $\bar g$. This locus is the whole chart, and the following hold.
+\begin{enumerate}
+\item The physical pair is smooth and is
+$(4^{-2}\Psi^*g_0,4^{-1}\Psi^*k_0)$. It is maximal vacuum, meaning
+$\operatorname{tr}_{g_{\rm ph}}k_{\rm ph}=0$, $\Div_{g_{\rm ph}}k_{\rm ph}=0$
+and $\operatorname{Scal}_{g_{\rm ph}}=|k_{\rm ph}|_{g_{\rm ph}}^2$
+pointwise. For every integer $w\ge2$,
+with the weighted sum and the Cartesian unweighted square-sum
+norms of Definition~\ref{st:annulus:setting}(1),
+\[
+\begin{aligned}
+ \|g_{\rm ph}-e\|_{H^w_{-1/2}}+\|k_{\rm ph}\|_{H^{w-1}_{-3/2}}
+ \le C_w^{\rm ph}\bigl(
+  \|g_{\rm in}-e\|_{H^w(B_1)}+\|k_{\rm in}\|_{H^{w-1}(B_1)}\bigr).
+\end{aligned}
+\]
+All the norms in this inequality are finite. For the input
+$(O,g_{\rm in},-k_{\rm in})$ with the same fixed parameters and operators,
+the same formulas give $g_{\rm ph}^{-}=g_{\rm ph}$, $\bar g^{-}=\bar g$,
+$k_{\rm ph}^{-}=-k_{\rm ph}$ and $\bar k^{-}=-\bar k$ pointwise.
+\item Both metrics lie between $\frac12e$ and $2e$.
+In $y$ the auxiliary pair $(\bar g,\bar k)$ is the pair $(g,k)$
+of Definition~\ref{st:initial-defects:setting}.
+It has zero trace, agrees with $(g_{\rm ph},k_{\rm ph})$ on
+$\{|y|\le3/4\}$, and equals $(e,0)$ on $\{|y|\ge1\}$.
+\[
+\begin{aligned}
+ &\|g_{\rm ph}-e\|_\infty+\|\bar g-e\|_\infty
+   +\|\bar g-e\|_{H^2}+\|\bar k\|_{H^1}\\
+ &\qquad+\|\operatorname{Ric}_{\bar g}\|_2
+   +\|\bar k\|_2+\|\bar\nabla\bar k\|_2
+ \le C_{\rm data}\varepsilon .
+\end{aligned}
+\]
+Here $H^2,H^1,L^\infty$ are Cartesian with completed Lebesgue
+measure, and $L^\infty$ denotes the essential supremum of the array
+length. The last three $L^2$ norms contract with $\bar g$ and
+integrate against $dV_{\bar g}=\sqrt{\det\bar g}\,dy$.
+The symbol $\bar\nabla$ denotes the Levi-Civita connection of $\bar g$.
+All the norms are finite. For each integer $m\ge0$ there is $M_m<\infty$
+depending on $m$ and the fixed input and choices, with
+$|\partial^\alpha\bar g(y)|_e+|\partial^\alpha\bar k(y)|_e\le M_m$
+for all $|\alpha|\le m$ and $y\in\mathbb R^3_y$.
+\item The scalar and one-form defects
+$E=\operatorname{Scal}_{\bar g}-|\bar k|_{\bar g}^2$,
+$J=\Div_{\bar g}\bar k$ satisfy
+\[
+ \operatorname{supp}E\cup\operatorname{supp}J
+ \subset\{3/4\le|y|\le1\},\qquad
+ \|E\|_{C^1}+\|J\|_{C^1}\le C_{\rm data}\varepsilon ,
+\]
+with closed supports and Cartesian $C^1(\mathbb R^3_y)$ norms
+of Definition~\ref{st:annulus:setting}(1).
+\item The phase uses the vacuum core $B_{3/4}$,
+which contains $B_{1/4}$, the image of the input ball in the $y$ labels.
+For every $\omega\in\mathbb S^2$, open $U\subset\mathbb R^3_y$
+with $\overline B_{3/2}\subset U$, and smooth auxiliary phase
+$u(\cdot,\omega):U\to\mathbb R$, let
+$\varphi:\mathbb R^3_y\to\mathbb R$ be any smooth function equal to one on
+$\{|y|\le5/4\}$ and zero on $\{|y|\ge3/2\}$. The phase
+\[
+ \widetilde u(y,\omega)=y\cdot\omega+
+                \varphi(y)\bigl(u(y,\omega)-y\cdot\omega\bigr)
+\]
+is understood to equal $y\cdot\omega$ where $\varphi=0$. It is
+smooth, equals $u$ on the core, and its cutoff transition region
+$5/4\le|y|\le3/2$ lies in the flat auxiliary region.
+On the core its spatial differential has equal physical and
+auxiliary lengths. Wherever this differential is nonzero on the
+core, the unit gradient normals and the level set second fundamental
+forms computed in either metric agree for the same choice of sign.
+For any $p\in C^\infty(\mathbb R^3_y;\mathbb R)$, the physical normal
+Cauchy amplitude of $dp$ is the covector length $|dp|_{g_{\rm ph}}$,
+the nonnegative square root of $g_{\rm ph}^{ij}\partial_i p\,\partial_j p$,
+including zero where $dp=0$.
+\item For every smooth $g_0$-orthonormal frame $(F_a)_{a=1}^3$ on
+$\mathbb R^3_x$ satisfying the Coulomb condition of
+Definition~\ref{st:coulomb:frames}, $(4\Psi^*F_a)_{a=1}^3$
+is a smooth $g_{\rm ph}$-orthonormal Coulomb frame on $\mathbb R^3_y$.
+With $\Psi^*F_a(y)=(D\Psi_y)^{-1}F_a(\Psi(y))$, its connection is
+$\Psi^*A$ for the connection one-form $A$ of the original frame.
+\end{enumerate}
+\end{theorem}
+
+%% CITED st:PI-main:data | definition "Auxiliary initial data" | S065-01.tex lines 285-320 | below the main theorem: yes
+\begin{definition}[Auxiliary initial data]\citedlabel{st:PI-main:data}
+Let $0<\varepsilon\le1$, $C_d\ge1$ and $0<r_c<R_g<\frac54$.
+\emph{Auxiliary initial data with constants $(\varepsilon,C_d,r_c,R_g)$}
+are a smooth Riemannian metric $g$ and a smooth symmetric covariant
+two-tensor $k$ on $\Sigma=\mathbb R^3$ in its Cartesian coordinates
+$x$. The six fields of the data are the following conditions:
+\begin{enumerate}
+\item[(1)] in the global coordinates,
+\begin{equation}\citedlabel{PI:globalcoorsigmareduc}
+\frac{1}{2}|\xi|^2\leq g_{ij}(x)\xi^i\xi^j\leq 2|\xi|^2\qquad(x,\xi\in\mathbb R^3);
+\end{equation}
+\item[(2)] with $\operatorname{Riem}$ the Riemann tensor of $g$ and norms and measure of $g$,
+\begin{equation}\citedlabel{PI:small1}
+\lVert \operatorname{Riem}\rVert_{L^{2}(\Sigma)}+\lVert k\rVert_{L^2(\Sigma)}+\lVert\nabla k\rVert_{L^{2}(\Sigma)}\leq\varepsilon ;
+\end{equation}
+\item[(3)] $\operatorname{Tr}k=g^{ij}k_{ij}=0$ on $\Sigma$ (maximal slice);
+\item[(4)] $(g,k)=(\delta,0)$ on $\{|x|\ge R_g\}$;
+\item[(5)] on $\{|x|<r_c\}$: $\operatorname{div}_gk=0$ and $\operatorname{Scal}_g=|k|^2_g$;
+\item[(6)] $\|g-I\|_{H^2(\mathbb R^3)}\le C_d\varepsilon$.
+The scalar $\mathcal E=\operatorname{Scal}_g-|k|^2_g$ and one-form
+$\mathcal J=\operatorname{div}_g k$, $\mathcal J_i=g^{ab}\nabla_a k_{bi}$,
+satisfy $\|\mathcal E\|_{C^1}+\|\mathcal J\|_{C^1}\le C_d\varepsilon$.
+Here the norm on Lebesgue-a.e.\ classes of
+Definition~\ref{st:classical-extension:notation}(2) is
+$\|T\|_{H^2}^2=\sum_{|\alpha|\le2}\|\partial^\alpha T\|_{L^2(dx)}^2$,
+with Euclidean square-sum array length and weak derivatives.
+For the smooth fields the weak derivatives equal the classical
+ones by Lemma~\ref{st:fm005-1:classical-weak}. The $C^1$ norm is
+$\sum_{|\alpha|\le1}\sup_x|\partial^\alpha T(x)|_\delta$
+with the same Euclidean array length.
+\end{enumerate}
+In (2) each squared tensor norm is the sum of squares in a
+$g$-orthonormal basis, and the measure is $dV_g$. The curvature,
+$k$, $\nabla k$, $g-I$, and the defects are smooth and supported in
+$\overline B_{R_g}$ by (4). Their indicated norms are thus finite.
+\end{definition}
+
+%% CITED st:fourier-integrals:operators | definition "Spectral normalization and the initial operators" | S075-01.tex lines 13-102 | below the main theorem: yes
+\begin{definition}[Spectral normalization and the initial operators]\citedlabel{st:fourier-integrals:operators}
+Let $\Sigma=\mathbb R^3$ have Cartesian coordinates $x$ and a smooth
+Riemannian metric $g$ such that
+\begin{equation}
+ \tfrac12|\zeta|^2\le g_{ij}(x)\zeta^i\zeta^j\le2|\zeta|^2
+ \qquad(x,\zeta\in\mathbb R^3).
+ \citedlabel{st:fourier-integrals:chart}
+\end{equation}
+Write $dV_g=\sqrt{\det(g_{ij})}\,dx$, where $dx$ is Cartesian Borel
+volume. Use the completions for completed-measurable inputs and
+the Borel measures in product integrals. Use the Hilbert norms
+induced by $g$ on spatial tensor slots, with their Hermitian
+extensions for complex fields.
+A phase is a real $u\in C^\infty(\Sigma\times\mathbb S^2)$ with
+$d_xu(x,\omega)\ne0$ at every $(x,\omega)$.
+\begin{enumerate}
+\item (Spectral measure.) On $\mathbb R^3_\xi\setminus\{0\}$ set
+$\lambda=|\xi|$, $\omega=\xi/|\xi|$. Use Cartesian Borel volume $d\xi$ and
+round induced Borel area $d\omega$. The polar measure identity is
+$d\xi=\lambda^2\,d\lambda\,d\omega$. In weighted norms $\lambda$ is
+the function $|\xi|$ on all of $\mathbb R^3_\xi$. For
+$k\in\{0,1,2\}$ let $L^2_k$ consist of a.e.\ classes of measurable
+complex $f$ for which $\lambda^k f\in L^2(d\xi)$, with $\lambda^0=1$
+and norm $\|\lambda^k f\|_2$ where $\|\cdot\|_2$ uses $d\xi$.
+For $f\in L^1(d\xi;\mathbb C)$ use the inverse transform
+\[
+ \mathcal F^{-1}f(x)=(2\pi)^{-3}\int_{\mathbb R^3}
+             e^{ix\cdot\xi}f(\xi)\,d\xi.
+\]
+If also $f\in L^2(d\xi)$, then
+$\|\mathcal F^{-1}f\|_{L^2(dx)}=(2\pi)^{-3/2}\|f\|_2$.
+\item (Core.) $\mathcal D=C_c^\infty(\mathbb R^3\setminus\{0\};\mathbb C)$,
+viewed as functions on $\mathbb R^3$ by extension by zero.
+\item (Lapse, normal, signs.) Use the spatial gradient
+$\nabla_g u=(d_xu)^{\sharp_g}$ and put $a=|\nabla_g u|_g^{-1}$ and
+$N=a\nabla_g u$. For $\sigma\in\{1,-1\}$ put
+$p_\sigma(x,\omega)=\sigma u(x,\sigma\omega)$ and
+$c_\sigma(x,\omega)=a(x,\sigma\omega)^{-1}$. The symbols $+,-$
+on an operator or coefficient mean $1,-1$.
+\item (Operators.) Let $m$ be a nonnegative integer and let
+$b:\Sigma\times\mathbb S^2\to\mathbb C^m$ be Borel, with
+$B_K=\sup_{(x,\omega)\in K\times\mathbb S^2}|b(x,\omega)|<\infty$
+for every compact $K\subset\Sigma$ (the norm on $\mathbb C^m$ is
+the Euclidean square sum). For $f\in L^1(d\xi;\mathbb C)$ set
+\[
+ \begin{split}
+ T_{\sigma,b}f(x)
+ &=\int_{\mathbb S^2}\int_0^\infty
+ e^{i\lambda p_\sigma(x,\omega)}b(x,\omega)f(\lambda\omega)
+                      \lambda^2\,d\lambda\,d\omega\\
+ &=\int_{\mathbb R^3}e^{i|\xi|p_\sigma(x,\xi/|\xi|)}
+                    b(x,\xi/|\xi|)f(\xi)\,d\xi .
+ \end{split}
+\]
+Use any Borel representative of $f$ and set the Cartesian integrand
+to zero at $\xi=0$. These Bochner integrals define a Borel function
+pointwise, with $\sup_{x\in K}|T_{\sigma,b}f(x)|\le B_K\|f\|_{L^1(d\xi)}$.
+Use zero as the supremum of nonnegative lengths on an empty set.
+In the iterated integral use a zero inner integral on the exceptional
+directions where the radial section is not integrable.
+Set $M_\sigma=T_{\sigma,1}$ and $Q_\sigma=T_{\sigma,c_\sigma}$.
+For a globally bounded amplitude measurable for the completion of
+the Borel product $dx\,d\omega$, use the same integral at each $x$
+where $b(x,\cdot)$ is measurable for completed area, taking a bounded
+Borel representative of that section. These $x$ contain a
+$dV_g$-conull set, and with value zero elsewhere the result is
+completed-measurable and agrees $dV_g$-a.e.\ with the result for
+any bounded Borel representative of the product amplitude.
+\item (Extension notation.) If a complex-linear $T$ on $\mathcal D$
+takes values in $Y=L^2(\Sigma,dV_g;\mathbb C)$ or
+$Y=\dot H^1(\Sigma)$ of item 6 and
+$\|Tf\|_Y\le C\|\lambda^k f\|_2$ for all $f\in\mathcal D$, with
+$C\ge0$, use $T$ also for the unique bounded extension $L^2_k\to Y$.
+It has the same bound.
+\item (Data spaces.) Use $H^1(\Sigma)$ for complex $L^2(dV_g)$ classes
+with Cartesian weak differential $dF$ in
+$L^2(dV_g;T^*\Sigma\otimes\mathbb C)$.
+The components $\alpha_i$ of a weak differential are locally integrable
+and satisfy $\int F\,\partial_i\varphi\,dx=-\int\alpha_i\varphi\,dx$
+for every $\varphi\in C_c^\infty(\Sigma;\mathbb R)$. Set
+$\nabla_g F=(dF)^{\sharp_g}$ and
+$\|F\|_{H^1(\Sigma)}^2=\|F\|_{L^2(dV_g)}^2+
+\|\nabla_g F\|_{L^2(dV_g)}^2$.
+Define $\dot H^1(\Sigma)$ as the completion of
+$C_c^\infty(\Sigma;\mathbb C)$ for $\|\nabla_g F\|_{L^2(dV_g)}$.
+Use $X=L^2_1\times L^2_1$ with the sum of the two norms, and
+$\dot H^1(\Sigma)\times L^2(\Sigma,dV_g;\mathbb C)$ with the
+sum of its norms.
+\end{enumerate}
+\end{definition}

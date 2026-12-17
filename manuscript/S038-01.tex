@@ -1,0 +1,546 @@
+\section{Preliminaries for the small-data theorem}\label{KRS:sec:preliminaries}
+
+This section gives initial lapse and connection estimates and records
+the additional hypotheses for homogeneous estimates and the normalized
+potential. Proposition~\ref{st:preliminaries:reference-initial:bounds}
+gives the joint connection and potential bounds on the weighted
+reference product.
+
+\subsection{Initial bounds in the weighted reference chart}
+
+\begin{remark}[Background results]\label{st:preliminaries:reference-initial:background}
+Use Borel Euclidean volume and its restriction on a subdomain,
+a.e.\ classes, real compact smooth tests for weak coordinate
+derivatives, and Euclidean square-sum array norms as in
+Definition~\ref{st:fourier:conventions}(1,2,5).
+\begin{enumerate}
+\item For finite-dimensional real inner-product-valued functions, use
+$\|v\|_6\le S_3\|Dv\|_2$ on $\mathbb R^3$ for compact smooth $v$
+and for $v\in L^6$ with weak $Dv\in L^2$, with approximation in both
+norms in the latter case. Proved in
+Theorem~\ref{sc:fourier:sobolev-three}(a,c).
+Simultaneous compact smooth approximation in finitely many finite
+$L^p$ norms, with optional weak first derivatives in the indicated
+norms, is proved in Lemma~\ref{st:fm038-1:density}.
+For $1\le p<q<r<\infty$ and $0<\theta<1$ with
+$1/q=\theta/p+(1-\theta)/r$, apply
+Lemma~\ref{st:fm013-1:interpolation} to the scalar norm of
+$v\in L^p\cap L^r$, with weight $1-\theta$ on the larger exponent.
+It gives $v\in L^q$ and
+$\|v\|_q\le\|v\|_p^\theta\|v\|_r^{1-\theta}$.
+For $1\le p,q,r\le\infty$ with $1/r=1/p+1/q$, the product
+of scalar $L^p$ and $L^q$ functions is in $L^r$, with norm
+bounded by the product of the two norms. The same applies to the
+product of the pointwise norms of vector-valued factors.
+Proved in Lemma~\ref{st:xb-009:holder}(a).
+The local positive-part rule is proved in
+Lemma~\ref{st:fm038-1:positive-part}.
+\item For real $f\in C_c^\infty(\mathbb R^3)$ the Newtonian potential
+$Nf$ is smooth and satisfies $\Delta_eNf=f$ pointwise. Its Hessian,
+gradient and potential estimates in the ranges used here are
+proved in Lemma~\ref{st:xb-038:newtonian-bounds}.
+\item For a complete real inner-product space $H$, the map
+$u\mapsto[v\mapsto(u,v)_H]$ is a linear isometric equivalence
+from $H$ to its continuous real dual $H^*$. Thus each $F\in H^*$
+has a unique representing $u$ with $\|u\|_H=\|F\|_{H^*}$.
+\mathlib{InnerProductSpace.toDual} and
+\mathlib{InnerProductSpace.toDual_apply_apply}, at scalar field
+$\mathbb R$, give the equivalence and its evaluation.
+On a Euclidean chart with a smooth connection, convergence of
+sections and of their weak covariant derivatives in $L^1$ on every
+compact subset preserves the derivative relation.
+Proved in Lemma~\ref{st:fm038-1:weak-closure}.
+\item Let $H$ be a real Hilbert space and $L:H\times H\to\mathbb R$
+a bounded bilinear form with $L(v,v)\ge\lambda\|v\|_H^2$ for all
+$v\in H$, for some $\lambda>0$. The associated map
+$L^\flat:H\to H^*$, $L^\flat(u)(v)=L(u,v)$, is invertible and its
+inverse has norm at most $\lambda^{-1}$.
+For a $C^1$ family $t\mapsto L_t^\flat$ in operator norm on a
+nondegenerate compact interval with the same coercivity constant,
+the inverse $U_t=(L_t^\flat)^{-1}$ is $C^1$ with
+$\dot U_t=-U_t\dot L_t^\flat U_t$.
+Both statements are proved in Lemma~\ref{st:fm038-1:form-inverse}.
+For a continuous map $F:[s_0,s_1]\to Y$ into a real Banach
+space, with $s_0<s_1$, the Bochner primitive
+$t\mapsto\int_{s_0}^t F(s)\,ds$ belongs to $C^1$ and has
+within-interval derivative $F(t)$. Proved in
+Lemma~\ref{st:xb-020:bochner-primitive}.
+
+For total functions $V,W:\mathbb R\to Y$, $a\le b$, the declaration
+\par\noindent{\small\mathlib{intervalIntegral.integral_eq_sub_of_hasDeriv_right}}
+\par\noindent
+gives $\int_a^b W=V(b)-V(a)$ if $V$ is continuous on $[a,b]$,
+$V$ has derivative $W(x)$ within $(x,\infty)$ at every $x\in(a,b)$,
+and $W$ is interval integrable for volume over $a..b$.
+For a $C^1$ curve on $[s_0,s_1]$ use $a=s_0$, $b=t$, and
+extend the curve and its continuous derivative by zero outside
+$[s_0,s_1]$. At interior points of $(s_0,t)$ the extended curve
+agrees locally with the given curve. Its derivative there gives
+the stated right derivative.
+\mathlib{ContinuousOn.intervalIntegrable_of_Icc} gives the
+interval integrability of the extended derivative on $s_0..t$,
+since volume is locally finite and the derivative is continuous
+on $[s_0,t]$. At $t=s_0$ both sides are zero.
+\item The coordinate integration-by-parts identity for the real
+Frobenius pairing of a smooth matrix field and a compact smooth
+matrix test on an open Euclidean set is proved in
+Lemma~\ref{st:xb-038:matrix-ibp}.
+\item On a measure space $(X,\mu)$, $L^p(\mu;E)$ is complete
+for $1\le p\le\infty$ and a complete normed real space $E$, by
+\mathlib{MeasureTheory.Lp.instCompleteSpace}.
+Norm convergence of $L^p$ classes implies convergence in measure
+of their coerced representatives by
+\linebreak[4]\mathlib{MeasureTheory.tendstoInMeasure_of_tendsto_Lp}.
+For a sequence converging in measure,
+\linebreak[4]\mathlib{MeasureTheory.TendstoInMeasure.exists_seq_tendsto_ae}
+gives a strictly increasing subsequence converging a.e.\ to the
+given limit. Changing any of the representatives only changes
+this assertion on a countable union of null sets.
+
+On an open set $U$ in a finite-dimensional real normed space with
+its Borel structure and a Borel measure $\mu$, let $f$ be a
+total function into a real Banach space, locally integrable on
+$U$ for $\mu$. If $\int \varphi f\,d\mu=0$ for every ambient smooth
+real $\varphi$ with compact topological support contained in $U$,
+then $f=0$ a.e.\ for $\mu$ on $U$, by
+\par\noindent{\small\mathlib{IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero}}.
+\par\noindent
+For the Euclidean classes and tests of
+Definition~\ref{st:fourier:conventions}(1,2), the corresponding
+test separation is proved in Lemma~\ref{st:fourier:test-separation}.
+
+For $F_n:X\to E$ a.e.\ strongly measurable, $F_n\to F$ a.e.\
+in norm, and $\|F_n\|\le g$ a.e.\ for each $n$ and a single real
+integrable $g$, the Bochner integrals converge to $\int F\,d\mu$.
+Use \mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+The filter version assumes a countably generated filter, a.e.\
+norm convergence along that filter, and both a.e.\ strong
+measurability and a.e.\ domination by the common integrable
+bound for eventually all indices. Use
+\par\noindent{\small\mathlib{MeasureTheory.tendsto_integral_filter_of_dominated_convergence}}.
+\par\noindent
+For a pointwise increasing sequence of measurable
+$u_n:X\to[0,\infty]$, the extended integral of $\sup_n u_n$ equals
+$\sup_n\int^+u_n\,d\mu$ by \mathlib{MeasureTheory.lintegral_iSup}.
+\item Bounded bilinear maps take $C^1$ norm-valued curves on a
+nondegenerate closed interval to $C^1$ curves with the product
+rule, including within-interval derivatives at the endpoints.
+Proved in Lemma~\ref{st:xb-038:bilinear-curves}.
+For a bounded real linear map $L:E\to F$ between real Banach
+spaces and $u$ Bochner integrable for $\mu$ with values in $E$,
+\mathlib{ContinuousLinearMap.integral_comp_comm} gives
+$\int Lu\,d\mu=L(\int u\,d\mu)$. For interval integrals
+apply this to the measure restricted to the half-open interval
+and use linearity for the orientation sign.
+
+For $R>0$ and real Euclidean arrays on $\mathbb R^3$,
+the $L^p$ dilation identity for $1\le p<\infty$ is proved in
+Lemma~\ref{st:xb-038:dilation-norm}.
+For $x\in\mathbb R^3$ and $R\ge0$, with $\mathbb R^3$ represented by
+$\operatorname{EuclideanSpace}(\mathbb R,\operatorname{Fin}(3))$,
+\mathlib{EuclideanSpace.volume_ball_fin_three} gives
+$\operatorname{vol}(B(x,R))=4\pi R^3/3$ as an extended nonnegative
+real, using the nonnegative part of $R$ in the general formula.
+
+On $\mathbb R^m$ for $m\ge1$, use the
+\mathlib{ContDiffBump} at $0$ with radii $0<1<2$, and write
+$\rho_{\rm m}$ for its normalization
+\mathlib{ContDiffBump.normed} with respect to Borel volume.
+The Euclidean space has the smooth bump structure by
+\par\noindent{\small\mathlib{ExistsContDiffBumpBase.instHasContDiffBumpOfFiniteDimensionalReal}}.
+\par\noindent
+\mathlib{instIsAddHaarMeasureVolume} supplies additive Haar volume.
+In particular it is finite on compact sets and positive on
+nonempty open sets. Each point has a compact neighbourhood, so
+volume is locally finite.
+With these hypotheses, $\rho_{\rm m}$ has integral one by
+\mathlib{ContDiffBump.integral_normed} and its topological support
+equals $\overline B_2$ by \mathlib{ContDiffBump.tsupport_normed_eq}.
+It is nonnegative by \mathlib{ContDiffBump.nonneg_normed} and
+smooth by \mathlib{ContDiffBump.contDiff_normed} at order $\infty$.
+Since $\overline B_2$ is compact, $(\rho_{\rm m},2)$ is a mollifier
+in Definition~\ref{st:fourier:conventions}(6).
+\item Use $\omega=\mathlib{Real.smoothTransition}:\mathbb R\to\mathbb R$
+to approximate the positive part. It is smooth by
+\linebreak[4]\mathlib{Real.smoothTransition.contDiff} at order $\infty$.
+For each real $x$, the bounds $0\le\omega(x)$ and $\omega(x)\le1$ are
+\linebreak[4]\mathlib{Real.smoothTransition.nonneg} and
+\linebreak[4]\mathlib{Real.smoothTransition.le_one}, respectively.
+For $x\le0$ it is zero by
+\linebreak[4]\mathlib{Real.smoothTransition.zero_of_nonpos}.
+For $1\le x$ it is one by
+\linebreak[4]\mathlib{Real.smoothTransition.one_of_one_le}.
+
+For a real matrix $M$ indexed by a finite set with decidable equality,
+put $P_M(X)=\det(I+X\cdot M_{\rm const})\in\mathbb R[X]$, where
+$M_{\rm const}$ applies the constant-polynomial map to each entry.
+Then $[X^1]P_M=\operatorname{tr}M$ by
+\par\noindent{\small\mathlib{Matrix.coeff_det_one_add_X_smul_one}}.
+\par\noindent
+For every real $s$, \mathlib{Matrix.det_one_add_smul} gives
+\[
+ \det(I+sM)=1+s\operatorname{tr}M+s^2Q_M(s),
+ \qquad Q_M=\operatorname{divX}(\operatorname{divX}(P_M)),
+\]
+where $\operatorname{divX}$ drops the constant coefficient and
+shifts the remaining degrees down by one.
+\end{enumerate}
+\end{remark}
+\uses{Definition~\ref{st:fourier:conventions} (Euclidean norms, tests and
+mollifiers); Theorem~\ref{sc:fourier:sobolev-three} (Sobolev and approximation);
+Lemmas~\ref{st:fm038-1:density}, \ref{st:fm038-1:positive-part},
+\ref{st:fm038-1:weak-closure}, \ref{st:fm038-1:form-inverse}
+(approximation, truncation, weak derivatives and forms);
+Lemmas~\ref{st:fm013-1:interpolation}, \ref{st:xb-009:holder}
+(interpolation and products);
+Lemmas~\ref{st:xb-038:newtonian-bounds}, \ref{st:xb-038:matrix-ibp},
+\ref{st:xb-038:bilinear-curves}, \ref{st:xb-038:dilation-norm}
+(Newtonian bounds, matrix tests, time calculus and dilation);
+Lemmas~\ref{st:xb-020:bochner-primitive}, \ref{st:fourier:test-separation}
+(Bochner primitive and Euclidean test separation).}
+
+\begin{lemma}[Newtonian bounds on real tests]\label{st:xb-038:newtonian-bounds}
+Use the Borel kernel $N$ of Definition~\ref{st:cz-a:setting}(4).
+For $1<p<3$ there exists $K_p>0$, depending only on $p$, such that
+for every $f\in C_c^\infty(\mathbb R^3;\mathbb R)$ the potential
+$Nf(x)=\int N(y)f(x-y)\,dy$ is smooth, satisfies $\Delta_eNf=f$
+pointwise and obeys the bounds below in their respective ranges.
+\[
+ \begin{aligned}
+ \|D^2Nf\|_p &\le K_p\|f\|_p &&(1<p\le2),\\
+ \|DNf\|_{3p/(3-p)} &\le K_p\|f\|_p &&(1<p<3),\\
+ \|Nf\|_{3p/(3-2p)} &\le K_p\|f\|_p &&(1<p<3/2).
+ \end{aligned}
+\]
+The Hessian norm uses the square sum over all ordered pairs.
+\end{lemma}
+\uses{Definition~\ref{st:cz-a:setting}(1)--(4) (real inclusion, Fourier
+classes, multipliers and convolution), Definitions~\ref{st:fd011-1:gradient-kernel}
+and \ref{st:strichartz-abs-a:riesz-potential} (the kernels),
+Proposition~\ref{sc:cz:newton}(a,c,d) (derivatives of the Newtonian
+kernel and potential), Theorems~\ref{sc:cz:Lp}(i,ii) and
+\ref{sc:strichartz:HLS} (Hessian and Riesz potential bounds), and
+Lemma~\ref{st:xb-004:affine-volume} (Euclidean volume under affine maps).}
+\begin{proof}
+\emph{1. Real and complex potentials.}
+Fix $1<p<3$ and a real compact smooth test $f$. Use Borel volume
+on $\mathbb R^3$ and the real-linear isometry $\iota:\mathbb R\to
+\mathbb C$, $t\mapsto t+\mathrm i0$, of Definition~\ref{st:cz-a:setting}(1).
+All Borel maps into the finite-dimensional value spaces here are
+strongly measurable by \mathlib{Measurable.stronglyMeasurable}
+since these spaces are second countable.
+Put $F=\iota\circ f$. It has the same support as $f$ and is smooth
+by \mathlib{ContinuousLinearMap.contDiff} and \mathlib{ContDiff.comp}
+over $\mathbb R$. Since volume is finite on compact sets,
+\mathlib{Continuous.memLp_of_hasCompactSupport} gives
+$F\in L^1\cap L^2\cap L^p$, with $\|F\|_p=\|f\|_p$ by isometry.
+
+Put $u=Nf$. For each $x$, $f(x-\cdot)$ is bounded and supported in
+the compact set $x-\operatorname{supp}f$. Thus the Borel integrand
+defining $u(x)$ is integrable by Proposition~\ref{sc:cz:newton}(a).
+Commuting $\iota$ with this integral by
+\mathlib{ContinuousLinearMap.integral_comp_comm} and using
+Definition~\ref{st:cz-a:setting}(4) gives, at every $x$,
+\[
+ \iota(u(x))=\int N(y)F(x-y)\,dy=(N*F)(x)=:U(x).
+\]
+Proposition~\ref{sc:cz:newton}(c) on the complex test $F$ gives
+smooth $U$ with $\Delta_e U=F$. Hence $u=\operatorname{Re}\circ U$
+is smooth by the same composition rule, since real projection is
+bounded real-linear. By \mathlib{ContinuousLinearMap.hasFDerivAt}
+and \mathlib{HasFDerivAt.comp}, $D_i(\iota\circ v)=\iota\circ D_i v$
+for smooth real $v$. Applying this twice gives
+\[
+ D_iD_j U=\iota\circ D_iD_j u,\qquad
+ \iota\circ\Delta_e u=\Delta_e U=\iota\circ f .
+\]
+Injectivity gives $\Delta_e u=f$ pointwise.
+
+\emph{2. Hessian classes.}
+Suppose $p\le2$. For $i,j\in\{1,2,3\}$, $m_{ij}$ is continuous
+off the origin with $m_{ij}(0)=0$, hence Borel. The inequality
+$|\xi_i\xi_j|\le|\xi|^2$ gives $|m_{ij}|\le1$.
+By Definition~\ref{st:cz-a:setting}(2,3), the pointwise Fourier
+integral $\widehat F$ represents $\mathcal F[F]$ since
+$F\in L^1\cap L^2$. Thus $m_{ij}\widehat F$ is square-integrable.
+Using the complex-linear inverse on $L^2$ classes and
+Proposition~\ref{sc:cz:newton}(d) gives
+\[
+ \mathcal F^{-1}[m_{ij}\widehat F]
+ =T_{ij}[F]=[D_iD_j U]=[\iota\circ D_iD_j u].
+\]
+By Theorem~\ref{sc:cz:Lp}(i) on $F\in L^2\cap L^p$, the same
+functions represent $T_{ij}^{(p)}F$ in $L^p$. Outside the union of
+the nine exceptional null sets the squared array norm is therefore
+$\sum_{i,j}|\iota(D_iD_j u)|^2=\sum_{i,j}|D_iD_j u|^2$.
+Dropping the nonnegative Riesz transform terms in part (ii) gives
+\[
+ \|D^2u\|_p=\|(T_{ij}^{(p)}F)_{i,j}\|_p
+ \le C_p\|F\|_p=C_p\|f\|_p .
+\]
+
+\emph{3. Gradient and potential.}
+Return to $1<p<3$. Write $G=(G_i)_i$ for the weak gradient of $N$ from
+Proposition~\ref{sc:cz:newton}(a). For fixed $x$, $y\mapsto x-y$
+is smooth by \mathlib{ContDiff.sub} on the constant and identity
+maps, with derivative $-I$ by \mathlib{HasFDerivAt.const_sub}.
+Thus $\psi_x(y)=f(x-y)$ is a real compact smooth test by step 1
+and composition, with $D_i\psi_x(y)=-(D_i f)(x-y)$.
+Part (c) gives $D_i U=N*D_i F$. Since $D_i F=\iota\circ D_i f$,
+commuting $\iota$ with the integral as in step 1 and then using
+the weak derivative identity gives
+\[
+ D_i u(x)=\int N(y)(D_i f)(x-y)\,dy
+ =-\int N D_i\psi_x=\int G_i\psi_x .
+\]
+All these products are integrable since $\psi_x,D_i\psi_x$ are
+bounded with compact support and $N,G_i$ are locally integrable.
+
+By Definition~\ref{st:fd011-1:gradient-kernel},
+$|G(y)|^2=\sum_i y_i^2/(16\pi^2|y|^6)$ for $y\ne0$.
+The kernels $4\pi|G|$ and $4\pi|N|$ are respectively
+$k_{3,1}$ and $k_{3,2}$ of Definition~\ref{st:strichartz-abs-a:riesz-potential},
+also at $0$. For $\alpha=1,2$ apply Lemma~\ref{st:xb-004:affine-volume}
+to the nonnegative Borel integrand below and the involution
+$y\mapsto x-y$ with linear part $-I$ of absolute determinant one.
+Since $|F|=|f|$,
+\[
+ I_\alpha|F|(x)=\int^{+} k_{3,\alpha}(x-z)|F(z)|\,dz
+ =\int^{+} k_{3,\alpha}(y)|f(x-y)|\,dy .
+\]
+Both kernels are locally integrable since $|G|\le\sum_i|G_i|$
+and $N,G_i$ are locally integrable. Thus the last integral is finite
+for every $x$ by boundedness and compact support of $\psi_x$.
+It equals the ordinary integral of the same function by
+\mathlib{MeasureTheory.integral_eq_lintegral_of_nonneg_ae}.
+In particular $y\mapsto G(y)f(x-y)$ is Borel with integrable norm.
+The continuous coordinate projections commute with its integral
+by \mathlib{ContinuousLinearMap.integral_comp_comm}, so the scalar
+derivative identities assemble to $DNf(x)=\int G(y)f(x-y)\,dy$.
+Use \mathlib{MeasureTheory.norm_integral_le_integral_norm} on the
+potential and gradient integrals to get
+\[
+ 4\pi|Nf(x)|\le I_2|F|(x),\qquad 4\pi|DNf(x)|\le I_1|F|(x).
+\]
+For $\alpha=1,2$ and $1<p<3/\alpha$, put $q=3p/(3-\alpha p)$
+and $V_1=DNf$, $V_2=Nf$. Apply Theorem~\ref{sc:strichartz:HLS}(2)
+with $d=3$, $0<\alpha<3$ and the Borel complex input $F$ of step 1.
+Since $V_\alpha$ is smooth, hence strongly measurable,
+\mathlib{MeasureTheory.eLpNorm_mono} and
+\mathlib{MeasureTheory.eLpNorm_const_smul} give finiteness and
+\[
+ \|V_\alpha\|_q\le (4\pi)^{-1}\|I_\alpha|F|\|_q
+ \le (4\pi)^{-1} C_{3,\alpha,p}\|f\|_p .
+\]
+Take $K_p$ to be the maximum of $1$ and the applicable constants
+$C_p$ and $(4\pi)^{-1}C_{3,\alpha,p}$. With dimension three and
+$\alpha$ restricted to $1,2$, this depends only on $p$.
+\end{proof}
+
+\begin{lemma}[Coordinate integration by parts for real matrices]
+\label{st:xb-038:matrix-ibp}
+Let $m,d,e$ be positive integers, let $U\subset\mathbb R^m$ be
+open, let $a\in\{1,\ldots,m\}$, and let
+$X,Y:U\to\mathbb R^{d\times e}$ be smooth, with $Y$ compactly
+supported in $U$. For the Frobenius pairing all three functions
+$\langle X,Y\rangle$, $\langle D_aX,Y\rangle$, and
+$\langle X,D_aY\rangle$ are integrable for the restricted volume, and
+\[
+ \int_U\langle D_aX,Y\rangle\,dx
+ =-\int_U\langle X,D_aY\rangle\,dx .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions}(1,2) (volume and support);
+Lemma~\ref{st:fm038-1:compact-cutoff} (localization).}
+\begin{proof}
+Set $K=\operatorname{supp}Y$. At each point of $U\setminus K$,
+$Y$ vanishes on a neighbourhood, so $D_aY$ vanishes there.
+The three products are continuous on $U$, supported in $K$,
+and bounded on $K$, which has finite volume. If $K=\varnothing$
+all three products vanish. Otherwise by
+Lemma~\ref{st:fm038-1:compact-cutoff} take $\zeta$ supported
+compactly in $U$ and equal to one on a neighbourhood of $K$.
+Extend $\zeta X$ and $Y$ by zero to $\mathbb R^m$. Both extensions
+are smooth, since they are identically zero near every point
+outside $U$ by their compact supports in $U$.
+The extended products agree with the old products on $U$,
+because both first factors and their derivatives agree near $K$,
+and both test factors vanish off $K$.
+
+Apply the full-space declaration
+\par\noindent{\small\mathlib{integral_bilinear_fderiv_right_eq_neg_left_of_integrable}}
+\par\noindent
+with domain $\mathbb R^m$, its volume (additive Haar by
+\mathlib{instIsAddHaarMeasureVolume}), direction $e_a$, and the
+continuous real bilinear Frobenius pairing
+$B(M,N)=\sum_{i,j}M_{ij}N_{ij}$. It is bounded by the product of
+the Frobenius norms by finite-dimensional Cauchy--Schwarz.
+Both extensions are differentiable on the other's support, and
+the three integrability hypotheses hold by the product bounds just
+proved. Evaluating the Fr\'echet derivatives at $e_a$ gives the
+coordinate derivatives. The declaration puts the differentiated
+test on the left. Negating the equality and restricting the
+integrals back to $U$ gives the stated order.
+\end{proof}
+
+\begin{lemma}[Bilinear products of norm-differentiable curves]
+\label{st:xb-038:bilinear-curves}
+Let $I=[a,b]$ with $a<b$, let $E,F,G$ be real Banach spaces,
+and let $B:E\times F\to G$ be bilinear with
+$\|B(x,y)\|\le M\|x\|\|y\|$ for all $x,y$ and some $M\ge0$.
+For $u\in C^1(I;E)$ and $v\in C^1(I;F)$ the curve
+$w(t)=B(u(t),v(t))$ belongs to $C^1(I;G)$ and
+$w'(t)=B(u'(t),v(t))+B(u(t),v'(t))$ for each $t\in I$.
+\end{lemma}
+\uses{Definition~\ref{st:hilbert-a:Cr} (norm derivatives within $I$).}
+\begin{proof}
+The bound and bilinearity give joint continuity: for
+$x,\tilde x\in E$ and $y,\tilde y\in F$,
+\[
+ \|B(\tilde x,\tilde y)-B(x,y)\|
+ \le M\bigl(\|\tilde x-x\|\|\tilde y\|+\|x\|\|\tilde y-y\|\bigr).
+\]
+As $(\tilde x,\tilde y)\to(x,y)$ the norms $\|\tilde y\|$ stay bounded
+and the right side tends to zero. This also gives continuity of $w$.
+Fix $t\in I$. For $h\ne0$ with $t+h\in I$ bilinearity gives
+\[
+ \frac{w(t+h)-w(t)}h
+ = B\left(\frac{u(t+h)-u(t)}h,v(t+h)\right)
+   +B\left(u(t),\frac{v(t+h)-v(t)}h\right).
+\]
+Within $I$, the difference quotients converge to $u'(t),v'(t)$
+and $v(t+h)\to v(t)$. Joint continuity therefore gives the
+asserted derivative, with the same admissible increments at the
+endpoints. Its continuity follows from the continuity of all four
+curves $u,v,u',v'$ and joint continuity of $B$.
+\end{proof}
+
+\begin{lemma}[Dilation in the finite Lebesgue norms]
+\label{st:xb-038:dilation-norm}
+Let $A\subseteq\mathbb R^3$ be Borel, $R>0$, $1\le p<\infty$,
+and $F\in L^p(A;E)$ for a finite-dimensional real inner-product
+space $E$, with the restricted volume and Euclidean norms.
+Writing $R^{-1}A=\{y:Ry\in A\}$, the class $F(R\,\cdot)$ is
+well defined in $L^p(R^{-1}A;E)$ and
+\[
+ \|F(R\,\cdot)\|_{L^p(R^{-1}A)}=R^{-3/p}\|F\|_{L^p(A)} .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions}(1) (representatives and
+norms); Lemma~\ref{st:xb-005:dilation} (dilation of integrals and null sets).}
+\begin{proof}
+Use a Borel representative of $F$. Its pullback under the
+continuous map $y\mapsto Ry$ is Borel. Two choices agree off a null
+set of $A$ whose preimage is null by Lemma~\ref{st:xb-005:dilation}.
+For the same lemma in its restricted nonnegative form take
+the function $x\mapsto |F(x)|^p$ on $A$ and dilation factor $R$.
+It gives
+\[
+ \int_{R^{-1}A}|F(Ry)|^p\,dy=R^{-3}\int_A |F(x)|^p\,dx<\infty .
+\]
+Borel measurability into the finite-dimensional value space gives
+a.e.\ strong measurability. Taking the $p$-th root on both sides
+gives the claimed identity, including when either integral is zero.
+\end{proof}
+
+\begin{lemma}[Cutoff near a compact set]\label{st:fm038-1:compact-cutoff}
+Let $m\ge1$, let $\Omega\subset\mathbb R^m$ be open, and let
+$K\subset\Omega$ be compact. There exists
+$\zeta\in C_c^\infty(\Omega)$ with values in $[0,1]$ that equals
+one on an open neighbourhood of $K$ in $\Omega$.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions} (Euclidean cutoff).}
+\begin{proof}
+For $K=\varnothing$ take $\zeta=0$ and the empty neighbourhood.
+Otherwise for each $x\in K$ choose $r_x>0$ with
+$\overline B(x,2r_x)\subset\Omega$. Extract a finite subcover by
+$B(x_i,r_i)$ using compactness. The cutoff
+$\chi_i(y)=\chi((y-x_i)/r_i)$ uses the default $\chi$ in dimension
+$d=m$ from Definition~\ref{st:fourier:conventions}(6).
+It takes values in $[0,1]$, equals one on $B(x_i,r_i)$ and
+has its smooth support in $\overline B(x_i,2r_i)$. Thus
+$\zeta=1-\prod_i(1-\chi_i)$ equals one on the union of the
+smaller balls, has values in $[0,1]$ and is supported in
+the finite union of the larger closed balls in $\Omega$.
+\end{proof}
+
+\begin{lemma}[Simultaneous Euclidean approximation]\label{st:fm038-1:density}
+Let $E$ be a finite-dimensional real inner-product space and
+$P_0\subset[1,\infty)$ be a nonempty finite set.
+If $u\in\bigcap_{p\in P_0}L^p(\mathbb R^3;E)$, there are
+$u_m\in C_c^\infty(\mathbb R^3;E)$ converging in every norm in
+the intersection. If also $Du\in L^p$ for every $p$ in a subset
+$P_1\subseteq P_0$, the sequence can in addition satisfy
+$Du_m\to Du$ in those norms. In particular every
+$u\in L^2(\mathbb R^3;E)$ with weak $Du\in L^2$
+belongs to $L^6$ and obeys
+$\|u\|_6\le S_3\|Du\|_2$.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions} (cutoffs and mollifiers);
+Lemma~\ref{sc:fourier:density} (smoothing, weak product and convolution
+rules); Theorem~\ref{sc:fourier:sobolev-three}(a) (test-function Sobolev).}
+\begin{proof}
+Take dimension $d=3$, the given real value space $E$, and the
+default $\chi_m$ of Definition~\ref{st:fourier:conventions}(6).
+$\|(\chi_m-1)F\|_p^p\le\int_{|x|>m}|F|^p\,dx\to0$ for every
+$F\in L^p$, $p<\infty$. The weak product rule of
+Lemma~\ref{sc:fourier:density}(e) gives
+$D(\chi_m u)=\chi_m Du+uD\chi_m$, and
+$\|uD\chi_m\|_p\le m^{-1}\|D\chi\|_\infty\|u\|_p$ for $p\in P_1$.
+Use $(\rho_\mathrm{m},2)$, where $\rho_\mathrm{m}$ is the
+volume-normalized smooth bump at zero of inner radius one
+and outer radius two from
+\linebreak[4]\mathlib{Mathlib.Analysis.Calculus.BumpFunction.Normed}.
+For each fixed $m$ the class $\chi_mu$ is locally integrable and
+has essential support in $\overline B_{2m}$. For $\delta>0$,
+Lemma~\ref{sc:fourier:density}(c) gives a smooth representative
+of $\rho_{\mathrm{m},\delta}*(\chi_mu)$ supported in
+$\overline B_{2m+2\delta}$, with convergence in every
+$L^p$ for $p\in P_0$ as $\delta\downarrow0$. When $P_1$ is nonempty,
+$\chi_mu$ and its product-rule gradient are locally integrable.
+Use part (d) on the whole space, where the distance to the
+complement is infinite, to identify the classical gradient with
+the convolution of the weak gradient. Apply part (c) to that
+array in each $L^p$, $p\in P_1$. Choose $0<\delta_m<1/m$ so the
+sum of these finitely many errors for functions and gradients
+is at most $1/m$. The triangle inequality gives the asserted
+convergence for the resulting smooth representatives.
+
+For $P_0=P_1=\{2\}$, the Sobolev inequality of
+Theorem~\ref{sc:fourier:sobolev-three}(a) on $u_m-u_l$ makes
+$(u_m)$ Cauchy in $L^6$. By completeness, its $L^6$ limit exists.
+On a compact set of finite measure, convergence in either $L^2$
+or $L^6$ gives $L^1$ convergence by H\"older with its indicator.
+The two limits thus coincide a.e.\ on all balls. Take the limit
+in $\|u_m\|_6\le S_3\|Du_m\|_2$.
+\end{proof}
+
+\begin{lemma}[Weak derivatives on a chart]\label{st:fm038-1:weak-closure}
+Let $m_0\ge1$, let $\Omega\subset\mathbb R^{m_0}$ be open, let
+$E$ be a finite-dimensional real inner-product space, and let
+$M_j:\Omega\to\operatorname{End}(E)$ be smooth for $1\le j\le m_0$. Suppose $u_m,u,v_{m,j},v_j\in
+L^1_{\rm loc}(\Omega;E)$, $v_{m,j}=D_j u_m+M_j u_m$ weakly,
+and $u_m\to u$, $v_{m,j}\to v_j$ in $L^1$ on every compact
+subset of $\Omega$. Then $v_j=D_j u+M_j u$ weakly.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions} (weak derivative).}
+\begin{proof}
+Use Definition~\ref{st:fourier:conventions}(1,5) with $d=m_0$,
+the restricted volume on $\Omega$, and value space $E$.
+Since each $M_j$ is bounded on compact sets, both $v_{m,j}-M_ju_m$
+and $v_j-M_j u$ belong to $L^1_{\rm loc}(\Omega;E)$.
+For a real compact smooth test $\varphi$, the identity is
+\[
+ \int_\Omega (v_{m,j}-M_j u_m)\varphi\,dx
+ =-\int_\Omega u_m D_j\varphi\,dx .
+\]
+All three pairings converge because $\varphi$, the operator field
+$x\mapsto\varphi(x)M_j(x)$ and $D_j\varphi$ are bounded and
+supported in the same compact set.
+The limit is the defining identity for the derivative of $u$.
+In a local smooth trivialization of a bundle with connection,
+$\nabla_j=D_j+M_j$ has this form. A smooth positive measure
+density is bounded above and below by positive numbers on each
+compact set, so local norm convergence with that density gives
+the coordinate convergence just used.
+\end{proof}

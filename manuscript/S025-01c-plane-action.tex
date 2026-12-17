@@ -1,0 +1,456 @@
+\begin{lemma}[Fourier action on plane lists]
+\label{st:fg025-1:plane-action}
+Use Borel volume on $\mathbb R^2$ and a finite-dimensional
+inner-product space $E$, with $E_{\mathbb C}$ as in
+Definition~\ref{st:fourier:conventions}. The two unitary transforms
+on $L^2(\mathbb R^2;E_{\mathbb C})$ act in each orthonormal
+coordinate by the scalar transform with the same sign. The same
+coordinate rule holds for the Fourier realization of $H^r$,
+$r\in\mathbb R$.
+
+Let $b:\mathbb R^2\to\mathbb C$ be Borel with
+$D=\|a_2^{-r}b\|_\infty<\infty$. For $f\in H^r(\mathbb R^2;E_{\mathbb C})$
+put $T_b f=\mathcal F^{-1}(b\widehat f)$. Then
+\[
+ \widehat{T_b f}=b\widehat f\quad\text{a.e.},\qquad
+ \|T_b f\|_2=\|b\widehat f\|_2\le D\|f\|_{H^r}.
+\]
+At $r=0$ this is a bounded complex-linear operator on $L^2$
+with adjoint $T_{\overline b}$. If $E$ is real and
+$b(-\xi)=\overline{b(\xi)}$ a.e., $T_b$ sends real inputs
+to real outputs. The adjoint formula then restricts at order
+zero to the real $L^2$ spaces.
+\end{lemma}
+\uses{\mathlib{stdOrthonormalBasis} and \mathlib{EuclideanSpace.norm_sq_eq}
+(isometric coordinates), \newline
+\mathlib{MeasureTheory.lintegral_finsetSum'} (integrated square sum);
+Definition~\ref{st:fourier:conventions} (complexification);
+Definition~\ref{st:fourier:Hs-def} (weighted norm);
+Theorem~\ref{sc:fourier:plancherel} (a) (unitary extensions);
+Remark~\ref{st:fourier:bg-bochner} (linear maps and integrals);
+Proposition~\ref{sc:fourier:hilbert-spaces} (a) (realization);
+Lemma~\ref{st:fourier:vector-distributions} (b) (real subspace).}
+\begin{proof}
+Use any orthonormal basis of $E_{\mathbb C}$, available by
+\mathlib{stdOrthonormalBasis}. For a representative $h$ in
+$L^2_r$ with coordinates $h_i$, apply
+\mathlib{EuclideanSpace.norm_sq_eq} and then\newline
+\mathlib{MeasureTheory.lintegral_finsetSum'} to the finite
+family of nonnegative a.e.\ measurable weighted squares.
+The coordinates are measurable a.e.\ by continuity of the
+coordinate maps. This gives
+\[
+ \|a_2^r h\|_2^2=\int\sum_i a_2^{2r}|h_i|^2\,d\xi
+ =\sum_i\|a_2^r h_i\|_2^2 .
+\]
+Thus each coordinate projection is contractive in the weighted
+Fourier norm and in $L^2$. For a Schwartz input, project the
+absolutely convergent Fourier integral by the bounded linear
+projection, using Remark~\ref{st:fourier:bg-bochner}. This gives
+the scalar integral of that coordinate. The operator formed
+by assembling the scalar $L^2$ transforms is complex-linear and
+isometric by the finite sum of squares. It therefore agrees with
+the vector transform by uniqueness in Plancherel (a) at $d=2$
+for the finite-dimensional complex target $E_{\mathbb C}$.
+The same uniqueness applies to the positive sign. For $H^r$ take
+a defining Schwartz sequence. Its coordinates are Cauchy in
+scalar $H^r$ by the integrated square sum, and projecting its
+limit in $L^2_r$ gives their Fourier limits by contractivity.
+
+The product $b\widehat f=(a_2^{-r}b)(a_2^r\widehat f)$ is a
+well-defined $L^2$ class by the bound on the first factor and
+square integrability of the second. Plancherel (a) on this
+product gives both displayed assertions. The map is complex-linear
+by linearity of the Fourier realization, multiplication by the
+fixed symbol and the inverse transform. At order zero
+Proposition~\ref{sc:fourier:hilbert-spaces} (a) and the inverse
+isometry identify $H^0$ with $L^2$. For $f,g\in L^2$, using
+the first-slot-linear inner product,
+\[
+ \langle T_b f,g\rangle_2
+ =\langle b\widehat f,\widehat g\rangle_2
+ =\langle\widehat f,\overline b\,\widehat g\rangle_2
+ =\langle f,T_{\overline b}g\rangle_2 .
+\]
+Both products are in $L^2$ by boundedness, so these pairings
+exist. For real $E$ the Fourier image of the real space has
+$\widehat f(-\xi)=\overline{\widehat f(\xi)}$ a.e.\ by
+Lemma~\ref{st:fourier:vector-distributions} (b). Multiplication
+by either $b$ or $\overline b$ with the stated symmetry preserves
+this equality. Apply that lemma at order zero to the output.
+The complex inner product on real inputs equals the real one
+by the definition of the inclusion, giving the restriction.
+\end{proof}
+
+\begin{lemma}[Riesz representation with the first-slot convention]
+\label{st:xb-025:riesz-first-slot}
+Let $H$ be a Hilbert space over $\mathbb K\in\{\mathbb R,\mathbb C\}$
+with inner product $\langle\cdot,\cdot\rangle_1$ linear in its
+first slot. For every bounded conjugate-linear functional
+$L:H\to\mathbb K$ (linear over $\mathbb R$ when $\mathbb K=\mathbb R$)
+there is a unique $w\in H$ such that $L(h)=\langle w,h\rangle_1$ for
+all $h\in H$. Its norm satisfies $\|w\|=\|L\|$.
+\end{lemma}
+\uses{\mathlib{InnerProductSpace.toDual} and
+\mathlib{InnerProductSpace.toDual_apply_apply}
+(the second-slot isometric representation);
+\mathlib{RCLike.norm_conj} and \mathlib{inner_conj_symm}
+(conjugation).}
+\begin{proof}
+Put $\ell(h)=\overline{L(h)}$, with conjugation the identity
+over $\mathbb R$. For $h,k\in H$ and $a,b\in\mathbb K$,
+conjugate linearity gives
+\[
+ \ell(ah+bk)=\overline{\bar a L(h)+\bar b L(k)}
+             =a\ell(h)+b\ell(k).
+\]
+Since $|\ell(h)|=|L(h)|$ for every $h$, the two operator norms
+coincide and $\ell$ belongs to the continuous linear dual.
+Use the mathlib inner product $\langle\cdot,\cdot\rangle_2$
+given by $\langle x,y\rangle_2=\langle y,x\rangle_1$.
+It induces the same complete norm. The inverse of
+\mathlib{InnerProductSpace.toDual} applied to $\ell$ gives a
+unique $w$ with $\ell(h)=\langle w,h\rangle_2$ for all $h$,
+and $\|w\|=\|\ell\|$. Conjugate the equality and use
+$\overline{\langle w,h\rangle_2}=\langle w,h\rangle_1$.
+Conversely any representing vector for $L$ represents
+$\ell$ in the second-slot convention after conjugation,
+so uniqueness transfers as well.
+\end{proof}
+
+\begin{lemma}[Multiplication on compact and Schwartz tests]
+\label{st:xb-025:test-multipliers}
+Let $U:\mathcal S(\mathbb R^2)\to\mathbb C$ be continuous
+and complex-linear, and let $b:\mathbb R^2\to\mathbb C$ be smooth.
+Then $\varphi\mapsto U(b\varphi)$ defines a distribution on
+$C^\infty_c(\mathbb R^2;\mathbb C)$, with the topology on
+each fixed compact support given by uniform convergence of
+all derivatives. If $b$ has temperate growth in the sense of
+\mathlib{Function.HasTemperateGrowth}, the mathlib tempered
+distribution $\mathlib{TemperedDistribution.smulLeftCLM}$
+applied with $b$ to $U$ is given by the same formula on all
+Schwartz tests. In particular this holds for smooth $b$ with
+compact support.
+\end{lemma}
+\uses{Lemma~\ref{st:fm025-1:schwartz-seminorms} (finite test bound);
+\mathlib{HasFDerivAt.mul} (Leibniz);\newline
+\mathlib{TemperedDistribution.smulLeftCLM_apply_apply} and\newline
+\mathlib{SchwartzMap.smulLeftCLM_apply_apply} (test action);
+\mathlib{HasCompactSupport.hasTemperateGrowth} (compact symbols).}
+\begin{proof}
+Fix a nonempty compact $K\subset\mathbb R^2$ and let
+$R=\max_{x\in K}|x|$. If $\operatorname{supp}\varphi\subset K$,
+then $b\varphi$ and its derivatives vanish outside $K$.
+For any nonnegative integer $m$ and multi-index $\alpha$,
+the product rule gives
+\[
+ P_{m,\alpha}(b\varphi)\le
+ (1+R)^m\sum_{\beta\le\alpha}\binom{\alpha}{\beta}
+       \sup_K|\partial^\beta b|\,
+       \sup_K|\partial^{\alpha-\beta}\varphi|.
+\]
+Indeed, each derivative applies to either factor in each term,
+and the number giving a fixed $\beta$ is the product of the
+two coordinate binomial coefficients. All suprema on the right
+are finite by smoothness and compactness. This proves that
+$b\varphi$ is Schwartz. Apply the finite-seminorm bound for $U$
+to this estimate. The resulting finite sum bounds $U(b\varphi)$
+by compact-test seminorms, giving continuity for tests supported
+in $K$. For empty $K$ the only such test is zero. Pointwise
+multiplication by $b$ is complex-linear in the test.
+
+For Schwartz $\varphi$, the library action of the tempered
+multiplier is $U$ applied to the result of
+\mathlib{SchwartzMap.smulLeftCLM} with $b$ and $\varphi$,
+by \mathlib{TemperedDistribution.smulLeftCLM_apply_apply}.
+Under the growth hypothesis,
+\mathlib{SchwartzMap.smulLeftCLM_apply_apply} identifies that
+Schwartz function pointwise with $b\varphi$. This proves the
+formula on the whole Schwartz space and its agreement on
+compact tests. For smooth compactly supported $b$ apply
+\mathlib{HasCompactSupport.hasTemperateGrowth}.
+\end{proof}
+
+\begin{lemma}[Differentiating a compact parameter integral]
+\label{st:xb-025:compact-parameter-integral}
+Let $d\ge1$, $U\subset\mathbb R^d$ open, $P$ a compact Hausdorff
+space with finite Borel measure $\nu$, and $E$ a finite-dimensional
+real normed space. Fix $m\in\mathbb N_0\cup\{\infty\}$.
+Let $F:U\times P\to E$ be $C^m$ in $x$ for every $a\in P$
+and suppose each $D_x^jF$ is jointly continuous for finite $j\le m$,
+where $D_x^0F=F$ and higher derivatives take values in the spaces
+of continuous $j$-linear maps with the operator norm. Then the
+section integral $H(x)=\int_P F(x,a)\,d\nu(a)$ is defined at
+every $x\in U$, is $C^m$, and satisfies
+\[
+ D^j H(x)=\int_P D_x^jF(x,a)\,d\nu(a)\qquad (0\le j\le m).
+\]
+\end{lemma}
+\uses{\mathlib{Continuous.stronglyMeasurable},
+\mathlib{MeasureTheory.Integrable.of_bound} and\newline
+\mathlib{MeasureTheory.integrable_const} (section integrability);
+Lemma~\ref{st:xb-004:dominated-integration} (continuity of integrals);\newline
+\mathlib{hasFDerivAt_integral_of_dominated_of_fderiv_le}
+(dominated differentiation at a point);\newline
+\mathlib{iteratedFDeriv_succ_apply_left} and\newline
+\mathlib{continuousMultilinearCurryLeftEquiv} (successive derivatives);\newline
+\mathlib{ContinuousLinearMap.integral_comp_comm} (integrating a curry).}
+\begin{proof}
+Step 1. Write $E_j$ for the derivative target of order $j$,
+including $E_0=E$. Each $E_j$ is finite-dimensional, since a
+multilinear map is determined by its values on the finitely
+many tuples of basis vectors. Thus each is complete and
+second-countable. Fix $x_0\in U$ and a closed ball $K$
+about $x_0$ of positive radius contained in $U$. For every
+order $j\le m$, the norm of $D_x^jF$ is bounded on $K\times P$
+by a constant $M_j\ge0$, by continuity and compactness.
+For $x\in K$, the parameter slice is continuous and hence
+strongly measurable by \mathlib{Continuous.stronglyMeasurable}
+with the Borel structure on $P$ and second-countable $E_j$.
+It is Bochner integrable by
+\mathlib{MeasureTheory.Integrable.of_bound} with bound $M_j$
+and finite measure. This defines $H_j(x)=\int_P D_x^jF(x,a)\,d\nu(a)$
+at every $x$ by varying $x_0$. For any sequence $x_n\to x_0$
+in $U$, its tail lies in $K$. Along that tail the slices converge
+pointwise by joint continuity and are dominated by the integrable
+constant $M_j$. Lemma~\ref{st:xb-004:dominated-integration}
+gives convergence in $L^1(\nu;E_j)$, hence convergence of their
+integrals by the integral norm inequality
+\mathlib{MeasureTheory.norm_integral_le_integral_norm} on the
+integrable differences. This proves continuity of each $H_j$
+by \mathlib{tendsto_nhds_iff_seq_tendsto} on the metric domain $U$.
+
+Step 2. Fix $j<m$ and let $C_j:E_{j+1}\to
+\mathcal L(\mathbb R^d,E_j)$ be the real-linear isometric
+currying map into bounded linear maps, inserting the first
+direction. For $j=0$
+this is the identification of a $1$-linear map with a linear
+map; for $j>0$ use \mathlib{continuousMultilinearCurryLeftEquiv}.
+On the interior of $K$, the $x$-derivative of $D_x^jF(x,a)$
+is $C_jD_x^{j+1}F(x,a)$ for every $a$. To see this for $j>0$,
+evaluate the derivative on a first direction and then on
+the remaining ordered directions and use
+\mathlib{iteratedFDeriv_succ_apply_left}; the slices are
+$C^{j+1}$, so the derivatives exist by\newline
+\mathlib{ContDiffAt.differentiableAt_iteratedFDeriv} with $j<j+1$.
+These local
+derivatives and the functions can be represented by
+zero extensions off $U$ when applying the at-point theorem,
+since the interior of $K$ is a neighbourhood contained in $U$.
+
+Use \mathlib{hasFDerivAt_integral_of_dominated_of_fderiv_le}
+at $x_0$ for the order-$j$ slices and their curried derivatives.
+The interior of $K$ gives the common neighbourhood.
+Step 1 supplies strong measurability there, integrability at
+$x_0$, and strongly measurable derivative at $x_0$ by continuity
+of $C_j$. Isometry bounds the derivative norm by $M_{j+1}$
+throughout that neighbourhood, and the bound is integrable
+by \mathlib{MeasureTheory.integrable_const}. The pointwise
+derivative identity holds for every parameter there. Thus
+\[
+ DH_j(x_0)
+ =\int_P C_jD_x^{j+1}F(x_0,a)\,d\nu(a)
+ =C_jH_{j+1}(x_0),
+\]
+where the second equality is
+\mathlib{ContinuousLinearMap.integral_comp_comm} for the bounded
+real-linear map $C_j$ and the integrable section from Step 1.
+Starting with $H=H_0$, uncurrying the last equality at each
+order gives $D^jH=H_j$ by induction. Continuity from Step 1
+gives $C^m$ regularity, including $m=0$. For $m=\infty$ the
+induction applies to every finite order.
+\end{proof}
+
+\begin{lemma}[Integral Minkowski with an essential supremum endpoint]
+\label{st:fm025-1:integral-minkowski}
+Let $(X,\mu)$ and $(Y,\nu)$ be $\sigma$-finite measure spaces,
+$1\le p\le\infty$, and $F:X\times Y\to[0,\infty]$ product
+measurable. Then
+\[
+ \left\|x\mapsto\int_Y F(x,y)\,d\nu(y)\right\|_{L^p(X)}
+ \le \int_Y\|F(\cdot,y)\|_{L^p(X)}\,d\nu(y).
+\]
+This includes counting measure. In particular, if
+$K\in L^1\cap L^2(\mathbb R^2)$ and $f\in L^1$ or $L^\infty$,
+then $K*f$ exists absolutely a.e.\ and
+$\|K*f\|_2\le\|K\|_2\|f\|_1$ or
+$\|K*f\|_\infty\le\|K\|_1\|f\|_\infty$, respectively.
+\end{lemma}
+\uses{Lemma~\ref{st:fm004-1:mixed-integral} (finite $p$);
+Remark~\ref{st:fourier:bg-product-measure} (Borel products and representatives);
+Remark~\ref{st:fourier:bg-bochner}
+(strong measurability, integrability and the integral norm bound);
+Remark~\ref{st:fourier:bg-integration} (b), (c), (f)
+(monotone convergence, Tonelli, Euclidean measure).}
+\begin{proof}
+Both measures are $s$-finite by $\sigma$-finiteness. Use
+Remark~\ref{st:fourier:bg-integration} (c) in both orders.
+The section integral $H(x)=\int_Y F(x,y)\,d\nu(y)$ is measurable
+since $F$ is product measurable. For $p<\infty$ the same assertion
+with $x$ inside applied to $F^p$, followed by the $p$th root,
+gives measurability of the slice norm. Write $M$ for the
+right side of the assertion. If $M=\infty$ the extended
+inequality holds. Otherwise, for each integer $n\ge1$
+the kernel $F_n=\min(F,n)$ is real-valued and product measurable.
+It is strongly measurable by the separable-target assertion in
+Remark~\ref{st:fourier:bg-bochner}. Since $0\le F_n\le F$, its
+mixed norm $\int_Y\|F_n(\cdot,y)\|_p\,d\nu(y)$ is bounded by the
+finite right side. Lemma~\ref{st:fm004-1:mixed-integral} with
+$B=\mathbb R$ gives integrable $y$-sections for a.e.\ $x$.
+On those sections the real Bochner integral, embedded in
+$[0,\infty]$, equals the nonnegative integral
+$H_n(x)=\int_Y F_n(x,y)\,d\nu(y)$ by nonnegativity and\newline
+\mathlib{MeasureTheory.ofReal_integral_eq_lintegral_ofReal}.
+Thus the lemma gives $\int_X H_n^p\,d\mu\le M^p$.
+Each $H_n$ is measurable by (c). For every $x$ monotone
+convergence in (b) on the measurable sections gives
+$H_n(x)\uparrow H(x)$. Applying (b) to $H_n^p$ gives
+$\int_X H^p\,d\mu=\sup_n\int_X H_n^p\,d\mu\le M^p$.
+At $p=\infty$, the event that the
+slice norm $m(y)$ exceeds $b\ge0$ is
+$\{y:\mu\{x:F(x,y)>b\}>0\}$, measurable by section integration
+of a product-measurable indicator.
+Indeed \mathlib{ENNReal.ae_le_essSup} gives
+$F(x,y)\le m(y)$ for a.e.\ $x$ for every $y$, and an a.e.\
+upper bound $b$ gives $m(y)\le b$ by \mathlib{essSup_le_of_ae_le}.
+Tonelli on the indicator of the measurable set
+$\{(x,y):F(x,y)>m(y)\}$ gives a product null set, so that
+for a.e.\ $x$ the bound holds for a.e.\ $y$. Integrating
+then taking the essential supremum gives the endpoint.
+
+For convolution take Borel representatives on two copies of
+the plane with $\sigma$-finite volume (cover by bounded disks).
+The products below are Borel since subtraction is continuous.
+For $f\in L^1$, use
+$F(x,y)=|K(x-y)||f(y)|$ at $p=2$. Its slice $L^2$ norm equals
+$|f(y)|\|K\|_2$ by translation invariance, so the absolute
+integral is in $L^2$ with norm at most $\|K\|_2\|f\|_1$.
+If $f\in L^\infty$, write the absolute
+integrand as $|K(y)||f(x-y)|$. For each $x$ the bound
+$|f(x-y)|\le\|f\|_\infty$ holds a.e.\ in $y$ by the translation
+and reflection invariance in (f). Integration gives the bound
+$\|K\|_1\|f\|_\infty$. In both cases the corresponding signed
+or complex product is strongly measurable, and for a.e.\ $x$
+its section has finite absolute integral. The section integral
+is measurable by (c) and its norm is bounded by the absolute
+integral there by Remark~\ref{st:fourier:bg-bochner}. The two
+convolution formulas use the substitution $y\mapsto x-y$ of (f),
+which also preserves null sets for each $x$.
+\end{proof}
+
+\begin{lemma}[Schwartz seminorms used on the plane]
+\label{st:fm025-1:schwartz-seminorms}
+For $\varphi\in\mathcal S(\mathbb R^2)$, put
+$P_{m,\alpha}(\varphi)=\sup_y(1+|y|)^m|\partial^\alpha\varphi(y)|$,
+$m\in\mathbb N_0$, $\alpha\in\mathbb N_0^2$.
+These seminorms give the topology of the Schwartz space in
+\mathlib{Mathlib.Analysis.Distribution.SchwartzSpace.Basic}.
+Every continuous linear functional on this space is bounded
+in absolute value by a finite sum of these seminorms times
+a positive constant.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions} (coordinate Schwartz
+functions and real differentiation).
+Lemma~\ref{st:fd011-1:schwartz-coordinates}
+(evaluations and operator norm),
+\mathlib{schwartz_withSeminorms} (seminorm topology).}
+\begin{proof}
+Write $q_{k,n}=\sup_y |y|^k\|D^n\varphi(y)\|$. These real
+seminorms generate the Schwartz topology by the cited theorem.
+Apply Lemma~\ref{st:fd011-1:schwartz-coordinates} in dimension
+two to the complex scalar test. For $|\alpha|=n$ we obtain
+$|\partial^\alpha\varphi(y)|\le\|D^n\varphi(y)\|$ by evaluation
+on coordinate unit vectors.
+Thus $P_{m,\alpha}\le\sum_{k=0}^m\binom mk q_{k,n}$ by the
+binomial expansion. Conversely the expansion in the same lemma bounds the operator
+norm by $2^n\max_{|\alpha|=n}|\partial^\alpha\varphi(y)|$.
+Since
+$|y|^k\le(1+|y|)^k$,
+\[
+ q_{k,n}\le 2^n\sum_{|\alpha|=n}P_{k,\alpha}.
+\]
+At $n=0$ these are estimates of $\varphi$ itself. The two
+bounds show that every basic seminorm neighbourhood for one
+family contains one for the other. If $U$ is continuous,
+there exist $\delta>0$ and a finite sum $P$ of the seminorms
+such that $|U(\varphi)|\le1$ whenever $P(\varphi)<\delta$.
+For $P(\varphi)>0$, apply this to $t\varphi$ for $0<t<\delta/P(\varphi)$
+and let $t$ increase to $\delta/P(\varphi)$. For $P(\varphi)=0$,
+apply it for every $t>0$. These give $|U(\varphi)|\le P(\varphi)/\delta$.
+\end{proof}
+
+\begin{lemma}[Restriction of a strongly measurable map to a subspace]
+\label{st:fm025-1:subspace-measurable}
+Let $(X,\mu)$ be a measure space, $B$ a Banach space and
+$Y\subset B$ a closed linear subspace. If $u:X\to B$ is
+a.e.\ strongly measurable and $u(x)\in Y$ for a.e.\ $x$,
+then there is a $Y$-valued a.e.\ strongly measurable
+representative of $u$.
+\end{lemma}
+\uses{Remark~\ref{st:fourier:bg-bochner} (simple function definition
+of a.e.\ strong measurability).}
+\begin{proof}
+Take finite-valued measurable simple maps $s_n:X\to B$ with
+$s_n(x)\to u(x)$ a.e.\ and use $n\ge1$. For each value $z$ of
+$s_n$ choose $y_{n,z}\in Y$ with
+$\|y_{n,z}-z\|\le\operatorname{dist}(z,Y)+1/n$ by the defining
+infimum of the distances to the nonempty set $Y$. The map
+$r_n(x)=y_{n,s_n(x)}$ is a simple
+$Y$-valued map. At every point of convergence of $s_n$ with
+$u(x)\in Y$,
+\[
+ \|r_n(x)-u(x)\|
+ \le \operatorname{dist}(s_n(x),Y)+1/n+\|s_n(x)-u(x)\|
+ \le 2\|s_n(x)-u(x)\|+1/n\longrightarrow0 .
+\]
+The Cauchy set is the measurable set
+\[
+ \bigcap_{k\ge1}\ \bigcup_{N\ge1}\ \bigcap_{n,m\ge N}
+       \{x:\|r_n(x)-r_m(x)\|\le 1/k\}.
+\]
+Since $Y$ is complete, the limit exists
+there. On its complement set the representative to zero and
+replace each $r_n$ there by zero. The resulting limit is
+strongly measurable and agrees with $u$ a.e.
+\end{proof}
+
+\begin{lemma}[Termwise differentiation with a compact parameter]
+\label{st:fm025-1:parametric-series}
+Let $P$ be a compact Hausdorff space, $U\subset\mathbb R^d$ open,
+$E$ a finite-dimensional real normed space, and $m$ a nonnegative
+integer or $\infty$. Suppose $F_n:P\times U\to E$ is $C^m$ in
+$x\in U$ for each parameter $a\in P$, with $D_x^jF_n$ jointly
+continuous for $0\le j\le m$. Here $D_x^j$ takes values in the
+space of continuous $j$-linear maps, with order zero meaning $E$.
+Assume $\sum_nD_x^jF_n$ converges uniformly on $P\times K$
+for every compact $K\subset U$ and every such $j$. Then the sum
+of $F_n$ is $C^m$ in $x$, with those series as its jointly
+continuous spatial derivatives.
+\end{lemma}
+\uses{\mathlib{hasFDerivAt_of_tendstoUniformlyOn} (uniform derivative
+limit on an open set);\newline\mathlib{fun_iteratedFDeriv_add_apply}
+(iterated derivatives add).}
+\begin{proof}
+Let $S_N$ be the partial sums and $G_j$ the stated uniform
+limits. For each point $x\in U$, a closed ball of positive
+radius centered at $x$ lies in $U$. On its product with $P$,
+each $G_j$ is continuous by the uniform limit of continuous maps:
+given $\epsilon>0$, choose a partial sum within $\epsilon/3$
+uniformly. Its continuity bounds the middle difference by
+$\epsilon/3$ in a neighbourhood of $(a,x)$, and the two
+uniform errors give the remaining bound. Restrict to the
+interior ball to obtain joint continuity near $(a,x)$.
+For fixed $a$, on the interior ball the maps $D^j S_N(a,\cdot)$
+converge uniformly to $G_j(a,\cdot)$, and their derivatives
+converge uniformly to $G_{j+1}(a,\cdot)$ for $j<m$.
+Here identify a $(j+1)$-linear map with the linear map into
+$j$-linear maps that inserts the first direction, preserving the
+operator norm by taking suprema over all unit directions.
+The uniform derivative limit theorem applies at $x$ on this open
+ball and gives $D_xG_j=G_{j+1}$. Starting with $G_0$, induction
+gives every claimed order, including $m=0$ by continuity alone.
+For component partial derivatives the same hypotheses suffice:
+evaluation on coordinate unit directions gives them from $D^j$,
+and the multilinear expansion bounds the operator norm of a
+difference by $d^j$ times the maximum of the component differences.
+\end{proof}

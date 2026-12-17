@@ -1,0 +1,141 @@
+\begin{lemma}[Compact buffers and local coefficient bounds]
+\label{st:fd016-1:recover-buffer}
+Let $U\subset\mathbb R^3$ be open and $K\subset U$ nonempty compact.
+Set
+\[
+ \rho_K=\min\{1,\operatorname{dist}(K,\mathbb R^3\setminus U)\},
+ \qquad K^+=\{x:\operatorname{dist}(x,K)\le\rho_K/2\},
+\]
+using the infimum of pairwise distances and $+\infty$ for distance
+to the empty complement. Then $0<\rho_K\le1$ and $K^+$ is compact
+and contained in $U$. For every smooth Riemannian metric $g$ on $U$
+and smooth real $Z$ on $U$ there are bounds $\Lambda\ge1$ and
+$M_1,M_2,M_0\ge0$ on $K^+$ with $\Lambda^{-1}I\le g\le\Lambda I$,
+$\|Dg\|_\infty\le M_1$, $\|D^2g\|_2\le M_2$ and $\|Z\|_2\le M_0$,
+in the Lebesgue and ordered Euclidean norms. One may require
+$|Dg(x)|\le M_1$ and $|Z(x)|\le M_0$ for every $x\in K^+$.
+\end{lemma}
+\uses{Remark~\ref{st:weighted-elliptic-a:background}(B1)
+(finite volume of balls); mathlib compactness and distance facts below.}
+\begin{proof}
+If $U^c$ is nonempty, its point-distance function is continuous by
+\mathlib{Metric.continuous_infDist_pt}. Each $p\in K$
+has positive distance since $p\notin U^c$ and $U^c$ is closed, by
+\newline\mathlib{IsClosed.notMem_iff_infDist_pos}.
+By \mathlib{IsCompact.exists_isMinOn} this function attains its
+minimum on $K$, giving $\rho_K>0$. If $U^c=\varnothing$, $\rho_K=1$.
+The buffer is closed by continuity of the point-distance to $K$.
+Choose $R=\max_{p\in K}|p|$ by the compact maximum theorem
+\mathlib{IsCompact.exists_isMaxOn}, with $K$ nonempty.
+Each $x\in K^+$ has a point of $K$ at distance $<1+\rho_K/2$
+by the defining infimum, so $K^+\subset\overline B_{R+2}$.
+This ball is compact by \mathlib{ProperSpace.isCompact_closedBall}
+with \mathlib{FiniteDimensional.proper_real}, and the buffer
+is compact by \mathlib{IsCompact.of_isClosed_subset}.
+For $x\in U^c$ every distance to $K$ is at least $\rho_K$,
+so no such $x$ belongs to the buffer. Also $K^+$ contains $K$.
+The unit sphere $\mathbb S^2$ is compact by
+\mathlib{isCompact_sphere}. The continuous
+$(x,\xi)\mapsto\xi^Tg(x)\xi$ attains a positive minimum $m$
+and a finite maximum $M$ on $K^+\times\mathbb S^2$
+by \mathlib{IsCompact.prod} and the same extrema theorems.
+Homogeneity gives the asserted metric bound with
+$\Lambda=\max(1,m^{-1},M)$.
+By the maximum theorem on $K^+$, the continuous arrays
+have finite maxima $m_1,m_2,m_0$ of $|Dg|,|D^2g|,|Z|$.
+Take $M_1=m_1$, $M_2=|B_{R+3}|^{1/2}m_2$ and
+$M_0=(1+|B_{R+3}|^{1/2})m_0$, using the inclusion in $B_{R+3}$
+and the finite ball volume of (B1).
+\end{proof}
+
+\begin{lemma}[Scalar local \(H^2\) recovery]
+\label{sc:weighted-elliptic:local-recovery}
+Let $U\subset\mathbb R^3$ be open, $g$ a smooth Riemannian metric on
+$U$, $Z:U\to[0,\infty)$ smooth and $J=-\Delta_g+Z$ on real functions
+($n=1$). If $u\in H^1_{\mathrm{loc}}(U)$ and
+$f\in L^2_{\mathrm{loc}}(U)$ satisfy $Ju=f$ weakly in the sense of
+Definition~\ref{st:weighted-elliptic-a:geometric-ops}(3), then
+$u\in H^2_{\mathrm{loc}}(U)$.
+
+For nonempty compact $K\subset U$ use $\rho_K,K^+$ of
+Lemma~\ref{st:fd016-1:recover-buffer}.
+Fix $\Lambda\ge1$ and $M_1,M_0\ge0$. There is $C_K>0$
+depending only on $K,\rho_K,\Lambda,M_1,M_0$ such that
+for every $g,Z,u,f$ as above with
+$\Lambda^{-1}I\le g\le\Lambda I$, $|Dg|\le M_1$ and $|Z|\le M_0$
+pointwise on $K^+$,
+\[
+ \|u\|_{H^2(K)}
+     \le C_K\bigl(\|f\|_{L^2(K^+)}+\|u\|_{H^1(K^+)}\bigr).
+\]
+Here $\|u\|_{H^m(E)}=(\sum_{a=0}^m\|D^au\|_{L^2(E)}^2)^{1/2}$
+uses restricted Lebesgue measure and ordered ambient derivatives
+on each measurable $E\subset U$. For $K=\varnothing$ the norm
+on the left is zero and no buffer is needed.
+\end{lemma}
+\uses{Definitions~\ref{st:weighted-elliptic-a:geometric-ops}(3),
+\ref{st:cz-b:setting}(1) and \ref{st:fm011-2:energy-coefficients}
+(weak form and coefficient norms),
+Lemmas~\ref{st:fd016-1:recover-buffer} (compact buffer),
+\ref{st:fm014-1:matrices} (matrix derivatives),
+\ref{st:fm007-1:cutoff} (smooth cutoff)
+and \ref{st:cz-b:difference-quotient} (interior estimate).
+\mathlib{Matrix.IsHermitian.det_eq_prod_eigenvalues} (determinant),
+\mathlib{Real.hasDerivAt_sqrt} (positive square root),
+\mathlib{Convex.norm_image_sub_le_of_norm_fderiv_le} (segment bound),
+\mathlib{Metric.continuous_infDist_pt} (distance to $K$).}
+\begin{proof}
+Put $w=\sqrt{\det g}$, $q=wg^{-1}$ and $h=w(Zu-f)$.
+The weak equation reads
+$\int_U q^{ij}D_j u\,D_i\psi\,dx=-\int_U h\psi\,dx$
+for all real $\psi\in C_c^\infty(U)$.
+
+Write $r=\rho_K$. On $K^+$ the eigenvalues of $g$ lie in
+$[\Lambda^{-1},\Lambda]$ by evaluating the form bounds on unit
+eigenvectors. Their product gives $\Lambda^{-2}\le w\le\Lambda^2$.
+Thus $q$ is symmetric with eigenvalues in
+$[\Lambda^{-3},\Lambda^3]$ and $|q|\le2\Lambda^3$. For a unit
+direction $v$ with metric derivative $H=Dg[v]$ we have $|H|\le M_1$ by
+Cauchy--Schwarz. The matrix and square-root derivatives give
+\[
+ Dq[v]=w\bigl(\tfrac12\operatorname{tr}(g^{-1}H)g^{-1}
+                  -g^{-1}Hg^{-1}\bigr)
+\]
+in that direction. Indeed the directional identities follow by
+linearity from the coordinate formulas. Since $|g^{-1}|\le\sqrt3\Lambda$,
+$|\operatorname{tr}(g^{-1}H)|\le\sqrt3\Lambda |H|$.
+In the orthonormal eigenbasis the last matrix product scales
+each entry of $H$ by at most $\Lambda^2$ in modulus.
+Hence $\|Dq\|_{\rm op}\le3\Lambda^4M_1$ for the Frobenius target.
+
+On $\{\operatorname{dist}(x,K)\le r/4\}$ a Lipschitz constant is
+$L=\max(3\Lambda^4M_1,16\Lambda^3/r)$.
+Indeed points at distance at most $r/4$ have their entire segment
+in $K^+$ by the triangle inequality, so the convex segment
+estimate applies. For larger separations use $|q(x)-q(y)|\le4\Lambda^3$.
+For each nonempty compact $K$ the buffer lemma supplies finite
+bounds of this kind. Thus $q$ meets the coefficient definition and
+$h\in L^2_{\rm loc}(U)$, since on each buffer
+\[
+ \|h\|_2\le\Lambda^2(M_0\|u\|_2+\|f\|_2).
+\]
+Lemma~\ref{st:cz-b:difference-quotient} in dimension three gives
+$u\in H^2_{\rm loc}(U)$.
+
+For the quantitative bound choose $0\le\eta\le1$ smooth, equal to
+one on $\{\operatorname{dist}(x,K)\le r/16\}$ and compactly
+supported in $\{\operatorname{dist}(x,K)<r/8\}$. This uses the
+cutoff lemma since the first set is closed in the compact buffer.
+The support has distance at least $7r/8$ from $U^c$.
+Use $\delta_0=r/8$ in the same difference-quotient lemma.
+Its enlarged support lies within distance $r/4$ of $K$, and
+$K$ lies in the interior of $\{\eta=1\}$. Therefore
+\[
+ \|D^2u\|_{L^2(K)}
+ \le C(3,\Lambda^{-3},\Lambda^3)
+ \bigl(\|h\|_{L^2(K^+)}
+       +(L+\|D\eta\|_\infty)\|Du\|_{L^2(K^+)}\bigr).
+\]
+Insert the bound on $h$ and add $\|u\|_{H^1(K^+)}$.
+The cutoff and its finite derivative bound use only $K,r$.
+\end{proof}

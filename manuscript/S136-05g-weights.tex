@@ -1,0 +1,270 @@
+\subsection{The signed sum and its two cap orders}
+
+For the full cut scalar the first adjoint leaves one directed
+screen derivative on the opposite cap. The second leaves one
+on each cap. We estimate the other terms in modulus, retaining
+both orders and the sign of this last product.
+
+\begin{remark}[Background results for the signed sum]
+\label{st:ff136-1:background}
+\raggedright
+In (1)--(4) use Borel measures and real or complex functions,
+with modulus as the complex norm.
+\begin{enumerate}
+\item[(1)] For a complex $L^2(\mu)$ class its function coercion
+is strongly measurable and belongs to $\mathrm{MemLp}(\cdot,2,\mu)$
+by \mathlib{MeasureTheory.Lp.stronglyMeasurable} and
+\mathlib{MeasureTheory.Lp.memLp}. Strong measurability implies
+measurability here by
+\mathlib{MeasureTheory.StronglyMeasurable.measurable}.
+Cutting a measurable function to zero outside a measurable set
+preserves measurability by \mathlib{Measurable.indicator}.
+For real or complex functions, measurability gives a.e.\ strong
+measurability by \mathlib{Measurable.aestronglyMeasurable}
+(the targets are second countable metric spaces).
+Membership passes to a.e.\ equal functions by
+\mathlib{MeasureTheory.MemLp.ae_eq} and to restricted measures by
+\mathlib{MeasureTheory.MemLp.restrict}. Converting a square
+integrable function to its class and back recovers it a.e.\ by
+\mathlib{MeasureTheory.MemLp.coeFn_toLp}. For an a.e.\ strongly
+measurable function, membership at exponent two is equivalent to
+integrability of its squared norm by
+\newline{\small\mathlib{MeasureTheory.memLp_two_iff_integrable_sq_norm}}.
+\item[(2)] For complex $L^2$ classes the mathlib inner product
+integrates the pointwise inner product of their coercions, which is
+integrable by \mathlib{MeasureTheory.L2.integrable_inner}
+and \mathlib{MeasureTheory.L2.inner_def}. On scalars it is
+$(z,w)\mapsto w\overline z$ by \mathlib{RCLike.inner_apply}.
+Its real part is symmetric by \mathlib{inner_re_symm} and on
+the diagonal equals the squared norm by
+\mathlib{inner_self_eq_norm_sq}, both on scalars and on $L^2$.
+For integrable complex functions real part commutes with integration
+by \mathlib{integral_re}. A.e.\ equal functions have equal integrals
+by \mathlib{MeasureTheory.integral_congr_ae}, and integrability
+passes across this equality by \mathlib{MeasureTheory.Integrable.congr}.
+\item[(3)] An a.e.\ strongly measurable function with norm bounded
+a.e.\ by an integrable real function is integrable by
+\mathlib{MeasureTheory.Integrable.mono'}.
+A nonnegative real function has nonnegative integral by
+\mathlib{MeasureTheory.integral_nonneg}. Integrable real or complex
+functions are closed under addition, and integration distributes over
+addition and finite sums of integrable functions by
+\mathlib{MeasureTheory.Integrable.add},
+\mathlib{MeasureTheory.integral_add} and
+\mathlib{MeasureTheory.integral_finsetSum}.
+\item[(4)] A $\sigma$-finite measure is s-finite, and restriction,
+products of two s-finite measures and weighting by a nonnegative
+density preserve s-finiteness by
+the instances for a sigma-finite measure and a restriction in
+\mathlib{Mathlib.MeasureTheory.Measure.Typeclasses.SFinite}
+(lines 191 and 76 of the fixed revision),
+\mathlib{MeasureTheory.Measure.prod.instSFinite} and
+\mathlib{MeasureTheory.Measure.withDensity.instSFinite}.
+For two s-finite measures and a Bochner integrable complex function
+on their product, the integral equals either iterated integral by
+\mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm}. The inner integral
+is zero on nonintegrable sections by
+\mathlib{MeasureTheory.integral_undef}.
+\item[(5)] For real sums over finite types, reindexing along an
+equivalence preserves the sum when corresponding values agree
+(\mathlib{Fintype.sum_equiv}). On a product one sums over the
+second factor first (\mathlib{Fintype.sum_prod_type}), and over
+Booleans one adds the true value to the false value
+(\mathlib{Fintype.sum_bool}). Finite real sums preserve termwise
+inequalities and distribute over addition and multiplication by
+a common factor on either side by \mathlib{Finset.sum_le_sum},
+\mathlib{Finset.sum_add_distrib}, \mathlib{Finset.mul_sum} and
+\mathlib{Finset.sum_mul}.
+\item[(6)] For the Borel spaces $\mathbb R^3,\mathbb R,\mathbb C$
+and the unit sphere with its subtype structure, use the following
+measurability rules. Singletons, real closed intervals, intersections
+of two measurable sets and preimages under measurable maps are
+measurable by \mathlib{MeasurableSet.singleton},
+\mathlib{measurableSet_Icc}, \mathlib{MeasurableSet.inter} and
+\mathlib{measurableSet_preimage}. The identity, constant maps,
+selection between two measurable functions by a measurable predicate
+and composition are measurable by \mathlib{measurable_id},
+\mathlib{measurable_const}, \mathlib{Measurable.ite} and
+\mathlib{Measurable.comp}. Norms, real inversion, multiplication
+of real functions and multiplication of vectors by real scalars
+preserve measurability by \mathlib{Measurable.norm},
+\mathlib{Measurable.inv}, \mathlib{Measurable.mul} and
+\mathlib{Measurable.smul}, using the Borel instances for the
+continuous operations and inversion continuous off zero.
+A measurable vector map with unit length lifts measurably to
+the sphere by \mathlib{Measurable.subtype_mk}.
+\item[(7)] In real Euclidean space, closed balls are compact by
+\mathlib{FiniteDimensional.proper_real} and
+\mathlib{ProperSpace.isCompact_closedBall}. A vector has positive
+norm iff it is nonzero, $\|a v\|=|a|\|v\|$ for $a\in\mathbb R$,
+and $\|v-w\|=\|w-v\|$ by \mathlib{norm_pos_iff},
+\mathlib{norm_smul}, \mathlib{Real.norm_eq_abs} and
+\mathlib{norm_sub_rev}. For $a\ge0$, $|a|=a$ and
+$(\sqrt a)^2=a$ by \mathlib{abs_of_nonneg} and
+\mathlib{Real.sq_sqrt}.
+\item[(8)] For $z,w\in\mathbb C$, $|z\pm w|\le|z|+|w|$,
+$\operatorname{Re}(z+w)=\operatorname{Re}z+\operatorname{Re}w$
+and $\operatorname{Re}z\le |z|$ by \mathlib{norm_add_le},
+\mathlib{norm_sub_le}, \mathlib{Complex.add_re} and
+\mathlib{Complex.re_le_norm}. For real $a,b$, $|a|\le b$
+implies $a\le b$ by \mathlib{le_of_abs_le}. For $x\ge1$ and
+$a\le b$ real, $0\le x^a\le x^b$ and $x^0=1$ by
+\mathlib{Real.rpow_nonneg}, \mathlib{Real.rpow_le_rpow_of_exponent_le}
+and \mathlib{Real.rpow_zero}.
+\end{enumerate}
+\end{remark}
+\uses{The mathlib declarations specified in (1)--(8).}
+
+\begin{definition}[A signed test and its two orders]
+\label{st:ff136-1:test}
+Fix the choices and thresholds of
+Definitions~\ref{st:zp-s136:signed-prefix} and
+\ref{st:p1-pullback:domain}. A test consists of an element of
+the latter uniform domain and a finite complex Borel representative
+$h:\mathbb R^3\to\mathbb C$ of its spectral class $h_0$, zero off
+\[
+ A_\Omega=\{\xi\in\mathcal A_\Lambda:\xi/|\xi|\in\Omega\}.
+\]
+Thus the prefix has $0<\eta\le\eta_0$, either sign and one common
+increasing-time phase $u$ in both slots. Use its $p,j\in\mathbb N_0$,
+$\Lambda=2^j$, cell $\Omega$, $e=\eta\kappa^p$, cap weights and
+masses $\eta_\nu,\gamma_\nu$, $a=b^{-1}$, $f=\chi_0\tau(b-1)^p$
+and cap fields $V_\nu$ formed with $h$. Use Euclidean volume
+$d\xi$ and put $\mathcal E=e^2\|h_0\|_{L^2(d\xi)}^2$.
+Let $\mathcal P$ be the finite set of unordered separated pairs of
+the signed prefix, $\mathcal D$ the set of both orders. For
+$o=(\nu,\nu')\in\mathcal D$ put $\bar o=(\nu',\nu)$ and
+\[
+ r_o=\sqrt\Lambda|\nu-\nu'|,\qquad E_o=e^2\gamma_\nu\gamma_{\nu'},
+ \qquad W_o=E_o(\mathcal R_j+\mathcal K_j)(r_o)
+\]
+using Definition~\ref{st:aggregation:master}. Use the slab, slices,
+$F,G,s,q,U,V,\Phi,c_+,C$ and ordered integrals $I_o,I_{o,t}$ of
+Lemma~\ref{st:p1-adjoint:identity}. In detail, integrate
+\[
+ e^{i\Phi}D\,\eta_\nu(\omega)h(\xi)
+                   \eta_{\nu'}(\omega')\overline{h(\xi')}
+\]
+first over the annular cap product $Y_o=\mathcal A_\nu\times
+\mathcal A_{\nu'}$ for restricted $d\xi\,d\xi'$, then for
+$dV=n\,dt\,d\mu_t$ or $d\mu_t$ respectively. Use zero on
+nonintegrable inner sections. For a Borel complex symbol $D$
+on the corresponding product the notation denotes the total
+Bochner integral, with absolute integrability to be proved
+for each use. Primes refer to the second frequency and angle in the
+current order, and all field derivatives hold the angles fixed.
+Write
+\[
+ \begin{gathered}
+ d'=k(N',N')-N'(\log n),\qquad H=\tau'-d'-2L'q/q,\\
+ Z_o=I_o[c_+F\,U(G)],\qquad X_o=I_o[C(VF)U(G)] .
+ \end{gathered}
+\]
+For Borel functions $v,w:\mathcal M\to\mathbb C$ on the slab use
+$\langle v,w\rangle_1=\int v\overline w\,dV$, with the same
+integrability convention. On $L^2(dV;\mathbb C)$ the argument
+order in the mathlib inner product is $w,v$.
+\end{definition}
+\uses{Definitions~\ref{st:zp-s136:signed-prefix},
+\ref{st:p1-pullback:domain}, \ref{st:aggregation:caps} and
+\ref{st:aggregation:master} (domain, caps and weights),
+Lemma~\ref{st:p1-adjoint:identity} (ordered notation),
+Remark~\ref{st:ff136-1:background}(2) (pairing convention).}
+
+\begin{lemma}[Borel directions and supported representatives]
+\label{st:ff136-1:directions}
+Fix the choices of Definition~\ref{st:ff136-1:test}. For every
+element of the uniform domain of Definition~\ref{st:p1-pullback:domain}
+the set $A_\Omega$ is Borel and there exists a representative
+extending that element to a test. For every such representative
+$h$ and $\nu\in\Gamma$, the real function $g_\nu$ on $\mathbb R^3$
+given by
+\[
+ g_\nu(0)=0,\qquad
+ g_\nu(\xi)=\eta_\nu(\xi/|\xi|)|h(\xi)|^2\quad(\xi\ne0)
+\]
+is Borel with $0\le g_\nu\le |h|^2$.
+\end{lemma}
+\uses{Definitions~\ref{st:ff136-1:test},
+\ref{st:p1-pullback:domain}, \ref{st:zp-s136:signed-prefix}
+(test and spectral support) and \ref{st:aggregation:caps}(K1),(K3)
+(weights and cell),
+Remark~\ref{st:ff136-1:background}(1),(6),(7) (representatives,
+Borel operations and norms).}
+\begin{proof}
+Put $v(0)=(1,0,0)$ and $v(\xi)=\xi$ for $\xi\ne0$. By (6)
+this is a Borel map into $\mathbb R^3$. For $w=v(\xi)\ne0$
+one has $|w|>0$ and, by (7),
+\[
+ \big|\,|w|^{-1}w\big|=\big|\,|w|^{-1}\big|\,|w|
+                         =|w|^{-1}|w|=1 .
+\]
+Thus $\omega_0(\xi)=|v(\xi)|^{-1}v(\xi)$ is Borel into
+the unit sphere by (6).
+The annulus is the preimage of $[\Lambda/2,2\Lambda]$ by the
+norm and excludes zero. By (6) and (K3),
+$A_\Omega=\mathcal A_\Lambda\cap\omega_0^{-1}(\Omega)$ is Borel.
+The uniform domain retains the signed prefix's $L^2(d\xi)$
+class $h_0$ with almost everywhere support on this intersection,
+even when there is no separated pair. For its function coercion
+$h_c$, item (1) gives a Borel function $\mathbf1_{A_\Omega}h_c$,
+equal to $h_c$ a.e.\ by that support condition and hence in the
+same $L^2$ class. For any test $h(0)=0$, so on all of
+$\mathbb R^3$ we have
+$g_\nu=(\eta_\nu\circ\omega_0)|h|\,|h|$.
+Apply (6) and the Borel $[0,1]$ bounds in (K1).
+\end{proof}
+
+\begin{lemma}[Cap masses and the ordered kernel sum]
+\label{st:ff136-1:mass}
+Fix the choices of Definition~\ref{st:ff136-1:test}. There is
+$C_{RK}\ge0$ depending only on $c_0,c_*$ such that for every test
+\[
+ \sum_{\nu\in\Gamma}\gamma_\nu^2=\|h_0\|_{L^2(d\xi)}^2,\qquad
+ 0\le W_o=W_{\bar o}\quad(o\in\mathcal D),\qquad
+ \sum_{o\in\mathcal D}W_o\le C_{RK}\mathcal E .
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:ff136-1:test} and
+\ref{st:aggregation:caps}(K1)--(K3) (test and partition),
+Lemma~\ref{st:ff136-1:directions} (Borel weights),
+Remark~\ref{st:ff136-1:background}(1)--(3),(5),(7)
+(representatives, integrals, sums and norms), Definition~\ref{st:aggregation:master}
+(nonnegative kernels), Lemma~\ref{st:aggregation:schur-remainder}(b)
+(ordered estimate).}
+\begin{proof}
+Choose $C_{RK}$ as the nonnegative enlargement of the constant
+in Lemma~\ref{st:aggregation:schur-remainder}(b) for
+$0<c_*\le1/8$, $0<c_0\le1$.
+Take a test and write $h_c$ for the function coercion of $h_0$.
+As $h=h_c$ a.e., item (1) of Remark~\ref{st:ff136-1:background}
+gives integrability of $|h|^2$.
+Use (2) first in $L^2$, then on scalars, with the integrable
+diagonal inner product, to get
+\[
+ \|h_0\|_2^2=\operatorname{Re}\int\langle h_c(\xi),h_c(\xi)\rangle_{\mathbb C}
+        \,d\xi=\int |h_c|^2\,d\xi=\int |h|^2\,d\xi .
+\]
+By Lemma~\ref{st:ff136-1:directions} each $g_\nu$ is Borel
+with $\|g_\nu(\xi)\|=g_\nu(\xi)\le |h(\xi)|^2$ by (7).
+Hence (1),(3) give integrability and nonnegative integrals.
+Squaring the nonnegative square root in the prefix by (7)
+gives $\gamma_\nu^2=\int g_\nu\,d\xi$. Items (3),(5) now give
+\[
+ \sum_\Gamma\gamma_\nu^2=\int\sum_\Gamma g_\nu\,d\xi
+   =\int |h|^2\,d\xi ,
+\]
+since the weights sum to one off zero and $h(0)=0$.
+By (K1) the full finite $\Gamma$
+has separation $c_0c_*\Lambda^{-1/2}$ or greater.
+The symmetric $\mathcal D\subset\Gamma^2$ has distinct entries
+and $r_o\ge r_*\ge1$. Thus the kernel there is precisely
+$(\mathcal R_j+\mathcal K_j)(r_o)$, nonnegative and unchanged
+under exchange by (7). Also
+$E_{\bar o}=e^2\gamma_{\nu'}\gamma_\nu=E_o\ge0$.
+Apply (b) to the nonnegative $\gamma_\nu$ on all of $\Gamma$
+and multiply by $e^2\ge0$.
+By (5) the left side becomes $\sum_{\mathcal D}W_o$ and the
+right side is $C_{RK}e^2\sum_\Gamma\gamma_\nu^2=C_{RK}\mathcal E$.
+\end{proof}

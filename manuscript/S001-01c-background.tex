@@ -1,0 +1,416 @@
+\begin{remark}[Background results for the main theorem]
+\label{st:ff001-1:background}
+The following items supplement Remark~\ref{st:zp-s001:background}.
+\begin{enumerate}
+\item In the complete linear order of extended reals
+(\mathlib{instCompleteLinearOrderEReal}), the inclusion of reals
+preserves and reflects $\le$ and equality by
+\mathlib{EReal.coe_le_coe_iff} and \mathlib{EReal.coe_eq_coe_iff}.
+If a set of extended reals has least element $a$ or greatest
+element $b$, its infimum is $a$ or its supremum is $b$, respectively,
+by \mathlib{IsLeast.csInf_eq} and \mathlib{IsGreatest.csSup_eq}.
+\item On real normed spaces, at a point of smoothness the
+Fr\'echet derivative exists by \mathlib{ContDiffAt.differentiableAt}
+(order $\infty\ne0$) and \mathlib{DifferentiableAt.hasFDerivAt}.
+It varies smoothly by \mathlib{ContDiffAt.fderiv_right}
+($\infty+1\le\infty$). Its evaluation on a fixed vector is smooth
+by \mathlib{ContDiffAt.clm_apply} and \mathlib{contDiffAt_const}.
+For smooth real-valued functions at the same point, finite sums,
+differences, products and negatives are smooth there by
+\mathlib{ContDiffAt.sum}, \mathlib{ContDiffAt.sub},
+\mathlib{ContDiffAt.mul} and \mathlib{ContDiffAt.neg}.
+For $a>0$ real, $a^{-1/2}=(\sqrt a)^{-1}$ by
+\mathlib{Real.rpow_neg} and \mathlib{Real.sqrt_eq_rpow}.
+The square root is positive there by \mathlib{Real.sqrt_pos_of_pos}
+and smooth there by \mathlib{Real.contDiffAt_sqrt} since $a\ne0$.
+A smooth real function nonzero at the point has a smooth reciprocal
+there by \mathlib{ContDiffAt.inv}.
+Smoothness at a point gives continuity there by
+\mathlib{ContDiffAt.continuousAt}. For a subset $S$ of the source
+and $x\in S$, continuity at $x$ gives continuity within $S$ at $x$
+by \mathlib{ContinuousAt.continuousWithinAt}. This last property
+transfers to a function agreeing at $x$ and on a neighbourhood
+within $S$ by \mathlib{ContinuousWithinAt.congr_of_eventuallyEq}.
+\item Let $E,F$ be real normed spaces and $s\in\mathbb R$.
+At $s$, the identity on $\mathbb R$ and a constant path in $E$
+have derivatives $1$ and $0$ by \mathlib{hasDerivAt_id}
+and \mathlib{hasDerivAt_const}. Subtracting a differentiable
+real path from a real constant negates its derivative by
+\mathlib{HasDerivAt.const_sub}. For two differentiable paths,
+the paired path has the pair of derivatives by
+\mathlib{HasDerivAt.prodMk}. If $q:\mathbb R\to E$ has derivative
+$v$ at $s$ and $F_0:E\to F$ has Fr\'echet derivative $L$ at
+$q(s)$, then $F_0\circ q$ has derivative $Lv$ at $s$ by
+\mathlib{HasFDerivAt.comp_hasDerivAt}.
+Such a path $q$ is continuous at $s$ by \mathlib{HasDerivAt.continuousAt},
+so the preimage of a neighbourhood of $q(s)$ is a neighbourhood
+of $s$ by \mathlib{ContinuousAt.preimage_mem_nhds}.
+For $a<b$ real and $s\in[a,b]$, a derivative at $s$ gives the
+same within-derivative on $[a,b]$ by
+\mathlib{HasDerivAt.hasDerivWithinAt}. It transfers to a path
+agreeing at $s$ and on a relative neighbourhood of $s$ by
+\mathlib{HasDerivWithinAt.congr_of_eventuallyEq}.
+Two such within-derivatives of one path agree by
+\mathlib{UniqueDiffWithinAt.eq_deriv}, using
+\mathlib{uniqueDiffOn_Icc} at $s$.
+\item In a connected topological space the component of any point
+is the whole space by \mathlib{PreconnectedSpace.connectedComponent_eq_univ}.
+For a continuous map from a topological space into a product of
+two topological spaces, both coordinate maps are continuous by
+\mathlib{Continuous.fst} and \mathlib{Continuous.snd}.
+The identity map is continuous by \mathlib{continuous_id}.
+Two continuous maps with common domain pair continuously into
+the product by \mathlib{Continuous.prodMk}.
+\item For $f,g:\mathbb N_0\to[0,\infty]$ and $m\in\mathbb N_0$,
+equality of $f,g$ on $\{0,\ldots,m\}$ gives equality of their
+sums on that same finset by \mathlib{Finset.sum_congr}.
+At $m=0$ the sum of $f$ is $f(0)$ by \mathlib{Finset.sum_range_one}.
+For ranks $j\in\mathbb N_0$ use $4+j=j+4$ by \mathlib{Nat.add_comm}.
+\end{enumerate}
+\end{remark}
+\uses{The mathlib declarations in items (1)--(5).}
+
+\begin{lemma}[The clock normal as an ambient extension]
+\label{st:ff001-1:normal}
+Let $(\mathcal M,\mathbf g,t)$ be a temporal spacetime over a
+forward clock interval $J$ in Definition~\ref{st:classical-assembly:setting}
+with $t$ smooth. Write $G=\operatorname{grad}_{\mathbf g}t$,
+$a=-\mathbf g(G,G)$, $n=a^{-1/2}$ and $\mathcal T=-nG$.
+Then $n$ and $\mathcal T$ are smooth up to all faces, $G$ is past
+timelike and $\mathcal T$ is future unit timelike. For every
+nonzero causal vector $V$ the future test is $\mathbf g(-G,V)<0$.
+For $s\in J$, use the full fibre $\Sigma_s$ with inclusion $j_s$
+and induced second form $k_s$. For $p\in\Sigma_s$ and
+$Y,Z\in T_p\Sigma_s$, the future unit normal is $\mathcal T\circ j_s$
+and, with $\mathbf D$ the ambient Levi--Civita connection,
+\[
+ (k_s)_p(Y,Z)=-\mathbf g_{j_s(p)}
+       \bigl(\mathbf D_{(dj_s)_pY}\mathcal T,(dj_s)_p Z\bigr).
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:classical-assembly:setting} (cones, image
+of the tangent inclusion and extension independence) and \ref{st:coarea:conventions}(C1)
+(gradient and germs), Lemmas~\ref{st:zp-s208:cap-jets} (metric germs),
+\ref{st:fm029-2:half-space}(1) (clock derivatives) and
+\ref{st:geometry:inverse-metric} (inverse entries),
+Remarks~\ref{st:ff001-1:background}(2) and
+\ref{st:zp-s001:background}(4),(5),(7) (openness, powers and composition).}
+\begin{proof}
+Use a smooth metric and clock in an open coordinate neighbourhood.
+At a face take the smooth Lorentzian extension of the metric from
+Lemma~\ref{st:zp-s208:cap-jets} and a smooth clock germ by (C1).
+After restricting the open domains so their half-neighbourhoods
+lie in the chart, Lemma~\ref{st:fm029-2:half-space}(1) with
+$d=4$, $m=1$ makes the clock derivatives independent of the germ.
+With indices from $1$ to $4$, (C1) gives
+\[
+ G^i=\sum_j\mathbf g^{ij}\partial_jt,\qquad
+ a=-\sum_{i,j}\mathbf g_{ij}G^iG^j>0
+\]
+on the manifold, by timelikeness. The inverse entries are smooth
+on the open metric domain by Lemma~\ref{st:geometry:inverse-metric}.
+Apply Remark~\ref{st:ff001-1:background}(2) to the clock derivative
+on each coordinate vector and to these sums. Thus $a$ is smooth
+on the open domain. There it is continuous by
+Remark~\ref{st:zp-s001:background}(7). By item (4) applied to
+the constant zero and $a$, the locus $0<a$ is open in this
+domain. Restrict the germs to this neighbourhood of the point.
+There $\sqrt a$ is positive and smooth by composition in item (7).
+Thus $n=1/\sqrt a$ and $-nG^i$ give smooth extensions. Using
+$(\sqrt a)^2=a$ from item (5) of that remark gives
+\[
+ \mathbf g(\mathcal T,\mathcal T)=-a/(\sqrt a)^2=-1,\qquad
+ \mathbf g(-G,\mathcal T)=-na<0,\qquad
+ \mathbf g(\mathcal T,V)=n\mathbf g(-G,V).
+\]
+Since $\mathbf g(-G,-G)=-a<0$, $-G$ is future and $G$ past.
+Since $n>0$, the last identity gives the causal test of
+Definition~\ref{st:classical-assembly:setting}(1).
+At $p:\Sigma_s$ put $q=j_s(p)$. The same definition gives
+$\operatorname{im}(dj_s)_p=\ker dt_q$. Hence for $Y\in T_p\Sigma_s$,
+\[
+ \mathbf g_q(\mathcal T(q),(dj_s)_pY)
+   =-n(q)\,dt_q((dj_s)_pY)=0 .
+\]
+The temporal normal along $j_s$ is $\mathcal T\circ j_s$ by
+its defining formula. The smooth ambient field $\mathcal T$
+therefore extends that section. Extension independence in the
+temporal definition permits its use in the derivative along
+$(dj_s)_pY$, also on a cap. Pairing with $(dj_s)_pZ$ and
+negating gives the asserted second form.
+\end{proof}
+
+\begin{lemma}[Real time differentiation of the normal product]
+\label{st:ff001-1:time}
+Let $b>0$ be real, $I=[0,b]$, and $(\mathcal M,\mathbf g,t)$ a
+temporal spacetime over $I$ in Definition~\ref{st:classical-assembly:setting},
+with lapse $n$ and future field $\mathcal T=-n\operatorname{grad}_{\mathbf g}t$.
+Let $\Sigma$ be a smooth boundaryless three-manifold and
+$X:I\times\Sigma\to\mathcal M$ a smooth normal parametrization
+in item (3) of that definition. Then $\partial\mathcal M$ is
+the union of the full levels at $0,b$. For $s\in I$, $x\in\Sigma$
+and $\partial_s\in T_s I$ specified by $d\rho_I(\partial_s)=1$,
+\[
+ dX_{(s,x)}(\partial_s,0)=n(X(s,x))\,\mathcal T(X(s,x)).
+\]
+At either cap the left side is the derivative of
+$r\mapsto X((r,r\in I),x)$ within $I$ in real time.
+\end{lemma}
+\uses{Definitions~\ref{st:zp-s208:intervals} (ends and time tangent),
+\ref{st:classical-assembly:setting} (boundary and path equation)
+and \ref{st:coarea:conventions}(C1) (coordinate differentials),
+Lemmas~\ref{st:fm029-2:half-space}(1) (face derivatives) and
+\ref{st:xb-208:smooth-composition} (chart changes),
+Remark~\ref{st:ff001-1:background}(1)--(3) (order and chain rules).}
+\begin{proof}
+For $\bar r=(r:\mathrm{EReal})$ we have $\bar 0,\bar b\in I^{\rm e}$ and
+$\bar 0\le\bar r\le\bar b$ for all $r\in I$. By Remark~\ref{st:ff001-1:background}(1),
+\[
+ \ell_I=\bar 0,\qquad u_I=\bar b,\qquad
+ \operatorname{Ends}(I)=\{0,b\}
+\]
+by reflection of equality. The temporal boundary equality gives the caps.
+
+Fix $s:I$, $x:\Sigma$ and set $\sigma=\rho_I(s)$.
+Use $\theta(r)=r$ in the interior and at zero,
+$\theta(r)=b-r$ at $b$. By Definition~\ref{st:zp-s208:intervals}
+the coordinate of $\partial_s$ is the slope $\epsilon$ of $\theta$,
+respectively $1$ and $-1$.
+Let $z$ be the spatial coordinate of $x$. Take
+$F:\mathbb R\times\mathbb R^3\to\mathbb R^4$ smooth near
+$w=(\theta(\sigma),z)$ representing $X$ there in the product
+chart and a target chart $v$, with arbitrary values outside
+the extension domain.
+Its derivative $L=DF(w)$ exists by item (2) of the remark. At a face the germs
+agree on a relative neighbourhood in the half-space, so their
+derivatives agree by Lemma~\ref{st:fm029-2:half-space}(1), $d=m=4$.
+This matrix represents $dX$ in the bases of (C1). Indeed for
+source and target coordinate changes $U,V$, restrict to the common
+chart domains and the preimage of the target overlap, relatively
+open since $X$ is continuous. All maps have smooth local extensions.
+Lemma~\ref{st:xb-208:smooth-composition} applied twice gives
+$D(V\circ F\circ U^{-1})_{U(w)}=DV_{F(w)}\,L\,D(U^{-1})_{U(w)}$,
+the required tangent transformation.
+Use the affine formula for $\theta$ on $\mathbb R$. By Remark~\ref{st:ff001-1:background}(3),
+\[
+ q(r)=(\theta(r),z),\qquad q'(\sigma)=(\epsilon,0),\qquad
+ (F\circ q)'(\sigma)=L(\epsilon,0).
+\]
+Define $c:\mathbb R\to\mathbb R^4$ by
+$c(r)=v(X((r,r\in I),x))$ where $r\in I$ and the target chart
+applies, and by zero otherwise. By item (3), $q$ pulls the
+extension neighbourhood back to one of $\sigma$. On its intersection
+with the relative time chart, shrinking to the preimage of the
+target chart by continuity of $X$, $c=F\circ q$, including at
+$\sigma$. Restriction and congruence in item (3) give $c$ the
+within-derivative $L(\epsilon,0)$ on $[0,b]$ at $\sigma$.
+This represents $dX_{(s,x)}(\partial_s,0)$.
+Definition~\ref{st:classical-assembly:setting}(3) gives the
+coordinates of $n\mathcal T$ at $X(s,x)$ as a within-derivative
+of the same $c$, restricting the ordinary derivative in the
+interior. They agree by uniqueness in
+Remark~\ref{st:ff001-1:background}(3) since $0<b$ and $\sigma\in[0,b]$.
+\end{proof}
+
+\begin{lemma}[Full leaves of a normalized development]
+\label{st:ff001-1:leaves}
+For a labelled datum $(\Sigma,g_0,k_0)$ of Definition~\ref{def:maximal-data},
+let $(\mathcal M,\mathbf g,t,\iota;X)$ be a normalized maximal
+development over a forward clock interval $J$ in
+Definition~\ref{st:main:development}. For every $s\in J$ use
+the full fibre $\Sigma_s$ with inclusion $j_s$ and leaf tensors
+$g(s)=g_s$, $k(s)=k_s$ of Definition~\ref{st:classical-assembly:setting}.
+Then the map
+\[
+ X_s^{\rm leaf}:\Sigma\to\Sigma_s,\qquad
+ x\mapsto (X(s,x),\,t(X(s,x))=\rho_J(s))
+\]
+is smooth and onto. The fibre is connected and complete for
+the distance of $g(s)$. At $s=0$ this map satisfies
+\[
+ j_0\circ X_0^{\rm leaf}=\iota,\qquad
+ (X_0^{\rm leaf})^*g(0)=g_0,\qquad
+ (X_0^{\rm leaf})^*k(0)=k_0 .
+\]
+\end{lemma}
+\uses{Definitions~\ref{def:maximal-data}(1) (connected labels),
+\ref{st:main:development}(3),(4),(6) (completeness, label
+corestriction and inverse projections)
+and \ref{st:classical-assembly:setting}(3) (smooth leaf maps),
+Remarks~\ref{st:zp-s001:background}(7) and
+\ref{st:ff001-1:background}(4) (connectedness).}
+\begin{proof}
+Field (6) supplies the normal parametrization of
+Definition~\ref{st:classical-assembly:setting}(3). Thus
+$X_s^{\rm leaf}$ is its smooth corestriction $X_s$ even for
+a $C^1$ clock, by $t(X(s,x))=\rho_J(s)$ and smoothness of the
+ambient slice in the spatial variables. It is continuous by
+Remark~\ref{st:zp-s001:background}(7) in the leaf charts.
+Put $P=\mathrm{pr}_2\circ X^{-1}$. For $p:\Sigma_s$,
+$\bar t(j_s(p))=s$ since both real coordinates are $\rho_J(s)$.
+The inverse projections in field (6) now give
+\[
+ \begin{aligned}
+ X^{-1}(j_s(p))&=(s,P(j_s(p))),\\
+ j_s(X_s^{\rm leaf}(P(j_s(p))))&=X(s,P(j_s(p)))=j_s(p).
+ \end{aligned}
+\]
+Injectivity of the inclusion gives surjectivity of the leaf map.
+Since $\Sigma$ is nonempty and connected, the continuous surjection
+gives connectedness by Remark~\ref{st:zp-s001:background}(7).
+For any point of this nonempty leaf, its component is the whole
+leaf by Remark~\ref{st:ff001-1:background}(4). Field (3) on this
+component gives completeness. Finally fields (6) and (4) give
+$X_0^{\rm leaf}=X_0=\iota_0$ and $j_0\circ\iota_0=\iota$.
+Substituting $\iota_0$ into both pullbacks gives $g_0,k_0$ by (4).
+\end{proof}
+
+\begin{lemma}[Observer sums as integrals of contractions]
+\label{st:ff001-1:observer}
+Let $(\mathcal M,\mathbf g,t)$ be a temporal spacetime over
+a forward clock interval $J$ in Definition~\ref{st:classical-assembly:setting}
+with smooth clock. For $s:J$ use the full fibre
+$\Sigma_s=\{p\in\mathcal M:t(p)=\rho_J(s)\}$
+with inclusion $j_s$, induced metric $g_s=j_s^*\mathbf g$ and Borel volume
+$\mu_{g_s}$. Take $h_s,H_m(s)$ from Definition~\ref{st:zp-s208:observer-norms},
+$\mathbf D$ the ambient Levi--Civita connection and $\mathbf R$
+the all-covariant curvature of Definition~\ref{st:geometry:curvature-def}.
+For $j\in\mathbb N_0$ and $p\in\Sigma_s$ use the ambient iterates
+of Definition~\ref{st:zp-s208:observer-norms} and set
+\[
+ \begin{aligned}
+ B_{j,s}(p)&=(\mathbf D^j\mathbf R)_{j_s(p)},&
+ Q_{j,s}(p)&=|B_{j,s}(p)|_{h_s}^2,\\
+ N_j(s)&=\left(\int_{\Sigma_s}^-
+       \operatorname{ofReal}(Q_{j,s}(p))\,d\mu_{g_s}(p)\right)^{1/2}
+       \in[0,\infty].
+ \end{aligned}
+\]
+Here $Q_{j,s}$ is the real contraction in all $j+4$ ambient slots.
+It is nonnegative and Borel, and even for infinite sizes one has
+\[
+ \begin{aligned}
+ N_j(s)^2&=\int_{\Sigma_s}^-\operatorname{ofReal}(Q_{j,s}(p))\,d\mu_{g_s}(p),\\
+ H_m(s)&=\sum_{j=0}^m N_j(s)\quad(m\in\mathbb N_0),\qquad H_0(s)=N_0(s).
+ \end{aligned}
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:classical-assembly:setting} (leaf and normal),
+\ref{st:geometry:curvature-def} (all-covariant curvature) and
+\ref{st:zp-s208:observer-norms} (ambient jets, Borel contractions
+and extended sizes), Proposition~\ref{sc:coarea:volume}(i) (leaf measure),
+Remarks~\ref{st:ff001-1:background}(5) (ranks and sums)
+and \ref{st:zp-s001:background}(2),(5) (Borel maps, integrals and powers).}
+\begin{proof}
+Fix $s:J$. The level of Definition~\ref{st:classical-assembly:setting}
+is a smooth spacelike three-manifold with smooth Riemannian
+metric $g_s$, so Proposition~\ref{sc:coarea:volume}(i) supplies
+$\mu_{g_s}$ on its relative Borel sets. The clock is smooth
+and the future unit normal along $j_s$ is $T\circ j_s$.
+Thus Definition~\ref{st:zp-s208:observer-norms} applies on this
+fibre with this measure. Its positive form $h_s(p)$ acts
+on $T_{j_s(p)}\mathcal M$. Its restricted jet is $B_{j,s}$,
+since it starts with the same all-covariant curvature and each
+$\mathbf D$ prepends a covariant slot. Only the base point is
+restricted, so even at an attained end the contraction uses
+$4+j=j+4$ ambient slots by Remark~\ref{st:ff001-1:background}(5).
+The Borel squared-length assertion of the observer definition
+therefore gives the nonnegative Borel function $Q=Q_{j,s}$.
+
+At exponent $2$ the observer integrand agrees pointwise with
+$\operatorname{ofReal}\circ Q$, which is Borel by
+Remark~\ref{st:zp-s001:background}(2). Indeed item (5) there
+and $Q(p)\ge0$ give
+\[
+ \operatorname{ofReal}\bigl((\sqrt{Q(p)})^{(2:\mathbb R)}\bigr)
+ =\operatorname{ofReal}\bigl((\sqrt{Q(p)})^2\bigr)
+ =\operatorname{ofReal}(Q(p)).
+\]
+Integral congruence in item (5) with $\mu_{g_s}$, then the
+extended square root, gives the observer $L^2$ size of $B_{j,s}$
+as $N_j(s)$. Item (5) also gives the square identity. Apply
+Remark~\ref{st:ff001-1:background}(5) on $\{0,\ldots,m\}$ and
+then at $m=0$.
+\end{proof}
+
+\begin{lemma}[Uniform bounds from the observer sums]
+\label{st:ff001-1:bounds}
+Let $b,C$ be positive reals, $I=[0,b]$,
+$A:\mathbb N_{>0}\to\mathbb R_{>0}$ and
+$P:\mathbb N_0\to[0,\infty]$ with $P_m<\infty$ for all $m$.
+Let $G,V:I\to[0,\infty]$ and $N:\mathbb N_0\to I\to[0,\infty]$.
+Write $N_j=N(j)$ and $P_m=P(m)$, using the underlying natural
+number of a positive index when indexing $N,P$ or a finite sum.
+For $m\in\mathbb N_0$ set $S_m(s)=\sum_{j=0}^m N_j(s)$ in
+$[0,\infty]$. Suppose for every $s\in I$,
+\[
+ \begin{aligned}
+ N_0(s)+G(s)&\le\operatorname{ofReal}(C),&
+ \operatorname{ofReal}(C^{-1})&\le V(s),\\
+ S_m(s)&\le\operatorname{ofReal}(A(m))P_m &&(m\in\mathbb N_{>0}).
+ \end{aligned}
+\]
+Then $G(s),N_j(s)<\infty$ for all $s\in I$, $j\in\mathbb N_0$, and
+\[
+ \begin{aligned}
+ \sup_{s\in I}(N_0(s)+G(s))&\le\operatorname{ofReal}(C)<\infty,\\
+ \operatorname{ofReal}(C^{-1})&\le\inf_{s\in I}V(s),\\
+ \sup_{s\in I} S_m(s)&\le\operatorname{ofReal}(A(m))P_m<\infty
+                      &&(m\in\mathbb N_{>0}).
+ \end{aligned}
+\]
+\end{lemma}
+\uses{Remark~\ref{st:zp-s001:background}(3),(6) (indexed bounds,
+extended products and individual summands).}
+\begin{proof}
+By item (6), $\operatorname{ofReal}(C)<\infty$ and for each
+$m>0$ the two factors $\operatorname{ofReal}(A(m)),P_m$ are
+finite, so their product is finite. At each $s$ item (6) gives
+\[
+ G(s)\le N_0(s)+G(s)\le\operatorname{ofReal}(C)<\infty .
+\]
+For $j\in\mathbb N_0$ take $m=j+1>0$. Since $j\le m$,
+$j\in\{0,\ldots,m\}$, so item (6) gives
+\[
+ N_j(s)\le S_m(s)\le\operatorname{ofReal}(A(m))P_m<\infty .
+\]
+Apply the supremum rule of item (3) on the point subtype $I$
+to $s\mapsto N_0(s)+G(s)$ with bound $\operatorname{ofReal}(C)$
+and to $S_m$ for each fixed $m>0$ with bound
+$\operatorname{ofReal}(A(m))P_m$. Apply its infimum rule to
+$V$ with lower bound $\operatorname{ofReal}(C^{-1})$.
+The three pointwise premises are the three hypotheses.
+\end{proof}
+
+\begin{lemma}[Real bounds at the exact initial sizes]
+\label{st:ff001-1:exact}
+Let $(\Sigma,g_0,k_0)$ be a labelled datum of
+Definition~\ref{def:maximal-data}, with $P_0$ from
+Definition~\ref{st:zp-s001:initial-size} and
+$v_0=v(\Sigma,g_0,1)$ from Definition~\ref{def:volume-radius}.
+If $P_0<\infty$ and $0<v_0$, the real numbers
+$M=\operatorname{toReal}(P_0)$, $\nu=\operatorname{toReal}(v_0)$
+satisfy
+\[
+ 0\le M,\qquad 0<\nu,\qquad
+ \operatorname{ofReal}(M)=P_0,\qquad
+ \operatorname{ofReal}(\nu)=v_0 .
+\]
+\end{lemma}
+\uses{Definition~\ref{def:maximal-data}(1),(2) (initial manifold),
+Lemma~\ref{st:fm181-3:volume-radius-upper} (finite volume radius),
+Remark~\ref{st:zp-s001:background}(6) (extended scalars).}
+\begin{proof}
+By fields (1),(2), $(\Sigma,g_0)$ is a nonempty smooth
+Riemannian three-manifold without boundary. Thus
+Lemma~\ref{st:fm181-3:volume-radius-upper} and item (6) give
+\[
+ 0<v_0\le\operatorname{ofReal}(4\pi/3)<\infty .
+\]
+By item (6), $\operatorname{toReal}(v_0)>0$ from the two
+strict bounds, and $\operatorname{toReal}(P_0)\ge0$ without
+any strict lower bound. Since $v_0<\infty$ and $P_0<\infty$
+give $v_0\ne\infty$ and $P_0\ne\infty$, the two applications
+of $\operatorname{ofReal}(\operatorname{toReal}(r))=r$ in
+that item at $r=P_0,v_0$ give the equalities.
+\end{proof}

@@ -1,0 +1,442 @@
+\begin{lemma}[Reconstruction from a closed gradient form]
+\label{st:fm163-1:form-resolvents}
+Let $(H,V,q)$ be a closed nonnegative form in the sense of
+Definition~\ref{st:heat-a:closed-form}, with $q(v,v)=0$
+only for $v=0$. Let $\mathcal D$ be the completion of $V$ in
+$q(v,v)^{1/2}$ and let $R$ be its form resolvent on $H$.
+There is an onto linear isometry $U\colon\mathcal D\to H$ uniquely
+specified by $U(Rh)=\sqrt{r(1-r)}(R)h$ for $h\in H$.
+For a continuous linear functional $F\in\mathcal D^*$ let $G\in H$
+satisfy $F(v)=\langle Uv,G\rangle_H$. For $a>0$ the unique
+$w_a\in V$ with
+$q(v,w_a)+a\langle v,w_a\rangle_H=F(v)$ for all $v\in V$
+depends continuously on $a>0$ in $H$. It satisfies
+\[
+ \|w_a\|_H\le a^{-1/2}\|G\|_H,\qquad
+ \lim_{N\to\infty}\frac1\pi\int_{1/N}^N a^{-1/2}w_a\,da
+       =G\quad\text{in }H .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:heat-a:closed-form} (closed form);
+Theorem~\ref{sc:heat:resolvent} (positive contraction and energy identity);
+Lemma~\ref{st:heat-a:calculus} (bounded continuous calculus);
+\mathlib{InnerProductSpace.toDual} (Riesz).}
+\begin{proof}
+The closed-form data give a dense complex subspace $V$ of
+$H$ and a complete norm
+$\|v\|_V^2=\|v\|_H^2+q(v,v)$ with $\|v\|_H\le\|v\|_V$.
+Use Theorem~\ref{sc:heat:resolvent} on these data and view $R$
+as an operator on $H$ by the inclusion. Its $H$ adjoint is $R$,
+its quadratic form is nonnegative, and its $H$ operator norm is
+at most one. These are the hypotheses of
+Lemma~\ref{st:heat-a:calculus}. Put $D=R(I-R)$ and
+$B=(r\mapsto\sqrt{r(1-r)})(R)$. The real multiplier is
+continuous on $[0,1]$, so the calculus gives $B^*=B$ and
+$B^2=D$. The resolvent theorem gives $R$ injective,
+$q(Rh,Rk)=\langle h,Dk\rangle_H=\langle Bh,Bk\rangle_H$,
+and density of $RH$ in $V$ in its form norm. The gradient
+norm is bounded by the form norm, so $RH$ is dense in
+$\mathcal D$, and the isometry extends uniquely to that
+completion. If $Rh=h$, the energy identity gives $q(h,h)=0$,
+so $h=0$. Injectivity of $R$ implies injectivity of $D$.
+If $y$ is orthogonal to $DH$, self-adjointness gives $Dy=0$,
+so $DH$ is dense. It is contained in $BH=U(RH)$, and the
+extended isometry has closed range by completeness, hence is onto.
+
+For $a>0$, the squared norm $q(v,v)+a\|v\|_H^2$ lies
+between $\min(1,a)\|v\|_V^2$ and $\max(1,a)\|v\|_V^2$.
+It comes from an inner product and is complete by equivalence.
+Also $|F(v)|\le\|G\|_H q(v,v)^{1/2}$ by the isometry.
+Thus Riesz in that Hilbert norm gives the unique $w_a\in V$.
+Testing with $w_a$ gives
+\[
+ q(w_a,w_a)+a\|w_a\|_H^2
+ \le \|G\|_H\,q(w_a,w_a)^{1/2}.
+\]
+If the left side is positive, divide by its square root to
+obtain the bound, and if it is zero then $w_a=0$.
+With $V_a=(1+(a-1)r)^{-1}(R)$, testing with $v=Rh$ and
+using $q(Rh,w_a)=\langle(I-R)h,w_a\rangle_H$ gives
+\[
+ \langle h,(I+(a-1)R)w_a\rangle_H=\langle h,BG\rangle_H .
+\]
+The multiplier for $V_a$ is continuous since its denominator
+is at least $\min(1,a)>0$. Its product with $1+(a-1)r$ is
+one, so the calculus gives $w_a=V_a B G$. On any compact
+$a$ interval in $(0,\infty)$ the defining function is uniformly
+continuous jointly in $a,r$. Therefore its supremum-norm
+continuity in $a$ implies operator-norm continuity of $V_a$.
+For $0<r<1$, put $\ell=r^{-1}-1$. The multiplier for the
+truncated integral in the conclusion is
+\[
+ m_N(r)=\frac1\pi\int_{1/N}^N
+            \frac{a^{-1/2}\sqrt\ell}{\ell+a}\,da .
+\]
+It is continuous on $[0,1]$ with endpoint values zero
+by the bounded $a$ interval and the factor $\sqrt{r(1-r)}$.
+The substitution $a=\ell z^2$ gives the normalized integral
+$\frac2\pi\int_{(N\ell)^{-1/2}}^{(N/\ell)^{1/2}}(1+z^2)^{-1}\,dz$.
+Its full integral on $[0,\infty)$ is one, by
+\mathlib{Real.hasDerivAt_arctan} and
+\mathlib{Real.tendsto_arctan_atTop}. Thus $0\le m_N\le1$ and
+$1-m_N\le (2/\pi)((N\ell)^{-1/2}+(\ell/N)^{1/2})$ in the
+interior, by bounding $1/(1+z^2)$ by $1$ near zero and
+$z^{-2}$ in the upper tail of its integral $\pi/2$.
+Thus $(1-m_N)r(1-r)\to0$ uniformly: first restrict to a compact
+interior interval and use this bound there, then bound
+$r(1-r)$ on its complement. By the calculus,
+$\|(m_N(R)-I)Dh\|\le\|(m_N-1)r(1-r)\|_\infty\|h\|$.
+For arbitrary $G$ approximate by $Dh$ and use
+$\|m_N(R)-I\|\le1$. This proves strong convergence.
+For $N\ge1$, the map
+$a\mapsto\pi^{-1}a^{-1/2}\sqrt{r(1-r)}/(1+(a-1)r)$
+is continuous in the supremum norm on $[1/N,N]$ and bounded
+there. The interval has finite Lebesgue measure, so this is a
+Bochner integrable real multiplier map. The Bochner clause
+of the calculus and evaluation on $G$ give equality of
+the truncated integral and $m_N(R)G$.
+\end{proof}
+
+\begin{lemma}[Slice half-power]\label{st:fm163-1:slice-half-power}
+On a smooth Hausdorff second-countable Riemannian three-manifold
+without boundary, use its volume $\mu_g$. Suppose
+$\|v\|_6\le K\|dv\|_2$ on $C_c^\infty(\Sigma;\mathbb R)$.
+The Sobolev bound then holds for complex tests with the same
+constant. Let $\mathcal D_g$ be the gradient-norm completion of those tests,
+and $L=-\Delta_g$ the operator of their closed scalar gradient
+form on $H=L^2(d\mu_g;\mathbb C)$. With $R=(1+L)^{-1}$ let
+$L^{1/2}$ on $\mathcal D_g$ mean the onto isometry $U$
+specified by $U(Rh)=\sqrt{r(1-r)}(R)h$.
+Then each continuous complex linear $F\in\mathcal D_g^*$
+has a unique $J_g F\in H$ such that
+\[
+ F(v)=\int_\Sigma (J_g F)L^{1/2}v\,d\mu_g
+       \quad(v\in\mathcal D_g),\qquad
+ \|J_g F\|_2=\|F\|_{\mathcal D_g^*}.
+\]
+If $f\in H$ induces $F(v)=\int fv\,d\mu_g$ on tests, the
+truncated heat integrals of $f$ for $L^{-1/2}$ converge to
+$J_g F$ in $H$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm039-1:closed-gradient-form} (scalar form);
+Theorem~\ref{sc:heat:resolvent} (ambient resolvent);
+Lemmas~\ref{st:fm163-1:form-resolvents},
+\ref{st:heat-a:calculus} (isometry and multiplier calculation);
+Definition~\ref{st:heat-a:heat-def} (heat multipliers);
+Lemmas~\ref{st:fd154-2:truncated-heat},
+\ref{st:fd154-2:heat-agreement} (heat integrals and dual limit);
+Remark~\ref{st:improve2B:fixed:background}(1)--(3)
+(Riesz, adjoints, test separation and H\"older).\par
+\noindent\mathlib{polynomialFunctions.topologicalClosure} (real approximation).}
+\begin{proof}
+\emph{1. The energy kernel.}
+Write a smooth compact complex test as $v=x+iy$ with real
+$x,y$. The triangle inequality in $L^3$ gives
+\[
+ \|v\|_6^2=\|x^2+y^2\|_3
+ \le \|x\|_6^2+\|y\|_6^2
+ \le K^2(\|dx\|_2^2+\|dy\|_2^2)=K^2\|dv\|_2^2 .
+\]
+Use the closed-gradient-form lemma on the trivial complex line
+with the ordinary differential. If $v$ is in the form domain
+$V$ and $q(v,v)=0$, approximate $v$ by tests in the form norm.
+The approximants tend to zero in $L^6$ by the complex bound
+and to $v$ in $L^2$. Paired with each real compact smooth test
+the limits agree by H\"older with $(6,6/5)$ and $(2,2)$,
+since compact sets have finite volume. In particular $v$ is
+locally integrable by Cauchy--Schwarz. The manifold is
+$\sigma$-compact by a countable relatively compact chart cover.
+Item~2 applied with target $\mathbb C$ over $\mathbb R$ now
+gives $v=0$ a.e. Thus $V$ embeds injectively and densely in
+its Hilbert completion for $q^{1/2}$, namely $\mathcal D_g$,
+since the complex tests are form-norm dense and the form norm
+dominates the gradient norm.
+
+\emph{2. Linear dual.}
+Lemma~\ref{st:fm163-1:form-resolvents} on this closed form
+gives the onto linear isometry $U$. Riesz in item~1 applied
+to $F\circ U^{-1}$ gives the unique $G\in H$ with
+\[
+ F(v)=\langle G,Uv\rangle_{\rm lib}=\langle Uv,G\rangle_H
+     =\int_\Sigma \bar G\,Uv\,d\mu_g,\qquad
+ \|G\|_2=\|F\circ U^{-1}\|=\|F\| .
+\]
+Thus $J_g F=\bar G$ is unique and linear in $F$ by the
+bilinear pairing. Conjugation on tests preserves both the
+form and gradient norms and extends to $V$ and $\mathcal D_g$.
+Conjugating the resolvent equation of
+Theorem~\ref{sc:heat:resolvent} tested on $\bar v$ gives that
+equation for $\overline{Rh}$ with datum $\bar h$, so
+$\overline{Rh}=R\bar h$ by uniqueness. Since $R$ is a positive
+self-adjoint contraction on $H$, Lemma~\ref{st:heat-a:calculus}
+applies. Real polynomial multipliers commute with conjugation
+by addition and composition. The cited polynomial density on
+compact $[0,1]$ and the supremum-to-operator norm bound give
+this also for $\sqrt{r(1-r)}$. Hence $U\bar v=\overline{Uv}$
+first for $v\in RH$ by its formula, then by density in the
+gradient norm (the resolvent theorem gives form-norm density).
+
+\emph{3. Heat limit.}
+If $f\in H$ gives the stated test functional, then
+$\ell(v)=F(\bar v)$ is a bounded conjugate-linear functional
+on $\mathcal D_g$ extending $v\mapsto\langle f,v\rangle_H$
+from the complex tests. Moreover
+\[
+ \ell(v)=\int_\Sigma (J_gF)\overline{Uv}\,d\mu_g
+       =\langle J_gF,Uv\rangle_H .
+\]
+Apply Lemma~\ref{st:fd154-2:heat-agreement} with the inclusion
+$V\to\mathcal D_g$ of step~1, which pulls the inner product
+back to $q$, and the form-norm dense complex test subspace.
+Its isometry agrees with $U$ on $RH$ by the common formula,
+hence everywhere. For $0<a<b<\infty$ the normalized truncated
+integrals of the semigroup in Definition~\ref{st:heat-a:heat-def}
+are Bochner integrals in $H$ and equal $g_{a,b}(R)f\in V$
+by Lemma~\ref{st:fd154-2:truncated-heat} for this contraction.
+The agreement lemma gives convergence in $H$ to $J_g F$ by
+the last display.
+\end{proof}
+
+\begin{lemma}[The spatial gradient dual and divergence testing]
+\label{st:improve2B:fixed:dual}
+On a smooth Hausdorff second-countable Riemannian three-manifold
+$(\Sigma,g)$ without boundary with volume $\mu_g$, suppose
+$\|v\|_6\le K\|dv\|_2$ on compact smooth real tests.
+Let $\dot H^{-1}_g=\mathcal D_g^*$ be the continuous complex linear
+dual of the gradient-norm completion, with norm $\|\cdot\|_{-1,g}$.
+Then for $V\in L^2(T\Sigma\otimes\mathbb C)$ and $G\in L^{6/5}(d\mu_g)$
+the divergence and multiplication test functionals satisfy
+\[
+ \|\operatorname{div} V\|_{-1,g}\le\|V\|_2,\qquad
+ \|G\|_{-1,g}\le K\|G\|_{6/5}.
+\]
+Each dual element $F$ has the slice realization
+$J_gF=(-\Delta_g)^{-1/2}F$ of
+Lemma~\ref{st:fm163-1:slice-half-power}, with
+$F(v)=\int J_gF L^{1/2}v\,d\mu_g$ and
+$\|J_gF\|_2=\|F\|_{-1,g}$.
+
+On a smooth Hausdorff second-countable sliced slab over a
+compact real interval with a time submersion, complete
+Riemannian three-dimensional leaves without boundary, the
+uniform scalar Sobolev bound above and smooth lapse $n\ge1/2$,
+let $(F_m)_{m\ge1}$ be slice duals
+with measurable compact-test pairings and
+$\sum_m\|J_{g(t)}F_m(t)\|_{L^2(d\mathcal M)}<\infty$.
+Then the series converges for a.e.\ $t$ in the slice dual. If
+its partial sums converge as distributions on the time
+interior with slice pairings integrated against $dt$, that
+distributional limit is the resulting dual field. Its
+realization is the $L^2(d\mathcal M)$ sum of the realizations.
+
+On a smooth product $[0,S]\times\mathbb R^3$, $0\le S<\infty$,
+with the same uniform slice Sobolev bound, smooth lapse,
+$\Lambda^{-1}I\le g(t)\le\Lambda I$ for a finite $\Lambda\ge1$
+and $1/2\le n\le1$, identify
+the leaf duals with the continuous dual of the Euclidean gradient
+completion. Let $Y=L^2_t\dot H^{-1}_{g(t)}$ consist of strongly
+measurable maps into that fixed dual, modulo $dt$-a.e.\ equality,
+with finite norm
+$\|F\|_Y=\bigl(\int_0^S\|F(t)\|_{-1,g(t)}^2\,dt\bigr)^{1/2}$.
+This is a Banach space, and the realization is a measurable
+field with
+\[
+ 2^{-1/2}\|F\|_Y\le\|J_{g(t)}F(t)\|_{L^2(d\mathcal M)}
+                   \le\|F\|_Y .
+\]
+Lebesgue measurable complex time multipliers of modulus at
+most one a.e.\ act contractively.
+Compact spacetime test pairings define a continuous injection
+of $Y$ into distributions on the time interior, with $nv$ in
+the slice pairing for testing relative to $d\mathcal M$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fm163-1:slice-half-power} (slice isometry),
+\ref{st:improve2B:measurable-dual} (joint measurability),
+\ref{st:xb-021:borel-representative} (time scalars);
+Remark~\ref{st:improve2B:fixed:background}(1)--(3),(5)
+(Riesz, product integration, limits, H\"older and separability).}
+\begin{proof}
+\emph{1. Slice functionals.}
+The complex Sobolev bound with the same $K$ follows from
+Lemma~\ref{st:fm163-1:slice-half-power}. On tests define
+the divergence functional by
+$-\int V\cdot dv\,d\mu_g$. The integrations are finite by
+\[
+ \left|\int V\cdot dv\,d\mu_g\right|\le\|V\|_2\|dv\|_2,\qquad
+ \left|\int Gv\,d\mu_g\right|\le\|G\|_{6/5}\|v\|_6
+                                   \le K\|G\|_{6/5}\|dv\|_2 .
+\]
+The extensions are unique by completion. The half-power
+statement is Lemma~\ref{st:fm163-1:slice-half-power} on this leaf.
+
+\emph{2. Series on a slab.}
+Apply Lemma~\ref{st:improve2B:measurable-dual} with one
+point of mass one to each $F_m$, using the stated geometric,
+Sobolev and pairing hypotheses. Choose jointly measurable
+versions $G_m$ of the realizations, valid on one common
+full-measure time set. In a countable cover by product
+charts split into disjoint Borel pieces, integrate the
+nonnegative $|G_m|^2$ times the slice density first in
+$dx$, then in $dt$. Both measures are $\sigma$-finite,
+so item~2 gives measurable slice squared norms and, using
+$n\ge1/2$ and the isometry,
+\[
+ \sum_m\big\|\|F_m(t)\|_{-1,g(t)}\big\|_{L^2(dt)}
+ \le\sqrt2\sum_m\|G_m\|_{L^2(d\mathcal M)}<\infty .
+\]
+Use zero on any exceptional times. For either sequence
+$f_m=\|F_m(t)\|_{-1,g(t)}$ on time or $f_m=|G_m|$ on
+spacetime, monotone convergence of the squared finite sums
+and the $L^2$ triangle inequality give
+\[
+ \Big\|\sum_{m>N} f_m\Big\|_2\le\sum_{m>N}\|f_m\|_2
+ \qquad(N\ge0).
+\]
+Thus the slice dual series converges absolutely for a.e.\ $t$
+by completeness, and the pointwise series $\sum_m G_m$
+converges absolutely a.e.\ to a measurable version $G$ of
+the spacetime $L^2$ sum. The majorant $\sum_m |G_m|$ belongs
+to slice $L^2$ for a.e.\ $t$ by the same chart integration
+and lower lapse bound. On these slices the series converges
+to $G(t)$ in $L^2$ by dominated convergence of squared errors
+with majorant $(\sum_m|G_m|)^2$. By linear isometry this is
+the realization of the dual sum. For each interior compact
+smooth test $v$, the measurable partial pairings converge
+a.e.\ and are bounded by
+$\|dv(t)\|_{2,t}\sum_m\|F_m(t)\|_{-1,g(t)}$. This is integrable
+by Cauchy--Schwarz, since the compact first jet has finite
+squared integral against $dt\,d\mu_t$. Dominated convergence
+proves the asserted distributional identification. For a
+zero-length interval all these a.e.\ assertions are vacuous.
+
+\emph{3. Fixed dual on a normal product.}
+In the normal chart put $\rho_t=\sqrt{\det g(t)}$.
+Its eigenvalue bounds give
+$\Lambda^{-3/2}\le\rho_t\le\Lambda^{3/2}$ and
+\[
+ \Lambda^{-5/4}\|\partial_x v\|_{2,dx}
+ \le\|dv\|_{2,t}\le
+ \Lambda^{5/4}\|\partial_x v\|_{2,dx}.
+\]
+Consequently both the completions and the duals can be
+identified as vector spaces with uniformly equivalent norms.
+The dual comparison has the same factors by taking the
+supremum of the absolute pairing divided by the gradient norm.
+The Euclidean completion embeds as the closed gradient
+subspace of $L^2(dx;\mathbb C^3)$, separable by item~5
+for Borel Lebesgue measure. Its dual is complete and separable
+by the onto conjugate-linear Riesz isometry in item~1.
+By second countability of the completion and density of tests
+we can take a countable dense family of nonzero compact smooth
+tests (take one in each nonempty basic open set). The slice
+norm is the supremum of $|F(t)(v)|/\|dv\|_{2,t}$ over this
+family by continuity away from zero. Each numerator is
+measurable by evaluation, and each denominator is positive
+and continuous in time by smoothness and compact support.
+The norm is equivalent to that of the Bochner $L^2$ of the
+fixed dual, giving completeness by item~2. For a time multiplier
+take a Borel version by Lemma~\ref{st:xb-021:borel-representative}
+on the interval with Borel Lebesgue measure and second-countable
+target $\mathbb C$. Multiplication preserves strong measurability
+by simple approximation of both factors and is contractive by
+the a.e.\ modulus bound in the slice norm formula.
+
+For a compact spacetime test $v$, its restriction as a map
+into the fixed gradient completion is continuous by smoothness
+on a compact support. Its pairing with the strongly measurable
+dual map is measurable and satisfies
+\[
+ \left|\int F(t)(v(t,\cdot))\,dt\right|
+       \le\|F\|_Y\|dv\|_{L^2(dt\,d\mu_t)} .
+\]
+The right side is bounded by the first-jet supremum on the
+test support times a constant for that compact set. Pairing
+with products of an interior time test and a spatial test
+from the countable dense family gives scalar time pairings
+which are locally integrable by the same Cauchy--Schwarz
+bound. If the distribution vanishes, each pairing integrates
+to zero against all real compact smooth time tests. Item~2
+on the $\sigma$-compact open time interval, with target
+$\mathbb C$ over $\mathbb R$, makes them zero a.e.\ on a common
+full-measure set. By density $F(t)=0$ there. To test using $d\mathcal M$
+replace $v$ by $nv$, and for separation again divide by the
+positive smooth $n$. The measurable-pairing hypothesis of
+Lemma~\ref{st:improve2B:measurable-dual} is now verified.
+The smooth boundaryless leaves are complete since the metric
+comparison bounds their length distances below and above by
+$\Lambda^{\mp1/2}$ times Euclidean distance. Apply the lemma
+with one point of mass one and the given uniform Sobolev bound.
+Integrate the slice isometry with the two bounds on $n$ to
+get the displayed norm comparison. When $S=0$ both spaces
+on the slab are zero.
+\end{proof}
+
+\begin{definition}[Band bounds on a framed normal product]
+\label{st:fm163-1:bands}
+Take a smooth normal product $[0,S]\times\mathbb R^3$, with
+$0\le S\le1$, spatial metric $g(t)$, positive lapse $n$, smooth
+spatial orthonormal frame $e_1,e_2,e_3$ and two real jointly
+smooth phases $u_{\sigma,\omega}$, $\sigma\in\{-1,1\}$,
+$\omega\in\mathbb S^2$. Set $d\mathcal M=n\,dt\,d\mu_t$,
+$d=(e_i)_i$ and $d^2=(e_ie_j)_{i,j}$, taking Euclidean array
+lengths. Use an arbitrary given smooth nonnegative
+$\psi\colon[0,\infty)\to[0,1]$ supported in $[1/2,2]$ with
+$\sum_{p\in\mathbb Z}\psi(2^{-p}\lambda)=1$ for $\lambda>0$.
+For Borel $f$ with $\lambda^2f\in L^2(d\xi)$, let
+$f_p=\psi(2^{-p}\lambda)f$, $b_p=\|\lambda^2f_p\|_{L^2(d\xi)}$,
+and $f_{\rm lo}=\varphi_\psi(\lambda)f$, where
+\[
+ \varphi_\psi(0)=1,\qquad
+ \varphi_\psi(\lambda)=\sum_{p<0}\psi(2^{-p}\lambda)
+ \quad(\lambda>0).
+\]
+The low cutoff is Borel with values in $[0,1]$ and support
+in $[0,1]$. The coefficient $f_{-1}$ remains a homogeneous
+band. Use the pointwise first and second kernels of
+Definition~\ref{st:low:pieces} for the low block, whether or
+not the low position integral exists. For each band use
+the annular integral
+\[
+ S_\sigma f_p=\int_{\mathbb R^3}
+       e^{i\lambda u_{\sigma,\xi/\lambda}}f_p(\xi)\,d\xi .
+\]
+Here $\lambda=|\xi|$, $d\xi$ is Lebesgue measure and the
+integrand at zero is zero. The $L^2$ and $L^1$ integrability
+of each $f_p$ follow from \eqref{st:low:fp-ap} and finite
+annular volume. For $K\ge1$, the band bounds with constant
+$K$ mean the following estimates for both signs, all $p$ and
+all such $f$. The displayed arrays belong to the indicated
+spaces, with spacetime $L^4$ using $d\mathcal M$, and the
+mixed norm using $dt$ and $d\mu_t$.
+\[
+ \begin{array}{c|cc}
+     &\|d S_\sigma f_p\|_4 & \|d^2 S_\sigma f_p\|_4\\ \hline
+ p\ge0 & \le K2^{-p/2}b_p & \le K2^{p/2}b_p\\
+ p<0   & \le K2^{-p/4}b_p & \le K2^{p/4}b_p
+ \end{array}
+ \qquad
+ \|d S_\sigma f_p\|_{L^2_tL^7}\le K2^{p/14}b_p\quad(p<0).
+\]
+\end{definition}
+\uses{Definitions~\ref{st:low:pieces} (cutoffs and kernels) and
+\ref{st:improve2B:pieces} (one such partition);
+Lemma~\ref{st:low:partition} (low coefficient for the fixed cutoffs).}
+\begin{proof}
+For $\lambda>0$ the sum defining $\varphi_\psi$ is a countable
+sum of nonnegative Borel functions, bounded by one by the
+partition condition. For $\lambda>1$ and $p<0$ one has
+$2^{-p}\lambda>2$, so every term is zero. At zero its assigned
+value is one. Thus $\psi$ and $\varphi_\psi$ meet both Borel
+support conditions in Definition~\ref{st:low:pieces}. Its
+pointwise low formulas apply to the jointly smooth phase and
+the smooth slice-tangent frame on the normal product. For
+$S=0$ the same formulas apply on the single slice. The
+particular $\psi$ of Definition~\ref{st:improve2B:pieces} is
+an instance. Lemma~\ref{st:low:partition}(b), for these cutoffs
+and the given weighted datum, identifies the negative-band
+cutoff with $\theta(2\lambda)$ for $\lambda>0$. Both values
+are one at zero. A measurable time restriction of any
+band bound follows by integrating the nonnegative norm
+integrand over the restricted time set, using a Borel
+representative modulo time-null sets.
+\end{proof}

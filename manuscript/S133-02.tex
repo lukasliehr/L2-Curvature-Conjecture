@@ -1,0 +1,447 @@
+\subsection{The exterior operator in normal coordinates}
+\label{repair:lapse:exterior-section}
+
+\begin{remark}[Background results for the exterior estimates]
+\label{st:lapse:fixed-exterior:background}
+\begin{enumerate}
+\item[(1)] The finite-product and composition derivative formulas, the
+segment formula and compact-support integration by parts are those
+of Lemma~\ref{st:fm133-1:calculus}. On its open domain, for
+$C^k$ maps and a coordinate word of length $j\le k$, use
+Lemma~\ref{st:xb-031:commuting-partials} over $\mathbb R$,
+also for the underlying real spaces of complex targets.
+It identifies the word with $D^j$ evaluated on the ordered
+coordinate vectors and permits sorting by coordinate, with
+order zero giving the map itself. In a product each assignment
+of positions to factors retains their order at each factor.
+For two factors the coefficient after grouping is
+$\binom{\gamma}{\nu}=\prod_i\binom{\gamma_i}{\nu_i}$.
+For a composition at positive order use the blocks in order of
+increasing maximal position, each read in increasing order.
+For each resulting evaluation of a continuous multilinear map
+$T$ on a finite tuple $(v_b)_b$, use
+$\|T[(v_b)_b]\|\le\|T\|\prod_b\|v_b\|$ by
+\mathlib{ContinuousMultilinearMap.le_opNorm}.
+
+For real differentiation on subsets of normed spaces, including
+slab charts, \mathlib{ContDiffOn.comp} gives $A\circ F$ of
+class $C^k$ on $D$ when $F$ is $C^k$ there, $F(D)\subset W$
+and $A$ is $C^k$ on $W$. Two real or two complex $C^k$ scalars
+on $D$ have $C^k$ product by \mathlib{ContDiffOn.mul}. The
+$C^k$ condition on $D$ follows from that on $D\cap U$ for
+open neighbourhoods $U$ covering $D$ by
+\mathlib{contDiffOn_of_locally_contDiffOn}.
+
+For $v:\mathbb R\to\mathbb R$ with derivative $v'(s)$ at $s$,
+\mathlib{HasDerivAt.pow} gives the derivative of $v^m$ at $s$ as
+$m\,v(s)^{m-1}v'(s)$ for $m\in\mathbb N_0$, with natural subtraction
+in the exponent. For $m=0$ the expression is zero.
+\mathlib{Real.hasDerivAt_exp} and \mathlib{Complex.hasDerivAt_exp}
+give derivative $\exp z$ at $z$ over $\mathbb R$ and $\mathbb C$,
+respectively. For $v:\mathbb R\to\mathbb R$ with derivative $v'(s)$,
+\mathlib{HasDerivAt.exp} gives $(\exp\circ v)'(s)=\exp(v(s))v'(s)$.
+For $v:\mathbb R\to\mathbb C$ with real-parameter derivative $v'(s)$,
+\mathlib{HasDerivAt.cexp} with scalar field $\mathbb R$ gives
+$(\exp\circ v)'(s)=\exp(v(s))v'(s)$ with complex multiplication.
+In particular for a differentiable real phase $\Phi$, take its
+restriction to a coordinate line. By \mathlib{HasDerivAt.hasFDerivAt}
+its real differential sends $h$ to $h\partial_j\Phi$ at the
+point in question. Compose with \mathlib{Complex.ofRealCLM} by
+\mathlib{ContinuousLinearMap.hasFDerivAt} and \mathlib{HasFDerivAt.comp} and evaluate at
+$1$ by \mathlib{HasFDerivAt.hasDerivAt}. Then multiply by $i$ using
+\mathlib{HasDerivAt.const_mul} with scalar field $\mathbb R$ to
+obtain the derivative $i\partial_j\Phi$. Thus the complex
+exponential has coordinate derivative $i(\partial_j\Phi)e^{i\Phi}$.
+
+\item[(2)] Let $X,Y$ be measurable spaces with measures $\mu,\nu$.
+Every $\sigma$-finite measure used below is $s$-finite by
+\mathlib{MeasureTheory.instSFiniteOfSigmaFinite}.
+For $F:X\times Y\to[0,\infty]$ a.e.\ measurable for $\mu\otimes\nu$,
+\mathlib{MeasureTheory.lintegral_prod} gives the first equality
+below when $\nu$ is $s$-finite.
+\mathlib{MeasureTheory.lintegral_prod_symm} gives the equality
+between the first and last expressions when both measures are
+$s$-finite.
+\[
+ \int F\,d(\mu\otimes\nu)
+ =\int_X\left(\int_Y F(x,y)\,d\nu(y)\right)d\mu(x)
+ =\int_Y\left(\int_X F(x,y)\,d\mu(x)\right)d\nu(y).
+\]
+Product measurability implies a.e.\ measurability by
+\mathlib{Measurable.aemeasurable}. With product measurability,
+the inner integral over $Y$ is measurable for $s$-finite $\nu$ by\\
+\mathlib{Measurable.lintegral_prod_right'}.
+The inner integral over $X$ is measurable for $s$-finite $\mu$ by\\
+\mathlib{Measurable.lintegral_prod_left'}.
+On a countable discrete index set with counting measure,
+singletons form a countable cover by finite-measure sets.
+The nonnegative integral is the sum by
+\mathlib{MeasureTheory.lintegral_count}.
+
+Let $E$ be a real normed space, using the underlying real space
+for complex values. When both measures are $s$-finite and
+$G:X\times Y\to E$ is Bochner integrable for $\mu\otimes\nu$,
+both orders of the displayed identity for $G$ and Bochner integrals
+are \mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm}, respectively. The
+sections are integrable for a.e.\ outer parameter by\\
+\mathlib{MeasureTheory.Integrable.prod_right_ae} and, in reverse order,\\
+\mathlib{MeasureTheory.Integrable.prod_left_ae}.
+For globally strongly measurable $G$, the respective section-integral
+maps are strongly measurable by\\
+\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_right'}
+and\\
+\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_left'},
+with $s$-finiteness of the inner measure in each case.
+In particular Borel complex kernels are strongly measurable,
+and strongly measurable complex section integrals are Borel,
+by \mathlib{stronglyMeasurable_iff_measurable} for the
+second-countable Borel norm topology on $\mathbb C$.
+The integral of a nonintegrable section is zero by
+\mathlib{MeasureTheory.integral_undef}.
+For integrable complex $f$ on $X$ and $g$ on $Y$ with both
+measures $s$-finite, the product integral of $f(x)g(y)$ equals
+$(\int f\,d\mu)(\int g\,d\nu)$ by
+\mathlib{MeasureTheory.integral_prod_mul}. Complex conjugation
+commutes with integration by \mathlib{integral_conj}.
+
+On a measure space $(Z,\tau)$, let $G_n,G:Z\to E$ and let
+$b:Z\to\mathbb R$ be integrable. Assume that for each $n\in\mathbb N$,
+$G_n$ is a.e.\ strongly measurable and $\|G_n\|\le b$ $\tau$-a.e.
+Assume $G_n(z)\to G(z)$ in norm for $\tau$-a.e.\ $z$. Then
+$\int G_n\,d\tau\to\int G\,d\tau$ by\\
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+The applications of Bochner integration here have complete targets.
+If $E$ is complete, $L^2(Z,\tau;E)$ is complete by
+\mathlib{MeasureTheory.Lp.instCompleteSpace} with exponent $2\ge1$.
+On a real interval with its Borel structure, every continuous
+map into a normed space is strongly measurable by
+\mathlib{Continuous.stronglyMeasurable}, since the interval is
+second countable and the target metrizable.
+
+\item[(3)] Let $(X,\mu),(Y,\nu)$ be $\sigma$-finite measure spaces.
+For a product-measurable complex representative of
+$K\in L^2(\mu\otimes\nu)$, the integral operator
+$T_K:L^2(Y,\nu;\mathbb C)\to L^2(X,\mu;\mathbb C)$ has norm at most
+$\|K\|_2$ by Theorem~\ref{sc:operator:hs}(i).
+For a product-measurable complex kernel whose absolute row and
+column integrals are bounded a.e.\ in $X,Y$ by finite $P,Q\ge0$,
+respectively, Theorem~\ref{sc:operator:schur} with both weights
+one gives $\|T_K\|\le\sqrt{PQ}$. Both theorems use the
+$L^2(X,\mu;\mathbb C)$ class of the absolutely convergent row integrals,
+with zero assigned on the exceptional set.
+
+\item[(4)] Give $\mathbb R^3$ its Euclidean norm and Borel volume.
+For every $x\in\mathbb R^3$ and $R\in\mathbb R$,\\
+\mathlib{EuclideanSpace.volume_ball_fin_three} gives
+\[
+ |B(x,R)|=\operatorname{ofReal}(R)^3
+                  \operatorname{ofReal}(4\pi/3)
+ \quad\text{in }[0,\infty].
+\]
+Here $\operatorname{ofReal}$ is the nonnegative embedding, zero
+on negative inputs. For $R>0$ the real volume is $4\pi R^3/3$
+by \mathlib{ENNReal.toReal_pow}, \mathlib{ENNReal.toReal_mul}
+and \mathlib{ENNReal.toReal_ofReal}, since $R$ and $4\pi/3$ are
+nonnegative.
+Take $d\omega$ to be the area for the induced Euclidean metric
+on the embedded unit sphere, from Proposition~\ref{sc:coarea:volume}(v).
+For a nonnegative Borel $F$ on $\mathbb R^3$,
+Proposition~\ref{sc:coarea:polar} gives $d\xi=\lambda^2\,d\lambda\,d\omega$
+for $\xi=\lambda\omega$, $\lambda>0$, in either integration order,
+with both inner integrals Borel in the remaining variable.
+It gives the equality of complex integrals for Borel $F$ with
+$\int |F|\,d\xi<\infty$, using zero for an inner integral
+on the null set of nonintegrable sections.
+The volume dilation $x=Rz$, $R>0$, has factor $R^3$ by item (19).
+
+\item[(5)] For a real symmetric positive definite $3$ by $3$ matrix $G$,
+\mathlib{Matrix.isHermitian_iff_isSymm} gives the Hermitian
+condition over $\mathbb R$. Apply \mathlib{Matrix.IsHermitian.eigenvectorBasis} to get an
+orthonormal basis $(w_j)_{j\in\operatorname{Fin}(3)}$ in the Euclidean
+norm. With the eigenvalues $\lambda_j$ of that Hermitian matrix,
+\mathlib{Matrix.IsHermitian.mulVec_eigenvectorBasis} gives
+$Gw_j=\lambda_j w_j$ for each $j$.
+\mathlib{Matrix.IsHermitian.det_eq_prod_eigenvalues} gives
+$\det G=\prod_j\lambda_j$. In entries the formula of
+\mathlib{Matrix.det_apply} is
+$\det G=\sum_\sigma\operatorname{sgn}(\sigma)\prod_i G_{\sigma(i),i}$
+over the six permutations of $\operatorname{Fin}(3)$.
+\mathlib{Matrix.IsHermitian.posDef_iff_eigenvalues_pos} says that
+$G$ is positive definite exactly when every $\lambda_j>0$.
+The positive symmetric matrix square root and inverse square root
+are smooth on the positive cone by
+Lemma~\ref{st:fm096-1:matrix-roots} with $j=3$.
+
+\item[(6)] The smooth nondecreasing function
+$\theta(s)=\mathrm{smoothTransition}(s-1)$ takes values in $[0,1]$,
+is zero on $(-\infty,1]$ and is one on $[2,\infty)$.
+This is proved in Lemma~\ref{st:xb-133:shifted-cutoff}.
+
+\item[(9)] On a measure space $(X,\mu)$, write $e_s(f)$ for
+\mathlib{MeasureTheory.eLpNorm} with exponent $s$ and measure $\mu$.
+For $p,q,r\in[1,\infty]$ satisfying $1/p+1/q=1/r$ with $1/\infty=0$,
+and a.e.\ strongly measurable real or complex scalar functions
+$f,g$ over the same field,
+\mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm} gives
+$e_r(fg)\le e_p(f)e_q(g)$ in $[0,\infty]$.
+Here \mathlib{ENNReal.HolderTriple.of} supplies the exponent
+triple at $(p,q,(p^{-1}+q^{-1})^{-1})$ and scalar multiplication
+is multiplication in the field.
+The estimate in ordinary $L^p$ norms, with the product belonging
+to $L^r$, is Lemma~\ref{st:xb-009:holder}(a).
+For null-measurable $A$ take a measurable $B\supset A$
+equal to $A$ almost everywhere by
+\par\noindent\mathlib{MeasureTheory.NullMeasurableSet.exists_measurable_superset_ae_eq}.
+\par Then $\mu(B)=\mu(A)$ by \mathlib{MeasureTheory.measure_congr}.
+For $1\le p<\infty$ the extended norm of $\mathbf1_B$ is
+$\mu(B)^{1/p}$ by \mathlib{MeasureTheory.eLpNorm_indicator_const}
+with constant one, and for $\mu(B)<\infty$ the function is
+in $L^p$ by \mathlib{MeasureTheory.memLp_indicator_const}.
+The indicators agree almost everywhere. Transfer both statements
+by \mathlib{MeasureTheory.eLpNorm_congr_ae} and
+\mathlib{MeasureTheory.MemLp.ae_eq}.
+In particular if $I$ is a Lebesgue interval of length $S<\infty$
+and $w\in L^2(I)$, the constant one for the restricted measure
+has $L^2$ norm $S^{1/2}$. The case $p=q=2$, $r=1$ for $w$ and
+that constant gives $\|w\|_1\le S^{1/2}\|w\|_2$, including $S=0$.
+
+\item[(13)]
+On $L^2(\mathbb R;E)$ for a real or complex Banach space $E$,
+$\|f(\cdot-h)-f\|_2\to0$ as $h\to0$.
+Indeed Lemma~\ref{st:pin-haar:translations} with $m=1$, $p=2$
+and target $E$ gives norm continuity of the class of
+$t\mapsto f(t-h)$ by taking the parameter $-h$.
+Its value at $h=0$ is the original class.
+
+\item[(19)] Translations and positive dilations, including of integrable
+complex functions, have the factor $R^d$ for $x=b+Rz$, $R>0$,
+by Lemma~\ref{st:xb-009:lebesgue-substitution}.
+
+A finite-dimensional real or complex normed-space-valued function
+measurable for the completion of a Borel measure has an a.e.\ equal
+Borel representative by Lemma~\ref{st:fm004-1:product-volume},
+using the separability and completeness of the target.
+For scalar Bochner $L^p$ classes on a Borel space use the
+measurable version in Definition~\ref{st:operator-a:conventions}(3).
+
+\item[(22)] Let $E$ be a finite-dimensional real Euclidean space
+with its Borel structure and Lebesgue measure. The volume is
+additive Haar by \mathlib{instIsAddHaarMeasureVolume}.
+For real $r>\dim_{\mathbb R}E$, the real power
+$z\mapsto(1+\|z\|)^{-r}$ is integrable by
+\mathlib{integrable_one_add_norm}.
+For $f,g:E\to\mathbb C$ and fixed $v\in E$, put
+$\partial_v f(x)=D_{\mathbb R}f(x)[v]$ and use mathlib's
+Fr\'echet derivative, with the zero convention of
+\mathlib{fderiv_zero_of_not_differentiableAt}.
+Assume $f$ is real differentiable on the topological support of $g$
+and $g$ on the topological support of $f$. If
+$(\partial_v f)g$, $f\partial_v g$ and $fg$ are Bochner integrable,
+then $\int f\partial_vg=-\int(\partial_v f)g$, by the complex-valued
+case of\\
+{\small\mathlib{integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable}}.
+\end{enumerate}
+\end{remark}
+\uses{The cited text statements and mathlib declarations are named
+in each item.}
+
+\begin{lemma}[Shifted smooth transition]
+\label{st:xb-133:shifted-cutoff}
+The real-valued function $\theta:\mathbb R\to\mathbb R$ given by
+$\theta(s)=\mathrm{smoothTransition}(s-1)$ is $C^\infty$ and
+nondecreasing. Its values lie in $[0,1]$. It is zero for $s\le1$
+and one for $s\ge2$.
+\end{lemma}
+\uses{\mathlib{Real.smoothTransition.contDiff} and
+\mathlib{Real.smoothTransition.monotone} (regularity and order).\\
+\mathlib{Real.smoothTransition.nonneg} and
+\mathlib{Real.smoothTransition.le_one} (range).\\
+\mathlib{Real.smoothTransition.zero_of_nonpos} and
+\mathlib{Real.smoothTransition.one_of_one_le} (endpoints).\\
+\mathlib{contDiff_id}, \mathlib{contDiff_const}, \mathlib{ContDiff.sub}
+and \mathlib{ContDiff.comp} (translation and composition).}
+\begin{proof}
+Use \mathlib{ContDiff.sub} on the smooth identity and constant one
+to get $s\mapsto s-1$ of class $C^\infty$. Compose with
+\mathlib{Real.smoothTransition.contDiff} at order $\infty$ by
+\mathlib{ContDiff.comp}. If $s\le t$, then $s-1\le t-1$ and
+monotonicity of the unshifted profile gives $\theta(s)\le\theta(t)$.
+The nonnegativity and upper bound one hold at the argument $s-1$
+by the two range lemmas named above. For $s\le1$ the argument
+satisfies $s-1\le0$, and for $s\ge2$ it satisfies $1\le s-1$.
+Apply the zero and one lemmas, respectively.
+\end{proof}
+
+\begin{lemma}[Euclidean derivative and integration rules]
+\label{st:fm133-1:calculus}
+Let $U\subseteq\mathbb R^d$ be open, with $d,k\in\mathbb N_0$.
+For a word $w=(i_0,\ldots,i_{j-1})$ in the coordinate indices
+$\operatorname{Fin}(d)$ put $\partial_w=\partial_{i_0}\cdots
+\partial_{i_{j-1}}$, with the empty word acting as the identity.
+For $m\in\mathbb N_0$ and $f_a\in C^k(U;\mathbb K)$,
+$a\in\operatorname{Fin}(m)$, with $\mathbb K=\mathbb R$ or $\mathbb C$,
+and $j\le k$, one has
+\[
+ \partial_w\prod_{a\in\operatorname{Fin}(m)} f_a
+   =\sum_{\sigma:\operatorname{Fin}(j)\to\operatorname{Fin}(m)}
+           \prod_{a\in\operatorname{Fin}(m)}\partial_{w|_{\sigma^{-1}(a)}}f_a .
+\]
+The restriction of a word uses the increasing order of its retained
+positions. An empty product is one and an empty sum is zero.
+For two factors $f,g$ and the word with $\gamma_i$ entries of
+coordinate $i$ arranged in increasing coordinate order, this reads
+\[
+ \partial^\gamma(fg)=
+ \sum_{\nu\le\gamma}\left(\prod_i\binom{\gamma_i}{\nu_i}\right)
+ (\partial^\nu f)(\partial^{\gamma-\nu}g).
+\]
+
+Let $F:U\to W$ and $A:W\to E$ be $C^k$, with $W$ open in a
+finite-dimensional real normed space $Z$, and $E$ a finite-dimensional
+real normed space. For $x\in U$, $1\le j\le k$ and
+$v:\operatorname{Fin}(j)\to\mathbb R^d$, one has
+\[
+ D^j(A\circ F)(x)[v]
+ =\sum_{\pi:\operatorname{OrderedFinpartition}(j)}
+ D^{\ell}A(F(x))
+ \bigl[b\mapsto D^{s_b}F(x)[v\circ e_b]\bigr].
+\]
+Here $\ell$ is the number of blocks of $\pi$, and the $b$-th block,
+$b\in\operatorname{Fin}(\ell)$, has size $s_b$ and increasing
+embedding $e_b:\operatorname{Fin}(s_b)\to\operatorname{Fin}(j)$.
+Blocks are in increasing order of their maximal positions. The
+derivatives $D^j$ are the iterated real Fr\'echet derivatives.
+
+If $f:U\to E$ is $C^1$ and the closed segment from $x$ to $y$
+lies in $U$, then
+\[
+f(y)-f(x)=\int_0^1 Df(x+s(y-x))[y-x]\,ds
+\]
+as a Bochner integral. For $f\in C^1(U;\mathbb C)$ and
+$B\in C_c^1(U;\mathbb C)$ and a coordinate $i$, one has
+$\int_U (\partial_i f)B\,dx=-\int_U f\partial_i B\,dx$.
+\end{lemma}
+\uses{\mathlib{HasDerivAt.mul} (directional product rule);
+\mathlib{Finset.card_powersetCard} (subsets of a given size);
+\mathlib{IsOpen.contDiffOn_iff}, \mathlib{iteratedFDeriv_comp},
+\mathlib{FormalMultilinearSeries.taylorComp} and
+\mathlib{FormalMultilinearSeries.compAlongOrderedFinpartition_apply}
+(ordered composition);
+Lemma~\ref{st:fm028-1:interval} (segment and interval integrals);
+\mathlib{MeasureTheory.integral_prod} (Fubini).}
+\begin{proof}
+For order zero the only assignment is the empty map, even if $m=0$.
+For a nonempty word there are no assignments when $m=0$, and the
+derivative of the constant one is zero. For $m>0$ the two-factor
+rule on each real coordinate line gives the first derivative of the
+product by induction on $m$. Starting with the last position of the
+word and prepending positions in reverse order, differentiate each
+product from the shorter word. In each summand the new position
+joins exactly one factor and appears before its existing positions.
+Deleting that position recovers the shorter assignment and the factor
+hit by the derivative. This gives the formula by induction on $j$.
+For two factors, fix the count $\nu_i$ going to $f$ for each
+coordinate $i$. There are $\binom{\gamma_i}{\nu_i}$ choices of those
+positions in the coordinate-$i$ group by
+\mathlib{Finset.card_powersetCard}. Their complements go to $g$.
+The groups are disjoint, so a tuple of these choices is in bijection
+with the assignments with the required counts. Since the retained
+words are ordered by coordinate, each such assignment produces
+$(\partial^\nu f)(\partial^{\gamma-\nu}g)$.
+
+For the composition, openness gives $C^k$ at $x$ and at $F(x)$,
+using total extensions of the locally defined maps by arbitrary
+values off their open domains and \mathlib{IsOpen.contDiffOn_iff}.
+The composition agrees with the local map on $U$ because $F(U)\subset W$.
+Apply \mathlib{iteratedFDeriv_comp} with scalar field $\mathbb R$,
+inner map $F$, outer map $A$ and $j\le k$. Expanding
+\mathlib{FormalMultilinearSeries.taylorComp} at order $j$ gives the
+finite sum over $\operatorname{OrderedFinpartition}(j)$.
+Evaluating each summand on $v$ by
+\mathlib{FormalMultilinearSeries.compAlongOrderedFinpartition_apply}
+feeds the inner $s_b$-linear map the tuple $v\circ e_b$ and the outer
+$\ell$-linear map their outputs in block order. The Taylor coefficients
+here are the iterated derivatives, giving precisely the stated sum.
+
+For the segment, apply Lemma~\ref{st:fm028-1:interval} on the open
+neighbourhood $U$ of the segment. This includes $x=y$ since then
+the integrand is zero. For integration by parts extend $fB$ by zero
+from $U$. Its support is contained in the compact support of $B$ in $U$.
+Every point off $U$ thus has a neighbourhood where the extension
+vanishes, so the extension is $C^1$ and compactly supported. Its
+coordinate derivative is integrable and equals
+$(\partial_i f)B+f\partial_i B$ on $U$. Integrate the derivative on
+each coordinate line between endpoints outside a fixed ball containing
+the support, using Lemma~\ref{st:fm028-1:interval} for the resulting
+$C^1$ function on the closed interval. The result on each line is zero.
+Lebesgue measure in split Euclidean coordinates is a product of
+$\sigma$-finite measures, and the derivative is continuous with compact
+support. Apply \mathlib{MeasureTheory.integral_prod} to it to obtain
+the asserted identity.
+\end{proof}
+
+\begin{lemma}[Lower semicontinuity of the essential bound]
+\label{st:fm133-1:essential-limit}
+For measurable sections $v_n,v$ of a finite-rank metric bundle over
+a $\sigma$-finite measure space, $v_n\to v$ in $L^2$ implies
+$\|v\|_\infty\le\liminf_n\|v_n\|_\infty$ in $[0,\infty]$.
+\end{lemma}
+\uses{\mathlib{MeasureTheory.lintegral_tsum} (nonnegative series).}
+\begin{proof}
+If the lower limit is infinite the inequality is automatic.
+Otherwise choose an increasing subsequence $n_j$ with essential
+norms converging to the lower limit and $\|v_{n_j}-v\|_2^2\le2^{-j}$.
+The integral of $\sum_j|v_{n_j}-v|^2$ is at most $\sum_j2^{-j}$,
+so the terms tend to zero outside a null set. Outside the union
+with the null sets for $|v_{n_j}|\le\|v_{n_j}\|_\infty$,
+take limits using continuity of the fibre norm. This bounds $|v|$
+a.e. by the lower limit.
+\end{proof}
+
+\begin{lemma}[Four integrations in one coordinate]
+\label{st:foundation-caps:coordinate-decay}
+Let $d\ge1$ be real, $\Psi:\mathbb R^3\to\mathbb R$ smooth,
+and $\partial$ differentiation in one fixed coordinate.
+Suppose pointwise
+\[
+ |\partial\Psi|\ge d/4,\qquad
+ |\partial^j\Psi|\le2d\quad(1\le j\le5).
+\]
+For a smooth complex $B$ with $\partial^j B\in L^1(dx)$
+for $0\le j\le4$, one has with an absolute constant
+\[
+ \left|\int e^{i\Psi}B\,dx\right|
+ \le C d^{-4}\sum_{j=0}^4\|\partial^j B\|_1 .
+\]
+\end{lemma}
+\uses{Remark~\ref{st:lapse:fixed-exterior:background}(1),(22)
+(product rule, complex exponential and directional integration
+by parts for Lebesgue measure),
+\mathlib{ContDiffOn.inv} (smooth reciprocal),
+\mathlib{Complex.norm_exp_ofReal_mul_I} (unit modulus).}
+\begin{proof}
+Put $z=\partial\Psi/d$ and $w=z^{-1}$. Then $|w|\le4$.
+Differentiating $zw=1$ gives, for $1\le j\le4$,
+\[
+ \partial^j w
+   =-w\sum_{b=1}^j\binom jb(\partial^b z)(\partial^{j-b}w).
+\]
+Since $|\partial^b z|\le2$, induction bounds these derivatives
+by absolute constants. Thus $q=w/(id)$ satisfies
+$|\partial^j q|\le C/d$ for $0\le j\le4$ and
+$q\,\partial e^{i\Psi}=e^{i\Psi}$.
+
+Let $B_0=B$ and $B_{a+1}=-\partial(q B_a)$ for $0\le a<4$.
+The product rule, using at most $j+1$ derivatives of $q$, gives
+\[
+ \sum_{j=0}^{3-a}\|\partial^j B_{a+1}\|_1
+ \le (C/d)\sum_{j=0}^{4-a}\|\partial^j B_a\|_1 .
+\]
+In each step put $f=e^{i\Psi}$, $g=qB_a$. Both are smooth.
+The three products $fg,(\partial f)g,f\partial g$ are integrable
+because $q$ is bounded, $(\partial f)g=fB_a$ and
+$f\partial g=-fB_{a+1}$. Item (22) therefore gives
+$\int fB_a=\int fB_{a+1}$ on the whole space.
+Iterating the norm bound and using $|f|=1$ proves the claim.
+\end{proof}

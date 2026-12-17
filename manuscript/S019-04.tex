@@ -1,0 +1,554 @@
+\subsection{Recovering one larger chart from a Euclidean limit}
+\label{sc:harmonic:improvement}
+
+\begin{lemma}[Pointwise bounds for continuous Euclidean fields]
+\label{st:fd019-3:continuous-bound}
+Let $U\subset\mathbb R^3$ be open, let $E$ be a finite-dimensional
+real Euclidean space and let $f:U\to E$ be continuous. If
+$\|f\|_{L^\infty(U)}\le m<\infty$ for $m\ge0$, with the Lebesgue
+essential supremum, then $|f(x)|\le m$ for every $x\in U$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm011-1:radial-tail} (Euclidean ball volume).}
+\begin{proof}
+If $|f(x)|>m$, set $t=(|f(x)|+m)/2>m$. By continuity and
+openness of $U$, there is $b>0$ with $B(x,b)\subset U$ and
+$|f|>t$ throughout $B(x,b)$. Lemma~\ref{st:fm011-1:radial-tail}
+with $d=3,c=x,a=b$ gives Lebesgue volume $4\pi b^3/3>0$,
+contradicting the essential bound by $m$.
+\end{proof}
+
+\begin{lemma}[Cutoff coefficient for the harmonic equation]
+\label{st:fd019-3:coefficient}
+There is a numerical $A\ge1$ such that for every smooth symmetric
+$g:B_4\to\mathbb R^{3\times3}$ with
+$\beta=\|g-I\|_{H^2(B_4)}+\|g-I\|_{L^\infty(B_4)}\le1/4$,
+the metric is positive definite and there is a smooth symmetric
+$q:\mathbb R^3\to\mathbb R^{3\times3}$ with $q-I$ compactly
+supported in $B_{15/4}$, $q=\sqrt{\det g}\,g^{-1}$ on $B_{7/2}$, and
+\[
+ \|q-I\|_\infty+\|q-I\|_{H^2(\mathbb R^3)}
+ +\|Dq\|_3+\|Dq\|_6+\|Dg\|_{L^6(B_{15/4})}\le A\beta .
+\]
+Use Lebesgue ordered-array norms from
+Definition~\ref{st:harmonic-b:notation}(4).
+\end{lemma}
+\uses{Lemmas~\ref{st:harmonic-a:cutoff} (two cutoffs),
+\ref{st:fd019-3:continuous-bound} (pointwise bounds),
+\ref{st:fm019-1:matrix-estimates} (operator bound),
+\ref{st:fm010-1:holder} (products),
+\ref{st:fm019-4:weak-smooth} (weak derivatives);
+Theorem~\ref{sc:fourier:sobolev-three}(a) (cutoff gradient);
+Remark~\ref{st:harmonic-a:background}(\ref{st:harmonic-a:bg-compact},
+\ref{st:harmonic-a:bg-integration}) (compactness and ball volume);
+Remark~\ref{st:harmonic-b:background}(B6),(B9),(B10)
+(segment, chain and product rules, spectrum);
+\mathlib{Real.contDiffAt_sqrt} (nonzero arguments);
+\mathlib{Matrix.nonsing_inv_apply} (adjugate formula);
+\mathlib{IsCompact.bddAbove_image} (derivative bounds).}
+\begin{proof}
+Lemma~\ref{st:fm019-4:weak-smooth} identifies the classical
+arrays of $g-I$ on $B_4$ with the weak ones. The continuous
+bound lemma gives $|g-I|\le\beta\le1/4$ pointwise.
+Let $K$ be the closed radius-$1/4$ ball about $I$ in the
+finite-dimensional space of symmetric matrices with Frobenius
+norm. It is compact by item~\ref{st:harmonic-a:bg-compact}.
+For $G\in K$, $|G-I|_{\rm op}\le|G-I|\le1/4$, so
+$v^TGv\ge(3/4)|v|^2$. By (B10) the determinants on $K$ are positive.
+The determinant and cofactors are finite polynomials, so the
+adjugate formula with $\det G$ a unit in $\mathbb R$ and
+\mathlib{Real.contDiffAt_sqrt} at $\det G>0$ make
+$S(G)=\sqrt{\det G}\,G^{-1}$ smooth on the open set $\det G>0$.
+The continuous operator norms of the first two derivatives of
+$S$ on $K$ are bounded by \mathlib{IsCompact.bddAbove_image}.
+The segment from $I$ to $g(x)$ lies in $K$. Use (B6) on this
+segment with the full first derivative bound and $S(I)=I$.
+For the spatial derivatives use (B9), in particular
+\[
+ \partial_{ik}(S\circ g)
+ =D^2S(g)[\partial_i g,\partial_k g]+DS(g)[\partial_{ik}g].
+\]
+Taking the Euclidean norms over the ordered indices gives
+\[
+ |S(g)-I|\le C|g-I|,\qquad
+ |D(S\circ g)|\le C|Dg|,\qquad
+ |D^2(S\circ g)|\le C(|D^2g|+|Dg|^2).
+\]
+Take a cutoff $\chi$ for radii $15/4,4$, then a cutoff $\theta$
+for radii $7/2,15/4$, both centred at zero.
+Apply Theorem~\ref{sc:fourier:sobolev-three}(a) to the smooth
+compact zero extension of $\chi Dg$ to get
+$\|Dg\|_{L^6(B_{15/4})}\le
+ S_3(\|D^2g\|_2+\|D\chi\|_\infty\|Dg\|_2)$, with right norms on $B_4$.
+Set $q=I+\theta(S(g)-I)$ on $B_4$, extending the perturbation
+by zero. It is smooth, symmetric and agrees with $S(g)$ on $B_{7/2}$.
+With $V=|B_{15/4}|=(4\pi/3)(15/4)^3$, apply H\"older to the
+continuous lengths on this ball. For $p=2,3,4,6$ this gives
+$\|Dg\|_p\le V^{1/p-1/6}\|Dg\|_6$ and
+$\|g-I\|_p\le V^{1/p}\beta$ there. The cutoff product rule gives
+\[
+ \begin{aligned}
+ \|q-I\|_\infty+\|q-I\|_2&\le C\beta,\\
+ \|Dq\|_p&\le C(\|g-I\|_{L^p(B_{15/4})}+\|Dg\|_{L^p(B_{15/4})})
+ \le C\beta \quad(p=2,3,6),\\
+ \|D^2q\|_2&\le C(\beta+\|Dg\|_{L^4(B_{15/4})}^2)\le C\beta .
+ \end{aligned}
+\]
+All fields in the global norms are smooth with compact support,
+so Lemma~\ref{st:fm019-4:weak-smooth} applies on $\mathbb R^3$.
+Enlarge a numerical $A$ to bound the stated sum.
+\end{proof}
+
+\begin{lemma}[One more derivative of the global correction]
+\label{st:fd019-3:correction-estimate}
+There are numerical $\delta>0$ and $C>0$ with the following
+property. Let $q:\mathbb R^3\to\mathbb R^{3\times3}$ be smooth
+symmetric with $q-I$ smooth compactly supported, and set
+\[
+ \gamma=\|q-I\|_{H^2(\mathbb R^3)}+\|q-I\|_\infty+\|Dq\|_3+\|Dq\|_6 .
+\]
+If $\gamma\le\delta$, there is a smooth
+$\psi:\mathbb R^3\to\mathbb R^3$ with
+$\partial_a(q^{ab}(\delta_b^c+\partial_b\psi^c))=0$ for every $c$,
+and
+\[
+ \|\psi\|_\infty+\|D\psi\|_\infty+
+ \|D\psi\|_{H^2(\mathbb R^3)}+\|D^2\psi\|_6\le C\gamma .
+\]
+Use Definition~\ref{st:harmonic-b:notation}(4) for all these norms.
+\end{lemma}
+\uses{Definitions~\ref{st:elliptic:coefficients},
+\ref{st:elliptic:conventions}(2),(3),(6) (smallness, $H^1$, $X$, tests);
+Lemmas~\ref{st:harmonic-a:smooth-correction} (smooth solve and uniqueness),
+\ref{st:fm019-4:weak-smooth} (weak arrays),
+\ref{st:fourier:test-separation} (pointwise equation),
+\ref{st:fd019-3:continuous-bound} (continuous representatives),
+\ref{st:xb-019:local-integration-by-parts} (classical and weak equations),
+\ref{st:fm010-1:holder} (products); Proposition~\ref{sc:elliptic:X}(2),(3)
+(continuous representative and homogeneous estimates);
+Remark~\ref{st:harmonic-b:background}(B9) (product rule and mixed partials).}
+\begin{proof}
+Require first $\gamma\le\min(1,\epsilon_0)$. By hypothesis
+$A=q-I\in C^\infty_c(\mathbb R^3;\mathbb R^{3\times3})$
+is symmetric. The classical arrays here represent the weak
+ones by Lemma~\ref{st:fm019-4:weak-smooth}. Thus $DA=Dq$ and
+$e(q)=\|A\|_\infty+\|DA\|_3\le\gamma\le\epsilon_0$.
+For each $c=1,2,3$ set $G=-Ae_c\in C^\infty_c(\mathbb R^3;\mathbb R^3)$.
+Projection onto this column retains a subset of the squared entries, so
+\[
+ \|G\|_2+\|DG\|_2
+ \le\sqrt2\bigl(\|A\|_2^2+\|DA\|_2^2\bigr)^{1/2}
+ \le\sqrt2\gamma .
+\]
+Apply Lemma~\ref{st:harmonic-a:smooth-correction} to $q,G$.
+Let $\psi^c$ be the smooth representative of its real solution,
+with $\|\psi^c\|_X\le2\sqrt2\gamma$. The smooth flux and its
+divergence are locally integrable. Local integration by parts
+and the test identity give zero pairing of
+$\partial_i(q^{il}\partial_l\psi^c-G_i)$ with each compactly
+supported smooth test. Test separation on $\mathbb R^3$ makes it
+zero a.e. Apply Lemma~\ref{st:fd019-3:continuous-bound} with
+$m=0$ to this continuous divergence to obtain zero everywhere.
+Adding the constant $\delta^{ic}$ to the flux does not change
+its divergence, giving the equation in the statement.
+For the three smooth solutions, the $X$ bounds and
+Proposition~\ref{sc:elliptic:X}(2),(3) give
+\[
+ \|\psi\|_\infty+\|D\psi\|_2+\|D^2\psi\|_2\le C\gamma .
+\]
+The same smooth-solution lemma gives $\partial_k\psi^c\in X$,
+so $T=\|D^3\psi\|_2$ is finite. Applying the proposition to
+these nine derivatives gives $\|D^2\psi\|_6\le CT$ and
+$\|D\psi\|_\infty\le C(\gamma+T)$. The latter uses
+$\sqrt{uv}\le(u+v)/2$. The smooth and continuous $X$
+representatives agree by the same zero bound on their difference.
+Applying H\"older to the
+two factors of $|D^2\psi|^2$ in $L^2,L^6$ gives
+$\|D^2\psi\|_3\le\|D^2\psi\|_2^{1/2}\|D^2\psi\|_6^{1/2}
+ \le C(\gamma+T)$.
+Differentiate the pointwise equation in direction $k$.
+Use (B9) to commute $\partial_k$ with $\partial_i$ on the
+smooth flux and with $\partial_l$ on $\psi^c$. The product rule gives
+\[
+ \partial_i(q^{il}\partial_l\partial_k\psi^c)=\partial_iF_i,\qquad
+ F_i=-(\partial_kq^{il})(\delta_l^c+\partial_l\psi^c).
+\]
+Here $F$ is smooth with compact support since $Dq$ is.
+The product rule and H\"older on the measurable array lengths give
+\[
+ \begin{aligned}
+ \|F\|_2+\|DF\|_2
+ &\le C(\|Dq\|_2+\|D^2q\|_2)(1+\|D\psi\|_\infty)
+       +C\|Dq\|_6\|D^2\psi\|_3\\
+ &\le C\gamma(1+\gamma+T).
+ \end{aligned}
+\]
+Local integration by parts against each real compactly supported
+smooth test gives the test identity for $\partial_k\psi^c$.
+Apply Lemma~\ref{st:harmonic-a:smooth-correction} again with
+the same $q$ and this $F\in C^\infty_c(\mathbb R^3;\mathbb R^3)$.
+Since $\partial_k\psi^c\in X\subset\dot H^1$, uniqueness gives
+$\|D^2\partial_k\psi^c\|_2\le2(\|F\|_2+\|DF\|_2)$.
+Summing over $k,c$ bounds $T$ by $C_*\gamma(1+\gamma+T)$
+with a numerical $C_*>0$.
+Choose $\delta=\min(1,\epsilon_0,(2C_*)^{-1})$ and absorb
+$C_*\gamma T\le T/2$. This gives $T\le4C_*\gamma$ and all
+the claimed bounds.
+\end{proof}
+
+\begin{lemma}[Image of a perturbation of the identity]
+\label{st:fd019-3:near-identity}
+Let $\psi:\mathbb R^3\to\mathbb R^3$ be smooth with
+$\sup|\psi|=m<\infty$ and $\sup|D\psi|_{\rm op}\le1/2$.
+For $z=\mathrm{id}+\psi$, the restriction to $B_3$ is a smooth
+diffeomorphism onto its open image, and
+$|z(x)-z(x')|\ge |x-x'|/2$ on $B_3$. For every $0<\rho<3$
+with $m\le3-\rho$, its image contains $B_\rho$.
+\end{lemma}
+\uses{Remark~\ref{st:harmonic-b:background}(B6) (segment estimate and contraction);
+Lemma~\ref{st:fm019-1:matrix-estimates} (invertibility);
+Lemma~\ref{st:xb-010:smooth-local-inverse} (local diffeomorphism).}
+\begin{proof}
+The segment estimate on $\mathbb R^3$ gives
+$|\psi(x)-\psi(x')|\le |x-x'|/2$, and the reverse triangle
+inequality gives the asserted lower bound. The matrix lemma
+with $E=D\psi$ gives invertibility of $Dz$. Apply the local
+inverse lemma at each point of the open ball, intersecting its
+source neighbourhood with $B_3$ and restricting its image
+accordingly. These images are open and the inverses agree by
+injectivity of $z|_{B_3}$, yielding its smooth inverse.
+For $w\in B_\rho$, set $P(x)=w-\psi(x)$ on the nonempty
+complete metric space $\mathbb R^3$. Since
+$|P(x)-P(x')|=|\psi(x)-\psi(x')|\le |x-x'|/2$ and $0\le1/2<1$,
+use (B6) to take the point $x$ from
+\mathlib{ContractingWith.fixedPoint}. By
+\mathlib{ContractingWith.fixedPoint_isFixedPt}
+we have $x=P(x)$, hence $z(x)=w$ and
+$|x|\le |w|+m<\rho+m\le3$.
+\end{proof}
+
+\begin{lemma}[Conjugation by an inverse Jacobian]
+\label{st:fd019-3:jacobian-conjugation}
+For each $L,K\ge1$ there is $C(L,K)>0$ with the following
+property. Let $U\subset B_L$ be open, let $Y:U\to\mathbb R^3$
+be smooth with $J=DY$ pointwise invertible, put $A=J^{-1}$,
+and assume
+\[
+ \sup_U|J|_{\rm op}+\sup_U|A|_{\rm op}
+   +\|DJ\|_{L^6(U)}+\|D^2J\|_{L^2(U)}\le K .
+\]
+For a smooth $E:U\to\mathbb R^{3\times3}$ with
+$m=\|E\|_\infty+\|DE\|_6+\|D^2E\|_2<\infty$,
+put $V=A^TEA$. Then
+$\|V\|_\infty+\|DV\|_6+\|D^2V\|_2\le C(L,K)m$,
+with norms on $U$ as in Definition~\ref{st:harmonic-b:notation}(4).
+\end{lemma}
+\uses{Lemmas~\ref{st:xb-019:inverse-derivative} (inverse derivative)
+and \ref{st:fm010-1:holder} (products);
+Remark~\ref{st:harmonic-b:background}(B9) (product rule);
+\mathlib{Matrix.nonsing_inv_apply} (smooth inverse matrix).}
+\begin{proof}
+The empty domain gives zero norms. Otherwise $0<|U|\le |B_L|$.
+The determinant of $J$ is nonzero, hence a unit over $\mathbb R$.
+The adjugate formula gives smoothness of $A$ since its entries
+are polynomials divided by the nonzero determinant.
+Differentiating $AJ=I$ in directions $i,k=1,2,3$ gives
+\[
+ A_i=-AJ_iA,\qquad
+ A_{ik}=AJ_kAJ_iA+AJ_iAJ_kA-AJ_{ik}A .
+\]
+Hence $|DA|\le C(K)|DJ|$ and
+$|D^2A|\le C(K)(|D^2J|+|DJ|^2)$, by the array product bounds
+from Cauchy--Schwarz on the contracted indices. Finite-volume
+H\"older places $DJ$ and $DA$ in $L^3,L^4$ and $DA$ in $L^6$,
+with bounds depending on $L,K$. Its $L^4$ bound gives
+$\||DJ|^2\|_2=\|DJ\|_4^2$, hence $\|D^2A\|_2\le C(L,K)$.
+The product rule, assigning the two derivative indices to the
+three factors of $A^TEA$, gives
+\[
+ \begin{aligned}
+ |V|&\le C(K)|E|,\qquad
+ |DV|\le C(K)(|DE|+|DA|\,|E|),\\
+ |D^2V|&\le C(K)\bigl(|D^2E|+|DA|\,|DE|
+                     +( |D^2A|+|DA|^2)|E|\bigr).
+ \end{aligned}
+\]
+For the last line use respectively $L^2$, $L^3\cdot L^6$,
+$L^2\cdot L^\infty$ and $L^4\cdot L^4\cdot L^\infty$.
+The first derivative uses $L^6\cdot L^\infty$ and $L^6$.
+All the factors are measurable and have the indicated finite
+norms by the hypotheses and the bounds just proved.
+\end{proof}
+
+\begin{lemma}[Metric error in changed Euclidean coordinates]
+\label{st:fd019-3:metric-change}
+For each $L,K\ge1$ there is $C(L,K)>0$ with the following
+property. Let $U\subset B_L$ be open, $Y:U\to\mathbb R^3$ smooth
+with $J=DY$ invertible everywhere and $A=J^{-1}$, and let
+$D\subset U$ be open with $Y|_D$ a diffeomorphism onto an open set.
+Assume $\sup_U|J|_{\rm op}+\sup_U|A|_{\rm op}
++\|DJ\|_{L^6(U)}+\|D^2J\|_{L^2(U)}\le K$.
+Let $g:U\to\mathbb R^{3\times3}$ be smooth,
+$E=g-J^TJ$, and $m=\|E\|_\infty+\|DE\|_6+\|D^2E\|_2<\infty$
+on $U$. For $Z=(Y|_D)^{-1}$ put $h=(DZ)^T(g\circ Z)DZ$ on $Y(D)$.
+Then, in the norms of Definition~\ref{st:harmonic-b:notation}(4),
+\[
+ \|h-I\|_{L^\infty(Y(D))}+\|h-I\|_{H^2(Y(D))}\le C(L,K)m .
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:fd019-3:jacobian-conjugation} (conjugation);
+Lemmas~\ref{st:fm010-1:holder} (products),
+\ref{st:xb-019:local-integration-by-parts} (weak derivatives) and
+\ref{st:fd019-3:continuous-bound} (pointwise bound);
+Remark~\ref{st:harmonic-b:background}(B9),(B13)
+(chain rule and substitution).}
+\begin{proof}
+From $Z\circ Y=\mathrm{id}$ on $D$ we get $DZ\circ Y=A$.
+Put $H=h-I$ and $V=A^TEA$ on $U$. Since $A^TJ^TJA=I$,
+\[
+ H\circ Y=V,\qquad
+ (DH\circ Y)J=DV,\qquad
+ (D^2H\circ Y)[J,J]=D^2V-(DH\circ Y)D^2Y
+ \quad\text{on }D.
+\]
+Use $A$ in each derivative slot to solve these identities.
+The conjugation lemma applies on $U$ to the given $Y,g-J^TJ$.
+It bounds $V$ in $L^\infty$, $DV$ in $L^6$, and $D^2V$ in
+$L^2$ by $C(L,K)m$. The first two bounds give $L^2$ bounds on $D$
+using $|D|\le |B_L|$ (if $D$ is empty the result holds).
+For the second derivative the remaining term has $L^2(D)$ norm at
+most $C(K)\|DV\|_{L^6(U)}\|DJ\|_{L^3(U)}$ by H\"older,
+and $\|DJ\|_{L^3(U)}\le |B_L|^{1/6}K$.
+Thus the three composed arrays have $L^2(D)$ norms bounded by
+$C(L,K)m$. The six-term determinant formula gives
+$|\det J|\le6K^3$. For each of $F=H,DH,D^2H$, apply (B13)
+to the smooth diffeomorphism $Y|_D$, the open source $D$
+and the nonnegative Borel function $|F|^2$. The integrals are
+nonnegative extended integrals, and the bound gives finiteness:
+\[
+ \int_{Y(D)} |F|^2
+   =\int_D |F\circ Y|^2|\det J|\le6K^3\int_D |F\circ Y|^2.
+\]
+Local integration by parts gives the weak derivatives.
+The continuous bound lemma makes the essential bound for $V$
+pointwise on $U$, so $H\circ Y=V$ and surjectivity give the
+$L^\infty$ bound. This gives the stated sum estimate.
+\end{proof}
+
+\begin{lemma}[Harmonic correction of a metric close to $I$ in $H^2$]\label{sc:harmonic:small-H2-correction}
+There is a numerical $C>0$ with the following property.
+Use the Lebesgue and array norms of
+Definition~\ref{st:harmonic-b:notation} and the Euclidean balls
+$B_t=B(0,t)\subset\mathbb R^3$ for $t>0$. Let
+$(g_j:B_4\to\mathbb R^{3\times3})_{j\in\mathbb N}$ be smooth
+symmetric fields with $g_j-I\in H^2(B_4)\cap L^\infty(B_4)$.
+Assume
+\[
+ \beta_j=\|g_j-I\|_{H^2(B_4)}+\|g_j-I\|_{L^\infty(B_4)}\longrightarrow0 .
+\]
+There are $j_0\in\mathbb N$, a function
+$\rho\mapsto j_\rho$ from $(0,3)$ to $\{j\in\mathbb N:j\ge j_0\}$,
+and smooth maps $\psi_j:\mathbb R^3\to\mathbb R^3$ for $j\ge j_0$
+such that
+$g_j$ is positive definite on $B_4$ and, with
+$z_j(x)=x+\psi_j(x)$, the following properties hold.
+\begin{enumerate}
+\item $\partial_a(\sqrt{\det g_j}\,(g_j^{-1})^{ab}\partial_b z_j^c)=0$
+on $B_3$ for $c=1,2,3$, so the components of $z_j$ are
+$g_j$-harmonic there.
+\item $\|\psi_j\|_{L^\infty(\mathbb R^3)}
++\|D\psi_j\|_{L^\infty(\mathbb R^3)}+\|D\psi_j\|_{H^2(B_3)}
+\le C\beta_j$.
+\item The restriction of $z_j$ to $B_3$ is a smooth
+diffeomorphism onto its open image and
+$|z_j(x)-z_j(x')|\ge |x-x'|/2$ for all $x,x'\in B_3$.
+For each $0<\rho<3$, $B_\rho\subset z_j(B_3)$ for every
+$j\ge j_\rho$.
+\item Define $Y_j:z_j(B_3)\to B_3$ to be the inverse of this
+restriction, and $h_j=(DY_j)^T(g_j\circ Y_j)DY_j$ on $z_j(B_3)$.
+For every $0<\rho<3$, the norms on $B_\rho$ are finite for
+$j\ge j_\rho$ and
+$\|h_j-I\|_{H^2(B_\rho)}+\|h_j-I\|_{L^\infty(B_\rho)}\to0$.
+\end{enumerate}
+\end{lemma}
+\uses{Lemmas~\ref{st:fd019-3:coefficient} (coefficient and gradient),
+\ref{st:fd019-3:correction-estimate} (global correction),
+\ref{st:fd019-3:near-identity} (chart image),
+\ref{st:fd019-3:continuous-bound} (pointwise bound),
+\ref{st:fd019-3:metric-change} (metric error) and
+\ref{st:fm010-1:holder} (finite-volume norm comparison).}
+\begin{proof}
+Take $A,\delta,C_{\rm est}$ from the first two lemmas and put
+$C_0=A C_{\rm est}$, the constant in (2). Pass to a tail with
+$\beta_j\le1/4$ and $A\beta_j\le\delta$.
+The coefficient lemma gives $g_j>0$, $q_j=S(g_j)$ on $B_{7/2}$,
+$\gamma_j\le A\beta_j$ and $\|Dg_j\|_{L^6(B_3)}\le A\beta_j$.
+The correction lemma gives (1) on $B_3$ and (2) by restriction.
+Take $j_0$ large enough that the continuous bound lemma
+gives $\sup|D\psi_j|\le C_0\beta_j\le1/2$ for all $j\ge j_0$.
+For each $0<\rho<3$, take the least index $j_\rho\ge j_0$
+such that $C_0\beta_j\le3-\rho$ for every $j\ge j_\rho$.
+This set of indices is nonempty by convergence.
+The continuous bound and near-identity lemmas give (3).
+
+On $B_3$, $J_j=Dz_j=I+D\psi_j$ satisfies
+$\sup|J_j|_{\rm op}\le3/2$, $\sup|J_j^{-1}|_{\rm op}\le2$ and
+$\|DJ_j\|_6+\|D^2J_j\|_2\le C_0\beta_j$.
+Thus the four bounds sum to at most $4$. In the estimates
+for (4), $C$ denotes a numerical constant which may increase
+at each inequality.
+With $E_j=g_j-J_j^TJ_j$, the product rule gives
+\[
+ \begin{aligned}
+ \|E_j\|_\infty &\le \|g_j-I\|_\infty+C\|D\psi_j\|_\infty,\\
+ \|DE_j\|_6 &\le \|Dg_j\|_6+C\|DJ_j\|_6,\\
+ \|D^2E_j\|_2 &\le\|D^2g_j\|_2+C(\|D^2J_j\|_2+\|DJ_j\|_4^2).
+ \end{aligned}
+\]
+Here $J_j^TJ_j-I=(J_j-I)^TJ_j+(J_j-I)$ and
+$\|DJ_j\|_4\le |B_3|^{1/12}\|DJ_j\|_6$ by H\"older, so the sum of
+these three upper bounds is at most $C\beta_j$. Apply the metric
+change lemma with $L=3$, $K=4$ from the Jacobian
+bounds, $U=B_3$ and $D=z_j^{-1}(B_\rho)\cap B_3$ for $j\ge j_\rho$.
+The image is $B_\rho$ and the inverse is $Y_j|_{B_\rho}$ by (3),
+so the lemma bounds the sum in (4) by $C\beta_j$.
+\end{proof}
+
+\begin{definition}[Finite Euclidean chart approximation]
+\label{st:fm019-3:euclidean-data}
+Fix $0<\epsilon\le\epsilon_1$, $Q=e^\epsilon$ and $\lambda\ge1$.
+Let $(M_j,g_j,p_j)_{j\in\mathbb N}$ be pointed Riemannian
+three-manifolds. A finite Euclidean chart approximation at scale
+$\lambda$ consists of $s>0$, a finite set $A_*$ with $a_0\in A_*$,
+an index $j_*$, and $\psi\in C^\infty_c(B_s;\mathbb R)$ with
+$0\le\psi\le1$. For each $a\in A_*$ it includes a smooth
+diffeomorphism $h_a:B_{2s}\to h_a(B_{2s})\subset\mathbb R^3$
+onto an open set and, for $j\ge j_*$, a smooth diffeomorphism
+$F^j_a:B_{2s}\to F^j_a(B_{2s})\subset M_j$ onto an open set.
+Write $g^j_a=(F^j_a)^*g_j$ in Euclidean coordinates, and for
+a test $\varphi\in C^\infty_c(B_s)$ write $\varphi^j_a$ and
+$\varphi^0_a$ for $\varphi\circ(F^j_a)^{-1}$ and
+$\varphi\circ h_a^{-1}$ on the respective images of $B_s$, extended
+by zero. For vector-valued tests use this notation componentwise.
+The fields of the approximation are:
+\begin{enumerate}
+\item $F^j_{a_0}(0)=p_j$, $h_{a_0}(0)=0$ and $Q^{-1}I\le g^j_a\le QI$.
+The balls $\bar B_{g_j}(p_j,8\lambda)$ are compact for $j\ge j_*$.
+\item $g^j_a\to (Dh_a)^TDh_a$ uniformly and in $H^2(B_{2s})$.
+For every $a,b\in A_*$ the distances between their chart points
+are finite on a tail, and uniformly on $B_{2s}\times B_{2s}$,
+\[
+ d_{g_j}(F^j_a(w),F^j_b(w'))\longrightarrow |h_a(w)-h_b(w')| .
+\]
+\item $\sum_{a\in A_*}\psi^j_a\ge1$ on $\bar B_{g_j}(p_j,10\lambda)$,
+and $\sum_{a\in A_*}\psi^0_a\ge1$ on $\bar B_{10\lambda}$.
+For $a,b\in A_*$, every open $O$ with $\bar O\subset B_{2s}$, and
+each test $\varphi=\psi$ or $\varphi=(\psi h_b)^c$ with $c=1,2,3$,
+\[
+ \varphi^j_b\circ F^j_a\longrightarrow \varphi^0_b\circ h_a
+ \quad\text{in }C^2(\bar O)\text{ and }H^3(O).
+\]
+Here the array and derivative norms are those of
+Definition~\ref{st:harmonic-b:notation}.
+\end{enumerate}
+\end{definition}
+\uses{Definitions~\ref{st:harmonic-a:conventions}(1),(2)
+(pointed three-manifolds and length distance)
+and~\ref{st:harmonic-b:notation}(4) (Lebesgue array norms).}
+
+\begin{lemma}[Stability of a smooth quotient]
+\label{st:fd019-3:quotient}
+Let $U\subset\mathbb R^3$ be bounded and open, and let
+$n_j,n:U\to\mathbb R^3$ and $d_j,d:U\to\mathbb R$ be smooth,
+with finite $C^2(\bar U)$ and $H^3(U)$ norms of
+Definition~\ref{st:harmonic-b:notation}(4). Suppose
+$n_j\to n$ and $d_j\to d$ in both norms and $d\ge1$ on $U$.
+On a tail $d_j\ge3/4$ on $U$, and $n_j/d_j\to n/d$
+in both of these norms.
+\end{lemma}
+\uses{Lemma~\ref{st:fm010-1:holder} (finite products);
+Lemma~\ref{st:xb-019:local-integration-by-parts} (weak derivatives);
+Remark~\ref{st:harmonic-b:background}(B9) (product rule and symmetry);
+\mathlib{ContDiffAt.inv} (smooth reciprocal).}
+\begin{proof}
+For $U=\varnothing$ both errors are zero. Otherwise require
+$\sup_U|d_j-d|\le1/4$ on a tail. Then $d_j\ge3/4$ on $U$,
+and by continuity of the extensions the same holds on $\bar U$.
+For a denominator $d$ with $d\ge3/4$, its reciprocal
+derivatives for $i,k,l=1,2,3$ are
+\[
+ \begin{aligned}
+ (d^{-1})_i&=-d_i/d^2,\qquad
+ (d^{-1})_{ik}=2d_i d_k/d^3-d_{ik}/d^2,\\
+ (d^{-1})_{ikl}&=-6d_i d_k d_l/d^4
+ +2(d_{ik}d_l+d_{il}d_k+d_{kl}d_i)/d^3-d_{ikl}/d^2 .
+ \end{aligned}
+\]
+The reciprocal is smooth on $U$ by \mathlib{ContDiffAt.inv}
+at each point, since $d$ is smooth and never vanishes.
+The formulas follow by differentiating $d\,d^{-1}=1$ there,
+using the product rule and mixed partial symmetry in (B9).
+Through order two they extend continuously to $\bar U$ by
+the lower bound, without differentiating at boundary points.
+For each reciprocal power, uniform convergence follows first from
+$|d_j^{-1}-d^{-1}|\le (4/3)^2|d_j-d|$ and then from the
+difference-of-powers identity with bounded factors.
+The terms through order two converge uniformly by these
+bounds. At order three the only term involving $D^3d_j$ has a
+uniformly convergent bounded coefficient. For such products use
+\[
+ \|A_jB_j-AB\|_2\le\|A_j\|_\infty\|B_j-B\|_2+
+                       \|A_j-A\|_\infty\|B\|_2 .
+\]
+This follows by adding and subtracting $A_jB$ and using
+H\"older. Uniformly convergent terms converge also in $L^2$
+since $|U|<\infty$. The product rule for $n_jd_j^{-1}$ gives
+derivatives through order two with uniformly convergent factors,
+and each third derivative term has either that form or exactly
+one third derivative with a bounded uniformly convergent factor.
+Applying the product estimate proves convergence of every
+third derivative in $L^2$. Local integration by parts
+identifies the resulting classical arrays with the weak ones.
+\end{proof}
+
+\begin{lemma}[Glued Euclidean coordinates on the approximation]
+\label{st:fd019-3:gluing}
+Let $0<\epsilon\le\epsilon_1$ and let
+$(M_j,g_j,p_j)_{j\in\mathbb N}$ be pointed Riemannian three-manifolds
+with finite Euclidean chart approximation data at scale $1$ as in
+Definition~\ref{st:fm019-3:euclidean-data}. Use $s,A_*,a_0,h_a,F_a^j,
+\psi_a^j,(\psi h_a)_a^j$ from those data. For $j\ge j_*$ put
+$\Sigma^j=\sum_a\psi_a^j$, $U_j=\{\Sigma^j>1/2\}$,
+$\widetilde X_j=(\sum_a(\psi h_a)_a^j)/\Sigma^j$ on $U_j$ and
+$X_j=\widetilde X_j-\widetilde X_j(p_j)$ there.
+For each $a\in A_*$ put $O_a=B_{3s/2}\cap h_a^{-1}(B_9)$.
+Then $U_j$ is open, contains $\bar B_{g_j}(p_j,10)$, and
+$X_j:U_j\to\mathbb R^3$ is smooth with $X_j(p_j)=0$.
+On a common tail $F_a^j(\bar O_a)\subset U_j$ for every $a$ and
+$Y_a^j=X_j\circ F_a^j$ converges to $h_a$ on $O_a$
+in $C^2(\bar O_a)$ and $H^3(O_a)$.
+\end{lemma}
+\uses{Definition~\ref{st:fm019-3:euclidean-data}(1),(3) (centres,
+cover and test convergence); Lemma~\ref{st:fd019-3:quotient}
+(quotient convergence); \mathlib{IsCompact.isClosed} (supports).}
+\begin{proof}
+The zero extensions of the tests are smooth: their supports
+lie in images of the compact support of $\psi$ under $F_a^j$
+or $h_a$, which are closed in the Hausdorff targets.
+The numerator and denominator are smooth finite sums, and
+data (3) gives the claimed inclusion and $\Sigma^j(p_j)\ge1$.
+Their composition with $F_a^j$ converges in both norms on $O_a$
+by (3), since $\bar O_a\subset\bar B_{3s/2}\subset B_{2s}$.
+The limit denominator is $d=\sum_b\psi_b^0\circ h_a$, with $d\ge1$
+on $\bar O_a$ since $h_a(\bar O_a)\subset\bar B_9$.
+At every $y\in\mathbb R^3$, $(\psi h_b)_b^0(y)=\psi_b^0(y)y$:
+on $h_b(B_s)$ use the inverse, and on its complement both
+terms vanish. Consequently the limiting numerator on $O_a$
+is $d\,h_a$. All limiting fields are smooth on $B_{2s}$, hence
+have bounded derivatives on $\bar O_a$ and finite stated norms,
+as do the composed numerator and denominator at finite $j$.
+The quotient lemma gives $\widetilde X_j\circ F_a^j\to h_a$
+and $F_a^j(\bar O_a)\subset U_j$ for large $j$. For $a=a_0$,
+$0\in O_{a_0}$ and data (1) implies $\widetilde X_j(p_j)\to0$.
+Subtracting this constant preserves both convergences since
+$|O_a|$ is finite. Take the maximum of the finitely many thresholds.
+\end{proof}

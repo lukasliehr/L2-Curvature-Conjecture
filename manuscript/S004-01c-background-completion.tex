@@ -1,0 +1,219 @@
+\begin{lemma}[Completion and extension]
+\label{st:fourier:background-completion}
+Fix $\mathbb K\in\{\mathbb R,\mathbb C\}$.
+\begin{enumerate}
+\item[(a)] For every normed $\mathbb K$-space $N$ there are a Banach
+$\mathbb K$-space $\overline N$ and a $\mathbb K$-linear isometry
+$\iota:N\to\overline N$ with dense range. If $N$ is equipped with
+a $\mathbb K$-inner product inducing its norm, $\overline N$ has a
+Hilbert inner product inducing its norm, with
+$\langle\iota u,\iota v\rangle_{\overline N}=\langle u,v\rangle_N$
+for all $u,v\in N$.
+\item[(b)] Let $X$ be a normed $\mathbb K$-space, $D\subset X$ a
+dense $\mathbb K$-linear subspace with the inherited norm, and $Y$
+a Banach $\mathbb K$-space. For every continuous $\mathbb K$-linear
+map $T:D\to Y$ there is exactly one continuous $\mathbb K$-linear
+map $\overline T:X\to Y$ with $\overline T|_D=T$. Their operator
+norms satisfy $\|\overline T\|=\|T\|$.
+\end{enumerate}
+\end{lemma}
+\uses{\mathlib{Mathlib.Analysis.Normed.Module.Completion}
+(linear isometry into the normed completion),
+\newline\mathlib{Mathlib.Analysis.InnerProductSpace.Completion}
+(Hilbert completion),
+\newline\mathlib{Mathlib.Analysis.Normed.Operator.Extend}
+(extension on a dense linear subspace), and
+\newline\mathlib{Mathlib.Analysis.Normed.Operator.Basic}
+(operator norm bounds).}
+\begin{proof}
+For (a) take $\overline N=\mathlib{UniformSpace.Completion}(N)$ for
+the norm uniformity. It is complete by
+\mathlib{UniformSpace.Completion.completeSpace}. The normed module
+completion over the normed field $\mathbb K$ equips $\overline N$
+with its normed $\mathbb K$-space structure. Take the canonical
+inclusion bundled as a linear isometry in that module. Its range is
+dense by \mathlib{UniformSpace.Completion.denseRange_coe}.
+If $N$ has the stated inner product, apply
+\mathlib{UniformSpace.Completion.innerProductSpace} with
+$\mathbb K=\mathbb R$ or $\mathbb C$. The inner product induces the
+completion norm and \mathlib{UniformSpace.Completion.inner_coe}
+gives the claimed equality, reversing both pairs of slots for the
+first-slot linear convention.
+
+For (b) let $e:D\to X$ be the linear inclusion. It has dense range
+by hypothesis and $\|ed\|_X=\|d\|_D$. The operator norm bound
+\mathlib{ContinuousLinearMap.le_opNorm} gives
+\[
+ C:=\|T\|\ge0,\qquad \|Td\|_Y\le C\|d\|_D=C\|ed\|_X
+ \quad(d\in D).
+\]
+Use \mathlib{LinearMap.extendOfNorm} on the underlying linear map
+of $T$ and $e$, with complete target $Y$, and use
+\mathlib{LinearMap.extendOfNorm_eq} with the displayed bound to get
+$\overline T(ed)=Td$ for all $d\in D$. Any continuous linear
+$G:X\to Y$ extending $T$ satisfies $G\circ e=T$, so
+\mathlib{LinearMap.extendOfNorm_unique} with the same bound gives
+$G=\overline T$. By \mathlib{LinearMap.opNorm_extendOfNorm_le}
+with $C=\|T\|$, we have $\|\overline T\|\le\|T\|$. In the reverse
+direction,
+\[
+ \|Td\|_Y=\|\overline T(ed)\|_Y
+ \le\|\overline T\|\|ed\|_X=\|\overline T\|\|d\|_D
+ \quad(d\in D).
+\]
+Since $\|\overline T\|\ge0$, apply
+\mathlib{ContinuousLinearMap.opNorm_le_bound} to this estimate to
+obtain $\|T\|\le\|\overline T\|$. These estimates include $\|T\|=0$.
+\end{proof}
+
+\begin{lemma}[Coordinate form of the endpoint Sobolev inequality]
+\label{st:fm004-1:coordinate-sobolev}
+Let $d\ge2$ and let $v:\mathbb R^d\to\mathbb R$ be $C^1$ with
+compact support. On Lebesgue measure,
+$\|v\|_{d/(d-1)}\le\prod_{j=1}^d\|\partial_jv\|_1^{1/d}$.
+\end{lemma}
+\uses{Background result~(\ref{st:fourier:bg-integration})(c),(d),(g)
+(Tonelli, H\"older and the fundamental theorem of calculus);
+Lemma~\ref{st:fm004-1:product-volume} (Borel coordinate volume);
+\mathlib{ENNReal.lintegral_prod_norm_pow_le} (finite-family H\"older).}
+\begin{proof}
+Use Borel volume in each coordinate block, and extended
+nonnegative integrals before finiteness is established. By
+Lemma~\ref{st:fm004-1:product-volume} the block splittings use
+product measures. Each factor is $\sigma$-finite by exhaustion
+by closed balls of finite volume. Thus
+(\ref{st:fourier:bg-integration})(c) permits successive integration
+in the individual coordinates of any nonnegative Borel integrand.
+Interchanging two adjacent integrations by Tonelli preserves the
+integral, so all coordinate permutations preserve volume. For $n\ge2$,
+write $x_{\widehat j}$ for $x\in\mathbb R^n$ with its $j$th coordinate
+omitted. For Borel $G_j:\mathbb R^{n-1}\to[0,\infty)$ of finite
+integral, the following inequality holds:
+\[
+ \int_{\mathbb R^n}\prod_{j=1}^n G_j(x_{\widehat j})^{1/(n-1)}\,dx
+ \le \prod_{j=1}^n
+       \left(\int_{\mathbb R^{n-1}}G_j\right)^{1/(n-1)}.
+\]
+For $n=2$ Tonelli factors the integral into $\int G_1\int G_2$.
+For $n\ge3$ define $H_j(x'_{\widehat j})=\int_{\mathbb R}G_j(x_{\widehat j})
+\,dx_n$ for $j<n$, where $x'=(x_1,\ldots,x_{n-1})$. The
+integrands are Borel since the coordinate projections are continuous.
+Tonelli gives measurable $H_j$ with $\int H_j=\int G_j<\infty$.
+Thus $H_j$ is finite off a measurable null set. Its pullback to
+$x'$ has measure zero by Tonelli with the indicator of the null
+set integrated first.
+Redefine $H_j$ to be zero on that null set of its domain.
+For almost every $x'$, apply \mathlib{ENNReal.lintegral_prod_norm_pow_le}
+in $x_n$ with $n-1$ weights all equal to $1/(n-1)$ and with the
+sections of $G_j$ as the factors. The weights sum to one, and
+the section integrals are $H_j(x'_{\widehat j})$. This bounds the
+inner integral by
+$\prod_{j<n}H_j(x'_{\widehat j})^{1/(n-1)}$, with the factor
+$G_n(x')^{1/(n-1)}$ outside. In $x'$, H\"older with exponents
+$n-1$ and $(n-1)/(n-2)$ bounds the full integral by
+\[
+ \left(\int G_n\right)^{1/(n-1)}
+ \left(\int_{\mathbb R^{n-1}}
+       \prod_{j<n}H_j(x'_{\widehat j})^{1/(n-2)}\,dx'
+ \right)^{(n-2)/(n-1)}.
+\]
+The second integral is finite by induction and is bounded by
+$\prod_{j<n}(\int H_j)^{1/(n-2)}$. Substituting these integrals
+proves the inequality in dimension $n$.
+
+For a scalar compactly supported $C^1$ function $v$ on $\mathbb R^d$,
+let $G_j(x_{\widehat j})=\int_{\mathbb R}|\partial_j v|\,dx_j$.
+The continuous derivatives are bounded and supported in the same
+compact set as $v$. Each section integral is finite by a bound
+on the length of the projection of that compact set. Tonelli gives
+Borel $G_j$ and $\int G_j=\|\partial_j v\|_1<\infty$. On each
+coordinate line, take a finite starting coordinate below both
+$x_j$ and the support of $v$. The fundamental theorem of calculus
+on that interval gives $|v(x)|\le G_j(x_{\widehat j})$.
+Multiplying the $d$ bounds with exponent $1/(d-1)$ and using the
+inequality just proved yields
+\[
+ \|v\|_{d/(d-1)}
+ \le\prod_{j=1}^d\|\partial_j v\|_1^{1/d}.
+\]
+
+\end{proof}
+
+\begin{lemma}[Homogeneous Sobolev inequality in finite dimension]
+\label{st:fourier:general-sobolev}
+Let $W$ be a real normed space of finite dimension $d\ge2$ with
+Borel additive Haar measure $\mu$, and let $F$ be a real Hilbert
+space. For $1\le p<d$ put $q=dp/(d-p)$ and $a=p(d-1)/(d-p)$.
+For every linear isomorphism $A:\mathbb R^d\to W$, set
+$c=\mu(A([-1/2,1/2]^d))\in(0,\infty)$. For every compactly supported $C^1$ function
+$u:W\to F$, with operator norm on $Du$, one has
+\[
+ \|u\|_{L^q(\mu)}\le a\|A\|c^{-1/d}\|Du\|_{L^p(\mu)} .
+\]
+For $W=\mathbb R^d$ with the Euclidean norm and Lebesgue measure,
+one can use $A=I$ and $c=1$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm004-1:coordinate-sobolev} (scalar endpoint);
+background results~(\ref{bg:001:3}) (Euclidean volume and topology)
+and~(\ref{st:fourier:bg-integration})(b),(d),(f),(g)
+(dominated convergence, H\"older, pushforward and calculus),\newline
+\mathlib{Mathlib.MeasureTheory.Measure.Haar.Unique} (Haar normalization)
+and \newline\mathlib{Mathlib.MeasureTheory.Measure.Lebesgue.Basic} (cube volume).}
+\begin{proof}
+For a scalar compactly supported $C^1$ function $v$ on $\mathbb R^d$,
+Lemma~\ref{st:fm004-1:coordinate-sobolev} gives
+$\|v\|_{d/(d-1)}\le\|Dv\|_1$, since each $|\partial_j v(x)|\le\|Dv(x)\|$
+by evaluation at a unit vector.
+
+For $u:\mathbb R^d\to F$, let $h_\epsilon=(\|u\|^2+\epsilon^2)^{1/2}
+-\epsilon$ for $\epsilon>0$. It is a nonnegative compactly supported
+$C^1$ scalar with $h_\epsilon\le\|u\|$. For each $z\in\mathbb R^d$,
+the chain rule and Cauchy--Schwarz give
+\[
+ |Dh_\epsilon(x)[z]|=
+ \frac{|\langle u(x),Du(x)[z]\rangle|}{(\|u(x)\|^2+\epsilon^2)^{1/2}}
+ \le\|Du(x)\||z| .
+\]
+When $p=1$, the scalar estimate gives $\|h_\epsilon\|_q\le\|Du\|_1$.
+When $p>1$, $a>1$. The map $t\mapsto(\max\{t,0\})^a$ has
+derivative $a t^{a-1}$ for $t>0$, zero for $t<0$, and zero
+at $0$ because the right difference quotient is $t^{a-1}\to0$.
+The derivative is continuous at zero by the same positive exponent.
+The chain rule gives the $C^1$ regularity of $v=h_\epsilon^a$. Use the scalar
+estimate, the derivative bound and H\"older with exponents $p/(p-1)$
+and $p$. Since $ad/(d-1)=q$ and $(a-1)p/(p-1)=q$, this gives
+\[
+ \|h_\epsilon\|_q^a
+ \le a\int h_\epsilon^{a-1}\|Du\|\,dx
+ \le a\|h_\epsilon\|_q^{a-1}\|Du\|_p .
+\]
+All norms are finite by compact support. When $\|h_\epsilon\|_q>0$,
+divide by its $(a-1)$st power. When $\|h_\epsilon\|_q=0$, the resulting
+bound holds directly. Dominated convergence using
+$h_\epsilon^q\le\|u\|^q\in L^1$ proves the Euclidean estimate.
+
+For general $W$, $A$ and $A^{-1}$ are continuous by finite
+dimensionality. Put $\nu=(A^{-1})_*\mu$. For Borel $B$ one has
+$\nu(B)=\mu(A(B))$. This measure is nonzero since $\nu(\mathbb R^d)
+=\mu(W)>0$, finite on compact sets since $A$ preserves compactness,
+and translation invariant since $A(B+x)=A(B)+Ax$. The Euclidean
+domain is locally compact and second countable by properness,
+and its Borel volume is additive Haar by (\ref{bg:001:3}). By
+\mathlib{MeasureTheory.Measure.isAddLeftInvariant_eq_smul},
+$\nu$ is a scalar multiple of Borel volume. Evaluating at the
+closed unit cube of volume one shows that the multiplier is $c$.
+It is finite by compactness, and positive because $\nu$ is nonzero
+and equals $c\,dx$.
+Now $A_*\nu=\mu$ since the maps are measurable inverses. Thus
+for $t=p,q$ and nonnegative Borel $h$ on $W$, item
+(\ref{st:fourier:bg-integration})(f) gives
+$\int_W h^t\,d\mu=c\int_{\mathbb R^d}(h\circ A)^t\,dx$.
+The map $u\circ A$ is $C^1$ with support in the compact set
+$A^{-1}(\operatorname{supp}u)$. The chain rule yields
+$\|D(u\circ A)(x)\|\le\|A\|\|Du(Ax)\|$. The Euclidean estimate gives
+\[
+ \|u\|_{L^q(\mu)}=c^{1/q}\|u\circ A\|_q
+ \le a\|A\| c^{1/q-1/p}\|Du\|_{L^p(\mu)} .
+\]
+Since $1/q-1/p=-1/d$, this is the asserted bound.
+\end{proof}

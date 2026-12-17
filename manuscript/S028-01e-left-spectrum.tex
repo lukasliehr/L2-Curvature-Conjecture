@@ -1,0 +1,500 @@
+\begin{lemma}[Spectral formula and bound for left symbols]\label{st:fd028-1:left-spectrum}
+Let $d,n\ge1$, $m,s,u\in\mathbb R$, and let $K\subset\mathbb R^d$
+be compact. Let $a$ be a scalar or complex $n$ by $n$ matrix
+symbol in $S^m$ vanishing for $x\notin K$, with spatial seminorm
+$a_N=\max_{|\gamma|\le N}\sup_{x,\xi}\langle\xi\rangle^{-m}
+|\partial_x^\gamma a(x,\xi)|$. Define $\widehat a(\alpha,\xi)$
+as the symmetric Fourier transform in $x$ at fixed $\xi$.
+For any Borel $b:\mathbb R^d\to[0,1]$ insert $b(\xi)$ in the
+integrand defining $P_a$ and denote the resulting test action by
+$P_{a,b}$. For every Schwartz input $f$ its integral is absolute
+at every $x$, and its output is a Schwartz function. Its Fourier
+transform is given pointwise by
+\[
+ \widehat{P_{a,b}f}(\zeta)=(2\pi)^{-d/2}\int
+      \widehat a(\zeta-\xi,\xi)b(\xi)\widehat f(\xi)\,d\xi .
+\]
+If $N=2M>d+|u|$ and $b(\xi)\langle\xi\rangle^{m+u-s}\le B$
+for some $B\ge0$ and all $\xi$, the action extends with norm at most
+$C(d,M,u)|K|a_N B$ from $H^s$ to $H^u$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd028-1:slice-decay}, \ref{st:fd028-1:weighted-shifts},
+ \ref{st:fio-a:fourier}(ii), (iv), \ref{st:fm028-1:weights};
+Lemma~\ref{st:fe028-1:affine} (reflected translation),
+Remark~\ref{st:fio-a:background}(B6), (B11), (B15);
+\newline\mathlib{Complex.norm_exp_I_mul_ofReal}.}
+\begin{proof}
+The integrable pointwise majorant is a constant times
+$a_0\langle\xi\rangle^m|\widehat f(\xi)|$ by the weights lemma.
+By (B15) each $x$ derivative of order $k$ of the integrand
+has majorant $C_{d,k}a_k\langle\xi\rangle^{m+k}|\widehat f(\xi)|$,
+since a derivative of the exponential contributes a factor
+$i\xi_j$ and its modulus is one by \mathlib{Complex.norm_exp_I_mul_ofReal}.
+These majorants are integrable, the integrands are Borel, and
+the $x$ slices are smooth. By (B11) the output is smooth.
+It vanishes off $K$, so all its Schwartz seminorms are finite.
+Compute its Fourier transform by Fubini in $(x,\xi)$ for fixed
+$\zeta$ with product majorant
+$C a_0 1_K(x)\langle\xi\rangle^m|\widehat f(\xi)|$.
+Integration in $x$ gives the displayed formula, which represents
+the $L^2$ Fourier transform by Lemma~\ref{st:fio-a:fourier}(ii).
+Lemma~\ref{st:fd028-1:slice-decay} with $k=1$ gives
+\[
+ |\widehat a(\alpha,\xi)|\le c(d,1,M)|K|a_{2M}
+                   \langle\alpha\rangle^{-2M}\langle\xi\rangle^m
+\]
+and Borel measurability. For each $\zeta$ the Fourier integrand
+is integrable in $\xi$ by the preceding majorant integrated in
+$x$. Apply Lemma~\ref{st:fe028-1:affine} with $a=-1,b=\zeta$
+to substitute $\xi=\zeta-\alpha$ with unit absolute determinant.
+With $p=\alpha$, take shifts $\alpha,0$ in
+Lemma~\ref{st:fd028-1:weighted-shifts} and
+$Q(p,\xi)=(2\pi)^{-d/2}\widehat a(p,\xi)b(\xi)$ (scalar times $I_n$
+in the scalar case). Its envelope $w$ is the displayed bound with
+$\langle\xi\rangle^m$ removed, times $(2\pi)^{-d/2}$.
+The bound on $b$ gives $|Q(p,\xi)|\langle\xi\rangle^{u-s}\le B w(p)$,
+and $I_{s,u}<\infty$ by $2M>d+|u|$. To obtain the stated
+constant independent of $s$, use the proof of the shifted estimate
+with its second shift zero. In fact for $\xi=\zeta-p$,
+\[
+ \langle\zeta\rangle^u|Q(p,\xi)\widehat f(\xi)|
+ \le 2^{|u|/2}B w(p)\langle p\rangle^{|u|}
+         \langle\xi\rangle^s|\widehat f(\xi)|.
+\]
+This follows from the bracket comparison for exponent $u$
+alone. The last weighted factor has $L^2(d\zeta)$ norm
+$\|f\|_{H^s}$ by translation, so the mixed integral argument
+costs just $2^{|u|/2}B\int w(p)\langle p\rangle^{|u|}\,dp$.
+Lemma~\ref{st:fio-a:fourier}(iv) transfers the estimate to
+$H^s\to H^u$ and density of $\mathcal S$ in the completion gives
+the extension.
+\end{proof}
+
+\begin{lemma}[Bounded-frequency left symbols are compact]\label{st:fd028-1:left-ball}
+Let $d,n\ge1$, $R>0$, $m,s,u\in\mathbb R$ and $K\subset\mathbb R^d$
+be compact. Let $a\in S^m$ be scalar or complex $n$ by $n$ matrix
+valued and vanish for $x\notin K$. Then $P_{a,1_{\{|\xi|\le R\}}}$
+from Lemma~\ref{st:fd028-1:left-spectrum} extends to a compact operator
+$H^s\to H^u$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd028-1:left-spectrum}, \ref{st:fd028-1:slice-decay},
+\ref{st:fio-a:brackets}(ii), \ref{st:fm028-1:weights},
+\ref{st:fio-a:fourier}(iv), \ref{st:operator-a:compact}(ii), (iii);
+Theorem~\ref{sc:operator:hs}(i), (iv);
+\newline{\small\mathlib{MeasureTheory.integral_add_right_eq_self}}.}
+\begin{proof}
+Conjugate the spectral formula by $f\mapsto\langle\cdot\rangle^s\widehat f$
+at the source and $g\mapsto\langle\cdot\rangle^u\widehat g$ at
+the target, unitary maps by Lemma~\ref{st:fio-a:fourier}(iv).
+The resulting kernel is
+\[
+ (2\pi)^{-d/2}1_{\{|\xi|\le R\}}\langle\zeta\rangle^u
+           \widehat a(\zeta-\xi,\xi)\langle\xi\rangle^{-s}.
+\]
+Use Lemma~\ref{st:fio-a:brackets}(ii) for $(\xi,\zeta-\xi,u)$
+and the slice bound of Lemma~\ref{st:fd028-1:slice-decay} with
+$k=1$ and $2M>d+|u|$. Each entry is Borel and bounded by
+$C_R1_{\{|\xi|\le R\}}\langle\zeta-\xi\rangle^{|u|-2M}$, with
+$\langle\xi\rangle^{m+u-s}$ bounded on the ball.
+The square is integrable: translate the $\zeta$ integral by $\xi$,
+use $2(2M-|u|)>d$ in Lemma~\ref{st:fm028-1:weights}, and
+multiply by the finite volume of the ball. Thus
+Theorem~\ref{sc:operator:hs}(i), (iv) applies to each scalar entry
+with both measure spaces $\sigma$-finite Lebesgue spaces.
+In the scalar case use the kernel times $I_n$.
+Coordinate injections and projections have norm one.
+Compose each compact entry with these, sum by
+Lemma~\ref{st:operator-a:compact}(ii), (iii), and conjugate back.
+The kernel agrees on tests by Lemma~\ref{st:fd028-1:left-spectrum}.
+\end{proof}
+
+\begin{lemma}[A direct amplitude estimate]
+\label{sc:fio:compact-amplitude}
+Let $d,n$ be positive integers, let $m,s\in\mathbb R$ with $m\le0$,
+and use the spaces on $\mathbb R^d$ with target $\mathbb C^n$ of
+Definition~\ref{st:fio-a:conventions}. Let $M$ be the least
+nonnegative integer with $2M>d+\max(|s-m|,|s|)$.
+There is a constant $C_0=C_0(d,s,m)\ge0$, and for each nonnegative
+integer $M'$ a constant $C_{M'}=C(d,M')\ge0$, with the following
+properties. Let $L\subset\mathbb R^{2d}$ be compact, with Lebesgue
+measure $|L|$, and let $A$ be a scalar amplitude of order $m$
+supported in $L$ as in Definition~\ref{st:fio-a:quantization}(2).
+\begin{enumerate}
+\item[(i)] For $f\in\mathcal S$, $x\in\mathbb R^d$ and every integer $M'\ge0$, $|\int e^{i(x-y)\cdot\xi}A(x,y,\xi)f(y)\,dy|
+\le C\langle\xi\rangle^{m-2M'}$ with
+$C=C_{M'}[A]_{m,2M'}\sum_{|\gamma|\le2M'}\|\partial^\gamma f\|_{L^1}$.
+Thus $\operatorname{Op}(A)f(x)$ converges absolutely for $2M'>m+d$.
+\item[(ii)] $\operatorname{Op}(A)$ extends to a bounded operator
+$H^s\to H^{s-m}$ with
+\[
+ \|\operatorname{Op}(A)\|_{H^s\to H^{s-m}}
+    \le C_0\,|L|\,[A]_{m,2M}.
+\]
+\item[(iii)] If $r<-m$, then $\operatorname{Op}(A):H^s\to H^{s+r}$ is compact.
+\item[(iv)] Let $K\subset\mathbb R^d$ be compact and $a\in S^m$
+be scalar or $\mathbb C^{n\times n}$-valued with the operator norm,
+with $a(x,\xi)=0$ for $x\notin K$. For every $f\in\mathcal S$
+the defining integral for $P_af$ is absolute at every $x$.
+Conclusions (ii), (iii) hold for $P_a$ with $|K|$ in place of
+$|L|$ and $\max_{|\gamma|\le2M}\sup_{x,\xi}
+\langle\xi\rangle^{-m}|\partial_x^\gamma a(x,\xi)|$ in place of
+$[A]_{m,2M}$. On these tests the Fourier transform is given pointwise by
+\[
+  \widehat{P_af}(\zeta)=(2\pi)^{-d/2}\int
+      \widehat a(\zeta-\xi,\xi)\widehat f(\xi)\,d\xi,\qquad
+  \widehat a(\theta,\xi)=(2\pi)^{-d/2}\int e^{-ix\cdot\theta}a(x,\xi)\,dx .
+\]
+\item[(v)] Let $\mathcal T$ be a topological space. For each
+$t\in\mathcal T$ let $A_t$ be an amplitude of order $m$ supported in
+the same $L$. If $[A_t-A_{t'}]_{m,2M}\to0$ as $t'\to t$ for every $t$,
+then $t\mapsto\operatorname{Op}(A_t)\in L(H^s,H^{s-m})$ is
+norm-continuous. For a family indexed by $\mathcal T$ as in (iv)
+with common $K$, if the corresponding order-$m$ seminorm of
+$a_t-a_{t'}$ through $2M$ spatial derivatives tends to zero for each $t$
+as $t'\to t$, then $t\mapsto P_{a_t}$ is norm-continuous
+between the same spaces.
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:fio-a:quantization}(1), (2);
+Lemmas~\ref{st:fd028-1:amplitude-spectrum}, \ref{st:fd028-1:weighted-shifts},
+\ref{st:fd028-1:amplitude-ball}, \ref{st:fd028-1:left-spectrum},
+\ref{st:fd028-1:left-ball}, \ref{st:fio-a:fourier}(iv),
+\ref{st:fm028-1:weights}, \ref{st:operator-a:compact}(iv).}
+\begin{proof}
+The well-definedness calculation of Definition~\ref{st:fio-a:quantization}(2)
+with $M'$ in place of its integration-by-parts order proves (i),
+since all the derivatives of the Schwartz test are in $L^1$
+and $\langle\xi\rangle^{m-2M'}$ is integrable for $2M'>m+d$.
+For (ii) and the tail in (iii), use Lemma~\ref{st:fd028-1:amplitude-spectrum}
+on $1_EA$, which is a Borel amplitude with identical spatial support.
+In Lemma~\ref{st:fd028-1:weighted-shifts} take
+$p=(\alpha,\beta)$, shifts $\alpha,\beta$, and
+$Q(p,\xi)=(2\pi)^{-d}\widehat A(\alpha,\beta,\xi)1_E(\xi) I_n$.
+Use $w(p)=(2\pi)^{-d}C_{d,M}|L|[A]_{m,2M}
+\langle\alpha\rangle^{-2M}\langle\beta\rangle^{-2M}$
+by \eqref{sc:fio:amplitude-fourier}.
+With $u=s-m$, $E=\mathbb R^d$, $B=1$ the stated $M$ gives
+$I_{s,u}<\infty$ by Lemma~\ref{st:fm028-1:weights}. Transfer by
+Lemma~\ref{st:fio-a:fourier}(iv) and extend from $\mathcal S$ by
+its density in $H^s$. For $u=s+r$ and $E=\{|\xi|>R\}$ take
+$M_1\in\mathbb N_0$ with $2M_1>d+\max(|u|,|s|)$ and use
+$2M_1$ in the slice bound defining $w$. The weighted kernel
+bound then holds with $B=\langle R\rangle^{m+r}$ since $m+r<0$.
+The tail norm tends to zero as $R\to\infty$.
+Lemma~\ref{st:fd028-1:amplitude-ball} gives compactness for the
+complementary cutoff from $H^s$ to $H^u$.
+For (iv) use Lemma~\ref{st:fd028-1:left-spectrum} with $b=1$,
+$u=s-m$, $B=1$ and the stated $M$. Choose $C_0$ as the maximum
+of this norm constant and the constant obtained in (ii).
+For its tail take
+$b=1_{\{|\xi|>R\}}$, $u=s+r$ and $B=\langle R\rangle^{m+r}$,
+using the same $M_1$. Lemma~\ref{st:fd028-1:left-ball} gives compactness
+for the complementary cutoff. In both cases for integer $R\to\infty$
+the truncated map plus the tail equals the full map on $\mathcal S$.
+The full map into $H^{s-m}$ embeds contractively into $H^u$ since
+$u<s-m$ and $\langle\xi\rangle\ge1$. By density the cutoff identity
+holds on $H^s$, so the truncated maps converge in operator norm there.
+Apply Lemma~\ref{st:operator-a:compact}(iv) with complete target $H^u$.
+For (v) the difference is the operator of the difference by linearity
+of the absolute integrals on $\mathcal S$ and uniqueness on $H^s$.
+The bounds in (ii) and (iv) applied to the differences tend to zero.
+\end{proof}
+
+\begin{lemma}[Frequency kernels with one gained weight]\label{st:fio-a:frequency-kernel}
+Let $d,n\ge1$, and let
+$\ell:\mathbb R^d\times\mathbb R^d\to\mathbb C^{n\times n}$ be Borel,
+using the operator norm for matrices, $L>d$, $C_\ell\ge0$ and
+\[
+ |\ell(\zeta,\eta)|\le C_\ell\langle\eta\rangle^{-1}\langle\zeta-\eta\rangle^{-L}\qquad\text{for a.e. }(\zeta,\eta).
+\]
+For $h$ in either domain below the kernel integral
+$(T_\ell h)(\zeta)=\int\ell(\zeta,\eta)h(\eta)\,d\eta$ converges
+absolutely for a.e. $\zeta$ and defines an a.e. class independent
+of the representative of $h$. Then:
+\begin{enumerate}
+\item[(i)] $T_\ell\in L(L^2)$ with $\|T_\ell\|\le C_\ell c_L$, $c_L=\int\langle\theta\rangle^{-L}d\theta$, and $T_\ell$ is compact;
+\item[(ii)] for $s\in\mathbb R$ with $L>d+|s+1|$, $T_\ell$ maps $\mathcal W^s$ boundedly into $\mathcal W^{s+1}$ with norm $\le2^{|s+1|/2}C_\ell\int\langle\theta\rangle^{|s+1|-L}d\theta$.
+\end{enumerate}
+\end{lemma}
+\uses{Theorems~\ref{sc:operator:schur}, \ref{sc:operator:hs}
+(scalar Schur estimate and compact kernels);
+Lemma~\ref{st:operator-a:compact}(ii)--(iv)
+(finite sums, compositions and norm limits);
+Lemmas~\ref{st:fio-a:brackets}(ii), \ref{st:fm028-1:weights},
+\ref{st:fe028-1:affine} (translated weights),
+Definition~\ref{st:fio-a:quantization}(3) (Borel kernel action),
+Remark~\ref{st:fio-a:background}(B6) (sections of null sets).}
+\begin{proof}
+(i) Use $X=\mathbb R^d_\zeta$ and $Y=\mathbb R^d_\eta$, each with
+its Borel Lebesgue measure. Their measures are $\sigma$-finite and
+$|\ell|$ is product Borel because the matrix norm is continuous.
+By (B6), using the factor swap for the other order, the assumed
+bound holds a.e.\ on almost every section in either variable.
+For $p>d$ put $c_p=\int\langle\theta\rangle^{-p}\,d\theta$,
+finite by Lemma~\ref{st:fm028-1:weights}. The row and column
+integrals of $\langle\zeta-\eta\rangle^{-p}$ both equal $c_p$
+by Lemma~\ref{st:fe028-1:affine} with $(a,b)=(-1,\zeta)$
+in $\eta$ and $(1,-\eta)$ in $\zeta$. Thus for $|\ell|$ use
+the constant weights $w_X=w_Y=1$ and $A=B=C_\ell c_L$ in
+Theorem~\ref{sc:operator:schur}, since $\langle\eta\rangle^{-1}\le1$.
+On a Borel representative of $h$, apply its part (i) to the scalar
+$|h|$ viewed in $\mathbb C$. As $|\ell h|\le|\ell||h|$, this
+gives absolute integrability a.e.\ and the stated norm bound
+for the Borel action of Definition~\ref{st:fio-a:quantization}(3).
+Linearity holds on the intersection of the conull sets of absolute
+convergence for the two inputs. For equivalent inputs their difference vanishes
+a.e. in $\eta$, so the resulting section integrals coincide. For $R>0$ let $\ell_R=\ell1_{\{|\eta|\le R\}}$. Then
+\[
+\iint|\ell_R|^2\le C_\ell^2|\{|\eta|\le R\}|c_{2L}<\infty,\qquad
+ \|T_\ell-T_{\ell_R}\|\le C_\ell c_L\langle R\rangle^{-1}
+\]
+by (B6) with $p=2L$ for the square integral and the preceding
+Schur bound with $C_\ell$ replaced by $C_\ell\langle R\rangle^{-1}$
+on $|\eta|>R$. Each entry of $\ell_R$ is product Borel and its absolute value
+is at most the matrix norm, so it is in $L^2$ of the stated
+product measure. By
+Theorem~\ref{sc:operator:hs}(iv) each entry acts compactly, and the
+finite sum of their compositions with coordinate projections and
+inclusions is compact by Lemma~\ref{st:operator-a:compact}(ii), (iii).
+Thus $T_\ell$
+is compact by Lemma~\ref{st:operator-a:compact}(iv), using integer
+$R\to\infty$ and completeness of the target $L^2$.
+(ii) By Lemma~\ref{st:fio-a:brackets}(ii) with $u=\eta$, $v=\zeta-\eta$, $p=s+1$:
+\[
+ \langle\zeta\rangle^{s+1}|\ell(\zeta,\eta)|\langle\eta\rangle^{-s}\le C_\ell\langle\zeta\rangle^{s+1}\langle\eta\rangle^{-s-1}\langle\zeta-\eta\rangle^{-L}\le2^{|s+1|/2}C_\ell\langle\zeta-\eta\rangle^{|s+1|-L};
+\]
+The scalar norm of this weighted kernel has both row and column
+integrals at most the displayed constant of (ii), finite by
+Lemma~\ref{st:fm028-1:weights}. Apply Theorem~\ref{sc:operator:schur}
+to that norm and to $\langle\eta\rangle^s|h(\eta)|\in L^2$.
+The weighted integral is absolute a.e. and division by the
+positive finite $\langle\zeta\rangle^{s+1}$ identifies it with
+the unweighted section formula. This proves the claimed bound.
+\end{proof}
+
+\begin{lemma}[First product formula with a full remainder estimate]
+\label{sc:fio:pdo-product}
+Let $K\subset\mathbb R^d$ be compact, $d,n\ge1$, and
+let $a=a_0+a_c$, $b=b_0+b_c$, where $a_0,b_0\in\mathbb C^{n\times n}$ are constant and $a_c,b_c\in S^0$ are $\mathbb C^{n\times n}$-valued and vanish for $x\notin K$. Then $P_a,P_b,P_{ab}$ map $\mathcal S$ into $\mathcal S$, extend to $L(L^2_x)$, and on $\mathcal S$
+\begin{equation}
+                         P_aP_b=P_{ab}+R(a,b),\qquad R(a,b)=P_{a_c}P_{b_c}-P_{a_cb_c} .
+ \label{sc:fio:pdo-product-formula}
+\end{equation}
+$R(a,b)$ extends to a compact operator on $L^2_x$, and for every $s\in\mathbb R$ to a bounded operator $H^s\to H^{s+1}$ with norm $\le C|a_c|_{0,N}|b_c|_{0,N}$, $C,N$ depending only on $d,s,|K|$. If $\mathcal T$ is a compact real interval and $a_t,b_t$
+($t\in\mathcal T$) are such symbols with fixed $a_0,b_0$ and $|a_{c,t}-a_{c,t'}|_{0,N}+|b_{c,t}-b_{c,t'}|_{0,N}\to0$ ($t'\to t$) for every $N$, then $t\mapsto R(a_t,b_t)\in L(L^2_x)$ is norm-continuous.
+\end{lemma}
+\uses{Lemma~\ref{sc:fio:compact-amplitude}(iv)
+(Schwartz formula and boundedness of compactly supported left symbols),
+Lemmas~\ref{st:fd028-1:left-spectrum} (Schwartz output),
+\ref{st:fd028-1:slice-decay} (matrix Fourier decay),
+\ref{st:fio-a:frequency-kernel} (compactness and gain),
+\ref{st:fio-a:brackets}(iv), (vi), \ref{st:fio-a:fourier}(ii), (iv),
+\ref{st:fm028-1:weights}, \ref{st:fe028-1:affine} (translations),
+Remark~\ref{st:fio-a:background}(B6), (B7), (B11), (B15)
+(Fubini, segments, differentiation and products).}
+\begin{proof}
+Step 1 (domains). Use the Euclidean norm on $\mathbb C^n$ and
+its matrix operator norm. Thus $|AB|\le |A||B|$ by applying both
+matrices successively to a unit vector. For $c=a_cb_c$, each
+term of $\partial_x^\alpha\partial_\eta^\beta c$ is an ordered
+product with frequency orders $b_1+b_2=|\beta|$. Its norm is
+bounded by the product of the two order-zero seminorms through
+$|\alpha|+|\beta|$ times $\langle\eta\rangle^{-b_1-b_2}$.
+Thus $c\in S^0$ and vanishes off $K$, as do $a_c,b_c$.
+For each of these three symbols apply
+Lemma~\ref{st:fd028-1:left-spectrum} with cutoff one to obtain
+Schwartz output on Schwartz inputs, and
+Lemma~\ref{sc:fio:compact-amplitude}(iv) with $m=s=0$ for the
+$L^2$ bound. For a constant matrix $A$, Fourier inversion gives
+$P_Af=Af$, bounded on $L^2$ with norm at most $|A|$.
+For a symbol $c$ as above,
+$P_{Ac}f=AP_cf$ and $P_{cA}f=P_c(Af)$ since
+$\widehat{Af}=A\widehat f$ on tests. Expanding
+$ab=a_0b_0+a_0b_c+a_cb_0+a_cb_c$ now proves the mapping claims
+and \eqref{sc:fio:pdo-product-formula} by cancellation.
+
+Step 2 (partial transforms). Write $\widehat a(\omega,\mu)$ and
+$\widehat b(\omega,\mu)$ for the symmetric transforms in $x$ of
+$a_c(x,\mu)$ and $b_c(x,\mu)$. They are continuous by (B6)
+since the integrands are continuous with majorants given by their
+zeroth seminorms times $(2\pi)^{-d/2}1_K$. By (B11) differentiation
+of $\widehat a$ in $\mu$ is inside the integral, with each
+derivative of order $j$ dominated there by
+$(2\pi)^{-d/2}|a_c|_{0,j}1_K$. Apply
+Lemma~\ref{st:fd028-1:slice-decay} with $k=1$, $L=K$ to the smooth
+compact slices of $a_c,b_c$ and each $\partial_{\mu_j}a_c$.
+For even $N\ge0$ this gives, with $c_N=C(d,N)|K|$,
+\[
+ \begin{aligned}
+ |\widehat a(\omega,\mu)|&\le c_N|a_c|_{0,N}\langle\omega\rangle^{-N},\\
+ \|D_\mu\widehat a(\omega,\mu)\|
+ &\le c_N|a_c|_{0,N+1}\langle\omega\rangle^{-N}\langle\mu\rangle^{-1},\\
+ |\widehat b(\theta,\eta)|&\le c_N|b_c|_{0,N}\langle\theta\rangle^{-N}.
+ \end{aligned}
+\]
+Here the derivative norm uses the matrix operator norm in its
+range. Summing the $d$ partial bounds on a unit direction costs
+at most a factor $d$, included in $C(d,N)$.
+
+Step 3 (Fourier kernel). Fix $f\in\mathcal S(\mathbb R^d;\mathbb C^n)$
+and $\zeta\in\mathbb R^d$. Use the pointwise formula in
+Lemma~\ref{sc:fio:compact-amplitude}(iv) at order zero, first
+for $a_c$ on the Schwartz input $P_{b_c}f$ of Step~1, then for
+$b_c$ on $f$. This gives
+\[
+ \widehat{P_{a_c}P_{b_c}f}(\zeta)
+ =(2\pi)^{-d}\iint \widehat a(\zeta-\mu,\mu)
+      \widehat b(\mu-\eta,\eta)\widehat f(\eta)\,d\eta\,d\mu .
+\]
+For even $N>d$, Step~2 bounds the norm of the integrand by
+$C\langle\mu-\eta\rangle^{-N}|\widehat f(\eta)|$.
+For each $\eta$ substitute $\mu=\eta+\theta$ by
+Lemma~\ref{st:fe028-1:affine}. Tonelli for the bound gives a
+finite integral by Lemma~\ref{st:fm028-1:weights}, so (B6)
+permits this order of integration for the matrix action.
+For the product symbol, invert $b_c(\cdot,\eta)$ entrywise
+by Lemma~\ref{st:fio-a:fourier}(ii) with scalar target, since
+every entry is smooth with compact support. In the $x$ transform
+of $a_cb_c$ the resulting product is bounded in norm by
+$C1_K(x)\langle\theta\rangle^{-N}$, integrable in $(x,\theta)$.
+By (B6),
+\[
+ \widehat{a_cb_c}(\omega,\eta)=(2\pi)^{-d/2}
+     \int\widehat a(\omega-\theta,\eta)\widehat b(\theta,\eta)\,d\theta .
+\]
+Apply Lemma~\ref{sc:fio:compact-amplitude}(iv) to $a_cb_c$ on
+$f$, substitute this identity at $\omega=\zeta-\eta$, and subtract.
+Both double integrals have majorant
+$C\langle\theta\rangle^{-N}|\widehat f(\eta)|$. We obtain
+$\widehat{R(a,b)f}(\zeta)=\int\varrho(\zeta,\eta)\widehat f(\eta)\,d\eta$
+with
+\[
+ \varrho(\zeta,\eta)=(2\pi)^{-d}\int
+ [\widehat a(\zeta-\eta-\theta,\eta+\theta)
+                  -\widehat a(\zeta-\eta-\theta,\eta)]
+                          \widehat b(\theta,\eta)\,d\theta .
+\]
+The integrand is continuous with majorant
+$C\langle\theta\rangle^{-N}$, so (B6) gives a continuous,
+hence Borel, matrix kernel.
+
+Step 4 (gain of one order).
+If $|\theta|\le\langle\eta\rangle/2$, then
+$\langle\eta+u\theta\rangle\ge\langle\eta\rangle/2$ for
+$0\le u\le1$ by Lemma~\ref{st:fio-a:brackets}(iv).
+Integrating $D_\mu\widehat a(\omega,\eta+u\theta)[\theta]$
+by (B7) gives
+\[
+ |\widehat a(\omega,\eta+\theta)-\widehat a(\omega,\eta)|
+ \le 2c_N|a_c|_{0,N+1}|\theta|
+                    \langle\eta\rangle^{-1}\langle\omega\rangle^{-N}.
+\]
+If $|\theta|>\langle\eta\rangle/2$, bound the two terms separately
+by $c_N|a_c|_{0,N}\langle\omega\rangle^{-N}$ each and multiply
+the bound by $2|\theta|\langle\eta\rangle^{-1}>1$. Hence
+\[
+ |\varrho(\zeta,\eta)|\le C|a_c|_{0,N+1}|b_c|_{0,N}\langle\eta\rangle^{-1}\int\langle\theta\rangle^{1-N}\langle\zeta-\eta-\theta\rangle^{-N}d\theta .
+\]
+Choose the least even $N$ with $N-1>d+|s+1|$. On
+$|\theta|\ge|\zeta-\eta|/2$, Lemma~\ref{st:fio-a:brackets}(vi)
+gives $\langle\theta\rangle^{1-N}\le
+2^{N-1}\langle\zeta-\eta\rangle^{1-N}$. The other weight integrates
+to $\int\langle u\rangle^{-N}du$ by Lemma~\ref{st:fe028-1:affine}
+with $u=\zeta-\eta-\theta$. On the complement,
+$|\zeta-\eta-\theta|\ge|\zeta-\eta|/2$, so the second weight is
+at most $2^N\langle\zeta-\eta\rangle^{-N}$ and the first integrates
+over the whole space to $\int\langle\theta\rangle^{1-N}d\theta$.
+Both integrals are finite by Lemma~\ref{st:fm028-1:weights}.
+Thus for $L=N-1$,
+\begin{equation}
+ |\varrho(\zeta,\eta)|\leq C_L\langle\eta\rangle^{-1}
+                                      \langle\zeta-\eta\rangle^{-L},\qquad C_L\le C(d,L,|K|)\,|a_c|_{0,L+2}|b_c|_{0,L+1}.
+ \label{sc:fio:frequency-remainder}
+\end{equation}
+Step 5 (extensions). Apply Lemma~\ref{st:fio-a:frequency-kernel}
+to the Borel $\varrho$ of Step~3 with the preceding $L,C_L$.
+It gives compactness on $L^2$ and boundedness
+$\mathcal W^s\to\mathcal W^{s+1}$. Conjugate by the unitaries
+of Lemma~\ref{st:fio-a:fourier}(ii), (iv). The resulting operators
+agree with $R(a,b)$ on Schwartz inputs by Step~3. The common
+seminorm index in the statement can be taken to be $L+2$ by
+monotonicity in the index.
+
+Step 6 (continuity). By bilinearity on tests,
+\[
+ R(a_t,b_t)-R(a_{t'},b_{t'})
+ =R(a_t-a_{t'},b_t)+R(a_{t'},b_t-b_{t'}).
+\]
+The equality extends by continuity from the dense tests in $H^0$.
+Apply Step~5 with $s=0$ and use $\|u\|_2\le\|u\|_{H^1}$.
+The seminorm of $b_{c,t}$ is finite and fixed as $t'\to t$, and the
+seminorm of $a_{c,t'}$ is bounded near $t$ by that of $a_{c,t}$
+plus the seminorm of their difference. Thus each term tends to
+zero in operator norm by the assumed seminorm convergence.
+\end{proof}
+
+\begin{lemma}[The bracket multiplier]\label{st:fio-a:bracket-product}
+Let $d\ge1$, let $K\subset\mathbb R^d$ be compact and
+let $a=\langle\xi\rangle^{-1}+a_c$ be scalar with $a_c\in S^{-1}$, $a_c(x,\xi)=0$ for $x\notin K$. Then on $\mathcal S$
+\begin{equation}
+ \langle D\rangle P_a=P_{\langle\eta\rangle a}+R_1,
+ \qquad R_1=\langle D\rangle P_{a_c}-P_{\langle\eta\rangle a_c},
+ \label{sc:fio:bracket-product}
+\end{equation}
+and $R_1$ extends to a compact operator on $L^2_x$ and to a bounded operator $H^s\to H^{s+1}$ for every $s\in\mathbb R$, with norm $\le C|a_c|_{-1,N}$ ($C,N$ depending on $d,s,|K|$). For such families $a_t$ on a compact real interval, if
+$|a_{c,t}-a_{c,t'}|_{-1,N}\to0$ at every $t$ for the index
+$N$ of the $s=0$ estimate, then $t\mapsto R_{1,t}\in L(L^2_x)$
+is norm-continuous.
+\end{lemma}
+\uses{Definition~\ref{st:fio-a:conventions} (target and multipliers),
+Lemma~\ref{sc:fio:compact-amplitude}(iv) (test formula),
+Lemmas~\ref{st:fd028-1:left-spectrum} (Schwartz output),
+\ref{st:fd028-1:slice-decay} (Borel transform and decay),
+\ref{st:fm028-1:weights} (bracket powers),
+\ref{st:fio-a:brackets}(iii), \ref{st:fio-a:frequency-kernel},
+\ref{st:fio-a:fourier}(ii), (iv),
+Remark~\ref{st:fio-a:background}(B15) (product rule).}
+\begin{proof}
+Use any target $\mathbb C^n$ of
+Definition~\ref{st:fio-a:conventions}, with $n\ge1$. Write
+$q(\eta)=\langle\eta\rangle$ for the weight in the symbol variable.
+The weight lemma gives $q^{\pm1}\mathcal S=\mathcal S$. Thus
+both Fourier multipliers preserve Schwartz tests and
+$\langle D\rangle P_{\langle\xi\rangle^{-1}}=I=P_1$
+by Fourier inversion and multiplication by reciprocal weights.
+The symbol $qa_c$ vanishes for $x\notin K$ and has order zero.
+Indeed, in (B15) a term with $b$ frequency derivatives on $q$ and
+$b'$ on the defect is bounded by a constant times
+$\langle\eta\rangle^{1-b-1-b'}$. For $a_c$ and $qa_c$ of orders
+$-1$ and $0$, respectively, Lemma~\ref{st:fd028-1:left-spectrum}
+with cutoff one gives Schwartz outputs on $f\in\mathcal S$.
+Apply Lemma~\ref{sc:fio:compact-amplitude}(iv) to these two
+scalar symbols on $f$. Since $\widehat{qa_c}(\theta,\eta)=
+q(\eta)\widehat a_c(\theta,\eta)$ in the spatial transform,
+multiplying the first output transform by $q(\zeta)$ and
+subtracting the second gives pointwise
+$\widehat{R_1f}(\zeta)=\int\ell(\zeta,\eta)\widehat f(\eta)\,d\eta$ with
+\[
+ \ell(\zeta,\eta)=(2\pi)^{-d/2}(\langle\eta+\theta\rangle-\langle\eta\rangle)\,\widehat a_c(\theta,\eta),\qquad\theta=\zeta-\eta .
+\]
+By Lemma~\ref{st:fio-a:brackets}(iii) the absolute value of the first factor is at most $|\theta|$.
+For even $N$ apply Lemma~\ref{st:fd028-1:slice-decay} to
+$v_\eta=a_c(\cdot,\eta)$ with $k=1$, $L=K$ and $M=N/2$.
+The slices are smooth and jointly Borel, so $\widehat a_c$ is
+Borel and
+\[
+ |\widehat a_c(\theta,\eta)|\le C(d,N)|K||a_c|_{-1,N}
+                \langle\theta\rangle^{-N}\langle\eta\rangle^{-1}.
+\]
+Thus $\ell I_n$ is Borel and its operator norm is $|\ell|$,
+bounded by $C(d,N)|K||a_c|_{-1,N}
+\langle\eta\rangle^{-1}\langle\zeta-\eta\rangle^{1-N}$.
+Choose the least even $N$ with
+$N-1>d+|s+1|$ and apply Lemma~\ref{st:fio-a:frequency-kernel}
+to $\ell I_n$ with $L=N-1$. Its compact $L^2$ action and bounded
+$\mathcal W^s\to\mathcal W^{s+1}$ action give the asserted extensions
+by the unitaries of Lemma~\ref{st:fio-a:fourier}(ii), (iv).
+By linearity on dense tests the difference of the extensions
+is the extension for $a_{c,t}-a_{c,t'}$. Apply the $s=0$ estimate
+and $\|u\|_2\le\|u\|_{H^1}$ to get norm continuity.
+\end{proof}

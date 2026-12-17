@@ -1,0 +1,3167 @@
+%% SPLIT-CLEAN S015-02 | file 2 of 4 of section 15 "Spherical harmonics and Hodge operators on the round sphere" (Part 1) | holds subsection 15.3 "Rotations supply all derivative estimates"; subsection 15.4 "The Hodge operators and their exact compositions"; subsection 15.5 "Vector harmonics without a Hodge regularity assumption"; subsection 15.6 "Tracefree two-tensor modes and the six exceptional vectors"; subsection 15.7 "Integer Sobolev norms and their spectral characterization" | begins with a new subsection
+%% SPLIT-CLEAN results: 35 statements, definitions and remarks (35 below the main theorem); 29 of them are cited from other files, by this many files: st:sphere-a:rotations (7), st:sphere-b:sobolev-spaces (7), sc:sphere:sobolev-characterization (7), st:fm015-1:smooth-radius (6), sc:sphere:vector-completeness (5), sc:sphere:rotation-norms (4), st:sphere-a:adjoints (4), st:sphere-b:setting (4) and 21 more
+%% SPLIT-CLEAN text: lines 5-2565 of this file = work/chunks/S015.tex lines 1681-4241
+%% SPLIT-CLEAN context: lines 2571-3167 of this file, after \endinput (not part of the text): 14 statements and definitions cited above from other files, copied without proofs | generated 2026-12-13 19:04 by work/splitclean.py | do not edit here
+\subsection{Rotations supply all derivative estimates}
+\label{sc:sphere:rotations}
+
+\begin{lemma}[Exponentiating a skew matrix]
+\label{st:fm015-1:skew-exponential}
+Let $K$ be a real $3\times3$ matrix with $K^T=-K$ and put
+$A(t)=\exp(tK)$, where $\exp$ is the normed algebra exponential.
+Then $A(t)\in SO(3)$ for all $t\in\mathbb R$, $A$ is smooth,
+$A(0)=I$, and $A'(t)=KA(t)$.
+\end{lemma}
+\uses{\mathlib{Mathlib.Analysis.Normed.Algebra.MatrixExponential}
+(transpose and addition of commuting matrix exponentials);
+\par\noindent \mathlib{Matrix.linftyOpNormedRing} (operator matrix norm),
+\mathlib{NormedSpace.exp_zero} (value at zero), and
+\mathlib{hasDerivAt_exp_smul_const'} (derivative).
+\par\noindent \mathlib{Mathlib.Analysis.Calculus.ContDiff.Deriv}
+(the successor-order criterion and smoothness).
+\par\noindent \mathlib{Mathlib.LinearAlgebra.Matrix.Determinant.Basic}
+(determinant under transpose and multiplication),
+\mathlib{intermediate_value_uIcc} (intermediate values on a segment).}
+\begin{proof}
+The matrix norm makes this a finite-dimensional complete real
+normed algebra. The exponential derivative formula applies to the
+constant $K$ and gives $A'=KA$. Hence $A$ is continuous.
+For each finite order, if $A$ is $C^j$ then $KA$ is $C^j$
+by linearity and continuity of left multiplication, and the
+derivative criterion gives $A\in C^{j+1}$. These finite orders give
+smoothness. The transpose formula gives $A(t)^T=\exp(-tK)$.
+The matrices $-tK,tK$ commute, so their exponentials multiply
+to $\exp(0)=I$. Thus $A^TA=I$ and $\det A$ has square one.
+Since $\det A(0)=1$ and the determinant is continuous, a value $-1$
+at any $t$ would force a zero on the closed segment joining $0$ and
+$t$. Hence $\det A(t)=1$.
+\end{proof}
+
+\begin{definition}[Rotations, rotation derivatives, the operator $\mathcal C$]\label{st:sphere-a:rotations}
+\begin{enumerate}
+\item[(1)] For $i\in\{1,2,3\}$ define $K_iv=e_i\times v$,
+$\Omega_i(x)=K_ix$ and $\rho_i(t)=\exp(tK_i)$, $t\in\mathbb R$.
+Since $\langle K_iv,w\rangle=\det(e_i,v,w)=-\langle v,K_iw\rangle$,
+$K_i^T=-K_i$ and its diagonal entries are zero,
+so $\operatorname{tr}K_i=0$. Hence $\rho_i$ is a smooth $SO(3)$-valued curve by
+Lemma~\ref{st:fm015-1:skew-exponential}.
+The linear ambient expression for $\Omega_i$ is smooth and
+$\langle K_ix,x\rangle=0$. Let $\varepsilon_{ijk}$ be the permutation
+symbol on $\{1,2,3\}$ with $\varepsilon_{123}=1$.
+\item[(2)] For $q\in\mathbb N_0$, $R\in SO(3)$ and a rank-$q$ field $U$: $(R^*U)_x(v_1,\dots,v_q):=U_{Rx}(Rv_1,\dots,Rv_q)$; for scalars $(R^*f)(x)=f(Rx)$. A subspace $\mathcal V\subset C^\infty(\mathcal T^q)$ is rotation invariant if $R^*\mathcal V\subset\mathcal V$ for all $R\in SO(3)$.
+\item[(3)] For $U\in C^\infty(\mathcal T^q)$: $(L_iU)_x:=\frac{d}{dt}\big|_{t=0}(\rho_i(t)^*U)_x$ (the Lie derivative along $\Omega_i$). For a word $w=(i_1,\dots,i_j)\in\{1,2,3\}^j$: $|w|:=j$ and $L_w:=L_{i_1}\cdots L_{i_j}$ ($L_\emptyset:=\mathrm{id}$). $\mathcal C:=-\sum_{i=1}^3L_i^2$.
+\item[(4)] $(A_iU)_x(v_1,\dots,v_q):=\sum_{a=1}^qU_x(v_1,\dots,v_{a-1},\nabla_{P_xv_a}\Omega_i,v_{a+1},\dots,v_q)$.
+\end{enumerate}
+\end{definition}
+\uses{Definition~\ref{st:sphere-a:setting} (smooth tangent fields);
+Lemma~\ref{st:fm015-1:skew-exponential} (rotation curve).}
+
+\begin{lemma}[Composition of intertwining operators]
+\label{st:x3-015:compose-intertwining}
+Let $E,F,G$ be types, let $A:E\to F$, $B:F\to G$ and let
+$M_E,M_F,M_G$ be endomaps of the respective types.
+If $A\circ M_E=M_F\circ A$ and $B\circ M_F=M_G\circ B$, then
+$(B\circ A)\circ M_E=M_G\circ(B\circ A)$.
+\end{lemma}
+\uses{The definition of function composition.}
+\begin{proof}
+For each $u\in E$ the two identities give
+$B(A(M_Eu))=B(M_FA(u))=M_G(B(A(u)))$. Function extensionality
+gives the conclusion.
+\end{proof}
+
+\begin{lemma}[Naturality under rotations]\label{st:sphere-a:naturality}
+Let $R\in SO(3)$, $q\in\mathbb N_0$,
+$U,W\in C^\infty(\mathcal T^q)$, $x\in S^2$,
+$u,v\in\mathbb R^3$, and $i\in\{1,2,3\}$.
+Write $E_q=C^\infty(\mathcal T^q)$,
+$E_{\rm tf}=C^\infty(\mathcal T^2_0)$ and $E_{\rm pair}=E_0\times E_0$.
+For any of these spaces $E$, use $R_E^*$ and $L_{i,E}$ for
+the operations of Definition~\ref{st:sphere-a:rotations} on $E$,
+acting componentwise on $E_{\rm pair}$.
+\begin{enumerate}
+\item[(i)] $R(T_xS^2)=T_{Rx}S^2$, $P_{Rx}R=RP_x$, $R(u\times v)=Ru\times Rv$, $\epsilon_{Rx}(Ru,Rv)=\epsilon_x(u,v)$.
+\item[(ii)] $R^*U\in C^\infty(\mathcal T^q)$, $R^*$ preserves $C^\infty(\mathcal T^2_0)$, $\langle R^*U,R^*W\rangle_x=\langle U,W\rangle_{Rx}$, and $(R^*U,R^*W)=(U,W)$; the same formula defines a linear isometry of each $L^2$ space of Definition~\ref{st:sphere-a:setting}(6).
+\item[(iii)] $R^*g=g$ and $R^*\epsilon=\epsilon$. For every row
+$A:E\to F$ of the following table the identity of maps is
+$A\circ R^*_E=R^*_F\circ A$:
+\[
+\begin{array}{c|c|c}
+ A & E & F\\ \hline
+ \nabla & E_q & E_{q+1}\\
+ \operatorname{tr} & E_{q+2} & E_q\\
+ J & E_1 & E_1\\
+ J & E_{\rm tf} & E_{\rm tf}\\
+ d & E_0 & E_1\\
+ \operatorname{div} & E_{q+1} & E_q\\
+ \Delta & E_q & E_q\\
+ \operatorname{curl} & E_1 & E_0\\
+ D_1 & E_1 & E_{\rm pair}\\
+ D_2 & E_{\rm tf} & E_1\\
+ D_1^* & E_{\rm pair} & E_1\\
+ D_2^* & E_1 & E_{\rm tf}
+\end{array}
+\]
+Here $D_1^*,D_2^*$ are the operators of \eqref{sc:sphere:adjoints}.
+\item[(iv)] $L_iU\in C^\infty(\mathcal T^q)$ and $L_i$ preserves
+$C^\infty(\mathcal T^2_0)$. For every $f\in E_0$,
+$L_if=df(\Omega_i)$. For each row $A:E\to F$ of (iii),
+$A\circ L_{i,E}=L_{i,F}\circ A$.
+\item[(v)] $(L_iU,W)=-(U,L_iW)$; $(\mathcal CU,W)=\sum_i(L_iU,L_iW)=(U,\mathcal CW)$ and $(\mathcal CU,U)=\sum_i\|L_iU\|_2^2\ge0$.
+\end{enumerate}
+\end{lemma}
+\uses{Definitions~\ref{st:sphere-a:setting}, \ref{st:sphere-a:rotations};
+Lemma~\ref{st:sphere-a:measure}(i),(iii) (finite, rotation-invariant measure);
+Lemma~\ref{st:x3-015:compose-intertwining} (successive derivatives
+and traces);
+Lemma~\ref{st:sphere-a:adjoints} (differential formulas for the adjoints);
+Lemma~\ref{st:fm015-1:skew-exponential} (smoothness and generator);
+Remark~\ref{st:sphere-a:background}(B6),(B11),(B16)
+(compactness, mixed derivatives and differentiation under the integral);
+\mathlib{Measurable.aestronglyMeasurable},
+\mathlib{MeasureTheory.memLp_two_iff_integrable_sq_norm}
+(square integrability of measurable representatives);
+\mathlib{HasFDerivAt.comp} (chain rule).}
+\begin{proof}
+(i) $R$ is orthogonal, so $R(x^\perp)=(Rx)^\perp$ and
+$P_{Rx}=I-Rx(Rx)^T=RP_xR^T$. Since $\det R=1$, for every $w$,
+\[
+ \langle R(u\times v),Rw\rangle
+ =\det(u,v,w)=\det(Ru,Rv,Rw)=\langle Ru\times Rv,Rw\rangle .
+\]
+The same determinant transformation applied to $(x,u,v)$ preserves
+the area form.
+
+(ii) $(R^*U)_x(v_1,\dots)=U_{Rx}(P_{Rx}Rv_1,\dots)=U_{Rx}(RP_xv_1,\dots)$
+by (i), so $(R^*U)_x\in\mathcal T^q_x$.
+It is the restriction of $y\mapsto\widetilde U(Ry)(R\cdot,\dots,R\cdot)$,
+smooth on $R^{-1}O\supset S^2$. Symmetry is preserved by the same
+substitution in each slot. Both the trace and the inner product
+are preserved at corresponding points because $(Re_i)$ is an
+orthonormal basis. Take a Borel ambient representative $T$ of
+an $L^2$ class. The same formula defines a Borel map $R^*T$
+by continuous base and linear slot substitution. By
+Lemma~\ref{st:sphere-a:measure}(iii), the inverse image of
+each Borel null set is null. Thus the fibre conditions hold
+a.e.\ after pullback and changing the representative gives
+the same class. Both ambient maps are a.e.\ strongly measurable
+since their finite-dimensional real targets are second countable
+metric spaces with the Borel structure. By the cited
+square-integrability criterion $f=|T|^2$ is real integrable.
+Part (iii) applied to $f$ gives integrability of
+$|R^*T|^2=f\circ R$ and equality of the two real integrals.
+The same criterion gives $R^*T\in L^2$. The map is linear by
+evaluation, with inverse $(R^{-1})^*$, and preserves pairings
+by polarization. This holds componentwise on scalar pairs
+with their sum pairing. Smooth fields are included by (B6)
+and the finite area in part (i).
+
+(iii) By the chain rule, $D_v(R^*U)_x=(D_{Rv}U)_{Rx}\circ R^{\otimes q}$ for $v\in T_xS^2$. Hence, by (i),
+\[
+ \begin{aligned}
+ (\nabla R^*U)_x(v_0,\dots,v_q)
+   &=(D_{RP_xv_0}U)_{Rx}(RP_xv_1,\dots)\\
+   &=(D_{P_{Rx}Rv_0}U)_{Rx}(P_{Rx}Rv_1,\dots)
+    =(R^*\nabla U)_x(v_0,\dots,v_q).
+ \end{aligned}
+\]
+The trace commutes because it is computed in the orthonormal basis
+$(Re_i)$ at $Rx$. For either type on which $J$ is defined,
+\[
+ (JR^*U)_x(v_1,\ldots,v_q)
+ =U_{Rx}(R(x\times v_1),Rv_2,\ldots,Rv_q)
+ =(R^*JU)_x(v_1,\ldots,v_q)
+\]
+by (i). Also $(R^*g)_x(v,w)=\langle RP_xv,RP_xw\rangle=g_x(v,w)$,
+and $R^*\epsilon=\epsilon$ by (i). Commutation for $d$ is the rank-zero connection identity.
+Apply Lemma~\ref{st:x3-015:compose-intertwining} to
+$E_{q+1}\xrightarrow{\nabla}E_{q+2}
+\xrightarrow{\operatorname{tr}}E_q$ with pullback at each rank.
+This gives divergence, and prepending $\nabla:E_q\to E_{q+1}$
+gives $\Delta$. Restrict divergence at $q=1$ to the invariant
+$E_{\rm tf}$ for $D_2$. The curl is the contraction of $\nabla X$
+with the invariant $\epsilon$, so it commutes, as does its pair
+with divergence in $D_1$. For $D_1^*$ apply the commutations with
+$d$ and $J$ to its two terms in \eqref{sc:sphere:adjoints}.
+For $D_2^*$ apply the connection identity, preservation of slot
+transposition, and the divergence identity together with $R^*g=g$
+to the three terms of that display.
+
+(iv) The map $(t,y)\mapsto\widetilde U(\rho_i(t)y)(\rho_i(t)\cdot,\dots)$
+is $C^\infty$ on the open preimage of the extension domain under
+$(t,y)\mapsto\rho_i(t)y$, containing $\mathbb R\times S^2$.
+Thus $L_iU$ is the restriction of its smooth time derivative at $t=0$.
+Difference quotients belong to the fixed, closed tangent fibre,
+and to the tracefree symmetric fibre when $U$ takes values there.
+For scalars the chain rule gives
+$L_if(x)=D\widetilde f(x)\rho_i'(0)x=df(\Omega_i)$,
+since $\rho_i'(0)=K_i$ by Lemma~\ref{st:fm015-1:skew-exponential}.
+The coefficient projections in $\nabla$ are independent of $t$.
+Commuting the time derivative with each spatial partial derivative
+by (B11) shows that the derivative at $t=0$ of
+$\nabla(\rho_i(t)^*U)$ is $\nabla L_iU$.
+In (iii) this same derivative is $L_i\nabla U$.
+Traces, $J$, slot transposition, multiplication by $g$ and
+contraction with $\epsilon$ are fixed linear maps between
+finite-dimensional fibres at $x$, so commute with this derivative.
+Use the same compositions as in (iii), now with $L_{i,E}$ at
+each space. Pairing divergence with curl and taking the linear
+combinations in \eqref{sc:sphere:adjoints} commute with the
+derivative componentwise. This gives (iv) also for the pair
+and tracefree domains and codomains.
+
+(v) Put $F(t,x)=\langle(\rho_i(t)^*U)_x,(\rho_i(t)^*W)_x\rangle$
+and $G(t,x)=\partial_tF(t,x)$. The extensions in (iv) and the
+bilinear pairing make $F,G$ continuous in $(t,x)$ and give
+the asserted derivative at every $(t,x)$. In particular
+$F(t,\cdot)$ and $G(0,\cdot)$ are Borel. Take $I=[-1,1]$ in
+(B16), a neighbourhood of zero, with the constant bound
+$b=\sup_{I\times S^2}|G|$. This bound is finite by compactness
+(B6), so $b$ is integrable by $\sigma(S^2)=4\pi$.
+Also $F(0,\cdot)$ is bounded on $S^2$ and hence integrable.
+By (B16) and the product rule the derivative at zero of
+$\int F(t,x)\,d\sigma(x)$ is
+$(L_iU,W)+(U,L_iW)$. The integral is constant by (ii),
+so uniqueness of the derivative in (B16) makes this sum zero.
+Now apply skewness with $L_iU$ and $W$:
+$(\mathcal CU,W)=-\sum_i(L_iL_iU,W)=\sum_i(L_iU,L_iW)$.
+Symmetry of the pairing gives $(U,\mathcal CW)$, and taking
+$W=U$ gives the nonnegative energy.
+\end{proof}
+
+\begin{corollary}[Hessians of the coordinate heights]\label{st:sphere-a:zonal}
+For $i\in\{1,2,3\}$ and $x\in S^2$ let $h_i(x)=\langle x,e_i\rangle$.
+Then $h_i$ is smooth and satisfies
+\[
+ (dh_i)^\sharp=P_xe_i,\qquad
+ |h_i|\le1,\qquad |dh_i|^2=1-h_i^2\le1,\qquad
+ \nabla^2h_i=-h_i g.
+\]
+\end{corollary}
+\uses{Definition~\ref{st:sphere-a:setting}(3),(4) (smoothness,
+projection connection); Lemma~\ref{st:sphere-a:connection}(iv)
+(metric compatibility).}
+\begin{proof}
+The ambient linear function $z\mapsto\langle z,e_i\rangle$ is
+a smooth extension. On tangent $v$, $dh_i(v)=\langle v,e_i\rangle
+=\langle v,P_xe_i\rangle$. Cauchy--Schwarz gives $|h_i|\le1$,
+and the orthogonal decomposition $e_i=P_xe_i+h_i x$ gives
+$|P_xe_i|^2=1-h_i^2$. The projected vector derivative is
+\[
+ \nabla_v(dh_i)^\sharp=P_x\bigl(-dh_i(v)x-h_iv\bigr)=-h_iv.
+\]
+By metric compatibility, $(\nabla^2h_i)(v,w)$ is the pairing of
+this derivative with $w$ for tangent $v,w$, giving $-h_i g(v,w)$.
+\end{proof}
+
+\begin{lemma}[Rotation identities]\label{st:sphere-a:rotation-identities}
+Let $q\in\mathbb N_0$, $U\in C^\infty(\mathcal T^q)$,
+$f\in C^\infty(S^2)$, $x\in S^2$, and $i,j\in\{1,2,3\}$.
+\begin{enumerate}
+\item[(i)] $\sum_i\langle\Omega_i(x),u\rangle\langle\Omega_i(x),v\rangle=\langle P_xu,P_xv\rangle$ for $u,v\in\mathbb R^3$, and $\sum_i\nabla_{\Omega_i}\Omega_i=0$.
+\item[(ii)] $[L_i,L_j]U=-\sum_k\varepsilon_{ijk}L_kU$ for all $q\ge0$.
+\item[(iii)] $L_iU=\nabla_{\Omega_i}U+A_iU$.
+\item[(iv)] $[\mathcal C,L_j]=0$ on $C^\infty(\mathcal T^q)$.
+\item[(v)] $\mathcal Cf=-\Delta f$.
+\end{enumerate}
+In the following summary, $g^{-1}$ is the bilinear pairing on
+tangent covectors induced by the metric:
+\begin{equation}
+ \sum_i\Omega_i\otimes\Omega_i=g^{-1},\qquad
+ \sum_i\nabla_{\Omega_i}\Omega_i=0,\qquad
+ [L_i,L_j]=-\sum_k\varepsilon_{ijk}L_k.
+ \label{sc:sphere:rotation-identities}
+\end{equation}
+\end{lemma}
+\uses{Definition~\ref{st:sphere-a:rotations} (rotation pullback);
+Lemma~\ref{st:sphere-a:connection}(i) (differentiation of tensors);
+Lemma~\ref{st:sphere-a:naturality}(iv) (smooth tensor endomorphisms
+and scalar generator);
+Lemma~\ref{st:fm015-1:skew-exponential} (derivative at zero);
+Remark~\ref{st:sphere-a:background}(B11) (symmetry of second derivatives);
+\mathlib{Mathlib.LinearAlgebra.CrossProduct} (cross product
+components and the vector triple product).}
+\begin{proof}
+(i) The determinant identity converts
+$\langle e_i\times x,u\rangle$ to $\langle e_i,x\times u\rangle$.
+For any $u$, expanding the three cross product components gives
+$|x\times u|^2=|x|^2|u|^2-\langle x,u\rangle^2=|P_xu|^2$.
+Thus $\sum_i\langle\Omega_i(x),u\rangle^2=|P_xu|^2$.
+Subtract the identities for $u$ and $v$ from the one for $u+v$
+and divide by two to get the frame identity. Since $\Omega_i$ is linear, $D_{\Omega_i}\Omega_i=K_iK_ix=e_i\times(e_i\times x)=x_ie_i-x$, so $\sum_i\nabla_{\Omega_i}\Omega_i=P_x(x-3x)=0$.
+
+(ii) For a constant matrix $K$ on $\mathbb R^3$, define on ambient
+tensor-valued functions $V$ the two operators
+$T_KV(y):=DV(y)Ky$ and
+$(S_KV)(v_1,\dots,v_q):=\sum_a V(v_1,\dots,Kv_a,\dots,v_q)$
+at each base point. Differentiating the pullback in the definition
+shows that $(T_{K_i}+S_{K_i})\widetilde U$ extends $L_iU$.
+It is smooth on the extension domain, and $L_iU$ is a smooth
+tangent tensor of rank $q$ by Lemma~\ref{st:sphere-a:naturality}(iv).
+Thus we can use this extension for the second letter in either
+order. For a smooth ambient $V$ the chain rule gives
+\[
+ T_{K_i}T_{K_j}V
+   =D^2V(K_iy,K_jy)+DV(K_jK_iy).
+\]
+The second derivatives cancel by (B11) at $y$, with target the
+ambient space of $q$-linear forms. The $S$ and $T$ operators
+commute with each other because slot substitution is constant in $y$.
+In $[S_{K_i},S_{K_j}]$ the terms substituting into distinct slots cancel
+in pairs, and terms substituting into slot $a$ twice insert
+$(K_jK_i-K_iK_j)v_a$. Thus the commutator on ambient tensors is
+\[
+ [T_{K_i}+S_{K_i},T_{K_j}+S_{K_j}]
+       =T_{K_jK_i-K_iK_j}+S_{K_jK_i-K_iK_j}.
+\]
+The vector triple product gives
+$K_iK_jv-K_jK_iv=e_j\langle e_i,v\rangle-e_i\langle e_j,v\rangle
+=(e_i\times e_j)\times v=\sum_k\varepsilon_{ijk}K_kv$.
+Restriction of the commutator to the sphere proves (ii).
+
+(iii) Differentiating $(\rho_i(t)^*U)_x(v_1,\dots)=\widetilde U(\rho_i(t)x)(\rho_i(t)v_1,\dots)$ at $t=0$ ($\rho_i'(0)=K_i$) and evaluating at tangent $v_a=P_xv_a$:
+\[
+ (L_iU)_x(v_1,\dots,v_q)=(D_{\Omega_i}U)(v_1,\dots,v_q)+\sum_aU_x(\dots,P_xK_iP_xv_a,\dots)
+ =(\nabla_{\Omega_i}U)(v_1,\dots)+(A_iU)(v_1,\dots),
+\]
+since $\nabla_{P_xv}\Omega_i=P_xD_{P_xv}\Omega_i=P_xK_iP_xv$; both sides lie in $\mathcal T^q_x$, so the identity holds for all $v_a\in\mathbb R^3$.
+
+(iv) By (ii), $[\mathcal C,L_j]=-\sum_i\bigl(L_i[L_i,L_j]+[L_i,L_j]L_i\bigr)=\sum_{i,k}\varepsilon_{ijk}(L_iL_k+L_kL_i)=0$, since $\varepsilon_{ijk}$ is antisymmetric and $L_iL_k+L_kL_i$ symmetric in $(i,k)$.
+
+(v) By Lemma~\ref{st:sphere-a:naturality}(iv) and Lemma~\ref{st:sphere-a:connection}(i), $L_i^2f=\Omega_i(df(\Omega_i))=(\nabla^2f)(\Omega_i,\Omega_i)+df(\nabla_{\Omega_i}\Omega_i)$; summing over $i$ and using (i), $\sum_iL_i^2f=\operatorname{tr}\nabla^2f=\Delta f$.
+\end{proof}
+
+\begin{lemma}[Covariant derivatives and rotation words]
+\label{sc:sphere:rotation-norms}
+Let $q,k\in\mathbb N_0$. Words index the operators of
+Definition~\ref{st:sphere-a:rotations}(3). In (iv) use $\lambda^0=1$
+also when $\lambda=0$.
+\begin{enumerate}
+\item[(i)] For every word $w$ and $0\le m\le|w|$ there is $B_{w,m}\in C^\infty(\mathcal T^{2q+m})$, and for every $j\ge0$ and every word $w$ with $|w|\le j$ there is $B'_{j,w}\in C^\infty(\mathcal T^{2q+j})$, depending only on $q,w,m$ (resp.\ $q,j,w$), such that for all $U\in C^\infty(\mathcal T^q)$
+\[
+ L_wU=\sum_{m=0}^{|w|}B_{w,m}\cdot\nabla^mU,\qquad
+ \nabla^jU=\sum_{|w|\le j}B'_{j,w}\cdot L_wU,
+\]
+where $\cdot$ contracts the last $q+m$ (resp.\ $q$) slots of the coefficient with all slots of the second factor.
+\item[(ii)] Set $M_{q,k}:=(q+3)3^k$ and
+$C_{q,k}:=(k+1)3^k M_{q,k}^{2k}$. Then for all
+$U\in C^\infty(\mathcal T^q)$ and $x\in S^2$,
+\[
+ C_{q,k}^{-1}\sum_{j=0}^k|\nabla^jU|^2(x)\le\sum_{j=0}^k\sum_{|w|=j}|L_wU|^2(x)\le C_{q,k}\sum_{j=0}^k|\nabla^jU|^2(x).
+\]
+\item[(iii)] With the same constant, for all $U\in C^\infty(\mathcal T^q)$,
+\begin{equation}
+ C_{q,k}^{-1}\sum_{j=0}^k\|\nabla^jU\|_2^2
+ \leq \sum_{j=0}^k\sum_{i_1,\ldots,i_j=1}^3
+                   \|L_{i_1}\cdots L_{i_j}U\|_2^2
+ \leq C_{q,k}\sum_{j=0}^k\|\nabla^jU\|_2^2.
+ \label{sc:sphere:rotation-norm-equation}
+\end{equation}
+\item[(iv)] If $U\in C^\infty(\mathcal T^q)$, $\lambda\in\mathbb R$ and $\mathcal CU=\lambda U$, then for every $j\ge0$
+\begin{equation}
+ \sum_{i_1,\ldots,i_j}\|L_{i_1}\cdots L_{i_j}U\|_2^2
+                                      =\lambda^j\|U\|_2^2.
+ \label{sc:sphere:rotation-word-energy}
+\end{equation}
+\item[(v)] For $a\in\mathbb N_0$ and $i\in\{1,2,3\}$,
+$|\nabla^a\Omega_i|\le(\sqrt2)^a$ and
+$|\nabla^a A_i|_{\rm op}\le q(\sqrt2)^a$, with $A_i$ the
+rank-$q$ endomorphism of Definition~\ref{st:sphere-a:rotations}(4).
+Identify each $A_i(x)$ with its coefficient tensor in
+$\mathcal T^{2q}_x$ using full contraction on the input
+slots. Its $a$th covariant derivative then acts by contraction
+as a map from $\mathcal T^q_x$ to $\mathcal T^{q+a}_x$,
+with the full contraction norms.
+\end{enumerate}
+\end{lemma}
+\uses{Lemma~\ref{st:sphere-a:rotation-identities}(i),(iii),(iv)
+(frame, generator and commutation); Lemma~\ref{st:sphere-a:naturality}(iv),(v)
+(smoothness and rotation energy);
+Remark~\ref{st:sphere-a:background}(B6),(B18) (compactness
+and slot permutations), Lemma~\ref{st:sphere-a:measure}(i) (finite area);
+Lemma~\ref{st:sphere-a:connection}(i),(iv)
+(product rule and parallel contractions);
+Lemma~\ref{st:sphere-a:area-form}(i),(ii) (parallel area form and plane
+rotation); Corollary~\ref{st:sphere-a:zonal} (coordinate gradients,
+bounds and Hessians).}
+\begin{proof}
+Step 1. Let $h_i(x)=x_i$ and $B_xv=x\times v$ on the tangent
+plane. The identity $\langle Bv,w\rangle=\epsilon(v,w)$, metric
+compatibility and $\nabla\epsilon=0$ imply $\nabla B=0$, since
+$\langle(\nabla_XB)v,w\rangle=(\nabla_X\epsilon)(v,w)$.
+The map $B_x$ is orthogonal on $x^\perp$ by Lemma~\ref{st:sphere-a:area-form}(ii).
+By Corollary~\ref{st:sphere-a:zonal}, $(dh_i)^\sharp=P_xe_i$,
+so $-B(dh_i)^\sharp=-x\times e_i=e_i\times x$. Thus
+\[
+ \Omega_i=-B(dh_i)^\sharp,\qquad
+ \nabla_v\Omega_i=P_x(e_i\times v)=h_i Bv\quad (v\in x^\perp).
+\]
+The second identity follows by decomposing $e_i=P_xe_i+h_i x$:
+the cross product of the two tangent vectors is normal. Let $S$ act on
+rank $q$ by summing substitution of $B$ in each of the $q$ slots
+($S=0$ for $q=0$). Thus $S$ is parallel and $|SV|\le q|V|$ since each
+substitution is an isometry of that tensor space. In Lemma
+~\ref{st:sphere-a:rotation-identities}(iii), $A_i=h_iS$.
+
+Step 2. For each $x\in S^2$ the frame identity gives
+$P_xv=\sum_i\langle\Omega_i(x),v\rangle\Omega_i(x)$ by pairing
+with an arbitrary ambient vector. Here $\Omega_i^\flat$ is the
+one-form associated to $\Omega_i$ by the metric.
+Since $\sum_i h_i\Omega_i=(\sum_i x_i e_i)\times x=0$, the term
+$\sum_i\Omega_i^\flat\otimes h_iSV$ vanishes for each smooth
+rank-$q$ field $V$. Applying the frame identity to the first slot
+of $\nabla V$ gives $\nabla V=\sum_i\Omega_i^\flat\otimes\nabla_{\Omega_i}V$. We obtain
+\[
+ L_iV=\nabla_{\Omega_i}V+h_iSV,\qquad
+ \nabla V=\sum_i\Omega_i^\flat\otimes L_iV .
+\]
+Step 3. For the empty word or $j=0$, on output vectors $v_1,\ldots,v_q$
+and input vectors $z_1,\ldots,z_q$ use the coefficient
+$\prod_{a=1}^q g(v_a,z_a)$. Its contraction with the components
+of a tangent rank-$q$ field returns that field, by the expansion of
+each projected $v_a$ in an orthonormal tangent basis.
+For $q=0$ the product is $1$. If $L_wU=\sum_mB_{w,m}\cdot\nabla^mU$, the product
+rule and Step 2 give
+\[
+ L_iL_wU=\sum_m\bigl((\nabla_{\Omega_i}B_{w,m})\cdot\nabla^mU+B_{w,m}\cdot(\Omega_i\lrcorner\nabla^{m+1}U)+A_i(B_{w,m}\cdot\nabla^mU)\bigr),
+\]
+Contraction of the input derivative slot with $\Omega_i$ in the middle
+term gives a coefficient for order $m+1$; the first and last terms
+are coefficients for order $m$. Conversely, differentiating
+$\nabla^jU=\sum_w B'_{j,w}\cdot L_wU$ in a tangent direction $v$
+gives, by the covariant product rule and Step 2,
+\[
+ \nabla_v(\nabla^jU)
+ =\sum_w(\nabla_v B'_{j,w})\cdot L_wU
+   +\sum_{w,i}\langle\Omega_i,v\rangle B'_{j,w}\cdot L_iL_wU .
+\]
+The displayed coefficients are smooth by the connection lemma.
+Their output and input slots give exactly the ranks in (i),
+using $g$ to identify linear maps with tensors and inserting $v$
+in the first output slot.
+
+Step 4. For these three heights use Corollary~\ref{st:sphere-a:zonal}
+and metric compatibility. Since $\nabla^2 h_i=-h_i g$ and $\nabla g=0$,
+$\nabla^{a+2}h_i=-(\nabla^a h_i)\otimes g$ for $a\ge0$, with
+the two metric slots last. Since $|h_i|,|dh_i|\le1$ and $|g|=\sqrt2$,
+we have $|\nabla^a h_i|\le 2^{\lfloor a/2\rfloor/2}$.
+The parallel isometry $B$ in Step 1 also gives
+$|\nabla^a\Omega_i|=|\nabla^{a+1}h_i|$.
+Both $|\nabla^a h_i|$ and $|\nabla^a\Omega_i|$ are bounded by
+$(\sqrt2)^a$, because $\lfloor(a+1)/2\rfloor\le a$ for $a\ge0$.
+Since $S$ in Step 1 is parallel, the product rule and $A_i=h_i S$
+give $\nabla^a A_i=(\nabla^a h_i)\otimes S$ with the derivative
+slots first. Its value on $V$ has norm $|\nabla^a h_i|\,|SV|$,
+which is at most $q(\sqrt2)^a|V|$. This proves (v).
+In $j$ derivatives of a product, the terms with $a$ derivatives
+on the first factor correspond to the $\binom ja$ subsets of
+derivative slots assigned to that factor. This follows by the
+product rule, since each next derivative is assigned to one
+factor and prepended to its derivative slots. Slot permutations
+as in (B18) preserve the norm by reindexing the component sum.
+For contraction between two factors with common index list $I$
+and free lists $b,c$, Cauchy--Schwarz gives
+\[
+ \sum_{b,c}\Big|\sum_I F_{bI}G_{Ic}\Big|^2
+ \le\sum_{b,c}\Big(\sum_I |F_{bI}|^2\Big)
+                \Big(\sum_I |G_{Ic}|^2\Big)=|F|^2|G|^2 .
+\]
+Thus Step 2 at each point gives
+\[
+ \begin{aligned}
+ |\nabla^j L_i V|
+ &\le (q+1)(1+\sqrt2)^j\max_{0\le a\le j+1}|\nabla^a V|,\\
+ |\nabla^{j+1}V|
+ &\le 3(1+\sqrt2)^j
+             \max_{i,\ 0\le a\le j}|\nabla^a L_iV|.
+ \end{aligned}
+\]
+For the first line the $q$ term uses the parallel operator $S$ on
+the original $q$ slots, and the term with factor $1$ uses contraction
+with $\Omega_i$. The second line sums the three tensor products.
+
+Fix $x$ and $k$. The factors on the right are at most $M_{q,k}$
+for $j\le k$. Applying the first line inductively on $|w|$ gives
+$|\nabla^j L_w U|\le M_{q,k}^{|w|}\max_{a\le k}|\nabla^a U|$
+whenever $j+|w|\le k$: remove the first letter and apply the
+induction hypothesis to each derivative of order at most $j+1$.
+By the second line, induction on $j$ gives
+$|\nabla^j L_w U|\le M_{q,k}^{j}\max_{|v|\le k}|L_vU|$
+under the same condition: the derivative order decreases to at
+most $j-1$ and the word gains one letter. Both inductions start with
+the relevant maximum. In the first induction put $j=0$ and sum the
+squares over words of length at most $k$, of which there are at most
+$(k+1)3^k$. In the second put $w=\emptyset$ and sum the squares for
+$0\le j\le k$. Bounding each maximum squared by the corresponding
+sum of squares gives (ii) with the stated constant.
+Step 5. Every summand in (ii) is a continuous squared norm on
+the compact sphere of finite area, hence integrable. Integrate both
+inequalities and distribute the integral over the finite sums.
+Step 6 ((iv)). For $j=0$ the only word is empty and gives $\|U\|_2^2$.
+For $j\ge1$ and a word $w'$ of length $j-1$, $L_{w'}U$ is smooth
+of rank $q$ by iterating Lemma~\ref{st:sphere-a:naturality}(iv).
+Apply (v) there to this field, then move $\mathcal C$ past
+each letter by Lemma~\ref{st:sphere-a:rotation-identities}(iv):
+\[
+ \sum_i\|L_iL_{w'}U\|_2^2=(\mathcal CL_{w'}U,L_{w'}U)=(L_{w'}\mathcal CU,L_{w'}U)=\lambda\|L_{w'}U\|_2^2 ;
+\]
+summing over all $w'$ of length $j-1$ and inducting on $j$ gives \eqref{sc:sphere:rotation-word-energy}.
+\end{proof}
+
+\begin{lemma}[Uniform derivative bounds and smooth mode sums]
+\label{sc:sphere:smooth-sums}
+\begin{enumerate}
+\item[(a)] Let $q\ge0$, let $\mathcal V\subset C^\infty(\mathcal T^q)$ be a rotation invariant subspace of dimension $d\ge1$ with $L^2$-orthonormal basis $(U_a)_{a=1}^d$, and let $\lambda\in\mathbb R$ with $\mathcal CU=\lambda U$ for all $U\in\mathcal V$. Then $\lambda\ge0$, and for every $k\ge0$ and $x\in S^2$, with $C_{q,k}$ of Lemma~\ref{sc:sphere:rotation-norms},
+\begin{equation}
+ \sum_{a=1}^{d}|\nabla^kU_{a}(x)|^2
+              \leq C_{q,k}\frac{d}{4\pi}(1+\lambda)^k .
+ \label{sc:sphere:addition-derivative}
+\end{equation}
+\item[(b)] Let $q\in\mathbb N_0$, $I\subset\mathbb N_0$ and $C_*>0$.
+For each $l\in I$, let $\mathcal V_l\subset C^\infty(\mathcal T^q)$
+be a rotation invariant subspace of dimension $d_l$ with
+$1\le d_l\le C_*(1+l)$ and $L^2$-orthonormal basis
+$(U_{la})_{a=1}^{d_l}$. Suppose $\mathcal CU=\lambda_l U$ for every
+$U\in\mathcal V_l$, with $\lambda_l=l(l+1)$. Let
+$(c_{la})_{l\in I,\,1\le a\le d_l}$ be real numbers with
+$\sum_{l\in I}\sum_a(1+\lambda_l)^{2N}|c_{la}|^2<\infty$ for
+every $N\in\mathbb N_0$. Set $S_L=\sum_{l\in I,\,l\le L}\sum_ac_{la}U_{la}$
+for $L\in\mathbb N_0$. Then there is a smooth $S$ of rank $q$
+such that for every $k\in\mathbb N_0$, $\nabla^kS_L\to\nabla^k S$
+uniformly on $S^2$ in the norm of Definition
+~\ref{st:sphere-a:setting}(2), and $S_L\to S$ in $L^2$. Call this
+smooth convergence.
+\item[(c)] For $f\in C^\infty(S^2)$ and every integer $N\ge0$, $\sum_{l,m}(1+\lambda_l)^{2N}|f_{lm}|^2\le\|(1-\Delta)^Nf\|_2^2$, and $\sum_{l,m}f_{lm}Y_{lm}$ converges smoothly to $f$.
+\item[(d)] $\sum_{m=-l}^lY_{lm}(x)^2=\frac{2l+1}{4\pi}$ for all $l\ge0$, $x\in S^2$.
+\end{enumerate}
+\end{lemma}
+\uses{Lemma~\ref{sc:sphere:rotation-norms}(iii),(iv) (rotation energies);
+Lemma~\ref{st:sphere-a:naturality}(ii),(iii),(v) (rotation isometry,
+connection and positivity); Lemma~\ref{st:x3-015:compose-intertwining}
+(iterated connection); Lemma~\ref{st:sphere-a:measure}(i),(iv),(v)
+(area, support and smooth charts); Definition~\ref{st:sphere-a:setting}(2)--(4),(7)
+(components, projections and orientation);
+Definition~\ref{st:sphere-a:Ylm}, Lemma~\ref{st:sphere-a:restriction}(i),(ii),
+Lemma~\ref{st:sphere-a:eigenvalue},
+Lemma~\ref{st:sphere-a:rotation-identities}(v) (scalar mode spaces);
+Lemma~\ref{st:sphere-a:ibp} (symmetry of $\Delta$);
+Theorem~\ref{sc:sphere:scalar-completeness} (scalar convergence
+and Parseval); Remark~\ref{st:sphere-a:background}(B6),(B11) (compactness
+and calculus on segments);
+\mathlib{intervalIntegral.norm_integral_le_of_norm_le_const},
+\mathlib{intervalIntegral.integral_sub}, \mathlib{intervalIntegral.integral_const}
+(uniform integral estimates); Lemma~\ref{st:fm015-1:continuous-partials}
+(Fr\'echet differentiability in charts);
+\mathlib{Real.summable_nat_rpow_inv} (summability of a $p$-series
+with exponent greater than one).}
+\begin{proof}
+(a) Step 1. Since $d\ge1$, the vector $U_1$ exists and has norm one.
+Thus $\lambda=\lambda\|U_1\|_2^2=(\mathcal CU_1,U_1)\ge0$
+by Lemma~\ref{st:sphere-a:naturality}(v).
+Step 2. For $R\in SO(3)$ put $O_{ab}:=(R^*U_a,U_b)$. Since $R^*\mathcal V\subset\mathcal V$ and $R^*$ is an $L^2$ isometry (Lemma~\ref{st:sphere-a:naturality}(ii)), $R^*U_a=\sum_bO_{ab}U_b$. Taking the pairing of the expansions of
+$R^*U_a$ and $R^*U_{a'}$ gives
+$\sum_b O_{ab}O_{a'b}=\delta_{aa'}$. As $O$ is square this gives
+$O^{-1}=O^T$ and $\sum_a O_{ab}O_{ab'}=\delta_{bb'}$.
+Step 3. Put $s_k(x):=\sum_a|\nabla^kU_a(x)|^2$.
+For $E_m=C^\infty(\mathcal T^m)$ the identity of $E_q$
+intertwines pullback with itself. If $\nabla^j:E_q\to E_{q+j}$
+intertwines pullbacks, apply Lemma~\ref{st:x3-015:compose-intertwining}
+with second map $\nabla:E_{q+j}\to E_{q+j+1}$ from
+Lemma~\ref{st:sphere-a:naturality}(iii). This gives the identity
+for $j+1$. Thus by (ii) there at rank $q+k$, induction and Step 2,
+\[
+ \begin{aligned}
+ s_k(Rx)&=\sum_a|(R^*\nabla^kU_a)(x)|^2
+          =\sum_a|\nabla^k(R^*U_a)(x)|^2\\
+        &=\sum_a\Bigl|\sum_bO_{ab}\nabla^kU_b(x)\Bigr|^2=s_k(x).
+ \end{aligned}
+\]
+In the last equality expand the squared norms and use
+$\sum_aO_{ab}O_{ab'}=\delta_{bb'}$. Given $x,y\in S^2$,
+for each $z=x,y$ choose an $e_i$
+with $P_z e_i\ne0$ (the $e_i$ span and $P_z$ has rank two).
+For $u=P_z e_i/|P_z e_i|$ the frame $(z,u,z\times u)$ is
+positively oriented orthonormal. The matrix taking the frame at
+$x$ to the one at $y$ belongs to $SO(3)$ and sends $x$ to $y$.
+Hence $s_k$ is constant and $s_k=(4\pi)^{-1}\int s_k\,d\sigma$
+by Lemma~\ref{st:sphere-a:measure}(i).
+Step 4. Each $U_a$ is smooth of rank $q$, with
+$\mathcal CU_a=\lambda U_a$ and $\|U_a\|_2=1$.
+Apply the left inequality in \eqref{sc:sphere:rotation-norm-equation}
+and then \eqref{sc:sphere:rotation-word-energy} at each length $j$.
+Since $\lambda\ge0$, the binomial coefficients give
+$\sum_{j=0}^k\lambda^j\le(1+\lambda)^k$, including $k=0$. Thus
+\[
+ \int s_k\,d\sigma\le\sum_a\sum_{j\le k}\|\nabla^jU_a\|_2^2\le C_{q,k}\sum_a\sum_{j\le k}\lambda^j\|U_a\|_2^2\le C_{q,k}\,d\,(1+\lambda)^k .
+\]
+Steps 3 and 4 give \eqref{sc:sphere:addition-derivative}.
+
+(b) Step 1. Pointwise Cauchy--Schwarz and \eqref{sc:sphere:addition-derivative} give, for each block,
+\[
+ \sup_{S^2}\Bigl|\nabla^k\sum_ac_{la}U_{la}\Bigr|
+ \le\Bigl(\frac{C_{q,k}d_l}{4\pi}\Bigr)^{1/2}(1+\lambda_l)^{k/2}\Bigl(\sum_a|c_{la}|^2\Bigr)^{1/2}.
+\]
+Step 2. Fix $N=k+2$. Apply Cauchy--Schwarz to each finite sum
+in $l$ and pass to the supremum of the partial sums of nonnegative terms:
+\[
+ \sum_{l\in I}\sup\Bigl|\nabla^k\sum_ac_{la}U_{la}\Bigr|
+ \le\Bigl(\frac{C_{q,k}}{4\pi}\sum_ld_l(1+\lambda_l)^{k-2N}\Bigr)^{1/2}
+ \Bigl(\sum_{l,a}(1+\lambda_l)^{2N}|c_{la}|^2\Bigr)^{1/2},
+\]
+where the second factor is finite by hypothesis. For the first,
+$2(1+l(l+1))-(1+l)^2=1+l^2\ge0$, so
+\[
+ \sum_{l\in I}d_l(1+\lambda_l)^{k-2N}
+ \le C_*2^{2N-k}\sum_{l\ge0}(1+l)^{1+2k-4N}<\infty
+\]
+by the $p$-series criterion since $4N-2k-1>1$.
+Thus the supremum norm of the tail after degree $L$ is bounded
+by the tail of a convergent nonnegative series. For each point,
+the ambient space of $(q+k)$-linear forms is finite-dimensional
+and complete, so the Cauchy sequence has a limit, with the same
+uniform tail bound. This uniform limit is continuous and belongs
+to the tangent fibre at each point because the fibre is a closed
+subspace. If $I$ is empty all partial sums and limits are zero.
+Step 3. Write $T_{j,L}=\nabla^jS_L$ and let $T_j$ be its continuous
+uniform limit from Step 2 for each $j\ge0$. Fix any chart
+$\Psi=R\Phi|_Q$ of Lemma~\ref{st:sphere-a:measure}(v).
+Put $x=\Psi(u)$ and $v=\partial_b\Psi(u)$ for $b=1,2$.
+For $m=q+j$ fix a list $w=(w_1,\ldots,w_m)$ of ambient basis
+vectors. Write $w[s:v]$ for replacement of entry $s$ by $v$ and
+$f_{j,L}(u)=T_{j,L}(x)(w)$. Then
+\[
+ \partial_b f_{j,L}(u)
+ =T_{j+1,L}(x)(v,w)
+   -\sum_{s=1}^m\langle x,w_s\rangle T_{j,L}(x)(w[s:v]).
+\]
+Indeed replace each $w_s$ by $P_xw_s$ before differentiating.
+The derivative on the tensor gives the first term by the
+connection definition, since $v$ is tangent. The derivative
+on $P_xw_s$ gives $-\langle x,w_s\rangle v-\langle v,w_s\rangle x$,
+whose normal term vanishes in that slot. For $m=0$ the sum is empty.
+
+On any closed rectangle inside $Q$ put $f_j(u)=T_j(\Psi(u))(w)$
+and let $g_{j,b}$ be the displayed right side with $T_{a,L}$
+replaced by $T_a$. The convergences of $f_{j,L}$ to $f_j$
+and of $\partial_b f_{j,L}$ to $g_{j,b}$ are uniform
+there by Step 2, since the smooth coefficients are bounded by (B6).
+For $u$ inside the rectangle and a segment from $u$ to $u+t e_b$
+in its interior, apply (B11) to $\xi\mapsto f_{j,L}(u+\xi e_b)$.
+This real function is smooth near the entire segment, hence has
+interval integrable derivative. Replacing the derivative by
+$g_{j,b}(u+\xi e_b)$ in the integral costs at most
+$|t|\sup|\partial_b f_{j,L}-g_{j,b}|$ by the interval norm bound
+for the continuous difference. Thus
+\[
+ f_j(u+t e_b)-f_j(u)=\int_0^t g_{j,b}(u+\xi e_b)\,d\xi .
+\]
+For $t\ne0$ the difference quotient differs from $g_{j,b}(u)$
+by at most $\sup_{|\xi|\le|t|}|g_{j,b}(u+\xi e_b)-g_{j,b}(u)|$
+for sufficiently small $|t|$. This tends to zero by continuity.
+
+Every point is interior to such a rectangle. Thus on the open
+$Q$ all these real components have continuous partials $g_{j,b}$
+and are $C^1$ by Lemma~\ref{st:fm015-1:continuous-partials}.
+Induct simultaneously in $j$ on the regularity order. If all
+components are $C^a$, the displayed formula makes each partial
+$C^a$ by finite sums and products with smooth coefficients.
+The Fr\'echet derivative has those components, giving $C^{a+1}$.
+Hence all $T_j$ are ambiently smooth by
+Lemma~\ref{st:sphere-a:measure}(v) applied in their finite-dimensional
+ambient spaces. Applying the same differentiation formula to $T_j$
+itself and subtracting the limit formula gives
+$(\nabla T_j)(v,w)=T_{j+1}(v,w)$. The two chart directions
+span the tangent plane and $w$ runs over all basis lists.
+Since the charts cover, $T_j=\nabla^j T_0$ by induction everywhere.
+Take $S=T_0$. Lemma~\ref{st:sphere-a:measure}(i) gives
+$\|S_L-S\|_2\le\sqrt{4\pi}\sup|S_L-S|$.
+
+(c) The field $(1-\Delta)^N f$ is smooth and in $L^2$ by finite
+area and compactness. Repeating the symmetry in Lemma
+~\ref{st:sphere-a:ibp} $N$ times and applying
+\eqref{sc:sphere:scalar-eigenvalue} gives
+\[
+ ((1-\Delta)^Nf,Y_{lm})=(f,(1-\Delta)^NY_{lm})
+ =(1+\lambda_l)^Nf_{lm}.
+\]
+Apply Parseval in Theorem~\ref{sc:sphere:scalar-completeness}(i)
+to $(1-\Delta)^Nf$ to obtain the asserted bound with equality.
+In (b), use $q=0$, $I=\mathbb N_0$ and $C_*=2$.
+The degree-$l$ space has orthonormal basis $(Y_{lm})_m$ and
+dimension $2l+1$, is rotation invariant by Lemma
+~\ref{st:sphere-a:restriction}(ii), and by Lemma
+~\ref{st:sphere-a:rotation-identities}(v) and the eigenvalue
+equation $\mathcal C=\lambda_l I$ there. Thus (b) gives a smooth
+limit of the partial sums. Its $L^2$ class is $f$ by the scalar
+completeness theorem, and the smooth maps agree everywhere by
+Lemma~\ref{st:sphere-a:measure}(iv).
+
+(d) Steps 2--3 of (a) with $k=0$ and $\mathcal V=\mathcal H_l|_{S^2}$ show that $\sum_mY_{lm}^2$ is constant; its integral is $\sum_m\|Y_{lm}\|_2^2=2l+1$ and $\sigma(S^2)=4\pi$.
+\end{proof}
+
+\subsection{The Hodge operators and their exact compositions}
+\label{sc:sphere:hodge-identities}
+
+\begin{lemma}[Formal adjoints]\label{st:sphere-a:adjoints}
+Define $D_1^*:C^\infty(S^2)\times C^\infty(S^2)\to C^\infty(\mathcal T^1)$
+and $D_2^*:C^\infty(\mathcal T^1)\to C^\infty(\mathcal T^2_0)$,
+for $f,h\in C^\infty(S^2)$ and $X\in C^\infty(\mathcal T^1)$, by
+\begin{equation}
+ D_1^*(f,h):=-df+Jdh,
+ \qquad
+ (D_2^*X)_{ab}:=-\tfrac12
+       (\nabla_aX_b+\nabla_bX_a-g_{ab}\operatorname{div}X).
+ \label{sc:sphere:adjoints}
+\end{equation}
+Here $g_{ab}$ denotes the metric components in a tangent
+orthonormal basis. For every $V\in C^\infty(\mathcal T^2_0)$,
+\[
+ (D_1X,(f,h))=(X,D_1^*(f,h)),\qquad (D_2V,X)=(V,D_2^*X).
+\]
+\end{lemma}
+\uses{Definition~\ref{st:sphere-a:setting}(4)--(6),(9) (operator
+types, metric and pairings); Lemma~\ref{st:sphere-a:connection}(i)
+(smoothness of the covariant derivative);
+Lemma~\ref{st:sphere-a:ibp} (\eqref{sc:sphere:ibp} for ranks $0,1$);
+Lemma~\ref{st:sphere-a:area-form}(ii),(iv) ($J$ skew and parallel,
+$\operatorname{curl}X=\operatorname{div}(JX)$).}
+\begin{proof}
+Both formulas give smooth tangent tensors: the connection and $J$
+preserve smoothness and $g$ is smooth. The first two terms of $D_2^*X$
+are the components of $\nabla X$ and its transpose, so their sum is
+symmetric. Its trace corrected by the last term is
+$\operatorname{tr}D_2^*X=-\tfrac12(2\operatorname{div}X-
+2\operatorname{div}X)=0$, since the metric has tangent trace $2$.
+Use \eqref{sc:sphere:ibp} with $q=0$, $U=f$, $W=X$, to obtain
+$(\operatorname{div}X,f)=-(X,df)$. For the curl term use
+$U=h$, $W=JX$ and Lemma~\ref{st:sphere-a:area-form}(ii),(iv):
+\[
+ (\operatorname{curl}X,h)=(\operatorname{div}(JX),h)=-(JX,dh)=(X,Jdh).
+\]
+By \eqref{sc:sphere:ibp} with $q=1$, $U=X$, $W=V$: $(D_2V,X)=-(V,\nabla X)$. For symmetric tracefree $V$, $V_{ab}\nabla_aX_b=V_{ab}\cdot\frac12(\nabla_aX_b+\nabla_bX_a-g_{ab}\operatorname{div}X)=-V_{ab}(D_2^*X)_{ab}$, so $(D_2V,X)=(V,D_2^*X)$.
+\end{proof}
+
+\begin{proposition}[Four composition identities]
+\label{sc:sphere:compositions}
+For $f\in C^\infty(S^2)$, $\operatorname{div}df=\Delta f$,
+$\operatorname{curl}df=0$, $\operatorname{div}(Jdf)=0$, and
+$\operatorname{curl}(Jdf)=-\Delta f$.
+On pairs of smooth scalars, smooth one-forms, smooth one-forms
+and smooth tracefree symmetric two-tensors, respectively, the
+operator identities are
+\begin{align}
+ D_1D_1^*&=-\Delta, &D_1^*D_1&=-\Delta+I,\notag\\
+ D_2D_2^*&=-\tfrac12\Delta-\tfrac12 I,
+                  &D_2^*D_2&=-\tfrac12\Delta+I.
+ \label{sc:sphere:compositions-equation}
+\end{align}
+Here $\Delta$ acts componentwise on scalar pairs and $I$ is the
+identity on the indicated space. For $X\in C^\infty(\mathcal T^1)$
+and $V\in C^\infty(\mathcal T^2_0)$, with the norms of Definition
+~\ref{st:sphere-a:setting}(6),
+\begin{align}
+ \|D_1X\|_2^2&=\|\nabla X\|_2^2+\|X\|_2^2,\notag\\
+ 2\|D_2V\|_2^2&=\|\nabla V\|_2^2+2\|V\|_2^2.
+ \label{sc:sphere:hodge-energies}
+\end{align}
+\end{proposition}
+\uses{Lemma~\ref{st:sphere-a:adjoints}; Lemma~\ref{st:sphere-a:curvature} (\eqref{sc:sphere:curvature}); Lemma~\ref{st:sphere-a:area-form}(iii),(iv); Lemma~\ref{st:sphere-a:connection}(iv),(v); Lemma~\ref{st:sphere-a:ibp}.}
+\begin{proof}
+Step 1. $\operatorname{div}df=\operatorname{tr}\nabla^2f=\Delta f$
+by definition. Swapping the summed indices in
+$\operatorname{curl}df=\epsilon_{ab}\nabla_a\nabla_b f$ negates the
+expression by antisymmetry of $\epsilon$ and Hessian symmetry
+from Lemma~\ref{st:sphere-a:connection}(v), hence it is zero.
+By Lemma~\ref{st:sphere-a:area-form}(iv),(iii),
+\[
+ \operatorname{div}(Jdf)=\epsilon_{ab}\nabla_a\nabla_bf=0,\qquad
+ \operatorname{curl}(Jdf)=\epsilon_{ab}\epsilon_{bc}\nabla_a\nabla_cf=-\Delta f .
+\]
+For a second smooth scalar $h$, apply these four scalar
+identities to the two terms in $D_1^*(f,h)=-df+Jdh$ to get
+\[
+ D_1D_1^*(f,h)
+ =(\operatorname{div}(-df+Jdh),\operatorname{curl}(-df+Jdh))
+ =(-\Delta f,-\Delta h).
+\]
+
+Step 2. By Lemma~\ref{st:sphere-a:connection}(iv) ($\nabla$ commutes with $\operatorname{tr}$), Lemma~\ref{st:sphere-a:area-form}(iii),(iv) and \eqref{sc:sphere:curvature} ($[\nabla_c,\nabla_b]X_c=\delta_{cc}X_b-\delta_{bc}X_c=X_b$),
+\begin{align*}
+ (D_1^*D_1X)_b&=-\nabla_b\nabla_aX_a+\epsilon_{bc}\epsilon_{ad}\nabla_c\nabla_aX_d
+ =-\nabla_b\nabla_aX_a+\nabla_c\nabla_bX_c-\nabla_a\nabla_aX_b\\
+ &=-(\Delta X)_b+[\nabla_c,\nabla_b]X_c=-(\Delta X)_b+X_b .
+\end{align*}
+Step 3. Differentiate the three terms of $2D_2^*X$ from
+\eqref{sc:sphere:adjoints} and contract the derivative against
+the first slot. Since $\nabla g=0$ and $\nabla$ commutes with
+traces, the divergence of $g_{ab}\operatorname{div}X$ is
+$\nabla_b\nabla_a X_a$. The commutator contraction of Step 2 gives
+\[
+ (D_2D_2^*X)_b=-\tfrac12\bigl(\nabla_a\nabla_aX_b+\nabla_a\nabla_bX_a-\nabla_b\nabla_aX_a\bigr)
+ =-\tfrac12\bigl((\Delta X)_b+[\nabla_a,\nabla_b]X_a\bigr)=-\tfrac12\bigl((\Delta X)_b+X_b\bigr).
+\]
+Step 4. Let $V\in C^\infty(\mathcal T^2_0)$; at $x$, with $V_{11}=-V_{22}$, $V_{12}=V_{21}$, the same relations hold for $\nabla_e\nabla_fV_{cd}$ in $(c,d)$ (Lemma~\ref{st:sphere-a:connection}(iv)). From \eqref{sc:sphere:adjoints},
+$2(D_2^*D_2V)_{cd}=-(\nabla_c\nabla_aV_{ad}+\nabla_d\nabla_aV_{ac}-\delta_{cd}\nabla_e\nabla_aV_{ae})$, hence
+\begin{align*}
+ 2(D_2^*D_2V)_{11}
+      &=-(\nabla_1\nabla_1V_{11}+\nabla_1\nabla_2V_{21}-\nabla_2\nabla_1V_{12}-\nabla_2\nabla_2V_{22})
+      =-(\Delta V)_{11}-[\nabla_1,\nabla_2]V_{12},\\
+ 2(D_2^*D_2V)_{12}
+      &=-(\nabla_1\nabla_1V_{12}+\nabla_1\nabla_2V_{22}+\nabla_2\nabla_1V_{11}+\nabla_2\nabla_2V_{21})
+      =-(\Delta V)_{12}+[\nabla_1,\nabla_2]V_{11}.
+\end{align*}
+By \eqref{sc:sphere:curvature}, $[\nabla_1,\nabla_2]V_{12}=V_{22}-V_{11}=-2V_{11}$ and $[\nabla_1,\nabla_2]V_{11}=2V_{12}$. So the $(1,1)$ and $(1,2)$ components of $D_2^*D_2V$ and of $-\frac12\Delta V+V$ agree; both lie in $\mathcal T^2_{0,x}$, which is determined by these two components.
+
+Step 5. By Lemma~\ref{st:sphere-a:adjoints}, Steps 2 and 4, and Lemma~\ref{st:sphere-a:ibp},
+\[
+ \|D_1X\|_2^2=(X,D_1^*D_1X)=(X,-\Delta X+X)=\|\nabla X\|_2^2+\|X\|_2^2,
+\]
+\[
+ 2\|D_2V\|_2^2=2(V,D_2^*D_2V)=(V,-\Delta V+2V)=\|\nabla V\|_2^2+2\|V\|_2^2 .
+\]
+\end{proof}
+
+\begin{definition}[Smooth radius-$r$ geometry]
+\label{st:fm015-1:smooth-radius}
+For $r>0$ put $S_r=\{x\in\mathbb R^3:|x|=r\}$ with the subspace
+Borel structure, $\iota_r(\omega)=r\omega$ for $\omega\in S^2$,
+and $\sigma_r=r^2(\iota_r)_*\sigma$. At $x=r\omega$ take the tangent
+plane $\omega^\perp$ and its Euclidean metric $g_r$. Use the tangent
+tensor fibres of Definition~\ref{st:sphere-a:setting}(2) at $\omega$
+as the fibres at $x$, and define smoothness by extension to an
+open ambient neighbourhood of $S_r$ as in (3) there.
+For a tangent tensor field $W$ on $S_r$ define
+\[
+ (\nabla^{S_r}W)_x(v_0,\ldots,v_q)
+   =(D_{P_\omega v_0}W)_x(P_\omega v_1,\ldots,P_\omega v_q) .
+\]
+Here the derivative is the ambient derivative of a smooth extension at
+$x$ in direction $P_\omega v_0$. It is independent of the extension
+by testing along $r\gamma$ where $\gamma$ is the curve of
+Definition~\ref{st:sphere-a:setting}(3) with initial velocity
+$r^{-1}P_\omega v_0$ at $\omega$.
+Use $d_r,\operatorname{div}_r,\Delta_r,J_r,\operatorname{curl}_r,
+D_{1,r},D_{2,r}$ as in (4),(5),(8),(9) there, formed with
+$\nabla^{S_r}$, $g_r$ and the area form
+$\epsilon_r(r\omega)(u,v)=\det(\omega,u,v)$.
+In $J_r$, insert $\omega\times v$ in the first slot.
+Rotations act by pullback as in Definition~\ref{st:sphere-a:rotations}(2),
+with the base point on $S_r$. For a rank-$q$ field $U$ on $S^2$
+define $(\tau_rU)(r\omega)=r^{-1}U(\omega)$ on the identified
+ambient fibres, and use $\tau_r$ componentwise on scalar pairs.
+\end{definition}
+\uses{Definitions~\ref{st:sphere-a:setting} and
+\ref{st:sphere-a:rotations} (unit-sphere conventions);
+\mathlib{MeasureTheory.Measure.map} (pushforward measure).}
+\begin{proof}[Compatibility of the definitions]
+The map $\iota_r$ and its inverse $x\mapsto x/r$ are continuous,
+so both are Borel. The identified fibres have the same projection
+$P_\omega$ and the same ambient contraction. If $R\in SO(3)$,
+$R(r\omega)=rR\omega$ and $P_{R\omega}R=RP_\omega$, the latter by
+orthogonality of $R$. Hence the slot insertion of
+Definition~\ref{st:sphere-a:rotations}(2) maps tangent slots to
+tangent slots and preserves symmetry and trace. Applying the formula
+to a smooth ambient extension gives a smooth map, since $R$ is linear.
+In particular the curve $\rho_i(t)=\exp(tK_i)$ from item (1) of that
+definition acts on each fixed-rank smooth space on $S_r$.
+The map $\tau_r$ has ambient extension
+$x\mapsto r^{-1}\widetilde U(x/r)$ whenever $\widetilde U$ extends $U$.
+Thus it preserves smoothness and the fibre types, also for each
+entry of a scalar pair.
+\end{proof}
+
+\begin{proposition}[Hodge and rotation identities on a sphere of radius $r$]
+\label{st:sphere-a:scaled-geometry}
+Let $r>0$ and use Definition~\ref{st:fm015-1:smooth-radius}.
+For $i\in\{1,2,3\}$ define
+$L_{i,r}U=\left.\frac{d}{dt}\right|_{t=0}\rho_i(t)^*U$ for each smooth
+tensor field $U$ on $S_r$. For a word $w=(i_1,\dots,i_j)$ let
+$L_{w,r}=L_{i_1,r}\cdots L_{i_j,r}$, with the empty word acting
+as the identity, and $\mathcal C_r=-\sum_i L_{i,r}^2$. The smooth formal adjoints
+are given by
+\[
+ D_{1,r}^*(f,h)=-d_rf+J_rd_rh,\qquad
+ (D_{2,r}^*X)_{ab}=-\tfrac12\bigl(
+    \nabla_a^{S_r}X_b+\nabla_b^{S_r}X_a
+    -(g_r)_{ab}\operatorname{div}_r X\bigr).
+\]
+Here $f,h$ are smooth scalars, $X,F$ are smooth one-forms, and $V$ is a
+smooth symmetric tracefree two-tensor. With the $L^2(S_r)$ pairing
+(componentwise on pairs), denoted by $(\cdot,\cdot)_r$,
+\[
+ (D_{1,r}X,(f,h))_r=(X,D_{1,r}^*(f,h))_r,\qquad
+ (D_{2,r}V,F)_r=(V,D_{2,r}^*F)_r.
+\]
+On smooth scalar pairs, smooth one-forms, smooth one-forms
+and smooth tracefree symmetric two-tensors, respectively, the
+compositions are
+\[
+ \begin{aligned}
+ D_{1,r}D_{1,r}^*&=-\Delta_r, &
+ D_{1,r}^*D_{1,r}&=-\Delta_r+r^{-2}I,\\
+ D_{2,r}D_{2,r}^*&=-\tfrac12\Delta_r-\tfrac1{2r^2}I, &
+ D_{2,r}^*D_{2,r}&=-\tfrac12\Delta_r+r^{-2}I .
+ \end{aligned}
+\]
+Here $\Delta_r$ acts componentwise on pairs and $I$ is the
+identity on the displayed domain. For $q,k\in\mathbb N_0$ let $U$
+be a smooth covariant $q$-tensor on $S_r$. At each point of $S_r$, with $C_{q,k}$ of
+Lemma~\ref{sc:sphere:rotation-norms},
+\[
+ \begin{split}
+ C_{q,k}^{-1}\sum_{j=0}^k r^{2j}|(\nabla^{S_r})^jU|^2
+ &\le\sum_{|w|\le k}|L_{w,r}U|^2\\
+ &\le C_{q,k}\sum_{j=0}^k r^{2j}|(\nabla^{S_r})^jU|^2 .
+ \end{split}
+\]
+Integrating with respect to $\sigma_r$ gives the inequalities
+with squared $L^2(S_r,\sigma_r)$ norms in place of squared
+pointwise norms, with the same constant. If $\lambda\in\mathbb R$
+and $\mathcal C_r U=\lambda U$, then for each $j\in\mathbb N_0$,
+$\sum_{|w|=j}\|L_{w,r}U\|_2^2=\lambda^j\|U\|_2^2$, where these
+are also $L^2(S_r,\sigma_r)$ norms and $\lambda^0=1$.
+\end{proposition}
+\uses{Definition~\ref{st:fm015-1:smooth-radius} (geometry and
+transport); Lemma~\ref{st:sphere-a:adjoints} (unit-sphere adjoints);
+Proposition~\ref{sc:sphere:compositions} (unit-sphere compositions);
+Lemma~\ref{sc:sphere:rotation-norms}(ii)--(iv) (rotation bounds);
+Lemma~\ref{st:sphere-a:measure}(i), Remark~\ref{st:sphere-a:background}(B6)
+(unit area and compactness);
+\mathlib{MeasureTheory.integral_map},
+\mathlib{MeasureTheory.integral_smul_measure} (pushforward and scaling);
+\mathlib{HasFDerivAt.comp} (chain rule).}
+\begin{proof}
+Step 1. Transport has inverse $W\mapsto[\omega\mapsto rW(r\omega)]$.
+The two ambient dilations preserve smoothness, and the identified
+tangent planes have identical metrics and area forms. In $\sigma_r$
+the measure multiplier is $\operatorname{ofReal}(r^2)$, finite
+and positive. The whole target has preimage $S^2$, so its area
+is $4\pi r^2$ in real units by Lemma~\ref{st:sphere-a:measure}(i).
+For smooth $U,W$ on $S^2$ of the same type, both pairings have
+continuous integrands bounded on the respective compact spheres
+by (B6), hence integrable. Apply the measure scaling formula
+and the pushforward formula for the continuous $\iota_r$ and
+the Borel real pairing on $S_r$ to get
+\[
+ (\tau_rU,\tau_rW)_r
+ =r^2\int_{S^2}\langle r^{-1}U,r^{-1}W\rangle\,d\sigma
+ =(U,W).
+\]
+This includes squared norms by taking $W=U$, and scalar pairs
+by adding the two component identities.
+For smooth $U$, an ambient extension of $\tau_rU$ is
+$x\mapsto r^{-1}\widetilde U(x/r)$. Its ambient derivative at
+$x=r\omega$ in direction $v$ is
+$r^{-2}D\widetilde U(\omega)v$. Projecting all slots in the
+connection formula thus gives
+$\nabla^{S_r}\tau_r U=r^{-1}\tau_r\nabla U$. Iteration gives
+$(\nabla^{S_r})^j\tau_r=r^{-j}\tau_r\nabla^j$ with the
+appropriate output rank. Traces, $J$ and contractions with the
+metric and area form commute with the transport because at
+$r\omega$ the same tangent vectors are inserted.
+Thus $\Delta_r\tau_r=r^{-2}\tau_r\Delta$. For each of
+$D_1,D_2,D_1^*,D_2^*$ substitute this first-derivative scaling in
+its defining formula to obtain $A_r\tau_r=r^{-1}\tau_r A$.
+For $D_2^*$ the trace term scales with the same $r^{-1}$ as
+each derivative term by the divergence formula.
+
+Step 2.
+Write $X=\tau_r X_1$, $F=\tau_r F_1$, $V=\tau_r V_1$ and
+$(f,h)=\tau_r(f_1,h_1)$ using the bijection of Step 1.
+The conjugation and pairing identities of Step 1 give
+\[
+ \begin{aligned}
+ (D_{1,r}X,(f,h))_r
+   &=r^{-1}(D_1X_1,(f_1,h_1))
+     =r^{-1}(X_1,D_1^*(f_1,h_1))=(X,D_{1,r}^*(f,h))_r,\\
+ (D_{2,r}V,F)_r
+   &=r^{-1}(D_2V_1,F_1)
+     =r^{-1}(V_1,D_2^*F_1)=(V,D_{2,r}^*F)_r ,
+ \end{aligned}
+\]
+The middle equalities apply Lemma~\ref{st:sphere-a:adjoints}
+to the transported smooth fields. For consecutive operators
+$A_r,B_r$ from these four, Step 1 applied twice gives $A_rB_r\tau_r=r^{-2}\tau_r AB$ on the domain of $B$.
+If $AB=\alpha\Delta+\beta I$ on that unit-sphere domain, the
+Laplacian relation from Step 1 gives
+$A_rB_r\tau_r=(\alpha\Delta_r+\beta r^{-2}I)\tau_r$.
+Use, in display order, $(\alpha,\beta)=(-1,0),(-1,1),
+(-\tfrac12,-\tfrac12),(-\tfrac12,1)$ from Proposition
+~\ref{sc:sphere:compositions}. The smooth transport is surjective,
+so these identities hold on the entire indicated domains on $S_r$.
+
+Step 3. For each $R\in SO(3)$ and $x=r\omega$,
+$Rr\omega=rR\omega$, so $R^*(\tau_r U)(r\omega)$ and
+$\tau_r(R^*U)(r\omega)$ both insert $Rv_1,\ldots,Rv_q$ into
+$r^{-1}U(R\omega)$. Apply this identity to $R=\rho_i(t)$ and
+differentiate at zero to obtain $L_{i,r}\tau_r=\tau_rL_i$,
+since the factor $r^{-1}$ and the fibre identification are fixed. Products give
+$L_{w,r}\tau_r=\tau_r L_w$ and hence
+$\mathcal C_r\tau_r=\tau_r\mathcal C$. For $U=\tau_rU_1$, at $r\omega$
+we have
+\[
+ r^j|(\nabla^{S_r})^jU|(r\omega)=r^{-1}|\nabla^jU_1|(\omega),\qquad
+ |L_{w,r}U|(r\omega)=r^{-1}|L_wU_1|(\omega)
+\]
+by the derivative scaling and pointwise transport norm.
+Apply Lemma~\ref{sc:sphere:rotation-norms}(ii) to the smooth
+rank-$q$ field $U_1$ at $\omega$. Multiplying all three terms
+by $r^{-2}$ and using these two identities gives the stated
+pointwise bounds with the very same $C_{q,k}$.
+Part (iii) gives the norm bounds since Step 1 gives
+$r^j\|(\nabla^{S_r})^jU\|_{2,r}=\|\nabla^jU_1\|_2$
+and $\|L_{w,r}U\|_{2,r}=\|L_wU_1\|_2$, writing $\|\cdot\|_{2,r}$
+for the norm on $S_r$.
+If $\mathcal C_rU=\lambda U$, conjugation gives
+$\mathcal C U_1=\lambda U_1$ by injectivity of $\tau_r$.
+Part (iv) for $U_1$ and the same norm identities give the word
+energy on $S_r$, including the empty word.
+\end{proof}
+
+\subsection{Vector harmonics without a Hodge regularity assumption}
+\label{sc:sphere:vector-harmonics}
+
+\begin{definition}[Vector harmonics]\label{st:sphere-a:vector-modes}
+Choose a scalar harmonic family as in Definition
+~\ref{st:sphere-a:Ylm}. For each integer $l\ge1$ and
+$m\in\{-l,\dots,l\}$ the smooth one-forms are
+\begin{equation}
+ \begin{aligned}
+ E_{lm}&=-\lambda_l^{-1/2}dY_{lm}
+             =\lambda_l^{-1/2}D_1^*(Y_{lm},0),\
+ H_{lm}&=\lambda_l^{-1/2}JdY_{lm}
+             =\lambda_l^{-1/2}D_1^*(0,Y_{lm}).
+ \end{aligned}
+ \label{sc:sphere:vector-definition}
+\end{equation}
+Here $\lambda_l^{-1/2}=1/\sqrt{l(l+1)}$ is defined since
+$l(l+1)\ge2$. The equalities use \eqref{sc:sphere:adjoints} and
+$d0=0$. There is no mode of degree zero since $Y_{00}$ is constant
+by Definition~\ref{st:sphere-a:polynomials}.
+Put $\mathcal V_l=\operatorname{span}_{\mathbb R}
+\{E_{lm},H_{lm}: -l\le m\le l\}\subset C^\infty(\mathcal T^1)$.
+For $X\in L^2(\mathcal T^1)$ the coefficients are
+$X_{E,lm}=(X,E_{lm})$ and $X_{H,lm}=(X,H_{lm})$.
+\end{definition}
+\uses{Definitions~\ref{st:sphere-a:polynomials}, \ref{st:sphere-a:Ylm}
+(scalar basis and eigenvalue); Lemma~\ref{st:sphere-a:adjoints}
+(adjoint images and smooth type).}
+
+\begin{lemma}[Calculus of the vector modes]\label{st:sphere-a:vector-modes-calculus}
+For integers $l,l'\ge1$ and integers $|m|\le l$, $|m'|\le l'$,
+use the modes of Definition~\ref{st:sphere-a:vector-modes}.
+\begin{enumerate}
+\item[(i)] The following are identities of smooth fields:
+\begin{align}
+ D_1E_{lm}&=(\sqrt{\lambda_l}Y_{lm},0),\notag\\
+ D_1H_{lm}&=(0,\sqrt{\lambda_l}Y_{lm}),\notag\\
+ \Delta E_{lm}&=(1-\lambda_l)E_{lm},
+ &\Delta H_{lm}&=(1-\lambda_l)H_{lm}.
+ \label{sc:sphere:vector-calculus}
+\end{align}
+\item[(ii)] $(E_{lm},E_{l'm'})=(H_{lm},H_{l'm'})=\delta_{ll'}\delta_{mm'}$
+and $(E_{lm},H_{l'm'})=0$.
+\item[(iii)] $\mathcal V_l$ is rotation invariant,
+$\dim\mathcal V_l=2(2l+1)\le4(1+l)$, and
+$\mathcal CU=\lambda_lU$ for all $U\in\mathcal V_l$.
+\end{enumerate}
+These spaces with their displayed bases satisfy the block hypotheses
+of Lemma~\ref{sc:sphere:smooth-sums}(a),(b) with $q=1$ and $C_*=4$.
+\end{lemma}
+\uses{Definition~\ref{st:sphere-a:vector-modes} (adjoint images);
+Proposition~\ref{sc:sphere:compositions} (first two compositions);
+Lemma~\ref{st:sphere-a:adjoints} (pairing identity);
+Definition~\ref{st:sphere-a:Ylm} and Lemma~\ref{st:sphere-a:eigenvalue}
+(scalar orthogonality and eigenvalue);
+Lemma~\ref{st:sphere-a:naturality}(iii),(iv) (commutation);
+Lemma~\ref{st:x3-015:compose-intertwining} (insertion followed
+by the adjoint);
+Lemma~\ref{st:sphere-a:restriction}(ii) (rotation invariance of scalar
+blocks); Lemma~\ref{st:sphere-a:rotation-identities}(v)
+(scalar Casimir); Lemma~\ref{sc:sphere:smooth-sums}(a),(b) (block
+hypotheses).}
+\begin{proof}
+Let $\iota_1(Y)=(Y,0)$ and $\iota_2(Y)=(0,Y)$.
+For $j\in\{1,2\}$ let $A_{j,lm}=\lambda_l^{-1/2}D_1^*\iota_j(Y_{lm})$,
+so $A_{1,lm}=E_{lm}$ and $A_{2,lm}=H_{lm}$.
+In the following fix $j$ and write $A=A_{j,lm}$, $Y=Y_{lm}$ and
+$\lambda=\lambda_l$.
+\par
+(i) Apply $D_1D_1^*=-\Delta$ on the scalar pair $\iota_j(Y)$ and
+$-\Delta Y=\lambda Y$ to get
+\[
+ D_1A=\lambda^{-1/2}\iota_j(-\Delta Y)
+     =\sqrt\lambda\,\iota_j(Y),\qquad
+ D_1^*D_1A=\sqrt\lambda D_1^*\iota_j(Y)=\lambda A .
+\]
+Since $D_1^*D_1=-\Delta+I$ on the one-form $A$, this gives
+$\Delta A=(1-\lambda)A$ for either $j$.
+\par
+(ii) For $j,k\in\{1,2\}$ use the adjoint identity with $X=A$ and
+the pair $\iota_k(Y_{l'm'})$. Part (i) gives
+\[
+ \begin{aligned}
+ (A,A_{k,l'm'})
+ &=\lambda_{l'}^{-1/2}(D_1 A,\iota_k(Y_{l'm'}))\\
+ &=\sqrt{\lambda_l/\lambda_{l'}}\,
+        \delta_{jk}(Y_{lm},Y_{l'm'}).
+ \end{aligned}
+\]
+If $l\ne l'$ the scalar pairing is zero by the eigenvalue lemma.
+If $l=l'$ the ratio is one and the scalar pairing is $\delta_{mm'}$
+by the choice of basis. This proves all three pairings.
+\par
+(iii) Use the spaces of Lemma~\ref{st:sphere-a:naturality}.
+For $M=R^*$ with $R\in SO(3)$ or $M=L_i$, the action on
+$E_{\rm pair}$ is componentwise and sends zero to zero in
+each component. Thus $\iota_j:E_0\to E_{\rm pair}$ satisfies
+$\iota_j M_{E_0}=M_{E_{\rm pair}}\iota_j$.
+Parts (iii),(iv) give the identity for
+$D_1^*:E_{\rm pair}\to E_1$. Lemma~\ref{st:x3-015:compose-intertwining}
+therefore gives $M_{E_1}D_1^*\iota_j=D_1^*\iota_j M_{E_0}$.
+In particular $R^*A=\lambda^{-1/2}D_1^*\iota_j(R^*Y)$.
+By Lemma~\ref{st:sphere-a:restriction}(ii), $R^*Y$ is a linear
+combination of $Y_{lm'}$ of degree $l$. Thus $R^*A\in\mathcal V_l$
+and linearity gives invariance. The finite spanning family is
+orthonormal by (ii), so its cardinality is the dimension.
+Applying the identity twice for each $L_i$ and summing with
+sign minus gives $\mathcal C_{E_1}D_1^*\iota_j=
+D_1^*\iota_j\mathcal C_{E_0}$ by linearity. By the scalar rotation
+identity and eigenvalue equation, $\mathcal CY=-\Delta Y=\lambda Y$,
+so $\mathcal C A=\lambda^{-1/2}D_1^*\iota_j(\lambda Y)=\lambda A$.
+Linearity gives the claim on the span, and $2(2l+1)\le4(1+l)$
+checks the bound with $C_*=4$.
+\end{proof}
+
+\begin{lemma}[Smooth density for tangent and tracefree fields]
+\label{sc:sphere:section-density}
+Let $1\le p<\infty$ and use the spaces and norms of Definition
+~\ref{st:sphere-a:setting}(2),(6). Every polynomial field below
+takes values in the stated ambient space before projection.
+\begin{enumerate}
+\item[(i)] For $X\in L^p(\mathcal T^1)$ and $\eta>0$ there is a polynomial
+map $A:\mathbb R^3\to\mathbb R^3$ with
+$Y_x=P_xA(x)$ smooth and $\|X-Y\|_p<\eta$.
+\item[(ii)] Identify $M\in\mathbb R^{3\times3}$ with the bilinear form $(v,w)\mapsto v^TMw$ (so $\langle M,N\rangle=\operatorname{tr}(M^TN)$), and put $\operatorname{sym}M:=\frac12(M+M^T)$ and
+\[
+       \Pi_x(M):=\operatorname{sym}(P_xMP_x)
+             -\tfrac12\operatorname{tr}(P_xMP_x)P_x .
+\]
+For each $x\in S^2$, $\Pi_x$ is the orthogonal projection of $\mathbb R^{3\times3}$ onto
+$\mathcal T^2_{0,x}$. For $V\in L^p(\mathcal T^2_0)$ and $\eta>0$
+there is a polynomial map $M:\mathbb R^3\to\mathbb R^{3\times3}$
+with $W_x=\Pi_x(M(x))$ smooth and $\|V-W\|_p<\eta$.
+\item[(iii)] For every $m\in\mathbb N_0$ and $x\in S^2$, let $Q_x$ map an ambient
+$m$-linear form $A$ to $A(P_x\cdot,\ldots,P_x\cdot)$, with $Q_x=I$
+for $m=0$. This is the orthogonal projection onto $\mathcal T^m_x$.
+For $U\in L^p(\mathcal T^m)$ and $\eta>0$ there is a polynomial
+ambient $m$-linear form field $A$ with $W_x=Q_xA(x)$ smooth and
+$\|U-W\|_p<\eta$. In particular the indicated smooth fields are
+dense in each of the spaces in (i)--(iii).
+\end{enumerate}
+\end{lemma}
+\uses{Definition~\ref{st:sphere-a:setting}(2),(3),(6) (tangent fibres,
+ambient smoothness and $L^p$ norms); Theorem~\ref{sc:sphere:scalar-completeness}(ii)
+(continuous density in $L^p$, uniform polynomial density);
+Lemma~\ref{st:sphere-a:measure}(i) ($\sigma(S^2)=4\pi$).}
+\begin{proof}
+Step 1. Let $U$ be an ambient $m$-linear-form-valued element of
+Bochner $L^p(S^2,\sigma)$ and $\eta>0$. Choose a Borel representative. In the fixed orthonormal component basis of that space
+let $U_I$ be its $d=3^m$ real components, each with
+$|U_I|\le |U|$. By scalar density choose continuous $h_I$ with
+$\|U_I-h_I\|_p<\eta/(2d)$ and polynomial restrictions $A_I$ with
+$\sup|A_I-h_I|<\eta/(2d(4\pi)^{1/p})$. Since $\sigma(S^2)=4\pi$, each $\|h_I-A_I\|_p$ is bounded by
+$(4\pi)^{1/p}\sup|h_I-A_I|<\eta/(2d)$.
+The Euclidean norm of a component array is at most the sum of its
+absolute components. The $L^p$ triangle inequality gives
+\[
+ \|U-A\|_p\le \Big\|\sum_I |U_I-A_I|\Big\|_p
+       \le \sum_I\|U_I-A_I\|_p<\eta .
+\]
+The ambient polynomial field $A$ has components $A_I$.
+
+(iii) Use an ambient orthonormal basis consisting of two tangent
+vectors and $x$. In this basis $Q_x$ keeps the components with
+all slots tangent and kills the components with at least one
+normal slot. Thus it is the stated orthogonal projection, with
+$|Q_xA|\le |A|$. Its entries in the fixed ambient basis are
+polynomials since $P_x=I-x\otimes x$ on the sphere. If $U$ is tangent
+a.e., $U=Q_xU$ a.e., hence $|U-Q_x A|\le |U-A|$ a.e.
+The projected polynomial is smooth and satisfies the norm bound.
+For (i) take $m=1$ and identify forms and vectors by the ambient
+inner product, which identifies $Q_x$ with $P_x$.
+
+(ii) $\Pi_x(M)$ is symmetric, satisfies
+$P_x\Pi_x(M)P_x=\Pi_x(M)$, and its trace is
+$\operatorname{tr}(P_xMP_x)(1-\frac12\operatorname{tr}P_x)=0$.
+It fixes each member of $\mathcal T^2_{0,x}$. The adjoints of
+$M\mapsto\operatorname{sym}M$ and $M\mapsto P_xMP_x$ are
+the maps themselves by the matrix pairing.
+Since $\operatorname{tr}(P_xMP_x)=\langle M,P_x\rangle$,
+\[
+ \langle\Pi_x(M),N\rangle=\langle M,\operatorname{sym}(P_xNP_x)\rangle-\tfrac12\langle M,P_x\rangle\langle P_x,N\rangle=\langle M,\Pi_x(N)\rangle .
+\]
+Thus $\Pi_x$ is a self-adjoint idempotent onto $\mathcal T^2_{0,x}$
+and $|\Pi_x(M)|\le|M|$. Apply the initial component approximation
+with $m=2$ to $V$ to find $M$. The field $W$ is smooth because
+its ambient extension given by the formula for $\Pi_x(M(x))$
+is polynomial. Since $V=\Pi_x(V)$ a.e.,
+$\|V-W\|_p\le\|V-M\|_p<\eta$.
+\end{proof}
+
+\begin{theorem}[Vector completeness and the smooth first inverse]
+\label{sc:sphere:vector-completeness}
+\begin{enumerate}
+\item[(i)] $(E_{lm},H_{lm})_{l\ge1,\,|m|\le l}$ is a complete orthonormal system of $L^2(\mathcal T^1)$: for every $X\in L^2(\mathcal T^1)$
+\[
+ X=\lim_{L\to\infty}\sum_{l=1}^L\sum_{m=-l}^l(X_{E,lm}E_{lm}+X_{H,lm}H_{lm})\ \text{in }L^2,
+ \qquad \|X\|_2^2=\sum_{l\ge1,m}\bigl(|X_{E,lm}|^2+|X_{H,lm}|^2\bigr).
+\]
+\item[(ii)] For $f,g\in C^\infty(S^2)$ with $\int_{S^2}f\,d\sigma=\int_{S^2}g\,d\sigma=0$ there is exactly one $X\in C^\infty(\mathcal T^1)$ with $D_1X=(f,g)$, namely
+\begin{equation}
+ X=\sum_{l\geq1,m}\frac1{\sqrt{\lambda_l}}
+                     (f_{lm}E_{lm}+g_{lm}H_{lm}),
+ \label{sc:sphere:D1-inverse-smooth}
+\end{equation}
+the series being smoothly convergent (Lemma~\ref{sc:sphere:smooth-sums}(b)); moreover $X=D_1^*(u,v)$ with $u=\sum_{l\ge1,m}\lambda_l^{-1}f_{lm}Y_{lm}$, $v=\sum_{l\ge1,m}\lambda_l^{-1}g_{lm}Y_{lm}$, $-\Delta u=f$, $-\Delta v=g$.
+\item[(iii)] For $X\in C^\infty(\mathcal T^1)$ and every integer $N\ge0$, $\sum_{l\ge1,m}(1+\lambda_l)^{2N}(|X_{E,lm}|^2+|X_{H,lm}|^2)\le\|(1+\mathcal C)^NX\|_2^2$, and the expansion of (i) converges smoothly to $X$.
+\item[(iv)] For $Z\in L^2(\mathcal T^1)$ and scalars $f,g\in L^2(S^2)$,
+$D_1Z=(f,g)$ in distributions means
+$(Z,D_1^*(a,b))=(f,a)+(g,b)$ for every $a,b\in C^\infty(S^2)$.
+If $D_1Z=(0,0)$ in this sense, then $Z=0$ in $L^2$.
+For the smooth mean-zero $f,g$ of (ii), the $L^2$ class of the
+solution in (ii) is the unique solution in this sense.
+\end{enumerate}
+\end{theorem}
+\uses{Lemma~\ref{sc:sphere:smooth-sums}(b),(c) (scalar and vector mode sums);
+Lemma~\ref{st:sphere-a:vector-modes-calculus} (orthonormality and
+Casimir eigenvalues); Definition~\ref{st:sphere-a:vector-modes}
+(vector modes as adjoint images); Lemma~\ref{st:sphere-a:adjoints}
+(formal adjoint and its differential formula);
+Proposition~\ref{sc:sphere:compositions}
+(\eqref{sc:sphere:compositions-equation}, \eqref{sc:sphere:hodge-energies});
+Lemma~\ref{st:sphere-a:ibp} (vanishing divergence and curl averages);
+Lemma~\ref{sc:sphere:section-density}(i) (smooth density);
+Lemma~\ref{st:sphere-a:area-form}(ii) (isometry of $J$);
+Lemmas~\ref{st:sphere-a:restriction}(ii),
+\ref{st:sphere-a:rotation-identities}(v) and \ref{st:sphere-a:eigenvalue}
+(scalar blocks and Laplace eigenvalues);
+Lemma~\ref{st:sphere-a:naturality}(iv),(v) (smoothness and Casimir symmetry);
+Lemma~\ref{st:sphere-a:measure}(i),(iv) (finite area and full support);
+Definitions~\ref{st:sphere-a:polynomials}, \ref{st:sphere-a:Ylm}
+(constant degree zero); Lemma~\ref{st:fm015-1:finite-projections}
+(convergence and Parseval for a dense family).}
+\begin{proof}
+(ii) Step 1. Take $h\in\{f,g\}$. By
+Lemma~\ref{sc:sphere:smooth-sums}(c),
+$\sum_{l,m}(1+\lambda_l)^{2N}|h_{lm}|^2<\infty$ for every $N$,
+and $\lambda_l^{-1}\le1/2$ for $l\ge1$.
+For $l\ge1$ put $c_{lm}=\lambda_l^{-1}h_{lm}$. Then
+$(1+\lambda_l)^{2N}|c_{lm}|^2\le
+\tfrac14(1+\lambda_l)^{2N}|h_{lm}|^2$.
+Apply (b) with $q=0$, $I=\{l\ge1\}$, $C_*=2$ and the scalar
+degree spaces. Their bases $(Y_{lm})_m$ have $2l+1\le 2(1+l)$
+entries and are orthonormal. The spaces are rotation invariant
+by Lemma~\ref{st:sphere-a:restriction}(ii) and
+$\mathcal C=-\Delta=\lambda_l\mathrm{id}$ on them by
+Lemmas~\ref{st:sphere-a:rotation-identities}(v) and
+\ref{st:sphere-a:eigenvalue}.
+Put $u_{h,L}=\sum_{1\le l\le L,m}\lambda_l^{-1}h_{lm}Y_{lm}$.
+The smooth convergence gives a smooth limit $u_h$, with uniform
+convergence of second derivatives. By the scalar eigenvalue identity,
+\[
+ -\Delta u_{h,L}=\sum_{1\le l\le L,m}h_{lm}Y_{lm}\longrightarrow h
+ \qquad\text{uniformly}.
+\]
+The last convergence follows from the same lemma (c) and $h_{00}=0$,
+since $Y_{00}$ is constant and $h$ has zero integral.
+Since $|\operatorname{tr}T|=|T_{11}+T_{22}|\le\sqrt2\,|T|$
+in an orthonormal tangent basis, tracing the uniform limit gives
+$-\Delta u_h=h$. This proves the claims with $u=u_f$ and $v=u_g$.
+Step 2. $X:=D_1^*(u,v)\in C^\infty(\mathcal T^1)$ satisfies $D_1X=D_1D_1^*(u,v)=(-\Delta u,-\Delta v)=(f,g)$ by \eqref{sc:sphere:compositions-equation}. The formula for $D_1^*$ is linear in the first derivatives and
+$J$ is a pointwise isometry by Lemma~\ref{st:sphere-a:area-form}(ii),
+so $D_1^*(u_{f,L},u_{g,L})$ converges
+uniformly to $X$. By linearity and
+$D_1^*(Y_{lm},0)=\sqrt{\lambda_l}E_{lm}$,
+$D_1^*(0,Y_{lm})=\sqrt{\lambda_l}H_{lm}$, this is the finite sum
+in \eqref{sc:sphere:D1-inverse-smooth} through degree $L$.
+Its coefficients satisfy the weighted square summability of
+Lemma~\ref{sc:sphere:smooth-sums}(b), since
+$\lambda_l^{-1}\le1/2$ bounds the squared multiplier and
+(c) gives weighted square summability for $f,g$.
+The block hypotheses for rank $1$ are verified in Lemma
+~\ref{st:sphere-a:vector-modes-calculus}(iii), so (b) gives smooth
+convergence to the same uniform limit $X$.
+Step 3. If $X'\in C^\infty(\mathcal T^1)$ and $D_1X'=(f,g)$,
+then by \eqref{sc:sphere:hodge-energies},
+$\|\nabla(X-X')\|_2^2+\|X-X'\|_2^2=\|D_1(X-X')\|_2^2=0$.
+Thus $X'=X$ as $L^2$ classes. Both are continuous into the
+finite-dimensional ambient space of one-forms, so
+Lemma~\ref{st:sphere-a:measure}(iv) gives equality everywhere.
+
+(i) Step 4. Orthonormality is Lemma~\ref{st:sphere-a:vector-modes-calculus}(ii).
+Let $Z\in C^\infty(\mathcal T^1)$. Then $f:=\operatorname{div}Z$,
+$g:=\operatorname{curl}Z$ are smooth with zero integrals by
+Lemma~\ref{st:sphere-a:ibp}. Thus $Z$ equals the field of (ii)
+by Step 3. Its partial sums converge uniformly, hence in $L^2$
+since $\|T\|_2\le\sqrt{4\pi}\sup|T|$ for each smooth error $T$
+by Lemma~\ref{st:sphere-a:measure}(i).
+Step 5. Given $Z\in L^2(\mathcal T^1)$ and $\eta>0$, approximate $Z$
+to within $\eta/2$ in $L^2$ by a smooth one-form using Lemma
+~\ref{sc:sphere:section-density}(i) with $p=2$. By Step 4 a finite
+mode combination approximates that smooth form to within $\eta/2$.
+Thus the span is dense by the triangle inequality.
+Apply Lemma~\ref{st:fm015-1:finite-projections} with
+$H=L^2(\mathcal T^1)$, the orthonormal family in Step 4, and
+$F_L=\{(j,l,m):j\in\{1,2\},\ 1\le l\le L,\ -l\le m\le l\}$.
+These finite sets increase to the full vector mode index set,
+including the empty set at $L=0$. The lemma gives the two
+conclusions of (i).
+
+(iii) Step 6. By Lemma~\ref{st:sphere-a:naturality}(iv), all
+iterates of $1+\mathcal C$ on $X$ are smooth one-forms.
+For $A\in\{E_{lm},H_{lm}\}$ and any smooth one-form $T$, part (v)
+and Lemma~\ref{st:sphere-a:vector-modes-calculus}(iii) give
+$((1+\mathcal C)T,A)=(T,(1+\mathcal C)A)=(1+\lambda_l)(T,A)$.
+Iterating $N$ times gives
+\[
+ ((1+\mathcal C)^NX,A)=(X,(1+\mathcal C)^NA)=(1+\lambda_l)^N(X,A).
+\]
+By (i), the coefficient sum for $(1+\mathcal C)^NX$ equals its
+squared norm. Lemma~\ref{sc:sphere:smooth-sums}(b) for
+$(\mathcal V_l)_{l\ge1}$ gives smooth convergence to some smooth
+$S$. The $L^2$ limit in (i) is $X$, so $S=X$ $\sigma$-a.e.,
+hence everywhere by Lemma~\ref{st:sphere-a:measure}(iv).
+
+(iv) The adjoint images of $(Y_{lm},0)$ and $(0,Y_{lm})$ are
+$\sqrt{\lambda_l}E_{lm}$ and $\sqrt{\lambda_l}H_{lm}$ by definition.
+These pairs are smooth test functions, and all pairings are finite
+by Cauchy--Schwarz. The hypothesis gives zero coefficients of $Z$
+because $\lambda_l>0$ for $l\ge1$. By (i), $\|Z\|_2=0$.
+The solution of (ii) satisfies the distributional equation by the
+formal adjoint identity; subtracting it from any $L^2$ distributional
+solution gives the homogeneous test identity just used.
+\end{proof}
+\subsection{Tracefree two-tensor modes and the six exceptional vectors}
+\label{sc:sphere:tensor-harmonics}
+
+\begin{definition}[Setting and notation of this part]
+\label{st:sphere-b:setting}
+\begin{enumerate}
+\item $S^2=\{x\in\mathbb R^3:|x|=1\}$ carries the induced metric $g$,
+the projected connection $\nabla$, the outward form $\epsilon$, and the
+operators $J$ of Definition~\ref{st:sphere-a:setting}.
+Use its Borel area measure $\sigma$, of mass $4\pi$ by
+Lemma~\ref{st:sphere-a:measure}(i). The rough Laplacian on smooth
+tensors is $\Delta:=\operatorname{tr}_g\nabla^2$.
+For sections $U,W$ of the same rank, $\langle U,W\rangle$ is the
+full contraction and $|U|:=\langle U,U\rangle^{1/2}$. The pairing
+$(U,W)$ below is used when the contraction is integrable, in particular
+for two $L^2$ fields or an $L^1$ field and a bounded test.
+\[
+ (U,W):=\int_{S^2}\langle U,W\rangle\,d\sigma,\qquad
+ \|U\|_p:=\Big(\int_{S^2}|U|^p\,d\sigma\Big)^{1/p}\ (1\le p<\infty),\qquad
+ \|U\|_\infty:=\operatorname*{ess\,sup}_{S^2}|U|.
+\]
+\item $\mathcal T^m$ is the bundle of covariant $m$-tensors
+($\mathcal T^0$: real functions).  $\mathcal B_0:=\mathcal T^0$,
+$\mathcal B_1:=\mathcal T^1=T^*S^2$,
+$\mathcal B_2:=\{V\in\mathcal T^2:V_{ab}=V_{ba},\ g^{ab}V_{ab}=0\}$.
+Here $V\in\mathcal T^2$ in the definition of $\mathcal B_2$ is
+understood fibrewise. Smooth fields are ambient smooth sections as in
+Definition~\ref{st:sphere-a:setting}(3). For $1\le p\le\infty$ the
+$L^p$ spaces are ambient Bochner classes satisfying the stated
+fibre condition $\sigma$-a.e., with Borel representatives.
+For pairs set $(f,g)\cdot(\varphi,\psi):=f\varphi+g\psi$ and
+$\|(f,g)\|_2^2:=\|f\|_2^2+\|g\|_2^2$. One-forms and tangent
+vectors are identified by $g$.
+\item $\lambda_l:=l(l+1)$ and $\mu_l:=\frac12\lambda_l-1$ for $l\in\mathbb N_0$. Mode indices $m$ are integers with $|m|\le l$.  Thus $\lambda_l\ge2$ for $l\ge1$; $\lambda_l\ge6$ and
+$\mu_l\ge2$ for $l\ge2$; $\mu_1=0$.
+\item Fix an arbitrary indexed family of orthonormal bases as in
+Definition~\ref{st:sphere-a:Ylm}. Use this same family for the scalar
+and vector modes. The scalar modes $Y_{lm}$ satisfy
+$\Delta Y_{lm}=-\lambda_lY_{lm}$ by \eqref{sc:sphere:scalar-eigenvalue}
+and $Y_{00}=\pm(4\pi)^{-1/2}$. Indeed the degree-zero monomial
+set in Definition~\ref{st:sphere-a:polynomials} contains only $1$.
+Thus $Y_{00}$ is constant, and $4\pi Y_{00}^2=1$ by
+orthonormality and the area formula.  For $l\ge1$, by
+\eqref{sc:sphere:vector-definition},
+$E_{lm}=-\lambda_l^{-1/2}dY_{lm}$ and $H_{lm}=\lambda_l^{-1/2}JdY_{lm}$.
+\item $D_1X:=(\operatorname{div}X,\operatorname{curl}X)$ with
+$\operatorname{curl}X:=\epsilon^{ab}\nabla_aX_b$, $(D_2V)_b:=\nabla^aV_{ab}$
+for $V\in C^\infty(\mathcal B_2)$, and, as in \eqref{sc:sphere:adjoints},
+$D_1^*(f,g)=-df+Jdg$,
+$(D_2^*X)_{ab}=-\frac12(\nabla_aX_b+\nabla_bX_a-g_{ab}\operatorname{div}X)$.
+The two operators and their smooth adjoints have types
+\[
+ \begin{aligned}
+ D_1:C^\infty(\mathcal B_1)&\longrightarrow C^\infty(\mathcal B_0)^2,
+ & D_1^*:C^\infty(\mathcal B_0)^2&\longrightarrow C^\infty(\mathcal B_1),\\
+ D_2:C^\infty(\mathcal B_2)&\longrightarrow C^\infty(\mathcal B_1),
+ & D_2^*:C^\infty(\mathcal B_1)&\longrightarrow C^\infty(\mathcal B_2).
+ \end{aligned}
+\]
+For $X,Z$ smooth one-forms, $V$ a smooth section of $\mathcal B_2$,
+and $f,g$ smooth scalars:
+\begin{equation}
+ \int_{S^2}D_1X\cdot(f,g)\,d\sigma=(X,D_1^*(f,g)),\qquad
+ (D_2V,Z)=(V,D_2^*Z).
+ \label{st:sphere-b:adjoint-pairing}
+\end{equation}
+\item $\Omega_i(x)=e_i\times x$, $L_i:=\mathcal L_{\Omega_i}$ ($i=1,2,3$)
+and $\mathcal C:=-\sum_{i=1}^3L_i^2$ act on smooth fields of each rank as in
+Definition~\ref{st:sphere-a:rotations}; they act componentwise on pairs.
+\item Coefficients: $f_{lm}:=(f,Y_{lm})$ for $f\in L^1(\mathcal B_0)$;
+$X_{E,lm}:=(X,E_{lm})$, $X_{H,lm}:=(X,H_{lm})$ for
+$X\in L^1(\mathcal B_1)$, $l\ge1$.
+\end{enumerate}
+\end{definition}
+\uses{Definition~\ref{st:sphere-a:setting} (ambient fields, metric,
+measure, connection and orientation), Lemma~\ref{st:sphere-a:measure}(i)
+(area); Remark~\ref{st:sphere-a:background}(B6),(B17)
+(compactness and $L^2\subset L^1$);
+Definitions~\ref{st:sphere-a:Ylm}, \ref{st:sphere-a:polynomials}
+and \ref{st:sphere-a:vector-modes}, and \eqref{sc:sphere:scalar-eigenvalue}
+(modes); Lemma~\ref{st:sphere-a:adjoints} (typed adjoints and their tests);
+Definition~\ref{st:sphere-a:rotations}(1)--(3) (rotation operators).}
+\begin{proof}[Pairing compatibility]
+In ranks $0,1,2$ the fibre constraints, area measure and contraction
+agree with Definition~\ref{st:sphere-a:setting}, where
+$\mathcal B_2$ is precisely $\mathcal T^2_0$. For the smooth types
+above the pairings are finite by compactness of $S^2$ and finite
+area. The pair integral in \eqref{st:sphere-b:adjoint-pairing} is
+the sum of its two scalar integrals, which equals the pair inner
+product of Definition~\ref{st:sphere-a:setting}(6). Both identities
+therefore follow from Lemma~\ref{st:sphere-a:adjoints} on the four
+displayed smooth domains. The coefficient pairings are finite
+because each mode $A$ is smooth and bounded by (B6), and for
+an $L^1$ input $T$ the Borel integrand has absolute value at
+most $(\sup |A|)|T|$. Each $L^2$ input has an a.e.\ strongly
+measurable representative with finite $2$-seminorm. By (B17)
+with exponents $1,2$ and the finite mass in
+Lemma~\ref{st:sphere-a:measure}(i) it also belongs to $L^1$.
+The coefficient agrees with the $L^2$ pairing since changing the
+representative changes the real integrand only on a null set.
+\end{proof}
+
+\begin{remark}[Rotation and harmonic identities used below]
+\label{st:sphere-b:imported}
+Use the smooth bundles $\mathcal B_0,\mathcal B_1,\mathcal B_2$,
+harmonics and rotation operators of Definition~\ref{st:sphere-b:setting}.
+\begin{enumerate}
+\item[(R1)] For $q\in\{0,1,2\}$ and $i\in\{1,2,3\}$: $L_i$ maps
+$C^\infty(\mathcal B_q)$ into $C^\infty(\mathcal B_q)$;
+$(L_iU,W)=-(U,L_iW)$ for $U,W\in C^\infty(\mathcal B_q)$;
+$\mathcal CL_i=L_i\mathcal C$ on $C^\infty(\mathcal B_q)$;
+$\mathcal Cf=-\Delta f$ for $f\in C^\infty(\mathcal B_0)$.
+\item[(R2)] Use the spaces and operator table of
+Lemma~\ref{st:sphere-a:naturality}(iii), with
+$E_{\rm tf}=C^\infty(\mathcal B_2)$ and
+$E_{\rm pair}=C^\infty(\mathcal B_0)^2$.
+For each row $A:E\to F$, $R\in SO(3)$ and $i\in\{1,2,3\}$,
+\[
+ A R_E^*=R_F^* A,\qquad A L_{i,E}=L_{i,F} A,\qquad
+ A\mathcal C_E=\mathcal C_F A,\qquad
+ \mathcal C_E=-\sum_{j=1}^3L_{j,E}^2 .
+\]
+This includes $D_2^*:E_1\to E_{\rm tf}$. The pullback identity
+also holds for metric contraction in any two tensor slots.
+\item[(R3)] For $l\ge0$ the space $V^0_l:=\operatorname{span}_m\{Y_{lm}\}$
+and for $l\ge1$ the space $V^1_l:=\operatorname{span}_m\{E_{lm},H_{lm}\}$
+are invariant under every $R^*$, $R\in SO(3)$, and have dimensions
+$2l+1$ and $2(2l+1)$ respectively;
+$\mathcal CY_{lm}=\lambda_lY_{lm}$, $\mathcal CE_{lm}=\lambda_lE_{lm}$,
+$\mathcal CH_{lm}=\lambda_lH_{lm}$. The scalar and vector families are
+orthonormal in their respective $L^2$ spaces.
+\item[(R4)] For $X\in C^\infty(\mathcal B_1)$ and every integer $N\ge0$,
+$\sum_{l\ge1,|m|\le l}(1+\lambda_l)^{2N}(X_{E,lm}^2+X_{H,lm}^2)<\infty$,
+and
+$\sum_{1\le l\le L,|m|\le l}(X_{E,lm}E_{lm}+X_{H,lm}H_{lm})\to X$ as
+$L\to\infty$, uniformly together with all covariant derivatives.
+\end{enumerate}
+\end{remark}
+\uses{Definition~\ref{st:sphere-b:setting} (common bundles and basis);
+Remark~\ref{st:sphere-a:background}(B18) (slot permutations);
+Lemma~\ref{st:sphere-a:naturality}(iii)--(v) (smoothness,
+commutation and skewness); Lemma~\ref{st:sphere-a:rotation-identities}(iv),(v)
+(Casimir identities); Lemma~\ref{st:sphere-a:restriction}(ii)
+(scalar rotation invariance); Lemma~\ref{st:sphere-a:eigenvalue}
+(scalar Laplace eigenvalues); Lemma~\ref{st:sphere-a:vector-modes-calculus}
+(vector invariance, eigenvalues and orthonormality);
+Theorems~\ref{sc:sphere:scalar-completeness}(i),
+\ref{sc:sphere:vector-completeness}(iii) (scalar orthonormality and
+smooth vector convergence).}
+\begin{proof}
+For (R1), smoothness and skewness are the conclusions of
+Lemma~\ref{st:sphere-a:naturality}(iv),(v) on ranks $0,1,2$ and
+the tracefree symmetric subspace. The Casimir identities are
+Lemma~\ref{st:sphere-a:rotation-identities}(iv),(v).
+For (R2), fix a row $A:E\to F$. The first two identities are
+Lemma~\ref{st:sphere-a:naturality}(iii),(iv), with each scalar
+pair acted on componentwise. Each row is linear by its differential
+formula (only derivatives, fixed fibre maps, pairing of outputs
+and linear combinations occur). For $U\in E$, part (iv) keeps
+$L_{j,E}U$ in $E$ and $L_{j,F}(AU)$ in $F$. Thus
+\[
+ A(L_{j,E}^2U)=L_{j,F}A(L_{j,E}U)=L_{j,F}^2(AU).
+\]
+Summing with sign minus gives the third identity.
+For any two distinct slots move them to the first two positions
+by a permutation, keeping the others in order. This gives a
+multilinear map by (B18), smooth in the base since it just
+reorders components. Permuting commutes with pullback since
+both orders insert the same rotated arguments in permuted order.
+The trace row applied after this permutation proves the
+contraction assertion.
+
+For (R3), scalar spaces are precisely the harmonic polynomial
+restrictions, so Lemma~\ref{st:sphere-a:restriction}(ii) gives
+invariance. By (R1) and the eigenvalue lemma,
+$\mathcal C Y_{lm}=-\Delta Y_{lm}=\lambda_lY_{lm}$.
+Scalar orthonormality is Theorem~\ref{sc:sphere:scalar-completeness}(i);
+Lemma~\ref{st:sphere-a:vector-modes-calculus}(ii),(iii) supplies vector
+orthonormality, invariance and eigenvalues. In each degree the displayed
+spanning family is independent by orthonormality, so its cardinality
+gives the stated dimension. For (R4), the argument is
+$X\in C^\infty(\mathcal B_1)=C^\infty(\mathcal T^1)$ and $N\in\mathbb N_0$.
+Apply Theorem~\ref{sc:sphere:vector-completeness}(iii) with the same
+chosen family and $L^2(\mathcal T^1)$ pairing. This bounds the
+coefficient sum by $\|(\mathrm{id}+\mathcal C)^NX\|_2^2$ and gives convergence
+in the full contraction norm at every covariant derivative order.
+\end{proof}
+
+\begin{lemma}[$D_2D_2^*$ on the vector modes]
+\label{st:sphere-b:DDstar}
+For $l\in\mathbb N_0$ with $l\ge1$ and $m\in\mathbb Z$ with
+$|m|\le l$, use the smooth one-forms of Definition~\ref{st:sphere-b:setting}.
+\[
+ D_2D_2^*E_{lm}=\mu_lE_{lm},\qquad D_2D_2^*H_{lm}=\mu_lH_{lm},\qquad
+ \|D_2^*E_{lm}\|_2^2=\|D_2^*H_{lm}\|_2^2=\mu_l .
+\]
+In particular $D_2^*E_{1m}=D_2^*H_{1m}=0$ for $m=-1,0,1$.
+\end{lemma}
+\uses{\eqref{sc:sphere:compositions-equation} ($D_2D_2^*$ on
+one-forms); \eqref{sc:sphere:vector-calculus} (rough eigenvalues);
+\eqref{st:sphere-b:adjoint-pairing}; Remark~\ref{st:sphere-b:imported}(R3)
+(unit norms); Lemma~\ref{st:sphere-a:measure}(iv) (full support).}
+\begin{proof}
+Fix $Z\in\{E_{lm},H_{lm}\}$. The composition formula
+\eqref{sc:sphere:compositions-equation} applies to the smooth
+one-form $Z$, with $\Delta Z=(1-\lambda_l)Z$ by
+\eqref{sc:sphere:vector-calculus}. Thus
+\[
+ D_2D_2^*Z=-\tfrac12\Delta Z-\tfrac12Z
+           =\tfrac12(\lambda_l-2)Z=\mu_l Z.
+\]
+The smooth tensor $D_2^*Z$ and smooth one-form $Z$ may be used in
+\eqref{st:sphere-b:adjoint-pairing}, giving
+$\|D_2^*Z\|_2^2=(D_2D_2^*Z,Z)=\mu_l\|Z\|_2^2=\mu_l$ by (R3).
+For $l=1$, this is zero. If $|D_2^*Z|$ were positive at a point,
+continuity would bound it below by a positive constant on a nonempty
+open neighbourhood, of positive measure by
+Lemma~\ref{st:sphere-a:measure}(iv). This would give positive squared
+norm, so $D_2^*Z=0$ everywhere.
+\end{proof}
+
+\begin{definition}[Tensor modes, tensor coefficients, the space $\mathcal K$]
+\label{st:sphere-b:tensor-modes}
+Use Definition~\ref{st:sphere-b:setting}. For $l\in\mathbb N_0$
+with $l\ge2$ and $m\in\mathbb Z$ with $|m|\le l$, we have
+$\mu_l=l(l+1)/2-1\ge2$. Define
+\begin{equation}
+ \Psi_{lm}:=\mu_l^{-1/2}D_2^*E_{lm},\qquad
+ \Phi_{lm}:=\mu_l^{-1/2}D_2^*H_{lm}.
+ \label{sc:sphere:tensor-definition}
+\end{equation}
+The smooth one-form inputs $E_{lm},H_{lm}$ are in the domain of
+$D_2^*$, whose codomain is $C^\infty(\mathcal T^2_0)
+=C^\infty(\mathcal B_2)$ by Lemma~\ref{st:sphere-a:adjoints}.
+Thus both modes are smooth sections of $\mathcal B_2$.
+For $V\in L^1(\mathcal B_2)$:
+$V_{\Psi,lm}:=(V,\Psi_{lm})$, $V_{\Phi,lm}:=(V,\Phi_{lm})$.
+These pairings are finite since the smooth modes are bounded.
+Further
+\[
+ \mathcal K:=\operatorname{span}\{E_{1m},H_{1m}:m=-1,0,1\}
+ \subset C^\infty(\mathcal B_1).
+\]
+$X\in C^\infty(\mathcal B_1)$ is a \emph{conformal Killing one-form} if
+$\nabla_aX_b+\nabla_bX_a=(\operatorname{div}X)\,g_{ab}$.
+\end{definition}
+\uses{Definition~\ref{st:sphere-b:setting} (bundles,
+indices, vector modes and pairings); Lemma~\ref{st:sphere-a:adjoints}
+($D_2^*$ on smooth one-forms).}
+
+\begin{lemma}[Identities of the tensor modes]
+\label{st:sphere-b:tensor-calculus}
+Use the modes of Definition~\ref{st:sphere-b:tensor-modes}.
+\begin{enumerate}
+\item $\{\Psi_{lm},\Phi_{lm}\}_{l\ge2,|m|\le l}$ is an orthonormal family
+in $L^2(\mathcal B_2)$.
+\item For $l\ge2$ and $|m|\le l$,
+\begin{align}
+ D_2\Psi_{lm}&=\sqrt{\mu_l}E_{lm},
+ &D_2\Phi_{lm}&=\sqrt{\mu_l}H_{lm},\notag\\
+ \Delta\Psi_{lm}&=(4-\lambda_l)\Psi_{lm},
+ &\Delta\Phi_{lm}&=(4-\lambda_l)\Phi_{lm}.
+ \label{sc:sphere:tensor-calculus}
+\end{align}
+\item For $l\ge2$ the space
+$V^2_l:=\operatorname{span}_m\{\Psi_{lm},\Phi_{lm}\}$, of dimension
+$2(2l+1)$, is invariant under pull-back by every $R\in SO(3)$, and
+$\mathcal C\Psi_{lm}=\lambda_l\Psi_{lm}$,
+$\mathcal C\Phi_{lm}=\lambda_l\Phi_{lm}$.  In particular $1\le d_l:=\dim V^2_l\le4(1+l)$.
+\end{enumerate}
+\end{lemma}
+\uses{Lemma~\ref{st:sphere-b:DDstar} ($D_2D_2^*$ on each vector
+mode); \eqref{sc:sphere:tensor-definition}, \eqref{st:sphere-b:adjoint-pairing};
+\eqref{sc:sphere:compositions-equation} ($D_2^*D_2$ on smooth
+tracefree tensors); Remark~\ref{st:sphere-b:imported}(R2),(R3)
+($D_2^*$ on smooth one-forms, vector block invariance,
+orthonormality and Casimir eigenvalues).}
+\begin{proof}
+For $\kappa\in\{E,H\}$ write $Z_{E,lm}=E_{lm}$, $Z_{H,lm}=H_{lm}$,
+and $T_{\kappa,lm}=\mu_l^{-1/2}D_2^*Z_{\kappa,lm}$, so the two
+tensor types are $\Psi$ and $\Phi$. For $l,l'\ge2$, both denominators
+are positive. Put $Z=Z_{\kappa,lm}$ and $Z'=Z_{\kappa',l'm'}$.
+Use \eqref{st:sphere-b:adjoint-pairing} with the smooth tracefree
+tensor $D_2^*Z'$ and the smooth one-form $Z$, then apply
+Lemma~\ref{st:sphere-b:DDstar} at degree $l'$ to obtain
+\[
+ (T_{\kappa,lm},T_{\kappa',l'm'})
+ =\frac{(Z,D_2D_2^*Z')}{\sqrt{\mu_l}\sqrt{\mu_{l'}}}
+ =\sqrt{\mu_{l'}/\mu_l}\,(Z,Z').
+\]
+By (R3) the last pairing vanishes on unequal indices and is one on
+equal indices, in which case $\mu_{l'}/\mu_l=1$. This proves (1).
+
+Applying $D_2$ to the definition gives
+$D_2T_{\kappa,lm}=\sqrt{\mu_l}Z_{\kappa,lm}$ by the same mode lemma.
+Applying $D_2^*$ and using
+\eqref{sc:sphere:compositions-equation} on the smooth tracefree
+$T_{\kappa,lm}$ gives
+\[
+ -\tfrac12\Delta T_{\kappa,lm}+T_{\kappa,lm}
+ =D_2^*D_2T_{\kappa,lm}=\mu_l T_{\kappa,lm}.
+\]
+This gives (2) since $2(1-\mu_l)=4-\lambda_l$.
+
+For (3) fix $l\ge2$ and set $A_l=\mu_l^{-1/2}D_2^*$.
+The spanning modes give $A_l(V_l^1)=V_l^2$ by linearity.
+Every $W\in V_l^1$ is a smooth one-form, so (R2) for
+$D_2^*:E_1\to E_{\rm tf}$ gives, for $R\in SO(3)$,
+\[
+ R_{E_{\rm tf}}^* A_lW=A_l R_{E_1}^* W,\qquad
+ \mathcal C_{E_{\rm tf}} A_lW=A_l\mathcal C_{E_1} W .
+\]
+By (R3), $R_{E_1}^*W\in V_l^1$, proving invariance by the first
+identity. For $W=Z_{\kappa,lm}$, (R3) gives
+$\mathcal C_{E_1}W=\lambda_lW$, so the second identity gives
+$\mathcal C_{E_{\rm tf}}T_{\kappa,lm}=\lambda_l T_{\kappa,lm}$.
+The spanning modes are independent by (1), hence
+$1\le d_l=2(2l+1)\le4(1+l)$.
+\end{proof}
+
+\begin{lemma}[Smooth solution of $D_2V=F$]
+\label{st:sphere-b:smooth-D2}
+Use Definitions~\ref{st:sphere-b:setting}
+and \ref{st:sphere-b:tensor-modes}.
+Let $F\in C^\infty(\mathcal B_1)$ with $F_{E,1m}=F_{H,1m}=0$ for
+$m=-1,0,1$.  Then there is exactly one $V\in C^\infty(\mathcal B_2)$
+with $D_2V=F$, namely
+\begin{equation}
+ V=\sum_{l\geq2,m}\frac1{\sqrt{\mu_l}}
+           (F_{E,lm}\Psi_{lm}+F_{H,lm}\Phi_{lm}),
+ \label{sc:sphere:D2-inverse-smooth}
+\end{equation}
+where the partial sums $\sum_{2\le l\le L,|m|\le l}$ converge to $V$ as
+$L\to\infty$ uniformly with all covariant derivatives.
+\end{lemma}
+\uses{Remark~\ref{st:sphere-b:imported}(R4) (decay and convergence
+of the smooth one-form expansion);
+Lemma~\ref{st:sphere-b:tensor-calculus}(1)--(3) (tensor blocks and their $D_2$ images);
+Lemma~\ref{sc:sphere:smooth-sums}(b) (smooth synthesis in rank two);
+Definition~\ref{st:sphere-a:setting}(5) (the first-slot trace);
+Lemma~\ref{st:sphere-a:measure}(iv) (full support);
+\eqref{sc:sphere:hodge-energies} (tracefree two-tensor energy).}
+\begin{proof}
+Step 1 (synthesis). For $l\ge2$ we have $\mu_l\ge2$, so for
+each $N\in\mathbb N_0$ the sum of
+$(1+\lambda_l)^{2N} (F_{E,lm}^2+F_{H,lm}^2)/\mu_l$ over
+$l\ge2$, $|m|\le l$ is bounded by half the corresponding
+one-form coefficient sum of $F$, finite by (R4). Apply
+Lemma~\ref{sc:sphere:smooth-sums}(b) with $q=2$,
+$I=\{l\in\mathbb N_0:l\ge2\}$, $\mathcal V_l=V_l^2$ and $C_*=4$.
+By Lemma~\ref{st:sphere-b:tensor-calculus}(1),(3) the block is
+rotation invariant with orthonormal basis $(\Psi_{lm},\Phi_{lm})_m$,
+dimension $2(2l+1)\le4(1+l)$ and Casimir $\lambda_l I$.
+This gives a smooth rank-two limit $V$ of the sums $V_L$ in
+\eqref{sc:sphere:D2-inverse-smooth}, with uniform convergence
+at each derivative order. Each $V_L(x)$ is symmetric and
+tracefree, linear closed conditions in the tangent fibre.
+Hence $V(x)$ is in the same fibre at each $x$.
+
+Step 2 (equation). $D_2$ is the trace in the first two slots of
+$\nabla V$. In an orthonormal tangent basis a trace is the sum
+of two components for each free index, giving
+$|\operatorname{tr}G|\le\sqrt2\,|G|$ by Cauchy--Schwarz.
+Thus $D_2V_L$ converges uniformly to $D_2V$ by Step 1 at order
+one. By Lemma~\ref{st:sphere-b:tensor-calculus}(2),
+\[
+ D_2V_L=\sum_{2\le l\le L,\,|m|\le l}
+       (F_{E,lm}E_{lm}+F_{H,lm}H_{lm}).
+\]
+The degree-one terms are zero by hypothesis, and by (R4)
+the displayed vector sums converge uniformly to the smooth $F$.
+Their two limits give $D_2V=F$.
+
+Step 3 (uniqueness).  If $V'\in C^\infty(\mathcal B_2)$ and $D_2V'=F$,
+then $W:=V-V'$ satisfies $D_2W=0$, and by the second identity of
+\eqref{sc:sphere:hodge-energies}
+\[
+ 0=2\|D_2W\|_2^2=\|\nabla W\|_2^2+2\|W\|_2^2,
+\]
+so $\|W\|_2=0$. Thus $W=0$ $\sigma$-a.e. Both $W$ and zero
+are continuous into the finite-dimensional space of ambient
+bilinear forms. Lemma~\ref{st:sphere-a:measure}(iv) gives
+$W=0$ everywhere.
+\end{proof}
+
+\begin{theorem}[Tensor completeness and the six exceptional vectors]
+\label{sc:sphere:tensor-completeness}
+Use Definitions~\ref{st:sphere-b:setting}
+and \ref{st:sphere-b:tensor-modes}, with degree cutoffs $L\in\mathbb N_0$
+in the mode sums.
+\begin{enumerate}
+\item $\{\Psi_{lm},\Phi_{lm}\}_{l\ge2,|m|\le l}$ is a complete orthonormal
+system of $L^2(\mathcal B_2)$: for every $V\in L^2(\mathcal B_2)$
+\[
+ V=\sum_{l\ge2,m}(V_{\Psi,lm}\Psi_{lm}+V_{\Phi,lm}\Phi_{lm})
+ \ \text{ in }L^2(\mathcal B_2),\qquad
+ \|V\|_2^2=\sum_{l\ge2,m}(V_{\Psi,lm}^2+V_{\Phi,lm}^2).
+\]
+\item For every $X\in C^\infty(\mathcal B_1)$
+\[
+ \|D_2^*X\|_2^2=\sum_{l\ge2,m}\mu_l(X_{E,lm}^2+X_{H,lm}^2).
+\]
+\item $\{X\in C^\infty(\mathcal B_1):D_2^*X=0\}=\mathcal K$,
+$\dim\mathcal K=6$, and $\mathcal K$ is the space of conformal Killing
+one-forms.
+\end{enumerate}
+\end{theorem}
+\uses{Lemma~\ref{st:sphere-b:tensor-calculus}(1),(2)
+(orthonormality and $D_2$ images);
+Lemma~\ref{st:sphere-b:smooth-D2} (unique smooth solution by mode sums);
+Lemma~\ref{st:sphere-b:DDstar} ($D_2^*$ vanishes in degree one);
+\eqref{st:sphere-b:adjoint-pairing} (adjoint tests);
+Lemma~\ref{sc:sphere:section-density}(ii) (smooth tensor density);
+Lemma~\ref{st:fm015-1:finite-projections} (norm convergence and Parseval);
+Lemma~\ref{st:sphere-a:measure}(i) (area);
+Definition~\ref{st:sphere-b:setting} (pairing);
+Remark~\ref{st:sphere-b:imported}(R3),(R4) (orthonormality and
+smooth vector convergence); \eqref{sc:sphere:adjoints} (formula for $D_2^*$).}
+\begin{proof}
+Step 1 (smooth tensors lie in the closed span).  Let
+$W\in C^\infty(\mathcal B_2)$ and $F:=D_2W\in C^\infty(\mathcal B_1)$.
+For $|m|\le1$,
+\[
+ F_{E,1m}=(D_2W,E_{1m})=(W,D_2^*E_{1m})=0,\qquad
+ F_{H,1m}=(W,D_2^*H_{1m})=0
+\]
+by \eqref{st:sphere-b:adjoint-pairing} and Lemma~\ref{st:sphere-b:DDstar}.
+Lemma~\ref{st:sphere-b:smooth-D2} gives $V\in C^\infty(\mathcal B_2)$ with
+$D_2V=F=D_2W$, given by \eqref{sc:sphere:D2-inverse-smooth}; by the
+uniqueness in that lemma $V=W$. Its convergence at order zero
+gives $\sup|V_L-W|\to0$ for the sums through degree $L$.
+Lemma~\ref{st:sphere-a:measure}(i) gives
+$\|V_L-W\|_2^2\le4\pi\sup|V_L-W|^2$ in the full contraction
+norm. So $W$ lies in the $L^2$-closure of
+$\operatorname{span}\{\Psi_{lm},\Phi_{lm}\}$.
+
+Step 2 (completeness). Apply Lemma~\ref{sc:sphere:section-density}(ii)
+with $p=2$ to the given $L^2(\mathcal B_2)$ class.
+Here $\mathcal B_2=\mathcal T^2_0$ fibrewise, with the same area measure
+and full contraction norm, so its projected polynomial approximants
+converge in this ambient Bochner norm. Together with Step 1 this
+gives density of the span in the real inner product subspace
+$L^2(\mathcal B_2)$.
+The family is orthonormal by Lemma~\ref{st:sphere-b:tensor-calculus}(1).
+The subsets $2\le l\le L$ of its indices are finite, increasing,
+and exhaust the family. Lemma~\ref{st:fm015-1:finite-projections}
+therefore gives both the expansion and Parseval.
+
+Step 3 (item (2)). For smooth $X$ the smooth tensor $D_2^*X$
+belongs to $L^2(\mathcal B_2)$ by boundedness and finite area.
+For $l\ge2$ apply \eqref{st:sphere-b:adjoint-pairing} to $X$
+and each smooth tensor mode. Lemma~\ref{st:sphere-b:tensor-calculus}(2)
+gives
+\[
+ \begin{aligned}
+ (D_2^*X,\Psi_{lm})&=(X,D_2\Psi_{lm})=\sqrt{\mu_l}\,X_{E,lm},\\
+ (D_2^*X,\Phi_{lm})&=(X,D_2\Phi_{lm})=\sqrt{\mu_l}\,X_{H,lm}.
+ \end{aligned}
+\]
+Substituting these coefficients into Parseval from Step 2 gives (2).
+
+Step 4 (item (3)). If $D_2^*X=0$, each nonnegative term in
+Step 3 vanishes. Since $\mu_l\ge2$ for $l\ge2$, both vector
+coefficients vanish in those degrees. The uniform expansion
+of the smooth $X$ in (R4) is therefore constant from cutoff one on,
+so $X=\sum_{|m|\le1}(X_{E,1m}E_{1m}+X_{H,1m}H_{1m})\in\mathcal K$
+pointwise. Conversely $D_2^*$ kills every generator of $\mathcal K$
+by Lemma~\ref{st:sphere-b:DDstar}, hence the span by linearity. The six
+fields $E_{1m},H_{1m}$ are orthonormal by (R3), so $\dim\mathcal K=6$.
+By \eqref{sc:sphere:adjoints},
+$D_2^*X=-\frac12(\nabla_aX_b+\nabla_bX_a-(\operatorname{div}X)g_{ab})$,
+so $D_2^*X=0$ if and only if $X$ is a conformal Killing one-form.
+\end{proof}
+
+\subsection{Integer Sobolev norms and their spectral characterization}
+\label{sc:sphere:sobolev}
+
+\begin{definition}[Modes, coefficient norms, Sobolev spaces]
+\label{st:sphere-b:sobolev-spaces}
+Let $q\in\{0,1,2\}$ and use Definition~\ref{st:sphere-b:setting}.
+All degrees, derivative orders and cutoffs are natural numbers.
+In sums over degrees, use $|m|\le l$ and the indicated mode types;
+a sum with no eligible indices is zero.
+\begin{enumerate}
+\item Index sets and modes:
+$I_0:=\{(l,m):l\ge0,|m|\le l\}$, $\mathbf u_{(l,m)}:=Y_{lm}$;
+$I_1:=\{(l,\kappa m):l\ge1,|m|\le l,\kappa\in\{E,H\}\}$,
+$\mathbf u_{(l,Em)}:=E_{lm}$, $\mathbf u_{(l,Hm)}:=H_{lm}$;
+$I_2:=\{(l,\kappa m):l\ge2,|m|\le l,\kappa\in\{\Psi,\Phi\}\}$,
+$\mathbf u_{(l,\Psi m)}:=\Psi_{lm}$, $\mathbf u_{(l,\Phi m)}:=\Phi_{lm}$.
+Elements of $I_q$ are written $(l,a)$, and $\mathbf u_{la}$ is the mode.
+For $U\in L^1(\mathcal B_q)$ the coefficients are
+$U_{la}:=(U,\mathbf u_{la})$.  $V^q_l:=\operatorname{span}_a\{\mathbf u_{la}\}$.
+\item $\nu^q_l:=\lambda_l$, $\lambda_l-1$, $\lambda_l-4$ for $q=0,1,2$.
+For an integer $L\ge0$ and $U\in L^2(\mathcal B_q)$:
+$\Pi_LU:=\sum_{(l,a)\in I_q,\,l\le L}U_{la}\mathbf u_{la}$.
+\item Coefficient norm: for $U\in L^2(\mathcal B_q)$ and an integer
+$s\ge0$,
+$\|U\|_{\mathcal H^s}^2:=\sum_{(l,a)\in I_q}(1+\lambda_l)^sU_{la}^2
+\in[0,\infty]$.
+\item For $U\in C^\infty(\mathcal B_q)$ and an integer $s\ge0$:
+$\|U\|_{H^s}^2:=\sum_{j=0}^s\|\nabla^jU\|_2^2$.
+\item For $m\in\mathbb N_0$ and $T\in L^1(\mathcal T^m)$, a field
+$T'\in L^1(\mathcal T^{m+1})$ is a weak covariant derivative of $T$ if
+\[
+ (T',\Theta)=-(T,\operatorname{div}\Theta)\quad
+ \text{for all }\Theta\in C^\infty(\mathcal T^{m+1}),\qquad
+ (\operatorname{div}\Theta)_{b_1\dots b_m}:=\nabla^a\Theta_{ab_1\dots b_m}.
+\]
+$W^s(\mathcal B_q)$ is the set of $U\in L^2(\mathcal B_q)$ for which there
+are $T_0:=U,T_1,\dots,T_s$ with $T_j\in L^2(\mathcal T^{q+j})$ and $T_{j+1}$
+a weak covariant derivative of $T_j$ ($0\le j<s$); then
+$\nabla^jU:=T_j$ and $\|U\|_{W^s}^2:=\sum_{j=0}^s\|\nabla^jU\|_2^2$.
+\item For $T,G\in L^1(\mathcal T^m)$ the weak identity $L_iT=G$
+means $(G,\Theta)=-(T,L_i\Theta)$ for every smooth rank-$m$ test.
+For $w=(i_1,\ldots,i_j)\in\{1,2,3\}^j$, set $L_w=L_{i_1}\cdots L_{i_j}$
+by successive application from the right and set $L_\emptyset=\mathrm{id}$.
+For weak words, every intermediate derivative must exist in $L^1$.
+\end{enumerate}
+\end{definition}
+\uses{Definition~\ref{st:sphere-b:setting}; Definition~\ref{st:sphere-b:tensor-modes}.}
+
+\begin{lemma}[Rapid decay and smooth convergence for smooth fields]
+\label{st:sphere-b:smooth-decay}
+Use Definition~\ref{st:sphere-b:sobolev-spaces}.
+Let $q\in\{0,1,2\}$ and $U\in C^\infty(\mathcal B_q)$.  For every integer
+$N\ge0$
+\[
+ \sum_{(l,a)\in I_q}(1+\lambda_l)^{2N}U_{la}^2
+ \le\|(\mathrm{id}+\mathcal C)^NU\|_2^2<\infty,
+\]
+and $\Pi_LU\to U$ as $L\to\infty$ uniformly with all covariant
+derivatives; in particular $\|\Pi_LU-U\|_{H^s}\to0$ for every integer
+$s\ge0$.
+\end{lemma}
+\uses{Remark~\ref{st:sphere-b:imported}(R1),(R3) (skewness and scalar
+and vector blocks); Lemma~\ref{st:sphere-b:tensor-calculus}(1),(3)
+(tensor blocks); Lemma~\ref{sc:sphere:smooth-sums}(b) (smooth synthesis);
+Remark~\ref{st:sphere-a:background}(B6) (compactness);
+Lemma~\ref{st:sphere-a:measure}(i),(iv) (finite mass and full support);
+Theorems~\ref{sc:sphere:scalar-completeness}(i),
+\ref{sc:sphere:vector-completeness}(i), \ref{sc:sphere:tensor-completeness}(1)
+(Parseval and identification of the limit).}
+\begin{proof}
+Step 1.  For $W,W'\in C^\infty(\mathcal B_q)$, by (R1) twice,
+$(\mathcal CW,W')=-\sum_i(L_i^2W,W')=\sum_i(L_iW,L_iW')=(W,\mathcal CW')$.
+
+Step 2. $(\mathrm{id}+\mathcal C)^NU\in C^\infty(\mathcal B_q)$ by (R1), and by Step 1
+and $\mathcal C\mathbf u_{la}=\lambda_l\mathbf u_{la}$ ((R3),
+Lemma~\ref{st:sphere-b:tensor-calculus}(3))
+\[
+ ((\mathrm{id}+\mathcal C)^NU,\mathbf u_{la})
+ =(U,(\mathrm{id}+\mathcal C)^N\mathbf u_{la})
+ =(1+\lambda_l)^NU_{la}.
+\]
+
+Step 3. The smooth field $(\mathrm{id}+\mathcal C)^NU$ is bounded
+by (B6) and belongs to $L^2(\mathcal B_q)$ by
+Lemma~\ref{st:sphere-a:measure}(i). Apply Parseval to this field
+using Theorem~\ref{sc:sphere:scalar-completeness}(i) for $q=0$,
+Theorem~\ref{sc:sphere:vector-completeness}(i) for $q=1$ and
+Theorem~\ref{sc:sphere:tensor-completeness}(1) for $q=2$.
+The indices in each case are exactly $I_q$ with the common
+pairing. Step 2 therefore gives the stated bound with equality.
+
+Step 4. Apply Lemma~\ref{sc:sphere:smooth-sums}(b) with the fixed
+rank $q$, degree set $\{l:\exists a,\ (l,a)\in I_q\}$, and $C_*=4$.
+For each such degree, (R3) when $q=0,1$ and
+Lemma~\ref{st:sphere-b:tensor-calculus}(1),(3) when $q=2$
+give a rotation invariant $V_l^q$ with orthonormal basis
+$(\mathbf u_{la})_a$, $1\le\dim V^q_l\le4(1+l)$ and
+$\mathcal C=\lambda_l I$ on that span. Step 3 verifies summability
+for every $N$. The lemma gives a smooth rank-$q$ limit $\bar U$
+of $\Pi_LU$ in $L^2$ and in each uniform covariant norm.
+When $q=2$ the limit remains symmetric and tracefree pointwise,
+since transposition and trace are continuous linear maps on each
+fixed fibre and the order-zero convergence is pointwise.
+The three completeness results apply to the $L^2$ class of $U$
+in its respective bundle and give the same cutoffs with $L^2$
+limit $U$. Thus $\bar U=U$ as $L^2$ classes. Both are continuous
+ambient fields, so they agree everywhere by
+Lemma~\ref{st:sphere-a:measure}(iv). For each $j\le s$,
+$\|\nabla^j(\Pi_LU-U)\|_2^2\le4\pi\sup_x|\nabla^j(\Pi_LU-U)(x)|^2$.
+The sum of these finitely many bounds tends to zero.
+\end{proof}
+
+\begin{lemma}[Rotation words and the Casimir operator]
+\label{st:sphere-b:casimir-words}
+Let $q\in\{0,1,2\}$ and $j\in\mathbb N_0$. Use the word convention
+of Definition~\ref{st:sphere-b:sobolev-spaces}, including $\lambda_l^0=1$
+when $\lambda_l=0$.  For $U,U'\in C^\infty(\mathcal B_q)$
+\begin{equation}
+ \sum_{i_1,\ldots,i_j=1}^3
+   (L_{i_1}\cdots L_{i_j}U,L_{i_1}\cdots L_{i_j}U')=(U,\mathcal C^jU').
+ \label{st:sphere-b:word-identity}
+\end{equation}
+If $U=\sum_{(l,a)\in F}c_{la}\mathbf u_{la}$ with $F\subset I_q$ finite and $c:F\to\mathbb R$,
+then
+\[
+ \sum_{i_1,\ldots,i_j}\|L_{i_1}\cdots L_{i_j}U\|_2^2
+   =\sum_{(l,a)\in F}\lambda_l^jc_{la}^2 .
+\]
+\end{lemma}
+\uses{Remark~\ref{st:sphere-b:imported}(R1) (smoothness, skewness
+and Casimir commutation), (R3) (scalar and vector orthonormality
+and eigenvalues), Lemma~\ref{st:sphere-b:tensor-calculus}(1),(3)
+(tensor orthonormality and eigenvalues).}
+\begin{proof}
+At $j=0$ there is exactly one word, the identity, and
+$\mathcal C^0$ is the identity, so both sides are $(U,U')$.
+Let $j\ge1$ and assume the identity at $j-1$ for every smooth pair
+in $\mathcal B_q$. Put $W:=L_{i_2}\cdots L_{i_j}U$,
+$W':=L_{i_2}\cdots L_{i_j}U'$. By (R1) each successive $L_i$
+preserves this smooth bundle space, so $W,L_iW',\mathcal CU'$
+all belong to it. Thus
+\begin{align*}
+ \sum_{i_1,\ldots,i_j}(L_{i_1}W,L_{i_1}W')
+  &=\sum_{i_2,\ldots,i_j}(W,\mathcal CW')
+   &&\text{(R1): }\textstyle\sum_i(L_iW,L_iW')=-\sum_i(W,L_i^2W')\\
+  &=\sum_{i_2,\ldots,i_j}(L_{i_2}\cdots L_{i_j}U,
+      L_{i_2}\cdots L_{i_j}(\mathcal CU'))
+   &&\text{(R1): }\mathcal CL_i=L_i\mathcal C\\
+  &=(U,\mathcal C^{j-1}\mathcal CU')=(U,\mathcal C^jU')
+   &&\text{induction hypothesis for }(U,\mathcal CU').
+\end{align*}
+Use (R3) for $q=0$ at $l\ge0$ and for $q=1$ at $l\ge1$. For $q=2$
+use Lemma~\ref{st:sphere-b:tensor-calculus}(1),(3) at $l\ge2$.
+In each case the smooth modes are orthonormal and
+$\mathcal C\mathbf u_{la}=\lambda_l\mathbf u_{la}$.
+For the finite sum, iteration from $\mathcal C^0=\mathrm{id}$
+gives $\mathcal C^jU=\sum_F\lambda_l^jc_{la}\mathbf u_{la}$,
+including the constant mode with $\lambda_0^0=1$.
+Thus \eqref{st:sphere-b:word-identity} with $U'=U$ has right side
+$\sum_F\lambda_l^jc_{la}(U,\mathbf u_{la})
+=\sum_F\lambda_l^jc_{la}^2$, also zero for $F=\varnothing$.
+\end{proof}
+
+\begin{lemma}[Degree projections commute with rotation words]
+\label{st:sphere-b:projection-commutes}
+Let $q\in\{0,1,2\}$, $L\in\mathbb N_0$ and $i\in\{1,2,3\}$. With the notation of
+Definition~\ref{st:sphere-b:sobolev-spaces},
+$L_iV^q_l\subset V^q_l$ for every degree in $I_q$.
+If $U\in L^2(\mathcal B_q)$ and its weak $L_iU$ exists in
+$L^2(\mathcal B_q)$, then $\Pi_LL_iU=L_i\Pi_LU$.
+The equality applies also to smooth $U$ with its smooth derivative.
+\end{lemma}
+\uses{Remark~\ref{st:sphere-b:imported}(R1),(R3) (commutation,
+smoothness and scalar and vector modes);
+Lemma~\ref{st:sphere-b:tensor-calculus}(1),(3) (tensor modes);
+Lemma~\ref{st:sphere-a:naturality}(v) (symmetry and skewness
+on all smooth tensors); Lemma~\ref{st:sphere-b:smooth-decay}
+(uniform convergence of smooth projections);
+Definition~\ref{st:sphere-b:sobolev-spaces} (weak test and cutoff);
+Lemma~\ref{st:sphere-a:measure}(i) and
+Remark~\ref{st:sphere-a:background}(B6),(B17) (compactness
+and finite-area inclusion).}
+\begin{proof}
+Step 1. Let $Z\in V_l^q$. By (R3) for $q=0,1$ and
+Lemma~\ref{st:sphere-b:tensor-calculus}(3) for $q=2$,
+$\mathcal CZ=\lambda_l Z$ by linearity. By (R1), $T=L_i Z$
+is smooth of the same bundle type and
+$\mathcal CT=L_i\mathcal CZ=\lambda_l T$. For any $(n,a)\in I_q$,
+Lemma~\ref{st:sphere-a:naturality}(v) on the two smooth rank-$q$
+fields gives
+\[
+ \lambda_l(T,\mathbf u_{na})=(\mathcal CT,\mathbf u_{na})
+       =(T,\mathcal C\mathbf u_{na})=\lambda_n(T,\mathbf u_{na}).
+\]
+If $n\ne l$, then $(l-n)(l+n+1)\ne0$ in $\mathbb R$, so the
+coefficient vanishes. For every $M\ge l$, $\Pi_M T$ is therefore
+the same finite degree-$l$ sum. The uniform convergence in
+Lemma~\ref{st:sphere-b:smooth-decay} for $T$ identifies that sum
+with $T$ pointwise, proving $L_iV_l^q\subset V_l^q$.
+
+Step 2. Write $G$ for the given weak derivative. Both $U,G$
+have a.e.\ strongly measurable representatives of finite $2$-seminorm,
+hence are in $L^1$ by (B17) with exponents $1,2$ and
+Lemma~\ref{st:sphere-a:measure}(i). Thus the weak test in
+Definition~\ref{st:sphere-b:sobolev-spaces} applies to each smooth
+mode. By (R3) and Lemma~\ref{st:sphere-b:tensor-calculus}(1)
+the retained modes are orthonormal. Expanding the cutoff therefore
+gives $(\Pi_L W,B)=(W,B)$ for every $L^2$ input $W$ and $B$ in
+their span. For a retained mode $B$, Step 1 puts $L_i B$ in
+that span, so the weak identity and then (R1) give
+\[
+ (\Pi_LG,B)=(G,B)=-(U,L_iB)=-(\Pi_LU,L_iB)=(L_i\Pi_LU,B).
+\]
+Both $\Pi_LG$ and $L_i\Pi_LU$ belong to the same finite span
+by Step 1. Equality of their coefficients gives equality of the
+sums, including when both sums are empty.
+
+For smooth $U$, (R1) keeps $L_iU$ in the bundle and both fields
+belong to $L^2$ by compactness and finite area.
+Lemma~\ref{st:sphere-a:naturality}(v) gives the weak test against
+every smooth rank-$q$ tensor, including tests without a trace
+or symmetry condition when $q=2$. Thus Step 2 also applies
+with $G$ the smooth derivative.
+\end{proof}
+
+\begin{lemma}[Covariant differentiation of a fibre adjoint]
+\label{st:x3-015:parallel-adjoint}
+Let $m,n\in\mathbb N_0$ and let $A:\mathcal T^m\to\mathcal T^n$
+be a smooth bundle homomorphism on $S^2$. Use the full
+contraction inner products. Let $A^*:\mathcal T^n\to\mathcal T^m$
+be the fibrewise adjoint. For a smooth input tensor $Z$ and smooth tangent field $v$,
+$(\nabla_v A)Z=\nabla_v(AZ)-A\nabla_vZ$.
+This defines a pointwise map on the input fibre because the
+derivatives of the components of $Z$ cancel by the product rule.
+At each point and in each tangent direction $v$,
+$(\nabla_vA^*)=(\nabla_vA)^*$. In particular, if $\nabla A=0$,
+then $\nabla A^*=0$.
+\end{lemma}
+\uses{Lemma~\ref{st:sphere-a:connection}(iv) (metric compatibility
+and product rule); Definition~\ref{st:sphere-a:setting}(2),(4)
+(ambient tensors and projected connection).}
+\begin{proof}
+The fibre tensors of coefficients for $A^*$ are those for $A$
+with the $m$ input and $n$ output blocks exchanged, using
+the full contraction to represent each homomorphism as a
+covariant tensor of rank $m+n$. Thus $A^*$ is smooth.
+For smooth inputs $Z,Y$ of ranks $m,n$,
+differentiate $\langle AZ,Y\rangle=\langle Z,A^*Y\rangle$
+in a tangent direction $v$ by metric compatibility. Expanding
+with the definition of the homomorphism derivative gives
+\[
+ \langle(\nabla_vA)Z,Y\rangle+
+ \langle A\nabla_v Z,Y\rangle+\langle AZ,\nabla_vY\rangle
+ =\langle\nabla_vZ,A^*Y\rangle+\langle Z,(\nabla_v A^*)Y\rangle
+   +\langle Z,A^*\nabla_vY\rangle .
+\]
+Cancel the two pairs equal by adjointness. Values of $Z,Y$
+at the point are arbitrary by smooth extension of ambient
+constant tensors followed by tangential projection in every
+slot. Thus $(\nabla_vA^*)=(\nabla_vA)^*$.
+\end{proof}
+
+\begin{lemma}[Weak covariant product rule]
+\label{st:sphere-b:weak-bundle-product}
+Let $m,n\in\mathbb N_0$, let $A:\mathcal T^m\to\mathcal T^n$ be a smooth
+bundle homomorphism on $S^2$, and let $1\le p\le\infty$.
+Let $T\in L^p(\mathcal T^m)$ and let $G\in L^p(\mathcal T^{m+1})$
+satisfy the weak derivative test of
+Definition~\ref{st:sphere-b:sobolev-spaces}(5). Then $AT\in L^p(\mathcal T^n)$
+has weak covariant derivative
+\[
+ \nabla(AT)=(\nabla A)T+(\mathrm{id}\otimes A)G\quad\text{in }L^p(\mathcal T^{n+1}).
+\]
+Use the homomorphism derivative of Lemma~\ref{st:x3-015:parallel-adjoint}.
+\end{lemma}
+\uses{Lemmas~\ref{st:sphere-a:connection}(iv) (product rules) and
+\ref{st:x3-015:parallel-adjoint} (adjoint differentiation);
+Definition~\ref{st:sphere-b:setting}(1),(2) (area and representatives);
+Definition~\ref{st:sphere-b:sobolev-spaces}(5) (weak derivative test,
+with the same test for $L^p$);
+Remark~\ref{st:sphere-a:background}(B17) (finite-area inclusion).}
+\begin{proof}
+Use Borel representatives, projected onto the tangent fibres in
+each slot by $P_x$ if necessary. This changes neither input class.
+In ambient components, applying a smooth bundle map to such a field
+is a finite sum of products of smooth coefficients and Borel functions.
+The pointwise bounds $|AT|\le|A|_{\rm op}|T|$,
+$|(\nabla A)T|\le|\nabla A|_{\rm op}|T|$, and
+$|(\mathrm{id}\otimes A)G|\le|A|_{\rm op}|G|$ give the claimed
+integrability or essential bound since the coefficient suprema
+on the compact sphere are finite. For the last bound, square and
+sum the operator estimate over an orthonormal basis in the first
+slot. As $\sigma(S^2)=4\pi$, (B17) with exponents $1\le p$
+puts the inputs and all three outputs in $L^1$, including for $p=\infty$, so
+their pairings with smooth tests are finite. Let $A^*$ be the fibre adjoint. Lemma~\ref{st:x3-015:parallel-adjoint}
+gives $(\nabla_vA^*)=(\nabla_vA)^*$.
+For a smooth output test tensor $\Theta$ of rank $n+1$,
+$\mathrm{id}\otimes A^*$ acts on its last $n$ slots. Apply
+the smooth product rule and contract the new derivative slot
+with the first slot of $\Theta$ to get
+\[
+ \operatorname{div}\big((\mathrm{id}\otimes A^*)\Theta\big)
+ = A^*\operatorname{div}\Theta+
+       \operatorname{tr}\big((\nabla A^*)\Theta\big).
+\]
+In the trace the derivative index is contracted with the first slot of
+$\Theta$. The last term pairs with $T$ as $\Theta$ pairs with
+$(\nabla A)T$ because $(\nabla_v A^*)=(\nabla_v A)^*$ for each $v$.
+Testing the weak derivative of $T$ with $(\mathrm{id}\otimes A^*)\Theta$
+thus yields
+\[
+ ((\mathrm{id}\otimes A)\nabla T,\Theta)
+   =-(AT,\operatorname{div}\Theta)-((\nabla A)T,\Theta).
+\]
+This is the defining test for the claimed derivative.
+\end{proof}
+
+\begin{lemma}[Completeness and separation by smooth tests]
+\label{st:fm015-2:section-tests}
+For every $m\in\mathbb N_0$ and $1\le p<\infty$ the spaces
+$L^p(\mathcal T^m)$ and $L^p(\mathcal B_2)$ are complete in their
+stated norms. If $T\in L^1(\mathcal T^m)$ and $(T,W)=0$ for every
+$W\in C^\infty(\mathcal T^m)$, then $T=0$ a.e. In particular any
+weak covariant or rotation derivative as in
+Definition~\ref{st:sphere-b:sobolev-spaces} is unique in $L^1$.
+\end{lemma}
+\uses{Lemma~\ref{sc:sphere:section-density}(ii),(iii)
+(smooth orthogonal fibre projections);
+Theorem~\ref{sc:sphere:scalar-completeness}(ii) (uniform polynomial density);
+Remark~\ref{st:sphere-a:background}(B6)--(B9)
+(compactness, finite Borel regularity, continuous scalar density
+and Bochner completeness).
+Definition~\ref{st:sphere-b:sobolev-spaces}(5),(6) (weak tests).
+\par\noindent
+\mathlib{MeasureTheory.lintegral_withDensity_eq_lintegral_mul}
+(nonnegative weighted integrals).
+\par\noindent
+\mathlib{MeasureTheory.ofReal_integral_eq_lintegral_ofReal} (finite mass),
+\par\noindent
+\mathlib{MeasureTheory.integral_eq_lintegral_of_nonneg_ae} (real values),
+\par\noindent
+\mathlib{MeasureTheory.integral_eq_zero_iff_of_nonneg_ae} (zero integral).}
+\begin{proof}
+Let $Q_x$ be the respective fibre projection in
+Lemma~\ref{sc:sphere:section-density}(ii) or (iii). The formula
+$x\mapsto Q_xU_x$ gives a well-defined linear contraction of the
+ambient Bochner space for the given $p$. Indeed $Q_x$ is a polynomial
+in $x$, so application to a Borel representative is Borel. It
+preserves equality a.e., and $|Q_xU_x|\le|U_x|$ by orthogonal
+projection in the ambient contraction norm. The fibre constraint is
+the kernel of $U\mapsto U-QU$, which is closed by continuity. The
+ambient space is complete by (B9), since $1\le p<\infty$ and its
+finite-dimensional Euclidean coefficient space is Banach.
+Thus its indicated closed subspace is complete.
+
+For separation choose a Borel representative of $T$, and let $T_I$
+be any Cartesian component with corresponding constant unit ambient
+tensor $e_I$. For every scalar polynomial $P$, the field
+$W_x=P(x)Q_x e_I$ is smooth, and $(T,W)=\int T_I P\,d\sigma$ because
+$Q_xT_x=T_x$ a.e. and $Q_x$ is self-adjoint. Let $\nu$ be $\sigma$
+with Borel density $\operatorname{ofReal}(|T_I|)$. Since
+$|T_I|\le |T|$, the component is integrable. The density
+formula at the constant $1$ gives
+\[
+ \nu(S^2)=\int^-\operatorname{ofReal}(|T_I|)\,d\sigma
+ =\operatorname{ofReal}\Big(\int|T_I|\,d\sigma\Big)<\infty .
+\]
+Write $m_\nu$ for the real value of this mass.
+Thus $\operatorname{sgn} T_I$, a bounded
+Borel function, belongs to $L^1(\nu)$.
+Remark~\ref{st:sphere-a:background}(B7) gives weak regularity on
+the metric sphere. It is compact by (B6) and Hausdorff, hence
+normal by (B8). Use (B8) at $p=1$ with $\nu$,
+then the uniform polynomial density
+of Theorem~\ref{sc:sphere:scalar-completeness}(ii), to find
+polynomials $P_n$ with
+$\|P_n-\operatorname{sgn}T_I\|_{L^1(\nu)}\to0$. More explicitly,
+choose a continuous approximant with error below $1/(2(n+1))$ and a
+uniform polynomial error below $1/(2(n+1)(1+m_\nu))$.
+For $b_n=|\operatorname{sgn}T_I-P_n|$, bounded and Borel,
+the density formula applied to $\operatorname{ofReal}(b_n)$
+and passage to real values give
+$\int b_n\,d\nu=\int b_n|T_I|\,d\sigma$. Since
+$T_I\operatorname{sgn}T_I=|T_I|$, we obtain
+\[
+ \left|\int |T_I|\,d\sigma-\int T_IP_n\,d\sigma\right|
+ \le\int |\operatorname{sgn}T_I-P_n|\,d\nu\longrightarrow0 .
+\]
+The second integral is zero by the test. The zero-integral criterion
+for the nonnegative integrable $|T_I|$ gives $T_I=0$ a.e. Intersect the
+finitely many resulting conull sets to obtain $T=0$ a.e. Apply this
+conclusion to the difference of two proposed weak derivatives.
+\end{proof}
+
+\begin{lemma}[First weak rotation and covariant derivatives]
+\label{st:fm015-2:first-weak-rotation}
+Let $m\in\mathbb N_0$, $T,H_i\in L^1(\mathcal T^m)$ for
+$i\in\{1,2,3\}$, and $G\in L^1(\mathcal T^{m+1})$.
+Use Definition~\ref{st:sphere-b:sobolev-spaces} for the weak tests.
+Write $\iota_iG=G(\Omega_i,\cdot)$ and
+$\beta_i T=\Omega_i^\flat\otimes T$. With $A_i$ the smooth
+rank-$m$ endomorphism in Lemma~\ref{st:sphere-a:rotation-identities}(iii),
+the following implications hold:
+\begin{align*}
+ \nabla T=G
+    &\quad\Longrightarrow\quad L_iT=\iota_iG+A_iT,\notag\\
+ (L_iT=H_i)_{i=1}^3
+    &\quad\Longrightarrow\quad\nabla T=\sum_{i=1}^3\beta_i(H_i-A_iT).
+\end{align*}
+All equalities are for $L^1$ classes. If the inputs belong to $L^p$,
+$1\le p\le\infty$, the produced derivatives also belong to $L^p$.
+\end{lemma}
+\uses{Definition~\ref{st:sphere-b:sobolev-spaces}(5),(6) (the weak tests);
+Lemma~\ref{st:sphere-a:rotation-identities}(i),(iii)
+(rotation frame and generator); Lemma~\ref{st:sphere-a:naturality}(iv),(v)
+(smoothness and skewness); Lemma~\ref{st:sphere-a:ibp} (\eqref{sc:sphere:ibp}, smooth covariant adjoint);
+Lemma~\ref{st:fm015-2:section-tests} (separation).}
+\begin{proof}
+For smooth inputs, the first identity is the generator formula,
+and the second follows by multiplying it by $\beta_i$, summing,
+and applying the rotation frame identity to the first slot of
+$\nabla T$. Let $A_i^*$ denote the fibre adjoint. For smooth tests
+$W$ of rank $m$ and $Z$ of rank $m+1$, the smooth tensors
+$\beta_iW$ and $\iota_iZ$ have ranks $m+1$ and $m$.
+In particular $W,\iota_i Z\in C^\infty(\mathcal T^m)$, so
+Lemma~\ref{st:sphere-a:naturality}(iv),(v) applies to each of
+them and a smooth rank-$m$ field $T$. This gives
+\begin{align*}
+ -(T,L_iW)&=(L_iT,W)
+    =(\nabla T,\beta_iW)+(T,A_i^*W)
+    =-(T,\operatorname{div}(\beta_i W)-A_i^*W),\\
+ -(T,\operatorname{div}Z)&=(\nabla T,Z)
+    =\sum_i\big((L_iT,\iota_i Z)-(T,A_i^*\iota_i Z)\big)
+    =-\sum_i(T,L_i\iota_iZ+A_i^*\iota_iZ)
+\end{align*}
+Use the whole-sphere identity \eqref{sc:sphere:ibp} with $q=m$
+and the skew identity on rank $m$. The differences
+of the smooth test operators pair to zero with every smooth $T$.
+They belong to $L^1$ by compactness and finite area, so
+Lemma~\ref{st:fm015-2:section-tests} gives equality a.e.,
+which suffices for the weak tests. For general $T$, substitute
+$\beta_i W$ into the weak covariant test to obtain
+$(\iota_iG+A_iT,W)=-(T,L_iW)$. Substitute $\iota_i Z$ into the three
+weak rotation tests to obtain
+$(\sum_i\beta_i(H_i-A_iT),Z)=-(T,\operatorname{div}Z)$.
+All smooth coefficients have bounded operator norms on $S^2$,
+so the expressions have the claimed $L^p$ membership.
+\end{proof}
+
+\begin{lemma}[Weak covariant regularity of rotation words]
+\label{st:x3-015:weak-word-regularity}
+Let $q,s\in\mathbb N_0$, $1\le p<\infty$, and
+$U\in L^p(\mathcal T^q)$ with successive weak covariant derivatives
+$\nabla^jU\in L^p(\mathcal T^{q+j})$ for $0\le j\le s$,
+in the test of Definition~\ref{st:sphere-b:sobolev-spaces}(5).
+Set $M=(q+3)3^s$. For every word $w$ with $|w|\le s$ the
+weak word $L_wU$ of Definition~\ref{st:sphere-b:sobolev-spaces}(6)
+exists and has successive weak covariant derivatives in
+$L^p$ through order $s-|w|$. For each $j+|w|\le s$,
+\[
+ |\nabla^j L_wU|\le M^{|w|}\max_{0\le h\le s}|\nabla^h U|
+ \quad\text{a.e.}
+\]
+If $q=2$ and $U$ is symmetric tracefree a.e., then each
+$L_wU$ is symmetric tracefree a.e.
+\end{lemma}
+\uses{Definitions~\ref{st:sphere-a:setting}(2),(6),
+\ref{st:sphere-b:setting}(1) (finite area) and
+\ref{st:sphere-b:sobolev-spaces}(5),(6) (fibres, norms and tests);
+Lemmas~\ref{st:fm015-2:first-weak-rotation} (first weak generator),
+\ref{st:sphere-b:weak-bundle-product} (weak product),
+\ref{sc:sphere:rotation-norms}(v) (coefficient derivatives),
+\ref{st:sphere-a:connection}(iv) (parallel contractions),
+\ref{st:sphere-a:naturality}(ii),(iii) (pullback on the fibres),
+\ref{st:fm015-2:section-tests} (uniqueness of weak tests);
+Remark~\ref{st:sphere-a:background}(B17) (finite-area inclusion).}
+\begin{proof}
+Step 1. Let $V$ be a rank-$q$ field with weak derivatives in
+$L^p$ through order $b+1\le s$. They are all in $L^1$ by
+(B17) and finite sphere area. Lemma~\ref{st:fm015-2:first-weak-rotation}
+gives $L_iV=\iota_i\nabla V+A_iV$, where $\iota_i$ contracts
+the first slot with $\Omega_i$. For either term $BT$ here
+($T=\nabla V$ or $T=V$), Lemma~\ref{st:sphere-b:weak-bundle-product}
+gives $(\nabla B)T+(\mathrm{id}\otimes B)\nabla T$ for its first
+derivative when $b\ge1$. At step $j\le b$ the terms are indexed by
+subsets of the $j$ ordered derivative slots assigned to $B$.
+For the next step the new outermost slot goes to $B$ in the
+first product term and to $T$ in the second, maintaining the
+order in each factor. This is a bijection with subsets of
+the enlarged slot list. All required derivatives of $T$ exist
+in $L^p$, including order $j$ if $T=\nabla V$ since $j+1\le b+1$.
+The smooth coefficients are bounded by compactness, so every
+application of the weak product rule has both inputs in $L^p$.
+By Lemma~\ref{st:sphere-a:connection}(iv), derivatives of the
+contraction map $\iota_i$ contract with derivatives of $\Omega_i$.
+Fix a subset of size $a$. Permuting the output slots to group
+the derivatives preserves the full contraction norm. For each
+fixed tuple of the $j-a$ derivative indices on $T$, apply
+Cauchy--Schwarz in the contracted vector slot for $\iota_i$,
+or the rank-$q$ operator bound for $\nabla^a A_i$ to the
+remaining $q$ slots for $A_i$. Squaring and summing over the
+fixed tuples bounds the two terms respectively by
+\[
+ |\nabla^a\Omega_i|\,|\nabla^{j-a+1}V|,\qquad
+ |\nabla^a A_i|_{\rm op}\,|\nabla^{j-a}V|
+\]
+after taking square roots. Thus the $\binom ja$ subsets of size
+$a$ and Lemma~\ref{sc:sphere:rotation-norms}(v) give
+\[
+ |\nabla^jL_iV|
+ \le(q+1)\sum_{a=0}^j\binom ja(\sqrt2)^a\,
+             \max_{0\le h\le j+1}|\nabla^h V|
+ \le M\max_{0\le h\le j+1}|\nabla^h V|.
+\]
+The last bound uses $1+\sqrt2<3$ and $j\le s$.
+
+Step 2. At the empty word the derivative bound has constant
+one. For $w=(i,w')$, the induction hypothesis provides the
+derivatives of $V=L_{w'}U$ through order $s-|w'|$. For
+$j+|w|\le s$, Step 1 applies with $b=j$, and the bound on
+each derivative of $V$ through $j+1$ gives the factor
+$M\,M^{|w'|}=M^{|w|}$. This also proves the claimed regularity.
+
+Step 3. In rank two let $P$ be the fibrewise orthogonal
+projection of $\mathcal T^2$ onto $\mathcal T^2_0$, given by
+$PW=\operatorname{sym}W-\tfrac12\operatorname{tr}_g W\,g$.
+The map fixes that fibre and is self-adjoint since
+$\langle g,W\rangle=\operatorname{tr}_g W$ and $|g|^2=2$,
+and symmetrization is the average with the isometric
+transpose. Pullbacks commute with $P$ by the slot formula
+for symmetrization and the trace row
+$\operatorname{tr}:E_2\to E_0$ of
+Lemma~\ref{st:sphere-a:naturality}(iii). Indeed
+$R^*((\operatorname{tr}W)g)=
+((\operatorname{tr}W)\circ R)g$ since $R^*g=g$. Differentiate
+$P\rho_i(t)^*W=\rho_i(t)^*PW$ for smooth tests $W$ at zero.
+Linearity of the fixed map $P_x$ gives $PL_iW=L_iPW$.
+For a weak derivative $L_iT=G$, test with smooth $PW$:
+\[
+ (PG,W)=(G,PW)=-(T,L_iPW)=-(PT,L_iW).
+\]
+If $PT=T$ a.e., the last pairing also equals $(G,W)$.
+Separation by Lemma~\ref{st:fm015-2:section-tests} gives $PG=G$
+a.e. Apply this successively to the suffixes in Step 2.
+\end{proof}
+
+\begin{theorem}[Integer derivative characterization]
+\label{sc:sphere:sobolev-characterization}
+Use Definition~\ref{st:sphere-b:sobolev-spaces}. Let $q\in\{0,1,2\}$
+and $s\in\mathbb N_0$. Let
+$M=(q+3)3^s$ and $C^{\rm rot}_{q,s}=(s+1)3^s M^{2s}$, the constant of
+Lemma~\ref{sc:sphere:rotation-norms}(ii)--(iii), and
+$\kappa_{q,s}:=(2^sC^{\rm rot}_{q,s})^{1/2}$.
+\begin{enumerate}
+\item For every $U\in C^\infty(\mathcal B_q)$,
+\begin{equation}
+              \kappa_{q,s}^{-1}\|U\|_{H^s}
+                  \leq\|U\|_{\mathcal H^s}
+                  \leq \kappa_{q,s}\|U\|_{H^s}.
+ \label{sc:sphere:sobolev-equivalence}
+\end{equation}
+\item (Completion.)  If $(U_n)\subset C^\infty(\mathcal B_q)$ is a Cauchy
+sequence for $\|\cdot\|_{H^s}$ and $U_n\to U$ in $L^2$, then
+$U\in W^s(\mathcal B_q)$, $\nabla^jU_n\to\nabla^jU$ in $L^2$ for
+$0\le j\le s$, and $\|U\|_{\mathcal H^s}\le\kappa_{q,s}\|U\|_{W^s}$.
+Conversely every $U\in W^s(\mathcal B_q)$ is such a limit, namely of
+$U_n:=\Pi_nU$.  We write $H^s(\mathcal B_q):=W^s(\mathcal B_q)$ and
+$\|U\|_{H^s}:=\|U\|_{W^s}$.
+\item \eqref{sc:sphere:sobolev-equivalence} holds for every
+$U\in H^s(\mathcal B_q)$.
+\item If $U\in L^2(\mathcal B_q)$ and $\|U\|_{\mathcal H^s}<\infty$, then
+$U\in H^s(\mathcal B_q)$.
+\item For every $U\in H^s(\mathcal B_q)$,
+$\|\Pi_LU-U\|_{H^s}\le\kappa_{q,s}
+\big(\sum_{(l,a)\in I_q,l>L}(1+\lambda_l)^sU_{la}^2\big)^{1/2}\to0$ as
+$L\to\infty$; in particular finite mode sums are dense in
+$H^s(\mathcal B_q)$.
+\end{enumerate}
+\end{theorem}
+\uses{Lemma~\ref{sc:sphere:rotation-norms}, \eqref{sc:sphere:rotation-norm-equation} (S015a: two-sided comparison of $\sum_{j\le s}\|\nabla^jU\|_2^2$ with the sum over rotation words, smooth $U$, constant depending on $q,s$); Lemma~\ref{st:sphere-b:casimir-words}; Lemma~\ref{st:sphere-b:smooth-decay}; Lemma~\ref{st:sphere-b:projection-commutes}; \eqref{sc:sphere:ibp} (S015a: $(\nabla T,\Theta)=-(T,\operatorname{div}\Theta)$ for smooth $T,\Theta$); Theorems~\ref{sc:sphere:scalar-completeness}, \ref{sc:sphere:vector-completeness}, \ref{sc:sphere:tensor-completeness}(1) ($\Pi_LU\to U$ in $L^2$);
+Lemma~\ref{st:fm015-2:section-tests} (completeness and unique testing);
+Lemma~\ref{st:x3-015:weak-word-regularity} (weak words and derivative bounds).}
+\begin{proof}
+Step 1 (finite sums).  Let $U=\sum_{(l,a)\in F}c_{la}\mathbf u_{la}$, $F$
+finite.  For $\lambda\ge0$,
+$\sum_{j=0}^s\lambda^j\le(1+\lambda)^s
+=\sum_{j=0}^s\binom sj\lambda^j\le2^s\sum_{j=0}^s\lambda^j$.  Hence, with
+$\mathcal W_s(U):=\sum_{j=0}^s\sum_{i_1,\ldots,i_j}\|L_{i_1}\cdots L_{i_j}U\|_2^2$,
+\begin{align*}
+ \|U\|_{H^s}^2
+  &\le C^{\rm rot}_{q,s}\mathcal W_s(U)
+   =C^{\rm rot}_{q,s}\sum_F\Big(\sum_{j=0}^s\lambda_l^j\Big)c_{la}^2
+   \le C^{\rm rot}_{q,s}\|U\|_{\mathcal H^s}^2
+   &&\text{by \eqref{sc:sphere:rotation-norm-equation}, Lemma~\ref{st:sphere-b:casimir-words}},\\
+ \|U\|_{\mathcal H^s}^2
+  &\le2^s\sum_F\Big(\sum_{j=0}^s\lambda_l^j\Big)c_{la}^2
+   =2^s\mathcal W_s(U)\le2^sC^{\rm rot}_{q,s}\|U\|_{H^s}^2
+   &&\text{by Lemma~\ref{st:sphere-b:casimir-words}, \eqref{sc:sphere:rotation-norm-equation}}.
+\end{align*}
+Since $C^{\rm rot}_{q,s}\le\kappa_{q,s}^2$, this is
+\eqref{sc:sphere:sobolev-equivalence} for finite sums.
+The $j=0$ term is the empty word and its coefficient weight is one,
+including on the degree-zero scalar block. In particular at $s=0$
+the comparison is the identity of the two squared $L^2$ norms.
+
+Step 2 (item (1)).  For $U\in C^\infty(\mathcal B_q)$,
+Lemma~\ref{st:sphere-b:smooth-decay} gives $\|\Pi_LU-U\|_{H^s}\to0$ and
+$\|\Pi_LU\|_{\mathcal H^s}\uparrow\|U\|_{\mathcal H^s}<\infty$.  Apply
+Step 1 to $\Pi_LU$ and let $L\to\infty$.
+
+Step 3 (completion $\subset W^s$).  Let $(U_n)$ be as in (2) and
+$T_j:=\lim_n\nabla^jU_n$ in $L^2(\mathcal T^{q+j})$ (Cauchy by assumption),
+$T_0=U$. For $0\le j<s$, use the whole-sphere pairing in
+\eqref{sc:sphere:ibp} on the smooth rank-$(q+j)$ field $\nabla^jU_n$
+with $\Theta\in C^\infty(\mathcal T^{q+j+1})$. It gives
+$(\nabla^{j+1}U_n,\Theta)=-(\nabla^jU_n,\operatorname{div}\Theta)$.
+The two smooth tests $\Theta,\operatorname{div}\Theta$ are bounded
+and in $L^2$ by finite area, so both pairings pass to the limits
+by Cauchy--Schwarz. This gives
+$(T_{j+1},\Theta)=-(T_j,\operatorname{div}\Theta)$.
+By Lemma~\ref{st:fm015-2:section-tests}, each $L^2$ limit exists
+in the ambient rank and each such derivative is unique. Hence
+$U\in W^s$, $T_j=\nabla^jU$ and
+$\|U\|_{W^s}=\lim_n\|U_n\|_{H^s}$ by norm convergence of each term.
+For each fixed $L$ the coefficient pairings of $U_n$ against
+the finitely many modes of degree $\le L$ converge by Cauchy--Schwarz.
+Step 2 thus gives
+\[
+ \sum_{(l,a)\in I_q,\,l\le L}(1+\lambda_l)^sU_{la}^2
+ \le\lim_n\kappa_{q,s}^2\|U_n\|_{H^s}^2
+ =\kappa_{q,s}^2\|U\|_{W^s}^2.
+\]
+Taking the supremum over $L$ proves the completion bound.
+
+Step 4 (item (4), and (5) for such $U$).  Let $U\in L^2(\mathcal B_q)$ with
+$\|U\|_{\mathcal H^s}<\infty$.  For $L<L'$, Step 1 applied to the finite
+sum $\Pi_{L'}U-\Pi_LU$ gives
+\[
+ \|\Pi_{L'}U-\Pi_LU\|_{H^s}\le\kappa_{q,s}
+ \Big(\sum_{L<l\le L'}(1+\lambda_l)^sU_{la}^2\Big)^{1/2}\to0
+ \quad(L\to\infty).
+\]
+$\Pi_LU\to U$ in $L^2$ by the completeness theorems, using
+Theorem~\ref{sc:sphere:vector-completeness}(i) on the one-form class
+with the same vector basis. By Step 3,
+$U\in W^s(\mathcal B_q)$, $\nabla^j\Pi_{L'}U\to\nabla^jU$ in $L^2$, hence
+$\|U-\Pi_LU\|_{W^s}=\lim_{L'}\|\Pi_{L'}U-\Pi_LU\|_{H^s}
+\le\kappa_{q,s}(\sum_{l>L}(1+\lambda_l)^sU_{la}^2)^{1/2}$, and
+$\|U\|_{W^s}=\lim_L\|\Pi_LU\|_{H^s}\le\kappa_{q,s}\|U\|_{\mathcal H^s}$
+by Step 1.
+
+Step 5 ($W^s\subset$ completion). Let $U\in W^s(\mathcal B_q)$.
+Apply Lemma~\ref{st:x3-015:weak-word-regularity} with $p=2$
+and the successive $L^2$ derivatives from the definition of $W^s$.
+In ranks zero and one the tangent fibres are the whole
+$\mathcal B_q$ fibre, and in rank two the lemma gives its
+tracefree conclusion for every word. For $|w|\le s$ its pointwise
+order-zero bound, squared and integrated, gives
+$\|L_wU\|_2^2\le M^{2s}\sum_{h=0}^s\|\nabla^hU\|_2^2$ since
+$M\ge1$. There are at most $(s+1)3^s$ such words, giving
+$\mathcal W_s(U)\le C^{\rm rot}_{q,s}\|U\|_{W^s}^2$.
+Iterate Lemma~\ref{st:sphere-b:projection-commutes} on the suffixes
+of each word; all the weak derivatives belong to $L^2(\mathcal B_q)$
+by the preceding argument. This gives
+$L_w\Pi_LU=\Pi_LL_wU$. The finite orthonormal projection is a
+contraction since $\|T\|_2^2=\|\Pi_LT\|_2^2+\|T-\Pi_LT\|_2^2$.
+Consequently Step 1 gives
+\[
+ 2^{-s}\|\Pi_LU\|_{\mathcal H^s}^2
+ \le\mathcal W_s(\Pi_LU)\le\mathcal W_s(U)
+ \le C^{\rm rot}_{q,s}\|U\|_{W^s}^2 .
+\]
+The left side tends to $2^{-s}\|U\|_{\mathcal H^s}^2$ as the
+supremum of the nonnegative partial sums. Step 4 now applies.
+
+Step 6.  Items (2), (4) are Steps 3--5.  Item (3): the right inequality
+is Step 3 (or Step 5), the left one is Step 4.  Item (5) is Step 4,
+applicable to every $U\in H^s(\mathcal B_q)$ by item (3).
+\end{proof}
+
+
+\begin{lemma}[Permuting slots commutes with the projected connection]
+\label{st:x3-015:parallel-permutation}
+Let $d\in\mathbb N_0$, let $\pi$ be a permutation of the
+$d$ input slots, and let $F\in C^\infty(\mathcal T^d)$.
+Define $\pi^*F$ by evaluation on the tuple reordered by $\pi$.
+Then $\pi^*F\in C^\infty(\mathcal T^d)$ and
+$\nabla(\pi^*F)=(1\oplus\pi)^*\nabla F$, where $1\oplus\pi$
+fixes the first derivative slot.
+\end{lemma}
+\uses{Definition~\ref{st:sphere-a:setting}(3),(4) (smoothness and
+the projected connection);
+Remark~\ref{st:sphere-a:background}(B18) (slot reindexing).}
+\begin{proof}
+A permutation of the slots of a smooth extension gives a
+smooth extension. The projection in every input slot preserves
+tangency under this permutation. If $a_0,a_1,\ldots,a_d$ are fixed ambient arguments,
+then at $x$ the definition of $\nabla$ gives
+\[
+ (\nabla(\pi^*F))_x(a_0,\ldots,a_d)
+   =(D_{P_x a_0} F)_x(P_x a_{\pi(1)},\ldots,P_x a_{\pi(d)})
+   =((1\oplus\pi)^*\nabla F)_x(a_0,\ldots,a_d).
+\]
+Indeed the reordered ambient arguments in the derivative
+are held fixed and the same projection is inserted in each slot.
+\end{proof}
+
+\begin{lemma}[Swapping derivative slots on the unit sphere]
+\label{st:sphere-b:round-commutator}
+Let $q,h,j\in\mathbb N_0$ with $h\ge2$ and $1\le j<h$.
+For $U\in C^\infty(\mathcal T^q)$ and $x\in S^2$ put
+$W=(\nabla^{h-2}U)_x$, and write an ordered tangent argument
+list as $(P,a,b,T)$ where $P$ has length $j-1$ and $T$ has
+length $m=q+h-j-1$. Use $T[k\leftarrow v]$ for replacement
+of the $k$th entry by $v$. Then at $x$,
+\begin{align*}
+ &(\nabla^h U)(P,a,b,T)-(\nabla^h U)(P,b,a,T)\notag\\
+ &\qquad=\sum_{k=1}^m\bigl(g(a,T_k)W(P,T[k\leftarrow b])
+                        -g(b,T_k)W(P,T[k\leftarrow a])\bigr).
+\end{align*}
+The right side is a sum of $2m$ fixed signed slot permutations
+of $g\otimes W$, determined by $q,h,j$. The sum is zero for $m=0$.
+\end{lemma}
+\uses{Lemma~\ref{st:sphere-a:curvature} (curvature on every positive
+covariant rank); Lemma~\ref{st:sphere-a:connection}(iv),(v)
+(parallel metric and symmetry of the scalar Hessian);
+Lemma~\ref{st:x3-015:parallel-permutation} (parallel slot reindexing).}
+\begin{proof}
+Put $V=\nabla^{h-j-1}U$, of rank $m$. For a positive $m$, the
+curvature formula for $V$ gives the identity without the prefix
+$P$, with $(a,b,T)$ the arguments and $V$ the remaining tensor.
+The formula holds for all tangent vectors by multilinearity
+from its orthonormal components. If $m=0$, the same difference
+vanishes by symmetry of the scalar Hessian. These are tensor
+identities at every point. Apply $\nabla^{j-1}$, whose ordered
+arguments are $P$. Lemma~\ref{st:x3-015:parallel-permutation} fixes the new
+derivative slot at each application of $\nabla$. Iteration fixes
+all $j-1$ prefix slots. The product rule and $\nabla g=0$
+therefore place every derivative on $V$. Because
+$(j-1)+(h-j-1)=h-2$, the result is the displayed formula with $W$.
+In the $k$th positive term the metric slots are $(a,T_k)$ and
+the remaining ordered list for $W$ is $(P,T[k\leftarrow b])$.
+In the negative term they are $(b,T_k)$ and
+$(P,T[k\leftarrow a])$. These positions and signs are independent
+of both the point and the field.
+\end{proof}
+
+\endinput
+%% ====================================================================================================
+%% CONTEXT of S015-02. Nothing below is part of the text (TeX stops at \endinput). It makes the file readable on its own:
+%% every statement, definition or remark that the text above cites from another file is copied here in full, without its proof,
+%% in the order of the document; \label is written \citedlabel in the copies. What the copies cite in turn is not copied: see labels.tsv.
+%% PREAMBLE: theorem environments and macros of the text (from main.tex)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Operators tangential to two-dimensional surfaces are written with a slash.
+\newcommand{\snabla}{{\nabla\mkern-13mu/\,}}
+\newcommand{\slap}{{\Delta\mkern-13mu/\,}}
+\newcommand{\sdiv}{{\operatorname{div}\mkern-17mu/\,}}
+\newcommand{\scurl}{{\operatorname{curl}\mkern-20mu/\,}}
+\newcommand{\srho}{{\rho\mkern-7mu/\mkern2mu}}
+\newcommand{\ssigma}{{\sigma\mkern-9mu/\mkern2mu}}
+\newcommand{\ssigmaN}{{\sigma_N\mkern-11mu/\mkern2mu}}
+\newcommand{\sD}{{\mathcal{D}\mkern-11mu/\mkern3mu}}
+\newcommand{\sLie}{{\mathcal{L}\mkern-9mu/\mkern2mu}}
+\newcommand{\seps}{{\in\mkern-16mu/\mkern4mu}}
+\newcommand{\str}{{\operatorname{tr}\mkern-12mu/\mkern4mu}}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator*{\Curl}{curl}
+\newcommand{\sDiv}{{\Div\mkern-17mu/\mkern4mu}}
+\newcommand{\sCurl}{{\Curl\mkern-17mu/\mkern4mu}}
+% Annotations of the skeleton pass: dependencies, location of the proof text, open points.
+\newcommand{\uses}[1]{\par\smallskip\noindent\textit{Uses.} #1\par}
+\newcommand{\proofsource}[1]{\par\smallskip\noindent\textit{Proof text.} #1\par}
+% a declaration or module of mathlib (Lean 4), printed verbatim: \mathlib{MeasureTheory.integral_add}
+\newcommand{\mathlib}[1]{\texttt{\detokenize{#1}}}
+\newcounter{openpoint}
+\newcommand{\openpoint}[1]{\par\smallskip\noindent\refstepcounter{openpoint}\textbf{Open point~\theopenpoint.} #1\par\smallskip}
+% a reference to a statement that was moved to the folder Removed/ because the proof of the main theorem does not use it
+\newcommand{\removedref}[1]{\textup{(moved to \texttt{Removed})}}
+
+%% SETTING: opening of section 15 "Spherical harmonics and Hodge operators on the round sphere" | S015-01.tex lines 6-9
+\section{Spherical harmonics and Hodge operators on the round sphere}
+\citedlabel{sc:sphere:section}
+
+On the unit sphere $S^2\subset\mathbb R^3$ this section constructs complete orthonormal systems of scalar, vector and tracefree symmetric two-tensor harmonics from harmonic homogeneous polynomials, proves the composition identities of the Hodge operators $D_1,D_2$, and derives integer Sobolev, $L^p$ and radially rescaled estimates for their inverses.
+
+%% CITED st:sphere-a:background | remark "Background results" | S015-01.tex lines 14-269 | below the main theorem: yes
+\begin{remark}[Background results]\citedlabel{st:sphere-a:background}
+Euclidean spaces carry their Borel measurable structures and Borel
+volume. In the statements below $\overline{\mathbb R}_+=[0,\infty]$,
+$\operatorname{ofReal}$ is the nonnegative extended-real coercion,
+and $\int^-$ is the extended nonnegative integral. Bochner integrals
+use the totalized convention of \mathlib{MeasureTheory.integral}:
+the value is zero for a nonintegrable function or an incomplete target.
+An oriented interval integral from $a$ to $b$ is the difference of the
+integrals on $(a,b]$ and $(b,a]$ with real Lebesgue measure. Interval
+integrability means integrability on both of these half-open intervals.
+Write $[a,b]_{\mathrm u}=[\min(a,b),\max(a,b)]$.
+\begin{enumerate}
+\item[(B1)] Let $E$ be a finite-dimensional real normed space with its
+Borel measurable structure and additive Haar measure $\mu$. Let
+$s\subset E$ be Borel, $T:E\to E$ be injective on $s$, and let $A_x$
+be a continuous linear endomorphism of $E$ for each $x\in E$ such that
+$T$ has Fr\'echet derivative $A_x$ within $s$ at every $x\in s$.
+For any $g:E\to\overline{\mathbb R}_+$,
+\[
+ \int^-_{T(s)} g(y)\,d\mu(y)
+ =\int^-_s \operatorname{ofReal}(|\det A_x|)\,g(Tx)\,d\mu(x).
+\]
+\mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul}.
+The Bochner version for any $g:E\to F$, with $F$ a real normed space, is
+\[
+ \int_{T(s)} g(y)\,d\mu(y)
+ =\int_s |\det A_x|\,g(Tx)\,d\mu(x),
+\]
+where the factor acts by scalar multiplication.
+\par\noindent
+\mathlib{MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul}.
+\item[(B2)] Let $A$ be a complete normed real algebra
+and let $u,v,u',v':\mathbb R\to A$. For $a,b\in\mathbb R$, assume
+that $u,v$ are continuous on $[a,b]_{\mathrm u}$, have derivatives
+$u',v'$ at every point of $(\min(a,b),\max(a,b))$, and that $u',v'$
+are interval integrable from $a$ to $b$. Then
+\[
+ \int_a^b (u'v+uv')=u(b)v(b)-u(a)v(a).
+\]
+\mathlib{intervalIntegral.integral_deriv_mul_eq_sub_of_hasDerivAt}.
+\item[(B3)] Let $(X,\mu)$ and $(Y,\nu)$ be measurable spaces with
+$s$-finite measures (countable sums of finite measures). Let $F$ be
+a real normed space and $f:X\times Y\to F$ be integrable for the
+product measure on the product measurable structure. Then
+\[
+ \int f\,d(\mu\otimes\nu)
+ =\int_X\left(\int_Y f(x,y)\,d\nu(y)\right)d\mu(x)
+ =\int_Y\left(\int_X f(x,y)\,d\mu(x)\right)d\nu(y).
+\]
+\mathlib{MeasureTheory.integral_prod},
+\mathlib{MeasureTheory.integral_prod_symm}.
+In particular, each $\sigma$-finite measure is $s$-finite.
+\par\noindent
+\mathlib{MeasureTheory.instSFiniteOfSigmaFinite}.
+\item[(B4)] A finite-dimensional real inner-product space $E$ has
+an orthonormal basis indexed by $\operatorname{Fin}(\dim_{\mathbb R}E)$,
+including the empty basis when $\dim_{\mathbb R}E=0$.
+\mathlib{stdOrthonormalBasis}.
+\item[(B5)] Let $X$ be a compact topological space and $A$ a real
+subalgebra of $C(X,\mathbb R)$ containing the constants. If for every
+$x\ne y$ there is $f\in A$ with $f(x)\ne f(y)$, the topological
+closure of $A$ is all of $C(X,\mathbb R)$ for the topology of
+the uniform norm.
+\par\noindent
+\mathlib{ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints}.
+\item[(B6)] Every finite-dimensional real normed space is proper.
+\mathlib{FiniteDimensional.proper_real}.
+In a proper pseudometric space, the closed ball and sphere of
+any centre and real radius are compact.
+\mathlib{ProperSpace.isCompact_closedBall}, \mathlib{isCompact_sphere}.
+A compact set is a compact space with the subtype topology
+(\mathlib{isCompact_iff_compactSpace}). For $a,b\in\mathbb R$,
+$[a,b]$ is compact (\mathlib{CompactIccSpace.isCompact_Icc}), and a
+product of two compact sets is compact (\mathlib{IsCompact.prod}).
+A continuous real function on a nonempty compact set attains
+its maximum by \mathlib{IsCompact.exists_isMaxOn}.
+\item[(B7)] A finite measure $\mu$ on a pseudometrizable space with
+its Borel measurable structure is weakly regular.
+\par\noindent
+{\small\mathlib{MeasureTheory.Measure.WeaklyRegular.of_pseudoMetrizableSpace_of_isFiniteMeasure}}.
+For any $A$, $\mu(A)=\inf\{\mu(U):U\supset A,\ U\text{ open}\}$, and
+for open $U$, $\mu(U)=\sup\{\mu(K):K\subset U,\ K\text{ closed}\}$.
+\mathlib{Set.measure_eq_iInf_isOpen}, \mathlib{IsOpen.measure_eq_iSup_isClosed}.
+\item[(B8)] Let $X$ be a compact normal space with its Borel
+measurable structure and let $\mu$ be a weakly regular finite measure
+on $X$. For $p\in[1,\infty)$ the map $C(X,\mathbb R)\to
+L^p(\mu;\mathbb R)$ taking each function to its a.e.\ class has dense
+range in the $L^p$ norm. Here the second-countability requirement on
+one of the two spaces is supplied by the target $\mathbb R$.
+\mathlib{ContinuousMap.toLp_denseRange}.
+For a compact Hausdorff $X$, the Hausdorff condition supplies $R_1$
+and hence normality by \mathlib{T2Space.r1Space} and
+\mathlib{NormalSpace.of_compactSpace_r1Space}.
+\item[(B9)] Let $\mu$ be a measure on a measurable space, $E$ a
+complete normed additive commutative group and $p\in[1,\infty]$.
+The space $L^p(\mu;E)$ of a.e.\ classes of a.e.\ strongly measurable
+maps of finite $p$-norm is complete.
+\mathlib{MeasureTheory.Lp.instCompleteSpace}.
+\item[(B10)] For $n\in\mathbb N$, $1\le k\le\infty$ and a $C^k$ map
+$f:U\to\mathbb R^n$ on an open $U\subset\mathbb R^n$, an invertible
+derivative at $a\in U$ gives open neighbourhoods of $a$ and $f(a)$
+on which $f$ and a $C^k$ inverse are mutually inverse.
+Proved in Lemma~\ref{st:xb-015:smooth-local-inverse}.
+\item[(B11)] Let $E$ be a real Banach space, $a,b\in\mathbb R$ and
+$f,g:\mathbb R\to E$. If $f$ has derivative $g(t)$ at every
+$t\in[a,b]_{\mathrm u}$ and $g$ is interval integrable from $a$ to $b$,
+then $\int_a^b g(t)\,dt=f(b)-f(a)$.
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt}.
+For $f$ of class $C^1$ on an open neighbourhood of the interval,
+extend $f$ arbitrarily outside that neighbourhood and take $g=f'$.
+The derivative is continuous on the interval by
+\mathlib{ContDiffOn.continuousOn_deriv_of_isOpen}, so
+\mathlib{ContinuousOn.intervalIntegrable} supplies interval
+integrability. These conventions apply also when $a=b$.
+
+For real normed spaces $E,F$, $x\in E$ and $f:E\to F$ of class
+$C^k$ at $x$ with $k\in\{2,3,\ldots\}\cup\{\infty\}$,
+the bilinear second Fr\'echet derivative obeys
+$D^2f(x)(u,v)=D^2f(x)(v,u)$ for every $u,v\in E$.
+The smoothness threshold is
+$\operatorname{minSmoothness}(\mathbb R,2)=2$.
+\par\noindent
+\mathlib{minSmoothness_of_isRCLikeNormedField},\hfil\break
+\mathlib{ContDiffAt.isSymmSndFDerivAt},
+\mathlib{IsSymmSndFDerivAt.eq}.
+For a map from an open Euclidean set to a finite-dimensional real
+normed space, continuous coordinate partials imply $C^1$ regularity
+by Lemma~\ref{st:fm015-1:continuous-partials}.
+\item[(B12)] Let $\mu$ be a measure on a measurable space $X$, $E$ a
+real normed space and $f_n,f:X\to E$ for $n\in\mathbb N$. Assume
+each $f_n$ is a.e.\ strongly measurable, $f_n(x)\to f(x)$ for
+$\mu$-a.e.\ $x$, and there is an integrable $b:X\to\mathbb R$ with,
+for each $n$, $\|f_n\|\le b$ $\mu$-a.e. Then the Bochner integrals
+of $f_n$ converge to that of $f$.
+\par\noindent
+\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}.
+For a pointwise increasing sequence of measurable functions
+$g_n:X\to\overline{\mathbb R}_+$,
+\[
+ \int^- \sup_n g_n\,d\mu=\sup_n\int^- g_n\,d\mu.
+\]
+\mathlib{MeasureTheory.lintegral_iSup}.
+\item[(B13)] Let $X$ be a subset of a second-countable space
+(in particular a Euclidean space) with its subspace topology.
+The subtype is second countable by the instance
+\par\noindent
+\mathlib{TopologicalSpace.Subtype.secondCountableTopology}.
+For any index type $I$ and family $(U_i)_{i\in I}$ of
+open subsets of $X$, a countable $J\subset I$ satisfies
+$\bigcup_{i\in J}U_i=\bigcup_{i\in I}U_i$.
+\mathlib{TopologicalSpace.isOpen_iUnion_countable}.
+\item[(B14)] Let $n\ge1$, let $F$ be a finite-dimensional real
+normed space, let $1\le p<\infty$ and let $f\in L^p(\mathbb R^n;F)$.
+Take a nonnegative $\eta\in C^\infty_c(\mathbb R^n)$ with support
+in the open unit ball and Lebesgue integral one, and put
+$\eta_\varepsilon(x)=\varepsilon^{-n}\eta(x/\varepsilon)$ for
+$\varepsilon>0$. The convolution defined by the pointwise Bochner
+integral with any Borel representative of $f$ is smooth and satisfies
+$\|\eta_\varepsilon*f-f\|_p\to0$ as $\varepsilon\downarrow0$.
+If $\alpha\in\mathbb N_0^n$ and $D^\alpha f=g$ weakly for
+$g\in L^p(\mathbb R^n;F)$, then
+$D^\alpha(\eta_\varepsilon*f)=\eta_\varepsilon*g$ everywhere.
+Proved in Lemma~\ref{st:fm015-1:mollification}.
+
+For the local first-derivative version, take a finite-dimensional
+real or complex inner-product space $E$, an open
+$\Omega\subset\mathbb R^n$, and $f,g\in L^1_{\rm loc}(\Omega;E)$
+with $\partial_j f=g$ weakly. For a mollifier $(\rho,r_\rho)$
+as in Definition~\ref{st:fourier:conventions}(6) and $\delta>0$,
+the pointwise convolutions $\rho_\delta*f,\rho_\delta*g$ exist
+where $\operatorname{dist}(x,\mathbb R^n\setminus\Omega)>
+r_\rho\delta$. On that open set $\rho_\delta*f$ is smooth and
+$\partial_j(\rho_\delta*f)=\rho_\delta*g$ pointwise.
+Weak derivatives use Definition~\ref{st:fourier:conventions}(5).
+Proved in Lemma~\ref{sc:fourier:density}(d).
+\item[(B15)] Let $X,Y$ be measurable spaces with measures $\mu,\nu$
+and $f:X\times Y\to\overline{\mathbb R}_+$.
+If $\nu$ is $s$-finite and $f$ is a.e.\ measurable for $\mu\otimes\nu$,
+\[
+ \int^- f\,d(\mu\otimes\nu)
+   =\int^-_X\left(\int^-_Y f(x,y)\,d\nu(y)\right)d\mu(x).
+\]
+If $\mu$ is also $s$-finite, this equals the integral in the reverse
+order. When $f$ is measurable for the product measurable structure,
+$x\mapsto\int^-_Y f(x,y)\,d\nu(y)$ is measurable if $\nu$ is $s$-finite,
+and $y\mapsto\int^-_X f(x,y)\,d\mu(x)$ is measurable if $\mu$ is
+$s$-finite.
+\par\noindent
+\mathlib{MeasureTheory.lintegral_prod},
+\mathlib{MeasureTheory.lintegral_prod_symm},\hfil\break
+\mathlib{Measurable.lintegral_prod_right},
+\mathlib{Measurable.lintegral_prod_left}.
+\item[(B16)] Let $(X,\mu)$ be a measured space, $F,G:\mathbb R\times
+X\to\mathbb R$, $t_0\in\mathbb R$ and $I$ a neighbourhood of $t_0$.
+Assume $F(t,\cdot)$ is a.e.\ strongly measurable for all $t$ in
+a neighbourhood of $t_0$, $F(t_0,\cdot)$ is integrable, and
+$G(t_0,\cdot)$ is a.e.\ strongly measurable. For $\mu$-a.e.\ $x$,
+assume for all $t\in I$ that $F(\cdot,x)$ has derivative $G(t,x)$
+at $t$. Assume also that $b:X\to\mathbb R$ is integrable and for
+$\mu$-a.e.\ $x$ one has $|G(t,x)|\le b(x)$ for all $t\in I$.
+Then $G(t_0,\cdot)$ is integrable and
+$t\mapsto\int F(t,x)\,d\mu(x)$ has derivative
+$\int G(t_0,x)\,d\mu(x)$ at $t_0$.
+\par\noindent
+\mathlib{hasDerivAt_integral_of_dominated_loc_of_deriv_le}.
+Measurable real-valued slices are a.e.\ strongly measurable by
+\mathlib{Measurable.aestronglyMeasurable}.
+Two derivatives of the same real function at the same point are
+equal by \mathlib{HasDerivAt.unique}.
+\item[(B17)] Let $\mu$ be a finite measure on a measurable space
+$X$, $E$ a normed additive commutative group, $f:X\to E$, and
+$p,q\in[0,\infty]$ with $p\le q$. If $f$ is a.e.\
+strongly measurable and has finite $q$-seminorm for $\mu$ (the
+$\operatorname{MemLp}(f,q,\mu)$ condition), then it has finite
+$p$-seminorm and is in $\operatorname{MemLp}(f,p,\mu)$.
+\mathlib{MeasureTheory.MemLp.mono_exponent}.
+In particular for $1\le q$, take $p=1$ and use
+\mathlib{MeasureTheory.memLp_one_iff_integrable} to get integrability.
+\item[(B18)] For an index equivalence $\pi:I\to J$, real normed spaces
+$E,F$, and a continuous multilinear map $A:E^I\to F$, reindexing gives
+the continuous multilinear map $E^J\to F$ whose value at
+$v:J\to E$ is $A(i\mapsto v(\pi(i)))$. In the slot permutation
+application $I=J=\operatorname{Fin}(d)$ for $d\in\mathbb N_0$.
+\mathlib{ContinuousMultilinearMap.domDomCongr},
+\mathlib{ContinuousMultilinearMap.domDomCongr_apply}.
+\item[(B19)] Let $E$ be a finite-dimensional real normed space with its
+Borel measurable structure and additive Haar measure $\mu$, let
+$d=\dim_{\mathbb R}E$, and give $P=E\setminus\{0\}$, the unit sphere
+$S$, and $R_+=(0,\infty)$ their subtype Borel structures.
+Write $\mu_P=\operatorname{comap}(\iota_P,\mu)$ and
+$dr_+=\operatorname{comap}(\iota_{R_+},dr)$ for the measures
+on the two subtypes, using their inclusions and real Borel volume $dr$.
+For either measurable subtype $A$, this convention gives
+$\operatorname{comap}(\iota_A,\lambda)(B)=\lambda(\iota_A(B))$
+on measurable $B\subset A$ by
+\mathlib{MeasurableEmbedding.subtypeVal} and
+\mathlib{MeasureTheory.Measure.comap_apply}.
+The polar homeomorphism $P\to S\times R_+$, with coordinates
+$(\|x\|^{-1}x,\|x\|)$, is measurable and its pushforward of
+$\mu_P$ is $\mu.\mathrm{toSphere}\otimes\nu$, where
+$\nu$ is $dr_+$ with density
+$r\mapsto\operatorname{ofReal}(r^{d-1})$. The subtraction in the
+exponent is on $\mathbb N$.
+\par\noindent
+\mathlib{MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd},
+\par\noindent
+\mathlib{MeasureTheory.Measure.volumeIoiPow},
+\mathlib{homeomorphUnitSphereProd_apply_fst_coe},
+\mathlib{homeomorphUnitSphereProd_apply_snd_coe}.
+The angular measure is finite and $\nu$ is $\sigma$-finite by
+\par\noindent
+{\small\mathlib{MeasureTheory.Measure.instIsFiniteMeasureElemSphereOfNatRealToSphere}},
+\par\noindent
+{\small\mathlib{MeasureTheory.Measure.instSigmaFiniteElemRealIoiOfNatVolumeIoiPow}}.
+\end{enumerate}
+\end{remark}
+
+%% CITED st:fm015-1:continuous-partials | lemma "Continuous coordinate partials" | S015-01.tex lines 345-350 | below the main theorem: yes
+\begin{lemma}[Continuous coordinate partials]\citedlabel{st:fm015-1:continuous-partials}
+Let $G\subset\mathbb R^n$ be open, $F$ a finite-dimensional real normed
+space and $u:G\to F$. Suppose that each coordinate derivative
+$p_j(x)=\partial_j u(x)$ exists everywhere on $G$ and is continuous.
+Then $u$ is $C^1$ with $Du(x)h=\sum_{j=1}^n h_jp_j(x)$.
+\end{lemma}
+
+%% CITED st:sphere-a:setting | definition "Unit sphere, tangent tensors, connection, measure, orientation" | S015-01.tex lines 441-502 | below the main theorem: yes
+\begin{definition}[Unit sphere, tangent tensors, connection, measure, orientation]\citedlabel{st:sphere-a:setting}
+\begin{enumerate}
+\item[(1)] $S^2:=\{x\in\mathbb R^3:|x|=1\}$. $\langle\cdot,\cdot\rangle$, $\times$ and $\det$ are the Euclidean scalar product, the cross product and the determinant of $\mathbb R^3$, and $e_1,e_2,e_3$ is its standard basis.
+Write $O(3)=\{R\in\mathbb R^{3\times3}:R^TR=I\}$ and
+$SO(3)=\{R\in O(3):\det R=1\}$. For $x\in S^2$, $T_xS^2:=x^\perp$ and $P_x:=I-x\otimes x$ is the orthogonal projection onto $T_xS^2$. All functions, tensors and vector spaces are real.
+\item[(2)] Tangent tensors. For $q\in\mathbb N_0$ and $x\in S^2$, $\mathcal T^q_x$ is the space of $q$-linear forms $U$ on $\mathbb R^3$ with $U(v_1,\dots,v_q)=U(P_xv_1,\dots,P_xv_q)$ ($\mathcal T^0_x:=\mathbb R$), with
+\[
+ \langle U,W\rangle:=\sum_{i_1,\dots,i_q=1}^3U(e_{i_1},\dots,e_{i_q})\,W(e_{i_1},\dots,e_{i_q}),
+ \qquad |U|:=\langle U,U\rangle^{1/2}.
+\]
+For an orthonormal basis $(\tau_1,\tau_2)$ of $T_xS^2$ write $U_{a_1\cdots a_q}:=U(\tau_{a_1},\dots,\tau_{a_q})$, $a_i\in\{1,2\}$; then $\langle U,W\rangle=\sum_{a_1,\dots,a_q}U_{a_1\cdots a_q}W_{a_1\cdots a_q}$ (full contraction with $g_{ab}=\delta_{ab}$). In all component formulas the indices refer to such a basis, upper and lower indices coincide, and repeated indices are summed unless a sum over those indices
+is displayed explicitly. $\mathcal T^2_{0,x}$ is the space of $V\in\mathcal T^2_x$ with $V_{ab}=V_{ba}$ and $V_{aa}=0$; if $V_{11}=-V_{22}=a$ and $V_{12}=V_{21}=b$, then $|V|^2=2a^2+2b^2$ (each off-diagonal component is counted twice). A one-form $u\in\mathcal T^1_x$ is identified with the vector $u^\sharp\in T_xS^2$, $u(v)=\langle u^\sharp,v\rangle$. $g_x(v,w):=\langle P_xv,P_xw\rangle$.
+\item[(3)] Smooth fields. A $q$-tensor field is a map $U:x\mapsto U_x\in\mathcal T^q_x$ on $S^2$.
+For $k\in\mathbb N_0\cup\{\infty\}$ it is $C^k$ if it has a $C^k$
+extension $\widetilde U$ to an open $O\supset S^2$ with values in the
+ambient space of $q$-linear forms. Smooth means $C^\infty$. $C^\infty(\mathcal T^q)$ and $C^\infty(\mathcal T^2_0)$ are the smooth fields with values in $\mathcal T^q_x$, resp.\ $\mathcal T^2_{0,x}$; $C^\infty(S^2):=C^\infty(\mathcal T^0)$; smooth tangent vector fields are identified with $C^\infty(\mathcal T^1)$. For a $C^1$ field, $x\in S^2$ and $v\in T_xS^2$, $D_vU:=D\widetilde U(x)v$; it equals $\frac{d}{dt}\big|_{t=0}U_{\gamma(t)}$ for $\gamma(t):=\cos(t|v|)x+\sin(t|v|)v/|v|$ for $v\ne0$, and $\gamma(t)=x$ for $v=0$. In each case
+$|\gamma(t)|=1$ and $\gamma'(0)=v$, so the derivative does not
+depend on $\widetilde U$. For a relatively open set $W\subset S^2$, fields on $W$, the $C^k$ condition on $W$ (with an open $O\subset\mathbb R^3$, $O\cap S^2=W$) and the operators of (4), (5), (8), (9) on $W$ are defined in the same way.
+\item[(4)] Connection. For a $C^1$ field $U$ of rank $q$,
+\[
+ (\nabla U)_x(v_0,v_1,\dots,v_q):=(D_{P_xv_0}U)(P_xv_1,\dots,P_xv_q),
+\]
+Set $\nabla_vU=(\nabla U)(v,\cdot,\dots,\cdot)$ and
+$\nabla^0U=U$. For $k\in\mathbb N_0$ and $U$ of class $C^{k+1}$,
+set $\nabla^{k+1}U=\nabla(\nabla^kU)$.
+In this recursion the connection formula applied to a $C^{k+1}$
+extension and the polynomial $P$ yields a $C^k$ extension of $\nabla U$.
+For $U$ of class $C^2$ write
+$\nabla_a\nabla_bU_{c_1\cdots c_q}=(\nabla^2U)_{abc_1\cdots c_q}$.
+For $C^1$ scalars $f$ put $df=\nabla f$. For $C^1$ tangent vector
+fields, $\nabla_XY=P_xD_XY$.
+\item[(5)] Trace, divergence, Laplacian. For $T\in\mathcal T^{q+2}_x$, $(\operatorname{tr}T)(v_1,\dots,v_q):=T(\tau_a,\tau_a,v_1,\dots,v_q)=\sum_{i=1}^3T(e_i,e_i,v_1,\dots,v_q)$. For $q\ge1$ and a $C^1$ field $U$ of rank $q$, $\operatorname{div}U:=\operatorname{tr}\nabla U$, i.e.\ $(\operatorname{div}U)_{b_2\cdots b_q}=\nabla_aU_{ab_2\cdots b_q}$; for a $C^2$ field $U$ of any rank, $\Delta U:=\operatorname{tr}\nabla^2U=\nabla_a\nabla_aU$ (scalar and rough Laplacian, with the same sign).
+\item[(6)] Measure and norms. Give $S^2$ the subspace topology and its
+Borel $\sigma$-algebra. Let
+$\Phi(\theta,\varphi)=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,
+\cos\theta)$, so $|\Phi|^2=1$ by the two trigonometric square identities.
+Let $Q=(0,\pi)\times(0,2\pi)$ and $m_Q$ be Borel planar volume
+restricted to $Q$, considered as a measure on $\mathbb R^2$.
+Put $w(\theta,\varphi)=\max(0,\sin\theta)$ and define
+$\sigma=\Phi_* (w m_Q)$, with $w m_Q$ the measure with density
+$w$ relative to $m_Q$.
+For $1\le p<\infty$, $L^p(\mathcal T^q)$ is the subspace of
+Bochner $L^p(\sigma)$ with values in the ambient space of
+$q$-linear forms for which the value belongs to $\mathcal T^q_x$
+for $\sigma$-a.e.\ $x$. Use Borel representatives modulo
+$\sigma$-a.e.\ equality. Define $L^p(\mathcal T^2_0)$ by replacing
+the fibre by $\mathcal T^2_{0,x}$. In both spaces the norm is
+$(\int_{S^2}|U|^p\,d\sigma)^{1/p}$, using the full contraction
+from (2). Write $L^p(S^2)=L^p(\mathcal T^0)$.
+For $p=2$, $(U,W)=\int_{S^2}\langle U,W\rangle\,d\sigma$ and
+$\|U\|_2^2=(U,U)$. On pairs of scalars the pairing is
+$((f_1,g_1),(f_2,g_2))=(f_1,f_2)+(g_1,g_2)$, with its induced norm.
+\item[(7)] Orientation. $\epsilon_x(u,v):=\det(x,u,v)=\langle x,u\times v\rangle$ for $u,v\in\mathbb R^3$, i.e.\ $\epsilon_x(u,v)=\det(N,u,v)$ with the outward unit normal $N(x)=x$; $\epsilon\in C^\infty(\mathcal T^2)$. An orthonormal basis $(\tau_1,\tau_2)$ of $T_xS^2$ is oriented if $\epsilon_{12}=1$, equivalently $\tau_1\times\tau_2=x$; for example $(\partial_\theta\Phi,(\sin\theta)^{-1}\partial_\varphi\Phi)$ at $\Phi(\theta,\varphi)$, $(\theta,\varphi)\in Q$.
+\item[(8)] For $u\in\mathcal T^1_x$ and $V\in\mathcal T^2_{0,x}$: $(Ju)(v):=u(x\times v)$ and $(JV)(v,w):=V(x\times v,w)$; in an oriented orthonormal basis $(Ju)_a=\epsilon_{ab}u_b$ and $(JV)_{ab}=\epsilon_{ac}V_{cb}$.
+\item[(9)] Hodge operators. For $X\in C^\infty(\mathcal T^1)$ and $V\in C^\infty(\mathcal T^2_0)$:
+\[
+ \operatorname{curl}X:=\epsilon_{ab}\nabla_aX_b,\qquad
+ D_1X:=(\operatorname{div}X,\operatorname{curl}X),\qquad
+ (D_2V)_b:=(\operatorname{div}V)_b=\nabla_aV_{ab}.
+\]
+\end{enumerate}
+\end{definition}
+
+%% CITED st:sphere-a:measure | lemma "The surface measure" | S015-01.tex lines 896-942 | below the main theorem: yes
+\begin{lemma}[The surface measure]\citedlabel{st:sphere-a:measure}
+Use the measure, metric and angular parametrization of
+Definition~\ref{st:sphere-a:setting}(1),(2),(6). Write $\int^-$ for
+the extended nonnegative integral and $\operatorname{ofReal}$ for
+the coercion from nonnegative reals to $[0,\infty]$.
+\begin{enumerate}
+\item[(i)] $\sigma(S^2)=4\pi$, $\sigma(S^2\setminus\Phi(Q))=0$,
+and for each Borel $A\subset S^2$,
+$\sigma(A)=\int_Q\mathbf 1_A(\Phi(\theta,\varphi))\sin\theta\,d\theta\,d\varphi$.
+For Borel $f:S^2\to[0,\infty]$,
+\[
+ \int_{S^2}^- f\,d\sigma=\int_Q^- (f\circ\Phi)(\theta,\varphi)
+                \operatorname{ofReal}(\sin\theta)\,d\theta\,d\varphi .
+\]
+For a real $\sigma$-integrable $f:S^2\to\mathbb R$, the weighted
+integrand is $m_Q$-integrable and the real integral identity is
+\[
+ \int_{S^2}f\,d\sigma=\int_Q(f\circ\Phi)(\theta,\varphi)
+                                   \sin\theta\,d\theta\,d\varphi .
+\]
+On $Q$: $\langle\partial_\theta\Phi,\partial_\theta\Phi\rangle=1$, $\langle\partial_\theta\Phi,\partial_\varphi\Phi\rangle=0$, $\langle\partial_\varphi\Phi,\partial_\varphi\Phi\rangle=\sin^2\theta$, i.e.\ $\Phi^*g=d\theta^2+\sin^2\theta\,d\varphi^2$ and $\sqrt{\det\Phi^*g}=\sin\theta$.
+\item[(ii)] Let $k\in\mathbb N_{\ge1}\cup\{\infty\}$, let
+$G\subset\mathbb R^2$ be open and let
+$\psi:G\to S^2$ be injective with $C^k$ ambient components and injective
+derivative. Its image is relatively open, and its inverse
+is locally the restriction of a $C^k$ ambient map. Call such a
+parametrization a $C^k$ chart. Write
+$g^\psi_{ab}:=\langle\partial_a\psi,\partial_b\psi\rangle$.
+For every Borel $f:S^2\to[0,\infty]$ with $f=0$ outside $\psi(G)$,
+\[
+ \int_{S^2}^-f\,d\sigma
+   =\int_G^-f(\psi(y))\operatorname{ofReal}\sqrt{\det g^\psi(y)}\,dy .
+\]
+\item[(iii)] For $R\in SO(3)$, $R_*\sigma=\sigma$. For each
+Borel $f:S^2\to[0,\infty]$ the extended integrals of $f\circ R$ and
+$f$ agree. For each $\sigma$-integrable $f:S^2\to\mathbb R$,
+$f\circ R$ is $\sigma$-integrable with the same integral as $f$.
+\item[(iv)] $\Phi(Q)$ is dense in $S^2$ and every nonempty relatively
+open subset of $S^2$ has positive $\sigma$-measure. For any
+finite-dimensional real normed space $E$, two continuous maps
+$S^2\to E$ that agree $\sigma$-a.e.\ agree everywhere.
+\item[(v)] The smooth charts $R\Phi|_Q$, $R\in SO(3)$, cover $S^2$.
+For any finite-dimensional real normed space $E$, $U:S^2\to E$ is
+ambiently smooth as in Definition~\ref{st:sphere-a:setting}(3) if and
+only if every $U\circ(R\Phi|_Q)$ is smooth.
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:sphere-a:connection | lemma "The connection" | S015-01.tex lines 959-971 | below the main theorem: yes
+\begin{lemma}[The connection]\citedlabel{st:sphere-a:connection}
+Let $q\in\mathbb N_0$, $U,W\in C^\infty(\mathcal T^q)$,
+$f\in C^\infty(S^2)$, and let $X,Y,Z,Y_1,\dots,Y_q$ be smooth
+tangent vector fields on $S^2$. Write $Xh=dh(X)$ for a smooth
+scalar $h$, $D_XU(x)=D_{X(x)}U$, and $[X,Y]=D_XY-D_YX$. Then:
+\begin{enumerate}
+\item[(i)] $\nabla U\in C^\infty(\mathcal T^{q+1})$ and $(\nabla_XU)(Y_1,\dots,Y_q)=X\bigl(U(Y_1,\dots,Y_q)\bigr)-\sum_{a=1}^qU(Y_1,\dots,\nabla_XY_a,\dots,Y_q)$.
+\item[(ii)] $D_XY=\nabla_XY-\langle X,Y\rangle x$.
+\item[(iii)] $[X,Y]$ is tangent, $\nabla_XY-\nabla_YX=[X,Y]$, and $X(Yf)-Y(Xf)=[X,Y]f$.
+\item[(iv)] $X\langle Y,Z\rangle=\langle\nabla_XY,Z\rangle+\langle Y,\nabla_XZ\rangle$, $\nabla g=0$, $X\langle U,W\rangle=\langle\nabla_XU,W\rangle+\langle U,\nabla_XW\rangle$, $\nabla_X(B\otimes T)=\nabla_XB\otimes T+B\otimes\nabla_XT$ for smooth tangent tensor fields $B,T$, and $\nabla_X$ commutes with the contraction of any two slots, in particular $\nabla_X\operatorname{tr}T=\operatorname{tr}\nabla_XT$ for $T\in C^\infty(\mathcal T^{q+2})$.
+\item[(v)] $(\nabla^2f)(X,Y)=(\nabla^2f)(Y,X)$.
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:sphere-a:area-form | lemma "Area form and $J$" | S015-01.tex lines 1109-1131 | below the main theorem: yes
+\begin{lemma}[Area form and $J$]\citedlabel{st:sphere-a:area-form}
+\begin{enumerate}
+\item[(i)] $\nabla\epsilon=0$.
+\item[(ii)] Let $x\in S^2$, $u,v\in\mathcal T^1_x$ and
+$V,W\in\mathcal T^2_{0,x}$. In an oriented orthonormal basis
+$(\tau_1,\tau_2)$ of $T_xS^2$, $x\times\tau_1=\tau_2$,
+$x\times\tau_2=-\tau_1$, $(Ju)_a=\epsilon_{ab}u_b$,
+$(JV)_{ab}=\epsilon_{ac}V_{cb}$, and
+\[
+ J(u_1,u_2)=(u_2,-u_1),\qquad
+ J\begin{pmatrix}a&b\\b&-a\end{pmatrix}
+           =\begin{pmatrix}b&-a\\-a&-b\end{pmatrix}.
+\]
+Hence $J$ maps $\mathcal T^1_x$ and $\mathcal T^2_{0,x}$ into themselves, $|Ju|=|u|$, $|JV|=|V|$, $J^2=-I$, $\langle Ju,v\rangle=-\langle u,Jv\rangle$ and $\langle JV,W\rangle=-\langle V,JW\rangle$.
+\item[(iii)] In an oriented orthonormal tangent basis, for each
+$a,b,c,d\in\{1,2\}$,
+$\epsilon_{ab}\epsilon_{cd}=\delta_{ac}\delta_{bd}-\delta_{ad}\delta_{bc}$ and $\epsilon_{ab}\epsilon_{bc}=-\delta_{ac}$.
+\item[(iv)] For $U\in C^\infty(\mathcal T^1)$ or
+$U\in C^\infty(\mathcal T^2_0)$, $JU$ is smooth of the same type
+and for every $x\in S^2$, $v\in T_xS^2$,
+$(\nabla_v(JU))_x=J((\nabla_vU)_x)$; for $X\in C^\infty(\mathcal T^1)$, $\operatorname{curl}X=\operatorname{div}(JX)$.
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:sphere-a:ibp (cited here through its label sc:sphere:ibp) | lemma "Integration by parts" | S015-01.tex lines 1169-1200 | below the main theorem: yes
+\begin{lemma}[Integration by parts]\citedlabel{st:sphere-a:ibp}
+Let $0\le\delta_1\le\delta_2\le\pi$, $R\in SO(3)$ and $X$ be a
+smooth tangent vector field on a relatively open neighbourhood of
+$B:=R\Phi([\delta_1,\delta_2]\times[0,2\pi])$. Put
+$X_R^\theta(\theta,\varphi):=
+\langle X(R\Phi(\theta,\varphi)),R\partial_\theta\Phi(\theta,\varphi)\rangle$
+on that parameter rectangle. Then
+\[
+ \begin{split}
+ \int_{R\Phi((\delta_1,\delta_2)\times(0,2\pi))}
+             \operatorname{div}X\,d\sigma
+   =\int_0^{2\pi}\bigl(&\sin\delta_2\,X_R^\theta(\delta_2,\varphi)\\
+                        &-\sin\delta_1\,X_R^\theta(\delta_1,\varphi)\bigr)\,d\varphi .
+ \end{split}
+\]
+If $0<\varepsilon<\pi$ and $\delta_1=\varepsilon$, $\delta_2=\pi$,
+the left side also equals the integral over
+$\{x:\langle x,Re_3\rangle<\cos\varepsilon\}$.
+For $q\ge0$, $X\in C^\infty(\mathcal T^1)$,
+$U,U'\in C^\infty(\mathcal T^q)$ and $W\in C^\infty(\mathcal T^{q+1})$,
+\begin{equation}
+ \int_{S^2}\operatorname{div}X\,d\sigma=0,\qquad
+ \int_{S^2}\langle\nabla U,W\rangle\,d\sigma
+                   =-\int_{S^2}\langle U,\operatorname{div}W\rangle\,d\sigma .
+ \citedlabel{sc:sphere:ibp}
+\end{equation}
+Consequently $\int_{S^2}\operatorname{curl}X\,d\sigma=0$ and
+\[
+ (\Delta U,U')=-(\nabla U,\nabla U')=(U,\Delta U'),\qquad (\Delta U,U)=-\|\nabla U\|_2^2\le0 ;
+\]
+in particular $\Delta U=\mu U$ with $U\ne0$ implies $\mu\le0$.
+\end{lemma}
+
+%% CITED st:sphere-a:curvature (cited here through its label sc:sphere:curvature) | lemma "Curvature" | S015-01.tex lines 1323-1342 | below the main theorem: yes
+\begin{lemma}[Curvature]\citedlabel{st:sphere-a:curvature}
+For smooth tangent vector fields $X,Y,Z$ let $R(X,Y)Z:=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z$ (the convention \eqref{sc:geometry:curvature-convention}). Then
+\[
+ R(X,Y)Z=\langle Z,Y\rangle X-\langle Z,X\rangle Y .
+\]
+Let $q\ge1$, $U\in C^\infty(\mathcal T^q)$, $x\in S^2$, $(\tau_1,\tau_2)$ an orthonormal basis of $T_xS^2$, and $[\nabla_a,\nabla_b]U_{c_1\cdots c_q}:=\nabla_a\nabla_bU_{c_1\cdots c_q}-\nabla_b\nabla_aU_{c_1\cdots c_q}$. Then
+\[
+ [\nabla_a,\nabla_b]U_{c_1\cdots c_q}
+ =\sum_{k=1}^q\bigl(\delta_{ac_k}U_{c_1\cdots c_{k-1}bc_{k+1}\cdots c_q}-\delta_{bc_k}U_{c_1\cdots c_{k-1}ac_{k+1}\cdots c_q}\bigr);
+\]
+in particular, for $u\in C^\infty(\mathcal T^1)$ and $V\in C^\infty(\mathcal T^2)$, with $g_{ab}=\delta_{ab}$,
+\begin{align}
+ [\nabla_a,\nabla_b]u_c
+    &=g_{ac}u_b-g_{bc}u_a,\notag\\
+ [\nabla_a,\nabla_b]V_{cd}
+    &=g_{ac}V_{bd}-g_{bc}V_{ad}
+                      +g_{ad}V_{cb}-g_{bd}V_{ca}.
+ \citedlabel{sc:sphere:curvature}
+\end{align}
+\end{lemma}
+
+%% CITED st:sphere-a:polynomials | definition "Homogeneous polynomials and their restrictions" | S015-01.tex lines 1415-1436 | below the main theorem: yes
+\begin{definition}[Homogeneous polynomials and their restrictions]\citedlabel{st:sphere-a:polynomials}
+For $l\in\mathbb Z$, let
+$I_l=\{\alpha\in\mathbb N_0^3:\sum_i\alpha_i=l\}$,
+where the sum is read in $\mathbb Z$. It is empty if $l<0$.
+In the real polynomial ring in three variables take $\mathcal P_l$
+to be the span of $x^\alpha$, $\alpha\in I_l$, so that
+$\mathcal P_l=\{0\}$ for $l<0$. Put
+$\Delta_{\mathbb R^3}=\sum_{i=1}^3\partial_i^2$ on the polynomial ring,
+where $\partial_i x^\alpha=\alpha_i x^{\alpha-e_i}$ if $\alpha_i>0$,
+and is zero if $\alpha_i=0$. Define
+$\mathcal H_l=\ker(\Delta_{\mathbb R^3}|_{\mathcal P_l})$.
+Evaluation intertwines the polynomial and classical derivatives:
+for the monomial $x^\alpha$, varying coordinate $i$ fixes the other
+factors and differentiates $x_i^{\alpha_i}$ to
+$\alpha_i x_i^{\alpha_i-1}$ for $\alpha_i>0$, or zero otherwise.
+Finite linearity and two applications give the same ambient
+Laplacian on polynomial evaluation maps.
+Denote by $\mathcal H_l|_{S^2}\subset C^\infty(S^2)$ the image of
+$\mathcal H_l$ under evaluation on $S^2$, and set $\lambda_l=l(l+1)$.
+A polynomial is identified with its evaluation map, which is injective
+over $\mathbb R$ by \mathlib{MvPolynomial.funext}.
+\end{definition}
+
+%% CITED st:sphere-a:restriction | lemma "Restriction to the sphere" | S015-01.tex lines 1524-1530 | below the main theorem: yes
+\begin{lemma}[Restriction to the sphere]\citedlabel{st:sphere-a:restriction}
+\begin{enumerate}
+\item[(i)] For $l\ge0$ the restriction $p\mapsto p|_{S^2}$ is injective on $\mathcal P_l$; $\dim\mathcal H_l|_{S^2}=2l+1$.
+\item[(ii)] For every $l\in\mathbb N_0$, $R\in O(3)$ and $p\in\mathcal H_l$, $p\circ R\in\mathcal H_l$; hence $Y\mapsto Y\circ R$ maps $\mathcal H_l|_{S^2}$ onto itself.
+\item[(iii)] For every $n\in\mathbb N_0$ and real polynomial $p$ on $\mathbb R^3$ of degree at most $n$, $p|_{S^2}\in\mathcal H_0|_{S^2}+\dots+\mathcal H_n|_{S^2}$.
+\end{enumerate}
+\end{lemma}
+
+%% CITED st:sphere-a:eigenvalue (cited here through its label sc:sphere:scalar-eigenvalue) | lemma "Eigenvalues and orthogonality" | S015-01.tex lines 1556-1564 | below the main theorem: yes
+\begin{lemma}[Eigenvalues and orthogonality]\citedlabel{st:sphere-a:eigenvalue}
+For $l\ge0$ and $Y\in\mathcal H_l|_{S^2}$,
+\begin{equation}
+             \Delta Y=-\lambda_lY,
+             \qquad \lambda_l=l(l+1).
+ \citedlabel{sc:sphere:scalar-eigenvalue}
+\end{equation}
+For $l,l'\in\mathbb N_0$ with $l\ne l'$ the spaces $\mathcal H_l|_{S^2}$ and $\mathcal H_{l'}|_{S^2}$ are orthogonal in $L^2(S^2)$, and $(\cdot,\cdot)$ is a scalar product on $\mathcal H_l|_{S^2}$.
+\end{lemma}
+
+%% CITED st:sphere-a:Ylm | definition "Scalar spherical harmonics" | S015-01.tex lines 1599-1607 | below the main theorem: yes
+\begin{definition}[Scalar spherical harmonics]\citedlabel{st:sphere-a:Ylm}
+Let $I=\{(l,m):l\in\mathbb N_0,\ m\in\mathbb Z,\ -l\le m\le l\}$.
+A choice of scalar harmonics is a family $(Y_{lm})_{(l,m)\in I}$ such
+that for each $l$, its degree-$l$ entries form an orthonormal basis
+of $\mathcal H_l|_{S^2}$ with the pairing of Definition
+~\ref{st:sphere-a:setting}(6). Such families exist. In the statements
+using $Y_{lm}$ take an arbitrary such family as a parameter.
+For $f\in L^2(S^2)$ put $f_{lm}=(f,Y_{lm})$.
+\end{definition}
+
+%% CITED st:fm015-1:finite-projections | lemma "Increasing finite orthogonal projections" | S015-01.tex lines 1620-1629 | below the main theorem: yes
+\begin{lemma}[Increasing finite orthogonal projections]
+\citedlabel{st:fm015-1:finite-projections}
+Let $H$ be a real inner-product space, $I$ a set, and
+$(u_i)_{i\in I}$ an orthonormal family in $H$. Let $(F_L)_{L\in\mathbb N_0}$
+be increasing finite subsets of $I$ with union $I$.
+For $z\in H$ set $P_Lz=\sum_{i\in F_L}(z,u_i)u_i$.
+If the linear span of the family is dense in $H$, then
+$P_Lz\to z$ in norm and
+$\lim_{L\to\infty}\sum_{i\in F_L}|(z,u_i)|^2=\|z\|^2$.
+\end{lemma}
+
+%% CITED sc:sphere:scalar-completeness | theorem "Scalar completeness and Parseval" | S015-01.tex lines 1646-1656 | below the main theorem: yes
+\begin{theorem}[Scalar completeness and Parseval]
+\citedlabel{sc:sphere:scalar-completeness}
+\begin{enumerate}
+\item[(i)] $(Y_{lm})_{l\ge0,\,|m|\le l}$ is a complete orthonormal system of $L^2(S^2)$: for every $f\in L^2(S^2)$
+\[
+ f=\lim_{L\to\infty}\sum_{l=0}^L\sum_{m=-l}^l f_{lm}Y_{lm}\quad\text{in }L^2(S^2),
+ \qquad \|f\|_2^2=\sum_{l=0}^\infty\sum_{m=-l}^l|f_{lm}|^2 .
+\]
+\item[(ii)] $\operatorname{span}\{Y_{lm}\}=\{p|_{S^2}:p\text{ a real polynomial}\}$ is dense in $C(S^2)$ for the uniform norm, and $C(S^2)$ is dense in $L^p(S^2,\sigma)$ for every $1\le p<\infty$.
+\end{enumerate}
+\end{theorem}

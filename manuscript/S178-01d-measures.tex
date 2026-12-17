@@ -1,0 +1,553 @@
+\begin{lemma}[Slice norms for smooth fields in product charts]
+\label{st:fd178-1:measures}
+Let $a,b\in\mathbb R$, $I=[a,b]$ with $0<b-a\le1$ and
+$d\in\{2,3\}$.
+Let $\rho:I\times\mathbb R^d\to(0,\infty)$ and
+$w:I\times\mathbb R^d\to[1/2,1]$ be continuous. Give $I$ restricted
+Lebesgue measure $dt$, use $d\mu_t=\rho(t,x)\,dx$ and give the
+product the measure with density $w\rho$ relative to $dt\otimes dx$.
+For any finite-dimensional Euclidean array $f$ continuous on the
+product and $1\le p\le\infty$, the extended slice norm of $f$ is
+Borel in $t$. At $p=\infty$ it equals the pointwise supremum
+of $|f(t,\cdot)|$ at every $t$, and its time essential supremum
+equals the weighted product essential supremum of $|f|$.
+If $p<\infty$, then
+\[
+ \tfrac12\int_I\|f(t)\|_{p,t}^pdt
+ \le\int |f|^p w\rho\,dt\,dx\le\int_I\|f(t)\|_{p,t}^pdt .
+\]
+Finiteness in the weighted product therefore implies finite
+slice $L^p$ almost everywhere.
+\end{lemma}
+\uses{\mathlib{Prod.borelSpace}, \mathlib{Continuous.measurable},
+\mathlib{ENNReal.measurable_ofReal}
+(Borel nonnegative integrands);
+\mathlib{Measurable.lintegral_prod_right'}, \mathlib{MeasureTheory.lintegral_prod}
+(product integration);
+\mathlib{MeasureTheory.lintegral_withDensity_eq_lintegral_mul}
+(density integral);
+\mathlib{MeasureTheory.lintegral_mono}, \mathlib{MeasureTheory.lintegral_const_mul}
+(comparison and scaling);
+\mathlib{Measurable.iSup} (countable supremum);
+\mathlib{MeasureTheory.ae_lt_top} (finite sections).}
+\begin{proof}
+Both product factors are second countable Borel spaces, so
+\mathlib{Prod.borelSpace} identifies the product Borel space.
+For $p<\infty$, $|f|^p,\rho,w\rho$ and their products are real
+continuous and nonnegative. Their lifts by $\operatorname{ofReal}$
+are Borel by the first two measurability declarations. Apply
+the density integral declaration with these Borel densities to
+express the slice and product integrals against Lebesgue measure.
+Use \mathlib{Measurable.lintegral_prod_right'} with the
+s-finite spatial Lebesgue measure to each lifted integrand.
+Taking the $p$th root is Borel since its sublevel sets at
+$c\ge0$ are the sublevel sets of the integral at $c^p$.
+Tonelli, \mathlib{MeasureTheory.lintegral_prod}, on restricted
+Lebesgue time times spatial Lebesgue expresses the weighted
+integral as an iterated integral. Use
+\mathlib{MeasureTheory.lintegral_mono} with the pointwise bounds
+$|f|^p\rho/2\le |f|^pw\rho\le |f|^p\rho$ and the constant
+scaling with $1/2$ and the Borel unweighted integrand. Apply
+\mathlib{MeasureTheory.ae_lt_top} to the Borel unweighted slice
+integral when its time integral is finite.
+
+For $p=\infty$ the essential supremum equals the pointwise
+supremum: if $|f(t,x)|>c$, a ball about $x$ has values $>c$
+and positive measure since $\rho(t,\cdot)$ is continuous and
+positive there. The pointwise supremum equals the supremum
+over $\mathbb Q^d$ by continuity. Apply \mathlib{Measurable.iSup}
+in $[0,\infty]$ to the continuous evaluations lifted by
+$\operatorname{ofReal}$. If $|f(t,x)|>c$, continuity gives
+a relative time interval of positive length and a spatial ball
+on which $|f|>c$. This set has positive weighted product measure
+by the positive density, and on its time interval the slice
+supremum is $>c$. Thus the two essential suprema equal the
+same pointwise supremum on the product.
+\end{proof}
+
+\begin{lemma}[Finite sums and domination of Lebesgue norms]
+\label{st:fd178-1:sum}
+Let $(X,\mu)$ be a measure space, $1\le p\le\infty$, $n\ge1$
+an integer, $f$ a measurable map into a real finite-dimensional
+Euclidean space with its Borel structure, and
+$a_1,\ldots,a_n$ nonnegative measurable real
+functions with finite $L^p$ norms. If $|f|\le\sum_i a_i$
+$\mu$-a.e., then $f$ has finite $L^p(\mu)$ norm and
+$\|f\|_{L^p(\mu)}\le\sum_i\|a_i\|_{L^p(\mu)}$.
+\end{lemma}
+\uses{\mathlib{Measurable.stronglyMeasurable} (second countable targets).
+The norm formulas are
+\newline\mathlib{MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal}
+\newline and \mathlib{MeasureTheory.eLpNorm_exponent_top}.
+Addition and domination use
+\newline\mathlib{MeasureTheory.eLpNorm_add_le}
+and \mathlib{MeasureTheory.eLpNorm_mono_ae}.}
+\begin{proof}
+Borel maps to the real Euclidean target and to $\mathbb R$ are
+strongly measurable by the second countable condition in
+\mathlib{Measurable.stronglyMeasurable}. The integrals and
+suprema defining the displayed norms equal the corresponding
+extended seminorms by the two stated norm formulas, using
+$p>0$ and the a.e. strong measurability. Starting with $a_1$,
+apply \mathlib{MeasureTheory.eLpNorm_add_le} with exponent $p\ge1$
+each time the next real summand is added. This gives
+$e_p(\sum_i a_i)\le\sum_i e_p(a_i)<\infty$. The a.e. dominance
+and strong measurability of $f$ give
+$e_p(f)\le e_p(\sum_i a_i)$ by
+\mathlib{MeasureTheory.eLpNorm_mono_ae}. Taking the real values
+of these finite quantities gives the conclusion.
+\end{proof}
+
+\begin{lemma}[Product estimate from cap indices]
+\label{st:fd178-1:balance}
+Take a datum of Definition~\ref{st:fd178-1:datum}, $0\le j\le m$,
+a real $Y\ge D_j$, a real $M\ge1$, and integers $1\le b\le m+3$,
+$0\le i_1,\ldots,i_b\le j$ with $\sum_{k=1}^b i_k\le j$.
+Suppose finite real $a_k\ge0$ satisfy $a_k\le M D_{i_k}$ when
+$i_k<j$ and $a_k\le M Y$ when $i_k=j$. If $j=0$ require
+$a_k\le M D_0$ for every $k$. Then
+\[
+ \prod_{k=1}^b a_k\le
+ M^b L^{b-1}\bigl(\max(1,c_j)\bigr)^b\eta^{b-1}Y,
+ \qquad c_j=(2j+3)3^{j^2/16}.
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:a25-cap-data:balance} (integer cap products).}
+\begin{proof}
+For $j=0$, the extra bound gives $(MD_0)^b$, with
+$D_0\le L\eta$ and $D_0\le Y$. For $j>0$, if an index is $j$,
+the sum condition forces every other index to be zero, giving
+$M^bY D_0^{b-1}$. If every index is below $j$, the metric and
+$k$ at $t_-$ are smooth on $\mathbb R^3$, with the metric
+comparison $\Lambda$ and $D_j\le D_m<\infty$. The cap lemma
+applies with the same $\eta$ and cap fields to the $MD_{i_k}$.
+It gives $(Mc_j)^b D_0^{b-1}D_j$, which yields the display.
+\end{proof}
+
+\begin{lemma}[H\"older products on the reference strip]
+\label{st:fd178-1:holder}
+Take a datum of Definition~\ref{st:fd178-1:datum}, an integer $b\ge1$,
+smooth real factors $f_1,\ldots,f_b$ and exponents
+$p_i\in[1,\infty]$ with $\sum_i 1/p_i=1/2$.
+Put $q_i=\infty$ for all $i$ except possibly one with $q_i=2$,
+and assume $M_i=\|f_i\|_{L^{q_i}_tL^{p_i}}<\infty$.
+Then $\|\prod_i f_i\|_{L^2(dV)}\le\prod_i M_i$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd178-1:measures} (measurable sections and comparison)
+and \ref{st:fm010-1:holder} (finite products and time embedding);
+\mathlib{ENNReal.measurable_toReal} (finite norm representatives);
+\mathlib{Real.volume_Icc} (restricted time volume).}
+\begin{proof}
+For the strip chart the density is $\rho=\sqrt{\det g(t,x)}>0$
+and $w=n\in[1/2,1]$. The measure lemma gives Borel slice norms
+and the comparison at $p=2$. At almost every $t$ all factor slice
+norms are finite by the mixed norm premises, so they agree there
+with their Borel real values given by \mathlib{ENNReal.measurable_toReal}.
+The slice H\"older
+product lemma bounds the $L^2$ norm by $\prod_i\|f_i(t)\|_{p_i,t}$.
+Take its $L^2(dt)$ norm using the $L^\infty(dt)$ bounds on all
+but the possible $L^2(dt)$ factor. If there is no such factor,
+the time embedding gives $|I|^{1/2}\prod_i M_i$ since
+\mathlib{Real.volume_Icc} gives $0<|I|\le1$. The upper measure
+comparison gives the asserted spacetime bound.
+\end{proof}
+
+\begin{lemma}[Bounds for spatially differentiated slice factors]
+\label{st:fd178-1:slice}
+Take a datum of Definition~\ref{st:fd178-1:datum}. For any
+integer $h\ge0$, each scalar factor in the following table has
+$L^\infty_tL^p$ norm $\lesssim_m H_i$ at each listed pair $(p,i)$
+with $0\le i\le m$.
+\[
+\begin{array}{c|c|l}
+ \text{factor}& (p,i) & \text{other }(p,i)\\\hline
+ d^hA & (6,h),(\infty,h+1)&(2,h-1)\ (h\ge1),\quad(2,0)\ (h=0)\\
+ d^hA_0 & (6,h),(\infty,h+1)&(2,h-1),(3,h-1)\ (h\ge1)\\
+ d^h\mathbf R,\ d^hTA & (6,h+1),(\infty,h+2)&(2,h)\\
+ d^{h+1}B & (6,h),(\infty,h+1)&(2,h)\\
+ d^hTB & (6,h),(\infty,h+1)&(2,h-1)\ (h\ge1)
+\end{array}
+\]
+Also $d^mA$ and $d^m a$ have $L^\infty_tL^{21/4}$ norm
+$\lesssim_m H_m$, and every $d^{h+1}A$ with $h+1\le m$
+has $L^\infty_tL^3$ norm $\lesssim_m H_{h+1}$.
+\end{lemma}
+\uses{Definition~\ref{st:fd178-1:datum}(i)--(iv) (given norms and
+Sobolev); Lemma~\ref{st:connection:entries}(b) ($a$ is an entry);
+Lemma~\ref{st:xb-178:lp-interpolation} (intermediate exponents).}
+\begin{proof}
+For $h\ge1$ the following pairs bound the function and its
+spatial gradient in $L^\infty_tL^2$, respectively for
+$d^hA,d^hA_0,d^hTB$, using each bound when its index is $\le m$:
+\[
+ (N_{h-1},N_h),\quad
+ (L_{\rm sp}\eta H_{h-1},L_{\rm sp}\eta H_h),\quad
+ (N_{h-1},N_h).
+\]
+Here the spatial norms are $L^2$, with (ii) in the first
+$A_0$ slot if $h=1$. The $A_0$ function is also in $L^3$
+with the same bound from (ii) or (iv). For $d^h\mathbf R,d^hTA$
+the function and gradient pair is $(N_h,N_{h+1})$;
+for $d^{h+1}B$ the gradient is in $N_h$ and the function
+in $N_{h-1}$ if $h>0$, or (ii) if $h=0$.
+Apply the first inequality of (i) on the a.e. set with these
+finite $L^2$ inputs. Its low $L^6$ slots for $A,A_0,dB,TB$ are
+given directly by (ii), as is the low $L^2$ slot for $A$.
+The sequence $H_i$ is nondecreasing by the defining sums.
+For each infinity slot apply the second inequality of (i)
+with the two consecutive finite $L^6$ bounds, taking the larger
+index. In particular at $h=m+1$ an admissible $L^2$ slot uses
+only the function bound at $h-1$, with no Sobolev step.
+
+For the additional norms, the table gives $L^2,L^6$ at
+indices at most $m$ for $d^mA,d^ma$ since $m\ge1$ and $a$
+is an entry of $A_0$. Use the scalar interpolation lemma on
+each leaf with exponents $2,6$ and $\theta=13/14$, so
+$(1-\theta)/2+\theta/6=4/21$. For $d^{h+1}A$ both slots
+have indices at most $h+1$; use $\theta=1/2$ for $L^3$.
+\end{proof}
+
+\begin{lemma}[Time-integrated factors]
+\label{st:fd178-1:time-norms}
+Take a datum of Definition~\ref{st:fd178-1:datum}. Each entry
+in the following table has norm $\lesssim_m X_i$ at each listed
+$(q,p,i)$ with $i\le m$, where the norm is $L^q_tL^p$.
+\[
+\begin{array}{c|l}
+ \text{factor}&(q,p,i)\\\hline
+ d^hTA_0 & (2,6,h+1)\ (h\ge0),\quad (2,2,h),(2,3,h)\ (h\ge1)\\
+ d^hT^2B & (2,6,h+1)\ (h\ge0),\quad (2,2,h)\ (h\ge1)\\
+ A_0, q &(2,\infty,0)\\
+ TA_0 &(2,42/13,0)\\
+ a &(\infty,\infty,0)\\
+ Ta &(\infty,3,0)
+\end{array}
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:connection:wave-splitting} (scalar wave splitting);
+Lemmas~\ref{st:fd178-1:slice}, \ref{st:fd178-1:measures},
+\ref{st:fd178-1:sum} (slice bounds, integration and sums);
+Definition~\ref{st:fd178-1:datum} (low, Sobolev and time budgets).}
+\begin{proof}
+The first row is the definition of $V_{h+1}$ or $V_h$.
+For the $L^2_tL^2$ slot of $T^2B$ use the lower density
+comparison with $W_h$. For its $h\ge1$ $L^6$ slot use the
+same comparison with $W_h,W_{h+1}$ for function and gradient.
+They are finite on a.e. leaf, so (i) gives the $L^6$ bound
+there by the gradient. Integrate its square in $dt$ and use
+$W_{h+1}\le X_{h+1}$. The last four rows are (ii) and
+$\eta\le D_0$. For $h=0$ in the $L^6$ slot, $T$ is the
+unit normal of the smooth maximal slab, so the scalar splitting
+and $\Delta B=-\operatorname{curl}A$ give entrywise
+\[
+ T^2 B=-\operatorname{curl}A+a\cdot dB-G .
+\]
+Each entry of the curl has $L^\infty_tL^6$ bound $\lesssim_m H_1$
+by the slice lemma. For the finite $a,dB$ sum use (ii) and
+the product supremum equality of the measure lemma to bound
+each term in $L^\infty_tL^6$ by $L^2\eta^2$. Also (ii) gives
+$\|G\|_{L^2_t L^6}\le L\eta^2$. Apply the sum lemma to the
+finite products on each leaf with finite bounds, and then to
+their measurable norm functions in time at $p=2$, using
+$|I|\le1$ for the two time suprema. This gives
+$\lesssim_m X_1$ because $\eta^2\le D_1$.
+\end{proof}
+
+\begin{lemma}[Higher products in the differentiated forcing]
+\label{st:fd178-1:higher}
+Take a datum of Definition~\ref{st:fd178-1:datum}. Let
+$f_1,\ldots,f_b$ be $b\ge3$ scalar factors from the degree table
+of (T) in Definition~\ref{st:fd178-1:generators}, with degree
+sum at most $m+3$ and at most one factor of type $d^hTA_0$
+or $d^hT^2B$. Then $\|\prod_i f_i\|_{L^2(dV)}\lesssim_m\eta X_m$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd178-1:slice}, \ref{st:fd178-1:time-norms}
+(factor bounds); Lemmas~\ref{st:fd178-1:holder},
+\ref{st:fd178-1:balance} (space, time and index products).}
+\begin{proof}
+Choose the first three factors in a list with the exceptional factor
+first if present. Assign these $p_i=6$ and the rest $p_i=\infty$.
+Assign $q_i=2$ only to the exceptional factor, otherwise
+$q_i=\infty$. From the two norm tables, a factor of degree
+$u$ costs index $u-1$ if chosen, and $u$ otherwise.
+The chosen factor has $u\le m+1$ because two other positive
+degrees occur; an unchosen factor has $u\le m$ because at
+least three other factors occur. The sum of the indices is at
+most $m+3-3=m$. The norms are bounded at index $i$ by a
+constant times $X_i$, where $X_0\lesssim_m D_0$ by (ii) and
+$X_i\lesssim_m D_i$ for $1\le i<m$ by (iii).
+H\"older applies to the smooth factors with finite mixed norms
+and spatial reciprocals summing to $3/6$. Use the cap product
+lemma with $j=m$, $Y=X_m$ and $b\le m+3$ to obtain
+$\lesssim_m\eta^{b-1} X_m\le C_m\eta X_m$.
+\end{proof}
+
+\begin{lemma}[Integrated traces and restriction of a uniform bound]
+\label{st:fd178-1:trace}
+For each $K\ge1$ there is $C(K)>0$ depending only on $K$ with
+the following property. Take any datum of
+Definition~\ref{st:fd178-1:datum} with phase comparison number $K$,
+any of its faces $H$, a smooth real $f$ and a finite smooth real
+array $U$ on the slab. Each inequality below holds when the
+constituent norms on its own right side are finite.
+\[
+\begin{aligned}
+ \|f\|_{L^4(H)}^4
+   &\le C(K)\|f\|_{L^\infty_tL^6}^3\|df\|_{L^\infty_tL^2},\\
+ \|U\|_{L^2(H)}
+   &\le C(K)(\|U\|_{L^\infty_tL^2}+\|dU\|_{L^\infty_tL^{3/2}}),\\
+ \|f\|_{L^\infty(H)}
+   &\le \|f\|_{L^\infty_tL^\infty}.
+\end{aligned}
+\]
+Here face norms use $\nu_H$ and $dU$ is the entrywise spatial array.
+\end{lemma}
+\uses{Lemma~\ref{st:fm145-1:critical-embeddings} (numerical constants).
+Theorems~\ref{st:short-null:fixed:charts} and
+\ref{st:short-null:fixed:traces}(2),(3) (face chart and slice traces).
+Definition~\ref{st:short-null:setting}(2),(3),
+Proposition~\ref{sc:coarea:volume}(i),(v) and
+Lemma~\ref{st:fd178-1:measures} (densities and essential suprema).
+\mathlib{MeasureTheory.lintegral_mono_ae},
+\mathlib{MeasureTheory.lintegral_const} and
+\mathlib{Real.volume_Icc} (time integration).}
+\begin{proof}
+First choose the absolute positive constants $S_{3/2},S_{1/2}$
+of Lemma~\ref{st:fm145-1:critical-embeddings} for the Euclidean
+$C_c^1(\mathbb R^3)$ inequality and the real case of the flat
+$H^{1/2}(\mathbb R^2)$ inequality. These use Lebesgue measure and
+the half norm of Definition~\ref{st:short-null:setting}(3).
+With this choice take $C(K)$ from
+Theorem~\ref{st:short-null:fixed:traces}, uniformly in all other
+data, including the number of entries.
+
+Now fix the datum and the sign, angle and level of $H$. Its
+phase data have comparison number $K$ on $[0,S]$, and
+$0<|I|\le S\le1$. Theorem~\ref{st:short-null:fixed:charts}
+gives the smooth transported chart $\Psi$ on $I\times\mathbb R^2$.
+Use Lemma~\ref{st:fd178-1:measures} on the slab and face products
+with the following choices.
+\[
+ \begin{array}{c|c|c}
+ d & \rho & w\\ \hline
+ 3 & \sqrt{\det g(t,x)} & n\\
+ 2 & \sqrt{\det(\Psi(t,\cdot)^*g(t))} & n\circ\Psi
+ \end{array}
+\]
+The densities are continuous and strictly positive by the smooth
+positive definite metrics, and $1/2\le w\le1$.
+Proposition~\ref{sc:coarea:volume}(i),(v) gives slice volume
+$\rho\,dx$ in dimension three and area $\rho\,dy$ on the
+embedded Riemannian section $P_t=H\cap\Sigma_t$ in dimension two.
+In the latter chart
+$w\rho\,dt\,dy$ gives precisely $\nu_H$ by
+Definition~\ref{st:short-null:setting}(2). The fields and the
+spatial derivatives used below are continuous, including at the
+caps, so the slice and section norms in question are Borel.
+
+For each estimate separately, the assumed finite time essential
+suprema bound all its constituent slice norms outside a common
+null set of times. At those good times use the \emph{slice}
+inequalities of Theorem~\ref{st:short-null:fixed:traces}.
+In (3) take the smooth real scalar $f(t,\cdot)$. In the first
+inequality of (2) take the smooth real array $U(t,\cdot)$,
+enumerating its finite index set. Its entrywise derivative has
+squared length $\sum_{\alpha,i}|e_iU_\alpha|^2=|dU|^2$ by
+orthonormality. This gives, respectively,
+\[
+\begin{aligned}
+ \|f\|_{L^4(P_t)}^4
+ &\le C(K)\|f\|_{L^\infty_tL^6}^3\|df\|_{L^\infty_tL^2},\\
+ \|U\|_{L^2(P_t)}^2
+ &\le C(K)^2\big(\|U\|_{L^\infty_tL^2}
+                   +\|dU\|_{L^\infty_tL^{3/2}}\big)^2 .
+\end{aligned}
+\]
+The two-dimensional product bound controls each weighted face
+integral by the time integral of the left side. By
+\mathlib{MeasureTheory.lintegral_mono_ae} and
+\mathlib{MeasureTheory.lintegral_const} each such integral is at
+most the respective right side times $t_+-t_-\le1$
+(\mathlib{Real.volume_Icc}). Take the square root in the array bound.
+
+For the last assertion the two essential-supremum identities
+of the measure lemma give
+\[
+ \|f\|_{L^\infty(H,\nu_H)}
+ =\mathop{\rm ess\,sup}_{t\in I}\sup_{y\in\mathbb R^2}|f(\Psi(t,y))|
+ \le\mathop{\rm ess\,sup}_{t\in I}\sup_{x\in\Sigma_t}|f(x)|
+ =\|f\|_{L^\infty_tL^\infty},
+\]
+since $\Psi(t,y)$ lies on $\Sigma_t$ for every $y$.
+\end{proof}
+
+\begin{lemma}[Products on a face for the time commutator]
+\label{st:fd178-1:face-products}
+Take a datum of Definition~\ref{st:fd178-1:datum}, a face $H$,
+$1\le j\le m$ and $c\in\{1,2\}$. Let $b\ge2$ factors have
+types $d^hA,d^hA_0,d^hTB,d^{h+1}B$, each in one scalar
+entry, with degrees $h+1$ and degree sum $j+c$.
+Then their product has $L^{4/c}(H)$ norm $\lesssim_m\eta H_j$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd178-1:slice}, \ref{st:fd178-1:trace}
+(trace factors), \ref{st:fm010-1:holder} (product on $H$),
+and~\ref{st:fd178-1:balance} (index product).}
+\begin{proof}
+Choose the first $c$ factors for $L^4(H)$ and the rest for
+$L^\infty(H)$. For a chosen degree $u$, the $L^6$ and gradient
+$L^2$ bounds cost index $u-1$: for $d^{u-1}A$, $d^{u-1}TB$
+and $d^u B$ the gradients are in $N_{u-1}$, and for
+$d^{u-1}A_0$ the gradient is in (ii) at $u=1$ or (iv) at
+$u>1$. The first trace bound thus costs $H_{u-1}$.
+For an unchosen factor use the slice table and last trace bound,
+costing $H_u$. If $c=1$, the other factor gives $u\le j$ for
+the chosen one. If $c=2$, the other chosen factor gives
+$u\le j+1$. Any unchosen factor satisfies $u\le j$ since
+$c$ other factors are present. The index sum is $j$.
+The product lemma on the weighted face gives exponent $4/c$.
+For indices below $j$ the bounds are $\lesssim_m D_i$ by
+(ii)--(iii); at $j$ use $Y=H_j$ in the cap product lemma.
+Since $b\le j+c\le m+2$ and $\eta\le1$, the resulting
+bound is $\lesssim_m\eta H_j$.
+\end{proof}
+
+\begin{lemma}[Screen derivative of an ordered time receiver]
+\label{st:fd178-1:screen-time}
+Take a datum of Definition~\ref{st:fd178-1:datum}, a face $H$
+and a word $J$ with $|J|=j\le m$. For any scalar entry $f$
+of $B$, one has
+$\|\nabla_P(d_J Tf)\|_{L^2(H)}\lesssim_m Z_j$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd178-1:time-order} (commutator factors),
+\ref{st:fd178-1:face-products}, \ref{st:fd178-1:trace},
+\ref{st:fd178-1:slice} (trace bounds); Lemma~\ref{st:fm157-1:screen}
+(pointwise estimate); Lemmas~\ref{st:fm010-1:holder},
+\ref{st:fd178-1:sum} (face products and sums).}
+\begin{proof}
+Let $\phi=d_J f$ and $R_J=T\phi-d_J Tf$.
+At $j=0$ the difference is zero. At $j\ge1$ the time-order lemma
+applies with $b=1$ and gives products of degree $j+1$, all
+with the types of Lemma~\ref{st:fd178-1:face-products} and
+at least two factors. The lemma at $c=1$ gives
+$\|R_J\|_{L^4(H)}\lesssim_m\eta H_j$. For the gradient, project
+the componentwise spatial Leibniz sum onto the section:
+\[
+ \nabla_P\Big(\prod_i f_i\Big)
+    =\sum_i(\nabla_P f_i)\prod_{l\ne i} f_l,\qquad
+ |\nabla_P f_i|\le |df_i|\le\sum_{k=1}^3|d_k f_i|.
+\]
+These products have degree $j+2$, so the face-products lemma
+at $c=2$ gives $\|\nabla_P R_J\|_{L^2(H)}\lesssim_m\eta H_j$.
+The bounded number of sums follows from the time-order lemma.
+
+The trace bound with $L^6$ and gradient $L^2$ inputs gives
+face $L^4$ bounds $\lesssim_m H_j$ for $d_JTf,d\phi$
+by the slice table and $N_j$. It gives $\lesssim_m\eta$ for
+$A,A_0$ by (ii). Hence $\|T\phi\|_{L^4(H)}\lesssim_m H_j$
+by the bound on $R_J$. At every point of the face the smooth
+adapted normal-product frame and the unit section normal satisfy
+Lemma~\ref{st:fm157-1:screen}, with its sign equal to that of
+$H$. Its independent lowered entry norms are bounded by our
+full mixed-entry norms since row lowering only changes a sign.
+Its derivative terms are bounded in $L^2(H)$ by $\mathcal E_j$.
+Its two-factor terms have $L^2(H)$ bounds
+$\lesssim_m\eta H_j$ by H\"older with both exponents $4$.
+Subtracting the screen derivative of $R_J$ proves the claim.
+\end{proof}
+
+\begin{lemma}[Slice and screen derivatives of the three targets]
+\label{st:fd178-1:targets}
+Take a datum of Definition~\ref{st:fd178-1:datum} and
+$0\le j\le m$. Let $\psi$ be one scalar entry of
+$d^{j+1}B$, $d^j A$ or $d^jTB$. Then
+\[
+ \|d\psi\|_{L^\infty_tL^2}\le N_j,\qquad
+ \sup_H\|\nabla_P\psi\|_{L^2(H)}\lesssim_m Z_j .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:fd178-1:datum} (slice, energy and remainders);
+Lemmas~\ref{st:fd178-1:trace} (trace of $dE_J$),
+\ref{st:fd178-1:screen-time} (ordered time receiver),
+\ref{st:fd178-1:sum} (finite triangle inequality).}
+\begin{proof}
+The slice bounds for the three possibilities are the respective
+summands $d^{j+2}B,d^{j+1}A,d^{j+1}TB$ of $N_j$. The first
+screen bound is a summand of $\mathcal E_j$, and the third is
+Lemma~\ref{st:fd178-1:screen-time}, applied to the word and scalar
+entry defining $\psi$. For the second let $|J|=j$ and split
+$d_J A=\operatorname{curl}(d_JB)+E_J$. The projected derivative
+of the curl is a fixed sum of entries of $\nabla_P(d^{j+1}B)$.
+For the remainder apply the array trace to $U=dE_J$, smooth
+through the caps, with derivative array $dU=d^2E_J$ in word
+order. Its two norms are bounded by $L\eta^2$ at $j=0$ by
+(ii), and by $L_{\rm sp}\eta H_j$ otherwise by (iv). Since
+$\eta\le D_j$ and $|\nabla_P E_J|\le|dE_J|$, the derivative
+is bounded in $L^2(H)$ by $\lesssim_m\eta H_j$. The triangle
+inequality gives $\lesssim_m Z_j$ uniformly in the chosen face.
+\end{proof}
+
+\begin{lemma}[Coarea with an antisymmetric contraction]
+\label{st:fd178-1:skew}
+Take a datum of Definition~\ref{st:fd178-1:datum}. Let $\chi$ be
+a smooth real scalar with signed derivative data on $I$ using
+the two phases of the datum, $\psi$ a smooth real scalar with
+$M=\sup_H\|\nabla_P\psi\|_{L^2(H)}<\infty$, and $\Omega$ a
+constant real skew-symmetric $3\times3$ matrix. Then
+\[
+ \Big\|\sum_{p,j}\Omega^{pj}d_p\chi\,d_j\psi\Big\|_{L^2(dV)}
+ \le 2\sqrt2\,\pi K^{1/2}\,|\Omega|\,P(\chi)M ,
+\]
+where $|\Omega|$ is the Euclidean square sum of the entries.
+\end{lemma}
+\uses{Lemma~\ref{st:fm178-1:signed-coarea} (normal contraction);
+Definition~\ref{st:fm145-1:fixed-phase} (bound on the phase gradient).
+\newline\mathlib{abs_real_inner_le_norm} (Euclidean Cauchy--Schwarz).}
+\begin{proof}
+The smooth spatial field $U^p=\sum_j\Omega^{pj}d_j\psi$
+satisfies on every face
+\[
+ U\cdot N=\sum_{p,j}N^p\Omega^{pj}(\nabla_P\psi)^j,\qquad
+ \sum_{p,j} N^p\Omega^{pj}N^j
+ =\tfrac12\sum_{p,j}N^p(\Omega^{pj}+\Omega^{jp})N^j=0.
+\]
+The first formula follows by splitting the slice gradient into
+its section projection and its normal component. Apply
+\mathlib{abs_real_inner_le_norm} to the two real $3\times3$ arrays
+$\Omega$ and $(N^p(\nabla_P\psi)^j)_{p,j}$, whose latter norm
+is $|N||\nabla_P\psi|=|\nabla_P\psi|$. The coarea hypotheses hold with
+$M_U\le|\Omega|M$ and $|du|=b^{-1}\le K$ from the fixed phase.
+The stated inequality is the resulting estimate of $U^pd_p\chi$.
+\end{proof}
+
+\begin{lemma}[Contracting a connection entry with a target derivative]
+\label{st:fd178-1:connection-pair}
+Take a datum of Definition~\ref{st:fd178-1:datum}. Let $I'$ be a
+word of length $r\le m$, fix a pair of matrix indices $(\alpha,\beta)$,
+and let $\psi$ be one of the scalar targets of
+Lemma~\ref{st:fd178-1:targets} at order $h\le m$. Then
+\[
+ \Big\|\sum_j(d_{I'}A_j)^\alpha{}_{\beta}d_j\psi\Big\|_{L^2(dV)}
+ \lesssim_m P_r Z_h+K_r N_h.
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd178-1:skew} (antisymmetric contraction),
+\ref{st:fd178-1:targets} (screen and slice bounds),
+\ref{st:fd178-1:holder} (remainder product),
+\ref{st:fd178-1:sum} (sum of contributions).}
+\begin{proof}
+In the fixed matrix entry the defining equation of $E_{I'}$ gives
+\[
+ \sum_j d_{I'} A_j\,d_j\psi
+ =\sum_b\sum_{p,j}\epsilon_{jpb}d_p(d_{I'}B_b)\,d_j\psi
+   +\sum_j E_{I',j}d_j\psi .
+\]
+For each $b$ the signed data for the scalar $\chi=(d_{I'}B_b)^\alpha{}_\beta$
+have budget at most $P_r$. Use the skew lemma with
+$\Omega^{pj}=\epsilon_{jpb}$. The target bound supplies
+$M\lesssim_m Z_h$, so summing the three skew estimates
+gives $\lesssim_m P_r Z_h$.
+For each remainder, the norm $L^2_tL^\infty$ of that entry is
+at most $K_r$ and the gradient factor is at most $N_h$ in
+$L^\infty_tL^2$. The mixed product lemma with $(\infty,2)$ in
+space gives $\lesssim_m K_r N_h$ after summing in $j$.
+\end{proof}

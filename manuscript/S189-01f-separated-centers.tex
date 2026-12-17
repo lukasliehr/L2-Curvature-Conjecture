@@ -1,0 +1,531 @@
+\begin{lemma}[Separated centers from ball volume bounds]
+\label{st:fd189-1:separated-centers}
+Let $(\Sigma,g)$ be a Hausdorff second-countable smooth Riemannian
+three-manifold without boundary with complete components.
+Use Definition~\ref{st:fm183-1:spatial-norms}. Let $0<r\le1$
+and $c_0,C_0>0$ be real numbers and assume for every $p\in\Sigma$
+that $\mu_g(B_g(p,r/2))\ge c_0r^3$ and
+$\mu_g(B_g(p,5r))\le C_0r^3$. There exists a countable family
+$p:\mathcal I\to\Sigma$ satisfying (C1) and (C2) of
+Definition~\ref{st:higher-transfer:cover} with
+$N=\max\{1,C_0,C_0/c_0\}$.
+\end{lemma}
+\uses{\mathlib{zorn_subset} (maximal separated subset);
+\mathlib{MeasureTheory.measure_biUnion_finset} and
+\mathlib{MeasureTheory.measure_mono} (finite volume sum);
+\mathlib{Set.Infinite.exists_subset_card_eq} and
+\mathlib{exists_nat_gt} (finiteness);
+Proposition~\ref{st:geometry:riemannian-distance} (open balls);
+Lemma~\ref{st:fm189-1:countable-cover} (countability).}
+\begin{proof}
+Take the collection of subsets of $\Sigma$ with distinct points
+in each component at distance at least $r$. The union of a chain
+belongs to it since any two points in the union occur together
+in one member. The empty chain has union $\varnothing$ in the
+collection. Apply \mathlib{zorn_subset} to get an inclusion-maximal
+set $D$. Take $\mathcal I=\{x\in\Sigma:x\in D\}$ as a subtype
+and $p:\mathcal I\to\Sigma$ the inclusion. If a point misses
+every open $r$-ball it is outside this set and can be added
+while maintaining separation. This gives (C1).
+The $r/2$-balls are pairwise disjoint: a common point forces the
+centers into the same component and their distance to be less
+than $r$. For $x\in\Sigma$ let $I_x=\{i:x\in B_g(p_i,4r)\}$.
+If $i\in I_x$ and $z\in B_g(p_i,r/2)$ then
+$d_g(x,z)<4r+r/2<5r$. For a finite subset $J\subseteq I_x$
+the disjoint balls are open by Proposition~\ref{st:geometry:riemannian-distance}
+and hence measurable. Therefore
+\[
+ \begin{aligned}
+ |J|c_0r^3 &\le\sum_{i\in J}\mu_g(B_g(p_i,r/2))
+    =\mu_g\left(\bigcup_{i\in J} B_g(p_i,r/2)\right)\\
+ &\le\mu_g(B_g(x,5r))\le C_0r^3 .
+ \end{aligned}
+\]
+The upper bound makes all volumes in the display finite.
+Choose a natural $n>C_0/c_0$ by \mathlib{exists_nat_gt}. If $I_x$
+were infinite, \mathlib{Set.Infinite.exists_subset_card_eq}
+would give a finite subset of cardinality $n$, contradicting the
+displayed inequality since $c_0r^3>0$.
+Thus $I_x$ is finite and using $J=I_x$ proves $|I_x|\le N$.
+Each $4r$-ball lies in the corresponding $5r$-ball and has volume
+at most $Nr^3$. Apply Lemma~\ref{st:fm189-1:countable-cover}
+on the second-countable space $\Sigma$ to
+$i\mapsto B_g(p_i,4r)$ indexed by $\mathcal I$. Each ball is
+open, contains $p_i$ since $4r>0$, and the multiplicity set at
+$x$ is exactly the finite $I_x$. This also covers the empty family.
+\end{proof}
+
+\begin{lemma}[Weak gradient and norms in a cover chart]
+\label{st:fd189-1:chart-weak-norms}
+Let $y$ be a chart at $(p,r)$ of Definition~\ref{st:fd189-1:cover-chart}
+and $A\subset y^{-1}(B_{24})$ open. Let $f:A\to\mathbb R$ be Lipschitz
+for $d_g$ in the convention of Definition~\ref{st:higher-transfer:cover}.
+Write $O=y(A)$, $v=f\circ y^{-1}$ on $O$, and $df$ for the weak
+covector on $A$. Then $v$ is locally Euclidean Lipschitz and its
+weak differential $Dv$ is the chart array of $df$ almost everywhere.
+For each finite real $b\ge1$, with $g$ and $e$ denoting the
+completed volume and the corresponding tensor metric,
+\[
+ \begin{aligned}
+ r^{3/b}a_-^{1/b}\|v\|_{b,O,e}
+   &\le\|f\|_{b,A,g}\le r^{3/b}a_+^{1/b}\|v\|_{b,O,e},\\
+ \|Dv\|_{b,O,e}
+   &\le r^{1-3/b}a_-^{-1/b}\lambda\,\|df\|_{b,A,g}.
+ \end{aligned}
+\]
+These are extended inequalities with positive finite coefficients.
+\end{lemma}
+\uses{Proposition~\ref{st:geometry:riemannian-distance} (segment length);
+Lemmas~\ref{st:fm183-1:metric-lipschitz}
+and~\ref{st:fm189-1:weak-chart} (weak chart arrays);
+Lemma~\ref{st:fd189-1:chart-density} (coordinate integral and dual norm);
+\mathlib{MeasureTheory.lintegral_mono_ae} (integral comparison);
+\mathlib{MeasureTheory.lintegral_const_mul} (scalar factor).}
+\begin{proof}
+The set $O$ is open since $y$ is a chart and $A$ is open.
+For points $z,z'$ in a Euclidean ball contained in $O$, the chart
+inverse of the straight segment joins two points of $A$ in the
+same component. Its velocity has $g$-length at most
+$r\lambda|z-z'|$ and hence the same bound holds for its length
+and for $d_g(y^{-1}z,y^{-1}z')$. Composing the Lipschitz
+inequality for $f$ with this distance estimate proves local
+Euclidean Lipschitz continuity. For the open domain $A$,
+Lemma~\ref{st:fm183-1:metric-lipschitz} defines $df$ by the weak
+chart partials of $v$. On $O$, Lemma~\ref{st:fm189-1:weak-chart}
+identifies that measurable weak array with the ordinary
+differential of $v$ almost everywhere, and
+Lemma~\ref{st:fd189-1:chart-density} identifies the completed
+null sets. The dual norm estimate there gives
+$|Dv|_e\le r\lambda |df|_g\circ y^{-1}$ a.e.
+Apply the integral identity of that lemma to the $b$th powers
+extended by zero outside $A$. With density $\vartheta$ this gives
+\[
+ \begin{aligned}
+ a_-r^3\int_O|v|^b\,dy
+   &\le\int_O |v|^b\vartheta\,dy=\|f\|_{b,A,g}^b
+       \le a_+r^3\int_O |v|^b\,dy,\\
+ \int_O|Dv|_e^b\,dy
+   &\le \frac{(r\lambda)^b}{a_-r^3}
+                  \int_O (|df|_g^b\circ y^{-1})\vartheta\,dy
+    =\frac{(r\lambda)^b}{a_-r^3}\|df\|_{b,A,g}^b .
+ \end{aligned}
+\]
+For the last inequality use the almost-everywhere bound above and
+$\vartheta\ge a_-r^3>0$. All integrands are completed measurable. Taking
+$b$th roots gives the asserted comparisons.
+\end{proof}
+
+\begin{lemma}[The homogeneous Sobolev estimate on a cover chart]
+\label{st:fd189-1:chart-sobolev}
+Let $y$ be a chart at $(p,r)$ of Definition~\ref{st:fd189-1:cover-chart}.
+Then every Lipschitz $w:\Sigma\to\mathbb R$ in the convention of
+Definition~\ref{st:higher-transfer:cover} with
+$\operatorname{supp}w\subset B_g(p,4r)$ satisfies
+\[
+ \|w\|_6\le S_3a_+^{1/6}a_-^{-1/2}\lambda\|dw\|_2,
+ \qquad S_3=4/\sqrt3,
+\]
+and both norms are finite.
+\end{lemma}
+\uses{Lemmas~\ref{st:fm183-1:metric-lipschitz} (continuity and weak derivative),
+\ref{st:fd189-1:ball-volumes} (finite volume),
+\ref{st:fd189-1:chart-weak-norms} (norm conversion) and
+\ref{st:fm189-1:weak-chart} (weak partials of the extension);
+Definition~\ref{st:fourier:conventions}(1), (5) (Euclidean norms);
+\mathlib{MeasureTheory.measure_mono} (support volume);
+\mathlib{Measurable.aestronglyMeasurable} (Euclidean inputs);
+Theorem~\ref{sc:fourier:sobolev-three}(c) (Euclidean inequality).}
+\begin{proof}
+The chart inclusion at $a=8$ puts the closed support in
+$y^{-1}(B_8)$. Let $L$ be a Lipschitz constant for $w$. Every
+point of the support lies in the component of $p$ within distance
+$4r$, so $|w|\le |w(p)|+4rL$ there. By
+Lemma~\ref{st:fm183-1:metric-lipschitz} on $\Sigma$, $w$ is
+continuous, $|dw|\le L$ a.e., and $dw=0$ a.e.\ on the open
+complement of the support. Thus with $V=B_g(p,5r)$ we have
+\[
+ \|w\|_6^6\le (|w(p)|+4rL)^6\mu_g(V),\qquad
+ \|dw\|_2^2\le L^2\mu_g(V).
+\]
+Both bounds are finite by Lemma~\ref{st:fd189-1:ball-volumes}.
+Write $v=w\circ y^{-1}$ on $B_{24}$ and extend by zero to
+$\mathbb R^3$. It is locally Lipschitz on $B_{24}$ by
+Lemma~\ref{st:fd189-1:chart-weak-norms}, and vanishes on the
+open set $\mathbb R^3\setminus\overline B_8$, which covers the
+rest of its domain. Lemma~\ref{st:fm189-1:weak-chart} on
+$\mathbb R^3$ identifies its weak gradient with the ordinary
+differential a.e. Apply that lemma also to the restriction on
+$B_{24}$. The ordinary differentials there agree wherever they
+exist since the functions agree on an open neighborhood of
+each point. Hence the two weak gradients agree a.e.\ there.
+On the open complement of $\overline B_8$ the extension is
+constant zero, so its weak gradient is zero a.e.\ there.
+The continuous function and measurable gradient array are a.e.\
+strongly measurable by \mathlib{Measurable.aestronglyMeasurable}
+since their targets have second-countable Euclidean topologies
+and Borel measurable structures.
+The norms therefore only use the chart domain. Apply
+Lemma~\ref{st:fd189-1:chart-weak-norms} with $A=y^{-1}(B_{24})$,
+$b=6$ for $w$ and $b=2$ for the gradient, to get
+\[
+ \|w\|_6\le r^{1/2}a_+^{1/6}\|v\|_{6,e},\quad
+ \|v\|_{6,e}\le r^{-1/2}a_-^{-1/6}\|w\|_6,\quad
+ \|Dv\|_{2,e}\le r^{-1/2}a_-^{-1/2}\lambda\|dw\|_2 .
+\]
+In particular $v\in L^6$ and $Dv\in L^2$. Apply
+Theorem~\ref{sc:fourier:sobolev-three}(c) with $E=\mathbb R$
+and insert its bound $S_3\|Dv\|_{2,e}$ for $\|v\|_{6,e}$.
+\end{proof}
+
+\begin{lemma}[Optimized interior Morrey estimate]
+\label{st:fd189-1:interior-morrey}
+There is a numerical $c>0$ such that the following holds for
+every open $O\subset\mathbb R^3$, every locally Lipschitz
+$v:O\to\mathbb R$ and every $z\in O$ with $B(z,1/2)\subset O$.
+If $A_0=\|v\|_{6,O,e}$ and $D_0=\|Dv\|_{6,O,e}$ are finite
+for the completed Euclidean measure and weak gradient, then
+\[
+ |v(z)|\le 3c\bigl(A_0+(A_0D_0)^{1/2}\bigr).
+\]
+\end{lemma}
+{\sloppy
+\uses{Lemma~\ref{st:fm189-1:weak-chart} (weak gradient);
+Definition~\ref{st:fourier:conventions}(1), (5) (Euclidean norms);
+Item~\ref{st:geometry:bg-chain} (ordinary chain rule);
+Lemma~\ref{st:fm010-1:completed-substitution} (affine scaling);
+Lemma~\ref{st:fm011-1:radial-tail} (positive ball volume);
+Lemmas~\ref{st:fourier:morrey}, \ref{st:fourier:ball-extension} and
+\ref{st:fourier:balls-density} (continuous representative and $W^{1,6}$);
+\mathlib{Measurable.aestronglyMeasurable} (Euclidean inputs);
+\mathlib{MeasureTheory.setLIntegral_le_lintegral} (restriction).}
+}
+\begin{proof}
+Fix $d=3$, $p=6$, $E=\mathbb R$ and the unit ball $B_1$.
+With $M_1$ for the default extension in
+Lemma~\ref{st:fourier:ball-extension} and $K_{3,6}$ from
+Lemma~\ref{st:fourier:morrey}, take
+$c=M_1\max\{|B_1|^{-1/6},K_{3,6}\}>0$.
+Every ball of radius $a>0$ has volume $(4\pi/3)a^3>0$ by
+Lemma~\ref{st:fm011-1:radial-tail}. Thus if $A_0=0$ then
+$v(z)=0$, since otherwise continuity gives a ball in $O$ on
+which $|v|>|v(z)|/2$, forcing $A_0^6>0$. Assume $A_0>0$.
+
+For $0<\rho\le1/2$, the smooth affine map $L(\xi)=z+\rho\xi$
+is a diffeomorphism from $B_1$ to $B(z,\rho)$, of determinant
+$\rho^3>0$. Its image lies in $O$. Since $L$ is $\rho$-Lipschitz,
+$w=v\circ L$ is locally Lipschitz on $B_1$. Apply
+Lemma~\ref{st:fm189-1:weak-chart} on $O$ and on $B_1$ to identify
+each weak array with the ordinary differential off a null set.
+Choose measurable representatives of the two weak arrays.
+The exceptional set in $O$ intersected with $B(z,\rho)$ pulls
+back to a null set by Lemma~\ref{st:fm010-1:completed-substitution}
+applied to its indicator and zero. Off this pullback and the
+exceptional set for $w$, $v$ is differentiable at $L(\xi)$
+and $dL_\xi=\rho I$. Apply item~\ref{st:geometry:bg-chain}
+to the ordinary differentials on these open domains. Evaluating
+on each standard vector $e_i$ gives
+\[
+ (Dw)_i(\xi)=dw_\xi(e_i)=dv_{L(\xi)}(\rho e_i)
+            =\rho(Dv)_i(L(\xi)),\qquad i=1,2,3 .
+\]
+Applying the same substitution to the measurable sixth powers
+and restricting the integrals from $O$ gives
+\[
+ \begin{aligned}
+ \|w\|_{6,B_1,e}^6
+   &=\rho^{-3}\int_{B(z,\rho)}|v|^6\,dy\le\rho^{-3}A_0^6,\\
+ \|Dw\|_{6,B_1,e}^6
+   &=\rho^{6-3}\int_{B(z,\rho)}|Dv|_e^6\,dy\le\rho^3 D_0^6 .
+ \end{aligned}
+\]
+Taking sixth roots yields
+\[
+ \|w\|_{6,B_1,e}\le\rho^{-1/2}A_0,\qquad
+ \|Dw\|_{6,B_1,e}\le\rho^{1/2}D_0 .
+\]
+Both $w$ and $Dw$ are measurable. Apply
+\mathlib{Measurable.aestronglyMeasurable} to their second-countable
+Euclidean targets with Borel spaces.
+Each weak partial is bounded in absolute value by the array
+length, so $w\in W^{1,6}(B_1;\mathbb R)$ in
+Lemma~\ref{st:fourier:balls-density}. Since $6>3$, the ball
+case of Lemma~\ref{st:fourier:morrey} applies. The unique continuous
+representative is $w$ since $w$ is continuous. In particular
+$|w(0)|\le\|w\|_{\infty,B_1,e}$, since a strict excess over the
+essential supremum would persist on a ball of positive volume.
+With the Euclidean array norm for the gradient and the sum of
+the two norms in $N_{1,6}$, Morrey and the extension bound give
+\[
+ \begin{aligned}
+ |v(z)|=|w(0)|
+ &\le |B_1|^{-1/6}\|\mathcal B w\|_6
+        +K_{3,6}\|D(\mathcal B w)\|_6\\
+ &\le (c/M_1)N_{1,6}(\mathcal B w)\le c N_{1,6}(w)\\
+ &\le c(\rho^{-1/2}A_0+\rho^{1/2}D_0).
+ \end{aligned}
+\]
+If $D_0\le2A_0$, take $\rho=1/2$
+to bound the right side by $2\sqrt2\,c A_0$.
+If $D_0>2A_0>0$, use $\rho=A_0/D_0$ to get $2c(A_0D_0)^{1/2}$.
+Since $2\sqrt2<3$, these bounds give the result.
+\end{proof}
+
+\begin{lemma}[The pointwise supremum estimate on a cover chart]
+\label{st:fd189-1:chart-supremum}
+There is a universal real $S_4\ge1$ with the following property.
+Let $y$ be a chart at $(p,r)$ of Definition~\ref{st:fd189-1:cover-chart}
+and set $A=B_g(p,2r)$. For every Lipschitz $u:A\to\mathbb R$ in the
+convention of Definition~\ref{st:higher-transfer:cover}, the norms
+$\|u\|_{6,A,g}$ and $\|du\|_{6,A,g}$ are finite and
+\[
+ \sup_{x\in B_g(p,r)}|u(x)|
+ \le S_4\left(r^{-1/2}\|u\|_{6,A,g}
+              +\|u\|_{6,A,g}^{1/2}\|du\|_{6,A,g}^{1/2}\right).
+\]
+\end{lemma}
+\uses{Lemmas~\ref{st:fd189-1:ball-volumes} (finite volume),
+\ref{st:fm183-1:metric-lipschitz} (weak differential bound),
+\ref{st:fd189-1:chart-weak-norms} (coordinate transfer)
+and~\ref{st:fd189-1:interior-morrey} (interior estimate);
+\mathlib{MeasureTheory.measure_mono} (volume comparison);
+Proposition~\ref{st:geometry:riemannian-distance} (length distance).}
+\begin{proof}
+Take $c>0$ of Lemma~\ref{st:fd189-1:interior-morrey} and fix
+$S_4=\max\{1,3c\,a_-^{-1/6}\lambda^{1/2}\}$.
+If $L$ is a Lipschitz constant for $u$, then $|u(x)|\le|u(p)|+2rL$
+on $A$ and $|du|_g\le L$ a.e. by
+Lemma~\ref{st:fm183-1:metric-lipschitz} on the open set $A$.
+The volume of $A$ is finite by inclusion in the $5r$-ball
+and Lemma~\ref{st:fd189-1:ball-volumes}. Thus the two norms are
+finite. The chart inclusions at $a=4$ and $a=2$ give
+$O=y(A)\subset B_4$ and $y(B_g(p,r))\subset B_2$.
+For any $x\in B_g(p,r)$ and $z=y(x)$, the straight segment from
+$z$ to any $z'\in B(z,1/2)$ lies in $B_{5/2}\subset B_{24}$.
+Its inverse chart curve has length at most $r\lambda|z-z'|<r$
+because $\lambda<2$. Thus
+$d_g(p,y^{-1}z')\le d_g(p,x)+d_g(x,y^{-1}z')<2r$,
+so $B(z,1/2)\subset O$.
+Apply Lemma~\ref{st:fd189-1:chart-weak-norms} at $b=6$ to
+$v=u\circ y^{-1}$ on $O$. Its finite norms satisfy
+\[
+ A_0=\|v\|_{6,O,e}\le r^{-1/2}a_-^{-1/6}\|u\|_{6,A,g},\qquad
+ D_0=\|Dv\|_{6,O,e}\le r^{1/2}a_-^{-1/6}\lambda\|du\|_{6,A,g}.
+\]
+The lemma also gives local Lipschitz continuity. Apply
+Lemma~\ref{st:fd189-1:interior-morrey} at $z$ with these inputs.
+In $\sqrt{A_0D_0}$ the powers of $r$ cancel and the factor is
+$a_-^{-1/6}\lambda^{1/2}$. The linear term is bounded with the
+same prefactor since $\lambda\ge1$. The bound holds for
+every $x\in B_g(p,r)$, so it bounds the pointwise supremum.
+\end{proof}
+
+\begin{lemma}[Controlled cover from the intrinsic low norms]
+\label{st:a2-initial-jets:cover}
+There are universal real constants $S,N\ge1$ such that for every
+real $B\ge0$ and $v_*>0$ there is $r_0(B,v_*)\in(0,1]$
+with the following property.
+Let $(\Sigma,g)$ be a Hausdorff second-countable smooth Riemannian
+three-manifold without boundary with complete components and
+Levi-Civita connection $\nabla$.
+Let $k$ be a smooth symmetric covariant two-tensor satisfying
+$\operatorname{tr}_g k=0$, $g^{ja}(\nabla_a k)_{ij}=0$ and
+$\operatorname{Scal}_g=|k|_g^2$, with repeated spatial indices
+summed from $1$ to $3$. Suppose $v(\Sigma,g,1)\ge\operatorname{ofReal}(v_*)$
+in Definition~\ref{def:volume-radius} and
+$\|\operatorname{Ric}(g)\|_2+\|\nabla k\|_2\le\operatorname{ofReal}(B)$.
+Use Definition~\ref{st:fm183-1:spatial-norms} for extended spatial
+norms and balls. Then for each real $0<r\le r_0(B,v_*)$ there exists
+an $(r,S,N)$-cover in Definition~\ref{st:higher-transfer:cover}.
+The same conclusion holds for the induced data of an embedded
+maximal vacuum leaf of Definition~\ref{st:x3-189:embedded-leaf}
+when its $\Sigma$ is Hausdorff and second countable and the complete
+components, volume and low-norm hypotheses above hold.
+\end{lemma}
+\uses{Definition~\ref{st:x3-189:embedded-leaf} (smooth symmetric second form);
+Lemma~\ref{st:fb189-1:embedded-constraints} (embedded constraints);
+Lemmas~\ref{st:fd189-1:chart-radius}, \ref{st:fd189-1:ball-volumes}
+and~\ref{st:fd189-1:separated-centers} (uniform charts and centers);
+Lemmas~\ref{st:fd189-1:chart-sobolev} and~\ref{st:fd189-1:chart-supremum}
+(the two cover inequalities);
+Definition~\ref{st:higher-transfer:cover} (assembly).}
+\begin{proof}
+With the numerical chart constants of
+Definition~\ref{st:fd189-1:cover-chart}, put
+\[
+ N=\max\{1,C_0,C_0/c_0\},\qquad
+ S=\max\{1,(4/\sqrt3)a_+^{1/6}a_-^{-1/2}\lambda,S_4\}.
+\]
+Here $c_0,C_0$ are the numerical ball constants of
+Lemma~\ref{st:fd189-1:ball-volumes} and $S_4$ is the universal
+constant of Lemma~\ref{st:fd189-1:chart-supremum}.
+Fix $B,v_*$ and take $r_0$ of Lemma~\ref{st:fd189-1:chart-radius}
+for these budgets. The verification of
+Definition~\ref{st:x3-189:embedded-leaf} gives symmetry of $k$
+for the embedded clause. Its trace, divergence and scalar constraint
+follow from Lemma~\ref{st:fb189-1:embedded-constraints}
+on that same leaf record. In particular its divergence has free
+index $i$ and contraction $g^{ja}(\nabla_a k)_{ij}$, and its
+scalar contraction $g^{ia}g^{jb}k_{ij}k_{ab}$ is exactly
+$|k|_g^2$. Thus both clauses give the hypotheses
+of the chart-radius lemma, including the complete components
+and the two bounds measured as in the statement.
+
+For each $r\in(0,r_0]$, use a chart at every point by that lemma.
+The chart ball estimates give the volume hypotheses of
+Lemma~\ref{st:fd189-1:separated-centers} with the same $c_0,C_0$
+at every point. It gives (C1), (C2) and countability.
+At each center take its chart. For Lipschitz functions with the
+domain and support requirements of (C3), apply
+Lemma~\ref{st:fd189-1:chart-sobolev}. For the functions on the
+$2r$-ball of (C4), apply Lemma~\ref{st:fd189-1:chart-supremum}.
+Both constants are at most $S$ and both lemmas give finiteness.
+These are the remaining axioms of Definition~\ref{st:higher-transfer:cover}.
+The construction uses the empty family when $\Sigma=\varnothing$,
+with the same constants and vacuous axioms.
+\end{proof}
+
+\begin{proposition}[Intrinsic bounds on a complete maximal leaf]
+\label{st:a2-initial-jets:bound}
+For every integer $m\ge1$ and reals $B\ge0$, $v_*>0$, there
+exists $C>0$ depending only on $m,B,v_*$ with the following
+property. Let $(\mathcal M,\mathbf g,\iota:\Sigma\hookrightarrow\mathcal M,T,g,k)$
+be an embedded maximal vacuum leaf of
+Definition~\ref{st:x3-189:embedded-leaf}. Assume $\Sigma$ is
+Hausdorff and second countable, each component of $(\Sigma,g)$ is
+complete and $v(\Sigma,g,1)\ge\operatorname{ofReal}(v_*)$ in
+Definition~\ref{def:volume-radius}.
+Use the connection $\nabla$ of $g$ and, for $j\in\mathbb N_0$, put
+\[
+ P_j=\sum_{a=0}^j\left(\|\nabla^a\operatorname{Ric}(g)\|_2+
+                       \|\nabla^{a+1}k\|_2\right)\in[0,\infty].
+\]
+Assume $P_0\le\operatorname{ofReal}(B)$ and $P_m<\infty$.
+Take $\mathbf R$ as in Definition~\ref{st:curvature-sign:conventions}
+and $\mathbf D^j\mathbf R$ with new derivative slots first.
+Write $\mathbf D^j\mathbf R|_{\iota}$ for its restriction as a
+section of $(\iota^*T^*\mathcal M)^{\otimes(j+4)}$, with each
+ambient slot measured by $h_T=\mathbf g+2T^\flat\otimes T^\flat$,
+where $T^\flat=\mathbf g(T,\cdot)$. The spatial slots in $P_j$
+use $g$ and all $L^2$ norms use the completed volume of
+Definition~\ref{st:fm183-1:spatial-norms}. Then
+\[
+ \sum_{j=0}^m\|\mathbf D^j\mathbf R|_{\iota}\|_2
+ \le\operatorname{ofReal}(C) P_m .
+\]
+\end{proposition}
+\uses{Definition~\ref{st:x3-189:embedded-leaf} (embedded data);
+Definitions~\ref{def:maximal-data}, \ref{def:volume-radius}
+and~\ref{st:initial-all:setting} (complete spatial data and sizes);
+Proposition~\ref{st:geometry:riemannian-distance} (open components);
+Remark~\ref{st:zp-s001:background}(2), (6) (measurability and real budgets);
+Lemmas~\ref{st:fb189-1:embedded-constraints}
+and~\ref{st:a2-initial-jets:cover} (constraints and cover);
+Lemmas~\ref{st:a2-initial-jets:identities}
+and~\ref{st:x3-189:integrate-jet-bounds} (pointwise bounds and integration).}
+\begin{proof}
+Write $e=\operatorname{ofReal}$. Apply the embedded clause of
+Lemma~\ref{st:a2-initial-jets:cover} to the given leaf record
+with $B,v_*$. The base is Hausdorff and second countable with
+complete components. The volume hypothesis is the stated Borel
+bound by $e(v_*)$, and the completed low sum is
+$\|\operatorname{Ric}(g)\|_2+\|\nabla k\|_2=P_0\le e(B)$.
+Choose $r=r_0(B,v_*)$ and the resulting $(r,S,N)$-cover.
+
+For the other fields of Definition~\ref{st:initial-all:setting},
+take each connected component with its subspace topology and
+restricted atlas. It is open by
+Proposition~\ref{st:geometry:riemannian-distance}, so the connection
+and curvature restrict as in the verification of that definition.
+The component is nonempty, connected, Hausdorff, second countable
+and complete with the given restricted metric. The leaf record
+gives smooth $g,k$ with $g$ positive definite and $k$ symmetric.
+On the whole leaf Lemma~\ref{st:fb189-1:embedded-constraints} gives
+\[
+ g^{ij}k_{ij}=0,\qquad g^{ja}(\nabla_a k)_{ij}=0,\qquad
+ \operatorname{Scal}_g=g^{ia}g^{jb}k_{ij}k_{ab}.
+\]
+Restrict these pointwise identities to the component to obtain
+Definition~\ref{def:maximal-data}. Thus the setting holds with
+exactly the displayed $P_j$ on $\Sigma$.
+
+Apply Lemma~\ref{st:a2-initial-jets:identities} to the given
+spacetime and embedding. The vacuum condition, spacelike metric,
+normal, second form sign and boundary convention are those of
+the record, including the pullback derivative of $T$ in $k$.
+For $0\le j\le m$ let $u_j$ be the $h_T$-length of
+$\mathbf D^j\mathbf R|_{\iota}$. In the basis consisting of $T$
+and the images of a spatial orthonormal basis, $h_T$ has matrix
+$I_4$. Hence $u_j^2$ sums the squares of all ordered ambient
+components, including the normal derivative slots. Equivalently
+it contracts the smooth restricted tensor with itself using
+$h_T^{-1}$ in each slot. This gives a continuous squared length,
+so $u_j$ is continuous and measurable for the completed volume.
+The pointwise estimate uses the tagged spatial arrays of
+$(\nabla^a\operatorname{Ric},\nabla^{a+1}k)=\nabla^a F$ with the
+same square-sum norm as the setting. It therefore supplies the
+pointwise hypotheses of Lemma~\ref{st:x3-189:integrate-jet-bounds}
+with $c_j=C_j$. The norm of the restricted tensor is $\|u_j\|_2$.
+Apply that lemma with $\bar P=1+B>0$, using
+$P_0\le e(B)\le e(1+B)$ and $P_m<\infty$. Its constant depends only on
+$m,B,v_*$ since $S,N$ are universal, $r$ depends only on $B,v_*$
+and the pointwise constants depend only on $j$.
+\end{proof}
+
+\begin{lemma}[Products of intrinsic hierarchies]
+\label{st:a2-initial-jets:interpolation}
+For every $M_0\in\mathbb N_0$ there is $C_{M_0}\ge1$ depending
+only on $M_0$ with the following property.
+Let $(M,g)$ be a Hausdorff second-countable smooth Riemannian
+three-manifold without boundary with complete components.
+For $\nu=1,2$ let $E_\nu\to M$ be a smooth real finite-rank
+vector bundle with a smooth positive definite fibre metric and
+a smooth compatible connection $\nabla^{E_\nu}$. Let $F_\nu$ be a
+smooth section of $E_\nu$, and write $\nabla^a F_\nu$ for its
+ordered derivatives, using the Levi-Civita connection of $g$
+on the new covariant slots. Suppose $\|\nabla^aF_\nu\|_2<\infty$
+for $\nu=1,2$ and $0\le a\le M_0$. With the tensor lengths
+of Definition~\ref{st:sequence:bundle-setting}(3) and completed
+volume of Definition~\ref{st:fm183-1:spatial-norms}, put
+\[
+ P_j=\sum_{a=0}^j\sum_{\nu=1}^2\|\nabla^aF_\nu\|_2
+ \qquad(0\le j\le M_0).
+\]
+Then $P_iP_j\le C_{M_0}P_0P_{i+j}$ for all $i,j\in\mathbb N_0$
+with $i+j\le M_0$.
+\end{lemma}
+\uses{Definition~\ref{st:sequence:bundle-setting}(1)--(3)
+(metric compatibility, derivatives and norms);
+Lemma~\ref{st:sequence:distance-cutoffs}
+and Definition~\ref{st:fm008-1:cutoff-exhaustion} (cutoff alternative);
+Lemma~\ref{st:fb206-1:completed-volume} (Borel integrals);
+Remark~\ref{st:a2-initial-jets:background}(4) (additivity);
+Corollary~\ref{sc:sequence:full-packet}(iv) (two summands).}
+\begin{proof}
+For $M_0=0$ the two sides with constant one are $P_0^2$.
+For $M_0\ge1$, the complete components give the
+cutoffs of Lemma~\ref{st:sequence:distance-cutoffs} on $(M,g)$.
+With Lipschitz bounds $1/R$, their compact supports and pointwise
+limit one verify Definition~\ref{st:fm008-1:cutoff-exhaustion}.
+For each $\nu=1,2$ the assumed compatibility of $\nabla^{E_\nu}$
+is exactly the local inner product rule of
+Definition~\ref{st:sequence:bundle-setting}(1).
+Take $F=(F_1,F_2)$ with the orthogonal sum metric and direct sum
+connection. Starting at $a=0$, part (2) differentiates each
+component separately and uses the same Levi-Civita connection
+on each preceding derivative slot. Thus at every order $a$,
+$\nabla^aF=(\nabla^aF_1,\nabla^aF_2)$. Summing over the ordered
+orthonormal tuples in part (3) gives
+\[
+ |\nabla^aF|^2=|\nabla^aF_1|^2+|\nabla^aF_2|^2 .
+\]
+The completed integrals of these smooth squared lengths agree
+with the Borel integrals by Lemma~\ref{st:fb206-1:completed-volume}
+on this manifold. By additivity for nonnegative Borel functions,
+$\|\nabla^aF\|_2^2=\sum_{\nu=1}^2\|\nabla^aF_\nu\|_2^2<\infty$
+for $0\le a\le M_0$. Thus the cutoff case
+of Corollary~\ref{sc:sequence:full-packet} applies with $m=M_0$,
+dimension $n=3$ and two bundles. Its $P'_j$ is the $P_j$ above
+and its clause (iv) gives the bound with
+$C_{M_0}=2C_{M_0,3}^2=2(M_0+1)^2 3^{M_0^2/8}\ge1$.
+The corollary includes $P_0=0$ under these same finiteness hypotheses.
+\end{proof}

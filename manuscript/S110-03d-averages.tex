@@ -1,0 +1,516 @@
+\begin{lemma}[Finite-interval averages of time derivatives]
+\label{st:fd110-1:averages}
+Let $0<T<\infty$, $I=[0,T]$ with Borel Lebesgue measure, and $0<r<T$.
+For a real Banach space $Z$ and $g\in L^2(I;Z)$, the forward Bochner average
+$A_rg(t)=r^{-1}\int_t^{t+r}g(s)\,ds$ on $[0,T-r]$ has
+$\|A_rg\|_{L^2_t Z}\le\|g\|_{L^2_tZ}$. Also let $E$ be a
+finite-dimensional real or complex Hilbert space, $p\in\{2,4\}$,
+and $m:I\times\mathbb R^2\to E$ be continuous with a classical time
+derivative in the interior that extends jointly continuously to $I$.
+If $\int_I\|\partial_t m(t,\cdot)\|_{L^p(dy)}^2\,dt<\infty$,
+then $g=[\partial_tm]\in L^2(I;L^p_y(E))$. For each $t\in[0,T-r]$
+the pointwise coefficient quotient $r^{-1}(m(t+r)-m(t))$
+represents $A_rg(t)$ in $L^p_y(E)$.
+\end{lemma}
+\uses{Remark~\ref{st:heat-a:background}, item~\ref{st:heat-a:bg-measure}
+  (a)--(d),(f) (integration, limits and calculus);
+  \mathlib{Real.volume_Icc} (interval length);
+  Lemmas~\ref{st:xb-024:holder} (integrability of products) and
+  \ref{st:fourier:test-separation} (uniqueness).}
+\begin{proof}
+Use a strongly measurable representative of $g$. By H\"older
+at $(2,2)$ with the interval indicator, $g$ is Bochner integrable
+on every $[a,b]\subset I$ and the norm of its integral is at most
+$\sqrt{b-a}\,\|g\|_{L^2_tZ}$ by item (d). Thus its primitive and
+the averages are continuous and independent of the representative.
+Use \mathlib{Continuous.stronglyMeasurable} on the second-countable
+Borel interval. On $[t,t+r]$ the same estimate with the local
+$L^2$ norm gives
+\[
+ \|A_rg(t)\|_Z^2\le r^{-1}\int_{[t,t+r]}\|g(s)\|_Z^2\,ds .
+\]
+The integrand $\mathbf 1_{t\le s\le t+r}\|g(s)\|_Z^2$ is nonnegative
+and Borel on $[0,T-r]\times I$ by the closed inequalities.
+Both measures are finite. Tonelli in item (b) therefore gives
+\[
+ \int_0^{T-r}\|A_rg(t)\|_Z^2\,dt
+ \le r^{-1}\int_I |[0,T-r]\cap[s-r,s]|\,\|g(s)\|_Z^2\,ds
+ \le\int_I\|g(s)\|_Z^2\,ds ,
+\]
+using $|[s-r,s]|=r$ by \mathlib{Real.volume_Icc}.
+
+For the coefficient assertion the continuous derivative extension is jointly Borel. By item (b)
+on the interval and the $\sigma$-finite plane its extended slice
+$L^p$ norm is measurable, and finite a.e.\ by hypothesis.
+Restrict the derivative to the closed balls of integer radius,
+extending by zero. These maps are continuous into $L^p_y$ since
+the norm of a difference is bounded by the supremum of the
+difference on the ball times its volume to power $1/p$, and the
+derivative is uniformly continuous on the compact cylinder.
+They converge in $L^p_y$ at every time of finite norm by item (a)
+applied to the discarded $p$th powers with integrable majorant
+$|\partial_t m(t,\cdot)|^p$. The restrictions are
+strongly measurable by the same continuity lemma. In the complete
+metric space $L^p_y(E)$ this a.e. convergent sequence has a strongly
+measurable limit representative by
+\mathlib{exists_stronglyMeasurable_limit_of_tendsto_ae}.
+Denote this representative by $g$. Its $L^2$ time norm is finite
+by the hypothesis, and $L^p_y(E)$ is a Banach space by item (c),
+so the average estimate applies on the underlying real space. At each fixed $y$ apply
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le}
+in the underlying real Banach space $E$, with ordered endpoints
+$t,t+r$, continuous $m$, the stipulated interior derivative and
+interval integrability from continuity of the derivative there.
+For $\varphi\in C^\infty_c(\mathbb R^2;\mathbb R)$ put
+$L_\varphi(v)=\int v(y)\varphi(y)\,dy$. By H\"older with
+$p,p'=p/(p-1)$ it is bounded real-linear on $L^p_y(E)$ with
+norm at most $\|\varphi\|_{p'}$. The product
+$\partial_t m(s,y)\varphi(y)$ on $[t,t+r]\times\mathbb R^2$ is
+Borel and integrable since it is continuous with compact support.
+The measures are $\sigma$-finite. By item (d), Fubini in item (b)
+and the time identity just proved,
+\[
+ \begin{aligned}
+ L_\varphi(A_rg(t))
+ &=r^{-1}\int_t^{t+r}\int \partial_t m(s,y)\varphi(y)\,dy\,ds\\
+ &=\int r^{-1}(m(t+r,y)-m(t,y))\varphi(y)\,dy .
+ \end{aligned}
+\]
+The average has a locally integrable representative by H\"older on
+compact sets, and the pointwise quotient is continuous in $y$.
+Apply Lemma~\ref{st:fourier:test-separation} to their difference
+on the plane at this fixed $t$.
+\end{proof}
+
+\begin{lemma}[Resolvent time quotients on the form domain]
+\label{st:fd110-1:time-domain}
+Fix $C_0\ge1$ and the norm profiles. There are $c>0$ and $C<\infty$
+depending only on those choices. On a face of
+Definition~\ref{st:a16-massive:setting} with $h+\eta\le c$, for either
+block and any $P\in X_{\mathcal V}$, let $F=B_+P$ use the continuous
+slice realization. Its weak time derivative satisfies
+$\|(D_tF)_e\|_{L^2_tH^1_y}\le C\mathsf E(P)$.
+\end{lemma}
+\uses{Definition~\ref{st:hodge:setting}(4)--(6) (parallel components and norms);
+  Lemma~\ref{st:fg110-1:block-lists} (fixed block fibres);
+  Lemmas~\ref{st:fd110-1:face-traces}, \ref{st:fd110-1:time-coefficients},
+  \ref{st:fd110-1:averages}, \ref{st:fm110-1:weak-time},
+  \ref{st:fm110-2:energy-space}, \ref{st:fm110-2:continuous-inverse},
+  \ref{st:xb-024:holder} (product bounds),
+  \ref{st:fourier:product-L2}, \ref{st:xb-004:separable-l2} and
+  \ref{st:fourier:weak-slices}(a) (slab representatives and tests);
+  Proposition~\ref{sc:fourier:hilbert-spaces}(a) (component Hilbert space);
+  Remark~\ref{st:heat-a:background}, item~\ref{st:heat-a:bg-measure}(d).}
+\begin{proof}
+Use the minimum of $(2C_0)^{-1}$ and the thresholds of the cited
+estimates for both blocks. We have $0<T\le1$ and the smooth
+family with the common slice bounds.
+Write $P_e$ for the components of the input and $\pi$ for the
+ambient orthogonal projection onto the fixed space $W_j$ of
+Lemma~\ref{st:fg110-1:block-lists}. It is the identity except
+on the two-tensor slot of block two, where it is
+\[
+ H\longmapsto \tfrac12(H+H^{\mathsf T})
+                     -\tfrac12(\operatorname{tr}H)I_2 .
+\]
+Symmetrization and metric trace removal commute with the metric
+connection, and this matrix formula is constant in the parallel
+frame. Thus the projection is smooth and spatially parallel with
+zero time derivative. Lemma~\ref{st:fm110-2:energy-space} gives
+$\pi P_e(t)=P_e(t)$ in $L^2_y$ at every $t$, including the caps.
+In particular differences of the prescribed values belong to
+$L^2_y(W_j)$ with the ambient square-sum norm.
+
+For $0<r<T$ write $\delta_r f(t)=(f(t+r)-f(t))/r$ on $[0,T-r]$.
+In the fixed parallel components $F_e(t)\in H^1_y$ and
+$(\mathbb D(t)+i)F_e(t)=P_e(t)$ at all times by the trace
+and continuity lemmas. Subtract the equations at $t+r,t$,
+keeping the operator at $t+r$ on the left. The coefficient
+formula gives in $H^1_y$
+\[
+ \delta_rF_e(t)=B_+(t+r)\bigl(\delta_rP_e(t)
+      -(\delta_r M^i)(t)\partial_iF_e(t)-(\delta_r M^0)(t)F_e(t)\bigr).
+\]
+The energy-space lemma gives $P_e,(D_tP)_e\in L^2_tL^2_y$,
+the latter its weak derivative in the ambient component Hilbert space.
+The primitive in Lemma~\ref{st:fm110-1:weak-time} therefore gives
+$\delta_rP_e=A_r(D_tP)_e$ in $L_y^2$ at every admissible $t$.
+Apply Lemma~\ref{st:fd110-1:averages} on the underlying real
+ambient space. Since the quotient takes values in $L^2_y(W_j)$,
+this bounds its $L^2_tL^2_y(W_j)$ norm by $\|D_tP\|_2$. For the coefficient
+arrays take the finite complex matrix space with square-sum norm.
+Smoothness up to the caps gives the continuous time derivatives.
+The coefficient lemma gives
+\[
+ \sum_i\|\partial_tM^i\|_{L^2_tL^4_y}
+   +\|\partial_tM^0\|_{L^2_tL^2_y}\le C\eta
+\]
+since $\sqrt T\le1$. Thus the averages lemma at $p=4,2$ gives
+the same bounds on the shorter interval for $\delta_rM^i,\delta_rM^0$.
+For the coefficient products use the square-sum matrix bound
+$|Mv|\le |M||v|$ and Lemma~\ref{st:xb-024:holder} on squared
+lengths with exponents $(2,2)$ and $(1,\infty)$, respectively.
+This gives the $L_y^2$ bound
+\[
+ \sum_i\|\delta_r M^i\|_4\|\partial_iF_e\|_4
+       +\|\delta_r M^0\|_2\|F_e\|_\infty .
+\]
+The $W^{1,4}_y$ and $L^\infty$ bounds hold at
+all times by Lemma~\ref{st:fd110-1:face-traces}. The frame
+preserves lengths and $J>0$ gives the same essential supremum
+for $dA_t$ and $dy$. Replace these two
+factors by their uniform bounds before taking the time norm.
+The remaining coefficient norms are measurable by the averages
+lemma. With the uniform $L^2_y\to H^1_y$ inverse bound this gives
+\[
+ \|\delta_r F_e\|_{L^2([0,T-r];H^1_y)}
+                \le C(\|D_tP\|_2+\eta\mathsf E(P)).
+\]
+The quotient is continuous into $H^1_y$ by the same trace lemma.
+Take $X=H^1_y$ for the finite complex block component space, a
+Hilbert space by Proposition~\ref{sc:fourier:hilbert-spaces}(a).
+The trace lemma gives $F_e\in L^2((0,T);X)$. Extend each quotient
+by zero on the remaining interval. On any nonempty compact interval
+$[a,b]\subset(0,T)$, including $a=b$, take $0<r<T-b$. The last
+bound works with the common $M=C(\|D_tP\|_2+\eta\mathsf E(P))$,
+which is at most $C'\mathsf E(P)$ since $\eta\le1$. Hence
+Lemma~\ref{st:fm110-1:weak-time} gives a weak derivative
+$g\in L^2((0,T);X)$ with norm at most $M$. The inclusion
+$X\to L^2_y$ is bounded by the Fourier weight. For compact smooth
+time tests the products of $F_e,g$ with the test or its derivative
+are Bochner integrable by H\"older. Item~\ref{st:heat-a:bg-measure}(d)
+therefore carries the weak identity to $L^2_y$. Use
+Lemma~\ref{st:fourier:product-L2} with the $\sigma$-finite Borel
+interval and plane volumes and the finite-dimensional target,
+using Lemma~\ref{st:xb-004:separable-l2} at $d=2$. For these joint
+$L^2$ representatives, Lemma~\ref{st:fourier:weak-slices}(a) at
+$m=2$ identifies $g$ with $(D_tF)_e$ in slab distributions.
+\end{proof}
+
+\begin{lemma}[Differentiated resolvent equation]
+\label{st:fd110-1:time-equation}
+Fix $C_0\ge1$ and the norm profiles. There are $c>0$ and $C<\infty$
+depending only on those choices. On a face of
+Definition~\ref{st:a16-massive:setting} with $h+\eta\le c$, let
+$P\in X_{\mathcal V}$ for either block and $F=B_+P$ use the
+continuous slice realization. The contraction $[D_t,\mathbb D]F$
+is in bulk $L^2$ with norm at most $C\eta\mathsf E(P)$ and
+\[
+ D_t F=B_+D_tP-B_+[D_t,\mathbb D]F\qquad\text{in }L_t^2H^1(P_t).
+\]
+The space uses the area form norm at each slice, identified with
+$L^2_tH^1_y$ in the parallel components.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd110-1:face-traces} (uniform slices),
+  \ref{st:fd110-1:time-domain} (weak derivative),
+  \ref{st:fd110-1:time-coefficients} and \ref{st:a16-massive:commutator}
+  (coefficient derivatives and contraction),
+  \ref{st:fm110-2:continuous-inverse} (measurable inversion),
+  \ref{st:fm110-2:energy-space} (spatial form comparison),
+  \ref{st:fourier:product-L2}, \ref{st:xb-004:separable-l2} and
+  \ref{st:fourier:weak-slices}(b) (joint representatives and derivatives),
+  \ref{st:fourier:test-separation} (uniqueness),
+  \ref{st:xb-024:holder} (squared products).}
+\begin{proof}
+Choose the minimum of the cited thresholds for both blocks.
+By the trace and time-domain bounds, $F_e,(D_tF)_e\in L^2_t H^1_y$.
+Their spatial derivatives take values in the same fixed component
+space since its defining linear constraints are constant. For each
+list and each of its two derivatives take Borel representatives by
+Lemma~\ref{st:fourier:product-L2} on the $\sigma$-finite interval
+and plane, with finite targets and scalar slice separability by
+Lemma~\ref{st:xb-004:separable-l2} at $d=2$. On $(0,T)$ the
+weak-slices lemma at $m=2$ identifies the spatial derivatives in
+distributions. Hence the original slice equation holds on the slab
+by the coefficient expression, since it holds a.e.\ in time and
+the smooth coefficients are bounded on compact test supports.
+Moving these coefficients onto the tests and commuting the test
+derivatives $\partial_t,\partial_i$ gives
+\[
+ (D_tP)_e=(\mathbb D+i)(D_tF)_e
+       + (\partial_t M^i)\partial_iF_e+(\partial_t M^0)F_e.
+\]
+Here $\mathbb D+i$ acts by its component operator. The last two
+terms give the contraction in the commutator lemma. By H\"older
+on squared lengths at each good time, their sum has bulk norm at most
+\[
+ \sqrt T\sum_i\|\partial_tM^i\|_{L^\infty_tL^4_y}
+       \sup_t\|\partial_iF_e(t)\|_4
+ +\|\partial_tM^0\|_2\|F\|_{L^\infty}
+ \le C\eta\mathsf E(P)
+\]
+by the coefficient and trace bounds and $T\le1$. The first term
+of the equation is bulk $L^2$ by the common operator bound on $H_y^1$
+and the time-domain lemma. All terms are thus locally integrable
+on $(0,T)\times\mathbb R^2$, so test separation there gives equality
+of bulk classes. Apply
+$B_+(t)$ to the equality of slices for a.e. $t$ by the common-domain
+inverse identity. Both right-hand inverse terms are in $L_t^2H^1_y$
+by the measurable action and uniform bound of the continuity lemma,
+and their slices satisfy the block constraints. The spatial part
+of Lemma~\ref{st:fm110-2:energy-space} gives the measurable area
+form norms and transfers this equality to the asserted space.
+\end{proof}
+
+\begin{lemma}[Gradient time derivative and cap energy]
+\label{st:fd110-1:gradient-time}
+Fix $C_0\ge1$ and the norm profiles. There are $c>0$ and $C<\infty$
+depending only on those choices. On a face of
+Definition~\ref{st:a16-massive:setting} with $h+\eta\le c$, for either
+block and $P\in X_{\mathcal V}$ set $F=B_+P$ and $G=\snabla F$ using
+the continuous slice outputs. Then $G\in X_{T^*P_t\otimes\mathcal V}$
+with $\mathsf E(G)\le C\mathsf E(P)$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd110-1:face-traces}, \ref{st:fd110-1:face-hessian}
+  and \ref{st:fd110-1:time-domain} (slice outputs and bulk bounds),
+  \ref{st:a16-massive:commutator} (weak identity),
+  \ref{st:fm110-1:weak-time}, \ref{st:fourier:weak-slices}(a)
+  and \ref{st:fm110-2:energy-space} (representatives and form norms),
+  \ref{st:ff110-1:leaf} (density),
+  \ref{st:a16-massive:products}(1),(3) and \ref{st:xb-024:holder}
+  (component comparison and quartic products).}
+\begin{proof}
+Take the minimum of $(2C_0)^{-1}$ and the cited face thresholds
+for the two blocks, their differentiated bundles, one-forms and
+two-tensors. The weak
+commutator lemma applies to the locally integrable $F$ in the
+parallel frame, giving $D_tG=\snabla D_tF+[D_t,\snabla]F$. The first
+term has bulk norm at most $C\mathsf E(P)$ by the time-domain
+lemma and the spatial part of the energy-space lemma on the block.
+With bounded $n$ and the fixed component contractions,
+H\"older on squared lengths gives for the other term
+\[
+ \|[D_t,\snabla]F\|_2\le C\bigl(
+   \sup_t\|\chi_e(t)\|_4\|G_e\|_{L_t^2L_y^4}
+   +(\|\beta\|_2+\sup_t\|\chi_e(t)\|_4\|\bar\kappa_e\|_{L_t^2L_y^4})
+                         \|F\|_{L^\infty}\bigr).
+\]
+In fact the trace lemma gives $\sup_t\|G(t)\|_{H^{1/2}(P_t)}
+\le C\mathsf E(P)$. Apply Lemma~\ref{st:a16-massive:products}(1)
+to the differentiated block and (3) to its component list.
+Thus $\|G_e\|_{L_t^2L_y^4}\le C\sqrt T\,\mathsf E(P)$, with
+measurable slices from its bulk representative. The energy-space
+lemma gives both quartic suprema for $\chi,\bar\kappa$, hence also
+the integrated bound since $T\le1$. Lemma~\ref{st:ff110-1:leaf}
+and the flux give $\|\beta\|_2\le\sqrt2 C_0\eta$. Thus the last display is
+bounded by $C\eta\mathsf E(P)$ using the trace estimate and $\eta\le1$.
+Now the weak-slices lemma and the weak-time primitive identify
+$G_e\in C(I;L^2_y)$ from Lemma~\ref{st:fd110-1:face-traces} with the
+unique continuous representative used for its time trace. The cap
+bound is the $t=0$ half-order bound there. The Hessian and trace
+bounds supply the other bulk terms of $\mathsf E(G)$.
+\end{proof}
+
+\begin{proposition}[Weak time derivative and the two energy mappings]
+\label{st:a16-massive:energy}
+Fix $C_0\ge1$ and the norm profiles of Definition~\ref{st:hodge:setting}.
+There are $c>0$ and $C<\infty$ depending only on these choices.
+Let a face of Definition~\ref{st:a16-massive:setting} satisfy $h+\eta\le c$,
+and fix either block $\mathcal V,\mathbb D$ of
+Proposition~\ref{st:a16-massive:slice}. For each
+$P\in X_{\mathcal V}$ of Lemma~\ref{st:fm110-2:energy-space}, put
+$F=B_+P$ and $RP=\snabla F$ using the continuous parallel $L^2_y$
+representative of $P$ to define both slice outputs. The contraction
+$[D_t,\mathbb D]F$ of Lemma~\ref{st:a16-massive:commutator} belongs
+to $L^2(dt\,dy)$ and
+\[
+ D_t F=B_+D_tP-B_+[D_t,\mathbb D]F\quad\text{in }L_t^2H^1(P_t;\mathcal V).
+\]
+This is the a.e. slice identity for the weak derivative in the
+area form norms, identified with fixed parallel component norms.
+Moreover $RP\in X_{T^*P_t\otimes\mathcal V}$ and
+\[
+ \|F\|_2+\|\snabla F\|_2+\|\snabla^2F\|_2
+   +\|D_tF\|_2+\|\snabla D_tF\|_2+\mathsf E(RP)\le C\mathsf E(P),
+\]
+where bulk $L^2$ norms use $dt\,dy$ as in Definition~\ref{st:hodge:setting}.
+\end{proposition}
+\uses{Lemmas~\ref{st:fd110-1:face-traces} (slice outputs),
+  \ref{st:fd110-1:face-hessian} (Hessian),
+  \ref{st:fd110-1:time-domain} and \ref{st:fd110-1:time-equation}
+  (time derivative), \ref{st:fd110-1:gradient-time} (gradient energy),
+  \ref{st:fm110-2:energy-space} (weak spatial derivatives).}
+\begin{proof}
+Choose the minimum threshold of the cited lemmas for both blocks and
+their differentiated bundles. The face data and energy input are
+exactly those of these lemmas. The time-equation lemma gives the
+contraction and derivative identity. The trace and time-domain
+bounds put $F_e,(D_tF)_e$ in $L^2_tH^1_y$ with sum of norms at most
+$C\mathsf E(P)$. Both lists take values in the block, since the
+time derivative preserves its constant component constraints.
+Apply the spatial assertion of Lemma~\ref{st:fm110-2:energy-space}
+to each list to obtain both fields and their weak covariant
+gradients in $L^2(dt\,dy)$ with this bound up to a uniform factor.
+Add the Hessian bound and the gradient-time energy bound,
+which uses the same representative at the cap.
+\end{proof}
+
+\begin{lemma}[Bulk product of an energy field and a form-domain field]
+\label{st:fm110-2:energy-product}
+Fix $C_0\ge1$, the norm profiles and three fixed screen tensor
+types with real or complex components, allowing the direct sums
+and parallel subbundles of Lemma~\ref{st:fm110-2:energy-space}.
+There are $c>0$ and $C<\infty$ depending only on those choices.
+Take a face of Definition~\ref{st:a16-massive:setting} with
+$h+\eta\le c$. Fix a constant real bilinear map $b$ on the two
+ambient frame lists into the third, of bilinear operator norm at
+most one, sending the two input fibres into the output fibre
+at each point. Use the underlying real spaces for complex entries.
+For $A$ in the first energy space of
+Lemma~\ref{st:fm110-2:energy-space} and $G$ of the second type
+with $G_e\in L^2(I;H^1_y)$, the component product $b(A,G)$ is a
+bulk $L^2(dt\,dy)$ field of the output type and
+\[
+ \mathcal P^0(b(A,G))
+   \le C\mathsf E(A)\|G\|_{L^2_tH^1(P_t)} .
+\]
+Here the last norm takes the $dA_t$ form norm on each slice.
+\end{lemma}
+\uses{Definition~\ref{st:ff110-1:data} (families and mixed sums),
+  Lemma~\ref{st:fm110-2:energy-space} (half-order trace and form domains),
+  Lemmas~\ref{st:ff110-1:leaf} and \ref{st:ff110-1:lists}
+  (density and real component lists),
+  Lemma~\ref{st:a16-massive:products}(1)--(3) (component products,
+  summation and heat comparison),
+  Lemmas~\ref{st:fourier:product-L2} and \ref{st:xb-004:separable-l2}
+  (product representatives),
+  Proposition~\ref{sc:fourier:hilbert-spaces}(d) (embedding into $L^2$).}
+\begin{proof}
+Take the smaller of $(2C_0)^{-1}$ and the energy-space threshold
+for these types. The smooth chart and frame on $[0,T]$, $0<T\le1$,
+and uniform slice data make this a family of
+Definition~\ref{st:ff110-1:data}. By the energy-space lemma $A_e$
+is continuous into $H^{1/2}_y$. Choose a strongly measurable
+$H^1_y$ representative for $G_e$. Both lists obey their fibre
+constraints a.e. Split complex entries into two real copies by
+Lemma~\ref{st:ff110-1:lists}, which preserves the Fourier norms
+used here and commutes with the blocks. Apply the bilinear version
+of Lemma~\ref{st:a16-massive:products}(3) to the entire lists with
+orders $1/2,1$ and output order $1/4$. The map is continuous by
+this bound, so composing with the two maps gives a strongly
+measurable $H^{1/4}_y$ map (compose their simple approximations
+and pass to the pointwise limit). Integrating the squared bound gives
+\[
+ \|b(A,G)_e\|_{L^2_tH^{1/4}_y}
+  \le C\sup_t\|A_e(t)\|_{H^{1/2}_y}\,
+                 \|G_e\|_{L^2(I;H^1_y)}.
+\]
+By the Fourier inclusion into $L^2_y$ all three maps belong to
+$L^2_tL^2_y$. Use Lemma~\ref{st:fourier:product-L2} for the
+$\sigma$-finite Borel interval and plane volumes, with finite lists
+and scalar separability by Lemma~\ref{st:xb-004:separable-l2} at
+$d=2$. Take joint Borel versions of the inputs projected onto
+their smooth fibres. Their pointwise product $H=b(A,G)$ takes
+values in the output fibre and represents the above map in $L^2_y$
+for a.e.\ time by the slice multiplication assertion. It therefore
+represents a bulk $L^2$ class. Since $J\le2$ by
+Lemma~\ref{st:ff110-1:leaf}, it has area $L^2$ slices a.e.
+With inadmissible slices set to zero, parts 2 and 3 of the products
+lemma at $q=2$ and $s=1/4$ give
+\[
+ \mathcal P^0(H)\le C X_2(H_e)
+ = C\sum_{j\ge0}\|E_j H_e\|_{L^2_tL^2_y}
+ \le C'\|H_e\|_{L^2_tH^{1/4}_y}.
+\]
+The trace bound for $A$ and part 1 at order one for the constrained
+$G_e$ give the assertion. Its area form norm is measurable by the
+spatial assertion of the energy-space lemma.
+\end{proof}
+
+\begin{lemma}[Mixed norm on bulk classes]
+\label{st:fd110-1:mixed-space}
+Fix $C_0\ge1$, the profiles of Definition~\ref{st:hodge:setting} and
+one of the two block bundles or its differentiated bundle $\mathcal Q$.
+There are $c>0$ and $C<\infty$ depending only on those choices.
+On any face of Definition~\ref{st:a16-massive:setting} with
+$h+\eta\le c$, let $Y_{\mathcal Q}$ be the bulk $L^2(dt\,dy)$ classes
+of type $\mathcal Q$ of finite $\mathcal P^0$. This is a normed complex
+vector space with the $\mathcal P^0$ norm and
+$\|G\|_2\le C\mathcal P^0(G)$ there.
+\end{lemma}
+\uses{Definitions~\ref{st:hodge:setting} and \ref{st:ff110-1:data}
+  (mixed norms and fibres), Definition~\ref{st:heat-b:resolutions}(1)
+  (linear heat blocks), Lemmas~\ref{st:ff110-1:leaf} (density),
+  \ref{st:fourier:product-L2} and \ref{st:xb-004:separable-l2}
+  (bulk representatives), \ref{st:ff110-1:measurable} and
+  \ref{st:ff110-1:mixed} (block measurability and reconstruction).}
+\begin{proof}
+Take $c=(2C_0)^{-1}$. The smooth face on $0<T\le1$ with these
+uniform slice bounds is a family of Definition~\ref{st:ff110-1:data}.
+The block projections are sums of identities and the parallel
+trace-free projection there, with an identity on any added slot.
+For the finite component space use Lemma~\ref{st:fourier:product-L2}
+with the $\sigma$-finite Borel interval and plane volumes and
+Lemma~\ref{st:xb-004:separable-l2} at $d=2$. A Borel representative
+of a bulk class gives the same $L^2_y$ slice map a.e.\ for any
+choice, and has area $L^2$ slices a.e.\ since $J\le2$ by
+Lemma~\ref{st:ff110-1:leaf}. Set inadmissible slices to zero.
+Lemma~\ref{st:ff110-1:measurable} at $q=2$ gives strongly measurable
+heat outputs independent a.e.\ of the choice. By
+Definition~\ref{st:heat-b:resolutions}(1) on the comparable plane
+with the complexified bundle, each $H_j$ is complex linear.
+This and the triangle inequality in $L^2(dt\,dy)$
+give homogeneity and subadditivity of the sum, so its finite
+domain is a vector space. By Lemma~\ref{st:ff110-1:mixed} at $q=2$,
+\[
+ \|G\|_2=T_2(\|G_e(t)\|_{L^2_y})\le X_2(G_e)
+      \le C Y_2(G)=C\mathcal P^0(G).
+\]
+This proves definiteness on bulk classes.
+\end{proof}
+
+\begin{lemma}[Optical torsion source]
+\label{st:fd110-1:torsion-source}
+Fix $C_0\ge1$ and the norm profiles. There are $c>0$ and $C<\infty$
+depending only on those choices such that on a face of
+Definition~\ref{st:a16-massive:setting} with $h+\eta\le c$, the real
+one-forms $Z=-\zeta$ and $E_\beta=-n\chi\cdot(\zeta+\bar\kappa)$ satisfy
+\[
+ n\beta=D_tZ+E_\beta\quad\text{in bulk }L^2(dt\,dy),\qquad
+ \mathsf E(Z)\le C_0\eta,\qquad \mathcal P^0(E_\beta)\le C\eta^2.
+\]
+Here $\chi\cdot v$ contracts the second slot against the metric dual
+of $v$, and $E_\beta$ is a bulk $L^2$ class.
+\end{lemma}
+\uses{Definitions~\ref{st:a16-massive:setting}, \ref{st:hodge:setting},
+  \ref{st:fm098-1:normal-optical-data} (signed optical geometry);
+  Lemma~\ref{st:ff110-1:leaf} (metric and density);
+  Lemmas~\ref{st:first-optical:fixed-ordinary:rows},
+  \ref{st:fm110-2:energy-space}, \ref{st:fm110-2:energy-product},
+  \ref{st:a16-massive:products}.}
+\begin{proof}
+Take the minimum threshold of the energy and product lemmas for the
+one-form and two-tensor types and require $c\le(2C_0)^{-1}$.
+On the open slab Definition~\ref{st:hodge:setting} supplies the
+oriented normal datum $U=-u$, $V=N$ with the same signed $\beta$.
+Its parallel frame has $\mathrm{vol}(\mathbf T,V,e_1,e_2)=1$.
+Use only the first row of Lemma~\ref{st:first-optical:fixed-ordinary:rows}
+on this phase domain. Since $\underline\zeta=-\bar\kappa$ and
+$D_t=n\nabla^P_L$, it gives
+\[
+ D_t(-\zeta)=n\beta+n\chi\cdot(\zeta+\bar\kappa).
+\]
+Thus $\mathsf E(Z)=\mathsf E(\zeta)\le C_0\eta$ and
+$D_tZ\in L^2(dt\,dy)$ by the face bounds. Also $n\beta$ belongs
+to this space by the lapse and flux bounds and $J\ge1/2$ from
+Lemma~\ref{st:ff110-1:leaf}.
+
+Set $v=\zeta+\bar\kappa$. Its components belong to $L_t^2H^1_y$
+with norm at most $C C_0\eta$ by Lemma~\ref{st:fm110-2:energy-space}
+applied to the two summands. Part 1 of
+Lemma~\ref{st:a16-massive:products} gives the same bound up to
+a constant for $\|v\|_{L_t^2H^1(P_t)}$. In the parallel frame the
+contraction $b(H,v)_A=\sum_B H_{AB}v_B$ is constant with norm at
+most one by Cauchy--Schwarz on each row and summation in $A$.
+Lemma~\ref{st:fm110-2:energy-product} with $A=\chi$, $G=v$
+therefore gives $b(\chi,v)$ in bulk $L^2$ with $\mathcal P^0$
+norm at most $C\mathsf E(\chi)\|v\|_{L^2_tH^1(P_t)}\le C'\eta^2$.
+The smooth multiplier $-n$ has $\|n\|_\infty\le C_0$ and, at
+every time, $\|\partial_y n(t)\|_2\le2\|d_P n(t)\|_{L^2(P_t)}
+\le2C_0\eta$ since $\gamma^{-1}\ge I_2/2$ and $J\ge1/2$.
+The product is jointly measurable with area $L^2$ slices a.e.
+Thus part 4 of the products lemma at $q=2$ gives the asserted
+$\mathcal P^0$ estimate for $E_\beta$, and boundedness of $n$
+preserves bulk $L^2$. Since the end slices have product measure
+zero, the interior identity holds in bulk $L^2$.
+\end{proof}

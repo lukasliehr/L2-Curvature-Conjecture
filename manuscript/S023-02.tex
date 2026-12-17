@@ -1,0 +1,469 @@
+\subsection{Geometric evolution of a forced graph}
+
+\begin{definition}[Ambient metric, tensor and curvature conventions]
+\label{st:paracont-a:ambient}
+\begin{enumerate}
+\item[(i)] $x=(x^1,x^2,x^3)=(y^1,y^2,z)$ are Cartesian coordinates on $\mathbb R^3$, $\partial_\alpha=\partial/\partial x^\alpha$, $Z:=\partial_z=\partial_3$. $|\cdot|$ is the Euclidean norm of vectors and of arrays of Cartesian components. Greek indices run over $1,2,3$, Latin indices over $1,2$; repeated indices are summed.
+\item[(ii)] $\bar g:\mathbb R^3\to\mathbb R^{3\times3}$ is smooth,
+symmetric and positive definite at every point, and
+$0<\lambda\le\Lambda<\infty$ are real constants with
+\begin{equation}
+ \lambda|\xi|^2\le\bar g_x(\xi,\xi)\le\Lambda|\xi|^2\qquad(x,\xi\in\mathbb R^3);
+ \label{st:paracont-a:ellipticity}
+\end{equation}
+$k:\mathbb R^3\to\mathbb R^{3\times3}$ is smooth and symmetric,
+interpreted as a covariant $2$-tensor. Evaluate a covariant
+tensor on column vectors in Cartesian components. The smooth
+inverse metric is given entrywise by the adjugate divided by
+the determinant, using
+\mathlib{Mathlib.LinearAlgebra.Matrix.NonsingularInverse}.
+Definiteness gives positive eigenvalues, so their product, the
+determinant, is positive. Both the adjugate and determinant
+have polynomial entries.
+\item[(iii)] Apply Theorem~\ref{sc:geometry:levi-civita} to the
+smooth positive definite metric $\bar g$ in the Cartesian chart
+of $\mathbb R^3$. Write $\bar\nabla$ for its connection and
+$\bar\Gamma^\alpha_{\beta\delta}$ for its symbols
+\eqref{sc:geometry:christoffel}. Use the same connection formulas
+on each open subset for local smooth fields. The curvature operator
+and tensor $\bar R,\overline{\mathcal R}$ have the convention
+\eqref{sc:geometry:curvature-convention},
+\[
+ \bar R(X',Y')W'=\bar\nabla_{X'}\bar\nabla_{Y'}W'-\bar\nabla_{Y'}\bar\nabla_{X'}W'-\bar\nabla_{[X',Y']}W',\qquad
+ \overline{\mathcal R}(X',Y',Z',W')=\bar g(\bar R(X',Y')W',Z'),
+\]
+and $\overline{\operatorname{Ric}}(Y',W')=\operatorname{tr}\{X'\mapsto\bar R(X',Y')W'\}$ \eqref{sc:geometry:ricci}. $|\cdot|_{\bar g}$ is the square root of the sum of squared
+components in any $\bar g_x$-orthonormal basis and its dual,
+equivalently the norm from contraction with one $\bar g_x$ for
+each upper slot and one $\bar g_x^{-1}$ for each lower slot.
+For a smooth ambient tensor $\mathcal T$,
+$\bar\nabla^2\mathcal T(A',B')=\bar\nabla_{A'}\bar\nabla_{B'}\mathcal T-
+\bar\nabla_{\bar\nabla_{A'}B'}\mathcal T$ with the two new lower slots
+in the order $(A',B')$ of Definition~\ref{st:geometry:tensor-derivative}.
+\item[(iv)] For $x,\xi\in\mathbb R^3$ with $\bar g_x(\xi,\xi)=1$: $F(x,\xi)=1+k_x(\xi,\xi)$.
+\item[(v)] For $M\ge0$ and $O\subset\mathbb R^3$, condition $(\mathrm A_M)$ on $O$ means that at every $x\in O$:
+\begin{enumerate}
+\item[(A1)] $|k|_{\bar g},\ |\bar\nabla k|_{\bar g},\ |\bar\nabla^2k|_{\bar g}\le M$;
+\item[(A2)] $|\overline{\mathcal R}|_{\bar g},\ |\bar\nabla\overline{\mathcal R}|_{\bar g}\le M$;
+\item[(A3)] $|Z|_{\bar g},\ |\bar\nabla Z|_{\bar g},\ |\bar\nabla^2Z|_{\bar g}\le M$;
+\item[(A4)] $|\partial\bar g(x)|\le M$ (Euclidean norm of the array $(\partial_\mu\bar g_{\alpha\beta}(x))$).
+\end{enumerate}
+\end{enumerate}
+\end{definition}
+\uses{Theorem~\ref{sc:geometry:levi-civita} (ambient connection and
+its restrictions); Definition~\ref{st:geometry:tensor-derivative}
+(second derivative slots); \eqref{sc:geometry:curvature-convention}
+and \eqref{sc:geometry:ricci} (curvature and Ricci).}
+
+\begin{definition}[A single immersed surface]
+\label{st:fm023-1:slice}
+Let $U\subset\mathbb R^2$ be open, $X:U\to\mathbb R^3$ smooth
+with injective differential at every $y$, and let $N:U\to\mathbb R^3$
+be smooth with $\bar g(N,N)=1$ and $\bar g(N,X_i)=0$, where
+$X_i=dX_y(\partial_i)$, $\partial_i=\partial/\partial y^i$
+and ambient fields are evaluated at $X(y)$.
+\begin{enumerate}
+\item[(i)] A vector field along $X$ is a smooth $\Xi:U\to\mathbb R^3$.
+For a smooth vector field $u=u^i\partial_i$ on $U$, put
+\[
+ (\bar\nabla^X_u\Xi)^\alpha
+  =u^i(\partial_i\Xi^\alpha+
+           \bar\Gamma^\alpha_{\mu\delta}(X)X_i^\mu\Xi^\delta).
+\]
+Write $\bar\nabla_i=\bar\nabla^X_{\partial_i}$.
+A tangent field along $X$ is one of the form $dX(u)$.
+By convention $\bar\nabla_{dX(u)}\Xi=\bar\nabla^X_u\Xi$;
+the coefficients of $u$ are
+$u^i=\gamma^{ij}\bar g(dX(u),X_j)$. For an ambient field
+restricted along $X$ this equals the ambient derivative in direction
+$dX(u)$ by the chain rule.
+\item[(ii)] $\Pi\Xi=\Xi^\top=\Xi-\bar g(\Xi,N)N$. For an ambient
+one-form $\omega$ along $X$, $\omega^\top$ is the tangential
+projection of its $\bar g$-dual, equivalently
+$\bar g(\omega^\top,X_i)=\omega(X_i)$.
+\item[(iii)] $\gamma_{ij}=\bar g(X_i,X_j)$ on $U$, with inverse
+$(\gamma^{ij})$. The coefficients are smooth by the product and
+chain rules, and $\gamma(u,u)=\bar g(dX(u),dX(u))>0$ for $u\ne0$
+by injectivity of $dX$. On the open parameter domain $U$ let $D$
+be the Levi-Civita connection of this smooth metric from
+Theorem~\ref{sc:geometry:levi-civita}, with tensor derivatives
+as in Definition~\ref{st:geometry:tensor-derivative}. The
+Hessian $D^2A(u,w)=D_u(D_wA)-D_{D_uw}A$ of an intrinsic
+tensor $A$ uses the new derivative slots $(u,w)$.
+The operator $\Delta_\gamma A=\operatorname{tr}_\gamma D^2A$
+traces these two slots. For a function $\varphi$ the
+notation $D\varphi$ in an inner product of vectors denotes
+$\operatorname{grad}_\gamma\varphi$, with components
+$\gamma^{ij}\partial_j\varphi$. When used as a vector along
+$X$, take its image under $dX$. The same identification is used
+for all intrinsic tangent vectors occurring in ambient pairings.
+Inner products and norms of intrinsic tensors use $\gamma$ and
+its inverse as in Definition~\ref{st:paracont-a:ambient}(iii).
+\item[(iv)] $\theta_{ij}=\bar g(\bar\nabla_iN,X_j)$ defines a
+covariant two-tensor on $U$ by
+$\theta(u,w)=\bar g(\bar\nabla^X_uN,dX(w))$.
+Put $\theta_i{}^j=\gamma^{jk}\theta_{ik}$,
+$H=\gamma^{ij}\theta_{ij}$, $q=|\theta|_\gamma^2$,
+$(\theta^2)_{ij}=\theta_i{}^a\theta_{aj}$ and
+$\operatorname{tr}\theta^3=\theta_i{}^j\theta_j{}^k\theta_k{}^i$.
+\item[(v)] Use $e_i$ for a local $\gamma$-orthonormal frame on $U$
+or its image along $X$ in ambient slots. Such frames
+follow by normalizing $\partial_1$ and then subtracting the
+projection of $\partial_2$ onto that first vector and normalizing;
+both divisors are positive by definiteness and independence of
+the coordinate vectors. Frame components use the same indices
+as the frame. For $\Xi$ along $X$, let
+\[
+ \bar\Delta\Xi=\sum_i
+ (\bar\nabla^X_{e_i}\bar\nabla^X_{e_i}\Xi-
+  \bar\nabla^X_{D_{e_i}e_i}\Xi).
+\]
+This is the trace of the pullback covariant Hessian. Its
+bilinearity in the directions follows from cancellation of
+$u(h)\bar\nabla^X_w\Xi$ between its two terms in the second
+slot $hw$, and linearity in the first slot.
+\end{enumerate}
+\end{definition}
+\uses{Definition~\ref{st:paracont-a:ambient} (ambient connection
+and norms); Theorem~\ref{sc:geometry:levi-civita} and
+Definition~\ref{st:geometry:tensor-derivative} (intrinsic connection
+and Hessian).}
+
+\begin{definition}[Moving surfaces]
+\label{st:paracont-a:surfaces}
+Let $J\subset\mathbb R$ be an interval with nonempty interior and
+$U\subset\mathbb R^2$ open. Take $X,N:J\times U\to\mathbb R^3$
+smooth on $\operatorname{int}(J)\times U$ with all jets, including
+the order-zero maps, extending continuously to $J\times U$.
+Assume $(X(s,\cdot),N(s,\cdot))$ meets the hypotheses of
+Definition~\ref{st:fm023-1:slice} for every $s\in J$.
+Time derivatives at an included endpoint are one-sided, with
+values given by the extensions. Use the following quantities.
+\begin{enumerate}
+\item[(i)] A vector field $\Xi$ along the moving $X$ has the same
+time-space smoothness as $X$. Set
+$(\bar\nabla_s\Xi)^\alpha=\partial_s\Xi^\alpha+
+\bar\Gamma^\alpha_{\mu\delta}(X)\partial_sX^\mu\Xi^\delta$.
+Spatial pullback derivatives are given slice by slice by
+Definition~\ref{st:fm023-1:slice}(i).
+\item[(ii)] Use $N,\Pi,\Xi^\top,\omega^\top$ on each slice as in
+Definition~\ref{st:fm023-1:slice}(ii).
+\item[(iii)] Use $\gamma,D,\Delta_\gamma$ and the gradient, norm
+and inner product of Definition~\ref{st:fm023-1:slice}(iii).
+\item[(iv)] Use $\theta,H,q,\theta^2,\operatorname{tr}\theta^3$
+of Definition~\ref{st:fm023-1:slice}(iv).
+\item[(v)] Use the frame and $\bar\Delta$ of
+Definition~\ref{st:fm023-1:slice}(v).
+\item[(vi)] Along $X$ let $F=F(X,N)$, let the ambient covector
+$F_x$ have value $F_x(U')=(\bar\nabla_{U'}k)(N,N)$ for
+$U'\in\mathbb R^3$, and set $Y=2\Pi(k(N,\cdot)^\sharp)$,
+where $\sharp$ here uses $\bar g$. Write $Y=Y^iX_i$.
+For $\zeta\perp N$, the derivative at zero of
+$k(N+\epsilon\zeta,N+\epsilon\zeta)$ equals
+$2k(N,\zeta)=\bar g(Y,\zeta)$. Put $V=\bar g(\partial_sX,N)$.
+The family is a \emph{normal variation} if $\partial_sX=VN$
+on $J\times U$.
+\end{enumerate}
+\end{definition}
+\uses{Definitions~\ref{st:paracont-a:ambient}
+(ambient data), \ref{st:fm023-1:slice} (the fields on each slice).}
+
+\begin{definition}[Graphs and the normal-speed equation]
+\label{st:paracont-a:graphs}
+Take ambient data of Definition~\ref{st:paracont-a:ambient},
+$s_0\in\mathbb R$, $S\in\mathbb R\cup\{+\infty\}$ with $s_0<S$
+and $I=[s_0,S)$. $C^\infty(I\times\mathbb R^2)$ denotes the functions
+$f:I\times\mathbb R^2\to\mathbb R$ all of whose partial
+derivatives exist and are continuous on
+$(s_0,S)\times\mathbb R^2$ and extend continuously to
+$I\times\mathbb R^2$, with the zeroth extension equal to $f$.
+For an extended jet $h$, fix $y$. On $[s_0,s_0+u]$ for
+$0<u<S-s_0$ the extended derivative is continuous, hence interval
+integrable. The right-derivative form of the fundamental theorem
+in Remark~\ref{st:paracont-a:background}(A5) needs derivatives
+only in the interior, so it gives
+$h(s_0+u,y)-h(s_0,y)=\int_{s_0}^{s_0+u}h_s(t,y)\,dt$.
+Division by $u$ and continuity identify the right
+derivative with the extended jet. For a spatial increment, use
+the interior formula
+$h(s,y+u e_i)-h(s,y)=\int_0^u h_i(s,y+t e_i)\,dt$.
+For fixed $u$ the integrand is continuous on the product of a
+compact time prefix and the closed segment with endpoints $0,u$.
+Its uniform bound by (A6) is integrable on the segment. Apply
+(A5) along a sequence of interior times tending to $s_0$, reversing
+the integral for $u<0$. This gives the same formula at $s_0$.
+This identifies the spatial derivative on the endpoint slice by
+division by $u$ and continuity. Apply these arguments for every
+jet using Remark~\ref{st:paracont-a:background}(A5).
+For $f\in C^\infty(I\times\mathbb R^2)$, with $f_i=\partial_if$,
+$f_{ij}=\partial_i\partial_jf$, $f_s=\partial_sf$,
+$|D_yf|=(f_1^2+f_2^2)^{1/2}$ and
+$|D_y^2f|=(\sum_{ij}f_{ij}^2)^{1/2}$, set the following quantities.
+\begin{enumerate}
+\item[(i)] $X(s,y)=(y,f(s,y))$, $X_i=\partial_{y^i}+f_iZ$, $\nu=(\nu_\alpha)=(-f_1,-f_2,1)$, $W=(\bar g^{\alpha\beta}\nu_\alpha\nu_\beta)^{1/2}$, $N^\alpha=W^{-1}\bar g^{\alpha\beta}\nu_\beta$, $C_{ij}=\nu_\alpha\bar\Gamma^\alpha_{\beta\delta}X_i^\beta X_j^\delta$, all ambient coefficients evaluated at $X(s,y)$.
+Here $W>0$ since $\nu_3=1$ and $\bar g^{-1}$ is positive
+definite. The $X_i$ are independent by their horizontal projection.
+Moreover $\bar g(N,\cdot)=\nu/W$, so $\bar g(N,N)=1$ and
+$\bar g(N,X_i)=0$. Thus $\gamma$, $D$, $\theta$, $H$, $q$, $F$,
+$F_x$, $Y$, $V$ are those of Definition~\ref{st:paracont-a:surfaces}
+for this smooth pair $(X,N)$. The spatial formulas coincide
+with Definition~\ref{st:parabolic:graph-setting}(ii),(iii) at
+$(y,z,p)=(y,f(s,y),D_yf(s,y))$, with its covector $q$ written
+here as $\nu$. For data of radius $R_0$ and positive $f_s$,
+that definition transports $f_s/W$ to the graph image as the
+positive lapse. The quantities on the strip above are defined
+for every ambient metric in Definition~\ref{st:paracont-a:ambient}.
+\item[(ii)] $w=\bar g(N,Z)$, $v=W$; $T=\partial_sX-VN=T^iX_i$; for $\varphi\in C^1$, $\partial_s^\perp\varphi=\partial_s\varphi-T^i\partial_i\varphi$; for $\varphi$ with continuous $\partial_s\varphi,\partial_i\varphi,\partial_{ij}\varphi$, $\mathcal L\varphi=\partial_s^\perp\varphi-\Delta_\gamma\varphi+Y^i\partial_i\varphi$.
+\item[(iii)] $f$ solves the \emph{normal-speed equation} if
+\begin{equation}
+                V:=\bar g(\partial_sX,N)=F-H\qquad\text{on }I\times\mathbb R^2.
+ \label{sc:paracont:normal-speed}
+\end{equation}
+\item[(iv)] For $B\ge0$: $v_-=\Lambda^{-1/2}$, $V_*=\bigl((1+B^2)/\lambda\bigr)^{1/2}$, $c=(2V_*^2)^{-1}$, $\psi(t)=t^2/(1-ct^2)$ for $0<t<c^{-1/2}$, and $Q=\psi(v)q$ on the subset where $v<c^{-1/2}$.
+Under $|D_yf|\le B$, the inverse metric bound gives
+$v^2\le (1+|D_yf|^2)/\lambda\le V_*^2<1/c$.
+Indeed $\nu=(-f_1,-f_2,1)$ has squared norm $1+|D_yf|^2$
+and the inverse metric has eigenvalues at most $1/\lambda$
+by the spectral decomposition in
+Remark~\ref{st:paracont-a:background}(A6).
+\item[(v)] For any cutoff $\zeta\in C^\infty_c(\mathbb R^2)$ with $0\le\zeta\le1$, $\zeta=1$ on $\{|y|\le1\}$, $\zeta=0$ on $\{|y|\ge2\}$, let $\chi_R(y)=\zeta(y/R)^4$
+for real $R\ge1$. For existence use the default cutoff in
+Definition~\ref{st:fourier:conventions}(6) in dimension two,
+whose properties are given by Remark~\ref{st:fourier:cutoff-choices}.
+\end{enumerate}
+\end{definition}
+\uses{Definitions~\ref{st:paracont-a:ambient},
+\ref{st:paracont-a:surfaces}, \ref{st:parabolic:graph-setting}(ii),(iii)
+(ambient and graph formulas);
+Definition~\ref{st:fourier:conventions}(6) and
+Remark~\ref{st:fourier:cutoff-choices} (default cutoff);
+Remark~\ref{st:paracont-a:background}(A5),(A6) (calculus and
+spectral decomposition).}
+
+\begin{lemma}[Calculus along maps; Gauss and Codazzi for surfaces]
+\label{st:paracont-a:gauss-codazzi}
+Let $\bar g$ be as in Definition~\ref{st:paracont-a:ambient}.
+\begin{enumerate}
+\item[(a)] Let $n,h\ge1$ be integers, $P\subset\mathbb R^n$ open,
+$\Psi\in C^\infty(P;\mathbb R^3)$, and
+$\Xi,\Xi_1,\ldots,\Xi_{\max(h,2)}:P\to\mathbb R^3$ smooth
+fields along $\Psi$. Let $a,b\in\{1,\ldots,n\}$ and let
+$\mathcal T$ be a smooth covariant tensor of rank $h$ on $\mathbb R^3$.
+For any field $\Xi$ along $\Psi$ put
+$(\bar\nabla_a\Xi)^\alpha=\partial_a\Xi^\alpha+
+\bar\Gamma^\alpha_{\mu\delta}(\Psi)\partial_a\Psi^\mu\Xi^\delta$. Then
+\[
+ \bar\nabla_a\bar\nabla_b\Xi-\bar\nabla_b\bar\nabla_a\Xi=\bar R(\partial_a\Psi,\partial_b\Psi)\Xi,\qquad
+ \bar\nabla_a\partial_b\Psi=\bar\nabla_b\partial_a\Psi,
+\]
+\[
+ \begin{aligned}
+ \partial_a\bar g(\Xi_1,\Xi_2)
+ &=\bar g(\bar\nabla_a\Xi_1,\Xi_2)+\bar g(\Xi_1,\bar\nabla_a\Xi_2),\\
+ \partial_a\bigl(\mathcal T(\Xi_1,\ldots,\Xi_h)\bigr)
+ &=(\bar\nabla_{\partial_a\Psi}\mathcal T)(\Xi_1,\ldots,\Xi_h)
+   +\sum_{r=1}^h\mathcal T(\Xi_1,\ldots,\bar\nabla_a\Xi_r,\ldots,\Xi_h).
+ \end{aligned}
+\]
+\item[(b)] Let $X\colon U\to\mathbb R^3$ be a $C^\infty$ immersion of an open $U\subset\mathbb R^2$ with $C^\infty$ unit normal $N$, and $\gamma,D,\theta,H,q$ as in Definition~\ref{st:fm023-1:slice}. Then $\theta$ is symmetric,
+$q=\theta_i{}^j\theta_j{}^i$, and for smooth $u,w:U\to\mathbb R^2$
+as tangent fields on the parameter domain,
+\[
+ \bar\nabla^X_u(dX(w))=dX(D_u w)-\theta(u,w)N,\qquad
+ \bar\nabla^X_uN=dX(\theta(u,\cdot)^{\sharp_\gamma}).
+\]
+\item[(c)] (Gauss.) Under (b), fix $y\in U$ and $u,v,z,w\in T_yU$.
+Let $U'=dX_yu$, $V'=dX_yv$, $Z'=dX_yz$, $W'=dX_yw$. Then
+\[
+ \mathcal R^\gamma(u,v,z,w)
+ =\overline{\mathcal R}(U',V',Z',W')
+   +\theta(u,z)\theta(v,w)-\theta(u,w)\theta(v,z),
+\]
+with $\mathcal R^\gamma$ the curvature tensor of $\gamma$ in
+the convention \eqref{sc:geometry:curvature-convention}.
+\item[(d)] (Codazzi.) Under (b), in a $\gamma$-orthonormal frame, $D_i\theta_{jk}-D_j\theta_{ik}=\overline{\mathcal R}(e_i,e_j,e_k,N)$.
+\item[(e)] (Contracted Codazzi.) Under (b), in that frame, $D^i\theta_{ij}=D_jH+\overline{\operatorname{Ric}}(e_j,N)$.
+\end{enumerate}
+\end{lemma}
+\uses{Lemma~\ref{st:geometry:tensor-derivative-props}(2),(3)
+(parallel metric and contractions);
+Lemma~\ref{st:geometry:ricci-frames} (Ricci contraction);
+Remark~\ref{st:paracont-a:background}(A5) (chain rule and mixed partials);
+\eqref{sc:geometry:curvature-components} (curvature components);
+Definition~\ref{st:geometry:tensor-derivative} (tensor slots);
+Proposition~\ref{sc:geometry:algebraic-bianchi} (antisymmetry
+of $\overline{\mathcal R}$ in its last two slots);
+Theorem~\ref{sc:geometry:levi-civita} (Christoffel symbols of the
+ambient and induced connections).}
+\begin{proof}
+(a) In coordinates,
+\[
+ (\bar\nabla_a\bar\nabla_b\Xi)^\alpha=\partial_a\bigl(\partial_b\Xi^\alpha+\bar\Gamma^\alpha_{\mu\delta}\partial_b\Psi^\mu\Xi^\delta\bigr)+\bar\Gamma^\alpha_{\nu\varepsilon}\partial_a\Psi^\nu\bigl(\partial_b\Xi^\varepsilon+\bar\Gamma^\varepsilon_{\mu\delta}\partial_b\Psi^\mu\Xi^\delta\bigr).
+\]
+Write $(C_a)^\alpha{}_{\delta}
+=\bar\Gamma^\alpha_{\mu\delta}(\Psi)\partial_a\Psi^\mu$.
+Expanding the preceding display gives
+\[
+ \bar\nabla_a\bar\nabla_b\Xi
+ =\partial_{ab}\Xi+C_b\partial_a\Xi+C_a\partial_b\Xi
+    +(\partial_a C_b+C_a C_b)\Xi .
+\]
+The components of $\Xi$ and $\Psi$ are smooth on the open
+$P\subset\mathbb R^n$. Thus (A5) commutes their second partials
+in the two coordinate directions. In the difference with $a,b$
+interchanged only the last coefficient contributes.
+By the chain rule, the terms with
+$\bar\Gamma^\alpha_{\mu\delta}\partial_{ab}\Psi^\mu$ cancel.
+The remaining coefficient is
+\[
+ (\partial_\nu\bar\Gamma^\alpha_{\mu\delta}
+   -\partial_\mu\bar\Gamma^\alpha_{\nu\delta}
+   +\bar\Gamma^\alpha_{\nu\varepsilon}
+     \bar\Gamma^\varepsilon_{\mu\delta}
+   -\bar\Gamma^\alpha_{\mu\varepsilon}
+     \bar\Gamma^\varepsilon_{\nu\delta})
+       \partial_a\Psi^\nu\partial_b\Psi^\mu ,
+\]
+the curvature coefficient by \eqref{sc:geometry:curvature-components}.
+The second identity follows by commutation of $\partial_{ab}\Psi$
+and symmetry of $\bar\Gamma$ in its lower indices.
+For the tensor identity, the ordinary chain rule differentiates
+the coefficients $\mathcal T_{\delta_1\ldots\delta_h}(\Psi)$
+and each vector argument. By \eqref{sc:geometry:covariant-tensor},
+\[
+ \partial_\mu\mathcal T_{\delta_1\ldots\delta_h}
+ =(\bar\nabla_\mu\mathcal T)_{\delta_1\ldots\delta_h}
+    +\sum_{r=1}^h\bar\Gamma^\nu_{\mu\delta_r}
+                  \mathcal T_{\delta_1\ldots\nu\ldots\delta_h}.
+\]
+After multiplication by $\partial_a\Psi^\mu$ and the arguments,
+each summand combines with $\partial_a\Xi_r$ to give
+$\bar\nabla_a\Xi_r$ in slot $r$. This proves the last identity.
+The metric identity is its rank-two case since $\bar\nabla\bar g=0$
+by Theorem~\ref{sc:geometry:levi-civita}.
+
+(b) Use (a) with $P=U$, $\Psi=X$ and with the two coordinate
+fields of each metric pairing as its vector arguments. These
+fields are smooth because $X$ is smooth. The
+induced metric on the open $U$ is smooth and positive definite by
+Definition~\ref{st:fm023-1:slice}(iii), so
+Theorem~\ref{sc:geometry:levi-civita} gives its Christoffel
+symbols $\Gamma^c_{ab}$ in the chart $y$. By (a),
+$\partial_a\gamma_{bc}=\bar g(\bar\nabla_aX_b,X_c)+
+\bar g(X_b,\bar\nabla_aX_c)$. Add the formula with $a,b$
+interchanged and subtract the one with derivative in $c$.
+The terms involving $\bar\nabla_aX_c$ and $\bar\nabla_bX_c$
+cancel using $\bar\nabla_iX_j=\bar\nabla_jX_i$ from (a).
+Thus
+$\bar g(\bar\nabla_aX_b,X_c)=\frac12(\partial_a\gamma_{bc}
++\partial_b\gamma_{ac}-\partial_c\gamma_{ab})=\gamma_{cd}\Gamma^d_{ab}$,
+so the tangential part is
+$\Gamma^d_{ab}X_d=dX(D_{\partial_a}\partial_b)$.
+Differentiating $\bar g(N,X_b)=0$ and $\bar g(N,N)=1$ gives
+$\bar g(\bar\nabla_aX_b,N)=-\theta_{ab}$ and
+$\bar g(\bar\nabla_aN,N)=0$. Hence
+$\bar\nabla_aX_b=\Gamma^d_{ab}X_d-\theta_{ab}N$,
+$\bar\nabla_aN=\theta_a{}^bX_b$ and
+$\theta_{ab}=-\bar g(N,\bar\nabla_aX_b)=\theta_{ba}$.
+The general formulas result by multiplying the coordinate formulas
+by $u^a,w^b$ and adding $u^a(\partial_a w^b)X_b$ on both sides
+of the splitting for $w$. In the orthonormal frame,
+$q=\sum_{a,b}\theta_{ab}^2=\sum_{a,b}\theta_{ab}\theta_{ba}$
+by symmetry; the latter is the trace of the squared endomorphism.
+
+(c), (d) By (a), $\bar\nabla_a\bar\nabla_bX_c-\bar\nabla_b\bar\nabla_aX_c=\bar R(X_a,X_b)X_c$. By (b),
+\[
+ \bar\nabla_a\bar\nabla_bX_c=\bigl(\partial_a\Gamma^e_{bc}+\Gamma^d_{bc}\Gamma^e_{ad}-\theta_{bc}\theta_a{}^e\bigr)X_e-\bigl(\Gamma^d_{bc}\theta_{ad}+\partial_a\theta_{bc}\bigr)N .
+\]
+Antisymmetrizing, the tangential part is $dX(R^\gamma(\partial_a,\partial_b)\partial_c)-\theta_{bc}\theta_a{}^eX_e+\theta_{ac}\theta_b{}^eX_e$ (\eqref{sc:geometry:curvature-components} for $\gamma$), and the normal coefficient is $-\partial_a\theta_{bc}+\partial_b\theta_{ac}-\Gamma^d_{bc}\theta_{ad}+\Gamma^d_{ac}\theta_{bd}=-(D_a\theta)_{bc}+(D_b\theta)_{ac}$. Pairing with $X_d$:
+\[
+ \overline{\mathcal R}(X_a,X_b,X_d,X_c)=\mathcal R^\gamma(\partial_a,\partial_b,\partial_d,\partial_c)-\theta_{ad}\theta_{bc}+\theta_{ac}\theta_{bd},
+\]
+which is (c). Pairing with $N$: $\overline{\mathcal R}(X_a,X_b,N,X_c)=-(D_a\theta)_{bc}+(D_b\theta)_{ac}$, and antisymmetry in the last two slots (Proposition~\ref{sc:geometry:algebraic-bianchi}) gives (d) in coordinate and hence in frame components.
+
+(e) Contract (d) in the first and last tangent slots. The tensor
+$\theta$ is smooth on the open set $U$ with smooth metric $\gamma$,
+so Lemma~\ref{st:geometry:tensor-derivative-props}(2),(3)
+commutes $D$ with the trace there. This gives
+$D^i\theta_{ji}-D_jH=\sum_i\overline{\mathcal R}(e_i,e_j,e_i,N)$.
+With the frame $(e_1,e_2,N)$ of $\bar g$ along $X$,
+Lemma~\ref{st:geometry:ricci-frames} gives
+$\sum_i\overline{\mathcal R}(e_i,e_j,e_i,N)
+=\overline{\operatorname{Ric}}(e_j,N)-\overline{\mathcal R}(N,e_j,N,N)
+=\overline{\operatorname{Ric}}(e_j,N)$.
+Use symmetry of $\theta$ in the first term.
+\end{proof}
+
+\begin{lemma}[Graph identities]
+\label{st:paracont-a:graph-identities}
+Take $\bar g,k,\lambda,\Lambda$, the nonempty strip $I$, and
+$f\in C^\infty(I\times\mathbb R^2)$ as in
+Definition~\ref{st:paracont-a:graphs}. On $I\times\mathbb R^2$:
+\begin{enumerate}
+\item[(a)] $\bar g(N,X_i)=0$, $\bar g(N,N)=1$, and $w=\bar g(N,Z)=W^{-1}=v^{-1}>0$;
+\item[(b)] $\partial_sX=f_sZ$, $V=f_s/W$, and $T=V(WZ-N)$;
+\item[(c)] $\theta_{ij}=-W^{-1}(f_{ij}+C_{ij})=\theta_{ji}$ and $H=-W^{-1}\gamma^{ij}(f_{ij}+C_{ij})$;
+\item[(d)] at each point, \eqref{sc:paracont:normal-speed} holds if and only if
+\[
+ f_s=\gamma^{ij}f_{ij}+\gamma^{ij}C_{ij}+W\bigl(1+k(N,N)\bigr),
+\]
+the pointwise formula in \eqref{sc:parabolic:geometric-equation}
+with $t=s$. With $a:=f_s/W$ as a scalar on the strip it is
+equivalent to $H-k(N,N)=1-a$;
+\item[(e)] for real $B\ge0$, if $|D_yf|\le B$ on $I\times\mathbb R^2$, then $v_-\le v\le V_*$ and $\lambda|\xi|^2\le\gamma_{ij}\xi^i\xi^j\le\Lambda(1+B^2)|\xi|^2$ for $\xi\in\mathbb R^2$.
+\end{enumerate}
+\end{lemma}
+\uses{Definitions~\ref{st:paracont-a:graphs}(i) and
+\ref{st:parabolic:graph-setting}(iii) (graph quantities);
+Lemma~\ref{st:paracont-a:gauss-codazzi}(a) (metric
+compatibility); Remark~\ref{st:paracont-a:background}(A5),(A6)
+(mixed partials, Cauchy--Schwarz and symmetric matrices);
+\eqref{st:paracont-a:ellipticity}
+(ambient comparison); \eqref{sc:parabolic:geometric-equation}
+(the pointwise formula with $t=s$).}
+\begin{proof}
+(a) Each $X_i$ projects to the $i$th coordinate vector, so
+$dX$ has rank two. Since $\nu_3=1$ and $\bar g^{-1}$ is positive
+definite, $W>0$. Now $\bar g(N,\xi)=W^{-1}\bar g_{\alpha\gamma}\bar g^{\alpha\beta}\nu_\beta\xi^\gamma=W^{-1}\nu_\gamma\xi^\gamma$ for $\xi\in\mathbb R^3$. Hence $\bar g(N,X_i)=W^{-1}(-f_i+f_i)=0$, $\bar g(N,N)=W^{-2}\bar g^{\beta\delta}\nu_\beta\nu_\delta=1$, $\bar g(N,Z)=W^{-1}\nu_3=W^{-1}$. Inverse metric entries
+are smooth by the adjugate formula and positive determinant.
+Together with $W>0$ this gives smoothness of $N$ on each slice.
+The same formulas in terms of graph jets give continuous
+time-space jets at $s_0$.
+
+(b) $\partial_sX=(0,0,f_s)=f_sZ$; $V=f_s\bar g(Z,N)=f_s/W$ by (a); $T=f_sZ-VN=VWZ-VN$.
+
+(c) On each slice, including $s_0$, take the smooth map
+$X(s,\cdot)$ on the open plane with the smooth fields $N,X_j$
+in Lemma~\ref{st:paracont-a:gauss-codazzi}(a).
+Differentiating $\bar g(N,X_j)=0$ gives
+\[
+ \theta_{ij}=-\bar g(N,\bar\nabla_iX_j),\qquad
+ \bar\nabla_iX_j=f_{ij}Z+
+    \bar\Gamma^\alpha_{\beta\delta}X_i^\beta X_j^\delta\partial_\alpha .
+\]
+By (a) and $\nu_\alpha Z^\alpha=1$ this gives
+$\theta_{ij}=-W^{-1}(f_{ij}+C_{ij})$. The spatial second
+partials commute by (A5) on the smooth slice, and the symmetry
+of the lower Christoffel indices gives $C_{ij}=C_{ji}$.
+Contract with $\gamma^{ij}$ for $H$.
+
+(d) By (b), (c) and $F=1+k(N,N)$,
+\[
+ W(V-F+H)=f_s-W(1+k(N,N))-\gamma^{ij}(f_{ij}+C_{ij}).
+\]
+Since $W>0$, the left side vanishes exactly when $V=F-H$.
+The vanishing right side is the displayed pointwise graph equation
+under the identification in Definition~\ref{st:paracont-a:graphs}(i).
+Substituting $a=V$ proves the last equality. The phase assertion
+in Proposition~\ref{sc:parabolic:geometric-reduction}(a) applies
+on an open subinterval of positive $f_s$ for data of radius $R_0$.
+There the restricted $f$ is smooth, so it has the required continuous
+second spatial derivatives, and the lapse is the transport of $a$
+given in Definition~\ref{st:parabolic:graph-setting}(iii).
+
+(e) In the orthonormal eigenbasis of (A6) for the real symmetric
+matrix $\bar g$, its eigenvalues lie in $[\lambda,\Lambda]$
+by \eqref{st:paracont-a:ellipticity} on the unit eigenvectors,
+and inversion gives eigenvalues in $[\Lambda^{-1},\lambda^{-1}]$.
+Consequently $W^2=\bar g^{\alpha\beta}\nu_\alpha\nu_\beta\in[\Lambda^{-1}|\nu|^2,\lambda^{-1}|\nu|^2]$ by \eqref{st:paracont-a:ellipticity}, and $|\nu|^2=1+|D_yf|^2\in[1,1+B^2]$. For $\xi\in\mathbb R^2$, $\gamma_{ij}\xi^i\xi^j=\bar g(\xi^iX_i,\xi^iX_i)$ and $|\xi^iX_i|^2=|\xi|^2+(\xi^if_i)^2\in[|\xi|^2,(1+B^2)|\xi|^2]$.
+\end{proof}

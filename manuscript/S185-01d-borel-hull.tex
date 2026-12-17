@@ -1,0 +1,502 @@
+\begin{lemma}[Borel representative and null hull]
+\label{st:xb-185:borel-hull}
+Let $(Y,\mathcal B)$ be the Borel measurable space of a topological
+space and $\mu$ a measure on $\mathcal B$. For every subset $A$ of $Y$
+measurable for the completion of $\mu$, there are $B,N\in\mathcal B$
+with $A\mathbin{\triangle}B\subseteq N$ and $\mu(N)=0$.
+\end{lemma}
+\uses{\mathlib{MeasureTheory.Measure.completion} (completed measure);
+\newline\mathlib{MeasureTheory.NullMeasurableSet.exists_measurable_superset_ae_eq}
+(Borel representative);
+\newline\mathlib{MeasureTheory.measure_symmDiff_eq_zero_iff}
+(measure of the symmetric difference);
+\newline\mathlib{MeasureTheory.exists_measurable_superset_of_null}
+(Borel null hull).}
+\begin{proof}
+The measurable sets of \mathlib{MeasureTheory.Measure.completion}
+are the $\mu$-null-measurable sets for the original measurable
+space. Thus the hypothesis on $A$ gives the input for
+\newline\mathlib{MeasureTheory.NullMeasurableSet.exists_measurable_superset_ae_eq}.
+With the original $\mathcal B$ and $\mu$, choose its measurable
+set $B\supseteq A$ with $B=_{\mu\text{-a.e.}} A$. Its measurability
+in $\mathcal B$ is the Borel property. By
+\mathlib{MeasureTheory.measure_symmDiff_eq_zero_iff},
+$\mu(A\mathbin{\triangle}B)=0$ using symmetry of a.e.\ equality.
+Apply \mathlib{MeasureTheory.exists_measurable_superset_of_null}
+to this null set with the original $\mu$. It gives a Borel $N$
+containing $A\mathbin{\triangle}B$ with $\mu(N)=0$.
+\end{proof}
+
+\begin{lemma}[Norm of a real metric covector]
+\label{st:xb-185:covector-norm}
+Let $(P,g)$ be a finite-dimensional real inner product space,
+$U\in P$ and $\alpha:P\to\mathbb R$ the function $g(U,\cdot)$.
+Then $\alpha$ is continuous linear and
+\[
+ \|\alpha\|_{\mathrm{op}}
+ = \sup_{\substack{W\in P\\W\ne0}}\frac{|\alpha(W)|}{|W|_g}
+ = |U|_g .
+\]
+The supremum is in the nonnegative reals, with empty supremum zero.
+\end{lemma}
+\uses{\mathlib{FiniteDimensional.complete} (completeness);
+\mathlib{InnerProductSpace.toDual} (Riesz isometry);
+\mathlib{InnerProductSpace.toDual_apply_apply} (evaluation);
+\mathlib{LinearIsometryEquiv.norm_map} (norm identity);
+\mathlib{ContinuousLinearMap.ratio_le_opNorm} (upper bound).}
+\begin{proof}
+By \mathlib{FiniteDimensional.complete}, $P$ is complete since
+the field is $\mathbb R$ and $P$ is a finite-dimensional normed
+space with its norm topology. Use \mathlib{InnerProductSpace.toDual}
+over $\mathbb R$ on $P$. The image of $U$ is continuous linear
+and its value at $W$ equals $g(U,W)$ by
+\newline\mathlib{InnerProductSpace.toDual_apply_apply}.
+Thus $\alpha$ is this image.
+By \mathlib{LinearIsometryEquiv.norm_map},
+$\|\alpha\|_{\mathrm{op}}=|U|_g$.
+
+For every $W\ne0$ the denominator is positive and
+$|\alpha(W)|/|W|_g\le\|\alpha\|_{\mathrm{op}}$ by
+\newline\mathlib{ContinuousLinearMap.ratio_le_opNorm}, so the ratio is at most
+$|U|_g$. If $U=0$, this bound is zero, so the supremum is zero
+also when there are no such $W$. If $U\ne0$, take $W=U$ to get
+\[
+ \frac{|\alpha(U)|}{|U|_g}
+   =\frac{|g(U,U)|}{|U|_g}=\frac{|U|_g^2}{|U|_g}=|U|_g.
+\]
+This gives the lower bound for the supremum.
+\end{proof}
+
+\begin{lemma}[Integration along an affine segment]
+\label{st:xb-185:segment}
+Let $d\ge0$, $y,N\in\mathbb R^d$, $t\in\mathbb R$, and $X$ be
+a finite-dimensional real normed space. Let $O\subseteq
+\mathbb R\times\mathbb R^d$ be open and contain $(s,y+sN)$ for
+every $s\in[\min(0,t),\max(0,t)]$. Let $F:\mathbb R\times\mathbb R^d\to X$
+have a Fr\'echet derivative $DF$ at every point of $O$, with $DF$
+continuous there in operator norm. On the segment use
+$(\partial_s+N\cdot\nabla)F=DF[(1,N)]$.
+Then this derivative along the segment is interval integrable, and
+\[
+ F(t,y+tN)-F(0,y)
+   =\int_0^t(\partial_s+N\cdot\nabla)F(s,y+sN)\,ds ,
+\]
+with the oriented Lebesgue interval integral.
+\end{lemma}
+\uses{\mathlib{FiniteDimensional.complete} (complete target);
+\mathlib{ContinuousLinearMap.hasDerivAt} and
+\mathlib{HasDerivAt.const_add} (affine derivative);
+\mathlib{HasFDerivAt.comp_hasDerivAt} (chain rule);
+\mathlib{ContinuousLinearMap.le_opNorm} (evaluation bound);
+\mathlib{ContinuousOn.intervalIntegrable} (Lebesgue interval integrability);
+\newline\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt}
+(oriented interval FTC).}
+\begin{proof}
+Put $v=(1,N)$, $c(s)=(0,y)+sv$, and $K=[\min(0,t),\max(0,t)]$.
+The map $r\mapsto rv$ is linear and continuous, with norm bound
+$|r|\|v\|$. By \mathlib{ContinuousLinearMap.hasDerivAt} its
+derivative is $1v=v$. By \mathlib{HasDerivAt.const_add} the
+derivative of $c$ is $v$ at every $s$. In particular $c$ is continuous.
+For $s\in K$, $F$ has Fr\'echet derivative at $c(s)\in O$,
+so \mathlib{HasFDerivAt.comp_hasDerivAt} gives the derivative
+$D(s)=DF(c(s))[v]$ of $F\circ c$ at $s$.
+Use any values for $D$ outside $c^{-1}(O)$, say zero. For
+$s,s_0\in K$, the operator norm bound gives
+\[
+ \|D(s)-D(s_0)\|
+ \le \|DF(c(s))-DF(c(s_0))\|_{\mathrm{op}}\,\|v\|.
+\]
+Continuity of $DF$ on $O$ and of $c$ gives continuity of $D$ on $K$,
+so \mathlib{ContinuousOn.intervalIntegrable} for locally finite
+Lebesgue measure applies for the endpoints $0,t$. The target
+is complete by \mathlib{FiniteDimensional.complete} over
+$\mathbb R$. Use
+\newline\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt}
+with $F\circ c$ and $D$, using the derivative on all of $K$ and the
+interval integrability just proved. Its conclusion is
+$\int_0^t D(s)\,ds=F(c(t))-F(c(0))$, including $t=0$ and $t<0$.
+\end{proof}
+
+\begin{lemma}[Joint representatives of integrable sections]
+\label{st:fm185-1:sections}
+Let $(S,\nu)$ and $(Y,\mu)$ be $\sigma$-finite measure spaces and let
+$E$ be a finite-dimensional real or complex Hilbert space. Every
+$U\in L^1(S;L^2(Y;E))$ has a jointly measurable representative.
+If $L^2(Y;\mathbb R)$ is separable, every jointly measurable
+$u:S\times Y\to E$ gives a strongly measurable map
+$s\mapsto[u(s,\cdot)]\in L^2(Y;E)$, setting the value to zero on
+the sections of infinite square integral. The separability hypothesis
+holds when $Y$ is a Borel subset of a second-countable smooth manifold
+with restricted smooth volume, or the completion of that measure.
+\end{lemma}
+\uses{Lemma~\ref{st:fourier:product-L2} (section measurability and
+representatives for separable slice spaces);
+\newline\mathlib{MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt}
+(simple approximation);
+\newline\mathlib{Mathlib.MeasureTheory.Measure.SeparableMeasure} (separability
+for countably generated $\sigma$-finite measure spaces and their
+completions);
+\newline\mathlib{Mathlib.MeasureTheory.Measure.Prod} (Tonelli);
+\newline\mathlib{Mathlib.MeasureTheory.Integral.MeanInequalities} (H\"older).}
+\begin{proof}
+If $L^2(Y;\mathbb R)$ is separable, use
+Lemma~\ref{st:fourier:product-L2} with first factor $(S,\nu)$,
+second factor $(Y,\mu)$ and the separable Hilbert space $E$.
+Both measures are $\sigma$-finite. A representative of the given
+$L^1(S;L^2(Y;E))$ class is a.e.\ strongly measurable, so the lemma
+gives its jointly measurable representative. In the other direction
+the lemma gives the stated strongly measurable section map, with
+value zero when the squared section norm is infinite.
+
+For joint representatives without a separability hypothesis on
+$L^2(Y;\mathbb R)$, argue directly as follows.
+Choose integrable simple $U_j$ with
+$\|U_j-U\|_{L^1(S;L^2(Y;E))}\le 2^{-j}$ using simple-function
+approximation. Choose measurable representatives for their countably
+many values. This makes each $U_j$ jointly measurable and gives
+$\sum_j\|U_{j+1}-U_j\|_{L^1(S;L^2(Y;E))}<\infty$ by the triangle
+inequality. For every set $Y_0$ of a countable finite-measure cover
+of $Y$, Tonelli and H\"older give
+\[
+ \int_{S\times Y_0}\sum_j |U_{j+1}-U_j|
+ \le \mu(Y_0)^{1/2}\sum_j\|U_{j+1}-U_j\|_{L^1(S;L^2(Y;E))}.
+\]
+The right side is finite. Thus the series of differences is absolutely
+summable off a product null set. Its sum plus $U_1$, set to zero
+on the measurable set of failure, is jointly measurable since it is
+a pointwise limit on the measurable convergence set. Tonelli applied
+to the error norms also gives $\sum_j\|U_j(s)-U(s)\|_{L^2(Y;E)}<\infty$
+for almost every $s$. For such $s$ where the pointwise limit holds a.e.\ in $y$,
+choose a measurable representative $v_s$ of $U(s)$.
+The convergence and the lower bound on integrals of pointwise
+lower limits give
+\[
+ \int_Y |u(s,y)-v_s(y)|^2\,d\mu(y)
+ \le \liminf_j\|U_j(s)-U(s)\|_{L^2(Y;E)}^2=0.
+\]
+Here Fatou is \mathlib{MeasureTheory.lintegral_liminf_le}.
+This identifies the section for a.e.\ $s$. For the separability
+assertion, the Borel sets of the manifold are generated by a countable
+basis, whose intersections with
+$Y$ generate its Borel sets. A countable cover by relatively compact
+charts of finite volume gives a $\sigma$-finite restricted measure.
+The separability result cited from mathlib gives a countable
+measure-dense family of Borel sets. Every completed-measurable set
+of finite measure agrees with a Borel set modulo null sets, so the
+same family is measure-dense in the completion. For each measure the
+second-countability result for $L^p$ applies with $p=2$ and
+$E=\mathbb R$, giving separability.
+\end{proof}
+
+\begin{lemma}[Euclidean Fourier core and normalization]
+\label{st:fm185-1:fourier-core}
+For Lebesgue measure on $\mathbb R^3$, smooth compact functions supported
+away from zero are dense in $L^2$. If measurable $p_j:\mathbb R^3\to[0,1]$
+tend to one almost everywhere, then $p_j f\to f$ in $L^2$ for every
+$f\in L^2$. If $a\in C_c^\infty(\mathbb R^3;\mathbb C)$, then
+$b(x)=\int e^{-ix\cdot k}a(k)\,dk$ is continuous and
+$\|b\|_2=(2\pi)^{3/2}\|a\|_2$. The volume density in round spherical
+coordinates about $e_3$ off the polar axis and seam is
+$r^2\sin\theta\,dr\,d\theta\,d\varphi$.
+\end{lemma}
+\uses{Lemma~\ref{sc:fourier:density} (a) (smooth compact density);
+Lemma~\ref{st:fourier:integral-plancherel} (unitary Fourier integral);
+Proposition~\ref{sc:coarea:polar} (spherical substitution);
+\mathlib{Mathlib.Analysis.SpecialFunctions.SmoothTransition} (smooth
+scalar cutoff);
+\mathlib{Mathlib.MeasureTheory.Integral.DominatedConvergence} (norm
+convergence);
+\mathlib{Mathlib.MeasureTheory.Measure.Haar.NormedSpace} (dilation).}
+\begin{proof}
+Let $\rho$ be the smooth transition with range $[0,1]$, zero for
+arguments at most zero and one for arguments at least one.
+For any smooth compact $a$, set
+$a_j(k)=a(k)\rho(j^2|k|^2-1)$ for integers $j\ge1$. These smooth
+functions have compact support disjoint from $|k|<1/j$ and converge to
+$a$ at every $k\ne0$. Dominated convergence with majorant $|a|^2$
+gives $\|a_j-a\|_2\to0$. Apply Lemma~\ref{sc:fourier:density} (a)
+with $d=3$, $p=2$ and $E=\mathbb C$ to choose a smooth compact
+approximation within half the given $L^2$ error. Choose $j$ so that
+the cutoff error is at most the other half and use the triangle
+inequality. For any $f\in L^2$ and the stated multipliers,
+the squared error $|(1-p_j)f|^2$ tends to zero almost everywhere and
+is bounded by $|f|^2$, so its integral tends to zero.
+
+With $a\in C_c^\infty$, compact support and boundedness give
+$a\in L^1\cap L^2$. Apply Lemma~\ref{st:fourier:integral-plancherel}
+in dimension three to $T_-a$. Then
+$b(x)=T_-a(x/(2\pi))$ is continuous, and dilation by the positive
+scalar $(2\pi)^{-1}$ in three dimensions gives
+$\|b\|_2^2=(2\pi)^3\|T_-a\|_2^2=(2\pi)^3\|a\|_2^2$.
+For the spherical formula apply Proposition~\ref{sc:coarea:polar}
+to a nonnegative Borel integrand. It gives the radial factor $r^2$
+and uses the area of the induced sphere metric. In the coordinate map
+$\omega=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$,
+with $0<\theta<\pi$ and $0<\varphi<2\pi$, differentiating gives
+$|\partial_\theta\omega|^2=1$,
+$|\partial_\varphi\omega|^2=\sin^2\theta$ and
+$\partial_\theta\omega\cdot\partial_\varphi\omega=0$.
+The square root of the metric determinant is thus $\sin\theta$.
+The omitted parts lie in a Euclidean plane and have Lebesgue measure
+zero, by Tonelli along its normal.
+\end{proof}
+
+\begin{definition}[Phase families and represented scalar fields]
+\label{st:cartan-wave:represented}
+Fix a reference slab of Definition~\ref{st:cartan-wave:slab} and a real
+$C_0\ge1$. Use induced round area $d\omega$ on $\mathbb S^2$ and
+Lebesgue measure $d\xi$ on $\mathbb R^3$.
+\begin{enumerate}
+\item A phase family with bound $C_0$ consists of a $\sigma$-finite
+measure space $(\Gamma,\nu)$, measurable functions
+$s_\gamma\in J$, $\varepsilon_\gamma\in\{1,-1\}$, a fixed interval
+$I\subseteq J$ (allowing the empty interval and singletons), and real phases $u_{\gamma,\omega}$ on the cuts
+\[
+ J_\gamma=I\cap\{s\in J:\varepsilon_\gamma(s-s_\gamma)\ge0\},
+ \qquad \mathcal M_\gamma=s^{-1}(J_\gamma).
+\]
+The phases are jointly measurable in $(\gamma,\omega,x)$ on the
+cuts, smooth in $x$ on $s^{-1}(J_\gamma^\circ)$, and their four frame
+derivatives are jointly measurable there. Here $J_\gamma^\circ$
+denotes the real interior. On this interior require
+\[
+ \mathrm d_{\mathcal M}u_{\gamma,\omega}
+      =b_{\gamma,\omega}^{-1}L_{\gamma,\omega}^\flat,
+ \quad C_0^{-1}\le b_{\gamma,\omega}\le C_0,\quad
+ \mathbf g(L_{\gamma,\omega},T)=-1,\quad
+ \mathbf g(L_{\gamma,\omega},L_{\gamma,\omega})=0 .
+\]
+These determine $b=(-Tu)^{-1}$ and $L=b\,\operatorname{grad}_{\mathbf g}u$.
+The face at level $v\in\mathbb R$ is
+$H_{\gamma,\omega,v}=\{x\in\mathcal M_\gamma:u_{\gamma,\omega}(x)=v\}$.
+Give it the Borel measure $d\mu_H=n\,ds\,dA$, using the induced
+Riemannian area $dA$ on slice sections at $s\in J_\gamma^\circ$.
+Extend the face measure by zero to the endpoints. Integrands using
+the frame derivatives or $L$ on the complement of the cut interior
+are assigned value zero there. This includes empty and singleton cuts.
+For nonnegative Borel $h$ the cut disintegration is
+\begin{equation}
+ \int_{\mathcal M_\gamma}h\,d\mathcal M
+ =\int_{\mathbb R}\int_{H_{\gamma,\omega,v}} h\,b_{\gamma,\omega}
+                             \,d\mu_H\,dv .
+ \label{st:cartan-wave:coarea}
+\end{equation}
+\item The radial profile $\mathcal P[f,\omega](v)$ of a coefficient
+$\lambda^2 f\in L^2(\mathbb R^3,d\xi;\mathbb C)$, $\lambda=|\xi|$,
+is defined as follows. Choose a Borel representative of the
+coefficient class, divide it by $\lambda^2$ for $\lambda>0$, and set
+$f(0)=0$. Take the one-dimensional inverse unitary Fourier transform of
+$1_{(0,\infty)}(\lambda)\lambda^3 f(\lambda\omega)$ for almost every
+$\omega$, then evaluate at $v/(2\pi)$ to obtain the joint
+$L^2(d\omega\,dv)$ profile class of Lemma~\ref{st:cartan-wave:plancherel}.
+The radial input is zero for $\lambda\le0$. Use the Borel product
+$\sigma$-algebra for representatives in $(\omega,v)$. When that
+radial input is in $L^1(d\lambda)\cap L^2(d\lambda)$ the class in $v$
+has the continuous representative
+$\int_0^\infty e^{\mathrm i\lambda v} f(\lambda\omega)\lambda^3\,d\lambda$.
+\item Let $I_*\subseteq J$ be an interval with $I\subseteq I_*$.
+A smooth real scalar field $\phi$ has a representation on $I_*$ if it
+is supplied with a phase family as above and an a.e. strongly
+measurable map $\gamma\mapsto\lambda^2 f_\gamma$ into
+$L^2(\mathbb R^3,d\xi;\mathbb C)$ with finite
+\[
+ \mathcal H(\phi)=\int_\Gamma\|\lambda^2 f_\gamma\|_{L^2(d\xi)}
+                                               \,d\nu(\gamma).
+\]
+Here $\mathcal H(\phi)$ refers to the supplied representation.
+For every $a\in\{0,1,2,3\}$ and compact $D\subseteq\mathcal M$ the
+extended-by-zero integrand below must be Bochner integrable as a map
+from $(\Gamma\times\mathbb S^2,\nu\otimes d\omega)$ into
+$L^2(D,d\mathcal M;\mathbb C)$, with the equality in $L^2(D)$:
+\begin{equation}
+ 1_{I_*}(s)e_a\phi
+  =\operatorname{Re}\int_\Gamma\int_{\mathbb S^2}
+       1_{J_\gamma}(s)\, \mathrm i(e_au_{\gamma,\omega})\,
+       \mathcal P[f_\gamma,\omega](u_{\gamma,\omega})
+                               \,d\omega\,d\nu(\gamma).
+ \label{st:cartan-wave:atom-derivative}
+\end{equation}
+A representation on the slab means $I_*=J$. The equality concerns
+the derivative of $\phi$ with a time multiplier.
+\end{enumerate}
+\end{definition}
+\uses{Definition~\ref{st:cartan-wave:slab} (zero-shift coordinates);
+Proposition~\ref{st:coarea:temporal-density} (volume on compacts and
+null time slices);
+Definition~\ref{st:coarea:null-setting} (zero-shift coordinates);
+Proposition~\ref{sc:coarea:null-measures} (ii), (iii) (face measures
+and disintegration); Proposition~\ref{sc:coarea:polar} (sphere area);
+Lemma~\ref{st:cartan-wave:plancherel}
+(radial transform);
+Remark~\ref{st:a20-cartan-masks:background} (1)--(3), (6), (9)
+(Tonelli, Bochner integrals, representatives, compact bounds
+and completeness);
+\newline\mathlib{ContinuousLinearMap.integrable_comp} (integrable images)
+and \newline\mathlib{MeasureTheory.lintegral_eq_zero_iff} (null sections).}
+\begin{proof}
+\textbf{1. The cut measure.}
+Fix $\gamma,\omega$ and abbreviate $u=u_{\gamma,\omega}$,
+$b=b_{\gamma,\omega}$, $L=L_{\gamma,\omega}$. If $J_\gamma^\circ$
+is nonempty, use the reference product map restricted to
+$J_\gamma^\circ\times\Sigma_{s_-}$. Its metric is
+$-n^2\,ds^2+g(s)$ with $n>0$ smooth, so this is (Z) of
+Definition~\ref{st:coarea:null-setting} with interval $J_\gamma^\circ$
+and time coordinate $t=s$. The smooth function $u$ there has, for
+each tangent vector $X$ of a fixed time slice,
+\[
+ g(s)(b^{-1}(L-T),X)
+     =b^{-1}\mathbf g(L,X)=\mathrm d_{\mathcal M}u(X).
+\]
+Here $L-T$ is tangent since $\mathbf g(L-T,T)=-1+1=0$,
+and its squared norm is $0+2-1=1$. Thus the slice gradient
+in (O) is $b^{-1}(L-T)$ and has length $b^{-1}>0$.
+The screen at time $\tau$ and level $v$ is the regular level of
+$u|_{\Sigma_\tau}$ and its induced area is $dA$. Only the length
+and levels in (O) enter the disintegration. In our convention
+$Tu=-b^{-1}$ and we do not use (O$'$).
+Apply Proposition~\ref{sc:coarea:null-measures} (ii), (iii) in this
+product with its optical-level variable equal to $v$. Its $d\nu_L$
+is $n\,ds\,dA$, and its spacetime row gives the cut identity for
+$h$ restricted to the open product, with Borel inner integral in $v$.
+The omitted times form a set of at most two points. Apply
+Proposition~\ref{st:coarea:temporal-density} on the reference temporal
+slab to the indicator of their preimage. Its slice integral with lapse
+is supported on this Lebesgue null set, so the preimage has zero
+spacetime volume. The extension of
+the face measure assigns zero to their contribution as well.
+When $J_\gamma^\circ$ is empty, the cut is empty or a single time
+slice, so the two measures in the identity give zero.
+
+\textbf{2. Joint profiles.}
+Use the product measurable structures. The label measure is
+$\sigma$-finite by assumption, the induced sphere area is $4\pi$
+by Proposition~\ref{sc:coarea:polar}, and $dv$ is $\sigma$-finite
+by the bounded interval cover. Their products are $\sigma$-finite
+by taking products of the finite-measure covers. All these measures
+are s-finite by disjointifying the covers and summing the restrictions.
+Write $\eta=\nu\otimes d\omega$.
+
+The coefficient map is Bochner integrable by a.e.\ strong measurability
+and finiteness of $\mathcal H(\phi)$. The transform of
+Lemma~\ref{st:cartan-wave:plancherel} is linear with norm bound
+$\sqrt{2\pi}$ on the coefficient classes of (2). Thus
+\mathlib{ContinuousLinearMap.integrable_comp} gives an element of
+$L^1(\Gamma;L^2(\mathbb S^2\times\mathbb R,d\omega\,dv;\mathbb C))$.
+Apply item (3) of Remark~\ref{st:a20-cartan-masks:background} with
+these two $\sigma$-finite spaces and component space $\mathbb C$.
+It gives a jointly measurable $P(\gamma,\omega,v)$ representing
+the transformed class for a.e.\ $\gamma$. For each such $\gamma$
+its $(\omega,v)$ section is Borel. It agrees a.e.\ with a Borel
+representative from the radial lemma, hence represents the indicated
+radial class for a.e.\ $\omega$. Indeed item (1) applied to their
+Borel disagreement indicator integrates first in $v$, giving a
+nonnegative measurable section integral of integral zero, thus zero
+a.e.\ by \mathlib{MeasureTheory.lintegral_eq_zero_iff}.
+
+\textbf{3. Pullback and local integrals.}
+The time and sign maps are measurable and
+$J_\gamma^\circ=I^\circ\cap\{s:\varepsilon_\gamma(s-s_\gamma)>0\}$.
+Thus the cut and its interior are measurable in $(\gamma,x)$.
+On the latter, composition of $P$ with
+$(\gamma,\omega,x)\mapsto(\gamma,\omega,u_{\gamma,\omega}(x))$
+is measurable by the joint phase assumption. For two choices $P,P'$
+the same disagreement argument gives equality for a.e.\ $v$ for
+a.e.\ $\omega$ for a.e.\ $\gamma$. More precisely
+\[
+ \delta(\gamma,\omega)=\int_{\mathbb R}
+               1_{\{P\ne P'\}}(\gamma,\omega,v)\,dv
+\]
+is measurable by item (1) for the nonnegative product measurable
+indicator and s-finite $dv$. Tonelli in item (1) for $\delta$ and
+$\nu,d\omega$ gives $\int\delta\,d\eta=0$, so $\delta=0$ $\eta$-a.e.
+For each such pair the disagreement set of levels is Borel and null.
+Apply \eqref{st:cartan-wave:coarea} to the Borel indicator of its
+preimage in the cut. The level integral vanishes since its integrand
+is supported on that null set. Hence the pullbacks agree spacetime
+a.e.\ for $\eta$-a.e.\ pair, also after multiplication by the frame
+derivatives and extension by zero.
+
+Fix $a$ and compact $D$. This is a Borel subset of the second-countable
+slab, with finite restricted smooth volume by the slab density formula.
+The smooth $e_a\phi$ is bounded there by item (6) applied to its
+magnitude, so the left side of \eqref{st:cartan-wave:atom-derivative}
+is in $L^2(D)$. The extended integrand on the right is jointly
+measurable by the derivative assumption and the preceding composition.
+Item (3) with parameter measure $\eta$ and component space $\mathbb C$
+gives a strongly measurable $L^2(D;\mathbb C)$ section map, since
+scalar real $L^2(D)$ is separable by that item. Use zero at sections
+of infinite square integral. Condition (3) requires that these sections
+are $\eta$-null and that the section norm is integrable. The preceding
+a.e.\ equality makes both this condition and the identity independent
+of the choice of joint profile.
+
+Both real and complex scalar $L^2(D)$ are Banach by item (9), viewing
+the latter over $\mathbb R$. With the two s-finite factors of $\eta$
+and the required product integrability, item (2) gives integrable
+angular sections for a.e.\ $\gamma$, an integrable inner integral
+map, and equality of the displayed iterated integral with the product
+integral. On exceptional labels use zero for the inner integral.
+The real-part map to real $L^2(D)$ is real-linear with norm at most
+one by $|\operatorname{Re}z|\le |z|$. Its image of the integrand is
+integrable by \mathlib{ContinuousLinearMap.integrable_comp}, and item
+(2) commutes this map with the product integral.
+\end{proof}
+
+\begin{lemma}[Exact Cartan decomposition]\label{st:cartan-wave:decomposition}
+Fix a reference slab with a potential $B$ of
+Definition~\ref{st:cartan-wave:slab} (1)--(3), (5). For $1\le i\le3$
+set $\widetilde A_i=(\operatorname{curl}B)_i$, $\mathcal E_i=E_i$, and
+put $\widetilde A_0=0$, $\mathcal E_0=A_0$. For $a,b\in\{0,1,2,3\}$
+define the real matrix $Z^{\rm mat}_{ab}$ by
+\begin{equation}
+ Z^{\rm mat}_{ab}
+ =e_a\mathcal E_b-e_b\mathcal E_a
+                     -C_{ab}{}^e A_e+[A_a,A_b],
+ \label{repair:cartan-wave:reconstruction-error}
+\end{equation}
+where $[X,Y]=XY-YX$ and the index $e$ is summed from $0$ to $3$.
+Then $A_a=\widetilde A_a+\mathcal E_a$ and
+\[
+ F_{ab}=e_a\widetilde A_b-e_b\widetilde A_a+Z^{\rm mat}_{ab}.
+\]
+In particular $Z_{abcd}:=\mathsf m_{c\kappa}
+(Z^{\rm mat}_{ab})^\kappa{}_d$ is in $\mathcal T_2(\mathbb R)$
+at every point.
+\end{lemma}
+\uses{Lemma~\ref{st:connection:cartan-lemma} (matrix curvature);
+Definitions~\ref{st:connection:setting} and~\ref{st:connection:connection}
+(clock and frame data);
+Definition~\ref{st:cartan-wave:slab} (potential and Weyl curvature).}
+\begin{proof}
+For $a=0$ the splitting is $A_0=0+A_0$. For $a=i$ it is
+$A_i=(\operatorname{curl}B)_i+E_i$ by definition of $E_i$.
+With clock $t=s$, the embedded slices including the time faces, the
+maximality condition, and the smooth adapted frame verified in
+Definition~\ref{st:cartan-wave:slab} give a setting of
+Definition~\ref{st:connection:setting}. Its connection one-form is
+$A_\bullet$ from the slab because it has the defining frame derivative
+of Definition~\ref{st:connection:connection}. Apply
+Lemma~\ref{st:connection:cartan-lemma} to the smooth vector fields
+$X=e_a$, $Y=e_b$. The matrix $F(e_a,e_b)$ is $F_{ab}$, since both
+are the matrix of the curvature endomorphism in that frame. The
+bracket term uses the full one-form:
+\[
+ A_{[e_a,e_b]}=A_\bullet(C_{ab}{}^e e_e)=C_{ab}{}^e A_e .
+\]
+The directional derivatives of the matrix coefficients are entrywise
+spacetime derivatives $e_a(A_b)=\mathrm d_{\mathcal M}A_b(e_a)$.
+The Cartan identity therefore gives
+\[
+ F_{ab}=e_a(\widetilde A_b+\mathcal E_b)
+       -e_b(\widetilde A_a+\mathcal E_a)
+       -C_{ab}{}^e A_e+[A_a,A_b].
+\]
+Linearity of the derivatives gives the desired splitting. In particular
+$Z^{\rm mat}_{ab}$ is first-pair skew, because $F_{ab}$ and the displayed
+difference of derivatives are first-pair skew. Moreover,
+$\mathsf m\widetilde A_b$ is a linear combination of derivatives of the
+skew matrices $\mathsf m B_\ell$, with constant coefficients, or zero
+when $b=0$. Its derivatives are skew, since differentiation preserves
+entrywise skewness. Lowering in the splitting therefore expresses $Z$
+as a difference of tensors skew in the last pair.
+\end{proof}

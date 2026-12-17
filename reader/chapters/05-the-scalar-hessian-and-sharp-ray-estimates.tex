@@ -1,0 +1,1132 @@
+\clearpage
+
+\section*{5. The scalar Hessian and sharp ray estimates}
+
+\markboth{Signed angular estimate and optical preparation}{The scalar Hessian and sharp ray estimates}
+
+% st:lowgrad:frame  S134-01.tex  10--42
+
+\setcounter{section}{105}\setcounter{theorem}{0}\setcounter{equation}{0}
+
+\begin{definition}[Leaf planes and the frame hypothesis]\label{st:lowgrad:frame}
+For $K_0,B_0\ge1$, a leaf plane with constants $(K_0,B_0)$
+is $\mathbb R^2$ with its coordinate orientation, a smooth real
+Riemannian metric $\gamma$ with
+$K_0^{-1}|v|^2\le\gamma_y(v,v)\le K_0|v|^2$ for all $y,v\in\mathbb R^2$,
+and a smooth positive orthonormal frame $e=(e_1,e_2)$ with
+$\|\nabla e\|_{L^4(dy)}\le B_0$. Here $dy$ is Lebesgue measure,
+$\nabla$ is the Levi-Civita connection, and
+$|\nabla e|^2=|\nabla e_1|_\gamma^2+|\nabla e_2|_\gamma^2$.
+Put $\rho=\sqrt{\det\gamma}$, $d\mu_\gamma=\rho\,dy$, and let
+$\mathcal K=\tfrac12\operatorname{Scal}_\gamma$ with the curvature
+convention of Definition~\ref{st:geometry:curvature-def}.
+Unsubscripted spatial $L^p$ norms on a leaf use $\mu_\gamma$ and
+the metric square sum, with the complex modulus in each component.
+For exterior forms use the exterior-power norm, so
+$|dF|^2=\frac12\sum_{i,j}|(dF)_{ij}|^2$ for a one-form $F$.
+The inner product is linear in its first slot.
+
+For smooth one-forms let $\delta F=-\operatorname{div}_\gamma
+F^\sharp$. Use the formal area adjoint $\delta$ also on
+two-forms. For a locally integrable complex one-form $F$
+interpret its exterior derivative and codifferential by
+\[
+  \langle dF,U\rangle=\langle F,\delta U\rangle,\qquad
+  \langle\delta F,z\rangle=\langle F,dz\rangle
+\]
+on compact smooth complex two-forms $U$ and functions $z$.
+For a compact smooth one-form put
+$\mathfrak q(F)=\|dF\|_2^2+\|\delta F\|_2^2$.
+\end{definition}
+\uses{Definition~\ref{st:geometry:curvature-def} (sign),
+Corollary~\ref{st:geometry:surface-weitzenbock} (divergence
+and exterior square convention).}
+
+% st:fd134-1:mollifier  S134-01.tex  44--89
+
+\setcounter{section}{105}\setcounter{theorem}{1}\setcounter{equation}{0}
+
+\begin{lemma}[Commutator with a compact smooth convolution]
+\label{st:fd134-1:mollifier}
+Let $m,n\ge1$ be integers and
+$L=\sum_{i=1}^2 a_i(y)\partial_i+b(y)$ act on distributions with
+values in $\mathbb C^m$, with smooth compactly supported matrix
+coefficients from $\mathbb C^m$ to $\mathbb C^n$.
+Let $\varphi\in C_c^\infty(\mathbb R^2;\mathbb R)$ be nonnegative
+of integral one and supported in the unit ball, and
+$\varphi_\epsilon(y)=\epsilon^{-2}\varphi(y/\epsilon)$ for
+$\epsilon>0$. For $f\in L^2(dy;\mathbb C^m)$ with compact essential
+support and $Lf\in L^2(dy;\mathbb C^n)$ distributionally,
+$L(\varphi_\epsilon*f)\to Lf$ in $L^2(dy)$ as $\epsilon\downarrow0$.
+\end{lemma}
+\uses{Lemmas~\ref{sc:fourier:density}(a),(c),(d) (density and convolution),
+\ref{st:fm004-1:mixed-integral} (convolution estimate),
+\ref{st:xb-004:affine-volume} (dilation and translation).}
+\begin{proof}
+Testing the distributional derivative on the mollifier times the
+coefficient gives the kernel of $[a_i\partial_i,\varphi_\epsilon*]$:
+\[
+ (a_i(x)-a_i(z))\partial_i\varphi_\epsilon(x-z)
+       +(\partial_i a_i)(z)\varphi_\epsilon(x-z).
+\]
+Its matrix norm is bounded by the function of $w=x-z$
+$\|\partial a_i\|_\infty
+ (|w||\partial_i\varphi_\epsilon(w)|+|\varphi_\epsilon(w)|)$
+by integrating $\partial a_i$ on the segment from $z$ to $x$.
+For $b$ the kernel is $(b(x)-b(z))\varphi_\epsilon(x-z)$ with
+majorant $2\|b\|_\infty|\varphi_\epsilon(w)|$.
+Each majorant $k$ has $L^1$ norm independent of $\epsilon$ by
+Lemma~\ref{st:xb-004:affine-volume} with $w=\epsilon v$ and the
+factor $\epsilon^{-2}$ in the rescaled majorant. The output is bounded by $k*|f|$,
+whose $L^2$ norm is at most $\|k\|_1\|f\|_2$: apply
+Lemma~\ref{st:fm004-1:mixed-integral} with $p=2$, Lebesgue
+spaces, scalar target and integrand $k(w)|f(x-w)|$.
+It is jointly measurable for a Borel representative, and its
+integral of $L^2_x$ norms equals this bound by translation invariance.
+This gives a uniform operator bound for the full commutator.
+For a compact smooth array $h$, $\varphi_\epsilon*h\to h$ in $H^1$
+by (c),(d) with $p=2$, so bounded coefficients give
+$L(\varphi_\epsilon*h)\to Lh$ in $L^2$, and (c) gives
+$\varphi_\epsilon*(Lh)\to Lh$. For general $f$ approximate in $L^2$
+by such $h$ using (a). The limsup of the commutator norm is bounded
+by its uniform bound times $\|f-h\|_2$, hence is zero. Apply
+(c) to the given $L^2$ representative of $Lf$ to get the claimed limit.
+\end{proof}
+
+% st:fd134-1:maximal-form  S134-01.tex  91--164
+
+\setcounter{section}{105}\setcounter{theorem}{2}\setcounter{equation}{0}
+
+\begin{lemma}[Simultaneous approximation of a form, its curl and its divergence]
+\label{st:fd134-1:maximal-form}
+On a leaf plane of Definition~\ref{st:lowgrad:frame}, suppose
+$F\in L^2(\mu_\gamma;T^*\mathbb R^2\otimes\mathbb C)$ and $dF$,
+$\delta F$ in distributions are represented by a square-integrable
+exterior two-form and scalar for $\mu_\gamma$, respectively.
+There are compact smooth one-forms $F_j$ for which
+\[
+ \|F_j-F\|_2+\|dF_j-dF\|_2+\|\delta F_j-\delta F\|_2\longrightarrow0 .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions} (Euclidean cutoff);
+Lemmas~\ref{st:fd134-1:mollifier} (compact regularization),
+Remark~\ref{st:fourier:cutoff-choices} (mollifier),
+\ref{sc:fourier:density}(c) (approximation and support),
+\ref{st:xb-004:dominated-integration} (square norm limits).}
+\begin{proof}
+Choose the cutoff $\chi$ of Definition~\ref{st:fourier:conventions}
+in dimension two. For integers $R\ge1$ let $\chi_R(y)=\chi(y/R)$.
+Testing the adjoints against compact smooth tests and expanding
+their derivatives on the cutoff gives
+\[
+ d(\chi_R F)=\chi_R dF+d\chi_R\wedge F,\qquad
+ \delta(\chi_R F)=\chi_R\delta F-\iota_{\nabla\chi_R}F .
+\]
+For the first rule one uses
+$\delta(\chi_R U)=\chi_R\delta U-\iota_{\nabla\chi_R}U$,
+from $\delta=-\sum_a\iota_{e_a}\nabla_{e_a}$ in the orthonormal
+frame, with contraction adjoint to exterior multiplication.
+The second follows from $d(\chi_R z)=\chi_R dz+z\,d\chi_R$.
+Both right sides are in $L^2$, since $|d\chi_R|_\gamma\le
+\sqrt{K_0}\|\partial\chi\|_\infty/R$.
+Write $\vartheta^1,\vartheta^2$ for the smooth coframe dual to
+the given frame. A one-form is represented by its two components,
+and a pair consisting of a two-form and a scalar by the coefficient
+of $\vartheta^1\wedge\vartheta^2$ and the scalar. The exterior norm
+makes both identifications pointwise isometries. In these variables
+the pair of operators $(d,\delta)$ is a first-order system with
+smooth coefficients. Indeed
+\[
+ d(f_a\vartheta^a)=df_a\wedge\vartheta^a+f_a d\vartheta^a,\qquad
+ \delta F=-\sum_a(\nabla_{e_a}F)(e_a)
+\]
+with summation also on the left. The identities hold in
+distributions. In coordinates the exterior component before
+changing frame is $\partial_1 F_2-\partial_2 F_1$, and the scalar
+is $-\rho^{-1}\partial_i(\rho\gamma^{ij}F_j)$. Pairing with
+a compact smooth test and moving the coordinate derivatives
+onto the test gives exactly the two area identities in the
+definition. Smooth changes of frame and multiplication by
+$\rho$ and its inverse preserve the compact test space.
+
+Fix $R\ge1$. Multiply the system coefficients by $\chi_{4R}$.
+The modified coefficients are smooth with compact support and
+agree with the original ones in a neighborhood of the ball of
+radius $2R+1$. The cut field and its derivative images are
+supported in the ball of radius $2R$. Use a nonnegative smooth
+mollifier of integral one supported in the unit ball, rescaling
+the fixed mollifier once if necessary. At scales $0<\epsilon<1$
+the mollified components are smooth with support in the ball of
+radius $2R+1$. The area and Lebesgue two-norms are equivalent
+since $K_0^{-1}\le\rho\le K_0$. Apply the preceding commutator
+lemma with $m=n=2$ to the cut components. Together with
+convergence of the components themselves, this gives compact
+smooth approximants to $\chi_R F$ in all three norms.
+The squared errors of the three products $\chi_R F,\chi_R dF,
+\chi_R\delta F$ tend to zero in integral by dominated convergence,
+using the squares of the respective uncut fields. The two
+cutoff-derivative image norms are at most
+$\sqrt{K_0}\|\partial\chi\|_\infty\|F\|_2/R$. For integer $R=j\ge1$,
+choose one approximant to $\chi_j F$ whose three errors sum to
+at most $1/j$. The triangle inequality and the cutoff identities
+now give the asserted sequence.
+\end{proof}
+
+% st:lowgrad:div-potential  S134-01.tex  168--196
+
+\setcounter{section}{105}\setcounter{theorem}{3}\setcounter{equation}{0}
+
+\begin{lemma}[Divergence form of the curvature]\label{st:lowgrad:div-potential}
+Let $(\mathbb R^2,\gamma,e)$ be a leaf plane with constants $(K_0,B_0)$ and $\mathfrak a(X)=\gamma(\nabla_Xe_1,e_2)$ its connection one-form. Put $\mathfrak a_i(y)=\mathfrak a(\partial_{y^i})$
+and $B=(-\mathfrak a_2,\mathfrak a_1)$, a smooth Euclidean
+vector field on $\mathbb R^2$. Then
+\begin{equation}\label{repair:lowgrad:div-potential}
+ \rho\,\mathcal K=\operatorname{div}_yB=\partial_{y^1}B^1+\partial_{y^2}B^2,\qquad \|B\|_{L^4(\mathbb R^2,dy)}\le\sqrt2K_0^{1/2}B_0 .
+\end{equation}
+\end{lemma}
+\uses{Definition~\ref{st:lowgrad:frame} (metric and frame);
+Definition~\ref{st:geometry:curvature-def} (curvature convention).}
+\begin{proof}
+For tangent fields $X,Y$, orthonormality gives
+$\nabla_Xe_1=\mathfrak a(X)e_2$ and
+$\nabla_Xe_2=-\mathfrak a(X)e_1$. With
+$R(X,Y)=[\nabla_X,\nabla_Y]-\nabla_{[X,Y]}$ the two terms
+quadratic in $\mathfrak a$ cancel, leaving
+\[
+ R(X,Y)e_2=-\bigl(X\mathfrak a(Y)-Y\mathfrak a(X)
+                       -\mathfrak a([X,Y])\bigr)e_1.
+\]
+Thus $\mathcal K=\gamma(R(e_1,e_2)e_2,e_1)=-d\mathfrak a(e_1,e_2)$.
+Since the frame is positive and the area two-form is
+$\rho\,dy^1\wedge dy^2$, the coordinate identity is
+$\rho\mathcal K=-\partial_1\mathfrak a_2+\partial_2\mathfrak a_1$.
+Take $B=(-\mathfrak a_2,\mathfrak a_1)$. Pointwise
+$|\mathfrak a_i|\le |\partial_i|_\gamma|\nabla e_1|
+\le K_0^{1/2}|\nabla e|$, so taking the Euclidean square sum
+over $i$ and then $L^4(dy)$ gives the asserted bound.
+\end{proof}
+
+% st:fm134-1:friedrichs  S134-02.tex  3--38
+
+\setcounter{section}{105}\setcounter{theorem}{4}\setcounter{equation}{0}
+
+\begin{lemma}[Friedrichs form closure]\label{st:fm134-1:friedrichs}
+Let $T:D(T)\to H$ be a densely defined nonnegative symmetric
+operator on a complex Hilbert space $H$. Its form
+$q_T(u,z)=\langle Tu,z\rangle$ on $D(T)$ is closable.
+In the completion $V$ for $\|u\|_V^2=\|u\|_H^2+q_T(u,u)$
+the extension $q$ is a closed form, with $D(T)$ dense in $V$.
+The resulting generator $A$ extends $T$ and satisfies
+$u\in D(A), Au=h$ exactly when $u\in V$ and
+$q(u,z)=\langle h,z\rangle$ for every $z\in V$.
+\end{lemma}
+\uses{Definition~\ref{st:heat-a:closed-form} and
+Theorem~\ref{sc:heat:resolvent} (closed form generator).}
+\begin{proof}
+The form is Hermitian by symmetry and nonnegative by hypothesis.
+To obtain Cauchy--Schwarz expand $q_T(u+az,u+az)\ge0$ for all
+complex $a$. If $q_T(z,z)>0$, minimize the quadratic in $a$ to
+get $|q_T(u,z)|^2\le q_T(u,u)q_T(z,z)$. If $q_T(z,z)=0$,
+the linear term must vanish because both signs and all magnitudes
+of $a$ are allowed. The resulting bound is continuous in the
+form norm in both slots, so the form extends to the completion.
+If $u_n$ is form-Cauchy and tends to zero in $H$, its completion
+limit $u$ pairs in the form inner product with each $z\in D(T)$
+as $\lim_n\langle u_n,z+Tz\rangle=0$. Density in the completion
+therefore gives $u=0$. This makes the bounded completion map
+$V\to H$ injective. The image is a dense complex subspace since it contains
+$D(T)$, and the inclusion is a contraction by construction.
+Hermiticity and nonnegativity pass to the extension by continuity.
+Its complete norm is $\|u\|_V^2=\|u\|_H^2+q(u,u)$, so the
+triple meets Definition~\ref{st:heat-a:closed-form}.
+If the identity for $h\in H$ holds, then
+$\langle u,z\rangle+q(u,z)=\langle u+h,z\rangle$ for all $z\in V$.
+The uniqueness in Theorem~\ref{sc:heat:resolvent}(1) makes
+$u=R(u+h)\in D(A)$; part (2) gives $Au=h$. The reverse
+implication is the generator equation in part (2). For $u\in D(T)$ the identity with
+$h=Tu$ extends to $z\in V$ by continuity, proving extension.
+\end{proof}
+
+% st:lowgrad:screen-Hessian:estimate  S134-02.tex  40--209
+
+\setcounter{section}{105}\setcounter{theorem}{5}\setcounter{equation}{0}
+
+\begin{theorem}[Uniform scalar Hessian and heat estimates]
+\label{st:lowgrad:screen-Hessian:estimate}
+Let $K\ge1$ and let $(P,\gamma)$ be a smooth oriented Riemannian
+plane with a global smooth chart $y:P\to\mathbb R^2$. Assume that in
+this chart $K^{-1}|\xi|^2\le\gamma_y(\xi,\xi)\le K|\xi|^2$ for
+all $y,\xi\in\mathbb R^2$. Let $(E_1,E_2)$ be a smooth positively
+oriented orthonormal frame on $P$ and define its connection one-form
+by $\Gamma(X)=\gamma(\nabla_X E_1,E_2)$ for tangent vectors $X$,
+where $\nabla$ is the Levi-Civita connection. Assume
+$\|\Gamma\|_4\le K$. Here $\|\cdot\|_p$ is the $L^p$ norm on $P$
+with the metric tensor norms and area measure $dA$ of $\gamma$.
+Let $H$ be the Friedrichs realization in $L^2(P,dA;\mathbb C)$
+of $-\Delta_\gamma=-\operatorname{div}_\gamma\nabla$ on
+$C_c^\infty(P;\mathbb C)$.
+
+Set $G_K=\sqrt2\,K^2$, $A_K=3\sqrt6\,K^4$ and
+$C_K=\max\{G_K,A_K,2\sqrt{G_K A_K}\}$. Then every $v\in D(H)$
+has a weak gradient in $L^2\cap L^4$ and a weak covariant Hessian
+in $L^2$. The operator $H$ is the scalar connection form generator
+of Theorem~\ref{sc:heat:resolvent}. Also $dv$ belongs to the form
+domain of the complexified cotangent connection and its form
+gradient equals this weak Hessian. One has
+\[
+ \begin{aligned}
+ \|\nabla^2v\|_2&\le C_K(\|Hv\|_2+\|\nabla v\|_2),\\
+ \|\nabla v\|_4^2&\le C_K\|\nabla v\|_2\|\nabla^2v\|_2 .
+ \end{aligned}
+\]
+For $0<\sigma\le8$ the gradient of the scalar heat operator satisfies
+the following bound into $L^4$ tangent fields, complexified for
+complex scalars:
+\[
+ \|\nabla e^{-\sigma H}\|_{L^2(P)\to L^4(P;TP)}
+       \le C_K(\sigma^{-3/4}+1).
+\]
+The same $C_K$ works on all planes with the stated chart and frame
+bounds.
+\end{theorem}
+\uses{Definition~\ref{st:lowgrad:frame} (common conventions);
+Lemma~\ref{st:fd134-1:maximal-form} (simultaneous approximation),
+Corollary~\ref{st:geometry:surface-weitzenbock} (compact one-forms),
+Lemma~\ref{st:lowgrad:div-potential} (curvature computation);
+Lemma~\ref{st:heat-a:GN} (metric connection interpolation);
+Lemma~\ref{st:heat-a:form-domain} (scalar and cotangent connection forms);
+Lemma~\ref{st:fm134-1:friedrichs} (realization on the compact core);
+Definition~\ref{st:heat-c:hessian-def} (coordinate Hessian);
+Theorems~\ref{sc:heat:resolvent}, \ref{sc:heat:semigroup}
+(generator equation and heat smoothing);
+Lemma~\ref{st:heat-a:calculus} (bound for the continuous heat symbol);
+Lemmas~\ref{st:xb-024:coordinate-ibp} (compact coordinate integrals)
+and~\ref{st:fm010-1:holder} (product estimates),
+\mathlib{Real.holderConjugate_iff} and
+\mathlib{Real.young_inequality_of_nonneg} (Young's inequality).}
+\begin{proof}
+Reflect the global chart if needed to identify the orientation
+with the positive coordinate orientation. The area satisfies
+$K^{-1}\le\rho\le K$. The frame has
+$|\nabla e|=\sqrt2|\Gamma|_\gamma$, so
+$\|\nabla e\|_{L^4(dy)}\le\sqrt2 K^{1/4}\|\Gamma\|_4$.
+Thus Definition~\ref{st:lowgrad:frame} applies with $K_0=K$ and
+$B_0=\sqrt2 K^{5/4}$. Integrate the metric lower bound on
+arbitrary paths and the upper bound on coordinate segments to get
+$K^{-1/2}|y-z|\le d_\gamma(y,z)\le K^{1/2}|y-z|$.
+Every metric Cauchy sequence thus converges by Euclidean completeness.
+On the dense complex compact smooth scalar core the operator
+$-\Delta_\gamma$ is symmetric and nonnegative by the connection
+integration by parts, Lemma~\ref{st:heat-a:form-domain}(1),(2).
+Its quadratic form equals the scalar connection form on the
+core, so Lemma~\ref{st:fm134-1:friedrichs} identifies the
+Friedrichs generator $H$ with that of the completed scalar form
+in Theorem~\ref{sc:heat:resolvent}.
+
+First take any compact smooth one-form $w$ and put
+$X=\|\nabla w\|_2$, $Y=\|w\|_2$. The bundle $T^*P$ with its
+metric connection is an instance of Lemma~\ref{st:heat-a:GN}, with
+$w$ in its compact core. This gives
+$\|w\|_4^2\le G_K YX$. The curvature computation of
+Lemma~\ref{st:lowgrad:div-potential} gives
+$\rho\mathcal K=-\partial_1\Gamma_2+\partial_2\Gamma_1$,
+so $d\Gamma=-\mathcal K\,dA$.
+The two-form $d(|w|^2\Gamma)$ has integral zero by integrating its
+compact coordinate derivatives. Consequently
+\[
+ \int_P \mathcal K|w|^2\,dA=\int_P d|w|^2\wedge\Gamma .
+\]
+Metric compatibility gives $|d|w|^2|\le 2|w||\nabla w|$;
+in an orthonormal coframe the wedge coefficient is a determinant
+with absolute value at most the product of the two covector norms.
+With $M=2K\sqrt{G_K}$, H\"older with exponents $4,4,2$ therefore gives
+\[
+ \left|\int_P\mathcal K|w|^2\,dA\right|
+ \le 2K\|w\|_4 X\le M X^{3/2}Y^{1/2}.
+\]
+Apply Corollary~\ref{st:geometry:surface-weitzenbock} on this
+connected complete plane to the compact smooth real and imaginary
+parts. The ordered curl square sum is twice the exterior-power
+square of $dw$, and all the integrands are integrable on the compact
+support. Young's inequality with $p=4/3,q=4$ on
+$(2/3)^{3/4}X^{3/2}$ and $(3/2)^{3/4}M Y^{1/2}$ gives
+\[
+ X^2\le \mathfrak q(w)+\tfrac12 X^2+\tfrac{27}{32}M^4Y^2,
+ \qquad
+ X^2\le 2\mathfrak q(w)+54K^8Y^2 ,
+\]
+where $M^4=32K^8$.
+
+For $v\in D(H)$ the scalar form identity on a compact smooth
+test $z$ gives $\langle dv,dz\rangle=\langle Hv,z\rangle$.
+Thus $\delta dv=Hv$ weakly. Also $d(dv)=0$ since
+$\partial_1\partial_2v-\partial_2\partial_1v$ pairs with a
+compact test as $v$ against its vanishing commutator of partials.
+The scalar form domain gives $w=dv\in L^2$. Apply
+Lemma~\ref{st:fd134-1:maximal-form}. Its compact smooth one-forms
+$w_j$ converge in $L^2$ to $w$, with $dw_j\to0$ and
+$\delta w_j\to Hv$ in $L^2$. In particular
+$\mathfrak q(w_j)\to\|Hv\|_2^2$ and
+$\mathfrak q(w_j-w_l)\to0$ as $j,l\to\infty$.
+The estimate for $X^2$ applied to differences makes
+$\nabla w_j$ Cauchy in $L^2$. Since $w_j\to w$ in area $L^2$,
+Lemma~\ref{st:heat-a:form-domain}(3) for the complexified
+cotangent bundle puts $w$ in its connection form domain and
+identifies the limit as $\nabla w$. In local coordinates on
+compact sets the components converge in $L^2(dy)$ and the
+Christoffel symbols are bounded. Testing
+$(\nabla_i w_j)_b=\partial_i(w_j)_b-\Gamma^k_{ib}(w_j)_k$
+against compact smooth tests therefore identifies the limit
+with the distributional covariant Hessian of $v$.
+Passing to the limit gives
+$\|\nabla w\|_2^2\le2\|Hv\|_2^2+54K^8\|dv\|_2^2$.
+Since $A_K^2=54K^8\ge2$, taking roots and applying
+Lemma~\ref{st:heat-a:GN} directly to $w$ gives
+\[
+ \|\nabla^2v\|_2\le A_K(\|Hv\|_2+\|dv\|_2),
+ \qquad
+ \|dv\|_4^2\le G_K\|dv\|_2\|\nabla^2v\|_2 .
+\]
+The weak derivative of $w=dv$ has entries
+$\partial_i\partial_jv-\Gamma^k_{ij}\partial_kv$, giving the
+coordinate Hessian in Definition~\ref{st:heat-c:hessian-def}
+as an $L^2$ complex tensor with the stated metric square sum.
+Raising a covector index preserves its metric norm.
+
+For $f\in L^2$ and $\sigma>0$ the heat semigroup of the scalar
+form puts $v=e^{-\sigma H}f$ in $D(H)$ with
+$\|Hv\|_2\le(e\sigma)^{-1}\|f\|_2$ by
+Theorem~\ref{sc:heat:semigroup}(3). In the continuous calculus of
+$R=(1+H)^{-1}$ put $a(r)=r^{-1}-1$ for $r>0$.
+Both $f_\sigma=e^{-\sigma a}$ and $af_\sigma$ have continuous
+extensions by zero at $r=0$. Theorem~\ref{sc:heat:resolvent}(1)
+makes $R$ a self-adjoint positive contraction on $L^2(dA)$.
+Use the form identity and Theorem~\ref{sc:heat:semigroup}(3)
+for $Hv$, then multiply the real symbols with the adjoint
+identity of Lemma~\ref{st:heat-a:calculus}(1):
+\[
+ \|dv\|_2^2=\langle Hv,v\rangle
+            =\langle(af_\sigma^2)(R)f,f\rangle .
+\]
+The maximum of $a e^{-2\sigma a}$ for $a\ge0$ is
+$(2e\sigma)^{-1}$. The operator norm bound in the calculus
+gives $\|dv\|_2\le(2e\sigma)^{-1/2}\|f\|_2$.
+Substitution yields
+\[
+ \|dv\|_4^2\le
+     G_K A_K(\sigma^{-3/2}+\sigma^{-1})\|f\|_2^2 .
+\]
+Use $\sqrt{x+y}\le\sqrt x+\sqrt y$ for $x,y\ge0$, then
+$\sigma^{-1/2}\le\sigma^{-3/4}$ for $0<\sigma\le1$ and
+$\sigma^{-1/2}\le1$ for $\sigma\ge1$. The asserted constant $C_K$
+covers all three estimates and is independent of the plane.
+\end{proof}
+
+% st:closure-frame:curl  S096-01c-broad-face.tex  140--182
+
+\setcounter{section}{84}\setcounter{theorem}{14}\setcounter{equation}{0}
+
+\begin{lemma}[A time derivative in the section curl]
+\label{st:closure-frame:curl}
+On any broad face of Definition~\ref{st:fm096-1:broad-face},
+\[
+ \operatorname{curl}K
+ =D_t(\mathfrak T\zeta)
+     +\mathfrak T(K\cdot\zeta+(\operatorname{tr}_\gamma K)\bar\kappa).
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:fd096-1:frame-evolution} (metric time connection),
+Definition~\ref{st:fm098-1:normal-optical-data} (signed inputs),
+Lemma~\ref{st:first-optical:fixed-ordinary:rows} (first two rows),
+Definition~\ref{st:alignment:curl-defs} and
+Lemma~\ref{st:fm096-1:curl-algebra} (trace and norm of curl).}
+\begin{proof}
+Use the signed datum with the entire interior as phase domain, as
+in Lemma~\ref{st:fd096-1:frame-evolution}. The product has the
+given orientation, and the frame there gives the oriented screen
+basis at each face point. In Lemma~\ref{st:first-optical:fixed-ordinary:rows}
+the section connection is precisely $\snabla$, and contracting
+the derivative and first tensor slots gives the divergence of
+Lemma~\ref{st:fm096-1:curl-algebra}. Use just the first row
+multiplied by $n$ and the second with
+$\widehat\chi=\chi-\tau\gamma/2$. Since $\underline\zeta=-\bar\kappa$,
+these give
+\[
+ D_t\zeta=-n\beta-n\chi\cdot(\zeta+\bar\kappa),\qquad
+ \operatorname{div}\chi-d_P\tau=-\beta+\tau\kappa-\chi\cdot\kappa .
+\]
+The two-dimensional curl lemma applies to the symmetric $\chi$
+and the smooth positive $n$. By $d_Pn/n=\kappa-\bar\kappa$,
+its one-form is
+\[
+ \begin{aligned}
+ n(\operatorname{div}\chi-d_P\tau)+\chi\cdot d_Pn-\tau d_Pn
+ &=-n\beta+n\tau\bar\kappa-n\chi\cdot\bar\kappa\\
+ &=D_t\zeta+n\chi\cdot\zeta+n\tau\bar\kappa .
+ \end{aligned}
+\]
+Use $\operatorname{tr}_\gamma K=n\tau$. Since $D_t\gamma=0$,
+$\mathfrak T$ commutes with $D_t$. Applying it to the last
+display proves the identity, also at both time caps by continuity.
+\end{proof}
+
+% st:fd112-2:prefix  S112-02.tex  35--173
+
+\setcounter{section}{92}\setcounter{theorem}{4}\setcounter{equation}{0}
+
+\begin{definition}[Input on a sharp optical prefix]
+\label{st:fd112-2:prefix}
+Fix $K_0\ge1$, the radial Fourier cutoff of
+Definition~\ref{st:sharp-a:setting}(6), and a real heat profile of order
+at least two as in Definition~\ref{st:heat-b:profiles}. Use this cutoff
+and heat profile in Definitions~\ref{st:planar:norms} and
+\ref{st:hodge:setting}, and the same radial cutoff in
+Definition~\ref{st:heat-b:bands}.
+Let $0\le S\le1$, $h,\eta\in[0,1]$.
+Take a smooth oriented maximal vacuum normal product
+$([0,S]\times\mathbb R^3,-n^2dt^2+g_t)$, locally extended
+at its caps. For each $\omega\in\mathbb S^2$ and
+$\sigma\in\{-1,1\}$ specify a smooth real phase $u_{\sigma,\omega}$
+with $Tu_{\sigma,\omega}=-\sigma|\nabla u_{\sigma,\omega}|_{g_t}$
+and $|\nabla u_{\sigma,\omega}|_{g_t}>0$, where $T=n^{-1}\partial_t$.
+For this branch put $U=\sigma u_{\sigma,\omega}$ and take the
+screen and optical fields of Definition~\ref{st:fm098-1:normal-optical-data}
+with $N=b\nabla U$ in the role of $V$ there. At a cap evaluate the
+displayed formulas of that definition on the smooth local
+extension. At $S=0$ the cap data include those extensions, so
+the derivatives in the cap fields are specified. In particular
+$L=T+N$, $B=T-N$, $b=(-TU)^{-1}$ and $k_P$ is the restriction
+of $k$ to the screen. Set $\tau=\operatorname{tr}_\gamma\chi$ and
+$\mu=B\tau-\nu\tau$. On each face use the metric time connection
+$D_t=\nabla^P_{nL}$ and the norms of Definition~\ref{st:hodge:setting}.
+For the smooth input tensors the derivatives in $E_1$ are
+classical. Here $Q$ and the bulk terms of $E_1$ and $\mathsf E$
+use $dt\,dy$ and fibre lengths. The energy $\mathsf E$ includes the
+intrinsic $H^{1/2}$ cap norm. The sum $\mathcal P^0$ uses
+coordinate $L^2(dt\,dy)$ of the blocks, and $\mathcal B^0$
+uses the supremum over all times of each area $L^2(dA_t)$ block
+norm. All the data below are taken on this same prefix with
+the same $h,\eta$, in the indicated graph labels for each
+sign, direction and level.
+\begin{enumerate}
+\item For each branch and direction specify a smooth map
+$x:[0,S]\times\mathbb R\times\mathbb R^2\to\mathbb R^3$
+whose map $(z,y)\mapsto x(t,z,y)$ is a diffeomorphism onto the
+normal spatial chart at every $t$. It satisfies $U(t,x(t,z,y))=z$ and the spacetime
+map $(t,z,y)\mapsto(t,x(t,z,y))$ carries $\partial_t$ to $nL$.
+At $S=0$ read this velocity on the smooth extension
+\[
+  \widetilde x(t,z,y)
+   =x(0,z,y)+t(nN)(0,x(0,z,y)).
+\]
+Indeed the spacetime velocity at zero is $\partial_t+nN=nL$
+and $nLU=0$ there. Only the time-zero diffeomorphism is
+required in this case. The optical field derivatives still
+use the given spacetime and phase extensions.
+At zero the labels are the Cartesian graph projections
+$y^i=x(0,z,y)\cdot a_i$ for an orthonormal basis $a_1,a_2$ of
+$\omega^\perp$. Choose its orientation so that
+$e(0)=\gamma(0)^{-1/2}\partial_y$ satisfies
+$\operatorname{vol}_{g_4}(T,N,e_1,e_2)=1$. In the normal
+coordinates and in the straightened coordinates the slice
+metric has eigenvalues in $[K_0^{-1},K_0]$.
+
+Write $J=\sqrt{\det\gamma}$ and
+$\Gamma_i=\gamma(\snabla_{\partial_{y^i}}e_1,e_2)$.
+Assume the following bounds on this cap in its prescribed
+graph chart and positive orthonormal frame:
+\[
+ \begin{aligned}
+ &\|\gamma(0)-I_2\|_\infty+\|e(0)-\partial_y\|_\infty
+  +\|\partial_y\gamma(0)\|_2+\|\partial_ye(0)\|_2
+  +\|\Gamma(0)\|_{H^{1/2}_y}\le K_0\eta,\\
+ &\|\chi(0),k_P(0),\kappa(0),\bar\kappa(0),\zeta(0),
+       d(0),d_P\log b(0)\|_{H^{1/2}(P_0)}
+     +\|(nd)(0)\|_{H^{1/2}_y}\le K_0\eta,\\
+ &\|d_P\tau(0)\|_{B^0_{2,1}(P_0)}
+       +\|\mu(0)\|_{B^0_{2,1}(P_0)}\le K_0\eta.
+ \end{aligned}
+\]
+Use sums of the displayed norms of distinct fields and
+Euclidean square-sum lengths within each field. The geometric
+cap norms in this display are (N2),(N4) of
+Definition~\ref{st:planar:norms}, with coordinate $dy$ inside the
+heat blocks. Coordinate Sobolev norms use
+Definition~\ref{st:fourier:Hs-def}. The component array
+$e(0)-\partial_y$ is taken in the coordinate basis.
+For the cap blocks in (N4), at every $S$ one can use the
+constant extension of $\gamma(0),e(0)$ to an auxiliary interval
+$[0,1]$ with zero time connection matrix. This leaves the
+section connection and its area form unchanged.
+The metric comparison gives (P1),(P2) of
+Definition~\ref{st:planar:setting} for this extension.
+Orthonormality gives
+$|\snabla e(0)|^2=2\gamma^{ij}(0)\Gamma_i(0)\Gamma_j(0)
+ \le2K_0|\Gamma(0)|^2$.
+The cap bound and the $H^{1/2}_y$ to $L^4_y$ estimate of
+Lemma~\ref{st:ff110-1:arrays} give (P3). Differentiating
+$J^2=\gamma_{11}\gamma_{22}-\gamma_{12}^2$ with $J\ge K_0^{-1}$
+gives $\|\partial_yJ(0)\|_2\le C(K_0)\|\partial_y\gamma(0)\|_2$,
+so the density condition also holds. This verifies the leaf
+conventions without an estimate for the evolving frame.
+
+For $S>0$ the prescribed frame on the actual face satisfies
+$D_te_A=0$ with these initial values. For $S=0$ use just the
+cap frame. All time integral norms then vanish and an essential
+time supremum on this null interval is zero. The literal
+suprema in $\mathcal B^0$ are the initial area block norms.
+
+For qualitative regularity, require the ambient arrays on each
+branch described next to define continuous maps
+$[0,S]\to H^1(\mathbb R^3_{z,y};\mathbb R^m)$, with $m$ the number
+of Cartesian entries in that array and with Euclidean square-sum
+lengths. They are $d_P\tau$, $\mu$, the
+five curvature components of item 2, and the first Cartesian
+spatial derivatives of $g_t$. Their entries are pulled back
+as functions by $x(t,z,y)$. For an array with screen slots,
+its Cartesian slot values are defined by inserting the slice
+orthogonal projections of the Cartesian coordinate vectors.
+No quantitative bound on these ambient $H^1$ norms is imposed.
+\item On each face the ordinary first energies $E_1(F)$ for
+$F\in\{\chi,\zeta,\kappa,\bar\kappa,d,k_P\}$, the strong
+$L^2_yL_t^\infty$ traces of $\chi,\zeta$, and the sum of the
+five good curvature flux norms in $L^2(n\,dt\,dA_t)$ are at
+most $K_0\eta$. The flux components are
+$(\alpha,\beta,\rho,\varsigma,\underline\beta)$ of
+Lemma~\ref{st:mainresultpres:retained-null:algebra}.
+\item The lapse obeys $1/2\le n\le1$, and its spatial gradient,
+spatial Hessian and normal-time derivative satisfy
+\[
+ \|\nabla n\|_\infty+\sup_t\bigl(
+ \|\nabla n\|_{L^2(P_t)}+\|\nabla^2 n\|_{L^2(P_t)}
+                  +\|Tn\|_{L^4(P_t)}\bigr)\le K_0\eta .
+\]
+The ambient lapse norms on each cut use $g_t$ for the
+pointwise lengths and $dA_t=J(t)\,dy$ as the measure.
+\item The broad ray sum satisfies
+$Q(\chi)+Q(d)+Q(\bar\kappa)+Q(\zeta)\le h$.
+\end{enumerate}
+\end{definition}
+\uses{Definitions~\ref{st:sharp-a:setting}, \ref{st:heat-b:profiles},
+\ref{st:heat-b:bands}, \ref{st:planar:norms}, \ref{st:hodge:setting},
+\ref{st:planar:setting}, \ref{st:fm098-1:normal-optical-data}
+and \ref{st:fourier:Hs-def} (profiles, fields and norms),
+Lemmas~\ref{st:ff110-1:arrays} (Euclidean plane embedding)
+and \ref{st:mainresultpres:retained-null:algebra} (curvature slots).}
+
+% st:fd112-2:ray-coefficients  S112-02b-low-norms.tex  358--413
+
+\setcounter{section}{92}\setcounter{theorem}{14}\setcounter{equation}{0}
+
+\begin{lemma}[Coordinate factors on a ray]
+\label{st:fd112-2:ray-coefficients}
+Take a small face of Definition~\ref{st:fd112-2:face}. Let $F$
+be a smooth real scalar, covector or covariant two-tensor there
+with $\mathsf E(F)+Q(F)<\infty$. For $a=1,2$ put
+$Y_a=Z_a^\flat\otimes F$, $Z_a=\partial_{y^a}$. Then the
+parallel list $y_a=(Y_a)_e$ belongs to slab $H^1$ and
+\[
+  E_0(y_a)+Q(y_a)\le C\bigl(\mathsf E(F)+Q(F)\bigr).
+\]
+Here $E_0$ includes the initial $H^{1/2}_y$ norm.
+\end{lemma}
+\uses{Definitions~\ref{st:planar:setting}(P4), \ref{st:planar:norms}(N5)
+(coordinates and norms),
+Lemmas~\ref{st:fd112-2:frame}, \ref{st:fd112-2:low-norms}
+(frame and energy), \ref{st:ff110-1:arrays} (initial multiplier),
+\ref{st:fm025-2:classical-weak} (weak derivatives),
+\ref{st:fourier:weak-slices}(a) and
+\ref{sc:fourier:time-representative}(a) (continuous trace),
+Remark~\ref{st:fd112-2:integration-background}(1) (Fubini).}
+\begin{proof}
+Write $y_a=m_a\otimes F_e$, where
+$(m_a)_A=\gamma(Z_a,e_A)$. Thus $|m_a|\le\sqrt{K_0}$ and
+$\partial_t(m_a)_A=\gamma(D_tZ_a,e_A)$ by parallelity.
+The spatial derivatives are
+\[
+ \partial_i(m_a)_A=\gamma(\snabla_{Z_i}Z_a,e_A)
+                          +\gamma(Z_a,\snabla_{Z_i}e_A).
+\]
+The mixed bounds of the frame lemma give
+$\|\partial_t m_a\|_{L^2_yL^\infty_t}
+  +\|\partial_y m_a\|_{L^2_yL^\infty_t}\le C$.
+For either derivative array $D m_a$, Tonelli gives
+\[
+ \|(D m_a)\otimes F_e\|_2^2
+   \le Q(F)^2\int_{\mathbb R^2}
+                      \operatorname*{ess\,sup}_{t}|D m_a|^2\,dy .
+\]
+The other product terms and the undifferentiated norm cost
+at most $\sqrt{K_0}E_0(F_e)$, bounded by $C\mathsf E(F)$ by
+the low-norm lemma. Smoothness identifies the weak derivatives.
+The same pointwise coefficient bound gives
+$Q(y_a)\le\sqrt{K_0}Q(F)$. On the open time interval the
+weak-slices lemma with plane dimension two and this real
+array target turns the weak time derivative into the Bochner
+identity for compactly supported time tests. Both paths are
+square integrable by the preceding estimates. Apply the
+time-representative theorem on this positive-length interval.
+The continuous $L^2_y$ time
+representative agrees on every bounded ball with the smooth
+list at every time, since both are continuous there and agree
+a.e.\ in time. Exhaustion identifies the initial class.
+By (P4), $m_a(0)$ is bounded with uniformly bounded $L^2_y$
+derivative. The list multiplier at order $1/2$ bounds the
+initial product by $C\|F_e(0)\|_{H^{1/2}_y}\le C'\mathsf E(F)$.
+\end{proof}
+
+% st:fd112-2:ray-lists  S112-02b-low-norms.tex  415--502
+
+\setcounter{section}{92}\setcounter{theorem}{15}\setcounter{equation}{0}
+
+\begin{lemma}[Ray improvement from a weighted derivative]
+\label{st:fd112-2:ray-lists}
+On a small face use a smooth $F$ of the types in
+Lemma~\ref{st:fd112-2:ray-coefficients}, with
+$\mathsf E(F)+Q(F)<\infty$. Suppose real parallel lists $p,h_1$
+of the type of $\snabla F$ satisfy on the open slab
+\[
+  \big(\snabla(nF)-\tfrac12 d_P n\otimes F\big)_e
+       =\partial_t p+h_1
+\]
+in distributions. Take $p$ in slab $H^1$ with finite $E_0(p)$
+and $h_1\in L^2(dt\,dy)$ with finite
+$X_2(h_1)=\sum_{j\ge0}\|E_j h_1\|_{L^2_tL^2_y}$.
+Then with uniform $C$,
+\[
+ Q(F)\le C\bigl(\mathsf E(F)+E_0(p)+X_2(h_1)\bigr).
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:fd112-2:face}, \ref{st:ff110-1:data},
+\ref{st:sharp-a:single-def}, \ref{st:sharp-a:resolution-def}
+(lists, primitives and blocks),
+Lemmas~\ref{st:fd112-2:ray-coefficients} (coordinate factors),
+\ref{st:planar:euclidean} (both integrated products),
+\ref{st:fourier:test-separation}, \ref{st:fm025-2:classical-weak}
+(product classes and weak derivatives),
+\ref{st:sharp-a:square-sum-lemma} (block operators),
+Theorem~\ref{sc:fourier:plancherel}(a),(b) (differentiation),
+Lemma~\ref{sc:sharp:mixed-L4}(c) (fixed-time endpoint),
+Remarks~\ref{st:sharp-a:background}(B13),(B16)
+(versions and differentiation) and
+\ref{st:fd112-2:integration-background}(1) (Fubini).}
+\begin{proof}
+Put $q=Q(F)$, $B=\mathsf E(F)$ and
+$A=E_0(p)+X_2(h_1)$. At the final time form the scalar
+\[
+  u(y)=\int_0^S n(t,y)|F(t,y)|^2\,dt .
+\]
+For $v(y)=\|F(\cdot,y)\|_{L^2_t}$ one has
+$v^2/2\le u\le v^2$, hence
+$q^2/2\le\|u\|_\infty$ and
+$\|u\|_2\le q\|v\|_2\le q B$ by Tonelli.
+All these norms are finite by hypothesis.
+
+The smooth integrand and its spatial derivatives are bounded
+on $[0,S]$ times any compact ball. Differentiate under the
+integral using metricity. With $y_a$ of the preceding lemma,
+\[
+ \partial_a u
+   =2\int_0^S\langle \partial_t p,y_a\rangle\,dt
+      +2\int_0^S\langle h_1,y_a\rangle\,dt
+ \quad\text{for a.e. }y .
+\]
+Indeed $\partial_a(n|F|^2)=
+2\langle\snabla_{Z_a}(nF),F\rangle-(Z_an)|F|^2$.
+All terms of the distributional hypothesis are locally
+integrable, and its right side lies in product $L^2$.
+Use test separation for equality a.e., choose Borel versions
+and use Fubini. Both contracted products are in $L^1(dt\,dy)$
+by Cauchy--Schwarz. Values on the two time caps do not affect
+the integrals.
+
+Use Lemma~\ref{st:planar:euclidean}(i) with lists $p,y_a$,
+and (ii) with $y_a,h_1$ and the real inner product.
+In (ii) each entry of $y_a$ has the required spatial
+weak derivatives on every slice by smoothness, and its
+$M$ bound is at most $E_0(y_a)+Q(y_a)$. Also
+$h_1\in\mathcal D_I$ by product $L^2$ and $S\le1$.
+Thus the two primitives are continuous in $L^2_y$ and the
+sum of their $\mathfrak b$ norms is at most $CA(B+q)$.
+For each block $E_j$ the norm of the projected primitive
+is continuous since $E_j$ is a bounded $L^2$ operator.
+Its value at $S$ is bounded by the essential supremum since
+$S>0$. The raywise representatives in the product lemma
+therefore give $\partial_a u\in L^2_y$ with
+\[
+  \sum_{j\ge0}\|E_j\partial_a u\|_2\le CA(B+q).
+\]
+The derivatives are weak also, by smoothness locally.
+Plancherel gives $E_j\partial_a u=\partial_a E_j u$
+since the symbols multiply by $2\pi i\xi_a$ in either order.
+Apply the fixed-time bound in Lemma~\ref{sc:sharp:mixed-L4}(c)
+to this real $u$, obtaining
+\[
+  q^2\le C\bigl(qB+A(B+q)\bigr).
+\]
+If $q\le A+B$ the conclusion holds already. Otherwise
+$AB\le qB$ and division by $q>0$ proves the estimate.
+\end{proof}
+
+% st:fd112-2:weak-ray  S112-02b-low-norms.tex  504--536
+
+\setcounter{section}{92}\setcounter{theorem}{16}\setcounter{equation}{0}
+
+\begin{lemma}[Weighted ray estimate for the broad fields]
+\label{st:fd112-2:weak-ray}
+On a small face of Definition~\ref{st:fd112-2:face}, let $F$
+be a smooth real scalar, covector or covariant two-tensor
+with finite $\mathsf E(F)$ and $Q(F)$. Suppose real Borel
+tensors $P,G$ of the type of $\snabla F$ satisfy
+$\snabla(nF)=D_tP+G$ in parallel distributions on the open
+slab and $\mathsf E(P)+\mathcal P^0(G)<\infty$. Then
+\[
+ Q(F)\le C\bigl(\mathsf E(F)+\mathsf E(P)+\mathcal P^0(G)\bigr)
+\]
+with a uniform constant independent of the prior ray bound.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd112-2:ray-lists} (weighted improvement),
+\ref{st:fd112-2:low-norms} and \ref{st:fd112-2:blocks}
+(energy and bulk integrability),
+\ref{st:a16-massive:products} and \ref{st:ff110-1:arrays}
+(block comparison and multiplication),
+Definition~\ref{st:hodge:setting}(6),(8) (weak time derivative and norms).}
+\begin{proof}
+Take $p=P_e$, $h_1=G_e-\tfrac12(d_P n)_e\otimes F_e$.
+By the energy convention $\partial_t p=(D_tP)_e$ weakly.
+The low-norm lemma gives slab $H^1$ membership with
+$E_0(p)+E_0(F_e)\le C(\mathsf E(P)+\mathsf E(F))$.
+The block lemma and the massive product comparison at $q=2$
+give $G_e\in L^2(dt\,dy)$ and $X_2(G_e)\le C\mathcal P^0(G)$.
+Also $X_2(F_e)\le C\mathcal P^0(F)\le C'\mathsf E(F)$.
+The components of $d_Pn$ are bounded and have uniformly
+bounded $L^2_y$ first derivatives at all times by the low-norm
+lemma. Thus multiplication by this list is bounded on bulk
+$L^2$ and on $X_2$ by the array lemma with the tensor product.
+The preceding lemma now applies with the required bounds.
+\end{proof}
+
+% st:fd112-2:d-gradient  S112-02c-d-gradient.tex  1--32
+
+\setcounter{section}{92}\setcounter{theorem}{17}\setcounter{equation}{0}
+
+\begin{lemma}[Gradient decomposition for the scalar acceleration]
+\label{st:fd112-2:d-gradient}
+On a small face of Definition~\ref{st:fd112-2:face}, put
+$P_d=\kappa-\zeta$, $G_d=n\chi\cdot P_d$. Then
+$\snabla(nd)=D_tP_d+G_d$ and
+$\mathsf E(P_d)+\mathcal P^0(G_d)\le C\eta$ with uniform $C$.
+\end{lemma}
+\uses{Definitions~\ref{st:fd112-2:face} and
+\ref{st:fm098-1:normal-optical-data} (geometry and torsion);
+Lemma~\ref{st:mainresultpres:retained-null:frame} (optical lapse);
+Lemma~\ref{st:a16-massive:commutator} (scalar commutator);
+Lemmas~\ref{st:fd112-2:frame}, \ref{st:fd112-2:low-norms} (norms).}
+\begin{proof}
+Use the smooth transported chart and positive parallel frame of
+Lemma~\ref{st:fd112-2:frame} with $u=-U$, $u_0=-z$, $V=N$.
+On the interior $TU<0$, so $b>0$, and the connection lemma
+gives $Lb=-bd$. The normal datum gives
+$d_P\log b=\zeta-\kappa$, so $D_t\log b=-nd$ and
+$P_d=-\snabla\log b$. The rotation acts by zero on scalars in
+Lemma~\ref{st:a16-massive:commutator}. Therefore
+\[
+ D_tP_d=-\snabla D_t\log b+n\chi\cdot\snabla\log b
+        =\snabla(nd)-n\chi\cdot P_d .
+\]
+The identities extend to both caps by smoothness and $b>0$
+there. The frame lemma bounds $\mathsf E(\kappa)+\mathsf E(\zeta)
++\mathsf E(\chi)$ by $C\eta$, so the triangle inequality gives
+$\mathsf E(P_d)\le C\eta$. Apply the quadratic bound to the
+constant matrix-vector contraction in the parallel lists and
+then the lapse multiplier bound on its bulk output to get
+$\mathcal P^0(n\chi\cdot P_d)\le C\eta^2\le C\eta$.
+\end{proof}
+
+% st:fd112-2:scalar  S112-02c-d-gradient.tex  34--175
+
+\setcounter{section}{92}\setcounter{theorem}{18}\setcounter{equation}{0}
+
+\begin{lemma}[Lapse acceleration and the scalar curvature pair]
+\label{st:fd112-2:scalar}
+There exist uniform constants $c_s\in(0,1]$ and $C>0$ such that
+for every small face of Definition~\ref{st:fd112-2:face} with
+$h+\eta\le c_s$, there are real pairs $W=(W_\rho,W_\varsigma)$ and
+$E_C=(E_C^\rho,E_C^\varsigma)$ satisfying
+\[
+ \begin{gathered}
+ Q(d)+Q(\bar\kappa)\le C\eta,\qquad
+ (n\rho,n\varsigma)=D_tW+E_C,\\
+ E_0(W)+\|E_C\|_{L^2_tH^{1/2}_y}+\mathsf E(W)+\mathcal P^0(E_C)
+ \le C\eta .
+ \end{gathered}
+\]
+The pairs are product classes with measurable representatives;
+$W$ uses its continuous $L^2_y$ cap trace and the identity holds
+on the open slab in distributions.
+\end{lemma}
+\uses{Definition~\ref{st:fd112-2:face} (small family);
+Lemmas~\ref{st:fd112-2:d-gradient}, \ref{st:fd112-2:weak-ray}
+and \ref{st:fd112-2:ray-lists} (ray improvements),
+Definition~\ref{st:hodge:setting}(3) (metric evolution);
+Definition~\ref{st:fm113-1:scalar-face} and
+Proposition~\ref{st:torsion:scalar-potential:main} (scalar pair);
+Lemma~\ref{st:mainresultpres:retained-null:algebra} (oriented slots);
+Lemmas~\ref{st:fd096-1:acceleration-potential},
+\ref{st:fd096-1:acceleration-energy},
+\ref{st:fd096-1:acceleration-forcing} and
+\ref{st:ff110-1:arrays} (mixed acceleration and blocks),
+Lemmas~\ref{st:fd004-1:real-sobolev} and
+\ref{st:fourier:weak-slices} (real graph and bulk derivatives);
+Lemmas~\ref{st:fd112-2:frame}, \ref{st:fd112-2:low-norms},
+\ref{st:fd112-2:restriction}, \ref{st:fd112-2:cap-components},
+\ref{st:fm110-2:energy-space}, \ref{st:fourier:product-L2},
+\ref{st:xb-004:separable-l2}
+and \ref{st:a16-massive:products}
+(input and output norm bounds).}
+\begin{proof}
+1. Item 4 of the prefix gives $Q(d)\le h<\infty$.
+The frame lemma gives $\mathsf E(d)\le C\eta$. The real
+decomposition of Lemma~\ref{st:fd112-2:d-gradient} has smooth
+$P_d=\kappa-\zeta$, $G_d=n\chi\cdot P_d$ and
+$\mathsf E(P_d)+\mathcal P^0(G_d)\le C\eta$.
+Apply Lemma~\ref{st:fd112-2:weak-ray} to the scalar $d$ with
+these covector fields. It follows that $Q(d)\le C'\eta$.
+
+2. Fix the threshold $c_*$ of Proposition~\ref{st:torsion:scalar-potential:main}
+for the common cutoff. Choose $c_s=\min(1/K_0,c_*/C_{\rm f})$
+where $C_{\rm f}\ge1$ dominates the metric bound of
+Lemma~\ref{st:fd112-2:frame} and the initial derivative coefficient
+of item 1. In Definition~\ref{st:fm113-1:scalar-face} use $c=c_*$,
+size $K_0\eta$ and the same chart with $\partial_t\gamma=2n\chi$ from
+Definition~\ref{st:hodge:setting}(3). Thus $0<K_0\eta\le1$
+and both small metric norms are at most $c_*$. Since
+$\operatorname{vol}(T,N,e_1,e_2)=1$ and the chart is positive,
+the scalar potential uses $Q_{12}=1$ in its skew matrix and
+the pair $(\rho,\varsigma)$ of
+Lemma~\ref{st:mainresultpres:retained-null:algebra} in this frame
+on the vacuum product. In $(e_1,e_2,N)$ the entries
+of $k$ are $k_P,\kappa$ and $-\operatorname{tr}_\gamma k_P$ by
+maximality. These, $\chi$ and $\zeta$ have uniform area $L^4$ bounds
+by Lemma~\ref{st:fd112-2:low-norms}, and on each cut
+$\|\nabla\log n\|_4^2\le4\|\nabla n\|_\infty\|\nabla n\|_2$.
+The flux is item 2. Use Lemma~\ref{st:fd112-2:restriction} for the
+five continuous coordinate curvature arrays and
+Lemma~\ref{st:fd112-2:cap-components} for both coordinate cap norms.
+These bounds fix the scalar-face $K\ge1$ independently of the
+size, since $C\eta\le C K_0\eta$ for $\underline\chi(0)$ and
+$C\eta\le C$ for $\kappa(0)$.
+
+3. The proposition gives $W\in C([0,S];H^1_y(\mathbb R^2;\mathbb R^2))$
+and $E_C$ in the real pair space $L^2_tH^{1/2}_y$, with
+\[
+ \|W\|_{L^2_tH^1_y}+\|\partial_t W\|_{L^2(dt\,dy)}
+ +\|W(0)\|_{H^{1/2}_y}+\|E_C\|_{L^2_tH^{1/2}_y}
+ \le C(K)K_0\eta .
+\]
+Here $\partial_t W$ is the product weak derivative and
+$(n\rho,n\varsigma)=\partial_t W+E_C$ on the open slab.
+Use square-sum pair lengths. The Fourier weights dominate one,
+so both pairs define Bochner $L^2_tL^2_y$ classes. Use
+Lemma~\ref{st:fourier:product-L2} for Borel product representatives
+on the interval and plane, whose scalar $L^2_y$ is separable by
+Lemma~\ref{st:xb-004:separable-l2}. By
+Lemma~\ref{st:fd004-1:real-sobolev} the spatial derivatives are
+bounded maps from real $H^1_y$ to $L^2_y$. Their slice maps thus
+give product $L^2$ derivatives by Lemma~\ref{st:fourier:weak-slices}(b).
+Part (a) on $(0,S)$ gives the Bochner weak identity for the
+product time derivative.
+The graph identity bounds $E_0(W)$ by twice the displayed sum.
+On scalar pairs $D_t=\partial_t$, and $H^1_y$ continuity gives
+the required continuous $L^2_y$ trace. The real pair has
+$P_e=I_2$, so both the product list and this trace at every
+time lie in the prescribed fibre. The common slice bounds and
+$h+\eta\le c_a$ include the energy threshold for this type.
+The reverse comparison in Lemma~\ref{st:fm110-2:energy-space}
+therefore gives
+\[
+ \mathsf E(W)\le C\bigl(\|W\|_{L^2_tH^1_y}
+       +\|\partial_tW\|_2+\|W(0)\|_{H^{1/2}_y}\bigr).
+\]
+The same smooth family on $[0,S]$ has $h+\eta\le(2C_0)^{-1}$.
+The Borel representative of $E_C$ has area $L^2$ slices a.e.\ by
+$J\le K_0$, and its slice class is strongly measurable up to
+a.e.\ equality in $H^{1/2}_y$ by the Bochner conclusion of
+the scalar potential proposition. Hence
+Lemma~\ref{st:a16-massive:products}(2),(3) at $q=2,s=1/2$ gives
+\[
+ \mathcal P^0(E_C)\le C\sum_j\|E_j E_C\|_{L^2_tL^2_y}
+ \le C'\|E_C\|_{L^2_tH^{1/2}_y}\le C''\eta .
+\]
+
+4. For $F=\bar\kappa$ use the
+broad datum of Lemma~\ref{st:fd112-2:frame} with the same $\Lambda$.
+Increase its first constant from $K_b$ to dominate the displayed
+pair coefficient and the sum of the $k_P,d$ ordinary and $L^2,L^4$
+cap coefficients and the $k_P,\chi,\bar\kappa$ intrinsic half-order
+cap coefficients from that lemma. Also dominate $K_0$ of item 3,
+which bounds the full slice gradient and Hessian restricted to
+the face, using $g_t$ lengths and $dA_t$ in the leaf norms.
+The parallel equation and initial values are unchanged, so uniqueness
+identifies the frame for the increased constant. The same oriented
+pair, real spaces, derivative and trace from step 3 now give the
+remaining inputs of Lemma~\ref{st:fd096-1:acceleration-potential}
+with $\mathcal E=E_C$. It gives $\snabla(nF)=D_tP+G$ with
+$P=k_P+\chi/2-\mathcal C(W)/2$ on the open slab.
+Apply Lemmas~\ref{st:fd096-1:acceleration-energy}
+and~\ref{st:fd096-1:acceleration-forcing}, using respectively
+the cap and ordinary bounds with $W$, and the ordinary and
+lapse bounds with $E_C$. With $p=P_e$ and
+$h_1=(G-\tfrac12d_P n\otimes F)_e$ this gives
+\[
+  E_0(p)+\|h_1\|_{L^2_tH^{1/2}_y}\le C\eta .
+\]
+In particular $p$ has the required slab $H^1$ regularity and
+$h_1$ is in product $L^2$. The summation bound of
+Lemma~\ref{st:ff110-1:arrays} at $s=1/2$ gives $X_2(h_1)\le C'\eta$.
+By item 4 of the prefix $Q(F)\le h$ is finite, and the frame
+lemma gives $\mathsf E(F)\le C\eta$. Apply
+Lemma~\ref{st:fd112-2:ray-lists} with these inputs to get
+$Q(\bar\kappa)\le C''\eta$.
+\end{proof}
+
+% st:a16-sharp:main  S112-02e-mass.tex  249--384
+
+\setcounter{section}{92}\setcounter{theorem}{29}\setcounter{equation}{0}
+
+\begin{theorem}[Sharp optical estimates on a broad right prefix]
+\label{st:a16-sharp:main}
+Fix $K_0\ge1$, the preparation of
+Definition~\ref{st:fm096-2:cap-seed}, and the common Fourier and
+heat profiles of Definition~\ref{st:fd112-2:prefix}.
+There are $h_0,\eta_0\in(0,1]$ and $C>0$ depending only on those
+choices and $K_0$ with the following property.
+Let $0\le S\le1$, $0\le h\le h_0$ and $0\le\eta\le\eta_0$ and
+take a prefix of Definition~\ref{st:fd112-2:prefix}.
+The hypotheses numbered (1)--(4) are the four fields of that
+definition in the stated order.
+For each sign, direction $\omega\in\mathbb S^2$ and real level, use
+the prescribed parallel frame for $S>0$ and its cap value for $S=0$.
+On that face,
+\[
+ Q(d)+Q(\bar\kappa)+Q(\chi)+Q(\zeta)
+      +\mathcal B^0(\snabla\tau)+\mathcal B^0(\mu)\le C\eta .
+\]
+For each $F\in\{\chi,\zeta\}$ there are measurable real screen
+tensors $P_F,G_F$ of the type of $\snabla F$ satisfying
+\[
+ \snabla(nF)=D_tP_F+G_F,\qquad
+ \mathsf E(P_F)+\mathcal P^0(G_F)\le C\eta .
+\]
+The identity is distributional on $(0,S)\times\mathbb R^2$
+in the parallel frame. The bounds are uniform over all faces
+and both signs, independently of $S$ and the qualitative Sobolev sizes.
+For $S>0$ the cap trace of $P_F$ is that of
+Definition~\ref{st:planar:norms}(N3).
+For $S=0$ the time integral norms are zero,
+$P_F(0)$ is a specified cap field for the cap term in $\mathsf E$,
+$\mathcal B^0$ is the area cap norm, and the distributional
+identity is on the empty open interval.
+\end{theorem}
+\uses{Definitions~\ref{st:fm096-2:cap-seed}, \ref{st:fd112-2:prefix}
+and \ref{st:fd112-2:face} (fixed choices, inputs and thresholds).
+Lemmas~\ref{st:fd112-2:frame} and \ref{st:fd112-2:massive}
+(parallel frame and uniform face bounds).
+Lemmas~\ref{st:fd112-2:zero}, \ref{st:fd112-2:scalar},
+\ref{st:fd112-2:expansion}, \ref{st:fd112-2:chi} and
+\ref{st:fd112-2:mass} (degenerate cases and sharp estimates).
+Definitions~\ref{st:hodge:setting} and \ref{st:planar:norms}
+(bulk representatives and traces).
+Lemmas~\ref{st:fourier:product-L2} and \ref{st:xb-004:separable-l2}
+(Borel representative of the energy pair).}
+\begin{proof}
+1. Retain the preparation preceding the cap input in
+Definition~\ref{st:fm096-2:cap-seed}. In particular the strip
+uses the same extension and joint annulus witnesses
+$(C_{\rm ann},(C_m)_{m\ge0},(T_w)_{w\ge2})$, writing
+$C_{\rm ann}$ for the seed's $C$. Its buffer profiles and
+scalar, vector, covector, endomorphism and covariant two-tensor
+types are fixed before $C_{\rm data}$, $C_{\rm p}$ and the
+improvement witness at $C_{\rm p}$. The seed's verification
+of (A1) at $C_{\rm p}$ concerns its normalized auxiliary pair
+for positive cap input size at most $\varepsilon_{\rm g}$.
+Here item 1 of Definition~\ref{st:fd112-2:prefix} supplies
+the graph charts, oriented cap frames and cap bounds directly.
+We make no application of (A1) or of the strip estimate to
+the prefix size $\eta$.
+
+For $K_0$ and the common profiles choose the frame witnesses
+of Lemma~\ref{st:fd112-2:frame} and then $C_0$ of
+Lemma~\ref{st:fd112-2:massive}. Before choosing a prefix or
+a face fix the uniform graph constant and $c_a$ of
+Definition~\ref{st:fd112-2:face}. Its minimum includes both
+the graph and mixed-space thresholds and $(2C_0)^{-1}$.
+Take $c_s,C_s$ from Lemma~\ref{st:fd112-2:scalar}. Use
+$C_d=C_s$ in Lemma~\ref{st:fd112-2:expansion} to fix $c_x,C_x$,
+then $C_x$ in Lemma~\ref{st:fd112-2:chi} to fix $C_\chi$.
+At these $C_s,C_x,C_\chi$ let $c_y,C_y$ be the threshold and
+bound of Lemma~\ref{st:fd112-2:mass}. For this theorem set
+\[
+ h_0=\eta_0=\tfrac12\min\{1,c_a,c_s,c_x,c_y\},\qquad
+ C=\max\{K_0^{3/2},C_s+C_x+C_\chi+C_y\}.
+\]
+Thus $\eta_0$ here denotes the sharp prefix threshold.
+
+2. Fix the prefix and $(\sigma,\omega,z)$. In all cases
+$\snabla\tau=d_P\tau=w$ since $\tau$ is scalar.
+If $S=0$ or $\eta=0$, Lemma~\ref{st:fd112-2:zero} gives the
+six bounds with constant $K_0^{3/2}$ and zero decompositions.
+For $S>0$ the zero lists have zero continuous trace.
+At $S=0$ specify $P_F(0)=0$ on the cap. The bulk norms
+then vanish by convention and the open slab is empty.
+
+Otherwise $S,\eta>0$. Take the unique smooth parallel frame
+of the frame lemma with the given cap value. The massive lemma
+gives the common bounds at $C_0$ for this face, and
+\[
+ h+\eta\le h_0+\eta_0\le\min\{c_a,c_s,c_x,c_y\}.
+\]
+Thus this is a small face with the real potential for the
+coordinate connection form on each cut normalized to have
+mean zero on $[-1,1]^2$, as in Definition~\ref{st:fd112-2:face}.
+Lemma~\ref{st:fd112-2:scalar} at $h+\eta\le c_s$ gives
+\[
+ Q(d)+Q(\bar\kappa)\le C_s\eta,\qquad
+ (n\rho,n\varsigma)=D_tW+E_C,\qquad
+ \mathsf E(W)+\mathcal P^0(E_C)\le C_s\eta .
+\]
+Both scalar pairs have identity projection. Use the joint Borel
+representative of $E_C$ in Definition~\ref{st:hodge:setting}(8),
+with area $L^2$ slices a.e.\ and zero on inadmissible slices.
+For the product $L^2$ pair $W$ take a Borel representative by
+Lemma~\ref{st:fourier:product-L2} on the Borel interval and plane
+with sigma-finite volumes, target $\mathbb R^2$ and scalar slice
+separability from Lemma~\ref{st:xb-004:separable-l2}.
+These choices preserve the distributional identity on the
+open slab and the bulk classes. The trace of $W$ still uses
+its continuous $L^2_y$ representative.
+
+3. Apply Lemma~\ref{st:fd112-2:expansion} with $h+\eta\le c_x$
+and $Q(d)\le C_s\eta$ to get $\mathcal B^0(w)\le C_x\eta$.
+This gives Lemma~\ref{st:fd112-2:chi} its input, yielding the
+second-form decomposition and
+$Q(\chi)+\mathsf E(P_\chi)+\mathcal P^0(G_\chi)\le C_\chi\eta$.
+Now $\eta\le c_y$, $Q(\bar\kappa)\le C_s\eta$, and the bounds
+for $w,\chi$ and the Borel pairs verify the remaining hypotheses
+of Lemma~\ref{st:fd112-2:mass}. It gives the torsion decomposition
+and the sum for $\mu,\zeta,P_\zeta,G_\zeta$ bounded by $C_y\eta$.
+
+Both identities hold in the prescribed parallel frame and both
+pairs of outputs are Borel. The full differentiated types of
+$\chi,\zeta$ have identity projection. Use the $q=2$ convention
+for the remainders $G_F$, with $dy$ on the heat outputs.
+The bounds for $w,\mu$ use the prescribed smooth slices and
+literal suprema of the area block norms. For each $P_F$ the finite energy
+uses Definition~\ref{st:hodge:setting}(6),(7). Its cap value
+is obtained by evaluating the continuous $L^2_y$ list at
+zero and applying the inverse cap frame map, exactly as in
+Definition~\ref{st:planar:norms}(N3),(N6). The two half norms
+use the same real area graph and quadratic interpolation.
+Summing the four bounds gives the stated estimates at $C$,
+uniformly in the face and the qualitative Sobolev sizes.
+\end{proof}

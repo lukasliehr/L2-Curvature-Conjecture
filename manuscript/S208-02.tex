@@ -1,0 +1,503 @@
+\begin{lemma}[Positive definite matrices and continuous squared lengths]
+\label{st:xb-208:metric-matrix}
+Fix a real Euclidean space of dimension $n\ge1$ with an
+orthonormal coordinate basis. Let $H$ be a symmetric positive
+definite matrix in that basis. If $a|v|^2\le v^{\mathsf T}Hv
+\le b|v|^2$ for all $v$, for real $a,b$, then every eigenvalue
+of $H$ lies in $[a,b]$. The determinant of $H$ is the product
+of its positive eigenvalues. In particular these assertions
+apply to the matrix of a second positive definite form in
+an orthonormal basis for a first positive definite form.
+For each $d\in\mathbb N_0$, the squared length
+$|A|_H^2$ of a real covariant $d$-tensor varies continuously
+in its component array $A$ and the positive definite $H$.
+The map $(H,K)\mapsto\sqrt{\det H/\det K}$ is continuous
+on pairs of symmetric positive definite $n\times n$ matrices.
+\end{lemma}
+\uses{Definition~\ref{st:geometry:metric-def}(2) (contraction);
+Lemma~\ref{st:fm029-1:calculus-bridges}(1) (matrix inversion);
+Mathlib matrix and continuity declarations given below.}
+\begin{proof}
+The coordinate index $\operatorname{Fin}(n)$ is finite and
+has decidable equality. Real symmetry is the Hermitian
+condition, so \mathlib{Matrix.IsHermitian.eigenvectorBasis}
+gives an orthonormal basis of unit vectors $w_i$. The equation
+$Hw_i=\lambda_i w_i$ follows from\par\noindent
+\mathlib{Matrix.IsHermitian.mulVec_eigenvectorBasis}. Evaluation on each unit $w_i$ gives
+$\lambda_i=w_i^{\mathsf T}Hw_i>0$ by positive definiteness,
+and $a\le\lambda_i\le b$ by the two inequalities.
+With $Q$ the matrix with columns $w_i$ and
+$D=\operatorname{diag}(\lambda_i)$, the column identity is
+$H Q=Q D$. Orthonormality gives $Q^{\mathsf T}Q=I$ and $Q$
+has inverse $Q^{\mathsf T}$. Taking determinants via
+\mathlib{Matrix.det_mul} and using $\det Q\ne0$ gives
+$\det H=\det D=\prod_i\lambda_i$ by
+\mathlib{Matrix.det_diagonal}. In a frame orthonormal for a
+first form, its squared length on a component vector is $|v|^2$,
+so the same calculation applies to the second form.
+
+The positive determinant gives invertibility. By
+Lemma~\ref{st:fm029-1:calculus-bridges}(1), $H^{-1}$ is smooth
+on the invertible real $n\times n$ matrices, so all of its
+entries depend continuously on $H$. For a multi-slot index
+$I=(i_1,\ldots,i_d)$ and $J=(j_1,\ldots,j_d)$, the
+squared length by the covariant pairing convention is
+\[
+ |A|_H^2=\sum_{I,J} A_I A_J
+                  \prod_{k=1}^d (H^{-1})^{i_k j_k}.
+\]
+All coordinate projections are continuous in the finite
+product topology. Each finite product is continuous by
+induction using \mathlib{Continuous.mul} and constant
+one, and the sum is continuous by \mathlib{continuous_finsetSum}.
+For $d=0$ there is one empty index and the formula is $A^2$,
+which has the same continuity property.
+
+By \mathlib{Matrix.det_apply} the determinant is a sum
+over finitely many permutations of signed products of
+matrix entries. Each summand is continuous by the same
+product rule for continuity, and the sum is continuous
+by \mathlib{continuous_finsetSum}. On the set of positive
+definite pairs the second determinant is positive by the
+eigenvalue product above, so \mathlib{ContinuousOn.div}
+applies to the determinants of the two projections.
+Compose with \mathlib{Real.continuous_sqrt} to obtain the
+claimed ratio continuity.
+\end{proof}
+
+\begin{lemma}[Square roots and lower limits]
+\label{st:xb-208:sqrt-liminf}
+Take all lower limits along the natural-number tail filter.
+For a sequence $u_j\in[0,\infty]$,
+\[
+ (\liminf_j u_j)^{1/2}=\liminf_j u_j^{1/2},
+\]
+with extended nonnegative real powers. Also $(x^2)^{1/2}=x$
+for $x\in[0,\infty]$ with the natural square.
+If $0\le u_j\le
+\operatorname{ofReal}(M)$ for a real $M\ge0$, the lower
+limit is finite and its real value equals
+$\liminf_j\operatorname{toReal}(u_j)$. For a nonnegative
+bounded real sequence the real square root also commutes
+with its lower limit.
+\end{lemma}
+\uses{Mathlib lower limit, real power and square-root declarations
+given below.}
+\begin{proof}
+The natural-number tail filter is nontrivial by
+\mathlib{Filter.atTop_neBot}. On $[0,\infty]$ use the
+conditionally complete linear order and its order topology
+in \mathlib{Monotone.map_liminf_of_continuousAt}. The complete bounds $0,\infty$ supply
+the two filter-bound hypotheses. The map $x\mapsto x^{1/2}$
+is monotone by \mathlib{ENNReal.rpow_le_rpow} with
+$0\le 1/2$ and continuous by
+\mathlib{ENNReal.continuous_rpow_const}, including at the
+lower limit. This gives the first identity.
+For the square identity, \mathlib{ENNReal.rpow_natCast}
+with $n=2$ identifies the natural square with real exponent
+$2$. Then \mathlib{ENNReal.rpow_mul} followed by
+\mathlib{ENNReal.rpow_one} gives
+\[
+ (x^2)^{1/2}=x^{2\cdot(1/2)}=x^1=x .
+\]
+
+Now suppose $u_j\le\operatorname{ofReal}(M)$. Any eventual
+lower bound on $u_j$ is at most $\operatorname{ofReal}(M)$,
+since a tail of $\mathbb N$ is nonempty. Hence the lower
+limit is at most $\operatorname{ofReal}(M)$, by the
+supremum formula \mathlib{Filter.liminf_eq}, and is finite
+by \mathlib{ENNReal.ofReal_lt_top}. Put
+$v_j=\operatorname{toReal}(u_j)$. By
+\mathlib{ENNReal.toReal_nonneg}, \mathlib{ENNReal.toReal_le_toReal}
+and \mathlib{ENNReal.toReal_ofReal}, $0\le v_j\le M$.
+For the real lower limit, $0$ is an eventual lower bound
+and $M$ bounds every eventual lower bound, giving
+$0\le\liminf_j v_j\le M$. The required bounded-below
+and cobounded-below filter conditions for
+\mathlib{Monotone.map_liminf_of_continuousAt} hold with
+these same pointwise bounds: $0$ is an eventual lower bound
+and \mathlib{Filter.isCoboundedUnder_ge_of_le} applies with
+$M$ as the pointwise upper bound. Apply the theorem to
+the continuous monotone map $\operatorname{ofReal}$
+(\mathlib{ENNReal.continuous_ofReal},
+\mathlib{ENNReal.ofReal_le_ofReal}). Since
+$\operatorname{ofReal}(v_j)=u_j$ by
+\mathlib{ENNReal.ofReal_toReal}, its conclusion gives
+\[
+ \operatorname{ofReal}(\liminf_j v_j)=\liminf_j u_j .
+\]
+Taking real values gives the asserted equality by
+\mathlib{ENNReal.toReal_ofReal}. On any nonnegative bounded
+real sequence use the same real filter bounds and the same
+map theorem with \mathlib{Real.sqrt_monotone} and
+\mathlib{Real.continuous_sqrt}. The real value of the
+extended square root is also the square root of the real
+value by \mathlib{ENNReal.toReal_rpow} and
+\mathlib{Real.sqrt_eq_rpow}.
+\end{proof}
+
+\begin{lemma}[Continuous linear maps and derivatives of interval curves]
+\label{st:xb-208:linear-curves}
+Let $J\subseteq\mathbb R$ be an interval with at least two
+points and let $E,F$ be normed spaces over $\mathbb R$ or both
+over $\mathbb C$. Let $A:E\to F$ be continuous linear over
+their common field. If $f:J\to E$ has real derivative $v$
+at an interior point $s$, or a real within-derivative $v$ at
+an included end $s$, then $A\circ f$ has the corresponding
+derivative $Av$ at $s$.
+\end{lemma}
+\uses{Mathlib scalar restriction and chain rule as given below.}
+\begin{proof}
+In the complex case view $A$ as a real continuous linear
+map using\par\noindent \mathlib{ContinuousLinearMap.restrictScalars}.
+Extend $f$ arbitrarily outside $J$ to a total map. At an
+interior point the extension agrees on a neighbourhood with
+the given function. At an included end the within-derivative
+only uses values on $J$, including $s$.
+
+At an interior point use \mathlib{HasDerivAt.hasFDerivAt}
+to obtain the Fr\'echet derivative $L:h\mapsto hv$. The chain rule \mathlib{HasFDerivAt.comp}
+applies with $\mathlib{ContinuousLinearMap.hasFDerivAt}$ for $A$
+at $f(s)$. It gives $A\circ L$. Evaluation at $1$ in
+\mathlib{HasFDerivAt.hasDerivAt} gives $(A\circ L)(1)=Av$.
+At an included end the Fr\'echet derivative within $J$ is the
+same map $L$ by \mathlib{HasDerivWithinAt.hasFDerivWithinAt}.
+Apply \mathlib{HasFDerivWithinAt.comp} with outer set $E$
+and inner set $J$. The mapping-into condition is
+$f(J)\subseteq E$, and the outer derivative within $E$ is $A$
+by \mathlib{ContinuousLinearMap.hasFDerivWithinAt}.
+The result is the within-derivative $A\circ L$.
+\mathlib{HasFDerivWithinAt.hasDerivWithinAt} evaluates it at
+$1$, giving $Av$.
+\end{proof}
+
+\begin{lemma}[Composition of smooth representatives in charts]
+\label{st:xb-208:smooth-composition}
+Let $E,F,G$ be finite-dimensional real Euclidean spaces,
+$P\subseteq E$ and $Q\subseteq F$ relatively open chart images
+in their full-space or closed half-space models. Suppose
+$f:P\to Q$ and $g:Q\to G$ have smooth local extensions
+at $x\in P$ and $f(x)\in Q$, respectively. Then $g\circ f$
+has a smooth local extension at $x$. For the given representatives
+$\widetilde f,\widetilde g$, the derivative of their composite
+at $x$ is $D\widetilde g(f(x))\circ D\widetilde f(x)$.
+\end{lemma}
+\uses{Definition~\ref{st:coarea:conventions}(C1) (chart models
+and smoothness by extension); Mathlib chain rules given below.}
+\begin{proof}
+Choose open neighbourhoods $V\subseteq E$ of $x$ and
+$W\subseteq F$ of $f(x)$ on which $\widetilde f$ and
+$\widetilde g$ are smooth and agree with $f,g$ on $V\cap P$
+and $W\cap Q$. The set $V'=V\cap\widetilde f^{-1}(W)$ is
+open by continuity of $\widetilde f$ on $V$ and contains $x$.
+The restriction of $\widetilde f$ to $V'$ maps into $W$.
+Thus \mathlib{ContDiffOn.comp} gives smoothness on $V'$
+using the respective smoothness on the open sets $V',W$.
+If $y\in V'\cap P$, then $\widetilde f(y)=f(y)\in W\cap Q$,
+so $\widetilde g(\widetilde f(y))=g(f(y))$. This gives the
+extension required by the chart convention.
+Both representatives are differentiable at their respective
+points since the domains are open and the maps smooth.
+Applying \mathlib{HasFDerivAt.comp} there gives the
+displayed composite derivative.
+\end{proof}
+
+\begin{lemma}[Precompact chart neighbourhoods and a countable chart cover]
+\label{st:fm208-1:chart-cover}
+Every point of a Hausdorff second-countable smooth manifold,
+possibly with boundary, has a chart neighbourhood with compact
+closure contained in the original chart. The manifold has a
+countable cover by such neighbourhoods.
+\end{lemma}
+\uses{Definition~\ref{st:coarea:conventions}(C1) (chart models).}
+\begin{proof}
+For a chart $\xi:V\to O$ onto a relatively open subset of the
+model $H$ (Euclidean space or a closed half-space), and $p\in V$,
+choose $\varepsilon>0$ with
+$H\cap\overline B_\varepsilon(\xi(p))\subseteq O$, using relative
+openness and a radius at most half that of an open model ball
+contained in $O$. The displayed intersection is closed and bounded
+in the ambient finite-dimensional Euclidean space, hence compact by
+\mathlib{Metric.isCompact_of_isClosed_isBounded} with
+\mathlib{FiniteDimensional.proper_real}. Its inverse image under
+the chart inverse is compact by \mathlib{IsCompact.image} and
+closed in the Hausdorff manifold by \mathlib{IsCompact.isClosed}.
+It contains the open neighbourhood
+$\xi^{-1}(H\cap B_\varepsilon(\xi(p)))$, whose closure is then
+compact by \mathlib{IsCompact.of_isClosed_subset} and contained
+in $V$. These smaller open charts cover the manifold. A countable
+base gives a countable subcover: for each basic open set that is
+contained in one of the smaller chart neighbourhoods choose one
+such neighbourhood. Every point lies in a basic open set
+contained in one of the smaller chart neighbourhoods, so the
+chosen neighbourhoods cover.
+\end{proof}
+
+\begin{lemma}[Increments of a piecewise differentiable path]
+\label{st:fm208-1:path-increments}
+Let $E$ be a finite-dimensional real Euclidean space, let $a\le b$
+be real, and let $f:[a,b]\to E$ be continuous. If $a<b$, assume a
+finite partition $a=a_0<\cdots<a_N=b$ on whose closed pieces
+$f$ is $C^1$ with continuous within-derivatives. Set $G$ equal
+to the derivative on each piece interior and zero on the
+partition points, including on $\{a\}$ if $a=b$. Then $G$
+is Lebesgue integrable on $[a,b]$ and
+\[
+ |f(b)-f(a)|\le \int_a^b |G(s)|\,ds .
+\]
+\end{lemma}
+\uses{Mathlib integral declarations given in the proof.}
+\begin{proof}
+For $a=b$ both sides vanish. Otherwise each within-derivative
+is continuous on its closed piece, hence Borel and bounded by
+\mathlib{IsCompact.exists_isMaxOn} applied to its norm. The
+piecewise-defined $G$ is Borel and bounded on the finite interval,
+so it is integrable. On the $j$th piece the hypotheses of
+the interval fundamental theorem hold: continuity on the closed
+piece, $f'=G$ on its interior, and integrability of $G$. By
+\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le}
+and \mathlib{intervalIntegral.norm_integral_le_integral_norm},
+\[
+ |f(a_j)-f(a_{j-1})|
+ =\left|\int_{a_{j-1}}^{a_j}G(s)\,ds\right|
+ \le\int_{a_{j-1}}^{a_j}|G(s)|\,ds .
+\]
+Adding and using the triangle inequality and
+\mathlib{intervalIntegral.integral_add_adjacent_intervals}
+gives the claim. The assigned zero values occur on a finite
+Lebesgue-null set.
+\end{proof}
+
+\begin{lemma}[Length of a radial segment]
+\label{st:fm208-1:radial-path}
+For $r,a>0$ and $u\in\mathbb R^3$ of norm one, the path
+$f(\sigma)=((1-\sigma)r+\sigma a)u$ on $[0,1]$ goes from
+$ru$ to $au$, has radius at least $\min(r,a)$, and has Euclidean
+length $|r-a|$.
+\end{lemma}
+\uses{Proposition~\ref{st:geometry:riemannian-distance} (length).}
+\begin{proof}
+The scalar coefficient is $r$ at zero and $a$ at one. Both
+$r$ and $a$ are bounded below by $\min(r,a)>0$, so the convex
+combination is bounded below by the same number. Since $|u|=1$,
+this coefficient is the radius. The path derivative is
+$(a-r)u$, including within-derivatives at the endpoints. In the
+length integral of Proposition~\ref{st:geometry:riemannian-distance},
+assign speed zero at $0,1$. These points have zero Lebesgue
+measure, so the integral is $|a-r|$ times the Lebesgue measure
+of $(0,1)$, giving $|r-a|$ also when $r=a$.
+\end{proof}
+
+\begin{lemma}[Pasting on a finite closed cover]
+\label{st:fm208-1:closed-pasting}
+Let $L,Z$ be topological spaces and let $(D_i)_{i\in I}$ be
+a finite closed cover of $L$. If each $f_i:D_i\to Z$ is
+continuous in the subspace topology and $f_i=f_j$ on $D_i\cap D_j$,
+there is a continuous $f:L\to Z$ whose restriction to each $D_i$
+is $f_i$.
+\end{lemma}
+\uses{Mathlib closed-set calculus given in the proof.}
+\begin{proof}
+For $x\in L$ a cover member contains $x$ and all the
+corresponding values $f_i(x)$ agree, so these values define
+$f(x)$. For any closed $B\subseteq Z$,
+$f^{-1}(B)=\bigcup_{i\in I}f_i^{-1}(B)$ with the pieces viewed
+as subsets of $L$. Each piece is relatively closed in $D_i$ by
+continuity, and closed in $L$ because $D_i$ is closed: it is
+the intersection of $D_i$ and an ambient closed set. Their finite
+union is closed by induction using \mathlib{IsClosed.union}.
+The closed-preimage criterion for continuity gives the result.
+If the index set is empty, the cover condition forces $L$ empty
+and the same formula gives the unique map from the empty space.
+\end{proof}
+
+\begin{lemma}[Coordinate product derivatives]
+\label{st:fm208-1:coordinate-products}
+Let $U\subseteq\mathbb R^d$ be open, $d\ge1$, and $m\in\mathbb N_0$.
+\begin{enumerate}
+\item For $\eta:U\to\mathbb R$ and $q:U\to E$ of class $C^m$,
+with $E$ a finite-dimensional real normed vector space, and
+$|\alpha|\le m$, the multi-index derivative is
+\[
+ \partial^\alpha(\eta q)
+ =\sum_{\beta\le\alpha}\binom{\alpha}{\beta}
+           \partial^{\alpha-\beta}\eta\,\partial^\beta q .
+\]
+Here $\binom{\alpha}{\beta}=\prod_{i=1}^d\binom{\alpha_i}{\beta_i}$.
+\item Let $f_1,\ldots,f_l$ be real coordinate functions of class
+$C^m$ with $|\partial^\gamma f_i|\le B$ for all $i$ and
+$|\gamma|\le m$, with $B\ge1$. For a polynomial
+$P(z)=\sum_\nu c_\nu z^\nu$ with finitely many nonzero
+coefficients, for $|\alpha|=j\le m$ one has
+\[
+ |\partial^\alpha P(f_1,\ldots,f_l)|
+ \le \sum_{|\nu|>0}|c_\nu|\,|\nu|^j B^{|\nu|}
+          +\mathbf 1_{\{j=0\}}\,|c_0| .
+\]
+If the functions have $C^m$ local extensions at a face in the
+closure of $U$, the same estimate holds there.
+\end{enumerate}
+\end{lemma}
+\uses{Mathlib product differentiation given in the proof.}
+\begin{proof}
+For (1), at order zero the only term is $\eta q$. To pass from
+$\alpha$ to $\alpha+e_i$, use \mathlib{HasFDerivAt.smul}
+in the direction $e_i$ on every term. The derivative hitting the
+scalar factor contributes $\binom{\alpha}{\beta}$ at vector
+derivative index $\beta$; the derivative hitting the vector factor
+contributes $\binom{\alpha}{\beta-e_i}$ there. Out-of-range
+coefficients are zero. The sum is $\binom{\alpha+e_i}{\beta}$:
+the factors in directions other than $i$ agree, and the two
+$i$th factors add by Pascal's identity. This proves the formula
+by induction on the number of coordinate derivatives.
+
+For (2), a monomial of degree $a=|\nu|>0$ is a product of $a$
+factors from the list, with repetition. Applying
+\mathlib{HasFDerivAt.mul} gives the derivative of a two-factor
+product. Induction on the number of factors gives a sum with
+one differentiated factor and all the others unchanged. Thus
+each successive coordinate derivative of the monomial takes a
+sum of at most $a^j$ products of $a$ factors after $j$ derivatives
+to one of at most $a^{j+1}$ such products; each derivative on
+each factor has order at most $j+1$. Each product at order $j$
+has norm at most $B^a$. Summing these bounds with $|c_\nu|$
+proves the display, since constant terms differentiate to zero
+at positive order. The locally extended derivatives are
+continuous at a face point in the closure, so the inequality at
+interior points passes to the face by continuity.
+\end{proof}
+
+\begin{lemma}[Geometric pullback through a Riemannian isometry]
+\label{st:fm208-1:isometric-pullbacks}
+Let $F:(L,h)\to(L',h')$ be a smooth diffeomorphism of smooth
+Riemannian manifolds without boundary with $h=F^*h'$. For every
+smooth tensor on $L'$ of finite upper and lower ranks, all finite
+covariant derivatives commute with pullback by $F$, and metric
+contractions commute with pullback. The curvature pulls back to
+the curvature of $h$. Corresponding piecewise $C^1$ paths have
+the same length, and on each connected component the distances
+are preserved and completeness is equivalent to that of its
+image component. For every Borel $b:L'\to[0,\infty]$,
+\[
+ \int_L b\circ F\,d\mu_h=\int_{L'} b\,d\mu_{h'} .
+\]
+\end{lemma}
+\uses{Definition~\ref{st:geometry:metric-def}(2) (contractions),
+Theorem~\ref{sc:geometry:levi-civita} (connection formula);
+Lemma~\ref{st:geometry:curvature-tensor} (curvature formula);
+Definition~\ref{st:geometry:tensor-derivative} (covariant
+derivatives); Propositions~\ref{st:geometry:riemannian-distance}
+(path metric) and \ref{sc:coarea:volume}(ii) (chart integrals);
+Lemma~\ref{st:fm208-1:chart-cover} (countable charts).}
+\begin{proof}
+Given a chart $z$ on $L'$, use $z\circ F$ on the inverse image
+of its domain on $L$. In these coordinates the evaluation of
+$F$ is the identity. Its differential is the identity at every
+point, so the component functions of $h$ and of every
+pulled-back tensor equal the corresponding component functions
+on $L'$. In particular the matrix inverses of the two metrics
+have identical entries. Formula \eqref{sc:geometry:christoffel}
+therefore gives identical connection coefficients and
+\eqref{sc:geometry:curvature-components} identical curvature
+coefficients. The coordinate formula for a covariant derivative
+in Definition~\ref{st:geometry:tensor-derivative} uses the equal
+component functions, their equal partial derivatives, and the
+equal connection coefficients in each tensor slot. Starting at
+order zero and applying that formula one derivative at a time
+gives equality at all orders. Any metric contraction sums
+matching entries against matching metric or inverse metric
+entries by Definition~\ref{st:geometry:metric-def}(2).
+
+For a piecewise $C^1$ path $c$, the speed on each piece
+satisfies
+\[
+ |\dot c|_h^2
+   =h(\dot c,\dot c)=h'(dF\,\dot c,dF\,\dot c)
+   =|(F\circ c)'|_{h'}^2.
+\]
+At breakpoints both speeds in the length convention are zero.
+Taking square roots and integrating gives equal lengths. The
+homeomorphism $F$ maps connected components bijectively and
+the two smooth maps $F,F^{-1}$ give inverse correspondences of
+admissible paths on paired components. Taking the infima of
+these same lengths gives equality of the length distances. A
+sequence is Cauchy for one distance exactly when its image is
+Cauchy for the other; a limit transports by the distance
+equality, in either direction. This proves the completeness
+assertion.
+
+If $L'$ is empty then $L$ is empty by bijectivity and both
+integrals are zero. Otherwise enumerate a countable chart cover
+$(U_j,z_j)$ of $L'$ from the chart cover lemma, repeating a
+chart in a finite cover as needed, and take Borel pieces
+$B_j=U_j\setminus\bigcup_{i<j}U_i$. On $L$ use the pullback
+charts and pieces $F^{-1}(B_j)$. They are the corresponding
+disjoint measurable pieces required by
+Proposition~\ref{sc:coarea:volume}(ii). Its integrals on each
+pair of pieces have identical coordinate domains
+$z_j(B_j)$, identical metric densities and identical coordinate
+integrands because $(z_j\circ F)^{-1}=F^{-1}\circ z_j^{-1}$
+on the chart. The functions are Borel by the hypothesis and
+continuity of the chart maps. Summing the equal nonnegative
+integrals gives the displayed identity, including infinite values.
+\end{proof}
+
+\begin{lemma}[Smooth restriction of maps to submanifolds and time intervals]
+\label{st:fm208-1:smooth-subinterval}
+A smooth map from a smooth manifold with boundary restricts
+smoothly to an embedded smooth submanifold with boundary.
+If $J$ is a real interval containing two distinct points,
+$J'\subseteq J$ contains two distinct points and is an interval,
+and $L$ is a smooth boundaryless manifold, the inclusion
+$J'\times L\to J\times L$ is smooth for the interval
+charts of Definition~\ref{st:zp-s208:intervals}.
+\end{lemma}
+\uses{Definitions~\ref{st:coarea:conventions}(C1) (smoothness)
+and \ref{st:zp-s208:intervals} (time charts);
+Lemma~\ref{st:xb-208:smooth-composition} (chart extensions).}
+\begin{proof}
+The inclusion of the embedded smooth submanifold is smooth by
+its embedded structure. In boundary charts compose local
+smooth extensions on the open neighbourhood where the first
+extension lands in the domain of the second, as in
+Lemma~\ref{st:xb-208:smooth-composition}. This gives smoothness
+of the restriction at every point.
+For the product inclusion, take source and target time charts
+near the same retained point and the same spatial chart on $L$.
+Each time chart is the restriction of an affine coordinate with
+slope $1$ or $-1$. The time component of the inclusion is the
+composition of the target affine coordinate with the source
+affine coordinate's inverse. Together with the identity in
+the spatial coordinates this extends smoothly to the containing
+open Euclidean chart domain, including at a newly included face.
+This is the smoothness criterion of
+Definition~\ref{st:coarea:conventions}(C1).
+\end{proof}
+
+\begin{lemma}[Using a smooth scalar as a local coordinate]
+\label{st:fm208-1:time-coordinate}
+Let $d\ge1$ and let $F$ be smooth on an open neighbourhood of
+$(v_0,y_0)\in\mathbb R\times\mathbb R^d$. If
+$\partial_v F(v_0,y_0)\ne0$, then
+$(v,y)\mapsto(F(v,y),y)$ is a smooth local diffeomorphism at
+$(v_0,y_0)$, with inverse $(s,y)\mapsto(f(s,y),y)$ satisfying
+$F(f(s,y),y)=s$. If $F$ is a smooth representative extending a
+function on a half-chart, its inverse gives this solution on
+the parameters in the inverse chart whose inverse points
+belong to the half-chart.
+\end{lemma}
+\uses{Lemma~\ref{st:fm205-1:chart-inverse} (local smooth inverse).}
+\begin{proof}
+The differential at the given point is the block matrix with
+top row $(\partial_vF,D_yF)$ and bottom row $(0,I_d)$.
+It has inverse with rows
+$((\partial_vF)^{-1},-(\partial_vF)^{-1}D_yF)$ and $(0,I_d)$.
+The chart-inverse lemma for $k=\infty$ applies because the
+domain is open and the map is smooth with invertible differential.
+The last $d$ output coordinates of the map are the input $y$,
+so the inverse has last $d$ coordinates $y$ and its first
+coordinate gives the asserted identity. At any parameter whose
+inverse lies on the permitted side, the extension and the
+original function agree at that inverse point, so the same
+identity holds for the original function at that point.
+\end{proof}

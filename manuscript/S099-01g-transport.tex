@@ -1,0 +1,116 @@
+\begin{lemma}[Transport estimate]\label{st:calcineqgeneral:transport}
+Take the development, phase and flow data in items (1)--(4) of
+Definition~\ref{st:calcineqgeneral:setting}. Fix $v\in\mathbb R$
+and $0\le r<s\le1$. Put $I=[r,s]$, $P_t=P_{t,v}$, $\mu_t=\mu_{t,v}$ and
+$\mathcal H_v|_I=\Phi(I\times P_0)$, and use
+area $d\mu_r$ as the outside measure for mixed norms based at $P_r$.
+The inside norms use $\Psi_t=\Phi_t\circ\Phi_r^{-1}:P_r\to P_t$
+and Lebesgue time measure on $I$, with the supremum along each
+smooth ray for $L^\infty_t(I)$. Let $W$ be a real or complex screen
+tensor on $\mathcal H_v|_I$ smooth up to the caps, set $F=\snabla_L W$,
+and fix $C_0\ge0$
+with $\|n\|_{L^\infty(\mathcal H_v|_I,d\nu)}\le C_0$, using the
+bulk measure of Lemma~\ref{st:calcineqgeneral:Hu-integration}. For each $1\le p\le\infty$
+with the two right-hand norms finite,
+\begin{equation}\label{PIII:estimtransport1}
+ \|W\|_{L^p_{x'}L^\infty_t(I)}
+ \le \|W(r)\|_{L^p(P_{r,v})}
+       +C_0\|F\|_{L^p_{x'}L^1_t(I)}.
+\end{equation}
+\end{lemma}
+\uses{Definitions~\ref{st:calcineqgeneral:setting} (flow and norms),
+\ref{st:mainresultpres:phase}(3) (metric screen connection);
+Lemma~\ref{st:calcineqgeneral:Hu-integration}(a) (area and nonnegative sections);
+Proposition~\ref{sc:coarea:volume}(i) (chart area);
+Lemmas~\ref{st:xb-032:coordinate-volume} (positive boxes),
+\ref{st:xb-032:interval-calculus}(i) (increments),
+\ref{st:xb-067:length-triangle} (outer norms);
+Items~\ref{st:coarea:bg-parameter-integral}, \ref{bg:029:3}
+(Borel products and section integrals).}
+\begin{proof}
+\textit{1. The lapse on the closed slab.}
+Use Lemma~\ref{st:calcineqgeneral:Hu-integration} at $v$ for the
+given development, phase and flow, with its density $J$.
+The set
+$D=\{\mathsf t\in I,\ n>C_0\}$ in $\mathcal H_v$ is Borel.
+The essential bound gives $\nu(D)=0$ by
+\mathlib{ENNReal.ae_le_essSup} applied to the nonnegative lapse
+for the restricted measure. Apply (a) to $\mathbf1_D$ with $d\nu$.
+The section sizes are Borel and
+\[
+ 0=\nu(D)=\int_0^1\mu_t(D\cap P_t)\,dt .
+\]
+If $\Phi(t_0,z_0)\in D$, continuity of $n\circ\Phi$ and
+positivity and continuity of $J$ give a relative interval
+$U\subset I$ about $t_0$, an open neighbourhood $A\subset P_0$
+of $z_0$ and $\delta>0$ with $\Phi(U\times A)\subset D$ and
+$J\ge\delta$ on $U\times A$. Since $s>r$, $U$ has positive
+length even at an endpoint. Shrink $A$ into a chart where the
+initial area density is bounded below by a positive constant.
+Its image contains a box of positive volume by
+Lemma~\ref{st:xb-032:coordinate-volume}, so $\mu_0(A)>0$ by
+Proposition~\ref{sc:coarea:volume}(i). For every $t\in U$,
+\[
+ \mu_t(D\cap P_t)\ge\mu_t(\Phi_t A)
+ =\int_A J_t\,d\mu_0\ge\delta\mu_0(A).
+\]
+This contradicts the zero integral. Thus $n\le C_0$ everywhere
+on the slab.
+
+\textit{2. Variation on a ray.}
+Fix $x'\in P_r$ and write $q(t)=\Phi(t,\Phi_r^{-1}(x'))$ in
+the face, so $q(r)=x'$ under inclusion and $q'(t)=nL$ at $q(t)$
+by Definition~\ref{st:calcineqgeneral:setting}(3).
+Set $h(t)=|W(q(t))|^2$ and $a(t)=|F(q(t))|$.
+The projected connection is metric by
+Definition~\ref{st:mainresultpres:phase}(3), applied to the
+phase as in the section setting. Its product rule in every slot
+and $\snabla_{nL}W=nF$ give
+\[
+ h'(t)=2(n\operatorname{Re}\langle F,W\rangle)(q(t)),\qquad
+ |h'(t)|\le 2C_0 a(t)\sqrt{h(t)} .
+\]
+For complex tensors add the identities for real and imaginary
+parts. The inequality uses \mathlib{abs_real_inner_le_norm}
+on the real fibre or the direct sum of two such fibres.
+For $\kappa>0$ set $w_\kappa=\sqrt{h+\kappa}$.
+By \mathlib{HasDerivAt.sqrt} at interior times, its derivative is
+$h'/(2w_\kappa)$, continuous up to the ends with absolute value
+at most $C_0 a$ since $w_\kappa\ge\sqrt h$.
+Both this quotient and $a$ are interval integrable by
+\mathlib{ContinuousOn.intervalIntegrable} on every closed subinterval.
+For $r\le t\le s$, Lemma~\ref{st:xb-032:interval-calculus}(i)
+gives
+\[
+ w_\kappa(t)-w_\kappa(r)
+ =\int_r^t\frac{h'(z)}{2w_\kappa(z)}\,dz
+ \le C_0\int_r^t a(z)\,dz\le C_0\int_r^s a(z)\,dz .
+\]
+The first bound uses \mathlib{intervalIntegral.integral_mono_on}
+on $[r,t]$ with majorant $C_0 a$. Move the constant outside by
+\mathlib{intervalIntegral.integral_const_mul}. The last bound
+uses $a\ge0$ and \mathlib{intervalIntegral.integral_mono_interval}.
+Letting $\kappa\downarrow0$ by \mathlib{Real.continuous_sqrt}
+at the two endpoint values, then taking the supremum, yields
+\[
+ M(x'):=\sup_{t\in I}|W(\Psi_t(x'))|
+ \le |W(x')|+C_0 B(x'),\qquad
+ B(x'):=\int_I|F(\Psi_t(x'))|\,dt .
+\]
+
+\textit{3. Outer norm.}
+By \mathlib{IsCompact.exists_isMaxOn}, the continuous ray length
+attains a finite maximum on the nonempty compact $I$. The strict superlevels of $M$
+are unions over $t$ of open sets in $P_r$, hence open.
+The function $(t,x')\mapsto |F(\Psi_t(x'))|$ is continuous,
+thus product measurable by Item~\ref{st:coarea:bg-parameter-integral}
+since $I$ is second countable. Item~\ref{bg:029:3} with finite
+Lebesgue measure on $I$ makes $B$ Borel, and the ray integrability
+gives finite values. Apply Lemma~\ref{st:xb-067:length-triangle}
+on $(P_r,\mu_r)$ to $M$, $|W|_{P_r}$ and $C_0 B$.
+The latter two have finite norms by hypothesis and
+$\|C_0 B\|_p=C_0\|B\|_p$ by
+\mathlib{MeasureTheory.eLpNorm_const_smul} for $C_0\ge0$.
+This proves \eqref{PIII:estimtransport1}, including the outer
+essential supremum at $p=\infty$.
+\end{proof}

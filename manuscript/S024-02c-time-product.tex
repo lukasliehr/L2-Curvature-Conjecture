@@ -1,0 +1,266 @@
+\begin{lemma}[Bochner primitives and the quadratic time rule]
+\label{st:heat-a:time-product}
+Let $X$ be a real Banach space, possibly the underlying real
+space of a complex Banach space. Let $L>0$ and let
+$b:X\times X\to\mathbb C$ be bounded and real bilinear, with
+$b(y,x)=\overline{b(x,y)}$. This includes a real symmetric form
+viewed in $\mathbb C$ and a complex Hermitian form linear in
+the first slot. On $(0,L)$ use
+Lebesgue measure and Bochner $L^1$ classes. If $u,g\in L^1((0,L);X)$
+satisfy $\int u\varphi'=-\int g\varphi$ in $X$ for every real
+$\varphi\in C_c^\infty((0,L))$, then there is exactly one
+$U\in C([0,L];X)$ restricting to a representative of $u$.
+It satisfies $U(t)=U(0)+\int_0^t g(s)ds$ for $t\in[0,L]$.
+For every $t\in[0,L]$,
+\[
+ b(U(t),U(t))-b(U(0),U(0))
+   =2\operatorname{Re}\int_0^t b(g(s),U(s))ds .
+\]
+In particular the quadratic function is absolutely continuous.
+\end{lemma}
+\uses{Background items~(\ref{st:heat-a:bg-measure}) (Bochner integration
+and Fubini), (\ref{st:heat-a:bg-duality}) (absolute continuity),
+(\ref{st:heat-c:bg-approximation}) (smooth cutoff) and
+Lemma~\ref{st:fourier:test-separation} (Banach-valued tests).}
+\begin{proof}
+Choose strongly measurable representatives of $u,g$ by the
+representative and equality results
+\par\noindent{\small\mathlib{MeasureTheory.AEStronglyMeasurable.stronglyMeasurable_mk}}
+\par\noindent and \mathlib{MeasureTheory.AEStronglyMeasurable.ae_eq_mk}.
+The integrals over time depend only on the a.e.\ classes.
+For product integrals use the product of the two finite Lebesgue
+measures on the Borel sets of $(0,L)$. Pulling back the simple
+approximants by the coordinate projections gives strongly
+measurable maps on that product. For any test $\varphi$, the
+function $\mathbf 1_{\{0<s<t<L\}}g(s)\varphi'(t)$ is strongly
+measurable, by taking the finite-valued approximants to $g$
+and $\varphi'$ and then passing to their pointwise products.
+The indicator is Borel. The norm is bounded by
+$\|g(s)\|\|\varphi'\|_\infty$, whose integral over $(0,L)^2$
+is $L\|g\|_{L^1}\|\varphi'\|_\infty$ by Tonelli in
+item~(\ref{st:heat-a:bg-measure}). Thus Bochner Fubini applies.
+The primitive $G(t)=\int_0^t g(s)ds$ is continuous by absolute
+continuity of the integral of $\|g\|$ and has weak derivative $g$
+by the calculation
+\[
+ \int_0^L G(t)\varphi'(t)dt
+ =\int_0^L g(s)\left(\int_s^L\varphi'(t)dt\right)ds
+ =-\int_0^L g(s)\varphi(s)ds .
+\]
+Put $z=u-G$. For a compactly supported smooth real test $\psi$
+of integral zero, the primitive with lower endpoint zero is
+a smooth test, since it vanishes near each endpoint. Therefore
+$\int z\psi=0$. Take a nonnegative smooth cutoff compactly
+supported in $(0,L)$ and equal to one on $[L/3,2L/3]$ by
+item~(\ref{st:heat-c:bg-approximation}). Its integral is positive
+and finite, so divide by its integral to obtain a test $\eta$
+of integral one.
+Subtracting $(\int\psi)\eta$ from an arbitrary test gives
+$\int(z-z_0)\psi=0$, $z_0=\int z\eta$.
+Now $z-z_0$ is integrable on this finite interval since $u$ is
+integrable, $G$ is continuous up to the endpoints and $z_0$ is
+constant. The preceding identity holds for every real compact
+smooth test. Apply Lemma~\ref{st:fourier:test-separation} to
+$D=\mathbb R$, $\Omega=(0,L)$ and the real Banach target $X$.
+It gives $z=z_0$ a.e. Thus $U=G+z_0$ is a representative.
+A nonzero difference between two continuous representatives
+at a point of $[0,L]$ would persist on its intersection with an open
+interval, which meets $(0,L)$ in positive measure since $L>0$.
+This proves uniqueness, including the endpoint values.
+
+At $t=0$ the product identity has both sides zero. For $0<t\le L$
+expand $U(t)=U(0)+G(t)$ in $b(U(t),U(t))$.
+To move both integrations through $b$, use bounded real-linearity
+in each slot. The quadratic term of $G(t)$ becomes the double integral
+of $b(g(s),g(r))$ over $(0,t)^2$. Simple approximants in each variable and
+continuity of $b$ give strong measurability on the square. Its
+majorant $\|b\|\|g(s)\|\|g(r)\|$ has integral at most
+$\|b\|\|g\|_{L^1}^2$ by Tonelli. The diagonal is Borel and
+each of its slices is a singleton of Lebesgue measure zero,
+so Tonelli gives product measure zero. The triangle
+$r<s$ gives $\int_0^t b(g(s),G(s))ds$ by Fubini, and exchanging
+$r,s$ on the other triangle conjugates that integral. Their sum gives
+$2\operatorname{Re}\int_0^t b(g(s),G(s))ds$. The two terms linear
+in $G(t)$ give $2\operatorname{Re}\int_0^t b(g(s),U(0))ds$.
+Their sum gives the formula and absolute continuity since
+$U$ is bounded on $[0,L]$.
+\end{proof}
+
+\begin{theorem}[The forced heat equation by energy completion]\label{sc:heat:forced}
+Let $(H,V,q)$ be a closed nonnegative form, and let $R$, $A$, $S_\tau$ as in Theorem~\ref{sc:heat:resolvent} and Definition~\ref{st:heat-a:heat-def}, $L>0$ and $F\in L^2((0,L);H)$. Use Lebesgue measure for all time spaces and integrals.
+Call $W\colon[0,L]\to V$ \emph{admissible for $F$} if
+\[
+ W\in C([0,L];(V,\|\cdot\|_V)),\quad W(\tau)\in D(A)\ \text{for a.e.\ }\tau,\quad AW\in L^2((0,L);H),\quad \partial_\tau W\in L^2((0,L);H),
+\]
+\[
+ W(0)=0,\qquad \partial_\tau W+AW=F\quad\text{a.e.\ on }(0,L),
+\]
+where $\partial_\tau W$ means the class $G\in L^2((0,L);H)$ with
+$\int W\varphi'=-\int G\varphi$ in $H$ for every real
+$\varphi\in C_c^\infty((0,L))$. The a.e.\ defined map $AW$ is
+regarded as its Bochner $L^2$ class, taking value zero on the
+exceptional set of times.
+\begin{enumerate}
+\item $W(\tau)=\int_0^\tau S_{\tau-s}F(s)\,ds$ (Bochner integral in $H$) is admissible for $F$, and it is the only function admissible for $F$.
+\item $\sup_{0\le\tau\le L}\|W(\tau)\|\le\sqrt L\,\|F\|_{L^2((0,L);H)}$, and for $0\le\tau\le L$
+\begin{equation}
+ q(W(\tau),W(\tau))+
+       \int_0^\tau\bigl(\|\partial_sW(s)\|^2+\|AW(s)\|^2\bigr)ds
+                              =\int_0^\tau\|F(s)\|^2ds.
+ \label{sc:heat:forced-maximal}
+\end{equation}
+\item For every $W$ admissible for $F$, every nonnegative $w\in C^1([0,L])$ and $0\le\tau\le L$,
+\begin{equation}
+ \begin{split}
+ w(\tau)\|W(\tau)\|^2+2\int_0^\tau w(s)\,q(W(s),W(s))\,ds
+ ={}&2\operatorname{Re}\int_0^\tau w(s)\langle F(s),W(s)\rangle\,ds\\
+    &+\int_0^\tau w'(s)\|W(s)\|^2ds.
+ \end{split}
+ \label{sc:heat:forced-weighted}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\uses{Theorem~\ref{sc:heat:semigroup}(1)--(4) (contraction, strong continuity,
+bounded $A^kS_\epsilon$ and norm differentiation);
+Theorem~\ref{sc:heat:resolvent} (closedness of $A$,
+\eqref{sc:heat:resolvent-energy});
+Lemma~\ref{st:heat-a:time-product} (time representatives and product rule);
+Lemma~\ref{st:heat-a:factorization}(3) (commutation on $D(A)$);
+Lemma~\ref{st:fm024-1:measure-limits}(2) (a.e.\ subsequence);
+Lemma~\ref{st:x3-024:measurable-action} (Duhamel integrand);
+background items~(\ref{st:heat-a:bg-measure}) (Bochner integration,
+simple approximants and Fubini) and (\ref{st:heat-a:bg-duality})
+(scalar test separation and product rule).}
+\begin{proof}
+The weak derivative class is unique. If $D$ is the difference
+of two candidates, it lies in $L^1((0,L);H)$ by Cauchy--Schwarz,
+and $\int D\varphi=0$ for every real test. Take simple maps
+converging to $D$ a.e.\ by item~(\ref{st:heat-a:bg-measure})(e).
+For each $y$ in the countable union of their ranges, apply
+$x\mapsto\langle x,y\rangle$ under the integral. The resulting
+$L^1$ function $\langle D,y\rangle$ vanishes a.e.\ by
+item~(\ref{st:heat-a:bg-duality}). On the common full-measure
+set, letting $y$ run through the approximants at that time gives
+$\langle D,D\rangle=0$. This also covers nonseparable $H$.
+
+Step 1 (the Duhamel integral). Take a strongly measurable
+representative of $F$ by
+\par\noindent{\small\mathlib{MeasureTheory.AEStronglyMeasurable.stronglyMeasurable_mk}}\par\noindent
+and its a.e.\ equality by \mathlib{MeasureTheory.AEStronglyMeasurable.ae_eq_mk}.
+For $0<\tau\le L$, on $(0,\tau)$ Lemma~\ref{st:x3-024:measurable-action}
+applies with $X=Y=H$ and $T(s)=S_{\tau-s}$.
+Theorem~\ref{sc:heat:semigroup}(1), (2) gives contraction and
+continuous fixed-vector orbits. The integrand has norm at most
+$\|F(s)\|$, which is integrable by Cauchy--Schwarz since $L<\infty$.
+Thus $W(\tau)$ exists, with $W(0)=0$, and Cauchy--Schwarz gives
+\begin{equation}
+ \|W(\tau)\|\le\int_0^\tau\|F(s)\|\,ds\le\sqrt\tau\,\|F\|_{L^2((0,\tau);H)} .
+ \label{st:heat-a:duhamel-bound}
+\end{equation}
+$W$ depends linearly on $F$.
+
+Step 2 (regularization). Fix $\epsilon>0$. Put $F_\epsilon=S_\epsilon F$ and
+$W_\epsilon(t)=S_\epsilon W(t)=\int_0^t S_{t-s+\epsilon}F(s)ds$
+by the semigroup law and boundedness. It belongs to $D(A)$ and
+$AW_\epsilon(t)=\int_0^t AS_{t-s+\epsilon}F(s)ds$, since the
+bounded map $AS_\epsilon$ commutes with the integral defining $W(t)$.
+On $(0,L)^2$ take $AS_{v-s+\epsilon}F(s)$ for $s<v$ and zero
+elsewhere. For simple $F$ this is strongly measurable since the
+triangle is Borel and each fixed-vector orbit is continuous on
+$[\epsilon,L+\epsilon]$ by Theorem~\ref{sc:heat:semigroup}(4).
+Pointwise simple approximation gives the claim for the chosen
+representative. By part (3) the norm is bounded by
+$C_1\epsilon^{-1}\|F(s)\|$, of integral at most
+$LC_1\epsilon^{-1}\|F\|_{L^1}$ by Tonelli. The integral in $s$
+is $AW_\epsilon(v)$ for every $v\in[0,L]$, with the same formula
+at the endpoints. It is continuous by dominated convergence since
+for $v_n\to v$ the integrands converge for $s\ne v$.
+For $0<s<t\le L$ the derivative of $S_{v-s+\epsilon}F(s)$
+in $v$ is $-AS_{v-s+\epsilon}F(s)$, continuous on $[s,t]$.
+Fubini on $(0,t)^2$ and integration of this derivative give
+\[
+ \int_0^t AW_\epsilon(v)dv
+ =\int_0^t (S_\epsilon-S_{t-s+\epsilon})F(s)ds,
+ \qquad W_\epsilon(t)=\int_0^t (F_\epsilon-AW_\epsilon)(v)dv .
+\]
+The primitive has weak derivative $F_\epsilon-AW_\epsilon$ by
+Fubini as in Lemma~\ref{st:heat-a:time-product}; the derivative
+is in $L^2$ by \eqref{st:heat-a:duhamel-bound} and boundedness of
+$AS_\epsilon$.
+
+With the graph norm $\|v\|+\|Av\|$, $D(A)$ is Banach by closedness.
+The map $S_{\epsilon/2}:H\to D(A)$ is bounded by the positive-time
+power estimate. Apply it to the primitive formula for $W_{\epsilon/2}$.
+Bounded real-linearity permits passing it through the integral.
+The graph-valued primitive is $W_\epsilon$ by the semigroup law.
+Its integrand $S_{\epsilon/2}(F_{\epsilon/2}-AW_{\epsilon/2})$
+is in graph-valued $L^2$, hence $L^1$ on this finite interval.
+The primitive is continuous in the graph norm since its increments
+are bounded by the square root of the interval length times that
+$L^2$ norm. Applying $S_{\epsilon/2}$ under both integrals in the
+weak identity for $W_{\epsilon/2}$ gives the graph-space weak
+identity with this integrand as derivative.
+Under inclusion into $H$, this graph-valued derivative equals
+$F_\epsilon-AW_\epsilon$. Indeed, the factorization lemma commutes
+$S_{\epsilon/2}$ with $A$ on $W_{\epsilon/2}(s)\in D(A)$, and the
+semigroup law gives $S_{\epsilon/2}F_{\epsilon/2}=F_\epsilon$.
+The form $q(u,v)=\langle Au,v\rangle$ on this graph space is
+bounded Hermitian. Lemma~\ref{st:heat-a:time-product} gives
+\[
+ q(W_\epsilon(t),W_\epsilon(t))
+  =2\operatorname{Re}\int_0^t
+       \langle\partial_s W_\epsilon(s),AW_\epsilon(s)\rangle ds .
+\]
+Here Hermitian symmetry gives the second slot expression for $q$.
+Expanding $\|F_\epsilon\|^2=\|\partial_sW_\epsilon+AW_\epsilon\|^2$
+and integrating yields \eqref{sc:heat:forced-maximal} for the
+regularized pair. The calculation also holds for differences of
+two such pairs: the difference is a graph-valued primitive
+starting at zero and satisfies the difference of their weak
+equations. Graph continuity implies continuity into $V$ because
+$q(v,v)=\langle Av,v\rangle\le\|Av\|\|v\|$ there.
+
+Step 3 (limit $\epsilon\downarrow0$). For a.e.\ $s$, $\|F_\epsilon(s)-F(s)\|\to0$ (Theorem~\ref{sc:heat:semigroup}(2)) and $\|F_\epsilon(s)-F(s)\|\le2\|F(s)\|$, so $F_\epsilon\to F$ in $L^2((0,L);H)$ by dominated convergence. By linearity, \eqref{sc:heat:forced-maximal} for $W_\epsilon-W_\delta$ (forcing $F_\epsilon-F_\delta$) and \eqref{st:heat-a:duhamel-bound} give
+\begin{align*}
+ &\sup_\tau q\bigl((W_\epsilon-W_\delta)(\tau),(W_\epsilon-W_\delta)(\tau)\bigr)
+   \le\|F_\epsilon-F_\delta\|_{L^2H}^2,\\
+ &\|\partial_\tau(W_\epsilon-W_\delta)\|_{L^2H}^2
+   +\|A(W_\epsilon-W_\delta)\|_{L^2H}^2\le\|F_\epsilon-F_\delta\|_{L^2H}^2,\\
+ &\sup_\tau\|W_\epsilon(\tau)-W_\delta(\tau)\|\le\sqrt L\,\|F_\epsilon-F_\delta\|_{L^2H},\qquad
+ \sup_\tau\|W_\epsilon(\tau)-W(\tau)\|\le\sqrt L\,\|F_\epsilon-F\|_{L^2H}.
+\end{align*}
+Hence $W_\epsilon\to W$ in $C([0,L];V)$ (completeness of $V$;
+$\|\cdot\|\le\|\cdot\|_V$ identifies the limit). Also
+$AW_\epsilon\to G$ and $\partial_\tau W_\epsilon\to G'$
+in $L^2((0,L);H)$. Take $n\ge1$ and $\epsilon_n=1/n$.
+Lemma~\ref{st:fm024-1:measure-limits}(2) applies with the
+Lebesgue space $(0,L)$, Banach target $H$, exponent $2$,
+the continuous representatives of $AW_{\epsilon_n}$ from
+Step 2, and an a.e.\ strongly measurable representative of $G$.
+Along the strictly increasing subsequence $n_j$,
+$AW_{\epsilon_{n_j}}(\tau)\to G(\tau)$ a.e.\ and
+$W_{\epsilon_{n_j}}(\tau)\to W(\tau)$ at every $\tau$.
+Closedness of the graph in $H\times H$
+(Theorem~\ref{sc:heat:resolvent}(2)) gives $W(\tau)\in D(A)$
+and $AW(\tau)=G(\tau)$ a.e. For $\varphi\in C_c^\infty((0,L))$, $\int W_\epsilon\varphi'\,d\tau=-\int\partial_\tau W_\epsilon\,\varphi\,d\tau$ passes to $\int W\varphi'=-\int G'\varphi$, so $\partial_\tau W=G'$. Then $\partial_\tau W+AW=\lim(\partial_\tau W_\epsilon+AW_\epsilon)=\lim F_\epsilon=F$ in $L^2((0,L);H)$, $W(0)=0$, and every term of \eqref{sc:heat:forced-maximal} converges:
+the $q$ term is continuous in the $V$ norm, and each restricted
+$L^2((0,\tau);H)$ norm is continuous under convergence in
+$L^2((0,L);H)$. This proves the admissibility of $W$ and item~(2).
+
+Step 4 (item (3)). Let $W$ be admissible for $F$. By Lemma~\ref{st:heat-a:time-product} with $b$ the inner product of $H$,
+$\|W\|^2$ is absolutely continuous. The scalar product rule with
+$w\in C^1([0,L])$ gives, for a.e.\ $s$,
+\begin{align*}
+ \partial_s\bigl(w\|W\|^2\bigr)&=w'\|W\|^2+2w\operatorname{Re}\langle\partial_sW,W\rangle\\
+ &=w'\|W\|^2+2w\operatorname{Re}\langle F,W\rangle-2w\operatorname{Re}\langle AW,W\rangle &&\partial_sW=F-AW\\
+ &=w'\|W\|^2+2w\operatorname{Re}\langle F,W\rangle-2w\,q(W,W) &&\text{\eqref{sc:heat:resolvent-energy} with }v=W(s)\in D(A).
+\end{align*}
+All terms are integrable since $F,\partial_sW,AW\in L^2$,
+$W$ is bounded in $V$, and $w,w'$ are bounded. Apply the fundamental
+theorem for the absolutely continuous product on $[0,\tau]$.\par
+\noindent\mathlib{AbsolutelyContinuousOnInterval.integral_deriv_eq_sub}.\par
+Using $W(0)=0$ gives
+\eqref{sc:heat:forced-weighted}; at $\tau=0$ both sides are zero.
+
+Step 5 (uniqueness). If $W_1,W_2$ are admissible for $F$, then $D=W_1-W_2$ is admissible for $0$, and \eqref{sc:heat:forced-weighted} with $w\equiv1$ gives $\|D(\tau)\|^2+2\int_0^\tau q(D,D)\,ds=0$, so $D\equiv0$.
+\end{proof}

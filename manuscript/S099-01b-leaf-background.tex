@@ -1,0 +1,537 @@
+\subsection{Calculus inequalities on $P_{t,u}$}\label{PIII:sec:calcineq}
+
+\begin{remark}[Background results for the leaf estimates]
+\label{st:calcineqgeneral:leaf-background}
+\begin{enumerate}
+\item Let $d\ge1$, let $E$ be a finite-dimensional real or complex
+inner-product space of positive dimension, and take a nonnegative
+smooth mollifier on $\mathbb R^d$ of integral one and support in
+$\overline B_{r_\rho}$, $r_\rho>0$. At positive radius $\delta$,
+Lemma~\ref{sc:fourier:density}(c) gives a smooth representative of
+the convolution for a locally integrable input, supported within
+$r_\rho\delta$ of its essential support, and convergence in $L^p$
+for an $L^p$ input with $1\le p<\infty$. If $f$ and its weak
+partial $g=\partial_i f$ are locally integrable on an open set $O$,
+part (d) identifies the classical partial of the convolution with
+the convolution of $g$ on the set where
+$\operatorname{dist}(x,\mathbb R^d\setminus O)>r_\rho\delta$.
+For a smooth real cutoff $\eta$ on $O$, part (e) gives
+$\partial_i(\eta f)=\eta g+(\partial_i\eta)f$ weakly on $O$.
+For a Borel representative $v$ of a locally $W^{1,p}$ class on
+$O$ with values in a finite-dimensional real inner-product space
+$E_0$, let $H:E_0\to E_1$ be $C^1$ with globally bounded differential
+and $E_1$ a finite-dimensional real inner-product space. Then
+$H(v)$ is locally $W^{1,p}$ and has weak partials
+$\partial_i H(v)=DH(v)\partial_i v$ a.e., by
+Lemma~\ref{st:fm099-1:weak-chain}. For a complex input use its
+underlying real inner-product space.
+\item For a compactly supported $C^1$ vector field on a smooth
+Riemannian manifold without boundary, the integral of its divergence
+against the metric measure is zero. Use Lemma~\ref{st:geometry:global-parts} with the compactly supported
+field and $\varphi=1$. The support intersection is the field's
+compact support, so the divergence is absolutely integrable and
+the right side vanishes since $d\varphi=0$. For a contraction of
+two $C^1$ tensor fields, one compactly supported, raise the free
+covector slot. The metric product rule of
+Lemma~\ref{st:coarea:connection-identities}, with the Hermitian
+pairing linear in its first argument, differentiates the contraction
+in the two slots. Each derivative term is continuous and supported
+in the compact support of the compactly supported field. For a
+complex vector field apply the divergence identity to both real
+and imaginary parts.
+\item For a smooth $B:\mathbb R^d\to\mathbb R^d$ with $\sup\|dB\|<1$,
+$\mathrm{id}-B$ has smooth inverse, jointly smooth for a smooth family
+with parameters in an open Euclidean set satisfying the derivative
+bound separately at each parameter. This is
+Lemma~\ref{st:fm099-1:inverse}.
+\item Lemma~\ref{st:fm099-1:duality} supplies the dual of
+$L^p(\mathbb R^d;\mathbb R^m)$ for $d,m\ge1$ and $1<p<\infty$
+with Euclidean fibre norm and Lebesgue measure. It also supplies
+a nonzero bounded real-linear functional vanishing on any proper
+closed linear subspace of a real Banach space.
+
+Let $E$ be a Banach space over $\mathbb R$ or $\mathbb C$.
+The continuous endomorphisms of $E$ form a normed ring with
+composition and the operator norm by
+\mathlib{ContinuousLinearMap.toNormedRing}. The ring is complete by
+\mathlib{ContinuousLinearMap.instCompleteSpace} and has summable
+geometric series by \mathlib{instHasSummableGeomSeriesOfCompleteSpace}.
+If $A$ is such an endomorphism with $\|A\|<1$, take $x=-A$,
+so $\|x\|=\|A\|<1$. Then \mathlib{isUnit_one_sub_of_norm_lt_one}
+gives that $1-x=I+A$ is a unit, and
+\mathlib{hasSum_geom_series_inverse} gives that the powers $x^k$,
+$k\in\mathbb N$, sum to $\mathop{\mathrm{Ring.inverse}}(1-x)$.
+This is the inverse of the unit by \mathlib{Ring.inverse_of_isUnit}
+and equals the series sum by \mathlib{geom_series_eq_inverse}.
+By \mathlib{tsum_geometric_le_of_norm_lt_one} and
+\mathlib{ContinuousLinearMap.norm_id_le},
+\[
+ \|(I+A)^{-1}\|
+ \le \|I\|-1+(1-\|x\|)^{-1}
+ \le (1-\|A\|)^{-1}.
+\]
+\item Let $G$ be a differentiable path of real symmetric positive
+definite $m\times m$ matrices on an open interval, with $m\ge1$.
+The determinant is positive by \mathlib{Matrix.PosDef.det_pos}
+and $G$ is invertible by \mathlib{Matrix.PosDef.isUnit}.
+For $w=\log\det G$,
+Lemma~\ref{st:fm032-1:log-det} gives
+$w'=\operatorname{tr}(G^{-1}G')$. By \mathlib{Real.sqrt_eq_rpow}
+and \mathlib{Real.rpow_def_of_pos}, $\sqrt{\det G}=\exp(w/2)$.
+Apply \mathlib{HasDerivAt.const_mul} with constant $1/2$ and then
+\mathlib{HasDerivAt.exp} to get
+\[
+ (\sqrt{\det G})'=\tfrac12\sqrt{\det G}\,
+                    \operatorname{tr}(G^{-1}G').
+\]
+
+For $a\le b$, write $I=[a,b]$ and use Lebesgue measure. For a total
+real $g$ interval integrable on $a..b$ and $r\in I$, the oriented
+primitive $P_r(t)=\int_r^t g(s)\,ds$ is absolutely continuous on $I$ by
+\par\noindent
+{\small\mathlib{IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral}}.
+For a total $g$ with values in a real Banach space, including
+$\mathbb C$ with its real structure, interval integrability on $a..b$
+gives $P_r'(t)=g(t)$ for a.e.\ $t\in I$, on the same conull set for
+all $r\in I$, by \mathlib{IntervalIntegrable.ae_hasDerivAt_integral}.
+For the absolute continuity of a Banach-valued primitive plus a
+constant and its oriented increment formula, use
+Lemma~\ref{st:xb-099:interval-primitive}. A representative of a
+class in $L^1(I)$ may be extended by zero to use these results.
+
+A total real $v$ absolutely continuous on $I$ has interval-integrable
+derivative by
+\par\noindent
+{\small\mathlib{AbsolutelyContinuousOnInterval.intervalIntegrable_deriv}}.
+For any $s,t\in I$, restrict absolute continuity to the closed
+interval with ends $s,t$ by \mathlib{AbsolutelyContinuousOnInterval.mono}.
+Then \mathlib{AbsolutelyContinuousOnInterval.integral_deriv_eq_sub}
+gives the oriented formula $\int_s^t v'=v(t)-v(s)$.
+For a $C^1$ real function $H$ on an open neighbourhood of $v(I)$,
+take any total extension. The image $v(I)$ is an interval by
+\newline\mathlib{AbsolutelyContinuousOnInterval.continuousOn} and
+\mathlib{ContinuousOn.image_Icc}. The continuous function $|H'|$
+on this nonempty compact interval has a finite maximum $K$ by
+\mathlib{IsCompact.exists_isMaxOn}. For $x<y$ in $v(I)$,
+Lemma~\ref{st:xb-032:interval-calculus}(ii) applies on $[x,y]$
+and gives $|H(y)-H(x)|\le K|y-x|$. The bound for $y<x$ follows
+by swapping the points, and both sides vanish at equality. Thus $H$
+is $K$-Lipschitz on $v(I)$ and $v$ maps $I$ into that set.
+Consequently the sum of absolute increments of $H\circ v$ on
+a finite disjoint family of subintervals is at most $K$ times
+the corresponding sum for $v$. Using the length threshold for
+$v$ at $\epsilon/(1+K)$ in \mathlib{absolutelyContinuousOnInterval_iff}
+proves absolute continuity of $H\circ v$. At a.e.\ $t\in I$ the
+derivative of $v$ exists by\newline
+\mathlib{AbsolutelyContinuousOnInterval.ae_differentiableAt}.
+Since $H$ is differentiable at $v(t)$, \mathlib{HasDerivAt.comp}
+gives $(H\circ v)'(t)=H'(v(t))v'(t)$.
+\item For nonnegative reals $x,y$ and real conjugate exponents
+$a,b>1$ with $a^{-1}+b^{-1}=1$, Young's inequality
+$xy\le x^a/a+y^b/b$ is \mathlib{Real.young_inequality_of_nonneg}.
+Let $(X,\mu)$ be a measure space, $f,g$ a.e.\ strongly measurable
+real or complex functions of the same scalar type, and
+$p,q,r\in[1,\infty]$ with $p^{-1}+q^{-1}=r^{-1}$ and
+$\infty^{-1}=0$. Write $N_p(f)$ for \mathlib{MeasureTheory.eLpNorm},
+the extended $L^p$ seminorm using the absolute value and $\mu$.
+In \mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}, the
+operation is field multiplication, continuous
+on their product, and the norm bound holds everywhere with constant
+one by $|f(x)g(x)|=|f(x)||g(x)|$. The reciprocal identity is the
+H\"older-triple hypothesis. This gives
+\[
+ N_r(fg)\le N_p(f)N_q(g),
+\]
+with multiplication in $[0,\infty]$. For finite input seminorms
+this gives the real $L^r$ norm bound, including zero norms and
+the essential-supremum cases. For a nonempty finite product
+with factor exponents $p_i\in[1,\infty]$ whose reciprocal sum is
+$r^{-1}$ with $r\ge1$, use the two-factor bound inductively.
+Each partial reciprocal sum is at most $1$, so each intermediate
+exponent belongs to $[1,\infty]$, and products of the a.e.\
+strongly measurable representatives are a.e.\ strongly measurable.
+For a.e.\ strongly measurable $v$ and $0<\theta<1$, put
+$1/p=(1-\theta)/p_0+\theta/p_1$ for $p_0,p_1\in[1,\infty]$.
+The two positive powers of $|v|$ are a.e.\ strongly measurable
+by continuity of the powers on the nonnegative reals. Apply the
+two-factor bound to these powers at exponents $p_0/(1-\theta)$ and
+$p_1/\theta$. Using \mathlib{MeasureTheory.eLpNorm_norm_rpow} with
+the positive powers $1-\theta$ and $\theta$ gives
+\[
+ N_p(v)\le N_{p_0}(v)^{1-\theta}N_{p_1}(v)^\theta.
+\]
+Here the product of the two functions is $|v|$, whose seminorm
+equals that of $v$ by \mathlib{MeasureTheory.eLpNorm_norm}.
+For finite endpoint seminorms this is the real interpolation
+inequality. At $\theta=0$ and $\theta=1$ the estimate is equality
+with the corresponding endpoint seminorm.
+
+For measurable $h_n:X\to[0,\infty]$, $n\in\mathbb N$, Fatou's
+inequality for extended nonnegative integrals is
+\[
+ \int_X \liminf_n h_n\,d\mu\le\liminf_n\int_X h_n\,d\mu
+\]
+by \mathlib{MeasureTheory.lintegral_liminf_le} with the countably
+generated filter at infinity on $\mathbb N$.
+If $h_n\to h$ a.e., the left side equals $\int_X h\,d\mu$ by
+\mathlib{MeasureTheory.lintegral_congr_ae}.
+If $h_n(x)$ is nondecreasing in $n$ at each $x$, then
+\mathlib{MeasureTheory.lintegral_iSup} gives
+\[
+ \int_X\sup_n h_n\,d\mu=\sup_n\int_X h_n\,d\mu .
+\]
+Real nonnegative inputs in these formulas are included in $[0,\infty]$.
+
+Let $B$ be a real Banach space and $F_n:X\to B$ be a.e.\ strongly
+measurable for each $n\in\mathbb N$. If $F_n\to F$ a.e.\ in norm
+and $\|F_n\|\le M$ a.e.\ for each $n$ with a single real integrable
+$M$, then
+\par\noindent
+{\small\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}}
+\par\noindent
+gives convergence of the Bochner integrals to $\int_X F\,d\mu$.
+Lemma~\ref{st:xb-004:dominated-integration} with those hypotheses
+also gives integrability of $F_n,F$ and
+$\int_X\|F_n-F\|\,d\mu\to0$. Use the underlying real Banach
+space for complex targets.
+\item A smooth vector field on a finite-dimensional smooth
+manifold without boundary has a jointly smooth local flow. Flow
+time and starting point on a transverse smooth hypersurface give
+local coordinates. This is Lemma~\ref{st:fm099-1:local-flow}.
+\item Let $X$ be a measurable space, $Y,Z$ topological spaces and
+$u:X\to Y$ strongly measurable. For a continuous $T:Y\to Z$,
+$T\circ u$ is strongly measurable by
+\mathlib{Continuous.comp_stronglyMeasurable}.
+For a measure $\mu$ on $X$, let $Y,Z$ be Banach spaces over the
+same field $\mathbb K\in\{\mathbb R,\mathbb C\}$, let $T:Y\to Z$
+be continuous $\mathbb K$-linear, and let $u:X\to Y$ be Bochner
+integrable for $\mu$. With the real normed-space structures
+for integration, \mathlib{ContinuousLinearMap.integral_comp_comm}
+gives $\int_X T(u)\,d\mu=T(\int_X u\,d\mu)$.
+\end{enumerate}
+\end{remark}
+\uses{Lemma~\ref{sc:fourier:density} (mollification and product rule);
+Lemmas~\ref{st:fm099-1:weak-chain}, \ref{st:geometry:global-parts},
+\ref{st:coarea:connection-identities}, \ref{st:fm099-1:inverse},
+\ref{st:fm099-1:duality}, \ref{st:fm032-1:log-det},
+\ref{st:fm099-1:local-flow} (the respective background items);
+Lemma~\ref{st:xb-099:interval-primitive} (Banach-valued primitive);
+Lemma~\ref{st:xb-032:interval-calculus}(ii) (mean-value theorem);
+Lemma~\ref{st:xb-004:dominated-integration} (norm convergence).}
+
+\begin{lemma}[Absolutely continuous Banach-valued primitive]
+\label{st:xb-099:interval-primitive}
+Let $E$ be a real Banach space, $a\le b$ be real, and $g:\mathbb R\to E$
+be Bochner integrable on $[a,b]$ for restricted Lebesgue measure.
+For $z\in E$ and $r\in[a,b]$ set $U(t)=z+\int_r^t g(s)\,ds$,
+using the oriented Bochner interval integral. Then $U$ is absolutely
+continuous on $[a,b]$, $U'=g$ a.e.\ on $[a,b]$, and for every
+$s,t\in[a,b]$,
+\[
+ U(t)-U(s)=\int_s^t g(x)\,dx .
+\]
+\end{lemma}
+\uses{Interval integrability via \mathlib{Real.nullSingletonClass_volume},
+\newline\mathlib{intervalIntegrable_iff_integrableOn_Icc_of_le},
+\newline\mathlib{IntervalIntegrable.mono_set} and
+\mathlib{IntervalIntegrable.norm}.
+\newline Increments via \mathlib{intervalIntegral.integral_same},
+\newline\mathlib{intervalIntegral.integral_add_adjacent_intervals} and
+\newline\mathlib{intervalIntegral.norm_integral_le_integral_norm}.
+\newline Absolute continuity via \mathlib{absolutelyContinuousOnInterval_iff} and
+\newline
+{\small\mathlib{IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral}}.
+\newline Derivative via \mathlib{IntervalIntegrable.ae_hasDerivAt_integral} and
+\mathlib{HasDerivAt.const_add}.}
+\begin{proof}
+The integrability of $g$ on $[a,b]$ is interval integrability on $a..b$
+by\newline \mathlib{intervalIntegrable_iff_integrableOn_Icc_of_le} with $a\le b$
+and\newline \mathlib{Real.nullSingletonClass_volume}. The endpoint value
+$g(a)\in E$ has finite norm. Any unordered closed subinterval of
+$[a,b]$ is contained in $[a,b]$, so
+\mathlib{IntervalIntegrable.mono_set} gives interval integrability
+between any two of its points in either order. For $r,s,t\in[a,b]$,
+\mathlib{intervalIntegral.integral_add_adjacent_intervals} applies
+with the interval integrability on $r..s$ and $s..t$, giving
+\[
+ U(t)-U(s)=\int_r^t g-\int_r^s g=\int_s^t g .
+\]
+For $s=t$, \mathlib{intervalIntegral.integral_same} gives zero.
+
+The real function $x\mapsto\|g(x)\|$ is interval integrable on $a..b$
+by \mathlib{IntervalIntegrable.norm}. Therefore
+$Q(t)=\int_a^t\|g(x)\|\,dx$ is absolutely continuous on $[a,b]$ by
+\par\noindent
+{\small\mathlib{IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral}}
+\par\noindent
+with base point $a$. The formula for adding adjacent intervals
+applies to $\|g\|$ on $a..s$ and $s..t$, by restricting its
+interval integrability. For $a\le s\le t\le b$ use\newline
+\mathlib{intervalIntegral.norm_integral_le_integral_norm} with $s\le t$
+to obtain
+\[
+ \|U(t)-U(s)\|\le\int_s^t\|g(x)\|\,dx=Q(t)-Q(s).
+\]
+The right side is nonnegative, so
+$\|U(t)-U(s)\|\le |Q(t)-Q(s)|$ in either order.
+For $\varepsilon>0$, take $\delta>0$ from
+\mathlib{absolutelyContinuousOnInterval_iff} for $Q$.
+For any finite family of disjoint half-open subintervals of
+$[a,b]$ with total length less than $\delta$, the sum of
+the $U$ increments in norm is at most the sum of the absolute
+$Q$ increments, which is less than $\varepsilon$. The same
+criterion gives absolute continuity of $U$.
+
+For the derivative, apply \mathlib{IntervalIntegrable.ae_hasDerivAt_integral}
+to $g$ on $a..b$ with base point $r\in[a,b]$. At every point where
+that derivative is $g(t)$, \mathlib{HasDerivAt.const_add} with constant
+$z$ preserves it. This gives the asserted a.e.\ equality, which is
+vacuous on a singleton interval.
+\end{proof}
+
+\begin{lemma}[Weak chain rule for a bounded differential]
+\label{st:fm099-1:weak-chain}
+Let $O\subset\mathbb R^d$ be open, $d\ge1$, let $E,E'$ be finite-dimensional
+real inner-product spaces, and let $1\le p<\infty$.
+Let $v:O\to E$ be a Borel representative of a locally $W^{1,p}$
+class for coordinate Lebesgue measure, meaning that $v$ and its
+distributional partial derivatives belong to $L^p$ on compact subsets.
+If $H:E\to E'$ is $C^1$ and $\|DH\|\le M$ everywhere for
+some $M\ge0$, then
+$H(v)$ is locally $W^{1,p}$ with
+$\partial_iH(v)=DH(v)\partial_i v$ a.e.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions}(1),(2),(5),(6)
+(weak tests and supports), Lemma~\ref{sc:fourier:density}(c)--(e)
+(mollification and product rule), Remark~\ref{st:fourier:cutoff-choices}
+(unit-radius mollifier), Lemma~\ref{st:fm024-1:measure-limits}(2)
+(a.e. subsequence), Item~\ref{st:coarea:bg-spherical-calculus}
+(classical chain rule), Lemmas~\ref{st:coarea:compact-localization}
+(cutoffs), \ref{st:geometry:global-parts} (test identity),
+\ref{st:xb-032:coordinate-volume} (finite volume),
+\ref{st:xb-004:dominated-integration} (dominated limit) and
+\ref{st:xb-024:holder} (test pairings).}
+\begin{proof}
+\textit{1. Localization.}
+Apply \mathlib{lipschitzWith_of_nnnorm_fderiv_le} to the
+everywhere differentiable $H$ with nonnegative bound $M$ on the
+real operator norm. We obtain
+\[
+ |H(y)-H(z)|\le M|y-z|,\qquad
+ |H(v)|\le |H(0)|+M|v|,\qquad |DH(v)\partial_i v|\le M|\partial_i v|.
+\]
+The two candidate fields are locally $L^p$ by these bounds and
+finite volume of compact sets. They are a.e.\ strongly measurable
+by continuity of $H,DH$, evaluation and a.e.\ strong measurability
+of the inputs. For $E'=\{0\}$ the identity is $0=0$.
+If $E$ has dimension zero, $H(v)$ is constant.
+Its weak derivatives vanish by Lemma~\ref{st:geometry:global-parts}
+on Euclidean space with a constant coordinate field and the
+zero extension of any compactly supported test in $O$.
+
+Otherwise fix a real $\varphi\in C_c^\infty(O)$ and put
+$K=\operatorname{supp}\varphi$. Apply
+Lemma~\ref{st:coarea:compact-localization} in $\mathbb R^d$ with
+the open cover consisting of $O$ and sum its finite family to
+obtain $\eta\in C_c^\infty(O)$ equal to one near $K$.
+Extend $\eta v$ and $\eta\partial_i v+(\partial_i\eta)v$ by zero
+to fields $w,g_i$ on $\mathbb R^d$. Both are $L^p$ by the compact
+support and boundedness of the coefficients, hence locally $L^1$
+by Lemma~\ref{st:xb-024:holder} against compact indicators with
+conjugate exponent $p'$ ($p'=\infty$ at $p=1$). On each compact
+subset of $O$ this same estimate gives local integrability of
+$v,\partial_i v$ from their $L^p$ bounds there. The product rule
+of Lemma~\ref{sc:fourier:density}(e) gives $\partial_iw=g_i$ on $O$.
+For any whole-space test $\zeta$, take a second cutoff $\xi$ by the
+same construction equal to one near $\operatorname{supp}\eta$.
+Then
+\[
+ \int g_i\zeta=\int_O g_i\xi\zeta
+ =-\int_O w\partial_i(\xi\zeta)=-\int w\partial_i\zeta ,
+\]
+since both extended fields vanish off $\operatorname{supp}\eta$.
+
+\textit{2. Passage to the derivative.}
+For a nonnegative mass-one mollifier of radius one take
+$w_n=\rho_{1/n}*w$, $n\ge1$. Parts (c),(d) of
+Lemma~\ref{sc:fourier:density} on all of $\mathbb R^d$ give smooth
+$w_n$, $\partial_iw_n=\rho_{1/n}*g_i$ and convergence in $L^p$
+to $w,g_i$, respectively. On $K$ with restricted Lebesgue measure
+these limits are $v,\partial_i v$. Lemma~\ref{st:fm024-1:measure-limits}(2)
+for the finite-dimensional real Banach target $E$ gives a subsequence
+with $w_n\to v$ a.e.\ there. Keep this subsequence.
+The Lipschitz bound gives $H(w_n)\to H(v)$ in $L^p(K)$.
+By Item~\ref{st:coarea:bg-spherical-calculus} for the smooth $w_n$
+and $C^1$ map $H$, the classical partial is $DH(w_n)\partial_iw_n$.
+Its difference from $DH(v)\partial_i v$ has norm bounded by
+\[
+ M|\partial_iw_n-\partial_i v|+
+ \|DH(w_n)-DH(v)\|\,|\partial_i v|.
+\]
+The first term tends to zero in $L^p(K)$. The $p$th power of the
+second is a.e.\ measurable, tends to zero a.e.\ by continuity
+and is bounded by the integrable $(2M)^p|\partial_i v|^p$.
+Lemma~\ref{st:xb-004:dominated-integration} for real values gives
+convergence of its integral to zero.
+
+Apply Lemma~\ref{st:geometry:global-parts} on Euclidean space to
+each field $H(w_n)^\alpha\partial_i$ and the zero extension of
+$\varphi$. The field is $C^1$ and the support intersection is closed
+in the compact $K$. In the resulting identity
+\[
+ \int_K (DH(w_n)\partial_iw_n)\varphi\,dx
+ =-\int_K H(w_n)\partial_i\varphi\,dx
+\]
+each pairing error is bounded by the corresponding $L^p(K)$
+error times the $L^{p'}(K)$ norm of $\varphi$ or $\partial_i\varphi$
+by Lemma~\ref{st:xb-024:holder}. Both test norms are finite by
+boundedness and finite volume. Taking the two limits proves the
+weak identity on $O$ since both tests vanish outside $K$.
+\end{proof}
+
+\begin{lemma}[A smooth inverse for a small derivative perturbation]
+\label{st:fm099-1:inverse}
+Let $P\subset\mathbb R^k$ be open, $k\ge0$, and let
+$B:P\times\mathbb R^d\to\mathbb R^d$ be smooth, $d\ge1$. Suppose
+for each $a\in P$ there is $q_a\in[0,1)$ with
+$\|D_yB(a,y)\|\le q_a$ for all $y$. Then
+$(a,y)\mapsto(a,y-B(a,y))$ is a smooth diffeomorphism of
+$P\times\mathbb R^d$ onto itself.
+\end{lemma}
+\uses{Lemma~\ref{st:xb-032:open-inverse} (local smooth inverse on an
+open domain), \mathlib{ApproximatesLinearOn.surjective}
+(surjectivity on the full space).}
+\begin{proof}
+For fixed $a\in P$, $B(a,\cdot)$ is differentiable on the whole
+space. Its derivative bound $q_a$ as a nonnegative real and
+\mathlib{lipschitzWith_of_nnnorm_fderiv_le} give
+$|B(a,z)-B(a,y)|\le q_a|z-y|$.
+Thus $f_a(y)=y-B(a,y)$ satisfies
+$|(f_a(z)-f_a(y))-(z-y)|\le q_a|z-y|$ on all of $\mathbb R^d$,
+the condition in \mathlib{ApproximatesLinearOn} for the identity
+continuous linear equivalence. The space $\mathbb R^d$ is
+complete, and $q_a<1$ is strictly less than the reciprocal
+of the inverse identity norm. Indeed the identity preserves norms
+and attains ratio one on the first unit vector since $d\ge1$. Thus
+\mathlib{ApproximatesLinearOn.surjective} applies, and
+$|f_a(z)-f_a(y)|\ge(1-q_a)|z-y|$ gives injectivity.
+Preserving $a$ and being bijective on each fibre makes the full
+map bijective. At $(a,y)$ put $D=I-D_yB(a,y)$. Since
+$|Dw|\ge(1-q_a)|w|$, $D$ is injective and hence surjective
+by \mathlib{LinearMap.injective_iff_surjective} in finite dimension.
+The full derivative and its inverse are
+\[
+ (h,w)\mapsto(h,Dw-D_aB(a,y)h),\qquad
+ (h,z)\mapsto\bigl(h,D^{-1}(z+D_aB(a,y)h)\bigr).
+\]
+Apply Lemma~\ref{st:xb-032:open-inverse} at each point to the smooth
+map on the open $P\times\mathbb R^d$ in concatenated coordinates
+of dimension $k+d$, with order $\infty$. Each local smooth inverse coincides with the
+bijective inverse on its image by injectivity.
+These neighbourhoods cover the image, so the global inverse is smooth.
+\end{proof}
+
+\begin{lemma}[Euclidean $L^p$ duality and separation]
+\label{st:fm099-1:duality}
+For $d,m\ge1$ and $1<p<\infty$, every bounded real-linear functional
+on $L^p(\mathbb R^d;\mathbb R^m)$ for Lebesgue measure and the Euclidean
+fibre norm has the form $F\mapsto\int F\cdot G\,dx$ for a unique
+$G\in L^{p/(p-1)}(\mathbb R^d;\mathbb R^m)$, with operator norm
+$\|G\|_{p/(p-1)}$. If $Y$ is a proper closed linear subspace of a
+real Banach space $X$, some nonzero bounded linear functional on
+$X$ vanishes on $Y$.
+\end{lemma}
+\uses{Lemma~\ref{st:fm011-1:duality} (real representation and norm),
+Lemma~\ref{st:xb-024:holder} (integrability of pairings),
+Lemma~\ref{st:xb-032:coordinate-volume} (finite volume of compact sets),
+Lemma~\ref{st:fourier:test-separation} (scalar uniqueness),
+\mathlib{exists_extension_norm_eq} (real Hahn--Banach extension).}
+\begin{proof}
+\textit{1. Representation and uniqueness.}
+Put $q=p/(p-1)$. Apply Lemma~\ref{st:fm011-1:duality} with
+$r=p$, $E=\mathbb R^m$ with its Euclidean inner product, and
+the given bounded real-linear functional $\ell$ on the Lebesgue
+space in dimension $d\ge1$. This gives $G\in L^q$ with
+$\|G\|_q=\|\ell\|$ and $\ell(F)=\int G\cdot F\,dx$ for all $F$.
+The dot product is symmetric. Each pairing is absolutely integrable
+by \mathlib{abs_real_inner_le_norm} and Lemma~\ref{st:xb-024:holder}
+for the a.e.\ strongly measurable representatives at $q,p$.
+
+If $G'$ also represents $\ell$, put $D=G-G'\in L^q$.
+For each coordinate $i$, $|D_i|\le |D|$, so $D_i$ is locally
+integrable by the same product estimate with the indicator of
+each compact set, which has finite volume by
+Lemma~\ref{st:xb-032:coordinate-volume}. For every real
+$\varphi\in C_c^\infty(\mathbb R^d)$ the field $\varphi e_i$
+is bounded with compact support, hence belongs to $L^p$.
+Subtracting the two identities on this test gives
+$\int D_i\varphi\,dx=0$. Lemma~\ref{st:fourier:test-separation}
+on all of $\mathbb R^d$ with real scalar target gives $D_i=0$
+a.e. The union of the $m$ exceptional sets is null, so $G=G'$
+as $L^q$ classes.
+
+\textit{2. Separation.}
+Choose $z\in X\setminus Y$. Since $Y$ is closed, there is
+$\delta>0$ with $B(z,\delta)\cap Y=\varnothing$.
+On the real subspace $Y+\mathbb R z$ put $f(y+az)=a$.
+Two different coefficients would imply $z\in Y$ by subtracting
+the representations and dividing by the coefficient difference.
+Adding representations and scaling them proves real linearity.
+For $a\ne0$, $-y/a\in Y$, hence
+\[
+ \|y+az\|=|a|\|z-(-y/a)\|\ge |a|\delta .
+\]
+At $a=0$ the inequality reads $\|y\|\ge0$. This proves continuity
+of $f$ with operator norm at most $\delta^{-1}$.
+Apply \mathlib{exists_extension_norm_eq} over
+$\mathbb R$ to this subspace and $f$. Its bounded extension to
+$X$ vanishes on $Y$ and takes the value one at $z$.
+\end{proof}
+
+\begin{lemma}[Local coordinates from a transverse flow]
+\label{st:fm099-1:local-flow}
+Let $V$ be a smooth vector field on a finite-dimensional smooth real
+manifold $M$ without boundary. At each point $p$ there are $\varepsilon>0$,
+a neighbourhood $U$ of $p$ and a jointly smooth map
+$\Phi:(-\varepsilon,\varepsilon)\times U\to M$ with
+$\Phi(0,x)=x$ and $\partial_t\Phi=V\circ\Phi$.
+If a smooth embedded hypersurface $S$ through $p$ satisfies
+$V(p)\notin T_pS$, the restriction to time and $S$ is a
+diffeomorphism between neighbourhoods of $(0,p)$ and $p$.
+\end{lemma}
+\uses{Lemma~\ref{st:optical:maximal-flow} (smooth Euclidean solution),
+Lemma~\ref{st:xb-010:chart-differential} (chart derivatives),
+Lemma~\ref{st:xb-032:open-inverse} (local smooth inverse on an open domain).}
+\begin{proof}
+Write $N=\dim M$. If $N=0$, a chart at $p$ has domain $\{p\}$,
+and $V(p)=0$. Take $U=\{p\}$, $\varepsilon=1$ and the constant
+map to $p$. Transversality cannot hold. For $N\ge1$ take a smooth
+chart $x$ about $p$ with open image $W\subset\mathbb R^N$.
+In the identity model the field
+$V_0(x(q))=dx_q V(q)$ has smooth components on $W$.
+Apply Lemma~\ref{st:optical:maximal-flow} on the open product of
+$\mathbb R$ and the chart image, with field $(t,y)\mapsto V_0(y)$
+and $k=\ell=\infty$ since all spatial derivatives are jointly
+continuous and the field is jointly smooth.
+The open solution domain contains the triple
+$(0,0,x(p))$, so at initial time zero it contains a product of an
+open time interval about zero and a neighbourhood of $x(p)$.
+Shrink this product to $(-\varepsilon,\varepsilon)\times x(U)$
+with $U$ open about $p$. For the resulting smooth solution
+$z(t;0,x(q))\in W$ put $\Phi(t,q)=x^{-1}(z(t;0,x(q)))$.
+It is smooth and starts at $q$. By
+Lemma~\ref{st:xb-010:chart-differential} for the compatible chart
+$x$, its velocity is
+$(dx_{\Phi(t,q)})^{-1}V_0(x(\Phi(t,q)))=V(\Phi(t,q))$.
+Take a smooth chart on $S\cap U$ about $p$. The derivative at $(0,p)$ of the
+restricted map is $(s,w)\mapsto sV(p)+w$ because
+$\partial_t\Phi(0,p)=V(p)$ and $\Phi(0,x)=x$. Transversality makes
+this linear map invertible since $T_pM=\mathbb RV(p)\oplus T_pS$.
+The time and hypersurface chart has open image in
+$\mathbb R\times\mathbb R^{N-1}$, identified with $\mathbb R^N$.
+The two chart differentials are isomorphisms, so the coordinate
+map into $W$ is smooth with invertible derivative at the specified
+point. Lemma~\ref{st:xb-032:open-inverse} with $m=N$, $k=\infty$
+gives neighbourhoods in these charts, hence the asserted local
+diffeomorphism.
+\end{proof}

@@ -1,0 +1,553 @@
+\subsection{Compact heat profiles and the exact partition}
+\label{sc:heat:profiles-section}
+
+\begin{lemma}[A compact heat profile with vanishing Laurent moments]
+\label{st:heat-b:profile-existence}
+For every integer $N\ge2$ there is a real $n\in C^\infty_c((1,2))$ with
+\begin{equation}
+ \int_0^\infty n(s)\,ds=1,\qquad
+ \int_0^\infty s^kn(s)\,ds=0\quad(k\in\mathbb Z,\ 0<|k|\le N).
+ \label{sc:heat:profile-moments}
+\end{equation}
+\end{lemma}
+\uses{\mathlib{Mathlib.Analysis.Calculus.BumpFunction.Basic}
+(smooth cutoff and support) and
+\mathlib{Mathlib.Analysis.Calculus.BumpFunction.InnerProduct}
+(the real instance); \mathlib{hasDerivAt_zpow} (Laurent powers);
+\mathlib{intervalIntegral.integral_mul_deriv_eq_deriv_mul}
+(integration by parts).}
+\begin{proof}
+On $\mathbb R$ the inner-product instance
+\mathlib{hasContDiffBump_of_innerProductSpace} supplies
+\texttt{HasContDiffBump}. Take the bump $w$ with centre $3/2$,
+inner radius $1/8$ and outer radius $1/4$, which satisfy
+$0<1/8<1/4$. The declarations \mathlib{ContDiffBump.contDiff},
+\mathlib{ContDiffBump.nonneg}, \mathlib{ContDiffBump.le_one},
+\mathlib{ContDiffBump.one_of_mem_closedBall} and
+\mathlib{ContDiffBump.tsupport_eq} give smoothness, $0\le w\le1$,
+$w=1$ on $[11/8,13/8]$, and topological support $[5/4,7/4]$.
+In particular $1/4\le\int_0^\infty w\le1/2$ for Lebesgue measure.
+Set $f_0=w/\int_0^\infty w$ on $(0,\infty)$.
+
+Write $I_j(f)=\int_0^\infty s^j f(s)\,ds$ for $j\in\mathbb Z$
+and smooth $f$ supported in $[5/4,7/4]$. Each such integral
+is finite by continuity on that compact set. For $k\ne0$
+set $T_k f=f+(sf)'/k$. The product and derivative are smooth
+on $(0,\infty)$ and vanish wherever $f$ is zero on a
+neighbourhood, so $T_k f$ has the same support bound.
+For each integer $j$ the derivative of $s^j$ is $j s^{j-1}$
+on $[1,2]$ by \mathlib{hasDerivAt_zpow} since $s>0$.
+Both $s^j$ and $sf$ are differentiable on a neighbourhood
+of that interval and have continuous, hence interval-integrable,
+derivatives there. Integration by parts with $sf$ zero at
+both endpoints gives
+\[
+ I_j((sf)')=[s^{j+1}f(s)]_1^2-j\int_1^2 s^j f(s)\,ds
+            =-j I_j(f),\qquad
+ I_j(T_k f)=(1-j/k)I_j(f).
+\]
+Enumerate the $2N$ indices $-N,\ldots,-1,1,\ldots,N$
+in that order as $k_1,\ldots,k_{2N}$ and set
+$f_m=T_{k_m}f_{m-1}$ for $1\le m\le2N$.
+At each step the zeroth moment stays one, the moment at
+$k_m$ becomes zero and the earlier zero moments stay zero.
+Induction also preserves the support and smoothness.
+The restriction of $f_{2N}$ to $(1,2)$, with its zero
+extension used in the integrals, gives $n$.
+\end{proof}
+
+\begin{definition}[Heat profiles and Littlewood--Paley operators]
+\label{st:heat-b:profiles}
+Use the plane, bundles, form and heat operators of
+Definition~\ref{st:heat-b:setting}. Fix an integer $N\ge2$ and a real
+$n\in C^\infty_c((1,2))$ with $\int_0^\infty n(s)\,ds=1$ and
+$\int_0^\infty s^kn(s)\,ds=0$ for every integer $k$ with $0<|k|\le N$.
+Such an $n$ exists by Lemma~\ref{st:heat-b:profile-existence}.
+For any family in which these operators are used, choose $N$ and $n$
+before choosing its leaf parameter and use those values at each leaf.
+All profile integrals here are with Lebesgue measure on $(0,\infty)$.
+Extend compactly supported profiles by zero within $(0,\infty)$
+when their support is specified in a smaller interval.
+Here $C^\infty_c(U)$ denotes smooth real functions with compact
+support in the open set $U\subset(0,\infty)$, and support means
+the closure of the nonzero set in $(0,\infty)$ after extension.
+\begin{enumerate}
+\item[(1)] For $s>0$ put $m(s):=n(s)-\frac14n(s/4)$ and
+$\overline m(s):=\int_0^sm(v)\,dv$. For real
+$\rho\in C^\infty_c((0,\infty))$ and $j\in\mathbb Z$ set
+$\rho_j(s):=4^j\rho(4^js)$,
+$s_\rho:=\min\operatorname{supp}\rho>0$ if $\rho\ne0$ and $s_0:=1$,
+$\|\rho\|_1:=\int_0^\infty|\rho(s)|\,ds$, and
+$\hat\rho(z):=\int_0^\infty\rho(\sigma)e^{-\sigma z}\,d\sigma$ for $z\ge0$.
+In particular $n_j(s)=4^jn(4^js)$ and $m_j(s)=4^jm(4^js)$.
+\item[(2)] Define the real functions $q_0:=\hat n$ and
+$p(z):=q_0(z)-q_0(4z)$ on $[0,\infty)$.
+\item[(3)] Define the bounded operator $P^\rho_j:H\to H$ by
+$P^\rho_jF:=\int_0^\infty\rho_j(s)S_sF\,ds$ for $F\in H$,
+with Bochner integration in $H$.
+\item[(4)] For $j\in\mathbb Z$ define the operators on $H$
+\begin{equation}
+ \begin{gathered}
+ Q_j:=\int_0^\infty n_j(s)S_s\,ds=P^n_j,\qquad
+ P_j:=\int_0^\infty m_j(s)S_s\,ds=P^m_j=Q_j-Q_{j-1}.
+ \end{gathered}
+ \label{sc:heat:heat-LP}
+\end{equation}
+Here each integral acts on $F\in H$ as in (3). Write $I$ for the
+identity on $H$. Set $P_{\le j}:=Q_j$, $P_{<j}:=Q_{j-1}$ and
+$P_{\ge j}:=I-Q_{j-1}$. For integers $j_1\le j_2$,
+the interval $[j_1,j_2]$ consists of the integers between the
+endpoints inclusive, and
+\[
+ P_{[j_1,j_2]}:=\sum_{i=j_1}^{j_2}P_i=Q_{j_2}-Q_{j_1-1}.
+\]
+The empty sum defines $P_\varnothing=0$.
+On $\mathsf H_1=L^2(P,\mu_\gamma;\mathcal V_1)$ the same
+formulas use $S_s^1$ and the same profiles. Write
+$P^{\rho,1}_j$, $Q_j^1$ and $P_j^1$ for the operators corresponding
+to $P^\rho_j$, $Q_j$ and $P_j$ on $\mathsf H_1$.
+\end{enumerate}
+\end{definition}
+\uses{Lemma~\ref{st:heat-b:profile-existence} (\eqref{sc:heat:profile-moments});
+Definition~\ref{st:heat-b:setting}(2), (3), (5) (the Hilbert spaces and
+heat semigroups);
+Theorem~\ref{sc:heat:semigroup}(1), (2) (contraction and strong continuity);
+item~\ref{st:zp-s024:time-integrals} (Bochner integration and dilation).}
+\begin{proof}
+In (1), $n(\cdot/4)$ is supported in $(4,8)$, so $m$ is real,
+smooth and compactly supported in $(1,8)$. Its boundedness and
+compact support give absolute integrability on $(0,s)$ for every
+$s>0$. For any profile $\rho$ of (1), the integrals defining
+$\|\rho\|_1$ and $\hat\rho(z)$ are absolutely convergent since
+$e^{-\sigma z}\le1$ for $\sigma>0$ and $z\ge0$. This also defines
+the functions in (2). The support of a nonzero $\rho$ is nonempty
+and compact in $(0,\infty)$, which gives the positive minimum.
+For $\rho=0$ all its dilates and its transform vanish, and $s_0=1$.
+
+For (3), take $(X,T_s)=(H,S_s)$ or $(\mathsf H_1,S_s^1)$.
+Theorem~\ref{sc:heat:semigroup}(1), (2) applies to the complex closed
+nonnegative connection forms on both bundles in
+Definition~\ref{st:heat-b:setting}(2), (3), (5). For real inputs the
+heat operators preserve the conjugation-fixed spaces by (3), (5).
+The restricted norms agree, so strong continuity and contraction
+hold on each $X$ over its stated field. The positive heat-time
+integrals use these Hilbert norms and Lebesgue measure.
+For $F\in X$, the integrand is continuous on $(0,\infty)$ by
+strong continuity of $T_sF$ and continuity of $\rho_j$. For
+every $j\in\mathbb Z$, $4^j>0$, with reciprocal $4^{-j}$. Hence
+item~\ref{st:zp-s024:time-integrals} and contraction give
+\[
+ \int_0^\infty\|\rho_j(s)T_sF\|_X\,ds
+ \le\|F\|_X\int_0^\infty|\rho_j(s)|\,ds
+ =\|\rho\|_1\|F\|_X .
+\]
+Thus the Bochner integral exists and gives a linear operator of
+norm at most $\|\rho\|_1$, by linearity and the norm inequality
+for Bochner integrals.
+
+For (4), substitution into the formula for $m$ gives, for $s>0$,
+\[
+ 4^jm(4^js)=4^jn(4^js)-4^{j-1}n(4^{j-1}s)=n_j(s)-n_{j-1}(s).
+\]
+Linearity of the integrals in (3) gives $P_j=Q_j-Q_{j-1}$ on
+each Hilbert space. In the finite sum, each $Q_i$ with
+$j_1\le i<j_2$ occurs once with each sign, leaving
+$Q_{j_2}-Q_{j_1-1}$. For $j_1=j_2$ the formula is the
+one-term difference. The ray formulas specify bounded
+operators by (3) and boundedness of the identity.
+\end{proof}
+
+\begin{lemma}[Moments and symbols of the profiles]
+\label{st:heat-b:moments}
+Use $N,n,m,\overline m,q_0,p$ of Definition~\ref{st:heat-b:profiles}.
+All integrals below use Lebesgue measure on $(0,\infty)$.
+\begin{enumerate}
+\item[(a)] $m\in C^\infty_c((1,8))$ is real, $m_j=n_j-n_{j-1}$, and $\int s^km(s)\,ds=(1-4^k)\int s^kn(s)\,ds=0$ for $k\in\mathbb Z$, $|k|\le N$.  For $k_1\in\mathbb Z$ and integers $k_2\ge0$ with $|k_1|+k_2\le N$: $\int_0^\infty s^{k_1}\partial_s^{k_2}m(s)\,ds=0$.
+\item[(b)] $m',\overline m\in C^\infty_c((1,8))$ and $\overline m'=m$.
+\item[(c)] $\hat m=p$.  For $z\ge0$: $q_0(0)=1$, $|q_0(z)|\le\|n\|_1e^{-z}$, $|q_0(z)-1|\le2\|n\|_1z$, $|p(z)|\le2\|n\|_1e^{-z}$, and $|p(z)|\le C_Nz^{N+1}$ with $C_N:=(1+4^{N+1})2^{N+1}\|n\|_1/(N+1)!$.  The zeros of $p$ in $(0,\infty)$ are isolated.
+\item[(d)] For every $a\ge0$, with $C_B:=2C_N^2+\|n\|_1^2$:
+\[
+ \sum_{j\in\mathbb Z}|p(4^{-j}a)|^2\le C_B,\qquad\sum_{j\in\mathbb Z}4^j|p(4^{-j}a)|^2\le C_Ba .
+\]
+\end{enumerate}
+\end{lemma}
+\uses{Lemma~\ref{st:heat-b:profile-existence} (\eqref{sc:heat:profile-moments}, $\operatorname{supp}n\subset(1,2)$);
+Definition~\ref{st:heat-b:profiles} (dilation and symbols);
+items~\ref{st:zp-s024:time-integrals} (Lebesgue dilation) and
+\ref{st:heat-a:bg-measure}(f) (derivatives and interval integrals);
+\mathlib{hasDerivAt_zpow} (integer powers);
+\par\noindent\mathlib{intervalIntegral.integral_mul_deriv_eq_deriv_mul}
+(integration by parts);
+\par\noindent{\small\mathlib{Continuous.stronglyMeasurableAtFilter}} and
+\par\noindent\mathlib{intervalIntegral.integral_hasDerivAt_right} (primitive).}
+\begin{proof}
+(a) The support, smoothness and difference identity are given by
+Definition~\ref{st:heat-b:profiles}(1),(4). For every integer $k$,
+$\sigma\mapsto\sigma^kn(\sigma)$ is continuous with compact support
+away from zero, hence integrable. Dilating it by $1/4$ gives
+\[
+ \int_0^\infty s^k\tfrac14 n(s/4)\,ds
+ =4^k\int_0^\infty \sigma^kn(\sigma)\,d\sigma.
+\]
+Subtract this from the moment of $n$. For $k=0$ the factor
+$1-4^k$ is zero, and for $0<|k|\le N$ the moment of $n$ vanishes
+by \eqref{sc:heat:profile-moments}.
+Choose $1<u<v<8$ such that $m$ vanishes near each endpoint and
+outside $[u,v]$. Every derivative of $m$ vanishes there too.
+Apply \mathlib{intervalIntegral.integral_mul_deriv_eq_deriv_mul}
+on $[u,v]$ to $s^h$ and the appropriate derivative of $m$ at
+each of the $k_2$ steps. The differentiands are smooth on this
+interval, the integrands continuous, and each boundary product
+vanishes. Since $(s^h)'=hs^{h-1}$ for integer $h$ and $s>0$,
+this gives (the empty product is one)
+\[
+ \int s^{k_1}\partial_s^{k_2}m\,ds=(-1)^{k_2}k_1(k_1-1)\cdots(k_1-k_2+1)\int s^{k_1-k_2}m\,ds=0,
+\]
+since $|k_1-k_2|\le|k_1|+k_2\le N$.
+(b) On $(0,u]$ the integrand in $\overline m$ vanishes, and for
+$s\ge v$ its integral is the zero moment from (a). Extend $m$ by
+zero to $\mathbb R$. It is continuous there, hence interval
+integrable on $[0,s]$ and strongly measurable at the neighbourhood
+filter of each $s>0$ for Borel Lebesgue measure on the second-countable
+line. Thus \mathlib{intervalIntegral.integral_hasDerivAt_right}
+gives $\overline m'=m$, hence $\overline m$ is smooth with
+support in $[u,v]$. The derivative $m'$ vanishes wherever $m$ vanishes
+on a neighbourhood, so its support is also contained in $[u,v]$.
+(c) For $v\ge0$ the fundamental theorem of calculus gives
+$1-e^{-v}=\int_0^v e^{-y}dy\le v$ since $e^{-y}\le1$ there.
+Dilate the compactly supported continuous function
+$\sigma\mapsto n(\sigma)e^{-4\sigma z}$ by $1/4$ to get
+$\hat m(z)=q_0(z)-q_0(4z)$. We have $q_0(0)=\int n=1$.
+Since $1\le\sigma\le2$ on $\operatorname{supp}n$,
+$|q_0(z)|\le\|n\|_1e^{-z}$ and
+$|q_0(z)-1|\le\int|n(\sigma)|\sigma z\,d\sigma\le2\|n\|_1z$.
+Thus $|p(z)|\le\|n\|_1(e^{-z}+e^{-4z})\le2\|n\|_1e^{-z}$.
+
+For $x\in\mathbb R$, $\ell\in\mathbb N_0$ put
+$D_\ell=\int_0^1(1-t)^\ell(-x)^{\ell+1}e^{-tx}\,dt/\ell!$.
+The fundamental theorem gives $D_0=e^{-x}-1$. For $\ell\ge1$
+integrate the derivative of $e^{-tx}$ against
+$(1-t)^\ell(-x)^\ell/\ell!$. The factors are smooth on $[0,1]$
+with continuous derivatives, and their boundary product is zero
+at $1$ and $(-x)^\ell/\ell!$ at $0$. Thus
+$D_\ell=D_{\ell-1}-(-x)^\ell/\ell!$ for $\ell\ge1$.
+Induction and the bound $e^{-tx}\le e^{\max(0,-x)}$ give for all
+$\ell\ge0$
+\[
+ D_\ell=e^{-x}-\sum_{k=0}^\ell(-x)^k/k!,\qquad
+ |D_\ell|\le e^{\max(0,-x)}\frac{|x|^{\ell+1}}{(\ell+1)!}.
+\]
+The bound uses $\int_0^1(1-t)^\ell dt=1/(\ell+1)$ by the
+antiderivative $-(1-t)^{\ell+1}/(\ell+1)$. For $x=\sigma z\ge0$
+the exponential factor is one. Integrating the expansion at
+$\ell=N$ against $n$, the positive moments through $N$ vanish
+and the constant integrates to one. Hence
+\[
+ |q_0(z)-1|\le\frac{z^{N+1}}{(N+1)!}\int\sigma^{N+1}|n|\le\frac{2^{N+1}\|n\|_1}{(N+1)!}z^{N+1},\qquad
+ |p(z)|\le|q_0(z)-1|+|q_0(4z)-1|\le C_Nz^{N+1}.
+\]
+If $p\equiv0$, then $q_0(z)=q_0(4^{-k}z)\to q_0(0)=1$ for every
+$z$, contradicting $q_0(z)\to0$. For $z_0>0$, expand the factor
+$e^{-\sigma(z-z_0)}$ in the integral for $p$. For $D>0$,
+$\sigma$ in the support of $m$ and $|z-z_0|\le D$, the Taylor
+remainder after degree $\ell$ is at most
+$e^{8D}(8D)^{\ell+1}/(\ell+1)!$ by the bound for $D_\ell$
+at $x=\sigma(z-z_0)$.
+The remainder tends to zero uniformly, since the ratio of
+successive upper bounds is $8D/(\ell+2)$. Integrating the remainder
+against the integrable $|m(\sigma)|e^{-\sigma z_0}$ gives
+\[
+ p(z)=\sum_{\ell=0}^\infty b_\ell (z-z_0)^\ell,\qquad
+ b_\ell=\frac1{\ell!}\int_0^\infty m(\sigma)e^{-\sigma z_0}
+                                    (-\sigma)^\ell\,d\sigma .
+\]
+This holds for all $z\ge0$, since $D$ was arbitrary. If all $b_\ell$
+vanished it would give $p=0$ on $[0,\infty)$, contrary to the
+argument above. When $p(z_0)=0$, let $k$ be the least index with $b_k\ne0$.
+For $0<|h|<\min(1,z_0)$,
+$p(z_0+h)=h^k(b_k+\sum_{\ell>k}b_\ell h^{\ell-k})$.
+The sum in parentheses minus $b_k$ tends to zero: for $|h|\le1$
+its modulus is at most $|h|\,\|m\|_1\sum_{\ell>k}8^\ell/\ell!$.
+This series is finite by the ratio bound $8/(\ell+1)$.
+Thus $p(z_0+h)\ne0$ whenever $0<|h|$ is sufficiently small.
+(d) At $a=0$ both sums are zero by $p(0)=0$ from (c).
+For $a>0$ put $z_j=4^{-j}a$. This decreases strictly with $j$,
+tends to $0$ as $j\to+\infty$ and tends to infinity as
+$j\to-\infty$. Let $j_*$ be the least integer with $z_{j_*}\le1$.
+For $k\ge0$ we have $z_{j_*+k}=4^{-k}z_{j_*}\le4^{-k}$ and
+$z_{j_*-1-k}=4^kz_{j_*-1}>4^k$. By (c),
+\[
+ \sum_j|p(z_j)|^2\le C_N^2\sum_{k\ge0}4^{-2k(N+1)}+4\|n\|_1^2\sum_{k\ge0}e^{-2\cdot4^k}\le2C_N^2+\|n\|_1^2 ,
+\]
+\[
+ \sum_j4^j|p(z_j)|^2=a\sum_jz_j^{-1}|p(z_j)|^2\le a\Bigl(C_N^2\sum_{k\ge0}4^{-k(2N+1)}+4\|n\|_1^2\sum_{k\ge0}e^{-2\cdot4^k}\Bigr)\le C_Ba ,
+\]
+using $z^{-1}|p(z)|^2\le C_N^2z^{2N+1}$ ($z\le1$), $\le4\|n\|_1^2e^{-2z}$ ($z>1$), and $4^k\ge k+1$ for $k\ge0$ (induct using $4(k+1)\ge k+2$).
+Hence the latter sum is bounded by $\sum_{k\ge1}e^{-2k}=
+1/(e^2-1)\le1/4$, since $e^2\ge1+2+2^2/2=5$ by
+\mathlib{Real.quadratic_le_exp_of_nonneg} at $x=2$.
+The two other geometric sums are at most $2$, since both ratios are
+at most $1/4$ for $N\ge2$.
+\end{proof}
+
+\begin{lemma}[Heat profile symbol]
+\label{st:fd024-1:profile-symbol}
+Take the bundle setting of Definition~\ref{st:heat-b:setting}, a real
+$\rho\in C_c^\infty((0,\infty))$, and $j\in\mathbb Z$. Use the
+rescaling, support minimum, transform and Hilbert integral of
+Definition~\ref{st:heat-b:profiles}(1), (3).
+Then $\|\rho_j\|_1=\|\rho\|_1$. The map
+$s\mapsto(a\mapsto\rho_j(s)e^{-sa})$ is Bochner integrable in $C_\infty$,
+with integral $g(a)=\hat\rho(4^{-j}a)$. Moreover $P_j^\rho=g(A)$,
+it is self-adjoint and commutes with every $h(A)$ for $h\in C_\infty$,
+and $|\hat\rho(z)|\le\|\rho\|_1 e^{-s_\rho z}$ for $z\ge0$.
+\end{lemma}
+\uses{Definitions~\ref{st:heat-b:setting} and \ref{st:heat-b:profiles}
+ (spaces and profile data); Lemma~\ref{st:heat-b:calculus}(a), (c), (d)
+ (integration, continuity and multiplication);
+ items~(\ref{bg:021:5}), \ref{st:zp-s024:time-integrals} and
+ \ref{st:heat-a:bg-measure}(d) (completeness, dilation, integrability
+ and bounded linear evaluation).}
+\begin{proof}
+Dilation of $|\rho|$ by $4^j>0$ gives $\|\rho_j\|_1=\|\rho\|_1$.
+The isometry $g\mapsto\widetilde g$ of Definition~\ref{st:heat-b:setting}(4)
+is onto $C([0,1];\mathbb R)$: the inverse sends $k$ to
+$a\mapsto k((1+a)^{-1})$, which has limit $k(0)$.
+The continuous real functions on the compact interval $[0,1]$
+are complete for the supremum norm by item~(\ref{bg:021:5}).
+The isometry therefore makes $C_\infty$ a real Banach space.
+For $s>0$, $g_s(a)=\rho_j(s)e^{-sa}$ is continuous in $a\ge0$
+with limit zero at infinity. Its $C_\infty$ norm is $|\rho_j(s)|$
+(the maximum occurs at $a=0$), and $s\mapsto g_s$ is continuous
+by Lemma~\ref{st:heat-b:calculus}(d) and continuity of $\rho_j$.
+The time-integral item applies, since the norm has finite integral.
+By Lemma~\ref{st:heat-b:calculus}(c), the integral belongs to
+$C_\infty$. Evaluate at $a$ and apply the time dilation with $c=4^j$
+to $v\mapsto\rho(v)e^{-4^{-j}va}$, integrable by domination by
+$|\rho|$. This gives
+\[
+ g(a)=\int_0^\infty \rho_j(s)e^{-sa}\,ds
+     =\int_0^\infty \rho(v)e^{-4^{-j}va}\,dv=\hat\rho(4^{-j}a).
+\]
+The same part (c) gives $g(A)=\int g_s(A)\,ds$. For $F\in H$,
+evaluation at $F$ is bounded real-linear of norm at most $\|F\|$
+on the complete space of bounded operators on $H$. Thus it
+commutes with this integral by item~\ref{st:heat-a:bg-measure}(d), and
+$g_s(A)F=\rho_j(s)S_sF$ by part (d) and the real linear calculus
+in Definition~\ref{st:heat-b:setting}(4). This gives $g(A)=P_j^\rho$.
+Part (a) gives self-adjointness and commutation for the real symbol $g$.
+For $\rho\ne0$, $v\ge s_\rho$ wherever $\rho(v)\ne0$, so
+\[
+ |\hat\rho(z)|\le\int |\rho(v)|e^{-vz}\,dv
+             \le\|\rho\|_1 e^{-s_\rho z}\qquad(z\ge0).
+\]
+For $\rho=0$ the two sides vanish, with $s_0=1$.
+\end{proof}
+
+\begin{lemma}[Integrating heat on finite-exponent spaces]
+\label{st:fd024-1:profile-finite}
+Take the setting of Definition~\ref{st:heat-b:setting}, a real
+$\rho\in C_c^\infty((0,\infty))$, $j\in\mathbb Z$ and $1\le p<\infty$.
+For each $F\in L^p$, $s\mapsto\rho_j(s)S_s^{(p)}F$ is Bochner
+integrable in $L^p$ on $(0,\infty)$. Its integral $P_j^{\rho,(p)}F$
+defines a bounded linear operator of norm at most $\|\rho\|_1$.
+\end{lemma}
+\uses{Definition~\ref{st:heat-b:setting}(6) ($L^p$ heat);
+ Lemma~\ref{st:fm024-1:bundle-lp} and
+ item~\ref{st:heat-a:bg-measure}(c) (completeness);
+ Lemma~\ref{st:fd024-1:profile-symbol} (dilation);
+ item~\ref{st:zp-s024:time-integrals} (Bochner integration).}
+\begin{proof}
+In the bundle of Definition~\ref{st:heat-b:setting}(2),
+Lemma~\ref{st:fm024-1:bundle-lp} identifies the target isometrically
+with $L^p(\mu_\gamma;\mathbb K^m)$ for the Euclidean fibre norm.
+This is Banach by item~\ref{st:heat-a:bg-measure}(c) since
+$\mathbb K^m$ is complete. This applies also at $p=1$.
+The integrand is continuous by strong continuity in
+Definition~\ref{st:heat-b:setting}(6), and its norm is integrable since
+\[
+ \int_0^\infty\|\rho_j(s)S_s^{(p)}F\|_p\,ds
+       \le\|F\|_p\int_0^\infty |\rho_j(s)|\,ds=\|\rho\|_1\|F\|_p .
+\]
+The time-integral item gives integrability and bounds the integral
+by this expression. Its linearity follows by integrating the
+linear identities of $S_s^{(p)}$.
+\end{proof}
+
+\begin{lemma}[The endpoint profile as a dual operator]
+\label{st:fd024-1:profile-endpoint}
+Take the setting of Definition~\ref{st:heat-b:setting}, a real
+$\rho\in C_c^\infty((0,\infty))$ and $j\in\mathbb Z$.
+There is a bounded linear operator $P_j^{\rho,(\infty)}$ on $L^\infty$
+of norm at most $\|\rho\|_1$. Its value at $F\in L^\infty$ is the
+unique element with pairing
+$\int_0^\infty\rho_j(s)\langle F,S_s^{(1)}G\rangle\,ds$
+against each $G\in L^1$. The pairing is the integrated fibre
+inner product in Definition~\ref{st:heat-b:setting}(6).
+\end{lemma}
+\uses{Lemma~\ref{st:fd024-1:profile-finite} ($L^1$ profile);
+ Definition~\ref{st:heat-b:setting}(1), (2), (6) (bundles and heat);
+ Lemmas~\ref{st:heat-a:L1-dual}(1) (endpoint representation) and
+ \ref{st:xb-024:holder} (pairing bound);
+ Lemma~\ref{st:fm024-1:bundle-lp} and
+ item~\ref{st:heat-a:bg-measure}(a),(c),(d)
+ (completeness, Bochner pairing and dominated convergence).}
+\begin{proof}
+First work on the complex bundle. The $L^1$ space is Banach by
+the isometry of Lemma~\ref{st:fm024-1:bundle-lp} with
+$L^1(\mu_\gamma;\mathbb C^m)$ and item~\ref{st:heat-a:bg-measure}(c).
+For $F\in L^\infty$ the map
+$\Lambda(G)=\langle F,P_j^{\rho,(1)}G\rangle$ is conjugate-linear,
+with $|\Lambda(G)|\le\|F\|_\infty\|\rho\|_1\|G\|_1$ by H\"older
+and Lemma~\ref{st:fd024-1:profile-finite}. As a bounded real-linear
+map of $P_j^{\rho,(1)}G$, the pairing passes through the integral
+(the profile is real), giving exactly the asserted scalar integral.
+The conjugate of $\Lambda$ on $L^1\cap L^2$ satisfies
+Lemma~\ref{st:heat-a:L1-dual}(1) on the comparable plane with
+the complex bundle of Definition~\ref{st:heat-b:setting}(1), (2).
+It gives a unique class $U$ with
+$\overline{\Lambda(G)}=\langle G,U\rangle$, hence
+$\Lambda(G)=\langle U,G\rangle$ on those tests, and
+$\|U\|_\infty\le\|F\|_\infty\|\rho\|_1$.
+For any $G\in L^1$, $G_k=\mathbf1_{B_k\cap\{|G|\le k\}}G$ is
+in $L^1\cap L^2$ since $B_k$ has finite measure. The error
+$|G-G_k|$ tends to zero a.e. and is dominated by $|G|$, hence
+$G_k\to G$ in $L^1$. The bounds of both functionals pass the
+identity to $G$. On the real bundle take $F$ as a real input to
+this complex construction. For real tests the scalar integral
+is real and uses the real $L^1$ heat by Definition~\ref{st:heat-b:setting}(6).
+The fibrewise real part of $U$ therefore represents it, with
+no larger norm. Two real representatives agreeing against the
+real tests also agree against complex tests by decomposition into
+real and imaginary parts, so complex uniqueness applies.
+In each field linearity in $F$ and uniqueness give linearity of the operator.
+\end{proof}
+
+\begin{lemma}[Compatibility of profile integrals]
+\label{st:fd024-1:profile-agreement}
+Use the bundle setting of Definition~\ref{st:heat-b:setting},
+$\rho\in C_c^\infty((0,\infty);\mathbb R)$, $j\in\mathbb Z$ and
+$1\le p\le\infty$. For $F\in H\cap L^p$, the realization of
+Lemmas~\ref{st:fd024-1:profile-finite} and \ref{st:fd024-1:profile-endpoint}
+agrees $\mu_\gamma$-a.e. with $P_j^\rho F$.
+\end{lemma}
+\uses{Definitions~\ref{st:heat-b:setting}(1), (6) and
+ \ref{st:heat-b:profiles}(3) (heat and measure);
+ Lemmas~\ref{st:fd024-1:profile-finite},
+ \ref{st:fd024-1:profile-endpoint} (profile integrals) and
+ \ref{st:xb-024:holder} (test pairings);
+ Theorem~\ref{sc:heat:semigroup}(1) (self-adjointness);
+ Lemma~\ref{st:fm024-1:bundle-lp} and
+ item~\ref{st:heat-a:bg-measure}(c),(d) (completeness and Bochner pairing).}
+\begin{proof}
+For $G\in H\cap L^{p'}$, the pairing with $G$ is bounded on $H$
+and on $L^p$ by H\"older on the two scalar fibre norms.
+These are Banach spaces over $\mathbb K$ by
+Lemma~\ref{st:fm024-1:bundle-lp} and item~\ref{st:heat-a:bg-measure}(c)
+with the complete target $\mathbb K^m$.
+If $p<\infty$, Definition~\ref{st:heat-b:setting}(6)
+gives $S_s^{(p)}F=S_sF$ at each $s>0$. Applying the bounded
+pairing to each Bochner integral gives
+\[
+ \langle P_j^{\rho,(p)}F,G\rangle
+    =\int_0^\infty\rho_j(s)\langle S_sF,G\rangle\,ds
+    =\langle P_j^\rho F,G\rangle .
+\]
+For $p=\infty$ the endpoint formula gives the same calculation
+using $S_s^{(1)}G=S_sG$ and $\langle F,S_sG\rangle=\langle S_sF,G\rangle$.
+Take measurable representatives and let $D$ be their difference.
+For each integer $k\ge1$, the test $G=D/|D|$ on
+$B_k\cap\{|D|>0\}$ and zero elsewhere is measurable and bounded
+on a finite-measure set, hence in $H\cap L^{p'}$ even at either
+endpoint. Its pairing with the difference is
+$\int_{B_k}|D|\,d\mu_\gamma=0$, so $D=0$ a.e. on each $B_k$ and
+on their countable union $P$.
+\end{proof}
+
+\begin{lemma}[Profile differentiation and primitives]
+\label{st:fd024-1:profile-generator}
+Use the setting of Definition~\ref{st:heat-b:setting},
+$\rho\in C_c^\infty((0,\infty);\mathbb R)$ and $j\in\mathbb Z$.
+The symbol $a\mapsto a\hat\rho(4^{-j}a)$ belongs to $C_\infty$.
+Then $P_j^\rho H\subset D(A)$, $AP_j^\rho=4^jP_j^{\rho'}$ on $H$,
+and $P_j^\rho AF=AP_j^\rho F$ on $D(A)$. If $\int_0^\infty\rho=0$,
+the primitive $\overline\rho(s)=\int_0^s\rho$ is again a compact
+smooth profile and $P_j^\rho=4^{-j}AP_j^{\overline\rho}$ on $H$
+and $P_j^\rho F=4^{-j}P_j^{\overline\rho}AF$ on $D(A)$.
+\end{lemma}
+\uses{Definition~\ref{st:heat-b:profiles}(1) (transform);
+ Lemmas~\ref{st:fd024-1:profile-symbol} (symbol) and
+ \ref{st:heat-b:calculus}(b) (generator);
+ item~\ref{st:heat-a:bg-measure}(f) (exponential derivative, chain rule
+ and interval integrability);
+ \par\noindent\mathlib{intervalIntegral.integral_mul_deriv_eq_deriv_mul};
+ \par\noindent{\small\mathlib{Continuous.stronglyMeasurableAtFilter}};
+ \par\noindent
+ \mathlib{intervalIntegral.integral_hasDerivAt_right}.}
+\begin{proof}
+Choose $0<\alpha<\beta$ with $\operatorname{supp}\rho\subset(\alpha,\beta)$,
+also possible for zero $\rho$. Extend $\rho$ by zero to $\mathbb R$,
+which is smooth since it is identically zero near $0$. For fixed
+$z=4^{-j}a\ge0$, use integration by parts on $[\alpha,\beta]$
+with $u=\rho$ and $v(x)=e^{-zx}$. Both have derivatives at every
+point, with $v'(x)=-ze^{-zx}$ by the chain rule, and both derivatives
+are continuous and interval integrable on the compact interval.
+The boundary product vanishes at both ends, so
+\[
+ a\hat\rho(4^{-j}a)
+ =-4^j\int_\alpha^\beta\rho(v)\frac{d}{dv}e^{-vz}\,dv
+ =4^j\int_\alpha^\beta\rho'(v)e^{-vz}\,dv
+ =4^j\widehat{\rho'}(4^{-j}a).
+\]
+Thus $a\hat\rho(4^{-j}a)$ belongs to $C_\infty$ by the symbol
+lemma applied to $\rho'$ (which also vanishes off the compact
+support). Apply Lemma~\ref{st:heat-b:calculus}(b) to the symbol of
+$P_j^\rho$ to obtain the range and the two generator identities.
+If the integral is zero, $\overline\rho$ is identically zero
+for $s\le\alpha$ by the support and for $s\ge\beta$ by the total integral.
+The extended smooth $\rho$ is continuous at each $s>0$ and
+interval integrable on $[0,s]$. Its continuity on $\mathbb R$
+gives strong measurability at $\mathcal N(s)$ for Lebesgue measure
+by the cited filter lemma, since $\mathbb R$ is second-countable
+and Borel. The fundamental theorem gives $(\overline\rho)'=\rho$.
+Thus the primitive is smooth with compact support in $(0,\infty)$.
+Apply the identities to this primitive and divide by $4^j>0$.
+\end{proof}
+
+\begin{lemma}[Profile identities on the $L^p$ graph]
+\label{st:fd024-1:profile-graph}
+Use the setting of Definition~\ref{st:heat-b:setting}, a real
+compact smooth profile $\rho$ on $(0,\infty)$, $j\in\mathbb Z$
+and $1\le p\le\infty$. Use the profile operators of
+Lemmas~\ref{st:fd024-1:profile-finite} and \ref{st:fd024-1:profile-endpoint}.
+For $F\in H\cap L^p$, $\|AP_j^\rho F\|_p\le4^j\|\rho'\|_1\|F\|_p$.
+If $\int\rho=0$ and $F\in D(A)$ with $AF\in L^p$, then
+$\|P_j^\rho F\|_p\le4^{-j}\|\overline\rho\|_1\|AF\|_p$.
+If $(F,G)$ is in the sum-norm closure in $L^p\times L^p$
+of $\{(u,Au):u\in D(A),\ u,Au\in L^p\}$, then
+$4^jP_j^{\rho',(p)}F=P_j^{\rho,(p)}G$, and for $\int\rho=0$ also
+$P_j^{\rho,(p)}F=4^{-j}P_j^{\overline\rho,(p)}G$.
+\end{lemma}
+\uses{Lemmas~\ref{st:fd024-1:profile-generator} (Hilbert identities),
+ \ref{st:fd024-1:profile-agreement} (compatibility),
+ \ref{st:fd024-1:profile-finite} and \ref{st:fd024-1:profile-endpoint}
+ (operator norm bounds).}
+\begin{proof}
+The generator lemma gives $AP_j^\rho F=4^jP_j^{\rho'}F$ for
+$F\in H$ and $P_j^\rho F=4^{-j}P_j^{\overline\rho}AF$ for
+$F\in D(A)$ in the zero-integral case. Apply the agreement lemma
+to $F\in H\cap L^p$ in the first identity and $AF\in H\cap L^p$
+in the second. The $L^p$ bounds of the two realizations give
+the corresponding estimates, even if $F\notin L^p$ in the second.
+For a graph pair $(u,Au)$ as stated, both inputs lie in $H\cap L^p$,
+and the generator identities and agreement give the two equalities
+on this graph, with $AP_j^\rho u=P_j^\rho Au$ for the first one.
+The maps
+\[
+ (u,v)\mapsto 4^jP_j^{\rho',(p)}u-P_j^{\rho,(p)}v,\qquad
+ (u,v)\mapsto P_j^{\rho,(p)}u-4^{-j}P_j^{\overline\rho,(p)}v
+\]
+are bounded for the sum norm by the profile bounds (use the second
+map only when $\int\rho=0$). Their zero sets are closed by
+continuity, and contain the graph just tested, so contain its closure.
+\end{proof}

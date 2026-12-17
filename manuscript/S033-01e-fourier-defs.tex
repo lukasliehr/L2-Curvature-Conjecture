@@ -1,0 +1,531 @@
+\subsection{The Gaussian calculation and fractional Sobolev spaces}
+\label{sc:strichartz:Gaussian-section}
+
+\begin{definition}[Fourier transform, heat kernel, normalized Riesz potential, frequency core]\label{st:strichartz-abs-a:fourier-defs}
+Fix an integer $d\ge1$. Use Borel Lebesgue measure on
+$\mathbb R^d$ and complex scalars for the function spaces.
+Interpret $d$ as a real number in real exponents and Gamma arguments.
+\begin{enumerate}
+\item For $h\in L^1(\mathbb R^d;\mathbb C)$, use the pointwise
+forward transform $T_-h$ and inverse transform $T_+h$ from
+Definition~\ref{st:fourier:conventions}(4), given for
+$v\in\mathbb R^d$ by
+\[
+ T_\pm h(v)=\int_{\mathbb R^d}e^{\pm 2\pi i z\cdot v}h(z)\,dz.
+\]
+Write $\widehat h(v)=T_-h(v)$ for this pointwise transform.
+Write $[h]$ for the class of a square-integrable map in
+$L^2=L^2(\mathbb R^d;\mathbb C)$. On these classes use the bounded
+complex-linear unitary $\mathcal F_2:L^2\to L^2$ and its inverse
+$\mathcal F_2^{-1}$ of Theorem~\ref{sc:fourier:plancherel}(a)
+with $E=\mathbb C$.
+Let $\mathcal S=\mathcal S(\mathbb R^d;\mathbb C)$ be the Schwartz
+space of Definition~\ref{st:fourier:conventions}(3).
+For real $s\ge0$, use the complex Hilbert completion
+$H^s(\mathbb R^d)$ and its isometric Fourier realization
+$\Phi_s:H^s\to L^2_s$ from Definition~\ref{st:fourier:Hs-def}.
+Write $J_s:L^2_s\to L^2$ for the inclusion taking the same
+representative, and $\iota_s=\mathcal F_2^{-1}\circ J_s\circ\Phi_s$
+for the embedding in $L^2$. The norm on $H^s$ is
+\[
+ \|u\|_{H^s}^2=\int_{\mathbb R^d}
+ (1+4\pi^2|\xi|^2)^s|\Phi_s u(\xi)|^2\,d\xi,
+\]
+using a representative of $\Phi_s u$ in the integral.
+\item For each real $\tau>0$, define $K_\tau:\mathbb R^d\to\mathbb R$
+by $K_\tau(x)=(4\pi\tau)^{-d/2}e^{-|x|^2/(4\tau)}$.
+Use its inclusion into $\mathbb C$ in complex function spaces.
+\item For real $0<\alpha<d$, use the real Gamma function and put
+\[
+ c_{d,\alpha}=\frac{\Gamma((d-\alpha)/2)}
+                    {2^\alpha\pi^{d/2}\Gamma(\alpha/2)}>0.
+\]
+For each Borel $f:\mathbb R^d\to\mathbb C$, set
+$\mathcal I_\alpha f=c_{d,\alpha}I_\alpha f$ on all of
+$\mathbb R^d$, with $I_\alpha$ from
+Definition~\ref{st:strichartz-abs-a:riesz-potential}.
+\item Let $\mathcal S_0$ be the subset of $u\in\mathcal S$ for
+which $T_-u\in C_c^\infty(\mathbb R^d;\mathbb C)$ and there is
+a real $\epsilon>0$ such that $T_-u(\xi)=0$ whenever
+$|\xi|<\epsilon$. The condition uses the pointwise transform.
+\item For real $s$, use the real symbol $m_s(\xi)=(2\pi|\xi|)^s$
+for $\xi\ne0$, with $m_0(0)=1$ and $m_s(0)=0$ for $s\ne0$.
+On the subset of $u\in L^2$ for which $m_s\mathcal F_2 u$ is
+square integrable, define
+$|2\pi D|^s u=\mathcal F_2^{-1}(m_s\mathcal F_2 u)\in L^2$.
+This domain contains the classes of $\mathcal S_0$ for every $s$
+and the image of $H^s$ for $s>0$.
+For an input $u\in\mathcal S_0$, the pointwise representative
+of the output is $T_+(m_s T_-u)\in\mathcal S_0$.
+\end{enumerate}
+\end{definition}
+\uses{Definition~\ref{st:fourier:conventions}(1)--(4)
+(measure, tests, Schwartz space and integral transforms);
+Theorem~\ref{sc:fourier:plancherel}(a) (complex $L^2$ isometry,
+inverse and agreement on Schwartz classes);
+Definition~\ref{st:fourier:Hs-def}(2),(3) (Fourier realization);
+Lemmas~\ref{st:fourier:foundational-fourier} (Schwartz inversion)
+and \ref{st:fourier:integral-plancherel} (agreement of transforms);
+Definition~\ref{st:strichartz-abs-a:riesz-potential}
+(unnormalized potential);
+Remark~\ref{st:strichartz-abs-a:background}
+(\ref{st:strichartz-abs-a:bg-gamma}) (Gamma positivity)
+and (\ref{st:fm033-1:bg-smooth}) (Schwartz $L^p$ membership).}
+\begin{proof}[Well-definedness and agreement]
+1. Use Definition~\ref{st:fourier:conventions}(1) in dimension
+$d$ with $E=E_{\mathbb C}=\mathbb C$. For fixed $v$, the
+exponential in the integral is continuous
+in $z$ and has modulus one by \mathlib{Complex.norm_exp_ofReal_mul_I}
+with real argument $\pm2\pi z\cdot v$. The integrand for a Borel
+representative of $h$ is Borel by continuity of multiplication,
+hence strongly measurable by \mathlib{Measurable.stronglyMeasurable}
+with target $\mathbb C$. Its norm is $|h|$,
+whose integral is finite by $h\in L^1$. The Bochner integral
+therefore exists and depends only on the class by
+\mathlib{MeasureTheory.integral_congr_ae}.
+
+In dimension $d\ge1$ with Borel volume and the one-dimensional
+complex Hilbert space $\mathbb C$,
+Theorem~\ref{sc:fourier:plancherel}(a) gives the two bounded
+complex-linear operators. For $g\in L^2$,
+\[
+ \|\mathcal F_2^{-1}g\|_2
+ =\|\mathcal F_2(\mathcal F_2^{-1}g)\|_2=\|g\|_2 .
+\]
+For $h\in\mathcal S$ the Schwartz inclusion
+(\ref{st:fm033-1:bg-smooth}) at $p=1,2$ gives $h\in L^1\cap L^2$,
+and the theorem gives
+\[
+ \mathcal F_2[h]=[T_-h],\qquad \mathcal F_2^{-1}[h]=[T_+h].
+\]
+For a Borel map $h$ in $L^1\cap L^2$ these same class identities
+follow from Lemma~\ref{st:fourier:integral-plancherel} with
+$E_{\mathbb C}=\mathbb C$.
+
+For $s\ge0$ and a Borel representative $b$ of a class in $L^2_s$,
+$1\le a_d^s$ by \mathlib{Real.rpow_le_rpow} at $1\le a_d$.
+Thus $\int |b|^2\le\int a_d^{2s}|b|^2<\infty$ by
+\mathlib{MeasureTheory.lintegral_mono}. Both spaces use equality
+a.e.\ for the same volume, so $J_s$ is well defined, complex-linear
+and injective. By Definition~\ref{st:fourier:Hs-def}(2),(3),
+$\Phi_s$ is a linear isometry extending the Schwartz transform
+and $\iota_s$ is the stated embedding. The norm formula follows
+from $a_d^{2s}=(1+4\pi^2|\xi|^2)^s$ by \mathlib{Real.rpow_mul}.
+In particular, for $u\in H^s$ and $v\in\mathcal S$ (also denoting
+its image in the completion by $v$),
+\[
+ \mathcal F_2\iota_s u=J_s\Phi_s u,\qquad
+ J_s\Phi_s v=[T_-v]=\mathcal F_2[v],\qquad \iota_s v=[v].
+\]
+
+2. The heat kernel has positive denominator because $\tau>0$
+and $\pi>0$. Its expression is continuous in $x$ since the
+squared norm and real exponential are continuous.
+For the normalized potential, both $(d-\alpha)/2$ and
+$\alpha/2$ are positive. Apply the cited Gamma item at these
+two arguments. The real powers of $2$ and $\pi$ are positive by
+\mathlib{Real.rpow_pos_of_pos}, so the ratio is positive and finite.
+Multiplication by this real constant preserves the
+measurability and representative independence of $I_\alpha f$.
+The kernel and divergence conventions come from
+Definition~\ref{st:strichartz-abs-a:riesz-potential}.
+In particular, at each $x$ its complex integral is used only if
+the norm integral with the zero-on-diagonal kernel is finite.
+On the divergence set, $\mathcal I_\alpha f$ is zero.
+
+3. For any real $s$ and $\xi\ne0$ use
+\[
+ m_s(\xi)=(4\pi^2|\xi|^2)^{s/2}
+\]
+by \mathlib{Real.rpow_mul} at the positive base $2\pi|\xi|$.
+The base $4\pi^2|\xi|^2$ is smooth by \mathlib{contDiff_norm_sq}
+and multiplication by a constant. It is positive off zero.
+Therefore \mathlib{Real.contDiffAt_rpow_const_of_ne} and
+composition give smoothness of $m_s$ at each nonzero $\xi$.
+The singleton $\{0\}$ is closed and $m_s$ is constant there.
+Together with continuity off zero this gives Borel measurability
+of $m_s$. For $U\in L^2$, multiply a Borel representative of
+$\mathcal F_2 U$ by $m_s$. The product is Borel and changing the
+representative preserves the product a.e., so the domain test
+and the $L^2$ operator depend only on $U$.
+
+Now let $u\in\mathcal S_0$ and $b=T_-u$.
+Real scalar multiplication of the smooth complex function $b$
+then gives smoothness of $m_sb$ off zero by
+\mathlib{ContDiffAt.fun_smul}. It vanishes on the ball where
+$b=0$, so it is smooth at zero too.
+Its support is a closed subset of the compact support of $b$,
+as every point where $m_sb\ne0$ has $b\ne0$.
+Each coordinate derivative of $m_sb$ is zero on the
+open complement of this support. Multiplying it by any
+coordinate monomial gives a continuous function bounded on
+the compact support and zero outside. This verifies the
+Schwartz seminorm conditions in
+Definition~\ref{st:fourier:conventions}(3).
+Apply the Schwartz inversion lemma with $E=\mathbb C$ to
+obtain $T_+(m_sb)\in\mathcal S$ and $T_-T_+(m_sb)=m_sb$.
+Since $m_sb$ is compactly supported, smooth and zero near
+zero, the inverse belongs to $\mathcal S_0$.
+The Schwartz inclusion at $p=1,2$ gives $m_sb\in L^1\cap L^2$,
+and Step 1 identifies the $L^2$ class $[b]=\mathcal F_2[u]$.
+This proves the domain condition. In particular Step 1 with
+input $m_sb$ gives the class identity
+\[
+ [T_+(m_sb)]=\mathcal F_2^{-1}[m_sb]
+            =\mathcal F_2^{-1}(m_s\mathcal F_2[u]).
+\]
+
+4. For $s>0$ and $\xi\ne0$,
+\mathlib{Real.rpow_mul} and \mathlib{Real.rpow_le_rpow} give
+\[
+ |m_s(\xi)|^2=(4\pi^2|\xi|^2)^s\le(1+4\pi^2|\xi|^2)^s.
+\]
+At zero the left side is zero and the right side is one.
+For $u\in H^s$ take a Borel representative $b$ of $\Phi_s u$. By Step~1,
+$\mathcal F_2\iota_s u=[b]$. Now \mathlib{MeasureTheory.lintegral_mono}
+gives
+\[
+ \int |m_s b|^2\le\int a_d^{2s}|b|^2=\|u\|_{H^s}^2<\infty .
+\]
+Thus $\iota_s u$ is in the domain and
+$|2\pi D|^s\iota_s u=\mathcal F_2^{-1}[m_s b]$.
+\end{proof}
+
+\begin{lemma}[Fourier transform of the heat kernel]\label{st:strichartz-abs-a:gaussian}
+Let $d\ge1$ be an integer, $\tau>0$ and $K_\tau$ as in
+Definition~\ref{st:strichartz-abs-a:fourier-defs}(2).
+Then $K_\tau\in L^1(\mathbb R^d)$ and for every $\xi\in\mathbb R^d$,
+\begin{equation}
+ \widehat K_\tau(\xi)=e^{-4\pi^2\tau|\xi|^2},\qquad\int_{\mathbb R^d}K_\tau=1 .
+ \label{sc:strichartz:Gaussian-Fourier}
+\end{equation}
+\end{lemma}
+\uses{Remark~\ref{st:strichartz-abs-a:background}(\ref{bg:030:2})
+with $V=\mathbb R^d$ and $b=(4\tau)^{-1}$;
+Definition~\ref{st:fourier:conventions}(1),(4)
+(Borel volume and integral Fourier normalization).}
+\begin{proof}
+Apply background item~(\ref{bg:030:2}) to the $d$-dimensional
+real inner-product space $V=\mathbb R^d$ with its Euclidean
+inner product, Borel structure and volume. Take
+$b=(4\tau)^{-1}$ included into $\mathbb C$, whose real part
+is positive since $\tau>0$. For $c=0$, $w=0$ the item gives
+$K_\tau\in L^1$ after multiplication by the finite constant
+$(4\pi\tau)^{-d/2}$. For $c=-2\pi i$, $w=\xi$ it gives
+integrability with the Fourier phase, since $\xi\cdot x=x\cdot\xi$.
+The principal complex power in the transform equals the inclusion
+of $(4\pi\tau)^{d/2}$ by the power comparison in that item with
+positive real base $4\pi\tau=\pi/b$ and real exponent $d/2$.
+Thus the pointwise integral transform is
+\[
+ \begin{aligned}
+ \widehat K_\tau(\xi)
+   &=(4\pi\tau)^{-d/2}
+       \int_{\mathbb R^d} e^{-2\pi ix\cdot\xi}e^{-|x|^2/(4\tau)}\,dx\\
+   &=(4\pi\tau)^{-d/2}(4\pi\tau)^{d/2}e^{-4\pi^2\tau|\xi|^2}
+     =e^{-4\pi^2\tau|\xi|^2}.
+ \end{aligned}
+\]
+At $\xi=0$ this is $\int K_\tau=1$.
+\end{proof}
+
+\begin{lemma}[Fourier transform of an absolutely convergent convolution]
+\label{st:fm033-1:convolution}
+Let $d\ge1$, let $k,f:\mathbb R^d\to\mathbb C$ be Borel and
+integrable, and assume $f$ is bounded pointwise. Then
+$(k*f)(x)=\int k(y)f(x-y)\,dy$ exists for every $x$ and is Borel.
+It represents an element of $L^1\cap L^2$, and its integral Fourier
+transform is $\widehat k(\xi)\widehat f(\xi)$ at each $\xi$.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:conventions}(1),(4)
+(Borel volume and integral Fourier transform);
+Remark~\ref{st:fourier:background}
+(\ref{st:fourier:bg-integration})(c),(f) (Bochner sections,
+Tonelli, Fubini and translations), (\ref{st:fourier:bg-bochner})
+(strong measurability and norm bound).}
+\begin{proof}
+Use the product of the two Borel Lebesgue measures. The
+integrand is jointly Borel since subtraction is continuous and
+$k,f$ are Borel. Both factors are $\sigma$-finite by exhaustion
+with finite-volume balls. The product integrand and its sections
+are strongly measurable since the target $\mathbb C$ is separable.
+At each $x$ the section has absolute integral at most
+$\|k\|_1\sup_z|f(z)|<\infty$. Thus the section integral is
+defined everywhere and has the same bound. It is strongly
+measurable by (\ref{st:fourier:bg-integration})(c), hence Borel by
+\mathlib{MeasureTheory.StronglyMeasurable.measurable}.
+Tonelli applies to the jointly Borel magnitude. By item
+(\ref{st:fourier:bg-integration})(f), $z=x-y$ in the $x$ integral
+for fixed $y$ preserves volume. Therefore
+\[
+ \int\!\int |k(y)f(x-y)|\,dy\,dx=\|k\|_1\|f\|_1.
+\]
+Thus $\|k*f\|_1\le\|k\|_1\|f\|_1$, and its bound in supremum
+norm gives $\int|k*f|^2\le\sup_x|k*f(x)|\,\|k*f\|_1<\infty$.
+The Fourier transform of the convolution is the integral against
+the Borel phase $e^{-2\pi ix\cdot\xi}$. Its modulus is one, so the
+preceding finite bound verifies Bochner integrability on the
+product for Fubini. With the same translation and $x=y+z$,
+the double integral factors into
+\[
+ \int k(y)e^{-2\pi iy\cdot\xi}\,dy\;
+ \int f(z)e^{-2\pi iz\cdot\xi}\,dz .
+\]
+\end{proof}
+
+\begin{proposition}[The normalized Riesz potential and its exact multiplier]
+\label{sc:strichartz:Riesz-multiplier}
+Let $d\ge1$ be an integer, $0<\alpha<d$ and
+$f\in\mathcal S(\mathbb R^d;\mathbb C)$. Use
+Definition~\ref{st:strichartz-abs-a:fourier-defs} for
+$\widehat f$, $K_\tau$, $\mathcal I_\alpha$ and $\mathcal S_0$.
+Then $I_\alpha|f|(x)<\infty$ for every $x\in\mathbb R^d$, and
+\begin{equation}
+ \begin{gathered}
+ \mathcal I_\alpha f(x)=\frac1{\Gamma(\alpha/2)}
+     \int_0^\infty\tau^{\alpha/2-1}(K_\tau*f)(x)\,d\tau,\\
+ \int_{\mathbb R^d}(\mathcal I_\alpha f)\varphi\,dx
+   =\int_{\mathbb R^d}|2\pi\xi|^{-\alpha}\widehat f(\xi)
+         \widehat\varphi(-\xi)\,d\xi .
+ \end{gathered}
+ \label{sc:strichartz:Riesz-Fourier}
+\end{equation}
+The identities hold for every $x\in\mathbb R^d$ and
+$\varphi\in\mathcal S(\mathbb R^d;\mathbb C)$, respectively.
+All integrals converge absolutely. Use zero for the multiplier
+at $\xi=0$. If $u\in\mathcal S_0$, then $|2\pi D|^\alpha[u]$
+has representative $h=T_+(m_\alpha T_-u)\in\mathcal S_0$ and
+$u=\mathcal I_\alpha h$ almost everywhere.
+\end{proposition}
+\uses{Definition~\ref{st:strichartz-abs-a:riesz-potential}
+(potential representatives);
+Definition~\ref{st:strichartz-abs-a:fourier-defs} (normalization and core);
+Definition~\ref{st:fourier:conventions}(1)--(4) (measure, tests and phase);
+Lemmas~\ref{st:strichartz-abs-a:gaussian} (heat transform
+and mass), \ref{st:fm033-1:convolution} (Fourier product),
+\ref{st:fourier:foundational-fourier} (Schwartz inversion),
+\ref{st:fourier:integral-plancherel} (representatives on $L^1\cap L^2$)
+and Theorem~\ref{sc:fourier:plancherel}(a) (complex $L^2$ pairing);
+Lemma~\ref{st:fourier:test-separation} (uniqueness);
+Remark~\ref{st:fourier:background}
+(\ref{st:fourier:bg-integration})(c),(d),(f), (\ref{st:fourier:bg-bochner})
+(Bochner sections, H\"older, affine substitutions and norm bounds);
+Remark~\ref{st:strichartz-abs-a:background}
+(\ref{st:strichartz-abs-a:bg-polar}), (\ref{st:strichartz-abs-a:bg-gamma}),
+(\ref{st:fm033-1:bg-measure}), (\ref{st:fm033-1:bg-powers}),
+(\ref{st:fm033-1:bg-smooth})
+(radial integration, Gamma, Fubini, power integrals, substitution
+and Schwartz bounds).}
+\begin{proof}
+Step 1 (heat integral). For $z\ne0$ put $a=|z|^2/4$.
+The substitution $\tau=a/v$ is a smooth bijection of
+$(0,\infty)$ with itself since $a>0$ and it is its own inverse.
+Its absolute derivative is $a/v^2$. Apply the positive-ray
+substitution of (\ref{st:fm033-1:bg-powers}) to the continuous
+nonnegative integrand on $(0,\infty)$. This gives
+\[
+ \begin{aligned}
+ \int_0^\infty\tau^{\alpha/2-1}K_\tau(z)\,d\tau
+ &= (4\pi)^{-d/2}a^{(\alpha-d)/2}
+       \int_0^\infty v^{(d-\alpha)/2-1}e^{-v}\,dv\\
+ &=\Gamma(\alpha/2)c_{d,\alpha}|z|^{\alpha-d}.
+ \end{aligned}
+\]
+Indeed $(d-\alpha)/2>0$, so the extended Gamma integral in
+(\ref{st:fm033-1:bg-powers}) at rate $1$ is finite and equals
+$\Gamma((d-\alpha)/2)$. The other factor is
+$(4\pi)^{-d/2}a^{(\alpha-d)/2}=2^{-\alpha}\pi^{-d/2}|z|^{\alpha-d}$.
+Also $\Gamma(\alpha/2)>0$ by (\ref{st:strichartz-abs-a:bg-gamma}).
+
+Step 2 (absolute integrals in space). The complex Schwartz inputs
+$f,\varphi$ are Borel, bounded and in $L^1\cap L^2$ by
+(\ref{st:fm033-1:bg-smooth}) at $p=1,2$.
+For fixed $x$, $y\mapsto x-y$ preserves volume by
+(\ref{st:fourier:bg-integration})(f) with linear part $-I$
+of absolute determinant one. On $0<|x-y|<1$ apply this map,
+then the radial formula and (\ref{st:fm033-1:bg-powers}) with
+$R=1$, exponent $\alpha-1>-1$. On $|x-y|\ge1$ the kernel is
+at most one. Since the diagonal has kernel zero,
+\[
+ I_\alpha|f|(x)\le
+     \frac{\sigma_{d-1}}\alpha\sup|f|+\|f\|_1=:M_f.
+\]
+Use Borel Lebesgue measure in space and restricted Borel
+Lebesgue measure on $(0,\infty)$ in heat time. Both are
+$\sigma$-finite by exhaustion with $B(0,n)$ and $(0,n)$.
+For a fixed $x$,
+the Borel absolute integrand $\tau^{\alpha/2-1}K_\tau(x-y)|f(y)|$
+on the $(\tau,y)$ product has integral
+$\Gamma(\alpha/2)c_{d,\alpha}I_\alpha|f|(x)$ by Step~1 and Tonelli.
+The exception $y=x$ is a null
+singleton, and the potential kernel is zero at that point.
+For every $\tau>0$, $K_\tau$ is nonnegative and continuous by its
+formula and has integral one by the Gaussian lemma. Thus
+$\int K_\tau(x-y)|f(y)|\,dy\le\sup|f|$ by the same affine change,
+which identifies $\int K_\tau(x-y)f(y)\,dy$ with $(K_\tau*f)(x)$.
+The complex product integrand is Borel, hence strongly measurable
+since $\mathbb C$ is separable. The finite absolute integral just
+proved permits Fubini, giving the first formula in
+\eqref{sc:strichartz:Riesz-Fourier} after division by $\Gamma(\alpha/2)$.
+The section rule (\ref{st:fourier:bg-integration})(c) applied
+to $(\tau,x,y)\mapsto K_\tau(x-y)f(y)$ gives strong measurability
+of the heat convolution in $(\tau,x)$, hence Borel measurability.
+Multiplying the absolute integrand by $|\varphi(x)|$ and
+integrating in $x$ by Tonelli
+bounds the triple integral by
+$\Gamma(\alpha/2)c_{d,\alpha}M_f\|\varphi\|_1$.
+This also gives $|\mathcal I_\alpha f(x)|\le c_{d,\alpha}M_f$.
+
+Step 3 (frequency side). If $\xi\ne0$ then
+$4\pi^2|\xi|^2>0$. With $a=\alpha/2>0$ and
+$r=4\pi^2|\xi|^2$, the integrable and extended Gamma formulas in
+(\ref{st:fm033-1:bg-powers}) give
+\begin{equation}\label{st:strichartz-abs-a:gamma-multiplier}
+ \frac1{\Gamma(\alpha/2)}
+ \int_0^\infty\tau^{\alpha/2-1}e^{-4\pi^2\tau|\xi|^2}\,d\tau
+   =|2\pi\xi|^{-\alpha}.
+\end{equation}
+Here $r^{-a}=(2\pi|\xi|)^{-\alpha}$. Use the pointwise integral
+transforms, Schwartz by Lemma~\ref{st:fourier:foundational-fourier}
+with $E=\mathbb C$. They are bounded and in $L^2$ by
+(\ref{st:fm033-1:bg-smooth}). Reflection preserves volume by
+(\ref{st:fourier:bg-integration})(f) at $-I$. On the unit ball
+apply the radial formula with exponent $d-1-\alpha>-1$ after
+including the radial density. Off the ball use $|\xi|^{-\alpha}\le1$
+and H\"older at $2,2$. Together these give
+\[
+ \begin{aligned}
+ &\int |2\pi\xi|^{-\alpha}|\widehat f(\xi)\widehat\varphi(-\xi)|\,d\xi\\
+ &\quad\le(2\pi)^{-\alpha}\left(
+ \frac{\sigma_{d-1}}{d-\alpha}\sup|\widehat f|\sup|\widehat\varphi|
+ +\|\widehat f\|_2\|\widehat\varphi\|_2\right)<\infty .
+ \end{aligned}
+\]
+Apply Tonelli on the $\sigma$-finite frequency and heat time
+spaces to the nonnegative Borel function
+\[
+ (\xi,\tau)\longmapsto
+ \frac{\tau^{\alpha/2-1}e^{-4\pi^2\tau|\xi|^2}}{\Gamma(\alpha/2)}
+ |\widehat f(\xi)\widehat\varphi(-\xi)|.
+\]
+The integral of its first factor in $\tau$ is given by
+\eqref{st:strichartz-abs-a:gamma-multiplier} at $\xi\ne0$.
+The exceptional singleton in frequency has measure zero.
+This proves absolute integrability before interchanging
+frequency and heat time.
+
+Step 4 (Fourier pairing). Let $g:\mathbb R^d\to\mathbb C$ be
+Borel and in $L^1\cap L^2$. The same holds for $\overline\varphi$
+by Step~2 and $|\overline\varphi|=|\varphi|$. For every $\xi$,
+\[
+ \overline{T_-(\overline\varphi)(\xi)}
+ =\int e^{2\pi i x\cdot\xi}\varphi(x)\,dx
+ =T_-\varphi(-\xi)
+\]
+by \mathlib{integral_conj} and \mathlib{Complex.exp_conj} on the
+absolutely convergent integral. In dimension $d\ge1$ with Borel
+volume and $E=\mathbb C$, Lemma~\ref{st:fourier:integral-plancherel}
+identifies $\mathcal F_2[g]$ and $\mathcal F_2[\overline\varphi]$
+with $[T_-g]$ and $[T_-(\overline\varphi)]$, respectively.
+Both products below are integrable by H\"older at $2,2$.
+With the first slot linear, Theorem~\ref{sc:fourier:plancherel}(a)
+gives
+\[
+ \begin{aligned}
+ \int g\varphi\,dx
+ &=\langle[g],[\overline\varphi]\rangle_{L^2}
+ =\langle\mathcal F_2[g],\mathcal F_2[\overline\varphi]\rangle_{L^2}\\
+ &=\int T_-g(\xi)\widehat\varphi(-\xi)\,d\xi .
+ \end{aligned}
+\]
+For each $\tau>0$ use the complex inclusion of the continuous
+real kernel $K_\tau$, integrable by Lemma~\ref{st:strichartz-abs-a:gaussian}.
+By Step~2, $f$ is Borel, bounded and integrable. Thus
+Lemma~\ref{st:fm033-1:convolution} gives a Borel
+$g=K_\tau*f$ in $L^1\cap L^2$ with $T_-g=(T_-K_\tau)(T_-f)$
+pointwise. Substitution of \eqref{sc:strichartz:Gaussian-Fourier}
+in the pairing yields
+\[
+ \int (K_\tau*f)\varphi\,dx
+ =\int e^{-4\pi^2\tau|\xi|^2}\widehat f(\xi)
+                      \widehat\varphi(-\xi)\,d\xi .
+\]
+Integrate against $\tau^{\alpha/2-1}/\Gamma(\alpha/2)$.
+The bounds of Steps~2 and 3 allow Fubini, and the heat integral
+and \eqref{st:strichartz-abs-a:gamma-multiplier} give the second
+formula in \eqref{sc:strichartz:Riesz-Fourier}.
+
+Step 5 (inversion). For $u\in\mathcal S_0$, take the Schwartz
+representative $h=T_+(m_\alpha T_-u)\in\mathcal S_0$ of
+$|2\pi D|^\alpha[u]$ given by
+Definition~\ref{st:strichartz-abs-a:fourier-defs}(5).
+Its pointwise transform is $m_\alpha T_-u$ by Schwartz inversion.
+For $\xi\ne0$, $m_{-\alpha}(\xi)m_\alpha(\xi)=1$ by
+\mathlib{Real.rpow_add} at $2\pi|\xi|>0$. By Step~2 applied to
+$u\in\mathcal S$, $g=u$ is Borel and in $L^1\cap L^2$.
+Use the second identity proved in Step~4 with $f=h$, discard
+the null singleton and apply the pairing of Step~4 with $g=u$.
+For every complex Schwartz test $\varphi$ this gives
+\[
+ \int (\mathcal I_\alpha h)\varphi\,dx
+ =\int T_-u(\xi)\widehat\varphi(-\xi)\,d\xi
+ =\int u\varphi\,dx .
+\]
+The difference $\mathcal I_\alpha h-u$ is Borel and locally integrable
+by Step~2 with $f=h$ and the boundedness of $u$ on compact sets
+of finite volume.
+Every real smooth compactly supported test, included into
+$\mathbb C$, is Schwartz since its derivatives times monomials
+are bounded on the compact support and zero outside it. Thus
+Lemma~\ref{st:fourier:test-separation} on the open set $\mathbb R^d$
+with $E=\mathbb C$ gives the claimed equality almost everywhere.
+\end{proof}
+
+\begin{lemma}[The frequency core is dense in $H^s$]
+\label{sc:strichartz:frequency-core}
+Let $d\ge1$ and $s\ge0$. Use $\mathcal S_0$ and $H^s$ of
+Definition~\ref{st:strichartz-abs-a:fourier-defs}. The image of
+$\mathcal S_0$ in the Schwartz completion is dense in $H^s$.
+\end{lemma}
+\uses{Definition~\ref{st:fourier:Hs-def}(1),(2)
+(Schwartz completion and Fourier norm);
+Definition~\ref{st:fourier:conventions}(1),(6) (Borel volume and cutoff);
+Remark~\ref{st:fourier:cutoff-choices} (existence of the cutoff);
+Lemma~\ref{st:fourier:foundational-fourier} (Schwartz inversion);
+Remark~\ref{st:fourier:background}(\ref{st:fourier:bg-integration})(b)
+(dominated convergence);
+Remark~\ref{st:strichartz-abs-a:background}(\ref{st:strichartz-abs-a:bg-polar})
+(the singleton is null).}
+\begin{proof}
+Take the default real cutoff $\chi$ of
+Definition~\ref{st:fourier:conventions}(6), verified in dimension
+$d\ge1$ by Remark~\ref{st:fourier:cutoff-choices}.
+By Definition~\ref{st:fourier:Hs-def}(1), the complex Schwartz
+space is dense in its $H^s$ completion. For a complex Schwartz
+$f$ and $n\ge1$ put
+$b_n(\xi)=(\chi(\xi/n)-\chi(n\xi))T_-f(\xi)$.
+The Schwartz transform of $f$ is smooth, so $b_n$ is smooth.
+Both cutoffs are one for $|\xi|<1/n$ and both are zero for
+$|\xi|\ge2n$. Hence $b_n$ is smooth compactly supported, vanishes
+near zero, and is Schwartz since its derivatives times monomials
+are bounded on its compact support and zero outside.
+Schwartz inversion gives $f_n=T_+b_n\in\mathcal S$ and
+$T_-f_n=b_n$. This places $f_n$ in $\mathcal S_0$.
+The norm of the Schwartz difference is given by the completion
+norm with the realization of $\widehat f=T_-f$:
+\[
+ \|f-f_n\|_{H^s}^2
+  =\int a_d^{2s}\bigl|1-\chi(\xi/n)+\chi(n\xi)\bigr|^2
+          |T_-f(\xi)|^2\,d\xi.
+\]
+Every integrand is Borel. The middle factor is at most $9$
+since $0\le\chi\le1$. For each $\xi\ne0$, eventually
+$|\xi|/n\le1$ and $n|\xi|\ge2$, so the middle factor is
+eventually zero. The exceptional singleton is null. The common
+dominator $9a_d^{2s}|T_-f|^2$ is integrable by the defining
+$H^s$ norm. Item (\ref{st:fourier:bg-integration})(b)
+gives convergence to zero.
+For a general element of the completion, first choose a
+Schwartz function within half the desired accuracy, then choose
+$n$ to make the displayed norm smaller than the other half.
+\end{proof}

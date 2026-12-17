@@ -1,0 +1,168 @@
+\section{Strategy of the proof}\label{KRS:sec:strategyoftheproof}
+
+This section states the classical local existence theorem, the bootstrap assumptions of the small-data argument, the propositions that improve them, and an abstract continuity theorem whose hypotheses besides the improvement (initialization, continuity of the bootstrap quantities in time, continuation of the solution) are listed explicitly. It then derives from the continuity theorem the existence of an $\epsilon$-small development over $[0,1]$.
+
+\subsection{Classical local existence}
+
+\begin{remark}[Background results for weak inversion]
+\label{st:strategyoftheproof:weak-inverse-background}
+\begin{enumerate}
+\item For a complete real inner product space $H$, the map
+$y\mapsto (v\mapsto\langle y,v\rangle_H)$ is a surjective linear
+isometry onto the continuous real linear dual with the operator
+norm. Thus each continuous real linear functional $\ell$ has a
+unique representing vector $y$ with $\|y\|_H=\|\ell\|$.
+The isometry and evaluation formula are
+\mathlib{InnerProductSpace.toDual} and
+\mathlib{InnerProductSpace.toDual_apply_apply}, with $\mathbb R$
+as the scalar field.
+\item Let $E$ be a finite-dimensional real normed space with its
+Borel measurable structure, $F$ a real Banach space, $\mu$ a
+measure on $E$ and $U\subset E$ open. Let $f:E\to F$ be
+locally integrable on $U$ for $\mu$, meaning that each point of
+$U$ has a neighbourhood within $U$ on which $f$ is integrable.
+If
+\[
+ \int_E \varphi(x) f(x)\,d\mu(x)=0
+ \quad\text{for all }\varphi\in C^\infty(E;\mathbb R)
+ \text{ with compact support contained in }U,
+\]
+then for $\mu$-almost every $x\in E$, $x\in U$ implies $f(x)=0$.
+This is
+\par\noindent{\small
+\mathlib{IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero}}.
+For $f$ given on an open Euclidean set $U$ with Lebesgue measure,
+extend by zero to $E$. Integrability on every compact subset of
+$U$ gives the local hypothesis by using a closed ball contained
+in $U$ about each point. Testing on $U$ gives the displayed
+identity because each global test vanishes off $U$.
+The compact-test derivative integral used for weak derivatives
+is given by Lemma~\ref{st:xb-039:test-derivative}.
+\end{enumerate}
+\end{remark}
+\uses{Lemma~\ref{st:xb-039:test-derivative} (integral of a test derivative).}
+
+\begin{lemma}[Integral of a compact-test derivative]
+\label{st:xb-039:test-derivative}
+Let $d\ge1$ be an integer, $U\subset\mathbb R^d$ open,
+$1\le i\le d$ and $\varphi\in C_c^\infty(U;\mathbb R)$.
+Write $\widetilde\varphi$ for the extension by zero to
+$\mathbb R^d$. For Lebesgue measure,
+$\partial_i\widetilde\varphi$ is integrable and
+\[
+ \int_{\mathbb R^d}\partial_i\widetilde\varphi\,dx
+ =\int_U\partial_i\varphi\,dx=0 .
+\]
+\end{lemma}
+\uses{\mathlib{integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable}
+(Euclidean integration by parts with constant first factor);
+\mathlib{fderiv_const} (zero derivative);
+\mathlib{ContDiff.continuous_fderiv} and
+\mathlib{Continuous.integrable_of_hasCompactSupport} (integrability).}
+\begin{proof}
+The support $K$ of $\varphi$ is a compact subset of $U$. The
+extension is smooth on $U$ and is zero on the open complement
+of $K$. These two open sets cover $\mathbb R^d$, so the extension
+is smooth and its derivative is zero off $K$. On $\mathbb R^d$
+use the $i$th coordinate unit vector as derivative direction,
+$f=1$ and $g=\widetilde\varphi$ as the two real functions, and
+Lebesgue measure as the additive Haar measure. Both functions
+are differentiable everywhere. The three products in
+\mathlib{integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable}
+are $0$, $\partial_i\widetilde\varphi$, and $\widetilde\varphi$,
+respectively, by \mathlib{fderiv_const}. The last two are
+continuous with support contained in $K$, using
+\mathlib{ContDiff.continuous_fderiv} for the derivative and
+evaluation at the unit vector. They are integrable by
+\mathlib{Continuous.integrable_of_hasCompactSupport}, since
+Lebesgue measure is finite on compact sets. The declaration
+gives $\int\partial_i\widetilde\varphi=-\int 0=0$.
+The integrand is zero off $U$ and equals $\partial_i\varphi$
+on $U$, giving the other equality.
+\end{proof}
+
+\begin{lemma}[Closed gradient forms for smooth metric bundles]
+\label{st:fm039-1:closed-gradient-form}
+Let $(X,g)$ be a Hausdorff second-countable smooth Riemannian
+manifold without boundary, with volume $\mu_g$. Let $P$ be a
+smooth finite-rank Hermitian bundle with smooth metric connection
+$D$ (for real bundles take the complexification). The completion
+of $C_c^\infty(X;P)$ in
+$(\|F\|_{L^2}^2+\|DF\|_{L^2}^2)^{1/2}$ embeds in $L^2(X,\mu_g;P)$.
+The form $q(F,G)=\langle DF,DG\rangle_{L^2}$ there is closed,
+nonnegative and densely defined. Its operator in
+Theorem~\ref{sc:heat:resolvent} acts on every compact smooth
+section as minus the trace of the connection Hessian.
+\end{lemma}
+\uses{Lemma~\ref{st:geometry:global-parts} (compact divergence);
+Definition~\ref{st:heat-a:closed-form} and
+Theorem~\ref{sc:heat:resolvent} (form and operator).}
+\begin{proof}
+The same density argument works for $P$ and for $T^*X\otimes P$.
+In either case take the closure of compact smooth sections in
+$L^2$. If $W$ is orthogonal to that closure, use a smooth local
+orthonormal frame on a coordinate patch and test against one
+basis section times a compact scalar test, extending by zero.
+Each component of $W$ multiplied by the positive chart volume
+density is locally integrable by Cauchy--Schwarz and pairs to zero
+against all compact smooth tests. For the real and imaginary parts
+apply the local test-separation theorem.\hfil\break
+\mathlib{IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero}. The conclusion $W=0$ holds a.e.\
+by a countable chart cover. The orthogonal projection onto the
+closed subspace therefore has zero complementary range, using
+\mathlib{Submodule.orthogonalProjectionOnto}.
+
+For smooth $F\in C^\infty(X;P)$ and
+$Z\in C^\infty(X;T^*X\otimes P)$ with at least one compactly
+supported, form the smooth
+complex vector field $Y=\sum_a\langle F,Z(E_a)\rangle E_a$
+for a local $g$-orthonormal frame $(E_a)$. This expression is
+the metric dual of the complex covector
+$X\mapsto\langle F,Z(X)\rangle$ on real tangent vectors, so it
+is independent of the frame. Let $DZ$ use the induced connection on
+$T^*X\otimes P$. The product rule for the Hermitian pairing gives
+\[
+ \operatorname{div} Y
+  =\sum_a\langle D_{E_a}F,Z(E_a)\rangle+
+    \left\langle F,\sum_a(D_{E_a}Z)(E_a)\right\rangle .
+\]
+Indeed the derivative of $Z(E_a)$ contributes
+$Z(\sum_a\nabla_{E_a}E_a)$ in the second term, and the divergences
+of the frame vectors contribute its negative, since
+$\sum_a(\operatorname{div}E_a)E_a=-\sum_a\nabla_{E_a}E_a$
+by differentiating $\langle E_a,E_b\rangle=\delta_{ab}$.
+The support of $Y$ is contained in the intersection of the supports
+of $F,Z$. Apply Lemma~\ref{st:geometry:global-parts} on the
+boundaryless $X$ to the real and imaginary parts of $Y$ with the
+real multiplier $1$, whose support intersects theirs in compact
+sets. Both pairings on the right of the divergence formula are
+continuous and supported in the same compact intersection, hence
+absolutely integrable. The derivative of the multiplier vanishes,
+so integration gives
+$\int_X\langle DF,Z\rangle\,d\mu_g
+ =-\int_X\langle F,\operatorname{tr}DZ\rangle\,d\mu_g$.
+
+In particular, if $F_i\to0$ and $DF_i\to W$ in their respective
+$L^2$ spaces for compact smooth $F_i$, pairing with any compact
+smooth $Z$ gives $\langle W,Z\rangle=0$ by the identity and
+Cauchy--Schwarz with $\operatorname{tr}DZ\in L^2$. Density gives
+$W=0$. Thus the closed graph obtained by taking the closure of
+the test graph projects injectively into the complex Hilbert space
+$H=L^2(X,\mu_g;P)$. Its image $V$ is a complex subspace dense in
+$H$ and has a unique derivative $DF$ given by the second entry
+of the graph. The form $q(F,G)=\langle DF,DG\rangle$ is linear
+in the first slot, conjugate-linear in the second, Hermitian and
+nonnegative. The form norm is the product Hilbert norm of
+$(F,DF)$, so $V$ is complete in it by closedness of the graph
+and $\|F\|_H\le\|F\|_V$. These are the fields of
+Definition~\ref{st:heat-a:closed-form}.
+For a compact smooth $F$ let $f=-\operatorname{tr}D(DF)$, also
+compact and smooth. Applying the integration identity with the
+test in the other slot gives $q(F,G)=\langle f,G\rangle$ on the
+test domain, and convergence in the graph norm extends the
+identity to the form domain. With $h=F+f$ the resolvent equation
+gives $Rh=F$ for $R:H\to V$. Part (2) of
+Theorem~\ref{sc:heat:resolvent} gives $D(\mathcal L)=R(H)\subset H$
+and $\mathcal L F=h-F=f$. The generator and its Hilbert adjoint
+are taken in $H$, with equal domains by that theorem.
+\end{proof}

@@ -1,0 +1,510 @@
+\section{First-order optical geometry under the bootstrap assumptions}
+\label{repair:first-optical:section}
+
+The lapse estimate starts from a normal product and its adapted
+connection. For the first null energy we then fix one transported
+face. Its two boundary integrals use the ordinary three-dimensional
+slice estimates, while the interior derivative estimate uses only
+the five outgoing flux components. Finally we close the section
+derivatives of the shear and torsion, in that order.
+
+\subsection{Spatial $k$ and the lapse}
+\label{repair:first-optical:lapse}
+
+\begin{remark}[Background results for the lapse trace estimates]
+\label{st:first-optical:connection-lapse:background}
+\begin{enumerate}
+\item On a measure space $(X,\mathcal A,\mu)$ write $e_p(f)$ for
+\mathlib{MeasureTheory.eLpNorm}, the extended $L^p$ seminorm with
+respect to $\mu$, including the essential supremum for $p=\infty$.
+For $1\le p,q,r\le\infty$ with $1/p+1/q=1/r$, use $1/\infty=0$.
+If $\phi:X\to\mathbb K$ and $f:X\to E$ are a.e. strongly measurable,
+where $\mathbb K=\mathbb R$ or $\mathbb C$ and $E$ is a normed
+$\mathbb K$-space, then $e_r(\phi f)\le e_p(\phi)e_q(f)$ in
+$[0,\infty]$. The reciprocal identity supplies the H\"older triple by
+\mathlib{ENNReal.holderTriple_iff}, and $\|az\|=|a|\|z\|$ supplies
+the bounded action. Mathlib:
+\linebreak[4]{\small\mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm}}.
+For a nonempty finite list of measurable scalar factors with
+finite $L^{p_j}(\mu)$ norms, use Lemma~\ref{st:fm010-1:holder}
+with $1/r=\sum_j 1/p_j\le1$ for the product bound.
+For interpolation, if $f$ is a.e. strongly measurable with finite
+$L^{p_0}$ and $L^{p_1}$ norms, $1\le p_0,p_1\le\infty$ and
+$0<\theta<1$, then
+\[
+ \|f\|_{L^r(\mu)}\le\|f\|_{L^{p_0}(\mu)}^{1-\theta}
+                          \|f\|_{L^{p_1}(\mu)}^\theta,
+ \qquad \frac1r=\frac{1-\theta}{p_0}+\frac{\theta}{p_1} .
+\]
+Proved in Lemma~\ref{st:xb-109:lp-interpolation}.
+\item Use product measures $\mu\otimes\nu$ on the product
+sigma-algebra. For measurable $h:X\times Y\to[0,\infty]$, the
+map $x\mapsto\int^+h(x,y)\,d\nu(y)$ is measurable if $\nu$ is
+s-finite, by \mathlib{Measurable.lintegral_prod_right'}.
+For $h$ merely a.e. measurable for $\mu\otimes\nu$, its extended
+integral equals the iterated integral in this order under the
+same s-finiteness assumption, by \mathlib{MeasureTheory.lintegral_prod}.
+If $\mu$ is also s-finite, the corresponding reverse-order
+measurability and equality are
+\linebreak[4]{\small\mathlib{Measurable.lintegral_prod_left'}} and
+\mathlib{MeasureTheory.lintegral_prod_symm}.
+For measurable $h$ of finite product integral, each measurable
+inner integral is finite a.e. in its outer variable by
+\mathlib{MeasureTheory.ae_lt_top}, applied to that inner integral.
+Borel Lebesgue measures on Euclidean spaces and their restrictions
+to intervals are sigma-finite, by exhaustion with bounded Borel sets.
+On a compact real interval $[a,b]$ with $a\le b$, a real $C^1$
+function has increment equal to the integral of its derivative,
+with Lebesgue measure. Proved in Lemma~\ref{st:xb-109:interval-ftc}.
+\item For any measure $\mu$ and sequence of measurable functions
+$h_j:X\to[0,\infty]$, integration of the pointwise lower limit is
+bounded by the lower limit of their extended integrals.
+Mathlib: \mathlib{MeasureTheory.lintegral_liminf_le} with the
+countably generated filter $\mathrm{atTop}$ on $\mathbb N$.
+For a real Banach space $E$, a sequence
+$F_j:X\to E$ of a.e. strongly measurable functions and a function
+$F:X\to E$, assume $F_j(x)\to F(x)$ for $\mu$-a.e. $x$ and
+an integrable $B:X\to\mathbb R$ satisfies $\|F_j\|\le B$
+$\mu$-a.e. for each $j$. Then the Bochner integrals of $F_j$
+converge to the Bochner integral of $F$. Mathlib:
+\linebreak[4]{\small\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}}.
+\item In $\mathbb R^3$ there is a radial $\chi\in C_c^\infty$
+valued in $[0,1]$, equal to one for $|x|\le1$ and zero for
+$|x|\ge2$. Both $\|\chi\|_2$ and $\sup_x|D\chi(x)|$ are finite,
+using Lebesgue measure and the Euclidean covector norm. For $R>0$,
+$D(\chi(x/R))=R^{-1}(D\chi)(x/R)$. Proved in
+Lemma~\ref{st:xb-109:dilated-cutoff} with $d=3$.
+\item For $u:[0,s]\to[0,\infty)$ absolutely continuous, $s\ge0$,
+and nonnegative $p,q\in L^1(0,s)$ for Lebesgue measure with
+$u'\le pu+q$ a.e., one has
+$u(t)\le e^{\int_0^tp}(u(0)+\int_0^t q)$ on $[0,s]$.
+This is Lemma~\ref{st:fm109-2:gronwall}. Taking the supremum
+using $p,q\ge0$ bounds it by $e^{\|p\|_1}(u(0)+\|q\|_1)$.
+\item For $F$ a $C^1$ section of a smooth real finite-rank bundle
+with positive definite fibre metric and metric connection $D$,
+$X|F|^2=2\langle D_XF,F\rangle$ and for $\varepsilon>0$,
+\[
+ |X\sqrt{|F|^2+\varepsilon^2}|
+ \le \frac{|F|}{\sqrt{|F|^2+\varepsilon^2}}|D_XF|
+ \le |D_XF| .
+\]
+This applies to metric tensor connections and orthogonal
+projections onto positive subbundles, including at the caps of a
+smooth product. Proved in Lemma~\ref{st:xb-109:metric-pairings}.
+\item For a smooth compactly supported vector field $X$ on a
+smooth Hausdorff second-countable Riemannian manifold $(H,h)$ of
+positive dimension with smooth boundary, the divergence integral
+is the flux with respect to the outward unit normal and induced
+area. On $[0,s]\times\overline\Omega$, with $s>0$ and
+$\Omega\subset\mathbb R^2$ bounded with smooth boundary, the flux
+is the sum over its wall and caps for $h$ smooth up to the cylinder.
+On $[0,s]\times\mathbb R^2$ with $h=n^2dt^2+\gamma_t$, $n>0$,
+compact spatial support leaves the cap flux
+$[\int nX^t\sqrt{\det\gamma_t}\,dy]_0^s$.
+For a smooth metric bundle $(E,D^E)$ over $H$ and the induced
+connection $D$ on $T^*H\otimes E$, use
+$(R^D(X,Y)U)(Z)=R^E(X,Y)(U(Z))-U(R^h(X,Y)Z)$ for smooth
+vector fields $X,Y,Z$ and smooth $E$-valued one-forms $U$.
+These are Lemma~\ref{st:fm109-2:divergence-curvature}. The alternation
+in both pairs and the pair exchange of $R^h$ are
+Proposition~\ref{sc:geometry:algebraic-bianchi}.
+\item Let $g$ be a smooth Riemannian metric and $p$ an interior
+point. There is a local $g$-orthonormal frame $(e_i)$ near $p$
+with $\nabla e_i(p)=0$ for its Levi-Civita connection $\nabla$.
+For a smooth linear connection on a smooth finite-rank bundle,
+a smooth curve and a vector in its fibre at a prescribed initial
+time, there is a smooth parallel section along the curve locally
+through that time with the given value.
+Proved in Lemma~\ref{st:fm109-2:frames}.
+\item For a real $g\in C_c^1(\mathbb R^2)$,
+$\|g\|_{L^2(dy)}\le\|\partial_y g\|_{L^1(dy)}$.
+Proved in Lemma~\ref{st:fm109-2:planar-one} with planar
+Lebesgue measure and the Euclidean gradient.
+\item In $\mathbb R^2$, take the radial cutoff $q$ from
+Lemma~\ref{st:xb-109:dilated-cutoff} with $d=2$. In particular
+$\|q\|_{L^2(dy)}<\infty$ and, for $R>0$ and $q_R(y)=q(y/R)$,
+$\|\partial_y q_R\|_\infty\le R^{-1}\|\partial_y q\|_\infty$,
+with the Euclidean covector norm and the pointwise supremum.
+\item Let $E$ be a finite-dimensional real normed space with its
+Borel sigma-algebra, $U\subset E$ open, $\mu$ a measure on $E$ and
+$F$ a real Banach space. If $w:E\to F$ satisfies
+$\operatorname{LocallyIntegrableOn}(w,U,\mu)$ and
+$\int_E\psi(x)w(x)\,d\mu(x)=0$ for every
+smooth real $\psi:E\to\mathbb R$ whose topological support is
+compact and contained in $U$, then $w=0$ a.e. for $\mu|_U$.
+Mathlib:
+\linebreak[4]{\small\mathlib{IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero}}.
+For the equality of two locally integrable real functions on a
+Euclidean open set from equality against all compact smooth tests,
+use Lemma~\ref{st:xb-109:equal-tests}.
+\item For two s-finite measures $\mu,\nu$ and a function $F$
+integrable for their product with values in a real Banach
+space, the two slice integrability assertions a.e. are
+\linebreak[4]{\small\mathlib{MeasureTheory.Integrable.prod_right_ae}} and
+\linebreak[4]{\small\mathlib{MeasureTheory.Integrable.prod_left_ae}}.
+The product Bochner integral equals the two iterated integrals by
+\mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm}.
+A predicate holding a.e. for the product holds for a.e. outer
+variable and then for a.e. inner variable, by
+\linebreak[4]{\small\mathlib{MeasureTheory.Measure.ae_ae_of_ae_prod}}
+with the inner measure s-finite. For a measurable predicate and
+two s-finite measures, one can also apply this after swapping the
+coordinates. The swap is measurable and pushes one product
+measure to the reversed product by
+\mathlib{MeasureTheory.Measure.prod_swap}. Apply
+\mathlib{MeasureTheory.ae_map_iff} to transfer the predicate.
+\item For $f,m:\mathbb R\to\mathbb R$ absolutely continuous on the
+closed interval between $a$ and $b$, their product is absolutely
+continuous there by \mathlib{AbsolutelyContinuousOnInterval.mul}.
+The oriented Lebesgue interval integral of $m'f+mf'$ from $a$
+to $b$ equals $m(b)f(b)-m(a)f(a)$ by
+\linebreak[4]{\small\mathlib{AbsolutelyContinuousOnInterval.integral_deriv_mul_eq_sub}}.
+\item With Fourier weight $(1+4\pi^2|\xi|^2)^{s/2}$ in $H^s$ on
+$\mathbb R^2$, the inclusions $H^{1/2}\subset L^4$ and $H^1\subset L^8$
+have finite operator bounds, also for finite-dimensional Hilbert
+values. Proved in Theorem~\ref{st:sharp:sobolev}(a),(b) at $s=1/2$ and $p=8$.
+\item For an a.e. strongly measurable function $F$ on $(X,\mu)$
+with values in a normed additive commutative group, integrability
+of $F$ is equivalent to integrability of its real norm by
+\mathlib{MeasureTheory.integrable_norm_iff}.
+For integrable $F$ with values in a real Banach space one has
+$\|\int F\,d\mu\|\le\int\|F\|\,d\mu$ by
+\linebreak[4]{\small\mathlib{MeasureTheory.norm_integral_le_integral_norm}}.
+If $E_1,E_2$ are real or complex Banach spaces over the same field,
+$A:E_1\to E_2$ is continuous linear and $F$ is Bochner integrable
+with values in $E_1$, then $\int AF\,d\mu=A(\int F\,d\mu)$ by
+\linebreak[4]\mathlib{ContinuousLinearMap.integral_comp_comm}.
+For complex spaces the integrals use the underlying real spaces.
+\item On an open chart, for the Levi-Civita connection $D$ of a
+smooth metric and smooth local fields, covariant differentiation
+obeys the tensor product rule and commutes with contraction,
+including raising and lowering indices. It also satisfies
+$[X,Y]=D_XY-D_YX$ and, with each derivative gaining a new first
+lower slot,
+\[
+ D^2f(X,Y)=X(Yf)-(D_XY)f,\qquad
+ D^2F(X,Y)=D_X(D_YF)-D_{D_XY}F .
+\]
+These are Definition~\ref{st:geometry:tensor-derivative},
+Lemma~\ref{st:geometry:tensor-derivative-props} and
+Theorem~\ref{sc:geometry:levi-civita}. In a smooth product of positive
+length with coefficients and fields smooth up to the caps, both
+sides are continuous in the product coordinates and hence agree
+at a cap by taking interior times tending to it. In these formulas
+a derivative along a curve included up to a cap uses the one-sided
+value of the derivative there. For pairings of sections of an
+induced metric bundle use Lemma~\ref{st:xb-109:metric-pairings}.
+\item For $q\ge1$ and $A:I\to\mathbb R^{q\times q}$ on an open
+interval $I$, if $A$ is differentiable at $s\in I$ and $A(s)$ is
+invertible, then $(\det A)'(s)=\det A(s)\operatorname{tr}(A(s)^{-1}A'(s))$.
+Proved in Lemma~\ref{st:fm010-1:det-derivative}.
+For a finite-dimensional real normed space $E$ with Borel
+sigma-algebra and additive Haar measure $\mu$, take a measurable
+$S\subset E$, a map $\Phi:E\to E$ injective on $S$, and a within-$S$
+Fr\'echet derivative $A_x:E\to E$ of $\Phi$ at every $x\in S$.
+For $g:E\to[0,\infty]$ the extended integral on $\Phi(S)$ is
+\[
+ \int_{\Phi(S)}^+g\,d\mu=\int_S^+ |\det A_x|g(\Phi(x))\,d\mu(x).
+\]
+The determinant factor is embedded as a finite nonnegative number.
+Mathlib:
+\linebreak[4]{\small\mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul}}.
+For a $C^1$ Euclidean diffeomorphism between open sets this applies
+with Borel Lebesgue measure and the open source for $S$. Extend the
+map arbitrarily off $S$. At each $x\in S$, the extension agrees
+with the map on an open neighbourhood of $x$, so its derivative
+$D\Phi(x)$ is also the within-source derivative by
+\mathlib{HasFDerivAt.hasFDerivWithinAt}. Extend a nonnegative
+target integrand by zero outside the image. Pullback respects
+equality a.e. by
+Lemma~\ref{st:fm010-1:completed-substitution}, applied also to the
+inverse for the reverse implication.
+\end{enumerate}
+\end{remark}
+\uses{Lemmas~\ref{st:fm010-1:holder}, \ref{st:xb-109:lp-interpolation},
+\ref{st:xb-109:interval-ftc}, \ref{st:xb-109:dilated-cutoff},
+\ref{st:fm109-2:gronwall}, \ref{st:xb-109:metric-pairings},
+\ref{st:fm109-2:divergence-curvature}, \ref{st:fm109-2:frames},
+\ref{st:fm109-2:planar-one} and \ref{st:xb-109:equal-tests}
+(products, calculus and tests).
+Lemmas~\ref{st:fm010-1:det-derivative} and
+\ref{st:fm010-1:completed-substitution} (determinants and substitution).
+Proposition~\ref{sc:geometry:algebraic-bianchi} (curvature).
+Definition~\ref{st:geometry:tensor-derivative},
+Lemma~\ref{st:geometry:tensor-derivative-props} and
+Theorem~\ref{sc:geometry:levi-civita} (connection calculus).
+Theorem~\ref{st:sharp:sobolev} (embeddings).}
+
+\begin{lemma}[Interpolation of finite $L^p$ norms]
+\label{st:xb-109:lp-interpolation}
+Let $(X,\mathcal A,\mu)$ be a measure space, $E$ a normed additive
+commutative group and $f:X\to E$ a.e. strongly measurable. For
+$1\le p_0,p_1\le\infty$ suppose both $e_{p_i}(f)$ are finite,
+where $e_p$ is the extended $L^p$ seminorm with respect to $\mu$.
+For $0<\theta<1$ put $1/r=(1-\theta)/p_0+\theta/p_1$, using
+$1/\infty=0$. Then $e_r(f)<\infty$ and
+\[
+ \|f\|_{L^r(\mu)}\le\|f\|_{L^{p_0}(\mu)}^{1-\theta}
+                          \|f\|_{L^{p_1}(\mu)}^\theta,
+\]
+where each norm is the real value of the finite seminorm.
+\end{lemma}
+\uses{\mathlib{MeasureTheory.eLpNorm_norm},
+\mathlib{MeasureTheory.eLpNorm_norm_rpow} (norm and power),
+\newline{\small\mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm}}
+\newline\mathlib{ENNReal.holderTriple_iff} (binary H\"older).\newline
+\mathlib{Continuous.rpow_const}, \mathlib{Real.rpow_add},
+\mathlib{Real.zero_rpow} (exponents).\newline
+\mathlib{ENNReal.toReal_le_toReal}, \mathlib{ENNReal.toReal_mul},
+\mathlib{ENNReal.toReal_rpow} (finite seminorms).}
+\begin{proof}
+Put $a=1-\theta$, $b=\theta$, $s=p_0/a$ and $t=p_1/b$, where
+$\infty$ divided by a positive finite number is $\infty$.
+The real functions $g=\|f\|^a$ and $h=\|f\|^b$ are a.e. strongly
+measurable by continuity of the norm and positive powers on
+$[0,\infty)$. Pointwise $gh=\|f\|$ by the rule for adding exponents
+when $\|f\|>0$, and by $0^a=0^b=0$ at the zeros.
+The exponents $s,t,r$ lie in $[1,\infty]$ and satisfy
+$1/s+1/t=1/r$, including $r=\infty$ when both reciprocals vanish.
+Applying binary H\"older over $\mathbb R$ and the seminorm identities
+with $sa=p_0$ and $tb=p_1$ gives
+\[
+ e_r(f)=e_r(gh)\le e_s(g)e_t(h)=e_{p_0}(f)^a e_{p_1}(f)^b.
+\]
+The right side is finite since the two bases are finite and the powers
+are positive. Taking real values preserves the inequality and turns
+the product and powers into the stated ones. A vanishing seminorm
+requires no division and gives right side zero.
+\end{proof}
+
+\begin{lemma}[FTC with a continuous derivative up to the ends]
+\label{st:xb-109:interval-ftc}
+Let $a\le b$ be real and let $f,g:[a,b]\to\mathbb R$ be continuous.
+Suppose $f$ is differentiable at every interior point with derivative
+$g$ there. For $a\le c\le d\le b$ the derivative representative $g$
+is integrable on $[c,d]$ for Lebesgue measure and
+$f(d)-f(c)=\int_{[c,d]}g(t)\,dt$.
+\end{lemma}
+\uses{\mathlib{ContinuousOn.intervalIntegrable},
+\linebreak[4]{\small\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le}}
+and \mathlib{intervalIntegral.integral_of_le} (interval FTC),
+\linebreak[4]{\small\mathlib{MeasureTheory.integral_Icc_eq_integral_Ioc}}
+and \mathlib{Real.volume_singleton} (Lebesgue endpoints).}
+\begin{proof}
+On a singleton the restricted measure is zero and the increment
+is zero. For $c<d$ extend $f,g$ by zero off $[c,d]$. Both extensions
+are continuous on $[c,d]$ as restrictions. On $(c,d)$ the extension
+of $f$ agrees with the original on a neighbourhood of each point
+and therefore has derivative given by the extension of $g$ there.
+As Lebesgue measure is locally finite, continuity on the unordered
+closed interval, here $[c,d]$, gives interval integrability of $g$.
+In particular $g$ is integrable on $(c,d]$ and adding the null set
+$\{c\}$ gives integrability on $[c,d]$. Apply the interval FTC with
+these extensions, using $c\le d$, continuity of $f$, the derivative on
+$(c,d)$ and the interval integrability just proved. Its integral is
+over $(c,d]$ by the interval-integral convention for $c\le d$.
+This equals the integral over $[c,d]$ because the left endpoint
+has zero volume.
+\end{proof}
+
+\begin{lemma}[Radial cutoff and dilation]
+\label{st:xb-109:dilated-cutoff}
+For each $d\in\{2,3\}$ there exists a radial
+$\chi\in C_c^\infty(\mathbb R^d;\mathbb R)$ with $0\le\chi\le1$,
+$\chi=1$ for $|x|\le1$ and $\chi=0$ for $|x|\ge2$.
+It has finite Lebesgue $L^2$ norm and finite $\sup_x|D\chi(x)|$,
+where $|D\chi|$ is the Euclidean covector norm. For every $R>0$,
+set $\chi_R(x)=\chi(x/R)$. At every $x$,
+$D\chi_R(x)=R^{-1}D\chi(x/R)$ and hence
+$\sup_x|D\chi_R(x)|\le R^{-1}\sup_x|D\chi(x)|$.
+\end{lemma}
+\uses{Lemma~\ref{st:xb-065:radial-cutoff} (two radii).
+\mathlib{ContDiff.continuous_fderiv}, \mathlib{IsCompact.bddAbove_image}
+(derivative bound on compact support).
+\mathlib{hasFDerivAt_const} and
+\linebreak[4]{\small\mathlib{HasFDerivAt.congr_of_eventuallyEq}} (local vanishing).
+\mathlib{ContinuousLinearMap.hasFDerivAt}, \mathlib{HasFDerivAt.comp}
+and \mathlib{HasFDerivAt.fderiv} (dilation).}
+\begin{proof}
+Apply the radial cutoff lemma with $r=1$, $b=2$ and centre zero
+in dimension $d$. Its support $K$ is contained in the closed ball
+of radius two, whose finite volume bounds $\int |\chi|^2$ because
+$|\chi|\le1$. The smoothness of $\chi$ gives a continuous first
+Fr\'echet derivative. The reverse triangle inequality makes its
+operator norm continuous, so this norm is bounded on $K$ by
+compactness. Outside $K$ the function is zero in a neighbourhood,
+so its derivative there is zero. This gives the global bound.
+The derivative of the continuous linear map $x\mapsto x/R$ is
+$R^{-1}I$ everywhere. The chain rule gives the composition
+$D\chi(x/R)\circ(R^{-1}I)=R^{-1}D\chi(x/R)$ by linearity.
+Taking operator norms and then the supremum gives the bound.
+\end{proof}
+
+\begin{lemma}[Metric differentiation of pairings and regularized norms]
+\label{st:xb-109:metric-pairings}
+Let $E$ be a smooth finite-rank real vector bundle with smooth
+positive fibre metric $\langle\cdot,\cdot\rangle$ and a smooth
+connection $D$ compatible with it on smooth sections. Work on an
+open chart or on a smooth product of positive length up to a cap,
+with the metric, connection coefficients and first derivatives
+of the sections continuous up to the cap. Derivatives along an
+included curve use endpoint derivatives from within the curve.
+For $C^1$ sections $U,V$ and a smooth direction $X$,
+\[
+ X\langle U,V\rangle=\langle D_XU,V\rangle+\langle U,D_XV\rangle .
+\]
+For $\varepsilon>0$ this gives
+\[
+ X\sqrt{|U|^2+\varepsilon^2}
+   =\frac{\langle D_XU,U\rangle}{\sqrt{|U|^2+\varepsilon^2}},
+ \qquad
+ \big|X\sqrt{|U|^2+\varepsilon^2}\big|
+   \le\frac{|U|}{\sqrt{|U|^2+\varepsilon^2}}|D_XU| .
+\]
+The assertions include the connection on a positive subbundle
+obtained by orthogonally projecting a smooth metric connection of
+a nondegenerate real ambient bundle, and the induced connections
+on tensor products and duals of a positive metric bundle.
+\end{lemma}
+\uses{Definition~\ref{st:geometry:tensor-derivative} (tensor and dual
+rules). \mathlib{HasFDerivAt.mul} (scalar products of entries).\newline
+\mathlib{Real.hasDerivAt_sqrt}, \mathlib{HasDerivAt.comp}
+(positive square root and composition).\newline
+\mathlib{abs_real_inner_le_norm} (real fibre Cauchy--Schwarz).}
+\begin{proof}
+In a smooth frame write $G$ for the symmetric positive metric
+matrix and $A_i$ for the connection matrices, so $D_iU=\partial_iU+A_iU$
+for the column of entries of $U$. Applying compatibility to each
+pair of frame sections gives $\partial_iG=A_i^{\mathsf T}G+GA_i$.
+For $C^1$ columns $u,v$ the scalar product rule gives
+\[
+ \begin{aligned}
+ \partial_i(u^{\mathsf T}Gv)
+ &= (\partial_i u)^{\mathsf T}Gv
+      +u^{\mathsf T}(A_i^{\mathsf T}G+GA_i)v
+      +u^{\mathsf T}G\partial_i v\\
+ &= (\partial_i u+A_i u)^{\mathsf T}Gv
+      +u^{\mathsf T}G(\partial_i v+A_i v).
+ \end{aligned}
+\]
+Sum with coefficients $X^i$. At a cap the same identity follows
+by continuity of the coefficients and first derivatives and the
+equality at interior points. Along a curve included up to the cap,
+its one-sided derivative supplies the endpoint value. With $V=U$
+the pairing derivative is $2\langle D_XU,U\rangle$. The radicand
+is strictly positive, so differentiating its square root divides
+this by $2\sqrt{|U|^2+\varepsilon^2}$. The stated bound follows by
+fibre Cauchy--Schwarz and $|U|\le\sqrt{|U|^2+\varepsilon^2}$.
+
+For a positive subbundle choose a smooth local frame $s_a$
+and put $H_{ab}=\langle s_a,s_b\rangle_{\rm amb}$.
+The Gram matrix is positive definite, hence invertible, and
+$H^{-1}$ is smooth by the cofactor formula. Define
+\[
+ P w=\sum_{a,b}s_a (H^{-1})_{ab}\langle s_b,w\rangle_{\rm amb}.
+\]
+It fixes each $s_a$ and $w-Pw$ pairs to zero with every $s_a$.
+These two properties determine the projection, since the
+subbundle has zero intersection with its orthogonal complement.
+Thus the local projections agree and give a smooth orthogonal
+projection even for an indefinite ambient metric. The induced
+connection on a subbundle section $U$ is
+$D_XU=P D_X^{\rm amb}U$. If $U,V$ lie in the subbundle then
+$\langle (I-P)D_X^{\rm amb}U,V\rangle$ and
+$\langle U,(I-P)D_X^{\rm amb}V\rangle$ are zero by orthogonality.
+The ambient compatibility identity on smooth sections therefore
+gives compatibility for $D$. For tensor products, differentiate
+the product of two pairings on elementary tensors. Compatibility
+for each factor makes the four terms exactly the pairings with
+the tensor product derivative in the first and second entries.
+A local tensor frame consists of elementary tensors, so this proves
+compatibility on frame pairs, which is the matrix identity above.
+In a dual frame the connection matrix is $-A_i^{\mathsf T}$ by
+the evaluation rule. Differentiating $GG^{-1}=I$ gives
+\[
+ \partial_iG^{-1}=-G^{-1}(\partial_iG)G^{-1}
+                 =-G^{-1}A_i^{\mathsf T}-A_iG^{-1},
+\]
+which is the metric matrix identity for the dual inner product.
+\end{proof}
+
+\begin{lemma}[Equality from compact smooth tests]
+\label{st:xb-109:equal-tests}
+Let $d\ge1$, let $U\subset\mathbb R^d$ be open, and let
+$u,v:U\to\mathbb R$ be a.e. strongly measurable and integrable
+on every compact subset for restricted Borel Lebesgue measure.
+If $\int_U\psi u\,dx=\int_U\psi v\,dx$ for every real
+$\psi\in C_c^\infty(U)$, then $u=v$ a.e. on $U$.
+\end{lemma}
+\uses{Lemma~\ref{st:fourier:test-separation} (vanishing against all
+tests). \mathlib{MeasureTheory.Integrable.sub},
+\linebreak[4]{\small\mathlib{MeasureTheory.Integrable.bdd_mul}},
+\linebreak[4]{\small\mathlib{MeasureTheory.integral_indicator}} and
+\mathlib{MeasureTheory.integral_sub}.}
+\begin{proof}
+Set $w=u-v$. Difference preserves a.e. strong measurability and
+integrability on every compact subdomain. For each test $\psi$,
+its closed support $K$ is compact in $U$, and $|\psi|$ is bounded
+on $K$ by continuity. Thus $\psi u$ and $\psi v$ are integrable
+on $K$ by the bounded-multiplier rule, and they vanish off $K$,
+so their integrals on $U$ are the integrals on $K$ by the indicator
+formula, applied to the measurable set $K$ in $U$. The same
+holds for their difference, which equals $\psi w$ pointwise.
+Subtract the assumed equal integrals using linearity on $K$ to
+get $\int_U\psi w\,dx=0$. The test separation lemma applies to $w$
+with the real one-dimensional normed space as target and implies
+$w=0$ a.e., giving the claim.
+\end{proof}
+
+\begin{lemma}[Real weak $H^1$ density]
+\label{st:xb-109:real-h1-density}
+Let $d\in\{2,3\}$ and $r\ge1$ be integers. In the space of real
+$r$-component $L^2(dx)$ fields on $\mathbb R^d$ with first weak
+derivatives in $L^2(dx)$, compactly supported smooth real fields
+are dense for $\|f\|_2+\|Df\|_2$. Here $dx$ is Borel Lebesgue
+measure and both norms use the Euclidean square sum of the entries.
+\end{lemma}
+\uses{Proposition~\ref{sc:fourier:hilbert-spaces}(b),(e) (complex
+$H^1$ density and graph norm).}
+\begin{proof}
+Regard a given field and its weak derivatives as complex-valued
+arrays with zero imaginary part. The weak derivative identities
+hold for complex tests since they hold separately for their real
+and imaginary parts. For $E=\mathbb C^r$ and order one,
+Proposition~\ref{sc:fourier:hilbert-spaces}(e) identifies the field
+as an element of complex Fourier $H^1$, using precisely the squared
+graph norm $\|f\|_2^2+\|Df\|_2^2$. By (b) take compact smooth
+complex fields $u_j$ with $\|u_j-f\|_{H^1}<2^{-j}$. Their real
+parts are compact smooth, and $D(\operatorname{Re}u_j)$ equals
+the real part of $Du_j$ by differentiation of the entries.
+Taking real parts contracts both Euclidean lengths. Hence
+\[
+ \|\operatorname{Re}u_j-f\|_2+\|D(\operatorname{Re}u_j)-Df\|_2
+ \le \sqrt2\,\|u_j-f\|_{H^1},
+\]
+by $(A+B)^2\le2(A^2+B^2)$, from $(A-B)^2\ge0$, and the identity
+in (e). The right side tends to zero.
+\end{proof}
+
+\begin{lemma}[Integrating factor with integrable rates]
+\label{st:fm109-2:gronwall}
+For $s\ge0$, let $u:[0,s]\to[0,\infty)$ be absolutely continuous
+and let $p,q\in L^1(0,s)$ be nonnegative. If $u'\le pu+q$ a.e.,
+then $u(t)\le e^{\int_0^tp}(u(0)+\int_0^t q)$ for $0\le t\le s$.
+\end{lemma}
+\uses{Absolute continuity of the integral and its a.e. derivative,
+\linebreak[4]{\small\mathlib{IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral}}
+and \linebreak[4]{\small\mathlib{IntervalIntegrable.ae_hasDerivAt_integral}};
+the absolutely continuous product rule and FTC in
+\linebreak[4]{\small\mathlib{Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun}}.}
+\begin{proof}
+For $s=0$ use the value $u(0)$. Otherwise put $P(t)=\int_0^tp$,
+so $0\le P(t)\le\|p\|_1$, $P$ is absolutely continuous and $P'=p$
+a.e. The function $x\mapsto e^{-x}$ is $1$-Lipschitz on the range
+of $P$ by the mean value theorem, so from the interval-increment
+definition of absolute continuity $e^{-P}$ is absolutely continuous.
+The product $ue^{-P}$ is absolutely continuous, with derivative
+$e^{-P}(u'-pu)\le q$ a.e. Integrate on $[0,t]$ and multiply by the
+positive scalar $e^{P(t)}$.
+\end{proof}

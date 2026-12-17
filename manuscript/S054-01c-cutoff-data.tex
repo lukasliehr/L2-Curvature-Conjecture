@@ -1,0 +1,453 @@
+\subsection{An auxiliary flat cutoff with explicit defects}
+\label{repair:annulus:cutoff}
+
+\begin{definition}[The cutoff data and their constraint defects]
+\label{st:annulus:cutoff-data}
+\begin{enumerate}
+\item A cutoff is a function $\chi:\mathbb R^3\to\mathbb R$ of class
+$C^\infty$ such that $\chi(x)=\chi(y)$ whenever $|x|=|y|$ and
+\[
+ \chi=1\quad\text{on }\{r\le3\},\qquad
+ \chi=0\quad\text{on }\{r\ge4\}.
+\]
+\item For smooth symmetric matrix fields $g,k$ on an open set $O$,
+define $g^{\mathrm a}=e+\chi(g-e)$ on $O$. At a point where a
+symmetric matrix $G$ is positive definite, define the map on
+symmetric matrices $W$ by
+$P_G W=W-\frac13(\operatorname{tr}_G W)G$.
+On the positive definite locus of $g^{\mathrm a}$ put
+\[
+ \begin{aligned}
+ k^{\mathrm a}&=P_{g^{\mathrm a}}(\chi k),\\
+ \mathcal E&=R(g^{\mathrm a})-|k^{\mathrm a}|_{g^{\mathrm a}}^2,
+ &\mathcal J&=\Div_{g^{\mathrm a}}k^{\mathrm a}.
+ \end{aligned}
+\]
+The trace, squared tensor norm, scalar curvature and divergence use
+Definition~\ref{st:annulus:setting}(2). The fields $\mathcal E$ and
+$\mathcal J$ take values in $\mathbb R$ and $(\mathbb R^3)^*$,
+respectively.
+\end{enumerate}
+\end{definition}
+\uses{Definition~\ref{st:annulus:setting} (norms and constraint operators);
+Lemma~\ref{st:fm054-1:inverse-bound} (open domain for the operators).}
+
+\begin{lemma}[Locality and linearity of Cartesian derivatives]
+\label{st:fe054-1:local-derivatives}
+Let $O\subset\mathbb R^3$ be open, $E,E'$ finite real Euclidean
+array spaces, $F,H:O\to E$ smooth and $L:E\to E'$ continuous
+and real linear. For any finite word $w$ in $\{1,2,3\}$ write
+$\partial_w$ for the indicated successive coordinate derivatives,
+with the empty word acting as the identity. Then $\partial_w F$
+is smooth and continuous on $O$, and there
+\[
+ \partial_w(F+H)=\partial_wF+\partial_w H,\qquad
+ \partial_w(L\circ F)=L\circ\partial_w F .
+\]
+Let $U\subseteq O$ be open. If $F=H$ on $U$, then
+$\partial_w F=\partial_w H$ there. If $F$ is constant on $U$ then every
+nonempty word gives zero there.
+\end{lemma}
+\uses{Lemma~\ref{st:xb-054:coordinate-derivatives} (smooth partials);
+Remark~\ref{st:annulus:background}(5) (sums and compositions).
+\\ \mathlib{ContDiffOn.continuousOn}, \mathlib{ContDiffOn.contDiffAt},
+\mathlib{ContDiffAt.differentiableAt} (continuity and differentiability).
+\\ \mathlib{fderiv_add}, \mathlib{fderiv_comp},
+\mathlib{ContinuousLinearMap.fderiv} (linearity and composition).
+\\ \mathlib{Filter.EventuallyEq.fderiv_eq}, \mathlib{fderiv_const}
+(locality and constants).}
+\begin{proof}
+Use ambient maps, setting the fields to zero off $O$. At each $x\in O$
+all values in a neighbourhood are prescribed. Thus the derivatives
+at $x$ are independent of the outside values by
+\mathlib{Filter.EventuallyEq.fderiv_eq}. The sum and composition
+are smooth on $O$ by Remark~\ref{st:annulus:background}(5), using
+the global smoothness of $L$ on $E$. Each single coordinate derivative
+of a smooth field is smooth on this open set by
+Lemma~\ref{st:xb-054:coordinate-derivatives}. Iterating gives the
+smoothness for every word and hence continuity on $O$ by
+\mathlib{ContDiffOn.continuousOn}.
+
+For $x\in O$ the open set $O$ is a neighbourhood of $x$.
+Apply \mathlib{ContDiffOn.contDiffAt} to $F,H$ there, then
+\mathlib{ContDiffAt.differentiableAt} since $\infty\ne0$.
+The same facts apply
+to $L$ at $F(x)$ on $E$. Write $D$ for the real Fr\'echet derivative.
+By \mathlib{fderiv_add}, \mathlib{fderiv_comp} and
+\mathlib{ContinuousLinearMap.fderiv},
+\[
+ D(F+H)(x)=DF(x)+DH(x),\qquad D(L\circ F)(x)=L\circ DF(x).
+\]
+If $x\in U$ and $F=H$ on $U$, they agree on a neighbourhood
+of $x$, so $DF(x)=DH(x)$ by \mathlib{Filter.EventuallyEq.fderiv_eq}.
+For a constant on $U$ compare with the global constant, whose
+derivative is zero by \mathlib{fderiv_const}. Evaluating these
+identities on each coordinate unit vector gives the one-letter
+rules. The empty word preserves sums, compositions and equalities.
+At each subsequent letter apply the one-letter rules to the smooth
+derivatives already obtained, using the same open $U$ for equality
+and using the constant zero after the first derivative of a constant.
+\end{proof}
+
+\begin{lemma}[Existence and norms of cutoffs]\label{st:fm054-1:cutoff-profile}
+A cutoff in the sense of Definition~\ref{st:annulus:cutoff-data}(1)
+exists. Every such $\chi$ has finite $\|\chi\|_{C^m(\mathbb R^3)}$
+for every $m\in\mathbb N_0$, and $\|\chi\|_{C^0(\mathbb R^3)}\ge1$.
+\end{lemma}
+\uses{Definitions~\ref{st:annulus:setting}(1),
+\ref{st:annulus:cutoff-data}(1) (norms and cutoff);
+Lemma~\ref{st:fe054-1:local-derivatives} (smooth derivatives on open sets);
+Remark~\ref{st:annulus:background}(4)--(6)
+(compactness, smooth operations and transition).}
+\begin{proof}
+With $\sigma$ of Remark~\ref{st:annulus:background}(6), set
+\[
+ \chi(x)=\sigma\bigl((16-\textstyle\sum_{i=1}^3 x_i^2)/7\bigr).
+\]
+The coordinates are continuous linear projections on $\mathbb R^3$.
+Real multiplication is bilinear with $|uv|=|u||v|$. Thus
+Remark~\ref{st:annulus:background}(5) at order $\infty$ gives
+smooth squares, their sum, the difference from $16$ and its product
+with $1/7$. Its values lie in $\mathbb R$, the smooth domain of
+$\sigma$, so the composition is smooth. The argument depends only
+on $r^2$. If $r\le3$, it is at least $(16-9)/7=1$. If $r\ge4$, it is
+at most zero. Thus $\chi$ has the required two constant values.
+For any cutoff apply Lemma~\ref{st:fe054-1:local-derivatives} on
+$O=\mathbb R^3$ with $F=\chi$, $H=0$, $L$ the real identity and
+$U=\{r>4\}$, open by continuity of the norm. Since $\chi=0$ on $U$,
+each $\partial^\alpha\chi$ with $|\alpha|\le m$ is smooth globally
+and zero there, including order zero.
+On the closed bounded set $\overline{B_4}$ the derivative is
+continuous, so its absolute value has finite supremum by
+Remark~\ref{st:annulus:background}(4). These bounds apply to all
+the finitely many derivatives in the global $C^m$ norm of
+Definition~\ref{st:annulus:setting}(1).
+The value $\chi(0)=1$ gives the lower bound.
+\end{proof}
+
+\begin{definition}[Input and threshold for the selected cutoff]
+\label{st:fm054-1:cutoff-input}
+For the fixed extension choices take $C$ and the family $(C_m)_{m\ge0}$
+from a single choice of witnesses in Theorem~\ref{repair:annulus:theorem}.
+Here $C_0$ is the $m=0$ annular witness in that family. Fix a cutoff
+$\chi$ of Definition~\ref{st:annulus:cutoff-data}(1) and
+$\eta_0\in(0,\delta_*)$ before choosing an input. Define
+\[
+ \eta_1=\min\{\eta_0,1,(2\|\chi\|_{C^0(\mathbb R^3)}C_0)^{-1}\}.
+\]
+A cutoff input for these parameters is an input datum of
+Definition~\ref{st:annulus:setting}(2) with $\eta\le\eta_1$.
+By Lemma~\ref{st:fm054-1:cutoff-profile},
+$1\le\|\chi\|_{C^0(\mathbb R^3)}<\infty$ and the theorem gives
+$C_0>0$, so $0<\eta_1\le\eta_0<\delta_*$. Thus the selected
+fields of Definition~\ref{st:annulus:setting}(3) are defined
+and smooth on $\mathbb R^3$. Use them as the input fields $g,k$
+of Definition~\ref{st:annulus:cutoff-data}(2) with $O=\mathbb R^3$.
+\end{definition}
+\uses{Definitions~\ref{st:annulus:setting}, \ref{st:annulus:cutoff-data}
+(input, selection and cutoff);
+Theorem~\ref{repair:annulus:theorem} (constants);
+Lemma~\ref{st:fm054-1:cutoff-profile} (finite, positive cutoff norm).}
+
+\begin{remark}[The projection]\label{st:annulus:projection-remark}
+Let $\chi$ be a cutoff, $g$ a smooth Riemannian metric on $\mathbb R^3$,
+and $k$ a smooth symmetric $2$-tensor there with $\operatorname{tr}_g k=0$.
+Assume $g^{\mathrm a}=e+\chi(g-e)$ is positive definite everywhere.
+The trace before projection is
+$\chi((g^{\mathrm a})^{ij}-g^{ij})k_{ij}$, and it vanishes on
+$\{r\le3\}\cup\{r\ge4\}$. For every positive definite symmetric
+matrix $G$ and symmetric matrix $W$, $\operatorname{tr}_G(P_GW)=0$.
+In particular $\operatorname{tr}_{g^{\mathrm a}}k^{\mathrm a}=0$
+pointwise on $\mathbb R^3$.
+\end{remark}
+\uses{Definitions~\ref{st:annulus:cutoff-data}(1),(2)
+and~\ref{st:annulus:setting}(2) (projection and trace);
+Definition~\ref{st:geometry:metric-def}(2) (matrix inverse).}
+\begin{proof}
+The zero $g$-trace hypothesis gives
+\[
+ \operatorname{tr}_{g^{\mathrm a}}(\chi k)
+ =\chi(g^{\mathrm a})^{ij}k_{ij}
+ =\chi\big((g^{\mathrm a})^{ij}-g^{ij}\big)k_{ij}.
+\]
+Where $r\le3$ we have $\chi=1$ and $g^{\mathrm a}=g$.
+Where $r\ge4$ we have $\chi=0$. Hence this trace vanishes on
+the indicated sets. For the positive definite $G$ of the projection
+identity, Definition~\ref{st:geometry:metric-def}(2) gives the inverse
+relation $(G^{-1})^{ia}G_{aj}=\delta^i_j$. With $j=i$, summing
+the diagonal and using symmetry of $G$ gives
+\[
+ \operatorname{tr}_G G=\sum_{i,a}(G^{-1})^{ia}G_{ia}
+   =\sum_{i,a}(G^{-1})^{ia}G_{ai}=\sum_i\delta^i_i=3.
+\]
+Consequently
+\[
+ \operatorname{tr}_G(P_GW)=
+ \operatorname{tr}_G W-\tfrac13(\operatorname{tr}_G W)\,3=0 .
+\]
+Apply this identity pointwise with $G=g^{\mathrm a}$ and $W=\chi k$.
+\end{proof}
+
+\begin{lemma}[Derivative bounds for the cutoff and projection]
+\label{st:annulus:cutoff-estimates}
+Let $s\ge1$ be an integer, $O\subset\mathbb R^3$ an open neighbourhood
+of $A$, $g,k:O\to\operatorname{Sym}_3(\mathbb R)$ smooth, and $\chi$
+a cutoff of Definition~\ref{st:annulus:cutoff-data}(1). For $D>0$ and
+$t\in[0,1]$ assume
+\[
+ \|g-e\|_{C^s(A)}+\|k\|_{C^s(A)}\le Dt,\qquad
+ \tfrac12e\le G:=e+\chi(g-e)\le\tfrac32e\quad\text{on } A .
+\]
+Set $h=G-e$ on $O$ and put $B=G^{-1}$ and $K=P_G(\chi k)$ on the
+positive definite locus of $G$. This locus is an open neighbourhood
+of $A$ and $B,K$ are smooth there. Define
+\[
+ \begin{gathered}
+ H=2^s\|\chi\|_{C^s(\mathbb R^3)}D,\qquad M_0=2\sqrt3,\qquad
+ M_j=M_0(1+2^j H M_{j-1})\quad(1\le j\le s),\\
+ Q=H\left(1+\tfrac{2^{2s}}3 M_s(\sqrt3+H)\right).
+ \end{gathered}
+\]
+These constants depend only on $s,\chi,D$, and
+\[
+ \|h\|_{C^s(A)}\le Ht,\qquad
+ \|B\|_{C^s(A)}\le M_s,\qquad
+ \|K\|_{C^s(A)}\le Qt .
+\]
+\end{lemma}
+\uses{Definitions~\ref{st:annulus:setting}(1),(2),
+\ref{st:annulus:cutoff-data}(1),(2) (norms and projection);
+Lemmas~\ref{st:fm054-1:product}, \ref{st:fm054-1:inverse-bound},
+\ref{st:fm054-1:cutoff-profile} (product estimates, inverse bound
+and finiteness of cutoff norms);
+Lemma~\ref{st:fe054-1:local-derivatives} (derivatives of sums and constants);
+Lemma~\ref{st:geometry:inverse-metric} (smooth inverse of a metric);
+Remark~\ref{st:annulus:background}(2),(4),(5)
+(array norms, compactness and smooth operations).}
+\begin{proof}
+\textit{1. Domain and the cutoff.}
+Use all nine real entries with the square-sum norm of
+Remark~\ref{st:annulus:background}(2). Scalar multiplication and
+the entrywise pairing are bilinear with bound one by
+Lemma~\ref{st:fm054-1:product}. Since $\chi|_O,g,k$ and $e$ are
+smooth, Remark~\ref{st:annulus:background}(5) gives smooth symmetric
+fields $h=\chi(g-e)$, $W=\chi k$ and $G=e+h$ on $O$.
+The positive definite locus $O_+$ of $G$ is open by
+Lemma~\ref{st:fm054-1:inverse-bound} applied to this continuous
+symmetric field on the open $O$. It contains $A$ by the lower comparison.
+On that open set the smooth Cartesian components of $G$ define
+a symmetric positive definite covariant $2$-tensor, hence a smooth
+Riemannian metric. The Cartesian chart is the identity on the
+open set. Apply the smooth-component assertion of
+Lemma~\ref{st:geometry:inverse-metric} there to obtain the
+smooth inverse coefficients $B^{ij}$. Summing their products with
+the constant matrix units gives a smooth array $B$. The same
+smooth operations on $O_+$ give the smooth symmetric field
+$K=W-\frac13\langle B,W\rangle_e G$, since the entrywise pairing
+is $B^{ij}W_{ij}=\operatorname{tr}_G W$.
+
+Write $\|\cdot\|_j=\|\cdot\|_{C^j(A)}$. The annulus is compact
+by Remark~\ref{st:annulus:background}(4) since it is closed by
+continuity of the norm and bounded by $4$. For smooth arrays
+on $O_+$, Lemma~\ref{st:fe054-1:local-derivatives} with the linear
+map $X\mapsto cX$ for $c\in\mathbb R$ gives
+$\partial^\alpha(F+cY)=\partial^\alpha F+c\partial^\alpha Y$.
+Applying the triangle inequality of item (2) of the remark,
+taking suprema and adding gives $\|F+cY\|_j\le\|F\|_j+|c|\|Y\|_j$.
+The positive-order derivatives of $e$ vanish by the same lemma.
+Apply Lemma~\ref{st:fm054-1:product} on $O$ at order $s$ with
+scalar multiplication to $h$ and $W$. The restriction of
+$\chi$ has $C^s(A)$ norm bounded by its global norm, which is finite
+by Lemma~\ref{st:fm054-1:cutoff-profile}. The input bound and the
+facts $|e|_e=\sqrt3$, $t\le1$ give
+\[
+ \|h\|_s\le Ht,\qquad \|W\|_s\le Ht,\qquad
+ \|G\|_s\le\sqrt3+H .
+\]
+
+\textit{2. Inverse.}
+At each $x\in A$ the symmetric matrix $G(x)$ satisfies
+$v^{\mathsf T}G(x)v\ge |v|^2/2$ for all $v\in\mathbb R^3$.
+Lemma~\ref{st:fm054-1:inverse-bound} therefore gives
+$|B(x)|_e\le2\sqrt3$, hence $\|B\|_0\le M_0$.
+For $1\le|\alpha|\le s$, apply the Leibniz identity of
+Lemma~\ref{st:fm054-1:product} for matrix multiplication to the
+smooth fields in $GB=e$ on $O_+$.
+The derivative of the identity matrix vanishes, and
+$\partial^\beta G=\partial^\beta h$ for $|\beta|>0$. Isolating
+$G\partial^\alpha B$ and multiplying by $B$ on the left gives
+\[
+ \partial^\alpha B=-B\sum_{0<\beta\le\alpha}\binom{\alpha}{\beta}
+                   (\partial^\beta h)(\partial^{\alpha-\beta}B).
+\]
+For $1\le j\le s$, use the norm bound for matrix multiplication
+from the same lemma, take suprema and sum over $\alpha$ to get
+\[
+ \begin{aligned}
+ \|B\|_j
+ &\le M_0+M_0\,2^j
+       \sum_{\substack{0<|\beta|\\|\beta|+|\gamma|\le j}}
+       \sup_A|\partial^\beta h|_e \sup_A|\partial^\gamma B|_e\\
+ &\le M_0+M_0\,2^j\|h\|_j\|B\|_{j-1}.
+ \end{aligned}
+\]
+Here $\gamma=\alpha-\beta$, the coefficient is at most $2^j$ by
+the subset count in that lemma, and the sum uses $|\gamma|\le j-1$.
+The bound $\|h\|_j\le H$ then yields $\|B\|_j\le M_j$ by induction
+from $\|B\|_0\le M_0$.
+
+\textit{3. Projection.}
+Apply Lemma~\ref{st:fm054-1:product} twice at order $s$ on
+$A\subset O_+$, first to the pairing $f=\langle B,W\rangle_e$,
+then to scalar multiplication by $f$. Thus
+\[
+ \|f\|_s\le2^s\|B\|_s\|W\|_s,\qquad
+ \|fG\|_s\le2^s\|f\|_s\|G\|_s .
+\]
+With $K=W-\tfrac13 fG$ the triangle bound of step 1 now gives
+\[
+ \|K\|_s\le \|W\|_s
+   \left(1+\tfrac{2^{2s}}3\|B\|_s\|G\|_s\right)\le Qt .
+\]
+\end{proof}
+
+\begin{lemma}[Properties of the cutoff data]\label{st:annulus:cutoff-properties}
+Fix the extension choices, the annulus constants, $\chi$ and
+$\eta_0\in(0,\delta_*)$ as in Definition~\ref{st:fm054-1:cutoff-input}.
+The threshold there is
+$\eta_1=\min\{\eta_0,1,(2\|\chi\|_{C^0(\mathbb R^3)}C_0)^{-1}\}>0$.
+There is $C'>0$ depending only on $\chi,C,C_0,C_2$ such that for every
+cutoff input of Definition~\ref{st:fm054-1:cutoff-input}:
+\begin{enumerate}
+\item $g^{\mathrm a}$ is a smooth Riemannian metric on $\mathbb R^3$
+and $\frac12e\le g^{\mathrm a}\le\frac32e$ on $A$.
+\item $(g^{\mathrm a},k^{\mathrm a})=(g,k)$ on $\{r\le3\}$ and
+$(g^{\mathrm a},k^{\mathrm a})=(e,0)$ on $\{r\ge4\}$.
+\item $k^{\mathrm a}$ is smooth and $\operatorname{tr}_{g^{\mathrm a}}k^{\mathrm a}=0$
+pointwise on $\mathbb R^3$.
+\item $g^{\mathrm a}-e\in H^2(\mathbb R^3)$ and
+$k^{\mathrm a}\in H^1(\mathbb R^3)$, with
+\[
+ \|g^{\mathrm a}-e\|_{H^2(\mathbb R^3)}
+   +\|k^{\mathrm a}\|_{H^1(\mathbb R^3)}\le C'\eta .
+\]
+\end{enumerate}
+\end{lemma}
+\uses{Definitions~\ref{st:annulus:setting}(1),(2), \ref{st:annulus:cutoff-data},
+\ref{st:fm054-1:cutoff-input} (norms, cutoff and cutoff input);
+Theorem~\ref{repair:annulus:theorem}(1)--(3)
+(physical pair and low and annular bounds);
+Lemmas~\ref{st:fm054-1:cutoff-profile}, \ref{st:fm054-1:weak-derivatives},
+\ref{st:fm054-1:restricted-l2}, \ref{st:fm054-1:inverse-bound},
+\ref{st:annulus:cutoff-estimates}
+(cutoff norms, weak derivatives, integration and annular derivatives);
+Lemmas~\ref{st:fe054-1:local-derivatives} and~\ref{st:xb-054:disjoint-l2}
+(local equality of derivatives and global squared integrals);
+Remark~\ref{st:annulus:background}(2)--(5)
+(array and integral bounds, compactness and smoothness);
+Remark~\ref{st:annulus:projection-remark} (zero trace);
+\mathlib{Continuous.measurable} (measurable derivatives);
+\mathlib{MeasureTheory.lintegral_mono_set} (restriction of squared integrals).}
+\begin{proof}
+\textit{1. Positivity and matching.}
+Lemma~\ref{st:fm054-1:cutoff-profile} gives
+$1\le\|\chi\|_{C^0(\mathbb R^3)}<\infty$. The chosen annulus witness
+$C_0$ is positive, which suffices for positivity of the reciprocal
+in $\eta_1$. Since $\eta\le\eta_1\le\eta_0<\delta_*$ and the cutoff
+input is a datum of Definition~\ref{st:annulus:setting}(2), apply
+Theorem~\ref{repair:annulus:theorem} with the fixed witnesses and
+this $\eta_0$. Its outputs refer to the smooth selected pair $g,k$
+used in the cutoff input.
+The fields $e,g,\chi$ are smooth on $\mathbb R^3$, and scalar
+multiplication satisfies $|aF|_e=|a||F|_e$ by the entrywise norm.
+Thus $g^{\mathrm a}=e+\chi(g-e)$ is smooth by
+Remark~\ref{st:annulus:background}(2),(5) and symmetric. It agrees with $g$ on
+$\{r\le3\}$ and equals $e$ on $\{r\ge4\}$ by the values of $\chi$.
+On $A$, the $m=0$ annular bound gives
+\[
+ |g^{\mathrm a}-e|_e
+ \le\|\chi\|_{C^0(\mathbb R^3)} C_0\eta\le\tfrac12.
+\]
+For each $v\in\mathbb R^3$, Lemma~\ref{st:fm054-1:inverse-bound}
+applied to the symmetric $F=g^{\mathrm a}-e$ gives
+$|v^{\mathsf T}Fv|\le |F|_e|v|^2\le \frac12|v|^2$.
+This yields the two metric comparisons on $A$. On $B_3$,
+positivity holds for $g$ by item (1) of the annulus theorem, and
+on $\{r>4\}$ it holds for $e$. This proves (1).
+
+Apply Lemma~\ref{st:annulus:cutoff-estimates} with $O=\mathbb R^3$,
+$s=2$, $D=C_2>0$ and $t=\eta$. The fields $g,k$ are smooth symmetric,
+the size hypothesis is the $m=2$ annular bound, the comparison
+is (1), and $0\le\eta\le\eta_1\le1$. The positive definite locus
+is all of $\mathbb R^3$, so the lemma gives smoothness of
+$k^{\mathrm a}$ there and, with its $H,Q$ depending only on $\chi,C_2$,
+\[
+ \|g^{\mathrm a}-e\|_{C^2(A)}\le H\eta,\qquad
+ \|k^{\mathrm a}\|_{C^2(A)}\le Q\eta .
+\]
+The field $k^{\mathrm a}$ is symmetric because it is a scalar linear combination
+of the two symmetric fields $k$ and $g^{\mathrm a}$. On
+$\{r\le3\}$, $k^{\mathrm a}=P_g k=k$ by the zero $g$-trace of the
+selected pair. On $\{r\ge4\}$, $k^{\mathrm a}=P_e0=0$.
+The fields meet the hypotheses of
+Remark~\ref{st:annulus:projection-remark}, so the trace of
+$k^{\mathrm a}$ vanishes. This proves (2) and (3).
+
+\textit{2. Square integrability and the low bounds.}
+Put $h=g^{\mathrm a}-e$ and $K=k^{\mathrm a}$. The sets $B_3$, $A$
+and $\{r>4\}$ are disjoint and cover $\mathbb R^3$. The first and
+third are open. The middle set is closed and bounded, hence compact
+and of finite measure by Remark~\ref{st:annulus:background}(4).
+All three are Lebesgue measurable. Apply
+Lemma~\ref{st:fe054-1:local-derivatives} to the smooth matrix fields
+on $\mathbb R^3$ with the identity map. By (2), on the open third
+set the derivatives of $h,K$ agree with those of zero, and on the
+open first set they agree with those of $g-e,k$, including order zero.
+All these derivatives are continuous, hence Lebesgue measurable by
+\mathlib{Continuous.measurable} with the Borel array target.
+Lemma~\ref{st:fm054-1:weak-derivatives} on $\mathbb R^3$ at orders
+$2,1$ identifies the classical derivatives of the respective smooth
+fields with their weak derivatives almost everywhere.
+For $r<3$, the weight $(1+r)^{-1+|\alpha|}$ is at least $1/4$ if
+$|\alpha|\le2$, and the weight $(1+r)^{|\alpha|}$ is at least $1$
+if $|\alpha|\le1$. Both weights are continuous.
+Item (2) of Theorem~\ref{repair:annulus:theorem} supplies square
+integrability of the weighted derivatives on $\mathbb R^3$.
+For each such weighted derivative, apply
+\mathlib{MeasureTheory.lintegral_mono_set} to its nonnegative
+extended squared length and $B_3\subset\mathbb R^3$.
+Thus the squared integral on $B_3$ is finite and bounded by the
+whole-space one. For each derivative, apply the weight estimate in
+Lemma~\ref{st:fm054-1:restricted-l2} on $B_3$, with $c=1/4$ and
+$c=1$ for the respective fields. Summing yields
+\[
+ \begin{aligned}
+ \sum_{|\alpha|\le2}\|\partial^\alpha h\|_{L^2(B_3)}
+ +\sum_{|\alpha|\le1}\|\partial^\alpha K\|_{L^2(B_3)}
+ &\le 4\|g-e\|_{H^2_{-1/2}}+\|k\|_{H^1_{-3/2}}\\
+ &\le 4C\eta .
+ \end{aligned}
+\]
+On $A$ apply Lemma~\ref{st:fm054-1:restricted-l2} to each
+continuous derivative bounded by its finite supremum there.
+Summing and using the estimates from step 1 gives
+\[
+ \begin{aligned}
+ \sum_{|\alpha|\le2}\|\partial^\alpha h\|_{L^2(A)}
+ +\sum_{|\alpha|\le1}\|\partial^\alpha K\|_{L^2(A)}
+ &\le |A|^{1/2}(\|h\|_{C^2(A)}+\|K\|_{C^2(A)})\\
+ &\le |A|^{1/2}(H+Q)\eta .
+ \end{aligned}
+\]
+For each derivative the integral over the third set is zero.
+All three squared integrals are now finite, so
+Lemma~\ref{st:xb-054:disjoint-l2} of
+Remark~\ref{st:annulus:background}(3) applies to that measurable
+derivative and the three disjoint sets. Its global squared integral
+is their sum.
+Lemma~\ref{st:fm054-1:weak-derivatives} now gives the global Sobolev
+memberships. For either field, the square root of the sum of the
+squared derivative norms over all three sets is bounded by the sum
+of those norms, since squaring the sum adds nonnegative cross terms.
+This proves (4) with $C'=4C+|A|^{1/2}(H+Q)>0$.
+\end{proof}

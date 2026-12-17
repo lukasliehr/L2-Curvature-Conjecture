@@ -1,0 +1,76 @@
+\subsection{Remainder and boundary kernels}
+\label{repair:aggregation:master-sums}
+
+\begin{definition}[Kernels of the separated error terms]
+\label{st:aggregation:master}
+Let $j\ge0$ be an integer and $\Lambda=2^j$.
+The remainder and flux kernels
+$\mathcal R_j,\mathcal K_j:[1,\infty)\to[0,\infty)$ are, with
+$a=\frac1{24}$,
+\begin{equation}
+ \begin{aligned}
+ \mathcal R_j(r)&=r^{-3}+r^{-5/2}
+   +\Lambda^{-1/4}r^{-3/2}
+   +\Lambda^{-a}r^{-2}
+   +\Lambda^{-1/2}r^{-1}
+   +\Lambda^{-3/4}r^{-1/2}+\Lambda^{-1},\\
+ \mathcal K_j(r)&=\Lambda^{-1/2}r^{-2}+r^{-3}+r^{-4}.
+ \end{aligned}
+ \label{repair:aggregation:remainder-kernel}
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Row sums of the remainder and flux kernels]\label{st:aggregation:schur-remainder}
+Fix $0<c_*\le1/8$ and $0<c_0\le1$, and put
+$C_L=(1+2/(c_0c_*))^2$. One can take
+$C_{RK}=288 C_L/(1-2^{-1/12})$
+with the following properties for every integer $j\ge0$. Use
+$\Lambda,\mathcal R_j,\mathcal K_j$ of
+Definition~\ref{st:aggregation:master}. Let $\Gamma\subset\mathbb S^2$
+be finite with distinct centres at least $c_0c_*\Lambda^{-1/2}$ apart
+in chord distance. Put $r_{\nu\nu'}=\sqrt\Lambda|\nu-\nu'|$.
+Set $D_{\nu\nu'}=(\mathcal R_j+\mathcal K_j)(r_{\nu\nu'})$
+when $\nu\ne\nu'$ and $r_{\nu\nu'}\ge1$, and $D_{\nu\nu'}=0$ otherwise.
+\begin{enumerate}
+\item[(a)] For each $\nu\in\Gamma$, $\sum_{\nu'\in\Gamma}D_{\nu\nu'}\le C_{RK}$.
+\item[(b)] For every symmetric set $\mathcal P\subset\Gamma^2$ of
+distinct pairs with $r_{\nu\nu'}\ge1$ and every $\gamma:\Gamma\to[0,\infty)$,
+$\sum_{(\nu,\nu')\in\mathcal P}D_{\nu\nu'}\gamma_\nu\gamma_{\nu'}
+\le C_{RK}\sum_{\nu\in\Gamma}\gamma_\nu^2$.
+The pair sum is over ordered pairs.
+\end{enumerate}
+\end{lemma}
+\uses{Lemma~\ref{st:fm136-1:cap-packing} (counts in chord balls),
+\mathlib{Real.rpow_le_rpow_of_exponent_le} and
+\mathlib{Real.rpow_add} (powers of two),
+\mathlib{Finset.sum_le_sum} and \mathlib{Finset.sum_add_distrib}
+(finite sums).}
+\begin{proof}
+Put $z=2^{-1/12}\in(0,1)$, $H=\lfloor1+j/2\rfloor$.
+For fixed $\nu$ every nonzero entry lies in a unique shell
+$2^h\le r=r_{\nu\nu'}<2^{h+1}$ with $0\le h\le H$.
+Indeed $1\le r\le2\sqrt\Lambda<2^{H+1}$, so one can take
+the largest integer $h$ in this finite range with $2^h\le r$.
+The packing lemma with separation $c_0c_*/\sqrt\Lambda\le1$
+and radius $2^{h+1}/\sqrt\Lambda$ bounds the count in this
+shell by $4C_L2^{2h}$.
+
+Multiply the ten terms of the two kernels by $r^2$.
+The four strictly decreasing powers $r^{-1},r^{-1/2},r^{-1},r^{-2}$
+are each at most $z^h$. Each of the two constant terms
+$\Lambda^{-1/24},\Lambda^{-1/2}$ is at most
+$2^{-j/24}\le 2^{1/12}z^h\le2z^h$ since $h\le1+j/2$.
+The other four terms are $(r/\sqrt\Lambda)^\beta$ with
+$\beta=1/2,1,3/2,2$. By $r/\sqrt\Lambda\le2^{2+h-H}$, each
+is at most $2^{2\beta}2^{-\beta(H-h)}\le16z^{H-h}$.
+Division by $r^2\ge2^{2h}$ and the count give shell sum at most
+$4C_L(8z^h+64z^{H-h})$. Each geometric sum is at most
+$1/(1-z)$ by multiplication by $1-z$ and finite cancellation.
+This proves (a).
+
+For (b) apply $2xy\le x^2+y^2$ to each pair of masses.
+The two squared contributions have the same sum by symmetry
+of the ordered set and kernel. The coefficient of each
+$\gamma_\nu^2$ is thus at most the full row sum, by nonnegativity.
+This also holds for empty sets and zero masses.
+\end{proof}

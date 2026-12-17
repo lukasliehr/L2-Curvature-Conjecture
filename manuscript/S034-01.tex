@@ -1,0 +1,529 @@
+\section{A registration map and compact comparison domains}
+\label{sc:registration:chapter}
+
+This section constructs, on a slab with a Cauchy time function and a normal parametrization, a smooth solution $Y$ of the semilinear wave system $\Box_{\mathbf g}Y=q(Y)$ and uses it to continue an isometry between the slab and a reference spacetime across the lower endpoint of shrinking graph domains. It applies this to the comparison configurations of Section~\ref{repair:global-maximal:section} and to time functions of class $C^1$.
+
+\begin{remark}[Background results]\label{st:registration:background}
+Interval integrals use Lebesgue measure. Array norms are Euclidean
+square sums.
+\begin{enumerate}
+\item\label{st:registration:bg-ac}
+Let $X$ be a pseudometric space, $a,b\in\mathbb R$ and $L\ge0$.
+For $x,y\in\mathbb R$ write $[x,y]_{\mathrm u}$ for the closed
+interval between the two points and $(x,y]_{\mathrm u}$ for the interval
+from the smaller point, excluded, to the larger point, included.
+If $f:\mathbb R\to X$ is $L$-Lipschitz on $[a,b]_{\mathrm u}$,
+then it is absolutely continuous on that interval by
+\mathlib{LipschitzOnWith.absolutelyContinuousOnInterval}.
+In the criterion \mathlib{absolutelyContinuousOnInterval_iff},
+for every $\varepsilon>0$ there is $\delta>0$ such that
+\[
+ \sum_{i=1}^{n}d(f(x_i),f(y_i))<\varepsilon
+ \quad\text{if}\quad \sum_{i=1}^{n}|x_i-y_i|<\delta
+\]
+for every finite family with endpoints $x_i,y_i\in[a,b]_{\mathrm u}$
+and pairwise disjoint $(x_i,y_i]_{\mathrm u}$. The criterion includes
+$a=b$ and the empty family.
+
+\item\label{st:registration:bg-rademacher}
+Let $E,F$ be finite-dimensional real normed spaces, with the Borel
+measurable structure and an additive Haar measure $\mu$ on $E$.
+Let $S\subset E$, $L\ge0$, and $f:E\to F$ be $L$-Lipschitz on $S$.
+For $\mu$-almost every $x\in E$, membership $x\in S$ implies
+Fr\'echet differentiability of $f$ within $S$ at $x$.
+This is \mathlib{LipschitzOnWith.ae_differentiableWithinAt_of_mem}.
+In the interval application $E=\mathbb R$, $\mu$ is Lebesgue measure
+and $F=\mathbb R^m$.
+
+\item\label{st:registration:bg-ift}
+Let $d\ge1$, let $r$ be a positive integer or $\infty$, and let
+$f:\mathbb R^d\to\mathbb R^d$ be $C^r$ at $p$ with derivative the
+underlying map of a continuous linear equivalence at $p$. With the
+complete Euclidean source, \mathlib{ContDiffAt.toOpenPartialHomeomorph}
+gives an open partial homeomorphism. Its forward map is $f$ by
+\mathlib{ContDiffAt.toOpenPartialHomeomorph_coe}, and $p$ belongs
+to its source by
+\par\noindent\mathlib{ContDiffAt.mem_toOpenPartialHomeomorph_source}.
+The associated local inverse is $C^r$ at $f(p)$ by
+\mathlib{ContDiffAt.to_localInverse}. For the neighbourhood version,
+let $U\subset\mathbb R^d$ be open, $p\in U$ and $\Phi:U\to\mathbb R^d$
+be $C^r$ with $D\Phi(p)$ invertible. There are open neighbourhoods
+$U'\subset U$ of $p$ and $V'$ of $\Phi(p)$ such that $\Phi|_{U'}$
+is bijective onto $V'$ and its inverse is $C^r$ on $V'$, including
+when $r=\infty$. Proved in Lemma~\ref{st:xb-010:smooth-local-inverse}
+using injectivity of $D\Phi(p)$.
+
+\item\label{st:registration:bg-compact}
+A continuous injection $f:X\to Y$ from a compact topological space
+to a Hausdorff space is a closed embedding by
+\mathlib{Continuous.isClosedEmbedding}. Its restriction of codomain
+to $f(X)$ with the subspace topology is a homeomorphism by
+\par\noindent
+\mathlib{Topology.IsClosedEmbedding.isEmbedding} and
+\mathlib{Topology.IsEmbedding.toHomeomorph}.
+In any topological space an ambient closed subset of a compact set
+is compact by \mathlib{IsCompact.of_isClosed_subset}.
+If $K$ is compact in a first-countable topological space $X$, every
+sequence in $K$ has a subsequence with strictly increasing indices
+that converges in $X$ to a point of $K$ by
+\mathlib{IsCompact.tendsto_subseq}.
+
+\item\label{st:registration:bg-schwarz}
+Let $d,m\ge1$, let $I\subset\mathbb R$ be an interval with at least two
+points and let $U$ be relatively open in $I\times\mathbb R^d$.
+For $f:U\to\mathbb R^m$ and a fixed spatial index $1\le i\le d$,
+assume $\partial_s f$, $\partial_i f$ and $\partial_s\partial_i f$
+exist and are continuous on $U$, taking time derivatives within $I$.
+Then $\partial_i\partial_s f$ exists everywhere on $U$ and equals
+$\partial_s\partial_i f$. Proved in
+Lemma~\ref{st:registration:asymmetric-mixed}.
+
+\item\label{st:registration:bg-cov}
+Let $S$ be a Borel subset of $E=\mathbb R^d$ with $d\ge1$ and Borel
+Lebesgue measure. Let $\Phi:E\to E$ be injective on $S$ and have
+Fr\'echet derivative $A_x$ within $S$ at every $x\in S$, with
+$A_x:E\to E$ continuous and linear. Set $J(x)=|\det A_x|$.
+For every $g:E\to[0,\infty]$ the extended integrals satisfy
+\[
+ \int_{\Phi(S)} g(y)\,dy=\int_S J(x)g(\Phi(x))\,dx ,
+\]
+with $J$ embedded in $[0,\infty]$ and $0\cdot\infty=0$, by
+\par\noindent
+\mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul}.
+For $g:E\to\mathbb R^m$, integrability on $\Phi(S)$ is equivalent to
+integrability of the weighted pullback on $S$ by
+\par\noindent{\small
+\mathlib{MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul}.}
+The Bochner identity with real scalar action by $J$ is
+\par\noindent
+\mathlib{MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul}.
+For a $C^1$ diffeomorphism $\Phi:U\to U'$ between Euclidean open
+sets, the nonnegative and integrable versions on any completed
+Lebesgue measurable $S\subset U$ are proved in
+Lemma~\ref{st:xb-016:restricted-substitution}. It also gives
+measurability and preservation of null sets in both directions.
+
+\item\label{st:registration:closed-shadow:bg-lipschitz}
+Let $I=[a,b]$, $a\le b$, and let $f:I\to\mathbb R^m$ be
+$L$-Lipschitz. Its a.e.\ derivative has a measurable representative
+$Df$ with $|Df|\le L$ a.e., and
+$f(v)-f(u)=\int_u^v Df$ for $a\le u\le v\le b$.
+For $g\in L^1(I;\mathbb R^m)$ the derivative of
+$u\mapsto\int_a^u g$ equals $g$ a.e. Scalar Lipschitz maps on $I$
+send Lebesgue null sets to null sets. The chain rule applies in
+the interior at differentiability points of both maps at their
+respective arguments. If $a<b$ and $s:I\to s(I)\subset\mathbb R$
+is strictly monotone and bi-Lipschitz, then
+$(s^{-1})'(s(u))=1/s'(u)$ at an interior $u$ where $s'(u)$ exists
+and is nonzero. Proved in Lemma~\ref{st:fm034-1:lipschitz-interval}.
+For real $v:\mathbb R\to\mathbb R$ continuous on $[a,b]$, the image
+of $[a,b]$ contains $[v(a),v(b)]$ by
+\mathlib{intermediate_value_Icc} with $a\le b$.
+
+\item\label{st:registration:closed-shadow:bg-uniform}
+Let $a\le b$, $L\ge0$, and let $K$ be a compact metric space.
+A sequence of $L$-Lipschitz maps $[a,b]\to K$ has a subsequence
+converging uniformly to an $L$-Lipschitz map to $K$.
+Every relatively open cover of $[a,b]$ admits a finite subdivision
+into closed intervals, each contained in one cover member.
+For $a<b$ take pieces of positive length. For $a=b$ use the
+singleton as the sole piece. Proved in
+Lemma~\ref{st:fm034-1:interval-compactness}.
+
+\item\label{st:registration:closed-shadow:bg-flow}
+A smooth field on a Euclidean open set has its unique smooth local
+flow. At a relative chart face assume a local smooth extension of
+the field to an ambient open set. Two such extension flows starting
+from the same point agree on each common closed time interval through
+the initial time on which both trajectories stay in the shared
+relative chart. For a compact subset of an open or relative chart
+one can choose a smooth $[0,1]$-valued cutoff equal to one on a
+neighbourhood of the subset, with compact support in the chart.
+The cutoff extends smoothly by zero. Proved in
+Lemma~\ref{st:fm034-1:chart-localization}.
+
+\item\label{st:registration:closed-shadow:bg-integral}
+Let $r$ be a nonnegative integer or $\infty$ and let $P$ be an open
+coordinate box in $\mathbb R^d$ or its intersection with a coordinate
+half-space. Let $B:P\times[0,1]\to\mathbb R^m$ have jointly continuous
+coordinate derivatives in $P$ through order $r$, with derivatives
+within $P$ at a face. Then $A(x)=\int_0^1B(x,v)\,dv$ has those
+derivatives, obtained by integration. If $B$ has local extensions
+across the face with the same coordinate regularity, $A$ does too.
+Proved in Lemma~\ref{st:fm034-1:parameter-integral}.
+
+\item\label{st:registration:closed-shadow:bg-smoothing}
+For $d,m\ge1$ use $\mathbb R^m$-valued $L^2$ on $\mathbb R^d$ with
+Lebesgue measure or on $\mathbb T^d=(\mathbb R/\mathbb Z)^d$ with
+unit-cell measure. Translations are isometric and strongly continuous.
+Convolution with a smooth compactly supported Euclidean kernel,
+periodized on the torus, gives a smooth representative and its
+derivatives may be taken on the kernel. Nonnegative kernels of mass
+one give $L^2$ contractions. For such kernels supported before
+periodization in $\overline{B_\varepsilon(0)}$, convergence to the
+identity as $\varepsilon\downarrow0$ is strong and uniform on compact
+sets of $L^2$. Proved in Lemma~\ref{st:fm034-1:convolution}.
+
+\item\label{st:registration:comparison-margin:bg-integration}
+On a measure space $(X,\mu)$ let $1<p,q<\infty$ with $1/p+1/q=1$.
+This gives the real H\"older-conjugacy hypothesis by
+\mathlib{Real.holderConjugate_iff}.
+For $a,b:X\to[0,\infty]$ a.e.\ measurable for $\mu$,
+\[
+ \int_X ab\,d\mu\le
+ \left(\int_X a^p\,d\mu\right)^{1/p}
+ \left(\int_X b^q\,d\mu\right)^{1/q}
+\]
+in $[0,\infty]$ by \mathlib{ENNReal.lintegral_mul_le_Lp_mul_Lq}.
+The finite real norm version for the pointwise lengths of scalar or
+array $L^p$ and $L^q$ inputs is Lemma~\ref{st:xb-005:holder} with $r=1$.
+
+For measures $\mu,\nu$ on measurable spaces $X,Y$, take
+$F:X\times Y\to[0,\infty]$ a.e.\ measurable for $\mu\times\nu$.
+If $\nu$ is $s$-finite, its extended product integral equals the
+iterated integral with the $\nu$ integration inside by
+\mathlib{MeasureTheory.lintegral_prod}. If $\mu$ is also $s$-finite,
+it equals the other iterated integral by
+\mathlib{MeasureTheory.lintegral_prod_symm}.
+For two $s$-finite measures and a map $G:X\times Y\to B$ into a
+real normed vector space, product Bochner integrability suffices for
+equality of the product integral with both iterated integrals, by
+\mathlib{MeasureTheory.integral_prod} and
+\mathlib{MeasureTheory.integral_prod_symm}. The scalar and array
+targets here are complete. Sigma-finite measures supply the
+$s$-finite instances by \mathlib{MeasureTheory.instSFiniteOfSigmaFinite}.
+
+For nonnegative Borel $f$ on $\mathbb R^3$ and $p\in\mathbb R^3$,
+apply Proposition~\ref{sc:coarea:polar} to $\xi\mapsto f(p+\xi)$.
+Its Euclidean integral is that of $f$ by
+Lemma~\ref{st:xb-004:affine-volume} with identity linear part.
+Thus both polar orders use the function $f(p+\rho\omega)$ with
+density $\rho^2$ and the induced sphere measure $d\omega$ of total
+mass $4\pi$. Each inner integral is Borel in the remaining variable.
+The same reasoning applies to a Borel integrable scalar $f$ using
+the integrable versions of both cited results.
+
+For a real symmetric positive definite matrix curve $A$ that is
+differentiable at a point $s$ within its interval of positive length,
+both identities
+\[
+ \begin{split}
+ (\det A)'(s)&=\det A(s)\operatorname{tr}(A(s)^{-1}A'(s)),\\
+ (\sqrt{\det A})'(s)&=\tfrac12\sqrt{\det A(s)}
+                         \operatorname{tr}(A(s)^{-1}A'(s))
+ \end{split}
+\]
+use within-interval time derivatives. Proved in
+Lemma~\ref{st:xb-034:matrix-density}.
+
+\item\label{st:registration:smooth-causality:bg-mixed}
+For a map $F:\mathbb R^d\to\mathbb R^m$ of class $C^2$ at $x$,
+the Fr\'echet derivative of $DF$ at $x$ is symmetric as a bilinear map
+by \mathlib{ContDiffAt.isSymmSndFDerivAt} and
+\mathlib{IsSymmSndFDerivAt.eq}. The order condition reduces to
+$2\le2$ by \mathlib{minSmoothness_of_isRCLikeNormedField} over
+the reals.
+On an open set the coordinate mixed partials are its evaluations on
+the coordinate vectors. For a relatively open subset of a time slab
+of positive length the same equality holds up to its ends if $F$ is
+$C^2$ in the interior with continuous mixed derivatives taking their
+within-slab values at the ends. Proved in
+Lemma~\ref{st:xb-020:mixed-partials}. In particular a local $C^2$
+extension across a face supplies the derivatives with these values.
+
+\item\label{st:registration:common-vacuum:bg-ode}
+Let $E$ be a real normed space, $v:\mathbb R\times E\to E$,
+$S_t\subset E$, $a\le b$ and $L\ge0$. If $u,w:\mathbb R\to E$
+are continuous on $[a,b]$ with $u(a)=w(a)$, and for each $t\in[a,b)$
+the map $v(t,\cdot)$ is $L$-Lipschitz on $S_t$, both values lie in
+$S_t$, and the derivatives of $u$ and $w$ within $[t,\infty)$
+at $t$ equal $v(t,u(t))$ and $v(t,w(t))$, respectively, then
+they agree on $[a,b]$ by
+\par\noindent\mathlib{ODE_solution_unique_of_mem_Icc_right}.
+The left version starts with $u(b)=w(b)$ and uses
+$t\in(a,b]$ and derivatives within $(-\infty,t]$, by
+\par\noindent\mathlib{ODE_solution_unique_of_mem_Icc_left}.
+For the local version, two continuous solutions on an interval
+agreeing at $s_0$ agree near $s_0$ relative to the interval if the
+field is uniformly Lipschitz on one neighbourhood of their common
+state for parameters near $s_0$ and the curves solve the ODE with
+within-interval derivatives there. Proved in
+Lemma~\ref{st:xb-034:relative-ode}.
+
+\item\label{st:registration:common-vacuum:bg-topology}
+In a Fr\'echet--Urysohn space $X$, $x\in\overline A$ is equivalent
+to the existence of a sequence in $A\subset X$ converging to $x$ by
+\mathlib{mem_closure_iff_seq_limit}.
+First countability supplies that instance by
+\par\noindent\mathlib{FirstCountableTopology.frechetUrysohnSpace}.
+In a first-countable space every compact set is sequentially compact
+by \mathlib{IsCompact.isSeqCompact}, with the limit in the set.
+In a sequential space, containing the limits of all convergent
+sequences in a set is equivalent to closedness by
+\mathlib{isSeqClosed_iff_isClosed}. The Fr\'echet--Urysohn instance
+supplies sequentiality by \mathlib{FrechetUrysohnSpace.to_sequentialSpace}.
+Finite products of first-countable spaces are first countable by
+\par\noindent\mathlib{TopologicalSpace.instFirstCountableTopologyForallOfCountable}.
+For a binary product use \mathlib{TopologicalSpace.instFirstCountableTopologyProd}.
+Open sets form a basis in each factor by
+\par\noindent\mathlib{TopologicalSpace.isTopologicalBasis_opens}.
+Their rectangles form a basis for the binary product by
+\par\noindent\mathlib{TopologicalSpace.IsTopologicalBasis.prod}.
+In Euclidean charts the positive-radius balls give the local basis by
+\mathlib{Metric.nhds_basis_ball}. In a subspace, a neighbourhood
+of a point contains the inverse image of an ambient neighbourhood
+under the inclusion by \mathlib{mem_nhds_subtype}. Thus in a chart
+modelled on a half-space, intersect the Euclidean balls with the
+half-space and the open chart image. The chart homeomorphism pulls
+these neighbourhoods back, and radii $1/n$ for $n\ge1$ give a
+countable local basis.
+
+\item\label{st:registration:common-vacuum:bg-compactness}
+In a compact topological space a closed subset is compact by
+\mathlib{IsClosed.isCompact}. For a relatively closed subset of a
+compact subspace use \mathlib{isCompact_iff_compactSpace} and take
+its image under the continuous inclusion by \mathlib{IsCompact.image}.
+A compact $K\subset X$
+has compact image under a map continuous on $K$ by
+\mathlib{IsCompact.image_of_continuousOn}, and a compact subset of
+a Hausdorff space is closed by \mathlib{IsCompact.isClosed}.
+The product of two compact sets is compact by \mathlib{IsCompact.prod}.
+For a nonempty compact $K\subset X$ and a real function continuous
+on $K$, the minimum and maximum are attained at points of $K$ by
+\mathlib{IsCompact.exists_isMinOn} and \mathlib{IsCompact.exists_isMaxOn}.
+
+\item\label{st:registration:common-vacuum:bg-quotient}
+For an equivalence relation on a topological space $S$, the
+topological-space instance \mathlib{instTopologicalSpaceQuotient}
+is coinduced by the class map $q:S\to S/{\sim}$. A subset of the
+quotient is open exactly when its preimage under $q$ is open,
+by \mathlib{isOpen_coinduced} for that coinduced topology.
+
+\item\label{st:fm034-1:bg-sobolev}
+Let $d,m\ge1$ and $r\ge0$ be integers. Let $f$ be a real or complex
+$m$-component $L^2$ class. When all weak derivatives through
+order $r$ belong to $L^2$, put
+$D_r(f)^2=\sum_{|\alpha|\le r}\|\partial^\alpha f\|_2^2$,
+where $\partial^0f=f$. On $\mathbb R^d$ use Borel volume and put
+\[
+ \|f\|_{H^r,\mathrm{Fourier}}=\|a_d^r\mathcal F f\|_2,\qquad
+ a_d(\xi)=(1+4\pi^2|\xi|^2)^{1/2}.
+\]
+Here $\mathcal F$ is the bounded complex-linear isometry on
+$L^2(\mathbb R^d;\mathbb C^m)$ of Theorem~\ref{sc:fourier:plancherel}(a),
+agreeing on Schwartz classes with the class of the negative-sign
+transform in \eqref{sc:fourier:normalization}. Include real arrays
+and their real weak derivatives by $v\mapsto v+i0$.
+On $\mathbb T^d$ use unit-cell probability measure and the weight
+$(1+4\pi^2|k|^2)^{r/2}$ of Definition~\ref{st:wave:torus-setting}.
+The finite derivative class equals the finite Fourier norm class, and
+\[
+ D_r(f)^2\le\|f\|_{H^r,\mathrm{Fourier}}^2\le(d+1)^rD_r(f)^2.
+\]
+For the Euclidean assertion use Theorem~\ref{sc:fourier:plancherel}(c)
+with order $r$ and the Euclidean array inner product.
+The periodic complex assertion is
+Lemma~\ref{st:wave:sobolev-characterization}(1)--(3),
+and the real assertion using real tests is proved in
+Lemma~\ref{st:xb-034:real-periodic-tests}.
+The periodic derivative multiplier is $(2\pi ik)^\alpha$, with
+$z^0=1$ for every coordinate value $z$, including $z=0$.
+
+Periodic smoothing by a nonnegative unit-mass kernel commutes with
+weak derivatives and converges in $D_r$ as its support radius before
+periodization tends to zero by Lemma~\ref{st:fm034-1:convolution}.
+For complex arrays apply it to the $2m$ real components, whose
+squared lengths sum to the same squared norm.
+A smooth $m\times m$ periodic matrix acts on these classes by the
+weak Leibniz rule and Fourier norm bound of
+Lemma~\ref{st:wave:multiplier}, with
+$M_r(a)=\sum_{|\beta|\le r}\sup_x\|\partial^\beta a(x)\|_{\rm op}$.
+Use the real subspace when the matrix and class are real.
+For a smooth real symmetric $m\times m$ periodic $P$, real
+$W\in H^1$ and a coordinate $j$, the real unit-cell pairing satisfies
+$\langle P\partial_j W,W\rangle
+=-\tfrac12\langle(\partial_j P)W,W\rangle$ by
+Lemma~\ref{st:fm020-2:periodic-ibp}.
+
+On a nondegenerate closed interval, a continuously differentiable
+real Banach-space-valued function is its initial trace plus the
+integral of its derivative, by Lemma~\ref{st:xb-007:interval-calculus}.
+For a sequence of such functions, uniform convergence of the
+functions and of their derivatives identifies the derivative of
+the limit with the limit of the derivatives, with one-sided
+derivatives at the ends, by Lemma~\ref{st:fm034-1:parameter-integral}.
+
+\item\label{st:registration:C1-bg-localization}
+A second-countable Hausdorff smooth manifold with boundary has
+a countable locally finite smooth partition of unity subordinate
+to any given open cover, with each support compactly contained
+in a chart and in one member of the cover. Proved in
+Lemma~\ref{st:fm034-1:chart-localization}.
+For $f$ of class $C^1$ on a Euclidean open set, convolution by
+smooth nonnegative unit-mass kernels supported in balls of radii
+tending to zero converges in $C^1$ on each compact subset.
+A kernel invariant under a coordinate reflection preserves oddness
+for that reflection wherever the symmetric convolution is defined.
+Proved in Lemma~\ref{st:fm034-1:convolution}.
+\end{enumerate}
+\end{remark}
+\uses{The definitions, lemmas and mathlib declarations cited in
+the numbered items.}
+
+\begin{lemma}[Derivative of the matrix volume density within an interval]
+\label{st:xb-034:matrix-density}
+Let $d\ge1$ be an integer, $I\subset\mathbb R$ an interval containing
+two distinct points and $s\in I$. Let $A:I\to\mathbb R^{d\times d}$
+have symmetric positive definite values and be differentiable
+within $I$ at $s$, with derivative $A'(s)$. The functions
+$\det A$ and $\sqrt{\det A}$ have within-$I$ derivatives at $s$ given by
+\[
+ \begin{split}
+ (\det A)'(s)&=\det A(s)\operatorname{tr}(A(s)^{-1}A'(s)),\\
+ (\sqrt{\det A})'(s)&=\tfrac12\sqrt{\det A(s)}
+                           \operatorname{tr}(A(s)^{-1}A'(s)).
+ \end{split}
+\]
+\end{lemma}
+\uses{Lemma~\ref{st:fm020-1:calculus-bridges}(4)
+(differential of the determinant at an invertible matrix);
+\mathlib{Matrix.PosDef.isUnit}, \mathlib{Matrix.PosDef.det_pos};
+\mathlib{HasFDerivAt.comp_hasFDerivWithinAt};
+\mathlib{Real.hasDerivAt_sqrt};
+\mathlib{HasDerivAt.comp_hasDerivWithinAt}.}
+\begin{proof}
+Put $A_0=A(s)$ and $j_0=\det A_0$. Positive definiteness implies
+both invertibility and $j_0>0$ by
+\par\noindent\mathlib{Matrix.PosDef.isUnit} and
+\mathlib{Matrix.PosDef.det_pos}. The ambient
+Fr\'echet derivative of the determinant at $A_0$ therefore takes
+a matrix $H$ to $j_0\operatorname{tr}(A_0^{-1}H)$ by
+Lemma~\ref{st:fm020-1:calculus-bridges}(4). The within-$I$ Fr\'echet
+derivative of $A$ maps a scalar $h$ to $hA'(s)$. Compose these
+two maps by \mathlib{HasFDerivAt.comp_hasFDerivWithinAt}.
+The result at $h=1$ is the scalar within-$I$ derivative
+$j_0\operatorname{tr}(A_0^{-1}A'(s))$. At $j_0\ne0$ the square
+root has ambient derivative $1/(2\sqrt{j_0})$ by
+\mathlib{Real.hasDerivAt_sqrt}. The scalar within-set chain rule
+\mathlib{HasDerivAt.comp_hasDerivWithinAt} now gives
+\[
+ (\sqrt{\det A})'(s)
+ =\frac{j_0\operatorname{tr}(A_0^{-1}A'(s))}{2\sqrt{j_0}}
+ =\tfrac12\sqrt{j_0}\operatorname{tr}(A_0^{-1}A'(s)),
+\]
+using $j_0=(\sqrt{j_0})^2$ and $\sqrt{j_0}>0$. All restrictions
+of derivatives in this argument use the original set $I$.
+\end{proof}
+
+\begin{lemma}[Local uniqueness within a time interval]
+\label{st:xb-034:relative-ode}
+Let $E$ be a real normed vector space, $I\subset\mathbb R$ an interval
+and $s_0\in I$. Let $V\subset E$ be open, $v:I\times V\to E$,
+and let $u,w:I\to V$ be continuous with $u(s_0)=w(s_0)=y_0$.
+Assume there are $\eta>0$, $L\ge0$ and an open neighbourhood
+$W\subset V$ of $y_0$ such that $v(s,\cdot)$ is $L$-Lipschitz
+on $W$ for every $s\in I\cap(s_0-\eta,s_0+\eta)$.
+If $I$ contains at least two points, assume that at each such $s$
+the curves have derivatives within $I$ equal to $v(s,u(s))$ and
+$v(s,w(s))$, respectively. Then $u=w$ on a neighbourhood of $s_0$
+relative to $I$.
+\end{lemma}
+\uses{\mathlib{ODE_solution_unique_of_mem_Icc_right},
+\mathlib{ODE_solution_unique_of_mem_Icc_left}
+(uniqueness with the corresponding directed derivatives).}
+\begin{proof}
+For $I=\{s_0\}$ the initial equality suffices. Otherwise,
+continuity at $s_0$ gives $0<\delta<\eta$ such that both
+curves take values in $W$ for $s\in I\cap(s_0-\delta,s_0+\delta)$.
+Choose $b\in I\cap(s_0,s_0+\delta)$ if there are points of $I$
+to the right of $s_0$, and take $b=s_0$ otherwise. Such a choice
+exists by taking a point of the interval strictly between $s_0$
+and a right-hand point of $I$, sufficiently close to $s_0$.
+Choose $a\in I\cap(s_0-\delta,s_0)$ if there are points to the
+left, and take $a=s_0$ otherwise, using a point between $s_0$
+and a left-hand point in the first case. Then $[a,b]\subset I$
+lies in the specified relative neighbourhood. It contains a
+relative neighbourhood of $s_0$: use radius smaller than $b-s_0$
+on an available right side and smaller than $s_0-a$ on an
+available left side.
+
+Extend the curves by $0$ outside $I$ and the field by $0$ outside
+$I\times V$ to obtain total maps for the uniqueness declarations.
+If $b>s_0$, at each $t\in[s_0,b)$, the right half-interval
+$[t,t+(b-t)/2]$ lies in $I$. Thus the difference quotients
+within $[t,\infty)$ near $t$ coincide with those of the original
+curve within $I$ from that side. The two right derivatives are
+exactly the ODE values. The curves are continuous on $[s_0,b]$,
+the states belong to $W$, and the field has common Lipschitz
+constant $L$ there on $W$. Apply the right uniqueness theorem
+with $S_t=W$ and the initial equality at $s_0$. If $b=s_0$ the
+right closed interval is just the initial point.
+If $a<s_0$, at every $t\in(a,s_0]$ the interval
+$[t-(t-a)/2,t]$ lies in $I$. The left difference quotients
+of the total curves near $t$ are those of the original curves
+from within $I$, so the left derivatives give the ODE values.
+The curves are continuous on $[a,s_0]$ with states in $W$,
+and the field has the same Lipschitz bound on $W$ for
+$t\in(a,s_0]$. Apply the left uniqueness theorem with $S_t=W$
+and equality at its right endpoint $s_0$. If $a=s_0$ the initial
+equality gives the assertion there. The two equalities cover $[a,b]$.
+\end{proof}
+
+\begin{lemma}[Real weak tests on the unit torus]
+\label{st:xb-034:real-periodic-tests}
+Let $d,m\ge1$ and $r\ge0$ be integers. Use the probability measure,
+Fourier space and bilinear weak tests of
+Definition~\ref{st:wave:torus-setting}. For a real array class
+$f\in L^2(\mathbb T^d;\mathbb R^m)$, define real weak derivatives
+by testing componentwise against smooth real periodic functions.
+The following are equivalent: all derivatives $\partial^\alpha f$
+for $|\alpha|\le r$ exist weakly in real $L^2$, and the isometric
+inclusion of $f$ in complex $L^2$ belongs to the Fourier space $H^r$.
+In that case the included real derivatives are the complex weak
+derivatives and obey the periodic multiplier and both norm bounds
+of Lemma~\ref{st:wave:sobolev-characterization}(1)--(3).
+\end{lemma}
+\uses{Definition~\ref{st:wave:torus-setting} (measure, modes and tests);
+Lemma~\ref{st:wave:sobolev-characterization}(1)--(3)
+(complex equivalence and estimates);
+Lemma~\ref{st:wave:parseval}(1) (injectivity of the coefficient map);
+Lemma~\ref{st:xb-009:holder}(a) ($L^2\cdot L^2\subset L^1$);
+\mathlib{ContinuousLinearMap.integral_comp_comm}
+(real-part and inclusion maps).}
+\begin{proof}
+Fix $\alpha$ with $|\alpha|\le r$.
+The smooth tests and their derivatives are bounded on the compact
+torus and hence in $L^2$ for the probability measure. Products of
+these functions with any $L^2$ candidate derivative or $f$ are
+integrable by Lemma~\ref{st:xb-009:holder}(a), using $p=q=2$ and
+output exponent $1$. Thus real parts and inclusions commute with
+the integrals by \mathlib{ContinuousLinearMap.integral_comp_comm},
+since the finite-dimensional real and complex array spaces are
+complete real normed spaces and the maps are continuous real-linear.
+
+Suppose $g$ is a real weak derivative. For a smooth complex test
+$\varphi=\varphi_1+i\varphi_2$, its real and imaginary parts are
+smooth real tests. Include the two real identities in $\mathbb C^m$
+and add the second multiplied by $i$ to the first, obtaining
+\[
+ \int f\,\partial^\alpha\varphi
+ =\int f\,\partial^\alpha\varphi_1
+    +i\int f\,\partial^\alpha\varphi_2
+ =(-1)^{|\alpha|}\int g\,\varphi .
+\]
+So the included $g$ is a complex weak derivative. Conversely,
+if $w$ is a complex weak derivative, test with a smooth real
+$\varphi$ and take the real part. Since $f$ and $\varphi$ are
+real, this gives the real weak identity with $g=\operatorname{Re}w$,
+which lies in $L^2$ because $|\operatorname{Re}w|\le|w|$.
+The argument with the two tests then makes $g$ a complex
+weak derivative of the inclusion of $f$. Testing the difference
+of the two complex derivative identities against the smooth
+periodic mode $e_{-k}$ gives $\widehat{(w-g)}(k)=0$ for every
+$k\in\mathbb Z^d$, so $w=g$ in $L^2$ by Parseval. This includes
+$\alpha=0$, where the derivative class is $f$. The equivalence
+for all $|\alpha|\le r$ and the multiplier follow by applying
+Lemma~\ref{st:wave:sobolev-characterization} to the complex
+inclusion. Its norms for the derivatives are exactly the real
+derivative norms because the inclusion is isometric.
+\end{proof}

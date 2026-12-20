@@ -342,21 +342,34 @@ of the fluxes through the finite endpoints of $B$ with outward
 unit normals and induced area measures.
 \end{lemma}
 \uses{Lemma~\ref{st:coarea:connection-identities} (coordinate divergence),
-\mathlib{MeasureTheory.integral_prod} and
-\mathlib{intervalIntegral.integral_deriv_eq_sub} (Fubini and integration of a derivative).}
+Lemma~\ref{st:xb-109:interval-ftc} (integration up to a boundary),
+Lemma~\ref{st:fm004-1:product-volume} (Euclidean volumes) and
+\mathlib{MeasureTheory.integral_prod} (Fubini).}
 \begin{proof}
 With $J=\sqrt{\det h}$ the density of the divergence is
-$\sum_i\partial_i(JX^i)$ in Lebesgue measure. Restrict to a
-finite box containing the support in its relative interior.
-The derivatives are continuous there, hence integrable.
-Fubini and integration along each interval give zero in the
-plane directions by compact support. On a product with first
-coordinate $w$ only $JX^w$ at $b$ and, for finite $a$, its
-negative at $a$ remain, integrated in $dy$. The two normal
+$\sum_i\partial_i(JX^i)$ in Lebesgue measure. Take $R>0$ with
+the planar support projection inside $(-R,R)^2$. In the half-line
+case choose $a<b$ below the first coordinate of every support
+point. Use the resulting closed box, retaining the actual
+endpoints on a bounded product. The components $JX^i$ and
+their first derivatives are continuous there by the local
+extension convention. All the integrals on this finite box
+are therefore absolutely convergent. In the product Lebesgue
+measure apply Fubini with coordinate $i$ first, then the
+interval lemma to $JX^i$ with derivative representative
+$\partial_i(JX^i)$. Only the derivative on the open coordinate
+interval is needed. The endpoint values cancel to zero in
+each planar direction, since both lie off the support.
+On a product with first coordinate $w$ the remaining integral is
+\[
+ \int_{\mathbb R^2}
+     \bigl(JX^w(b,y)-JX^w(a,y)\bigr)\,dy,
+\]
+with the lower term zero at an artificial endpoint. The two normal
 choices are $\pm\nabla^h w/\sqrt{h^{ww}}$. Since the cofactor
 formula gives $J\sqrt{h^{ww}}=\sqrt{\det(h_{ij})_{i,j\ne w}}$,
-these densities are the indicated outward fluxes. Smoothness
-at a boundary uses local smooth extensions.
+their pairings $\pm X^w/\sqrt{h^{ww}}$ with $X$ times the
+induced area give the two displayed densities with their signs.
 \end{proof}
 
 \begin{lemma}[Frames at a point and along a curve]
@@ -408,13 +421,16 @@ If $g\in C_c^1(\mathbb R^2;\mathbb R)$, then
 $\|g\|_{L^2(dy)}\le\|D_y g\|_{L^1(dy)}$, with the Euclidean
 gradient length.
 \end{lemma}
-\uses{\mathlib{intervalIntegral.integral_deriv_eq_sub} (FTC) and
+\uses{Lemmas~\ref{st:xb-109:interval-ftc} (line increments) and
+\ref{st:fm004-1:product-volume} (planar volume),
 \mathlib{MeasureTheory.lintegral_prod} (Tonelli).}
 \begin{proof}
-At $(x,y)$ the coordinate-line FTC gives
+At $(x,y)$ choose a lower endpoint on each coordinate line below
+both the given coordinate and the support projection. The
+coordinate-line interval lemma, followed by extension of the
+nonnegative integral to the real line, gives
 $|g(x,y)|\le\int |\partial_1g(z,y)|\,dz$ and
-$|g(x,y)|\le\int |\partial_2g(x,z)|\,dz$, integrating from
-outside the compact support. Multiply the bounds. Their integrands
+$|g(x,y)|\le\int |\partial_2g(x,z)|\,dz$. Multiply the bounds. Their integrands
 are nonnegative continuous, so integration and Tonelli give
 $\|g\|_2^2\le\|\partial_1g\|_1\|\partial_2g\|_1\le\|D_y g\|_1^2$.
 \end{proof}
@@ -1654,17 +1670,26 @@ $I=\mathrm{id}$ and the Levi-Civita connection. We have
 \[
  J_{q_RF}(L)=J_{\lambda F}(V)\qquad\text{on }P_t .
 \]
-Indeed in the respective frames $(L,e_1,e_2)$ and
-$(V,e_1,e_2)$ the first summand indexed by the normal cancels
-the normal part of the trace. Both expressions reduce to
+In either application of the real current, for a smooth
+scalar $m$ the product rule gives $J_{mF}=m^2J_F$. In fact the
+extra summand for index $j$ at argument $X$ is
 \[
- \sum_A\left(
- \langle q_RF e_A,(\nabla^E_{e_A}(q_RF))V\rangle-
- \langle q_RF V,(\nabla^E_{e_A}(q_RF))e_A\rangle\right).
+ m(e_jm)\big(\langle Fu_j,F(IX)\rangle
+                   -\langle F(IX),Fu_j\rangle\big)=0 .
 \]
-Here the coefficient restrictions agree, and the projected
-connection along the cut is the spatial Levi-Civita connection
-on the entire slice bundle by the splitting lemma.
+On the cut $\lambda=q_R$. In the respective frames
+$(L,e_1,e_2)$ and $(V,e_1,e_2)$ the first summand indexed by
+the normal cancels the normal part of the trace. Thus both
+expressions reduce to
+\[
+ q_R^2\sum_A\left(
+ \langle F e_A,(\nabla^E_{e_A}F)V\rangle-
+ \langle F V,(\nabla^E_{e_A}F)e_A\rangle\right).
+\]
+The projected connection along the cut is the spatial
+Levi-Civita connection on the entire slice bundle by the
+splitting lemma. This argument uses only tangential derivatives
+of $F$ at the cut, with no derivative of the identification $I$.
 
 In the spatial application $Q=0$, $R^E$ is the leaf curvature
 and $|A|+|D|\le(2+\sqrt3)|P|$ by the ordered sums. Integrate
@@ -1749,10 +1774,8 @@ frame $(e_1,e_2)$ and all ordered spatial slots.
 \end{lemma}
 \uses{Definitions~\ref{st:fm109-2:fixed-face-data},
 \ref{st:fd109-1:energy-fields} (face and curvature),
-Lemmas~\ref{st:fd109-1:entry-cap}, \ref{st:fd109-1:lapse-leaf},
-\ref{st:connection:entries} and
-\ref{st:first-optical:connection-lapse:trace}
-(frame entries and full chart trace),
+Lemmas~\ref{st:fd109-1:entry-cap} (frame entries) and
+\ref{st:fd109-1:lapse-traces} (full spatial Hessian on the face),
 \ref{st:first-optical:twisted} (projected sources),
 \ref{st:ordinary:current}, \ref{st:fd109-1:cutoff-flux},
 \ref{st:fm109-2:divergence-curvature} (current and caps),
@@ -1764,36 +1787,17 @@ and Remark~\ref{st:first-optical:connection-lapse:background}(1)--(3),(5)
 Take $F$ dual to $k$ on $E$ and $I$ on the cylinder for
 $u=-U$, $N=V$. Write $P,A,D_0$ for the derivative array,
 its alternating part and trace in Lemma~\ref{st:ordinary:current}.
-First restrict the real scalar array $dA_0$, the entrywise
-spatial frame derivatives of the temporal connection. On every
-leaf, including the caps, the leaf lemma gives
-$\|dA_0\|_3,\|ddA_0\|_{3/2}\le\eta$. The length of its
-ordinary array differential is $|ddA_0|$ by orthonormality.
-Use the full smooth chart $\Phi_t$ with comparison $K$ in the
-trace lemma at $m=2$, $p=3/2$, $p'=3$. At the chosen level,
+The fixed-face data include the provisional lapse bounds at
+$\eta\le\eta_*(\Lambda)$ and the full smooth family $\Phi_t$
+with comparison $K$. Apply Lemma~\ref{st:fd109-1:lapse-traces}
+at the chosen level $v$ and $J=[0,s]\subset[0,S]$. Its Hessian
+retains both spatial slots, including the $V$ direction needed
+in the trace of $P$. Since $n\le1$, it gives
 \[
- \|dA_0\|_{L^2(P_t)}^2
-       \le 2K^3\|dA_0\|_3\|ddA_0\|_{3/2}\le 2K^3\eta^2 .
+ \|\nabla^2 n\|_{L^2(d\nu_H)}
+ \le\|\nabla^2 n\|_{L^2(H,dt\,dA_t)}
+ \le C_{K,\Lambda}\eta .
 \]
-In the adapted frame with past clock gradient $-n^{-1}T$
-and embedded maximal leaves the entry identities give
-$a_j=e_j\log n=(A_0)^j{}_0$ and
-$\nabla_{e_i}e_j=r_i{}^\ell{}_j e_\ell$ with
-$r_i{}^\ell{}_j=(A_i)^\ell{}_j$. Therefore
-\[
- (\nabla^2 n)_{ij}
-     = n(e_i a_j+a_i a_j-r_i{}^\ell{}_j a_\ell).
-\]
-Here $r$ is a subarray of the three spatial connection
-matrices. Its sectional fourth norm and that of $a$ are
-bounded by $C_{K,\Lambda}\eta$ by the entry lemma.
-Using $n\le1$, Cauchy--Schwarz in the summed index and
-H\"older at $4,4$, the full Hessian on $P_t$ costs at most
-$\sqrt{2K^3}\eta+C_{K,\Lambda}\eta^2$ in area $L^2$.
-Integrate its square against $n\,dt\,dA_t$. The density in
-face coordinates is continuous and nonnegative, so Tonelli
-on $[0,s]$ and the plane, $s\le1$ and $\eta\le1$ give
-$\|\nabla^2 n\|_2\le C_{K,\Lambda}'\eta$.
 
 On this maximal vacuum normal product with $n\ge1/2$ use
 the projected source estimates and the bulk entry bounds for
@@ -2290,10 +2294,12 @@ ordinary and essential time suprema agree by continuity and $s>0$.
 \label{st:fd109-2:background}
 \begin{enumerate}
 \item A smooth map between finite-dimensional real normed spaces
-with invertible derivative at an interior point gives a local
-homeomorphism near that point, with smooth inverse on a neighborhood
-of its image. Use the local homeomorphism and inverse smoothness
-in \linebreak[4]{\small\mathlib{Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff}}.
+with invertible derivative at an interior point is a smooth
+diffeomorphism between open neighbourhoods of the point and its
+image. Apply Lemma~\ref{st:xb-010:smooth-local-inverse} at order
+$\infty$ on the interior, using \mathlib{FiniteDimensional.complete}
+for the source and \mathlib{LinearEquiv.toContinuousLinearEquiv}
+for the derivative.
 \item A smooth real function on an open real normed space has
 smooth square root and logarithm wherever its value is positive,
 by \mathlib{ContDiffAt.sqrt} and \mathlib{ContDiffAt.log}.
@@ -2338,10 +2344,8 @@ In slice coordinates at \(p\), reorder the three spatial coordinates
 so that \(\partial_3U(p)\ne0\), possible since \(|\nabla U|=-TU>0\).
 The chart map \((t,x)\mapsto(t,x^1,x^2,U(t,x))\)
 has determinant \(\partial_3U(p)\) and thus an invertible linear
-derivative. The smooth inverse theorem in the cited module applies
-to this map near \(p\) on the real Banach space \(\mathbb R^4\) at
-smoothness order \(\infty\), extending its coordinate formula
-arbitrarily outside the open chart for the theorem at \(p\).
+derivative. Item (1) of Remark~\ref{st:fd109-2:background}
+applies to this smooth map on the open chart in \(\mathbb R^4\).
 The two coordinate equations for the section give tangent space
 \(\ker dt\cap\ker dU=P\). For smooth screen vectors \(Y,Z\),
 metricity of \(D\) gives
@@ -4194,7 +4198,10 @@ For $q=2,*$ and a nonnegative measurable $a$ on $I$ put
 \]
 For a jointly Lebesgue measurable field $G$ require area $L^2$
 slices a.e.\ for $q=2$, and specified area $L^2$ slices at every
-time for $q=*$. Use joint Borel representatives with inadmissible
+time for $q=*$. For a subbundle, joint measurability refers
+to the included ambient tensor. Each specified spatial class
+satisfies the corresponding fibre constraint a.e.\ on that
+slice. Use joint Borel representatives with inadmissible
 slices set to zero in bulk norms. Retain the specified spatial
 classes in all literal suprema. Use the same convention with $dy$
 for Euclidean lists $v$, and set
@@ -4722,8 +4729,10 @@ Definition~\ref{st:ff110-1:data}. The smooth transported chart
 and frame of Definition~\ref{st:hodge:setting} give its family
 regularity. Use Lemma~\ref{st:ff110-1:sobolev} for part 1.
 
-For part 2 the included list is jointly measurable by smoothness
-of the frame and inclusion. Lemma~\ref{st:ff110-1:leaf} gives
+For part 2 the ambient field is jointly measurable by hypothesis.
+Its list is jointly measurable by smoothness of the frame.
+This passage uses no time derivative of a fibre projection.
+Lemma~\ref{st:ff110-1:leaf} gives
 $1/2\le J\le2$, so the area and $dy$ admissibility tests agree.
 Use Lemma~\ref{st:ff110-1:multiplier} with multiplier one on
 the list, retaining the actual spatial classes at every $t$ for
@@ -5236,21 +5245,37 @@ these constants and one for $C_{\rm map}(1/2)$.
 
 \begin{lemma}[Continuity on the common component domain]
 \label{st:fm110-2:continuous-inverse}
-Fix $C_0\ge1$ and the norm profiles. There are $c>0$ and $C<\infty$
+Fix $C_0\ge1$ and the common Fourier cutoff. Take the threshold
+$c=c_{\rm g}$ of Lemma~\ref{st:fd110-1:graph}. There is $C<\infty$
 depending only on these choices with the following property.
 Let $I=[0,T]$, $0\le T\le1$, and let $\gamma(t),e(t)$ be smooth in
 $(t,y)$ up to the caps, satisfying the slice bounds of
 Definition~\ref{st:a16-massive:setting} for the same $C_0,h,\eta$ at every
 $t$, with $h+\eta\le c$. Fix either block
 or its version with one added covector slot in
-Definition~\ref{st:fd110-1:blocks}. Denote its graph closure
-by $\mathbb D(t)$ and use the gradient with one further
-covector slot. In the frame $e(t)$ use
-$L^2_y$ and $H^1_y$ for the fixed component spaces of each bundle.
-Then $B(t)=(\mathbb D(t)+i)^{-1}:L^2_y\to H^1_y$,
-$\snabla(t):H^1_y\to L^2_y$ and $R(t)=\snabla(t)B(t):L^2_y\to L^2_y$
+Definition~\ref{st:fd110-1:blocks}. Denote its differential
+expression by $D(t)$ and its graph closure by $\mathbb D(t)$.
+Let $W$ be the fixed component space in the frame $e(t)$.
+The gradient adds a further covector slot, with list space
+$W\oplus W$. For $s=0,1/2$ put
+\[
+ V_s=H^{1-s}_y(W),\qquad X_s=H^{-s}_y(W),\qquad
+ Y_s=H^{-s}_y(W\oplus W).
+\]
+Use the distributional operators of the graph lemma at
+$s=1/2$. Then
+\[
+ D(t)\pm i:V_s\to X_s,\qquad
+ B_\pm(t)=(D(t)\pm i)^{-1}:X_s\to V_s,
+\]
+\[
+ \snabla(t):V_s\to Y_s,\qquad
+ R_\pm(t)=\snabla(t) B_\pm(t):X_s\to Y_s
+\]
 are uniformly bounded by $C$ and strongly continuous, meaning
 continuous on each fixed vector of their respective domains.
+At $s=0$ the expression $D(t)$ is the closed operator
+$\mathbb D(t)$ in components. Write $B=B_+$ and $R=R_+$.
 Acting on strongly measurable maps into their domains gives
 strongly measurable maps into their codomains. These conclusions
 also hold with almost-everywhere strongly measurable data, with
@@ -5260,11 +5285,17 @@ output defined up to almost-everywhere equality.
   \ref{st:fd110-1:blocks} and
   Lemma~\ref{st:fd110-1:rows} (block and connection expressions);
   Lemma~\ref{st:fd110-1:graph} (shift, graph and component spaces);
-  Proposition~\ref{sc:fourier:hilbert-spaces}(b) (density);
-  \par\noindent\mathlib{Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic}
-  (simple approximation, measurable pasting and pointwise limits).}
+  Proposition~\ref{sc:fourier:hilbert-spaces}(b),(d) (density and inclusion),
+  \mathlib{Continuous.stronglyMeasurable},
+  \mathlib{MeasureTheory.StronglyMeasurable.prodMk} and
+  \mathlib{Continuous.comp_stronglyMeasurable}
+  (time, pairing and continuous composition),
+  \mathlib{Continuous.aestronglyMeasurable},
+  \mathlib{MeasureTheory.AEStronglyMeasurable.prodMk} and
+  \mathlib{Continuous.comp_aestronglyMeasurable}
+  (almost-everywhere versions).}
 \begin{proof}
-Take the common threshold and bounds of
+Use the common threshold and bounds of
 Lemma~\ref{st:fd110-1:graph} for all four operators.
 Every slice supplies its smooth positive frame and coefficients
 with the same bounds, including on a singleton interval.
@@ -5282,36 +5313,43 @@ pivot with norm at most one, in components we obtain
  \|\mathbb D(t)u\|_{L^2_y}+\|\snabla(t)u\|_{L^2_y}
  \le C\|u\|_{H^1_y}.
 \]
-These bounds also bound the composition $R(t)$. By the maximal
-domain identity and Lemma~\ref{st:fd110-1:rows}, the expressions
-for $\mathbb D(t)$ and $\snabla(t)$ in these components are first
+The same bounds hold for $B_-$ by the minus shift estimate.
+At $s=1/2$ use the two half-order bijections and the gradient
+bound of the graph lemma. Thus for each $s$ the composition
+$R_\pm(t)$ is uniformly bounded from $X_s$ to $Y_s$.
+By Lemma~\ref{st:fd110-1:rows}, the expressions
+for $D(t)$ and $\snabla(t)$ in these components are first
 order with smooth coefficients. If $U$ is smooth with compact support,
 these coefficients converge uniformly on its support as
-$t\to s$ for $s\in I$. Thus, for each operator $L(t)$ in this
-pair, $\|(L(t)-L(s))U\|_{L^2_y}\to0$. For fixed $u\in H^1_y$,
-choose such $U$ with $\|u-U\|_{H^1_y}<\epsilon$. The error from
+$t\to r$ for $r\in I$. Thus, for each operator $L(t)$ in this
+pair, $\|(L(t)-L(r))U\|_{L^2_y}\to0$, hence convergence also
+in the target $X_s$ or $Y_s$ by the Fourier weight. For fixed $u\in V_s$,
+choose such $U$ with $\|u-U\|_{V_s}<\epsilon$. The error from
 replacing $u$ by $U$ in the difference is at most
-$2\sup_t\|L(t)\|_{H^1_y\to L^2_y}\epsilon$.
-For $g\in L^2_y$ the common-domain inverse identity gives
+twice the corresponding uniform operator bound times $\epsilon$.
+For $g\in X_s$ the common-domain inverse identity gives
 \[
- (B(t)-B(s))g=B(t)(\mathbb D(s)-\mathbb D(t))B(s)g .
+ (B_\pm(t)-B_\pm(r))g=B_\pm(t)(D(r)-D(t))B_\pm(r)g .
 \]
-Here $B(s)g\in H^1_y$ is fixed, so the right side tends to zero
-in $H^1_y$. For $R(t)g-R(s)g$ apply $\snabla(t)$ to
-$(B(t)-B(s))g$ and add $(\snabla(t)-\snabla(s))B(s)g$.
+Here $B_\pm(r)g\in V_s$ is fixed, so the right side tends to zero
+in $V_s$. For $R_\pm(t)g-R_\pm(r)g$ apply $\snabla(t)$ to
+$(B_\pm(t)-B_\pm(r))g$ and add
+$(\snabla(t)-\snabla(r))B_\pm(r)g$.
 The uniform bound and the fixed-vector continuity give the limit.
 
-For any of the three bounded families, denote it by $L(t)$
-and let $g_m$ be simple maps converging pointwise to a strongly
-measurable $g$. For each of the finitely many values of $g_m$,
-the image under $L(t)$ is continuous in $t$, hence strongly
-measurable since $I$ is second countable. Pasting on the
-measurable level sets gives strong measurability of $L(t)g_m(t)$.
-The error is at most $C\|g_m(t)-g(t)\|$ at every $t$, so the
-pointwise limit is strongly measurable. For a.e. strongly
-measurable data use a strongly measurable representative. Two
-representatives equal outside a time null set give the same outputs
-there by the pointwise definition.
+For each of these families $L(t)$ the evaluation $(t,u)\mapsto L(t)u$
+is jointly continuous. Indeed
+\[
+ \|L(t)u-L(r)v\|\le C\|u-v\|+\|(L(t)-L(r))v\|,
+\]
+and the last term tends to zero at fixed $v$ as $t\to r$.
+The identity on $I$ is strongly measurable since $I$ is a
+second-countable metric space with its Borel sets. For strongly
+measurable $g$ pair this identity with $g$ to obtain the strongly
+measurable map $t\mapsto(t,g(t))$. Composition with the continuous
+evaluation gives the assertion. For Lebesgue measure on $I$ the
+same pairing and composition apply to a.e.\ strongly measurable
+inputs. Equal inputs off a null set give equal outputs there.
 \end{proof}
 
 \begin{proposition}[Bulk Fourier estimate for the differentiated inverse]
@@ -6080,10 +6118,18 @@ a time-independent list $w$ that derivative acts as
  C_t w=-K\cdot\snabla(t) w+
      \mathfrak b(K\cdot\zeta+(\operatorname{tr}K)\bar\kappa,w).
 \]
-Here $K$ acts on the first derivative slot. The formula for
-smooth $w$ identifies both coefficients, by taking affine lists
-of arbitrary value and first derivatives at a point. Hence it
-applies also to $w\in V$ by insertion of its weak partials.
+Here $K$ acts on the first derivative slot. In the fixed component
+spaces write $\mathcal L(t)w=L^i(t)\partial_i w+L^0(t)w$.
+The coefficients are smooth on compact cylinders.
+By testing on affine lists with arbitrary value and first
+derivatives at a point, the formula identifies the coefficients
+of $C_t$ with $\partial_t L^i,\partial_t L^0$. For fixed
+$w\in V$ this gives the derivative of $\mathcal L(t)w$ locally
+in $L^2_y$. Indeed on any closed disk the coefficient difference
+quotients converge uniformly to the derivatives, including
+one-sided quotients at the caps, while $w,\partial_i w$ are
+fixed square-integrable lists. We need the global $H'$ bound
+only on the particular inputs $F(a)$ below.
 For $a,t\in I$ use $w=F(a)$. The corrected inverse bounds
 $\|w\|_\infty+\|\partial_y w\|_4\le CM$. The frame is bounded,
 $n\le C_0$, and the energy traces for $\chi,\zeta,\bar\kappa$
@@ -6095,11 +6141,12 @@ squares now gives
  \|C_tF(a)\|_{H'}\le C(\eta+\eta^2)M\le C'\eta M .
 \]
 For $a\le b$ pair $\mathcal L(t)F(a)$ with a smooth compact
-spatial test. The pairing is continuously differentiable by
-uniform convergence of coefficient difference quotients on the
-compact cylinder and local integrability of $w,\partial_yw$.
-Apply the interval formula on $[a,b]$ to its real and imaginary
-parts. The last bound and test density in $H'$ give
+spatial test $\varphi$, using $dy$ on the fixed $H'$.
+The local argument gives a continuous derivative
+$\langle C_tF(a),\varphi\rangle_{H'}$.
+Apply the interval formula on $[a,b]$ to the real and imaginary
+parts and bound the complex integral by its absolute integral.
+The last bound and test density in $H'$ give
 \[
  \|(\mathcal L(b)-\mathcal L(a))F(a)\|_{H'}
                   \le C\eta M(b-a).
@@ -6141,13 +6188,18 @@ and $\int\|v'\|_V$ respectively. Thus
 \]
 This linear functional descends to the test classes and extends
 with the same norm to their closed span in the Hilbert space
-$L^2(I;V)$. The span closure is Hilbert, so representation
+$L^2(I;V)$. This is a complex subspace since each coefficient
+vector can be multiplied by $i$ while the time test stays real.
+The span closure is Hilbert, so representation
 there gives a vector $\Xi\in L^2(I;V)$ of norm at most $CM$
 with functional $v\mapsto\int_I\langle v,\Xi\rangle_V$.
 Taking $v=\psi x$ for fixed $x\in V$ and arbitrary real time
 test $\psi$, and passing the pairings through the integrals
 as real-linear maps, gives $\int_I\psi'F=-\int_I\psi\Xi$ in
-$V$ by separation. The integrals exist by Cauchy--Schwarz.
+$V$ by separation. In fact for each such $\psi$ the vector
+$\int_I(\psi' F+\psi\Xi)$ pairs to zero in the second slot
+against every $x\in V$. Taking $x$ equal to this vector gives
+the identity. The integrals exist by Cauchy--Schwarz.
 
 The inclusion and spatial partials from $V$ to $H$ are bounded
 by the graph identity. Apply them to this Bochner equation.
@@ -6156,8 +6208,11 @@ isometry for finite lists and scalar separability at $d=2$
 give joint Borel versions. The weak-slices lemma in space and
 time identifies $\partial_t F=\Xi$ and
 $\partial_t\partial_i F=\partial_i\Xi$ on open slab tests.
-Use the coefficient product rule, obtained by inserting smooth
-coefficients times compact tests. Since $A$ is constant, this gives
+On compact tests, apply the distributional time product rule
+to $L^i\partial_i F+L^0 F$. The derivatives on the coefficients
+give $C_tF$ by step 1, while those on the field give
+$L^i\partial_i\Xi+L^0\Xi$. No derivative of the moving density
+enters these $dt\,dy$ tests. Since $A$ is constant, this gives
 \[
  D_t U=\mathcal L\Xi+C_t F,\qquad
  A D_t U+i\Xi=p' .
@@ -6408,8 +6463,11 @@ For this branch put $U=\sigma u_{\sigma,\omega}$ and take the
 screen and optical fields of Definition~\ref{st:fm098-1:normal-optical-data}
 with $N=b\nabla U$ in the role of $V$ there. At a cap evaluate the
 displayed formulas of that definition on the smooth local
-extension. At $S=0$ the cap data include those extensions, so
-the derivatives in the cap fields are specified. In particular
+extension. At $S=0$ the cap data include those extensions,
+with the jets used for the cap fields agreeing on overlaps.
+Thus the indicated derivatives are specified even on a
+singleton. For $S>0$ the overlap identities for the jets follow
+by taking limits from the interior. In particular
 $L=T+N$, $B=T-N$, $b=(-TU)^{-1}$ and $k_P$ is the restriction
 of $k$ to the screen. Set $\tau=\operatorname{tr}_\gamma\chi$ and
 $\mu=B\tau-\nu\tau$. On each face use the metric time connection
@@ -6462,11 +6520,16 @@ graph chart and positive orthonormal frame:
        +\|\mu(0)\|_{B^0_{2,1}(P_0)}\le K_0\eta.
  \end{aligned}
 \]
-Use sums of the displayed norms of distinct fields and
+Count field names separately, even at coinciding values, and use
 Euclidean square-sum lengths within each field. The geometric
 cap norms in this display are (N2),(N4) of
 Definition~\ref{st:planar:norms}, with coordinate $dy$ inside the
-heat blocks. Coordinate Sobolev norms use
+heat blocks. In particular the third input row uses the
+coordinate norm of each block. The cap sum of
+Definition~\ref{st:hodge:setting}(8) uses the area norm
+of each of these same blocks. They compare in either direction
+at cost $K_0^{1/2}$ by $K_0^{-1}\le J(0)\le K_0$.
+Coordinate Sobolev norms use
 Definition~\ref{st:fourier:Hs-def}. The component array
 $e(0)-\partial_y$ is taken in the coordinate basis.
 For the cap blocks in (N4), at every $S$ one can use the
@@ -6863,6 +6926,15 @@ whose parallel slices are continuous into $L^2_y$ on $[0,S]$,
      \le C\|A_e\|_{\mathfrak b},\qquad
  \mathfrak p(A)\le\|A_e\|_{\mathfrak b}.
 \]
+For each fixed heat block $H_j(t)$ the list
+$(H_j(t)A(t))_e$ is continuous into $L^2_y$, and its area
+norm is continuous through both caps. If $\mathcal B^0(A)$
+is finite, the full sequence
+\[
+ t\longmapsto
+ \big(J(t)^{1/2}(H_j(t)A(t))_e\big)_{j\ge0}
+\]
+is continuous in the sum of the $L^2_y$ norms.
 If $\sup_t\|A_e(t)\|_{H^{1/2}_y}<\infty$, then both mixed norms
 are finite. For any real or complex jointly Borel tensor $G$
 of the fixed types with admissible $L^2_y$ slices a.e. and finite
@@ -6876,8 +6948,15 @@ $\mathcal P^0(G)\le C\mathfrak p(G)$, using $dy$ on the heat outputs.
 (slices and measures);
 Lemmas~\ref{st:a16-massive:products} (measurability and comparisons),
 \ref{st:fd115-3:blocks} (terminal values, summation and reconstruction);
+Definitions~\ref{st:heat-b:setting}, \ref{st:heat-b:resolutions}
+and Theorem~\ref{sc:heat:resolvent}(1) (real form and resolvent),
+Lemmas~\ref{st:heat-b:calculus}(a), \ref{st:heat-b:weierstrass},
+\ref{st:heat-b:profile-operators}(a),(b) (symbols),
+Proposition~\ref{sc:fourier:hilbert-spaces}(b),(e) and
+Lemma~\ref{st:fourier:vector-distributions}(b) (density and derivatives),
 Remark~\ref{st:sharp-bootstrap:scalar-lapse:background}(1) (Tonelli).}
 \begin{proof}
+\emph{1. The two block sums.}
 Use the smooth family and common smallness threshold of
 Definition~\ref{st:fd112-2:face}. The list of $A$ is jointly
 Borel with $P_e A_e=A_e$. At every time
@@ -6894,6 +6973,70 @@ its essential supremum. Sum and use $S\le1$ for the remaining
 bound. With the additional uniform half norm, the same Fourier
 lemma gives finiteness of $\|A_e\|_{\mathfrak b}$.
 
+\emph{2. Continuity for a moving metric.}
+Denote the real frame map by $S_t$ and use the fixed list
+spaces $X=L^2_y$ and $V=H^1_y$ for this full type.
+Write $\nabla_t$ for the spatial connection in these lists,
+using orthonormal components also in the differentiating slot.
+By part 1 of the product lemma the
+area form domain is $V$ in these coordinates, and
+\[
+ a_t(z,v)=\int J(t)
+  \big(\langle z,v\rangle+
+          \langle\nabla_t z,\nabla_t v\rangle\big)\,dy
+\]
+satisfies $a_t(z,z)\ge c\|z\|_V^2$ for a uniform $c>0$ and
+$|a_t(z,v)|\le C\|z\|_V\|v\|_V$. Here the latter bound follows
+by Cauchy--Schwarz in the area graph.
+For each fixed $z\in V$, $t\mapsto a_t(z,\cdot)$ is continuous
+in the norm of the real dual of $V$. Indeed write
+$\nabla_t v=L_t^0 v+\sum_i L_t^i\partial_i v$ in the smooth
+frame, by the connection slot rule. For compact smooth $z,v$
+the lists paired against $v,\partial_i v$ in $dy$ are
+\[
+ J(t)\big(z+(L_t^0)^*\nabla_t z\big),\qquad
+ J(t)(L_t^i)^*\nabla_t z .
+\]
+The adjoints here are ordinary matrix transposes. These lists
+are supported on $\operatorname{supp}z$ and continuous in $X$
+by joint smoothness on the compact cylinder. The Fourier
+order-one identity bounds
+the pairing differences by the coefficient differences times
+$C\|v\|_V$. Extend first to all $v$, then approximate the fixed
+$z$ in $V$ using the common form bound. Compact smooth real
+lists are dense by taking real parts of complex approximations.
+Likewise $t\mapsto J(t)^\alpha u(t)$ is continuous in $X$
+for $\alpha=1,1/2$ and $u\in C([0,S];X)$. Split off the input
+difference and approximate the fixed input in $X$ by compact
+smooth lists, using the uniform density bound.
+
+Let $R_t$ denote the connection form resolvent on this leaf.
+For continuous $u$ as above set $z_t=S_t R_t S_t^{-1}u(t)$.
+The variational identity, restricted to the real subspace, gives
+$a_t(z_t,v)=\langle J(t)u(t),v\rangle_X$ for all $v\in V$.
+Subtract the identity at $s$ and test with $z_t-z_s$ to get
+\[
+ c\|z_t-z_s\|_V\le\|J(t)u(t)-J(s)u(s)\|_X
+             +\|(a_s-a_t)(z_s,\cdot)\|_{V^*},
+\]
+also when the difference vanishes. This tends to zero as
+$t\to s$ for every $s\in[0,S]$.
+Iteration gives continuity in $X$ for any fixed polynomial in
+the conjugated resolvent. For the heat symbol $g=h_j$ of
+Definition~\ref{st:heat-b:resolutions}(1), the transformed
+symbol $\widetilde g$ of Definition~\ref{st:heat-b:setting}(4)
+is continuous on $[0,1]$. Approximate it uniformly by real
+polynomials $p$. The error on $u(t)$ after conjugation is at
+most $K_0\|\widetilde g-p\|_\infty\sup_t\|u(t)\|_X$ by the
+calculus bound and $K_0^{-1}\le J\le K_0$.
+Taking $u=A_e$ gives the asserted block continuity. Multiplication
+by $J^{1/2}$ identifies each area norm with the fixed $X$ norm.
+When $\mathcal B^0(A)$ is finite the norm of the tail after
+block $m$ is bounded uniformly in $t$ by the corresponding
+tail of this convergent series. Thus finite-list continuity
+passes to the entire sequence.
+
+\emph{3. Bulk representatives.}
 For $G$ use the joint Borel representative, zero on inadmissible
 slices. The area and $dy$ slice conditions agree by
 $K_0^{-1}\le J\le K_0$. Part 2 of the product lemma gives strongly
@@ -6911,20 +7054,26 @@ same Borel versions. This gives the last bound.
 \label{st:fd112-2:weak-ray}
 On a small face of Definition~\ref{st:fd112-2:face}, let $F$
 be a smooth real scalar, covector or covariant two-tensor
-with finite $\mathsf E(F)$ and $Q(F)$. Suppose real Borel
+with finite $\mathsf E(F)$. Suppose real Borel
 tensors $P,G$ of the type of $\snabla F$ satisfy
 $\snabla(nF)=D_tP+G$ in parallel distributions on the open
-slab and $\mathsf E(P)+\mathfrak p(G)<\infty$. Then
+slab and $\mathsf E(P)+\mathfrak p(G)<\infty$. Then $Q(F)$ is
+finite and
 \[
  Q(F)\le C\bigl(\mathsf E(F)+\mathsf E(P)+\mathfrak p(G)\bigr)
 \]
-with a uniform constant independent of the prior ray bound.
+with a uniform constant. The same bound holds on every ray.
 \end{lemma}
 \uses{Definitions~\ref{st:fd112-2:face}, \ref{st:hodge:setting}(2),(5)--(8)
 and \ref{st:planar:setting}(P4) (types, derivatives and traces),
 Lemmas~\ref{st:fd112-2:frame}, \ref{st:fd112-2:low-norms},
 \ref{st:fd112-2:blocks}, \ref{st:a16-massive:products}(4)
 (energies, multipliers and integrability),
+Lemmas~\ref{st:xb-109:dilated-cutoff}, \ref{st:ff110-1:leaf},
+\ref{st:ff110-1:arrays}, \ref{st:fm110-2:energy-space}
+(uniform spatial cutoffs and weak products),
+\ref{st:fm114-1:ray-representatives} (individual rays),
+Remark~\ref{st:heat-a:bg-measure}(h) (disk area),
 Lemma~\ref{st:fd112-2:integrated} and
 Definition~\ref{st:sharp-a:single-def}(1) (primitives),
 Lemma~\ref{st:fd115-3:blocks} (terminal block norms),
@@ -6933,9 +7082,12 @@ Remark~\ref{st:sharp-a:background}(B1),(B13),(B15),(B16)
 (product measures, versions, tests and differentiation),
 Lemma~\ref{st:fm025-2:classical-weak} (weak derivatives).}
 \begin{proof}
-Set $q=Q(F)$, $B=\mathsf E(F)$ and
-$A=B+\mathsf E(P)+\mathfrak p(G)$. These are finite,
-with no prescribed upper bound on $q$.
+Put $B=\mathsf E(F)$ and $A=B+\mathsf E(P)+\mathfrak p(G)$.
+
+\emph{1. A bound on a compactly supported input.}
+First suppose $F$ vanishes outside a fixed disk in $y$ for
+all $t$. Then $q=Q(F)$ is finite by continuity on the compact
+cylinder. We use no support assumption on $P,G$.
 Use $Z_a=\partial_{y^a}$ and the real full tensor
 $Y_a=Z_a^\flat\otimes F$, with the additional covector first,
 of the same type as $\snabla F$. Then
@@ -6999,7 +7151,57 @@ Apply Lemma~\ref{sc:sharp:mixed-L4}(c) on this single plane to get
  q^2\le C(qB+A(q+B)).
 \]
 If $q\le A$ this suffices. Otherwise $q>0$ and $B\le A<q$,
-so division by $q$ proves the assertion.
+so division by $q$ gives $q\le C'A$. The constant is independent
+of the disk.
+
+\emph{2. Uniform truncation in the transported plane.}
+Let $\theta_R(y)=\theta(y/R)$ for the fixed planar cutoff of
+Lemma~\ref{st:xb-109:dilated-cutoff} and integers $R\ge1$.
+There is a fixed $C$ such that
+\[
+ \|\theta_R\|_\infty+\|\partial_y\theta_R\|_{L^2_y}\le C,\qquad
+ \|\partial_y\theta_R\|_\infty+
+             \|\partial_y^2\theta_R\|_{L^2_y}\le C/R .
+\]
+Indeed the first and second derivatives are bounded by $C/R$
+and $C/R^2$ by the chain rule and compact support, and vanish
+outside the open disk of radius $3R$ and area $9\pi R^2$.
+The full component lists of
+$F,P$ obey the energy-space comparison. Multiplication by
+$\theta_R$ preserves their energy bounds up to a uniform factor.
+For the spatial $H^1_y$ term this follows by the weak product
+rule and the two supremum bounds. For the time derivative simply
+multiply the weak equation by the time-independent cutoff.
+This bounded multiplier on $L^2_y$ also multiplies the continuous
+trace. At zero use the half-order multiplier estimate with
+$\|\theta_R\|_\infty+\|\partial_y\theta_R\|_2\le C$.
+
+Put $F_R=\theta_R F$, $P_R=\theta_R P$. The same product
+rules on compact tests give
+\[
+ \snabla(nF_R)=D_tP_R+G_R,\qquad
+ G_R=\theta_R G+n\,d_P\theta_R\otimes F .
+\]
+In the parallel list the component in the first covector slot
+$A'$ of the extra term is $m_{A',R}F_e$ with
+$m_{A',R}=n\sum_i e_{A'}^i\partial_i\theta_R$. By the leaf
+and low-norm bounds, $n,e_{A'}^i$ are uniformly bounded with
+uniformly bounded $L^2_y$ first derivatives at every time.
+The product rule thus gives
+\[
+ \sup_t\bigl(\|m_{A',R}(t)\|_\infty+
+                   \|\partial_y m_{A',R}(t)\|_2\bigr)\le C/R .
+\]
+Apply the bulk multiplier estimate of Lemma~\ref{st:ff110-1:arrays}
+with the identity on the list of $G$, and with insertion into
+slot $A'$ on the list of $F$. All products are Borel with
+admissible slices a.e. Hence
+$\mathfrak p(G_R)\le C(\mathfrak p(G)+R^{-1}\mathfrak p(F))
+\le C'A$ by the low-norm lemma.
+Step 1 gives $Q(F_R)\le C A$ for every $R$. By
+Lemma~\ref{st:fm114-1:ray-representatives} at $S>0$ the same
+bound holds at each label $y$. Choosing $R>|y|$ gives the
+bound on the original ray through that label.
 \end{proof}
 
 \begin{lemma}[Gradient decomposition for the scalar acceleration]
@@ -7071,8 +7273,7 @@ Lemmas~\ref{st:fd112-2:frame}, \ref{st:fd112-2:low-norms},
 and \ref{st:ff110-1:arrays}
 (input and output norm bounds).}
 \begin{proof}
-1. Item 4 of the prefix gives $Q(d)\le h<\infty$.
-The frame lemma gives $\mathsf E(d)\le C\eta$. The real
+1. The frame lemma gives $\mathsf E(d)\le C\eta$. The real
 decomposition of Lemma~\ref{st:fd112-2:d-gradient} has smooth
 $P_d=\kappa-\zeta$, $G_d=n\chi\cdot P_d$ and
 $\mathsf E(P_d)+\mathfrak p(G_d)\le C\eta$.
@@ -7160,7 +7361,7 @@ have area $L^2\cap L^4$ slices at every time, and $E_C$ has area
 $L^2$ slices a.e. as above. The resulting fields are Borel,
 using the chosen representatives, with
 $\mathfrak p(G)\le C(\eta+\eta^2)\le C'\eta$.
-Finally $Q(F)\le h<\infty$ by item 4. Apply the weighted ray
+Finally apply the weighted ray
 estimate of Lemma~\ref{st:fd112-2:weak-ray} to the smooth
 one-form $F$ and these same $P,G$. It gives $Q(\bar\kappa)\le C\eta$.
 \end{proof}
@@ -7679,6 +7880,8 @@ with $h+\eta\le\min(c_R,c_y)$.
 Let $W,E_C$ be real Borel scalar-pair fields with
 $(n\rho,n\varsigma)=D_tW+E_C$ on the open slab and
 $\mathsf E(W)+\mathfrak p(E_C)\le C_s\eta$.
+The classical parallel lists $w_e,\mu_e$ are continuous into
+$L^2_y$ on $[0,S]$.
 For $F=\chi,\zeta$ there are real Borel $P_F,G_F$ of type
 $\snabla F$, with $G_F\in L^2(dt\,dy)$, such that
 $\snabla(nF)=D_tP_F+G_F$ on the open slab and
@@ -7962,7 +8165,7 @@ on the linear maps and the estimates in step 1 thus give
 $\mathfrak p(G_\chi)+\mathfrak p(G_\zeta)\le C\eta$.
 
 For $F=\chi,\zeta$ each field is smooth and real, with
-energy bounded by $C\eta$ and finite $Q(F)\le h$. The
+energy bounded by $C\eta$. The
 corresponding Borel pair has the full differentiated type,
 of rank three or two, and its product identity holds on
 open-slab tests. Lemma~\ref{st:fd112-2:weak-ray} now gives
@@ -8055,6 +8258,15 @@ tensors $P_F,G_F$ of the type of $\snabla F$ satisfying
 The identity is distributional on $(0,S)\times\mathbb R^2$
 in the parallel frame. The bounds are uniform over all faces
 and both signs, independently of $S$ and the qualitative Sobolev sizes.
+For $A=d_P\tau,\mu$, use the same heat blocks $H_j(t)$
+on all restrictions. The function
+\[
+ (r,s)\longmapsto
+ \sum_{j\ge0}\sup_{r\le t\le s}\|H_j(t)A(t)\|_{L^2(P_t,dA_t)}
+ \qquad(0\le r\le s\le S)
+\]
+is continuous, including on the diagonal, where it is the
+area block sum at the indicated time.
 For $S>0$, $G_F\in L^2(dt\,dy)$, and in
 Definition~\ref{st:planar:norms}(N3),(N4) one has
 $E(P_F)=\mathsf E(P_F)$ and $\mathcal P(G_F)=\mathcal P^0(G_F)$
@@ -8092,6 +8304,8 @@ Lemmas~\ref{st:fd112-2:zero}, \ref{st:fd112-2:scalar} and
 Proposition~\ref{st:fd113-1:graph-pair} (five scalar norms).
 Definitions~\ref{st:hodge:setting}, \ref{st:planar:setting}
 and \ref{st:planar:norms} (derivatives, blocks and traces).
+Lemma~\ref{st:fd112-2:blocks} and
+Definition~\ref{st:ff110-1:data} (moving heat blocks).
 Lemma~\ref{st:fm110-2:energy-space} (slice gradients).
 Remark~\ref{st:sharp-bootstrap:scalar-lapse:background}(1),(3)
 (integration of the slice identities).}
@@ -8205,6 +8419,23 @@ integrability. Neither comparison changes the constant.
 
 Summing the two bounds gives the stated estimates at $C$,
 uniformly in the face and the qualitative Sobolev sizes.
+
+4. For $S,\eta>0$ the mass lemma gives continuity of the
+actual $L^2_y$ lists for $w,\mu$ and finiteness of both
+$\mathcal B^0$ sums. Apply Lemma~\ref{st:fd112-2:blocks}
+to each of these smooth fields. For every $j$ the area block
+norm $f_j(t)$ is continuous, hence uniformly continuous on
+$[0,S]$. Its supremum on $[r,s]$ is the supremum of
+$f_j((1-u)r+us)$ over $0\le u\le1$, even for $r=s$.
+Changing both endpoints by at most $\delta$ changes every
+argument by at most $\delta$, so the supremum has the same
+modulus of continuity. Each finite sum is continuous on the
+closed triangle. Its tail is bounded by the tail of the
+full $\mathcal B^0$ sum independently of both endpoints.
+Uniform convergence gives the claimed continuity. If $S=0$
+the triangle has just one point. If $S>0$ and $\eta=0$,
+the nonnegative full sums vanish by step 2, hence so do all
+their restrictions.
 \end{proof}
 
 \section{Transported coordinates and curvature potentials}
@@ -8300,9 +8531,14 @@ These rules apply componentwise to finite arrays.
 \uses{Lemma~\ref{st:fourier:vector-distributions} (compact test
 bounds defining distributions).}
 \begin{proof}
-The distribution derivative is transposition with a minus sign.
-Here the declaration is
-\mathlib{Distribution.lineDerivOp_apply_apply}.
+Use the compact-support test bounds of the distribution lemma
+on each compact $K\subset\Omega$. The negative transpose of a
+coordinate partial satisfies the same bound with the order
+increased by one, since the partial preserves the support
+inclusion. This is the action of
+\mathlib{Distribution.lineDerivOp_apply_apply} on real tests
+in the coordinate direction. For complex tests use the given
+linear action on the real and imaginary parts separately.
 For multiplication, on each compact support $K\subset\Omega$,
 the product $a\varphi$ has support in $K$ and every derivative
 through order $r$ is bounded in supremum norm by the sum of
@@ -8458,8 +8694,9 @@ and the prescribed continuous traces for $W$.
 and Definition~\ref{st:a16-massive:setting} (common slice bounds).
 Definition~\ref{st:fd110-1:blocks} and
 Lemmas~\ref{st:fd110-1:rows}, \ref{st:fd110-1:graph},
+\ref{st:fm110-2:continuous-inverse},
 \ref{st:a16-massive:commutator} and \ref{st:fd113-1:graph-source}
-(differential expression, inversion, rotation and source).
+(differential expression, inversion, continuity, rotation and source).
 Theorem~\ref{st:sharp:sobolev}(a),
 Proposition~\ref{sc:fourier:hilbert-spaces}(a)--(e) and
 Lemma~\ref{st:fourier:vector-distributions}
@@ -8483,20 +8720,12 @@ Thus for $s=0,1/2$ the graph lemma gives bounded bijections
 At $s=0$ this is the inverse with area graph domain expressed
 in the fixed lists. The solutions agree for a right side in
 $L^2_y$ by inclusion and distributional uniqueness.
-The operator norms of $A(t)$ are uniform. At order one use
-the graph estimates. At order one half use the bound for
-$\snabla$ there and the constant contractions of the block.
-For compact smooth input the expression in
-Lemma~\ref{st:fd110-1:rows} is continuous in $L^2_y$ by smoothness
-on a compact cylinder. Approximation by such inputs and the
-uniform bounds give strong continuity at both orders. At a fixed
-input $p$ use
-\[
- B(r)p-B(t)p=B(r)(A(t)-A(r))B(t)p
-\]
-to get strong continuity of the inverses as well. The same
-bounds allow continuous input paths, by splitting off the
-input difference.
+Lemma~\ref{st:fm110-2:continuous-inverse} applies to the first
+block on this smooth family with the same threshold $c_{\rm g}$.
+It gives uniform bounds and strong continuity for $A(t)$ and
+$B(t)$ at both orders. For a continuous $H^{-s}_y$ path $p$,
+the difference $B(r)p(r)-B(t)p(t)$ thus tends to zero in
+$H^{1-s}_y$ by splitting off $B(r)(p(r)-p(t))$.
 
 Set $U_1(t)=B(t)\lambda(t)$. This is a continuous $H^1_y$ path.
 Use the flux bound for $\lambda$ at order zero and its
@@ -8534,8 +8763,11 @@ The source lemma makes the right side bounded by a finite
 multiple of $\|p\|_{H^1_y}$ uniformly in time, allowing here
 a qualitative supremum for $Q_*$. For compact smooth $p$
 the expression is continuous in $L^{4/3}_y$ by compact support.
-Approximation as above gives continuity there at every fixed
-$p$, and hence for a continuous $H^1_y$ input path.
+Take compact smooth $p_j\to p$ in $H^1_y$. The preceding
+bound on $M(s)(p_j-p)$ gives uniform convergence in
+$L^{4/3}_y$ over $s\in[0,S]$. Hence $M(s)p$ is continuous
+for every fixed $p$. Splitting off the change in the input
+gives continuity also on a continuous $H^1_y$ path.
 For the particular input $U_1(t)$, use the displayed
 two-term estimate before taking the time norm. The $L^2_t$
 factor is $\|U_1(t)\|_{H^1_y}$ in the first term and
@@ -8596,8 +8828,12 @@ their first derivatives are bounded and continuous, also at the caps.
 Differentiate the pairing using the source equation, step 2
 and the density formula. The two field derivatives give
 $D(s)f(s)+b_*(s)-M(s)p_j$ tested with $J(s)\overline\varphi$,
-hence the first integrand by transposition. The density derivative
-gives the second integrand. This calculation uses the real interval
+hence the first integrand by transposition. For
+$q_s^j=\lambda(s)-A(s)p_j$ the derivative of the density in the
+pairing contributes
+$\int (\operatorname{tr}K)J\,q_s^j\cdot\overline\varphi\,dy$.
+Retain this term through the limit $p_j\to p=U_1(t)$,
+since $q_t^j$ need not vanish. This calculation uses the real interval
 formula on both parts and Fubini on the compact test cylinder.
 As $p_j\to p$ in $H^1_y$, the bounds of steps 1 and 2 give uniform
 convergence of the resulting $q_s,g_s,v_s$ in $L^2_y,L^{4/3}_y,L^2_y$
@@ -9334,15 +9570,17 @@ smooth subbundle on which the induced metric is nondegenerate, and
 $\pi_S$ the fiberwise orthogonal projection. The connection
 $D^S_XY=\pi_SD_XY$ for sections $Y$ of $S$ is metric.
 The connection on tensor powers of $S$ and $S^*$ induced by $D^S$ is
-metric for the induced tensor metric. On a time interval with
-positive definite metric this gives
+metric for the induced tensor metric. On a time interval of
+positive length with positive definite metric this gives
 $\partial_t|F|^2=2\langle D^S_{\partial_t}F,F\rangle$ for
 a $C^1$ tensor section $F$, with one-sided derivatives at included
 endpoints. For a smooth embedded spacelike
 submanifold $P$ of a manifold $M$ with smooth metric, apply
 the projection with $E=TM|_P$, the restricted ambient Levi-Civita
 connection, and $S=TP$. The result is the Levi-Civita connection
-of the induced metric on $P$.
+of the induced metric on $P$. This applies also to a cut in a
+time cap when the product metric has local smooth extensions
+there and the cut is embedded without boundary in the slice.
 \end{lemma}
 \uses{Theorem~\ref{sc:geometry:levi-civita}
 (locality along curves, torsion identity and uniqueness);
@@ -9399,7 +9637,14 @@ of $X,Y$ on $P$. The local ambient torsion identity then gives
 \]
 The projected connection is metric by the first part and the
 induced metric is positive definite. Apply Levi-Civita uniqueness
-on $P$.
+on $P$. For a cut in a time cap, take a slice chart adapted to
+that cut and adjoin the time coordinate. In the local smooth
+extension this is again a submanifold chart, with the time and
+the transverse spatial coordinate both fixed on the cut. The
+connection coefficients at the cap agree for all extensions
+by their coordinate formulas and continuity from the interior.
+The preceding tangential computation therefore restricts to
+that cut with its given metric.
 \end{proof}
 
 \begin{lemma}[Pointwise representatives of ray norms]
@@ -9843,6 +10088,7 @@ of $f$. It is zero for $D=\varnothing$ and for every $D$ contained
 in a single time section.
 \end{lemma}
 \uses{Lemma~\ref{st:fd114-1:mixed-norms} (Borel slice norms and order).\\
+Remark~\ref{st:fm098-2:integration}(4) (product order).\\
 \mathlib{MeasureTheory.NullMeasurableSet.toMeasurable_ae_eq}
 \\\mathlib{MeasureTheory.measurableSet_toMeasurable} (representative).\\
 \mathlib{Measurable.indicator} (Borel restriction).\\
@@ -9851,8 +10097,8 @@ in a single time section.
 \mathlib{MeasureTheory.Measure.measure_prod_null_of_ae_null} (null sections).\\
 \mathlib{Set.Subsingleton.measure_zero} (zero time mass).}
 \begin{proof}
-Use product order $(y,t)$ with measures $dy,\lambda$.
-Completion measurability means null measurability for this Borel
+First take the original product order $(t,y)$. Completion
+measurability means null measurability for this Borel
 product. Take $D'=\operatorname{toMeasurable}(dt\,dy,D)$ by the
 two representative declarations. The magnitudes are Borel by
 \mathlib{Measurable.indicator}, with value zero off $D'$. For two
@@ -9861,7 +10107,11 @@ $N$. The product measure of $N$ is zero by almost-everywhere
 equality of the sets. Since $\mu$ is the product measure with
 density $w$, \mathlib{MeasureTheory.withDensity_absolutelyContinuous}
 gives $\mu(N)=0$. This gives equality of the bulk powers and bulk
-essential suprema. Apply
+essential suprema. For the mixed norms switch to $(y,t)$ with
+measures $dy,\lambda$. The coordinate interchange is Borel in
+both directions and preserves the product measures by Tonelli
+in the two orders on Borel indicators, since both factors are
+sigma-finite. Thus the interchanged $N$ is Borel and null. Apply
 \mathlib{MeasureTheory.Measure.measure_ae_null_of_prod_null} to $N$
 with the finite time factor. For almost every $y$ the two functions
 agree off the $\lambda$-null section $N(y)$, so they have the same

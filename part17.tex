@@ -1667,9 +1667,12 @@ compact smooth scalar. Green's formula gives
 \]
 The middle inequality is rescaling in the compact test supremum.
 At zero gradient it follows by applying the same supremum to
-arbitrary positive multiples. The functional on the left before
-absolute value is continuous in the gradient norm, by the inner
-product inequality and H\"older at $(2,2,1)$. Compact tests
+arbitrary positive multiples. In the given orthonormal frame
+$\langle dG,d\phi\rangle_g=\sum_{i=1}^3(e_iG)(e_i\phi)$.
+The inner product inequality on these real Euclidean triples
+and H\"older at $(2,2,1)$ bound the pairing by
+$\|dG\|_2\|d\phi\|_2$. This gives continuity in the gradient norm.
+Compact tests
 are dense in $E$ for this norm by the measures lemma. Taking
 tests converging to $G$ gives
 $\|dG\|_2^2\le R_*D\|dG\|_2$, hence $\|dG\|_2\le R_*D$
@@ -4458,8 +4461,10 @@ $u\in L^6$ by (S) before any top estimate.
 
 We claim that $\Delta u$ consists of ordered products of the
 following four kinds, with the exponent choices shown.
-Subscripts on factors count spatial letters. The displayed
-orders in a row are nonnegative, with sum given in column two.
+Subscripts on factors count spatial letters. In column two
+sum the nonnegative variables $r,s,t,h$ that occur in that row.
+In particular the first row has $r+s=m-1$ and the factor
+$Z_{s+1}$ carries $s+1$ derivatives.
 \[
 \begin{array}{c|c|c|c|c}
  \text{product}&\text{sum}&L^{6/5}&L^{3/2}&\text{indices}\\\hline
@@ -4632,17 +4637,16 @@ of at most $j!$ terms of the form
   \sum_{\nu=1}^s(1+|J_\nu|)=j,\qquad b_\nu\in\{1,2,3\}.
 \]
 \end{lemma}
-\uses{Lemma~\ref{st:connection:entries}(d) (derivative of the lapse);
-Product rule: \mathlib{HasFDerivAt.mul}.\par
-Chain rule: \mathlib{HasFDerivAt.comp}.\par
-Logarithm and integer powers:
+\uses{Lemmas~\ref{st:fm175-1:ordered-products} (word allocations)
+and~\ref{st:connection:entries}(d) (derivative of the lapse).
+For the chain rule, logarithm and integer powers use
+\mathlib{HasFDerivAt.comp},
 \mathlib{Real.hasDerivAt_log}, \mathlib{hasDerivAt_zpow}.}
 \begin{proof}
-For the empty word there is one assignment and every subword is
-empty. If $I=iI'$, apply the one-letter product rule to each summand
-for $I'$. Choosing the differentiated factor specifies the value of
-$\sigma$ on the first position and prepends $i$ to its subword. Every
-assignment is produced exactly once.
+Apply the ordered product lemma to the smooth spatial fields
+on the slab and the $h$ smooth real factors, using its cap rule.
+Its subwords retain the order of the positions, including
+the empty subword when a factor receives no letter.
 The positive lapse and the adapted frame verify the premises of
 Lemma~\ref{st:connection:entries}(d). Its identity
 $a_i=d_i\log n$ gives $d_i n=na_i$. Since $n>0$, the integer-power
@@ -5062,8 +5066,18 @@ position. Add $[\Delta,d_J]v$ for each $|J|=m-2$.
 A Laurent multiplier differentiated $l$ times supplies extra
 factors $d^{c_\nu}a$ with $\sum_\nu(c_\nu+1)=l$, and a bounded
 multiplier. Use $L^\infty_t L^\infty$ at indices $c_\nu+1$ on
-these factors. Their number and all coefficient bounds depend
-only on $m$, since $1/2\le n\le1$.
+these factors. In detail, for a fixed Laurent polynomial
+$P(z)=\sum_\lambda p_\lambda z^\lambda$ in the reduced lists,
+the sum of the coefficient bounds after $l$ letters is at most
+\[
+ l!\sum_{\lambda:\,p_\lambda\ne0}
+      |p_\lambda|(1+|\lambda|)^l 2^{|\lambda|}.
+\]
+Indeed a term for one monomial has at most $l$ factors of
+$\lambda$ and $|n^\lambda|\le2^{|\lambda|}$. This includes
+$l=0$. The finite lists and their exponents were fixed before
+the product, so the maximum of these bounds for $l\le m-1$
+depends only on $m$.
 
 The table lists the other factors. Subscripts denote jet orders,
 so $H_r=d^rH$ and similarly for $U,Z,Y$. Here $Y$ means $Z$
@@ -5094,6 +5108,23 @@ use $L^\infty$ in time. A factor $d^s v$ uses $L^2$ in time
 at index $s+1$ in $L^6$ for $s\le m-2$, or index $m-1$
 in $L^3$ for $s=m-1$, by the lower estimates and $\eta\le1$.
 Thus every index sum, including $l$, is at most $m$.
+In particular $s=m-1$ forces $r=l=0$ in the third row.
+For this product the two bounds are
+\[
+ \begin{aligned}
+ \|U\,d^{m-1}v\|_{2,2}
+ &\le \|U\|_{\infty,6}\|d^{m-1}v\|_{2,3}
+ \le C_m Q_0\eta Q_{m-1},\\
+ \|U\,d^{m-1}v\|_{2,3}
+ &\le \|U\|_{\infty,\infty}\|d^{m-1}v\|_{2,3}
+ \le C_m Q_1\eta Q_{m-1}.
+ \end{aligned}
+\]
+Here one can use the product of lengths before the fixed
+contractions. Both estimates use $V_{m-1}(v)$, including
+$V_1(v)$ when $m=2$. In that case $u=v$ and the commutator
+with the empty word vanishes. In all cases both indices are
+strictly below $m$, and no derivative $d^m v$ occurs on the right.
 There are at least two factors and at most one uses $L^2$ in
 time. The number of factors before the bounded multiplier is
 at most $3+(m-1)$ in the first four rows and $4+(m-2)$
@@ -5181,7 +5212,14 @@ $d^r H\,d^s a$ with $H=(A,A_0)$ and $r+s=i$.
 \end{array}
 \]
 These are uniform slice estimates by the spatial endpoint
-lemma, using the $A_0$ row for positive acceleration jets.
+lemma. In the $L^2$ row at $s=0$ use the separate low
+$\|a\|_\infty\le C_m\eta\le C_m Q_0$ and the $L^2$ bound
+for $d^mH$ at index $m-1$. At $s>0$ the boost projection gives
+$\|d^sa\|_3\le\|d^sA_0\|_3\le C_m Q_{s-1}$. These two
+choices work also for $m=1$, when the only differentiated
+multiplier term in $d(M(n)v)$ is a signed copy of
+$n^{-1}a\otimes v_b$, controlled by $Q_1$ and the given
+$L^2\cap L^3$ bound on $v_b$.
 The index sums are at most $m$. All remaining products have two to $m+1$ factors
 apart from bounded multipliers, by the allocation formula.
 At most one factor has time exponent two.
@@ -6352,16 +6390,23 @@ commutator correction the next four quadratic products are
  d^rTq\,d^{s+1} f,\quad d^rTa\,d^s Tf ,
  \qquad r+s=m .
 \]
-Here $q$ is a rotation entry of $A_0$. Reverse the factors
-in the last two products to use the $TA_0$ column of (T).
+Here $q$ is a rotation entry of $A_0$. In the first product
+the innermost of the $s+1$ spatial letters belongs to $dTf$.
+In the third it belongs to $df$. These letters exist also for
+$s=0$. Reverse the factors in the last two products to use
+the $TA_0$ column of (T).
 All ordering corrections have at least three factors.
 The coefficient $\Pi-A^\mu A_\mu$ is quadratic by the
 Coulomb part of the cited commutator, so its branch also has at
 least three factors. In these branches the initial degree is
 $3+|S|$, and Leibniz adds $1+|P|$. The $d_j$ on a time correction in
 the second branch is also distributed over its factors before
-$lP$. For the $T^2$ branch the time
-rule forbids two exceptional factors. The branch starting
+$lP$. For the $T^2$ branch write its receiver as $d_V T^c f$
+and its coefficients as $d_U T^e A_\mu$ in the time rule.
+If $c=2$ then $c+\sum e\le2$ forces every $e=0$.
+If $c<2$ then $\sum e\le1$ permits at most one $TA_0$
+factor. When $c=0$ the condition $|V|+c\ge1$ excludes a
+factor of undifferentiated $B$. The branch starting
 with $TA_0$ orders at most one time letter and adds no differentiated
 time coefficient. The other branches start with no exceptional
 coefficient and order at most one time letter. Thus all these
@@ -6626,10 +6671,13 @@ the following objects.
 \begin{enumerate}
 \item A countable disjoint union $(\Gamma,\nu)$ of points and
 subintervals of $J$ with counting and Lebesgue measures respectively,
-measurable signs $\sigma_\gamma=\pm1$ and births $s_\gamma\in J$,
+Borel sign and birth maps $\gamma\mapsto(\sigma_\gamma,s_\gamma)
+\in\{-1,1\}\times J$,
 and a strongly measurable map $\gamma\mapsto f_\gamma$ in
 $W=L^2(\lambda^4 d\xi;\mathbb C)$, $\lambda=|\xi|$, with finite
 $p_U=P(U)=\int_\Gamma\|\lambda^2f_\gamma\|_2\,d\nu$.
+This is the space $W$ of Lemma~\ref{st:fm161-2:radial} since
+$\lambda^4$ is finite and strictly positive off the null origin.
 \item A joint Borel representative $G(\gamma,\omega,v)$ of
 $\mathscr P f_\gamma$ for almost every label, with the normalization
 of Lemma~\ref{st:fm161-2:radial}. Its radial input on the line
@@ -7147,9 +7195,17 @@ and the given equation give
 \]
 Each curl summand has $L^2_tL^2$ norm at most $N_h$ since
 $|I|\le1$. For $h=1$ use $\|dG\|_{L^2(dV)}\le L\eta^2$ and $\eta\le D_0$.
-For $2\le h\le m$ use (iii) at $h-1$. In both cases the measure
-lemma with $n\ge1/2$ gives the additional bound on $d^hG$,
-at cost at most $\sqrt2$. Each product has a word of length $r$
+For $2\le h\le m$ use (iii) at $h-1$. With $n\ge1/2$ the
+measure lemma gives explicitly
+\[
+ \|d^h G\|_{L^2_tL^2}\le\sqrt2
+ \begin{cases}
+ L\eta^2 & (h=1),\\
+ L_{h-1}\eta D_{h-1} & (2\le h\le m).
+ \end{cases}
+\]
+Thus even at $h=m$ only the preceding source bound enters.
+Each product has a word of length $r$
 on $a$ and length $s+1$ on $B$, where $r+s=h$. At $r=0$ take
 $(\infty,2)$ in space, with indices $(0,h)$ by (ii) and
 the slice lemma. At $r>0$ take $(3,6)$ at $(r-1,s)$,
@@ -7243,27 +7299,33 @@ constituent norms on its own right side are finite.
 \]
 \end{lemma}
 \uses{Definition~\ref{st:fm145-1:fixed-phase} (signed chart data),
-Lemma~\ref{st:fm145-1:critical-embeddings} (numerical constants),
-Theorems~\ref{st:short-null:fixed:charts} and
-\ref{st:short-null:fixed:traces}(2),(3) (face chart and traces),
-Definition~\ref{st:short-null:setting}(2),(3) (measure and norms),
+Theorem~\ref{st:short-null:fixed:charts} (leaf and face charts),
+Definition~\ref{st:short-null:setting}(2),(4) (measure and leaf comparison),
+Lemmas~\ref{st:fm004-1:coordinate-sobolev} and~\ref{st:fm010-1:holder}
+(Euclidean inequality), \ref{st:first-optical:connection-lapse:trace},
+\ref{st:fd145-1:critical-leaf} and~\ref{st:fm135-1:regularized-norm}
+(section estimates and scalar length),
 Lemmas~\ref{st:fd152-2:slice-bounds} and~\ref{st:fd178-1:measures}
 (cap bounds and essential suprema),
+\mathlib{MeasureTheory.lintegral_liminf_le} (Fatou),
 \mathlib{MeasureTheory.lintegral_mono_ae},
 \mathlib{MeasureTheory.lintegral_const} and
 \mathlib{Real.volume_Icc} (time integration).}
 \begin{proof}
-First choose the absolute positive constants $S_{3/2},S_{1/2}$
-of Lemma~\ref{st:fm145-1:critical-embeddings} for the Euclidean
-$C_c^1(\mathbb R^3)$ inequality and the real case of the flat
-$H^{1/2}(\mathbb R^2)$ inequality. These use Lebesgue measure and
-the half norm of Definition~\ref{st:short-null:setting}(3).
-With this choice take $C(K)$ from
-Theorem~\ref{st:short-null:fixed:traces}, uniformly in all other
-data, including the number of entries.
+Set $D=9K^6$ and $C(K)=4D^3$. For the critical leaf estimate
+one may take $S_{3/2}=2$. Indeed for real $G\in C_c^1(\mathbb R^3)$
+apply the coordinate Sobolev lemma to $G^2$ and H\"older on
+Lebesgue space at $(3,3/2)$ to get
+\[
+ \|G\|_3^2\le\prod_{i=1}^3\|2G\partial_iG\|_1^{1/3}
+ \le 2\|G\|_3\|DG\|_{3/2}.
+\]
+All norms are finite by compact support. Cancel $\|G\|_3$ when
+positive, with the zero case immediate.
 
-Use the smooth transported chart $\Psi$ of
-Theorem~\ref{st:short-null:fixed:charts} on $I\times\mathbb R^2$.
+Theorem~\ref{st:short-null:fixed:charts} gives a global leaf
+chart of comparison $D$ with first coordinate $u(\cdot,\omega)$
+and a smooth transported chart $\Psi$ on $I\times\mathbb R^2$.
 Its section metric $\gamma_t$ has positive smooth area density,
 and $d\nu_H=(n\circ\Psi)\sqrt{\det\gamma_t}\,dt\,dy$.
 On $I\times\mathbb R^3$ use the positive continuous density
@@ -7271,19 +7333,32 @@ $\sqrt{\det g_t}$. Apply Lemma~\ref{st:fd152-2:slice-bounds}
 separately to the continuous lengths of $f,df$ at $6,2$
 and $U,dU$ at $2,3/2$, respectively, whenever the indicated
 right side is finite. Thus their time essential bounds hold
-on every slice of $I$, even at the ends. The array gradient
-has squared length $\sum_{\alpha,i}|e_i U_\alpha|^2$ by
-orthonormality. Part (2) of the trace theorem on this very
-face gives the second inequality directly.
-For the first apply the scalar section bound of part (3).
-By monotonicity of nonnegative integration in the transported
-chart and $n\le1$,
+on every slice of $I$, even at the ends.
+For $f$ apply the transverse power estimate on each such leaf
+at rank zero with $m=4$, $p=p'=2$ and comparison $D$.
+The required value exponent $(m-1)p'$ is six. Integrating the
+section estimate against time with $n\le1$ gives
 \[
  \int_H |f|^4\,d\nu_H
  \le C(K)|I|\,\|f\|_{L^\infty_tL^6}^3\|df\|_{L^\infty_tL^2}.
 \]
-Here the inner integrals are Borel by the measures lemma in
-dimension two, and $|I|\le1$ by the interval volume formula.
+For $U$ use the trivial real Euclidean bundle with entrywise
+derivative, whose squared length is $\sum_{\alpha,i}|e_iU_\alpha|^2$.
+Take $h_j=(|U|^2+\delta_j^2)^{1/2}-\delta_j$ with
+$\delta_j=1/(j+1)$. The regularized norm lemma gives
+$0\le h_j\le |U|$ and $|dh_j|\le |dU|$. On each leaf the
+smooth $h_j$ is in $L^2$ with differential in $L^{3/2}$.
+The critical leaf estimate gives
+$\|h_j\|_{L^2(P_t)}\le2D^2\|dU(t)\|_{3/2}$.
+Integrate its square as above and apply Fatou to the Borel
+squares on the face, which converge pointwise to $|U|^2$.
+This yields the stronger estimate
+\[
+ \|U\|_{L^2(H)}\le 2D^2\sqrt{|I|}\,\|dU\|_{L^\infty_tL^{3/2}}.
+\]
+Both integrations use Borel section integrals by the measures
+lemma in dimension two. Now $|I|\le1$ by the interval volume
+formula and $2D^2\le C(K)$.
 Finally apply the same lemma in dimensions two and three
 to $f\circ\Psi$ and $f$, with continuous weights
 $n\circ\Psi,n\in[1/2,1]$ and the two densities above.
@@ -7425,6 +7500,13 @@ Lemma~\ref{st:fm178-1:signed-coarea} (normal contraction);
 Definition~\ref{st:fm145-1:fixed-phase} (bound on the phase gradient).
 \newline\mathlib{abs_real_inner_le_norm} (Euclidean Cauchy--Schwarz).}
 \begin{proof}
+Use the signed formula in the datum's spatial frame. If its
+original frame is $(\widetilde e_i)$, write
+$e_p=\sum_i g(e_p,\widetilde e_i)\widetilde e_i$ pointwise.
+On the common conull set for the three derivatives the finite
+sum passes through both absolutely convergent integrals. The
+same orthogonal change acts on the components of $N$, leaving
+the coefficient family, phases and budget unchanged.
 The smooth spatial field $U^p=\sum_j\Omega^{pj}d_j\psi$
 satisfies on every face
 \[
@@ -7702,13 +7784,17 @@ with $-\Delta B=\operatorname{curl}A$ gives
 \]
 At $m=1$ the commutator is zero. Otherwise apply the spatial
 commutator lemma on each leaf to the smooth $f$, using the
-same restricted frame. All three of its product types have form
+same restricted frame. Its three rows have the form
 \[
  \Big(\prod_{a=1}^b d^{r_a} A\Big)\,d^s f,\qquad
  b=1,2,\quad s\ge1,\quad \sum_a(r_a+1)+(s-1)=m.
 \]
-Indeed for $b=1$ the order sum on the two fields is $m$,
-and for $b=2$ the three orders sum to $m-1$. The slice
+Indeed they give $(r_1,s)=(p+1,q+1),(p,q+2)$ and
+$(r_1,r_2,s)=(p_1,p_2,q+1)$ with $p+q=m-2$ and
+$p_1+p_2=p$. The last factor thus always has $1\le s\le m$.
+At $m=2$ the third row has indices $(1,1,0)$ in the product
+estimate, with no derivative of $G$ above the first in that row.
+The slice
 bound gives each coefficient in $L^\infty_tL^\infty$
 at index $r_a+1\le m$. The time lemma bounds the last factor
 in $L^2_tL^2$ by $C_m\eta D_{s-1}$, since $s\le m$.
@@ -7981,6 +8067,9 @@ makes $X_*$ a separable Banach space, and $A_0:X_*\to E_*$
 is a bounded isomorphism with inverse norm at most
 $\max(1,C_{\rm sel}/c_F)$. The paired smooth compact annular core is
 dense in $X_*$. In fact $X^1\subset X_*$ and $A_0|_{X^1}=Q$.
+With these metrics and weight fixed, the subspace $X_*$, its
+norm and $A_0$ are determined by the two entries of $Q$ on
+the paired smooth compact annular core alone.
 \end{lemma}
 \uses{Lemma~\ref{st:restart:completed-wave:spaces}
 (density, norms and the vector Sobolev estimate),
@@ -7991,10 +8080,14 @@ Theorem~\ref{sc:fourier:homogeneous-completion}(c),(d) (zero derivatives),
 and Remark~\ref{st:homrestart:oriented-atoms:background}(O5)
 (completion and separability).}
 \begin{proof}
-By the spaces lemma $E_0\cap E_*$ is dense in $E_*$ with
-the inherited geometric norm, since it contains the compact
-smooth pairs. Put $L=Q^{-1}$ there, with values in the Banach
-space $\dot X_1$ of the spectral core lemma. The hypotheses give
+Write $D_{\rm cap}=\{(v,w)\in E_*:w\in L^2(dx)\}$, testing
+membership on the same measurable velocity class. This is
+$E_0\cap E_*$ as a linear subspace. Equip it here with the
+restriction of $\|y\|_{*,0}=D_g(y)+\eta_* Z(y)$.
+The spaces lemma gives density in $E_*$ since $D_{\rm cap}$
+contains the compact smooth pairs. Put $L=Q^{-1}$ on this
+subspace, with values in the Banach space $\dot X_1$ of the
+spectral core lemma. The hypotheses give
 \[
  \begin{aligned}
  \|Ly\|_{\dot X_1}&\le(C_{\rm sel}/c_F) D_g(y),\\
@@ -8011,23 +8104,47 @@ $v,w\in\dot H^1$ with
 zero derivative vanish in their $L^6$ realizations. Thus $L$
 is injective even though its estimate uses only $D_g$.
 
-Take $X_*=L(E_*)\subset\dot X_1$ and $A_0=L^{-1}$ on that image.
-The displayed graph formula in the statement defines a norm
-there, since the first summand is already a norm and the second
-is a seminorm. For $h=Ly$, add the identical quantity
-$\eta_*\|dv\|_{L^2(g(0))}$ to both sides of each bound above.
-This gives the claimed inverse bound and forward bound
-$\max(1,c_F C_{\rm sel})$. In particular completeness transfers
-from the graph, without requiring the range to be closed in
-the weaker norm of $\dot X_1$.
-The coordinate graph embeds isometrically by
-$(v,w)\mapsto (D_x^2v,D_xw,\eta_*D_xv)$
-into a finite sum of separable $L^2(dx)$ spaces. The equivalent
-geometric graph and its isomorphic image $X_*$ are separable.
+For a concrete complete realization put
+\[
+ \begin{aligned}
+ \mathcal J(v,w)&=(L(v,w),v)\in\dot X_1\times\dot H^1(dx),\\
+ \|(h,v)\|_{\rm pair}&=\|\lambda h\|_2+
+                         \eta_*\|dv\|_{L^2(g(0))}.
+ \end{aligned}
+\]
+The second summand uses a positive weight and the cap gradient,
+equivalent to the coordinate gradient by the spaces lemma.
+The spectral factor is isometric to $X^0$ by multiplication by
+$\lambda$, and the position factor in its coordinate norm embeds
+isometrically into $L^2(dx;\mathbb C^3)$ by its gradient.
+Thus this product is second countable by (O5) and the finite
+product and subspace topologies. The two estimates for $L$ give
+\[
+ \begin{aligned}
+ \|\mathcal J y\|_{\rm pair}
+   &\le\max(1,C_{\rm sel}/c_F)\|y\|_{*,0},\\
+ \|y\|_{*,0}
+   &\le\max(1,c_F C_{\rm sel})\|\mathcal J y\|_{\rm pair}.
+ \end{aligned}
+\]
+If $\mathcal J y_i$ converges in the product, the second inequality
+makes $y_i$ Cauchy in the complete cap space. With limit $y$,
+the first inequality identifies the product limit as $\mathcal J y$.
+The same argument for a Cauchy sequence proves completeness of
+this closed subspace, which is separable by second countability.
 
-By the original bijection, $L(E_0\cap E_*)=X^1$ and
+Projection onto the first coordinate is injective on the subspace
+by injectivity of $L$. Its image is $X_*=L(E_*)$. Transport the
+pair norm to this image and put $A_0(Ly)=y$. This is precisely
+the norm in the statement, and $A_0 L y=y$ on $E_*$ and
+$L A_0 h=h$ on $X_*$. The two estimates give the asserted
+inverse bound and the forward bound $\max(1,c_F C_{\rm sel})$.
+Only the subspace of pairs was shown closed. The projection
+$X_*\hookrightarrow\dot X_1$ is contractive in the stated norms.
+
+By the original bijection, $L(D_{\rm cap})=X^1$ and
 $A_0|_{X^1}=Q$. This image is dense in $X_*$ since $L$ is
-continuous in the graph norms and $E_0\cap E_*$ is dense in
+continuous in the graph norms and $D_{\rm cap}$ is dense in
 $E_*$. For $h\in X^1$ the first bound on $Q$ gives
 \[
  \|h\|_{X_*}\le\|\lambda h\|_2+
@@ -8035,6 +8152,22 @@ $E_*$. For $h\in X^1$ the first bound on $Q$ gives
 \]
 Thus the approximants of Lemma~\ref{st:operator-b:spectral-core}(b)
 converge in $X_*$ and the paired smooth annular core is dense.
+Equivalently, writing $\pi_1(v,w)=v$, the closure of
+$\{(h,\pi_1Qh):h\in\mathcal D\}$ in the pair norm is
+$\mathcal J(E_*)$, where $\mathcal D$ is that core.
+
+For uniqueness let $(X_*',A_0')$ satisfy the same conclusions
+with the same core values. Its map
+$h\mapsto(h,\pi_1 A_0'h)$ into the same product is an isometry
+by the norm formula. Its image is closed by completeness and
+equals the closure of the image of $\mathcal D$ by density.
+It is therefore exactly $\mathcal J(E_*)$. Projecting to the
+first factor gives $X_*'=X_*$ as sets of spectral classes.
+Injectivity of this projection on the graph identifies the
+positions, hence the graph norms. The two bounded maps to
+$E_*$ agree in both entries on the dense core. Applying them
+to one sequence of core approximants for each input gives
+$A_0'=A_0$, including the velocities.
 \end{proof}
 
 \begin{definition}[Input for the retained reference budgets]
@@ -8554,7 +8687,8 @@ the short wave theorem.
 \uses{Definition~\ref{st:universal-order:setting}(2) (full arrays),
 Definitions~\ref{st:fd179-1:prefix}, \ref{st:fm177-1:cap-setting}
 and \ref{st:fm161-2:short-data} (common chart, fields and norms);
-Theorem~\ref{st:a25-short-atoms:wave} (families and bounds);
+Theorem~\ref{st:a25-short-atoms:wave} (families and bounds)
+and Lemma~\ref{st:fd161-2:cap-series} (restriction of the coefficients);
 Lemma~\ref{st:fd178-1:measures}, Proposition~\ref{sc:coarea:volume}(ii)
 and Lemma~\ref{st:fm010-1:holder} (slice norms and time integration),
 \mathlib{Real.volume_Icc} (time mass);
@@ -8562,33 +8696,28 @@ Proposition~\ref{st:a25-cap-data:scalar} (real left cap data);
 Lemma~\ref{st:fd179-1:entries} (finite component comparisons);
 Definition~\ref{st:fm178-1:signed-data} (radial convention).}
 \begin{proof}
-For each smooth real scalar entry apply
-Theorem~\ref{st:a25-short-atoms:wave} to the given path and
-source on each positive-length cut. This gives the actual
-classical face derivatives, the graph identity and the signed
-data. Use the same Borel-time version of the corrected source
-for both components of the cap inverse at every birth.
-Changing this version affects at most a null set of labels,
-hence leaves the budgets unchanged. The theorem supplies
-the paired traces a.e.\ in birth time. Both its source bounds
-use the indicated $C_{\rm wave}$.
+Apply Theorem~\ref{st:a25-short-atoms:wave} to each given path
+and source on every positive cut, obtaining the classical face
+derivatives, graph identity, signed data and a.e.\ paired birth
+traces. Both signs at a birth use one Borel-time version of the
+corrected source. Changing it alters only a null set of labels,
+preserving budgets. Both source estimates use $C_{\rm wave}$.
 For $j=0$ the left graph sum is at most $48 C_{\rm l}\eta$
 by the cap hypothesis and $\eta_*\le1$. The sum of the source norms
 is at most $\sqrt{48}J_0\le\sqrt{48}C_{\rm l}\eta^2$ by the
-entry lemma. For $j\ge1$ apply Proposition~\ref{st:a25-cap-data:scalar}
-at $a$ to the given cap data, with $D_0(a)\le C_{\rm l}\eta$.
-Use its estimates for the eighteen independent entries per word.
-The assumed path is already the actual pair in the coordinate graph
-on every slice. Its weak derivatives coincide with the smooth ones
-on compact tests by integration by parts. Hence these geometric
-norms are those of the given graph classes, including one-sided
-data at $a=0$. In the geometric norm retain the intrinsic Hessian and velocity differential
-and use $\eta_*\le1$ for the position differential. Passing to
-full arrays costs $\sqrt2$ and summing the scalar norms costs at
-most $\sqrt{48}$ by Lemma~\ref{st:fd179-1:entries}, giving
-$C_j D_j(a)$ for the left graph sum.
-The finite Bochner source norms give finite $J_j$ by finite
-addition over entries and words. For each word the slice function $t\mapsto\|dF_W(t)\|_{2,t}$
+entry lemma. For $j\ge1$ take the constant $C_j^{\rm cap}\ge1$
+of Proposition~\ref{st:a25-cap-data:scalar} with $C_0=C_{\rm l}$
+and apply it at $a$. Integration by parts on compact tests
+identifies each graph derivative with its smooth representative,
+including the one-sided cap data. In each word the intrinsic
+Hessian and the two differentials gain a factor $\sqrt2$ from
+independent to full entries, since the lowered arrays are skew.
+Summing the $48$ individual norms costs at most $\sqrt{48}$
+by Lemma~\ref{st:fd179-1:entries}. Thus $\eta_*\le1$ gives
+a left graph sum at most $\sqrt{96} C_j^{\rm cap}D_j(a)$.
+
+The assumed Bochner memberships give finite $J_j$ by norm
+equivalence and finite addition. For each word $t\mapsto\|dF_W(t)\|_{2,t}$
 is Borel by the measures lemma with $d=3$, $w=n$ and the
 continuous positive volume density $\rho=\sqrt{\det g}$ of
 Proposition~\ref{sc:coarea:volume}(ii). The array is smooth
@@ -8601,6 +8730,14 @@ gives the asserted bound on summing over words. A time endpoint
 is null, which gives additivity and the singleton convention.
 The integral uses the actual smooth source on every cut,
 independent of the choice of versions of the corrected source.
+In particular, on $[c,d]\subseteq[a,b]$ of positive length the
+cap-series lemma gives, for the same entry, initial coefficient
+$h_{\rm in}+\int_{[a,c)}h_s\,ds$ at $c$ and the restriction
+of $h_s$ for almost every later birth in $[c,d]$. The coefficient
+cost cannot increase, by the triangle inequality for that sum.
+Only the growth of $\mathscr L_j$ uses additivity. Neither the
+cost of the new initial coefficient nor a bulk $L^2$ norm is
+asserted to be additive in the cut.
 
 At positive order use the integrated source estimate of
 Theorem~\ref{st:a25-short-atoms:wave}. On almost every slice
@@ -8609,15 +8746,18 @@ $\sum_l\|d(F_W)_l(t)\|_{2,t}\le\sqrt{48}\|dF_W(t)\|_{2,t}$.
 Thus the total integrated source cost is at most
 $\sqrt{48}\mathscr L_j(I)$. At order zero use the theorem's
 $\sqrt{b-a}$ bound with the bulk source norms above.
-Sum the wave bounds; Lemma~\ref{st:fd179-1:entries} converts
+Sum the wave bounds. Lemma~\ref{st:fd179-1:entries} converts
 the scalar energies and mixed norms into the full-array norms
 with the same fixed faces. The faces $u_\sigma=h$ have wave labels $-\sigma u_\sigma=-\sigma h$
 on the same cut with the same generator, screen and $n\,dt\,dA_t$.
 Empty sections and singleton restrictions contribute zero. Finally $d(d_WB)$ lists
 the words with first letter chosen by $d$.
 The coefficient integrals add by the definition of $P_j$.
-For the order-zero conclusion use $\sqrt{b-a}\le1$ and
-$\eta^2\le\eta$ in the resulting source term.
+Using $\sqrt{b-a}\le1$ and $\eta^2\le\eta$ gives the choices
+\[
+ C_{\rm at}=(48+\sqrt{48})C_{\rm l}C_{\rm wave},\qquad
+ C_{{\rm at},j}=\sqrt{96}\, C_j^{\rm cap} C_{\rm wave}\quad(j\ge1).
+\]
 \end{proof}
 
 \begin{definition}[Data and estimates on a recovery interval]
@@ -8628,10 +8768,11 @@ Definition~\ref{st:fm177-1:cap-setting} at the same size $\eta$.
 Keep the same product, normalized $B$, frame and both phases
 of Definition~\ref{st:fm145-1:fixed-phase} at $K_{\rm ph}=2$.
 Take every level of both signs. Use the full arrays, faces and
-norms of Definition~\ref{st:universal-order:setting}(2), and
+norms of Definition~\ref{st:universal-order:setting}(2), without
+assuming (LB4) of item (1). Use
 $q,v,w,V_j(v),X_j,Y_j,\mathscr G_j$ of
 Definition~\ref{st:fd179-1:low}.
-For each $j\ge1$ assume finite $N_j,J_j$ on $[0,S]$ and
+For each $j\ge1$ assume finite $N_j$ on $[0,S]$ and
 $D_j(t)$ finite on each cap. On each leaf require $v\in L^6(dx)$
 with $dv\in L^2(dx)$.
 
@@ -8648,10 +8789,18 @@ the latter indexed by $j\ge1$. The wave estimates used here are
  &\le C_{{\rm at},j}(D_j+\mathscr L_j(I))\qquad (j\ge1).
  \end{aligned}
 \]
-Here $\mathscr L_j$ is a nonnegative finite function of closed
-cuts, additive on adjacent cuts, zero on singletons and bounded
-by $\sqrt{2(b-a)}J_j(I)$. No identification of families on
-different cuts is required. At order $m$ the fixed numerical
+Here $\mathscr L_j$ is a finite nonnegative real function of
+closed cuts, additive on adjacent cuts and zero on singletons.
+On positive-length cuts require
+\[
+ \operatorname{ofReal}(\mathscr L_j(I))
+ \le \operatorname{ofReal}\bigl(\sqrt{2(b-a)}\bigr) J_j(I)
+ \qquad\text{in }[0,\infty].
+\]
+The wave bound uses the finite $\mathscr L_j(I)$ directly.
+The quantitative argument can therefore start before establishing
+finiteness of $J_j(I)$. No identification of families on different
+cuts is required. At order $m$ the fixed numerical
 bounds include only $C_{\rm at}$ and $C_{{\rm at},j}$ through
 $m$ in addition to the cap, phase and low constants.
 For $j\ge1$ and $C_j\ge1$,
@@ -8795,9 +8944,23 @@ $N_m,D_m(a)$ and $v,dv$ in $L^6(dx),L^2(dx)$ on each leaf.
 For $1\le j<m$ take $N_j$ from the first lower inequality and
 $\|d^{j+1}A_0\|_{\infty,2\cap3}+V_j(v)$ from $X_j+V_j(v)$
 in the second, both on this cut. Thus the recovery lemma
-applies, with no lower tests when $m=1$. The wave and recovery bounds give $\mathcal E_m+S_m+P_m+N_m$ by $C Q_m$, and
-$X_m+Y_m+V_m+V_m(v)$ by $C\eta Q_m$.
-Here $C$ may increase by sums or products of fixed constants.
+applies, with no lower tests when $m=1$. Put
+\[
+ K_A=C_{{\rm at},m},\quad K_N=C_{\rm sp}(1+K_A),\quad
+ K_X=C'_m(1+K_N).
+\]
+Since $D_m\le Q_m$, the wave bound and the two recovery bounds
+give successively
+\[
+ \begin{aligned}
+ \mathcal E_m+S_m+P_m&\le K_A Q_m,\\
+ N_m&\le K_N Q_m,\\
+ X_m+Y_m+V_m+V_m(v)&\le K_X\eta Q_m .
+ \end{aligned}
+\]
+Throughout this proof $X_j,Y_j$ denote the remainder norms of
+Definition~\ref{st:fd179-1:low}. The auxiliary sums denoted by
+these letters in the forcing datum are local to its estimates.
 
 For Definition~\ref{st:fd178-1:datum} take $\Lambda=2$,
 $K=K_{\rm ph}$, the original signed phases, and all their levels
@@ -8810,20 +8973,29 @@ corresponding row sign, and multiply its joint radial
 representative by that same sign. The radial maps are linear,
 and the sign is constant of modulus one. Thus absolute convergence
 and the bulk identities hold for the raised derivatives with
-unchanged budgets and full lengths. The required finite
-top quantities follow from the interval datum and the estimates
-above. In particular $N_m,J_m$ are finite by restriction
-from the full interval and $V_m$ by recovery.
+unchanged budgets and full lengths. The five finiteness tests are
+now available. The cap data give $D_m(a)$, restriction from
+$[0,S]$ gives $N_m$, the wave bound gives $\mathcal E_m,P_m$
+and recovery gives $V_m$. In particular these tests use neither
+$J_m$ nor the upper bound on $\mathscr L_m$ in terms of $J_m$.
 
 For (i) use (c), including the scalar cap Hessian inequality.
-In (ii) take $L$ at least $10(C_{\rm l}+C_{\rm at}+1)$.
-Here $dE_0$ in $L^\infty_t(L^2\cap L^3)$ is the low
-field (b) itself. Restriction leaves its $C_{\rm l}\eta^2$
-bound unchanged. For (iii) put $L_j=C_j$.
-Use (a),(b), $\eta^2\le\eta$, and the order-zero energy and
-budget. The continuous length $|a|$ obeys the slice essential
-bound pointwise by full support, giving the bulk bound.
-For (iii) retain $N_j+\mathcal E_j+P_j$ from the first
+Set $L=10(C_{\rm l}+C_{\rm at}+1)$. The four left sides of (ii)
+are bounded respectively by
+\[
+ (2C_{\rm l}+C_{\rm at})\eta,\qquad
+ 5C_{\rm l}\eta,\qquad 5C_{\rm l}\eta,\qquad 3C_{\rm l}\eta^2 .
+\]
+Indeed (a),(b) give $D_0(a)$ and $N_0$, and the cut supplies the
+order-zero energy and budget. Each of the next ten summands
+is bounded by $C_{\rm l}\eta$ since $\eta^2\le\eta$. The continuous
+length $|a|$ obeys its slice essential bound pointwise by full
+support, giving the bulk bound. In the last row the two time
+suprema for $dE_0$ and $d^2E_0$ cost $C_{\rm l}\eta^2$ each,
+using their common slice bound in (b) separately. Use (b) again for
+$K_0+J_0+\|G\|_{2,6}$, since $J_0=\|dG\|_{L^2(dV)}$.
+Restriction can only decrease each mixed norm.
+For (iii) put $L_j=C_j$. Retain $N_j+\mathcal E_j+P_j$ from the first
 lower inequality and $V_j+\mathscr G_j$ from the second.
 The array lengths in these norms are unchanged by raising the
 row index. The forcing datum requires neither a curvature flux
@@ -8835,14 +9007,20 @@ for $1\le j<m$.
 In particular the full $L^2\cap L^3$ norm of $dE_j$ in (iv)
 is a summand of $X_j$, with the sum taken inside the time
 supremum. This uses the same $dE_j$ for the slice estimate and
-the positive-order products. The top forcing proposition now
-gives
+the positive-order products. Take $K_F\ge1$ bounding the constant
+in the top forcing proposition at these choices. It gives
 \[
- J_m+\mathscr G_m\le C\eta
-   (\mathcal E_m+N_m+V_m+P_m+D_m)\le C'\eta Q_m ,
+ \begin{aligned}
+ J_m+\mathscr G_m
+ &\le K_F\eta(\mathcal E_m+N_m+V_m+P_m+D_m)\\
+ &\le K_F(1+K_A+K_N+K_X)\eta Q_m ,
+ \end{aligned}
 \]
-using $D_m\le Q_m$ and $\eta\le1$. Take $A_m$ to dominate
-this constant and both preceding bounds.
+using $D_m\le Q_m$ and $\eta\le1$. In particular $J_m$ and
+$\mathscr G_m$ on this cut are finite. Take
+$A_m=\max\{1,K_A+K_N,K_X,K_F(1+K_A+K_N+K_X)\}$.
+All four inputs to this maximum are independent of the cut,
+its chosen families and the values of the norms being estimated.
 \end{proof}
 
 \begin{lemma}[Closure with the left cap fixed]
@@ -8863,17 +9041,29 @@ Proposition~\ref{st:a25-cap-data:restart} (geometric cap bound),
 \begin{proof}
 Fix $A_m\ge1$ of the forcing lemma at the given lower constants.
 Fix $p=\lceil\max(1,8A_m^2 e_0^2)\rceil_{\mathbb N}$.
-Then $p\ge\max(1,8A_m^2 e_0^2)$ by \mathlib{Nat.le_ceil}. For $0\le i\le p$ put
+Then $p\ge\max(1,8A_m^2 e_0^2)$ by \mathlib{Nat.le_ceil}.
+Use the real image of $p$ in quotients. In particular
+\[
+ \left(\sqrt{2/p}\,A_m\eta\right)^2
+ \le 2 A_m^2 e_0^2/p\le 1/4 .
+\]
+For $0\le i\le p$ put
 $t_i=a+i(b-a)/p$ and
 \[
  Q_i=D_m(a)+\mathscr L_m([a,t_i]).
 \]
 Here the subscript $i$ numbers times, and the derivative order
-stays $m$. In particular $Q_0=D_m(a)$. The $Q_i$ are finite by the cap condition and the
-additive majorant. Only the norms $J_m$ of the actual
-$dF_W$ must restrict between these cuts. For $i<p$ apply the forcing lemma on $[a,t_{i+1}]$,
-which has positive length. Its lower bounds hold on that very
-cut with the same constants and the sizes at $a$. By additivity,
+stays $m$. In particular $Q_0=D_m(a)$. The $Q_i$ are finite by
+the cap condition and the additive majorant. For each word $W$
+the actual $dF_W$ is one smooth field on the full product.
+On nested cuts its squared bulk integrals are ordered by inclusion.
+Taking square roots and adding over $W$ gives monotonicity of
+the extended $J_m$. For $i<p$ apply the forcing lemma on
+$[a,t_{i+1}]$, which has positive length. Its lower bounds hold
+on that very cut with the same constants and the sizes at $a$.
+It gives $J_m([a,t_{i+1}])\le A_m\eta Q_{i+1}<\infty$.
+Thus $J_m([t_i,t_{i+1}])$ is also finite. Read both norms and
+the majorant inequality as real comparisons. By additivity,
 the integrated source bound and restriction of the bulk $L^2$
 norm of each actual $dF_W$,
 \[
@@ -9012,15 +9202,31 @@ Theorem~\ref{st:a25-short-atoms:wave} (signed identities)
 and Lemma~\ref{st:fd161-2:correction} (linearity).}
 \begin{proof}
 Take $\rho_{\rm s},C_{\rm s}$ from Lemma~\ref{st:fd179-1:leaf}
-and put $C_{\rm l}=\max(C_{\rm g},C_{\rm s})$. Fix the
-order-zero constant of Lemma~\ref{st:fd179-1:atoms} at this
-$C_{\rm l}$, the cap bounds of Lemma~\ref{st:fd179-1:domains}
-and the given $C_{\rm wave}$. Hence the temporal inverse
-threshold of Lemma~\ref{st:fd179-1:recovery} is fixed before
-the order. Let $\rho$ be its minimum with $1/64,\rho_{\rm s}$.
+and put $C_{\rm l}=\max(C_{\rm g},C_{\rm s})$. Fix the temporal
+inverse threshold $\rho_{\rm t}$ of Lemma~\ref{st:fd179-1:recovery}
+at $C_{\rm l}$ and set
+\[
+ \eta_0=e_0=\rho=\min(1/64,\rho_{\rm s},\rho_{\rm t}).
+\]
+At this $C_{\rm l}$, the cap bounds of Lemma~\ref{st:fd179-1:domains}
+and the given $C_{\rm wave}$, fix the constants $C_{\rm at}$
+and $C_{{\rm at},j}$ of Lemma~\ref{st:fd179-1:atoms}.
+The following recursion uses only these numerical choices.
+Once $C_1,\ldots,C_{m-1}$ are fixed, take a witness $C_m^\circ\ge1$
+from Lemma~\ref{st:fd179-1:partition} at this finite tuple and
+$e_0$. Its implication is uniform over all interval data and
+all positive-length cuts. Set
+\[
+ C_1=(1+9C_S^2)C_1^\circ+2,\qquad C_m=C_m^\circ+2\quad(m>1)
+\]
+with the common cap Sobolev constant $C_S=C_{\rm l}$.
+This defines a sequence by recursion on finite tuples starting
+with the empty tuple. Its construction uses no datum or bound on
+a higher norm. No infimum of positive order-dependent tolerances
+is taken. Set $C=\max(C_1,2C_{\rm l}+C_{\rm at})$.
 
 At $\eta\le\rho$ use (a),(b) of field (1) and the leaf
-lemma for (c). Include $C_{\rm l}$ in $C$. Apply
+lemma for (c). Apply
 Lemma~\ref{st:fd179-1:domains} at the chart weight
 $\eta_*$ to obtain the cap data at all orders, the
 leaf domains of $v$, the finite slice and bulk norms and the real graph and
@@ -9032,6 +9238,12 @@ Lemma~\ref{st:connection:entries}(b) in the adapted frame.
 This size is finite by the
 domain lemma at positive orders and (a) at zero, and is
 nondecreasing in $j$ by Definition~\ref{st:zp-s001:initial-size}.
+In particular, for a positive-order word $W$ the domain lemma
+puts the actual $F_W=\square(d_WB)$ in the coordinate source
+space by the qualitative paths alone. In particular $J_{|W|}$
+is finite on $[0,S]$ before estimating its size uniformly over
+the products. These facts supply the integrability required to
+construct the wave representation.
 Keep the single graph and short datum of (2) with the same
 $C_U,C_I',\alpha$ in both tests. Lemma~\ref{st:fd160-1:restrict-chart}
 applied to its full chart gives the chart on each positive-length
@@ -9051,7 +9263,7 @@ $\sqrt{2(b-a)}J_j(I)$ with the factor two from $n\ge1/2$.
 Use the wave inequalities with $C_{\rm at},C_{{\rm at},j}$ of
 the lemma, dropping only $S_0$ in the interval hypothesis.
 These constants are uniform in the cut and product.
-The finite $N_j,J_j$ on $[0,S]$, cap sizes and leaf $L^6(dx)$
+The finite $N_j$ on $[0,S]$, cap sizes and leaf $L^6(dx)$
 and gradient $L^2(dx)$ memberships of $v$ follow from the
 domain lemma. Use the two fixed phases of field (1) at
 $K_{\rm ph}=2$ with their actual generators and measures.
@@ -9064,21 +9276,30 @@ one by that sign. Then the initial coefficient and every birth
 coefficient acquire exactly the same sign, since
 $G(s)\mapsto\mathscr C(s)^{-1}(0,-n(s)G(s))$ is linear.
 This preserves all norms and budgets.
-Thus Definition~\ref{st:fd179-1:interval} holds with fixed numerical
-bounds. Finiteness of the mixed $S_j$ on each cut follows
-from the atom bound at that order.
-Its order-zero conclusions follow from the low fields
-(a),(b) and the atom lemma, including the pointwise splitting.
+For each order and each positive-length cut fix the families
+just obtained, including any prescribed versions in the statement.
+This is a choice indexed by words, entries and two real endpoints.
+The integrals in labels and angles are taken at fixed endpoints.
+No measurability in the choice of cut is needed. In particular
+$P_j(I)$ in the wave bound and in the forcing bound is computed
+from the same tuple on $I$, whereas $\mathscr L_j$ is independent
+of these choices. Thus Definition~\ref{st:fd179-1:interval} holds
+with fixed numerical bounds. Finiteness of the mixed $S_j$ on
+each cut follows from the atom bound at that order.
+At order zero the atom lemma bounds $\mathcal E_0+S_0+P_0$
+by $C_{\rm at}\eta$. Fields (a),(b) bound $N_0$ and
+$\sup_{s\in I}D_0(s)$ by $C_{\rm l}\eta$ each and give the
+source bounds and the pointwise splitting.
 
-Set $\eta_0=\rho$ and $e_0=\eta_0$. Induct on $m\ge1$ with
+Induct on $m\ge1$ with
 the two estimates of Definition~\ref{st:fd179-1:interval} on
 \emph{every} positive-length cut as induction hypothesis at
 each $1\le j<m$. This list is empty for $m=1$. Apply
 Lemma~\ref{st:fd179-1:partition} with the corresponding constants
 and this same $e_0$. Its smallness test holds by the choice of
 $\rho$, independently of $m$. Its conclusions give the two
-estimates at $m$ on every such cut. In the second estimate retain
-respectively
+estimates at $m$ with $C_m^\circ\le C_m$ on every such cut.
+In the second estimate retain respectively
 \[
  J_m+\mathscr G_m+V_m+V_m(v)
  \quad\text{and}\quad X_m+Y_m .
@@ -9089,7 +9310,8 @@ Since $D_m(a)\ge\eta$,
  M_m=\eta(N_m+D_m(a))+\eta^2\le\eta N_m+2\eta D_m(a),
  \qquad P_m(\Sigma_s)=D_m(s)-\eta\le D_m(s).
 \]
-Choose $C_m$ to include these bounds before proceeding to $m+1$.
+The first estimate gives $N_m\le C_m^\circ D_m(a)$, so the extra
+two in $C_m$ cover the bound on $M_m$.
 At order one on $[0,S]$ the first inequality directly
 bounds the full coefficient sum $P_1$ and the supremum of
 $\|\mathbf R\|_2$ through $N_1$. For a component
@@ -9106,7 +9328,8 @@ $L^6$ bounds. This gives
 \]
 In this frame $|k|$ is at most three times the largest component.
 Thus $\|k\|_\infty\le9 C_S^2 N_1$ including both caps.
-Include the order-one constants in $C$ and $C_1$.
+The bound on the sum of the curvature and second-form norms
+is therefore $(1+9C_S^2)C_1^\circ D_1(0)$, as required.
 
 Finally each family is exactly the one from
 the short wave theorem, with its given cap pair and normalized

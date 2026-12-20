@@ -66,6 +66,7 @@ Thus $|P|_{\rm op}\le4/3$, giving the first inequality from
 $P^ThP$. For the second,
 $P-I=-P Dv$ and
 $\hat h\circ Y-I=P^T(h-I)P+(P^T-I)P+(P-I)$.
+The chain rule gives $P=D(Y^{-1})\circ Y$, so $P$ is smooth.
 Differentiating $PJ=I$ once and then twice gives
 \[
  \begin{aligned}
@@ -272,8 +273,8 @@ Lemmas~\ref{st:weighted:complete}, \ref{st:fm005-1:cutoffs},
 and~\ref{st:fd005-1:metric-gradients} (weighted norms),
 Definition~\ref{st:weighted-elliptic-a:norms} and
 Theorem~\ref{sc:weighted-elliptic:euclidean} (flat inverse),
-Lemmas~\ref{sc:operator:neumann}, \ref{st:fd154-1:harmonic}
-(inversion and scalar uniqueness),
+Lemma~\ref{sc:operator:neumann} (inversion),
+Theorem~\ref{sc:fourier:sobolev-three}(c) (energy tests),
 \ref{st:fm005-1:weak-calculus}, \ref{st:fm005-1:classical-weak}
 and~\ref{st:fm205-1:cutoffs} (localization),
 \ref{st:elliptic:potential-window:gradient} (integer orders),
@@ -303,8 +304,9 @@ in the central weighted space. Indeed
 \]
 by the three-term sum and the ordered comparison. Thus the real
 flat inverse and the bound of the multi-index norm by the ordered
-norm make $\mathcal T$ linear with norm at most
-$C=\max(1,\sqrt6\, C_{-1/2})$.
+norm make $\mathcal T$ linear with norm at most $7\sqrt6$.
+Here the scalar inverse estimate applies to each of the three
+components, after which we add squares. Use $C=18\ge7\sqrt6$.
 
 Choose $\tau>0$ with $CP\tau\le1/2$ and
 $2\sqrt3 MC\tau\le1/4$. For $p=q-I$ we then have
@@ -326,14 +328,24 @@ and the real scalars
  \partial_i U_j-\partial_j U_i,\qquad
  \operatorname{div}(U+Z)
 \]
-belong to $L^2(\mathbb R^3)$ since first derivatives in $A$
-are unweighted. Both have zero distributional Laplacian.
+belong to $H^1(\mathbb R^3)$ since first derivatives in $A$
+are unweighted and $w\ge1$ on the second derivatives.
+Both have zero distributional Laplacian.
 Indeed, moving derivatives to compact smooth tests allows all
 partial derivatives to commute. In the first case this subtracts
 the same two mixed partials of $\operatorname{div}Z$, and in
 the second it gives $-\Delta\operatorname{div}Z+
-\Delta\operatorname{div}Z$. The $L^2$ harmonic uniqueness lemma
-gives zero for each scalar. Thus $U$ is curl-free and
+\Delta\operatorname{div}Z$. For each of these real scalars $f$,
+the weak gradient identity gives
+\[
+ \int Df\cdot D\varphi=-\int f\Delta\varphi=0
+ \qquad(\varphi\in C^\infty_c(\mathbb R^3;\mathbb R)).
+\]
+Since $w^{-1}f\in L^2$, Theorem~\ref{sc:fourier:sobolev-three}(c)
+gives such tests with gradients tending to $Df$ in $L^2$.
+Cauchy--Schwarz gives $\|Df\|_2^2=0$ on taking the limit,
+so $\|f\|_6\le S_3\|Df\|_2=0$ by the same theorem.
+Thus $U$ is curl-free and
 $\operatorname{div}(q(e+U))=0$, since the constant $e$ has zero
 divergence.
 
@@ -796,7 +808,10 @@ positive radius in $U$ on which the strict inequality holds. Its measure is $4\p
 radius $r>0$ by \mathlib{EuclideanSpace.volume_ball_fin_three}
 on $\mathbb R^3=\operatorname{EuclideanSpace}(\mathbb R,\mathrm{Fin}\,3)$.
 Thus the bound holds pointwise. Apply this to $D^ju$.
-The inequalities $|u_i|\le |u|\le\sum_i |u_i|$ and the scalar
+Use orthonormal coordinates in $V$. In particular a matrix
+field in the full nine-entry norm uses $V=\mathbb R^{3\times3}$
+even when its values are symmetric. The inequalities
+$|u_i|\le |u|\le\sum_i |u_i|$ and the scalar
 $L^p$ triangle inequality give the component comparisons,
 also when a size is infinite. At order
 $j$ the sum of squares over multi-indices takes one term from each
@@ -940,6 +955,8 @@ Lemmas~\ref{st:fd204-1:exterior-cutoff} (cutoff derivatives),
 \ref{st:fm020-1:calculus-bridges}(1) (real time derivative),
 Lemmas~\ref{st:xb-019:local-integration-by-parts} and
 \ref{st:xb-008:mean-value} (spatial and time estimates),
+\mathlib{HasDerivAt.log}, \mathlib{Real.exp_le_exp},
+\mathlib{Real.exp_add} and \mathlib{Real.exp_log} (positive energy),
 Remark~\ref{st:mixed-coordinates:fixed-restart:background}(1)--(4)
 (monotone convergence, products, differentiation and compact sets).}
 \begin{proof}
@@ -1041,11 +1058,13 @@ most $2C\sqrt Y Z$. Together the bounds imply
 with a fixed $C_*>0$ also depending on $B$, independent of $d,L,P$.
 
 \emph{3. Uniform time bound and exhaustion.}
-Take an integer $N>2b_*C_*$ and divide $[0,d]$ into $N$ equal
-pieces. On a piece starting at $s_0$ let $Q$ be the maximum
-of $1+E$. The mean-value bound gives
-$Q\le 1+E(s_0)+(d/N)C_* Q$, so $Q\le2(1+E(s_0))$.
-Iteration yields $1+E(d)\le 2^N(1+E(0))$ for every $0<d<b$.
+Since $E\ge0$, the function $\log(1+E)$ is continuous on
+$[0,d]$ with interior derivative $E'/(1+E)$ of modulus at
+most $C_*$. The mean-value bound on this interval followed
+by exponentiation gives, for every $0<d<b$,
+\[
+ 1+E(d)\le \exp(C_* b_*)\,(1+E(0)).
+\]
 Define the Euclidean array
 \[
  W=(U,wK,wH).
@@ -1054,10 +1073,14 @@ Its squared $L^2$ norm controls one quarter of the sum
 of the squared weighted norms, and is bounded by twice that sum.
 Indeed $H=D^2g/2$ and an ordered pair counts each mixed partial
 twice. Smooth partials represent all the weak derivatives.
-Since $Y=\|\zeta W\|_2^2$, $E(0)$ is bounded independently of
-$L,P$ by the initial norms. Thus there are constants $C_1,C_2$
-with $E(t)\le C_1$, $|E(t)-E(s)|\le C_2|t-s|$ for all
-$s,t\in[0,b)$ by the preceding derivative bound and mean value.
+Write $A_0$ for the sum of the two squared initial weighted
+norms on $E_R$. Since $Y=\|\zeta W\|_2^2$ with $0\le\zeta\le1$,
+$E(0)\le2\Lambda^3 A_0$ independently of $L,P$. Put
+\[
+ C_1=\exp(C_* b_*)\,(1+2\Lambda^3 A_0),\qquad C_2=C_* C_1 .
+\]
+Then $1+E(t)\le C_1$, and the derivative bound on $E$
+and mean value give $|E(t)-E(s)|\le C_2|t-s|$ on $[0,b)$.
 When the terminal fields are given, for each fixed $L,P$ the
 integrand extends continuously through $b$ on the compact
 annulus. This uses only $g,k$ and spatial derivatives there,
@@ -1231,14 +1254,28 @@ to the original smaller domains of $\mathcal A$. Its bound
 for $Dg_s,k_s,dn_s$ in $H^q(\mathcal A)$ is nondecreasing
 in the real inputs. Use $b_*,\bar\kappa,m_0+b_*\bar A_0+\bar A_{q+3}$ in place
 of $d,K_\infty,Q_{q+3}$, keeping $c,S_0$, the chart count
-and the finite base $H^{q+2}$ norm of $Dg_0$ fixed. The same
-bound holds at each $s<b$ by taking $d=(s+b)/2$. The images
-$B_1,E_2$ of the smaller domains cover in the sense of (A3).
-They have comparison $ce^{2b_*\bar\kappa}$ by (F4). The smooth-array
-estimate on those images at order $m$ applied to $Dg_s,k_s,dn_s$
-with $q=m+2$ gives pointwise bounds at every order. Thus the
-restrictions to the smaller domains give the finite cover
-in the conclusion.
+and the finite base $H^{q+2}$ norm of $Dg_0$ fixed. Denote the
+resulting bound by $U_q$. For any member and $s<b$ choose
+$d=(s+b)/2$ in that member. Thus, for each smaller chart of
+the initial system and each such $s$,
+\[
+ \|Dg_s\|_{H^q}+\|k_s\|_{H^q}+\|dn_s\|_{H^q}\le U_q
+\]
+on its image $B_1$ or $E_2$ in the derivative sum convention.
+These same domains cover the labels by (A3), and have comparison
+$L=ce^{2b_*\bar\kappa}$ by (F4) and the metric comparison.
+In particular $|g_s|\le3L$ since each matrix entry has
+absolute value at most $L$ by Cauchy--Schwarz for $g_s$.
+For each array $F=Dg_s,k_s,dn_s$ the smooth-array estimate on
+these images at order $m$ gives
+\[
+ |D^mF|\le 3^{m/2} C U_{m+2}.
+\]
+Indeed each ordered word selects a multi-index bounded by the
+lemma, and there are $3^m$ words. Thus at this step the
+intrinsic bound needed for the order-$m$ array is
+$\bar A_{m+5}$ in addition to $\bar A_0,\bar\kappa$. The
+charts are fixed before the choice of member, time and order.
 
 \emph{3. The exterior beyond $2R$.}
 For a covariant rank-$l$ array $F=g_s,k_s,dn_s$, its partial
@@ -1253,13 +1290,22 @@ uniform $L^2$ and pointwise bounds at all orders on $E_{2R}$.
 The coordinate metric comparison holds on the larger $E_R$
 with $\Lambda=\lambda e^{2b_*\bar\kappa}$. The weighted
 initial norms restrict to $E_{2R}$ with no increase.
-We have all the hypotheses of Lemma~\ref{st:fd204-2:weighted-data}
-there. Indeed step 1 supplies the equations, the unweighted
-bounds give one $M$ for the pointwise and $L^2$ tests on
-$Dg,k,Dn$ and a uniform $B$ for $Dk$, and the displayed
-comparison controls the inverse metric. Use the fixed initial weighted norms, common
-$\Lambda,M,B$ and the same cutoff with length bound $b_*$.
-Thus all these bounds are uniform over the indicated developments.
+For clarity, the $L^2$ factors for $Dg,k,Dn$ in that order
+are $R^{-3/2},R^{-1/2},R^{1/2}$. The factor for $Dk$
+is $R^{-3/2}$ and all four pointwise factors are at most
+one. Thus in Lemma~\ref{st:fd204-2:weighted-data} on $E_{2R}$
+one can take
+\[
+ M=1+\sqrt R\,U_0+3C U_2,\qquad B=U_1 .
+\]
+Indeed the first term after one bounds the sum of the three
+$L^2$ sizes by $R\ge1$ and the last bounds their pointwise
+sum by the order-zero estimate in step 2. The $L^2$ norm of
+the array $Dk$ is bounded by the sum of its three row norms.
+Use the equations of step 1, the common $\Lambda,M,B$, the
+fixed initial weighted norms and cutoff, and the length bound
+$b_*$. The constants of the weighted estimate are then
+independent of both the member and the chosen compact segment.
 The output exterior
 has radius $2(2R+1)=R_2$. Restriction of the unweighted
 bounds from $E_{2R}$ gives the other asserted estimates.
@@ -1304,8 +1350,8 @@ Mathlib \mathlib{FiniteDimensional.proper_real},
 \mathlib{IsCompact.elim_finite_subcover},
 \mathlib{HasFDerivAt.comp}, and \mathlib{EuclideanSpace.volume_ball_fin_three}.}
 \begin{proof}
-For each $p\in Q$ choose a source chart $\xi:V\to O$ containing $p$,
-and $\delta_p>0$ with $\overline B_{4\delta_p}(\xi(p))\subset O$
+For each $p\in Q$ choose a chart $\xi:V\to O$ of the given cover containing $p$,
+and $0<\delta_p\le1$ with $\overline B_{4\delta_p}(\xi(p))\subset O$
 by openness. On $V$ put $\phi=(\xi-\xi(p))/\delta_p$ and
 restrict it to $U=\phi^{-1}(B_2)$. The closed ball of radius
 $2\delta_p$ about $\xi(p)$ is compact by properness of the
@@ -1323,13 +1369,25 @@ $Q$ is nonempty. For either covariant two-tensor $T_s$
 the new components at $y\in B_2$ are
 $\delta_p^2 T_s^\xi(\xi(p)+\delta_p y)$, with derivatives at
 order $j$ multiplied by $\delta_p^{2+j}$ by the chain rule.
-The metric comparison constants are therefore scaled by
-$\delta_p^2$ in both inequalities. Since only finitely many
-positive $\delta_p$ occur, all comparison and derivative
-bounds are common over the retained charts and indices.
-Subtracting $I$ adds only a constant at order zero. The
-finite volume formula for $B_2$ and Lemma~\ref{st:fd204-2:smooth-norms}
-give the full chart $H^{q+1}$ and $H^q$ bounds.
+Write $\Lambda_0\ge1$ for the original comparison and $B_j$
+for a common bound for both order-$j$ arrays. Let $\delta_*>0$
+be the minimum of the finitely many retained radii. Then
+\[
+ \frac{\delta_*^2}{\Lambda_0}I\le g_s^\phi
+ \le\Lambda_0 I,\qquad
+ |D^jT_s^\phi|\le\delta_p^{2+j} B_j\le B_j .
+\]
+Thus $\Lambda_0/\delta_*^2$ is a common two-sided comparison.
+For $g_s^\phi-I$ use $B_0+\sqrt3$ at order zero. With
+$V_2=(4\pi/3)2^3$, Lemma~\ref{st:fd204-2:smooth-norms} and
+the Euclidean ball formula bound the required sum by
+\[
+ \left(V_2\Big((B_0+\sqrt3)^2+\sum_{j=1}^{q+1}B_j^2\Big)\right)^{1/2}
+ +\left(V_2\sum_{j=0}^q B_j^2\right)^{1/2}.
+\]
+The finite subcover was selected using only $Q$ and the
+original chart domains, so this works on the same charts
+simultaneously for all $s$ and $q$.
 \end{proof}
 
 \begin{lemma}[Assembly of a fixed controlled atlas]
@@ -1388,16 +1446,17 @@ constants. All charts are smooth on the given manifold.
 The Sobolev norms for the atlas tests and those in
 Definition~\ref{st:fd204-2:norms} coincide term by term after
 summing the squared array entries inside each integral.
-The core estimates at $q=2$ give the core mixed bound.
-On the full end use the two low weighted bounds and the
-$H^2$ bounds for $Dg_s^\Phi$ and $k_s^\Phi$. The larger of
-the end and core bounds is a common $M$. At order $q$ each
+Write $D_q$ for the core bound of the preceding lemma,
+$W$ for a bound on the weighted sum on $E_{R_2}$ and $E_q'$
+for one on the unweighted sum there at order $q$. The core
+test at $q=2$ uses the metric difference through order three
+and $k$ through order two. Thus $M=\max(D_2,W+E_2')$ works
+in the mixed test. At order $q$ each
 $\partial^\alpha\partial_i g_s^\phi$ for $|\alpha|\le q$
 is a derivative of $g_s^\phi-I$ of order at most $q+1$.
 Each resulting multi-index can arise for at most three choices
 of $i$. Thus $\|Dg_s^\phi\|_{H^q}\le\sqrt3\|g_s^\phi-I\|_{H^{q+1}}$
-on the core chart. Take $C_q$ to be the larger of the end
-bound and $\sqrt3$ times the core bound at $q$.
+on the core chart. Take $C_q=\max(E_q',\sqrt3D_q)$.
 \end{proof}
 
 \section{Classical continuation with finite higher-order data}
@@ -1529,8 +1588,11 @@ and is one for $|x|\ge b$. If $K\subset U\subset\mathbb R^d$
 with $K$ compact and $U$ open, there is a smooth $[0,1]$ function
 equal to one on a neighbourhood of $K$ with compact support in $U$.
 \end{lemma}
-\uses{\mathlib{Mathlib.Analysis.SpecialFunctions.SmoothTransition}
-(smooth step, its range and its values outside $(0,1)$);
+\uses{\mathlib{Real.smoothTransition.contDiff},
+\mathlib{Real.smoothTransition.nonneg}, \mathlib{Real.smoothTransition.le_one},
+\mathlib{Real.smoothTransition.zero_of_nonpos} and
+\mathlib{Real.smoothTransition.one_of_one_le}
+(smooth step, range and plateau values);
 \mathlib{IsCompact.elim_finite_subcover} (finite cover).}
 \begin{proof}
 The argument of $S$ is a polynomial divided by a positive constant.
@@ -1552,27 +1614,25 @@ a linear isomorphism at $p\in M$, then $F$ restricts on an open
 neighbourhood of $p$ to a $C^k$ diffeomorphism onto an open
 neighbourhood of $F(p)$.
 \end{lemma}
-\uses{\mathlib{ContDiffAt.toOpenPartialHomeomorph},
-\mathlib{ContDiffAt.to_localInverse} (Euclidean inverse theorem).}
+\uses{Lemma~\ref{st:xb-010:smooth-local-inverse}
+(open Euclidean domains),
+\mathlib{LinearEquiv.toContinuousLinearEquiv} (finite-dimensional
+inverse).}
 \begin{proof}
 Take charts $\phi,\psi$ at $p,F(p)$ and restrict the source chart
 to the preimage of the target chart, which is open by continuity.
 The derivative of the coordinate map at $\phi(p)$ is
 $d\psi_{F(p)}dF_p(d\phi_p)^{-1}$. These three factors are
-linear isomorphisms, and the inverse is continuous because the
-spaces are finite dimensional. Apply the Euclidean theorem to
-the $C^k$ coordinate map on its open chart domain at $\phi(p)$,
-at order $1$ or $\infty$ as appropriate. For a map defined on an
-open set, use any extension agreeing there and the derivatives
-of its germs at the two points. Shrink the source of the resulting
-local homeomorphism around $\phi(p)$, within the chart domain,
-so the derivative is invertible throughout by continuity of its
-determinant and nonvanishing at $\phi(p)$. Replace the target by
-the open image of this smaller source. For each target point
-apply \mathlib{ContDiffAt.to_localInverse} at its preimage.
-On overlaps the local inverse agrees with the
-original homeomorphism inverse by injectivity. Conjugate the two
-maps by the charts to get the claimed local diffeomorphism.
+linear isomorphisms, hence their composite gives a continuous
+linear equivalence in the finite-dimensional real models.
+The source model is complete. Apply the open-domain inverse
+lemma to $\psi\circ F\circ\phi^{-1}$ on the restricted chart
+image at $\phi(p)$ and the given order $k$. It supplies open
+sets $U,V$ and a $C^k$ inverse $G$ on $V$. Since $V$ is the
+image of $U$, it is contained in the target chart image.
+On $\psi^{-1}(V)$ the inverse is $\phi^{-1}\circ G\circ\psi$,
+with image $\phi^{-1}(U)$. Both inverse identities follow
+by cancelling the charts.
 \end{proof}
 
 \begin{lemma}[Positive matrix comparisons]
@@ -2532,29 +2592,18 @@ the given coordinates, including at points of the boundary.
 \end{lemma}
 \uses{Definitions~\ref{st:weighted-divcurl:vacuum} and
 \ref{st:coarea:conventions}(C1) (smooth boundary chart);
-Theorem~\ref{sc:geometry:levi-civita} (connection formula);
-Lemma~\ref{st:geometry:curvature-tensor} (curvature formula);
-Definition~\ref{st:geometry:tensor-derivative} (iterated derivatives);
-Lemma~\ref{st:fm205-1:chart-inverse} (local graph coordinates);
-\mathlib{Finset.sum_mul_sq_le_sq_mul_sq} (spatial block estimate).}
+Theorem~\ref{sc:geometry:levi-civita} (connection formula),
+Lemmas~\ref{st:zp-s208:cap-jets} (metric germs and ambient jets)
+and~\ref{st:fm205-1:chart-inverse} (local graph coordinates).}
 \begin{proof}
-In an interior chart take the original metric. In a boundary
-chart choose an open neighbourhood of the image point in
-$\mathbb R^4$ whose intersection with the half-space is contained
-in the chart image. By (C1), shrink this neighbourhood so that
-all finitely many metric coefficients extend smoothly to it.
-Use the same extension in the two positions of each symmetric
-entry. To check the signature choose a constant linear basis in which at
-$\iota(p)$ the matrix is $\operatorname{diag}(-1,1,1,1)$.
-Shrink the open set so that the time-time entry $a$ is negative
-and the spatial block $P$ satisfies $P\ge\tfrac12 I$.
-For the latter bound it suffices to make the absolute change
-of each of its nine entries less than $1/6$, because
-$(\sum_i|v_i|)^2\le3\sum_i|v_i|^2$. If the mixed column is $b$,
-the quadratic form on $(u,v)$ becomes
-$a(u+b^{\mathsf T}v/a)^2+v^{\mathsf T}(P-bb^{\mathsf T}/a)v$,
-with positive definite second block and $a<0$.
-This proves Lorentzian signature throughout the smaller open set.
+In an interior chart take the original metric. At a boundary
+point apply Lemma~\ref{st:zp-s208:cap-jets} in the given
+half-space chart to the ambient metric. It gives a smooth
+Lorentzian extension on an open neighbourhood and identifies
+the connection coefficients, curvature and every ambient
+covariant derivative on the original side. Restrict the
+source of $\iota$ to the preimage of this neighbourhood.
+Only the original side is assumed vacuum.
 
 The coordinate map of the given hypersurface into the half-space
 is a smooth immersion and a homeomorphism onto its image. The
@@ -2571,17 +2620,8 @@ image. Local smooth fields along the graph extend by making
 their ambient components constant in the fourth coordinate.
 The extended metric has the same value along the hypersurface,
 so both the induced metric and the given field $T$ agree in these
-coordinates. Partial derivatives of any two smooth extensions
-agree on the interior of the half-space and at its boundary by
-continuity. The reference metric is smooth Lorentzian on the
-open extension, so Theorem~\ref{sc:geometry:levi-civita} applies
-on that open set. Its coefficients depend on the metric and its
-first derivatives. Lemma~\ref{st:geometry:curvature-tensor} then
-identifies the curvature, including its metric lowering. Iterating
-the formula of Definition~\ref{st:geometry:tensor-derivative},
-with a new first slot at each step, expresses each curvature
-jet in derivatives of the metric and its inverse. These agree
-on the interior and at the boundary, so all those jets agree.
+coordinates. The comparison of the second forms only
+needs tangential derivatives of that field.
 For $X\in T_p\Sigma$ take a smooth curve in $\Sigma$ through
 $p$ with initial tangent $X$, using a line in a hypersurface
 chart. In \eqref{sc:geometry:covariant-vector} the derivative
@@ -2693,13 +2733,14 @@ $k\in L^2(\Sigma)$ and that $(\Sigma,g)$ admits a cutoff sequence
 of Definition~\ref{def:divcurl:exhaustion}. In the extended norms
 of these data,
 \begin{equation}
- \|\nabla k\|_{L^2}+\|k\|_{L^4}^2+\|\operatorname{Ric}\|_{L^2}\le11\,\|\mathbf R\|_{L^2}.
+\|\nabla k\|_{L^2}+\|k\|_{L^4}^2+\|\operatorname{Ric}\|_{L^2}
+ \le 4\,\|\mathbf R\|_{L^2}\le11\,\|\mathbf R\|_{L^2}.
  \label{repair:weighted-divcurl:unweighted}
 \end{equation}
 
 For every real $\psi\in C_c^1(\Sigma)$ put
 $b=\|\psi\mathbf R\|_2$, $d=\||d\psi|\,|k|\|_2$,
-$A=d^2+\tfrac12(b+2d)^2+2b^2$, using the finite real norms.
+$A=d^2+\tfrac58 b^2$, using the finite real norms.
 Then
 \[
   \|\psi\nabla k\|_2\le\sqrt A+d,\qquad
@@ -2720,8 +2761,10 @@ Lemmas~\ref{st:geometry:global-parts}, \ref{st:fm206-1:contractions},
 and~\ref{st:xb-019:nonnegative-limit} (test, bounds and limit),
 Proposition~\ref{sc:coarea:volume}(iii) and
 Lemma~\ref{st:fb206-1:completed-volume} (compact integrals),
-\mathlib{Mathlib.MeasureTheory.Integral.Bochner.Basic}
-(comparison and linearity).}
+\mathlib{MeasureTheory.integral_mono_ae},
+\mathlib{MeasureTheory.integral_add}, \mathlib{MeasureTheory.integral_sub}
+and \mathlib{MeasureTheory.integral_const_mul}
+(comparison and linearity of the compactly supported integrals).}
 \begin{proof}
 The boundary extension and splitting lemmas give a smooth
 symmetric $k$ locally everywhere, also at ambient faces.
@@ -2756,11 +2799,19 @@ $E_0=\operatorname{Ric}-k^2$ and $S_{ijpl}=\mathbf R_{ijpl}$,
 Indeed Gauss gives $R_{ijpl}=S_{ijpl}-k_{ip}k_{jl}+k_{il}k_{jp}$.
 In the last product sum over $l,p$ first to obtain
 $(k^2)_{ij}(k^2)_{ji}$. This cancels the quartic contraction
-from the Ricci term. Since $|E_0|,|S|\le|\mathbf R|$ and
-$|k^2|\le |k|^2$, finite Cauchy--Schwarz gives
+from the Ricci term. Keep the three separate blocks in
+Lemma~\ref{st:weighted-divcurl:components}(3).
+Since $|k^2|\le |k|^2$ and $|k\otimes k|=|k|^2$, the two
+curvature products together cost at most $(|E_0|+|S|)|k|^2$.
+Apply Cauchy--Schwarz to $(1/2,1)$ and $(2|E_0|,|S|)$.
+Completing the square in $|k|^2$ then gives
 \[
- B(k)\ge |k|^4-2|\mathbf R||k|^2
-      \ge \tfrac12|k|^4-2|\mathbf R|^2 .
+ \begin{aligned}
+ B(k)-\tfrac12|C|^2
+ &\ge \tfrac12|k|^4-\tfrac12(|E_0|+|S|)^2-\tfrac12|C|^2\\
+ &\ge \tfrac12|k|^4-\tfrac58(4|E_0|^2+|S|^2+4|C|^2)
+ =\tfrac12|k|^4-\tfrac58|\mathbf R|^2.
+ \end{aligned}
 \]
 
 For the compact weight in the statement put
@@ -2769,14 +2820,14 @@ Use $\psi^2$ as the scalar test for the smooth field $J^\sharp$
 in the global parts lemma. Their supports have compact
 intersection and the terms are continuous on a compact support
 of finite volume, so all integrals are finite and agree on
-completion. The component lemma gives $|C|\le|\mathbf R|$.
+completion.
 Using the bound on $J$ and H\"older at $(2,2)$ gives
 \[
- x^2+\tfrac12 y^2\le \tfrac52 b^2
+ x^2+\tfrac12 y^2\le \tfrac58 b^2
  -2\int_\Sigma\psi\langle d\psi,J\rangle\,d\mu
- \le \tfrac52 b^2+2dx.
+ \le \tfrac58 b^2+2dx.
 \]
-Consequently $(x-d)^2+y^2/2\le (5/2)b^2+d^2\le A$,
+Consequently $(x-d)^2+y^2/2\le A$,
 giving both compact bounds.
 
 Now set $b=\|\mathbf R\|_2$, with the unweighted claim immediate
@@ -2784,20 +2835,23 @@ if $b$ is infinite. Otherwise use its real value.
 Fix any real $M>b$. On a tail of the given sequence take
 $\psi=\chi_m$, so $\|\psi\mathbf R\|_2\le b<M$ and
 $d\le\varepsilon_m\|k\|_2\le M/10$ by the finiteness of $\|k\|_2$.
-The sharper square inequality above gives
-$(x-d)^2+y^2/2\le (251/100)M^2$, hence $x\le2M$ and $y\le3M$.
+The compact inequality gives
+$(x-d)^2+y^2/2\le(127/200)M^2\le(4M/5)^2$.
+Thus $x\le M$ and $y\le5M/4$.
 Apply Lemma~\ref{st:xb-019:nonnegative-limit} on completed
 volume to the two integrands $\chi_m^2|\nabla k|^2$ and
 $\chi_m^2|k|^4$, reindexing this tail from zero. They are
 nonnegative, continuous of compact support and converge
 pointwise to the respective uncut powers. Their integrals are
-bounded by $4M^2$ and $9M^2$. Thus the uncut integrals are
+bounded by $M^2$ and $25M^2/16$. Thus the uncut integrals are
 finite with these bounds for every $M>b$. Taking $M\downarrow b$
-and square roots gives $\|\nabla k\|_2\le2b$ and
-$\|k\|_4^2=\||k|^2\|_2\le3b$.
-Finally $|\operatorname{Ric}|\le|\mathbf R|+|k|^2$ gives
-$\|\operatorname{Ric}\|_2\le4b$. Their sum is at most $9b\le11b$,
-including $b=0$.
+and square roots gives $\|\nabla k\|_2\le b$ and
+$\|k\|_4^2=\||k|^2\|_2\le5b/4$.
+Finally $2|E_0|\le|\mathbf R|$, so
+$|\operatorname{Ric}|\le|\mathbf R|/2+|k|^2$ gives
+$\|\operatorname{Ric}\|_2\le7b/4$. The sum is at most $4b$,
+including $b=0$. The stated relaxation to $11b$ preserves the
+common low constants in the physical estimates.
 \end{proof}
 
 \begin{lemma}[The curvature in terms of $\operatorname{Ric}$ and $\nabla k$]\label{lem:divcurl:curvature-by-data}
@@ -2821,8 +2875,8 @@ components), \ref{lem:divcurl:weyl} (intrinsic curvature) and
 single contraction and a three-element trace).\newline
 \mathlib{EuclideanSpace.norm_eq}, \mathlib{norm_add_le}
 (array triangle).\newline
-\mathlib{Mathlib.MeasureTheory.Function.LpSeminorm.Defs}
-(extended norm formula).\newline
+\mathlib{MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal}
+(extended norm formula at exponent two).\newline
 \mathlib{MeasureTheory.lintegral_mono}
 (nonnegative comparison).\newline
 \mathlib{MeasureTheory.eLpNorm_add_le} (scalar $L^2$ triangle).\newline
@@ -3406,6 +3460,11 @@ norms. Membership of a tensor field or coordinate array means
 membership of its tuple of restrictions. The chart index and tensor
 indices are separate indices throughout.
 \end{definition}
+\uses{Definitions~\ref{st:geometry:tensors-def}, \ref{st:geometry:metric-def},
+\ref{st:geometry:tensor-derivative} and \ref{st:geometry:ricci-def}
+(charts, contractions and derivative slots),
+Theorem~\ref{sc:geometry:levi-civita} (slice connection),
+Proposition~\ref{sc:coarea:volume}(i) (Borel volume before completion).}
 
 \begin{definition}[NF-families and notation]
 \label{st:classical-lapse:notation}
@@ -3444,23 +3503,31 @@ Let $(\mathcal A,g,k,n)$ be an NF-family on $I\times\Sigma$. Then $\mu_{g(t)}=\m
  \label{repair:classical-lapse:ADM}
 \end{equation}
 \end{lemma}
-\uses{(F1) (time regularity); \eqref{st:classical-lapse:equations}
-(the evolution and trace); Lemma~\ref{st:fm010-1:det-derivative}
-(on the interior); the scalar fundamental theorem in \mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le}.}
+\uses{Definitions~\ref{st:classical-lapse:notation} and
+\ref{st:classical-lapse:family}(F1),(F2) (regularity and evolution),
+Lemmas~\ref{st:fm010-1:det-derivative} and \ref{st:xb-008:mean-value}
+(constant determinant), Proposition~\ref{sc:coarea:volume}(i)
+(chart densities).}
 \begin{proof}
 In a chart $x_a$, on the interior of $I$, the path of matrices is differentiable
 by (F1) and invertible by positive definiteness. Apply
 Lemma~\ref{st:fm010-1:det-derivative} to it and insert the first
 and third equations of \eqref{st:classical-lapse:equations}:
 \[
- \partial_t\det(g_{ij})=\det(g_{ij})\,g^{ij}\partial_tg_{ij}=-2n\det(g_{ij})\,g^{ij}k_{ij}=0\qquad\text{on }I\times x_a(U_a).
+ \partial_t\det(g_{ij})=\det(g_{ij})\,g^{ij}\partial_tg_{ij}
+ =-2n\det(g_{ij})\,g^{ij}k_{ij}=0 .
 \]
 The determinant is continuous on $I$ by its polynomial formula.
-The scalar fundamental theorem on the segment with endpoints $t,t_*$
-therefore gives $\det(g_{ij}(t))=\det(g_{ij}(t_*))$ since the interior
-derivative is zero. Consequently the two volume measures have the
-same density $\sqrt{\det(g_{ij}(t_*))}\,dy$ in every chart; they agree
-on the manifold by splitting the finite cover into disjoint Borel pieces. The other three identities in \eqref{repair:classical-lapse:ADM} are \eqref{st:classical-lapse:equations}.
+Apply the interval bound with derivative bound zero at each
+fixed chart point. It gives $\det(g_{ij}(t))=\det(g_{ij}(t_*))$
+even when either time is an endpoint. Thus the two Borel
+volumes have density $\sqrt{\det(g_{ij}(t_*))}\,dy$ in every
+chart. Apply the chart formula on $U_a\setminus\bigcup_{i<a}U_i$
+and sum over the finite cover. The resulting equality of Borel
+measures identifies their null sets and hence their completions,
+including the completed measurable structures. The other three
+identities in \eqref{repair:classical-lapse:ADM} are
+\eqref{st:classical-lapse:equations}.
 \end{proof}
 
 \begin{lemma}[Metric comparison and cutoff functions]
@@ -3945,7 +4012,7 @@ Lemma~\ref{st:fm198-1:change-variables} (dilation);
 Lemma~\ref{st:fm005-1:classical-weak} (weak partials);
 Lemma~\ref{st:green:core-capacity} and
 Proposition~\ref{sc:green:AE-Sobolev} (Sobolev choices);
-\par\noindent\mathlib{Mathlib.Topology.MetricSpace.ProperSpace}
+\par\noindent\mathlib{isCompact_closedBall} and \mathlib{isCompact_sphere}
 (compact closed balls and spheres);
 \par\noindent\mathlib{IsCompact.measure_lt_top} (finite volume);
 \mathlib{IsCompact.elim_finite_subcover},
@@ -4134,7 +4201,7 @@ Lemmas~\ref{st:fd204-1:exterior-cutoff}, \ref{st:fd205-1:caps}
 (cutoffs and compact sets),
 \ref{st:fm006-2:coordinate-bounds}, \ref{st:fb206-1:completed-volume}
 and Proposition~\ref{sc:coarea:volume} (fibre and measure bounds),
-\mathlib{Real.volume_Icc_pi} (box volume),
+\mathlib{EuclideanSpace.volume_ball_fin_three} (exterior volume),
 Lemmas~\ref{st:fm006-2:compact-divergence},
 \ref{st:geometry:tensor-derivative-props},
 \ref{st:fm206-1:contractions}, \ref{st:fm010-1:holder}
@@ -4161,12 +4228,16 @@ $\eta$ is smooth across the core. It takes values in $[0,1]$
 and has support in the compact $\Sigma\setminus\Phi^{-1}(E_{2L})$.
 By the exterior cutoff lemma $d\eta$ vanishes outside the shell
 $L\le |x|\le2L$ and has Euclidean norm at most $C_\chi/L$.
-The volume density there is at most $\Lambda^{3/2}$ and the
-shell lies in a box of volume $(4L)^3$. Hence
+In the chart $\Phi$ the shell is contained in the open ball
+of radius $3L$ about zero in $\operatorname{EuclideanSpace}(\mathbb R,
+\mathrm{Fin}\,3)$. Its Euclidean volume is therefore at most
+$(4\pi/3)(3L)^3=36\pi L^3$. The chart comparison bounds the
+volume density by $\Lambda^{3/2}$ and converts the differential
+norm with factor $\Lambda^{1/2}$. Hence
 \[
  \sup |d\eta|\le D/L,\qquad
  \|d\eta\|_2\le B L^{1/2},\qquad
- D=\Lambda^{1/2}C_\chi,\quad B=8\Lambda^{3/4}D .
+ D=\Lambda^{1/2}C_\chi,\quad B=6\sqrt{\pi}\,\Lambda^{3/4}D .
 \]
 Integrate the divergence of $\eta^2 n\operatorname{grad}_g n$.
 The field is smooth and compactly supported. Using
@@ -5637,22 +5708,11 @@ Let $I$ be a finite index type and let $a,b:I\to\mathbb R$.
 Write $|a|=(\sum_{i\in I}a_i^2)^{1/2}$ and use the same norm
 for $b$. Then $\bigl|\sum_{i\in I}a_i b_i\bigr|\le |a|\,|b|$.
 \end{lemma}
-\uses{Mathlib finite sum and square-root declarations given below.}
+\uses{Lemma~\ref{st:xb-204:finite-schwarz} (finite contraction).}
 \begin{proof}
-Give $I$ decidable equality and let the finite set of indices
-be the full set of $I$. On this finite set,
-\mathlib{Finset.sum_mul_sq_le_sq_mul_sq} with the real
-coefficients $a,b$ gives $s^2\le A B$, where
-$s=\sum_{i\in I}a_i b_i$, $A=\sum_{i\in I}a_i^2$ and
-$B=\sum_{i\in I}b_i^2$. Both $A,B$ are nonnegative as sums
-of squares. Hence \mathlib{Real.sqrt_le_sqrt},
-\mathlib{Real.sqrt_sq_eq_abs} and \mathlib{Real.sqrt_mul}
-give
-\[
- |s|=\sqrt{s^2}\le\sqrt{AB}=\sqrt A\sqrt B=|a|\,|b|.
-\]
-For empty $I$ the three sums are zero and this computation
-also gives the assertion.
+Apply that lemma to the full index set $I$ and the two given
+arrays. Its Euclidean lengths are exactly the two square roots
+in the statement, also when the index type is empty.
 \end{proof}
 
 \begin{lemma}[Connected intervals, intermediate values and strict increase]
@@ -5852,19 +5912,17 @@ $\widetilde f,\widetilde g$, the derivative of their composite
 at $x$ is $D\widetilde g(f(x))\circ D\widetilde f(x)$.
 \end{lemma}
 \uses{Definition~\ref{st:coarea:conventions}(C1) (chart models
-and smoothness by extension); Mathlib chain rules given below.}
+and smoothness by extension), Lemma~\ref{st:xb-001:smooth-local-composition}
+(open representative of a composite) and the chain rule below.}
 \begin{proof}
-Choose open neighbourhoods $V\subseteq E$ of $x$ and
-$W\subseteq F$ of $f(x)$ on which $\widetilde f$ and
-$\widetilde g$ are smooth and agree with $f,g$ on $V\cap P$
-and $W\cap Q$. The set $V'=V\cap\widetilde f^{-1}(W)$ is
-open by continuity of $\widetilde f$ on $V$ and contains $x$.
-The restriction of $\widetilde f$ to $V'$ maps into $W$.
-Thus \mathlib{ContDiffOn.comp} gives smoothness on $V'$
-using the respective smoothness on the open sets $V',W$.
-If $y\in V'\cap P$, then $\widetilde f(y)=f(y)\in W\cap Q$,
-so $\widetilde g(\widetilde f(y))=g(f(y))$. This gives the
-extension required by the chart convention.
+Take $A=P$, $B=Q$ and $C=G$ in the local composition lemma,
+using the whole space as the last subtype. Extend the two local
+representatives arbitrarily outside their open domains, for
+example by zero. The lemma gives a smooth representative of
+$g\circ f$ on an open neighbourhood of $x$ using these very
+extensions. The composite has the same germ for any such
+totalization, since $\widetilde f$ is continuous at $x$ and
+$\widetilde f(x)=f(x)$ belongs to the open domain of $\widetilde g$.
 Both representatives are differentiable at their respective
 points since the domains are open and the maps smooth.
 Applying \mathlib{HasFDerivAt.comp} there gives the
@@ -5931,7 +5989,10 @@ closure of $U$, the same estimate holds there.
 \end{lemma}
 \uses{Mathlib product differentiation given in the proof.}
 \begin{proof}
-For (1), at order zero the only term is $\eta q$. To pass from
+For (1), write the derivative as a word of coordinate letters
+in fixed multi-index order. Induct by prepending the next letter
+to a suffix, so every subword on either factor remains in that
+order. At order zero the only term is $\eta q$. To pass from
 $\alpha$ to $\alpha+e_i$, use \mathlib{HasFDerivAt.smul}
 in the direction $e_i$ on every term. The derivative hitting the
 scalar factor contributes $\binom{\alpha}{\beta}$ at vector
@@ -6224,7 +6285,8 @@ absolute difference of each norm is bounded by the norm of the array
 difference by the triangle inequality. Item (12) gives a maximum
 $M\ge0$ on $I$. If $B$ is the numerical constant of
 Lemma~\ref{st:fm208-1:exterior-metric}, apply that lemma to the
-smooth symmetric matrix $H=e+h_s$ of the inverse slice metric.
+smooth symmetric matrix $H=e+h_s=(\varphi_s^{-1})^*g_s$
+of the slice metric in the end coordinates.
 Its difference from $e$ is $h_s$, with full exterior norm at most
 $M$ by the atlas field and the maximum. For $|z|>R\ge2$, it gives
 \[
@@ -7054,9 +7116,10 @@ $|x|\le3/2$ of the gluing function. Thus the buffer and
 Definition~\ref{st:fm096-2:cap-seed} use one and the same inverse
 $Q_\omega(y,f_\omega(s,y))\mapsto s$ in $x=X/4$, glued by
 $\varphi$. At size zero both rules give $x\cdot\omega$.
-In Definition~\ref{st:fb091-1:selected-parameters} use
-Lemma~\ref{st:ff208-1:partitions}, $B=2,t=1$.
-Retain the partition frames and use band and dyadic ratios two.
+In Definition~\ref{st:fb091-1:selected-parameters}(2) take the
+linear isometries $E_\nu:\mathbb R^2\to\nu^\perp$ and both
+partitions from Lemma~\ref{st:ff208-1:partitions}.
+Use band and dyadic ratios two.
 For (N6) choose the angular separation integer for each
 application, above $2C_1$ and its required lower bounds, before
 the datum, by the choice remark. Use these same frames $E_\nu$ and the same coarse
@@ -7158,17 +7221,17 @@ items~\ref{st:geometry:bg-chain}, \ref{st:geometry:bg-metric-analysis}
 Take $B,m_L$ of Lemma~\ref{st:fd180-3:low-prefix}.
 With the annular family of $E$ put
 \[
- \Lambda_g=2e^2,\quad K_e=\max(1,B,3\sqrt{C_{\rm ext}^{\,0}}),
+ \Lambda_g=2e^2,\quad K_{\rm e}=\max(1,B,3\sqrt{C_{\rm ext}^{\,0}}),
  \quad \lambda=2,\quad A_i=C_i^{\rm ann}/2\quad(i\ge0).
 \]
-Here $\Lambda_g,K_e,\lambda\ge1$, $A_i>0$ and the extension
+Here $\Lambda_g,K_{\rm e},\lambda\ge1$, $A_i>0$ and the extension
 exponent lies in $(0,1/4)$. Use the two ordered tuples of
 Lemma~\ref{st:a20-reference-unit:exterior} at $E,B,m_L$.
 Keep $R_b,\eta_b,(B_i)_{i\ge0}$ for the coefficient theorem
 and $R_p,\eta_p,(C_i)_{i\ge1}$ for the phase proposition at those
 same coefficient witnesses and affine radius $3/2\ge1$.
 Both sequences are kept for the buffer and the angular inputs. Thus $R_{\rm ext}=R_p$, $\eta_{\rm ext}=\eta_p\le\eta_b$
-in the phase convention. Use $C_g=B_0$, $C_e=K_e+\sqrt2$
+in the phase convention. Use $C_g=B_0$, $C_e=K_{\rm e}+\sqrt2$
 and $R_0=R_p\ge2R_b\ge16$, dyadic.
 Remark~\ref{st:ff208-1:choice} gives $j\in\mathbb N_0$ with
 \[
@@ -7372,7 +7435,13 @@ at $1/2400$ on $-u_-$ are conditions on $D_0$, independent
 of a partition. Use the optical and buffer lemmas at
 $C_b=C_{\rm ray}$, $R_*=R$, $\iota=\chi_0$ and the supplied
 seed exponent and original normal comparison. Retain the exterior
-witnesses at the prescribed $B_q$.
+witnesses at the prescribed $B_q$. In
+Lemma~\ref{st:fd147-3:exterior} denote the enlarged operator
+bound of its step 3 by $K_e^{\rm op}$. This is a separate choice
+dominating both the jet bounds in steps 1--2 there and
+$K_{\rm e}+\sqrt2$. Keep the original $K_{\rm e}$ in the
+normal prefix, hence also the original coefficient and phase
+witnesses. Only the operator threshold and bound use $K_e^{\rm op}$.
 
 By Lemma~\ref{st:fd147-3:angular} choose one assembly
 with $K_{\rm o}\ge C_b$, on the original slabs at
@@ -7947,7 +8016,7 @@ with $P_m<\infty$, every real $0<b\le L.T_0$ and every smooth
 admissible normalized development $(\mathcal M,\mathbf g,t,\iota;X)$
 of these data on $[0,b]$ in Definitions~\ref{st:main:development}
 and~\ref{st:main:admissible},
-if $\sup_{s:[0,b]}H_m(s)<\infty$ in $\mathbb R_{\ge0}\cup\{\infty\}$,
+if $H_m(s)<\infty$ for every $s\in[0,b]$,
 then
 \[
  H_m(s)\le\operatorname{ofReal}(A(m))P_m\qquad(s\in[0,b]).
@@ -7965,7 +8034,7 @@ leaf volume of Definition~\ref{st:zp-s208:observer-norms}.
 (inputs and norms); Definition~\ref{st:xt-208:low-record}
 (computed fields).}
 
-\begin{lemma}[Higher estimate on a finite-observer prefix]
+\begin{lemma}[Uniform higher estimate from leafwise finiteness]
 \label{st:zp-s208:prefix-estimate}
 Let $W$ be a preparation of Definition~\ref{st:xt-208:preparation}
 and $M\ge0$, $v>0$ be real. Fix the low record $L=L(W,M,v)$
@@ -7987,7 +8056,7 @@ with $P_m<\infty$, every real $0<b\le T_0$, and every smooth
 admissible normalized maximal development of these data on
 $[0,b]$ in Definitions~\ref{st:main:development}
 and~\ref{st:main:admissible}, if
-$\sup_{s:[0,b]}H_m(s)<\infty$ in $[0,\infty]$, then
+$H_m(s)<\infty$ on each leaf $s\in[0,b]$, then
 \[
  H_m(s)\le\operatorname{ofReal}(C_m)P_m\qquad(s\in[0,b]).
 \]
@@ -8064,7 +8133,7 @@ The volume bound gives (L2) at $v_*=C^{-1}$. These are exactly
 the two bounds requested on the window, with the original Borel
 leaf volume. The observer length contracts all $4+j$ ambient
 slots after differentiation and restriction, so the assumed
-finite supremum is for the same $H_m$. Together with $P_m<\infty$
+leafwise finiteness is for the same $H_m$. Together with $P_m<\infty$
 at this order and the already fixed $r,\eta$, this gives
 Definition~\ref{st:fd195-1:physical} for the induction.
 We use only the unscaled whole-leaf estimate of
@@ -8103,10 +8172,7 @@ Remarks~\ref{st:main-apriori-input:background}(9)
 (chain rule) and~\ref{st:zp-s001:background}(2)
 (Borel functions);
 Definition~\ref{st:zp-s208:intervals} (affine clock charts);
-Lemma~\ref{st:zp-s208:cap-jets} (ambient jets);
-Lemma~\ref{st:fm203-1:isometry} (Lorentzian isometry and normals);
-Lemma~\ref{st:geometry:curvature-tensor} and
-Definition~\ref{st:geometry:tensor-derivative} (ambient jets);
+Lemma~\ref{st:fm203-1:isometry} (ambient jets, normals and caps),
 Lemma~\ref{st:fm208-1:isometric-pullbacks} (leaf measure and distance);
 Definitions~\ref{def:volume-radius} (ball infimum)
 and~\ref{st:zp-s208:observer-norms} (observer norms).}
@@ -8134,34 +8200,18 @@ charts they give $F_s$ and $F_s^{-1}$. On spatial vectors the
 ambient differential acts by $(0,v)\mapsto(0,D_xY\,v)$,
 including at the ends. This proves the leaf metric identity.
 
-On the open strip the smooth clocks have past timelike
-gradients by Definition~\ref{st:classical-assembly:setting}
-and $d(t_2\circ F)=dt_1$. Apply
-Lemma~\ref{st:fm203-1:isometry} there. The future normals,
-observer metrics and second forms agree under transport.
-In target coordinates and their pullback coordinates the
-curvature components agree by Lemma~\ref{st:geometry:curvature-tensor},
-using the equal metric arrays to lower the curvature slot.
-For the induction let $A=\mathbf D^j\mathbf R$, of rank $4+j$.
-By Definition~\ref{st:geometry:tensor-derivative}, a component of
-the next jet, with new first slot $i$, is
-\[
- (\mathbf DA)_{iJ}
- =\partial_i A_J-\sum_{\ell=1}^{4+j}\Gamma^a_{iJ_\ell}
-       A_{J_1\ldots J_{\ell-1}aJ_{\ell+1}\ldots J_{4+j}} .
-\]
-If the arrays for $A$ agree on the strip interiors, then every
-term on the right agrees there, including the terms on earlier
-derivative slots. This gives equality of each jet array on the
-interior by induction.
-Compare these equalities in the original product charts,
-using the full differential just computed on every ambient
-slot and its spatial restriction on the two slots of the
-second form. All coefficients extend continuously to the
-caps, with the original ambient jet values by
-Lemma~\ref{st:zp-s208:cap-jets}. At either endpoint approach
-along the same label from the nonempty interior. The observer,
-second form and all jet identities therefore hold there too.
+On each cut use the metric and clock induced by its inclusion
+into the original development. The time row of that inclusion
+in real clock coordinates is $(1,0)$, including at a newly
+created cap. It identifies the timelike past gradients and
+the ambient metric at every point. The cut isometry has
+$d(t_2\circ F)=dt_1$ by its displayed time row. Apply
+Lemma~\ref{st:fm203-1:isometry} first to the two inclusions
+and then to $F$. All three maps have source and target
+dimension four, extend smoothly in the stated charts and
+preserve the metric. Hence the future normals, observer metrics
+and second forms correspond, and each original curvature jet
+agrees on the cut under the full differential on every slot.
 In the common arrays, contracting with the
 observer inverse in each of the $4+j$ paired slots gives the
 same squared length at $x$ and $F_s(x)$. These squared lengths
@@ -8253,9 +8303,23 @@ Theorem~\ref{st:a15-common:development} (closed supply),
 Lemmas~\ref{st:fd198-1:attach-collar} and~\ref{st:main:restriction}
 (attachment and cut).}
 \begin{proof}
-The supremum property gives $0<b<\infty$ and $0<d\le b$
-for $d\in D$. Choose the witnessing interval and development together
-at each $d$. Use only the leaves at $0\le s<d$.
+Set $b=\sup D$ in $\mathbb R$. By nonemptiness and boundedness
+it is an upper bound and some $d_0\in D$ gives $0<d_0\le b$.
+For each $d\in D$ take as witness type the pairs of a choice
+of endpoint convention and a smooth normalized maximal development
+over the corresponding $J_d$ in the fixed universe.
+Apply the choice remark once,
+with predicate consisting of admissibility and the simultaneous
+bounds at all $0\le s<d$ and all orders. Denote the selected products
+by $X_d$. In particular the product used for the bound at order
+$q$ is independent of $q$. Use the common index set
+\[
+ \mathcal I=\{(d,s)\in D\times\mathbb R:0\le s<d\},
+ \qquad
+ (g_{d,s},k_{d,s})=X_{d,s}^*(g^{\rm leaf}_{d,s},k^{\rm leaf}_{d,s})
+\]
+on the original labels. Here $s\in J_d$ in either convention,
+and $(d_0,0)\in\mathcal I$.
 The smooth fibre maps $X_{d,s}$ are isometries for the pulled-back
 metrics. By Lemma~\ref{st:fm208-1:isometric-pullbacks} they
 preserve Ricci, successive covariant derivatives and all slot
@@ -8268,8 +8332,7 @@ Lemma~\ref{st:fd204-2:normal-bounds} for $b_*=b$,
 $\bar\kappa=H$, $\bar A_j=B_j$, including at $s=0$.
 
 Apply the uniform conclusion of this lemma directly on
-the given $J_d$, indexing the data by $(d,s)$ with $d\in D$
-and $0\le s<d$. This set is nonempty since we can use $s=0$.
+the selected $J_d$, for all $(d,s)\in\mathcal I$.
 We obtain maximal vacuum pairs in the same labels, one chart
 cover with uniform ellipticity and pointwise bounds at every
 order, and the two families of exterior integral estimates on
@@ -8287,9 +8350,12 @@ compact cores at $R_2,R_2+3$. The above cover includes this
 larger core. Lemma~\ref{st:fd204-2:fixed-atlas} at
 $r=1$ now gives the single controlled atlas, with the smaller
 chart cover and extensions across compact closures required
-for the fixed seed. Use its ellipticity, mixed bound $M$ and
-integer bounds $C_j$ as the common tests of
-Theorem~\ref{st:a15-common:development} with this index set.
+for the fixed seed. For this one atlas choose a sequence $C_j$
+of integer-order bounds by the choice remark. At each $j$
+the bound holds for every $(d,s)\in\mathcal I$ and every full
+chart in the test. Use its ellipticity, mixed bound $M$ and
+this sequence as the common tests of
+Theorem~\ref{st:a15-common:development} with index set $\mathcal I$.
 Retain its width $a=\delta$ and $H_q$ for all orders before
 choosing any restart.
 
@@ -8299,16 +8365,15 @@ $c-s=3\Delta\le3a/4<a$ and $s<d<c$. Use the supplier at
 $(d,s)$. Its initial tensors are exactly those pulled back by
 $X_{d,s}$. Its full leaves satisfy $P_1\le\operatorname{ofReal}(H_1)$
 and $|k|\le H_0$. Lemma~\ref{st:fd198-1:attach-collar} gives
-a smooth normalized maximal development on $[0,c]$ in the fixed
+a smooth admissible normalized maximal development on $[0,c]$ in the fixed
 universe. At each time its full leaf is isometric with matching
 second form to an old or supplied leaf. Thus the same pullback
 argument gives $\max(H,H_0)$ and $\max(B_q,H_q)$ as common
 bounds through $c$. At $v=d$ use the supplied leaf, whether
 or not the old development contains its upper cap.
 
-Apply Lemma~\ref{st:fd204-2:normal-bounds} on $[0,c]$
-with the original end and these pullback bounds to obtain
-admissibility. Apply it also on the closed cut to $[0,b]$
+For the single atlas, apply Lemma~\ref{st:fd204-2:normal-bounds}
+with the original end on the closed cut to $[0,b]$
 of Lemma~\ref{st:main:restriction}. The cut has the same
 product in labels, since inclusion forgets only the time
 membership, and the same bounds strictly below $b$. This gives

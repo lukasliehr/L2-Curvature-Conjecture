@@ -1,50 +1,68 @@
 # The bounded $L^2$ curvature theorem
 
-[Full PDF](main.pdf) · [Master TeX](main.tex) · [Section index](review/README.md) · [Review instructions](AGENTS.md)
+[Full PDF](main.pdf) · [Master TeX](main.tex) · [Full mathematical review](review/third-assessment.md) · [Section index](review/README.md) · [Review instructions](AGENTS.md)
 
-This is the **20-part review edition** of the mathematical blueprint based on revision 43. The book has **1,825 pages and 138 numbered sections**. It develops a proof for smooth, one-ended, asymptotically flat maximal vacuum data. The argument and its proposed Lean formalization still need independent review. There is no Lean proof certificate.
+This twenty-part mathematical blueprint is based on revision 43. The **1,861 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence. The revised blueprint is ready for formalization to begin. Formal verification remains outstanding.
+
+The [coverage table](review/coverage.tsv) gives a row for every section. The [change table](review/changes.tsv) identifies 552 arguments revised since the twenty-part checkout at 933df11 and their current callers. Both theorem statements are unchanged from the starting checkout.
 
 ## The two results
 
 | Result | Scope |
 |---|---|
-| [Theorem 1.19](part01.tex#L1483) · [page 19](main.pdf#page=19) | Construct a development on a closed interval with uniform bounds. All intrinsic initial orders must be finite. The time and low bound depend on the low size and the lower bound for the unit volume radius. |
-| [Theorem 1.20](part01.tex#L1778) · [page 23](main.pdf#page=23) | Estimate a prescribed smooth admissible development on the available interval. A higher estimate requires initial finiteness through the order in question. The proof is independent of Theorem 1.19. |
+| [Theorem 1.19](part01.tex#L1586) · [page 20](main.pdf#page=20) | Construct a development on a closed interval with uniform bounds. All intrinsic initial orders must be finite. The time and low bound depend on the low size and the lower bound for the unit volume radius. |
+| [Theorem 1.20](part01.tex#L1890) · [page 24](main.pdf#page=24) | Estimate a prescribed smooth admissible development on the available interval. A higher estimate requires initial finiteness through the order in question. The proof is independent of Theorem 1.19. |
 
-[Section 2](part01.tex#L3003) explains the argument. [Section 3](part01.tex#L3145) states the conventions and the status of the draft. The construction is assembled in [Section 137](part20.tex#L4347), followed by [uniqueness in Section 138](part20.tex#L8926).
+[Section 2](part01.tex#L3116) explains the argument. [Section 3](part01.tex#L3258) states the conventions and the status of the draft. The construction is assembled in [Section 137](part20.tex#L4418), followed by [uniqueness in Section 138](part20.tex#L8991).
+
+## Start formalization
+
+Use Lean `v4.32.1` with [mathlib at the fixed revision](https://github.com/leanprover-community/mathlib4/tree/520045ab14e26149ee970e2e617ca04b09bde5d6). The [follow-up check](review/third-assessment.md#follow-up-check-before-formalization) records the last corrections and [Lemma 1.18](part01.tex#L1452-L1584) gives a sufficient decay condition for the smooth data. Keep the two theorem statements and their hypothesis lists separate.
+
+1. Begin with [Lemma 1.28](part01.tex#L2993-L3038). Its only inputs are library results. Use the real interval subtype for time and extended nonnegative reals for the sizes. Establish closedness of the sublevel set and apply continuous induction.
+2. Follow [entries 2–10](review/order.tsv) with the product estimate, angular pair count, sublevel bound and finite curvature calculation. The last of these can use arrays on four indices before any manifold development.
+3. Use the [36 milestones](review/third-assessment.md#formalization-order) to reach the prescribed estimate and then the extra construction arguments. Keep a correspondence between each formal declaration and its TeX label. A batch groups reading material, so a single argument can legitimately require many formal lemmas.
+
+To inspect the first target, its source references and the finite curvature calculation, run
+
+~~~sh
+python3 review/review.py unit st:fe001-1:first-loss
+python3 review/review.py library st:fe001-1:first-loss
+python3 review/review.py plan st:cartan-wave:factor-three
+~~~
 
 ## Read by topic
 
-The master includes one TeX file per part, in the order below. Each part starts at a section boundary. The original 12 parts ranged from about 6 to 540 pages, with introductory material outside them. The new parts range from **62 to 111 pages**. All labelled arguments retain their order and numbers. Forward references remain, especially in the introduction. For a strict order on recorded dependencies, use the [review schedule](review/order.tsv).
+The master includes one TeX file per part, in the order below. Each part starts at a section boundary. The original 12 parts ranged from about 6 to 540 pages, with introductory material outside them. The twenty parts range from **63 to 112 pages**. All labelled arguments retain their order and numbers. Forward references remain, especially in the introduction. For a strict order on recorded dependencies, use the [review schedule](review/order.tsv).
 
 | Part | Subject and source | Sections | PDF pages |
 |---:|:---|---:|---:|
-| 1 | [The main theorems and Fourier analysis](part01.tex) | 1–5 | [6–83](main.pdf#page=6) |
-| 2 | [Energy spaces, operators and geometric identities](part02.tex) | 6–10 | [84–190](main.pdf#page=84) |
-| 3 | [Elliptic regularity and the harmonic radius](part03.tex) | 11–17 | [191–294](main.pdf#page=191) |
-| 4 | [Wave energy and the parabolic graph equation](part04.tex) | 18–21 | [295–371](main.pdf#page=295) |
-| 5 | [Heat flow, trace estimates and local existence](part05.tex) | 22–27 | [372–479](main.pdf#page=372) |
-| 6 | [Maximal graphs, null measures and registration](part06.tex) | 28–32 | [480–581](main.pdf#page=480) |
-| 7 | [Small data and the Coulomb frame](part07.tex) | 33–40 | [582–692](main.pdf#page=582) |
-| 8 | [Constraint extension and the initial optical function](part08.tex) | 41–55 | [693–801](main.pdf#page=693) |
-| 9 | [Fourier integral operators and the initial inverse](part09.tex) | 56–68 | [802–863](main.pdf#page=802) |
-| 10 | [Exterior geometry, transported frames and cap traces](part10.tex) | 69–74 | [864–948](main.pdf#page=864) |
-| 11 | [Optical estimates and curvature potentials](part11.tex) | 75–79 | [949–1043](main.pdf#page=949) |
-| 12 | [Angular alignment and the optical bootstrap](part12.tex) | 80–84 | [1044–1126](main.pdf#page=1044) |
-| 13 | [Signed angular sums and shear](part13.tex) | 85–93 | [1127–1195](main.pdf#page=1127) |
-| 14 | [Quadratic contractions and the scalar error](part14.tex) | 94–98 | [1196–1278](main.pdf#page=1196) |
-| 15 | [Strichartz estimates for the parametrix](part15.tex) | 99–103 | [1279–1355](main.pdf#page=1279) |
-| 16 | [Wave representation and bilinear estimates](part16.tex) | 104–111 | [1356–1453](main.pdf#page=1356) |
-| 17 | [Elliptic recovery and higher derivatives](part17.tex) | 112–118 | [1454–1540](main.pdf#page=1454) |
-| 18 | [The bootstrap argument and transfer of the bounds](part18.tex) | 119–125 | [1541–1648](main.pdf#page=1541) |
-| 19 | [Higher-order energy and local continuation](part19.tex) | 126–132 | [1649–1736](main.pdf#page=1649) |
-| 20 | [Continuation, proof of the main theorem and uniqueness](part20.tex) | 133–138 | [1737–1823](main.pdf#page=1737) |
+| 1 | [The main theorems and Fourier analysis](part01.tex) | 1–5 | [6–85](main.pdf#page=6) |
+| 2 | [Energy spaces, operators and geometric identities](part02.tex) | 6–10 | [86–192](main.pdf#page=86) |
+| 3 | [Elliptic regularity and the harmonic radius](part03.tex) | 11–17 | [193–296](main.pdf#page=193) |
+| 4 | [Wave energy and the parabolic graph equation](part04.tex) | 18–21 | [297–374](main.pdf#page=297) |
+| 5 | [Heat flow, trace estimates and local existence](part05.tex) | 22–27 | [375–485](main.pdf#page=375) |
+| 6 | [Maximal graphs, null measures and registration](part06.tex) | 28–32 | [486–589](main.pdf#page=486) |
+| 7 | [Small data and the Coulomb frame](part07.tex) | 33–40 | [590–701](main.pdf#page=590) |
+| 8 | [Constraint extension and the initial optical function](part08.tex) | 41–55 | [702–812](main.pdf#page=702) |
+| 9 | [Fourier integral operators and the initial inverse](part09.tex) | 56–68 | [813–875](main.pdf#page=813) |
+| 10 | [Exterior geometry, transported frames and cap traces](part10.tex) | 69–74 | [876–962](main.pdf#page=876) |
+| 11 | [Optical estimates and curvature potentials](part11.tex) | 75–79 | [963–1059](main.pdf#page=963) |
+| 12 | [Angular alignment and the optical bootstrap](part12.tex) | 80–84 | [1060–1144](main.pdf#page=1060) |
+| 13 | [Signed angular sums and shear](part13.tex) | 85–93 | [1145–1214](main.pdf#page=1145) |
+| 14 | [Quadratic contractions and the scalar error](part14.tex) | 94–98 | [1215–1299](main.pdf#page=1215) |
+| 15 | [Strichartz estimates for the parametrix](part15.tex) | 99–103 | [1300–1378](main.pdf#page=1300) |
+| 16 | [Wave representation and bilinear estimates](part16.tex) | 104–111 | [1379–1480](main.pdf#page=1379) |
+| 17 | [Elliptic recovery and higher derivatives](part17.tex) | 112–118 | [1481–1569](main.pdf#page=1481) |
+| 18 | [The bootstrap argument and transfer of the bounds](part18.tex) | 119–125 | [1570–1680](main.pdf#page=1570) |
+| 19 | [Higher-order energy and local continuation](part19.tex) | 126–132 | [1681–1771](main.pdf#page=1681) |
+| 20 | [Continuation, proof of the main theorem and uniqueness](part20.tex) | 133–138 | [1772–1859](main.pdf#page=1772) |
 
-The [references](main.pdf#page=1824) follow Part 20. The title page, preamble, part inputs and bibliography live in [main.tex](main.tex). Compile that file from the repository root. Part files share its notation, numbering and bibliography.
+The [references](main.pdf#page=1860) follow Part 20. The title page, preamble, part inputs and bibliography live in [main.tex](main.tex). Compile that file from the repository root. Part files share its notation, numbering and bibliography.
 
 ## Start a fresh review
 
-For a review by topic, give an agent a part number and the [review instructions](AGENTS.md). A whole part can still be large. Each of the **458 packets** contains a continuous stretch of one part, preceded by declarations of directly cited arguments outside the selection. A statement stays with its proof. To list Part 8, inspect its first packet or export all its packets under `build/part08/`, run
+For a review by topic, give an agent a part number and the [review instructions](AGENTS.md). A whole part can still be large. Each of the **472 packets** contains a continuous stretch of one part, preceded by declarations of directly cited arguments outside the selection. A statement stays with its proof. To list Part 8, inspect its first packet or export all its packets under `build/part08/`, run
 
 ~~~sh
 python3 review/review.py part 8
@@ -52,18 +70,31 @@ python3 review/review.py packet 08.01
 python3 review/review.py export 8
 ~~~
 
-For a review in dependency order, follow the **467 batches** in [order.tsv](review/order.tsv). The first batch covers the sphere calculation. Batches can cross part boundaries. The table maps each label to both systems, its PDF page, source lines, depth and theorem scope.
+For a review in dependency order, follow the **459 batches** in [order.tsv](review/order.tsv). The first ten entries include four standalone lemmas and the six arguments needed for the [Weyl factorization](part18.tex#L8535). The [first-loss argument](part01.tex#L2993) uses continuous induction directly from mathlib. See the [milestones](review/third-assessment.md#formalization-order) for the reason behind this order. Batches can cross part boundaries. The table maps each label to both systems, its PDF page, source lines, depth and theorem scope.
 
 ~~~sh
 python3 review/review.py batch 1
 python3 review/review.py unit thm:given-development
+python3 review/check_weyl.py
 python3 review/review.py refs st:fe001-1:local
 python3 review/review.py library st:fe001-1:local
 ~~~
 
-`refs` lists direct inputs and callers. `library` gives candidate source locations from [the library index](review/mathlib.tsv). Check the exact signatures and hypotheses against Lean `v4.32.1` and mathlib `520045ab14e26149ee970e2e617ca04b09bde5d6`. Some locations are lexical matches or module pointers. A reference alone does not establish an application.
+The independent [Weyl check](review/check_weyl.py) compares the traced curvature action, crossed contraction and projected table on all 55 basis pairs by integer arithmetic.
 
-Both packet systems fit 24 KiB of selected text and 96 KiB including the supplied input declarations. These are byte limits. Each excerpt is for reading, with chapter conventions and the proofs of its inputs available separately. To print just the selected text, add `--body-only`. To export the 14,658 direct dependency pairs, run `python3 review/review.py edges > edges.tsv`. The first column is the caller.
+`refs` lists direct inputs and callers. `library` gives candidate source locations from [the library index](review/mathlib.tsv). Check the exact signatures and hypotheses against Lean `v4.32.1` and mathlib `520045ab14e26149ee970e2e617ca04b09bde5d6`. The table gives source locations for 1,733 named references. A generator row points to the source of a generated declaration, such as a multiplicative theorem used to obtain its additive version. The other rows locate named declarations directly. The source link alone cannot establish that the hypotheses hold.
+
+To isolate a smaller proof, `plan` prints a tab-separated list of the requested arguments and all their recorded prerequisites, each once in dependency order. Use `--after LABEL` to omit an earlier selection and all its prerequisites. Repeat the flag for multiple earlier selections. The first example gives a stand-alone finite counting lemma. The second gives the six finite-array arguments. The last isolates the change of angular variables and the mask estimate after the one-sided sphere bound.
+
+~~~sh
+python3 review/review.py plan st:ff136-1:orders
+python3 review/review.py plan st:cartan-wave:factor-three
+python3 review/review.py plan st:fd136-3:cross-map st:fd136-3:cross-mask --after st:p1-sphere:upper
+~~~
+
+The counts refer to explicit TeX citations. Omitting a selection assumes its results are available.
+
+Both packet systems fit 24 KiB of selected text and 96 KiB including the supplied input declarations. These are byte limits. Each excerpt is for reading, with chapter conventions and the proofs of its inputs available separately. To print just the selected text, add `--body-only`. To export the 14,853 direct dependency pairs, run `python3 review/review.py edges > edges.tsv`. The first column is the caller.
 
 ## Build and check
 
@@ -75,10 +106,12 @@ Use Python 3.10 or later, Make and pdfLaTeX with AMS classes, amsmath, amssymb, 
 | `make check` | Check labels, direct dependencies, both theorem scopes, complete packet coverage, size limits and checksums. No TeX installation is needed for this check. |
 | `make verify` | Repeat the checks, rebuild from the 21 TeX files and compare the PDF and indexes byte for byte. Different TeX distributions or fonts can change the PDF. |
 | `make single` | Create an optional, self-contained TeX copy at `build/full.tex`. Edit the part files and master as the source of truth. |
-| `make compare` | Check this reorganization against archived revision 43, including the hashes of all 2,533 labelled arguments, their numbering, dependency graph, batches and bibliography. This historical comparison is separate from ongoing edits. |
+| `make compare` | Compare with the revision 43 archive. The reviews changed proofs and dependencies, so this historical equality check is expected to report changes. |
 
-The two theorem routes share 2,524 labelled arguments. Eight are specific to construction and one to the prescribed estimate. The longest recorded paths have 30 and 29 edges respectively. Mechanical checks do not prove the mathematics or detect all implicit dependencies.
+The two theorem routes share 2,524 labelled arguments. Eight are specific to construction and one to the prescribed estimate. The longest recorded paths have 31 and 30 edges respectively. Mechanical checks do not prove the mathematics or detect all implicit dependencies.
 
 ## Previous material
+
+The [first assessment](review/first-assessment.md), [second assessment](review/second-assessment.md) and [second-pass changes](review/second-pass.tsv) describe earlier snapshots. The [full assessment and follow-up](review/third-assessment.md) supersede their open-check lists.
 
 [Historic_Old](Historic_Old/README.md) preserves the prior GitHub tree and the last 553-file manuscript. No archived file is needed to read, compile or review the current book. Earlier review decisions carry no presumption of correctness.

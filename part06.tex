@@ -481,8 +481,15 @@ $(I+T)^{-1}B_0^{-1}$ of $B(z,u)$.
 
 At $(z_0,u_0)$, use the four implicit-function declarations
 with parameter $P$, unknown $E$, target $F$, and order $n\ne0$.
-The input is $C^n$ at the point and its unknown block is $B_0$.
-They give a total map $g_0:P\to E$ with $g_0(z_0)=u_0$,
+The map on the whole product is $C^n$ at the point. For the
+two coordinate injections $\iota_P v=(v,0)$ and
+$\iota_E w=(0,w)$, the required unknown block is
+$DF_0(z_0,u_0)\circ\iota_E=B_0$. Bundle this block with its
+bounded two-sided inverse as a continuous linear equivalence
+$E\to F$. Its forward map witnesses invertibility in the
+implicit-function theorem and its backward map is the inverse
+in the derivative formula, by uniqueness of two-sided inverses.
+The four declarations give a total map $g_0:P\to E$ with $g_0(z_0)=u_0$,
 $C^n$ at $z_0$. Eventually in the product neighborhood filter,
 $F_0(z,u)=F_0(z_0,u_0)$ if and only if $u=g_0(z)$.
 Choose open $U_0,V$ about $z_0,u_0$ with product contained in
@@ -503,7 +510,7 @@ On those parameters it solves $F_0=0$ and hence equals $g_0$ by
 the first equivalence. By locality $g=g_0|_U$ is $C^n$ at $z$.
 Since $z$ was arbitrary, $g$ is $C^n$ on $U$.
 The strict derivative at $z_0$ supplied by mathlib is
-$-B_0^{-1}D_zF_0(z_0,u_0)$. It is also the ordinary derivative
+$-B_0^{-1}\circ DF_0(z_0,u_0)\circ\iota_P$. It is also the ordinary derivative
 there, so multiplying by $B_0$ gives the stated formula.
 \end{proof}
 
@@ -535,7 +542,7 @@ interior derivative $j'(l)=(1-l)w(l)-v(l)$ by the scalar
 product rule. The fundamental theorem applied to $j$ gives
 \[
  -v(0)=j(1)-j(0)
-      =\int_0^1(1-l)w(l),dl-\int_0^1v(l),dl .
+      =\int_0^1(1-l)w(l)\,dl-\int_0^1v(l)\,dl .
 \]
 Substitute the first identity and rearrange.
 \end{proof}
@@ -642,9 +649,9 @@ Lemmas~\ref{st:fm030-6:smooth-weak} (weak identities),
 (classes, substitution and products),
 \ref{st:fourier:test-separation} (unique derivatives),
 \ref{st:fm004-1:product-volume} (Borel representatives),
-\mathlib{Mathlib.MeasureTheory.Integral.DominatedConvergence} (truncation),
-\mathlib{HasFDerivAt.comp} and
-\mathlib{Mathlib.Analysis.Calculus.FDeriv.Mul} (chain and product rules).}
+\newline\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}
+(truncation), \mathlib{HasFDerivAt.comp} and
+\mathlib{HasFDerivAt.mul} (chain rule and real component products).}
 \begin{proof}
 For the weak derivatives use coordinate multi-indices. If
 $f_\beta$ denotes $D^\beta f$ and $|\beta|<2$ then
@@ -665,8 +672,12 @@ Use the unit-radius mollifier of Remark~\ref{st:fourier:cutoff-choices}.
 For density truncate the array to
 $K_j=\{|x|\le j,\ \operatorname{dist}(x,D^c)\ge1/j\}\subset D$,
 $j\ge1$, taking distance to the empty set as $+\infty$.
-Since these sets exhaust $D$, domination by the fourth power
-of the length gives convergence. Convolve the zero extension
+For a Borel representative $v$ of the input, the real functions
+$\mathbf1_{D\setminus K_j}|v|^4$ are Borel since $K_j$ are
+closed. They tend to zero on $D$ by exhaustion and are bounded
+by the integrable $|v|^4$. Dominated convergence for restricted
+Lebesgue measure gives convergence of the truncation errors
+to zero in fourth power and hence in norm. Convolve the zero extension
 of each truncation by a smooth compact mollifier of support
 radius less than $1/(2j)$, chosen with $L^4$ error at most $1/j$.
 The support of the approximation is compact in $D$.
@@ -727,8 +738,9 @@ $y(t)\le A+\int_0^t(b(s)+By(s))\,ds$, then for every
 $t\in[0,T]$,
 $y(t)\le e^{Bt}(A+\int_0^t b(s)\,ds)$.
 \end{lemma}
-\uses{\mathlib{Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus}
-(fundamental theorem for continuous integrands);
+\uses{Lemma~\ref{st:xb-031:curve-integrals}
+(continuous primitive and interior derivative),
+\mathlib{MeasureTheory.setIntegral_mono_set} (nonnegative forcing),
 \newline\mathlib{Real.hasDerivAt_exp};
 \newline\mathlib{antitoneOn_of_deriv_nonpos}
 (on the convex interval $[0,t]$).}
@@ -736,10 +748,12 @@ $y(t)\le e^{Bt}(A+\int_0^t b(s)\,ds)$.
 Fix $t\in[0,T]$. If $t=0$ the hypothesis gives $y(0)\le A$,
 including $T=0$. Otherwise put $C=A+\int_0^t b(s)\,ds$ and
 $z(s)=C+B\int_0^s y(l)\,dl$ for $0\le s\le t$.
-The nonnegativity of $b$ gives $y(s)\le z(s)$ on that
-interval. The integral of $y$ is finite and continuous by
-continuity on $[0,t]$, and $z'(s)=By(s)$ for $0<s<t$ by the
-fundamental theorem. The continuous function $e^{-Bs}z(s)$
+The restriction of $b$ to $[0,t]$ is integrable and nonnegative
+a.e. Thus its integral on $[0,s]$ is at most that on $[0,t]$,
+giving $y(s)\le z(s)$. Singleton endpoints are Lebesgue-null.
+Apply the curve-integral lemma to the continuous real $y$ on
+$[0,t]$ with lower endpoint zero. It gives continuity of $z$
+and $z'(s)=By(s)$ for $0<s<t$. The continuous function $e^{-Bs}z(s)$
 has derivative $B e^{-Bs}(y(s)-z(s))\le0$ on $(0,t)$.
 The mean-value theorem gives $e^{-Bt}z(t)\le z(0)=C$.
 Since $y(t)\le z(t)$, this gives the bound.
@@ -1244,7 +1258,9 @@ pointwise zero trace of the second form.
 \end{enumerate}
 Use a common weight and all the same constants across the family.
 They depend only on the fixed geometry, $\Lambda,M$ and finitely
-many $B_j$.
+many $B_j$. More precisely one can first choose $\epsilon$ using
+the caps through $B_3$, then take the caps through $B_{n+3}$
+for any integer $n>4/\epsilon$.
 \end{theorem}
 \uses{Definition~\ref{st:fd203-3:input} and Theorem~\ref{st:a15-collar:wave}
 (coordinate data and first derivatives),
@@ -1319,9 +1335,15 @@ lemma. Indeed $v'_\alpha(0)=-J_\alpha^{-1}V_\alpha$, so
 $1+v'_\alpha(0)(x)\ge c_J$. The derivative difference at
 $x$ has magnitude at most $C^3(1+2C^2)^2|\tau|$ by the
 label bound and \eqref{st:graph-b:abstract-derivative}.
-This proves the asserted ordering. The inverse, labels and
-first two jet estimates only use finitely many initial caps
-for the common choices.
+This proves the asserted ordering. To track the choices, the
+inverse and label constants use only the auxiliary atlas and
+its bounds through $B_3$. The uniform estimates for $DF$ and
+$D^2F$ use $H_2=L_1^2+L_2+L_3$. In the coefficient lemma
+$1-\beta=\epsilon$, so one integer $n>4/\epsilon$ suffices for
+both weighted envelopes $L_2,L_3$. This uses filled jets through
+order $n+2$, hence caps through $B_{n+3}$. The higher derivatives
+used to establish smoothness require no further reduction of
+the rectangle or the time.
 
 On $(-a_S,a_S)$ evaluation of the unique representatives is
 bounded linear by (1), so $\partial_\tau f=1+v'_\alpha(\tau)(x)$.
@@ -1380,7 +1402,7 @@ Definition~\ref{st:weighted-elliptic-b:mixed-setting}. The central
 $Y$ norm of $V_\alpha$ in that mixed
 setting and the ellipticity, $Q_g,G_c,B_g$ of the auxiliary
 atlas admit bounds depending only on the fixed initial atlas,
-$\Lambda,M$ and $B_j$ for $j\le12$.
+$\Lambda,M$ and $B_j$ for $j\le3$.
 \end{lemma}
 \uses{Definitions~\ref{st:fd203-3:input} and \ref{st:wave-atlas:atlas}(1),(2)
 (family, original comparisons and mixed bounds);
@@ -1478,17 +1500,17 @@ and $B_g\le2L_1$.
 The potential lemma now applies with these fixed data, giving
 (MX1)--(MX2), $0\le V_\alpha\le\Lambda_{\rm aux}^2K_0^2$ and
 $\|w_0V_\alpha\|_{2,\mu_{g_\alpha}}+\|V_\alpha\|_{4,\mu_{g_\alpha}}\le P$
-for one $P\ge1$. The atlas uses the collar geometry, fixed through
-initial order twelve, and the extra derivative bounds stop at order
-three in the sequence of caps.
+for one $P\ge1$. The collar theorem fixes its geometry using
+$\mathfrak A,\Lambda,M$ alone. The extra derivative bounds stop
+at order three in the sequence of caps.
 \end{proof}
 
 \begin{lemma}[Uniform partition inverse and initial lapse at one shifted weight]
 \label{st:fd030-3:inverse}
 For the family and auxiliary data of Lemma~\ref{st:fd030-3:ae-atlas}
 there exist common $\epsilon\in(0,1/4]$ and $C_J^\epsilon\ge1$, $c_J\in(0,1]$
-depending only on the initial atlas, $\Lambda,M$ and finitely many
-$B_j$ such that with $\sigma=-1/2+\epsilon$ the spaces
+depending only on the initial atlas, $\Lambda,M$ and $B_j$ for
+$j\le3$ such that with $\sigma=-1/2+\epsilon$ the spaces
 $X_\sigma,Y_\sigma$ of Definition~\ref{st:fd030-3:spaces} are
 Banach and $J_\alpha:X_\sigma\to Y_\sigma$ is a bounded linear
 bijection of inverse norm at most $C_J^\epsilon$.
@@ -2176,8 +2198,10 @@ is bounded linear into the operator space. Thus if all entries
 are $C^n$, all their derivatives are $C^n$ as well. Extend by
 zero off the open rectangle and apply the open-set derivative
 criterion simultaneously in each row, starting with continuity.
-This proves smoothness at all orders without requiring
-an integral with values in either auxiliary normed space.
+Use the successor criterion only at finite $n$, so its conditional
+analyticity requirement is vacuous. Then use
+\mathlib{contDiffOn_infty} to pass from all finite orders to
+smoothness. All Taylor integrals above were finite dimensional.
 
 \emph{2. The undifferentiated source.}
 For a slope direction $d=D_i u$ and $b\in W$,
@@ -2280,6 +2304,8 @@ Lemmas~\ref{st:fm205-1:cutoffs} and~\ref{st:fd010-2:global-inverse}
 \ref{st:fm030-6:smooth-weak}, \ref{st:fm030-1:weak-coordinates}
 and~\ref{st:fm010-1:completed-substitution}
 (weak rules, density and substitution),
+Lemmas~\ref{st:xb-031:commuting-partials} and
+\ref{st:fourier:test-separation} (Hessian symmetry),
 Remark~\ref{st:graph-b:background}(10),(26) (products and compactness),
 Lemmas~\ref{st:fm042-1:coordinate-calculus} and
 \ref{st:xb-030:implicit} (smooth substitution and the implicit graph),
@@ -2355,8 +2381,15 @@ and the uniform bound. Apply this to $u,Du,D^2u$ in the two
 chain rules. We obtain convergence of $u^h-u$ to zero in
 $W^{2,4}(O)$, with the norm also bounded by $C\|u\|_{X_\delta}$
 uniformly. The extension bound gives $u^h\in X_\delta$ and
-$u^h\to u$ there. Linearity and the common bound now give
-$v(s)^h\to v(s_0)$ as $(s,h)\to(s_0,0)$.
+$u^h\to u$ there for each fixed $u$. In particular
+\[
+ \|v(s)^h-v(s_0)\|_{X_\delta}
+ \le C'\|v(s)-v(s_0)\|_{X_\delta}
+       +\|v(s_0)^h-v(s_0)\|_{X_\delta}\longrightarrow0
+\]
+as $(s,h)\to(s_0,0)$, by the common operator bound and
+continuity of the given branch. Only convergence on the fixed
+height $v(s_0)$ is used in the second term.
 
 \emph{2. Conjugate the equation.}
 Near $(s_0,0,v(s_0))$ use variables $(s,h,u)$ and define on $O$
@@ -2383,9 +2416,14 @@ The inputs $P_h,DP_h,D^2P_h$ on $\overline O$ are affine in $h$,
 and inversion is smooth on invertible matrices by the adjugate
 formula. Multiplication of continuous coefficients with an
 $L^4$ entry on $O$ is bounded bilinear, and continuous entries
-embed boundedly into $L^4$ by finite volume. Thus $Q$ and
-$L_h$ are smooth into $L^4$ since $D^2u$ is bounded linear into
-that space. The first extension estimate and smoothness of $F$
+embed boundedly into $L^4$ by finite volume. The two Hessians
+in $D^2u-pD^2P_h$ are symmetric a.e.\ by commutation of test
+partials and of smooth partials respectively. Congruence by
+$H$ preserves this symmetry. Thus $Q$ is smooth into the
+$L^4$ space of symmetric matrices since $D^2u$ is bounded
+linear into that space. The affine dependence on $Q$ gives
+smoothness of $L_h$ into scalar $L^4$ by the same multiplication
+bound. The first extension estimate and smoothness of $F$
 give smoothness of $G$ into $Y_\delta$.
 
 At $h=0$ the new equation is $F$ for all nearby $(s,u)$.
@@ -2738,8 +2776,14 @@ $P_m\le A_m$ in Borel volume and $|k(x)|_h\le A_m$ pointwise,
 with real bounds lifted to extended nonnegative numbers. Thus
 $P_q\le P_m$ by nonnegativity and the supremum is bounded by the
 same lift. Take $C_q=1+2A_m$, also when $K$ or $B_m$ is zero.
-All inputs for this constant are common over the family and $J$,
-using only finitely many of the indicated slice bounds.
+For this choice of $m$, fix one integer $n>(m+3)/\epsilon$,
+with $\epsilon$ from the ordered theorem. It works for all the
+envelopes $L_i$, $2\le i\le m+2$, in the coefficient lemma and
+also for the two derivatives of the mean curvature map used in
+the ordered theorem. The bound for $L_1$ uses only its initial
+jet and $L_2$. Thus the caps through $B_{n+3}$ suffice for all
+the common estimates entering $C_q$. No derivative of the
+implicit height above order two enters these bounds.
 \end{proof}
 
 \section{Characteristics of the eikonal equation and a global chart criterion}
@@ -3152,19 +3196,11 @@ $f:[s,b]\to[0,\infty)$ be continuous. If
 $f(t)\le A+B\int_s^t f(v)\,dv$ for every $t\in[s,b]$, then
 $f(t)\le Ae^{B(t-s)}$ there.
 \end{lemma}
-\uses{{\footnotesize\mathlib{Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus}}
-(fundamental theorem on a closed interval for continuous integrands);
-\mathlib{Real.hasDerivAt_exp} and the product rule.}
+\uses{Lemma~\ref{st:fm024-1:gronwall} (bounded measurable version).}
 \begin{proof}
-If $s=b$, the integral vanishes and the claim is the hypothesis at
-$s$. Otherwise $G(t)=A+B\int_s^t f(v)\,dv$ has continuous
-derivative $Bf(t)$ within $[s,b]$ by continuity of $f$. Consequently
-$R(t)=e^{-B(t-s)}G(t)$ has the continuous derivative
-\[
- R'(t)=B e^{-B(t-s)}(f(t)-G(t))\le0 .
-\]
-Its integral from $s$ to $t$ is nonpositive, so $R(t)\le R(s)=A$.
-Multiplication by $e^{B(t-s)}>0$ gives the assertion since $f\le G$.
+Continuity on the compact interval makes $f$ bounded and Borel,
+hence Lebesgue measurable. Apply Lemma~\ref{st:fm024-1:gronwall}
+with $a=s$, $c=A$, $d=B$ and $u=f$, including when $s=b$.
 \end{proof}
 
 \begin{lemma}[Labelled derivatives of a composition and a bilinear map]
@@ -3187,35 +3223,35 @@ $Q:F_1\times F_2\to G$ of finite-dimensional real spaces,
  \sum_{B\subset I}Q(D_B Z_1(x),D_{I\setminus B} Z_2(x)).
 \]
 \end{lemma}
-\uses{Lemma~\ref{st:xb-031:commuting-partials} (symmetry
-at each finite order on the open domains).\par
-\mathlib{Mathlib.Analysis.Calculus.FDeriv.Comp} (first derivative).
-\par
-\mathlib{Mathlib.Analysis.Calculus.FDeriv.CompCLM}
-(linear evaluation and partial evaluation of multilinear maps).}
+\uses{Lemmas~\ref{st:xb-031:commuting-partials} (symmetry on open
+domains) and \ref{st:fm053-1:smooth-calculus} (ordered partition sum),
+\mathlib{IsBoundedBilinearMap.contDiff},
+\mathlib{IsBoundedBilinearMap.hasFDerivAt} and
+\mathlib{IsBoundedBilinearMap.deriv_apply} (bilinear evaluation),
+\mathlib{HasFDerivAt.prodMk} and \mathlib{HasFDerivAt.comp}
+(differentiating a pair).}
 \begin{proof}
-The order of directions in a block and the order of blocks do not
-affect the expressions, by symmetry. For $I=\varnothing$ both
-formulas evaluate the undifferentiated map. For a new index $i$,
-differentiate the finite sum in the constant direction $v_i$.
-In a term indexed by $\pi$, differentiation of $D^{|\pi|}P(Z(x))$
-inserts $DZ(x)[v_i]$ in the new slot of $D^{|\pi|+1}P$ by the
-chain rule, producing the partition $\pi\cup\{\{i\}\}$. Evaluation
-of a multilinear map depends linearly on the map and separately
-linearly on each input. Differentiating an input indexed by $B$
-replaces $D_BZ$ by $D_{B\cup\{i\}}Z$. The derivative of this evaluation
-is exactly the sum of single-slot derivatives: expand the difference
-of evaluations using multilinearity. Terms with two or more
-increments are $O(|h|^2)$ for increment $h$ in the base variable,
-since every factor is differentiable and locally bounded, and
-terms with one increment have the asserted derivatives. A partition
-of $I\cup\{i\}$ either has singleton $\{i\}$ or has one larger block
-containing $i$. Deleting $i$ recovers precisely the predecessor and,
-in the latter case, the slot differentiated. Hence each partition
-occurs once. For the bilinear formula the same expansion has two
-single-slot terms. They have first-factor index set $B\cup\{i\}$
-and $B$ respectively. Every subset of $I\cup\{i\}$ is in exactly one
-of these cases, which completes the induction.
+Give the finite-dimensional real spaces Euclidean norms in
+chosen bases, so they are Banach. Enumerate $I$ and apply the
+ordered partition formula to $Z$ and $P$ at order $|I|$.
+The open domains and $Z(U)\subset W$ give its hypotheses.
+Each partition of the labels occurs once, with the blocks in
+increasing order of their largest positions. Commutation of
+directional derivatives for both smooth maps makes the order
+within each block and the order of blocks immaterial.
+This proves the first formula, including the empty partition.
+
+The bilinear map is bounded by a constant times the product of
+the two norms, by expanding in the finite bases and bounding
+each coordinate by the vector norm. Hence it is smooth and
+its derivative at $(a,b)$ sends $(h,k)$ to $Q(h,b)+Q(a,k)$.
+Start with $I=\varnothing$, when the second formula is the
+undifferentiated pairing. For a new label $i$ apply the pair
+and chain rules to each summand in direction $v_i$. The two
+terms have first-factor index sets $B\cup\{i\}$ and $B$,
+respectively, by the directional derivative identification.
+Every subset of $I\cup\{i\}$ occurs exactly once according as
+it contains $i$ or does not. This proves the induction.
 \end{proof}
 
 \begin{lemma}[Parameter derivatives of an interval integral]
@@ -4468,14 +4504,21 @@ and $\omega\in\mathbb S^2$,
 \[
  (v,d_\omega v)(t,F_t(y,\omega),\omega)=\Phi_\sigma^\omega(y).
 \]
-In particular, at each time when every $F_t(\cdot,\omega)$ is
-surjective, any two such phases defined at that time agree there.
+At each such time and angle, $F_t(\cdot,\omega)$ and
+$\Psi_t^\omega=(v,d_\omega v)(t,\cdot,\omega)$ are diffeomorphisms
+onto $\mathbb R^3$ and $E_\omega$, respectively. Any two phases
+for this datum and sign agree throughout their common interval.
 \end{lemma}
 \uses{Lemmas~\ref{st:fd031-1:phase-momentum} (momentum on the ray),
 \ref{st:fd031-1:ray-first-integral} (Euler identity),
 \ref{st:fd031-1:symbol-derivatives} (differentiation off zero),
 \ref{st:xb-031:commuting-partials} (commutation in coordinates),
-and \ref{st:xb-031:curve-integrals} (integration along the ray).}
+\ref{st:xb-031:curve-integrals} (integration along the ray),
+\ref{st:fm031-2:antipodal} (minus seed) and
+\ref{st:xb-010:smooth-local-inverse} (inverse charts);
+\mathlib{isClosed_eq}, \mathlib{convex_univ},
+\mathlib{Convex.isPreconnected} and
+\mathlib{IsPreconnected.subset_or_subset} (surjectivity).}
 \begin{proof}
 For $q=(D_xv)^{\mathsf T}$ the momentum lemma gives $q=P_t$
 on the ray, so $q\ne0$ near any ray point. Differentiate
@@ -4495,9 +4538,22 @@ Integrate these continuous zero derivatives on each $[0,t]$
 inside $I$. At zero the values are those of $a_\sigma$
 and its angular coordinate derivatives since the seed equality
 holds for all angles. The two angular components determine the
-covector, yielding the display. For any $(x,\omega)$ at a time
-of surjectivity choose a $y$ with $F_t(y,\omega)=x$ and apply
-the scalar identity to each phase.
+covector, yielding the display.
+
+Fix $t,\omega$ and abbreviate $F=F_t(\cdot,\omega)$.
+The seed $\Phi_\sigma^\omega$ is a diffeomorphism by hypothesis
+for the plus sign and by the antipodal lemma for the minus sign.
+Consequently $B=(\Phi_\sigma^\omega)^{-1}\circ\Psi_t^\omega$
+is smooth and the displayed identity says $B\circ F=\mathrm{id}$.
+Differentiating gives injectivity of $DF$ everywhere. The
+inverse theorem in dimension three makes the image of $F$ open.
+It is also the closed equalizer of $F\circ B$ and the identity,
+since $F(B(x))=x$ exhibits a preimage. This nonempty set and
+its complement are disjoint open sets covering the convex,
+hence preconnected, $\mathbb R^3$. Thus $F$ is onto with
+smooth inverse $B$, and $\Psi_t^\omega=\Phi_\sigma^\omega\circ B$.
+Applying the scalar identity to both phases at a preimage of
+each $x$ proves uniqueness.
 \end{proof}
 
 \begin{lemma}[Chart comparison from a lower differential bound]
@@ -4601,7 +4657,7 @@ with $T$ is $-n<0$.
 \label{st:fd031-1:prefix-variation}
 Let a datum, sign and ray family be as in
 Definitions~\ref{st:fd031-1:normal-data} and
-\ref{st:fd031-1:normal-rays}. Let $0<t_*<L$ and $C_\Phi\ge1$.
+\ref{st:fd031-1:normal-rays}. Let $0<t_*\le L$ and $C_\Phi\ge1$.
 Suppose a phase for that sign exists on $[0,t_*)$ with comparison
 constant $C_\Phi$. Let $D$ be the numerical formula of
 Lemma~\ref{st:fd031-1:ray-variation}, and put
@@ -4629,7 +4685,11 @@ the supplied phase and this ray family. Its $y$ derivative gives
 \]
 Thus $|J_t w|\ge d|w|$ for $t<t_*$, and at $t_*$ by
 continuity for each fixed $y,\omega,w$ (take times
-$t_*(1-1/j)$ with integers $j\ge1$). The time-Lipschitz bound
+$t_*(1-1/j)$ with integers $j\ge1$). This limit only uses
+the ray family on the closed slab. In particular at $t_*=L$
+it proves the assertion with the only allowed increment
+$\delta=0$, even though the supplied phase ends on an open
+interval. The time-Lipschitz bound
 for $J$ on $[0,L]$ now yields for $t_*\le t\le t_*+\delta$
 \[
  |J_tw|\ge|J_{t_*}w|-D(t-t_*)|w|\ge(d/2)|w|.
@@ -4700,12 +4760,9 @@ It gives $|J_tw|\ge(d/2)|w|$ on the whole extended interval.
 Use the chart lemma with $\tau=t_*+\delta$, $l=d/2$, and the
 level lemma with the resulting nonzero gradient and product chart.
 
-For each construction the chart lemma supplies surjective
-ray projections throughout its interval. The transport lemma
-applies to any other phase of that sign on the overlap, including
-the supplied prefix in (b), since it needs only the phase
-equation and initial value. Its scalar identity on each
-surjective ray slice gives the claimed agreement and uniqueness.
+For each sign the transport lemma gives uniqueness on the common
+interval with any other phase, in particular agreement with the
+supplied prefix in (b).
 \end{proof}
 
 \section{Volume densities, the coarea formula and measures on null hypersurfaces}
@@ -5246,6 +5303,8 @@ for Borel $A\subset M$. The empty submanifold has the zero measure.
 (metric and embedded slices), Lemma~\ref{st:fm021-2:chart-density}
 (gluing, uniqueness and finiteness),
 \mathlib{MeasureTheory.Measure.map_apply},
+\mathlib{MeasureTheory.lintegral_indicator},
+\mathlib{MeasureTheory.lintegral_subtype_comap},
 \mathlib{MeasureTheory.lintegral_map},
 \mathlib{MeasureTheory.lintegral_withDensity_eq_lintegral_mul} and
 \mathlib{MeasureTheory.lintegral_tsum}.}
@@ -5260,14 +5319,33 @@ homeomorphism between open sets. Thus the pushforward on $U$
 has exactly the value \eqref{st:coarea:chart-measure}. Uniqueness
 already applies to the covering family of smooth charts.
 
-For (ii), integrate $F$ against this pushforward, since $F$
-vanishes off $U$. The weight and $F\circ x^{-1}$ are Borel,
-so integrating against the weighted coordinate measure gives
-the stated formula also for infinite integrals. For any listed
-cover, $E_j$ are disjoint Borel sets with union $M$. Apply the
-formula to each $F\mathbf1_{E_j}$ and integrate the nonnegative
-sum, which equals $F$ pointwise. In (iv) the single identity
-chart has weight one.
+For (ii) let $A=x(U)$ and $X:A\to M$ be the inverse chart
+followed by inclusion. On the subtype $A$ use $\lambda_A$,
+the comap of Euclidean volume by its inclusion. The measure
+identity of the chart-density lemma on $M$ is
+$\mu_g|_U=X_*(\rho_x\,\lambda_A)$. Thus for Borel $F\ge0$
+vanishing off $U$,
+\[
+ \int_M^- F\,d\mu_g=\int_U^- F\,d\mu_g
+ =\int_A^- (F\circ X)\rho_x\,d\lambda_A
+ =\int_{x(U)}^- F(x^{-1}(\xi))\rho_x(\xi)\,d\xi .
+\]
+The first equality uses the indicator of $U$. In the second,
+$X$ and the density are continuous on $A$, so both the image
+and density integral rules apply. In the last, extend only the
+nonnegative integrand by zero outside the open $A$ and apply
+\mathlib{MeasureTheory.lintegral_subtype_comap}. This works for
+$A=\varnothing$ and does not require an extension of $X$ into
+a possibly empty $M$. All real weights are included by
+$\operatorname{ofReal}$.
+
+For any listed cover, $E_j$ are disjoint Borel sets with union
+$M$. The Borel functions $F\mathbf1_{E_j}$ sum pointwise to $F$,
+also at infinite values. Apply \mathlib{MeasureTheory.lintegral_tsum}
+to this countable family and use the single-chart formula on
+each term. Injectivity on $U_j$ identifies the coordinate mask
+with $\mathbf1_{x_j(E_j)}$. In (iv) the single identity chart
+has weight one.
 
 For (v) the subspace is Hausdorff and second countable, with
 smooth slice charts and smooth induced tensor by
@@ -5345,19 +5423,34 @@ be a real symmetric invertible $(p+q)\times(p+q)$ matrix with $A$ of size $p\tim
 \]
 and the upper left $p\times p$ block of $G^{-1}$ is $S^{-1}$.
 \end{lemma}
-\uses{\mathlib{Mathlib.LinearAlgebra.Matrix.Determinant.Basic}
-(determinants of products, transposes and block triangular matrices);
-\mathlib{Mathlib.LinearAlgebra.Matrix.NonsingularInverse}
-(invertibility and determinant).}
+\uses{\mathlib{Matrix.twoBlockTriangular_det},
+\mathlib{Matrix.det_reindex_self}, \mathlib{Matrix.det_one},
+\mathlib{Matrix.det_mul} and \mathlib{Matrix.det_transpose}
+(block and product determinants),
+\mathlib{Matrix.isUnit_iff_isUnit_det},
+\mathlib{Matrix.mul_nonsing_inv} and \mathlib{Matrix.nonsing_inv_mul}
+(two-sided inverses).}
 \begin{proof}
+Index the matrices by the disjoint sum of the $p$ and $q$
+indices. For a matrix with zero lower left block apply
+\mathlib{Matrix.twoBlockTriangular_det} to the decidable
+predicate of membership in the first summand. Its hypothesis
+is exactly vanishing for rows outside that summand and columns
+inside it. Reindex each resulting square block by its original
+index set. The same bijection on both axes preserves its
+determinant, so the determinant of the full matrix is the
+product of the diagonal block determinants.
 Let $P=\begin{pmatrix}I_p&-W^TQ^{-1}\\0&I_q\end{pmatrix}$,
 so $\det P=\det I_p\det I_q=1$ by the block triangular formula and $P^T=\begin{pmatrix}I_p&0\\-Q^{-1}W&I_q\end{pmatrix}$ ($Q$ symmetric). Then
 \[
  PG=\begin{pmatrix}S&0\\W&Q\end{pmatrix},\qquad PGP^T=\begin{pmatrix}S&0\\0&Q\end{pmatrix}.
 \]
-Taking determinants gives $\det G=\det S\det Q$;
-$\det G\ne0$ implies $\det S\ne0$. The inverse formulas
-apply since $P,G,S,Q$ are now all invertible, giving
+Taking determinants gives $\det G=\det S\det Q$ by the same
+block rule on $PGP^T$ and $\det P^T=\det P=1$.
+Since $G$ is invertible, $\det G$ is a real unit. Thus
+$\det S\ne0$, and the determinants of $P,G,S,Q$ are all units.
+The two inverse identities now apply. Multiplying the diagonal
+inverse on the left by $P^T$ and on the right by $P$ gives
 \[
  G^{-1}=P^T\begin{pmatrix}S^{-1}&0\\0&Q^{-1}\end{pmatrix}P
  =\begin{pmatrix}S^{-1}&-S^{-1}W^TQ^{-1}\\-Q^{-1}WS^{-1}&Q^{-1}+Q^{-1}WS^{-1}W^TQ^{-1}\end{pmatrix}.
@@ -5767,6 +5860,9 @@ Lemma~\ref{st:coarea:block} (inverse block and determinant);
 Definition~\ref{st:coarea:conventions}(C3) (complex sections);
 Proposition~\ref{sc:coarea:volume} (smooth and $C^1$ chart measures);
 Lemma~\ref{st:fm021-2:chart-density} (volume up to the boundary);
+\mathlib{MeasureTheory.subset_toMeasurable},
+\mathlib{MeasureTheory.measurableSet_toMeasurable} and
+\mathlib{MeasureTheory.measure_toMeasurable} (Borel hulls);
 Remark~\ref{st:coarea:background}(\ref{bg:029:3},
 \ref{st:coarea:bg-parameter-integral},
 \ref{st:coarea:bg-inverse},\ref{st:coarea:bg-spherical-compactness},
@@ -5835,10 +5931,14 @@ set has a positive minimum of $n$ and finite $dt\,d\mu_\Sigma$
 mass by Step~2. Intersect a countable finite-$dV_{\mathbf g}$
 cover with the sets $\{n\ge1/j\}$, $j\ge1$, to obtain a
 countable cover of finite $dt\,d\mu_\Sigma$ mass.
-If $dt\,d\mu_\Sigma(A)=0$, then $dV_{\mathbf g}(A)=0$ by the
+For Borel $A$, if $dt\,d\mu_\Sigma(A)=0$, then $dV_{\mathbf g}(A)=0$ by the
 density identity. If $dV_{\mathbf g}(A)=0$ then
 $(dt\,d\mu_\Sigma)(A\cap\{n\ge1/j\})\le j\,dV_{\mathbf g}(A)=0$
 for each $j\ge1$. Since $n>0$, their union is all of $A$.
+For an arbitrary set of measure zero under either measure,
+take its Borel hull of the same measure. That hull has measure
+zero under the other measure by the preceding argument, hence
+so does its subset.
 Finally apply Step~2 to $|F|$ and to the positive and negative
 parts of the real and imaginary parts. The former shows that
 the inner absolute integral is finite almost everywhere, so the
@@ -5934,9 +6034,13 @@ Definition~\ref{st:coarea:temporal-slab}. For the assertions
 involving $u$, let $u\in C^\infty(M;\mathbb R)$ with nonzero
 slice gradient everywhere, and use $b,H_s,P_{r,s}$ of
 Definition~\ref{st:coarea:null-setting}(O).
-All charts below are on $M^\circ$.
+Use relative charts at any included caps, with the time
+coordinate increasing in the direction of $T$ at both ends.
 \begin{enumerate}
 \item[(i)] $dt$ and $du$ are linearly independent at every point of $M$, and every interior point lies in a chart $(V,(t,s,y^1,y^2))$ of $M$ with $s=u$ on $V$ (Lemma~\ref{st:coarea:foliation-chart}, $k=2$, $(u_1,u_2)=(t,u)$). In the interior, $\Sigma_t$ and $H_s$ are empty or embedded submanifolds of dimension $3$, and $P_{t,s}$ is empty or an embedded submanifold of dimension $2$ of $M$, of $\Sigma_t$ and of $H_s$; in such a chart $(t,y)$, $(s,y)$ and $y$ restrict to charts of $H_s\cap V$, $\Sigma_t\cap V$ and $P_{t,s}\cap V$, with the coordinate vector fields of $(t,s,y)$. The metrics induced on $P_{t,s}$ by $\mathbf g$ and by $g_t$ coincide and are positive definite; $\mu_{P_{t,s}}$ is the measure of this metric.
+\par The same adapted charts exist across a cap in the relative
+half-space sense. There $H_s$ has boundary $H_s\cap\partial M$
+and $P_{t,s}$ has the same spatial chart and metric as above.
 \item[(ii)] In every chart $(t,x)$ the metric density is
 $|\det\mathbf g|^{1/2}=n(\det g_t)^{1/2}$ in the slice coordinates $x$.
 In a zero-shift product chart $\mathbf g^{tt}=-n^{-2}$ and
@@ -5957,14 +6061,36 @@ $\operatorname{grad}_{\mathbf g}u=-(Tu)T+\nabla_\Sigma u$. Thus
 where $\mathbf g_{(t,s,y)}$ and $(g_t)_{(s,y)}$ are the matrices of $\mathbf g$ in the chart $(t,s,y)$ and of $g_t$ in the chart $(s,y)$ of $\Sigma_t\cap V$.
 \end{enumerate}
 \end{lemma}
-\uses{Proposition~\ref{st:coarea:temporal-density} (the one-time density); Lemma~\ref{st:coarea:foliation-chart} ($k=1$ and $k=2$); Lemma~\ref{st:coarea:level-density} ($k=2$ on $M$ with $(z^1,z^2)=(t,u)$; $k=1$ on $\Sigma_t$ with $z=u$); \eqref{st:coarea:gradient-pairing}; Proposition~\ref{sc:coarea:volume}(v).}
+\uses{Proposition~\ref{st:coarea:temporal-density} (the one-time density); Lemma~\ref{st:coarea:foliation-chart} ($k=1$ and $k=2$); Lemma~\ref{st:coarea:level-density} ($k=2$ on $M$ with $(z^1,z^2)=(t,u)$; $k=1$ on $\Sigma_t$ with $z=u$); \eqref{st:coarea:gradient-pairing}; Proposition~\ref{sc:coarea:volume}(v);
+Lemma~\ref{st:fm029-2:half-space}(2) (face inverse).}
 \begin{proof}
 (i) The timelike condition implies $dt(p)\ne0$.
 If $du(p)=c\,dt(p)$, then $du(p)$ vanishes on $T_p\Sigma_t=\ker dt(p)$, contradicting $du(\nabla_\Sigma u)=|\nabla_\Sigma u|^2\ne0$. On the interior, Lemma~\ref{st:coarea:foliation-chart} with
 $k=1$ ($t$, resp.\ $u$) and $k=2$ ($(t,u)$) gives the charts
 and the embedded levels in the interior. In an adapted chart $(t,s,y)$, $H_s\cap V$ has the chart $(t,y)$, in which $P_{t,s}$ is the slice $\{t=\mathrm{const}\}$; $\Sigma_t\cap V$ has the chart $(s,y)$, in which $P_{t,s}$ is the slice $\{s=\mathrm{const}\}$. The fields $\partial_{y^A}$ are tangent to $\Sigma_t$ ($t$ is constant along them), and $\mathbf g=g_t$ on $T\Sigma_t\times T\Sigma_t$ by the definition of the induced metric; hence the induced metrics coincide and are positive definite.
 
-(ii) The density formula is Proposition~\ref{st:coarea:temporal-density}.
+At a cap of time $r$ take a boundary chart $(z,x)$ with
+$z\ge0$ inward and $t(0,x)=r$ near the point. Write $\epsilon=1$
+at a lower cap and $\epsilon=-1$ at an upper cap. The inward
+derivative of $\epsilon(t-r)$ is positive, since this function
+is nonnegative, vanishes on the face and has nonzero differential.
+Some spatial derivative of $u$ on the cap is nonzero, say
+$\partial_{x^1}u$ after a permutation. On smooth local extensions
+the map
+\[
+ (z,x)\longmapsto(\epsilon(t-r),u,x^2,x^3)
+\]
+has determinant $\epsilon(\partial_z t)(\partial_{x^1}u)\ne0$
+at the point. It preserves the face. The half-space inverse
+lemma gives a relative smooth chart, in which we restore $t$
+by the inverse affine change. Setting $u=s$ leaves the time
+half-space, and setting $t=r$ as well leaves exactly the two
+free spatial coordinates. This proves the asserted boundary
+and induced-metric descriptions.
+
+(ii) The density formula on the interior is
+Proposition~\ref{st:coarea:temporal-density}. It holds also at
+a cap by continuity of both densities in a relative chart.
 The zero-shift matrix is block diagonal, so its inverse has the
 stated entries. Since $T=-n\operatorname{grad}_{\mathbf g}t$,
 \[
@@ -5985,7 +6111,9 @@ $-(Tu)^2+g_t(Y,Y)=-(Tu)^2+b^{-2}$.
  |\det\mathbf g_{(t,s,y)}|=\frac{\det\gamma}{|\det\Gamma|}=n^2b^2\det\gamma .
 \]
 On $\Sigma_t$ with the chart $(s,y)$ and $z=u(t,\cdot)$, Lemma~\ref{st:coarea:level-density} with $k=1$ and $\Gamma=|\nabla_\Sigma u|^2=b^{-2}$ gives $\det(g_t)_{(s,y)}=b^2\det\gamma$. The asserted square roots
-use $n,b,J>0$.
+use $n,b,J>0$. These equalities extend from the interior to
+the cap by continuity in the adapted chart, whose last two
+coordinate columns still give a basis of the section tangent.
 \end{proof}
 
 \begin{lemma}[The null frame]\label{st:coarea:null-frame}
@@ -6049,7 +6177,9 @@ $s$-slice gives a diffeomorphism of the indicated domains.
 \begin{proposition}[The two null measures and spacetime disintegration]
 \label{sc:coarea:null-measures}
 Let $(M,\mathbf g,I,t,n)$ be a zero-shift product (Z) of
-Definition~\ref{st:coarea:null-setting}. In assertions involving
+Definition~\ref{st:coarea:null-setting} or a temporal slab of
+Definition~\ref{st:coarea:temporal-slab} with $t$ smooth up to
+the boundary. In assertions involving
 $u$ assume $u\in C^\infty(M;\mathbb R)$ with nonzero slice gradient
 everywhere. Use $b,H_s,P_{r,s}$ of
 Definition~\ref{st:coarea:null-setting}(O) and write
@@ -6093,6 +6223,10 @@ image $D$, the $\nu_t$ integral is
 where $J$ is the density in Lemma~\ref{st:coarea:spacetime-chart};
 the $\nu_L$ integral has the additional factor $n$ pulled
 back to the chart. Both measures are finite on compact subsets.
+For every fixed $r\in I$ both assign zero mass to $P_{r,s}$,
+including on an attained cap. If $Tu=b^{-1}$ and $T$ is the
+future normal then $\nu_L$ equals the measure $\mu_L$ of
+Lemma~\ref{st:bel:boundary}(b).
 \item[(iii)] For Borel $F:M\to[0,\infty]$ the following inner
 integrals are Borel in $s$, and
 \begin{align}
@@ -6123,6 +6257,8 @@ and~\ref{st:coarea:null-setting}(Z),(O)
 (product and level data);
 Proposition~\ref{st:coarea:temporal-density} (time and volume),
 Lemma~\ref{st:coarea:spacetime-chart} (adapted sections and densities),
+Lemmas~\ref{st:coarea:null-frame} and \ref{st:bel:boundary}(b),(c)
+(generator and metric density),
 Definition~\ref{st:coarea:transported} (coordinates),
 Proposition~\ref{sc:coarea:volume} (induced volumes);
 Remark~\ref{st:coarea:background}(\ref{bg:029:3},
@@ -6133,9 +6269,10 @@ Remark~\ref{st:coarea:background}(\ref{bg:029:3},
 and limits).}
 \begin{proof}
 (i) If $I$ is empty, the product and all integrals are empty
-and both measures are zero. Otherwise the zero-shift metric
-has negative inverse time entry $-n^{-2}$, smooth spacelike
-slices and empty boundary, so Proposition~\ref{st:coarea:temporal-density}
+and both measures are zero. Otherwise (Z) is a temporal slab
+by the negative inverse time entry $-n^{-2}$, smooth spacelike
+slices and empty boundary. In either setting
+Proposition~\ref{st:coarea:temporal-density}
 gives the first identity, the slice measure and the Borel slice
 integral without a hypothesis on $u$.
 Under the additional assumption on $u$,
@@ -6144,7 +6281,10 @@ cover of $M$. On one such chart $(t,u,y)$ of image $D$, for $F$
 vanishing off the chart extend each product
 $\widehat F J$, $\widehat F bJ$, and $\widehat F nbJ$ by zero
 from $D$, with hats and densities interpreted in coordinates.
-They are Borel by continuity of the chart inverse and densities.
+They are Borel by continuity of the chart inverse and densities,
+since $D$ is open or relatively open in a closed half-space.
+The cap sections have the same $y$ coordinates and area density
+as in the interior.
 All the Euclidean coordinate spaces and open subspaces used here
 are second countable, so product Borel structures agree with
 product measurable structures. Splitting coordinates gives the
@@ -6187,10 +6327,24 @@ formula in the $y$ chart of $P_{r,s}$, with the integrand
 extended by zero off its chart domain in $(r,y)$.
 For a nonempty compact $K\subset H_s$, finitely many
 relatively compact coordinate balls of the $H_s$ charts
-$(t,y)$ cover $K$. Their closures lie in their chart domains.
+$(t,y)$ cover $K$, using relative balls at the caps.
+Their closures lie in their chart domains.
 Bound $J$ and $(n\circ(t,u,y)^{-1})J$ on these closed balls
 by continuity and multiply by the finite Euclidean volumes.
 Finite subadditivity now gives compact finiteness.
+For any one section the two time integrands vanish except at
+its singleton time, giving zero mass even for infinite area.
+In the optical case the null frame lemma gives
+$\operatorname{grad}_{\mathbf g}u=-b^{-1}L$ and
+$-\mathbf g(T,L)=1$. Thus $L$ is future null,
+$TH_s=L^\perp$ in the adapted charts, and $T$ is transverse.
+The boundary lemma gives the same density $nJ$ for $\mu_L$
+in interior product boxes, and zero mass on the boundary of
+$H_s$. Countably many such boxes cover the interior by second
+countability. Removing earlier boxes and summing gives equality
+of the measures on the whole level. This also explains the sign
+in a chart using $du=b^{-1}L^\flat$ instead. Replace $u,s$ by
+$-u,-s$ there, preserving $b$ and every section.
 
 (iii) In the first row, (ii) at fixed $s$ identifies the
 inner expression with $\int_I\int_{P_{r,s}}Fb\,d\mu_{P_{r,s}}\,dr$.
@@ -6244,6 +6398,7 @@ Remark~\ref{st:coarea:background}
 \ref{st:coarea:bg-spherical-calculus})
 (coordinate Lebesgue products, Fubini and the interval integral rule).
 \par\noindent
+\mathlib{LinearIsometryEquiv.measurePreserving} (coordinate order),
 \mathlib{Continuous.integrable_of_hasCompactSupport}.}
 \begin{proof}
 Off the support the components vanish on a relative neighbourhood,
@@ -6258,9 +6413,13 @@ For each coordinate group its Lebesgue factor with the product of
 the other factors. In the $z$ factor use Lebesgue measure restricted
 to $B$. Each factor is $\sigma$-finite by exhaustion with bounded
 boxes, including the point measure when no factors remain.
-The grouped product is the measure in the statement, since each
-coordinate box has the product of the lengths of its factors
-with the $z$ interval intersected with $B$. Apply (\ref{bg:029:4})
+Indeed reordering the Euclidean coordinates preserves volume
+by the linear isometry theorem, since their sum of squares is
+unchanged. Split off the chosen coordinate by
+Lemma~\ref{st:xb-032:coordinate-volume}. The restriction $z\in B$
+acts on the chosen factor when it is $z$, and on the remaining
+factor otherwise. The restricted-product assertion of the same
+lemma therefore gives exactly the grouped measure. Apply (\ref{bg:029:4})
 to each absolutely integrable derivative with this coordinate inner.
 For each choice of the remaining coordinates, the
 integral of a $y^j$ derivative is the integral over $[-R,R]$,
@@ -7788,8 +7947,9 @@ Then
  \label{sc:strichartz:Lorentz-product}
 \end{equation}
 In particular any product with measurable magnitude bounded by
-$|a||b|$ satisfies the same bound, and has finite $L^2$ norm
-when the right side is finite.
+$|a||b|$ satisfies the same bound on the $L^2$ norm of its
+magnitude. For an a.e.\ strongly measurable product this gives
+$L^2$ membership when the right side is finite.
 \end{lemma}
 \uses{Theorem~\ref{sc:cz:Lorentz-pairing}
 (rearrangement inequality with $p=3$),
@@ -7852,7 +8012,7 @@ $G$ with inner integral extended by zero on the infinite set.
 For each fixed $a\in I$, the time level $\{a\}\times X$
 is null: its slice mass is zero for $t\ne a$, so its time
 integral is zero even if $\mu_a(X)=\infty$.
-\item[(S4)] (Exhaustion.) There are $\Omega_1\subset\Omega_2\subset\cdots$ in $\mathscr B(I)\otimes\mathscr A$ and bounded intervals $J_R\subset I$ with $\Omega_R\subset J_R\times X$, $\nu(\Omega_R)<\infty$ and $\bigcup_{R\ge1}\Omega_R=I\times X$.
+\item[(S4)] (Optional exhaustion.) There are $\Omega_1\subset\Omega_2\subset\cdots$ in $\mathscr B(I)\otimes\mathscr A$ and bounded intervals $J_R\subset I$ with $\Omega_R\subset J_R\times X$, $\nu(\Omega_R)<\infty$ and $\bigcup_{R\ge1}\Omega_R=I\times X$.
 \item[(S5)] For every $t\in I$, $U(t)\colon\mathcal H\to L^2(X,\mu_t)$ is a bounded linear operator; $U(t)^*$ is its Hilbert adjoint, $\langle U(t)h,f\rangle_{L^2(\mu_t)}=\langle h,U(t)^*f\rangle_{\mathcal H}$.
 \item[(S6)] (Joint measurability.) For every $h\in\mathcal H$ there is a $\mathscr B(I)\otimes\mathscr A$-measurable $v_h\colon I\times X\to\mathbb C$ with $v_h(t,\cdot)=U(t)h$ $\mu_t$-a.e., for every $t\in I$.
 \item[(S7)] (Test class.) $\mathcal T$ is the set of $\mathscr B(I)\otimes\mathscr A$-measurable finite-range $F\colon I\times X\to\mathbb C$ that vanish outside a set $A\in\mathscr B(I)\otimes\mathscr A$ with $\nu(A)<\infty$ and $A\subset J\times X$ for a bounded interval $J\subset I$. For $F\in\mathcal T$ write $F_s=F(s,\cdot)$, and use
@@ -7936,7 +8096,7 @@ is measurable and null.
 
 \begin{lemma}[The adjoint estimate]\label{st:strichartz-abs-b:adjoint}
 Let the data of Definition~\ref{st:strichartz-abs-b:setting}
-satisfy (S1)--(S7) and the two inputs
+satisfy (S1)--(S3), (S5)--(S7) and the two inputs
 \eqref{sc:strichartz:two-inputs} with $E,D\ge0$.
 Let $F\in\mathcal T$ vanish outside a measurable set
 $A\subset J\times X$ with $\nu(A)<\infty$ and a bounded
@@ -7973,7 +8133,7 @@ from Definition~\ref{st:strichartz-abs-b:setting},
 \end{equation}
 \end{enumerate}
 \end{lemma}
-\uses{Definition~\ref{st:strichartz-abs-b:setting}(S1)--(S7)
+\uses{Definition~\ref{st:strichartz-abs-b:setting}(S1)--(S3),(S5)--(S7)
 (slice integration, adjoints and tests),
 Theorem~\ref{sc:strichartz:interpolation} (bilinear estimate),
 Corollary~\ref{sc:strichartz:time-HLS} (time convolution),
@@ -8092,7 +8252,7 @@ Taking square roots gives \eqref{st:strichartz-abs-b:adjoint-bound}.
 \begin{theorem}[$L^4$ estimate by $TT^*$ with varying slice measures]
 \label{sc:strichartz:TTstar}
 Let the data of Definition~\ref{st:strichartz-abs-b:setting}
-satisfy (S1)--(S7) and the two inputs
+satisfy (S1)--(S3), (S5)--(S7) and the two inputs
 \eqref{sc:strichartz:two-inputs} with $E,D\ge0$.
 For every $h\in\mathcal H$ and every measurable $v_h$ of (S6),
 put $b_h(t)=(\int_X|v_h(t,x)|^4\,d\mu_t)^{1/4}\in[0,\infty]$.
@@ -8108,9 +8268,11 @@ The constant $c_*=C_{\mathrm{HLS}}^{1/2}$ from
 Definition~\ref{st:strichartz-abs-b:setting} is numerical.
 For every $t$ with $b_h(t)<\infty$, the class $U(t)h$ has
 $L^4(\mu_t)$ norm $b_h(t)$.
+The map $h\mapsto[v_h]$ is well defined and complex linear
+from $\mathcal H$ to $L^4(\nu)$.
 \end{theorem}
-\uses{Definition~\ref{st:strichartz-abs-b:setting}(S3)--(S7)
-(disintegration, exhaustion and tests);
+\uses{Definition~\ref{st:strichartz-abs-b:setting}(S3),(S5)--(S7)
+(disintegration, representatives and tests);
 Lemma~\ref{st:strichartz-abs-b:adjoint}(ii),(iii)
 (scalar representation and $L^{4/3}$ bound),
 Remark~\ref{st:fourier:background}
@@ -8137,16 +8299,23 @@ It has finite range in multiples of $1/n$ between $-n$ and $n$.
 Its fibres are Borel by the half-open rounding intervals and the
 two tails. For every $a$ we have $aQ_n(a)\ge Q_n(a)^2$, since
 the sign is preserved or the output is zero and $|Q_n(a)|\le |a|$.
-For $n>|a|$ the error is at most $1/n$. On the exhaustion
-of (S4) set
+For $n>|a|$ the error is at most $1/n$. Put $J_n=I\cap[-n,n]$
+and set
 \[
- w_n=\mathbf1_{\Omega_n}\bigl(Q_n(\operatorname{Re}v_h)
+ w_n=\mathbf1_{J_n\times X}\bigl(Q_n(\operatorname{Re}v_h)
                  +iQ_n(\operatorname{Im}v_h)\bigr),\qquad
  G_n=w_n|w_n|^2,\qquad A_n=\int |w_n|^4\,d\nu .
 \]
-Thus $G_n\in\mathcal T$ by product measurability and finite
-range, since $\nu(\Omega_n)<\infty$ and the supporting time
-interval $J_n$ is bounded. Also $A_n<\infty$ by boundedness.
+These are measurable tests of finite range. A nonzero rounded
+component forces $|v_h|\ge1/n$, so by (S3), (S6) and the energy
+bound,
+\[
+ \nu\{w_n\ne0\}
+ \le n^2\int_{J_n\times X}|v_h|^2\,d\nu
+ \le n^2 |J_n| E^2\|h\|_{\mathcal H}^2<\infty .
+\]
+Thus $G_n\in\mathcal T$ and $A_n<\infty$ by boundedness. This
+uses only the nonzero set of the current test.
 The two real coordinate inequalities give
 $\operatorname{Re}(v_h\overline{G_n})\ge |w_n|^4$ everywhere.
 The adjoint identity includes absolute integrability, so the
@@ -8157,7 +8326,7 @@ bounded real-linear real part commutes with the integral. Hence
 \]
 The last equality uses $|G_n|^{4/3}=|w_n|^4$. Dividing when
 $A_n>0$ gives $A_n\le K^4$, also true at $A_n=0$. Each point
-eventually belongs to $\Omega_n$, and the two rounding errors
+eventually belongs to $J_n\times X$, and the two rounding errors
 tend to zero there. Fatou on the nonnegative measurable fourth
 powers now gives $\int |v_h|^4\,d\nu\le K^4$, including when
 $K=0$ or the interval is empty or a singleton. Measurability
@@ -8176,6 +8345,12 @@ Taking fourth roots gives \eqref{sc:strichartz:TTstar-bound}.
 On every slice where $b_h(t)<\infty$, (S6) identifies the
 $L^2(\mu_t)$ class $U(t)h$ with the $L^4(\mu_t)$ representative
 $v_h(t,\cdot)$, giving its stated norm.
+Finally any two choices for $h$ agree on each slice a.e.\ by
+(S6). Their disagreement set is product measurable and has
+$\nu$-measure zero by (S3). For $h,k\in\mathcal H$ and
+$a,b\in\mathbb C$, $av_h+bv_k$ is a jointly measurable choice
+for $ah+bk$ by the linearity of $U(t)$ on every slice.
+Representative independence now gives linearity on classes.
 \end{proof}
 
 \section{A registration map and compact comparison domains}
@@ -8743,11 +8918,16 @@ $r<r_0$. In the case of two harmonic clocks replace the first
 component of each $Z_i$ by $s$. This is a solution with the
 same traces, since $\Box_{g_i}(t-b)=0$ and the scalar equations
 are independent. On $K$ both $dZ_i=I$. Spatial differentiation of
-the data identifies every second derivative having a spatial
-slot. The equation determines the remaining derivative by
-division by $g_i^{00}$, with identical right sides since
-the metrics agree to first order. Thus $Z_1,Z_2$ have equal
-second jets there.
+the data on $B_{r_0}$ shows that every second derivative with
+a spatial slot vanishes, also at $|x|=r$. At the cap the
+remaining four equations reduce to
+\[
+ g_i^{00}\partial_{tt}Z_i^\lambda
+     =g_i^{\alpha\beta}\Gamma^\lambda_{\alpha\beta}(g_i).
+\]
+The entries on the right involve only the common first jet
+of the metrics. Division by $g_i^{00}<0$ gives equality of the
+full second jets of $Z_1,Z_2$ on $K$.
 
 \emph{2. The common harmonic cone.}
 The local and compact inverse lemmas apply to each $Z_i$,
@@ -8892,8 +9072,10 @@ $b-\delta<t\le b$ of the lift inside $\mathcal N$.
 \item if $b=0$, the extension of $(\Psi,h)$ by $(\Psi_0,h(0,\cdot))$ to $\mathcal D_{[0,t_*]}$ is continuous, satisfies \eqref{sc:registration:inverse-identities} on $\mathcal D_{[0,t_*]}$, and $Y^*\widetilde{\mathbf G}=\mathbf g$ and (B1)--(B4) hold at every point of $\Psi(\mathcal D_{[0,t_*]})$.
 \end{enumerate}
 In either case on $\mathcal D_{[b,t_*]}$ the extended lift
-is locally a smooth relative inverse of $F$ and its image has
-a relative open neighbourhood satisfying (R1).
+is locally the restriction of a smooth relative inverse of $F$
+and its image has a relative open neighbourhood satisfying (R1).
+Here the spatial inequality at $t=b$ is strict. On the rim
+$|x|=R(b)$ part (1) gives the lift and the pointwise identities.
 The width $\delta$ in (2) is chosen after all slab and graph data,
 $b$, the radii, the bounds $(\Gamma,C)$ and $\mathcal N$ are fixed.
 The function $R$ is the specified function throughout.
@@ -9398,7 +9580,7 @@ form convention), Lemma~\ref{sc:geometry:observer-norm} (observer norm).}
 \label{st:fm034-2:ball-sup}
 For $R>0$ set
 \[
- H_R=|B_{R/2}|^{-1/4}+(2/\pi)(12\pi)^{3/4}(2R)^{1/4}.
+ H_R=|B_{R/2}|^{-1/4}\max\{1,8R\}.
 \]
 If $R/2\le r\le R$ and $u:B_r\to\mathbb R$ is $C^1$ with $u$ and
 $Du$ in Lebesgue $L^4$, then
@@ -9445,10 +9627,8 @@ Consequently
 \[
  |u(x)|\le V^{-1/4}\|u\|_4+8rV^{-1/4}\|Du\|_4.
 \]
-The first coefficient is at most $|B_{R/2}|^{-1/4}$. The
-fourth power of the second is $3072r/\pi$, at most $55296R/\pi$,
-the fourth power of $(2/\pi)(12\pi)^{3/4}(2R)^{1/4}$. Both
-coefficients are bounded by $H_R$ independently of $x$.
+Since $V\ge |B_{R/2}|$ and $r\le R$, both coefficients
+are bounded by $H_R$ independently of $x$.
 \end{proof}
 
 \begin{definition}[Working data for terminal comparison]
@@ -9857,7 +10037,7 @@ covector norm, including the zero differential.
 \begin{lemma}[Reference second form on variable time graphs]
 \label{st:fd034-2:tilted-k}
 Take terminal matched cap data of Definition~\ref{st:fm034-2:matched-data}
-with $\sigma=-1$, and the constants $R,S_6,K_4$ of
+with $\sigma=-1$, and the constants $R,K_4$ of
 Definition~\ref{st:fd034-2:threshold} at $R_0,\theta,M,C_b^{(1)}$.
 For any $0<r\le R$ and Borel function $H:B_r\to[-1/2,0]$,
 \[
@@ -9916,12 +10096,8 @@ restriction of the full norms. Consequently
  \le \tfrac12 M^{11/2}\eta^4 .
 \]
 Indeed $4a_6(a_2+a_D)\le(a_6+a_2+a_D)^2$ and $a_6\le M\eta$.
-
-The explicit $C_B\ge1$ in the threshold gives
-$S_6\ge M^{5/2}$ and
-$K_4^4\ge4MS_6^3\ge 4M^{17/2}\ge M^{11/2}/2$
-since $M\ge1$.
-Take fourth roots, including at $\eta=0$.
+Taking fourth roots gives the bound with $K_4=M^{11/8}$,
+including at $\eta=0$.
 \end{proof}
 
 \begin{lemma}[Derivatives of the boost between two clocks]
@@ -10001,47 +10177,24 @@ spatial $Z$ gives the covector norm.
 
 \begin{definition}[Smallness constants for terminal comparison]
 \label{st:fd034-2:threshold}
-Fix $a=9/8$, $b=19/16$. For the smooth transition $\vartheta$
-of Definition~\ref{st:fourier:conventions}(6), put
-\[
- \begin{gathered}
- \chi_B(x)=\vartheta\!\left(\frac{b^2-|x|^2}{b^2-a^2}\right)
- \quad(x\in\mathbb R^3),\\
- A_1=\sup_x |D\chi_B(x)|_e,
- \qquad C_B=\frac4{\sqrt3}\sqrt2
-       \bigl(1+\tfrac{25}2(3+A_1)\bigr).
- \end{gathered}
-\]
-Here the gradient has Euclidean norm. As in
-Remark~\ref{st:fourier:cutoff-choices}, the argument of the
-transition is a polynomial, at least one on $\overline B_a$
-and nonpositive outside $B_b$. Thus $\chi_B$ is smooth,
-constant one on $\overline B_a$ and zero off $B_b$. Its
-gradient is continuous on the compact $\overline B_b$ and
-zero outside it. Hence $0\le A_1<\infty$ and $C_B\ge1$.
 For $R_0,\theta>0$, $M\ge1$, and $C_b^{(1)}>0$ set
 \[
  \begin{gathered}
- R=R_0+\theta/2,\quad G=8M,\quad
- V=M^{3/2}|B_R|,\quad V'=G^{3/2}|B_R|,\\
- S_6=C_BM^{3/2}\bigl(M+R^{-1}(M+\sqrt V)\bigr),\quad
- K_4=(V^{1/3}S_6^4+4MS_6^3)^{1/4},\\
- A_4=2\bigl((1+M)(V')^{1/4}+K_4+1\bigr),\qquad
+ R=R_0+\theta/2,\quad G=8M,\quad K_4=M^{11/8},\\
+ A_4=2\bigl((1+M)|B_R|^{1/4}+K_4+1\bigr),\qquad
  L_R=2G^{7/8}A_4H_R,\\
- \varepsilon_0=\min\left\{\frac1{8M^{3/2}},\frac1{8L_R},
-              \frac{2C_b^{(1)}}{5M},
+ \varepsilon_0=\min\left\{\frac1{8L_R},
               \frac{(C_b^{(1)})^2}{9ML_R}\right\}.
  \end{gathered}
 \]
 Here $H_R$ is the constant of Lemma~\ref{st:fm034-2:ball-sup}.
-All these constants are positive since $R,M,C_b^{(1)},C_B>0$
-and $B_R$ has positive finite Euclidean volume.
+All these constants are positive since $R,M,C_b^{(1)}>0$
+and the balls have positive finite Euclidean volume. The two
+entries in the minimum control the tilt and the normal speed,
+respectively.
 \end{definition}
-\uses{Definition~\ref{st:fourier:conventions}(6) and
-Remark~\ref{st:fourier:cutoff-choices} (smooth transition),
-Remark~\ref{st:registration:background}
-(\ref{st:registration:common-vacuum:bg-compactness}) (maximum),
-Lemma~\ref{st:fm034-2:ball-sup} (uniform ball constant).}
+\uses{Lemma~\ref{st:fm034-2:ball-sup} (uniform ball constant)
+and \mathlib{EuclideanSpace.volume_ball_fin_three} (volume).}
 
 \begin{lemma}[Uniform improvement of a working branch]
 \label{st:fd034-2:boost-improvement}
@@ -10065,6 +10218,7 @@ Lemmas~\ref{st:fd034-2:branch-local} and
 \ref{st:fd034-2:tilted-k} (form on a variable time graph),
 \ref{st:fd034-2:boost-derivatives} (derivative bounds),
 \ref{st:fd034-2:slice-norms} (coordinate norms),
+Proposition~\ref{sc:coarea:volume}(i),(ii) (chart integration),
 \ref{st:fm034-2:ball-sup} (supremum estimate),
 \ref{st:xb-007:interval-calculus} (increments) and
 \ref{st:xb-005:holder} (time H\"older),
@@ -10074,7 +10228,7 @@ Remark~\ref{st:registration:background}
 \begin{proof}
 \emph{1. Graph and coordinates.}
 The working data have $\sigma=-1$, $t_-=-\ell<0$ and
-$0\le\eta\le\kappa+\eta\le1/(8M^{3/2})$.
+$0\le\eta\le\kappa+\eta\le1/(8L_R)$.
 On the relative open $\Omega=P(E_a)$ the branch lemma gives the
 smooth time-oriented isometric immersion $\Phi=y^{-1}\circ Y$
 into the original reference chart $y=(\tau,x)$. On the relative
@@ -10113,10 +10267,16 @@ evaluation at $P(s,x)$ or $\Phi(P(s,x))$ as appropriate.
 Each acceleration length then has norm at most
 $|B|^{1/4}\kappa$ or $|B|^{1/4}M\eta$, respectively.
 By the slice norm comparison with $H=G$ for $P_s^*g_s$,
-$dx\le G^{3/2}d\mu_{P_s^*g_s}$. The volume on $B$ for
-this metric is pulled back from $P_s(B)$ by its slice
-diffeomorphism. Thus the physical form length has norm at most
-$G^{3/8}\kappa$ by restriction from $\Sigma_s$. For the reference
+$dx\le G^{3/2}d\mu_{P_s^*g_s}$. Apply chart integration with
+inverse chart $P_s$ on $B$ to the Borel function
+$\mathbf1_{P_s(B)}|k_s|_{g_s}^4$. This gives
+\[
+ \int_B |k_s|_{g_s}^4(P_s(x))\,dx
+ \le G^{3/2}\int_{P_s(B)} |k_s|_{g_s}^4\,d\mu_s
+ \le G^{3/2}\kappa^4 .
+\]
+Thus the physical form length has norm at most
+$G^{3/8}\kappa$ in $dx$. For the reference
 form length apply Lemma~\ref{st:fd034-2:tilted-k} directly with
 $r=r(t)$ and $H=h(s,\cdot)|_B$, smooth and valued in $[-1/2,0]$.
 Its fourth norm is at most $K_4\eta$ in the same $dx$.
@@ -10128,7 +10288,7 @@ $\|T\nu\|_4$ and $\||d_{\Sigma_s}\nu|_{g_s}\|_4$ is at most
  2\bigl(|B|^{1/4}(\kappa+M\eta)+G^{3/8}\kappa+K_4\eta\bigr)
  \le G^{3/8} B_* ,
 \]
-using $|B|\le |B_R|\le V'$ and $G\ge1$.
+using $|B|\le |B_R|$ and $G\ge1$.
 By the covector comparison for $P_s^*g_s$,
 $\|D_xu(s,\cdot)\|_4\le G^{7/8}B_*$.
 Write $\partial_s P=nT+Z$, where $dt(Z)=0$ since
@@ -10162,7 +10322,7 @@ $|t|\le c\le1/12$,
 \]
 It follows that $\nu^2-1\le(9/4)L_R(\kappa+\eta)$ since
 $\nu\le5/4$. Thus by \eqref{st:registration:comparison-margin:normalspeed},
-$n\le1$ and the fourth entry defining $\varepsilon_0$,
+$n\le1$ and the second entry defining $\varepsilon_0$,
 $|dY^{\rm sp}(nT)|^2\le (9/4)ML_R(\kappa+\eta)
 \le(C_b^{(1)})^2/4$.
 
@@ -10275,6 +10435,14 @@ The terminal cap of the embedding domain is contained in the
 domain of $\psi$, and there $\Phi=\psi$ and $d\Phi(T)=\widetilde T$.
 On $U$ the map $P$ is a diffeomorphism onto its relatively open
 image, with inverse $p\mapsto(t(p),x(\Phi(p)))$.
+For every $|x|\le r_0(b_0)$ the reference image of the whole
+column over $x$ is exactly
+\[
+ \{(h(t,x),x): b_0\le t\le0\}
+   =[h(b_0,x),0]\times\{x\},\qquad h(b_0,x)<0 .
+\]
+The inverse in the column parameter has smooth local ambient
+extensions in both variables, including at the two graph faces.
 On $D$, putting $\nu=-\widetilde{\mathbf g}(d\Phi(T),\widetilde T)$,
 one has $1\le\nu\le5/4$, $-1<h\le0$ and
 \[
@@ -10310,7 +10478,9 @@ Lemmas~\ref{st:fd034-2:terminal-start} (cap start),
 Remark~\ref{st:registration:background}
 (\ref{st:registration:bg-compact},\ref{st:registration:common-vacuum:bg-compactness})
 (compact embeddings and images),
-\mathlib{strictMonoOn_of_deriv_pos} (closed columns),
+\mathlib{strictMonoOn_of_deriv_pos}, \mathlib{intermediate_value_Icc}
+(closed columns),
+Lemma~\ref{st:xb-010:smooth-local-inverse} (inverse germs),
 \mathlib{FiniteDimensional.proper_real},
 \mathlib{ProperSpace.isCompact_closedBall} (compact balls).}
 \begin{proof}
@@ -10356,6 +10526,21 @@ inequality, so $D\subset U$ and $U$ is relatively open.
 The restriction to $P(U)$ is the required smooth isometric
 embedding on a relative open set, since $P$ is a relative
 diffeomorphism. Its inverse coordinate identities persist.
+
+For $|x|\le r_0(b_0)$ the column belongs to $D$ since $r_0$
+is increasing. Strict increase and the intermediate value
+theorem give the asserted image and the unique inverse
+parameter at every height in it. The map $(t,x)\mapsto(h(t,x),x)$
+has determinant $\partial_t h>0$. At an endpoint use a smooth
+ambient germ of $h$ on a product box, shrunk to keep this
+derivative positive. Near the lower face, the sign of
+$h(t,x)-h(b_0,x)$ is the sign of $t-b_0$ by strict increase.
+Near the upper face the sign of $h(t,x)$ is the sign of $t$.
+Thus each local inverse given by the inverse theorem takes the
+indicated side of the graph into the physical time interval.
+The spatial margin $\theta/4$ puts these physical parameters
+in $U$ after shrinking the box. Uniqueness identifies the
+germs with the inverse even at the rim of the closed columns.
 
 \emph{3. Normal inclusions.}
 For $s\in[b_0,0]$, $R_0/2\le r_0(s)=R_0+C_bs\le R_0$

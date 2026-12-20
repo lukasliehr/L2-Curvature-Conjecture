@@ -711,12 +711,19 @@ For $s\in[0,1]$, $q_s=(1-s)\nu+s\omega$ has $q_s\ne0$
 and $q_s/|q_s|\in\gamma([0,\ell])$.
 \end{lemma}
 \uses{Remark~\ref{st:geometry-scope:flat} (tangent projection formula
-for the round connection).}
+for the round connection),
+\mathlib{Real.arccos_pos}, \mathlib{Real.arccos_lt_pi_div_two}
+and \mathlib{Real.cos_arccos} (angle and cosine),
+\mathlib{Real.sin_pos_of_pos_of_lt_pi},
+\mathlib{Real.sin_le_sin_of_le_of_le_pi_div_two} and
+\mathlib{Real.mul_le_sin} (sine bounds),
+\mathlib{Real.arctan_mono}, \mathlib{Real.arctan_tan},
+\mathlib{Real.cos_arctan} and \mathlib{Real.sin_arctan}
+(angle of a normalized chord point).}
 \begin{proof}
 The chord identity $c=1-\frac12|\omega-\nu|^2$ gives $0<c<1$.
-The inverse cosine sends $c\in(0,1)$ to $(0,\pi/2)$ and
-$\cos\ell=c$, by the inverse trigonometric identities in\\
-\mathlib{Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse}. Thus $\sin\ell>0$ and
+Hence $0<\ell<\pi/2$ by the two strict inverse cosine bounds,
+and $\cos\ell=c$ since $-1\le c\le1$. Thus $\sin\ell>0$ and
 $|\nu-c\omega|^2=1-c^2=\sin^2\ell$, so $e$ is unit and orthogonal
 to $\omega$. Direct substitution gives the endpoints, with
 $\gamma''=-\gamma$ and $|\dot\gamma|=1$. The arc lies in the
@@ -729,17 +736,20 @@ arc it projects $\gamma''=-\gamma$ onto $\gamma^\perp$, giving zero.
 The vector $\omega\times e$ is constant, unit and orthogonal to
 both $\gamma$ and $\dot\gamma$. Its derivative also projects to zero.
 The chord length at $r,r'$ is $2\sin(|r-r'|/2)$ by expanding its
-square and using the cosine difference formula. Sine increases
-on $[0,\pi/2]$, so that chord is at most the endpoint chord.
-\mathlib{Real.mul_le_sin} applied at $|r-r'|/2$ gives the length bound.
+square and using the cosine difference formula. Since
+$0\le|r-r'|/2\le\ell/2<\pi/2$, monotonicity of sine bounds
+the chord by the endpoint chord. The lower bound
+$(2/\pi)(|r-r'|/2)\le\sin(|r-r'|/2)$ gives the length bound.
 
 For the segment, write $q_s=a\omega+b e$ with
 $a=s+(1-s)\cos\ell>0$ and $b=(1-s)\sin\ell\ge0$.
 Then $0\le b/a\le\tan\ell$ by multiplication by $a\cos\ell>0$.
-Set $r=\arctan(b/a)$; \mathlib{Real.arctan_mono} and
-\mathlib{Real.arctan_tan} give $0\le r\le\ell$. Using
-$\cos r=(1+(b/a)^2)^{-1/2}$ and $\sin r=(b/a)\cos r$
-gives $q_s/|q_s|=\gamma(r)$.
+Set $r=\arctan(b/a)$. Apply monotonicity of arctangent and
+the inverse identity at $0,\ell\in(-\pi/2,\pi/2)$ to get
+$0\le r\le\ell$. The cosine and sine of this arctangent
+are $1/\sqrt{1+(b/a)^2}$ and $(b/a)/\sqrt{1+(b/a)^2}$.
+Since $a>0$, these are $a/|q_s|,b/|q_s|$, giving
+$q_s/|q_s|=\gamma(r)$.
 \end{proof}
 
 \begin{lemma}[Planar labels on a nearby level]
@@ -952,9 +962,10 @@ space, the volume of $(v_1,v_2,v_3)$ for independent $v_1,v_2$ equals
 the area of $(v_1,v_2)$ times the length of the orthogonal projection
 of $v_3$ onto $\operatorname{span}(v_1,v_2)^\perp$.
 \end{lemma}
-\uses{Proposition~\ref{sc:coarea:volume}(v) (measure of the induced
-metric); \mathlib{Mathlib.Analysis.Matrix.Spectrum} (spectral basis
-and determinant for symmetric matrices);\newline
+\uses{Proposition~\ref{sc:coarea:volume}(i),(v) (measure of the induced
+metric), \mathlib{Matrix.IsHermitian.spectral_theorem} and
+\mathlib{Matrix.IsHermitian.det_eq_prod_eigenvalues}
+(orthogonal diagonalization and determinant),
 \mathlib{Matrix.gram_eq_conjTranspose_mul} (Gram
 matrix as the adjoint matrix times the column matrix).}
 \begin{proof}
@@ -964,12 +975,13 @@ Apply Proposition~\ref{sc:coarea:volume}(v) and the chart formula
 of (i) to its image. This is the induced area, or its pushforward
 by the inclusion when measuring ambient Borel sets. An empty
 restriction has zero measure by (v). Choose a
-Euclidean orthonormal basis of the tangent plane. In that basis the
-restricted $g$ has eigenvalues in $[a^{-2},a^2]$, by applying the
-quadratic bounds to each unit eigenvector. The square root of the
-product of these two eigenvalues bounds the ratio of area densities;
-the two coordinate Gram determinants acquire the same squared
-change-of-basis factor. The same calculation with three eigenvalues
+Euclidean orthonormal basis of the tangent plane. In that basis
+the restricted $g$ is real symmetric, hence Hermitian, and its
+eigenvalues lie in $[a^{-2},a^2]$ by the quadratic bounds on
+each unit eigenvector. The ratio of area densities equals the
+square root of their product, since the two coordinate Gram
+determinants acquire the same squared change-of-basis factor.
+The same calculation with three eigenvalues
 in the ambient orthonormal basis gives the volume bound.
 For the graph the two tangent vectors are $(e_i,\partial_iY)$, so
 \[
@@ -1389,9 +1401,9 @@ Thus the transverse integration lemma applies at $K=A^2$,
 $m=p=p'=2$ to each of $F=\mathcal A,\xi\mathcal A_0$.
 Its plane is $P_{t,v,\omega}$ with the same induced area, so
 \[
- \|F\|_{L^2(P_{t,v,\omega})}^2\le
- 2A^6\|F\|_2\|\nabla F\|_2
- \le A^5\|F\|_2^2+2A^6\|F\|_2\|\nabla F\|_2 .
+ \|F\|_{L^2(P_{t,v,\omega})}^2
+ \le 2A^6\|F\|_2\|\nabla F\|_2
+ \le C(r_2,\Lambda,A,C_{\mathcal A})\eta^2 .
 \]
 Use $\xi=1$ on $B_{r_2}$. The restricted squares of the
 section norms are integrals of nonnegative Borel functions of
@@ -1805,6 +1817,13 @@ face integrals in $dt$ to be zero and use the slice estimate there.
 \uses{Definitions~\ref{st:fm093-2:prepared-buffer} and
 \ref{st:fm093-2:buffer-input} (prepared and buffer inputs);
 Proposition~\ref{st:a19-optical-buffer:geometry} (construction);
+Proposition~\ref{st:a16-exterior:phase} (affine exterior estimates);
+Lemmas~\ref{st:xb-031:commuting-partials},
+\ref{st:xb-093:interval-increment}, \ref{st:xb-093:parameter-inverse}
+and \ref{st:fd029-7:compact} (optical chart and compact sets);
+\mathlib{pow_unbounded_of_one_lt}, \mathlib{IsCompact.exists_isMaxOn},
+\mathlib{IsCompact.image}, \mathlib{IsCompact.isClosed} and
+\mathlib{isPreconnected_Icc} (dyadic radii and fibres);
 Lemma~\ref{st:fd093-1:profile-bounds} (outer plateau);
 Lemmas~\ref{st:fd093-1:buffer-distance}, \ref{st:fd093-1:buffer-rays}
 and \ref{st:fd093-1:optical-density} (chart, displacement and area).}
@@ -1824,12 +1843,105 @@ also for $a=0$, when the remainder is identically zero.
 Neither verification requires a comparison of $a$ with the
 frame size $\eta$.
 
-\emph{2. Comparison and frame fields.}
+\emph{2. Global chart from the pointwise and exterior fields.}
+For the chart with comparison constant two it suffices to use
+the pointwise bounds on $b,d_\omega b,G_\omega$ in (1) with
+fields (2),(4). Fix $t,\omega$, put $\Psi=(u,d_\omega u)$ on
+this slice and identify round covectors with vectors in
+$\omega^\perp$ by the round metric. In Cartesian labels set
+\[
+ X(x)=(u(t,x,\omega)-t)\omega+(d_\omega u(t,x,\omega))^\sharp,
+ \qquad E(x)=X(x)-x .
+\]
+The passage from $\Psi_{t,\omega}$ to $X$ is an affine isometry
+on the target. Put $J=d_\omega N$ and write $Z=\xi N+W$ with
+$W\perp N$ for the slice metric. Commute spatial and angular
+partials and differentiate $\nabla u=-b^{-1}N$ at fixed
+spatial argument, including at the caps by smooth extension.
+Since $J$ takes values in $N^\perp$ by unit length, this gives
+\[
+ d_x\Psi[Z]=b^{-1}(-\xi,-J^*W)+(0,\xi b^{-2}d_\omega b),
+ \qquad (J^*W)[e]=g_t(J[e],W).
+\]
+As $128h\le1/7$, the bounds on $G_\omega$ give
+$(6/7)|e|\le|J[e]|\le(8/7)|e|$ and $J$ is onto the screen by
+dimension. The same length bounds hold for $J^*$ on the screen.
+For the lower bound evaluate $J^*W$ on $J^{-1}W$ and use
+$|J^{-1}W|\le(7/6)|W|$. For the upper bound use Cauchy--Schwarz.
+Since $6/7\le b\le8/7$, the first term has length between
+$3|Z|/4$ and $4|Z|/3$. The second has length at most
+$(7/36)|Z|$ by $|d_\omega b|\le1/7$. Thus
+$|Z|/2\le |d_x\Psi[Z]|\le 2|Z|$ and the spatial differential
+is invertible by equal dimension.
+
+Use the witnesses of (4) and the affine cap of (2) in
+Proposition~\ref{st:a16-exterior:phase}. This requires only
+the normal prefix and the smooth phase with nonzero momentum.
+Write $\rho_{\rm ph}=u-t-x\cdot\omega$ and $q=D_xu-\omega$.
+As $(d_\omega(x\cdot\omega))^\sharp=x-(x\cdot\omega)\omega$,
+\[
+ E=\rho_{\rm ph}\omega+(d_\omega\rho_{\rm ph})^\sharp,\qquad
+ D_xE[v]=(q\cdot v)\omega+(d_\omega(q\cdot v))^\sharp .
+\]
+The latter identity again uses commutation of partials for fixed
+$v$. On $D\le |x|\le2D$, $D=2^j\ge R_{\rm ext}$, use order
+one for the value and angular differential of both defects.
+Since $E_D=e_j+\eta^2D^{-1/2}\le(K_{\rm e}+1)\eta$,
+\[
+ \max\{|E(x)|,D\|D_xE(x)\|_{\rm op}\}
+ \le 2C_1(K_{\rm e}+1)\eta D^{-1/2}.
+\]
+Here the derivative norm uses Euclidean lengths in $x$ and
+the operator norm of the angular derivative of $q$ is bounded
+by its square-sum length. Choose an auxiliary dyadic $D_*\ge
+\max\{R_{\rm ext},(4C_1(K_{\rm e}+1))^2\}$, leaving the
+cutoff radius $R_*$ unchanged. These annuli cover $|x|\ge D_*$,
+where $|E|\le1/2$ and $\|D_x E\|_{\rm op}\le1/(2D_*)$.
+The estimates hold for both caps and all angles.
+
+To compare exterior points $x,x'$ put $l=|x-x'|$ and take a
+unit $w$ orthogonal to both, possible since their span has
+dimension at most two. Join them by three segments through
+$x+lw,x'+lw$. Each lies in $|y|\ge D_*$. Indeed on the middle
+one, for $0\le s\le1$,
+\[
+ |(1-s)x+sx'+lw|^2=(1-s)|x|^2+s|x'|^2+(1-s(1-s))l^2,
+\]
+and on the two others the radius is at least that of the
+corresponding endpoint. The increment lemma on these segments
+gives $|E(x)-E(x')|\le3l/(2D_*)$. As $D_*\ge R_{\rm ext}
+\ge2R_b\ge16$, this gives injectivity on the exterior.
+
+Consider the set of targets with exactly one preimage under $X$.
+It is nonempty since $|X(x)|\ge|x|-1/2$ on the exterior, while
+$|X|$ has a finite maximum on the compact ball $|x|\le D_*$.
+Indeed take $X(x)$ exceeding that maximum in length.
+For a fixed target $z$, all preimages of targets within distance
+one of $z$ lie in the closed ball $K_z$ of radius $D_*+|z|+2$.
+If $z$ has just one preimage, choose an open neighbourhood $U$
+of that point mapped diffeomorphically to a neighbourhood of
+$z$ by the local inverse theorem. The closed bounded set
+$K_z\setminus U$ is compact and its image is closed and omits
+$z$. Intersect the target neighbourhood with the open unit
+ball at $z$ and the complement of this image to preserve the
+singleton fibre. The same exclusion
+with $U=\varnothing$ works for an empty fibre. If there are
+two distinct preimages, disjoint local inverse neighbourhoods
+give at least two for every nearby target. Thus the set of
+targets with singleton fibre is open and closed. Along any segment from a
+point of the set, its preimage is open and closed in $[0,1]$
+and contains zero. Preconnectedness gives the whole segment.
+This proves bijectivity. The parameter inverse lemma with time
+and local angular coordinates gives joint smoothness of the
+inverse, including at the caps by the smooth extensions and
+uniqueness on the slab.
+
+\emph{3. Comparison and frame fields.}
 Negating both target components of $(-u_-,-d_\omega u_-)$
 is an isometry, and $b$, $G_\omega$ and $N=-b\nabla u_-$ agree
 with the normalized branch's lapse, Gram form and normal.
-Since $110h\le0.11$ and $128h\le0.128$, the two differential bounds
-are at most $2$, $1/2\le b\le2$, $|d_\omega b|\le2$,
+The chart bounds in step 2 apply. Since $128h\le0.128$,
+$1/2\le b\le2$, $|d_\omega b|\le2$,
 $\frac12\sigma\le G_\omega\le2\sigma$ and the chords have upper
 bound $2|\omega-\nu|$. The isometry of field (2) works for every
 angle at the given point with $1/2400\le1/50$.
@@ -1847,7 +1959,7 @@ $\boldsymbol\partial A$ decreases the norm, so field (3) implies
 \]
 This is the frame field with $C_{\mathcal A}=2\sqrt2$.
 
-\emph{3. Cutoffs and restriction.} The specified output and companion
+\emph{4. Cutoffs and restriction.} The specified output and companion
 profiles have the stated plateaus because their arguments are at
 most zero inside their inner balls and at least one outside their
 outer balls. They are smooth at the origin since they are constant
@@ -2149,6 +2261,7 @@ flow domain. On a singleton take the initial position as the solution.
 \end{lemma}
 \uses{Lemma~\ref{st:optical:maximal-flow} (existence, uniqueness
 and initial-data derivatives);
+Lemma~\ref{st:xb-014:segment-mean-value} (spatial derivatives at the caps);
 Lemma~\ref{st:fm031-1:parameter-integral} (differentiation
 over compact time intervals);
 \mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le}
@@ -2158,11 +2271,23 @@ If $a=b$, the solution and its initial-data map are the initial
 position, and the time integral is zero. In dimension $d=0$ the
 velocity and all solution increments are zero. Otherwise take $a<b$.
 In a chart of $P$ append the parameter as a spatial variable
-with velocity zero. Extend the time-dependent velocity by
-evaluating it at $\max(a,\min(b,t))$, which agrees with time
-on all of $J$. This extension is continuous
-on the open Euclidean product and has continuous derivatives of
-every order in the augmented spatial variables. These are the
+with velocity zero. Write $z$ for the augmented variable and
+$V_j$ for the continuous extension of the $j$th spatial derivative
+of this augmented velocity, with $V_0$ the velocity itself.
+At either endpoint $c$ of $J$ we have $D_zV_j(c,z)=V_{j+1}(c,z)$.
+Indeed, for any $\varepsilon>0$, continuity gives a relative time
+neighbourhood of $c$ and an open ball about $z$ in the chart on
+whose product $\|V_{j+1}(t,w)-V_{j+1}(c,z)\|\le\varepsilon$.
+For interior $t$ there, apply the segment estimate on this ball
+to $w\mapsto V_j(t,w)-V_{j+1}(c,z)[w-z]$. For $z+h$ in the ball,
+\[
+ \|V_j(t,z+h)-V_j(t,z)-V_{j+1}(c,z)[h]\|\le\varepsilon |h|.
+\]
+Pass to $t=c$ by continuity to obtain the derivative assertion.
+Consequently the velocity evaluated at $\max(a,\min(b,t))$
+is continuous on the open Euclidean product, with continuous
+spatial derivatives of every order obtained by evaluating $V_j$
+at that same clamped time. These are the
 hypotheses of Lemma~\ref{st:optical:maximal-flow} with $k=\infty$.
 Restrict its maximal solution to $J$. Every solution in $J$ is
 a solution of the clamped system on its interval, including any
@@ -2235,6 +2360,8 @@ On each slice $1-n\in L^6(g)$, $\nabla n\in L^2(g)$ and
 \item[(iii)] With $R_j=2^j$ for $j\in\mathbb N_0$,
 $\sum_j e_j^2\le(K\eta)^2$ and
 $\lambda^{-1}e_j\le e_{j+1}\le\lambda e_j$ for every $j$.
+Here the nonnegative sum is the supremum of finite partial
+sums in $[0,\infty]$. The same $e_j$ is used at every order.
 For each $m\in\mathbb N_0$ and $R_j\ge R_{\rm in}$, on
 $\check A_1=\{y\in\mathbb R^3:1/2\le |y|\le4\}$,
 \[
@@ -3305,9 +3432,23 @@ $\|Z(r,\cdot)-\mathrm{id}\|_{C^d(B_{1/16})}
 only on $d,L_0,\ldots,L_d$.
 \end{lemma}
 \uses{Lemmas~\ref{st:fm031-1:partition-derivatives} (composition),
+\ref{st:xb-014:segment-mean-value} (spatial derivatives at the caps),
 \ref{st:xb-032:interval-calculus}(i) (time integration),
 \ref{st:fm031-1:integral-gronwall} (linear bound).}
 \begin{proof}
+For either map the continuous spatial jets at an endpoint
+are the derivatives of the endpoint map. Indeed, let $G_j$
+denote the extended spatial jet of order $j$ and fix $(r_0,y_0)$
+at a cap. Given $\delta>0$, on a small relative product with
+convex spatial ball we have
+$\|G_{j+1}-G_{j+1}(r_0,y_0)\|\le\delta$.
+At each interior time the segment inequality applied to
+$G_j(r,\cdot)-G_{j+1}(r_0,y_0)[\,\cdot-y_0\,]$
+bounds its increment from $y_0$ to $y$ by $\delta|y-y_0|$.
+Pass to the endpoint by continuity and induct from $G_0$.
+In particular the initial spatial jets of $Z$ are those of
+the identity.
+
 The time integral of $W(r,Z)$ has length at most $L_0br$.
 For $d=1$ the difference $U_1=D_yZ-I$ satisfies
 $\partial_r U_1=(D_zW)(r,Z)U_1+(D_zW)(r,Z)$.
@@ -3389,33 +3530,28 @@ $E_j=e_j+\eta^2(2^j)^{-1/2}$ for every $j$.
 Then $E\in\ell^2(\mathbb N_0;\mathbb R)$ with counting norm
 and $\|E\|_{\ell^2}\le K\eta+\sqrt2\eta^2$.
 \end{lemma}
-\uses{\mathlib{summable_of_sum_range_le} (square summability);
-\mathlib{summable_geometric_of_lt_one} and
-\mathlib{tsum_geometric_of_lt_one} (geometric series);
-\mathlib{Real.sq_sqrt} and \mathlib{Real.rpow_natCast} (squares);
-\par\noindent
-\mathlib{Mathlib.Analysis.Normed.Lp.lpSpace} (positive finite exponent
-membership, \texttt{mem}$\ell$\texttt{p\_gen\_iff});
-\mathlib{lp.norm_rpow_eq_tsum} (norm),
-\mathlib{lp.norm_const_smul_le}, \mathlib{lp.normedAddCommGroup}
-and \mathlib{norm_add_le} (scaling and triangle inequality).}
+\uses{\mathlib{Real.rpow_neg_eq_inv_rpow}, \mathlib{Real.sqrt_eq_rpow}
+and \mathlib{Real.sq_sqrt} (positive powers and squares),
+\mathlib{Real.sum_mul_le_sqrt_mul_sqrt} (finite Cauchy--Schwarz),
+\mathlib{summable_of_sum_range_le} and
+\mathlib{Real.tsum_le_of_sum_range_le} (nonnegative series).}
 \begin{proof}
-For each $N$ the partial sum of the nonnegative $e_j^2$ is
-bounded by $(K\eta)^2$ by hypothesis. Thus the real square
-series is summable by the bounded partial sum criterion.
-For $d_j=\sqrt{(2^j)^{-1}}$, the square is $(2^j)^{-1}=(1/2)^j$,
-by the square-root identity at the positive inverse, and this
-is summable with sum $(1-1/2)^{-1}=2$ by the geometric declarations
-with $0\le1/2<1$. Apply the membership and norm formulas
-with index type $\mathbb N_0$, constant real fibres and
-$p=2$ in $[0,\infty]$, so that $0<p.\mathrm{toReal}=2$.
-The real powers there are ordinary squares by the natural
-exponent identity, and $|e_j|=e_j$, $|d_j|=d_j$. Hence
-$\|e\|\le K\eta$ and $\|d\|=\sqrt 2$. With the coordinatewise
-operations on $\ell^2$, $E=e+\eta^2 d$ belongs to that space.
-Use the normed additive group for $1\le p=2$ and the scalar
-bound for $p\ne0$ in the triangle inequality. This gives the
-assertion also at $\eta=0$.
+Put $d_j=(2^j)^{-1/2}=\sqrt{(2^j)^{-1}}$, so
+$d_j^2=2^{-j}$. For every $N\ge0$ the sum of these squares
+over $0\le j<N$ is $2(1-2^{-N})\le2$ by telescoping
+$2^{-j}=2(2^{-j}-2^{-(j+1)})$. The corresponding sum of
+$e_j^2$ is at most $(K\eta)^2$ by hypothesis. Finite
+Cauchy--Schwarz gives $\sum_{j<N}e_jd_j\le K\eta\sqrt2$.
+Consequently
+\[
+ \sum_{j<N}E_j^2
+ \le (K\eta)^2+2\eta^2 K\eta\sqrt2+2\eta^4
+ =(K\eta+\sqrt2\eta^2)^2.
+\]
+The terms are nonnegative, so the real square series is
+summable and its sum has the same upper bound. This is
+membership in counting $\ell^2$, and the nonnegative square
+root gives the claimed norm bound, also when $\eta=0$.
 \end{proof}
 
 \begin{definition}[Normal prefix with spatial and time lapse energy]
@@ -3922,8 +4058,8 @@ For each integer $m\ge1$ and $L_m,L\ge1$ there is $C_m>0$ depending only
 on $m,L_m,L$ as follows. Take scaled data of
 Definition~\ref{st:fd094-2:scaled-phase} with
 $R/2>R_0$ and $\sqrt\Lambda/R<1/16$.
-Let $\epsilon\ge0$ satisfy $L\epsilon\le1/4$,
-$4L e^{4L}\epsilon\le1/2$. Suppose on $J\times D\times M$ that
+Let $\epsilon\ge0$ satisfy $L(1+4L)\epsilon\le1/8$.
+Suppose on $J\times D\times M$ that
 $\mathcal J_1 V\le L$, $\mathcal J_1 W\le L\epsilon$,
 $\mathcal J_m V\le L_m$, $\mathcal J_m W\le L_m\epsilon$ in $(Y,P)$.
 For each chart $\Omega$ of Lemma~\ref{st:fd094-2:round-jets}
@@ -3940,9 +4076,8 @@ Lemmas~\ref{st:fd094-2:physical-rays} (smooth family and both equations),
 \ref{st:fm031-1:partition-derivatives} (composition),
 \ref{st:xb-031:commuting-partials} (mixed derivatives of rays and symbol)
 and \ref{st:xb-032:interval-calculus}(ii) (scalar mean value).
-\mathlib{isCompact_Icc}, \mathlib{IsCompact.exists_isMaxOn}
-and \mathlib{Real.add_one_le_exp} (completeness, maximum and
-$1+4L\le e^{4L}$).}
+\mathlib{isCompact_Icc} and \mathlib{IsCompact.exists_isMaxOn}
+(compactness and maximum).}
 \begin{proof}
 Fix $s$ and a chart. Take the family $(X(v,w),P(v,w))$ of
 Lemma~\ref{st:fd094-2:physical-rays} at angle $\Omega(z)$.
@@ -4016,15 +4151,18 @@ $4L$ times the second and taking the maximum gives
  M_d\le 1+4LA_d+(1+4L\epsilon)B_d+
  \big[1/4+L\epsilon(1+4L)\big]M_d.
 \]
-Here $4L\epsilon\le1$ and
-$L\epsilon(1+4L)\le L\epsilon e^{4L}\le1/8$.
+Here $4L\epsilon\le1$ and $L\epsilon(1+4L)\le1/8$.
 Hence $M_d\le T_d:=\tfrac85(1+4LA_d+2B_d)$.
 Since $|(x,p)|\le |x|+4L|p|$, taking the supremum over the
 directions gives $\|D_w^d Z\|\le T_d$ throughout the interval, closing the induction.
 The second increment bound at $v=s$ and the terminal identity on the
 open parameter set now give $\|D_w^d q\|\le\epsilon s(LT_d+B_d)$.
 Choose $C_m=\max\{L,\max_{1\le d\le m}(LT_d+B_d)\}$.
-This includes $\epsilon=0$.
+For $d=1$ the projection of a unit direction onto the two
+chart variables has norm at most one, so $A_1=2$ suffices by
+the round chart lemma. Since $B_1=0$, the first derivative
+bound uses just $LT_1$ with $T_1=\tfrac85(1+8L)$, independently
+of higher symbol bounds. This includes $\epsilon=0$.
 \end{proof}
 
 \begin{lemma}[Phase value at fixed spatial coordinates]
@@ -4140,49 +4278,33 @@ and the continuous cap values of the smooth fields.
 \end{lemma}
 \uses{Definitions~\ref{st:fd094-2:scaled-phase} (phase equation),
 \ref{st:exterior:star} (normalization) and
-\ref{st:geometry:normal-foliation} (normal product),
-Lemma~\ref{st:geometry:wave-lemma} (scalar wave splitting),
-Theorem~\ref{sc:geometry:levi-civita} (metric compatibility and torsion),
-Lemma~\ref{st:geometry:tensor-derivative-props}(2),(3)
-(raising and trace), item~\ref{st:geometry:bg-schwarz}
-(commutation of partials).}
+\ref{st:geometry:optical-def} (positive optical phase),
+Lemma~\ref{st:geometry:optical-basic}(1),(3) (unit normal and second form),
+Proposition~\ref{sc:geometry:null-riccati},
+\eqref{sc:geometry:null-trace-wave} (signed wave identity)
+and \eqref{sc:geometry:covariant-vector} (coordinate trace).}
 \begin{proof}
 Fix $\omega$ and work in physical coordinates on the open product
-$(0,S)\times\mathbb R^3$. Write $p=D_xu$, $G=g^{-1}$ and
-$f=Tu=\sqrt{p^TGp}>0$ by the phase equation, so
-$b=f^{-1}$ and $\nabla u=Gp=-fN$. In Cartesian entries use
-$T=n^{-1}\partial_t$. Metric compatibility, zero torsion and
-$[\partial_t,\partial_i]=0$ give
+$(0,S)\times\mathbb R^3$. This is a normal coordinate foliation
+of dimension four. With $p=D_xu\ne0$ and $G=g^{-1}$ the phase equation gives
 \[
- \partial_t g_{ij}
- =\mathbf g(\mathbf D_i(nT),\partial_j)
-   +\mathbf g(\partial_i,\mathbf D_j(nT))
- =-2n k_{ij}.
+ Tu=\sqrt{p^TGp}=|\nabla u|_g=b^{-1}>0,\qquad
+ \mathbf g^{-1}(du,du)=0,\qquad -b\nabla u=-bGp=N .
 \]
-Indeed $\mathbf g(T,\partial_j)=0$ and $k$ is symmetric by
-$k_{ij}=\mathbf g(T,\mathbf D_i\partial_j)$.
-Differentiating $Gg=I$ and $p_i=\partial_i u$ gives
+Thus \eqref{sc:geometry:null-trace-wave} gives
+$\Box_{\mathbf g}u=-b^{-1}\tau$ for this increasing phase,
+where $\tau=\operatorname{tr}_P\chi$. This identity holds
+without a curvature assumption. Complete a screen orthonormal
+pair $e_1,e_2$ by $N$ in the slice. By the optical identities
+$\chi(X,Y)=g(\nabla_XN,Y)-k(X,Y)$ on the screen. As
+$g(\nabla_NN,N)=N(|N|_g^2)/2=0$ and $\operatorname{tr}_g k=0$,
 \[
- TG=2GkG,\qquad
- Tp_i=n^{-1}\partial_i(n f)=\partial_i f+f n^{-1}\partial_i n .
+ \tau=\sum_{A=1}^2\bigl(g(\nabla_{e_A}N,e_A)-k(e_A,e_A)\bigr)
+     =\operatorname{div}_g N+k(N,N).
 \]
-Differentiate $f^2=p^TGp$, use symmetry and substitute $Gp=-fN$.
-After dividing by $2f$ one obtains
-\[
- Tf=f k(N,N)-Nf-fN(\log n).
-\]
-The spatial Hessian is the covariant derivative of the differential,
-so raising its second slot before taking the trace gives
-$\Delta_g u=\operatorname{tr}(X\mapsto\nabla_X(-fN))$.
-The product rule in the coordinate basis gives
-\[
- \Delta_g u=-Nf-f(\partial_iN^i+\Gamma(g)^i_{ij}N^j),
- \qquad \langle\nabla\log n,\nabla u\rangle_g=-fN(\log n).
-\]
-In \eqref{sc:geometry:wave-splitting} the term with
-$\operatorname{tr}_g k$ vanishes by maximality. Substitution
-cancels the two $Nf$ terms and both log-lapse derivatives,
-leaving the asserted expression. All quantities have smooth
+Tracing $X\mapsto\nabla_X N$ in the Cartesian basis gives
+$\partial_i N^i+\Gamma(g)^i_{ij}N^j$, as required.
+All quantities have smooth
 local extensions at the time caps, shrinking the neighbourhood
 to retain $n>0$, positive $g$ and $p\ne0$ by continuity.
 Since $S>0$, taking the two interior limits proves both cap
@@ -4302,14 +4424,14 @@ Lemmas~\ref{st:fd094-2:symbol-jets} (symbol bounds),
 \mathlib{pow_unbounded_of_one_lt} (dyadic radius).}
 \begin{proof}
 Step 1 (uniform constants). With the given witnesses put
-$D_\ell=\max\{K+1,8\lambda 6^\ell B_\ell\}$ for $\ell\ge0$.
+$D_\ell=\max\{1,2\cdot3^\ell B_\ell\}$ for $\ell\ge0$.
 For each $m\ge1$ take $L_m$ to be the larger of one and the
 constant of Lemma~\ref{st:fd094-2:symbol-jets} at order $m+1$
 with parameters $\Lambda,D_{m+1}$. Put $L=L_1$.
 By \mathlib{pow_unbounded_of_one_lt} over the reals with base $2>1$
 choose a dyadic $R_*>\max\{2R_b,2R_0,16\sqrt\Lambda\}$. Set
 \[
- \eta_*=\min\{\eta_b,[4L(K+1)]^{-1},[8L e^{4L}(K+1)]^{-1}\}.
+ \eta_*=\min\{\eta_b,[8L(1+4L)(K+1)]^{-1}\}.
 \]
 This is positive. Only $B_2$ enters $L$, so by
 Theorem~\ref{st:a16-exterior:coefficients} the two thresholds
@@ -4324,8 +4446,7 @@ Write $R=2^j$. The square sum gives $e_j\le K\eta$, so
 $0\le\epsilon:=R^{-1/2}E_R=R^{-1/2}e_j+\eta^2/R\le(K+1)\eta$
 since $\eta\le1$. Hence
 \[
- L\epsilon\le1/4,\qquad 4L e^{4L}\epsilon\le1/2,\qquad
- \epsilon\le1 .
+ L(1+4L)\epsilon\le1/8,\qquad L\epsilon\le1/4,\qquad\epsilon\le1 .
 \]
 For $(s,Y)\in J\times D$, $Rs\in[0,S]$ and $RY\in A_R^{(3)}$.
 Use the coefficient theorem there at $R\ge R_b$, $\eta\le\eta_b$.
@@ -5596,8 +5717,12 @@ the curl convention of Definition~\ref{st:alignment:curl-defs}.
 For vector fields the identity holds after lowering their vector
 index with $\gamma$.
 \end{lemma}
-\uses{Definition~\ref{st:alignment:curl-defs} (index convention for the curl).}
+\uses{Definition~\ref{st:alignment:curl-defs} (index convention for the curl),
+Theorem~\ref{sc:geometry:levi-civita} (metricity and torsion),
+Lemma~\ref{st:xb-031:commuting-partials} (mixed derivatives).}
 \begin{proof}
+First take $t$ in the interior so that $\partial_t$ commutes
+with every coordinate derivative on the smooth components.
 Put $B^c_{ab}=\partial_t\Gamma^c_{ab}$. Differentiate metric
 compatibility in the fixed coordinates to get
 $2\snabla_a K_{bd}=\gamma_{cd}B^c_{ab}+\gamma_{bc}B^c_{ad}$.
@@ -5622,6 +5747,10 @@ Subtracting yields $-K_a{}^c\snabla_c\xi_b$
 plus $(\snabla_d K_{ab}-\snabla_b K_{ad})\xi^d$, the asserted curl.
 Since $\partial_t\gamma=2K$, one has $D_t\gamma=0$, so lowering a
 vector index commutes with both $D_t$ and $\snabla$.
+All the identities extend to each included endpoint by
+continuity at fixed spatial coordinates. Indeed the inverse
+metric has nonzero determinant there, and the formulas use
+only this inverse and the smooth jets through order two.
 \end{proof}
 
 \begin{remark}[Bounds on compact sets of parameters]
@@ -5659,11 +5788,16 @@ On $I_j/2\le G\le2I_j$ one also has
 $\|G^{-1/2}-I_j\|_{\rm op}\le\|G-I_j\|_{\rm op}$
 in the Euclidean operator norm.
 \end{lemma}
-\uses{\mathlib{Mathlib.Analysis.Matrix.Spectrum} (orthonormal
-eigenbasis of a real symmetric matrix);
-\mathlib{ContDiffAt.to_localInverse} (smooth inverse).}
+\uses{\mathlib{Matrix.IsHermitian.spectral_theorem} and
+\mathlib{Matrix.IsHermitian.det_eq_prod_eigenvalues}
+(orthogonal diagonalization and determinant),
+Lemma~\ref{st:xb-010:smooth-local-inverse} (inverse on open sets),
+\mathlib{FiniteDimensional.complete} (symmetric subspace),
+Remark~\ref{st:alignment:broad-frame:background}
+(bounds for derivatives on compact sets).}
 \begin{proof}
-In an orthonormal eigenbasis, positivity is exactly strict
+Real symmetric matrices are Hermitian. In an orthonormal
+eigenbasis, positivity is exactly strict
 positivity of all eigenvalues. If their minimum is $m_0>0$,
 a symmetric perturbation of square-sum norm less than $m_0$
 preserves positivity by Cauchy--Schwarz on the entries against
@@ -5676,14 +5810,19 @@ basis. Then $G$ is diagonal there with eigenvalues squared,
 and $S$ is scalar by the prescribed positive root on each
 eigenspace of $G$. This proves uniqueness including repeated
 eigenvalues. The differential of $S\mapsto S^2$ on symmetric
-matrices is $X\mapsto SX+XS$, by expanding $(S+hX)^2$.
+matrices is $X\mapsto SX+XS$, since the remainder $X^2$ has
+square-sum norm at most $|X|^2$ by Cauchy--Schwarz on each
+row-column contraction.
 In the eigenbasis of $S$ this multiplies the $(i,j)$ entry
 by $s_i+s_j>0$, so entrywise division gives its inverse.
-This inverse is continuous in the finite-dimensional
-symmetric subspace. The squaring map is polynomial there.
-The smooth local inverse theorem applies about each such
-$S$, restricting the source neighborhood to the open positive
-cone and the target to its open image. The local inverse is the unique positive square root.
+It preserves symmetry and has norm at most
+$(2\min_i s_i)^{-1}$, since orthogonal basis changes preserve
+the sum of squares. Thus the derivative is a continuous
+linear equivalence on the complete real symmetric subspace.
+Apply the local inverse lemma at order $\infty$ to the
+polynomial squaring map restricted to the open positive cone.
+Its inverse on the resulting open target has values in that
+cone, hence is the unique positive square root there.
 Matrix inversion is smooth by the adjugate formula divided by
 the positive determinant, which also gives smoothness of the
 inverse square root by composition. The density is smooth by
@@ -6949,8 +7088,9 @@ $C_\vartheta=(\delta\chi_0)(\Pi\cdot,\Pi\cdot)$ and
 $Z_\vartheta=(\delta\zeta)\circ\Pi$.
 For any $v\in\mathbb R$ for which $\{U(\cdot,\omega)=v\}$ is a
 smooth global graph over $\omega^\perp$ in this open set, use its parametrization
-$X_v(y)=y^i\mathbf e_i+f_v(y)\omega$, with any oriented orthonormal basis
-$(\mathbf e_1,\mathbf e_2)$ of $\omega^\perp$. When comparing
+$X_v(y)=y^i\mathbf e_i+f_v(y)\omega$, with any ordered orthonormal basis
+$(\mathbf e_1,\mathbf e_2)$ of $\omega^\perp$. Both orientations
+are allowed for the estimates. When comparing
 with the incoming graph, use the same orthonormal coordinates
 for both. The level here is for the glued $U$, which agrees
 with $u^{\rm a}$ on $B_{5/4}$. Put
@@ -7099,11 +7239,7 @@ and Theorem~\ref{sc:geometry:levi-civita} (Hessian).
 Lemmas~\ref{st:fd062-3:graph}, \ref{st:xb-062:open-cube-volume},
 \ref{st:fm005-1:classical-weak} and \ref{st:fd004-1:real-sobolev}
 (area, volume and integer norm).
-\linebreak[4]\mathlib{Real.smoothTransition.contDiff} (smoothness).
-\linebreak[4]\mathlib{Real.smoothTransition.zero_of_nonpos} (outer value).
-\linebreak[4]\mathlib{Real.smoothTransition.one_of_one_le} (inner value).
-\linebreak[4]\mathlib{Real.smoothTransition.nonneg} (lower bound).
-\linebreak[4]\mathlib{Real.smoothTransition.le_one} (upper bound).}
+Lemma~\ref{st:xb-065:radial-cutoff} (two radii).}
 \begin{proof}
 Use the same joined fields at $4x$. In both cases $I/2\le G\le2I$.
 In a round orthonormal basis put
@@ -7171,8 +7307,9 @@ Hence the two squared integrals together are bounded by
  \le C'\eta^2.
 \]
 Summing over the closed pieces only increases the integral.
-The transition properties give the stated values and smoothness
-of $\rho$. Its derivative is bounded by compact support. Thus
+Use the radial cutoff lemma with $d=3$ and $0<r_0<r_1$
+for the values and smoothness of $\rho$.
+Its derivative is bounded by compact support. Thus
 $(1-\rho)(d_xt,d_xa)$ and its first derivatives vanish for
 $|x|<r_0$ and are bounded by $C|F|$ elsewhere. Compact testing
 identifies the classical derivatives with the weak ones, giving
@@ -7189,8 +7326,8 @@ physical pair $(g,k)$ and a smooth $n_0:\mathbb R^3\to(0,\infty)$ solving
 $\Delta_g n_0=|k|_g^2n_0$ with limit $1$ at infinity.
 Then $d_xU\ne0$ everywhere, $I/2\le g\le2I$, and every
 level $P=\{U(\cdot,\omega)=v\}$ is a smooth entire graph as
-in Definition~\ref{st:fd096-3:fields}. In any of its oriented
-bases use $Z_i,\gamma,J,E,e_a$ as there, and put
+in Definition~\ref{st:fd096-3:fields}. In either orientation
+use $Z_i,\gamma,J,E,e_a$ as there, and put
 $\Gamma_i=\gamma(\nabla^\gamma_i e_1,e_2)$. One has
 $I/2\le\gamma\le 2I$, $1/2\le b\le3/2$ and
 \[
@@ -7648,8 +7785,8 @@ Lemma~\ref{st:initial-cont:cartesian-buffer:leaves}(2) for positive
 size, and the affine plane at size zero. Use the physical metric
 $\gamma=X_v^*g$ in the graph parametrization of
 Definition~\ref{st:fd096-3:fields}. Use its coordinates
-$y$ in an oriented orthonormal basis of $\omega^\perp$ and its
-oriented orthonormal frame
+$y$ in any ordered orthonormal basis of $\omega^\perp$ and its
+coordinate-positive orthonormal frame
 $e_a=(\gamma^{-1/2})_a{}^i\partial_{y^i}$. Define the rotation
 one-form coefficients
 $\Gamma_i=\gamma(\nabla^\gamma_{\partial_{y^i}}e_1,e_2)$.
@@ -7707,7 +7844,8 @@ $\|d_P(\delta b)\|_{L^2(P)}+\|\nabla^\gamma(\delta N)\|_{L^2(P)}\le C\eta$.
 \end{theorem}
 \uses{Definitions~\ref{st:fm096-2:cap-data}, \ref{st:fm096-2:cap-seed}
 and \ref{st:fd096-3:fields} (normalized pairs, seed and spatial data).
-Lemmas~\ref{st:initial-cont:cartesian-buffer:leaves}(2) (glued graph),
+Lemmas~\ref{st:initial-cont:cartesian-buffer:leaves}(1),(2)
+(differential and glued graph),
 \ref{st:fd096-3:boundary-optics} (identification with optical quantities),
 \ref{st:fd096-3:expansion} (graph traces and scalar products).
 Definitions~\ref{st:planar:norms}, \ref{st:fourier:Hs-def}
@@ -7745,6 +7883,24 @@ is the physical metric, $E=\gamma^{-1/2}$ gives the stated
 frame coefficients and $\Gamma_i$ is the same rotation coefficient.
 The area is $J\,dy$ and the intrinsic norms use this connection
 and the blocks with $dy$ norms of (N4).
+
+If the spacetime orientation is prescribed, one can take these
+coordinates positive for the induced screen orientation on every
+level at once. In fact $d_xU(\omega)>0$ by the differential
+bound of the glued graph lemma, or by affinity at size zero.
+With the initial $N$ we have $d_xU(N)=-b^{-1}$. Express $N,Z_1,Z_2$
+in the ordered spatial basis $(\omega,\mathbf e_1,\mathbf e_2)$.
+Their determinant is
+\[
+ N\cdot\omega-\sum_i(\partial_i f_v)(N\cdot\mathbf e_i)
+   =\frac{d_xU(N)}{d_xU(\omega)}<0 ,
+\]
+since $d_xU(Z_i)=0$ and the dots denote Cartesian pairings.
+Pass from $Z_i$ to $e_a$ using $\det E>0$. Thus choose the
+horizontal basis so that $(T,\omega,\mathbf e_1,\mathbf e_2)$
+is negative, giving positive $(T,N,e_1,e_2)$. This choice
+uses the allowed horizontal reflection also on the incoming
+strip when tracing $Na$.
 
 At each fixed
 $\omega$ the given normal product, interior vacuum, local extensions

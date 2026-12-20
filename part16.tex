@@ -3772,8 +3772,14 @@ Thus $(6,3,2)$ on the coefficient lengths and $|a|$ gives
 $\|Ta(t)\|_2\le2b+2b^2\le4b$ on every slice.
 Set $h(t)=\|TA_0(t)\|_{42/13}$. The lowered boost entries are
 $-Ta_i$, and each spatial column of $Tq$ consists up to signs
-of distinct independent entries and one zero. Each of the two
-array norms at $42/13$ is therefore bounded by $h(t)$.
+of distinct independent entries and one zero. Thus
+\[
+ \|Ta(t)\|_{42/13}\le h(t),\qquad
+ \|((Tq^p{}_i)(t))_{p=1}^3\|_{42/13}\le h(t)
+ \quad\text{for each fixed }i .
+\]
+The second bound is used separately in each column. Taking
+the square sum over all columns would count each rotation twice.
 At times with $h(t)<\infty$, interpolate by
 Lemma~\ref{st:xb-086:holder}(ii) with $p_0=2$, $p_1=42/13$,
 $t_{\rm int}=7/8$, since $1/3=(1/8)/2+(7/8)(13/42)$. This gives
@@ -3856,6 +3862,14 @@ $-2a_iT^2\phi$ and the $q$ term. The former cancels in
 $R_i^{\rm sp}$. The first-order matrix is $-TA_0+R$ with the
 $R$ of Lemma~\ref{st:fd156-1:quadratic}, hence time row
 $-Ta_i+R^0{}_i$ in column $i$.
+In particular the spatial sum, before multiplication by two, is
+\[
+ -\sum_j k_{ji}e_j(T\phi)
+   +\sum_{p=1}^3\sum_j r_j{}^p{}_i e_j(e_p\phi).
+\]
+The summation in $j$ is inside each multiplier. Interchanging
+the two derivatives would introduce a frame bracket, and taking
+absolute values inside that sum would lose the multiplier bound.
 
 Each column $(q^p{}_i)_p$ uses distinct independent entries
 of $A_0$ up to signs and a zero diagonal entry. By finite
@@ -4221,8 +4235,16 @@ multiplier conditions and the given threshold are exactly those
 of Lemmas~\ref{st:fd156-1:commutator} and
 \ref{st:fd156-1:preliminary}. They give the real commutator
 estimate and both the preliminary and absorbed gradient bounds
-with $B_F$. By Lemma~\ref{st:fd156-1:measure-bounds},
-$B_F\le\sqrt2 J_F$. This costs at most an extra factor
+with $B_F$. On the actual interval $I$, Cauchy--Schwarz in
+$dt$ and Lemma~\ref{st:fd156-1:measure-bounds} give
+\[
+ B_F\le |I|^{1/2}\|dF\|_{L^2_tL^2}
+     \le\sqrt{2|I|}\,J_F .
+\]
+The first inequality uses the same finite slice norms as in
+that lemma. Keeping $B_F$ until this step also estimates the
+inhomogeneous term on any shorter cut with its own length.
+Since $|I|\le1$, this costs at most an extra factor
 $\sqrt2$ for the bulk versions. The extra acceleration term in
 \eqref{st:bobo6:massless:preliminary} and the extra forcing term
 in \eqref{st:bobo6:massless:inhomogeneous} are nonnegative.
@@ -5417,6 +5439,8 @@ $L_\sigma=\sigma T+N_\sigma$, and
 $\mathcal H_{\sigma,\omega,v}=\{u_\sigma(\cdot,\omega)=v\}$.
 Then $(du_\sigma)^\sharp=b_\sigma^{-1}L_\sigma$ and
 $\mathbf g(L_\sigma,T)=-\sigma$ by the signed equations and product metric.
+The future generator with unit $T$ component is therefore
+$\ell=\sigma L_\sigma=T+\sigma N_\sigma$ on either branch.
 
 A coefficient pair is an element of
 $L^0(\mathbb R^3,d\xi;\mathbb C^2)$, the space of Borel pairs modulo
@@ -5557,7 +5581,7 @@ integration order. Mathlib.\linebreak[4]
 \mathlib{MeasureTheory.lintegral_prod} and
 \mathlib{MeasureTheory.lintegral_prod_symm}.
 For two s-finite factors and $G:X\times Y\to B_0$ with $B_0$
-a real normed vector space, assume $G$ is Bochner integrable for
+a real Banach space, assume $G$ is Bochner integrable for
 the product, meaning a.e.\ strong measurability and
 $\int^-\|G\|\,d(\mu\times\nu)<\infty$. Its product integral equals
 each iterated Bochner integral. Mathlib.\linebreak[4]
@@ -5568,7 +5592,7 @@ viewing complex targets as real. The $\sigma$-finite coordinate
 measures supply the s-finiteness instances by\linebreak[4]
 \mathlib{MeasureTheory.instSFiniteOfSigmaFinite}.
 
-For a real normed vector space $B_0$, take $F_n,F:X\to B_0$
+For a real Banach space $B_0$, take $F_n,F:X\to B_0$
 with $n\in\mathbb N$, each $F_n$ a.e.\ strongly measurable and
 $F_n(x)\to F(x)$ in norm for $\mu$-a.e.\ $x$. If a single
 integrable real $b$ satisfies $\|F_n(x)\|\le b(x)$ a.e.\ for
@@ -5713,7 +5737,15 @@ Then $0\le h_\delta\le|U|_g$ and
 The same bound holds for the weak derivative of $|U|_g$.
 \end{lemma}
 \uses{\mathlib{Distribution.lineDerivCLM_apply} (dual derivative),
-\mathlib{ContDiff.mul} (smooth test products),
+\mathlib{TestFunction.lineDerivCLM_apply_of_le} (test derivative),
+\mathlib{ContDiff.mul} and \mathlib{norm_iteratedFDeriv_mul_le}
+(smooth test products),
+\mathlib{ContDiffMapSupportedIn.withSeminorms} and
+\mathlib{ContDiffMapSupportedIn.seminorm_top_le_iff}
+(fixed compact support),
+\mathlib{TestFunction.ofSupportedInCLM} and
+\mathlib{TestFunction.continuous_iff_continuous_comp}
+(inclusions and continuity),
 Lemmas~\ref{st:fourier:balls-density}(b),
 \ref{st:fm005-1:classical-weak} and \ref{st:fm006-1:finite-partition}
 (approximation and local tests),
@@ -5735,11 +5767,36 @@ and agrees with $a\psi$ on $O$ since $\chi=1$ on $K$ and
 $\psi=0$ outside $K$.
 The same cutoff works for every test function supported in $K$.
 
-For a distribution $V$, testing defines $(aV)(\psi)=V(a\psi)$
-and $(\partial_i V)(\psi)=-V(\partial_i\psi)$. These operations
-preserve the distribution bounds on compact test supports since
-$a$ and its derivatives are bounded there. Testing the claimed
-product equality gives
+Use real tests extended by zero and continuous real-linear
+functionals, taking real and imaginary parts for complex values.
+Take both order parameters in the dual derivative formula to
+be $\top$. Then $\top+1\le\top$ in the extended naturals, so
+the cited test derivative is the ordinary directional derivative.
+Write $p_j(f)=\sup_x\|D^jf(x)\|$ for a compact smooth function
+on the full space, with the multilinear operator norm and
+$D^0f=f$. These numbers are finite by compact support. For tests
+supported in $K$ these are the defining seminorms, since all
+derivatives vanish off $K$. With $j$ finite, apply the iterated
+product estimate over $\mathbb R$ to the two globally smooth
+functions $\widetilde a,\psi$ at every point of $K$. It gives
+\[
+ p_j(a\psi)\le\sum_{i=0}^j\binom ji
+             p_i(\widetilde a)\,p_{j-i}(\psi).
+\]
+The right side is a finite sum of continuous seminorms with
+fixed nonnegative coefficients. This proves continuity at zero,
+hence everywhere by linearity, as an endomorphism of the tests
+supported in $K$. This also covers $K=\varnothing$, when the
+space is zero. Compose with the continuous inclusion into the
+full test space. For each compact $K\subset O$ the composite
+is precisely multiplication after inclusion. Since the full
+test space is locally convex over $\mathbb R$, the cited
+continuity criterion proves continuity of the real-linear
+multiplication map on the full space.
+
+Consequently $(aV)(\psi)=V(a\psi)$ defines a distribution, and
+$(\partial_i V)(\psi)=-V(\partial_i\psi)$ by the dual derivative
+formula in coordinate direction $i$. Testing the product equality gives
 \[
  -V(a\partial_i\psi)=-V(\partial_i(a\psi))+V((\partial_i a)\psi).
 \]
@@ -6038,7 +6095,7 @@ $\square u=F$ for a real distribution $F$ exactly when
 $U=(u,\partial_tu,D_xu)$ solves
 $A^0\partial_tU+A^j\partial_jU+BU=(0,-\rho F,0)$.
 For smooth solutions of the system, $P=\partial_tu$ and the difference
-$Q-D_xu$ is independent of time on each full time line in the domain.
+$Q-D_xu$ is constant on each vertical interval in the domain.
 For $\lambda=\tfrac12\Lambda^{-5/2}$ the matrices satisfy
 $\lambda I\le A^0\le2\Lambda^{5/2}I$, $\|A^j\|_{\rm op}\le\Lambda^{5/2}$
 and the speed inequality of Definition~\ref{st:wave:system-setting}
@@ -6350,6 +6407,11 @@ and $J_*(F)=\|dF\|_{L^2(dV)}$ for $F\in\mathcal F_*$.
 These are equivalent to the respective Bochner norms and
 $\mathcal F_2$ identifies with $L^2(dV)$. Each forcing space maps
 continuously into $L^1(I;L^2(B))$ on each bounded ball $B$.
+For $\mathcal F_*$ one also has
+\[
+ \|F\|_{L^2(I\times B,dt\,dx)}
+ \le |B|^{1/3}(4/\sqrt3)\|F\|_{\mathcal F_*}.
+\]
 \end{lemma}
 \uses{Definition~\ref{st:fm160-1:chart} (measures and frame);
 Lemmas~\ref{st:restart:completed-wave:spaces} (coordinate spaces)
@@ -6379,6 +6441,8 @@ For coordinate $L^2$ input the first map has norm at most one.
 These continuous maps preserve a.e.\ strong measurability by the
 cited composition theorem. For $a\in L^2(I)$, item 1 applied to
 $|a|$ and $1\in L^2(I)$ gives $\|a\|_1\le |I|^{1/2}\|a\|_2$.
+Taking just the time $L^2$ norm of the spatial estimate gives
+the displayed local bound for $\mathcal F_*$.
 Thus for the local $L^1(I;L^2(B))$ bound the factors for
 $\mathcal F_0,\mathcal F_*,\mathcal F_2$ are respectively
 $1, |I|^{1/2}|B|^{1/3}S_3, |I|^{1/2}$.
@@ -6601,7 +6665,8 @@ Their $(\phi_j,\partial_t\phi_j,D_x\phi_j)$ converge to the
 corresponding fields in $C(I;L^2(B))$ on every bounded ball $B$.
 On every relatively compact interior time interval times such a ball,
 $\phi_j\to\phi$ in the $H^1(dt\,dx)$ norm of the field and all first
-weak partials, and if $i=*$ also $d\phi_j\to d\phi$ in that norm.
+weak partials, and if $i=*$ also $d\phi_j\to d\phi$ and
+$T\phi_j\to W$ in that norm.
 The first face derivative pairs for $\phi_j$ if $i=0$, or the graph
 face derivative pairs for $d\phi_j$ if $i=*$, are uniformly Cauchy over $H$.
 
@@ -6680,9 +6745,12 @@ For $e_p=e_p^a\partial_a$, with $a$ summed, use
  \qquad
  \partial_a(\partial_t\phi_j)=(\partial_a n)W_j+n\partial_aW_j .
 \]
-Thus all first partials of the relevant fields converge in
-$L^2(dt\,dx)$ on the indicated cylinders by boundedness of the
-coefficients and finite time length. To identify the limits, each
+Thus all first partials of $\phi_j$ in both classes, and of
+$d\phi_j$ in the graph class, converge in $L^2(dt\,dx)$ on
+the indicated cylinders by boundedness of the coefficients and
+finite time length. For $W_j$ this argument gives the spatial
+partials. Its time derivative will use the graph source in
+Step 3. To identify the limits, each
 term $b\partial^\alpha\phi_j$ with smooth coefficient pairs against
 a compact smooth interior test $\psi$ as
 $(-1)^{|\alpha|}\int\phi_j\partial^\alpha(b\psi)\,dt\,dx$.
@@ -6712,7 +6780,18 @@ On this maximal product $a=d\log n$. Apply scalar wave
 splitting to the real and imaginary parts on the interior and
 pass in the same tests. This gives
 $T^2\phi=-F+\Delta\phi+a\cdot d\phi$, hence the multiplied
-identity by smooth multiplication. If $F\in L^2(dV)$, use
+identity by smooth multiplication. In fact on every cylinder
+of Step 2,
+\[
+ \partial_tW_j=n(-F_j+\Delta\phi_j+a\cdot d\phi_j)
+   \longrightarrow n(-F+\Delta\phi+a\cdot d\phi)
+   \quad\text{in }L^2(dt\,dx).
+\]
+Use the local $L^2$ bound of the forcing lemma on $F_j-F$,
+the Hessian convergence and the bounded smooth coefficients
+on the closure. Together with Step 2 this gives the asserted
+$H^1$ convergence of $W_j$ without a global bound for $F$ in
+$L^2(dV)$. If $F\in L^2(dV)$, use
 $|\Delta\phi|\le\sqrt3|\nabla^2\phi|$ by the trace inequality,
 $|a|\le b_0\le\eta_*$ by the measure bounds, $n\le1$ and
 $|I|\le1$ to obtain the asserted norm.
@@ -6752,6 +6831,7 @@ Lemma~\ref{st:restart:completed-wave:spaces} (coordinate norms);
 Theorem~\ref{sc:fourier:sobolev-three}(c) (local embeddings);
 Remark~\ref{st:restart:completed-wave:background}, items 1 and 5
 (pairings and classical derivatives);
+Lemma~\ref{st:fm160-1:weak-calculus} (test derivatives and products);
 Lemma~\ref{st:xb-004:affine-volume} (time orientation);
 Proposition~\ref{st:restart:completed-wave:cones} (local comparison).}
 \begin{proof}
@@ -6816,12 +6896,26 @@ Definition~\ref{st:wave:wave-setting} has the form
  \rho=n\sqrt{\det g}.
 \]
 For smooth positions this is the metric trace by item 5.
-For distributions the time substitution just used acts by
-pulling tests back with absolute Jacobian one, commutes with
-spatial differentiation and smooth multiplication with coefficients
-pulled back, and contributes $\varepsilon$ per time derivative
-by the test chain rule. The two signs cancel. Thus source equality
-holds on the oriented interior tests as required.
+Write $\mathcal L_t=\rho\square$ and $\mathcal L_q$ for the
+same expression with time coordinate $q$ and coefficients
+evaluated at $\tau(q)$. Both are formally symmetric on real
+tests for coordinate volume by two weak differentiations and
+$g^{ab}=g^{ba}$. For a compact smooth test $\psi$ on the open
+cone set $\bar\psi(t,x)=\psi(\varepsilon(t-s),x)$ on its image
+in the original time coordinates. This is again a compact
+interior test. The two time derivative signs cancel, giving
+$(\mathcal L_t\bar\psi)(\tau(q),x)=\mathcal L_q\psi(q,x)$.
+The same substitution in the position pairings as in Step 1 gives
+\[
+ \begin{aligned}
+ \langle\mathcal L_q(u_1-u_2),\psi\rangle
+ &=\langle u_1-u_2,\mathcal L_q\psi\rangle\\
+ &=\langle\phi_1-\phi_2,\mathcal L_t\bar\psi\rangle\\
+ &=\langle\square\phi_1-\square\phi_2,\rho\bar\psi\rangle=0 .
+ \end{aligned}
+\]
+The density is smooth and positive, so this gives source
+equality on all oriented interior tests.
 
 Any compact subset of $O_0$ lies in a concentric open ball of
 radius $R'<R$. Choose $0<h\le l$ with $ch<R-R'$. The cylinder
@@ -6853,12 +6947,13 @@ $\mathbb C$ or a finite complex array space with Euclidean norm.
 Let $h_j:I^\circ\times\mathbb R^3\to E$ be smooth and converge
 to $h$ in the $H^1(dt\,dx)$ norm of the field and its first weak partials
 on every relatively compact interior cylinder. Use square sums
-over entries. Suppose the smooth face derivative pairs
+over entries. Then on each face interior the restrictions of
+$h_j$ converge in $L^2_{\rm loc}(d\nu_H)$ to a canonical trace
+of the local $H^1$ class of $h$.
+Suppose in addition the smooth face derivative pairs
 $(\nabla_P h_j,\ell h_j)$ belong to the pair of $L^2(d\nu_H)$
 spaces on each face and are uniformly Cauchy over all faces in
-the sum of those two norms. Then the local
-$H^1$ class of $h$ has a canonical trace in
-$L^2_{\rm loc}(d\nu_H)$ on each face interior. Its weak section
+the sum of those two norms. Then the trace's weak section
 gradient and weak $\ell$ derivative are in $L^2(d\nu_H)$ and
 the smooth derivative pairs converge to them uniformly in that
 sum of norms over faces.
@@ -6962,6 +7057,22 @@ the two derivative arrays. For a smooth representative $h_0$, item 4
 applied to its restriction gives the same weak pairings with its
 classical derivatives. They are locally square integrable, so this
 local uniqueness identifies both derivatives on each face.
+
+These derivatives give $H^1_{\rm loc}$ on the face interior.
+Indeed in the graph chart of Step 1 let $Y_t,Y_1,Y_2$ be the
+coordinate fields. Both $Y_A$ and $Y_t-n\ell$ are section
+tangent since $dt(\ell)=1/n$. Consequently the weak partials
+in the two $y$ variables and in $t$ are respectively
+\[
+ g(U,Y_A),\qquad nV+g(U,Y_t-n\ell).
+\]
+For the time formula use the test $n\psi$ in the $\ell$
+pairing and add the pairing for $Y_t-n\ell$. For every
+coordinate field the density divergence on a test is
+$b_H^{-1}\partial_i(b_H\psi)$. Testing with $\psi=\varphi/b_H$
+therefore gives the Euclidean weak identity on $B$.
+The displayed partials and $h_H$ lie locally in $L^2(dt\,dy)$
+by the smooth coefficients and positive lower density bound.
 
 For $\delta>0$ choose a common Cauchy tail with sum of difference
 norms at most $\delta$ on every face. Fix $j$ in that tail and
@@ -7103,6 +7214,19 @@ identity. It satisfies
 \]
 The face derivatives are those of the local \(H^1\) trace
 of \(\phi\). For common data and forcing the waves coincide.
+In this case, writing $\operatorname{tr}_H$ for local trace,
+the two face descriptions satisfy, in frame components,
+\[
+ \begin{aligned}
+ \nabla_P(\operatorname{tr}_H\phi)
+   &=(1-N_\sigma\otimes N_\sigma)\operatorname{tr}_H(d\phi),\\
+ \ell(\operatorname{tr}_H\phi)
+   &=\operatorname{tr}_H W
+       +\sigma N_\sigma\cdot\operatorname{tr}_H(d\phi)
+ \end{aligned}
+\]
+almost everywhere on each face. The traces on the right are
+only required locally on the face interior.
 
 \item Both classes have the two-sided cone comparison of
 Proposition~\ref{st:restart:completed-wave:cones}, including
@@ -7119,7 +7243,8 @@ time and face integrals are zero.
 \end{theorem}
 \uses{Definition~\ref{st:fm160-1:chart} (chart data);
 Lemma~\ref{st:xb-086:holder}(i) (time Cauchy--Schwarz);
-Remark~\ref{st:restart:completed-wave:background}(1) (product integrals);
+Remark~\ref{st:restart:completed-wave:background}(1),(4)
+(product integrals and face testing);
 Lemmas~\ref{st:fd160-1:forcing-norms}, \ref{st:fd160-1:approximation},
 \ref{st:fd160-1:path-limit} and \ref{st:fd160-1:path-unique}
 (construction and comparison);
@@ -7143,6 +7268,25 @@ The same path limit gives local $H^1$ convergence of
 $\phi_j$ for $i=0$ and $d\phi_j$ for $i=*$, so
 Lemma~\ref{st:fd160-1:face-limit} identifies the uniform face limits
 as weak derivatives of the local traces.
+
+For common inputs the local Cauchy pairs agree at every time
+by path uniqueness, so the common path is continuous in the
+intersection with its sum norm. Its position has the same
+local $H^1$ class in the two constructions, hence the same trace
+by the local part of the face lemma. Use the graph approximants
+for $\phi,W,d\phi$. By the path limit all three converge locally
+in $H^1$, so their restrictions converge in $L^2$ on compact
+interior face patches. For each approximant the displayed
+trace formulas hold by orthogonal projection and
+$\ell=T+\sigma N_\sigma$. Test these identities against smooth
+compactly supported functions and section tangent fields as
+in Step 3 of the face lemma. All right sides converge locally
+in $L^2$ since the multipliers are smooth and bounded there.
+On the left, tangential integration by parts puts the derivative
+on the test, so the limiting pair is the weak derivative pair
+of the common trace. Local uniqueness on the countable patches
+identifies it with the pair in (2), face by face.
+
 Suppose the position equals $U$ on interior tests. In the graph
 case $e_i\phi=e_iU$ on tests by the weak calculus, since the
 frame coefficients are smooth and the derivatives are spatial.
@@ -7200,8 +7344,12 @@ Both terms tend to zero by continuity from the single cap $s_0$,
 including the relative limits at endpoints.
 On a positive-length subinterval, Lemma~\ref{st:fd160-1:restrict-chart}
 supplies the same geometric constants and the restricted source is in
-the stated time class. The restriction of the existing path is the
-solution there by uniqueness at any cap. Both time directions use the
+the stated time class. At any cap of the subinterval take the
+actual pair of the existing path. Its restriction solves this
+problem by restriction of tests and agrees with the wave constructed
+there by uniqueness. The local trace and weak derivative
+uniqueness in the face lemma give the restricted face classes,
+since any additional cap sections are null. Both time directions use the
 same compact estimates. On a singleton keep the cap pair and use the
 zero-integral conclusion of the restriction lemma.
 \end{proof}
@@ -7315,8 +7463,8 @@ and null for the completed measure.
 \item[(O5)] If $B$ is a real or complex Banach space, then $L^p(\mu;B)$
 is complete for any measure $\mu$ and $1\le p\le\infty$.
 Mathlib. \mathlib{MeasureTheory.Lp.instCompleteSpace}.
-For $1\le p<\infty$, a countably generated measurable space
-with $\sigma$-finite measure $\mu$ has the instance
+For $1\le p<\infty$, a $\sigma$-finite measure $\mu$ on a
+countably generated measurable space is separable by
 \mathlib{MeasureTheory.isSeparable_of_sigmaFinite}. For a
 separable normed target this gives second countability of
 $L^p(\mu;B)$ by \mathlib{MeasureTheory.Lp.SecondCountableTopology}.
@@ -7639,8 +7787,8 @@ Lemmas~\ref{sc:fourier:density}(e) (weak product),
 \ref{st:fd152-2:slice-bounds} (all closed slices),
 Remark~\ref{st:homrestart:oriented-atoms:background}
 (O5), (D9) (separability and H\"older),
-\mathlib{Mathlib.Topology.Bases} (second countability of subtypes
-and separability of second-countable spaces).}
+\mathlib{Topology.IsEmbedding.secondCountableTopology}
+(gradient embedding).}
 \begin{proof}
 Use the homogeneous completion theorem over $\mathbb C$ with
 $E=\mathbb C$. Both the $L^6(dx)$ realization and the square-sum
@@ -7649,7 +7797,9 @@ The isometric identification in (c) gives the Hilbert structure,
 the density of the image of the original smooth compact core
 and the Sobolev bound with $4/\sqrt3\le4$. The gradient embeds
 this space isometrically into the second-countable $L^2$ of
-(O5). Its image is therefore second countable and separable.
+(O5). The preimages of open balls about gradient values are
+the balls of the same radii, giving a topological embedding.
+Hence $H$ is second countable and by (O5) separable.
 The same reasoning applies to the real space with $E=\mathbb R$.
 
 Use Lemma~\ref{st:fd152-2:slice-bounds} on $[0,S]$, $S>0$,
@@ -7802,7 +7952,11 @@ every fixed graph input as $s$ varies.
 Theorem~\ref{sc:geometry:levi-civita} (metric compatibility),
 Definition~\ref{st:geometry:tensor-derivative} (tensor derivatives),
 Lemmas~\ref{st:fm160-1:weak-calculus} (product rule) and
-\ref{st:geometry:divergence-lemma} (density derivative).}
+\ref{st:geometry:divergence-lemma} (density derivative),
+\ref{st:fourier:product-L2} and \ref{st:fourier:test-separation}
+(uniqueness of local representatives),
+Remark~\ref{st:homrestart:oriented-atoms:background}(O2),(O5),(D9)
+(integration and separability).}
 \begin{proof}
 On the open slab put $\rho=n\sqrt{\det g}$, using spacetime
 indices for $\mathbf g$ and its Christoffel symbols. For this
@@ -7823,6 +7977,24 @@ cancels the trace terms, so for a distribution $v$
    (\partial_\mu\partial_\nu v-\Gamma^\alpha_{\mu\nu}\partial_\alpha v).
 \]
 This identifies the two wave operators.
+
+For clarity, the linearity of the distributional position
+also determines linear maps into the path and source spaces.
+On each bounded ball $B$ the map $H\to L^2(B,dx)$ has norm
+at most $4|B|^{1/3}$ by H\"older and the lapse lemma's
+Sobolev inequality. Both graph entries have continuous paths
+in this local space, and the source has a Bochner $L^2$ path
+there. The product lemma gives joint local $L^2$ classes
+in $dt\,dx$ since the factors are finite and real $L^2(B)$
+is separable by (O5). If their distributions vanish,
+test separation on the open cylinder and (O2) give zero
+slice classes a.e. A continuous path then vanishes at every
+time, including the caps. Exhaust by integer balls. Applied
+to differences under linear combinations, this argument
+identifies the position, its weak normal derivative and its
+wave operator as linear in $h$ in their respective spaces.
+Indeed equality of the local representatives gives equality
+of the $L^6(dx)$ classes, hence of their weak derivatives.
 
 The first bound gives $\|A(s)\|_{X_*\to E}\le M M_A$.
 The orbits are continuous by the path assumption. Thus
@@ -7856,14 +8028,19 @@ the map $s\mapsto A_s^{-1}y$ is continuous in $X$.
 \begin{proof}
 The cap norm is complete since every cap-Cauchy sequence
 is Cauchy in $E$, and convergence in $E$ implies convergence
-in the cap norm. Put $L_s=A_sB_s-\operatorname{Id}_E$.
+in the cap norm. At fixed $s$ use a copy $E_s$ carrying this
+norm. The identity on vectors $E\to E_s$ and its inverse have
+norm at most $M$. Regard $A_s$ as mapping into $E_s$ and
+$B_s$ as mapping out of $E_s$. Put $L_s=A_sB_s-\operatorname{Id}_{E_s}$.
 Apply the geometric inversion lemma over $\mathbb C$ on
-$E$ with that cap norm and $T=L_s$, since
-$\|L_s\|_{s\to s}\le1/2<1$. It gives the inverse of
-$\operatorname{Id}_E+L_s$ with norm at most two. Because $B_s$
-is an isomorphism, $A_s^{-1}=B_s(\operatorname{Id}_E+L_s)^{-1}$,
-so the cap bound is at most $2B$. In the common norm this
-gives $\|A_s^{-1}y\|_X\le2BM\|y\|_E$. For any $r,s\in J$,
+$E_s$ with $T=L_s$, since
+$\|L_s\|_{s\to s}\le1/2<1$. It gives a two-sided inverse
+$D_s$ of $\operatorname{Id}_{E_s}+L_s$ with cap norm at most two.
+Thus $A_s(B_sD_s)=\operatorname{Id}_{E_s}$ and
+$(B_sD_s A_s)B_s=B_s$. Surjectivity of $B_s$ gives
+$B_sD_s A_s=\operatorname{Id}_X$. Hence $A_s^{-1}=B_sD_s$
+has cap bound at most $2B$. Return all maps to the fixed
+spaces $E,X$, so $\|A_s^{-1}y\|_X\le2BM\|y\|_E$. For any $r,s\in J$,
 \[
  A_s^{-1}y-A_r^{-1}y=A_s^{-1}(A_r-A_s)A_r^{-1}y .
 \]
@@ -7959,6 +8136,7 @@ bounded linear $L:E\to Y$, in $L^2(I,dt;Y)$ one has
 \end{lemma}
 \uses{Lemmas~\ref{st:fd161-1:moving-map} and
 \ref{st:xb-161:dominated-limits}(b) (strong measurability and limits),
+\ref{st:fm004-1:product-volume} (Borel version),
 \ref{st:fourier:product-L2} and~\ref{st:fourier:integrate-slices}
 (sections and pointwise integrals),
 Remark~\ref{st:homrestart:oriented-atoms:background}(O2),(O5),(D2)
@@ -7966,6 +8144,11 @@ Remark~\ref{st:homrestart:oriented-atoms:background}(O2),(O5),(D2)
 \mathlib{MeasureTheory.integral_indicator} (restriction) and
 \mathlib{MeasureTheory.integral_congr_ae} (null changes).}
 \begin{proof}
+Use Borel Lebesgue measure on $I$. If given $h$ for completed
+time, take the strongly measurable Borel version of the
+product-volume lemma. The exceptional set is a single null
+set of birth times. It changes neither the integral defining
+$Z(t)$ at any $t$ nor the integral of the projected classes.
 At fixed $t$ the integrand is strongly measurable by a bounded
 linear image and a measurable indicator, with integrable bound
 $L_A\|h(s)\|$, hence Bochner integrable by (O2).
@@ -8154,7 +8337,8 @@ The identities hold at each interior $s$ for every $x_*$ and every
 such test. On the common conull set of birth times where the cap
 identity holds, insert $x_*=h(s)$. The first boundary term
 vanishes and the identity proves the single-cut derivative assertion.
-The second boundary term becomes $\int\rho(s)F(s)\varphi(s)\,dx$.
+The second boundary term becomes $\int\rho(s)F(s)\varphi(s)\,dx$
+since $-m(s)w(s)=m(s)n(s)F(s)$ in the local cap space.
 Integrate the identities in $s$. On the left each term is a fixed
 bounded functional on the cylinder $L^2$ space applied to a cut
 field. The cylinder lemma and (O2) thus replace the cut fields by
@@ -8162,6 +8346,8 @@ $J,W,\partial_jJ$ and $K_0$, respectively. For the residual, the
 bounded source restriction commutes with the time mask by its
 a.e. slice formula. On the right take the product representative
 of the source on the cube, with slices $F(s)$ for almost every $s$.
+This second exceptional set can also be taken independently of
+the test, using just the countably many cubes with integer $L$.
 Cauchy--Schwarz for $F,\varphi\in L^2(D,d\mathcal M)$ gives
 absolute integrability, so Fubini gives $\int_D\rho F\varphi\,dt\,dx$.
 We obtain $\partial_t J=nW$ and
@@ -8225,7 +8411,9 @@ $\|(v,w)\|_{*,t}=\|\nabla^2v\|_{2,t}+\|dw\|_{2,t}
 +\eta_*\|dv\|_{2,t}$ and source norm $\|dF\|_{L^2(dV)}$,
 where $dV=n\,dt\,d\mu_t$ and the slice norms use $d\mu_t$.
 Use $E_*=E$ for the coordinate graph and $H$ for its
-homogeneous scalar space. Let $K$ and $C_{\mathrm f}$ be the
+homogeneous scalar space. Denote the cap equivalence factor
+$M$ of the impulse data by $M_{\rm eq}$ to distinguish it
+from $M$ in the chart. Let $K$ and $C_{\mathrm f}$ be the
 Sobolev and energy constants of the chart data. Take a
 uniform slice scalar Sobolev constant $C_S$ with
 $\|g\|_{6,t}\le C_S\|dg\|_{2,t}$ for every $g\in H$ at each cap,
@@ -8263,9 +8451,13 @@ This is a strongly measurable $X_*$-valued family with
 Define $Z_I G(t)=\int_I\chi_s(t)A(t)h_s(G)\,ds$ and
 $K_I G=\int_I\chi_s(Rh_s(G))|_I\,ds$, for $\chi_s(t)=\mathbf1_{\{t\ge s\}}$.
 These are a continuous graph path on $I$ and a Bochner integral
-in $\mathfrak F_I$. If $J_I G$ denotes the position of $Z_I G$,
+in $\mathfrak F_I$. Both maps are linear on source classes, with
+\[
+ \sup_{t\in I}\|Z_I G(t)\|_{*,t}\le M_A C_i M_n B_G.
+\]
+If $J_I G$ denotes the position of $Z_I G$,
 then its velocity is the second entry, its left Cauchy pair is zero,
-and $\square J_I G=G+K_I G$ on the interior. Moreover $K_I$ is linear and
+and $\square J_I G=G+K_I G$ on the interior. Moreover
 $\|K_I G\|_{\mathfrak F_I}\le\alpha C_i M_n B_G$ and
 $\|K_I G\|_{\mathfrak F_I}\le q_I\|G\|_{\mathfrak F_I}$, with
 $0\le q_I\le1/2$. For a.e. $s\in I$ the uncut cap pair at birth is
@@ -8280,14 +8472,16 @@ Lemmas~\ref{st:fd161-1:moving-map} (measurable families),
 \ref{st:fd160-1:forcing-norms} (joint versions and norm comparison),
 \ref{st:fd161-1:impulse-tests} (impulse equation and trace);
 Remark~\ref{st:homrestart:oriented-atoms:background}(O2),(O5),(D2),(D9)
-(integration, completeness, versions and H\"older).}
+(integration, completeness, versions and H\"older);
+\mathlib{MeasureTheory.integral_add} and
+\mathlib{MeasureTheory.integral_congr_ae} (linearity on classes).}
 \begin{proof}
 The prefix supplies impulse data with cap norm $\|\cdot\|_{*,s}$,
 error coefficient $C_R\eta_*=\alpha$, and comparison bound $C_U$.
 Thus the comparison in the impulse data gives the inverse
 bound $2C_I'C_U=C_i$ and strongly
-continuous inverses with common norm bound $C_i M$ in the fixed
-coordinate graph, using the cap equivalence factor $M$.
+continuous inverses with common norm bound $C_i M_{\rm eq}$
+from the fixed coordinate graph.
 
 Extend a Borel time version of $G$ from (D2) by zero to $[0,S]$.
 This preserves strong measurability by extending simple approximants,
@@ -8321,8 +8515,12 @@ and the given Sobolev estimate on $H$,
  \le C_i(\|dG(s)\|_{2,s}+N_n\|G(s)\|_{6,s})
  \le C_iM_n\|dG(s)\|_{2,s}.
 \]
-This proves both integral bounds. Changing the version changes
-the coefficient on at most a null set of births.
+This proves both integral bounds. The cap identity
+$A(s)h_s(G)=y_s$ holds in $E_*$ at every $s$ for the chosen
+version, since the lapse multiplier acts on $H$ also at
+exceptional times. Changing the version changes the coefficient
+on at most a null set of births, hence leaves the path integral
+unchanged at every observation time.
 The full-prefix impulse-tests lemma applies to this pair,
 since $A(s)h_s(G)=y_s$ on $I$ and both sides vanish elsewhere.
 It gives the continuous path, the zero initial data, the
@@ -8333,11 +8531,18 @@ since the position is zero at birth. Restrict to $I$, using
 zero extension of interior tests. At $t=a$ only a singleton
 can contribute and it is null.
 
-Restriction is contractive in the derivative norm and
-commutes with the Bochner integral by (O2). The cut and $R$
-are linear and changing a version alters the integrand only
-on a null set of births, hence $K_I$ is linear on classes. The
-impulse-tests bound gives
+At each $t$, the identity from the fixed graph to its cap
+norm is bounded and commutes with the integral by (O2).
+The norm inequality there bounds
+$\|Z_I G(t)\|_{*,t}$ by $M_A\int_I\|h_s(G)\|_{X_*}\,ds$,
+giving the asserted bound. Restriction is contractive in
+the source norm and commutes with the Bochner integral by (O2).
+For a linear combination of sources take the same combination
+of representatives. The coefficient, cap, residual and mask
+maps are linear at fixed parameters. Changing representatives
+alters the integrands only on a null set of births. Additivity
+of integrals and (O2) for multiplication by a fixed complex
+number give linearity on classes. The impulse-tests bound gives
 $\|K_I G\|_{\mathfrak F_I}\le\alpha\int_I\|h_s(G)\|_{X_*}\,ds$.
 Insert the two coefficient bounds and use
 $q_I\le C_c\alpha\sqrt S\le1/2$ by the prefix test.
@@ -8363,6 +8568,17 @@ Furthermore
  \|h_{\rm in}\|_{X_*}+\int_I\|h_s(\widehat F)\|_{X_*}\,ds
  \le C_i(1+2q_I)(\|z\|_{*,a}+M_n B_F).
 \]
+At every $c\in I$ put $z_c=(\phi,T\phi)(c)$. Then
+\[
+ A(c)^{-1}z_c=h_{\rm in}+\int_{[a,c)} h_s(\widehat F)\,ds
+       \qquad\text{in }X_*.
+\]
+On any $J=[c,d]\subseteq I$ with $c<d$, use this initial
+coefficient, the same prefix operators and the source $F|_J$.
+The corrected source satisfies
+$\widehat F_J=\widehat F|_J$ in $\mathfrak F_J$.
+One strongly measurable representative on Borel time $I$ thus
+suffices for all these corrections by restriction.
 \end{lemma}
 \uses{Definitions~\ref{st:fm161-2:short-data}
 and~\ref{st:fm161-2:impulse-data} (completed maps, errors and norms),
@@ -8371,14 +8587,21 @@ Lemmas~\ref{st:fd161-2:spectral-impulses} (cap inverse and residual),
 (chart and representatives),
 \ref{st:fd160-1:path-unique} (uniqueness on a cut),
 \ref{sc:operator:neumann} (inverse in the derivative norm);
-Remark~\ref{st:homrestart:oriented-atoms:background}(O5) (completeness).}
+Remark~\ref{st:homrestart:oriented-atoms:background}(O2),(O5)
+(bounded linear images of integrals and completeness);
+\mathlib{MeasureTheory.integrableOn_iff_comap_subtypeVal},
+\mathlib{MeasureTheory.integral_subtype_comap},
+\mathlib{MeasureTheory.setIntegral_union} and
+\mathlib{MeasureTheory.integral_congr_ae} (interval integrals).}
 \begin{proof}
 Restrict the chart to $I$, retaining the positive weight $\eta_*$.
 By the forcing-norm lemma its graph sources use the $L^6(dx)$
 realization and the derivative norm is equivalent to the Bochner
 norm. Thus $\mathfrak F_I$ is Banach by (O5). Apply geometric
 inversion on this complex space with $T=K_I$, since the spectral
-impulse lemma gives $\|K_I\|\le q_I\le1/2$. Consequently
+impulse lemma gives $\|K_I\|\le q_I\le1/2$. In the derivative
+norm this gives a two-sided inverse of $1+K_I$ of norm
+at most $(1-q_I)^{-1}\le2$, uniformly in the cut. Consequently
 \[
  \widehat F=(1+K_I)^{-1}\bigl(F-(R A(a)^{-1}z)|_I\bigr)
 \]
@@ -8414,6 +8637,47 @@ with both paths in $E_*$ and cap $s=a$. It gives equality of the
 two entries as local classes at each time, hence as $L^6(dx)$
 classes by a countable exhaustion. Weak derivatives of equal
 classes agree, so this is equality in the graph even at both caps.
+
+Fix one strongly measurable Borel time version of $\widehat F$ and write
+$h_s=h_s(\widehat F)$. This is Bochner integrable in $X_*$ by
+the spectral impulse bound. At each $c\in I$ the bounded map
+$A(c):X_*\to E_*$ commutes with the integral. The graph identity
+therefore gives
+\[
+ z_c=A(c)p(c),\qquad
+ p(c)=h_{\rm in}+\int_{[a,c)}h_s\,ds .
+\]
+The omitted birth $\{c\}$ is null even at an endpoint.
+The left inverse gives $p(c)=A(c)^{-1}z_c$ at every $c$.
+In particular $p$ is continuous, by dominated convergence
+with majorant $\|h_s\|_{X_*}$ and indicator convergence off
+the single birth at the limiting cap.
+
+Now fix $J$ as in the statement. Write $R_J h=(Rh)|_J$.
+Restriction $\mathfrak F_I\to\mathfrak F_J$ is contractive
+and commutes with time indicators since the derivative is
+spatial. On $J$ use the restricted version of $\widehat F$,
+so the formula for $h_s(\widehat F|_J)$ gives $h_s$ there.
+Restrict the integral defining $K_I$ and split its births
+over the disjoint Borel sets $[a,c)$, $J$ and $(d,b]$.
+All integrands in $\mathfrak F_J$ have norm bounded by
+$\alpha\|h_s\|_{X_*}$ and are strongly measurable by restriction
+of the integrable family. Here integrals on interval subtypes
+are set integrals in real time, extending integrands by zero.
+On $J$ the first group of masks is identically one and the
+last group is zero. Since $R_J:X_*\to\mathfrak F_J$ is bounded,
+\[
+ (K_I\widehat F)|_J
+   =R_J(p(c)-h_{\rm in})+K_J(\widehat F|_J).
+\]
+Restricting the correction equation now gives
+\[
+ (1+K_J)(\widehat F|_J)=F|_J-R_Jp(c).
+\]
+Since $q_J\le q_I\le1/2$, uniqueness gives the asserted equality
+of source classes. This uses no diagonal value of $Rh_s$.
+The restrictions work for every cut. Independently chosen
+representatives agree a.e.\ on each fixed cut.
 \end{proof}
 
 \begin{lemma}[Signed derivative operators on a compact cylinder]
@@ -8558,9 +8822,9 @@ phase derivative, $i$ and the measurable cut. The result is
 product-measurable. Use (O2) with the $\sigma$-finite parameter
 measure and finite cylinder and round measures. For a.e.\
 $\gamma$ the weighted pullback is independent of versions in the product
-space by the cylinder lemma, so Tonelli on the indicator of disagreement
+space by Lemma~\ref{st:fd161-2:radial-cap}, so Tonelli on the indicator of disagreement
 gives joint independence. For a.e.\ $\gamma$, by Cauchy--Schwarz
-on round area and then the joint bound of the cylinder lemma,
+on round area and then the joint bound of that lemma,
 \[
  \int\|H(\gamma,\omega,\cdot)\|_{L^2(\mu)}\,d\omega
  \le\sqrt{4\pi}\|H(\gamma,\cdot,\cdot)\|_{L^2(d\omega\times\mu)}
@@ -8616,6 +8880,11 @@ position of a continuous graph path on $[0,S]$ with birth
 representation of Definition~\ref{st:fm163-1:birth-data} given by
 $h_{\rm in}$ and $h_s$ above. The paired budget
 $\int b(h)\,d\nu_{\rm pair}$ of that representation equals $P$.
+For a closed subinterval $J=[c,d]\subseteq I$ with $c<d$ the
+same construction on $J$ from the restricted wave and source
+has budget at most $P$. On a nonclosed interval of positive
+length take this construction on its closure, using the
+inherited continuous endpoint data, and restrict its outputs.
 \end{lemma}
 \uses{Definitions~\ref{st:fm161-2:short-data} (complex atom convention)
 and \ref{st:fm161-2:impulse-data} (graph and orbit bound),
@@ -8634,7 +8903,9 @@ Remark~\ref{st:homrestart:oriented-atoms:background}(O2),(D2),(D9)
 \mathlib{MeasurableEmbedding.lintegral_map},
 \mathlib{MeasurableEmbedding.integral_map},
 \mathlib{MeasureTheory.lintegral_dirac} and
-\mathlib{MeasureTheory.integral_dirac} (tagged integrals).}
+\mathlib{MeasureTheory.integral_dirac} (tagged integrals);
+\mathlib{MeasureTheory.integral_add} and
+\mathlib{MeasureTheory.setIntegral_union} (budget on subintervals).}
 \begin{proof}
 The representative exists by (D2). The impulse lemma supplies
 strongly measurable $h_s$ with finite norm integral. For $h\in X_*$
@@ -8656,13 +8927,32 @@ paired space $\{\ast\}\sqcup[0,S]$,
  =b(h_{\rm in})+\int_I b(h_s)\,ds=P.
 \]
 The correction bound proves the estimate.
+For $J=[c,d]$ as in the correction lemma, the new initial
+coefficient is $p(c)=h_{\rm in}+\int_{[a,c)}h_s\,ds$.
+The continuous-time coefficients are the restrictions of
+$h_s$ up to equality a.e.\ on $J$. Apply (O2) to the bounded
+linear maps $h\mapsto\lambda h_\sigma$ from $X_*$ to $L^2(d\xi)$.
+The triangle inequality followed by summation over the two
+signs gives
+\[
+ b(p(c))+\int_J b(h_s)\,ds
+ \le b(h_{\rm in})+\int_{[a,d]} b(h_s)\,ds\le P.
+\]
+Here $b(h_s)$ is integrable by the preceding bound, and
+$[a,c)$ and $J$ are disjoint. Any interval of positive length
+in $I$ has closure $[c,d]\subseteq I$ with $c<d$.
+The continuous graph path on $I$ supplies its value at $c$
+even when that point is excluded. Removing endpoints of the
+time integral does not change it since Lebesgue measure gives
+them zero mass. Keep the separate initial atom at $c$ with
+its full cost and restrict the represented path to the interval.
 
 On the entire prefix form
 \[
  Y(t)=A(t)h_{\rm in}+\int_0^S\chi_s(t)A(t)h_s\,ds .
 \]
 The graph is Banach, $A$ has continuous orbits and a common
-bound $M M_A$ by the impulse data. Hence the cut
+bound $M_{\rm eq} M_A$ by the impulse data. Hence the cut
 path is continuous. The impulse tests with the zero-extended
 $\widehat F$ identify its normal entry. On $I$ this is the
 completed path by the correction lemma. For any compact cylinder
@@ -8676,7 +8966,8 @@ as a Bochner identity in $L^2(dV)$, with $Y_1$ the position.
 Restriction is bounded and commutes with the integral by (O2).
 The spatial maps are exactly the local maps of the short datum.
 Thus the paired representation holds, with the initial summand
-used on the whole prefix and the other coefficients zero off $I$.
+born at $0$ on the whole prefix and the other coefficients
+zero off $I$. Only agreement on $I$ is needed for this extension.
 
 Restrict the first derivative identity to the part over $I$.
 For the initial term and each uncut pair in the integral use
@@ -8688,7 +8979,9 @@ birth masks reduce to $t\ge s$. The radial-integral lemma
 on the full cylinder with upper cut $b$ gives integrability on
 the signed space. Restriction over $I$ and the tagged integral
 identities therefore give the same integral as the graph
-derivative. This argument uses only paired graph paths.
+derivative. For the time labels the paired position vanishes
+at birth. Splitting the already computed normal derivative
+avoids any claim that a single signed position vanishes there.
 \end{proof}
 
 \begin{theorem}[Graph energy and signed atoms for smooth entries]
@@ -8901,7 +9194,7 @@ paired spatial derivatives. Since $q_I\le1/2$,
 \[
   P(\phi;I)\le2\sqrt2 C_i(\|z\|_{*,a}+M_n B_F).
 \]
-On the finite label space use the joint radial representative
+On this label space of finite measure use the joint radial representative
 and the radial-integral lemma with the same $b$ on both sign
 pieces. It gives the Bochner and absolute scalar assertions.
 Use this same joint radial representative for all four directions,
@@ -8913,6 +9206,12 @@ integral above on the countable exhaustion by integer cubes,
 discarding the union of the exceptional sets over cubes and
 four directions. Thus the complex formula is absolutely
 convergent almost everywhere and gives the signed data.
+Restricting this bulk identity to a shorter cut retains all
+labels, as in Definition~\ref{st:fm178-1:signed-data}. If the
+construction is run anew there, the correction lemma combines
+the earlier births into the initial pair at the new left cap.
+The remaining coefficients can use the same time version,
+and the cap-series lemma bounds the new budget by the old one.
 
 Apply Theorem~\ref{st:improve2B:fixed:potential} on the whole
 prefix with both inputs equal to the extended position. The
@@ -9152,8 +9451,10 @@ $h_j\to h$ from the core, $\|\lambda(h_j-h)\|_2\le
 every $h$.
 
 \textit{3. Solve once at zero.}
-For each $h\in X_*$ use the graph wave with $s=0$, $z=A(0)h$
-and $G=Rh$. Denote its continuous pair by $Ah$. It has the
+Denote the given initial isomorphism by $A_0$. For each
+$h\in X_*$ use the graph wave with $s=0$, $z=A_0h$ and $G=Rh$.
+Denote its continuous pair by $Ah$. Evaluation at zero gives
+$A(0)=A_0$ on the entire completed $X_*$. The path has the
 weak velocity and equation of part (1). Uniqueness gives
 linearity, and its difference from $U(\cdot,0)A(0)h$ has zero
 data and source $Rh$. Thus the estimate in step 1 gives
@@ -9177,7 +9478,9 @@ agree by Definition~\ref{st:fm161-2:impulse-data}, so the same
 $R$ is its error with $C_R\eta_*=\alpha$, also if $\alpha=0$.
 
 \textit{4. Invert on each cap.}
-Set $B_s=A(0)^{-1}U(0,s)$. This is an isomorphism with
+Set $B_s=A(0)^{-1}U(0,s):(E_*,\|\cdot\|_{*,s})\to X_*$.
+Its two-sided inverse is $U(s,0)A(0)$ by the two evolution
+identities on $E_*$. Thus $B_s$ is an isomorphism with
 norm at most $C_I'C_U$ from the cap at $s$, and
 \[
  A(s)B_s-\operatorname{Id}
@@ -9185,7 +9488,9 @@ norm at most $C_I'C_U$ from the cap at $s$, and
 \]
 The comparison just proved and $\|\lambda h\|_2\le\|h\|_{X_*}$
 bound this difference in the cap operator norm by
-$C_U\alpha C_I'C_U\le1/2$. This supplies all impulse fields.
+$C_U\alpha C_I'C_U\le1/2$. Only the fixed-norm path
+and continuity arguments require the equivalence factor
+$C_\Lambda(1+L)$. This supplies all impulse fields.
 The inverse estimate and strong continuity therefore follow
 from the comparison argument in that definition.
 \end{proof}
@@ -10016,6 +10321,24 @@ the square of the double sum by
 \]
 Taking nonnegative square roots gives the claim, also on an empty
 rectangle and for zero sequences.
+
+These bounds control both tails without an ordering of the
+two infinite sums. Write $b^{>N}_p=\mathbf1_{|p|>N}b_p$
+and likewise for $b'$. For any finite set of pairs outside
+$[-N,N]^2$, enlarge its projections to a finite rectangle.
+The sum on the set is at most
+\[
+ G_{1/4}\bigl(\|b^{>N}\|_2\|b'\|_2+
+                    \|b\|_2\|(b')^{>N}\|_2\bigr)
+\]
+by splitting according to the two possible large absolute
+indices and applying the rectangle inequality twice. The linear
+tail is at most $G_{1/7}^{1/2}\|b^{>N}\|_2$. Both bounds tend to
+zero, since the finite interval sums of squares increase to the
+full sums. The same reasoning applies to each weighted sequence
+$\|\lambda^j f_p\|_2$ with $\lambda^j f\in L^2$, $j=1,2$,
+by using $\lambda^{j-2}f$ off zero in the first assertion.
+Only the sequence with $j=2$ enters the two-band estimate here.
 \end{proof}
 
 \begin{lemma}[Finite approximation of a birth representation]
@@ -10073,7 +10396,11 @@ By the triangle inequality,
  \left\|\int Z\,d\nu-\sum_C\nu(C)Z(\gamma_C)\right\|
  \le 3\int\|Z-Z_0\|\,d\nu<\delta/2.
 \]
-Null cells contribute zero. Hold each chosen birth fixed.
+Indeed on $C$ integrate the inequality
+$\|Z(\gamma)-Z(\gamma_C)\|
+\le\|Z(\gamma)-Z_0(\gamma)\|
+   +\|Z(\gamma_C)-Z_0(\gamma_C)\|$ and use the choice
+of $\gamma_C$. Null cells contribute zero. Hold each chosen birth fixed.
 The map of its spectral pair to the displayed tuple is
 continuous, since the twelve maps are bounded linear and
 the cuts contract in local $L^2$. Replace each selected pair
@@ -10082,7 +10409,18 @@ Use weight $\nu(C)$ and the same birth. These replacements
 cost less than $\delta/2$ in total, since
 $\nu(\Gamma)=1+S$ and the cells are disjoint. The resulting
 sum is exactly the tuple for $U$, since each spatial operator
-leaves the time mask untouched. The argument includes cylinders
+leaves the time mask untouched. More explicitly, on each
+slice the mask is a scalar constant and thus commutes with
+the spatial compact-test identities of
+Definition~\ref{st:fm163-1:atom-data}. Integrating in time gives
+the two weak derivative identities, including at a birth in the
+interior since its time slice is null. The same approximation
+works on every smaller time interval by restriction of all
+twelve $L^2$ classes. The costs here still use the full lists.
+In particular there is no need to assume that dyadic truncation
+acts boundedly on the abstract space $X_*$. Only after this
+approximation in $X_*$ is each selected core pair expanded
+into its finitely many bands. The argument includes cylinders
 of zero volume and uses no division by a spectral budget.
 \end{proof}
 

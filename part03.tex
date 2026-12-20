@@ -278,43 +278,16 @@ and $\|f\|_p,\|g\|_q$ are finite, then
 $\|fg\|_s\le\|f\|_p\|g\|_q$. If $\|f\|_s,\|g\|_\infty$ are
 finite then $\|fg\|_s\le\|f\|_s\|g\|_\infty$.
 \end{lemma}
-\uses{\mathlib{ENNReal.lintegral_mul_le_Lp_mul_Lq} (finite conjugates).
-\newline\mathlib{ENNReal.ae_le_essSup} (pointwise essential bound).
-\newline\mathlib{MeasureTheory.lintegral_mono_ae} (a.e. domination).
-\newline\mathlib{MeasureTheory.lintegral_const_mul'} (finite constant).
-\newline\mathlib{ENNReal.continuous_rpow_const},
-\mathlib{AEMeasurable.mul} (measurability).
-\newline\mathlib{ENNReal.mul_rpow_of_nonneg}, \mathlib{ENNReal.rpow_mul},
-\newline\mathlib{ENNReal.rpow_le_rpow} (powers).}
+\uses{Lemma~\ref{st:common:extended-holder} (extended seminorms),
+\mathlib{AEMeasurable.mul} (measurability).}
 \begin{proof}
-Positive powers are Borel on $[0,\infty]$, so their compositions
-with the a.e.-measurable inputs are a.e. measurable.
-Multiplication on $[0,\infty]$ is measurable, with
-$0\cdot\infty=0$, so the product is a.e. measurable by
-\mathlib{AEMeasurable.mul}.
-For the finite-conjugate assertion, $p/s,q/s>1$ and the
-reciprocals sum to one. Apply the cited H\"older declaration to
-$f^s,g^s$ with these exponents to get
-\[
- \int_X(fg)^s\,d\mu
- \le \Bigl(\int_X f^p\,d\mu\Bigr)^{s/p}
-      \Bigl(\int_X g^q\,d\mu\Bigr)^{s/q}.
-\]
-Use \mathlib{ENNReal.mul_rpow_of_nonneg} with $s\ge1$ for
-$(fg)^s=f^sg^s$, and \mathlib{ENNReal.rpow_mul} with
-$s(p/s)=p$ and $s(q/s)=q$ for the powers of the factors.
-All integrals on the right are finite by hypothesis. Apply
-the increasing power $1/s$ to both sides. The same product
-and power identities reduce the right side to
-$\|f\|_p\|g\|_q$.
-For the endpoint put $M=\|g\|_\infty<\infty$.
-By the essential-supremum bound, $g\le M$ a.e., so
-$(fg)^s\le M^s f^s$ a.e. Monotonicity and the finite
-constant rule give
-\[
- \int_X(fg)^s\,d\mu \le M^s \int_X f^s\,d\mu.
-\]
-Taking the $s$-th root again gives the assertion, including $M=0$.
+The product is a.e. measurable by \mathlib{AEMeasurable.mul}.
+The extended seminorms of Lemma~\ref{st:common:extended-holder}
+are exactly those in the statement for positive exponents,
+including infinity. Divide the first reciprocal relation by
+$s>0$ to obtain $1/p+1/q=1/s$. For the endpoint use
+$1/s+1/\infty=1/s$. Both bounds now follow from that lemma.
+Their right sides are finite by hypothesis.
 \end{proof}
 
 \begin{lemma}[Dense extension with equality of norms]
@@ -390,9 +363,9 @@ and indices $1\le i,j\le d$,
 $D_iD_j\varphi(x)=D_jD_i\varphi(x)$.
 \end{lemma}
 \uses{\mathlib{ContDiffOn.contDiffAt} (openness);
-\mathlib{contDiffAt_succ_iff_hasFDerivAt} (local first derivative);
+\mathlib{ContDiffAt.fderiv_right} (local first derivative);
 \newline\mathlib{ContDiffAt.differentiableAt} (differentiability).
-\newline\mathlib{HasFDerivAt.fderiv}, \mathlib{DifferentiableAt.hasFDerivAt}
+\newline\mathlib{DifferentiableAt.hasFDerivAt}
 (Fr\'echet derivatives).
 \newline\mathlib{HasFDerivAt.hasLineDerivAt}, \mathlib{HasLineDerivAt.lineDeriv}
 (coordinate derivative).
@@ -404,13 +377,9 @@ $D_iD_j\varphi(x)=D_jD_i\varphi(x)$.
 Extend $\varphi$ by zero outside $U$ to a function $F$ on
 $\mathbb R^d$. For each $y\in U$, a neighbourhood of $y$
 lies in $U$, so $F$ is $C^2$ at $y$ by
-\mathlib{ContDiffOn.contDiffAt}. Fix $x\in U$. The order-two
-criterion \mathlib{contDiffAt_succ_iff_hasFDerivAt} gives a
-derivative map $G$ of class $C^1$ at $x$ and a neighbourhood
-of $x$ on which $G(y)$ is a Fr\'echet derivative of $F$ at $y$.
-Intersect this neighbourhood with $U$. On it, $G(y)=DF(y)$
-by \mathlib{HasFDerivAt.fderiv}. Thus $DF$ is differentiable
-at $x$ since $G$ is, by \mathlib{ContDiffAt.differentiableAt}
+\mathlib{ContDiffOn.contDiffAt}. Fix $x\in U$. By
+\mathlib{ContDiffAt.fderiv_right} with $1+1\le2$, $DF$ is
+$C^1$ at $x$, hence differentiable by \mathlib{ContDiffAt.differentiableAt}
 with order one. Apply \mathlib{ContDiffAt.isSymmSndFDerivAt}
 with $n=2$. The real field has minimum smoothness order $2$
 for this application by \mathlib{minSmoothness_of_isRCLikeNormedField}.
@@ -418,7 +387,7 @@ Thus for every $v,w\in\mathbb R^d$,
 \[
  D(DF)(x)[v][w]=D(DF)(x)[w][v].
 \]
-For each $y$ in the neighbourhood where $G(y)=DF(y)$,
+For each $y\in U$ the derivative of $F$ exists, so
 \mathlib{HasFDerivAt.hasLineDerivAt} and
 \mathlib{HasLineDerivAt.lineDeriv} give $D_j\varphi(y)=DF(y)[e_j]$.
 In \mathlib{HasFDerivAt.clm_apply} take the map $DF$ with
@@ -499,26 +468,18 @@ A Lebesgue-measurable map $f:\mathbb R^d\to E$, with $E$ a
 finite-dimensional real or complex normed space, equals a Borel map
 a.e.
 \end{lemma}
-\uses{\mathlib{Mathlib.MeasureTheory.Measure.NullMeasurable}
-(completion and its a.e. filter).\hfil\break
-\mathlib{BorelSpace.countablyGenerated}.\hfil\break
-\mathlib{MeasureTheory.NullMeasurable.aemeasurable}.\hfil\break
-\mathlib{Mathlib.MeasureTheory.Measure.MeasureSpaceDef}
-(measurable representative).}
+\uses{Lemma~\ref{st:xb-021:borel-representative} (completed measures),
+\mathlib{MeasureTheory.Measure.ae_completion} (equality a.e.).}
 \begin{proof}
-Write $\mu$ for Borel Lebesgue measure on $\mathbb R^d$ and equip $E$
-with its Borel sigma-algebra. Rational linear combinations in a real
-basis of $E$ form a countable dense subset by continuity of the
-finite coordinate sum, using the underlying real space if $E$ is
-complex. Balls with rational positive radii about this subset form
-a countable base, so the Borel sigma-algebra is countably generated.
-For each Borel $A\subset E$, $f^{-1}(A)$ is measurable in the
-completion and hence is $\mu$-null-measurable. Apply
-\mathlib{MeasureTheory.NullMeasurable.aemeasurable} to obtain a proof
-$h$ that $f$ is a.e. measurable for $\mu$. The map \texttt{h.mk f}
-is Borel by \mathlib{AEMeasurable.measurable_mk} and equals $f$
-$\mu$-a.e. by \mathlib{AEMeasurable.ae_eq_mk}. This is equality
-also for the completion by \mathlib{MeasureTheory.Measure.ae_completion}.
+Write $\mu$ for Borel Lebesgue measure on $\mathbb R^d$.
+Rational linear combinations in a real basis of $E$ are countable
+and dense by continuity of the finite coordinate sum, using the
+underlying real space for complex $E$. Balls of positive rational
+radii about these points form a countable base. Thus $E$ with
+its Borel sigma-algebra is an admissible target in the cited lemma.
+Apply it to $f$, measurable for the completion of $\mu$. The
+resulting Borel map agrees with $f$ almost everywhere for $\mu$,
+hence also for its completion by the equality of the a.e. filters.
 \end{proof}
 
 \begin{lemma}[Lipschitz restrictions to a line]\label{st:fm011-1:lipschitz-line}
@@ -1415,9 +1376,8 @@ $2\sqrt{ab}\le a+b$ proves the interpolation bound.
 \subsection{Cutoffs and localization}
 
 \begin{lemma}[Bounds for a radial cutoff]\label{st:fm011-1:radial-cutoff}
-Put $\chi_0(t)=1-\mathrm{smoothTransition}(2t-1/2)$, where the
-transition is the real function in
-\mathlib{Mathlib.Analysis.SpecialFunctions.SmoothTransition}.
+Put $\chi_0(t)=1-\mathrm{smoothTransition}(2t-1/2)$ with
+the real function \mathlib{Real.smoothTransition}.
 Set $c_0=1+(1+4\sqrt2)\|\chi_0'\|_\infty+\|\chi_0''\|_\infty$.
 For every $d\in\{2,3\}$, $x_0\in\mathbb R^d$ and $0<r<s$, the function
 $\eta(x)=\chi_0((|x-x_0|-r)/(s-r))$ is in
@@ -1426,12 +1386,15 @@ $B_r(x_0)$, and satisfies
 $|D\eta|\le c_0(s-r)^{-1}$ and $|D^2\eta|\le c_0(s-r)^{-2}$.
 The derivative arrays use Euclidean norms.
 \end{lemma}
-\uses{\mathlib{Mathlib.Analysis.SpecialFunctions.SmoothTransition}
-(smoothness, range and constant regions);
+\uses{\mathlib{Real.smoothTransition.contDiff},
+\mathlib{Real.smoothTransition.nonneg}, \mathlib{Real.smoothTransition.le_one},
+\mathlib{Real.smoothTransition.zero_of_nonpos} and
+\mathlib{Real.smoothTransition.one_of_one_le} (profile);
 \mathlib{contDiffAt_norm} (smoothness off the center).}
 \begin{proof}
-The transition properties make $\chi_0$ smooth, valued in $[0,1]$,
-equal to one on $t\le1/4$ and zero on $t\ge3/4$.
+Composition with the affine map gives a smooth profile in $[0,1]$.
+Its argument $2t-1/2$ is nonpositive on $t\le1/4$ and at least
+one on $t\ge3/4$, so $\chi_0$ is respectively one and zero there.
 Set $h=s-r>0$. The radial composition is constant in a neighbourhood
 of $x_0$, is smooth off $x_0$ by smoothness of the norm there, and
 has support contained in $\{|x-x_0|\le r+3h/4\}\subset B_s(x_0)$.
@@ -1548,8 +1511,10 @@ All norms use Lebesgue measure and the Euclidean fiber and derivative
 array norms. The Lorentz quantities are those of
 Definition~\ref{st:cz-a:lorentz}.
 \end{lemma}
-\uses{\mathlib{Mathlib.Analysis.SpecialFunctions.SmoothTransition}
-(smoothness, range and constant regions);
+\uses{\mathlib{Real.smoothTransition.contDiff},
+\mathlib{Real.smoothTransition.nonneg}, \mathlib{Real.smoothTransition.le_one},
+\mathlib{Real.smoothTransition.zero_of_nonpos} and
+\mathlib{Real.smoothTransition.one_of_one_le} (profile);
 \mathlib{contDiffAt_norm} (smooth norm away from zero);
 Theorem~\ref{sc:fourier:sobolev-three}(a),(c)
 (Euclidean Sobolev and simultaneous approximation),
@@ -1591,8 +1556,9 @@ is $9\sum_j 2^{2j}\mu_v(2^j)^{1/3}$. Replacing $j$ by $j+1$
 makes this $36$ times the sum just bounded. Taking square roots
 gives $\|v\|_{6,2}\le6C_\vartheta S\|Dv\|_2$.
 
-Step 2. Take $\vartheta=\theta$ using smoothness, range and the
-constant regions of the real transition, and $S=S_3$ by
+Step 2. Take $\vartheta=\theta$. Translation of the smooth transition
+preserves its range in $[0,1]$, with value zero for $t-1\le0$
+and one for $t-1\ge1$. Use $S=S_3$ by
 Theorem~\ref{sc:fourier:sobolev-three}(a) for real scalars.
 The real $w$ belongs to $L^2$ with weak gradient in $L^2$.
 Hence it is locally $L^1$ by Cauchy--Schwarz on bounded sets,
@@ -2467,8 +2433,13 @@ relations coincide. The weak identity is the real-test identity
 of Definition~\ref{st:fourier:conventions}(5). The local integer
 norm sums the scalar derivative norms, and each pointwise gradient
 norm uses the Euclidean product on its tuple.
-For $f\in C^2(O)$ apply the local metric connection on $O$.
-Metric compatibility gives
+For $f\in C^2(O)$ the Hessian formula of the local metric
+connection uses only the first two partials. At each point
+replace $f$ in a chart by its quadratic Taylor polynomial
+there. The value and the first two derivatives agree in
+every chart by the chain rule, so the Hessian and the first
+derivatives of the gradient at that point agree with those
+of this smooth local function. Thus metric compatibility gives
 $D_a(g^{ab}\partial_b f)=g^{ab}D_a\partial_b f$,
 so $\operatorname{tr}_gD^2 f=\operatorname{Div}_g((df)^\sharp)$.
 The field $(df)^\sharp$ is $C^1$ since $g^{-1}$ is smooth,
@@ -2673,21 +2644,14 @@ $0<\theta<1$ with $1/r=(1-\theta)/p+\theta/q$, and
 $h\in L^p(X,\nu)\cap L^q(X,\nu)$. Then $h\in L^r(X,\nu)$ and
 $\|h\|_r\le\|h\|_p^{1-\theta}\|h\|_q^\theta$.
 \end{lemma}
-\uses{\mathlib{ENNReal.lintegral_mul_le_Lp_mul_Lq}
-(H\"older on the two powers of $|h|$).}
+\uses{Lemma~\ref{sc:sequence:holder}(a) (interpolation of extended norms).}
 \begin{proof}
-Let $a=p/(r(1-\theta))$ and $b=q/(r\theta)$.
-The interpolation identity gives $a^{-1}+b^{-1}=1$ with both
-reciprocals positive, so $a,b>1$. The $a$th power of
-$|h|^{r(1-\theta)}$ is $|h|^p$, and the $b$th power of
-$|h|^{r\theta}$ is $|h|^q$, both integrable. Thus
-\[
- \int_X |h|^r\,d\nu
- \le \left(\int_X|h|^p\,d\nu\right)^{1/a}
-      \left(\int_X|h|^q\,d\nu\right)^{1/b}.
-\]
-The right side is finite, including when either integral is
-zero. Take the $r$th root and substitute $a,b$.
+Choose one measurable representative of $h$ for both norms.
+Apply the extended interpolation inequality to its measurable
+modulus at exponents $p,q$ with weight $\theta$. Since both
+input norms are finite and the powers are positive, the right
+side is finite. Thus the representative belongs to $L^r$, and
+taking real values gives the asserted bound.
 \end{proof}
 
 \begin{lemma}[Quadratic form comparison in an eigenbasis]
@@ -2777,14 +2741,20 @@ Let $(M,g)$ be as in Definition~\ref{st:green:conventions}(1). Let $m\in\mathbb 
  C_P:=\sum_{i=1}^m\Bigl(c_i+\frac{2(m-1)\max_jc_j}{\epsilon_*^{1/2}}\,\mu(Q_i)^{1/2}\Bigr),\quad c_i:=\sqrt3\,\ell_i\Lambda_i^2 .
 \]
 \end{lemma}
-\uses{Lemma~\ref{st:harnack:poincare} (Poincar\'e on a Euclidean cube, constant $\sqrt3\ell$); Definition~\ref{st:green:conventions}(5).}
+\uses{Lemma~\ref{st:harnack:poincare} (Poincar\'e on a Euclidean cube, constant $\sqrt3\ell$),
+Lemma~\ref{st:xb-004:affine-volume} (orthogonal coordinates)
+and Definition~\ref{st:green:conventions}(5).}
 \begin{proof}
 Step 1 (one cube). Each cube has compact closure in a chart;
 its volume is finite and strictly positive. Its Euclidean volume
 is $\ell_i^3>0$, so $v_i$ is defined and finite. The $C^1$
-coordinate function is in $H^1_{\mathrm{loc}}$ on the chart image,
-which contains the closed cube. Apply Lemma~\ref{st:harnack:poincare}
-there, with the same Euclidean average. The two comparisons in
+coordinate function is defined on a neighbourhood of the closed
+cube. If necessary rotate coordinates to put the edges along
+the axes. The orthogonal change has absolute determinant one
+and preserves the gradient length by the chain rule. Thus the
+Euclidean average and the two Euclidean norms are unchanged.
+Apply Lemma~\ref{st:harnack:poincare} in these coordinates.
+The two comparisons in
 Definition~\ref{st:green:conventions}(5) give
 \[
  \|v-v_i\|_{L^2(Q_i)}\le\Lambda_i^{3/4}\|v\circ\varphi_i^{-1}-v_i\|_{L^2(\widetilde Q_i,dx)}\le\Lambda_i^{3/4}\sqrt3\,\ell_i\|D(v\circ\varphi_i^{-1})\|_{L^2(\widetilde Q_i,dx)}\le c_i\|dv\|_{L^2(Q_i)} .
@@ -3694,12 +3664,12 @@ This is Lemma~\ref{st:fm016-1:weak-product}.
 \end{enumerate}
 \end{remark}
 \uses{Definition~\ref{st:fourier:conventions} (volume and arrays);
-Proposition~\ref{sc:coarea:polar} (B1);
+Proposition~\ref{sc:coarea:polar} for (B1);
 the integration item~\ref{st:fourier:bg-integration}(b),(c),
-Lemma~\ref{st:xb-009:holder} (B2);
-Lemmas~\ref{st:xb-016:restricted-substitution} (B5),
-\ref{st:fm014-1:matrices} (B6) and
-\ref{st:fm016-1:weak-product} (B9).}
+Lemma~\ref{st:xb-009:holder} for (B2);
+Lemmas~\ref{st:xb-016:restricted-substitution} for (B5),
+\ref{st:fm014-1:matrices} for (B6) and
+\ref{st:fm016-1:weak-product} for (B9).}
 
 \begin{lemma}[Jacobian substitution on completed measurable subsets]
 \label{st:xb-016:restricted-substitution}
@@ -3903,14 +3873,14 @@ $\Delta u=\sum_{i=1}^3\partial_i^2u$ for the weak Laplacian.
 \item $\Delta:H^2_{-1/2}\to L^2_{-5/2}$ is linear of norm at most $\sqrt3$.
 \item For every $f\in L^2_{-5/2}$ there is exactly one $u\in H^2_{-1/2}$
 with $\Delta u=f$.
-\item There is a numerical $C_{-1/2}>0$ such that for every
+\item For every
 $u\in H^2_{-1/2}$,
 \begin{equation}
- \|u\|_{H^2_{-1/2}}\le C_{-1/2}\|\Delta u\|_{L^2_{-5/2}} .
+ \|u\|_{H^2_{-1/2}}\le 7\|\Delta u\|_{L^2_{-5/2}} .
  \label{sc:weighted-elliptic:negative-estimate}
 \end{equation}
 \end{enumerate}
-Thus $\Delta$ is an isomorphism with inverse norm at most $C_{-1/2}$.
+Thus $\Delta$ is an isomorphism with inverse norm at most $7$.
 \end{theorem}
 \uses{Definitions~\ref{st:weighted-elliptic-a:norms} and
 \ref{st:elliptic:conventions}(1)--(3),(6) (ordered arrays and
@@ -3920,7 +3890,6 @@ energy space), Theorem~\ref{sc:fourier:homogeneous-completion}(a)--(c)
 Lemmas~\ref{st:fd007-1:quotient-energy} (differentiated equation),
 \ref{st:elliptic:H1-L6}, \ref{sc:fourier:density}(e) (energy tests),
 \ref{st:fourier:test-separation} (weak equality),
-\ref{st:fm014-1:cutoffs} (choice of constant),
 Remark~\ref{st:elliptic:background}(B8),(B12),(B15)
 (integration, real Riesz representation and calculus),
 \mathlib{Real.contDiffAt_sqrt} and \mathlib{Real.sq_sqrt} (weight).}
@@ -3974,13 +3943,16 @@ and $\|mf\|_2\le F$, Cauchy--Schwarz on the ordered arrays gives
  T^2-F^2\le 2\|Du\|_2(F+T).
 \]
 For $F+T>0$ divide by it, obtaining $T\le F+2\|Du\|_2\le5F$.
-This also holds for $F+T=0$. Since $m\uparrow w$, monotone
-convergence gives $\|wD^2u\|_2\le5F$. Together the three orders
-give the desired membership and (3), with bound
-$\sqrt{4^2+2^2+5^2}\,F$. In particular we keep the choice
-$C_{-1/2}=7+20L$ with
-$L=3+10\|D\chi_{2,4}\|_\infty+25\|D^2\chi_{2,4}\|_\infty$
-for the fixed smooth cutoff of Lemma~\ref{st:fm014-1:cutoffs}.
+This also holds for $F+T=0$. Fix measurable versions of the
+nine weak derivatives. Since $m^{-1}=w^{-1}+N^{-1}$,
+$m^2|D^2u|^2$ increases to $w^2|D^2u|^2$ pointwise. Monotone
+convergence gives $\|wD^2u\|_2^2\le25F^2$. The ordered norm
+therefore satisfies
+\[
+ \|u\|_{H^2_{-1/2}}^2\le(16+4+25)F^2=45F^2\le49F^2 .
+\]
+This proves membership and (3), using uniqueness to apply
+the bound to any $u$ with source $\Delta u$.
 Linearity of the inverse follows from uniqueness.
 \end{proof}
 
@@ -4029,8 +4001,8 @@ $\sqrt{\det g}$.
 \label{st:weighted-elliptic-a:AE-complete}
 For the triple of Definition~\ref{st:weighted-elliptic-b:AE-class}
 write $\mathcal H_g$ for the scalar energy completion of
-Definition~\ref{st:green:conventions}(6). Its elements are real
-$L^6(\mu_g)$ classes with weak differential in $L^2(\mu_g)$,
+Definition~\ref{st:green:conventions}(6). Its elements are exactly
+the real $L^6(\mu_g)$ classes with weak differential in $L^2(\mu_g)$,
 the energy norm is $\|du\|_{2,g}$, and the compact smooth real
 tests are dense in this norm.
 There is $S_*>0$ depending only on the fixed atlas such that
@@ -4039,12 +4011,18 @@ $\|u\|_{6,g}\le S_g\|du\|_{2,g}$ on $\mathcal H_g$ with
 $S_g=\Lambda^{3/2}S_*$.
 \end{lemma}
 \uses{Definitions~\ref{st:weighted-elliptic-b:AE-class},
-\ref{st:green:conventions}(1),(5),(6) and~\ref{st:green:AE-ends}
+\ref{st:green:conventions}(1),(3),(5),(6) and~\ref{st:green:AE-ends}
 (measures, comparison and energy space),
 Remark~\ref{st:green:background},
 item~\ref{st:green:admissible-lapse:bg-matrices} (relative eigenvalues),
-Lemma~\ref{st:fd016-1:ae-setting} (compact caps);
-Proposition~\ref{sc:green:AE-Sobolev} (test Sobolev inequality).}
+Lemmas~\ref{st:fd016-1:ae-setting} (compact caps),
+\ref{st:fd016-1:ae-arrays} (zero extensions),
+\ref{st:fm005-1:weak-calculus} (weak products),
+\ref{st:fm011-1:radial-cutoff} (inner and outer cutoffs)
+and~\ref{st:xb-009:holder}(a) (products in $L^2$),
+Proposition~\ref{sc:green:AE-Sobolev} (test Sobolev inequality)
+and Theorem~\ref{sc:fourier:homogeneous-completion}(a)--(c)
+(Euclidean test approximation).}
 \begin{proof}
 The manifold is nonempty by (A2), and
 Lemma~\ref{st:fd016-1:ae-setting} gives compact caps at every
@@ -4073,7 +4051,42 @@ Thus for every real compact smooth test
 \]
 This verifies the hypothesis of
 Definition~\ref{st:green:conventions}(6) for the actual metric
-with $S=S_g$. It gives the claimed realization, density and bound.
+with $S=S_g$. It gives density, the bound and the inclusion in
+the stated class of functions.
+
+Conversely suppose $u\in L^6(\mu_g)$ and $du\in L^2(\mu_g)$
+weakly in the sense of Definition~\ref{st:green:conventions}(3).
+It is locally $H^1$ by comparison on compact chart sets and
+H\"older. In each partition chart let $z$ be the zero extension
+of $\zeta_i u$ and $F$ the chart image of $\operatorname{supp}\zeta_i$.
+The arrays lemma at $s=1$ gives $z\in H^1_{\rm loc}(\mathbb R^3)$
+and $F$ closed in $\mathbb R^3$ inside the chart image.
+The weak derivative is zero off $F$ and in the chart is given
+by $\zeta_i\,du+u\,d\zeta_i$. All $d\zeta_i$ have compact
+support by (A4) and compactness of $K_\Sigma$, so
+$\|u\,d\zeta_i\|_2\le\|u\|_6\|d\zeta_i\|_3<\infty$.
+By (A6) this gives $z\in L^6(dx)$ and $Dz\in L^2(dx)$ globally.
+
+The Euclidean homogeneous completion theorem supplies real
+$v_j\in C^\infty_c(\mathbb R^3)$ with $v_j\to z$ in $L^6$
+and $Dv_j\to Dz$ in $L^2$. Choose a smooth $0\le b\le1$ equal
+to one near $F$, supported inside the chart image and with
+$Db$ compactly supported. In a core use the radial cutoff
+at $2,5/2$. In an end choose $R_0<r<s$ with $F\subset E_s$,
+possible by compactness of $F\cap\overline B_{2R_0}$ inside
+$E_{R_0}$, taking $s=2R_0$ when this intersection is empty.
+Use one minus the radial cutoff at $r,s$. Since $bz=z$ a.e.,
+\[
+ \|bv_j-z\|_6\le\|v_j-z\|_6,\qquad
+ \|D(bv_j)-Dz\|_2
+ \le\|Dv_j-Dz\|_2+\|Db\|_3\|v_j-z\|_6 .
+\]
+Pull $bv_j$ back to the chart and extend by zero on $\Sigma$.
+These are smooth compact tests since each support is compact
+in the chart image. By (A6) they approximate $\zeta_i u$ in
+$L^6(\mu_g)$ and its differential in $L^2(\mu_g)$. Summing
+over the finite partition gives the required approximation of
+$u,du$, proving membership in $\mathcal H_g$.
 \end{proof}
 
 \begin{lemma}[Scalar Hardy inequality on the energy space]
@@ -4675,13 +4688,8 @@ to realize its members as real $L^6$ classes with weak differential
 in $L^2$, compact smooth tests dense in energy norm and
 $\|u\|_6\le S_g\|du\|_2$. Thus
 Lemma~\ref{sc:weighted-elliptic:AE-Hardy} applies with $S=S_g$.
-Use $\|w^{-1}u\|_2\le H_g\|du\|_2$ with the choice
-\[
- H_g=H(S_g)+2N_e\Lambda R_0^{-1}
-       \|D\chi\|_\infty |B_{2R_0}|^{1/3}S_g .
-\]
-The additional term is nonnegative and finite by the compact
-derivative support of the fixed cutoff. Thus both $S_g,H_g$ have
+Use $\|w^{-1}u\|_2\le H_g\|du\|_2$ with $H_g=H(S_g)$.
+Thus both $S_g,H_g$ have
 bounds depending only on $\mathfrak A,\Lambda$.
 \item Let $V,f$ be real measurable a.e. classes, $V\ge0$ a.e.,
 with $wV,wf\in L^2(\Sigma,\mu_g)$. They are locally in $L^2$
@@ -4816,8 +4824,7 @@ Lemmas~\ref{st:fm016-3:low-derivatives} (height and fourth powers),
 \ref{st:fd016-1:ae-arrays} (zero extensions),
 Theorem~\ref{sc:fourier:sobolev-three}(c) (sixth powers),
 Lemmas~\ref{st:fd005-1:metric-gradients} (array derivatives),
-\ref{st:fm011-1:radial-cutoff} (fixed cutoffs),
-\ref{st:fm010-1:holder} (product in $L^2$),
+\ref{st:weighted-elliptic-a:AE-complete} (energy membership),
 Definition~\ref{st:green:conventions}(3),(6)
 (weak differentials and completion),
 Lemma~\ref{st:fm005-1:weak-calculus} (local products),
@@ -4845,39 +4852,11 @@ The finite sum of pieces gives $u$ and the sum of their
 differentials gives $du$, so the triangle inequality and
 Cauchy--Schwarz give all remaining norm bounds.
 
-For energy membership, fix one piece $z_q$. The same
-homogeneous theorem gives real $v_j\in C_c^\infty(\mathbb R^3)$
-with $v_j\to z_q$ in $L^6(dx)$ and $Dv_j\to Dz_q$ in $L^2(dx)$.
-Let $F_q$ be the coordinate image of $\operatorname{supp}\zeta_q$.
-The arrays lemma gives closedness of $F_q$ in $\mathbb R^3$
-and $z_q=0$ a.e.\ off $F_q$. Choose one smooth multiplier
-$0\le b\le1$ supported inside the chart image and one near $F_q$,
-with $Db$ compactly supported. For a core use the radial cutoff
-at $2,5/2$ centred at zero since $F_q\subset B_2$. For an end
-$F_q\subset E_{R_0}$, choose $R_0<r<s$ with $F_q\subset E_s$.
-Indeed $F_q\cap\overline B_{2R_0}$ is compact. If nonempty
-its minimum radius exceeds $R_0$, so take $s$ below that
-minimum. Otherwise take $s=2R_0$. Use one minus the radial
-cutoff at $r,s$. This also covers the empty support.
-
-Thus $bv_j$ is smooth with compact support in the chart image.
-Since $bz_q=z_q$ a.e., the weak product rule and H\"older give
-\[
- \begin{aligned}
- \|bv_j-z_q\|_6&\le\|v_j-z_q\|_6,\\
- \|D(bv_j)-Dz_q\|_2
-   &\le\|Dv_j-Dz_q\|_2+\|Db\|_3\|v_j-z_q\|_6.
- \end{aligned}
-\]
-Here $\|Db\|_3<\infty$ is fixed before $j$ varies.
-Pull back these approximants by the chart and extend by zero.
-Compact support in the image makes them smooth compact tests
-on $\Sigma$. In the chart $Dz_q$ gives the weak differential
-of $\zeta_q u$ by the local product rule, and this differential
-vanishes off the support by locality. The comparisons above
-and finite summation over $q$ now give convergence to $u$
-in $L^6(\mu_g)$ and to $du$ in $L^2(\mu_g)$ for the differentials.
-This realizes $u\in\mathcal H_g$.
+Here the weak differential of $u$ is a covector on overlaps
+by Definition~\ref{st:weighted-elliptic-b:energy}(3) since $u$
+is locally $H^2$. Thus the bounds $u\in L^6$ and $du\in L^2$
+give $u\in\mathcal H_g$ by
+Lemma~\ref{st:weighted-elliptic-a:AE-complete}.
 
 For $|x|>2R_0$ in
 each end, $u$ in coordinates agrees with its continuous piece
@@ -5002,7 +4981,7 @@ and a real $V\in C^\infty(\Sigma)$ with $V\ge0$ and $wV\in L^2$.
 Set $J=-\Delta_g+V$. These data suffice for (1) below.
 For the inverse estimate fix the common $A,a(R)$ of
 Lemma~\ref{st:weighted-elliptic-b:filled-inverse} and put
-$N=\max(1,C_{-1/2})$ for the flat estimate of
+$N=7$ for the flat estimate of
 Theorem~\ref{sc:weighted-elliptic:euclidean}(3). Choose
 $R_1\ge R_0$ with $Na(R_1)\le1/2$, possible since
 $a(R)\to0$.
@@ -5643,9 +5622,7 @@ bounded by $c_0/s$. Thus with $M=C_{4,\Lambda^{-1},\Lambda}$,
  \le 2M\|H_q\|_{L^4(B_{2s}(h))}
       +42M\Lambda c_0 s^{-1}\|Dz\|_{L^4(B_{2s}(h))}.
 \]
-In particular with $P_4=2\,8^{1/4}$ and
-$C(\Lambda)=\max(2M,42M\Lambda c_0)$ the two coefficients
-are bounded by $C(\Lambda)$ and $2P_4 C(\Lambda)/s$.
+Set $C(\Lambda)=\max(2M,42M\Lambda c_0)$.
 For lattice centres in $[-Ns,Ns]^3$, $N=1,2,\ldots$, sum the
 fourth powers of these inequalities, using
 $(A+B)^4\le8(A^4+B^4)$ for $A,B\ge0$. The inner ball indicators
@@ -5656,7 +5633,7 @@ have multiplicity at most $5^3$. Monotone convergence in (B2)
 on $dx$ therefore gives
 \[
  \|D^2z\|_4^4\le 8\cdot5^3 C(\Lambda)^4
- \left(\|H_q\|_4^4+(2P_4/s)^4\|Dz\|_4^4\right).
+ \left(\|H_q\|_4^4+s^{-4}\|Dz\|_4^4\right).
 \]
 The right side is finite with the asserted dependence. Take
 fourth roots before summing the norms over the finite partition
@@ -5884,7 +5861,7 @@ By the scalar source comparison at $-5/2$, $wV\in L^2(\mu_g)$
 puts the real source $V$ in both central targets. For $Z=V,0$ use
 $a_Z(R)=A R^{-1/2}(Q_g+\|wZ\|_2)$ with the same $A$ in the
 end comparison. Choose $R_1\ge R_0$ with
-$\max(1,C_{-1/2})a_V(R_1)\le1/2$, possible by decay in $R$.
+$7a_V(R_1)\le1/2$, possible by decay in $R$.
 The same inequality holds for $Z=0$.
 For each $Z$ take the recovery
 constants of the scalar-critical theorem on $(\overline B_2,B_3)$
@@ -6054,8 +6031,11 @@ Definition~\ref{st:weighted-elliptic-b:mixed-setting} and
 \]
 \end{lemma}
 \uses{Definitions~\ref{st:fd016-2:data} and
-\ref{st:weighted-elliptic-b:mixed-setting} (smooth pairs and bounds), Lemmas~\ref{st:fd016-2:matrix}, \ref{st:fd016-2:caps}
-and~\ref{st:fd203-1:weighted-exterior} (chart, cap and tail bounds),
+\ref{st:weighted-elliptic-b:mixed-setting} (smooth pairs and bounds),
+Lemmas~\ref{st:fd016-2:matrix}, \ref{st:fd016-2:caps} (chart and cap bounds),
+\ref{st:fd016-1:weighted-multiplier} (end cutoff),
+\ref{st:fm005-1:cutoffs} and~\ref{sc:weighted:products}(5)
+(weighted Sobolev bound),
 \ref{st:xb-009:holder}(a) (H\"older).}
 \begin{proof}
 The end norm in the data is the single term of $Q_g$ in (A7).
@@ -6072,12 +6052,17 @@ from Lemma~\ref{st:xb-009:holder} to $\rho|k|$ and $|k|$:
  \le\Lambda^{11/4} C_T M\,\|k\|_{3,E_R,dx},\qquad
  \|V\|_{4,x^{-1}(E_{2R})}\le\Lambda^{19/8}\|k\|_{8,E_R,dx}^2 .
 \]
-Indeed, both $\|k\|_{2,E_R,dx}$ and $\|\rho Dk\|_{2,E_R,dx}$
-are bounded by $M$ by the two orders in the weighted norm.
-Apply Lemma~\ref{st:fd203-1:weighted-exterior} with $b=R$
-to the smooth Euclidean component array on $E_R$. The estimate
-on $E_{2R}$ gives
-$\|\rho k\|_{6,E_{2R},dx}\le C_T M$ with $C_T=2S_R$.
+Indeed multiply the end array by the fixed cutoff $\chi(x/R)$
+and extend by zero, obtaining a smooth array $z$ equal to $k$
+on $E_{2R}$. The cutoff vanishes on an inner collar and has
+$\rho|D(\chi(\cdot/R))|\le\sqrt5\|D\chi\|_\infty$ since the
+derivative vanishes beyond radius $2R$ and $R\ge1$. The weighted
+multiplier lemma at $s=1,\delta=-3/2$ gives
+$\|z\|_{H^1_{-3/2}(\mathbb R^3)}\le C M$ with a fixed $C$.
+In particular $\|z\|_2,\|\rho Dz\|_2\le CM$. Thus
+Lemma~\ref{sc:weighted:products}(5) with the fixed unit cutoff
+and $t=1$ gives $\|\rho k\|_{6,E_{2R},dx}\le\|\rho z\|_6
+\le C_T M$ with $C_T=2S_3 C$.
 The complementary set is contained in
 $K_{4R}$, which has a fixed volume bound $D$ by
 Lemma~\ref{st:fd016-2:caps}. Continuity of $w$ on that compact
@@ -6120,7 +6105,7 @@ of Definition~\ref{st:weighted-elliptic-b:energy}(1) for this
 atlas and $\Lambda$. For the given nonnegative $Z$, let $A$
 be the common coefficient of the end comparison, so
 $a(T)\le A(M+P)T^{-1/2}$ at every $T\ge R$.
-Set $N=\max(1,C_{-1/2})$ from the real ordered flat estimate
+Set $N=7$ from the real ordered flat estimate
 and choose $R_1=\max\{R,4N^2A^2(M+P)^2\}$, giving
 $Na(R_1)\le1/2$ uniformly.
 Use the pairs in Theorem~\ref{sc:weighted-elliptic:scalar-critical}
@@ -6781,7 +6766,9 @@ $r_h(p)\le r_h(q)+d_g(p,q)$ in $[0,\infty]$. Consequently, if $r_h(p)=\infty$ th
 \]
 \end{enumerate}
 \end{lemma}
-\uses{Lemma~\ref{st:harmonic-a:restriction}; \eqref{sc:geometry:christoffel}, \eqref{sc:geometry:curvature-components}, \eqref{sc:geometry:ricci} (Christoffel symbols and Ricci tensor); Proposition~\ref{sc:coarea:volume} ($d\mu_g=(\det g)^{1/2}dx$);
+\uses{Lemmas~\ref{st:harmonic-a:restriction} (smaller charts),
+\ref{st:sequence:scaling}(a) (intrinsic rescaling)
+and~\ref{st:fd008-1:square-integral} (extended integrals),
 Remark~\ref{st:harmonic-a:background}(\ref{st:harmonic-a:bg-calculus},
 \ref{st:harmonic-a:bg-integration}) (chain rule and dilation substitution).}
 \begin{proof}
@@ -6802,15 +6789,11 @@ the absolute difference estimate for $m$. If the distance is
 infinite, both absolute difference estimates have infinite right
 side and finite left side.
 
-(2) Step 1 (distance). Both metrics are smooth and positive
-definite on the same manifold, so they use the same admissible
-curves. On each smooth piece
-$|\dot c|_{\tilde g}=s^{-1}|\dot c|_g$ by the Riemannian pairing.
-The speed at the finite subdivision set has no effect on the
-Lebesgue integral. Thus $L_{\tilde g}=s^{-1}L_g$, and
-multiplication by $s^{-1}>0$ commutes with the infimum, including
-the empty family of lengths. This gives the distance and ball
-formulas.
+(2) Step 1 (distance). Apply the intrinsic three-manifold case
+of Lemma~\ref{st:sequence:scaling}(a) at $r=s>0$. This gives
+the distance factor $s^{-1}$ on every component. Distances
+between distinct components stay infinite, so the distance
+and ball formulas hold on $M$.
 
 Step 2 (radius). Let $x$ be a harmonic chart of radius $r$ for $g$ at $p$, with image $\Omega$. On $B_{\tilde g}(p,s^{-1}r)=B_g(p,r)$ put $\tilde x=s^{-1}x$, with image $\tilde\Omega=s^{-1}\Omega$. Its metric components are
 \[
@@ -6840,29 +6823,16 @@ $r_h^{\tilde g,\epsilon}(p)\ge s^{-1}r_h^{g,\epsilon}(p)$.
 Applying this with $\tilde g$ and scale $s^{-1}$ gives the reverse
 inequality.
 
-Step 3 (Ricci). In any open chart both metrics are smooth,
-so the coordinate Levi--Civita formula
-\eqref{sc:geometry:christoffel} applies to their local
-coordinate fields. Every summand uses one inverse-metric factor
-and one differentiated metric factor. These scale by $s^2$
-and $s^{-2}$ respectively, so the Christoffel arrays agree
-there. The coordinate curvature formula
-\eqref{sc:geometry:curvature-components} then gives the same
-$(1,3)$ curvature arrays, whose traces in \eqref{sc:geometry:ricci}
-give $\operatorname{Ric}(\tilde g)=\operatorname{Ric}(g)$ as
-covariant $2$-tensors. Therefore
+Step 3 (Ricci). The same intrinsic rescaling preserves
+the covariant Ricci tensor. Its rank is two, so
 \[
  |\operatorname{Ric}(\tilde g)|^2_{\tilde g}
- =\tilde g^{ia}\tilde g^{jb}\operatorname{Ric}_{ij}\operatorname{Ric}_{ab}
  =s^4|\operatorname{Ric}(g)|_g^2,
- \qquad d\mu_{\tilde g}=(\det\tilde g)^{1/2}dx=s^{-3}d\mu_g,
+ \qquad \mu_{\tilde g}=s^{-3}\mu_g .
 \]
-The Borel measure $s^{-3}\mu_g$ thus has the required density for
-$\tilde g$ on every chart, so Proposition~\ref{sc:coarea:volume}(i)
-gives $\mu_{\tilde g}=s^{-3}\mu_g$ on $M$. The squared norm on
-$U$ is the integral of a nonnegative Borel function, since the
-Ricci tensor is smooth and $U$ is Borel. That integral scales
-by $s^4s^{-3}=s$, and taking extended square roots gives
+The squared length is continuous, hence Borel. Apply
+Lemma~\ref{st:fd008-1:square-integral} on $U$ with
+$a=s^4$ and $b=s^{-3}$ to obtain
 \eqref{sc:harmonic:scaling}, even for an infinite norm.
 
 Step 4 (volume). By Steps 1 and 3, $\operatorname{Vol}_{\tilde g}(B_{\tilde g}(p,\rho))=s^{-3}\operatorname{Vol}_g(B_g(p,s\rho))$.
@@ -7592,7 +7562,8 @@ Use $r=r_m$ to conclude on $B$ by a countable union of null sets.
 Let $(M,g)$ be a Riemannian three-manifold and $0<\epsilon<1/10$.
 Then $r_h^{g,\epsilon}(p)>0$ for every $p\in M$.
 \end{proposition}
-\uses{Lemma~\ref{st:fd019-3:finish-chart} (harmonic chart);
+\uses{Lemmas~\ref{st:x3-019:component} (restriction to one component)
+and~\ref{st:fd019-3:finish-chart} (harmonic chart);
 Definitions~\ref{st:harmonic-b:notation}(4),(7) (norms and threshold)
 and~\ref{st:harmonic-a:chart} (chart tolerance);
 Lemma~\ref{st:fm005-1:classical-weak} (ordered derivative identities);
@@ -7602,7 +7573,11 @@ Remark~\ref{st:harmonic-a:background}(\ref{st:harmonic-a:bg-compact},
 \ref{st:harmonic-a:bg-linear-algebra}) (compactness, integration,
 chain rule and spectrum).}
 \begin{proof}
-Step 1 (rescaled metrics). Fix $p$ and a chart $y\colon W\to y(W)$
+Step 1 (rescaled metrics). Fix $p$. Work on its connected component
+with the restricted metric by Lemma~\ref{st:x3-019:component}.
+This is an open submanifold with the same harmonic radius at $p$.
+Thus the pointed manifolds used below are connected.
+Take a chart $y\colon W\to y(W)$
 with $y(p)=0$ after translation. By
 item~\ref{st:harmonic-a:bg-linear-algebra} the real symmetric
 metric matrix at $0$ has a Euclidean orthonormal eigenbasis $u_i$
@@ -7901,44 +7876,23 @@ Let $(M,g)$ be a Riemannian three-manifold and $\mathcal R_{ijkl}=\mathcal R(\pa
 \end{equation}
 In particular, if $\operatorname{Ric}(g)=0$ on an open set $U$, then $\mathcal R=0$ on $U$.
 \end{lemma}
-\uses{\eqref{sc:geometry:curvature-convention}; Proposition~\ref{sc:geometry:algebraic-bianchi} (antisymmetries, \eqref{sc:geometry:pair-symmetry}); \eqref{sc:geometry:ricci} ($\operatorname{Ric}(Y,W)=\sum_a\mathcal R(e_a,Y,e_a,W)$ in an orthonormal basis, $\operatorname{Scal}=g^{ij}\operatorname{Ric}_{ij}$).}
+\uses{Proposition~\ref{sc:geometry:algebraic-bianchi}
+(pair symmetries), Lemmas~\ref{st:geometry:ricci-frames}
+(orthonormal traces), \ref{st:bel:three-dim} (spatial arrays)
+and \mathlib{Module.Basis.ext_multilinear} (basis test in four slots).}
 \begin{proof}
-Fix a point and let $T$ be the covariant four-tensor given
-by the right side of \eqref{sc:harmonic:three-dimensional-curvature},
-with products evaluated in the indicated slots.
-In a $g$-orthonormal basis $(e_a)$ the trace definition gives
-$\operatorname{Ric}(Y,W)=\sum_a\mathcal R(e_a,Y,e_a,W)$.
-Pair symmetry interchanges $Y,W$ in each summand, so Ricci is
-symmetric. In an arbitrary basis the trace is
-$g^{ik}\mathcal R_{ijkl}$ by change of basis.
-
-Step 1. For a symmetric form $S$, write
-$P(S)_{ijkl}=g_{ik}S_{jl}+g_{jl}S_{ik}$. In the pointwise tensor
-formula $T=P(S)_{ijkl}-P(S)_{ijlk}$ with
-$S=\operatorname{Ric}-(\operatorname{Scal}/4)g$.
-Since both factors are symmetric, $P(S)_{jikl}=P(S)_{ijlk}$,
-$P(S)_{jilk}=P(S)_{ijkl}$, and
-$P(S)_{klij}=P(S)_{ijkl}$,
-$P(S)_{klji}=P(S)_{ijlk}$. Substituting these identities
-shows antisymmetry of $T$ in each pair and pair symmetry.
-Contract directly in \eqref{sc:harmonic:three-dimensional-curvature}
-using $g^{ik}g_{ik}=3$ and $g^{ik}g_{il}=\delta^k_l$:
-\[
- g^{ik}T_{ijkl}=3\operatorname{Ric}_{jl}+g_{jl}\operatorname{Scal}-2\operatorname{Ric}_{jl}-\tfrac12\operatorname{Scal}(3g_{jl}-g_{jl})=\operatorname{Ric}_{jl}.
-\]
-
-Step 2. $W=\mathcal R-T$ has the same symmetries (Proposition~\ref{sc:geometry:algebraic-bianchi}) and $g^{ik}W_{ijkl}=0$ (by \eqref{sc:geometry:ricci} and Step 1). In an orthonormal basis $e_1,e_2,e_3$ at the point, with $W_{ijkl}=W(e_i,e_j,e_k,e_l)$, the vanishing traces give
-\[
- W_{1212}+W_{1313}=W_{1212}+W_{2323}=W_{1313}+W_{2323}=0,\qquad
- W_{3132}=W_{2123}=W_{1213}=0 ,
-\]
-from $\sum_aW_{a1a1}$, $\sum_aW_{a2a2}$, $\sum_aW_{a3a3}$, $\sum_aW_{a1a2}$, $\sum_aW_{a1a3}$, $\sum_aW_{a2a3}$ respectively. Adding the first two diagonal relations and subtracting the
-third gives $2W_{1212}=0$. Substituting in the first two yields
-$W_{1313}=W_{2323}=0$.
-
-Step 3. By the antisymmetries every $W_{ijkl}$ is $0$ or $\pm W_{IJ}$ for pairs $I,J\in\{12,13,23\}$, and $W_{IJ}=W_{JI}$ by pair symmetry. The three diagonal $W_{II}$ vanish by Step 2, and $W_{12,13}=W_{1213}$, $W_{12,23}=-W_{2123}$, $W_{13,23}=W_{3132}$ vanish by Step 2. Hence $W=0$.
-
-Step 4. If $\operatorname{Ric}=0$ then $\operatorname{Scal}=0$ and $\mathcal R=T=0$.
+Fix a point and a $g$-orthonormal basis. The curvature array
+has the two pair skews and pair exchange. Its contraction in
+the first and third slots is the Ricci matrix and the sum of
+the diagonal entries of that matrix is the scalar curvature,
+since every basis sign is positive. Lemma~\ref{st:bel:three-dim}
+gives \eqref{sc:harmonic:three-dimensional-curvature} in this
+basis with $g_{ij}=\delta_{ij}$. Each product on the right,
+evaluated in the indicated slots, is multilinear in the four
+vectors. Thus equality on basis tuples gives equality on all
+tuples, in particular on the coordinate vectors in the chart.
+Where Ricci vanishes, its trace vanishes too, so the formula
+gives zero curvature.
 \end{proof}
 
 \begin{proposition}[A metric criterion for Euclidean space]
@@ -8133,8 +8087,8 @@ Lemma~\ref{st:fd004-1:real-sobolev} (integer orders),
 Theorem~\ref{sc:fourier:plancherel}(a)--(c),
 Lemma~\ref{st:fourier:integral-plancherel} (Fourier identities),
 Corollary~\ref{st:fourier:H1-L6} and
-Proposition~\ref{sc:fourier:embedding}(a)--(c)
-(embedding and interpolation),
+Propositions~\ref{sc:fourier:embedding}(a),(b)
+and~\ref{sc:elliptic:X}(3) (embedding and the two-derivative bound),
 item~\ref{st:fourier:bg-integration}(b),(d),(f),(g)
 (Fatou, H\"older, translations and segment bounds),
 \mathlib{HasDerivAt.cexp} and
@@ -8142,7 +8096,12 @@ item~\ref{st:fourier:bg-integration}(b),(d),(f),(g)
 \begin{proof}
 Write $a=g^{-1}$. Its eigenvalues lie in $[\Lambda^{-1},\Lambda]$
 by the same bounds on $g$ and orthogonal diagonalization.
-We use only $L^2$ estimates on the differentiated equation.
+In this proof use the Fourier norm of
+Definition~\ref{st:fourier:Hs-def} for whole-space $H^r$.
+At integer orders Lemma~\ref{st:fd004-1:real-sobolev} identifies
+the spaces with the weak derivative classes. In particular
+$\|w\|_{H^2}^2=\|w\|_2^2+2\|Dw\|_2^2+\|D^2w\|_2^2$ by
+Plancherel, with both orders of each mixed pair in the Hessian.
 Fix $x_0\in\Omega$. For every integer $m\ge1$ we prove that
 there is a compactly supported $u\in H^{m+1}(\mathbb R^3;\mathbb R^9)$
 equal to $g$ a.e.\ on a neighbourhood of $x_0$. This neighbourhood
@@ -8261,17 +8220,17 @@ H\"older with $(\infty,2)$ and $(3,6)$ now gives
 \[
  X\le C(1+\|w\|_\infty+\|Dw\|_3).
 \]
-The real integer Fourier norm bound gives
-$\|w\|_{H^2}\le C(1+X)$. Embed at $7/4>3/2$ and interpolate
-between orders one and two. Apply the sixth-norm estimate
-to $Dw$ and use $\|Dw\|_3^2\le\|Dw\|_2\|Dw\|_6$. Thus
+At each fixed $h$ the compactly supported $w$ belongs to
+$H^2$ and hence to $L^6$, with $Dw\in H^1$. Apply
+\eqref{sc:elliptic:sup} to $w$ and the sixth-norm estimate
+to $Dw$. Since $\|Dw\|_2$ is uniformly bounded, we have
 \[
- \|w\|_\infty\le C(1+X)^{3/4},\qquad
- \|Dw\|_3\le C X^{1/2}.
+ \|w\|_\infty^2\le C\|Dw\|_2 X,\qquad
+ \|Dw\|_3^2\le\|Dw\|_2\|Dw\|_6\le S_3\|Dw\|_2 X.
 \]
-It follows that $1+X\le C'(1+X)^{3/4}$. Divide by
-the positive power and raise to the fourth power.
-This bounds $X$ independently of $h$ also at the first step.
+It follows that $X\le C'(1+\sqrt X)$. Using
+$2C'\sqrt X\le X+(C')^2$ bounds $X$ independently of $h$
+also at the first step.
 
 \emph{4. Return to weak derivatives.}
 Set $U=\eta u$. The exact rule for $\delta$ gives
@@ -8286,9 +8245,12 @@ by iterating the segment integral for a single difference.
 All other factors in the sum are bounded in $H^2$ by
 $m-j+2\le m+1$. The product rule therefore yields a uniform
 $H^2$ bound on $\delta^m U$.
-Choose a sequence of positive admissible $h$ tending to zero.
-Use one representative of $\widehat U$ and intersect the
-countably many conull sets for the multiplier identities.
+Keep the same $B,\eta,U$ for the three coordinate directions.
+Choose a single sequence of positive $h$ tending to zero with
+$mh$ less than the distance from $\operatorname{supp}\eta$
+to the complement of $B$. Use one representative of $\widehat U$
+and intersect the countably many conull sets for all the
+multiplier identities.
 Fatou on the squared Fourier expressions gives
 \[
  \int (1+4\pi^2|\xi|^2)^2 |2\pi\xi_e|^{2m}
@@ -8394,7 +8356,8 @@ Theorem~\ref{sc:geometry:levi-civita} (local connection);
 Lemma~\ref{sc:harmonic:interior-H2} (Frobenius threshold);
 \eqref{sc:geometry:christoffel}, \eqref{sc:geometry:curvature-components}
 and \eqref{sc:geometry:ricci} (connection and curvature under scaling);
-Lemma~\ref{st:fm019-1:matrix-estimates} (inverse spectrum and norm).}
+Lemmas~\ref{st:fm013-1:spectral-bounds} (inverse spectrum)
+and~\ref{st:fm019-1:matrix-estimates} (Frobenius norm).}
 \begin{proof}[Verification of (6) and (7)]
 The differential of $z\mapsto rz$ contributes a factor $r$ on
 each of the two covariant slots. Thus the factors are
@@ -8580,17 +8543,24 @@ Assume $P_e$ passes to subsequences and is unchanged by
 deleting a finite initial segment. Then there is a strictly
 increasing $i$ satisfying $P_e$ for all $e\in E$.
 \end{lemma}
-\uses{Countable choice and induction on $\mathbb N$.}
+\uses{\mathlib{Classical.choice} (subsequence selector) and
+recursion on $\mathbb N$.}
 \begin{proof}
 For empty $E$ take $i$ to be the identity. Otherwise enumerate
 $E$ by $(e_m)_{m\ge0}$, repeating elements if $E$ is finite.
-Start with $i_0$ the identity and choose $i_{m+1}$ a subsequence
-of $i_m$ satisfying $P_{e_m}$. Define $i(m)=i_{m+1}(m)$.
+For each $e$ and strictly increasing $j$, the subtype of
+strictly increasing $k$ with $P_e(j\circ k)$ is nonempty by
+hypothesis. Choose an element $k(e,j)$ of each such subtype.
+Starting with the identity $i_0$, recursively set
+$i_{m+1}=i_m\circ k(e_m,i_m)$, which is strictly increasing and
+satisfies $P_{e_m}$. Define $i(m)=i_{m+1}(m)$.
 Since a strictly increasing map $k:\mathbb N\to\mathbb N$
 has $k(n)\ge n$,
 $i(m+1)=i_{m+2}(m+1)\ge i_{m+1}(m+1)>i(m)$.
-For fixed $k$, the values $i(m)$ with $m\ge k$ are an
-increasing subsequence of $i_{k+1}$ by nesting, so this tail
+For fixed $k$, nesting puts every $i(k+n)$ in the range of
+$i_{k+1}$. The unique preimages form a strictly increasing map
+of $n$ since both $i$ and $i_{k+1}$ are strictly increasing.
+Thus the tail is a subsequence of $i_{k+1}$ and
 has $P_{e_k}$. The finite initial segment does not affect it.
 \end{proof}
 
@@ -9107,8 +9077,8 @@ $x(y_0)=0$, $\rho>0$, and $G_a=(Dx)^T Dx$ on $W$ such that
 In particular every point of $X$ has a ball as in (1) of
 Proposition~\ref{sc:harmonic:flat-development}. If
 $H:X\to\mathbb R^3$ is a surjective isometry, then each
-$h_a=H\circ F_a$ is a smooth diffeomorphism onto an open set
-and $(Dh_a)^TDh_a=G_a$ on $B_{2s}$.
+$H\circ F_a$ is a smooth diffeomorphism onto an open set
+and $\bigl(D(H\circ F_a)\bigr)^TD(H\circ F_a)=G_a$ on $B_{2s}$.
 \end{lemma}
 \uses{Definitions~\ref{st:fd019-2:samples}, \ref{st:fd019-2:distances}
 and \ref{st:harmonic-a:conventions}(1),(2) (metrics and lengths),
@@ -9120,21 +9090,22 @@ Lemma~\ref{st:fd019-2:chart-distance} (buffer),
 Proposition~\ref{sc:harmonic:flat-development} (ball condition),
 Remark~\ref{st:harmonic-a:background}(\ref{st:harmonic-a:bg-inverse},
 \ref{st:harmonic-a:bg-calculus}) (inverse and increments),
-\mathlib{stdOrthonormalBasis} (initial frame).}
+Lemma~\ref{st:xb-010:diagonal-form} (initial frame).}
 \begin{proof}
 \emph{Flattening one metric.}
 On $B_{2s}$ with metric $g=G_a$, flatness follows from
 Lemma~\ref{st:harmonic-a:three-curvature}. Use translated
 coordinates centred at $y_0$ on a small ball $B_b$ about zero.
-In this frame construction $a$ indexes the three frame vectors.
 Write $H_0(y,t)$ for the
 point of coordinates $ty$ for $y\in B_b$ and $0\le t\le1$.
-Choose an orthonormal basis $(e_a)_{a=1}^3$ in the real tangent
-inner-product space at the centre by \mathlib{stdOrthonormalBasis}.
-Using its fixed coordinate columns as initial data solve
+Apply Lemma~\ref{st:xb-010:diagonal-form} to the symmetric
+form of matrix $G_a(y_0)$ in the original sample chart, with
+the sample label fixed. Positive definiteness gives a basis
+of columns $(e_\ell)_{\ell=1}^3$ with $e_\ell^TG_a(y_0)e_c=\delta_{\ell c}$.
+With these fixed columns as initial data solve
 \[
- V_a(y,0)=e_a,\qquad
- \partial_t V_a^k(y,t)=-\Gamma^k_{ij}(ty)y^i V_a^j(y,t).
+ V_\ell(y,0)=e_\ell,\qquad
+ \partial_t V_\ell^k(y,t)=-\Gamma^k_{ij}(ty)y^i V_\ell^j(y,t).
 \]
 Here the Christoffel symbols are those of
 Theorem~\ref{sc:geometry:levi-civita}. The coefficients are
@@ -9142,31 +9113,31 @@ smooth on this parameter domain. Lemma~\ref{st:fm043-1:parameter-ode}
 on $[0,1]$ with open parameter set $B_b$ gives smooth parameter
 dependence and mixed derivatives continuous up to the two ends.
 
-On $B_b\times(0,1)$ these are fields along $H_0$ with $D_tV_a=0$.
-By Lemma~\ref{st:geometry:along-map} the pairings $g(V_a,V_c)$
-are constant in $t$, hence $\delta_{ac}$ by continuity at zero.
+On $B_b\times(0,1)$ these are fields along $H_0$ with $D_tV_\ell=0$.
+By Lemma~\ref{st:geometry:along-map} the pairings $g(V_\ell,V_c)$
+are constant in $t$, hence $\delta_{\ell c}$ by continuity at zero.
 By flatness in Definition~\ref{st:harmonic-a:conventions}(1)
 and nondegeneracy, the curvature endomorphism is zero. Thus
 \[
- D_t D_{y^j}V_a
- =D_{y^j}D_tV_a+R(\partial_tH_0,\partial_{y^j}H_0)V_a=0 .
+ D_t D_{y^j}V_\ell
+ =D_{y^j}D_tV_\ell+R(\partial_tH_0,\partial_{y^j}H_0)V_\ell=0 .
 \]
 At $t=0$ both the initial components and the base point are
-constant in $y$, so the continuous trace of $D_{y^j}V_a$ is
+constant in $y$, so the continuous trace of $D_{y^j}V_\ell$ is
 zero. Its squared norm is constant on $(0,1)$ by the same pairing
 rule, hence zero up to $t=1$. At this endpoint the base map has
 coordinates $y$ and the parameter derivatives are the derivatives
-of the endpoint field. Consequently $E_a(y)=V_a(y,1)$ form a
+of the endpoint field. Consequently $E_\ell(y)=V_\ell(y,1)$ form a
 smooth parallel orthonormal frame.
 
-For $\theta^a_i=g(E_a,\partial_i)$, metric compatibility and
+For $\theta^\ell_i=g(E_\ell,\partial_i)$, metric compatibility and
 torsion freeness give
-$\partial_j\theta^a_i=\Gamma^k_{ji}\theta^a_k=\partial_i\theta^a_j$.
-Thus $\theta^a(y)v=\sum_i\theta^a_i(y)v_i$ is a smooth field of
+$\partial_j\theta^\ell_i=\Gamma^k_{ji}\theta^\ell_k=\partial_i\theta^\ell_j$.
+Thus $\theta^\ell(y)v=\sum_i\theta^\ell_i(y)v_i$ is a smooth field of
 linear forms on the convex open ball with
-$(D\theta^a(y)[v])w=(D\theta^a(y)[w])v$ by interchanging indices.
-Lemma~\ref{st:xb-019:smooth-primitive} gives $dx^a=\theta^a$.
-The frame identity gives $g=\sum_a dx^a\otimes dx^a$. Hence
+$(D\theta^\ell(y)[v])w=(D\theta^\ell(y)[w])v$ by interchanging indices.
+Lemma~\ref{st:xb-019:smooth-primitive} gives $dx^\ell=\theta^\ell$.
+The frame identity gives $g=\sum_\ell dx^\ell\otimes dx^\ell$. Hence
 $Dx$ is injective and so invertible in this dimension. By
 Remark~\ref{st:harmonic-a:background}(\ref{st:harmonic-a:bg-inverse})
 we may restrict to a smooth inverse neighbourhood and then to a
@@ -9413,7 +9384,8 @@ Lemmas~\ref{st:fd019-2:chart-distance} (buffer),
 \ref{st:fm011-1:radial-cutoff} (cutoffs),
 \ref{st:fm010-1:holder} (products),
 Corollary~\ref{st:fourier:ball-sobolev}(a),(b) (embedding and interpolation),
-Lemma~\ref{st:fourier:morrey} (supremum),
+Proposition~\ref{sc:elliptic:X}(3) and Corollary~\ref{st:fourier:H1-L6}
+(whole-space interpolation),
 Remark~\ref{st:harmonic-a:background}(\ref{st:harmonic-a:bg-compact},
 \ref{st:harmonic-a:bg-calculus},\ref{st:harmonic-a:bg-linear-algebra},
 \ref{st:harmonic-a:bg-integration})
@@ -9504,18 +9476,18 @@ at $(6,3)$ and $(2,\infty)$ yields
  X_j\le o(1)+C(\|Du_j\|_{3,V}+\|u_j\|_{\infty,V}).
 \]
 All constants may depend on the fixed balls, cutoff and coefficient
-bounds, independently of $j$. Ball Sobolev gives
-$\|Du_j\|_6\le C(b_j+X_j)$ and $\|u_j\|_4\le Cb_j$.
-Morrey at $p=4$ on the zero extension of $u_j$, smooth by compact
-support, bounds its supremum by $C(\|u_j\|_4+\|Du_j\|_4)$.
-By H\"older,
+bounds, independently of $j$. Extend $u_j$ by zero. This is a
+smooth compactly supported Euclidean array with all first
+derivatives in $H^1$ and the same ordered derivative norms.
+By \eqref{sc:elliptic:sup}, H\"older and the whole-space
+sixth-norm inequality for $Du_j$,
 \[
- \|Du_j\|_3\le C b_j^{1/2}(b_j+X_j)^{1/2},\qquad
- \|Du_j\|_4\le C b_j^{1/4}(b_j+X_j)^{3/4}.
+ \|u_j\|_\infty^2\le C b_jX_j,\qquad
+ \|Du_j\|_3^2\le\|Du_j\|_2\|Du_j\|_6\le S_3 b_jX_j .
 \]
-For $b_j\le1$ both powers of $b_j+X_j$ are at most $1+X_j$.
-Thus $X_j\le c_j(1+X_j)$ for some $c_j\ge0$ tending to zero.
-For $c_j\le1/2$ this gives $X_j\le2c_j$, also when $b_j=0$.
+Thus $X_j\le o(1)+C'\sqrt{b_j X_j}$. Since
+$2C'\sqrt{b_j X_j}\le X_j+(C')^2b_j$, this implies
+$X_j\to0$, including indices with $b_j=0$.
 It follows that $w_j\to0$ in $H^{k+2}(U_{4-k})$.
 
 After these two steps $w_j\to0$ in $H^4(U_2)$. The endpoint
@@ -9804,16 +9776,18 @@ Fix $0<\epsilon\le\epsilon_1$, $Q=e^\epsilon$ and $\lambda\ge1$.
 Let $(M_j,g_j,p_j)_{j\in\mathbb N}$ be pointed Riemannian
 three-manifolds. A finite Euclidean chart approximation at scale
 $\lambda$ consists of $s>0$, a finite set $A_*$ with $a_0\in A_*$,
-an index $j_*$, and $\psi\in C^\infty_c(B_s;\mathbb R)$ with
+an index $j_*\in\mathbb N$, and $\psi\in C^\infty_c(B_s;\mathbb R)$ with
 $0\le\psi\le1$. For each $a\in A_*$ it includes a smooth
 diffeomorphism $h_a:B_{2s}\to h_a(B_{2s})\subset\mathbb R^3$
 onto an open set and, for $j\ge j_*$, a smooth diffeomorphism
 $F^j_a:B_{2s}\to F^j_a(B_{2s})\subset M_j$ onto an open set.
 Write $g^j_a=(F^j_a)^*g_j$ in Euclidean coordinates, and for
-a test $\varphi\in C^\infty_c(B_s)$ write $\varphi^j_a$ and
-$\varphi^0_a$ for $\varphi\circ(F^j_a)^{-1}$ and
-$\varphi\circ h_a^{-1}$ on the respective images of $B_s$, extended
-by zero. For vector-valued tests use this notation componentwise.
+a test $\varphi\in C^\infty_c(B_s)$ write
+$\varphi^j_a:M_j\to\mathbb R$ and
+$\varphi^\infty_a:\mathbb R^3\to\mathbb R$ for
+$\varphi\circ(F^j_a)^{-1}$ and $\varphi\circ h_a^{-1}$
+on the respective images of $B_s$, extended by zero.
+For vector-valued tests use this notation componentwise.
 The fields of the approximation are:
 \begin{enumerate}
 \item $F^j_{a_0}(0)=p_j$, $h_{a_0}(0)=0$ and $Q^{-1}I\le g^j_a\le QI$.
@@ -9825,11 +9799,11 @@ are finite on a tail, and uniformly on $B_{2s}\times B_{2s}$,
  d_{g_j}(F^j_a(w),F^j_b(w'))\longrightarrow |h_a(w)-h_b(w')| .
 \]
 \item $\sum_{a\in A_*}\psi^j_a\ge1$ on $\bar B_{g_j}(p_j,10\lambda)$,
-and $\sum_{a\in A_*}\psi^0_a\ge1$ on $\bar B_{10\lambda}$.
+and $\sum_{a\in A_*}\psi^\infty_a\ge1$ on $\bar B_{10\lambda}$.
 For $a,b\in A_*$, every open $O$ with $\bar O\subset B_{2s}$, and
 each fixed test $\varphi\in C_c^\infty(B_s;\mathbb R)$,
 \[
- \varphi^j_b\circ F^j_a\longrightarrow \varphi^0_b\circ h_a
+ \varphi^j_b\circ F^j_a\longrightarrow \varphi^\infty_b\circ h_a
  \quad\text{in }C^2(\bar O)\text{ and }H^3(O).
 \]
 Here the array and derivative norms are those of
@@ -9846,8 +9820,8 @@ Let $0<\epsilon\le\epsilon_1$ and let
 $(M_j,g_j,p_j)_{j\in\mathbb N}$ be pointed Riemannian three-manifolds
 with finite Euclidean chart approximation data at scale $1$ as in
 Definition~\ref{st:fm019-3:euclidean-data}. Use $s,A_*,a_0,h_a,F_a^j,
-\psi_a^j,\psi_a^0$ from those data. On Euclidean space put
-$D(y)=\sum_b\psi_b^0(y)$ and set
+\psi_a^j,\psi_a^\infty$ from those data. On Euclidean space put
+$D(y)=\sum_b\psi_b^\infty(y)$ and set
 $\theta(t)=t+1-\mathrm{smoothTransition}(t)$ for real $t$.
 For $z\in B_s$ and $j\ge j_*$ use
 \[
@@ -9878,11 +9852,11 @@ vector test, supported in $\operatorname{supp}\psi\Subset B_s$,
 whose zero extensions are smooth by the same reasoning.
 At every $y\in\mathbb R^3$,
 \[
- (\Phi_b)_b^0(y)=\frac{\psi_b^0(y)y}{\theta(D(y))}.
+ (\Phi_b)_b^\infty(y)=\frac{\psi_b^\infty(y)y}{\theta(D(y))}.
 \]
 This follows by the inverse chart formula on $h_b(B_s)$, and
 both sides vanish off that image. By field (3), $D\ge1$ on
-$\bar B_{10}$. Thus $\sum_b(\Phi_b)_b^0(y)=y$ there.
+$\bar B_{10}$. Thus $\sum_b(\Phi_b)_b^\infty(y)=y$ there.
 
 The finite sum defining $\widetilde X_j$ is smooth everywhere
 since each denominator was included in a fixed test on $B_s$.
@@ -10134,17 +10108,24 @@ Then on a tail there is a harmonic chart at $p_j$ of
 radius $5/2$ and tolerance $\epsilon$.
 \end{lemma}
 \uses{Lemmas~\ref{st:fd019-3:coefficient} (density and cutoff),
-\ref{st:fd204-1:anchored-correction} (weighted harmonic coordinates),
-\ref{st:fd005-1:metric-gradients} (ordered derivatives),
+\ref{st:fd007-1:window-energy} (energy equation),
+\ref{st:elliptic:potential-window:gradient} (qualitative higher orders),
+\ref{st:xb-019:local-integration-by-parts} (compact tests),
+\ref{st:fourier:test-separation} (pointwise equation),
+\ref{st:fd004-1:real-sobolev} (integer Fourier norm),
 \ref{st:fd010-2:global-inverse} (inverse and Jacobian),
 \ref{st:fd019-2:chart-distance} (ball inclusion),
 \ref{st:fd019-3:continuous-bound} (pointwise bounds),
 \ref{st:fm019-1:matrix-estimates} (inverse bound),
 \ref{st:fd019-3:metric-change} (metric in the new coordinates),
-\ref{st:fm010-1:holder} (finite volume) and
+\ref{st:fm010-1:holder} (products and finite volume) and
 \ref{st:fm030-6:smooth-weak} (weak arrays),
-Definitions~\ref{st:weighted:spaces}(3) (weights),
-\ref{st:harmonic-a:chart} (contract),
+Theorem~\ref{sc:fourier:homogeneous-completion}(a)--(c)
+(density in gradient norm),
+Proposition~\ref{sc:fourier:embedding}(a) (supremum),
+Corollaries~\ref{st:fourier:local-smoothness} and~\ref{st:fourier:H1-L6}
+(representatives and sixth norms),
+Definitions~\ref{st:harmonic-a:chart} (contract),
 \ref{st:harmonic-a:conventions}(3) (coordinate Laplacian)
 and~\ref{st:harmonic-b:notation}(4),(7) (norms and threshold),
 Remark~\ref{st:harmonic-b:background}(B9)
@@ -10161,40 +10142,96 @@ $y=0$, $\sigma=3$. Since $(5/2)^2Q=15/2<9$,
  B_{g_j}(p_j,5/2)\subset x_j^{-1}(B_3).
 \]
 
-Take the constant $A$ of the coefficient lemma and $\tau,C_*$
-of the anchored correction lemma. There is a smooth symmetric $q$
+\emph{The correction in Euclidean energy space.}
+By the coefficient lemma there is a smooth symmetric $q$
 equal to $\sqrt{\det G}\,G^{-1}$ on $B_{7/2}$, with $q-I$ compactly
-supported in $B_{15/4}$, and
-$\|q-I\|_{H^2(\mathbb R^3)}+\|DG\|_{6;B_3}\le A\beta$.
-In the real multi-index norm $\mathcal A=H^2_{-1/2}(\mathbb R^3)$
-the weight on derivatives of order $a$ is $w^{a-1}$ for
-$w(z)=(1+|z|^2)^{1/2}$. All derivatives are represented by
-the classical arrays, so they vanish off the same support for $q-I$.
-On it $1\le w\le\sqrt{241}/4<4$. Each second multi-index
-occurs at least once in the ordered sum, hence
+supported in $B_{15/4}$. Set $P=q-I$ and use the ordered square-sum
+$H^2$ norm on $\mathbb R^3$. For a numerical $A$ we have
+$\|P\|_\infty+\|P\|_{H^2}+\|DG\|_{6;B_3}\le A\beta$.
+Pass to a tail with $A\beta\le1/2$. Thus
+$\tfrac12 I\le q\le\tfrac32 I$ everywhere by continuity.
+
+For each coordinate column $e=e_c$, apply
+Lemma~\ref{st:fd007-1:window-energy} with vector source $Pe$,
+zero lower-order term and scalar source $\operatorname{div}(Pe)$.
+The sources are smooth and compactly supported, and their test
+identity follows by integration by parts. We obtain a real
+$u=u^c\in\dot H^1$ with
 \[
- \|q-I\|_{\mathcal A}\le 4\|q-I\|_{H^2(\mathbb R^3)}
-                     \le4A\beta .
+ \int qDu\cdot D\varphi=-\int Pe\cdot D\varphi
+ \qquad(\varphi\in C_c^\infty(\mathbb R^3;\mathbb R)).
 \]
-On a tail $4A\beta\le\tau$, so the anchored correction gives
-a smooth $v$ with $v(0)=0$, $\sup|Dv|\le1/4$ and
-$\|Dv\|_{\mathcal A}+\sup|Dv|\le4AC_*\beta$. Thus $Y(z)=z+v(z)$
-satisfies
+At each fixed index $j$, all positive-order derivatives of $q$ are
+bounded by smoothness and compact support of $P$. Hence
+Lemma~\ref{st:elliptic:potential-window:gradient} with $r=0$,
+$F=Pe$ gives $Du\in H^{m+1}$ for every integer $m\ge0$.
+The derivative lists there contain every multi-index, so in
+particular the ordered $H^2$ norm of $Du$ is finite.
+For $|\gamma|>0$ take $i$ with $\gamma_i>0$.
+Moving partials onto a test gives
+$D^\gamma u=D^{\gamma-e_i}(Du)_i\in L^2$ weakly.
+Since $u\in L^6$ is locally square integrable,
+Corollary~\ref{st:fourier:local-smoothness} gives a smooth
+representative. Integration by parts and test separation
+now give $\operatorname{div}(q(e+Du))=0$ pointwise, using
+$\operatorname{div}e=0$ and continuity. These steps require no
+uniform bounds on the higher coefficient derivatives.
+
+\emph{Uniform estimate.}
+Write $U=Du$ as a column and $F=P(e+U)$. Thus $F$ is smooth
+and compactly supported and $\operatorname{div}(U+F)=0$.
+Differentiate this equation by each ordered word $\alpha$
+of length $0,1,2$ and integrate against a compact smooth test.
+The identity
+\[
+ \int D^\alpha U\cdot D\varphi
+ =-\int D^\alpha F\cdot D\varphi
+\]
+extends to every energy test by density and the two $L^2$ bounds.
+Take $\varphi=D^\alpha u$. For the empty word this is the original
+energy element. Otherwise it belongs to $H^1$ and thus to $\dot H^1$
+by Corollary~\ref{st:fourier:H1-L6}. Its gradient is $D^\alpha U$
+by smoothness. Cauchy--Schwarz gives
+$\|D^\alpha U\|_2\le\|D^\alpha F\|_2$, including the case of zero
+left side. Sum the squares to get $\|U\|_{H^2}\le\|F\|_{H^2}$.
+
+For $W=P,U$, Lemma~\ref{st:fd004-1:real-sobolev} at $d=3$,
+$m=2$ bounds the Fourier norm by $4\|W\|_{H^2}$ since each
+multi-index is counted at least once in the ordered norm.
+Embedding at $2>3/2$ gives $\sup|W|\le C\|W\|_{H^2}$
+for the smooth representative. Also $\|DW\|_6\le S_3\|D^2W\|_2$ by the
+whole-space sixth-norm bound, so
+$\|DW\|_4^4\le\|DW\|_2\|DW\|_6^3$.
+In $D^i(PU)$ for $0\le i\le2$, pair one undifferentiated
+factor in $L^\infty$ with the other in $L^2$ whenever possible.
+The two remaining terms at order two have one first derivative
+on each factor, both in $L^4$. Thus
+$\|PU\|_{H^2}\le C_0\|P\|_{H^2}\|U\|_{H^2}$ for numerical $C_0$.
+Since $|e|=1$, on a tail with $C_0 A\beta\le1/2$ we have
+\[
+ \|U\|_{H^2}\le A\beta+\tfrac12\|U\|_{H^2},
+ \qquad \|U\|_{H^2}\le2A\beta .
+\]
+
+Set $v^c(z)=u^c(z)-u^c(0)$ after the energy estimates.
+Then $v(0)=0$. Row $c$ of $Dv$ is $(Du^c)^T$, so summing
+the three column bounds gives
+$\|Dv\|_{H^2}+\sup|Dv|\le C\beta$. In particular
+$\sup|Dv|\le1/4$ on a common tail. Thus $Y(z)=z+v(z)$ satisfies
 \[
  \partial_a\big(\sqrt{\det G}\,(G^{-1})^{ab}\partial_bY^c\big)=0
                       \quad\text{on }B_3.
 \]
 The global inverse lemma applies with $b=1/4$, since operator
 length is bounded by the ordered array length. Thus $Y$ restricts
-to a smooth diffeomorphism on $B_3$, with $J=DY$ satisfying
+to a smooth diffeomorphism from $B_3$ onto $Y(B_3)$, with $J=DY$ satisfying
 $\sup|J|_{\rm op}\le5/4$ and $\sup|J^{-1}|_{\rm op}\le4/3$.
-Apply the weighted derivative lemma to the nine entries of $Dv$
-as one Euclidean array. Since $w\ge1$, it gives
+Apply the sixth-norm bound to $D^2v$ as one Euclidean array.
+Since $DJ=D^2v$, this gives
 \[
  \|DJ\|_{6;B_3}+\|D^2J\|_{2;B_3}
- \le \sqrt2(1+S_3)\|Dv\|_{\mathcal A}\le C\beta .
+ \le (1+S_3)\|Dv\|_{H^2}\le C\beta .
 \]
-Here the second derivative counts both orders of each mixed pair.
 By H\"older, $\|DJ\|_4\le |B_3|^{1/12}\|DJ\|_6$ there.
 Take a further tail with $\beta\le1$ and
 $\|DJ\|_4+\|D^2J\|_2\le1/2$.
@@ -10269,7 +10306,7 @@ charts with tolerance $\epsilon$. The supremum defining
 $r_h^{g_j,\epsilon}(p_j)$ is at least their radius $5/2>2$.
 \end{proof}
 
-\subsection{The interior radius theorem and the harmonic radius under a weighted Ricci bound}
+\subsection{The three-dimensional interior radius theorem}
 \label{sc:harmonic:theorem-section}
 
 \begin{lemma}[Closed bounded balls of a complete Riemannian manifold are compact]
@@ -10325,8 +10362,9 @@ Then $P=\|\operatorname{Ric}(g)\|_{L^2(B_g(p,2R),g)}$ is finite and
 \ref{st:harmonic-a:noncollapse} (lower volume),
 and \ref{st:harmonic-b:notation} (radius and tolerance);
 Lemma~\ref{st:harmonic-b:compact-balls} (compactness under
-completeness); Proposition~\ref{sc:coarea:volume}(iii) (finite volume
-of compact sets); Definition~\ref{st:fm019-1:normalized} and
+completeness); Proposition~\ref{sc:coarea:volume}(i),(iii)
+(uniqueness of chart volume and finite volume of compact sets),
+Definition~\ref{st:fm019-1:normalized} and
 Lemma~\ref{st:harmonic-a:normalization} (normalization);
 Proposition~\ref{sc:harmonic:positive-radius} (pointwise positivity)
 and Lemma~\ref{sc:harmonic:blowup-sequence} (point selection);
@@ -10335,16 +10373,45 @@ Proposition~\ref{sc:harmonic:compactness-theorem}
 Remark~\ref{st:harmonic-a:background}(\ref{st:harmonic-a:bg-compact})
 (extrema);
 Definition~\ref{st:fm019-3:euclidean-data} and
-Proposition~\ref{sc:harmonic:flat-improvement} (Euclidean improvement).}
+Proposition~\ref{sc:harmonic:flat-improvement} (Euclidean improvement),
+\mathlib{TopologicalSpace.exists_seq_basis},
+\par\noindent\mathlib{TopologicalSpace.IsTopologicalBasis.exists_subset_of_mem_open}
+and \mathlib{Equiv.ofInjective} (choice of carriers).}
 \begin{proof}
 Fix $v>0$ and $0<\epsilon\le\epsilon_1$. We first prove
 $\mathrm{N}_{1/m}(v,\epsilon)$ for some integer $m\ge1$.
 
-Step 1 (contradiction sequence). Suppose every such property fails.
+Step 1 (contradiction sequence). It suffices to test the
+normalized property on manifolds whose carriers are subsets
+of $\mathcal P(\mathbb N)$. By second countability take a
+sequence $(U_i)_{i\in\mathbb N}$ whose range is a basis.
+For distinct points some open set containing the first misses
+the second by Hausdorffness. A basis member containing the
+first inside that open set gives an index distinguishing them.
+Thus $\beta(x)=\{i:x\in U_i\}$ defines an injection.
+Transport the topology, charts and metric by the equivalence
+of its domain with its range. Corresponding charts
+have identical transition maps and metric coefficients, so
+the transported charts give the same smooth structure in these
+coordinates. The range is the subtype of $\mathcal P(\mathbb N)$
+defined by the proposition $\exists x,\ \beta(x)=A$ at $A$,
+even for a carrier in a higher universe. Corresponding curves
+have identical lengths, hence balls and compactness correspond.
+The transported measure is the metric volume by the chart
+density and uniqueness in Proposition~\ref{sc:coarea:volume}(i).
+The coordinate Ricci arrays, their integral norms and all
+harmonic chart conditions are unchanged, in both directions.
+Thus a single constant for these carriers works for all carriers.
+
+Suppose the normalized property fails for every $m\ge1$.
 For each integer $n\ge0$ use failure at $m=n+1$ to choose a
 connected pointed $(M_n,g_n,p_n)$ with compact $\bar B_{g_n}(p_n,2)$,
 Ricci norm at most one on the open ball, the normalized volume
 hypothesis at $v$ and $r_h^{g_n,\epsilon}(p_n)<1/(n+1)\le1$.
+Countable choice applies to the whole tuple, including the
+carrier and its manifold structure. All subsequences below
+reindex these tuples, so each chart and metric retains its
+own underlying manifold.
 Since $0<\epsilon\le1/20<1/10$, Proposition~\ref{sc:harmonic:positive-radius}
 gives positivity at every point of the closed unit ball in each
 smooth metric. Thus Lemma~\ref{sc:harmonic:blowup-sequence}
@@ -10382,8 +10449,8 @@ Consequently on that tail
 \]
 where the last equality is \eqref{sc:harmonic:blowup-packet}
 at the selected index. This contradiction proves existence.
-Choose a positive integer $m$ with $\mathrm{N}_{1/m}(v,\epsilon)$
-for each pair $(v,\epsilon)$ and put $c(v,\epsilon)=1/m\in(0,1]$.
+For each pair $(v,\epsilon)$ take the least positive integer $m$
+with $\mathrm{N}_{1/m}(v,\epsilon)$ and put $c(v,\epsilon)=1/m\in(0,1]$.
 
 Step 4 (all radii). In case (a) of completeness,
 Lemma~\ref{st:harmonic-b:compact-balls} supplies the compact

@@ -71,6 +71,7 @@ The last bound applies also to the essential supremum.
 and~\ref{st:fm183-1:spatial-norms} (balls and completed norms),
 Lemma~\ref{st:fd188-2:overlap} (countable integration),
 Lemma~\ref{sc:sequence:holder}(b) (product with an indicator),
+Lemma~\ref{st:xb-189:extended-triangle} (finite sequence norm),
 \mathlib{Int.floor_eq_iff} (integer multiplicity),
 Definition~\ref{st:sequence:conventions}(1),(2)
 and \mathlib{ENNReal.rpow_mul} (finite subsums and roots).}
@@ -112,23 +113,21 @@ $\mathbf 1_{V_i}|F|$ and $\mathbf 1_{V_i}$. This gives
 In particular $y_i$ is finite also in this case. Summing by
 overlap gives at most $N^2r^{-1}\|F\|_4^4=Y^4$.
 
-The singleton bounds imply $x_i\le X$, $y_i\le Y$. Use
+The singleton bounds imply $x_i\le X$, $y_i\le Y$, so
 \[
- \begin{aligned}
- (x+y)^6&=x^2P(x,y)+y^4Q(x,y),\\
- P(x,y)&=x^4+6x^3y+15x^2y^2+20xy^3+15y^4,\qquad
- Q(x,y)=6xy+y^2 .
- \end{aligned}
+ \sum_{i\in J}x_i^6\le X^4\sum_{i\in J}x_i^2\le X^6,\qquad
+ \sum_{i\in J}y_i^6\le Y^2\sum_{i\in J}y_i^4\le Y^6 .
 \]
-Both polynomials increase weakly in each nonnegative argument.
-By (C3) the local sixth norms are finite and
+Apply the sequence triangle inequality at $p=6$ on the finite
+subtype $J$. All its norms are finite since the entries are
+finite. By (C3) and monotonicity on each nonnegative entry,
 \[
- \begin{aligned}
- \sum_{i\in J}\|F\|_{6,B_i}^6
- &\le S^6\sum_{i\in J}(x_i+y_i)^6\\
- &\le S^6\big(X^2P(X,Y)+Y^4Q(X,Y)\big)=S^6(X+Y)^6 .
- \end{aligned}
+ \Big(\sum_{i\in J}\|F\|_{6,B_i}^6\Big)^{1/6}
+ \le S\|x+y\|_{\ell^6(J)}
+ \le S\big(\|x\|_{\ell^6(J)}+\|y\|_{\ell^6(J)}\big)
+ \le S(X+Y).
 \]
+Raise this real inequality to the sixth power.
 By (C1) the cover direction of the overlap lemma bounds the
 possibly infinite integral of $|F|^6$ by the supremum of these
 finite subsums in $[0,\infty]$. Taking the sixth root gives
@@ -682,8 +681,8 @@ of the root is strictly positive. Compatibility gives
 \]
 For the middle bound apply the contraction lemma to the fibre
 index in orthonormal bases, retaining all three derivative
-components. This also applies at zeros, and the rank-zero
-case has $du=0$.
+components. This also applies at zeros. For a bundle with
+zero-dimensional fibres the section is zero and $u=t$.
 
 The closed ball $\overline B_2$ lies inside the chart image,
 so $v$ and its first derivatives are bounded there by continuity
@@ -1219,13 +1218,15 @@ For a datum of Definition~\ref{st:terminal-all:setting}, use the
 Christoffel symbols $\Gamma^l_{ij}$ of $g$ and the array
 $Q_{ab}(g^{-1},\partial g)$ of
 Definition~\ref{st:fm019-1:ricci-polynomial}.
-At every point of $B_3$ the following equations hold for
-$1\le a,b,c\le3$, with repeated contracted indices summed
-over $1,2,3$.
+At every point of $B_3$ the following equations hold.
+The free indices are $(a,b)$ in the first equation, $(a,b,c)$
+in the second and $c$ in the third. All indices are spatial,
+apart from the displayed normal slot $0$. Sum the contracted
+indices over $1,2,3$.
 \begin{align*}
  g^{ij}\partial_i\partial_jf_{ab}&=-2r_{a0b0}-2k_{ac}g^{cd}k_{db}+2Q_{ab},\\
  \partial_ak_{bc}-\partial_bk_{ac}&=-r_{c0ab}+\Gamma^l_{ac}k_{bl}-\Gamma^l_{bc}k_{al},\\
- \delta^{ab}\partial_ak_{bc}&=(\delta^{ab}-g^{ab})\partial_ak_{bc}+g^{ab}\bigl(\Gamma^l_{ab}k_{lc}+\Gamma^l_{ac}k_{bl}\bigr),
+ g^{ab}\partial_ak_{bc}&=g^{ab}\bigl(\Gamma^l_{ab}k_{lc}+\Gamma^l_{ac}k_{bl}\bigr).
 \end{align*}
 Each entry of $Q$ is a finite sum of products of two first
 derivatives of $g$ with polynomial coefficients in $g^{-1}$.
@@ -1271,8 +1272,9 @@ for $k^2$. Expanding
 $\nabla_a k_{bc}=\partial_a k_{bc}-\Gamma^l_{ab}k_{lc}
 -\Gamma^l_{ac}k_{bl}$ in the last two identities gives the curl
 and divergence equations. In the difference the terms with
-$\Gamma^l_{ab}=\Gamma^l_{ba}$ cancel. In the contraction add
-$(\delta^{ab}-g^{ab})\partial_a k_{bc}$ to both sides.
+$\Gamma^l_{ab}=\Gamma^l_{ba}$ cancel. The divergence equation
+keeps $g^{ab}$ on the first derivative, the same principal
+contraction as for the columns $\partial_b f_{ij}$.
 
 On the open image $O$, the chart metric is smooth and positive
 definite. By Lemma~\ref{st:harmonic-a:harmonic-condition},
@@ -1419,10 +1421,9 @@ $V_b=k_{bj}$, with $i,j$ fixed. The system lemma gives
 \]
 For a gradient the first right side is
 $-2r_{i0j0}-2k_{ic}G^{cd}k_{dj}+2Q^{\rm Ric}_{ij}$
-and the second is zero by commutation. For a column of $k$,
-subtract $(\delta^{ab}-G^{ab})\partial_a k_{bj}$ from both
-sides of the divergence equation. The first right side then
-consists of the two Christoffel terms contracted with $G$.
+and the second is zero by commutation. For a column of $k$
+use the divergence equation with $c=j$. Its right side consists
+of the two Christoffel terms contracted with $G$.
 The curl has linear term $-r_{j0ab}$ and the displayed
 Christoffel products of that lemma. Thus all $L$ are constant
 linear maps, and the nonlinear terms are sums of degree-two
@@ -1678,28 +1679,52 @@ metric back to the source metric preserves the induced volume,
 including when the manifolds are slices or sections with their
 induced metrics.
 \end{lemma}
-\uses{Proposition~\ref{sc:coarea:volume} (chart measures);
-\mathlib{MeasureTheory.MeasurePreserving.integral_comp'} (Bochner integral);
-\mathlib{Mathlib.MeasureTheory.Function.Jacobian} (Euclidean substitution).}
+\uses{Proposition~\ref{sc:coarea:volume} and
+Lemma~\ref{st:fd006-1:chart-volume} (chart measures),
+\mathlib{MeasureTheory.lintegral_map},
+\mathlib{MeasureTheory.integrable_map_measure} and
+\mathlib{MeasureTheory.MeasurePreserving.integral_comp'} (pushforward),
+\par\noindent
+\mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul}
+(reflection).}
 \begin{proof}
 For measurable $A\subset Y$ the measures of $A$ and $F^{-1}(A)$
-are equal by the pushforward hypothesis. For $p<\infty$, the function $|u|^p$ is nonnegative measurable.
+are equal by the pushforward hypothesis. For each measurable
+$D\subset Y$ the same assertion on $A\cap D$ gives
+\[
+ F_*(\mu|_{F^{-1}(D)})=\nu|_D .
+\]
+The inverse has the reverse pushforward equality since $F$ is
+a measurable equivalence. Thus in either direction preimages
+of subsets of measurable null sets are contained in measurable
+null sets. The equivalence and these identities consequently
+persist on completion by writing a completed measurable set
+as a measurable set modified on such a subset.
+For $p<\infty$, the function $|u|^p$ is nonnegative measurable.
 Apply \mathlib{MeasureTheory.lintegral_map} to it and the
 measurable $F$, and substitute $F_*\mu=\nu$. Taking the $p$th root
 gives the claim including the infinite case. For $p=\infty$ the measures
 of $\{|u|>b\}$ and its inverse image agree for every $b\ge0$,
-so the sets of essential bounds agree. For Bochner integrable
-$u$, compose a simple-function approximation outside its null
-exceptional set with $F$; the inverse image of that null set
-is null. This gives strong measurability and the scalar
-$L^1$ result applied to $\|u\|$ gives integrability.
-\mathlib{MeasureTheory.MeasurePreserving.integral_comp'} now applies
-to the equivalence and to $u$. For reflection, use the Jacobian
-formula for nonnegative functions with the diffeomorphism
-$x\mapsto -x$ of $\mathbb R$, whose absolute derivative is one.
+so the sets of essential bounds agree.
+
+In the Banach case $u$ is integrable for $\nu$ by hypothesis.
+Rewrite this and its a.e.\ strong measurability using
+$\nu=F_*\mu$. Since $F$ is measurable and hence a.e.\ measurable,
+\mathlib{MeasureTheory.integrable_map_measure} gives integrability
+of $u\circ F$ for $\mu$. In particular the norm may be merely
+a.e.\ measurable on an incomplete measure space. The given measurable
+equivalence and pushforward equality supply the hypothesis of
+\mathlib{MeasureTheory.MeasurePreserving.integral_comp'}.
+For reflection take the entire measurable real line as domain
+in the Jacobian formula. The map $x\mapsto -x$ is bijective
+with derivative $-\mathrm{Id}$ and absolute determinant one.
+Testing the formula on the indicator of each Borel set gives
+the pushforward equality.
 
 For the geometric assertion, if either manifold is empty then
-both are empty and both volumes are zero. Otherwise use a source
+both are empty and both volumes are zero. In dimension zero
+volume is counting measure and the diffeomorphism is a bijection.
+In positive dimension use a source
 chart and the target chart obtained by composing it with the
 inverse diffeomorphism.
 Their metric matrices as functions of the common coordinate
@@ -2139,22 +2164,27 @@ datum gives the constraints, comparison two and
 $P_i^\sharp:=P_i(\mathbb R^3,z^\sharp)<\infty$ at every order.
 
 For both signs and \emph{every} provisional product the same
-lemma gives $P_i(\Sigma_0)=P_i^\sharp$.
-For $j\ge0$ take $i=\max(1,j)$ and set
+lemma gives $P_j(\Sigma_0)=P_j^\sharp$. Set
 \[
- B_j^{\rm cr}=U_i(1+P_i^\sharp),\qquad H=B_1^{\rm cr} .
+ B_0^{\rm cr}=U_0m,\qquad
+ B_j^{\rm cr}=U_j(m+P_j^\sharp)\quad(j\ge1),\qquad H=B_1^{\rm cr}.
 \]
 These numbers are finite before choosing either product.
 On each provisional $[0,S]$, $0<S\le1$,
 Lemma~\ref{st:fd180-6:budgets} at $\eta\le C_0^{\rm u}\rho$
 gives the half bounds at $S$ and the estimates of
-Theorem~\ref{st:a20-reference-budgets:main}. In particular
-for every $0\le t\le S$,
+Theorem~\ref{st:a20-reference-budgets:main}. Write
+$D_j^{\rm f}(t)=m+P_j(\Sigma_t)$ for its geometric cap
+quantity in the forward clock on this product. On $[0,S]$
+the separate order-zero estimate bounds $D_0^{\rm f}$ by
+$U_0m$. At positive order use the first estimate with left
+cap zero. Thus
 \[
-  P_j(\Sigma_t)\le P_i(\Sigma_t)
-  \le U_i(m+P_i^\sharp)\le B_j^{\rm cr},\qquad
-  \|k(t)\|_\infty\le U_1(m+P_1^\sharp)\le H .
+ \sup_{0\le t\le S}D_j^{\rm f}(t)\le B_j^{\rm cr}\quad(j\ge0),
+ \qquad
+ \sup_{0\le t\le S}\|k(t)\|_\infty\le U_1 D_1^{\rm f}(0)=H .
 \]
+In particular $P_j(\Sigma_t)\le B_j^{\rm cr}$ for every $j$.
 This verifies the uniform hypotheses of
 Lemma~\ref{st:fd180-6:attain} for both signs. The numerical
 record supplies its initial guarantee at the very
@@ -2231,14 +2261,27 @@ The remaining mixed sum costs at most $C_{\rm ca}\eta^2$,
 since lowering the first matrix index of the Cartan remainder
 only changes a row sign and preserves its weak norm.
 
-\emph{3. The terminal sizes and coefficients.}
-Take $q=-1$. By step 1 the initial size of the normalized
-member is $P_p^{\rm n}=P_p^\sharp$, so
-$m+P_p^{\rm n}\le\mathfrak D_p$ for $p\ge1$,
-whether or not $z$ is given by a harmonic chart.
+\emph{3. Lower orders and the terminal coefficients.}
+Take $q=-1$ and the selected unit product. For every $p\ge1$
+we have $D_p^{\rm f}(0)=m+P_p^\sharp\le\mathfrak D_p$,
+whether or not $z$ is given by a harmonic chart. On any
+positive-length $[a,b]\subseteq[0,1]$ the intrinsic theorem
+of step 2 applies with the same short datum. Its right sides
+at order $j\ge1$ use $D_j^{\rm f}(a)$, so by step 1
+\[
+ U_j D_j^{\rm f}(a)\le U_j^2\mathfrak D_j,\qquad
+ U_jm D_j^{\rm f}(a)\le U_j^2m\mathfrak D_j .
+\]
+This works at every $1\le j\le p$ with
+$\mathfrak D_j\le\mathfrak D_p$ by nonnegativity of the
+intrinsic summands. At order zero the separate right sides
+are $U_0m$ and $U_0m^2$, even if $a>0$. Under reversal the
+cap $a$ corresponds to the right endpoint of $[-b,-a]$.
+The numerical bounds transfer without identifying coefficient
+families constructed at distinct left caps.
 
-Use the intrinsic estimates of step 2 on $I=[0,1]$
-with normalized cap zero. For $p\ge1$, $N_p$ controls
+Use the full interval $I=[0,1]$ for the terminal estimates.
+Set $P_p^{\rm n}=P_p^\sharp$. For $p\ge1$, $N_p$ controls
 $d^{p+1}A$ and $d^p(TA)$ in slice $L^2$ by
 $U_p(m+P_p^{\rm n})$. The additional estimates at $p$ control
 $dE_p,d^{p+1}A_0$ in $L^2\cap L^3$ and $TE_p$ in $L^3$ by
@@ -2248,15 +2291,27 @@ each exponent by Lemma~\ref{st:fd152-2:slice-bounds}.
 Take one continuous array length at a time on $[0,1]$ with
 the positive continuous density $\sqrt{\det g}$ in $x$.
 The essential bound on $(0,1)$ thus holds through both caps.
-On any such leaf, every entry of
-$d^p\mathcal A$ and $d^{p-1}(TA)$ is in $L^2$ by the bounds
-at $p-1$, using (a) at zero. Its three spatial derivatives
-belong to the arrays just bounded since every ordered word
-is retained. Apply (LB2) from the normalized low field (c)
-to each entry to obtain the $L^6$ bounds, adding the finitely
-many norms. At order zero use field (a) directly, at cost
-$O(m)$. The estimate at each fixed $p$ uses only constants
-through that order.
+Apply this argument on the full interval before taking any
+singleton slice.
+
+On each leaf the entries of $d^pA,d^{p-1}(TA)$ are in $L^2$
+by $N_{p-1}$. For $d^pA_0$ use the additional estimate
+at $p-1$ if $p\ge2$ and $\|dA_0\|_2\le U_0 m^2$ from
+field (a) if $p=1$. This avoids any $L^2$ hypothesis on
+$A_0$ itself. Each entry is smooth and its spatial differential
+is in $L^2$ by the order-$p$ estimates, since prefixing a letter
+produces exactly the next ordered word. Apply (LB2) from
+field (c) to each scalar entry and sum the finitely many norms.
+For example,
+\[
+ \|d^p\mathcal A\|_6+\|d^{p-1}(TA)\|_6
+ \le c_p U_0\bigl(\|d^{p+1}A\|_2+\|d^{p+1}A_0\|_2
+                     +\|d^p(TA)\|_2\bigr)
+\]
+with $c_p$ bounded by the total number of entries on the left.
+At order zero field (a) directly controls $\|\mathcal A\|_6$,
+$\|d\mathcal A\|_2$ and $\|TA\|_2$ by a numerical multiple
+of $U_0m$ since $m\le1$.
 
 The ordered arrays have unchanged lengths after reorientation
 by Lemma~\ref{st:fd180-7:cartan}. The corresponding leaf
@@ -2688,8 +2743,9 @@ by \mathlib{Finset.sum_mul_sq_le_sq_mul_sq}.
 \section{Regional energy estimates at all orders}
 \label{repair:all-regional:section}
 
-The bounds below apply to finite-observer prefixes on the given
-physical foliation. The calculation uses the actual past graph
+The bounds below take as input finiteness of the observer sum
+on each individual leaf. They yield a common bound on the prefix.
+The calculation uses the actual past graph
 of each member and all the ambient slots of each curvature jet.
 
 \subsection{Physical windows and signed reference data}
@@ -2823,13 +2879,14 @@ The suprema take extended values, with empty supremum zero.
 If a continuous tensor field has a continuous positive definite
 length $f$ and $\|f\|_{L^2(\mu_g)}=0$, it vanishes everywhere.
 \end{lemma}
-\uses{Proposition~\ref{sc:coarea:volume}(i),(iii)
-(chart formula, compact-set finiteness and the empty measure);
-the mathlib
-topological and volume facts cited below.}
+\uses{Lemma~\ref{st:fd006-1:chart-volume}
+(volume, including dimension zero),
+the topological facts cited below.}
 \begin{proof}
-If $M=\varnothing$, the volume is zero by
-Proposition~\ref{sc:coarea:volume}(i), the empty cover and dense set
+The hypotheses of Lemma~\ref{st:fd006-1:chart-volume} hold for
+$(M,g)$. It gives $\sigma$-finiteness and positive volume of
+nonempty open sets, including for the counting measure in
+dimension zero. If $M=\varnothing$, the volume is zero, the empty cover and dense set
 suffice, and all three suprema are zero. Otherwise each point lies in the preimage of a coordinate ball whose
 closed ball is compact and contained in the chart image.
 The preimage of the closed ball is compact, so the open ball
@@ -2840,20 +2897,11 @@ mathlib instance
 \noindent and use \mathlib{SigmaCompactSpace.exists_compact_covering}
 to obtain a sequence of compact sets covering $M$. Each
 compact set has a finite subcover by these coordinate balls.
-The countable union of those finite families covers $M$. Proposition~\ref{sc:coarea:volume}(iii)
-gives $\sigma$-finiteness. In \mathlib{Mathlib.Topology.Bases},
-second countability implies separability and separability gives
-a countable dense subset.
-
-If $U\subset M$ is open and $x\in U$, its chart image near $x$
-contains an open box with compact closure in the chart image
-of $U$. The Riemannian density is continuous and positive
-there, so its minimum $c$ on the closed box is positive.
-By the chart formula, the volume of the inverse image of
-the box is at least $c$ times the Lebesgue measure of the box.
-The latter is the product of its positive side lengths by
-\mathlib{Real.volume_pi_Ioo} (the zero-dimensional product
-is one). Thus $\mu_g(U)>0$.
+The countable union of those finite families covers $M$.
+For a countable dense subset use the second-countability instance
+\par\noindent{\small
+\mathlib{TopologicalSpace.SecondCountableTopology.to_separableSpace}}
+\par\noindent followed by \mathlib{TopologicalSpace.exists_countable_dense}.
 
 For $a\ge0$ below $\sup_Mf$, the strict superlevel $\{f>a\}$
 is nonempty and open by continuity. It meets $D$ by density
@@ -2882,7 +2930,7 @@ of Definition~\ref{st:first-higher:setting}. For $p\ge0$ put
 \]
 with the initial sizes of Definition~\ref{st:zp-s001:initial-size}.
 Take an integer $m\ge0$ with $P_m<\infty$ and
-$\sup_{s\in J}H_m(s)<\infty$.
+$H_m(s)<\infty$ for each $s\in J$.
 
 For $0\le p\le m$ use the same sums on scaling the ambient metric
 to $\mathbf g^r=r^{-2}\mathbf g$. The intrinsic sizes on the initial
@@ -2897,8 +2945,9 @@ labels and observer sums on the physical leaves are respectively
 \]
 Derivatives are ordered with each new slot first. Keep all
 $q+4$ slots ambient when restricting a curvature derivative.
-Use real values of these finite nonnegative sizes and actual
-time suprema. In particular
+Use real values of these finite nonnegative sizes on each
+leaf. Time suprema are indexed suprema in $[0,\infty]$
+until a common bound has been proved. In particular
 $h_0(s)\le\eta$ and $Q_0\le\eta$.
 \end{definition}
 \uses{Definitions~\ref{st:fm188-1:physical-window},
@@ -3097,10 +3146,8 @@ $B_{\rm cut}=M_{\rm en}(1+2\sqrt2\pi\sqrt{K_b})$ and
  \begin{aligned}
  \eta_{\rm s}&=(56B_{\rm cut})^{-1},
  &\eta_E&=\min\{1,(4M)^{-1},\eta_{\rm s}\},\\
- C_*&=4\sqrt\Lambda+6,
- &C_{\rm v}&=\sqrt{2\Lambda^3(1+\Lambda^2)},\\
- C_E&=C_{\rm v}+(1+C_{\rm v})C_*,
- &M_E&=\max\{1,C_E\}.
+ C_{\rm v}&=\max\{2,\sqrt{2\Lambda}\},
+ &M_E&=4\sqrt\Lambda+6 .
  \end{aligned}
 \]
 These numbers precede the physical bounds and window.
@@ -3194,7 +3241,8 @@ Indeed $2\sum_j K_j E\le12 B_{\rm cut}\eta Z^2$.
 The last term in the display is at most $Z^2/4$, and
 $2G_1Z\le Z^2/4+4G_1^2$ by squaring $Z/2-2G_1$.
 Thus $Z^2\le4\Lambda I^2+8G_1^2$ and
-$E+F\le2Z\le C_*(I+G_1)$. Since $C_*,C_{\rm v}\le M_E$,
+$E+F\le2Z\le4\sqrt\Lambda I+4\sqrt2\,G_1
+\le M_E(I+G_1)$. Since $C_{\rm v}\le M_E$,
 the two estimates follow by increasing $I$ to $I_i(z)$.
 This also covers the empty array and $I_i(z)=\infty$.
 \end{proof}
@@ -3653,7 +3701,9 @@ bounded in terms of $q$.
 \end{lemma}
 \uses{Definitions~\ref{st:cartan-wave:conventions}(1)
 and~\ref{st:geometry:tensor-derivative} (jet, trace and slot conventions),
-\ref{st:fd185-1:components} (tensor contractions and symmetrization).
+\ref{st:fd185-1:components}, \ref{st:geometry:tensor-operations}
+and~\ref{st:geometry:metric-def}(2) (array formulas, tensor
+products and contractions).
 Lemmas~\ref{st:curvature-sign:ricci} (signed action on covariant slots),
 \ref{st:geometry:ricci-frames} (Ricci trace) and
 \ref{st:geometry:tensor-derivative-props}(1)--(3)
@@ -3672,7 +3722,12 @@ commutes with $D$ when extended by the identity on the new first
 slot. Indeed, the derivative of the permuted component is the
 same permuted partial derivative and the connection terms are
 reindexed by the permutation. Contractions with $g^{-1}$ commute
-with $D$ by metric parallelism. Consequently the derivatives of
+with $D$ by metric parallelism. In particular with $g^{ab}$ the
+inverse metric entries, each term of $B,M,P$ in
+Definition~\ref{st:fd185-1:components} contracts two pairs
+of $U\otimes V$ with $g^{-1}$ and permutes the four free slots.
+Thus each array is the component expression of a tensor.
+Consequently the derivatives of
 a fixed bilinear expression built from such operations distribute
 over its factors by ordered subtuples. Induct on the tuple length,
 assigning each new first position to the front of either subtuple.
@@ -4014,6 +4069,8 @@ Lemmas~\ref{sc:sequence:holder}, \ref{st:fm187-1:connection-products},
 Lemmas~\ref{st:fm005-1:classical-weak},
 \ref{st:fd187-1:metric-norm} and
 Corollary~\ref{st:fourier:ball-sobolev}(a) (graph Sobolev),
+Lemma~\ref{st:xb-190:continuous-bounds}(iii) and
+Proposition~\ref{sc:coarea:volume}(ii) (finite local jet integrals),
 Lemmas~\ref{st:fd188-2:caps},
 \ref{st:fd188-2:overlap} and~\ref{st:xb-195:square-sum}
 (scaled leaf, cap identification and summation).}
@@ -4052,7 +4109,17 @@ Cauchy--Schwarz and (C7) give
 On the graph let $z=w_{p-1}$, $I=I_{p,i}$ and $J=J_{p,i}$.
 All graph norms below are finite since the fields are smooth
 on the larger graph over $B_{R_V}$, whose metric is comparable
-to $e$ through $\overline B_{R_U}$. For a vector $X$ the slot rule
+to $e$ through $\overline B_{R_U}$. Also $J$ is finite on
+this member. In fact $F_{a,b}^{-1}\circ y_i^{-1}$ is defined
+on $B_1\supset\overline B_{4R_2}$ and maps $B_{4R_2}$
+diffeomorphically to $U_i$. In these coordinates
+both physical jet lengths and the positive scaled volume density
+are continuous on $\overline B_{4R_2}$. The chart formula and
+Lemma~\ref{st:xb-190:continuous-bounds}(iii) give finite integrals,
+independently of whether $h_p(a)$ is finite. We use no common
+upper bound from this compactness argument.
+
+For a vector $X$ the slot rule
 of Lemma~\ref{st:fm187-1:connection-products} gives
 \[
  |Xz|\le |X|_T\bigl(|W_p|_T+(p+3)|\mathcal A|\,|z|\bigr).
@@ -4073,8 +4140,17 @@ Apply Lemma~\ref{st:fm005-1:classical-weak} at order one on
 the open base ball $B_{R_U}$ to the finite array of graph
 components of $z$. Its classical differentials give the weak
 ones, square integrable by smoothness on the larger graph. By
-Lemma~\ref{st:fd187-1:metric-norm} their Euclidean $H^1$ sum norm
-is at most $\Lambda^{5/4}I$. Apply the ball Sobolev corollary
+Lemma~\ref{st:fd187-1:metric-norm} the value and the single
+Hilbert--Schmidt differential norm satisfy
+\[
+ Q_{1,B_{R_U}}(z)
+ \le \|z\|_{L^2(dx)}+\|D_xz\|_{L^2(dx)}
+ \le \Lambda^{5/4}\bigl(\|z\|_{L^2(\Gamma_U)}
+                +\|\nabla^{\Gamma_U}z\|_{L^2(\Gamma_U)}\bigr)
+ \le \Lambda^{5/4} I .
+\]
+Here $z$ on the base denotes $x\mapsto w_{p-1}(h(x),x)$,
+so $D_xz$ differentiates the height as well. Apply the ball Sobolev corollary
 at this fixed radius and return by the upper graph density
 bound to obtain $\|z\|_{L^6(\Gamma_U)}\lesssim I$.
 Interpolating between $2$ and $6$ with weights $1/4,3/4$
@@ -4190,15 +4266,17 @@ We integrate on each face separately.
 
 \emph{2. Operator and spatial contraction.}
 Use the pointwise identity of the same Step~1 in the adapted
-Coulomb frame of the registered vacuum reference. With
-$\mathfrak a$ the acceleration and $|S|\le |A|^2/2$ there,
+Coulomb frame of the registered vacuum reference. Write
+$\mathfrak a$ for the acceleration and $S_{\rm div}$ for the
+matrix called $S$ in that lemma, with $|S_{\rm div}|\le |A|^2/2$.
+Then
 \[
  \begin{aligned}
  (\Box_{\mathbf D}W_{p-1})_{\rm comp}
             -\Box_{\tilde{\mathbf g}}z
  ={}&2\sum_{k=1}^3\rho(A_k)d_kz
        -2\rho(A_0)Tz-\rho(TA_0)z\\
-    &+\rho(\mathfrak a^k A_k+S)z
+    &+\rho(\mathfrak a^k A_k+S_{\rm div})z
        +\sum_{k=1}^3\rho(A_k)^2z-\rho(A_0)^2z .
  \end{aligned}
 \]
@@ -4316,8 +4394,11 @@ slots of these traces is bounded by
 $C_q\sum_{u+v=q-2}|W_u|_T |W_v|_T$. Indeed each free or summed
 index has four choices in the adapted frame, each metric entry
 has modulus at most one, and the number of terms is bounded
-in terms of $q$. There are no errors at $q=1$. The argument
-holds on the time faces too by smooth extension.
+in terms of $q$. There are no errors at $q=1$. At an attained
+time face, first take the differentiated vacuum identity on
+the open slab. In each smooth chart the two sides extend
+continuously to the face, so their values agree there.
+This only uses vacuum on the original side of the face.
 
 Complete $N$ by an orthonormal screen pair $\varepsilon_A$
 as in (C6). Put $l=L/\sqrt2$ and $k=(T-N)/\sqrt2$.
@@ -4401,7 +4482,8 @@ first curvature slot of $W_0$ against the null generator.
 \uses{Definition~\ref{jet:setting} and Lemmas~\ref{jet:commute},
 \ref{jet:slot}, \ref{jet:energy} and~\ref{jet:flux}
 (wave lists, simultaneous representations, slice norms and full flux).
-Definition~\ref{st:fd185-1:components} and
+Definitions~\ref{st:cartan-wave:conventions}(2),(3),
+\ref{st:fd185-1:components} and
 Lemma~\ref{st:cartan-wave:factor-three}
 (real frame contractions and Weyl blocks).
 Definitions~\ref{st:spatial-cap:setting}(C1)--(C7),
@@ -4419,24 +4501,22 @@ Use Lemma~\ref{jet:commute} with $n=p-1$. At $p=1$ put $a=s=0$.
 In the first list fix the derivative tuples and order the factors
 as $W_s,W_a$, with $s\ge1$ if $p>1$. Their four-tensors in the
 remaining slots are real Weyl by Lemma~\ref{jet:slot}.
-Fix the whole tuple of $n$ derivative indices. The sum of
-the first list is the corresponding component of
-$\mathbf D^n\Box_{\mathbf D}\mathbf R$ with all four curvature
-slots free. This array is Weyl, since it is obtained from
-$W_{n+2}$ by tracing two derivative slots and each evaluation
-of the derivative slots is Weyl. Thus its two blocks determine
-it by the linear table of Lemma~\ref{st:cartan-wave:factor-three}.
-On those blocks the same lemma identifies each summand
-$\mathsf P_{\rm sym}(U,V)$ with the blocks of
+In the adapted orthonormal frame the inverse metric is
+$s_a\delta_{ab}$. The pair, cyclic and trace conditions of
+Definition~\ref{st:cartan-wave:conventions}(3) are then exactly
+those of Definition~\ref{st:fd185-1:components}, and the
+observer lengths are the entry norms there.
+Apply Lemma~\ref{st:cartan-wave:factor-three} to each such
+pair at the fixed point, also at $p=1$. In every component
+the replacement is
 \[
-             -3\Pi B(U,V),\qquad (U,V)=(w_s,w_a)
+ \mathsf P_{\rm sym}(w_s,w_a)=-3\Pi B(w_s,w_a).
 \]
-at the chosen derivative tuples. The array on the right is
-formed by that very table. By linearity, summing it produces
-the whole first list's value, also at $p=1$. This only uses
-the frame operation after covariant differentiation. In this
-new sum expand $w_s$ by the skew-pair formula of
-Lemma~\ref{jet:slot}. The first input of $B$ can be arbitrary.
+This substitution comes after covariant differentiation, so no
+derivative hits $\Pi$. Now expand $w_s$ by the skew-pair formula
+of Lemma~\ref{jet:slot}. The first input of $B$ can be arbitrary
+at this step, even if individual terms in that expansion are
+not Weyl.
 In the second list of Lemma~\ref{jet:commute} keep $\nu$ free in
 $w_s$ and use the simultaneous representation at its position
 $k-a$. For each fixed $\lambda$ and other indices the arrays
@@ -4589,6 +4669,16 @@ Lemmas~\ref{st:xb-195:square-sum}, \ref{st:fd188-2:caps},
 Use \mathlib{Classical.choice} for the order-indexed witnesses.}
 \begin{proof}
 Fix the parameters and signed input before the physical data.
+We construct the witnesses recursively. At stage $j$ the
+induction hypothesis consists of the already chosen pairs
+$(C_p,\tau_p)$ for $1\le p<j$ with nonincreasing widths and
+the whole-leaf and family estimates at each such $p$ for
+\emph{every} prefix of top order $m\ge p$. The family
+estimates quantify over every registered family
+on the indicated windows of that prefix. Thus at stage $j$
+we may test arbitrary $m\ge j$ and specialize each previous
+estimate to this same input, keeping its physical data and
+its reference witnesses. We take $\tau_0=\tau_{\rm g}$.
 On a prefix of order $m\ge1$ the physical record gives
 $h_q=\widetilde H_q$, $Q_q=\widetilde P_q$, finite nonnegative
 and nondecreasing in $q\le m$, with $Q_0,\sup_J h_0\le\eta$.
@@ -4654,8 +4744,7 @@ actual full phases, bound $2$ and the specified interior
 convention. This works at every member with constants through $j$.
 
 \emph{1. Local absorption.}
-Use strong induction on $j$, with $\tau_0=\tau_{\rm g}$. On any family
-of width at most $c_1r\tau_{j-1}$ the prior conclusions hold for
+On any family of width at most $c_1r\tau_{j-1}$ the prior conclusions hold for
 \emph{this} family at all lower positive orders. In
 \eqref{jet:energy-eq} of Lemma~\ref{jet:energy}
 use \eqref{jet:base} or \eqref{jet:step} of Lemma~\ref{jet:source}
@@ -4687,10 +4776,23 @@ By Lemma~\ref{st:fd195-1:initial} the $Q_p$ are nondecreasing
 and finite. For each $0<p<j$, $\sup_i D_{p,i}\lesssim_j Q_p+\eta$ by
 \eqref{jet:physical-terminal} and the lower global estimate. Also
 $\|(G_{p,i})_i\|_{\ell^2}\lesssim_j Q_p$ by Lemma~\ref{jet:flux}.
-Indeed the product there has indices $u+1,v+1$ summing to
-$p$. Take the supremum of one factor, at most its $\ell^2$
-norm, and the $\ell^2$ norm of the other. Apply
-the initial product bound. In $L_j$ each term has a reference factor
+Indeed, for $u+v+2=p$ put $d=u+1$, $e=v+1$. Then
+$1\le d,e<p<j$ and $d+e=p$. For each finite set $F$ of
+members, the preceding estimates on this family give
+\[
+ \begin{aligned}
+ \sum_{i\in F} Y_{d,i}^2 Y_{e,i}^2
+ &\le \Big(\sum_{i\in F}\mathcal Y_{d,i}^2\Big)
+        \Big(\sum_{i\in F}\mathcal Y_{e,i}^2\Big)\\
+ &\le (C_d C_e Q_d Q_e)^2
+ \le (C_d C_e K_j Q_0 Q_p)^2 .
+ \end{aligned}
+\]
+The first inequality keeps the diagonal terms of a nonnegative
+double sum. Take roots, use $Q_0\le1$ and take the supremum
+over $F$. The linear term $Y_p$ costs at most $C_pQ_p$
+by $Y_{p,i}\le\mathcal Y_{p,i}$. For $p=1$ only this term
+occurs. In $L_j$ each term has a reference factor
 of index $d$ and a physical factor of index $j-d$, both positive.
 Use
 \[
@@ -4718,12 +4820,21 @@ are contained in the actual zero cuts because
 $R(0)\ge r_{\rm g}>R_{\rm in}$ and $h<0$. By
 Lemma~\ref{st:fd188-2:caps} these open balls identify with $B_i$,
 preserving the induced volume, all jet slots and the observer.
-Thus \eqref{jet:slice} at $\tau=0$ bounds the normalized local
-$L^2$ norm of each order $0,\ldots,j$ by a constant times
-$\mathcal Y_{j,i}$, including order zero by $Y_{1,i}$.
-Use Lemma~\ref{st:fd188-2:overlap} in its cover direction on the
-countable open cover with each squared Borel length and scaled
-volume. Take roots and add the $j+1$ bounds. Enlarging $L$ gives
+For $0\le q\le j$ write $Z_q=|(\mathbf D^r)^q\mathbf R^r|_{h_{T^r}}$
+on $\Sigma_b$. Apply \eqref{jet:slice} at $\tau=0$, taking the
+$W_p$ term with $p=q$ if $q>0$ and the $z=w_0$ term with $p=1$
+if $q=0$. Hence for some uniform $L_j'\ge1$,
+\[
+ \int_{\Sigma_b} Z_q^2\,d\mu_b^r
+ \le\sum_i\int_{B_i} Z_q^2\,d\mu_b^r
+ \le (L_j')^2\sum_i\mathcal Y_{j,i}^2 .
+\]
+The first inequality uses the cover direction of
+Lemma~\ref{st:fd188-2:overlap} for the Borel squared length.
+The second holds on every finite subsum by the cap identity,
+hence in the extended sum. Step 2 gives finiteness of the
+last sum when its absorption test holds. Take roots and add
+the $j+1$ bounds. Enlarging $L$ to dominate $(j+1)L_j'$ gives
 $h_j(b)\le L\|(\mathcal Y_{j,i})_i\|_{\ell^2}$.
 This argument uses actual endpoint values.
 
@@ -4743,8 +4854,11 @@ and $h_0(a)\le h_j(a)$ on the constant $\eta$ term. Thus
 \[
  h_j(s)\le 2L^2(Q_j+h_j(a))+\tfrac12 h_j(s).
 \]
-Since $h_j(s)$ is finite by the prefix premise, this gives
+The pointwise premise $H_m(s)<\infty$ gives $h_j(s)<\infty$
+by $j\le m$ and $r\le1$. Thus this inequality is between
+finite real numbers and subtracting $h_j(s)/2$ gives
 $h_j(s)\le U(Q_j+h_j(a))$ with $U=4L^2$.
+There is no subtraction of time suprema.
 The family may depend on the pair of endpoints.
 
 For integers $k\ge0$ and $s\in J$ with $s\le kd$ we claim
@@ -4759,6 +4873,9 @@ Take $k=\lceil T_{\rm low}/d\rceil$ in the natural numbers.
 By \mathlib{Nat.ceil_le} at this $k$ and reflexivity,
 $T_{\rm low}/d\le k$, so $s_1\le kd$. The estimate holds on
 all of $J$ with factor $B'=(2U)^{\lceil T_{\rm low}/d\rceil}B$.
+Embedding this pointwise inequality by $\operatorname{ofReal}$
+gives the common finite upper bound $\operatorname{ofReal}(B'Q_j)$
+on the indexed supremum, also when $Q_j=0$.
 For any of the families in the claim substitute at $a,b$ in
 the square-sum estimate and use
 $h_0(a)\eta\le h_j(a)$ and $h_0(a)\le1$. The factor
@@ -4927,32 +5044,27 @@ $w\in L^1(I,dt;E)$ and
 \]
 For $p=1$ the corresponding formula uses factor $1$.
 \end{lemma}
-\uses{Definition~\ref{st:fourier:conventions} (norms).
-\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}
-(extended norm product bound).
-\mathlib{Mathlib.MeasureTheory.Function.LpSeminorm.Defs}
-(finite-exponent norm integral and exponent $\infty$).}
+\uses{Definition~\ref{st:fourier:conventions} (norms),
+Lemma~\ref{st:xb-007:holder} (product of lengths),
+\mathlib{MeasureTheory.eLpNorm_const'},
+\mathlib{MeasureTheory.Measure.restrict_apply_univ},
+\mathlib{MeasureTheory.memLp_one_iff_integrable}
+and \mathlib{MeasureTheory.integral_norm_eq_lintegral_enorm}
+(interval integrals).}
 \begin{proof}
-The two length functions are a.e.\ strongly measurable by
-continuity of the Euclidean norms. Apply
-\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}
-to these real functions, real multiplication and $c=1$.
-Multiplication is continuous on $\mathbb R\times\mathbb R$ and
-$|ab|=|a||b|$ pointwise. The reciprocal relation supplies the
-H\"older triple, with the exponent $\infty$ represented by
-$\top$ in $[0,\infty]$. The product of lengths is a.e.\ strongly
-measurable by continuity of multiplication. For an a.e.\
-strongly measurable function the extended norm is the $s$th
-root of the integral of the $s$th power for $0<s<\infty$, and
-the essential supremum of its length when $s=\infty$.
-Consequently the extended norms of the two lengths are finite
-and agree with those of $f,g$. The product bound makes its
-left side finite as well, so passing to real values gives the
-claimed inequality.
+Apply the product-of-lengths estimate to the additive groups
+of $E,F$, with the given finite seminorms and reciprocal identity.
+It gives both the membership and the bound in the real norms.
+Indeed $1/6+1/3=1/2$ and $0+1/2=1/2$ for the two special cases.
 
 For $1<p<\infty$, take $\mu=dt|_I$ and $g=1$, with
 $q=p/(p-1)$ and $r=1$. The constant is measurable and its
-$q$th norm is $|I|^{1/q}$. Thus $\int_I|w|\,dt$ is finite and
+$q$th norm is $|I|^{1/q}$ by the constant formula since $q$
+is positive and finite and the restricted mass is $|I|$.
+The output $|w|$ is integrable by the exponent-one criterion,
+and $w$ is a.e.\ strongly measurable with the same $L^1$
+seminorm. Its integral of the norm is the real value of that
+seminorm. Thus $\int_I|w|\,dt$ is finite and
 is at most $|I|^{1/q}(\int_I|w|^p\,dt)^{1/p}$.
 Taking the $p$th power uses $p/q=p-1$. If $|I|=0$ both
 integrals are zero, including for the empty interval and a
@@ -4974,28 +5086,19 @@ $\|f\|_p\le\|f\|_2^\theta\|f\|_6^{1-\theta}$, where
 $1/p=\theta/2+(1-\theta)/6$.
 At each finite endpoint the bound is the given norm.
 \end{lemma}
-\uses{Definition~\ref{st:fourier:conventions} (norms).
-Lemma~\ref{st:xb-198:holder} (product estimate).}
+\uses{Definition~\ref{st:fourier:conventions} (norms) and
+Lemma~\ref{st:xb-109:lp-interpolation} (finite seminorms).}
 \begin{proof}
-For the first bound, factor $|f|$ as
-$|f|^{2/p}|f|^{1-2/p}$. The powers are positive and continuous
-on $[0,\infty)$, so both factors are a.e.\ strongly measurable.
-The first has $p$th norm $(\int |f|^2\,d\mu)^{1/p}
-=\|f\|_2^{2/p}$. The second is bounded a.e.\ by
-$\|f\|_\infty^{1-2/p}$ since $|f|\le\|f\|_\infty$ a.e.
-Apply Lemma~\ref{st:xb-198:holder} with exponents $(p,\infty,p)$.
-For the second bound take $\theta=3/p-1/2\in(0,1)$ and use
-$|f|^\theta|f|^{1-\theta}$ with exponents
-$(2/\theta,6/(1-\theta),p)$. The factors are a.e.\ strongly
-measurable, and their norms are, respectively,
-\[
-  \left(\int |f|^2\,d\mu\right)^{\theta/2},
-  \qquad
-  \left(\int |f|^6\,d\mu\right)^{(1-\theta)/6}.
-\]
-Their exponents satisfy the reciprocal relation by the choice
-of $\theta$. The product estimate gives the claim, with no
-division by a norm in either argument. For $p=3,6$ in the first
+Use the normed additive group of $E$. In the interpolation lemma
+take $(p_0,p_1)=(\infty,2)$ and parameter $2/p$ for the first
+bound. For the second take $(p_0,p_1)=(6,2)$ and
+$\theta=3/p-1/2$. Both parameters lie strictly between zero
+and one on the indicated open ranges, with
+$(2/p)/2=1/p$ and $(1-\theta)/6+\theta/2=1/p$ respectively.
+The two endpoint seminorms are finite in each application,
+so the lemma gives membership and the asserted real bounds
+after commuting the factors. At a finite endpoint use the
+identity bound directly. For $p=3,6$ in the first
 bound the pairs of powers are $(2/3,1/3)$ and $(1/3,2/3)$.
 For $p=3$ in the second bound, $\theta=1/2$.
 \end{proof}
@@ -5023,9 +5126,14 @@ neighborhood of $x$ in $U$. In local trivialization and
 boundary coordinates around $x$, the expression of $s$
 on that neighborhood is the expression of $s_i$, whose
 smooth extension is therefore also one of $s$ there.
-Equivalently, on the within-$U$ neighborhood filter they
-agree eventually, and they agree at $x$, so smoothness
-within $U$ is local by the cited congruence. Any extending
+For the within-set criterion at this $x$, extend both maps
+as total maps $M\to B$ by the value $s_i(x)$ off their
+respective domains. The extension of $s_i$ is smooth within
+$U$ at $x$ by its local representative on the open $U_i$.
+The maps agree eventually on the within-$U$ neighbourhood
+filter and agree at $x$, so the cited congruence gives the
+within-set conclusion for $s$. The common representative
+above supplies the extra smooth extension at a face. Any extending
 section has value $s_i(x)=s(x)$ for a member containing $x$,
 which proves uniqueness. For $U=\varnothing$ the unique
 section is the empty map.
@@ -5040,8 +5148,8 @@ for finite Euclidean arrays $f\in L^2(W)$.
 Composition preserves the essential supremum of a measurable array.
 If $\|DF\|_\infty\le L$ the $L^2$ bound also holds in the reverse direction.
 \end{lemma}
-\uses{\mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul}
-(change of variables), \mathlib{IsOpen.measure_pos} (open balls),
+\uses{Lemma~\ref{st:fm010-1:completed-substitution}
+(change of variables and null sets), \mathlib{IsOpen.measure_pos} (open balls),
 \mathlib{Matrix.IsHermitian.spectral_theorem},
 \mathlib{Matrix.IsHermitian.det_eq_prod_eigenvalues}
 (real Gram matrix), \mathlib{Matrix.det_mul} and
@@ -5057,18 +5165,21 @@ $\lambda=|Av|^2\in[0,L^2]$. Thus
   (\det A)^2=\det(A^{\mathsf T}A)=\prod_{i=1}^3\lambda_i\le L^6,
   \qquad |\det A|\le L^3.
 \]
-Use substitution for the nonnegative squared length through
-$F^{-1}$ on the Borel set $W$. This inverse is injective with
-image $V$, and its ambient derivative restricts to a derivative
-within $W$. This gives
+Choose a Lebesgue measurable representative of $f$. Apply
+Lemma~\ref{st:fm010-1:completed-substitution} first to $F$,
+component by component. This gives a measurable representative
+of $f\circ F$ on $V$ independent up to a null set of the
+representative chosen on $W$. Apply the same lemma to the
+inverse diffeomorphism $F^{-1}:W\to V$ with the nonnegative
+squared length $|f\circ F|^2$ on $V$. This gives
 \[
   \int_V |f\circ F|^2\,dx
    =\int_W |f(y)|^2|\det D F^{-1}(y)|\,dy
    \le L^3\int_W |f|^2\,dy .
 \]
-The same substitution for nonnegative indicators shows that null sets
-pull back to null sets; use $F$ for the converse. Hence composition is
-well-defined on a.e. classes and all essential supremum tests agree.
+Both diffeomorphisms pull back null sets. In particular each
+strict superlevel set of $|f|$ is null exactly when its preimage
+under $F$ is null. Hence all essential supremum tests agree.
 Applying the same argument with $V,W,F$ replaced by $W,V,F^{-1}$
 gives the reverse bound.
 \end{proof}
@@ -5084,18 +5195,23 @@ squaring) and~\ref{st:fm029-1:calculus-bridges}(1) (matrix inversion),
 \mathlib{Matrix.IsHermitian.spectral_theorem}
 (orthonormal diagonalization).}
 \begin{proof}
-Use the orthonormal diagonalization of the positive symmetric
-input and replace each positive eigenvalue by its positive real
-square root. The resulting symmetric matrix has square equal to
-the input and has only positive eigenvalues, so it is invertible.
-For uniqueness, a positive symmetric root commutes with its
-square and preserves each of its eigenspaces. Diagonalizing the
-restriction to each such eigenspace forces the single positive
-eigenvalue $\sqrt\lambda$ there. At a positive symmetric matrix $S$,
-the derivative of $S\mapsto S^2$ on symmetric matrices is
-$H\mapsto SH+HS$. In an orthonormal eigenbasis of $S$ this
-multiplies entry $(i,j)$ by $\lambda_i+\lambda_j>0$, so entrywise
-division gives its inverse. The positive cone is open, since
+Diagonalize the input orthogonally and replace each positive
+eigenvalue by its positive real square root. This gives a
+positive symmetric root. For any two positive symmetric matrices
+$S,T$ choose orthogonal diagonalizations with basis matrices
+$P,Q$ and eigenvalues $\lambda_i,\mu_j$ respectively. Then
+\[
+ \big(P^{\mathsf T}(SH+HT)Q\big)_{ij}
+     =(\lambda_i+\mu_j)(P^{\mathsf T}HQ)_{ij}.
+\]
+All multipliers are positive. Thus $S^2=T^2$ implies $S=T$
+by taking $H=S-T$. For $T=S$ choose $Q=P$. The map
+$H\mapsto SH+HS$ is the derivative of squaring at $S$,
+since the remainder is $H^2$. Its inverse on symmetric
+matrices is entrywise division in this basis by
+$\lambda_i+\lambda_j$, which preserves symmetry. No regularity
+of a choice of eigenvectors in $S$ is required.
+The positive cone is open, since
 a perturbation in operator norm by less than the least eigenvalue
 leaves a strictly positive quadratic-form lower bound. Identify
 the symmetric matrices linearly with $\mathbb R^6$ by the three
@@ -5225,7 +5341,7 @@ leaf corestriction of $X(s,\cdot)$. Let $\widehat{\mathcal D}$
 be a smooth admissible normalized maximal development on $[0,a]$
 with labelled data $X_s^*W_s$ and product $\widehat X$.
 Assume $P_1<\infty$ on each full supplied leaf before $a$.
-Then the original datum has a smooth normalized maximal development
+Then the original datum has a smooth admissible normalized maximal development
 on $[0,c]$ with product $Z$, in the original spacetime universe.
 On each full leaf the matching labels give an isometry preserving
 the second form to the old leaf for $v<d$ and to the supplied
@@ -5266,12 +5382,24 @@ this argument does not evaluate the old solution at $d$.
 \emph{2. A closed product.}
 Use the product structure on $[0,c]\times\Sigma$ with inward
 coordinates $v,c-v$ at its two boundary faces. Its two open
-time windows $[0,d)$ and $(s,c]$ cover it. Use the pullbacks
-above on these respective windows. For the second use the
-initial restriction of the supplier to $[0,c-s]$ and the
-shift $s$. Both maps from the windows are diffeomorphisms
-onto open sets of their respective pieces, including at the
-attained faces. By step 1 and the gluing lemma the two metrics
+time windows $[0,d)$ and $(s,c]$ cover it. First cut the
+supplier to $[0,c-s]$ by Lemma~\ref{st:main:restriction},
+writing $\widehat X^{\,c}$ for the corestricted product.
+Use the maps
+\[
+ \begin{array}{ll}
+   (v,p)\mapsto X(v,p) & (0\le v<d),\\
+   (v,p)\mapsto\widehat X^{\,c}(v-s,p) & (s<v\le c).
+ \end{array}
+\]
+The first image is $\{t<d\}$ in the old development. The second
+is the positive-time region of the cut supplier. Both images
+are relatively open. In particular $v=c$ maps to a boundary
+point of the cut, with inward coordinates related by
+$(c-s)-(v-s)=c-v$. The maps are diffeomorphisms onto these
+images. On the overlap $s<v<d$ forgetting cut membership
+identifies the second metric pullback with the one in step 1.
+By step 1 and the gluing lemma the two metrics
 give a smooth metric of signature $(-,+,+,+)$ on this product.
 Locally they pull back vacuum metrics, including at the new
 upper face by the restriction lemma. Hence Ricci vanishes by
@@ -5340,8 +5468,30 @@ at infinity, so the preceding endpoint argument applies.
 Thus both restricted curves are inextendible in their respective
 pieces. Their Cauchy levels give every value of $v$, and strict
 increase gives uniqueness. This verifies all normalized fields.
+
+\emph{4. Local end atlases.}
+Fix any $v_0\in[0,c]$ and choose one of the two relatively open
+windows $W$ of step 2 containing it. Write $D$ for that window
+map and $v\mapsto v-\sigma$ for the clock change, with
+$\sigma=0$ or $s$. Its image is the union of the \emph{full}
+leaves at $W-\sigma$ in the old development or the cut supplier.
+Both are admissible, the latter by the restriction lemma.
+Take an atlas $(K,\varphi)$ on a chart window about
+$v_0-\sigma$ and intersect the window with $W-\sigma$ to
+obtain $U$. On $U+\sigma$ take core $D^{-1}(K)$ restricted
+to these times and exterior projection $\varphi\circ D$.
+Relative closedness follows by continuity. Over any compact
+subinterval the core is the continuous image under $D^{-1}$
+of the old compact core over the translated subinterval.
+The exterior homeomorphism is the old one composed with $D$
+and translation by $\sigma$ in its time output. On every
+included fibre $D$ preserves both tensors by step 2. Thus the
+two arrays on $E_1$ are exactly the old arrays at $v-\sigma$,
+so their full weighted classes vary continuously. This proves
+admissibility without any choice of matching end coordinates
+between the windows.
 Finally use Lemma~\ref{cont:copy} for the original spacetime
-universe. It transports the product and the two leaf
+universe. It transports admissibility, the product and the two leaf
 identifications, since the clock and metric correspond
 throughout, including their cap germs.
 \end{proof}
@@ -5870,9 +6020,9 @@ difference quotients and their limits, including one-sided limits.
 The continuous representatives are the given
 smooth arrays. In particular $\boldsymbol\partial A$ uses
 $E_i^p\partial_p A$ and $n^{-1}\partial_t A$ on each scalar
-entry and is continuous into $L^2(dx)$. At a cap the latter
-time derivative is the interior derivative of the same
-smooth array.
+entry and is continuous into $L^2(dx)$. At a cap the
+within-time derivative is the limit from the interior of
+the same derivative of the smooth array.
 The bounded representative embedding gives the suprema of
 $k,A,\partial A$; the $H^1$ paths of $A$ give the $L^2$
 bound for $\partial A$. Restriction of the full lowered matrices
@@ -5987,18 +6137,21 @@ Let $I=[0,a]$, $a>0$, be the initial normal product of a
 smooth admissible normalized maximal development in Cartesian
 labels with a smooth adapted Coulomb frame $e_0=T$, $e_i=E_i^p\partial_p$.
 Suppose $\Lambda^{-1}e\le g\le\Lambda e$, $\nu\le n\le1$
-with $\Lambda\ge1,\nu>0$, the tails of $g-e$ in $L^\infty(dx)$
-and $D_xg$ in $L^3(dx)$ tend uniformly to zero as $|x|\to\infty$,
-and, for all $m,r\in\mathbb N_0$,
+with $\Lambda\ge1,\nu>0$. Assume for each $t\in I$ that
+$\|g(t)-e\|_{L^\infty(|x|>R)}\to0$ as $R\to\infty$, and
+for all $m,r\in\mathbb N_0$ that
 \[
- \begin{aligned}
- g,g^{-1},n,n^{-1},E&\in C^r(I;C_b^m),&
- D_xg,D_xn,D_xE,A,(a_i)_i&\in C^r(I;H^m(dx)).
- \end{aligned}
+ g,E\in C^r(I;C_b^m),\qquad
+ D_xg,D_xE,A\in C^r(I;H^m(dx)).
 \]
-Assume the lowered temporal matrices have
+For the remaining fields assume only
+\[
+ g^{-1},n,n^{-1}\in C^1(I;C_b^0),\qquad
+ (a_i)_i\in C^1(I;H^2(dx)),\qquad a_i=e_i(\log n).
+\]
+Assume the lowered temporal matrices satisfy
 $A_0,\partial_t A_0\in C(I;L^6(dx))$ and
-$D_xA_0,D_x\partial_tA_0\in C(I;H^m(dx))$ for each $m$.
+$D_xA_0,D_x\partial_tA_0\in C(I;H^2(dx))$.
 Then (N4) of Definition~\ref{st:strategyoftheproof:setting}
 has a unique slice-normalized potential with a smooth
 representative up to both caps. At each time every independent
@@ -6048,13 +6201,11 @@ the continuous inclusions from the higher orders.
 Use $\lambda=\Lambda$, $c=\nu$ in Proposition
 \ref{st:connection:temporal-norms:continuity} ($\nu\le1$ follows
 from the lapse bounds). Its coefficient and first-time-derivative
-and tail bounds are given. Its $Dg,DE,A,a,\partial_tA,\partial_t a$
-and $\partial_t^2 A$ bounds follow from the $H^m$ paths.
-For $D_xn$ compose its continuous $H^2(dx)$ path with the
-bounded inclusion into $L^3(dx)$ of
-Lemma~\ref{st:fd007-1:H2-inclusions}. In that lemma the sum
-of the finitely many derivative norms is bounded by the square
-sum norm times the number of terms.
+paths follow by inclusion into $L^\infty(dx)$, and the spatial
+limit is the stated one at each fixed time.
+Use $m=2$ for $Dg,DE,A,\partial_t A$, the given $H^2$ path
+and its first time derivative for $(a_i)_i$, and $m=0,r=2$
+for the $L^2$ bound on $\partial_t^2 A$.
 The other temporal inputs are assumed. In using the temporal
 proposition pass from sums of partial norms to square sums by
 $(\sum u_i^2)^{1/2}\le\sum u_i$ for nonnegative $u_i$,
@@ -6150,8 +6301,14 @@ $Dc\in C(I;L^2)$ by the product rule and
 \[
  Dw=-w^2Dn,\qquad D\dot w=-2w\dot w Dn-w^2D\dot n .
 \]
-Here $Dn,D\dot n$ are continuous in $H^0=L^2$ and
-$w,\dot w$ are continuous in $C_b^0$.
+Indeed orthonormality gives
+$\partial_p n=n\sum_{q,i}g_{pq}E_i^q a_i$.
+This formula and its classical time derivative are continuous
+in $L^2$ by the bounded multiplier rule, since $a_i,\dot a_i$
+are continuous in $L^2$ and all the other factors and their
+first time derivatives are continuous in $C_b^0$. Mixed
+derivatives commute on the smooth germs. Thus $Dn,D\dot n$
+are continuous in $L^2$ and $w,\dot w$ in $C_b^0$.
 Consequently $D(cv)=vDc+cDv$ is continuous in $L^2$.
 This covers $Tu=w\dot u$, also in $L^6$ on each slice since
 $w$ is bounded, and $T^2u=w\dot w\dot u+w^2\ddot u$.
@@ -6166,8 +6323,13 @@ and~\ref{st:connection:entries}(c) give
  -\sum_{i,j}(A_i)_{ji}Z_j+\sum_i a_i Z_i .
 \]
 Indeed for each fixed $i$, $\nabla_{e_i}e_i=\sum_j(A_i)_{ji}e_j$ in spatial slots.
-These three spatial sums are continuous in $H^1$ since $E$ has
-the $C_b^1$ path bound and $A,(a_i)_i$ have it by $H^3\to C_b^1$.
+The first sum is continuous in $H^1$ by the $C_b^1$ bound on
+$E$ and the $H^1$ path of $D_p Z_i$. In the other sums each
+factor is continuous in $H^2$, hence in $C_b^0$ by
+Lemma~\ref{st:fd007-1:H2-inclusions}. Each product and each
+term of its spatial derivative has one continuous $L^2$ factor
+and one continuous bounded factor. Thus these sums too are
+continuous in $H^1$.
 Thus $D(\square u)$ is continuous in $L^2(dx)$, with no
 $L^2$ assumption on $v$. The identities at both caps use
 the interior traces of the smooth fields. Summing squared
@@ -6249,9 +6411,9 @@ for some $\Lambda\ge1,\nu>0$, and assume
  g,g^{-1},n,n^{-1}\in C^r(I;C_b^m),\qquad
  D_xg,D_xn,k\in C^r(I;H^m(dx))\qquad(m,r\in\mathbb N_0).
 \]
-Assume the coordinate tails
-$\|g-e\|_{L^\infty(|x|>R)}+\|D_xg\|_{L^3(|x|>R,dx)}$
-tend to zero uniformly in $t\in I$. Let $(e_0,e_1,e_2,e_3)$, $e_0=T$, be the smooth adapted
+Assume for each $t\in I$ that
+$\|g(t)-e\|_{L^\infty(|x|>R)}\to0$ as $R\to\infty$.
+Let $(e_0,e_1,e_2,e_3)$, $e_0=T$, be the smooth adapted
 Coulomb frame of a framed cover and let $(u_+,u_-)$ be the two
 phases of a phased product, as in Definition~\ref{st:fm198-2:framed},
 with chart comparison $C\ge1$. In particular the cover intervals
@@ -6332,8 +6494,12 @@ $E,D_xE$ paths and the given metric and lapse to obtain field (1)
 and the $A,a_i$ paths in full lowered entries. This proves
 all displayed path claims before constructing $B$. The same
 bounds and differentiability pass to the independent entries by
-the fixed linear projection. These, the temporal inputs, and the given
-tails verify every norm hypothesis of Lemma
+the fixed linear projection. Retain all orders for $g,E,D_xg,D_xE,A$.
+For $n,n^{-1},g^{-1}$ take time order one and spatial order zero,
+for $(a_i)_i$ take time order one and spatial order two, and
+for the two temporal matrix gradients take $m=2$. Together with
+the two $L^6$ paths and the fixed-time metric limit these verify
+every norm hypothesis of Lemma
 \ref{st:fd198-1:time-record}. It gives all six paths on $I$
 since $a>0$, the real scalar inverse of (N4), the energy
 memberships of $B,TB$ and the spatial restriction identity. For $A,A_0,B$ take the independent lowered
@@ -7757,7 +7923,9 @@ $(I\cap\{l,u\})\times S$. The same construction for any
 positive-length subinterval gives its restricted smooth structure,
 with the boundary at its own included endpoints.
 \end{lemma}
-\uses{\mathlib{ModelWithCorners.boundary_prod} (boundary of a product).}
+\uses{Definitions~\ref{st:coarea:conventions}(C1) and
+\ref{st:zp-s208:intervals} (charts and real time tangent),
+\mathlib{ModelWithCorners.boundary_prod} (boundary of a product).}
 \begin{proof}
 Use the closed half-line as the interval model. On interior
 neighborhoods use $v\mapsto v-l+1$ into the open positive half-line.
@@ -7767,10 +7935,19 @@ relatively open in the model and exactly the endpoint charts
 send their endpoints to zero. Between any two such charts the transition
 is the restriction of $z\mapsto\pm z+c$, so extends smoothly.
 Product transitions with charts of $S$ are products of these
-maps with the transitions of $S$. The interval boundary is the
-set of included endpoints, and the product boundary formula
-gives the claimed boundary since $S$ has none. Countable bases
-in the two factors give a countable base of rectangles. Distinct
+maps with the transitions of $S$. Apply the product boundary
+formula to the half-line model and the full spatial model.
+The spatial boundary is empty, leaving exactly the included
+endpoints times $S$. If $\dim S=m$, concatenating the time
+entry and the $m$ spatial entries identifies this model with
+$\{z\in\mathbb R^{m+1}:z_1\ge0\}$. This is the
+restriction of a linear isomorphism with linear inverse, so
+both directions preserve the local extension convention.
+On the interior the real coordinate differs from the model
+coordinate by a translation. The tangent of real time value
+one has first entry $1$ at the lower end and $-1$ at the upper.
+Countable bases in the two factors give a countable base of
+rectangles. Distinct
 points can be separated by rectangles because they differ in
 one Hausdorff factor. For a subinterval use the same local affine
 formulas with its endpoints, which differ by restrictions of
@@ -7778,11 +7955,18 @@ affine isomorphisms from the previous coordinates.
 \end{proof}
 
 \begin{lemma}[Isometries and temporal geometry]\label{st:fm203-1:isometry}
-Let $\Psi:(M,\mathbf g)\to(M',\mathbf g')$ be a smooth local
-isometry between smooth Lorentzian
-manifolds of index one, allowing boundary and using smooth
-charts there. It transports their Levi-Civita connection and
-Ricci tensor. If the manifolds have time orientations and smooth
+Let $\Psi:(M,\mathbf g)\to(M',\mathbf g')$ be a smooth map
+between smooth Lorentzian manifolds of the same dimension,
+allowing boundary with smooth local extensions. Assume
+$\Psi^*\mathbf g'=\mathbf g$. Then $d\Psi$ is invertible
+everywhere and transports the Levi--Civita connection and
+Ricci tensor. For the all-covariant curvature tensors and
+every integer $j\ge0$ one has
+\[
+ \Psi^*((\mathbf D')^j\mathbf R')=\mathbf D^j\mathbf R
+\]
+with all slots ambient, even when a source face maps into
+the target interior. If the manifolds have time orientations and smooth
 real clocks $t,t'$ with timelike past gradients and
 $d(t'\circ\Psi)=dt$, the gradients, lapse, future unit normal,
 induced metric and second form of corresponding levels are
@@ -7793,23 +7977,47 @@ the primed formula on the second. On embedded level hypersurfaces
 these are the induced tensors, also at a level face.
 \end{lemma}
 \uses{Definition~\ref{st:geometry:metric-def}(1) (signature and dimension);
+Lemmas~\ref{st:zp-s208:cap-jets} (extensions and face values)
+and~\ref{st:fm205-1:chart-inverse} (inverse on open charts);
 Theorem~\ref{sc:geometry:levi-civita} (coordinate connection);
 Lemma~\ref{st:geometry:curvature-tensor} (curvature);
+Definitions~\ref{st:geometry:curvature-def}
+and~\ref{st:geometry:tensor-derivative} (slot order);
 Definition~\ref{st:geometry:ricci-def} (contraction);
 Lemma~\ref{st:wave-atlas:normal-field} (normalized gradient);
 Definition~\ref{st:geometry:hypersurface-def} (second form).}
 \begin{proof}
-Pull target coordinates back by the local diffeomorphism
-$\Psi$. The metric arrays, inverses and first coordinate derivatives
-in these matched coordinates are equal. Their Christoffel symbols
-agree by the coordinate connection formula of
-Theorem~\ref{sc:geometry:levi-civita}, applied on the respective
-open chart domains with the restricted metrics and local fields.
-At a boundary point the symbols and their derivatives are the
-continuous extensions of the interior formulas. The curvature formula of
-Lemma~\ref{st:geometry:curvature-tensor} uses first derivatives of
-these symbols and their quadratic products, so agrees componentwise.
-Contracting gives equality of the Ricci arrays.
+A kernel vector of $d\Psi$ pairs to zero with every source
+vector by the pullback identity. Nondegeneracy and equal
+dimensions therefore give invertibility. In charts at a
+point and its image, extend the coordinate map to a smooth
+map $F$ between open Euclidean sets. Extend the target metric
+to a smooth Lorentzian metric $G'$ there by the cap lemma.
+Shrink both domains so $F$ is a diffeomorphism onto its open
+image by Lemma~\ref{st:fm205-1:chart-inverse}. These inverse
+claims concern the open extensions. Use $F^*G'$ as the
+extension of the source metric. It is smooth, has the same
+signature and agrees with $\mathbf g$ on the source side.
+
+On these open sets take the target coordinates and their
+pullbacks by $F$. The metric matrices are identical as functions.
+The Christoffel formulas give identical connection matrices,
+hence identical derivatives of corresponding vector fields.
+The curvature formula, lowering with the metric and contracting
+give the curvature and Ricci identities. For the induction put
+$A=\mathbf D^j\mathbf R$ in the extended source metric. With
+$J$ a list of $j+4$ indices the next components are
+\[
+ (\mathbf DA)_{iJ}=\partial_i A_J-
+ \sum_{\ell=1}^{j+4}\Gamma^a_{iJ_\ell}A_{J[\ell\gets a]} .
+\]
+Here $J[\ell\gets a]$ replaces precisely position $\ell$.
+Every term agrees in the matched coordinates, including the
+actions on earlier derivative slots. Return to the original
+charts and restrict to the given side. The cap lemma identifies
+these jet values with those for the original metrics at the
+two points, and $dF$ there represents $d\Psi$. This argument
+uses no field equation off the original sides.
 
 For the temporal assertion the common dimension is at least two
 and both signatures are $(-,+,\ldots,+)$ by
@@ -7852,7 +8060,9 @@ atlases defines a smooth structure. Local tensors of the same
 type and regularity glue to a unique tensor of that regularity
 if they agree under those transitions on all overlaps.
 \end{lemma}
-\uses{\mathlib{ChartedSpace} (preferred charts) and
+\uses{Definition~\ref{st:coarea:conventions}(C1) (maximal atlas),
+Lemma~\ref{st:xb-208:smooth-composition} (composition at a face),
+\mathlib{ChartedSpace} (preferred charts) and
 \mathlib{isManifold_of_contDiffOn} (smooth transitions).}
 \begin{proof}
 Each chart domain is open in $S$ since its cover member is
@@ -7860,15 +8070,37 @@ open. Their union covers $S$ and every ordered pair of
 restricted charts is compatible by the hypotheses, including
 pairs from one member. View each chart as a partial homeomorphism
 on $S$ by composing its inverse with the open inclusion, with the
-same target. For a function on all of $S$ one may set the chart
-equal to any one of its values off its domain, omitting empty charts.
-Empty charts carry no local condition. At each point choose one chart containing it. These choices and
-the entire union of the charts give the charted space. For each
-ordered pair the transition and its source in the model are exactly
-those of the local overlap, so the assumed smoothness gives the
-required within-smoothness on the extended source intersected
-with the range of the model with corners. The cited manifold
-criterion gives the smooth structure.
+same target. For each nonempty chart choose a point $p$ of
+its domain. Extend the forward function off the domain by its
+value at $p$ and the inverse off the target by $p$. All
+continuity and inverse tests are restricted to the indicated
+open sets. Empty charts can be omitted. Write $\mathcal A$
+for this covering atlas.
+
+Adjoin all charts compatible in both directions with every
+member of $\mathcal A$, using the local extension convention
+of Definition~\ref{st:coarea:conventions}(C1). Indeed, for two
+such charts $f,g$ and a point of their overlap, take
+$e\in\mathcal A$ there. On the triple overlap,
+\[
+ g\circ f^{-1}=(g\circ e^{-1})\circ(e\circ f^{-1}).
+\]
+The two factors have smooth representatives near the corresponding
+points. Lemma~\ref{st:xb-208:smooth-composition} supplies a local
+extension of the composite also at a face. Interchanging $f,g$
+gives the reverse transition. The enlarged atlas is maximal,
+since a chart compatible with it is compatible with $\mathcal A$.
+
+Use this enlarged atlas in \mathlib{ChartedSpace}, choosing at
+each point a preferred chart from $\mathcal A$ containing it.
+For charts $f,g$ with transition domain $D$ in the model and
+model map $I$, the extended transition is tested on
+$\{z\in\operatorname{range}I:I^{-1}(z)\in D\}=I(D)$, where
+$I^{-1}$ denotes the inverse on the range.
+In the full-space or half-space coordinates
+each smooth local representative restricts to a smooth map
+within this set. This gives \mathlib{isManifold_of_contDiffOn}
+while retaining the local extensions for the atlas itself.
 For tensors evaluate at a point in any member containing it.
 The transition law on intersections identifies the resulting
 multilinear maps, so the evaluations define one section.
@@ -7908,10 +8140,13 @@ gives $\mathbf g(T,W)<0$ with $T=-n\operatorname{grad}t$,
 the positive normalization of the future timelike $-\operatorname{grad}t$.
 Therefore $(t\circ\gamma)'=dt(W)=-\mathbf g(T,W)/n>0$,
 also for a within-derivative at an included endpoint.
-Apply the real mean-value
-theorem to $f_0$ on each positive-length piece of a compact
-parameter segment. The derivatives there are positive and the
-increments add across the finitely many pieces, giving strict increase.
+On a compact segment extend the real function $f_0$ from
+that segment by zero elsewhere. Its restriction is continuous
+and its derivatives on the open pieces are the derivatives
+computed above, by local equality. Apply the real mean-value
+theorem on each positive-length piece. The derivatives there
+are positive and the increments add across the finitely many
+pieces, giving strict increase.
 For $s<s'$ in $I$, the continuous restriction of $f_0$ to
 $[s,s']$ takes every value in $[f_0(s),f_0(s')]$ by the intermediate
 value theorem. This gives order convexity of $R$, and the images
@@ -8070,18 +8305,26 @@ If $\mathcal D$ is admissible, so is its copy.
 and~\ref{st:main:admissible} (labels, fields and windows),
 \ref{st:coarea:conventions}(C1), \ref{st:zp-s208:intervals}
 and~\ref{st:classical-assembly:setting} (charts, curves and clocks),
-Proposition~\ref{st:geometry:riemannian-distance} (leaf distance).}
+Proposition~\ref{st:geometry:riemannian-distance} (leaf distance),
+\mathlib{TopologicalSpace.exists_seq_basis} and
+\par\noindent\mathlib{TopologicalSpace.IsTopologicalBasis.exists_subset_of_mem_open}
+(coding points), \mathlib{Equiv.ofInjective} and
+\mathlib{Equiv.ulift} (range and lift).}
 \begin{proof}
-Choose a countable base $(U_i)_{i\in\mathbb N}$ for the topology
-of $\mathcal M$, padding a finite base by empty sets.
+By second countability choose a sequence $(U_i)_{i\in\mathbb N}$
+whose range is a topological basis for $\mathcal M$.
 The map $p\mapsto\beta(p)=\{i:p\in U_i\}$ is injective.
-For distinct points a separating open set contains a basic
-neighbourhood of the first which misses the second.
-The image is the subtype of $\mathcal P(\mathbb N)$ defined by
-the proposition $\exists p:\mathcal M,\ \beta(p)=A$ at $A$.
-Thus it is a small type even for an original carrier in a higher
-universe. Lift that subtype to the requested universe and take
-$D$ to be the induced bijection.
+Indeed, for $p\ne q$ take an open neighbourhood of $p$
+missing $q$ by Hausdorffness. A basis member containing $p$
+inside that neighbourhood supplies $i\in\beta(p)\setminus\beta(q)$.
+Use the equivalence of the domain with the range of this
+injection. The range is the subtype of $\mathcal P(\mathbb N)$
+cut out by the proposition $\exists p:\mathcal M,\ \beta(p)=A$
+at $A$. The existential is proposition-valued even when
+$\mathcal M$ belongs to a higher universe. Thus the range
+has the small universe of $\mathcal P(\mathbb N)$. Compose
+the range equivalence with the inverse of the lift equivalence
+at the prescribed level to obtain $D$.
 
 Transport the topology and atlas to the image, using charts
 $z\circ D^{-1}$ and their image domains. This preserves the
@@ -8235,7 +8478,8 @@ Proposition~\ref{st:main:end-atlas} (fixed exterior and atlas),
 Theorem~\ref{st:a15-induced:persistence} (maximality and leaf bounds),
 Definitions~\ref{st:zp-s208:intervals}, \ref{st:classical-assembly:setting},
 \ref{st:main:development}, \ref{st:main:admissible},
-\ref{st:wave-atlas:atlas}, \ref{st:graph-a:setting}
+\ref{st:wave-atlas:atlas}, \ref{st:graph-a:setting},
+\ref{st:fd205-2:graph-product}, \ref{st:fd204-2:norms}
 and~\ref{st:zp-s001:initial-size} (record fields),
 Remark~\ref{st:zp-s001:background}(2),(3),(6)
 (Borel lifts and finite sizes).}
@@ -8248,11 +8492,12 @@ the compact closures, the label manifold and the smaller-chart
 cover. The same $\Lambda,M,B_j$ give the ellipticity tests,
 mixed bounds and full-chart square sums with each spatial
 multi-index counted once. The finite chart index in the
-collar construction is separate from the member index $A$. Take the coordinate data of
+collar construction is separate from the member index $A$.
+Take the coordinate data of
 Theorem~\ref{st:a15-collar:wave} once, including its restricted
 end and filled solutions. Apply the ordered theorem to these
-data once. Keep its branches and $a_S=a_G/2$ throughout and
-set $d=\delta=a_S/2$.
+data once. Keep its common weight, its branches and $a_S=a_G/2$
+throughout and set $d=\delta=a_S/2=a_G/4$.
 For the same representatives take $H_q=C_q$ of
 Theorem~\ref{st:a15-induced:persistence} for every order $q$.
 These theorems give the required finite dependence. For the
@@ -8261,11 +8506,25 @@ empty index set only the common widths and bounds are used.
 \emph{2. The cut and normal parametrization.}
 For each member $\alpha$ use the graph product of
 Lemma~\ref{st:fd205-2:selected}, again calling its original
-end chart $\Phi$. Since $a_S>0$,
-$J=[0,d]$ is a forward clock interval contained
-in $O=(-3a_S/4,3a_S/4)$. Apply Lemma~\ref{st:fd205-2:cauchy} to the selected
-graph product. It gives the temporal spacetime with full
-Cauchy levels and boundary exactly the levels at $0,d$.
+end chart $\Phi$. Denote the wave clock and lapse by $t,\nu$
+and the graph clock and lapse by $\theta,n$. Write
+$f_s(x)=s+v_\alpha(s)(x)$ and $F(s,x)=\partial_s f_s(x)>0$.
+At $P(s,x)=(f_s(x),x)$ the graph product gives
+\[
+ \theta(P(s,x))=s,\qquad
+ F(s,x)\,d\theta=dt-d_x f_s .
+\]
+Here $d_x f_s$ acts on the spatial projection. The interval
+$J=[0,d]$ is forward and contained in $O=(-3a_S/4,3a_S/4)$.
+Its distance to the complement of $O$ is $a_S/4>0$.
+By the ordered theorem, $|f_s|<T_{\rm g}/2<a/4$ for $s\in O$,
+writing $T_{\rm g}$ for its $T$ and $a$ for the wave width.
+Apply Lemma~\ref{st:fd205-2:cauchy} to
+$\mathcal M=P(J\times\Sigma)$ with clock $\theta$. It gives
+full Cauchy levels and boundary $P_0(\Sigma)\cup P_d(\Sigma)$.
+The upper cap has wave coordinate $t=f_d(x)$ and inward
+coordinate $d-\theta$. The open product over $O$ supplies
+germs at both caps for the same graph family.
 The smooth metric is vacuum even at the caps by its extension
 in the wave collar. The clock gradient is past timelike for
 the collar orientation by Theorem~\ref{st:a15-induced:persistence}(1).
@@ -8286,8 +8545,10 @@ takes the compact exceptional set of Lemma~\ref{st:fd205-2:selected} to
 a compact subset of $\Sigma_s$ outside which
 $|n(j_s(p))-1|<\varepsilon$ for the given $\varepsilon>0$.
 At zero $\iota(x)=P_0(x)=(0,x)$ is an embedding onto the full level.
-The future normal there is the collar's future unit normal
-by uniqueness on the common hypersurface. Hence the
+Since $d_x f_0=0$ and $\nu(0,x)=1$, the graph lapse formula gives
+$n(P_0(x))=F(0,x)$. Thus $-n\operatorname{grad}\theta$
+agrees there with $-\nu\operatorname{grad}t$ even though the
+lapse normalization for $\theta$ is only at infinity. Hence the
 corestriction $\iota_0$ of $P_0$ pulls back both tensors to
 the initial data by
 Definition~\ref{st:graph-a:setting}(W2).
@@ -8299,7 +8560,8 @@ hypothesis of Lemma~\ref{st:main:normal-product}. Its product
 $X$ is a smooth diffeomorphism through both faces. In particular
 $X(0,x)=\iota(x)$, $\theta(X(s,x))=s$ and
 $\partial_s X=(nT)\circ X$ on the time tangent of real value
-one, including the two within-derivatives. The spatial maps
+one, including the two within-derivatives, with $T$ the
+future normal of $\theta$. The spatial maps
 are immersions and the required mixed derivatives are
 continuous by this same smoothness. Thus the product gives
 field (6) of Definition~\ref{st:main:development}.
@@ -8309,9 +8571,19 @@ By the fibre identification in step 2 the full leaf has
 the same two tensors as the embedded graph with parameter
 $s\in J$. The induced volume, all intrinsic derivatives and
 all contraction norms agree by the isometry lemma. Hence
-Theorem~\ref{st:a15-induced:persistence}(2) gives the asserted bounds. For the map
-$X_s$ from the original labels the same lemma, with the
-pullback metric, preserves Ricci and every covariant derivative.
+Theorem~\ref{st:a15-induced:persistence}(2) gives the asserted
+bounds, including on the graph at $s=d<a_S$.
+To compare labels write
+\[
+ P^{-1}(X(s,x))=(s,L_s(x)),\qquad
+ t(X(s,x))=f_s(L_s(x)).
+\]
+Each $L_s$ is a diffeomorphism with inverse the spatial
+projection of $X^{-1}\circ P$ at $s$, and $L_0$ is the identity.
+Thus the corestricted map $X_s$ from the original labels is
+the corestriction of $P_s$ composed with $L_s$. Apply the
+same isometry lemma to $X_s$ with the pullback metric to
+preserve Ricci and every covariant derivative.
 Apply its integral identity to each nonnegative Borel squared
 length, then take the extended roots and sums. This preserves
 $P_q$. The pointwise bound on $k_s$ also bounds the essential
@@ -8319,15 +8591,21 @@ supremum in the labels. Completion leaves the integrals and
 these bounds unchanged. The resulting bounds by finite lifts
 give finite suprema on $0\le s<d$ at each order.
 
-Use the original chart $\Phi$ and $R$ in
-Lemma~\ref{st:fd204-2:normal-bounds}. The family gives the
+Apply Lemma~\ref{st:fd204-2:normal-bounds} separately to
+this development with $b=d$ and the original chart $\Phi$
+and radius $R$. The family gives the
 full-end unweighted bounds for $Dg_0,k_0$ at every order and
-the two weighted memberships by the mixed bound.
+the two weighted memberships by the mixed bound. The coordinate
+norms here agree since both square sums use every array entry
+and count each spatial multi-index once.
 Lemma~\ref{st:fd205-2:charts} gives comparison with
 $\lambda=\Lambda$ on that entire end. Thus the closed conclusion
 of the normal estimates supplies the weighted continuous
-atlas of Proposition~\ref{st:main:end-atlas} with $R_2=4R+2$ and $\ell=4R+3$. It uses $X$, which need not equal $P$ away from zero.
-This proves admissibility on $J$.
+atlas of Proposition~\ref{st:main:end-atlas} with $R_2=4R+2$
+and $\ell=4R+3$. It uses $\Phi$ on the labels of $X$.
+This proves admissibility on $J$. The common $d,H_q$ were
+fixed before this individual continuity argument, which needs
+no estimates uniform over different initial data.
 \end{proof}
 
 \subsection{Uniform wave collars on one fixed smooth atlas}
@@ -8378,10 +8656,13 @@ where we take $\delta<a-q$ by restriction.
 At each such point $dH$ takes the spatial kernel onto the spatial
 kernel. Its image of $\partial_\tau$ is orthogonal to that kernel
 and has time component one. Zero shift therefore gives
-$dH(\partial_\tau)=\partial_\tau$. The entire vertical segment back
-to the cap stays inside these open balls up to the cap endpoint,
-so $H$ is the identity by the zero derivative of its spatial
-displacement and its cap value. The two metrics consequently agree
+$dH(\partial_\tau)=\partial_\tau$. For such $(s,x)$ the vertical
+segment $[-s,-q]\times\{x\}$ lies in the source of $H$ since
+$|x|<R(s)\le R(u)$ for $q\le u\le s$. On the cap $dH=I$
+by the same comparison lemma. The derivative of the spatial
+displacement therefore vanishes on the closed segment, so
+mean value and $H(-q,x)=(-q,x)$ give $H(-s,x)=(-s,x)$.
+The two metrics consequently agree
 on this open set, hence so do their first partials. Continuity
 in $x$ gives agreement on each closed ball through $q+\delta/2$,
 contradicting the supremum. Thus $q=a$ for each sign. The widths
@@ -8661,8 +8942,10 @@ $4g_{ij}=g_\alpha(e_i+e_j,e_i+e_j)-g_\alpha(e_i-e_j,e_i-e_j)$
 with both values in $[0,2\Lambda]$. Thus each entry of
 $g_\alpha-e$ is bounded by $\Lambda+1$ and its value norm by
 $3(\Lambda+1)|B_{2r}|^{1/2}$ in $L^2$ with Euclidean length.
-The original end bound includes $\|k_\alpha\|_{H^2}$ and
-$\|Dg_\alpha\|_{H^2}$. The restricted end keeps the same weight.
+Taking square roots and using $\sqrt{a^2+b^2}\le a+b$ for
+$a,b\ge0$, the new core test is bounded by the value bound
+plus $\|Dg_\alpha\|_{H^2(E_R)}+\|k_\alpha\|_{H^2(E_R)}$.
+This last sum is at most $M$. The restricted end keeps the same weight.
 Consequently one may take
 \[
  C_1=\Lambda+M+
@@ -8711,6 +8994,10 @@ Definition~\ref{def:maximal-data} gives $H=0$, hence $dH=0$,
 $\operatorname{div}_h l-dH=0$ and $\operatorname{Scal}_h+H^2-|l|_h^2=0$.
 
 Put $f=g_\alpha-e$, $k=k_\alpha$ in this chart, $W=R+4$.
+In the estimates use one Euclidean array length in $L^2$
+as in Remark~\ref{st:fd203-3:background}(2). Its square
+integral is the sum of the scalar square integrals, also for
+the nine entries of a symmetric tensor.
 For $(u,m,\delta)=(f,2,-1/2),(k,1,-3/2)$ the sum of input
 $H^m_\delta(D_i)$ norms is at most $WM$ (on cores $w\le W$).
 Let $A_j$ be the maximum of one and all absolute cutoff partials
@@ -8774,7 +9061,7 @@ and~\ref{st:einstein-a:canonical-data} (domains, coefficients and data).}
 \begin{lemma}[Full normal maps and their differentials]
 \label{st:fd203-3:flow}
 Given a patch family of Definition~\ref{st:fd203-3:patch}, set
-$c=L^2$, $P=1+L^2J+2L^3J^2$, $L_1=3LP(1+c)$ and
+$c=L^2$, $L_1=L^3J(1+c)$ and
 $E=\exp(L_1T)$. For every $G=G_{\alpha i}$ there is a unique smooth
 map $Y=Y_{\alpha i}:(-T,T)\times\mathbb R^3\to\mathbb R^3$ solving
 \[
@@ -8821,10 +9108,13 @@ difference, hence also in operator norm. For $A=G^{-1}$,
  \|A(y)-A(z)\|\le L^2J|y-z|.
 \]
 For $d=A^{00}$ and $b=(A^{j0})_{j=1}^3$ each difference
-has this bound by projection of the first column. Since
-$|d|\ge1/L$, $dW=b$ and $|W|\le c$, subtraction gives
+has this bound by projection of the first column. Write
 \[
- |W(t,y)-W(t,z)|\le L(1+c)L^2J|y-z|\le L_1|y-z|.
+ d(y)(W(t,y)-W(t,z))=b(y)-b(z)-(d(y)-d(z))W(t,z).
+\]
+Since $|d(y)|\ge1/L$ and $|W(t,z)|\le c$, this gives
+\[
+ |W(t,y)-W(t,z)|\le L(1+c)L^2J|y-z|=L_1|y-z|.
 \]
 
 For $\xi\ne\zeta$ set $v(t)=Y(t,\xi)-Y(t,\zeta)$.
@@ -8876,7 +9166,8 @@ Lemmas~\ref{st:fd203-3:flow}, \ref{st:einstein-c:flow}
 \ref{st:a15-collar:transition} (common labels),
 Lemmas~\ref{st:fd203-3:restricted} and
 \ref{st:global-maximal:placed-patch:exit}
-(end comparison and distance to a chart boundary).}
+(end comparison and distance to a chart boundary),
+Remark~\ref{st:fd203-3:background}(2) (curve length).}
 \begin{proof}
 Set $d=r/(16\Lambda)$. Fix a member and a point $x_0$
 of the overlap. Write $y=\theta_i(x)-\theta_i(x_0)$,
@@ -8887,15 +9178,20 @@ The initial metric lies between $e/\Lambda$ and $\Lambda e$
 in both charts, by the controlled atlas and the end comparison.
 
 In the $y$ chart use $U=B_{2d}(0)$, so $\overline B_d\subset U$
-and $2d\le r/8$. Every radial segment to a point of $U$
-lifts to a smooth curve from $x_0$ of length at most
-$2d\sqrt\Lambda=r/(8\sqrt\Lambda)$ in the initial metric.
+and $2d\le r/8$. For $v\in U$ the path
+$u\mapsto\theta_i^{-1}(\theta_i(x_0)+uv)$, $0\le u\le1$,
+lies over $\Omega_i$. Its speed in the initial metric is at
+most $\sqrt\Lambda|v|$, so its length is at most
+$2d\sqrt\Lambda=r/(8\sqrt\Lambda)$.
 Since the $z$ chart contains $\overline B_{r/4}$, leaving
 $z^{-1}(B_{r/4})$ would cost at least $r/(4\sqrt\Lambda)$ by
 Lemma~\ref{st:global-maximal:placed-patch:exit}. Thus the two
 charts are defined on this entire neighborhood, with both
 coordinate images at distance at least $r/8$ from the respective
-complements of $\Omega_i,\Omega_j$.
+complements of $\Omega_i,\Omega_j$. This uses the original
+chart domains $D_i,D_j$. We require only $x_0$ to be in
+$U_i^0\cap U_j^0$, so no lower bound for the distance to
+the boundary of this smaller overlap enters the radius $d$.
 
 For $\ell=i,j$ the full flow lemma gives a diffeomorphism
 $Z^0_{\alpha\ell}$ from this label product at $|t|<T$ onto its
@@ -9170,6 +9466,16 @@ $(-2a,2a)\times E_{R'+1}$ with a vacuum wave metric.
 (Ricci), Definitions~\ref{st:einstein-a:canonical-data} (initial value)
 and~\ref{st:wave-atlas:notation}(4) (wave operator).}
 \begin{proof}
+The assignment is unambiguous. Any chart already in the
+original list uses its original index in $I$, even if it is
+listed more than once. Call the remaining charts of the
+enlarged list added translates. If an added translate also occurs
+among the translates of $\Phi_1$, its centre is forced to be
+$\Phi(\psi^{-1}(0))$ in either description. In both it uses
+the end index. The hypothesis on the original charts excludes
+any conflict with a restricted translate. These choices depend
+only on the charts and can be made before choosing a member.
+
 For added and restricted translates we have $|p|\ge R+5r/2$.
 For $|\xi|<5r/4$ this gives
 $|\xi+p|>R+5r/4>R+r$. For $|y|<13r/8$ it gives
@@ -9295,6 +9601,11 @@ the cutoffs of Lemma~\ref{st:fd203-3:cut}. This lemma supplies
 smooth symmetric fills, ellipticity $\Lambda$, weighted sum
 $\le M^{\rm f}$, all integer sums with nondecreasing caps
 $B_j^{\rm f}$ and the three pointwise constraints on $O_i$.
+The Euclidean norm on the symmetric subspace equals the norm
+of the full array. Indeed each off-diagonal entry occurs twice
+in the squared array length and has coefficient $\sqrt2$
+times that entry in the unit symmetric basis. This applies to
+all the derivative arrays and matches the filled data norms.
 The theorem gives smooth reduced solutions $G^{\rm f}_{\alpha i}$
 on open neighbourhoods of $[-a_W,a_W]\times\mathbb R^3$
 with the canonical data. Retain all conclusions there. The
@@ -9323,6 +9634,10 @@ The last filled index needed is $\max(2,2+p-1)=p+1$.
 In particular $J=1+c_{3,2}D_{1,2}$, $S$, $a_W$ and $T$ use
 only $\mathfrak A,\Lambda,M$, since the cutoffs bound the
 first three filled caps with these inputs alone.
+The family of solutions stays fixed as $p$ varies. Only
+the original charts and the one end enter $I$. Thus none
+of the choices requires an extremum over the translated
+charts or over the members of $A$.
 
 Restrict to $|t|<2T<a_W$ to obtain $G_{\alpha i}$.
 The values lie in $K(\Lambda)\subset S_\Lambda\subset\mathcal K_L$
@@ -9435,6 +9750,13 @@ norm contractions by $h_s^{-1}$. This verifies the product fields of (W2).
 Apply Lemma~\ref{st:fd203-3:images} to the representations of
 step 2. It gives the chart and metric extensions of assertion (2)
 since $3r/2<13r/8$, $2a-a=a$ and $2R'-(R'+1)=R'-1>0$.
+For a selected ball the chart image contains the cylinder
+over $B_{9r/8}$ and lies over $B_{3r/2}$. The extension to
+$B_{13r/8}$ is the translated filled metric. It agrees with
+the chart metric throughout the image, so it supplies ambient
+jets there without requiring an inverse chart at the extra
+points. On the extended end labels $|\xi|>3R'-1$, we have
+$|Y_{\Phi_1}(t,\xi)|>3R'-1-r/32>2R'$ by $R'\ge3$.
 For every ball chart $\psi\in\mathcal A$ and for $\psi=\Phi_1$,
 the coordinates $(t,y_\psi)$ use the real clock, are harmonic
 and have $y_\psi(0,x)=\psi(x)$, $\partial_t y_\psi(0,x)=0$
@@ -9458,7 +9780,10 @@ derivatives represent weak derivatives, so
  \le \|w^{-1}(G-\boldsymbol\eta)\|_2+
        \|\partial G\|_2+\|w\partial^2G\|_2\le S
 \]
-using the whole-space five-norm bound from step 1 on the right.
+using the Euclidean array lengths of (W2) and the filled
+theorem. The middle term is bounded by the inhomogeneous
+integer $H^2$ norm of $\partial G$. Thus the whole right
+side is controlled by the five-norm bound of step 1.
 This gives the remaining metric tests of (W2),(W3).
 
 On the extended domains the image lemma gives displacement

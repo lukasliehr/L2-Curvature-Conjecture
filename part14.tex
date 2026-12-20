@@ -6,9 +6,10 @@
 \label{repair:A-exact:section}
 
 We keep the two null currents on the ordered product of the
-two original caps. The endpoint terms are evaluated on each
-time slice before adding the two real parts. The spatial and
-null divergences use the same space-time volume throughout.
+two original caps. In the bulk both the spatial and null
+divergences use $n\,dt\,d\mu_t$. Each time face uses the
+induced $d\mu_t$. We evaluate these terms before adding
+the two real parts.
 
 \begin{remark}[Background results]\label{st:a17-oriented-gram:background}
 \begin{enumerate}
@@ -602,11 +603,12 @@ $w_{\nu'}=\sqrt\Lambda(N'-N_{\nu'})$. Set
 $s=g_t(N,N')$, $q=s-1$, $h=1-s^2$, $U=N-sN'$,
 $V=N'-sN$, and $W=N+N'$.
 
-If $r\ge r_*$ then $q<0<h$ on the support product.
+Assume $r\ge r_*$ throughout. Then $q<0<h$ on the support product.
 For integers $a_0,b_0,m,j\ge0$, take a product of $m$ factors from
 $D,U,V$ and $j$ factors from $N,N',W,s,1+s,q,h$, with
 any disjoint pairs of vector slots contracted using $g_t$ and
 the other slots kept in order as output slots. Divide by $q^{a_0}h^{b_0}$.
+Use integer exponents for the nonzero centre distance $\theta$.
 The resulting monomial has a pointwise absolutely convergent expansion
 \[
  \theta^{m-2a_0-2b_0}\sum_{k,k'\ge0}c_{kk'}\cdot
@@ -749,12 +751,19 @@ factors. No product or output contraction decreases total degree.
 For any finite set of bidegrees use a common $L$ at least all
 their total degrees. By the triangle inequality their weighted
 coefficient sum with weight $R^{k+k'}$ is at most the charge
-$C_*$. The same bound holds for the full nonnegative sum by
-taking the supremum over finite sets. At evaluation this gives
-absolute summability by the cited summability criteria. Moreover
-the finite list at $L$ differs from the sum over $k+k'\le L$
-by terms of evaluated size at most $2^{-L-1}C_*$ in total.
-Hence the series has exactly the required value. The Euclidean
+$C_*$. Apply \mathlib{summable_of_sum_le} on $\mathbb N_0^2$
+to these nonnegative real charges. Their sum is at most $C_*$
+by the same finite-set bound. At each point and each supported
+angle pair, the evaluated norm of a term is at most its charge
+times $2^{-k-k'}$. Hence the norms are summable by the same
+criterion, and \mathlib{Summable.of_norm} applies in the fixed
+finite-dimensional output space. In particular the sum of norms
+over $k+k'>L$ is at most $2^{-L-1}C_*$. The finite list at $L$
+has the identical coefficients on $k+k'\le L$ and its remaining
+terms satisfy the same tail bound by its charge. Thus its
+evaluation differs from the series by at most $2^{-L}C_*$
+before restoring the power of $\theta$. The reciprocal limits
+identify the series with the required monomial. The Euclidean
 tensor norm is bounded by the component absolute sum, giving
 the same estimate in that norm.
 
@@ -1211,7 +1220,17 @@ For each fixed pair in $\mathcal P$ apply
 Lemma~\ref{st:fm143-2:null-currents}. Both radii are positive,
 $q\ne0$ throughout the slab, and the two smooth amplitudes have
 the required one and two derivatives through the faces.
-With $H_j,J_j,B_j,R_j$ as there ($j=1,2$), the exponential
+With the notation $H_j,J_j,B_j,R_j$ of that lemma, the
+coefficients for the two directions $D_j$ are
+\[
+ \begin{array}{c|c|c|c|c}
+ j&D_j&D_j\Phi&R_j&H_j=-iR_jD_j\Phi\\ \hline
+ 1&L &\lambda'a'q &c_+FG & aa'FG\\
+ 2&L'&-\lambda a q&CF\,U(G)&c_+F\,U(G)
+ \end{array}
+\]
+In both cases $J_j=-R_jD_j$ and $dt(D_j)=1/n$.
+The exponential
 derivative and the divergence product rule in item (1) give
 \[
  \operatorname{Div}_4(e^{i\Phi}J_j)
@@ -1563,8 +1582,9 @@ The gradients of the two phases give
              +\lambda'(b')^{-1}\gamma(N',U)=-\lambda b^{-1}h,
  \qquad U(e^{i\Phi})=-i\lambda b^{-1}h\,e^{i\Phi}.
 \]
-The second equality is the exponential chain rule
-(\mathlib{Mathlib.Analysis.SpecialFunctions.ExpDeriv}).
+For the second equality apply \mathlib{HasFDerivAt.cexp}
+over $\mathbb R$ to the smooth complex function $i\Phi$
+in a slice chart and evaluate the derivative on $U$.
 On the boundaryless open slice $Q=\Omega\cap\Sigma_t$, apply
 Lemma~\ref{st:coarea:ibp} with $X=U$, $w=n$, $f=bH/h$ and
 test $e^{i\Phi}$. The weight is positive, these fields are $C^1$,
@@ -1704,9 +1724,11 @@ Keep that differential intact.
   in $(z,\omega)$ and is set to zero on the angles failing radial
   $L^1$ or $L^2(d\lambda)$. Its squared $L^2(dz\,d\omega)$ norm
   is $2\pi$ times the second integral above, with induced round
-  area $d\omega$. With $m$ fixed, equality for equivalent inputs
-  and linearity hold for every $z$ outside the corresponding
-  common angular null set.
+  area $d\omega$. For fixed $m$ and any finite list of inputs
+  under comparison, discard the union of the exceptional angular
+  sets, including those for equality of equivalent radial sections.
+  At each remaining angle, equality for equivalent inputs and
+  linearity hold at every real level $z$.
 
 \end{enumerate}
 \end{remark}
@@ -1732,46 +1754,47 @@ $\|Z\|_p\le\|Z\|_2^{2/p}\|Z\|_\infty^{1-2/p}$ for $2<p<\infty$,
 with the endpoint claims $\|Z\|_2\le\|Z\|_2$ and
 $\|Z\|_\infty\le\|Z\|_\infty$.
 \end{lemma}
-\uses{\mathlib{Mathlib.MeasureTheory.Measure.Prod} (Tonelli and
-measurability of section integrals);
-\mathlib{Mathlib.MeasureTheory.Function.Holder} (scalar H\"older);
+\uses{\mathlib{MeasureTheory.instSFiniteOfSigmaFinite},
+\mathlib{MeasureTheory.lintegral_prod} and
+\mathlib{MeasureTheory.lintegral_prod_symm} (Tonelli);
+\mathlib{Measurable.lintegral_prod_right'} and
+\mathlib{Measurable.lintegral_prod_left'} (section integrals);
+Lemma~\ref{st:fm004-1:mixed-integral} (finite-exponent estimate);
+Lemma~\ref{st:xb-143:product-sections} (Borel array sections);
 \mathlib{MeasureTheory.lintegral_iSup'} (monotone integrals).}
 \begin{proof}
-Tonelli gives measurability of $W$ and of the section norms for
-finite $p$ by applying it to $K^p$. For $p=\infty$, the event
+Both measures are s-finite. Integrating $K$ in $y$ gives
+measurable $W$, and integrating $K^p$ in $x$ and taking
+the $p$th root gives measurable section norms for finite $p$.
+For $p=\infty$, the event
 $\|K(\cdot,y)\|_\infty>a$ for $a\ge0$ is
 $\mu(\{x:K(x,y)>a\})>0$. These section measures are measurable
 by Tonelli applied to the indicator. Thus $B$ is defined.
-If $B=\infty$ the bound holds in the extended order. If $p=1$
-it is equality by Tonelli. If $p=\infty$ and $B<\infty$,
+If $B=\infty$ the bound holds in the extended order.
+If $p=\infty$ and $B<\infty$,
 for each $y$ the inequality $K(x,y)\le\|K(\cdot,y)\|_\infty$
 holds for almost every $x$. Apply Tonelli to the indicator of its
 failure. For almost every $x$, integrating that inequality in $y$
 now gives $W(x)\le B$.
 
-For $1<p<\infty$ and $B<\infty$, choose increasing measurable
-$X_n$ of finite measure covering $X$. Set
-$W_n=\mathbf1_{X_n}\min(W,n)$. Its $p$-norm is finite, and
-$\|W_n^{p-1}\|_{p/(p-1)}=\|W_n\|_p^{p-1}$. On the zero set
-of $W_n$ take its positive powers to be zero. In expressions with extended integrands take $0\cdot\infty=0$.
-The section norm is finite for almost every $y$ because $B<\infty$.
-By Tonelli and H\"older on those $X$ integrals,
-\[
-  \|W_n\|_p^p
-  \le\int_X W W_n^{p-1}\,d\mu
-  \le B\|W_n\|_p^{p-1}.
-\]
-If $\|W_n\|_p=0$ the bound is immediate. Otherwise divide by its
-positive $(p-1)$st power. The functions $W_n^p$ increase to $W^p$,
-so monotone convergence gives $\|W\|_p\le B$.
-When $B<\infty$, $W$ is finite almost everywhere, so each
-corresponding array section has integrable norm. In finite
-dimension this is Bochner integrability. Measurability of its
-signed integral follows by integrating the positive and
-negative parts of real components and by taking zero on the
-measurable exceptional set. The bound
+For $1\le p<\infty$ and $B<\infty$, take the real-valued
+truncations $K_n=\min(K,n)$, including $K_n=n$ where $K=\infty$.
+These are measurable, hence strongly measurable. For each $y$
+the section norm of $K_n$ is bounded by that of $K$, so the
+mixed integral in Lemma~\ref{st:fm004-1:mixed-integral} is at
+most $B$. The lemma on these two $\sigma$-finite spaces gives
+$\|W_n\|_p\le B$ for $W_n(x)=\int_Y K_n(x,y)\,d\nu(y)$ as an
+extended nonnegative integral. Monotone convergence first in $y$
+and then in $x$ gives $W_n\uparrow W$ and
+$\int W_n^p\,d\mu\uparrow\int W^p\,d\mu\le B^p$.
+When $B<\infty$, $W$ is finite almost everywhere, including
+for $p=\infty$. The product sections lemma with inner measure
+$\nu$ gives a measurable Bochner section integral of $L$, zero
+where its absolute integral is infinite. At every $x$ with
+$W(x)<\infty$ the section is integrable since $|L|\le K$.
+The bound
 \mathlib{MeasureTheory.norm_integral_le_integral_norm} gives
-its pointwise length at most $W$.
+its length at most $W(x)$ on this conull set.
 For the interpolation inequality, use
 $|Z|^p\le\|Z\|_\infty^{p-2}|Z|^2$ almost everywhere and
 take a $p$th root. At $p=2,\infty$ the stated endpoints include
@@ -1796,13 +1819,13 @@ $\mathfrak C=\mathcal B_U(iaFff'/\lambda')$. Then
           +\frac{2Z\sigma}{hq^3}-\frac{2\chi'(A_U,U)}{hq^2}\,\\
  &\hspace{18mm}-\frac{2z\sigma}{hq^2}+\frac{2\Xi'(A_U)}{hq}
                      \,\\
- &\hspace{18mm}+\frac{\tau D_1}{q}-\frac{ZD_1}{q^2}
-                           +\frac{2zD_1}{q}+KD_1\Bigg].
+ &\hspace{18mm}+\frac{\tau D_U}{q}-\frac{ZD_U}{q^2}
+                           +\frac{2zD_U}{q}+KD_U\Bigg].
 \end{aligned}
 \]
 Here $\sigma=Us$, $A_U=\Pi'\nabla_UU$ and
 \[
- D_1=\operatorname{Div}_4(U/h)
+ D_U=\operatorname{Div}_4(U/h)
  =\frac{\operatorname{div}_\Sigma U+\mathfrak a\cdot U}{h}
       +\frac{2s\sigma}{h^2}.
 \]
@@ -1825,11 +1848,11 @@ Thus $(-i)i=1$ gives
  \lambda\lambda'\mathfrak C
  =\operatorname{Div}_4(Fff'U/h)
  =F\frac{(Uf)f'+f(Uf')}{h}
-       +ff'\left(\frac{UF}{h}+F D_1\right).
+       +ff'\left(\frac{UF}{h}+F D_U\right).
 \]
 Use $Uf=hNf-sVf$ for the first scalar. Substitute the five
 coefficient identities, keeping $d_{P'}K(U)$ intact, then
-expand $F D_1$. This gives the stated rows with
+expand $F D_U$. This gives the stated rows with
 $\mathfrak a\cdot U$ included in the weighted divergence.
 \end{proof}
 
@@ -2038,8 +2061,8 @@ Use $\|C_\omega-C_\nu\|_{\mathrm{own},2}\le K_1\eta\delta$
 on the target faces and $|\tau|\le K_1\eta$ pointwise.
 Write $\Pi$ in two covariant slots for
 $(X,Y)\mapsto g_t(\Pi X,Y)$. For $\widehat\chi=\chi-\tau\Pi/2$
-use a Borel decomposition
-$\widehat\chi=X^o+Y^o$ in the common frame, with
+use a Borel decomposition $\widehat\chi=X^o+Y^o$ in the common
+frame at every angle, including the centres. Require
 $|X^o|\le K_1\eta$ pointwise on the slab and cap and
 \[
  \|Y^o_\omega-Y^o_\nu\|_{L^4(d\mu_4)}\le K_1\eta\delta .
@@ -2430,18 +2453,29 @@ It remains to bound the last term. Item 1 gives
 $\|R_i\|_{\mathrm{own},2}\le K_1\eta\delta$.
 If a factor is $R_\tau$ it has pointwise bound $2K_1\eta$,
 so the product has own $L^2$ norm at most $2K_1^2\eta^2\delta$.
-If both are $R_\chi$, set $M=Y^o_\omega-Y^o_\sigma$.
-Since $\chi-Y^o=X^o+\tau\Pi/2$ and $|\Pi|=\sqrt2$,
-we have $|R_\chi-M|\le4K_1\eta$. On $|R_\chi|\le8K_1\eta$
-the product has length at most $8K_1\eta|R_\chi|$, again
-giving $C\eta^2\delta$ in own $L^2$. On the complementary
-Borel set it has length at most $4|M|^2$, giving
-$4K_1^2\eta^2\delta^2$ in $L^2(d\mu_4)$ at each angle by
-item 1. Multiply by $b^{v_b}f$ in each piece. Use the supported
-lift on the own bounds and the volume lift on the last piece.
-The resulting cap has $L^2$ bound
-$C\eta^2(\sqrt\Lambda\delta+\Lambda\delta^2)\le2C\eta^2$
-since $\sqrt\Lambda\delta=c_*\le1$.
+If both are $R_\chi$, put $R_\chi=\chi_\omega-\chi_\sigma$ and
+$M=Y^o_\omega-Y^o_\sigma$. The extensions on the two screens
+are tensors in the same spatial fibre. Since
+$\chi-Y^o=X^o+\tau\Pi/2$ and $|\Pi|=\sqrt2$, we have
+$|R_\chi-M|\le4K_1\eta$. In that fibre,
+\[
+ |R_\chi|^2
+ =2\langle R_\chi,R_\chi-M\rangle+|M|^2-|R_\chi-M|^2
+ \le 8K_1\eta|R_\chi|+|M|^2 .
+\]
+This bounds $|R_\chi\otimes R_\chi|$.
+The first majorant has own-face $L^2$ norm at most
+$8K_1^2\eta^2\delta$. The second has $L^2(d\mu_4)$ norm at
+most $K_1^2\eta^2\delta^2$ at each angle, by the fourth-norm
+increment in item 1. Multiply both by $|b^{v_b}f|\le8C_0e$,
+retaining its label support in the first. Apply the two bounds
+for integrals of lengths in Lemma~\ref{st:fd144-1:lift}.
+Restoring the suppressed weight on this cap, the residual
+$L^2$ bound in all cases is
+\[
+ C W_\sigma(l)\eta^2(\sqrt\Lambda\delta+\Lambda\delta^2)
+ = C W_\sigma(l)\eta^2(c_*+c_*^2)\le2C W_\sigma(l)\eta^2 .
+\]
 Pair it with the opposite scalar cap. Cauchy--Schwarz on the
 Borel lengths in all four terms proves the first case, also
 when either suppressed weight vanishes.
@@ -2575,10 +2609,14 @@ supremum times $4(Kc_*)^m\|v\|_1$, using polar integration.
 At each spectral pair, take $H=B$ and $\Omega=\Omega_0$ in
 Lemma~\ref{st:PIV-B2:adjoint}. The data have smooth optical
 fields and positive lapse, positive frequencies and real $C^2$
-compact scalars. The field $H$ is $C^1$ and has compact
-support in each open slice of $\Omega_0$. Both slab extensions
-are integrable by the preceding bounds, and the exact-row lemma
-identifies $\mathcal B_U H$ with $\mathfrak C$ on this domain.
+compact scalars. The denominator bound holds at every physical
+point, so $\Omega_0$ is the entire slab for this pair.
+The field $H$ is $C^1$ and the exact-row lemma identifies
+$\mathcal B_U H$ with $\mathfrak C$. Each of these fields is
+bounded and supported on the compact cylinder of finite volume,
+also on every slice with its own induced measure. This proves
+integrability at each fixed pair even when a spectral weight
+vanishes.
 Fubini in the finite annular measures and $\sigma$-finite slab
 measure integrates the fixed-pair identity with the Borel cap weights.
 \end{proof}
@@ -2594,12 +2632,16 @@ Take a normal monomial $T$ of
 Lemma~\ref{st:a17-oriented-gram:coefficients}, with $m_0$ factors
 from $D,U,V$, any finite number of its other numerator factors,
 and denominator $q^{a_0}h^{b_0}$ for $a_0,b_0\ge0$ integers.
-Put $d_0=2a_0+2b_0-m_0$. Choose $i,i'\in\{0,1,2\}$,
+Put $d_0=2a_0+2b_0-m_0\in\mathbb Z$, using signed subtraction.
+Choose $i,i'\in\{0,1,2\}$,
 Borel complex spatial arrays $Y_\omega,Y'_{\omega'}$ of fixed ranks
 on $X$ times the respective caps and a Borel array $O$ on $X$ of fixed rank.
-Form the scalar $B=\lambda^{-i}(\lambda')^{-i'}
-\langle T,Y_\omega\otimes Y'_{\omega'}\otimes O\rangle$ by
-a fixed full metric contraction, extended complex linearly.
+Let $\mathcal C$ be a fixed full metric contraction, extended
+complex linearly in every input. Form the scalar
+\[
+ B=\lambda^{-i}(\lambda')^{-i'}
+   \mathcal C(T,Y_\omega,Y'_{\omega'},O).
+\]
 Specify disjoint pairs of vector slots within the monomial
 and an order for its free slots. The full contraction pairs
 these and the slots of the three arrays, raising covectors
@@ -2657,7 +2699,11 @@ which also dominate the tensor norm. With $B_*=2\max(1,A,K)$,
 The expansion is pointwise on the closed slab. Restriction
 to the fixed slice preserves the identity and Borel components
 and only decreases these pointwise suprema, including at the
-actual endpoints.
+actual endpoints. For an array specified on that slice alone,
+one may extend its components by zero off the closed slice.
+The cap integral there uses the actual section of this Borel
+extension. No bulk almost-everywhere identity is restricted
+to a time face.
 Thus $|w_\sigma|\le Kc_*$ bounds the absolute sum evaluated on
 the increments. For the Gram densities of the partial sums
 over $0\le m,n\le D$ a common majorant is
@@ -2666,11 +2712,17 @@ over $0\le m,n\le D$ a common majorant is
  \eta_\nu\eta_{\nu'}|v(\xi)v(\xi')|\,|Y_\omega||Y'_{\omega'}||O|.
 \]
 This uses both normalized radial multipliers of modulus at most
-four. It is integrable by hypothesis. All partial sums are
+four. The majorant is integrable by hypothesis. In fact the
+omitted terms satisfy the same bound times $2^{-D-1}$, since
+$Kc_*\le B_*c_*/2$ and $\max(m,n)>D$ implies $m+n\ge D+1$.
+Here the component sum absorbs every index summation, so there
+is no additional rank-dependent factor. All partial sums are
 Borel and hence strongly measurable with values in $\mathbb C$.
 Pointwise convergence and Lemma~\ref{st:xb-004:dominated-integration}
 give $L^1$ convergence on the product and integrability of the
-limiting density.
+limiting density. The integral of the majorant can depend on
+the data. The uniform estimate below instead uses the second
+coefficient sum with weights $D_mD_n$.
 
 The measure $\mu$ is $\sigma$-finite by exhaustion with
 bounded coordinate boxes and the smooth positive density,
@@ -2692,7 +2744,12 @@ $Y_\omega,w_\nu^{\otimes m}$ and
 $\overline{Y'_{\omega'}},w_{\nu'}^{\otimes n}$. Permute to
 this order in $c_{mn}$, preserving its component sum. The
 increments are real and raising in the common frame commutes
-with conjugation. The product of the two integrand lengths has
+with conjugation. The primed integrand contains
+$Y'_{\omega'}\overline{F_{i'}(u_{\omega'},\omega')}$,
+which equals
+$\overline{\overline{Y'_{\omega'}}F_{i'}(u_{\omega'},\omega')}$.
+The contraction $\mathcal C$ itself involves no conjugation.
+The product of the two integrand lengths has
 finite angular integral by Tonelli, so integrate the components
 separately, commuting conjugation with the second integral.
 The resulting term is
@@ -2710,10 +2767,10 @@ the $L^1$ limit to obtain the claim.
 \begin{lemma}[Terms with a derivative of a compact scalar]
 \label{st:fd144-1:scalar-rows}
 In the datum of Definition~\ref{st:fm144-1:geometry-cap-input},
-write $H=\tau/q-Z/q^2$, $J_\Xi=2z/q$ and $K_f=k(N',N')$
+write $H=\tau/q-Z/q^2$, $J_\Xi=2z/q$ and $K_{\rm n}=k(N',N')$
 as in Lemma~\ref{st:a17-b2-geometry:rows}. Set
 \[
- (T_1,T_2,T_3,T_4)=(\tau/q,-Z/q^2,J_\Xi,K_f).
+ (T_1,T_2,T_3,T_4)=(\tau/q,-Z/q^2,J_\Xi,K_{\rm n}).
 \]
 There is $C$ depending only on the fixed constants of the datum
 such that for each $\ell\in\{1,2,3,4\}$ and each
@@ -2740,7 +2797,7 @@ since $V\perp N$, $U\perp N'$. In $H$ the $\tau$ term has one
 $q$ denominator and zero angular numerator vectors, the $Z$
 term has two $q$ denominators and two $U$ vectors. In
 $J_\Xi$ there is one $q$ denominator and one $U$.
-In $K_f$ the two $N'$ have degree zero in the separation lemma.
+In $K_{\rm n}$ the two $N'$ have degree zero in the separation lemma.
 The factor $h^{-1}$ and one more $U$ or $V$ add one
 to the inverse angular degree. Thus the degrees for the normal
 and tangential columns are $(2,3),(1,2),(0,1)$, respectively.
@@ -2859,9 +2916,9 @@ Substituting the five degrees gives the claim since $\eta\le1$.
 \label{st:fd144-1:geometry-degrees}
 Take the datum of Definition~\ref{st:fm144-1:geometry-cap-input}
 with the fields of Lemma~\ref{st:a17-b2-geometry:rows}. Set
-$H=\tau/q-Z/q^2$, $J_\Xi=2z/q$ and $K_f=k(N',N')$.
+$H=\tau/q-Z/q^2$, $J_\Xi=2z/q$ and $K_{\rm n}=k(N',N')$.
 In the undifferentiated quadratic rows of that lemma, expand
-$\sigma,A_U,D_1$ by the formulas of that lemma and
+$\sigma,A_U,D_U$ by the formulas of that lemma and
 Lemmas~\ref{st:PIV-B2:Us-lemma} and \ref{st:PIV-B2:acceleration-lemma}.
 Write
 \[
@@ -2876,9 +2933,9 @@ is bounded by the following entries. A dash means no contribution.
 \[
 \begin{array}{c|cc|ccc}
  &S&P_k&\Theta,\Theta' &\alpha,\alpha'&\mathfrak a\\ \hline
- HD_1 &4&3&2&3&3\\
- J_\Xi D_1 &3&2&1&2&2\\
- K_f D_1 &2&1&0&1&1\\
+ HD_U &4&3&2&3&3\\
+ J_\Xi D_U &3&2&1&2&2\\
+ K_{\rm n} D_U &2&1&0&1&1\\
  -\tau\sigma/(hq^2)+2Z\sigma/(hq^3)&4&3&2&3&-\\
  -2\chi'(A_U,U)/(hq^2)&4&3&2&3&-\\
  -2z\sigma/(hq^2)+2\Xi'(A_U)/(hq)&3&2&1&2&-
@@ -2906,7 +2963,7 @@ numerator counts, with the denominator for each entry.
  & S & P_k & \Theta,\Theta' &\alpha,\alpha'&\mathfrak a\\ \hline
  \sigma &2 &3 &4 &3 &-\\
  A_U &1&2&3&2&-\\
- D_1 &(0,h),(2,h^2)&(1,h),(3,h^2)&
+ D_U &(0,h),(2,h^2)&(1,h),(3,h^2)&
        (2,h),(4,h^2)&(1,h)&(1,h)
 \end{array}
 \]
@@ -2930,7 +2987,7 @@ The $2s\sigma/h^2$ term adds the $\sigma$ counts at denominator
 $h^2$. For the unprimed acceleration its $h$ cancels one factor.
 Thus subtracting numerator counts from twice the denominator
 counts gives the first three lines by adding $2,1,0$ for
-$H,J_\Xi,K_f$. In the fourth line the effective inverse
+$H,J_\Xi,K_{\rm n}$. In the fourth line the effective inverse
 count before $\sigma$ is six, since $Z$ gives two $U$ vectors.
 In the fifth it is six minus the extra $U$ count, hence five.
 In the last line the respective counts before $\sigma$ and
@@ -2969,9 +3026,20 @@ Lemmas~\ref{st:fd144-1:geometry-degrees} (degree counts),
 \begin{proof}
 Insert $\Theta=\chi+\Pi k\Pi$ and its primed version. Write
 $C_1$ for $\tau,\chi$ on either angle and $J_1$ for $\zeta,\alpha$.
-The degree-four column comes only from $H,\tau,Z,\chi'$ with $S$,
-so is $C_1,C_1$. All
-other types have inverse degree at most three. In particular
+Degree four occurs only with $S=\chi-\chi'$ paired with
+$H,\tau,Z$ or $\chi'$. Distribute $S$ before separating the
+angles. For example, the part of $2Z\sigma/(hq^3)$ containing
+$S$ is
+\[
+ -\frac{2\chi'(U,U)\chi(U,U)}{hq^3}
+ +\frac{2\chi'(U,U)^2}{hq^3}.
+\]
+The four $U$ slots in each numerator give degree $8-4=4$.
+In the first term $\chi$ attaches to $f$ and $\chi'$ to $f'$.
+In the second both attach to $f'$, with the same four free
+normal slots before contraction. This is why the two placements
+of $C_1,C_1$ in the product estimate are both needed.
+All other types have inverse degree at most three. In particular
 $2\Xi'=2\zeta'+(\alpha')^\flat$ uses one $J_1$ slot
 and the $P_k$ terms retain their extra difference vector.
 For each monomial apply Lemma~\ref{st:fd144-1:separate} with
@@ -3038,7 +3106,8 @@ under the pairing by $\mathfrak C$ of the exact row lemma.
 The factor $ba=1$ cancels before differentiation. Group the
 terms in $\lambda\lambda'\mathfrak C$ by what is differentiated.
 Apply the three row lemmas to the three scalar products with
-$F=H+J_\Xi+K_f$ expanded, the next five differentiated
+$F=H+J_\Xi+K_{\rm n}$ expanded with $K_{\rm n}=k(N',N')$,
+the next five differentiated
 coefficients using the stated projected derivative bound,
 and the remaining geometric products, respectively. Their bounds already include
 $1/(\lambda\lambda')$. Omitting $CE$, the distinct powers are
@@ -3361,7 +3430,7 @@ factor by $\eta\le1\le\Lambda$.
 
 At $t=0,S$ the bound for $f$ in the actual slice measure
 is an input. Use Lemma~\ref{st:fd137-2:absolute-caps} with
-the given $K_b$ and $Y=N'f'$ on the primed cap. At radial
+$M_Y=K_b e$ and $Y=N'f'$ on the primed cap. At radial
 index one the two respective $L^2(d\mu_t)$ costs are thus
 $1,\sqrt\Lambda$. Apply Lemma~\ref{st:fd144-1:separate}
 on this fixed slice with the empty numerator over $q$,
@@ -3911,8 +3980,21 @@ same positive finite number proves the equality of domains
 and norms.
 \end{proof}
 
-Later birth labels of Definition~\ref{st:low-reference:setting}(2)
-restrict the original pair and use its original seed.
+The cap term cannot in general be omitted from a uniform bound.
+In Minkowski space on $0\le t\le S$ take the null plane
+$\Psi(t,y)=(t,t,y)$, with $n=1$, $L=\partial_t+\partial_{x^1}$
+and $\gamma_t=\delta_2$. For a fixed nonzero
+$h\in C_c^\infty(\mathbb R^2)$ put $f(\Psi(t,y))=h(y)$.
+Then $Lf=0$ and
+\[
+ \|f\|_{L^6(\mathcal H)}=S^{1/6}\|h\|_6,\qquad
+ \|f\|_{L^2(\mathcal H)}+\|\snabla f\|_{L^2(\mathcal H)}
+ =S^{1/2}(\|h\|_2+\|Dh\|_2).
+\]
+The ratio grows as $S^{-1/3}$ when $S$ decreases to zero.
+For later birth labels in Definition~\ref{st:low-reference:setting}(2)
+the original phases and seed are retained. The trace below is
+the actual value at the left endpoint of the restricted slab.
 
 \subsection{The sixth norm from an initial fourth norm}
 \label{repair:short-null:extension}
@@ -4552,55 +4634,20 @@ $\chi_m(z)=\chi(z/m)$. Then
  D\chi_m(z)=0\quad\text{if } |z|<m\text{ or }|z|>2m.
 \]
 \end{lemma}
-{\small
-\uses{\mathlib{ContDiffBump} (bump data) and\newline
-\mathlib{Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension}
-(real finite-dimensional instance);\newline
-\mathlib{ContDiffBump.contDiff}, \mathlib{ContDiffBump.nonneg},
-\mathlib{ContDiffBump.le_one},\newline
-\mathlib{ContDiffBump.one_of_mem_closedBall} and
-\mathlib{ContDiffBump.zero_of_le_dist} (properties);\newline
-\mathlib{ContDiff.continuous_fderiv}, \mathlib{continuous_norm},
-\mathlib{FiniteDimensional.proper},\newline
-\mathlib{ProperSpace.isCompact_closedBall}
-and \mathlib{IsCompact.exists_isMaxOn} (derivative bound);\newline
+\uses{Lemma~\ref{st:xb-109:dilated-cutoff} (cutoff and dilation),
+\mathlib{norm_inner_le_norm} (operator norm),
 \mathlib{Filter.EventuallyEq.fderiv_eq} and \mathlib{fderiv_const}
-(local constancy);\newline
-\mathlib{ContinuousLinearMap.hasFDerivAt} and \mathlib{HasFDerivAt.comp}
-(rescaling).}}
+(local constancy).}
 \begin{proof}
-Take \mathlib{ContDiffBump} centered at $0\in\mathbb R^3$
-with inner and outer radii $1,2$ since $0<1<2$. The
-real finite-dimensional bump instance supplies the function.
-At order $\infty$, \mathlib{ContDiffBump.contDiff} gives
-smoothness. The two range bounds are
-\mathlib{ContDiffBump.nonneg} and \mathlib{ContDiffBump.le_one}.
-Apply \mathlib{ContDiffBump.one_of_mem_closedBall} when
-$|x|\le1$ and \mathlib{ContDiffBump.zero_of_le_dist} when
-$2\le |x|=\operatorname{dist}(x,0)$.
-
-For $|x|<1$ the function is constantly one on the open unit
-ball, and for $|x|>2$ it is constantly zero on the open
-exterior. At each such point \mathlib{Filter.EventuallyEq.fderiv_eq}
-identifies its derivative with that of the corresponding
-constant, which is zero by \mathlib{fderiv_const}.
-The map $x\mapsto D\chi(x)$ is continuous in the operator
-norm by \mathlib{ContDiff.continuous_fderiv} with nonzero
-smoothness order. Thus $x\mapsto\|D\chi(x)\|_{\rm op}$ is
-continuous by \mathlib{continuous_norm}. The closed radius-two
-ball is compact by properness of the real finite-dimensional
-space and is nonempty since it contains zero. Apply
-\mathlib{IsCompact.exists_isMaxOn} to the operator norm on
-this ball to obtain its maximum $M\ge0$. Outside the ball
-the derivative is zero, so the bound is global.
-
-The continuous linear map $z\mapsto m^{-1}z$ has derivative
-itself by \mathlib{ContinuousLinearMap.hasFDerivAt}. The
-chain rule gives $D\chi_m(z)[w]=D\chi(z/m)[m^{-1}w]$ for
-each $w\in\mathbb R^3$. Linearity gives the displayed derivative,
-and homogeneity of the operator norm gives its bound. For
-$|z|<m$ or $|z|>2m$, the scaled norm $|z/m|=|z|/m$ lies
-in one of the two open constant regions.
+Use Lemma~\ref{st:xb-109:dilated-cutoff} in dimension three
+with $R=m>0$ and take $M=\sup_x|D\chi(x)|$ there. The Euclidean
+covector length bounds the operator norm since
+$|D\chi(x)[w]|=|\langle\nabla\chi(x),w\rangle|
+\le |D\chi(x)|\,|w|$. Thus the lemma gives both derivative
+bounds and the displayed scaling formula. On the open sets
+$|z|<m$ and $|z|>2m$ the function $\chi_m$ is constantly one
+and zero, respectively, since $|z/m|=|z|/m$. Local equality
+with the corresponding constant gives zero derivative there.
 \end{proof}
 
 \begin{lemma}[H\"older for a length bounded by a product]
@@ -4613,23 +4660,15 @@ Then $\|w\|_{r,e}\le\|a\|_{p,e}\|b\|_{q,e}<\infty$.
 In particular $a,b,w$ can be lengths of sections in normed
 fibres when these scalar hypotheses hold.
 \end{lemma}
-{\small
-\uses{\mathlib{MeasureTheory.eLpNorm_mono_ae} (pointwise domination);\newline
-\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}\newline
-and \mathlib{ENNReal.holderTriple_iff} (product).}}
+\uses{Lemma~\ref{st:xb-007:holder} (dominated product).}
 \begin{proof}
-The norm order $|w|\le|ab|$ holds a.e.\ by the nonnegativity
-and the assumed inequality. Since $w$ is a.e.\ strongly
-measurable, \mathlib{MeasureTheory.eLpNorm_mono_ae} gives
-$\|w\|_{r,e}\le\|ab\|_{r,e}$. Apply\newline
-{\small\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}}
-with real multiplication, continuous as a map $\mathbb R^2\to\mathbb R$,
-and $c=1$ since $|ab|=|a||b|$. Both inputs are a.e.\ strongly
-measurable and the reciprocal equality supplies the
-H\"older triple by \mathlib{ENNReal.holderTriple_iff}, including
-at the infinite exponent. This gives
-$\|ab\|_{r,e}\le\|a\|_{p,e}\|b\|_{q,e}$, a finite product
-of nonnegative numbers.
+Apply the extended estimate with all three groups equal to
+$\mathbb R$, with $f=a$, $g=b$, $h=w$ and $c=1$. The assumed
+a.e.\ inequality is exactly $|w|\le|a||b|$ by nonnegativity.
+The hypotheses supply all three measurability conditions,
+both finite input seminorms and the reciprocal equality.
+Only the three real functions enter, so the fibres producing
+the lengths may vary.
 \end{proof}
 
 \begin{lemma}[Euclidean critical embeddings used for cut traces]
@@ -4646,24 +4685,22 @@ $\mathbb K=\mathbb R$ or $\mathbb C$, on its $L^2$ representative
 from Definition~\ref{st:fourier:Hs-def}(3). All Euclidean
 integrals use Lebesgue measure and the half norm is \eqref{sc:fourier:Hs}.
 \end{lemma}
-\uses{Remark~\ref{st:fourier:background}(3) (Euclidean volume),
-Lemma~\ref{st:xb-004:sobolev-norms} (finite Sobolev norms)
-and \mathlib{norm_inner_le_norm} (differential norm);
+\uses{Lemmas~\ref{st:fm004-1:coordinate-sobolev} (coordinate inequality)
+and \ref{st:xb-145:holder-lengths} (H\"older);
 Definition~\ref{st:fourier:Hs-def}(2), (3) and
 Corollary~\ref{st:fourier:planar-products}(a) (fractional
 embedding).}
 \begin{proof}
-Take $W=\mathbb R^3$ Euclidean with Borel Lebesgue volume,
-an additive Haar measure by Remark~\ref{st:fourier:background}(3).
-In Lemma~\ref{st:xb-004:sobolev-norms} take $F=\mathbb R$,
-$1\le p=3/2<3$ and $q=3p/(3-p)=3$. For the compactly supported
-$C^1$ function $f$ this gives finite norms and the first bound
-with $S_{3/2}=\max(1,C)$ for the lemma's constant $C$ depending
-only on $W$, volume and $p$. Indeed for $v=(\partial_i f(x))_i$
-the operator norm of $Df(x)$ is $|v|$, since
-$|Df(x)h|=|\langle v,h\rangle|\le |v||h|$ by
-\mathlib{norm_inner_le_norm}, with equality at $h=v/|v|$
-if $v\ne0$ and both norms zero otherwise.
+Apply the coordinate inequality to the compactly supported
+real $C^1$ function $f^2$. The norms are finite by compact
+support and continuity. H\"older at $3,3/2$ gives
+\[
+ \|f\|_3^2=\|f^2\|_{3/2}
+ \le\prod_{i=1}^3\|2f\partial_i f\|_1^{1/3}
+ \le 2\|f\|_3\|Df\|_{3/2}.
+\]
+If $\|f\|_3>0$ divide by it, and otherwise the desired bound
+already holds. Thus $S_{3/2}=2$ works.
 
 For the second bound take the one-dimensional inner-product
 space $E=\mathbb K$ over the chosen field. With Lebesgue measure
@@ -5032,8 +5069,8 @@ Lemma~\ref{st:fm135-1:regularized-norm} (scalar magnitude);
 Lemma~\ref{st:fd145-1:critical-leaf} (critical trace);
 Lemmas~\ref{st:short-null:trace} and
 \ref{st:fm145-1:coordinate-density} (trace and surface transfer);
-Lemma~\ref{st:xb-180:length-norms} (interpolation);
-Lemma~\ref{st:xb-019:nonnegative-limit} (limit of powers).}
+Lemma~\ref{st:xb-109:lp-interpolation} (interpolation);
+Remark~\ref{st:short-null:retained-cuts:background}(3) (Fatou).}
 \begin{proof}
 Set $\epsilon_j=(j+1)^{-1}$ for $j\in\mathbb N$.
 Lemma~\ref{st:fm135-1:regularized-norm} applies to the compatible
@@ -5061,16 +5098,16 @@ By the area comparison in Lemma~\ref{st:fm145-1:coordinate-density},
       \le 2^{-1/2}S_{1/2}D^{3/2}M .
 \]
 Both powers $7/4$ and $3/2$ are at most $7/2$ and $D\ge1$.
-For $2<p<4$, Lemma~\ref{st:xb-180:length-norms} applies on
-$(P,dA)$ with the two finite endpoints and
+For $2<p<4$, Lemma~\ref{st:xb-109:lp-interpolation} applies to
+the continuous real $h$ on $(P,dA)$ with $p_0=4,p_1=2$ and
 $\theta=4/p-1\in(0,1)$, so $1/p=\theta/2+(1-\theta)/4$.
 Its geometric mean is bounded by the maximum of the two bounds.
 The endpoint inequalities themselves cover $p=2,4$.
 For either assertion, the proved uniform bound gives finite
 integrals of the continuous nonnegative functions $h_j|_P^p$,
 where $p=2$ in the first case. Their pointwise limit is $|U|^p$.
-Lemma~\ref{st:xb-019:nonnegative-limit} bounds its integral by
-the same $p$th power bound, so taking roots gives the claims.
+Fatou's inequality in the extended nonnegative reals bounds its
+integral by the same $p$th power bound. Taking roots gives both claims.
 \end{proof}
 
 \begin{lemma}[Integration of a uniform section bound]
@@ -5417,9 +5454,9 @@ Let $0\le S<\infty$ and let $\Sigma$ be a second-countable smooth
 three-manifold without boundary. Use $\mathcal M=[0,S]\times\Sigma$
 with smooth Riemannian slice metrics $g(t)$, volume
 $dV_0=dt\,d\mu_t$ and slice gradient $\nabla$. At $S=0$ use just
-the smooth slice with zero time measure. Let
-$u:\mathcal M\times\mathbb S^2\to\mathbb R$ be smooth with
-$0<b=|\nabla u|^{-1}\le B<\infty$. Write $dA$ for the slice area on
+the smooth slice with zero time measure. Fix a finite $B\ge0$
+and let $u:\mathcal M\times\mathbb S^2\to\mathbb R$ be smooth with
+$0<b=|\nabla u|^{-1}\le B$. Write $dA$ for the slice area on
 $\{u(t,\cdot,\omega)=v\}$. Let $a$ be a jointly smooth complex scalar
 or section of the pullback of a smooth finite-rank complex bundle
 on $\mathcal M$ with a fixed smooth positive Hermitian fiber
@@ -5559,8 +5596,7 @@ Then
 One may take $C=KD+\sqrt2\,M/(1-\kappa)$, where
 \[
  D=2\pi\sqrt{2(1+\kappa/2)},\qquad
- q=2^{-1/4},\quad Q=3+\frac{2q^2}{1-q},\qquad
- M=K(D+\sqrt Q+1).
+ M=K(D+2).
 \]
 \end{proposition}
 \uses{Definition~\ref{st:fm147-1:assembly-input} (own and high frequency bounds),
@@ -5595,10 +5631,8 @@ In particular both belong to $\mathcal D$, even if either vanishes.
 Apply item (2) to $h_{\ge}$ to obtain
 \[
  \|T_{m,r}h_{\ge}\|_0
- \le 2K\eta\kappa^m\|h_{\ge}\|_{\mathrm{sp}}
- \le K(\sqrt Q+1)\eta\kappa^m\|h_{\ge}\|_{\mathrm{sp}} .
+ \le 2K\eta\kappa^m\|h_{\ge}\|_{\mathrm{sp}} .
 \]
-Indeed $0<q<1$ and $Q\ge3$.
 For $h_{<}$ use coarea with
 $\|c\beta^m N^{\otimes r}\|_{\mathrm{own}}\le
 K\eta(\kappa/2)^m$ since $|N|=1$, and
@@ -5722,8 +5756,16 @@ such cut, including $s=0$, with the same $K_R,\eta$.
 Here $i=1,2$ and both $f_\sigma$ range independently over
 $\mathcal D$. Projection to the spatial differential in the
 second output may only decrease its norm.
+The estimates determine continuous extensions to the respective
+weighted completions. Their scalar outputs agree on the intersection.
+At weight two the covector is the weak differential of the scalar
+on the interior of every positive-length cut.
 \end{definition}
-\uses{Lemma~\ref{st:fd149-1:annular-smooth} (annular integral).
+\uses{Lemma~\ref{st:fd149-1:annular-smooth} (annular integral),
+Remark~\ref{st:active-error:assembled:background}(3),(18)
+(Cauchy--Schwarz, completeness and dominated convergence),
+Lemma~\ref{st:fm005-1:classical-weak} (interior tests).}
+\begin{proof}
 Enlarge the outer radius if $c=C$. The lemma gives a smooth
 wave integral through the caps, independent of the chosen
 representative, so these classical operators are unambiguous and
@@ -5732,7 +5774,39 @@ with positive inner radius. Restriction preserves all derivatives
 on a positive cut by locality and continuity. In an orthonormal
 slice frame $(e_a)$ the squared dual observer length of $dR$ is
 $|TR|^2+\sum_a|e_aR|^2$, which proves the projection assertion,
-also for the signed sum.}
+also for the signed sum.
+
+Given the record, identify the completion at $i$ with measurable
+classes $f$ for which $\lambda^i f\in L^2(d\xi)$. Multiplication
+by $\lambda^i$ identifies this space isometrically with $L^2$,
+with inverse division off the null origin. The truncations
+$f_j=\mathbf1_{\{1/j\le\lambda\le j\}}f$, $j\ge1$, belong to
+$\mathcal D$ and converge in this norm by dominated convergence
+with majorant $|\lambda^i f|^2$ for the squared error.
+Orthonormalize the three coordinate vectors for $g_t$ by
+Gram--Schmidt. Each residual is nonzero by independence, giving
+a smooth frame together with $T$. Thus covector $L^2$ identifies
+with $L^2(dV;\mathbb C^4)$ and both output spaces are complete.
+The bounds on differences make the outputs Cauchy with a unique
+limit independent of the approximating sequence. Linearity and
+the inequalities pass to the limits. Restrictions commute with
+these limits since their norms are at most one. At both weights
+use the very same $f_j$ on the intersection, so the scalar limits
+coincide there. This construction needs no absolutely convergent
+half-wave integral on the completion.
+
+At weight two let $(Y,Z)$ denote the limit on $[s,S]$ with
+$s<S$. On each compact subset of $(s,S)\times\mathbb R^3$
+the positive smooth density $n\sqrt{\det g_t}$ has a positive
+minimum and the observer lengths of the four coordinate vectors
+are bounded. Thus $R_\sigma f_j$ and its four coordinate partials
+converge in local $L^2(dt\,dx)$ to $Y$ and the entries of $Z$.
+For each real compact smooth interior test $\phi$, apply the
+classical weak derivative identity to the smooth annular errors
+and pass to the limit by Cauchy--Schwarz on the support. This gives
+$\int Z_a\phi\,dt\,dx=-\int Y\partial_a\phi\,dt\,dx$ in each slot.
+The test uses the restriction of the fields to the open interval.
+\end{proof}
 
 \begin{definition}[Common input for the physical error estimate]
 \label{st:fm147-2:physical-data}
@@ -5743,6 +5817,9 @@ list $\mathcal F=\{-3,\ldots,3\}$ containing $0,-1$, the separation
 threshold $r_*\ge1$, an upper diameter $0<d_{\rm in}\le1/4$,
 actual diameter bound $d_0\le d_{\rm in}$ and a common bound for
 the number of macrocaps in Definition~\ref{st:aggregation:caps}.
+Keep its separation factor $c_0$ and aperture $c_*$ fixed across
+all scales and data after the upper bounds below are chosen.
+The neighbour count may depend on both numbers.
 At the upper diameter fix positive thresholds
 $h_*,\eta_*,c_{*,0}$ and the uniform constants of the symbol
 and fixed cap tests specified in (2) below. With several power
@@ -6052,16 +6129,28 @@ Then
 \]
 for every real $D\ge0$ and real $B$ as above.
 \end{lemma}
-\uses{\mathlib{norm_inner_le_norm} (Hilbert space Cauchy--Schwarz).}
+\uses{Lemma~\ref{st:ff136-1:orders} (finite reindexing),
+\mathlib{sum_inner}, \mathlib{inner_sum}, \mathlib{inner_re_symm}
+and \mathlib{inner_self_eq_norm_sq} (Gram sum),
+\mathlib{Complex.add_re}, \mathlib{Complex.re_le_norm} and
+\mathlib{norm_inner_le_norm} (real parts and Cauchy--Schwarz),
+\mathlib{Finset.sum_comm} (counting incidences).}
 \begin{proof}
-Expand the squared norm as the sum of all ordered inner products.
-The diagonal contributes $\sum_i\|V_i\|^2$. The two orders of
-an off-diagonal pair are complex conjugates, giving twice its real
-part in either pairing convention. Retain the sum over $P$ as
-a whole. On $E$ bound each contribution by
-$2\|V_i\|\|V_j\|\le\|V_i\|^2+\|V_j\|^2$. Each square occurs in
-this last bound at most $D$ times. This also proves the result
-when either set is empty.
+Put $z(i,j)=\operatorname{Re}\langle V_i,V_j\rangle$.
+Expanding in the two slots and taking real parts gives
+$\|\sum_i V_i\|^2=\sum_{i,j}z(i,j)$. The real part is symmetric
+in either inner-product convention. The diagonal contributes
+$\sum_i\|V_i\|^2$. Apply the first identity of
+Lemma~\ref{st:ff136-1:orders} to the two disjoint sets $E,P$.
+The ordered sum over $P$ is precisely the sum bounded by $B$.
+For each $\{i,j\}\in E$ use
+\[
+ z(i,j)+z(j,i)\le2\|V_i\|\|V_j\|\le\|V_i\|^2+\|V_j\|^2 .
+\]
+The last expression is $\sum_{l\in I}\mathbf1_{\{i,j\}}(l)\|V_l\|^2$.
+Summing over $E$ and reversing the finite sums gives coefficient
+$\#\{P'\in E:l\in P'\}\le D$ on each square. This proves the
+bound, including empty index or pair sets.
 \end{proof}
 
 \begin{lemma}[Scalar annulus from signed cap sums]
@@ -6162,6 +6251,8 @@ Remark~\ref{st:fourier:background},
 item~\ref{st:fourier:bg-integration}(b)--(g)
 (integration, substitution and calculus),
 Lemma~\ref{st:fm005-1:classical-weak} (spatial derivatives),
+Lemma~\ref{st:xb-083:phase-exp} (unit phase increments),
+\mathlib{Complex.exp_add} (opposite phases),
 Theorem~\ref{sc:fourier:plancherel}(a),(b) and
 Lemma~\ref{st:fourier:integral-plancherel} (scalar transforms).}
 \begin{proof}
@@ -6195,9 +6286,16 @@ $m_j(\xi)=\widehat\varphi(\ell_j\xi)$, by Fubini and translation
 in $x$. Indeed the absolute double integral is bounded by
 $\|\varphi\|_1\|G(t,\cdot)\|_1$.
 
-For $\xi\ne0$ put $z_j=2\pi\ell_j|\xi|$. Evenness and
-$1-\cos t\le t^2/2$ give $|1-m_j|\le C\min(z_j^2,1)$.
-Also $|m_j|\le1$ and
+For $\xi\ne0$ put $z_j=2\pi\ell_j|\xi|$. In the multiplier
+integral write $a=2\pi\ell_j z\cdot\xi$. By evenness, reflection
+in $z$ and $\int\varphi=1$,
+\[
+ 2(1-m_j)=\int\varphi(z)(1-e^{ia})(1-e^{-ia})\,dz .
+\]
+Each factor in parentheses has modulus at most $|a|$ by the
+unit phase increment lemma. On the support $|a|\le z_j$.
+Thus $|1-m_j|\le z_j^2/2$. Also $|m_j|\le1$, so
+$|1-m_j|\le2$, and
 $z_j^2 |m_j|\le\|\Delta\varphi\|_1$ by transforming the
 Laplacian. The derivative identity for the latter holds everywhere
 since both integral transforms are continuous and every nonempty
@@ -6206,8 +6304,11 @@ open ball has positive measure. Hence
  \sum_j\left(z_j^2|m_j|^2+z_j^{-2}|1-m_j|^2\right)
  \le C\sum_j\min(z_j^2,z_j^{-2})\le C' .
 \]
-On each side of $z_j=1$ the terms decrease geometrically with
-ratio $1/4$ read away from one. At zero set both summands to
+Indeed the indices with $z_j\le1$ form a final segment. From
+its first member the squares decrease by $1/4$ at each step.
+For $z_j>1$ read the inverse squares backwards from the last
+such index, with the same ratio. Each nonempty sum is at most
+$4/3$, and an empty segment contributes zero. At zero set both summands to
 zero, consistently with $m_j(0)=1$. Plancherel and integration
 in $t$ now give the derivative bound.
 For the last inequality transform each pairing on each slice.
@@ -6236,7 +6337,7 @@ For $q_j\in L^2([2^j,2^{j+1}],d\lambda;\mathbb C)$ put
  B_j(v)=\int_Z W(v,z)\overline{s_j(v,z)}\,dz,\qquad
  F_j(v)=\int_{2^j}^{2^{j+1}} e^{i\lambda v}q_j(\lambda)\,d\lambda .
 \]
-Then with an absolute constant $C$,
+Then with $C=32\sqrt{3\pi}$,
 \[
  \left|\sum_j\int_{\mathbb R} F_j(v)B_j(v)\,dv\right|
  \le C E\left(\sum_j\|q_j\|_2^2\right)^{1/2}
@@ -6245,17 +6346,24 @@ Then with an absolute constant $C$,
 \]
 where the norms of the tests use $dv\,dz$.
 \end{lemma}
-\uses{Theorem~\ref{sc:fourier:plancherel}(a) and
-Lemma~\ref{st:fourier:integral-plancherel} (scalar transforms);
+\uses{Lemmas~\ref{st:fm074-1:angular-frequency} (one-dimensional
+Plancherel for the positive phase) and
+\ref{st:xb-083:phase-exp} (derivative and increment),
+\mathlib{Complex.exp_add} (translation of the phase),
 Remark~\ref{st:fourier:background},
 item~\ref{st:fourier:bg-integration}(c),(d),(f),(g)
 (product integration, H\"older, substitution and calculus).}
 \begin{proof}
 Use one compact box in $(v,y)$ containing all the test supports.
-Restrict $W$ to this box. The $B_j$ do not change, the level
-bound persists and $W\in L^1\cap L^2(dv\,dz)$ by Cauchy--Schwarz.
-Each $B_j$ is Borel, bounded and compactly supported. In what
-follows all measures are $\sigma$-finite.
+Set $W$ to zero off this box for every $t$. The $B_j$ do not
+change and the level bound persists. Integrate its square in
+$v$ over the bounded projection and use Cauchy--Schwarz on the
+finite box times $[0,S]$ to get $W\in L^1\cap L^2(dv\,dz)$.
+The tests and their level derivatives are bounded and square
+integrable by continuity on that compact cylinder. Hence $B_j$
+is Borel by section integration, bounded by
+$E\sup_v\|s_j(v,\cdot)\|_2$ and compactly supported.
+All measures below are $\sigma$-finite.
 
 \emph{1. Two adjacent half intervals.}
 For a scalar function of $v$ use the sliding averages
@@ -6280,11 +6388,13 @@ $\lambda h |m|^2/2\ge1/16$.
 
 The $q_j$ are integrable on their finite bands. Thus
 $\int F_j B_j=\int_{2^j}^{2^{j+1}}q_j T B_j$ by Fubini.
-For $b=D_j B_j\in L^1\cap L^2$, $Tb(2\pi\xi)$ represents the
-inverse Fourier transform by the integral Plancherel lemma.
-Theorem~\ref{sc:fourier:plancherel}(a) in dimension one and
-$\lambda=2\pi\xi$ give $\|T b\|_2^2=2\pi\|b\|_2^2$.
-Cauchy--Schwarz in $(j,\lambda)$ therefore gives
+Apply Lemma~\ref{st:fm074-1:angular-frequency} at dimension
+one, sign $+1$, to $b=D_j B_j\in L^1\cap L^2$. The integral
+representative gives $\|T b\|_2^2=2\pi\|b\|_2^2$ with the
+present $d\lambda$. On the band $|TB_j|\le16|T(D_jB_j)|$.
+Apply Cauchy--Schwarz on each band, enlarge the second squared
+integral to the whole line and apply finite Cauchy--Schwarz in
+$j$. This gives
 \[
  \left|\sum_j\int F_j B_j\right|
  \le 16\sqrt{2\pi}\left(\sum_j\|q_j\|_2^2\right)^{1/2}
@@ -6302,21 +6412,36 @@ $|P_jW(v)|_Z\le E$ by Cauchy--Schwarz. Now
 \[
  D_j B_j(v)=\langle D_jW(v),s_j(v)\rangle_Z+R_j(v).
 \]
-The remainder averages
-$\langle W(v+r),s_j(v+r)-s_j(v)\rangle_Z$ over $[0,\ell_j]$
-with sign plus on the first half and minus on the second.
-Fubini applies by the slice bound and the bounded test norms.
+Put $\theta_j(r)=1$ on $[0,\ell_j/2)$ and $-1$ on
+$[\ell_j/2,\ell_j]$. Subtract the pairing with the frozen test
+from the difference of the two averages to obtain
+\[
+ R_j(v)=\ell_j^{-1}\int_0^{\ell_j}\theta_j(r)
+     \langle W(v+r),s_j(v+r)-s_j(v)\rangle_Z\,dr .
+\]
+Fubini at each fixed $v$ applies since the integral in $z$ of
+the product of lengths is at most $2E\sup_w |s_j(w)|_Z$.
 For $0\le r\le\ell_j$, integration of the derivative and
 Cauchy--Schwarz give
 \[
  |s_j(v+r)-s_j(v)|_Z^2
  \le\ell_j\int_v^{v+\ell_j}|\partial_v s_j(w)|_Z^2\,dw .
 \]
-Hence $\|R_j\|_2^2\le E^2\ell_j^2\|\partial_v s_j\|_2^2$
-by Tonelli and translation.
+The right side is independent of $r$, so the squared remainder
+is at most $E^2$ times that bound. For either sign and every
+nonnegative Borel $F$ on the line, Tonelli and translation give
+\[
+ \int_{\mathbb R}\int_0^{\ell_j}F(v\pm r)\,dr\,dv
+     =\ell_j\int_{\mathbb R}F(v)\,dv .
+\]
+Use the plus sign for $F(w)=|\partial_v s_j(w)|_Z^2$ to get
+$\|R_j\|_2^2\le E^2\ell_j^2\|\partial_v s_j\|_2^2$.
 
-Put $A_j(v)=|P_jW(v)|_Z^2$. The two half averages have mean
-$P_jW(v)$ and half difference $D_jW(v)$. The parallelogram
+Put $A_j(v)=|P_jW(v)|_Z^2$. For each $v$, off a null set of $z$
+for the two half intervals, their averages are $P_{j+1}W(v)$
+and $P_{j+1}W(v+\ell_{j+1})$. Their mean is $P_jW(v)$ and
+their half difference is $D_jW(v)$ as classes in $L^2(Z)$.
+The null set may depend on $v$. The parallelogram
 identity gives
 \[
  |D_jW(v)|_Z^2=\tfrac12\big(A_{j+1}(v)+A_{j+1}(v+\ell_{j+1})\big)-A_j(v).
@@ -6333,18 +6458,28 @@ becomes $m_j(v-\ell_{j+1})$. Thus
  \le \int m_j |D_jW|_Z^2
  \le \int m_{j+1} A_{j+1}-\int m_j A_j.
 \]
-Summing costs at most $E^2\int m_{n_*+1}$.
-Each value entering the last maximum comes from $|s_k(v-r)|_Z^2$
-with $0\le r\le\sum_{l=k+1}^{n_*+1}\ell_l\le\ell_k$, or is zero.
+Summing costs at most $E^2\int m_{n_*+1}$ since $A_{n_*+1}\le E^2$.
+Inductively $m_j(v)$ is zero or equals $|s_k(v-r)|_Z^2$ for
+some $k\le\min(j,n_*)$ and $0\le r\le\ell_k-\ell_j$.
+The new test has shift zero. Keeping the old maximum or translating
+it adds at most $\ell_{j+1}=\ell_j-\ell_{j+1}$ to the shift.
+This proves the assertion from $m_0$, including ties. Thus every
+shift at the last step is at most $\ell_k$.
 The same derivative estimate on $[v-\ell_k,v]$ gives
 \[
  m_{n_*+1}(v)\le
  2\int_Z\max_k|s_k(v,z)|^2\,dz+
  2\sum_k\ell_k\int_{v-\ell_k}^v |\partial_v s_k(w)|_Z^2\,dw .
 \]
-Integrate by Tonelli. Each last integral costs another $\ell_k$.
-Combining with the remainder by $|a+b|^2\le2|a|^2+2|b|^2$
-and applying step 1 proves the claim, also for $n_*=0$ or $E=0$.
+Put $M=\|\max_k|s_k|\|_2^2$ and
+$D=\sum_k\ell_k^2\|\partial_v s_k\|_2^2$. The minus sign in the
+translation formula gives $\int m_{n_*+1}\le 2(M+D)$.
+Hence $|a+b|^2\le2|a|^2+2|b|^2$ gives
+\[
+ \sum_j\|D_jB_j\|_2^2\le 4 E^2(M+D)+2 E^2D\le6 E^2(M+D).
+\]
+Insert this into step 1, using $16\sqrt{2\pi}\sqrt6=32\sqrt{3\pi}$.
+The proof includes $n_*=0$ and $E=0$.
 \end{proof}
 
 \begin{lemma}[One shell estimate for scalar and frame components]
@@ -6505,7 +6640,13 @@ to $W,\overline G$ by real and imaginary parts on each
 boundaryless slice, in the single global chart with compact
 support. Integrate in $t$ to get
 $\langle\nabla W,G\rangle_0=-\langle W,\operatorname{div}G\rangle_0$.
-All integrands are continuous on a compact cylinder. Hence
+All integrands are continuous on a compact cylinder.
+With the first slot linear this gives
+\[
+ i\|G\|_0^2=\langle\nabla W+iG,G\rangle_0+
+                 \langle W,\operatorname{div}G\rangle_0.
+\]
+Taking absolute values and using Cauchy--Schwarz yields
 \[
  \|G\|_0^2\le C M\|G\|_0+C^2 M^2,\qquad
  \|G\|_0\le\sqrt3\, C M
@@ -7901,6 +8042,7 @@ their derivatives lie over $\operatorname{supp}\chi_0$.
 \end{lemma}
 \uses{Definitions~\ref{st:fd147-3:parameters}, \ref{st:fd147-3:notation}
 and \ref{st:fm136-4:face-input} (prefix, phase and measures),
+Definition~\ref{st:fd180-1:normal-record} (metric in normal labels),
 Lemma~\ref{st:fd147-3:initial} (signed cap and normalized phases),
 Definition~\ref{st:zp-s136:signed-prefix} (product and caps),
 Lemma~\ref{st:fe152-1:transition} (transported labels),
@@ -7939,9 +8081,13 @@ Lemma~\ref{st:fd147-3:optical}. At the minus sign negate the
 level of the graph and both coordinates of the angular chart
 of Definition~\ref{st:fd152-2:labels}. These are Euclidean
 isometries of the labels. Both maps are global diffeomorphisms
-at fixed $(t,\omega)$ with pullback comparisons by two, and
-the normal record gives the same comparison on the original
-slices. Take any common comparison at least two.
+at fixed $(t,\omega)$ with pullback comparisons by two.
+In the original Cartesian labels use the separate bound
+$I_3/2\le g_t\le2I_3$ in field 1 of
+Definition~\ref{st:fd180-1:normal-record}, retained in
+Definition~\ref{st:zp-s147:prefix-data}(1). Thus two works in
+all three charts even though the optical estimates also use
+the larger parameter $\Lambda_g=2e^2$.
 Use a smooth local horizontal basis from
 Definition~\ref{st:initial-local:rotations}. The cap projection
 restricted to the screen is invertible by the graph chart.

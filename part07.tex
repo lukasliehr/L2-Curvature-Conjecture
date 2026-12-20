@@ -50,7 +50,9 @@ $U=\mathrm{toLp}_2(u)$ and $V=\mathrm{toLp}_2(v)$ in
 \mathlib{EuclideanSpace}, using \mathlib{WithLp.toLp}.
 By \mathlib{EuclideanSpace.inner_toLp_toLp},
 $\langle U,V\rangle_{\mathbb K}=\sum_{i\in I}v_i\overline{u_i}$,
-where the bar is scalar conjugation. In the real case
+where the bar is scalar conjugation. Thus when a Hermitian
+pairing is specified to be linear in its first slot, its
+arguments are reversed in this library formula. In the real case
 $\|U\|^2=\sum_{i\in I}u_i^2$ by \mathlib{EuclideanSpace.real_norm_sq_eq}.
 For a finite set $S\subset I$ and real arrays $f,g:I\to\mathbb R$,
 \mathlib{Finset.sum_mul_sq_le_sq_mul_sq} gives
@@ -229,9 +231,11 @@ $Q^{-1}\sum_{a=1}^3\xi_a^2\le\xi^{\mathsf T}G\xi
 Then all three eigenvalues of $G$, counted with multiplicity, lie
 in $[Q^{-1},Q]$, and $Q^{-3/2}\le\sqrt{\det G}\le Q^{3/2}$.
 \end{lemma}
-\uses{\mathlib{Mathlib.Analysis.Matrix.Spectrum} (orthonormal
-eigenbasis and determinant).\newline \mathlib{Mathlib.Analysis.Real.Sqrt}
-(monotonicity and multiplication of square roots).}
+\uses{\mathlib{Matrix.IsHermitian.eigenvectorBasis} and
+\mathlib{Matrix.IsHermitian.det_eq_prod_eigenvalues}
+(orthonormal eigenbasis and determinant),
+\mathlib{Real.sqrt_le_sqrt}, \mathlib{Real.sqrt_mul} and
+\mathlib{Real.sqrt_inv} (positive square roots).}
 \begin{proof}
 \begin{sloppypar}
 By \mathlib{Matrix.isHermitian_iff_isSymm}, $G$ is Hermitian over
@@ -262,6 +266,7 @@ $Q^{3/2}$.
 \end{proof}
 
 \begin{definition}[Geometric \(L^p\) sizes]\label{st:fm035-1:lp-size}
+Use the manifold convention of Definition~\ref{st:coarea:conventions}(C1).
 Let $(M,g)$ be a smooth Riemannian manifold. Let $\mu_g$ be the
 completion of the volume measure of Proposition~\ref{sc:coarea:volume}.
 Let $U\subset M$ be $\mu_g$-measurable and $p\in[1,\infty]$. Let
@@ -1098,26 +1103,30 @@ $u\in L^2(\mathbb R^3;E)$ with weak $Du\in L^2$
 belongs to $L^6$ and obeys
 $\|u\|_6\le S_3\|Du\|_2$.
 \end{lemma}
-\uses{Definition~\ref{st:fourier:conventions} (cutoffs and mollifiers);
+\uses{Definition~\ref{st:fourier:conventions} and
+Remark~\ref{st:fourier:cutoff-choices} (cutoff and radius-one mollifier);
 Lemma~\ref{sc:fourier:density} (smoothing, weak product and convolution
 rules); Theorem~\ref{sc:fourier:sobolev-three}(a) (test-function Sobolev).}
 \begin{proof}
 Take dimension $d=3$, the given real value space $E$, and the
-default $\chi_m$ of Definition~\ref{st:fourier:conventions}(6).
+default $\chi_m$ of Definition~\ref{st:fourier:conventions}(6)
+for integers $m\ge1$. Since $P_0$ is nonempty, $u$ is locally
+integrable by H\"older on compact sets at any $p\in P_0$,
+directly if $p=1$. At each finite exponent the cutoff error satisfies
 $\|(\chi_m-1)F\|_p^p\le\int_{|x|>m}|F|^p\,dx\to0$ for every
-$F\in L^p$, $p<\infty$. The weak product rule of
+$F\in L^p$. If $P_1$ is nonempty, the same local integrability
+argument applies to $Du$, so the weak product rule of
 Lemma~\ref{sc:fourier:density}(e) gives
 $D(\chi_m u)=\chi_m Du+uD\chi_m$, and
 $\|uD\chi_m\|_p\le m^{-1}\|D\chi\|_\infty\|u\|_p$ for $p\in P_1$.
-Use $(\rho_\mathrm{m},2)$, where $\rho_\mathrm{m}$ is the
-volume-normalized smooth bump at zero of inner radius one
-and outer radius two from
-\linebreak[4]\mathlib{Mathlib.Analysis.Calculus.BumpFunction.Normed}.
+
+Fix one mollifier $(\rho,1)$ from
+Remark~\ref{st:fourier:cutoff-choices} for all the exponents.
 For each fixed $m$ the class $\chi_mu$ is locally integrable and
 has essential support in $\overline B_{2m}$. For $\delta>0$,
 Lemma~\ref{sc:fourier:density}(c) gives a smooth representative
-of $\rho_{\mathrm{m},\delta}*(\chi_mu)$ supported in
-$\overline B_{2m+2\delta}$, with convergence in every
+of $\rho_\delta*(\chi_mu)$ supported in
+$\overline B_{2m+\delta}$, with convergence in every
 $L^p$ for $p\in P_0$ as $\delta\downarrow0$. When $P_1$ is nonempty,
 $\chi_mu$ and its product-rule gradient are locally integrable.
 Use part (d) on the whole space, where the distance to the
@@ -1463,9 +1472,15 @@ time derivative of a curve in the corresponding space.
 \uses{Lemmas~\ref{st:xb-009:holder}(a), \ref{st:fm013-1:interpolation},
 \ref{st:xb-038:bilinear-curves}; Definition~\ref{st:hilbert-a:Cr}.}
 \begin{proof}
-The composition with continuous $M$ is strongly measurable, and
-changing either input on a null set only changes the result on their
-union. H\"older for $|f|$ and $|g|$ bounds its norm by
+Take strongly measurable versions of the two inputs by
+\mathlib{MeasureTheory.AEStronglyMeasurable.stronglyMeasurable_mk}
+and \mathlib{MeasureTheory.AEStronglyMeasurable.ae_eq_mk}.
+Pair their simple approximants at each index and compose with
+$M$. These are simple functions converging pointwise to the
+product, since the finite ranges give a finite product range
+and $M$ is continuous. Any other representatives give the
+same product off the union of two null sets.
+H\"older for $|f|$ and $|g|$ bounds its norm by
 $K\|f\|_p\|g\|_q$. The continuous time assertion follows by expanding
 $M(f_t,g_t)-M(f_s,g_s)=M(f_t-f_s,g_t)+M(f_s,g_t-g_s)$
 and using boundedness near $s$. For $C^1$ use
@@ -1509,7 +1524,8 @@ $DF$ and $dF$ when the first weak derivatives exist, and for fixed-rank
 spatial tensor arrays using a factor $2^{1/2}$ per slot before
 measure comparison.
 \end{lemma}
-\uses{Lemma~\ref{st:fd038-1:coordinate-expression} (coefficient bounds);
+\uses{Lemmas~\ref{st:fd038-1:coordinate-expression} (coefficient bounds)
+and \ref{st:fm010-1:det-derivative} (differentiation along a line);
 Definitions~\ref{st:elliptic:conventions}(1) and
 \ref{st:coulomb-restart:setting} (array and leaf norms).}
 \begin{proof}
@@ -1518,17 +1534,12 @@ $g^{-1}-I=-g^{-1}(g-I)$ gives the first estimate in Frobenius norm
 by applying the operator bound to each column.
 Differentiate $g^{-1}g=I$ entrywise by \mathlib{fderiv_mul} on real
 scalar entries and multiply on the right by $g^{-1}$.
-Along a coordinate or time line $G(s)$, write
-$G(s+h)=G(s)(I+hM_h)$ where
-$M_h=G(s)^{-1}(G(s+h)-G(s))/h$ tends to $G(s)^{-1}G'(s)$.
-The identity \mathlib{Matrix.det_one_add_smul} for real matrices gives
-$\det(I+hM_h)=1+h\operatorname{tr}M_h+h^2Q(h,M_h)$, where $Q$ is
-polynomial in $h,M_h$ by the determinant polynomial in its statement.
-Because $M_h$ converges, $hQ(h,M_h)\to0$.
-Use \mathlib{Matrix.det_mul} for the factorization of $G(s+h)$
-and multiply by $\det G(s)$
-and use \mathlib{HasDerivAt.sqrt} at $\det G(s)>0$ for the formula
-for $\partial\rho$. At an endpoint the coordinate identities extend
+On any open coordinate or time segment the matrix is smooth
+and invertible. Lemma~\ref{st:fm010-1:det-derivative} gives
+$\partial\det g=(\det g)\operatorname{tr}(g^{-1}\partial g)$.
+Apply \mathlib{HasDerivAt.sqrt} at $\det g>0$ and use
+$\det g=\rho^2$ to obtain the formula for $\partial\rho$.
+At an endpoint the coordinate identities extend
 from the interior by continuity up to the boundary.
 Use $b^a=D_c g^{ca}+\rho^{-1}g^{ca}D_c\rho$ and the positive lower
 bound on $\rho$ of Lemma~\ref{st:fd038-1:coordinate-expression}.
@@ -1792,7 +1803,10 @@ Lemmas~\ref{st:fm038-1:density}, \ref{st:fd038-2:products}
 and~\ref{st:fm005-1:classical-weak} (Sobolev, products and tests).}
 \begin{proof}
 The corollary gives the tested divergence and
-$\|\Gamma_*\|_{H^1}+\|Df_0\|_2+\|Df_0\|_6\le C_f^0\eta$.
+$\|\Gamma_*\|_2+\|D\Gamma_*\|_2+\|Df_0\|_2+\|Df_0\|_6
+\le C_f^0\eta$ with the differential stacked in one array.
+Summing the three separate derivative norms instead costs at
+most a factor $\sqrt3$ by Cauchy--Schwarz.
 Since $\eta\le1/2$ the orthonormal columns have Euclidean
 length at most $\sqrt2$ by the metric band $I/2\le g\le2I$.
 The $H^1$ Sobolev bound applies to $\Gamma_*,k$, giving
@@ -1844,8 +1858,13 @@ Multiplying the resulting derivative by $e_i^b$ gives
 \[
  e_i(e_jv)=e_i^b e_j^cD_bD_cv+e_i^b(D_b e_j^c)D_cv .
 \]
-Frame comparison bounds the coefficients in both terms,
-and the product lemma yields the displayed $L^p$ estimate.
+Apply the bound $\|E^{\mathsf T}\|_{\rm op}\le\sqrt2$ to
+each derivative slot in the first array and the outer slot of
+the second. The contraction on $c$ costs at most $|De||Dv|$
+by Cauchy--Schwarz and summation over the free slots, including
+the array label. Thus $|ddv|\le2|D^2v|+\sqrt2|De||Dv|$,
+and the product lemma gives the asserted estimate independently
+of the array dimension.
 For the second assertion use the weak product rule for $w$
 and $n^{-1}$. The formula is
 $D(n^{-1}w)=n^{-1}Dw-n^{-2}(Dn)w$, so the bound follows
@@ -2229,9 +2248,14 @@ $C=7L+2C_t M_1+C_B M_2$ suffices, since $1+2+2\sqrt2\le7$.
 
 \section{Strategy of the proof}\label{KRS:sec:strategyoftheproof}
 
-This section states the classical local existence theorem, the bootstrap assumptions of the small-data argument, the propositions that improve them, and an abstract continuity theorem whose hypotheses besides the improvement (initialization, continuity of the bootstrap quantities in time, continuation of the solution) are listed explicitly. It then derives from the continuity theorem the existence of an $\epsilon$-small development over $[0,1]$.
+We define the small Coulomb slab and its bootstrap quantities,
+then derive the metric and lapse bounds and identify the common
+spaces for the wave data on all closed subintervals.
+The reference argument in Section~\ref{repair:low-reference:section}
+uses the fixed signed levels. It specifies which quantities are
+assumed on each prefix and which are obtained as estimates.
 
-\subsection{Classical local existence}
+\subsection{The form domain and the small Coulomb slab}
 
 \begin{lemma}[Closed gradient forms for smooth metric bundles]
 \label{st:fm039-1:closed-gradient-form}
@@ -2246,23 +2270,36 @@ nonnegative and densely defined. Its operator in
 Theorem~\ref{sc:heat:resolvent} acts on every compact smooth
 section as minus the trace of the connection Hessian.
 \end{lemma}
-\uses{Lemma~\ref{st:geometry:global-parts} (compact divergence);
+\uses{Lemmas~\ref{st:fd006-1:chart-volume},
+\ref{st:fd006-1:measurable-frame} (volume and real Hilbert spaces),
+\ref{st:fourier:test-separation} (local tests),
+Remark~\ref{st:operator-a:background}(B2) (orthogonal decomposition),
+Lemma~\ref{st:geometry:global-parts} (compact divergence);
 Definition~\ref{st:heat-a:closed-form} and
 Theorem~\ref{sc:heat:resolvent} (form and operator).}
 \begin{proof}
-The same density argument works for $P$ and for $T^*X\otimes P$.
-In either case take the closure of compact smooth sections in
-$L^2$. If $W$ is orthogonal to that closure, use a smooth local
-orthonormal frame on a coordinate patch and test against one
-basis section times a compact scalar test, extending by zero.
-Each component of $W$ multiplied by the positive chart volume
-density is locally integrable by Cauchy--Schwarz and pairs to zero
-against all compact smooth tests. For the real and imaginary parts
-apply the local test-separation theorem.\hfil\break
-\mathlib{IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero}. The conclusion $W=0$ holds a.e.\
-by a countable chart cover. The orthogonal projection onto the
-closed subspace therefore has zero complementary range, using
-\mathlib{Submodule.orthogonalProjectionOnto}.
+For $P$ and $T^*X\otimes P$ use the underlying real bundle with
+metric the real part of its Hermitian metric. The volume is
+$\sigma$-finite by the chart volume lemma. On Borel sections
+modulo a.e.\ equality, Lemma~\ref{st:fd006-1:measurable-frame}
+gives completeness for the resulting $L^2$ norm. This is also
+the norm for the integral of the Hermitian pairing, which is
+absolutely convergent by Cauchy--Schwarz. Thus each space is
+complex Hilbert with pairing linear in the first slot.
+
+In either space take the closure of compact smooth sections
+as a real subspace. If $W$ is real orthogonal to this closure,
+use the smooth local real orthonormal frames constructed in
+the measurable frame lemma on a countable trivializing chart
+cover. Test against each basis section times a real compact
+smooth coordinate test, extending by zero. The corresponding
+real component of $W$ times the positive volume density is
+locally integrable by Cauchy--Schwarz and finiteness of volume
+on compact sets. Its pairings vanish, so local test separation
+and equivalence of the chart null sets give zero a.e.
+The countable cover gives $W=0$ a.e.\ globally. By the real
+orthogonal decomposition the closure is the whole space.
+This proves density also for the complex norm.
 
 For smooth $F\in C^\infty(X;P)$ and
 $Z\in C^\infty(X;T^*X\otimes P)$ with at least one compactly
@@ -2619,7 +2656,7 @@ fails to be an almost-everywhere upper bound. This proves the
 asserted measurability with the unweighted slice measures.
 \end{proof}
 
-\subsection{ Weakly regular  null  hypersurfaces}
+\subsection{Weakly regular null hypersurfaces}
 
 \begin{definition}[Weakly regular null hypersurfaces]\label{st:strategyoftheproof:weakly-regular}
 Let $t_0<t_1$ be real and $(\mathcal M,\mathbf g,[t_0,t_1],t)$
@@ -2846,6 +2883,9 @@ $0<a\le s$, and their signed sublevels
  \Omega_{0,a}(\sigma,\omega,v)
  =\{0\le t\le a,\ -\sigma u_\sigma(\cdot,\omega)\le-\sigma v\}.
 \]
+On a nonempty lateral face the defining function has outward
+differential $-\sigma\,du_\sigma=-|\nabla u_\sigma|\ell^\flat$.
+In particular the sign of the inequality depends on the phase.
 For (B9) and (B10) use the following scalar realization.
 The array $Z=(Z^a)_{a=1}^N$ is formed in the given frame,
 including each independent lowered pair once in each factor.
@@ -2865,8 +2905,18 @@ gradient norm. Use
  \|Z\|_{2,*,s}
  =\left(\int_{(0,s)}\|Z(t)\|_{*,t}^2\,dt\right)^{1/2}
 \]
-for the extended Borel norm function, assigning $+\infty$ if
-measurability fails. This time integral uses Lebesgue measure.
+for the extended Borel norm function. Indeed, identify the
+compact smooth tests at all times by the normal product. For
+each fixed test the pairing and its gradient norm are continuous
+in time by uniform continuity of the integrands on the product
+of the compact time interval and the test support, of finite
+initial volume. The supremum is unchanged if $\|d\Psi\|_{2,t}<1$
+is used, by multiplying each admissible test by numbers in
+$(0,1)$ tending to one. Thus for $c\ge0$ the strict superlevel
+at $c$ is the union over fixed tests of the open sets where
+this strict norm condition holds and the absolute pairing exceeds
+$c$. This proves lower semicontinuity even for an infinite
+supremum. The time integral uses Lebesgue measure.
 On restriction the frame, metric, test class and pairing
 at each retained time are unchanged. At zero set the integrated
 norm to zero. No leafwise spectral operator is needed in these
@@ -2982,7 +3032,8 @@ The \emph{bootstrap assumptions hold on $[0,T^*]$ with constant $M$} if $\Phi_j(
 (slabs, lowered boosts, measures and geometric null family).
 Definitions~\ref{st:global-maximal:slab} and
 \ref{st:coarea:temporal-slab} (translated Cauchy test and real clock),
-Lemmas~\ref{st:fm021-2:level-coordinate} (phase charts),
+Lemmas~\ref{st:fd006-1:chart-volume} (compact finiteness),
+\ref{st:fm021-2:level-coordinate} (phase charts),
 \ref{st:finite-P1:cauchy-restriction} (windows),
 and~\ref{st:fb156-1:face-measure} (face measure).}
 
@@ -3479,7 +3530,7 @@ which is strictly greater than $1/4$ if $d_*<(\log 2)/3$.
 Let $0<S\le1$ and let a smooth maximal vacuum slab with positive
 lapse have a smooth normal product $[0,S]\times\mathbb R^3$.
 Let $g(t)$ denote the pulled-back leaf metric and let
-$Q\ge1$ be real with $Q^{-1}e\le g(t)\le Qe$ on every cap,
+$Q\ge1$ be real with $Q^{-1}e\le g(t)\le Qe$ for every $t\in[0,S]$,
 where $e$ is the Euclidean metric in the labels.
 Let $(e_0=T,e_1,e_2,e_3)$ be a smooth adapted orthonormal frame. Put
 $A=((A_i)_{\alpha\beta})_{1\le i\le3,\,0\le\alpha<\beta\le3}$,
@@ -4950,6 +5001,17 @@ including when $s=b$.
 
 For an orthonormal frame adapted to a maximal foliation, this section fixes one convention for the connection matrices and derives from it, as exact identities, the frame brackets, the Cartan and Yang--Mills equations, the scalarized wave equations for the connection, the elliptic equations for $A_0$ and for $TA_0$, and the commutator formulas used later.
 
+There are two ambient tensors associated with the second form.
+In the next definition the formula on unrestricted vectors gives
+$k(T,Y)=-\mathbf g(a,Y)$ and $k(X,T)=0$. Whenever an estimate
+instead specifies extension by zero in each normal slot, the
+tensor to differentiate is
+\[
+ k^\perp(X,Y)=k(X,Y)-\mathbf g(T,X)\mathbf g(a,Y).
+\]
+Indeed $k^\perp(T,Y)=k^\perp(X,T)=0$ since $\mathbf g(T,T)=-1$
+and $a\perp T$. The two tensors agree on leaf arguments.
+
 \subsection{Matrices, frame brackets, and curvature}
 \label{repair:connection:definitions}
 
@@ -5326,6 +5388,26 @@ Apply (a) to the boost entries and lower the temporal row
 by multiplying by $-1$ to obtain \eqref{repair:connection:boost}
 and its lowered version.
 
+For clarity, these two conventions give the following block
+matrices for any $X=x^0T+Y$ with $Y$ spatial. Put
+$z_j=x^0a_j-k(Y,e_j)$, let $z$ be this column, and write
+$R=((A_X)^i{}_j)_{1\le i,j\le3}$. By linearity in $X$ and (a),
+\[
+ ((A_X)^\alpha{}_\beta)=
+ \begin{pmatrix}0&z^{\mathsf T}\\ z&R\end{pmatrix},
+ \qquad
+ ((A_X)_{\alpha\beta})=
+ \begin{pmatrix}0&-z^{\mathsf T}\\ z&R\end{pmatrix},
+ \qquad R^{\mathsf T}=-R .
+\]
+Thus the squared sum of the full mixed entries equals that of
+the full lowered entries and is twice the squared sum of the
+six strictly upper triangular lowered entries. Indeed the
+diagonal is zero and each off-diagonal square occurs twice.
+For a smooth field $X$ the same factor holds after any common string of scalar
+directional derivatives of the entries, since the row signs
+and the transposition relations are constant.
+
 (d) Work on the boundaryless interior with the smooth metric
 and its Levi-Civita connection. Compatibility gives
 $\mathbf g(a,T)=\tfrac12T\mathbf g(T,T)=0$. Use $X=e_i$
@@ -5598,7 +5680,7 @@ $\mathcal D^\mu W_{\mu\nu}$.
 \uses{Definitions~\ref{st:connection:setting} and~\ref{st:connection:connection}
 (frame pairing, matrix commutator and external trace);
 \mathlib{Matrix.mul_apply} (finite matrix products);
-\mathlib{Mathlib.Analysis.Calculus.ContDiff.Operations}
+\mathlib{ContDiffAt.add}, \mathlib{ContDiffAt.mul} and \mathlib{ContDiffAt.sub}
 (smooth scalar sums, products and differences).}
 \begin{proof}[Well-definedness]
 Bilinearity and $UV-VU=-(VU-UV)$ make $W$ alternating in its
@@ -5989,8 +6071,8 @@ derivatives) and~\ref{st:connection:connection} (component families);
 \eqref{repair:connection:boost} (signed spatial entries);
 \mathlib{Subalgebra} (pointwise coefficient algebra);
 \mathlib{RingHom.toAlgebra} (scalar action via the inclusion);
-\mathlib{Mathlib.Algebra.GroupWithZero.Basic} (integer powers at nonzero reals);
-\mathlib{Mathlib.Analysis.Calculus.ContDiff.Operations}
+\mathlib{zpow_add'} (integer powers at nonzero reals);
+\mathlib{ContDiffAt.add}, \mathlib{ContDiffAt.mul} and \mathlib{ContDiffAt.inv}
 (smooth scalar sums, products and reciprocals);
 \mathlib{Finsupp.mem_span_iff_linearCombination} and
 \mathlib{Finsupp.linearCombination_apply} (finite representations).}
@@ -5999,8 +6081,9 @@ The carrier of $\mathfrak R$ contains all constant functions by
 taking $N=0$. Pad by zero to the larger exponent bound to add two
 expressions. For a product of expressions with bounds $N,M$, the
 coefficient of $n^r$ is $\sum_{p+q=r}c_p d_q$ with $p,q$ in their
-respective finite ranges. The exponent bound is $N+M$. This uses the integer
-power law at the positive real $n(x)$ for every $x$.
+respective finite ranges. The exponent bound is $N+M$.
+At each $x$, the first alternative $n(x)\ne0$ in \mathlib{zpow_add'}
+gives $n(x)^p n(x)^q=n(x)^{p+q}$ for all integers $p,q$.
 Negation negates all coefficients. These operations give the
 pointwise real subalgebra. The reciprocal is smooth by
 \mathlib{ContDiffAt.inv}, since $n$ is smooth and $n(x)>0$.
@@ -6055,8 +6138,9 @@ $\langle\mathcal E\mathcal G\rangle_K$. When $I=J=L$ the same
 holds for $[M,N]=MN-NM$.
 \end{lemma}
 \uses{Definition~\ref{st:connection:classes} (coefficient algebras and spans);
-\mathlib{Mathlib.Algebra.Module.Submodule.Defs} (submodule closure);
-\mathlib{Mathlib.LinearAlgebra.Span.Defs} (span inclusion);
+\mathlib{Submodule.zero_mem}, \mathlib{Submodule.add_mem} and
+\mathlib{Submodule.smul_mem} (submodule closure);
+\mathlib{Submodule.span_mono} and \mathlib{Submodule.span_le} (span inclusion);
 \mathlib{Submodule.mul_mem_mul} and \mathlib{Submodule.span_mul_span}
 (product spans);
 \mathlib{Matrix.mul_apply} (finite matrix sums).}
@@ -7802,9 +7886,13 @@ The reciprocal of a finite positive exponent is its usual
 reciprocal in the extended nonnegative reals, and the reciprocal
 of $\infty$ is zero, so the equation holds there also at the
 endpoints. Take the uncurried map to be $B$ and the nonnegative
-constant to be $1$. Continuity is a hypothesis, and the
-pointwise norm bound supplies the required a.e.\ bound on the
-nonnegative norms. Thus \mathlib{MeasureTheory.MemLp.of_bilin}
+constant to be $1$. The pair of representatives is a.e.\
+strongly measurable by
+\mathlib{MeasureTheory.AEStronglyMeasurable.prodMk}, and its
+composition with the continuous $B$ has this property by
+\mathlib{Continuous.comp_aestronglyMeasurable}. The pointwise
+bound gives the corresponding a.e.\ inequality on nonnegative
+norms. Thus \mathlib{MeasureTheory.MemLp.of_bilin}
 gives membership of $B(u,v)$ in $L^p(G)$. With these same
 continuity and a.e.\ bound hypotheses and the two a.e.\ strong
 measurability hypotheses,
@@ -8073,22 +8161,15 @@ and $\rho=\sqrt{\det g}$,
 \]
 Here $|G|$ is the square-sum entry norm.
 \end{lemma}
-\uses{\mathlib{Mathlib.Analysis.Matrix.Spectrum}
-(real symmetric specialization of the eigenvector and determinant
-identities).}
+\uses{Lemma~\ref{st:fm035-1:determinant-comparison} (volume density),
+\mathlib{Finset.sum_mul_sq_le_sq_mul_sq} (Cauchy--Schwarz).}
 \begin{proof}
-Over the reals the transpose is the conjugate transpose.
-Apply the orthonormal eigenbasis and its matrix-vector identity
-in the cited module to the real Hermitian matrix $g$ on the finite
-index set $\{1,2,3\}$. If $v_i$ is a unit basis vector with
-$gv_i=\kappa_i v_i$, then $v_i^{\mathsf T}gv_i=\kappa_i$
-and the hypothesis gives $\lambda^{-1}\le\kappa_i\le\lambda$.
-The determinant product in the same module gives
-$\lambda^{-3}\le\prod_i\kappa_i=\det g\le\lambda^3$.
-Take square roots. The inverse satisfies $Gv_i=\kappa_i^{-1}v_i$,
-so in this basis $|Gv|^2=\sum_i\kappa_i^{-2}|v_i^{\mathsf T}v|^2
-\le\lambda^2|v|^2$. Apply this to each of the three coordinate
-unit vectors and sum the column square norms of $G$.
+The determinant comparison at $Q=\lambda$ gives both bounds
+for $\rho$, with positive lower bound, so $g$ is invertible.
+For each coordinate unit vector $e_i$ use $v=Ge_i$.
+Then $\lambda^{-1}|v|^2\le v^{\mathsf T}gv=v^{\mathsf T}e_i
+\le |v|$ by Cauchy--Schwarz. Hence $|Ge_i|\le\lambda$.
+Summing the three squared column bounds gives the assertion.
 \end{proof}
 
 \begin{lemma}[Laplacian and fixed volume in the normal coordinates]
@@ -8290,17 +8371,13 @@ Let $\lambda\ge1$ and $0<c\le1$ and assume:
 \begin{enumerate}
 \item $\lambda^{-1}\delta\le g\le\lambda\delta$ as quadratic forms
 and $c\le n\le1$. The arrays $g,g^{-1},n,n^{-1},E$ and their first
-coordinate time derivatives belong to $C(I;L^\infty)$. Moreover
-\[
- \lim_{R\to\infty}\sup_{t\in I}
- \bigl(\|g(t)-\delta\|_{L^\infty(|x|>R)}
-             +\|Dg(t)\|_{L^3(|x|>R)}\bigr)=0 .
-\]
-\item $Dg,DE,A,a,\partial_t A,\partial_t a$ belong to $C(I;H^m)$
-for every integer $m\ge0$, and $\partial_t^2 A\in C(I;L^2)$.
+coordinate time derivatives belong to $C(I;L^\infty)$.
+For each $t\in I$ require
+$\lim_{R\to\infty}\|g(t)-\delta\|_{L^\infty(|x|>R)}=0$.
+\item $Dg,DE,A,a,\partial_t A,\partial_t a$ belong to $C(I;H^2)$
+and $\partial_t^2 A\in C(I;L^2)$.
 \item $A_0,\partial_t A_0\in C(I;L^6)$,
-$DA_0,D\partial_t A_0\in C(I;H^m)$ for every integer $m\ge0$,
-and $Dn\in C(I;L^3)$.
+$DA_0,D\partial_t A_0\in C(I;H^2)$.
 \end{enumerate}
 Writing $ddZ=(e_i e_j Z)_{i,j}$ for an array of scalar entries,
 the conclusions are
@@ -8316,14 +8393,12 @@ corresponding spaces for the fixed measure
 $d\mu=\sqrt{\det g(t_0,x)}\,dx$, which represents the volume of
 every leaf in the product coordinates.
 
-For every $\lambda,c$ as above, $B\ge1$ and
-$\tau:[1,\infty)\to[0,\infty)$ with $\tau(R)\to0$, there is
-$M=M(\lambda,c,B,\tau)$ with the following property. For any of
-the data above whose input norm suprema in (1)--(3), with
-$m\le2$, are at most $B$, and for which $\tau(R)$ majorizes
-the sum of the two tail norms in (1) at every $t\in I$ and
-$R\ge1$, the sum of the seven individual output norm suprema
-is at most $M$ for each of $dx$ and $d\mu$.
+For every $\lambda,c$ as above and $B\ge1$ there is
+$M=M(\lambda,c,B)$ with the following property. Whenever the
+input norm suprema in (1)--(3) are at most $B$,
+the sum of the seven individual output norm suprema is at most
+$M$ for each of $dx$ and $d\mu$. No rate of convergence at
+infinity enters $M$.
 \end{proposition}
 \uses{Definition~\ref{st:fd040-2:normal-product} (time convention),
 Remark~\ref{st:connection:temporal-norms:background}(1)--(3) (norms),
@@ -8352,7 +8427,7 @@ Lemmas~\ref{st:fm005-1:classical-weak} and
 \mathlib{IsCompact.exists_isMaxOn} (input bounds).}
 \begin{proof}
 Assume $I$ nonempty. Use a common finite bound $B\ge1$ for the
-input norm suprema through $m=2$, available by compactness when
+input norm suprema, available by compactness when
 only continuity is requested. Write $L^p_I=C(I;L^p(dx))$.
 In what follows every such inclusion carries a bound depending
 only on $\lambda,c,B$ and the fixed numerical constants.
@@ -8521,15 +8596,16 @@ Use $du=E Du$, $Tu=n^{-1}w$ and
 \]
 Besides bounded coefficients and the established paths, the last
 products use $DE\in L^6_I$ with $Du\in L^2_I$, and
-$Dn\in L^3_I$ with $w\in L^{42/13}_I$.
+$Dn\in L^3_I$ from step 2 with $w\in L^{42/13}_I$.
 These give $1/6+1/2=2/3$ and $1/3+13/42=9/14$, respectively, for the
 reciprocal output exponents. This proves all seven assertions
 for $dx$. The density lemma transfers them to $\rho(t_0,\cdot)dx$
 with factor at most $\lambda^{3/2}$ and equality of essential
 suprema. Multiplying the sum of the seven bounds by this factor
 gives the claimed $M$. The increment estimates are used for continuity alone.
-The tail assumption only entered to justify the compact truncations, so the bound is uniform even
-in the rate $\tau$.
+The compact truncations use only the limit at infinity on
+the individual leaf. The Sobolev bound for them is independent
+of the size of their supports.
 \end{proof}
 
 \section{The sign of the curvature source in the wave equation}
@@ -8580,7 +8656,7 @@ raised tensor by
  \Omega_{ab}{}^d{}_c=g^{de}R_{abec},\qquad
  \widehat R_{abc}{}^d=g^{de}R_{abce}.
 \]
-\item For $k\in\mathbb N$ and a smooth covariant $k$-tensor field $U$
+\item For $k\in\mathbb N_0$ and a smooth covariant $k$-tensor field $U$
 on $O$, take $DU$ with its new derivative slot first, and
 $D^2U=D(DU)$, as in Definition~\ref{st:geometry:tensor-derivative}.
 Put $D_aU=(DU)(e_a,\cdot)$, $D^aU=g^{ae}D_eU$, and define the
@@ -8766,9 +8842,9 @@ Definition~\ref{st:curvature-sign:conventions}. On $O$,
  \Omega_{ab}{}^d{}_c=-\widehat R_{abc}{}^d .
  \label{repair:curvature-sign:raising}
 \end{equation}
-For every $k\in\mathbb N$ and every smooth covariant $k$-tensor
+For every $k\in\mathbb N_0$ and every smooth covariant $k$-tensor
 field $U$ on $O$, including $U=D^jR$ of rank $j+4$ for
-$j\in\mathbb N$, the components at each $x\in O$ satisfy
+$j\in\mathbb N_0$, the components at each $x\in O$ satisfy
 \[
  ([D_a,D_b]U)_{c_1\dots c_k}=
  \sum_{s=1}^k \widehat R_{abc_s}{}^d\,
@@ -8954,7 +9030,8 @@ with $\eta\le\eta_0$, $g,g^{-1}\in C_b^m$ and $Dg\in H^m(dx)$
 for every integer $m\ge0$. For $E=g^{-1/2}$ put
 $\phi=\Phi_{C_{S,i},1}(g,E)$ by
 Definition~\ref{st:x3-043:leaf-logarithm} and $O=\exp\phi$.
-The columns $f_0=EO$ are a smooth orthonormal frame,
+The columns $f_0=EO$ are a smooth orthonormal frame with
+positive determinant in the given chart,
 $O(x)\to I$ as $|x|\to\infty$ and $D f_0\in H^m(dx)$ for
 every $m$, with bounded $f_0$. Its classical rotational one-form
 $A_{ab}(Y)=g(\nabla_Y(f_0)_b,(f_0)_a)$ has zero covariant trace
@@ -8982,6 +9059,7 @@ Lemmas~\ref{st:fm043-1:coordinate-divergence} and
 \ref{st:fm042-1:metric-comparison}, \ref{st:fm038-1:density} and
 \ref{st:fd038-2:products} (coordinates and products),
 \ref{st:fm005-1:classical-weak} (classical derivatives),
+\ref{st:fm010-3:gram} and \mathlib{Matrix.det_mul} (orientation),
 Theorem~\ref{sc:geometry:levi-civita} (connection).}
 \begin{proof}
 Use a fixed $C_E$ satisfying the full canonical lemma.
@@ -8994,6 +9072,10 @@ $\|\Gamma\|_{H^1_{\rm ext}(g)}\le\gamma=C_E\eta\le\gamma_0
 \le\eta_1$. The intrinsic theorem at this $\gamma$ gives
 $O\to I$ and
 $\|\phi\|_{X_g}+\|A\|_{H^1_{\rm ext}(g)}\le C_1\gamma$.
+The matrix $E$ is symmetric positive definite, so its
+determinant is positive by Lemma~\ref{st:fm010-3:gram}.
+As $\det O=1$, the ordered columns of $f_0$ have this same
+orientation, independently of $k$.
 The fixed point is exactly that of
 Definition~\ref{st:x3-043:leaf-logarithm}, since the map and
 the uniqueness ball are identical at $\gamma$ and at the
@@ -10746,7 +10828,11 @@ norm. These give all the $L^p$ bounds.
 
 \begin{lemma}[One smooth flux in coordinate and intrinsic norms]
 \label{st:coulomb-restart:remainder}
-For each $C_S\ge1$ there is $C_B'\ge1$ such that the following holds
+For each $C_S\ge1$ put
+\[
+ L=2\big(4C_S^{3/2}+(1+C_S)^2\big),\qquad C_B'=1+Le^L.
+\]
+The following holds
 on every leaf of every window in Definition~\ref{st:fm043-1:window-data}
 at this $C_S$, including singletons. Write $V=\mathfrak{so}(3)$,
 $X=X_g(V)$, $\mathcal H=H^1_{\rm ext}(g;V)$, as in
@@ -10874,9 +10960,8 @@ This proves both uniform inequalities.
 
 \begin{definition}[Constants for normalized Coulomb gauges]
 \label{st:x3-043:gauge-constants}
-For every real $C_S\ge1$, choose $C_B'(C_S)$ by classical choice
-from Lemma~\ref{st:coulomb-restart:remainder}, with its uniform
-specification over all the slices in that lemma. For $K\ge1$,
+For every real $C_S\ge1$, use the explicit $C_B'(C_S)$ of
+Lemma~\ref{st:coulomb-restart:remainder} on every slice. For $K\ge1$,
 use $C_R=C_R(C_S,K)$ from
 Proposition~\ref{st:coulomb-restart:inverse-prop} and
 $C_\infty=C_\infty(C_S)$ from
@@ -11213,38 +11298,22 @@ at exponent $s$. In particular, if $r=1$ and $f,g$ are
 nonnegative real functions, their product is integrable and
 $\int fg\,d\mu\le\|f\|_{L^p(\mu)}\|g\|_{L^q(\mu)}$.
 \end{lemma}
-\uses{The mathlib declarations in the proof (extended H\"older
-and conversion to real norms).}
+\uses{Lemma~\ref{st:xb-007:holder} (dominated products)
+and the declarations in the proof (measurability and integrals).}
 \begin{proof}
 Put $h(x)=b(f(x),g(x))$. The pair $(f,g)$ is a.e.\ strongly
 measurable by\newline
 \mathlib{MeasureTheory.AEStronglyMeasurable.prodMk}.
 Composition with the continuous $b$ preserves that property by\newline
-\mathlib{Continuous.comp_aestronglyMeasurable}. Regard
-$p,q,r$ as finite extended exponents. The reciprocal identity
-is the field of \mathlib{ENNReal.HolderTriple} since the three
-exponents are positive and finite. The assumed norm inequality
-passes to nonnegative norms, since $c$ and all the norms are
-nonnegative real numbers. Thus
-\[
- \operatorname{eLpNorm}(h,r,\mu)
- \le c\,\operatorname{eLpNorm}(f,p,\mu)
-         \operatorname{eLpNorm}(g,q,\mu)
-\]
-by \mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}.
-The finite-exponent seminorm formula\newline
+\mathlib{Continuous.comp_aestronglyMeasurable}. For $p,q,r$ the exponents are
+positive and finite. The formula
 \mathlib{MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal}
-and the hypotheses make both factors on the right finite.
-The estimate gives finiteness of the left side. Together with
-measurability, this gives $L^p,L^q,L^r$ membership for $f,g,h$.
-For each of those functions,\newline
+therefore turns the input integral assumptions into finite
+extended seminorms. Use the dominated product lemma with the
+given $c$ and the assumed a.e.\ bound on $h$. It gives membership
+and the real norm bound, where
 \mathlib{MeasureTheory.MemLp.eLpNorm_eq_integral_rpow_norm}
-identifies its extended seminorm with the image of its real norm.
-Apply the real conversion to the displayed inequality, using
-\mathlib{ENNReal.ofReal_mul} for multiplication of nonnegative
-reals and \mathlib{ENNReal.toReal_le_of_le_ofReal} for the bound.
-Here \mathlib{ENNReal.toReal_ofReal} recovers the nonnegative
-real norm on the left.
+identifies each norm with the displayed power integral.
 For the final assertion take real multiplication and $c=1$.
 At exponent one the product is integrable by
 \mathlib{MeasureTheory.memLp_one_iff_integrable}, and its
@@ -11262,11 +11331,10 @@ endpoints. It is $P(t,x)u_a(x)$ with $P$ the sum of the identity
 and the ordered iterated integrals of $M$. If $a=b$, take only
 the prescribed value, with $P(a,x)=I$.
 \end{lemma}
-\uses{Lemma~\ref{st:fm007-1:smooth-limits} (spatial derivatives
-of uniformly convergent series, on relatively compact parameter
-balls); \mathlib{intervalIntegral.integral_hasDerivWithinAt_right}
-(derivative of a continuous primitive);
-\mathlib{NormedSpace.exp_series_hasSum_exp'} (factorial majorants).}
+\uses{Lemmas~\ref{st:fm007-1:smooth-limits} (spatial derivatives
+of uniformly convergent series on relatively compact parameter
+balls) and \ref{st:xb-007:interval-calculus} (primitives and
+increments on closed intervals).}
 \begin{proof}
 For $a<b$ define $P_0=I$ and $P_{j+1}(t,x)=\int_a^t
 M(\tau,x)P_j(\tau,x)\,d\tau$. The iterated integral has $j$
@@ -11629,7 +11697,10 @@ The implicit ball theorem for $v-G$ with both linear operators
 the identity and contraction bound $1/2$ now gives a $C^k$
 solution map $M$ near $p_s$, with $M(p_s)=u(s)$.
 The parameter and unknown product carries the sum norm.
-We may return to the equivalent coordinate norm on $X$.
+In particular the bound on $D_vG$ is taken in the intrinsic
+norm at $s$ on both copies of $X$. After constructing the graph
+we may return to the equivalent coordinate norm on $X$, since
+the identity and its inverse are bounded linear.
 
 \emph{Translate the actual coefficients.}
 Use $\tau_z f(x)=f(x+z)$ for $z\in\mathbb R^3$. It commutes
@@ -11664,9 +11735,13 @@ for $\mathcal H$. The time continuity in $\mathcal P$, translation
 isometry and continuity at the fixed $p_s$ imply
 $\tau_z p_t\to p_s$ as $(t,z)\to(s,0)$ in $I\times\mathbb R^3$.
 
-Now $w=\tau_{-z}M(\tau_z p_t)$ is defined near $(s,0)$
-and tends to $u(s)$ in $X$, by isometry and strong continuity
-on the fixed $u(s)$. Translate the weak equation for $M(\tau_z p_t)$
+Now $w=\tau_{-z}M(\tau_z p_t)$ is defined near $(s,0)$.
+In the coordinate norm,
+\[
+ \|w-u(s)\|_X\le \|M(\tau_z p_t)-M(p_s)\|_X+
+                \|\tau_{-z}u(s)-u(s)\|_X\longrightarrow0.
+\]
+Translate the weak equation for $M(\tau_z p_t)$
 back by $-z$. The expression $B$ commutes with simultaneous
 translation by its pointwise formula and the rule for $Dv$.
 Thus $w$ solves the displayed weak equation with $p_t$, and
@@ -11741,7 +11816,9 @@ Definition~\ref{st:coulomb-restart:setting}. Use Frobenius
 matrix norms and the time conventions of the window definition.
 The logarithm itself and the normalized Coulomb frame
 $e=E O$, $O=\exp\phi$, are jointly smooth with local extensions
-at the endpoints. Its classical rotational connection
+at the endpoints. In the fixed spatial labels the determinant of
+$e(t,x)$ has the same sign as that of $E(a,x)$, $a=\min I$.
+Its classical rotational connection
 $A=O^{-1}\Gamma O+O^{-1}dO$ satisfies
 $\operatorname{div}_g A=0$ weakly and
 $\operatorname{tr}_g\nabla A=0$ pointwise on every leaf. If
@@ -11754,12 +11831,15 @@ then $\phi(t_0)=0$.
 and \ref{st:elliptic:conventions}(3) (data, normalization and norms);
 Theorem~\ref{st:coulomb-restart:theorem} (leaf normalization
 and vanishing), Lemmas~\ref{st:fd043-1:window-implicit}
-(translated derivatives), \ref{st:fd007-1:window-representatives}
-(energy representatives), \ref{st:fb042-1:smooth-cap}
+(translated derivatives), \ref{st:fb042-1:smooth-cap}
 (local extensions), \ref{st:fe042-1:window-norms} (sum norms),
-Proposition~\ref{sc:elliptic:X}(1)--(3) (bounded maps),
-Lemma~\ref{st:elliptic:matrix-bounds} (smooth exponential),
-\mathlib{Metric.measure_ball_pos} (pointwise identification).}
+Proposition~\ref{sc:elliptic:X}(1)--(3) (bounded evaluation),
+Lemmas~\ref{st:fm015-1:continuous-partials},
+\ref{st:elliptic:matrix-bounds} and \ref{st:elliptic:exponential}(1)
+(smoothness and rotation),
+Remark~\ref{st:elliptic:background}(B14) (segment increments),
+\mathlib{Matrix.det_apply}, \mathlib{Matrix.det_mul} and
+\mathlib{intermediate_value_uIcc} (orientation).}
 \begin{proof}
 Write $I=[a,b]$. On every leaf, window item (1) supplies
 (S), (K), (E) with $C_S,K,C_A$. Items (2),(3) give the bounded
@@ -11798,13 +11878,26 @@ the square-sum norm tends to zero by the finite list of
 $L^2$ limits. This proves smoothness also in the equivalent sum
 norm by the window norm lemma.
 
-The injection of $X_e$ into the energy space is bounded.
-Apply the energy representative lemma to each real entry of
-$\phi$, with these gradient paths. Its smooth representatives
-agree with the continuous ones on every leaf since open balls
-have positive measure. We obtain joint smoothness in the
-interior with all mixed derivatives continuous through the ends,
-hence smooth local extensions by the cap lemma.
+For each multi-index $\alpha$ and $l\ge0$, let $v_{\alpha,l}$
+be the continuous representative of the $l$th norm time
+derivative of $D_x^\alpha\phi$ in $X_e$. Bounded linear
+inclusion into $C_0$ gives continuity in time in the uniform
+norm, hence joint continuity by the triangle inequality.
+Evaluation gives $\partial_t v_{\alpha,l}=v_{\alpha,l+1}$
+through the ends. For a coordinate direction $i$ we have
+\[
+ v_{\alpha,l}(t,x+he_i)-v_{\alpha,l}(t,x)
+ =\int_0^h v_{\alpha+e_i,l}(t,x+ze_i)\,dz .
+\]
+Indeed at $l=0$ this is the spatial increment formula by the
+implicit lemma. Integration along this segment is bounded
+linear on $C_0$ with norm at most $|h|$, so taking $l$ time
+derivatives proves the identity. Dividing by $h$ and passing
+to zero gives the next spatial partial at every point.
+Thus all ordered partials of $\phi$ on the interior are
+continuous and have the indicated continuous traces. The
+coordinate criterion iterated on these partials gives interior
+smoothness, and the cap lemma gives local smooth extensions.
 The linear skew identities persist by taking the skew projection
 of each extension.
 For both lengths $\exp\phi$ is jointly smooth by smoothness of
@@ -11817,17 +11910,21 @@ applies with the same representative and
 $\|\Gamma(t)\|_{H^1_{\rm ext}}\le\gamma_0\le\eta_1$.
 It supplies the classical rotational connection formula and
 both divergence identities on this leaf.
+Also $\det e(t,x)=\det E(t,x)$ since $\det O=1$.
+At fixed $x$, the latter determinant is continuous in $t$
+by its polynomial formula and nowhere zero by orthonormality.
+The intermediate value theorem between $a$ and $t$ gives the
+sign assertion.
 \end{proof}
 
 \begin{corollary}[Agreement on an actual Fermi overlap]
 \label{st:coulomb-restart:smooth-family:overlap}
-Fix $C_S,K\ge1$ and $C_*>0$. Put $M=1+C_S^{3/2}+C_*$ and
-$S'=1+C_S$. With $\gamma_0=\gamma_0(C_S,K)$ and $r_1=r_1(C_S,K)$
+Fix $C_S,K\ge1$ and $C_*>0$.
+With $\gamma_0=\gamma_0(C_S,K)$ and $r_1=r_1(C_S,K)$
 from Definition~\ref{st:x3-043:gauge-constants}, define
 \[
  \eta_0(C_S,K,C_*)=
- \min\left\{\tfrac12,\frac{\gamma_0}{1+C_*},\tfrac1M,
-                  \frac{r_1}{(4+6(S')^2)M}\right\}>0 .
+ \min\left\{\tfrac12,\frac{\gamma_0}{1+C_*}\right\}>0 .
 \]
 For $C_A\ge1$, take a normal Coulomb window of
 Definition~\ref{st:fm043-1:window-data} with constants $C_S,K,C_A$
@@ -11955,14 +12052,17 @@ in each covector component and H\"older give
  \le (\|F\|_3+\|B\|_3)\|Z\|_6\|dZ\|_2
  \le \tfrac74 C_S^{3/2}r_1\|dZ\|_2^2 .
 \]
-Here $\eta\le\eta_0\le r_1$ and
+Here $\eta\le\eta_0\le\gamma_0\le r_1/(4C_R)\le r_1$ and
 $r_1\le(60C_\infty)^{-1}=(240C_S^{3/2})^{-1}$.
 The coefficient is less than one, hence $dZ=0$ in $L^2$,
 and $Z=0$ in $L^6$. Continuity gives $Z=0$ everywhere by the
 positive chart density.
 
-Thus $EP=e^{\rm old}$ on every overlap leaf. This uses only
-finiteness of the old temporal $L^4$ supremum for normalization.
+Thus $EP=e^{\rm old}$ on every overlap leaf. The bound
+on $\sup_t\|A_0(t)\|_4$ was used only to put $R-I_3$ in $L^6$,
+which excludes a nonidentity constant rotation. In particular
+$U=P$ takes values in $SO(3)$ and the spatial orientation on
+the whole window is the one at $s_0$ by the window theorem.
 The full window supplies smoothness through $s_*$ and equality
 on an initial interval gives all the same within-window jets at
 $s_0$ by continuity, including when $\eta=0$.

@@ -71,18 +71,21 @@ is complete.
 Use the following measure and analysis facts.
 \begin{enumerate}
 \item On any measure space $(X,\mu)$ let $F_n:X\to G$
-($n\in\mathbb N$) and $F:X\to G$, with $G$ a real normed space
-(including the underlying real space of a complex normed space).
+($n\in\mathbb N$) and $F:X\to G$, with $G$ a real Banach space
+(including the underlying real space of a complex Banach space).
 If every $F_n$ is a.e.\ strongly measurable, $b:X\to\mathbb R$
 is integrable, $\|F_n\|\le b$ a.e.\ for each $n$, and $F_n\to F$
-pointwise a.e., then $\int F_n\,d\mu\to\int F\,d\mu$ in $G$.
-Mathlib:
+pointwise a.e., then $F_n,F$ are Bochner integrable and
+$\int F_n\,d\mu\to\int F\,d\mu$ in $G$.
+Use Lemma~\ref{st:xb-004:dominated-integration} for integrability
+and apply
 \par\noindent{\small\mathlib{MeasureTheory.tendsto_integral_of_dominated_convergence}}.
 For $h_n:X\to[0,\infty]$ measurable and pointwise nondecreasing,
 $\int^+\sup_n h_n\,d\mu=\sup_n\int^+ h_n\,d\mu$ by
-\mathlib{MeasureTheory.lintegral_iSup}. The same equality for an
-a.e.\ measurable, pointwise directed family with countable index
-set is \mathlib{MeasureTheory.lintegral_iSup_directed}.
+\mathlib{MeasureTheory.lintegral_iSup}. For a countable family
+of a.e.\ measurable $h_i$, \mathlib{MeasureTheory.lintegral_iSup_directed}
+gives the same equality if for each $i,j$ there is a single $k$
+such that $h_i(x),h_j(x)\le h_k(x)$ for every $x$.
 For a.e.\ measurable $h_n:X\to[0,\infty]$ with no monotonicity,
 $\int^+\liminf_n h_n\,d\mu\le\liminf_n\int^+ h_n\,d\mu$
 by \mathlib{MeasureTheory.lintegral_liminf_le'}.
@@ -305,40 +308,18 @@ real function $\|f(x)\|\|g(x)\|$ is integrable and
 \]
 \end{lemma}
 {\raggedright
-\uses{\mathlib{Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp}
-(two-factor extended norm bound);
-\mathlib{Mathlib.MeasureTheory.Function.LpSeminorm.Defs}
-(finite exponents and essential supremum);
-\mathlib{Continuous.comp_aestronglyMeasurable},
-\mathlib{MeasureTheory.AEStronglyMeasurable.prodMk} (measurability);
-\mathlib{MeasureTheory.memLp_one_iff_integrable} (finite $L^1$ norm);
-\mathlib{MeasureTheory.integral_eq_lintegral_of_nonneg_ae} (real integral).}
+\uses{Lemma~\ref{st:xb-007:holder} (product of norms),
+\mathlib{MeasureTheory.memLp_one_iff_integrable} (finite $L^1$ norm),
+\mathlib{MeasureTheory.eLpNorm_one_eq_lintegral_enorm} and
+\mathlib{MeasureTheory.integral_norm_eq_lintegral_enorm} (real integral).}
 }
 \begin{proof}
-Use $b(v,w)=\|v\|\|w\|$ into $\mathbb R$. This is continuous
-on the product by continuity of the norms and real multiplication.
-For $v=f(x)$ and $w=g(x)$ its norm is $\|v\|\|w\|$, so the
-pointwise hypothesis for the bound holds with constant $1$.
-Apply
-\par\noindent{\small
-\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}}
-\par\noindent
-with $b$, $1$, the two a.e.\ strong measurability hypotheses and
-$\operatorname{HolderTriple}(p,q,1)$, whose reciprocal identity
-is the hypothesis on $p,q$. For the input seminorms, use
-\par\noindent{\small
-\mathlib{MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal}}
-\par\noindent
-for finite exponents (each is nonzero) and
-\mathlib{MeasureTheory.eLpNorm_exponent_top} for the infinite
-exponent. The resulting bound is finite. The pair $(f,g)$ is
-a.e.\ strongly measurable by the product rule for this property.
-Composing with $b$ gives a.e.\ strong measurability of the output.
-The finite bound and this measurability give membership in $L^1$.
-Use \mathlib{MeasureTheory.eLpNorm_one_eq_lintegral_enorm} and,
-since the output is nonnegative, convert the extended integral to
-the real integral by \mathlib{MeasureTheory.integral_eq_lintegral_of_nonneg_ae}.
-The bound remains valid after conversion because both sides are finite.
+Apply Lemma~\ref{st:xb-007:holder} to these representatives with
+$r=1$, allowed by the reciprocal identity also at the endpoints.
+It gives a.e.\ strong measurability of $h=\|f\|\|g\|$ and
+$\|h\|_1\le\|f\|_p\|g\|_q<\infty$. The exponent-one criterion
+therefore gives integrability. The two integral formulas give
+$\|h\|_1=\int |h|\,d\mu=\int h\,d\mu$ by nonnegativity.
 \end{proof}
 
 \begin{lemma}[Bochner integrability and positive time dilation]
@@ -681,6 +662,11 @@ and $q(v,v)\in[0,\infty)\subset\mathbb C$ for $u,v\in V$;
 $\langle u,v\rangle_V=\langle u,v\rangle_H+q(u,v)$, namely
 $\|v\|_V=(\|v\|_H^2+q(v,v))^{1/2}$. The inclusion $V\to H$ has norm
 at most one. Use the same symbol for $v$ and its image under this inclusion.
+Equivalently, store $V$ as a separate Hilbert space with an injective
+bounded linear map $\iota:V\to H$ of dense range satisfying
+$\langle u,v\rangle_V=\langle\iota u,\iota v\rangle_H+q(u,v)$.
+Identify $\iota(V)$ with $V$ by giving $\iota v$ the norm $\|v\|_V$
+when used as a form-domain element.
 \end{enumerate}
 \end{definition}
 
@@ -808,7 +794,7 @@ $F$ has components in the coordinate $H^1_{\mathrm{loc}}$.
 Lemma~\ref{st:fm032-1:log-det} (logarithmic derivative)
 and \mathlib{Real.contDiffAt_sqrt} (positive determinant);
 Lemma~\ref{sc:fourier:density}(c)--(e) (mollifiers and weak products);
-Lemma~\ref{st:fm024-4:nonnegative-sums} (square-integrable tails);
+Lemma~\ref{st:fd006-1:measurable-frame} (real fibre coordinates);
 Definition~\ref{st:heat-a:closed-form} (closed form);
 Lemmas~\ref{st:fm006-1:finite-partition} and \ref{st:xb-019:local-integration-by-parts}
 (cutoffs and smooth coordinate tests),
@@ -889,27 +875,21 @@ of the finitely many errors less than $\eta$. Extension by zero
 of the smooth approximants is smooth because their supports stay
 compactly inside their frame disks. This proves both density claims.
 
-(3) Both $L^2$ targets are Hilbert directly in the fibre norms.
-Indeed scalar pairings and lengths are Borel since this holds in
-each frame disk and the plane has a countable open basis. The
-pairings are integrable by fibre Cauchy--Schwarz and scalar
-H\"older at $2,2$. This gives the integrated inner product with
-its stated norm, definite on a.e.\ classes. For completeness,
-take a Cauchy sequence and a subsequence of Borel representatives
-$U_j$, $j\ge0$, such that $\|U_{j+1}-U_j\|_2\le 2^{-j}$.
-The measurable tails
-\[
- b_\ell(x)=\sum_{j\ge\ell}|U_{j+1}(x)-U_j(x)|,
- \qquad \|b_\ell\|_2\le 2^{1-\ell},
-\]
-use Lemma~\ref{st:fm024-4:nonnegative-sums} on the area space at
-$p=2$. Where $b_0<\infty$, a conull Borel set, the subsequence
-converges in the complete finite-dimensional fibre. Put the limit
-$U$ equal to zero elsewhere. It is Borel in each smooth frame
-by taking coordinate limits on this set, and $|U-U_\ell|\le b_\ell$
-a.e. Thus $U\in L^2$ by the bound at $\ell=0$ and $U_\ell\to U$
-in norm. The full sequence converges by the Cauchy property.
-This includes the zero bundle with empty frame.
+(3) Both $L^2$ targets are Hilbert in the stated fibre norms.
+The Borel measure is $\sigma$-finite by $\rho\le c$ and the
+finite areas of bounded disks. Apply
+Lemma~\ref{st:fd006-1:measurable-frame} to the real bundles
+$E_{\mathbb R}$ and $T^*P\otimes E_{\mathbb R}$ on the
+Hausdorff second-countable plane, with their smooth positive
+metrics and ranks $m$ and $2m$. In rank $d$ extend the resulting
+Borel fibre coordinates $U_x$ by
+$u+iv\mapsto U_xu+iU_xv$. This is a complex-linear isometry
+onto $\mathbb C^d$ with Borel inverse, preserving the Hermitian
+pairing by expansion in the real and imaginary parts. Hence it
+identifies the section classes isometrically with
+$L^2(\mu_\gamma;\mathbb C^d)$, including the zero rank case.
+Item~(\ref{st:heat-a:bg-measure})(c) gives completeness and
+the integral formula for the inner product in these coordinates.
 
 The inclusion and the
 gradient have norm at most one for the form norm on $\Gamma_c(E)$.
@@ -1032,7 +1012,9 @@ $R$ is complex-linear, $\|Rh\|_V^2=\langle h,Rh\rangle$ and $\|Rh\|_V\le\|h\|$. 
 \uses{Definition~\ref{st:heat-a:closed-form} (the Hilbert space $V$);
 Lemma~\ref{st:heat-a:form-domain} (connection test identity and form core);
 Remark~\ref{st:heat-a:background}, items~(\ref{st:heat-a:bg-measure})
-and (\ref{st:heat-a:bg-weak}) (Riesz representation and adjoint domain).}
+and (\ref{st:heat-a:bg-weak}) (Riesz representation and adjoint domain),
+\newline\mathlib{Submodule.orthogonal_orthogonal_eq_closure}
+(closure of the linear range in the complete space $V$).}
 \begin{proof}
 (1) For each $h\in H$ the functional $v\mapsto\langle v,h\rangle$ is
 complex-linear and satisfies $|\langle v,h\rangle|\le\|v\|_V\|h\|$.
@@ -1056,15 +1038,21 @@ Self-adjointness and positivity of $R$ as an operator $H\to H$, for $h,k\in H$:
  \langle Rh,k\rangle&=\overline{\langle k,Rh\rangle}=\overline{\langle Rk,Rh\rangle_V}=\langle Rh,Rk\rangle_V=\langle h,Rk\rangle &&\text{\eqref{sc:heat:resolvent-form} twice},\\
  \langle Rh,h\rangle&=\overline{\langle h,Rh\rangle}=\|Rh\|_V^2\in[0,\|h\|^2] .
 \end{align*}
-Injectivity and density:
-\begin{align*}
- &Rh=0\ \Rightarrow\ \langle h,v\rangle=0\ (v\in V)\ \Rightarrow\ h=0 &&V\text{ dense in }H;\\
- &x\perp\operatorname{ran}R\ \Rightarrow\ \langle Rx,h\rangle=\langle x,Rh\rangle=0\ (h\in H)\ \Rightarrow\ Rx=0\ \Rightarrow\ x=0;\\
- &v\in V,\ \langle v,Rh\rangle_V=0\ (h\in H)\ \Rightarrow\ \langle h,v\rangle=\langle Rh,v\rangle_V=0\ (h\in H)\ \Rightarrow\ v=0 &&h=v .
-\end{align*}
-The vanishing orthogonal complements give the two density claims
-by the orthogonal projection onto a closed subspace
-(\mathlib{Mathlib.Analysis.InnerProductSpace.Projection.Submodule}).
+For the range statements distinguish the solution map
+$R_V:H\to V$ from $R_H=\iota R_V:H\to H$. If $R_Hh=0$,
+injectivity of $\iota$ gives $R_Vh=0$, so $h$ is orthogonal to
+the dense $\iota(V)$ by \eqref{sc:heat:resolvent-form} and $h=0$.
+If $v\in V$ is orthogonal in $V$ to $R_V(H)$, take
+$h=\iota v$ in the same equation to get
+\[
+ 0=\langle R_Vh,v\rangle_V
+   =\langle h,\iota v\rangle_H=\|\iota v\|_H^2 .
+\]
+Thus $v=0$. Since $V$ is complete, the closure of the linear
+range $R_V(H)$ is its double orthogonal complement, hence all
+of $V$. By continuity of $\iota$ the closure of $R_H(H)$ in
+$H$ contains $\iota(V)$ and so equals $H$. In (2) we use
+$R=R_H$ and the dense domain $R_H(H)\subset H$.
 
 (2) $A$ is well defined since $R$ is injective, and linear. For $u=Rh$ and $v\in V$:
 \begin{align*}
@@ -1583,6 +1571,11 @@ the first term can be made arbitrarily small before letting
 $J$ tend to infinity. In the real case take real parts of
 complex approximants, since the resolvent commutes with
 conjugation and real parts are contractive.
+The same estimate holds for every finite sum containing the
+indices $0,\ldots,J$. Indeed its symbol lies between $\eta_J$
+and $1$, by nonnegativity and the telescoping bound at the
+largest index. Thus the series also converges over finite
+subsets directed by inclusion.
 For complexified bundles the commutation is part of the proof of
 Definition~\ref{st:heat-b:setting}(4), applied to the real symbols
 $\psi_j$ and $\widetilde\psi_j$.
@@ -1617,10 +1610,13 @@ For every integer $N\ge2$ there is a real $n\in C^\infty_c((1,2))$ with
  \label{sc:heat:profile-moments}
 \end{equation}
 \end{lemma}
-\uses{\mathlib{Mathlib.Analysis.Calculus.BumpFunction.Basic}
-(smooth cutoff and support) and
-\mathlib{Mathlib.Analysis.Calculus.BumpFunction.InnerProduct}
-(the real instance); \mathlib{hasDerivAt_zpow} (Laurent powers);
+\uses{\mathlib{ContDiffBump} and
+\mathlib{hasContDiffBump_of_innerProductSpace} (bump on $\mathbb R$),
+\mathlib{ContDiffBump.contDiff}, \mathlib{ContDiffBump.nonneg},
+\mathlib{ContDiffBump.le_one}, \mathlib{ContDiffBump.one_of_mem_closedBall}
+and \mathlib{ContDiffBump.tsupport_eq} (smoothness, values and support),
+\mathlib{hasDerivAt_zpow} (Laurent powers),
+\mathlib{ContinuousOn.intervalIntegrable_of_Icc} and
 \mathlib{intervalIntegral.integral_mul_deriv_eq_deriv_mul}
 (integration by parts).}
 \begin{proof}
@@ -1628,16 +1624,14 @@ On $\mathbb R$ the inner-product instance
 \mathlib{hasContDiffBump_of_innerProductSpace} supplies
 \texttt{HasContDiffBump}. Take the bump $w$ with centre $3/2$,
 inner radius $1/8$ and outer radius $1/4$, which satisfy
-$0<1/8<1/4$. The declarations \mathlib{ContDiffBump.contDiff},
-\mathlib{ContDiffBump.nonneg}, \mathlib{ContDiffBump.le_one},
-\mathlib{ContDiffBump.one_of_mem_closedBall} and
-\mathlib{ContDiffBump.tsupport_eq} give smoothness, $0\le w\le1$,
+$0<1/8<1/4$. The bump estimates give smoothness, $0\le w\le1$,
 $w=1$ on $[11/8,13/8]$, and topological support $[5/4,7/4]$.
 In particular $1/4\le\int_0^\infty w\le1/2$ for Lebesgue measure.
 Set $f_0=w/\int_0^\infty w$ on $(0,\infty)$.
 
 Write $I_j(f)=\int_0^\infty s^j f(s)\,ds$ for $j\in\mathbb Z$
-and smooth $f$ supported in $[5/4,7/4]$. Each such integral
+and smooth $f$ supported in $[5/4,7/4]$, extending $f$ by
+zero on $s\le0$. Each such integral
 is finite by continuity on that compact set. For $k\ne0$
 set $T_k f=f+(sf)'/k$. The product and derivative are smooth
 on $(0,\infty)$ and vanish wherever $f$ is zero on a
@@ -1869,20 +1863,32 @@ Theorem~\ref{sc:heat:resolvent}(1) (dense range).}
 Use Lemma~\ref{st:heat-b:profile-operators} at $-1$ and $j-1$
 for the asserted symbols. The finite sum is $Q_{-1}$ for
 $J=0$ and $Q_{-1}+(Q_{J-1}-Q_{-1})$ for $J>0$.
-For $D=\|n\|_1$ the same lemma gives
+To handle arbitrary finite sums despite the sign of $n$, put
+$D=\|n\|_1$ and fix $a\ge0$. At each $s>0$ the numbers
 \[
- \sup_{a\ge0}\frac{|q_0(4^{1-J}a)-1|}{1+a}
- \le2D4^{1-J},\qquad \sup_{a\ge0}|q_0(4^{1-J}a)-1|\le D+1 .
+ d_0=e^{-4sa},\qquad
+ d_j=e^{-4^{1-j}sa}-e^{-4^{2-j}sa}\quad(j\ge1)
 \]
-The resolvent has symbol $(1+a)^{-1}$.
-Hence for $F,h\in H$ the calculus yields
+are nonnegative and sum through $J$ to $e^{-4^{1-J}sa}$.
+By the symbol formulas $h_j(a)=\int_0^\infty n(s)d_j\,ds$.
+For a finite set $E$ containing $0,\ldots,J$, its sum of the
+$d_j$ lies between $e^{-4^{1-J}sa}$ and $1$. Thus
+$b_E=\sum_{j\in E}h_j$ has $|b_E|\le D$, and by
+$\int n=1$ and $1-e^{-x}\le x$ for $x\ge0$,
 \[
- \|(Q_{J-1}-I)F\|\le(D+1)\|F-Rh\|+2D4^{1-J}\|h\| .
+ |b_E(a)-1|\le\int_0^\infty |n(s)|(1-e^{-4^{1-J}sa})\,ds
+ \le 2D4^{1-J}a ,
+\]
+since $s\le2$ on the support. The resolvent has symbol
+$(1+a)^{-1}$. Hence for $F,h\in H$ the calculus yields
+\[
+ \|(b_E(A)-I)F\|\le(D+1)\|F-Rh\|+2D4^{1-J}\|h\| .
 \]
 The range of $R$ is dense. For a real $F$ one may take
 real parts of complex approximants, since the resolvent commutes
 with conjugation. First approximate $F$, then let $J$ increase.
-This proves strong convergence with the prescribed low block.
+This proves strong convergence over finite subsets and in
+particular along initial segments with the prescribed low block.
 
 In (2) the assumed scalar measurabilities suffice to take the
 extended norms without identifying distinct Hilbert spaces.
@@ -2370,8 +2376,8 @@ $|\xi|$ and $\vartheta$ is nondecreasing by
 \end{proof}
 
 \begin{remark}[Lists and complex conjugates]\label{st:sharp-a:lists}
-For $f$ in the union of the spaces $H^s$ and $j\in\mathbb N_0$,
-$N\in\mathbb N$, the multipliers of
+For $f$ in the union of the spaces $H^s$, $j\in\mathbb N_0$ and
+an integer $N\ge1$, the multipliers of
 Definition~\ref{st:sharp-a:resolution-def} satisfy
 \[
  E_j\overline f=\overline{E_j f},\qquad
@@ -2509,8 +2515,8 @@ For any map $G$ from a measure space into a real normed space,
 the totalized Bochner integrals satisfy
 $\|\int G\|\le\int\|G\|$ by
 \mathlib{MeasureTheory.norm_integral_le_integral_norm}.
-In particular this applies to Bochner integrable $G$ with
-its ordinary Bochner integral.
+For a Banach target and integrable $G$ this gives the bound
+for its ordinary Bochner integral.
 \item[(B3)] Let $(X,\mu)$ be a measure space and
 $u,v:X\to[0,\infty]$ be $\mu$-a.e.\ measurable. For real
 $1<p,q<\infty$ with $1/p+1/q=1$, the extended inequality is
@@ -2519,26 +2525,16 @@ $1<p,q<\infty$ with $1/p+1/q=1$, the extended inequality is
  \left(\int_X u^p\,d\mu\right)^{1/p}
  \left(\int_X v^q\,d\mu\right)^{1/q}.
 \]
-This is \mathlib{ENNReal.lintegral_mul_le_Lp_mul_Lq} with
-conjugate exponents. All operations are in $[0,\infty]$ and
-$0\cdot\infty=0$. It applies to pointwise norms of a.e.\ strongly
-measurable maps and to sums with counting measure.
-Cauchy--Schwarz is $p=q=2$. With finite right-hand norms,
-the product has finite integral, so the same bound holds
-in $\mathbb R$. To bound an $L^r$ norm of a product, apply
-the displayed inequality to $u^r,v^r$ and take the $r$th
-root for $1\le r<\infty$. At the endpoint with $u\in L^1$
-and $v\in L^\infty$, the bound $\int uv\le\|u\|_1\|v\|_\infty$
-is Lemma~\ref{st:xb-004:holder-endpoint} on the nonnegative
-norms. For extended norms, $\|u\|_1=0$ implies $u=0$ a.e. and
-$\|v\|_\infty=0$ implies $v=0$ a.e. by
-\mathlib{MeasureTheory.lintegral_eq_zero_iff'} and
-\mathlib{ENNReal.essSup_eq_zero_iff}. In either case the product
-integral is zero. When an endpoint norm is infinite and the other
-is positive the right-hand side is infinite. In the case of two
-finite positive endpoint norms both factors are finite a.e.\
-and the cited lemma applies after replacing exceptional infinite
-values by zero. Exchanging the factors gives the reversed endpoint.
+This is Lemma~\ref{st:common:extended-holder} at output exponent
+one, since that extended seminorm is the nonnegative integral.
+It gives $\|uv\|_r\le\|u\|_p\|v\|_q$ whenever
+$1/r=1/p+1/q$, including infinite exponents and the convention
+$0\cdot\infty=0$. In particular use $(p,q,r)=(2,2,1)$ for
+Cauchy--Schwarz and $(1,\infty,1)$ or $(\infty,1,1)$ for the
+two endpoint bounds. This applies to pointwise norms of a.e.\
+strongly measurable maps and to sums with counting measure.
+When both input norms are finite so is the output, giving
+the bound also in real values.
 \item[(B4)] Let $(X,\mu)$ be a measure space and $B$ a real
 Banach space (or a complex Banach space over $\mathbb R$).
 For $n\in\mathbb N$, let $F_n:X\to B$ be a.e.\ strongly
@@ -2762,9 +2758,9 @@ evaluated on arbitrary tuples of directions.
 normalizations), Definition~\ref{st:fourier:Hs-def} (bilinear tests);
 Remark~\ref{st:fourier:bg-product-measure} (Borel products)
 and~\ref{st:fourier:bg-bochner} (strong measurability and integrability);
-Lemmas~\ref{st:xb-004:holder-endpoint},
+Lemmas~\ref{st:common:extended-holder},
 \ref{st:xb-004:dominated-integration}, \ref{st:xb-004:affine-volume}
-(endpoint H\"older, domination and Euclidean measures);
+(extended H\"older, domination and Euclidean measures);
 Lemmas~\ref{st:fm004-1:mixed-integral},
 \ref{st:fm024-4:nonnegative-sums} (mixed norms and series);
 Lemmas~\ref{st:fourier:product-L2}, \ref{st:xb-004:separable-l2},
@@ -3095,7 +3091,17 @@ of Definition~\ref{st:sharp-a:resolution-def} (complexified for
 real inputs). Its squared norm is the sum of the component
 squares, so the constants are independent of their number.
 
-(d) $\|S_Jf-f\|_{H^s}^2=\int a_2^{2s}|1-\chi(2^{-J}\xi)|^2|\widehat f|^2\,d\xi\to0$ by dominated convergence (B4), since $0\le1-\chi(2^{-J}\xi)\le1$ tends to $0$ pointwise; $0\le\chi\le1$ gives $\|S_Jf\|_{H^s}\le\|f\|_{H^s}$.
+(d) For $f\in H^s$ the integrable majorant
+$a_2^{2s}|\widehat f|^2$ and $0\le\chi\le1$ give the contraction
+and, by dominated convergence (B4),
+\[
+ \|S_Jf-f\|_{H^s}^2
+ =\int a_2^{2s}|1-\chi(2^{-J}\xi)|^2|\widehat f|^2\,d\xi\to0 .
+\]
+Indeed the cutoff tends to one at every frequency. For any
+finite sum of the blocks containing indices $0,\ldots,J$ the
+symbol lies between $\chi(2^{-J}\xi)$ and $1$ by (a). Its
+reconstruction error is therefore no larger.
 
 (e) The first bound is one term of \eqref{sc:sharp:square-sum}.
 By (b), $\lambda_j^{2s}\le2^{2(N+4)|s|}a_2^{2s}$ on
@@ -4549,6 +4555,12 @@ Use the normalization
  c_s=\int_0^\infty\frac{z^{1-2s}}{1+z^2}\,dz,\qquad
  \frac1{10}\le c_s\le\frac1{2-2s}+\frac1{2s}\quad(0<s<1).
 \]
+For general algebraic pairs the finite functional is a seminorm.
+For the pairs used here with $X_1\subset X_0$ and
+$\|v\|_{X_0}\le\|v\|_{X_1}$ it is a norm, with
+\[
+ \sqrt{c_s}\,\|F\|_{X_0}\le\|F\|_{(X_0,X_1)_{s,2}} .
+\]
 \end{definition}
 \uses{\mathlib{Monotone.measurable} (measurability of the
 quadratic functional).
@@ -4558,7 +4570,8 @@ quadratic functional).
 \newline\mathlib{integrableOn_Ioi_rpow_of_lt} and
 \mathlib{integral_Ioi_rpow_of_lt} (tail).
 \newline\mathlib{MeasureTheory.ofReal_integral_eq_lintegral_ofReal}
-(nonnegative comparison).}
+(nonnegative comparison),
+Lemma~\ref{st:fm024-4:nonnegative-sums} (triangle in $L^2$).}
 \begin{proof}
 A decomposition exists by membership in the algebraic sum
 and its cost is finite. The costs are nonnegative, so the
@@ -4582,6 +4595,27 @@ the nonnegative integrals have the same finite values.
 Adding bounds proves the asserted upper estimate. On $[1,2]$
 we have $z^{1-2s}\ge z^{-1}\ge1/2$ and $1+z^2\le5$, giving
 $c_s\ge1/10$.
+
+At fixed $r>0$ the square root of the cost is the Euclidean
+length of $(\|F_0\|_{X_0},r\|F_1\|_{X_1})$. Adding two decompositions
+costs at most the sum of these lengths in this square-root convention,
+by the two endpoint triangles and the Euclidean triangle. Take
+decompositions with lengths within $\varepsilon$ of their infima,
+then let $\varepsilon$ decrease to zero. This proves subadditivity
+of $K_2$. Scaling decompositions bijectively by a nonzero scalar
+gives absolute homogeneity, and $K_2(r,0)=0$ by the zero pair.
+Apply the cited triangle inequality with $p=2$ to the two measurable
+functions $r^{-s}K_2(r,\cdot)$ on $(0,\infty)$ with measure $dr/r$,
+padding by zeros. This gives the seminorm and linearity of the
+finite domain. For a contractive inclusion $X_1\subset X_0$,
+every decomposition satisfies
+\[
+ \|F\|_{X_0}\le\|F_0\|_{X_0}+\|F_1\|_{X_1}
+ \le (1+r^{-2})^{1/2}
+       (\|F_0\|_{X_0}^2+r^2\|F_1\|_{X_1}^2)^{1/2}.
+\]
+Hence $K_2(r,F)^2\ge r^2\|F\|_{X_0}^2/(1+r^2)$.
+Integration gives the stated lower bound and separation.
 \end{proof}
 
 \begin{lemma}[Interpolation proved in the form used here]
@@ -4616,47 +4650,41 @@ In the second inequality use $0\cdot\infty=0$.
 \end{lemma}
 \uses{Definitions~\ref{st:fourier:Hs-def} and \ref{st:sharp-b:K-functional}
 (Fourier norms and quadratic costs),
-Lemmas~\ref{st:fd062-2:plane}, \ref{st:fm062-1:scale}(1),(2)
-(plane resolvent and its range norms),
-Theorem~\ref{sc:fourier:plancherel}(a) (unitary transform).}
+Theorem~\ref{sc:fourier:plancherel}(a) (unitary transform),
+Remark~\ref{st:fourier:bg-integration}(c) (Tonelli),
+Lemma~\ref{st:xb-024:time-dilation} (positive half-line dilation).}
 \begin{proof}
 The integral defining $c_s$ is precisely that of
 Definition~\ref{st:sharp-b:K-functional}, so its bounds there
 give $0<c_s<\infty$.
 
-(a) For one complex component take the operator $R=R_1$
-of Lemma~\ref{st:fd062-2:plane} with symbol $a_2^{-2}$.
-It is an injective positive self-adjoint contraction on
-complex $L^2$. The range spaces at parameters $1,s$ are
-isometrically the Fourier spaces $H^1,H^s$. Thus the second
-identity, including the infinite case, follows directly from
-Lemma~\ref{st:fm062-1:scale}(2) at $\tau=s$ with the same
-quadratic costs, density $dr/r$ and constant $c_s$.
-For the first identity part (1) gives the minimizer
-$v=R(R+r^2I)^{-1}f$. The inverse is Fourier multiplication
-by $(a_2^{-2}+r^2)^{-1}$, since this symbol is bounded by
-$r^{-2}$ and both products with $a_2^{-2}+r^2$ are one.
-Therefore
+(a) Work with one or finitely many components, using the
+complexification for real inputs. Write $a=a_2(\xi)$.
+For $v\in H^1$, Plancherel and the Fourier norms give the
+cost of $(f-v,v)$ as the integral of
 \[
- \widehat v=(1+r^2a_2^2)^{-1}\widehat f,\qquad
- \widehat{f-v}=\frac{r^2a_2^2}{1+r^2a_2^2}\widehat f .
+ |\widehat f-\widehat v|^2+r^2a^2|\widehat v|^2
+ =\frac{r^2a^2}{1+r^2a^2}|\widehat f|^2+
+   (1+r^2a^2)\left|\widehat v-\frac{\widehat f}{1+r^2a^2}\right|^2 .
 \]
-Plancherel gives the asserted first integral by adding
-$|\widehat{f-v}|^2+r^2a_2^2|\widehat v|^2$ and integrating.
-For a real component both symbols are real and even, so
-both summands satisfy the real symmetry of
-Definition~\ref{st:fourier:Hs-def}. The complex minimum
-is attained in the real pair. The two costs thus coincide,
-including their integrals, and the Fourier norm is inherited.
+This identity adds over coordinates. The second term vanishes
+for the inverse transform of $\widehat f/(1+r^2a^2)$, which is
+in $H^1$ since $a/(1+r^2a^2)\le1/(2r)$. The multiplier is real
+and even, preserving the Fourier symmetry of real inputs. Thus
+the first integral is attained in either field.
 
-For $N$ components every decomposition costs the sum of its
-component costs, and the component minimizers assemble to a
-decomposition. The minimum is the sum of their minima. Add
-the finite family of measurable nonnegative integrands for
-each identity, allowing infinite integrals. This gives
-exactly the square-sum norms, since the Fourier transform on
-a finite list acts by coordinates by the Schwartz integral
-and continuity in $L^2$.
+Choose a Borel representative of $\widehat f$ and write
+$w_s(z)=z^{1-2s}/(1+z^2)$ for $z>0$. The integrand after
+multiplication by $r^{-2s-1}$ is jointly Borel and nonnegative.
+Apply Tonelli to plane volume and $dr$ on $(0,\infty)$, both
+$\sigma$-finite. For fixed $\xi$, the scalar weight satisfies
+\[
+ r^{-2s-1}\frac{r^2 a^2}{1+r^2 a^2}=a^{2s}\,a w_s(ar).
+\]
+Since $a>0$ and $w_s$ is integrable by the bounds for $c_s$,
+the dilation lemma gives inner integral $a^{2s}c_s$.
+The remaining integral of $c_s a^{2s}|\widehat f|^2$ is the
+claimed extended square norm, including the case $f\notin H^s$.
 
 (b) The pairs use algebraic sums over the common field.
 For every decomposition $F=F_0+F_1$, $F_i\in X_i$,
@@ -4815,13 +4843,15 @@ $dx^a(X)$ for a vector field $X$ to obtain
 Apply them to $\gamma(Z_a,Z_b)$ and use $D_t\gamma=0$
 to obtain
 $\partial_t\gamma_{ab}=\sum_c(\gamma_{cb}A^c{}_a+\gamma_{ac}A^c{}_b)$.
-Lowering all contravariant slots commutes with $D_t$ by
-contraction with a tensor product of copies of $\gamma$.
-Apply the tensor product rule and contract with
-$e_{b_1}\otimes\cdots\otimes e_{b_r}$. By $D_te_b=0$,
-only the derivative of the lowered tensor contributes, so
-$\partial_t(F_e)=(D_tF)_e$. For $r=0$ this is the stated action
-on functions. All differentiations extend to the endpoints
+For any word $b$, express $(F_e)_b$ as the scalar contraction
+of $F$, $p$ copies of $\gamma$, and the $r$ frame vectors,
+using the $\ell$th copy of $\gamma$ to pair upper slot $\ell$
+with $e_{b_\ell}$. The product and contraction rules and
+$D_t\gamma=D_te_a=0$ yield $\partial_t(F_e)=(D_tF)_e$.
+For $r=0$ this is the stated action on functions. Since the
+frame entries determine the tensor, this also proves real
+linearity of $D_t$ and commutation with fixed permutations
+of slots of like variance. All differentiations extend to the endpoints
 by continuity of the smooth fields and their derivatives.
 
 Smoothness does not follow from the quantitative bounds
@@ -4909,7 +4939,7 @@ Definition~\ref{st:sharp-a:setting}(2) (real Fourier subspace);
 Definition~\ref{st:sharp-b:notation}(E2) (list norm);
 Definition~\ref{st:heat-a:plane}(1),(2)
 (coordinate covectors and connection),
-Lemma~\ref{st:PI-calculus:GN} (plane fourth power);
+Theorem~\ref{st:sharp:sobolev}(c) (plane fourth power);
 Lemma~\ref{sc:sharp:interpolation}(a),(b) (list norms and endpoint maps);
 Theorem~\ref{sc:sharp:fractional-multiplier}(i) (density multipliers);
 Proposition~\ref{sc:fourier:hilbert-spaces}(a),(e) ($H^1$ completeness and norm);
@@ -4954,15 +4984,11 @@ Definition~\ref{st:sharp-a:setting}(2) is closed by reflection
 invariance (B6) and evenness of the weight, so completeness
 and the norm identity in Proposition~\ref{sc:fourier:hilbert-spaces}(a),(e)
 restrict to the real lists.
-Apply Lemma~\ref{st:PI-calculus:GN} to the two continuous
-lengths $w=|v|$, $Z=|\partial_x v|$. They are bounded by a
-constant times $\langle x\rangle^{-4}$ by compact support.
-The square $w^2=v\cdot v$ is smooth, and
-$|\partial_i(w^2)|=2|v\cdot\partial_i v|\le2wZ$, including
-at every zero of the list. Taking square roots gives
-$\|v\|_4^2\le zx\le\sqrt2\,zx$.
+Apply Theorem~\ref{st:sharp:sobolev}(c) with $s=1/2$ to this
+real $H^1$ list. It gives $\|v\|_4\le C_{1/2}\sqrt{zx}$
+with the numerical constant of that theorem.
 By H\"older (B3), $\||\nabla e||v|\|_2\le K\|v\|_4$.
-Set $D=2^{1/4}\sqrt{2K}\,rK$. Comparing the arrays in
+Set $D=C_{1/2}\sqrt{2K}\,rK$. Comparing the arrays in
 both directions yields
 \[
  x\le\sqrt K\,y+D\sqrt{zx},\qquad
@@ -5509,10 +5535,13 @@ their compositions with $L$ agree a.e.\ on $A$. Functions initially
 defined on $L(A)$ may be used in the two identities by extending
 them by zero off $L(A)$.
 \end{lemma}
-\uses{\mathlib{Mathlib.MeasureTheory.Function.Jacobian}
-(the three image formulas with a derivative within the set);
-\mathlib{Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar}
-(the measure of a preimage under a linear equivalence).}
+\uses{\mathlib{ContinuousLinearMap.hasFDerivWithinAt}
+and the three image formulas\newline
+{\small\mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul}},\newline
+{\small\mathlib{MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul}},\newline
+{\small\mathlib{MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul}},
+\newline\mathlib{MeasureTheory.Measure.addHaar_preimage_continuousLinearEquiv}
+and \mathlib{MeasureTheory.Measure.restrict_apply'} (null sets).}
 \begin{proof}
 The determinant of $L$ times that of $L^{-1}$ is $1$ by
 \mathlib{LinearEquiv.det_mul_det_symm}, so $c>0$.
@@ -5526,43 +5555,35 @@ is its derivative within $A$ at every $x\in A$ by
 \mathlib{ContinuousLinearMap.hasFDerivWithinAt}, and $L$
 is injective on $A$.
 
-Apply
-\[
- \mathlib{MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul}
-\]
-with this derivative, $A$, $L$, $\mu$ and $g$. Its right side is
+Apply the nonnegative image formula with this derivative, $A$,
+$L$, $\mu$ and $g$. Its right side is
 the extended integral of $\operatorname{ofReal}(c)g(Lx)$ over
 $A$. Since $\operatorname{ofReal}(c)<\infty$, pull out the
 constant using \mathlib{MeasureTheory.lintegral_const_mul'} for
 the restricted measure $\mu|_A$.
 
-For $h$, apply
-\[
- \mathlib{MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul}
-\]
+For $h$, apply the image integrability criterion
 with the same data and the real normed target $E$. It equates
 integrability of $h$ on $L(A)$ with integrability of
 $x\mapsto c\cdot h(Lx)$ for $\mu|_A$.
 Multiplication by $c$ and by $c^{-1}$ each preserves that
 integrability by \mathlib{MeasureTheory.Integrable.smul}.
 The identity $c^{-1}c=1$ gives the asserted equivalence.
-The Bochner identity follows by the same instantiation of
-\[
- \mathlib{MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul}
-\]
-and \mathlib{MeasureTheory.integral_smul} for $\mu|_A$.
+The Bochner identity follows by the same instantiation of the
+third image formula and \mathlib{MeasureTheory.integral_smul}
+for $\mu|_A$.
 
-If the two ambient functions agree a.e.\ on $L(A)$, their
-disagreement set inside $L(A)$ is a $\mu$-null set $D$.
-The preimage formula
-\[
- \mathlib{MeasureTheory.Measure.addHaar_preimage_continuousLinearEquiv}
-\]
-on the set $D$ gives
+Let $B$ be the disagreement set of the ambient functions. It
+need not be Borel. Since $L(A)$ is Borel,
+\mathlib{MeasureTheory.Measure.restrict_apply'} gives
+$\mu(B\cap L(A))=(\mu|_{L(A)})(B)=0$ under the a.e.\
+agreement hypothesis. Put $D=B\cap L(A)$.
+The Haar preimage formula on the set $D$ gives
 $\mu(L^{-1}(D))=\operatorname{ofReal}(|\det L^{-1}|)\mu(D)=0$.
-The disagreement set of the compositions inside $A$ equals
-$L^{-1}(D)$, which is null for $\mu|_A$ by
-\mathlib{MeasureTheory.Measure.restrict_apply_le}.
+On $A$ membership in $L^{-1}(B)$ is equivalent to membership
+in $L^{-1}(D)$. The same restriction identity on $A$ and
+\mathlib{MeasureTheory.Measure.restrict_apply_le} therefore give
+$(\mu|_A)(L^{-1}(B))=(\mu|_A)(L^{-1}(D))\le\mu(L^{-1}(D))=0$.
 In the integral formulas the
 domains of integration evaluate functions only on $L(A)$
 or, after the substitution, at points $Lx\in L(A)$.
@@ -5574,7 +5595,7 @@ or, after the substitution, at points $Lx\in L(A)$.
 $\Psi(\omega,t)=(1+t)\omega$ for $|\omega|=1$, $t>-1$.
 \item For $q\in\mathbb N$, $C^\infty(\overline{B_1};\mathbb R^q)$ is the set of restrictions to $\overline{B_1}$ of $C^\infty$ maps into $\mathbb R^q$ defined on an open set containing $\overline{B_1}$.
 \item For an open set $\mathcal U\subset\mathbb R^3$ and an integer $m\ge0$, $H^m(\mathcal U;\mathbb R^q)$ is the space of $f\in L^2(\mathcal U;\mathbb R^q)$ with Lebesgue measure and the Euclidean square-sum norm on entries.
-For every multi-index $\alpha\in\mathbb N^3$ with $|\alpha|\le m$ there
+For every multi-index $\alpha\in\mathbb N_0^3$ with $|\alpha|\le m$ there
 must exist $\partial^\alpha f\in L^2(\mathcal U;\mathbb R^q)$ satisfying
 $\int (\partial^\alpha f)\psi=(-1)^{|\alpha|}\int f\partial^\alpha\psi$
 for every real $\psi\in C_c^\infty(\mathcal U)$. The norm is
@@ -5705,9 +5726,7 @@ $S_1$ agree with those of $\tilde f$.
 \ref{st:extension:operator} and \eqref{sc:extension:formula} (pointwise formula),
 Lemma~\ref{sc:extension:moments} (all weighted sums and moments),
 Definition~\ref{st:extension:cutoff} (plateaus),
-Remark~\ref{st:parabolic:background}, items
-\ref{st:parabolic:bg-local-calculus} and \ref{st:parabolic:bg-bochner}
-(endpoint increments and integral bound),
+Lemma~\ref{st:fd010-1:segment-increments} (endpoint increments and norm bound),
 Lemma~\ref{st:fm015-1:continuous-partials} (coordinate differentiability).}
 \begin{proof}
 The formula uses only evaluations of $f$ within the closed
@@ -5735,13 +5754,15 @@ Every derivative extends continuously by zero and is the derivative
 of the preceding extension. Indeed, proceed by order, starting with
 continuity. At zero time the spatial difference quotients of the
 preceding extension vanish identically. For a time quotient on
-$[0,t]$, $t>0$ small, take the next derivative extended by
-zero at zero. It is continuous on that closed interval by (3),
-hence interval-integrable. The preceding extension is continuous
-there and has this right derivative throughout the open interval.
-The closed interval formula in the finite-dimensional Banach
-target therefore bounds the quotient length by the supremum of
-the derivative length on $[0,t]$. This tends to zero by (3),
+$[0,t]$, $0<t<\epsilon_f$, let $P$ denote the preceding extension
+and $Q$ the next time derivative extended by zero at zero.
+Both are continuous there by (3), and $\partial_t P=Q$ on $(0,t)$.
+The increment lemma with target $\mathbb R^q$ gives, at fixed $x$,
+\[
+ \left|\frac{P(x,t)-P(x,0)}{t}\right|
+ \le\sup_{0\le s\le t}|Q(x,s)|.
+\]
+This tends to zero by (3),
 and negative quotients vanish. The continuous coordinate partials
 lemma applied at each order gives smoothness (the differential
 is the finite coordinate sum). Adding $F(n(x),t)$ now gives a smooth
@@ -5913,13 +5934,20 @@ the equations for locally integrable inputs.
 Lemma~\ref{st:fm005-1:cutoffs} (ball cutoff) and
 Definition~\ref{st:fourier:conventions}(5) (weak derivatives).}
 \begin{proof}
-The normalizing mass is positive by the unit plateau, and finite
-by compact support. One signed coordinate of $x/r$ is at least
-$1/\sqrt3$, so the denominator in $\theta_a$ is at least one.
-These weights vanish near zero, have all derivatives bounded
-(by degree zero homogeneity outside the unit ball), and sum to
-one for $r\ge1$. If $\theta_a(y)\ne0$ and $z\in C_a$, then
-$y\cdot z>0$, since $a\cdot y>|y|/4$. Thus $|y+z|>|y|$.
+The normalizing mass is positive since the numerator equals
+one on $|z-a|\le1/16$, and finite since it vanishes for
+$|z-a|\ge1/8$. One signed coordinate of $x/r$ is at least
+$1/\sqrt3$, and $4/\sqrt3-1>1$. Thus the denominator in
+$\theta_a$ is at least one. The weights are smooth, vanish
+near zero and lie in $[0,1]$. They sum to $\chi(2r-1)$,
+including at zero, and this equals one for $r\ge1$.
+For $r>1$ an order-$l$ derivative of the angular quotient
+is homogeneous of degree $-l$ by the chain rule, so is bounded
+there by its supremum on the sphere. The derivatives on the
+closed unit ball are bounded by compactness.
+If $\theta_a(y)\ne0$ and $z=tz'$ with $t>0$, $|z'-a|\le1/8$,
+then $a\cdot y>|y|/4$ and $y\cdot z>t|y|/8>0$.
+Thus $|y+z|>|y|$.
 The adjoints follow from the weak test signs, since symmetry and
 trace-freeness discard respectively the skew and trace parts of
 the gradient in the second pairing.
@@ -5928,8 +5956,8 @@ the gradient in the second pairing.
 \begin{lemma}[Kernels from ray integrals of the adjoint equations]
 \label{sc:ce-radial:profiles}
 For each $a$ of Definition~\ref{st:ce-radial-b:cutoff} there are
-explicit real kernels $K_{a,d}$ for $d=2,1$ taking scalars to
-symmetric matrices and vectors to trace-free symmetric matrices,
+explicit real kernels $K_{a,d}$ for $d=2,1$ acting linearly
+from scalars to symmetric matrices and from vectors to trace-free symmetric matrices,
 respectively. They vanish off $C_a$ (assign zero at the origin),
 are smooth away from zero and positively homogeneous of degree
 $d-3$. They satisfy for all compactly supported smooth tests
@@ -5940,11 +5968,14 @@ $h,v$ and each $w\in\mathbb R^3$
 \]
 where $:$ denotes the Euclidean matrix pairing. For every derivative
 word of length $l$ their classical derivatives off zero satisfy
-$|\partial^l K_{a,d}(x)|\le C_l|x|^{d-3-l}$.
+$|\partial^l K_{a,d}(x)|\le C_l|x|^{d-3-l}$, with $C_l$ depending
+only on $l$ and the fixed bump $\vartheta$.
 \end{lemma}
 \uses{Definition~\ref{st:ce-radial-b:cutoff} (tests and weights),
 Remark~\ref{st:ce-radial-b:line-calculus}(4),(5) (integration by parts and Fubini),
 Lemma~\ref{st:xb-026:linear-substitution} (scaling),
+Lemma~\ref{st:xb-031:commuting-partials} (ordered derivatives),
+Lemma~\ref{st:fe004-1:parameter-derivatives} (kernel derivatives),
 Lemma~\ref{st:fm005-1:classical-weak} (integration by parts in space).}
 \begin{proof}
 For $z$ in the support of $b=b_a$, $7/8\le|z|\le9/8$.
@@ -5957,7 +5988,7 @@ give, with $\partial_z=z\cdot\partial$,
 Indeed choose a finite upper limit beyond the test support for
 all these $z$. The boundary terms at zero containing positive
 powers of $t$ vanish, leaving the values indicated.
-For the scalar take $B_2(z)1=b(z)(z\otimes z-|z|^2 I/2)$.
+For a scalar $c$ take $B_2(z)c=c b(z)(z\otimes z-|z|^2 I/2)$.
 The contraction of the parenthesis with $L^*h$ is $\partial_z^2h$
 because $\operatorname{tr}L^*h=-2\Delta h$.
 
@@ -5973,43 +6004,91 @@ Taking $\partial_k$ and summing gives
 $\partial_i\partial_jq=\partial_k A_{ijk}-\delta_{ij}\Delta q$,
 since the left side before rearrangement is $3\partial_i\partial_jq$.
 Tracing gives $4\Delta q=\partial_k A_{iik}$.
-Thus differentiating the displayed identity once and substituting
-these two formulas expresses $\partial_z^3 v_j$ as
-$\sum_{u,v'=1}^3 T^{uv'}_j(z):\partial_u\partial_{v'}E$.
-Concretely, contract the three derivative indices with $z$,
-collect each ordered pair of derivatives on $E$ and project its
-coefficient matrix by $M\mapsto(M+M^{\mathsf T})/2-I\operatorname{tr}M/3$.
-This preserves the pairing and gives homogeneous cubic coefficients.
-Define
-\[
- B_1(z)w=\tfrac12\sum_{j,u,v'}w_j
- \partial_{z_u}\partial_{z_{v'}}\big(b(z)T_j^{uv'}(z)\big).
-\]
-After averaging the ray identities with $b(z)\,dz$, the factor
-$t^2\partial_u\partial_{v'}E(tz)$ is the corresponding second
-derivative in $z$ of $E(tz)$. Two integrations by parts in $z$
-have positive sign (insert a compact cutoff equal to one near
-the bump if needed). The minus sign of the ray formula remains
-in $D^*v=-E(v)$. The resulting integrals pair
-$t^{d-1} B_d(z)$ with the appropriate adjoint at $tz$.
 
+To specify the resulting coefficients, let each index of a real
+four-index array $W$ run from $1$ to $3$. For fixed $z$ put
+\[
+ \begin{aligned}
+ P_{\ell ijk}(W)&=W_{\ell i,jk}+W_{\ell j,ik}-W_{\ell k,ij},\\
+ H_{ij}(W)&=\sum_k P_{kijk}(W)
+              -\tfrac14\delta_{ij}\sum_{p,k}P_{kppk}(W),\\
+ S_k(z,W)&=\sum_{\ell,i,j}z_\ell z_i z_j
+ \bigl(P_{\ell ijk}(W)+\delta_{jk}H_{\ell i}(W)
+       +\delta_{ik}H_{\ell j}(W)-\delta_{ij}H_{\ell k}(W)\bigr).
+ \end{aligned}
+\]
+These expressions are linear in $W$.
+At $W_{\mu\nu,ij}=\partial_\mu\partial_\nu E_{ij}$ they are
+$\partial_\ell A_{ijk}$, $\partial_i\partial_jq$ and
+$\partial_z^3v_k$, respectively, by the preceding identities.
+Let $B^{\mu\nu,mn}$ denote the unit array in entry $(\mu\nu,mn)$.
+For each ordered pair $(\mu,\nu)$ form the matrix with entries
+$S_k(z,B^{\mu\nu,mn})$ in positions $(m,n)$ and let
+$T^{\mu\nu}_k(z)$ be its projection by
+$M\mapsto(M+M^{\mathsf T})/2-I\operatorname{tr}M/3$.
+The projection preserves contraction against the symmetric
+trace-free $\partial_\mu\partial_\nu E$. Expanding $W$ in the unit
+arrays thus gives
+\[
+ \partial_z^3v_k=\sum_{\mu,\nu}T^{\mu\nu}_k(z):\partial_\mu\partial_\nu E,\qquad
+ B_1(z)w:=\tfrac12\sum_{k,\mu,\nu}w_k
+ \partial_{z_\mu}\partial_{z_\nu}\big(b(z)T_k^{\mu\nu}(z)\big).
+\]
+Each $T_k^{\mu\nu}$ is a homogeneous cubic polynomial. Its symmetry
+and zero trace persist after multiplication by $b$ and differentiation.
+After averaging the ray identities with $b(z)\,dz$, the factor
+$t^2\partial_\mu\partial_\nu E(tz)$ is the corresponding second
+derivative in $z$ of $E(tz)$. For each $t>0$ the product
+$bT_k^{\mu\nu}$ is a compact smooth test. The weak identity
+of order two in the $z$ variable transfers both derivatives
+from $E(tz)$ to this test with positive sign. Since $D^*v=-E(v)$,
+the ray formulas become
+\[
+ \begin{aligned}
+ h(0)&=\int_0^\infty\!\int t\, B_2(z)1:L^*h(tz)\,dz\,dt,\\
+ w\cdot v(0)&=\int_0^\infty\!\int B_1(z)w:D^*v(tz)\,dz\,dt .
+ \end{aligned}
+\]
+
+Both $B_d$ are smooth with support in $|z-a|\le1/8$, since
+derivatives vanish on the open complement of the bump support.
 For $x\ne0$ take
 \[
  K_{a,d}(x)=\int_0^\infty t^{d-4} B_d(x/t)\,dt .
 \]
-This is the preceding substitution $x=tz$ with determinant $t^3$.
-All the exchanges are absolute since the bumps have compact
-support in the stated annulus, the test derivatives are bounded
-and the integrals in $t$ before substitution have bounded support
-and exponent $d-1\ge0$ (or $2$ before the spatial integrations by
-parts). This gives both test identities. For $x\ne0$ the interval
-of integration reduces to $[8|x|/9,8|x|/7]$. On each compact subset
-off zero one common bounded interval away from zero thus suffices
-for differentiating to any order by uniform convergence of the
-difference quotients there. The change $t\mapsto\lambda t$
-gives homogeneity for $\lambda>0$, and each derivative costs
-$t^{-1}$, proving all bounds. In particular the kernels are locally
-integrable, also at zero by summing volumes on halving annuli.
+The integrand is zero for $x\notin C_a$. This formula follows
+by the substitution $x=tz$ for $t>0$, with determinant $t^3$.
+Take $R$ with both test supports in $B_R$. For either
+$J=L^*h$ or $J=D^*v$, the absolute integral after substitution
+is controlled by
+\[
+ \begin{aligned}
+ \int_0^\infty\!\int t^{d-4}|B_d(x/t)|\,|J(x)|\,dx\,dt
+ &=\int_0^\infty\!\int t^{d-1}|B_d(z)|\,|J(tz)|\,dz\,dt\\
+ &\le \frac{(8R/7)^d}{d}\|B_d\|_1\|J\|_\infty .
+ \end{aligned}
+\]
+For the vector pairing multiply this bound by $|w|$.
+Indeed a nonzero product requires $t<8R/7$. Before the spatial
+integrations by parts the same support argument applies to the
+bump and the third derivatives of $v$, with the integrable
+factor $t^2$ on the finite interval. All integrands are Borel on
+the product for $t>0$. This verifies Fubini in both directions
+and gives the two test identities.
+
+On any annulus $0<r< |x|< R$ the $t$ integral reduces to
+$[8r/9,8R/7]$. The integrand and all its $x$ derivatives
+are continuous and bounded there by constants at each order,
+by compactness of the product with the closed annulus.
+Lemma~\ref{st:fe004-1:parameter-derivatives} on this finite
+interval gives smoothness off zero. The change
+$t\mapsto\lambda t$ gives homogeneity for $\lambda>0$, and
+order-$l$ derivatives are homogeneous of degree $d-3-l$
+by the chain rule. Their suprema on the unit sphere are finite,
+and we take a maximum over the six $a$ and two gains.
+In particular the kernels are locally integrable at zero since
+on $2^{-j-1}\le|x|\le 2^{-j}$ their integrals in absolute value
+are bounded by $C2^{-jd}$.
 \end{proof}
 
 \begin{remark}[Background results on the line]\label{st:ce-radial-b:line-calculus}
@@ -6050,35 +6129,65 @@ with restricted Lebesgue integrals and the identity limit at $+\infty$.
 
 \begin{lemma}[The weighted gain for homogeneous convolution]
 \label{sc:ce-radial:first-order}
-Let $d\in\{1,2\}$ and let $K$ on $\mathbb R^3$ be smooth off zero,
-positively homogeneous of degree $d-3$ there, between finite-dimensional
-Euclidean arrays. Give it value zero at zero. Write $p=1+|x|$.
-Then for $pf\in L^2(dx)$, $W=K*f$ exists by absolute integration a.e.,
+Let $d\in\{1,2\}$, let $E,F$ be finite-dimensional Euclidean
+array spaces over $\mathbb K=\mathbb R$ or $\mathbb C$, and
+let $K:\mathbb R^3\to\mathcal L_{\mathbb K}(E,F)$ be smooth
+off zero and positively homogeneous of degree $d-3$ there.
+Here $\mathcal L_{\mathbb K}(E,F)$ denotes linear maps with
+the Euclidean entry norm in orthonormal bases.
+Give it value zero at zero. Write $p(x)=1+|x|$.
+For a measurable $f:\mathbb R^3\to E$ with $pf\in L^2(dx)$,
+\[
+ W(x)=(K*f)(x)=\int_{\mathbb R^3} K(x-y)f(y)\,dy
+\]
+exists by absolute integration a.e.,
 is linear on classes, and has weak derivatives satisfying
 \[
  \sum_{|\gamma|\le d}\|p^{1-d+|\gamma|}\partial^\gamma W\|_2
  \le C_K\|pf\|_2 .
 \]
-The top derivatives also satisfy
-$\|\partial^\gamma W\|_2\le C_K\|f\|_2$ for $|\gamma|=d$
-and $f$ of bounded support in $L^2$. Translations commute with this
+For $|\gamma|<d$ one has
+$\partial^\gamma W=(\partial^\gamma K)*f$ a.e., with absolute
+convergence. Use the classical kernel derivative off zero and
+give it value zero at the origin.
+The top weak derivatives satisfy
+$\|\partial^\gamma W\|_2\le C_K\|f\|_2$ for $|\gamma|=d$.
+Translations commute with this
 convolution, using $T_h f(x)=f(x+h)$.
 
 \end{lemma}
 \uses{Lemma~\ref{st:fm005-1:cutoffs} (dyadic cutoff),
 Lemma~\ref{st:xb-004:affine-volume} (substitutions),
 Lemma~\ref{st:fm033-1:convolution} (integral transform of a convolution),
+Lemma~\ref{st:fourier:foundational-fourier} (pointwise test multipliers),
+Lemma~\ref{st:fe004-1:parameter-derivatives} (differentiation under the integral),
 Theorem~\ref{sc:fourier:plancherel} (unitary transform and derivatives),
 Lemmas~\ref{st:fm005-1:classical-weak} (smooth inputs),
 \ref{sc:fourier:density} (mollification) and
-\ref{st:fm027-1:local-tools}(2) (closed weak derivatives).}
+\ref{st:fm027-1:local-tools}(2) (closed weak derivatives),
+Remark~\ref{st:fourier:background},
+items~\ref{st:fourier:bg-integration}(a)--(e)
+(completeness, convergence, product integrals, bounds and differentiation)
+and~\ref{st:fourier:bg-product-measure} (Borel representatives).}
 \begin{proof}
-Work entrywise with Borel representatives, using complexification for
-the Fourier estimate. A null change of input leaves each integrable
-section unchanged by translation invariance.
+Work entrywise in orthonormal coordinates. Finite sums and
+Cauchy--Schwarz give the array bound from the scalar ones.
+Use Borel representatives and complexify for the Fourier estimate.
+The integrand is jointly Borel, and the totalized section integrals
+are measurable. For each fixed $x$, a null change of $f$ does
+not affect the integral or its absolute convergence. The change
+$z=x-y$ preserves volume and gives the convention $K(z)f(x-z)$.
+
+\emph{Derivatives below order $d$.}
 Use $H=(\vartheta-\vartheta(2\cdot))K$, smooth of compact support
 away from zero. The pieces $H_s(x)=s^{d-3} H(x/s)$,
 $s=2^n$, $n\in\mathbb Z$, sum to $K$ off zero by telescoping.
+Indeed
+\[
+ \sum_{n=-N}^{N}H_{2^n}(x)
+  =\bigl(\vartheta(2^{-N}x)-\vartheta(2^{N+1}x)\bigr)K(x)
+ \qquad(x\ne0).
+\]
 Their supports have $s/2\le |x|\le2s$. For each derivative of
 order $l$, their supremum and $L^1$ bounds are respectively
 $C_l s^{d-3-l}$ and $C_l s^{d-l}$.
@@ -6087,28 +6196,38 @@ $L^1$, with $L^1(B_A)$ bound $C_l A^{d-l}$ by summing $s\le 2A$.
 These are the weak derivatives by passing the finite identities
 against compact tests.
 
+\emph{The top order for inputs of bounded support.}
 For $|\gamma|=d$, the multiplier of convolution with
 $\partial^\gamma H_s$ is
 $(2\pi i s\xi)^\gamma\widehat H(s\xi)$.
-Indeed take bounded compact smooth inputs in the integral convolution
-formula. The pieces and these convolutions are compact smooth
-(differentiate the compact input by uniform convergence on compact
-sets against the integrable piece). Thus they are Schwartz, and
-Plancherel identifies the integral transforms and derivative multipliers.
+Indeed first take $f\in C^\infty_c$. Both factors are Borel and
+integrable, and $f$ is bounded as required by the integral
+convolution formula. Each $H_s*f$ is smooth with support in the
+compact sum of supports. In the integral with kernel $H_s(x-y)$
+one may pass derivatives onto $H_s$, since a constant times
+$|f(y)|$ bounds the differentiated integrand at each order.
+The functions are Schwartz, so Plancherel identifies their integral
+transforms with the $L^2$ transforms.
 For the piece use $\widehat H_s(\xi)=s^d\widehat H(s\xi)$ by substitution. Uniformly for $\xi\ne0$ the multiplier has norm
 at most
 \[
  C\min\{(s|\xi|)^d,(s|\xi|)^{-1}\}.
 \]
-Each integral transform is bounded by the input integral of the absolute value. The first bound uses $\|H\|_1$ and the second uses the $L^1$ norm
-of $d+1$ derivatives along a largest coordinate of $\xi$, for which
-$|\xi_i|\ge|\xi|/\sqrt3$. All transforms of pieces and their
-derivatives here are of integrable square-integrable functions.
+The first bound uses $\|H\|_1$. For the second choose $i$
+with $|\xi_i|\ge|\xi|/\sqrt3$ and apply the pointwise Schwartz
+derivative identity to the smooth compact $H$, giving
+\[
+ (2\pi s|\xi_i|)^{d+1}|\widehat H(s\xi)|
+ \le\|\partial_i^{d+1}H\|_1 .
+\]
 The sum of these bounds is uniformly finite by two geometric
 series cut at $s|\xi|=1$, and the multipliers vanish at zero.
-Thus the top derivatives of the finite convolutions summed over
-$|n|\le N$ converge in $L^2$ by dominated convergence against
-$|\widehat f|^2$ and Plancherel, with the claimed bound.
+If $m_N$ is the multiplier sum for $|n|\le N$, its limit $m$
+is Borel and $\sup_N|m_N|,|m|\le C$. Thus
+$|(m_N-m)\widehat f|^2\le4C^2|\widehat f|^2$, which is integrable.
+Dominated convergence and Plancherel give $L^2$ convergence of
+the top derivatives of the finite convolutions to the inverse
+transform of $m\widehat f$ with norm at most $C\|f\|_2$.
 The lower derivatives on a bounded output ball converge in
 $L^2$ by the local $L^1$ bounds, since only a bounded difference
 set occurs. Here for an integrable kernel $J$ use
@@ -6118,12 +6237,20 @@ set occurs. Here for an integrable kernel $J$ use
 \]
 and integrate in $x$ by Tonelli. This also proves absolute
 convergence a.e. Passing to weak tests identifies all derivatives.
-For an $L^2$ input of bounded support use compact smooth
-mollifications with one bounded support, converging in $L^2$.
-The same estimates on differences and closedness give the result
-for that input, including the local formulas for lower derivatives.
+For an $L^2$ input vanishing a.e.\ off $B_L$ take a representative
+zero off that ball and use mollifications of radii tending to zero with
+support in $B_{L+1}$. These converge in $L^2$. The top estimate
+on differences gives a global $L^2$ limit at each top derivative.
+On an output ball $B_A$, $A>0$, use the preceding integral
+estimate on differences with
+$J=\mathbf1_{B_{A+L+1}}\partial^\gamma K$ for $|\gamma|<d$.
+This identifies the lower limits with the actual convolutions
+there. The closed weak derivative lemma therefore applies on
+every such ball. In particular at the top order it is the
+distributional derivative of $K*f$ that has been estimated.
 
-For weights split the space into $A_0=B_2$ and
+\emph{The weighted estimate.}
+Split the space into $A_0=B_2$ and
 $A_i=\{2^i\le|x|<2^{i+1}\}$ for $i\ge1$. Set
 $R=2^i$, $S=2^j$ for the output and input shells,
 $f_j=\mathbf1_{A_j} f$, $b_j=\|p f_j\|_2$.
@@ -6136,9 +6263,17 @@ $B_{20R}$ to get
  \|p^{1-d+l}\partial^\gamma(K*f_j)\|_{L^2(A_i)}
  \le C R^{1-d+l}R^{d-l} b_j/S\le C' b_j .
 \]
-For $|i-j|>3$ the distance is comparable with $M=\max(R,S)$,
-so differentiating the smooth kernel costs $C_l M^{d-3-l}$
-by homogeneity on the unit sphere. The bound becomes
+For $|i-j|>3$ the distance between the shells is at least
+$M-2M/16=7M/8$ with $M=\max(R,S)$. In the open $M/8$-neighbourhood
+of $A_i$, differences with points of $A_j$ have lengths between
+$3M/4$ and $3M$. Homogeneity on the unit sphere thus bounds
+each differentiated integrand by $C_l M^{d-3-l}|f_j(y)|$.
+Set the integrands to zero for $y\notin A_j$. Their $x$ sections
+are smooth and their $y$ sections Borel. This integrable bound
+at each order gives the hypotheses of
+Lemma~\ref{st:fe004-1:parameter-derivatives}. The resulting smooth derivatives
+represent the weak derivatives by restriction of tests.
+Using $|A_i|^{1/2}\le C R^{3/2}$, the bound becomes
 \[
  C R^{5/2-d+l} M^{d-3-l} S^{1/2} b_j
  \le C 2^{-|i-j|/2} b_j ,
@@ -6147,11 +6282,31 @@ since $5/2-d+l\ge1/2$. These bounds include absolute convolution
 for $l=0$. With $a_n=2^{-|n|/2}$ the squared sum of the output
 bounds is at most $C(\sum_{n\in\mathbb Z}a_n)^2\sum_j b_j^2$
 by Cauchy--Schwarz with weights $a_{i-j}$ and Tonelli.
-Thus the partial convolutions are Cauchy in each weighted derivative
-norm by applying the estimate to tails. Monotone convergence for
-the absolute convolution gives an a.e. finite majorant and identifies
-the zeroth limit. The weights and reciprocals are locally bounded,
-so the local closedness lemma identifies all weak derivatives.
+Since $\sum_j b_j^2=\|pf\|_2^2$, the convolutions of
+$\sum_{j=0}^N f_j$ are Cauchy in each weighted derivative
+norm by the estimate on tails.
+For $l=|\gamma|<d$ the same shell bounds apply to
+$\int |\partial^\gamma K(x-y)|\,|f_j(y)|\,dy$, by the ball
+$L^1$ estimate for nearby shells and the pointwise estimate
+for separated shells. Their nonnegative partial sums increase to
+$A_\gamma(x)=\int |\partial^\gamma K(x-y)|\,|f(y)|\,dy$.
+Monotone convergence of the weighted squares gives
+$\|p^{1-d+l}A_\gamma\|_2\le C\|pf\|_2$. Thus $A_\gamma<\infty$
+a.e. The partial convolutions with kernel $\partial^\gamma K$
+converge there to the absolutely convergent integrals. The errors
+are bounded by $A_\gamma$, giving convergence in weighted $L^2$
+as well. This includes $W$ at order zero.
+At order $d$ the weighted limits exist by completeness.
+Since the weight there is $p\ge1$, the convergence is also in
+ordinary $L^2$. The unweighted top estimate for each input
+truncation of bounded support therefore passes to the limit
+with the same constant. On each bounded ball the reciprocals
+of all the weights are bounded. Hence convergence in each
+weighted norm implies ordinary $L^2$ convergence on that ball.
+Apply local closedness to the partial convolutions to obtain
+the claimed weak identities and bounds.
+For a linear combination of two inputs use the common conull
+set of absolute convergence and linearity of the integral.
 Finally $p(x)\le(1+|h|)p(x+h)$, and translation in the a.e. integral
 gives the claimed commutation.
 \end{proof}
@@ -6161,7 +6316,8 @@ gives the claimed commutation.
 Use the kernels of Lemma~\ref{sc:ce-radial:profiles} and weights
 of Definition~\ref{st:ce-radial-b:cutoff}. Write
 $K_a*f=(K_{a,2}*f_s,K_{a,1}*f_k)$ for a scalar and a vector.
-For $pf\in L^2$ set
+For a measurable $f=(f_s,f_k):\mathbb R^3\to\mathbb R\times\mathbb R^3$
+with $pf\in L^2$ and $h\in\mathbb R^3$ set
 \[
  Q_h f=\sum_a K_a*((T_h\theta_a)f),\qquad Q=Q_0,
  \qquad T_h u(x)=u(x+h).
@@ -6172,7 +6328,9 @@ of Lemma~\ref{sc:ce-radial:first-order} for $d=2,1$ respectively,
 uniformly in $h$. Moreover
 $T_h Qf=Q_h T_h f$. The map $h\mapsto Q_h$ is smooth in the
 corresponding weighted operator norm, with bounded derivatives of
-every order. If $f=0$ a.e. on $B_1$, then $(V,U)=Qf$
+every order. The source norm is $\|pf\|_2$ and the target norm
+is the sum of the two left sides in Lemma~\ref{sc:ce-radial:first-order}.
+If $f=0$ a.e. on $B_1$, then $(V,U)=Qf$
 vanishes a.e. on $B_1$ and satisfies
 \[
  (LV,DU)=f
@@ -6185,28 +6343,47 @@ Lemmas~\ref{sc:ce-radial:profiles} (kernel tests),
 \ref{sc:ce-radial:first-order} (class bounds and translation),
 \ref{st:fourier:test-separation} (uniqueness a.e.),
 \ref{st:xb-004:affine-volume} (translation)
-and Remark~\ref{st:ce-radial-b:line-calculus}(5) (Fubini).}
+and Remark~\ref{st:ce-radial-b:line-calculus}(4),(5) (increments and Fubini).}
 \begin{proof}
-Multiplication on the source by a bounded scalar has operator norm
-at most the supremum. Differentiating $\theta_a(\cdot+h)$ in $h$
-is valid uniformly in space. At each order the linear Taylor
-remainder for an increment $v$ is at most $C|v|^2$ using the
-next two bounded derivatives and the segment formula. Thus the
-operator assertions follow by the convolution bounds,
-and translating the product gives the identity.
+Multiplication on the source by a bounded measurable scalar has
+operator norm at most its supremum. For $l\ge0$ the derivative
+of order $l$ in the translation parameter is
+\[
+ D^l Q_h[v_1,\ldots,v_l] f
+   =\sum_a K_a*\bigl(D^l\theta_a(\cdot+h)[v_1,\ldots,v_l]f\bigr).
+\]
+Indeed the formula starts at $l=0$. On unit direction balls
+the scalar multiplier for order $l$ changes by at most $C_l|v|$
+under a parameter increment $v$, and the remainder after subtracting
+the next derivative applied to $v$ is at most $C_{l+2}|v|^2$.
+Integrate along the segment once and twice, respectively, using
+the global derivative bounds on $\theta_a$. The convolution
+estimate transfers both bounds to the displayed operator norms.
+This proves the formula by induction and continuity at each order.
+Translation of the product gives $T_hQf=Q_hT_h f$.
 
-For a single convolution with boundedly supported source, test
+For a single convolution with source of bounded support, test
 against $L^*h_0$ or $D^*v_0$ and put $x=y+z$, with $y$ the
 source variable. This is absolutely integrable since the source
 has finite $L^1$ norm, the test derivatives are bounded and
 the kernel has finite $L^1$ norm on the bounded difference set.
 The kernel identities applied to the tests translated by $y$
 therefore give the source paired with $h_0$ or $v_0$.
-General weighted sources follow by truncation, since both sides
-converge in local $L^2$ after the indicated weak differentiation.
+For general sources let $f_N=\mathbf1_{B_N}f$.
+Then $\|p(f-f_N)\|_2\to0$ by integrability of $|pf|^2$.
+For each fixed $a,h$ the same convergence holds after multiplication
+by $T_h\theta_a$. The weighted convolution bound gives convergence
+of all the required weak derivatives in local $L^2$, hence
+convergence against each compact test.
 The matrix symmetries and trace follow from the kernel entries.
-Summing gives $(LV,DU)=(\sum_a\theta_a)f=f$ as distributions,
-hence as local $L^2$ classes by test separation. For $|x|<1$,
+Thus for $(V_h,U_h)=Q_h f$ the identity on the whole space is
+\[
+ (LV_h,DU_h)=\left(\sum_a T_h\theta_a\right)f
+             =\chi(2|\cdot+h|-1)\,f
+\]
+as distributions, hence as local $L^2$ classes by test separation.
+At $h=0$ and $f=0$ a.e.\ on $B_1$, the right side equals $f$.
+Take a representative zero throughout $B_1$. For $|x|<1$,
 $|y|\ge1$ and $\theta_a(y)\ne0$, one has $x-y\notin C_a$ by
 the strict radial inequality. The a.e. convolution thus vanishes
 on $B_1$, with no boundary correction in either equation.
@@ -6222,6 +6399,9 @@ compact smooth functions removes the cutoff. The two scalar inverses
 then give one comparison map for the actual Cauchy rows, both at
 order zero and after multiplication by the frequency radius.
 Conjugation by one plus the radius identifies the first-order domains.
+The scalar lower bound used here will come from the Gram estimates.
+Their use of the positive multiplier lemma below requires only
+its assertion about bounded forms, independently of surjectivity.
 All transforms below use the symmetric normalization of
 Lemma~\ref{st:fm085-1:fourier}, with Borel Lebesgue measure
 and complex scalar target in dimension three.
@@ -6257,9 +6437,12 @@ by the determinant and preserving null sets).}
 
 \begin{definition}[A scalar branch with a smooth upper cutoff]
 \label{st:fio-b:homogeneous-setting}
-Use $d=3$, a compact $K\subset\mathbb R^3$, the unitary Fourier
-transform of Definition~\ref{st:fio-b:coupled-setting}(1) and the
-core $\mathcal D=C_c^\infty(\mathbb R^3\setminus\{0\};\mathbb C)$
+Use $d=3$, a compact $K\subset\mathbb R^3$ and the unitary Fourier
+transform of Definition~\ref{st:fio-b:coupled-setting}(1).
+Bounded-frequency inputs are the $L^2_\xi$ classes vanishing
+a.e.\ outside some finite ball about zero. This linear subspace
+allows frequencies down to zero. It contains the smooth core
+$\mathcal D=C_c^\infty(\mathbb R^3\setminus\{0\};\mathbb C)$
 extended by zero at the origin.
 \begin{enumerate}
 \item[(1)] For $\sigma=\pm1$ let $p_\sigma$ be a smooth real
@@ -6268,7 +6451,8 @@ to $x\cdot\omega$ for $x\notin K$.
 \item[(2)] For $\xi\ne0$ put
 $\phi_\sigma(x,\xi)=|\xi|p_\sigma(x,\xi/|\xi|)$ and use value
 zero at $\xi=0$.
-\item[(3)] Let $\kappa_0$ be the supremum of
+\item[(3)] Use Euclidean operator norms for mixed matrices.
+Let $\kappa_0$ be the supremum of
 $\|\partial_x\partial_\xi\phi_\sigma-I\|$ over both signs,
 all $x$ and nonzero $\xi$. It is finite by degree-zero
 homogeneity, compactness of $K\times\mathbb S^2$ and the
@@ -6288,7 +6472,9 @@ Use the integral on bounded-frequency $L^2_\xi$ classes, with
 Borel representatives and zero integrand at the origin. They
 are in $L^1$ by Cauchy--Schwarz on the supporting ball. The
 integrals are absolute, independent of the representative and
-continuous in $x$ by dominated convergence. Write $M=M_\infty$.
+continuous in $x$ by dominated convergence. They are complex
+linear in $f$ by integration on a common supporting ball.
+Write $M=M_\infty$.
 \end{enumerate}
 \end{definition}
 \uses{Definition~\ref{st:fio-b:coupled-setting}(1) (normalization),
@@ -6390,9 +6576,15 @@ and its value are uniformly bounded, then
  \left|\int e^{iP}u\,dx\right|\le C' L^{-7}.
 \]
 Indeed $w=1/(iDP)$ has $|D^j w|\le C_j/L$ through $j=7$.
-For $j=0$ use the lower bound. At each higher order differentiate
-$(iDP)w=1$ and divide the terms containing lower derivatives of $w$
-by $iDP$. Set $u_0=u$ and $u_{m+1}=-D(wu_m)$. The product rule
+For $j=0$ use the lower bound. For $1\le j\le7$ repeatedly
+differentiate $(iDP)w=1$ on the real line in direction $e$.
+The product rule, with Pascal's identity at each step, gives
+\[
+ D^j w=-w\sum_{a=1}^j\binom ja i(D^{a+1}P)D^{j-a}w .
+\]
+Each summand before the outer factor is bounded independently
+of $L$ by induction, with at most eight derivatives on $P$.
+Set $u_0=u$ and $u_{m+1}=-D(wu_m)$. The product rule
 gives $|D^j u_m|\le C'_{j,m} L^{-m}$ for $j+m\le7$ by induction.
 The supports stay fixed inside $K_1$.
 Integrate $D(e^{iP}wu_m)$ componentwise. This is a fixed linear
@@ -6409,15 +6601,19 @@ by $CL$, by the frequency difference estimates.
 For the compact test take $L=|\xi|$ and $e=\xi/L$ for
 $L\ge1$. Here $DP\ge(1-\kappa_0)L$ by the first spatial
 derivative bound, and the higher derivatives are bounded by
-$CL$ by homogeneity and the cutoff estimates. Take
-$K_1=\operatorname{supp}\chi\cup\operatorname{supp}v$.
-For $L<1$ use the absolute integral bounds.
+$CL$ by homogeneity and the cutoff estimates. Use
+$K_1=\operatorname{supp}\chi$ for the kernel and
+$K_1=\operatorname{supp}v$ for the test. The derivatives of
+these amplitudes are uniformly bounded in the chosen unit
+direction by expanding in Cartesian partials on the corresponding
+compact set. For $L<1$ use the absolute integral bounds.
 \end{proof}
 
 \begin{lemma}[Scalar cutoffs on translated cubes]
 \label{fio:cubes}
 In Definition~\ref{st:fio-b:homogeneous-setting}, fix either
-sign. The maps $M_N$ extend to bounded maps $L^2_\xi\to L^2_x$
+sign. The maps $M_N$ have unique bounded complex-linear
+extensions $L^2_\xi\to L^2_x$
 with a bound uniform in $N$ for the fixed profiles.
 If in addition
 \begin{equation}
@@ -6454,7 +6650,7 @@ squared norms insert the spatial cutoff $\chi$ of Lemma~\ref{fio:oscillation}.
 Fubini with majorant $C|\chi(x)|\,|f(\xi)|\,|f(\zeta)|$ gives
 \[
  \|M_N f\|_2^2=\|f\|_2^2+
-   \iint G_N(\xi,\zeta) f(\xi)\overline{f(\zeta)}\,d\xi\,d\zeta .
+   \operatorname{Re}\iint G_N(\xi,\zeta) f(\xi)\overline{f(\zeta)}\,d\xi\,d\zeta .
 \]
 The bound $|G_N|\le H(\xi-\zeta)$ with $H(v)=C(1+|v|)^{-7}$
 is uniform in $N$. Both $H$ and $|v|H(v)$ are bounded by
@@ -6462,8 +6658,11 @@ $C(1+|v|)^{-6}$, integrable by the finiteness of $c_d$ at $d=3$
 in the cited Hilbert space proposition. The kernel contribution is at most
 $\|H\|_1\|f\|_2^2$ in modulus, by
 $2|f(\xi) f(\zeta)|\le |f(\xi)|^2+|f(\zeta)|^2$ and translation
-in each inner integral. Thus the maps extend by density, using
-truncation on balls and dominated convergence on the squared error.
+in each inner integral. Thus
+$\|M_N f\|_2^2\le(1+\|H\|_1)\|f\|_2^2$. Truncations to balls
+converge in $L^2_\xi$ by dominated convergence on the squared
+error. The dense extension lemma with complete target $L^2_x$
+gives the unique bounded linear maps, including $M_\infty$.
 
 For $L\ge1$, let $Q_z=z+[-L/2,L/2]^3$ and $f_z=1_{Q_z} f$.
 Use $L^{-3}dz$ for averaging in $z$. The average of
@@ -6474,10 +6673,13 @@ $1_{Q_z}(\xi)1_{Q_z}(\zeta)$ is
 \]
 Indeed the allowed centres form the intersection of two closed
 cubes, whose side lengths give the formula, also for zero volume.
-The localized inputs are jointly Borel on representatives.
-In the norm formula their integrands after averaging absolute values
-are bounded by $ |f|^2$ and
-$H(\xi-\zeta)|f(\xi)f(\zeta)|$. Tonelli and Fubini give
+Keep $f$ of bounded frequency and use one Borel representative.
+The indicator $\mathbf1_{Q_z}(\xi)$ is jointly Borel by its
+coordinate inequalities. In the Gram identity at $f_z$, averaging
+the absolute values of the two integrands gives bounds $|f|^2$
+and $H(\xi-\zeta)|f(\xi)f(\zeta)|$, integrable as just shown.
+Thus both squared norms are measurable and integrable in $z$.
+Tonelli and Fubini on the Borel products give
 \[
  \int\|f_z\|_2^2\,\frac{dz}{L^3}=\|f\|_2^2,\qquad
  \left|\int\|M_N f_z\|_2^2\,\frac{dz}{L^3}-\|M_N f\|_2^2\right|
@@ -6524,14 +6726,21 @@ bound gives integrability without the Jacobian. Thus
  \le \|(\mathcal F^{-1}f_z)\circ Y_z\|_2
  \le (1-\kappa)^{-3/2}\|f_z\|_2 .
 \]
-The two coefficients are between $15/16$ and $17/16$.
+The two coefficients lie between $(64/65)^2>15/16$ and
+$(64/63)^2<17/16$ since $\kappa\le 2^{-12}<1/64$.
 Consequently the second case gives
 $\|M_N f_z\|_2\ge(15/16-1/8)\|f_z\|_2$.
 Both cases yield a squared lower bound of $1/2$ times the
-squared input norm, including zero inputs. Average over $z$
-and subtract the $1/16$ error in the squared norm.
-This gives the assertion for bounded-frequency inputs.
-Truncating on larger balls gives it on the whole space.
+squared input norm, including zero inputs. The choice of $N$
+depends on the fixed phase and $L$, uniformly in $z$ and $f$.
+Averaging now gives
+\[
+ \|M_N f\|_2^2\ge
+ \int\|M_N f_z\|_2^2\,\frac{dz}{L^3}-\tfrac1{16}\|f\|_2^2
+ \ge \tfrac7{16}\|f\|_2^2 .
+\]
+Pass to general inputs at this fixed $N$ by boundedness and
+truncation to balls.
 \end{proof}
 
 \begin{lemma}[One comparison for the base and first-order spaces]
@@ -6559,18 +6768,29 @@ Lemmas~\ref{st:xb-009:dominated-norm}(b) (truncation),
 \ref{st:fourier:background-completion}(b) (extension),
 \ref{sc:operator:neumann} (geometric inversion).}
 \begin{proof}
-The first-order domain is precisely the set of pairs with
-$(1+r)h$ in the base space since
-$1+r^2\le(1+r)^2\le2(1+r^2)$. The same holds for $s$.
-On the input core put $S_0=S$ and
-$S_1 f=(1+s)S((1+r)^{-1}f)$. Both $1+r$ and its reciprocal
-preserve this core by boundedness on each annulus.
+For $a=r,s$ on the respective base spaces let $U_a$ be
+multiplication by $(1+a)^{-1}$. Both $U_a$ and $I-U_a$ are
+contractions. The graph of multiplication by $a$ is the closed
+linear subspace
+\[
+ \{(h,k):(I-U_a)h=U_a k\},
+\]
+since multiplying the a.e.\ identity by $1+a$ gives exactly
+$ah=k$. Thus the graph norm makes the first-order domain
+complete. This domain is the range of $U_a$, whose inverse
+there is multiplication by $1+a$. Indeed $aU_a=I-U_a$ and
+$1+a^2\le(1+a)^2\le2(1+a^2)$.
+
+On the input core put $S_0=S$ and $S_1 f=(1+s)S(U_r f)$.
+Both $1+r$ and its reciprocal preserve the core by boundedness
+on each annulus. The first-order hypothesis on $S$ makes
+the product defining $S_1 f$ an element of the output base space.
 Truncation to $1/n\le r\le n$, $n\ge1$, converges in
 $L^2$ and also in the first-order norm on its domain. Indeed
 apply the dominated norm lemma at $p=2$ to the discarded
 indicators times $h$ and, for the latter norm, times $rh$.
-The origin is null by the polar formula. Setting
-$h=(1+r)^{-1}f$ gives
+The origin is null by the polar formula. With $h=U_r f$ one has
+$Jf=Jh+J(rh)$ by linearity, giving
 \[
  \|S_1 f-Jf\|_2
  \le\tfrac14(\|h\|_2+\|rh\|_2)\le\tfrac12\|f\|_2 .
@@ -6578,14 +6798,28 @@ $h=(1+r)^{-1}f$ gives
 Use core density and completeness of the output Hilbert space
 to extend $S_i-J$ with norm at most $1/2$, retaining $1/4$ at
 $i=0$. Adding $J$ gives the unique bounded extensions, still
-denoted by $S_i$. As $\|J^{-1}\|\le1$, the Neumann lemma
-applies to $I+J^{-1}(S_i-J)$, so both $S_i$ are bijective.
+denoted by $S_i$. Put $D_i=J^{-1}(S_i-J)$ on the input base
+space. Since $\|J^{-1}\|\le1$, one has $\|D_i\|\le1/2$.
+The Neumann lemma gives the two-sided inverse
+\[
+ R_i=(I+D_i)^{-1}J^{-1},\qquad S_i=J(I+D_i),\qquad i=0,1 .
+\]
+On the core $S_0U_r=U_sS_1$ by construction, so this identity
+holds everywhere by boundedness. Composing with $R_0$ on the
+left and $R_1$ on the right gives $R_0U_s=U_rR_1$. Thus
+$S_0$ and $R_0$ carry the respective first-order domains into
+each other and restrict to mutual inverses.
+In particular, for an output $y$ with $sy\in L^2$, put
+$z=(1+s)y$. The unique preimage in the base space satisfies
+\[
+ h=R_0y=U_r R_1 z,\qquad rh=(I-U_r)R_1 z.
+\]
+Both right sides are computed by bounded operators on $z$.
+This proves membership in the derivative domain before any
+lower bound involving $rh$ is applied to the inverse.
 
-The identity $S_0(1+r)^{-1}=(1+s)^{-1}S_1$ extends by density
-since both sides are bounded on the base space. The ranges of
-the reciprocal multipliers are the respective first-order
-domains, proving the restriction assertion by surjectivity of
-$S_1$ and injectivity of $S_0$. Approximate a first-order $h$
+The first estimate passes to the base by continuity. For the
+second, approximate a first-order $h$
 by core $h_n$ with $h_n\to h$ and $rh_n\to rh$ in $L^2$.
 Then $sS_0 h_n=S_1((1+r)h_n)-S_0h_n$ converges to $sS_0h$.
 This passes the second estimate to the full domain.
@@ -6598,7 +6832,10 @@ This passes the second estimate to the full domain.
 In the notation of Definition~\ref{st:fio-b:homogeneous-setting}
 suppose \eqref{fio:small-profiles} holds and, for one sign,
 $\|M f\|_2^2\ge(3/4)\|f\|_2^2$ on bounded-frequency data.
-Then $M:L^2_\xi\to L^2_x$ is a bounded bijection.
+Then $M:L^2_\xi\to L^2_x$ is a bounded complex-linear bijection with
+$\|M^{-1}\|\le2/\sqrt3$. All sufficiently large finite cutoffs
+are bijective, and $M_N^{-1}y\to M^{-1}y$ in $L^2_\xi$
+for each $y\in L^2_x$.
 \end{theorem}
 \uses{Definition~\ref{st:fio-b:homogeneous-setting}(5) (scalar maps),
 Lemmas~\ref{fio:cubes}, \ref{fio:oscillation}
@@ -6639,41 +6876,65 @@ $\|w-\sum_j\langle w,u_j\rangle u_j\|_2^2\ge0$ to obtain
 $\sum_j|\langle u_j,w\rangle|^2\le\|w\|_2^2$.
 Integrate in $x$ and use unitarity to get the displayed bound.
 
-If $T$ were not onto, choose $y$ outside its range. Each
-$R_j=\operatorname{ran}(T^j)$, $j\ge0$, is closed since $T^j$
-is bounded below by $2^{-j}$. We have
-$T^jy\in R_j\setminus R_{j+1}$ by injectivity of $T^j$.
-Subtract its orthogonal projection onto $R_{j+1}$ and normalize.
-This gives a unit $u_j\in R_j$ orthogonal to $R_{j+1}$.
-These vectors are pairwise orthogonal by nesting, and
-$Tu_j\in R_{j+1}$, so
+If $T$ were not onto, choose $y$ outside its range and an integer
+$m>4(2\pi)^{-3}|K|\,|\overline B_{2N}|$.
+For $0\le j\le m$ the range $R_j=\operatorname{ran}(T^j)$ is
+a closed subspace by the lower bound $2^{-j}$ and the closed
+range proposition. For $j<m$ one has $R_{j+1}\subset R_j$ and
+$T^jy\notin R_{j+1}$, since $T^jy=T^j(Tv)$ would imply $y=Tv$.
+Thus $T^jy-\Pi_{R_{j+1}}T^jy$ is nonzero and belongs to
+$R_j\cap R_{j+1}^\perp$. Normalize it to a unit vector $u_j$.
+For $j<k<m$, $u_k\in R_k\subset R_{j+1}$, so $u_k\perp u_j$.
+Also $Tu_j\in R_{j+1}$, so
 $\|(T-I)u_j\|_2^2=1+\|Tu_j\|_2^2\ge1$.
-Choose an integer $m>4(2\pi)^{-3}|K|\,|\overline B_{2N}|$.
-Using $0\le j<m$ contradicts the displayed estimate, including
-when $K$ has zero volume.
-Thus $T$ and $M_N$ are bijective.
+Summing contradicts the displayed estimate, even when $|K|=0$.
+Thus $T$ and $M_N$ are bijective and $\|M_N^{-1}\|\le2$.
 
 \emph{Removal of the cutoff.}
 The original lower bound extends by density and gives closed
 range and injectivity of $M$ by the closed range proposition.
-Take $y$ orthogonal to its range and solve $M_N f_N=y$.
-We have $\|f_N\|_2\le2\|y\|_2$. For any smooth compact test $v$,
+For each fixed $v\in C_c^\infty(\mathbb R^3;\mathbb C)$ we need
+an estimate uniform over the spectral unit ball. Write
+\[
+ t_N=\left(\int_{|\xi|>N}(1+|\xi|)^{-14}\,d\xi\right)^{1/2}.
+\]
+Then for every $f\in L^2_\xi$,
 \[
  |\langle (M_N-M)f,v\rangle|
- \le C_v\|f\|_2\left(\int_{|\xi|>N}(1+|\xi|)^{-14}\,d\xi\right)^{1/2}.
+ \le C_v t_N\|f\|_2 .
 \]
 Indeed on bounded-frequency inputs interchange the integrals
 using $2(2\pi)^{-3/2}|f(\xi)||v(x)|$ as majorant. Below $N$
 the integrands cancel and above $N$ apply the compact test bound
 to both phases followed by Cauchy--Schwarz. The power is bounded by the
-integrable $(1+|\xi|)^{-6}$ as in the cube lemma, so the estimate extends by density
-and its tail tends to zero. Consequently
-$\langle (M_N-M)f_N,v\rangle\to0$. For $v=y$ use density of
-smooth compact tests in $L^2_x$ by the Hilbert space proposition
-at order zero. The approximation error is uniform since
-$\|(M_N-M)f_N\|_2\le(1+2\|M\|)\|y\|_2$.
-But the pairing with $y$ equals $\|y\|_2^2$ for every $N$.
-This proves $y=0$ and surjectivity by the orthogonal complement test.
+integrable $(1+|\xi|)^{-6}$ as in the cube lemma, so $t_N\to0$.
+For each $N$ the estimate extends by density and boundedness
+of both operators.
+
+Take $y\in(\operatorname{ran}M)^\perp$. For each sufficiently
+large $N$ put $f_N=M_N^{-1}y$, so $\|f_N\|_2\le2\|y\|_2$.
+Orthogonality gives
+\[
+ \begin{aligned}
+ \|y\|_2^2
+ &=\big|\langle(M_N-M)f_N,y\rangle\big|\\
+ &\le \big(2 C_v t_N+(1+2\|M\|)\|y-v\|_2\big)\|y\|_2 ,
+ \end{aligned}
+\]
+where we split the test as $v+(y-v)$ and use
+$\|(M_N-M)f_N\|_2=\|y-Mf_N\|_2\le(1+2\|M\|)\|y\|_2$.
+First let $N$ tend to infinity at fixed $v$, then approximate
+$y$ by compact smooth tests using density at order zero. This
+gives $y=0$. The orthogonal complement test proves surjectivity
+and the original lower bound gives $\|M^{-1}\|\le2/\sqrt3$.
+
+Finally $M_N f\to Mf$ in $L^2_x$ for fixed $f$, by eventual
+agreement on bounded-frequency inputs, their density and the
+common operator bound of the cube lemma. Now that $M$ is onto,
+\[
+ \|M_N^{-1}y-M^{-1}y\|_2
+ \le 2\|(M-M_N)M^{-1}y\|_2\longrightarrow0 .
+\]
 \end{proof}
 
 \subsection{The fixed homogeneous target}
@@ -6733,7 +6994,7 @@ $L^6$ realization in the completion theorem.
 
 \emph{Second derivatives.} Put $m_j(\xi)=i\xi_j/|\xi|$ off zero and
 $m_j(0)=0$. For compact smooth complex $v_n\to v$ in $\dot H^1$,
-The isometry formula and Lemma~\ref{st:fm085-1:fourier} give
+the isometry formula and Lemma~\ref{st:fm085-1:fourier} give
 $\widehat{\partial_jv_n}=m_j\widehat{|D|v_n}$ as $L^2$ classes.
 The errors on the two sides in replacing $v_n$ by $v$ are
 each at most $\|\nabla(v_n-v)\|_2$ by unitarity, the isometry
@@ -6840,10 +7101,12 @@ In particular the two norm hypotheses hold for multiplication
 on $L^2$ by real measurable functions taking values a.e. in
 $[a,A]$ and $[b,B]$, respectively.
 
-In the $L^2$ case write $r,s$ for the two real multipliers,
-$\mathcal L H(f,g)=H(rf,g)+H(f,sg)$. The following
-estimate is independent of the four interval bounds.
-Assume only that $H$ is bounded as above and for some $d\ge0$
+For the second assertion take $X,Y$ to be complex $L^2$ spaces.
+Let $r,s$ be real measurable multipliers with values a.e.\ in
+the same positive intervals $[a,A]$ and $[b,B]$, respectively.
+Write $\mathcal L H(f,g)=H(rf,g)+H(f,sg)$. The following
+estimate is independent of the four interval bounds. Assume
+that $H$ is bounded as above and for some $d\ge0$
 \[
  |(\mathcal L^2 H)(f,g)|\le d\|rf\|_2\|sg\|_2
  \quad\text{for all }f,g.
@@ -6911,8 +7174,8 @@ Take the data of Definition~\ref{st:initial-inversion:setting}
 with $R_0=3/2$. Suppose its signed phases satisfy
 Definition~\ref{st:fio-b:homogeneous-setting} and
 \eqref{fio:small-profiles} with $K=\{|x|\le3/2\}$ and some
-allowed radial cutoff. For each sign assume the uncut scalar
-map $M_\sigma$ satisfies
+allowed radial cutoff. For each sign let $M_\sigma$ denote
+$M_\infty$ in that definition and assume
 \[
  (3/4)\|f\|_2^2\le\|M_\sigma f\|_2^2\le(5/4)\|f\|_2^2
 \]
@@ -6930,8 +7193,9 @@ $T=T_\sigma$ and $f\in\mathcal D_*$. Use both choices of $b$.
  \end{aligned}
 \]
 Consider $\mathcal A_g$ on $\mathcal D_*^2$.
-It extends to a bounded bijection $\mathcal A:\mathcal H\to\mathcal G$
-restricting to a bijection $X_1\to H^1_\oplus$ in
+It has a unique bounded complex-linear extension
+$\mathcal A:\mathcal H\to\mathcal G$, which is bijective and
+restricts to a bijection $X_1\to H^1_\oplus$ in
 Definition~\ref{st:fio-b:coupled-setting}.
 Write $\|\cdot\|_2$ for the square-sum norm on either pair.
 With $r=|\xi|$ and the weak Cartesian output gradient, one has
@@ -6991,8 +7255,12 @@ identity and compactness. In Fourier variables this gives
 \]
 
 \emph{One calculation at both orders.}
-On $L^2$ inputs supported in an arbitrary annulus
-$0<a\le r\le A_0<\infty$ put
+For any Borel annulus $D$ identify $L^2(D)$ with the closed
+subspace of full-space inputs supported a.e.\ in $D$.
+Extension by zero preserves the norm, restriction inverts it
+on this subspace, and the subspace is the kernel of multiplication
+by $\mathbf1_{D^c}$, a contraction. This includes a null annulus.
+For an arbitrary input annulus $0<a\le r\le A_0<\infty$ put
 \[
  P f=sF(r^{-1}f),\quad W=P-F,\quad
  E_{\rm in} f=\sum_{j=1}^3 E_j(\omega_j f),\quad
@@ -7008,23 +7276,30 @@ defect estimates and the bounds on the direction cosines give
  \|Tf\|_2\le3\tau\|f\|_2,\qquad
  \|sTf\|_2\le3\tau\|rf\|_2 .
 \]
-Expand $\eta_j^2 Fh-F(\xi_j^2h)$ as the sum of
-$\eta_j(\eta_j Fh-F(\xi_j h))$ and
-$\eta_j F(\xi_j h)-F(\xi_j^2 h)$ for $h=r^{-1}f$.
-The derivative identity applies to both $h$ and $\xi_j h$.
-The resulting terms $\eta_j E_j f$ and $E_j(\xi_j f)$
-are in $L^2$, so the a.e.\ identity also proves square
-integrability of the second output derivative. Summing gives
+Apply the derivative identity to the two annular inputs
+$h=r^{-1}f$ and $\xi_j h$. On representatives this gives
+\[
+ \eta_j^2 Fh
+ =F(\xi_j^2h)+\eta_j E_j f+E_j(\xi_j f)
+ \qquad\text{a.e.}
+\]
+Indeed multiply the first identity by $\eta_j$ pointwise and
+use the second on $F(\xi_jh)$. Each term on the right is in
+$L^2$, using $|\eta_j|\le s$ and the weighted defect bound.
+Summing on a common full-measure set gives $s^2 Fh\in L^2$,
+hence $Pf$ is in the domain of multiplication by $s$.
+Since $P(rf)=sFf$ and $sE_{\rm out}f=\sum_j\eta_j E_j f$,
+the summed identity reads
 \[
  sP f-F(rf)=sWf+W(rf)=sE_{\rm out}f+E_{\rm in}(rf).
 \]
 In particular $\|sP f-F(rf)\|_2\le6\tau\|rf\|_2$.
 
 To remove the weight set $Z=W-E_{\rm in}$, $T=E_{\rm out}-E_{\rm in}$. Thus
-$sZf+Z(rf)=sTf$. On the input annulus and any positive bounded
-output annulus use
-$H(f,g)=\langle Zf,g\rangle$ with both arguments extended by
-zero. The output annulus restricts $g$ alone.
+$sZf+Z(rf)=sTf$. Use $H(f,g)=\langle Zf,g\rangle$ on the two
+closed subspaces for the input annulus and an arbitrary output
+annulus $0<b\le s\le B_0<\infty$. Only $g$ is restricted on the
+output side. In particular no spectral support of $Zf$ is assumed.
 The form is bounded by the bounds on $P,F,E_{\rm in}$ and
 Cauchy--Schwarz. For the radius multipliers
 of Lemma~\ref{fio:gap} we have
@@ -7072,9 +7347,13 @@ to the first-order domain on the core. Define
  Jh=(F_+h_++F_-h_-,F_+h_+-F_-h_-),\qquad
  Sh=\mathcal F\mathcal A_g h
 \]
-with $S$ initially on the core. Taking half the sum and
-difference recovers the two scalar outputs of $J$, so $J$
-is bijective. By the parallelogram identity and the scalar
+with $S$ initially on the core. On the full output space,
+\[
+ J^{-1}(y_1,y_2)=
+ \big(F_+^{-1}((y_1+y_2)/2),\,F_-^{-1}((y_1-y_2)/2)\big)
+\]
+is a two-sided inverse by the scalar bijections.
+By the parallelogram identity and the scalar
 bounds, $\|Jh\|_2^2$ lies between $3/2$ and $5/2$ times
 $\|h\|_2^2$. The columns of $S$ have entries $P$ and
 $\sigma(F+L)$, with the corresponding sign on the operators.
@@ -7089,13 +7368,22 @@ signs in each row,
 \]
 Here the first-row bounds are those for $W$ and $sP-F r$,
 respectively. Both coefficients are bounded by
-$2(6^2+15^2)/128^2\le1/16$. Apply Lemma~\ref{fio:weights}.
-Following its extension by the inverse Fourier transform gives
-the stated bijections, using the weak first derivative formula
-to identify the output domain. In both estimates of the lemma
-the comparison term has norm between one and two times the
-corresponding input norm. The triangle inequalities and
-Plancherel give the claimed bounds, including at zero.
+$2(6^2+15^2)/128^2\le1/16$. Apply Lemma~\ref{fio:weights}
+and write $S_0$ for its unique bounded extension of $S$.
+For the componentwise Fourier transform $\mathcal F_\oplus$,
+the weak first derivative formula gives
+\[
+ y\in H^1_\oplus\quad\Longleftrightarrow\quad
+ s\mathcal F_\oplus y\in L^2,\qquad
+ \|\partial y\|_2=\|s\mathcal F_\oplus y\|_2\quad(y\in H^1_\oplus).
+\]
+Thus $\mathcal A=\mathcal F_\oplus^{-1} S_0$ and
+$\mathcal A^{-1}=S_0^{-1}\mathcal F_\oplus$ are mutual inverses
+on both pairs of spaces. Uniqueness follows from density of the
+annular core. In both estimates of the lemma the comparison
+term has norm between one and two times the corresponding
+input norm. Adding and subtracting the error gives factors
+$3/4,9/4$, which imply the stated bounds, including at zero.
 \end{proof}
 
 \section{Local existence for the reduced Einstein equations}
@@ -7113,7 +7401,7 @@ part of the base and compares smooth metrics in wave coordinates.
 
 \begin{remark}[Background results for the wave equations]\label{st:einstein-a:background}
 \begin{enumerate}
-\item Linearly equivalent real quadratic forms have the same
+\item Linearly equivalent real quadratic forms in finite dimension have the same
 positive and negative indices (the maximal dimensions of positive
 and negative definite subspaces).
 \mathlib{QuadraticMap.Equivalent.sigPos_eq} and
@@ -7324,9 +7612,9 @@ in $[0,\infty]$.
 {\small\mathlib{MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal}},\newline
 \mathlib{MeasureTheory.eLpNorm_exponent_top},
 {\small\mathlib{MeasureTheory.eLpNormEssSup_eq_essSup_enorm}},\newline
-{\small\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}},\newline
+Lemma~\ref{st:xb-007:holder} (dominated product),\newline
 {\small\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ}}.\newline
-\mathlib{ENNReal.holderTriple_iff}, \mathlib{ENNReal.toReal_mono},\newline
+\mathlib{ENNReal.toReal_mono},
 \mathlib{ENNReal.toReal_mul}, \mathlib{ENNReal.toReal_rpow}
 (reciprocals and finite norm conversion);\newline
 \mathlib{MeasureTheory.Measure.restrict_apply_univ},\newline
@@ -7342,19 +7630,11 @@ In (1), the pair $(f,g)$ is a.e.\ strongly measurable by\newline
 \mathlib{MeasureTheory.AEStronglyMeasurable.prodMk}. This also holds
 for its composition with $B$ by
 \mathlib{Continuous.comp_aestronglyMeasurable}.
-Use the product theorem with the curried form of $B$ and $C$
-as a nonnegative real number. Its pointwise norm hypothesis holds
-everywhere by the bound on $B$. The required $\mathsf{HolderTriple}$
-is precisely the reciprocal identity in $[0,\infty]$; all three
-exponents are positive, and the inverse of $\infty$ is zero.
-Thus $\mathcal N_r(B(f,g))\le C\mathcal N_p(f)\mathcal N_q(g)$.
-The right side is finite, including for $C=0$ or when an input
-norm is zero. Apply monotonicity of conversion to $\mathbb R$
-below $\infty$ and the rule for products. For arrays use the
-same estimate with $(u,v)\mapsto \|u\|\|v\|$, for which $C=1$.
-The input norms agree with those of the scalar lengths: at
-finite exponents the powers integrated are identical, and at
-infinity the functions in the essential suprema are identical.
+Take $h=B(f,g)$ and $c=C$ in the dominated product bound.
+The pointwise bound holds everywhere, both input seminorms are
+finite and the exponents satisfy its reciprocal identity.
+This gives the required real norm estimate, including $C=0$.
+For arrays use the same lemma on the product of their lengths.
 For a finite product of scalar lengths with reciprocal sum
 $1/r$, apply (1) successively to the partial products. The
 exponent of each partial product is the reciprocal of its
@@ -7405,31 +7685,31 @@ one on a neighborhood of $K$. Its extension by zero is smooth.
 \end{enumerate}
 \end{lemma}
 \uses{\mathlib{expNegInvGlue.contDiff},
-\mathlib{expNegInvGlue.pos_of_pos}, \mathlib{expNegInvGlue.zero_of_nonpos}
-(scalar cutoff); \mathlib{Matrix.inv_def} (adjugate inverse);
-\par\noindent
-\mathlib{Mathlib.Analysis.Calculus.ContDiff.Operations}
-(polynomials, products and reciprocal away from zero);
-\mathlib{ContDiffAt.toOpenPartialHomeomorph},
-\mathlib{ContDiffAt.to_localInverse} (local inverse).}
+\mathlib{expNegInvGlue.pos_of_pos}, \mathlib{expNegInvGlue.zero_of_nonpos},
+\mathlib{ContDiffAt.comp}, \mathlib{ContDiffAt.add},
+\mathlib{ContDiffAt.mul} and \mathlib{ContDiffAt.div} (scalar cutoff),
+Lemma~\ref{st:xb-031:matrix-inverse} (two-sided smooth inverse),
+\mathlib{LinearMap.continuous_of_finiteDimensional},
+\mathlib{ContinuousLinearMap.contDiff} (matrix norms),
+\mathlib{IsBoundedBilinearMap.hasFDerivAt} (matrix product) and
+Lemma~\ref{st:xb-010:smooth-local-inverse} (local inverse).}
 \begin{proof}
-For the inverse in (1), the determinant and adjugate are finite
-polynomials in the entries. On $\det z\ne0$, use
-$z^{-1}=(\det z)^{-1}\operatorname{adj}z$ by \mathlib{Matrix.inv_def}.
-Continuity of the determinant makes this an open set. The entries
-are smooth by the polynomial, reciprocal and product rules in the
-cited calculus module. Differentiate $zz^{-1}=I$ in direction $w$ to
+For (1) apply the smooth matrix inverse lemma to the finite
+index set $\{1,\ldots,d\}$ with decidable equality. The identity
+between the entry product norm and the operator norm is linear
+and continuous in both directions by finite dimensionality, hence
+smooth. Thus inversion is smooth on the stated open set also in
+operator norm. Matrix multiplication on the whole matrix space
+is bilinear of bound one by submultiplicativity.
+Differentiate $zz^{-1}=I$ in direction $w$ to
 get $wz^{-1}+z\,d(z^{-1})[w]=0$, then multiply on the left by $z^{-1}$.
 
 For (4), the derivative of the augmented map takes $(a,v)$ to
 $(a,a\partial_t y+D_xy\,v)$; its inverse takes $(b,w)$ to
-$(b,(D_xy)^{-1}(w-b\partial_t y))$. The derivative is a continuous field of linear maps, so
-shrink to an open neighborhood where every derivative is invertible.
-The cited inverse theorem gives a local inverse on an open target
-neighborhood. At every point of this target neighborhood its local
-inverse obtained from the inverse theorem is the restriction of the
-same inverse by injectivity. Thus the inverse is $C^k$ there and has
-first coordinate $t$.
+$(b,(D_xy)^{-1}(w-b\partial_t y))$. The smooth local inverse
+lemma in dimension $d+1$ at order $k$ gives a $C^k$ inverse on
+an open target neighborhood. Its first coordinate is $t$ by the
+forward formula.
 For the series, submultiplicativity gives $|(-A)^n|\le |A|^n$.
 For $N>M$, the norm of the difference of partial sums is at most
 $|A|^{M+1}/(1-|A|)$. Thus the partial sums converge in the
@@ -7983,8 +8263,8 @@ coordinates. Then $\operatorname{Scal}=\nabla^\mu C_\mu$ and
 Theorem~\ref{sc:geometry:levi-civita} (metric compatibility);
 Definition~\ref{st:geometry:tensor-derivative}(2) (first lower derivative slot);
 \eqref{sc:geometry:contracted-bianchi}; \eqref{sc:geometry:tensor-commutation};
-Proposition~\ref{sc:geometry:algebraic-bianchi} (antisymmetry and
-\eqref{sc:geometry:pair-symmetry});
+Proposition~\ref{sc:geometry:algebraic-bianchi} (last-pair antisymmetry),
+Lemma~\ref{st:geometry:ricci-frames} (coordinate trace);
 \eqref{sc:geometry:curvature-convention}, \eqref{sc:geometry:ricci};
 Lemma~\ref{st:einstein-a:regions}(1) ($g$ Lorentzian).}
 \begin{proof}
@@ -8011,12 +8291,16 @@ $(\nabla_a\nabla_\nu-\nabla_\nu\nabla_a)C_\mu$ and its right
 side is $-R^\lambda{}_{\mu a\nu}C_\lambda$. By metric
 compatibility the difference of the last two terms in the previous
 display is therefore $-g^{\mu a}R^\lambda{}_{\mu a\nu}C_\lambda$.
-Use the convention $\mathcal R(X,Y,Z,W)=g(R(X,Y)W,Z)$:
+With $\mathcal R(X,Y,Z,W)=g(R(X,Y)W,Z)$, antisymmetry in the
+last pair and the coordinate trace give
 \[
- g_{\kappa\lambda}g^{\mu a}R^\lambda{}_{\mu a\nu}=g^{\mu a}\mathcal R(\partial_a,\partial_\nu,\partial_\kappa,\partial_\mu)=g^{\mu a}\mathcal R(\partial_\kappa,\partial_\mu,\partial_a,\partial_\nu)=-g^{\mu a}\mathcal R(\partial_\mu,\partial_\kappa,\partial_a,\partial_\nu)=-\operatorname{Ric}_{\kappa\nu},
+ g_{\kappa\lambda}g^{\mu a}R^\lambda{}_{\mu a\nu}
+ =g^{\mu a}\mathcal R_{a\nu\kappa\mu}
+ =-g^{a\mu}\mathcal R_{a\nu\mu\kappa}
+ =-\operatorname{Ric}_{\nu\kappa}.
 \]
-by \eqref{sc:geometry:pair-symmetry}, antisymmetry in the first pair and $\operatorname{Ric}(Y,W)=g^{ab}\mathcal R(\partial_a,Y,\partial_b,W)$ (\eqref{sc:geometry:ricci}). Hence $-g^{\mu a}R^\lambda{}_{\mu a\nu}C_\lambda=\operatorname{Ric}_\nu{}^\lambda C_\lambda$, where the raised index is on the Ricci tensor. Its symmetry follows
-here from the reduced equation. Substitution gives
+Contract with $-g^{\kappa d}C_d$. Thus the commutator contributes
+$+\operatorname{Ric}_\nu{}^d C_d$ and substitution gives
 \eqref{sc:einstein:gauge-wave}.
 \end{proof}
 
@@ -8060,7 +8344,7 @@ ellipsoid is, by Cauchy--Schwarz in the $S^{-1}$ inner product,
  v_\omega=|b\cdot\omega|/a+
                          \sqrt{\omega^{\mathsf T}S\omega/a}.
 \]
-The extremal vectors are the center plus or minus
+The two extrema of the signed projection occur at the center plus or minus
 $S\omega/\sqrt{a\,\omega^{\mathsf T}S\omega}$. They are on the
 ellipsoid since the squared $S^{-1}$ norm of this displacement
 is $1/a$. Their two dot products with $\omega$ are
@@ -8385,17 +8669,24 @@ $|\lambda_k(A)-\lambda_k(B)|\le|A-B|$, with the Euclidean
 operator norm. In particular signature is locally constant
 on the invertible symmetric matrices and positive definiteness is open.
 \end{lemma}
-\uses{\mathlib{Mathlib.Analysis.Matrix.Spectrum} (ordered eigenvalues
-and corresponding orthonormal basis);
+\uses{\mathlib{Matrix.isHermitian_iff_isSymm},
+\mathlib{Matrix.IsHermitian.eigenvectorBasis} and
+\mathlib{Matrix.IsHermitian.mulVec_eigenvectorBasis}
+(real orthonormal eigenbasis);
 \mathlib{Submodule.finrank_sup_add_finrank_inf_eq} (dimension of a sum);
 \mathlib{IsCompact.exists_isMaxOn} (maximum on the unit sphere);
 \mathlib{FiniteDimensional.proper_real} (compactness of the sphere).}
 \begin{proof}
-Use the orthonormal eigenbasis of the cited module, with its
-basis vectors indexed by $\mathrm{Fin}(n)$. Reverse the
-decreasing order supplied there to obtain the increasing order.
+Over $\mathbb R$ each symmetric $M$ is Hermitian. The eigenbasis
+and matrix-vector identity on the finite coordinate index set
+give orthonormal vectors $v_j$ with $Mv_j=\mu_jv_j$.
+Order the pairs $(\mu_j,v_j)$ by selecting a smallest remaining
+eigenvalue and deleting its index at each of the $n$ steps.
+Every index occurs once, so the resulting vectors $u_i$ still
+form an orthonormal basis, with $Mu_i=\lambda_i(M)u_i$ even
+when some eigenvalues coincide.
 For a $k$-dimensional subspace $V\subset\mathbb R^n$ the
-maximum $m_A(V)$ of $x^{\mathsf T}Ax$ exists by
+maximum $m_A(V)=\max_{x\in V,\ |x|=1} x^{\mathsf T}Ax$ exists by
 \mathlib{IsCompact.exists_isMaxOn}, since the unit sphere in
 $V$ is nonempty and compact and the quadratic form is
 continuous. In the span of the first $k$ ordered
@@ -9003,6 +9294,9 @@ $E=\mathrm{Sym}_4$, $N=E\times E^3$, and the derivative blocks
 $A^\mu,P^j,B$ of Lemma~\ref{st:fd029-1:reduction-coefficients}.
 Write $CH^m=C(I;H^m(\mathbb R^3))$ with the appropriate fibre
 and the supremum of the slice norms. Use within derivatives on $I$.
+Membership in all orders means one $CH^0$ path together with
+its lifts to $CH^m$, each mapping to that path at every time
+by the inclusion into $H^0$. The lifts are unique by injectivity.
 
 A path $(G,U)$ consists of a continuous $G:I\times\mathbb R^3
 \to\mathcal K_1$, $U=(v,q)\in CH^m$ for all integers $m\ge0$
@@ -9030,8 +9324,13 @@ representatives), Lemma~\ref{st:xb-029:interval} (primitive).}
 The multi-index spaces are complete by equivalence with the real
 Fourier spaces. At integer order $m$ the Fourier norm is
 between the multi-index norm and $2^m$ times that norm.
-Their bounded inclusions into $L^2$ identify
-the increments since they commute with the integral. The same
+The inclusion from order $m+1$ to order $m$ forgets terms
+of a finite square sum, so it is a linear contraction. By
+uniqueness it takes the lift at $m+1$ to the lift at $m$.
+It preserves their time difference quotients and limits at
+every available derivative order, including at the two faces.
+The inclusions into $L^2$ identify the increments since they
+commute with the integral. The same
 holds for evaluation of any spatial derivative of order $b$
 using $H^{b+2}$, by the Fourier embedding at $b+2>b+3/2$.
 Thus the increment has all classical spatial derivatives with
@@ -9095,7 +9394,8 @@ Since $H/h\to v(t)$ uniformly, the derivative is
 $d^{b+1}A(G(t))[v(t)]$, also within the time faces.
 This works for all $b$, so induction on time order using the
 bounded bilinear evaluation gives $C^k$ for every $d^bA(G)$. In space differentiation
-either appends $D_jG$ to the coefficient derivative or acts
+either inserts $D_jG$ in the first slot of the next coefficient
+derivative or acts
 on a previous factor. Thus all the indicated coefficient
 derivatives are $C^k$ in the supremum norm by induction and
 the bounded multilinear product rule.
@@ -9395,13 +9695,16 @@ For $x\in\mathbb R^3$ and real $R\ge1$ put
 Fix a smooth $\chi:\mathbb R\to[0,1]$ equal to zero on
 $(-\infty,1]$ and one on $[2,\infty)$, for example
 $\mathrm{smoothTransition}(\cdot-1)$, and for real $L\ge1$
-put $\chi_L(x)=\chi(|x|/L)$ and $C_\chi=\sup_{u\in\mathbb R}|\chi'(u)|$.
+put $\chi_L^\infty(x)=\chi(|x|/L)$ and $C_\chi=\sup_{u\in\mathbb R}|\chi'(u)|$.
 The derivative is supported on $[1,2]$, so this supremum is finite.
 The spatial cutoff is smooth at the origin since it is zero
 throughout $B_L$. Away from zero its gradient is
 $\chi'(|x|/L)x/(L|x|)$ and has length at most $C_\chi/L$.
 \end{definition}
-\uses{\mathlib{Mathlib.Analysis.SpecialFunctions.SmoothTransition}.}
+\uses{\mathlib{Real.smoothTransition.contDiff},
+\mathlib{Real.smoothTransition.nonneg}, \mathlib{Real.smoothTransition.le_one},
+\mathlib{Real.smoothTransition.zero_of_nonpos} and
+\mathlib{Real.smoothTransition.one_of_one_le} at the argument $s-1$.}
 
 \begin{lemma}[Weighted Sobolev inequality with a bounded weight]
 \label{st:einstein-b:weighted-sobolev}
@@ -9649,38 +9952,48 @@ Lebesgue measure. Then
  \end{aligned}
 \]
 \end{lemma}
-\uses{\mathlib{MeasureTheory.integral_prod} (Fubini);
-\par\noindent
-{\footnotesize\mathlib{Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus}}
-\par\noindent(interval increments for a continuous derivative).}
+\uses{Lemmas~\ref{st:fd020-1:compact-partial} (integrated spatial derivatives)
+and~\ref{st:xb-029:interval} (interval increments),
+\mathlib{MeasureTheory.integral_prod} (Fubini),
+\mathlib{intervalIntegral.integral_add_adjacent_intervals} and
+\mathlib{intervalIntegral.norm_integral_le_of_norm_le_const}
+(moving endpoint).}
 \begin{proof}
 The cap $\{(t,y):\ell\le t\le f(y)\}$ is measurable by continuity
 of $f$. All integrands are supported spatially in $K$: the
 derivatives of $e,p$ off $K$ vanish there, first on the open slab
 and then on the faces by continuity. The relevant factors
 are bounded on $[\ell,b]\times K$ or on $K$ for $Df$. Thus
-all integrals are absolutely convergent and Fubini applies. The integrated time derivative gives
-$e(f(y),y)-e(\ell,y)$ by the interval fundamental theorem.
+all integrals are absolutely convergent and Fubini applies
+to the two $\sigma$-finite Lebesgue measures. At
+fixed $y$, $e(\cdot,y)$ and its time derivative are continuous
+on $[\ell,b]$. The interval lemma on $[\ell,f(y)]$ gives the
+increment $e(f(y),y)-e(\ell,y)$.
 For $P(y)=\int_\ell^{f(y)}p(t,y)\,dt$, subtract $P(y)$ from
 $P(y+h e_j)$, where $e_j$ is a coordinate unit vector. On
 the interval with fixed upper endpoint $f(y)$, the difference
 quotient converges uniformly in time to $\partial_j p(t,y)$
 by continuity of this derivative on the product of the time
-interval and a closed spatial ball about $y$. The remaining
-signed integral has length $f(y+h e_j)-f(y)$ and its
-integrand tends uniformly to $p(f(y),y)$. It follows that
+interval and a closed spatial ball about $y$. For the remaining
+oriented interval put $a=f(y)$ and $a_h=f(y+h e_j)$. All
+sections of $p$ are continuous on $[\ell,b]$, so the adjacent
+integrals add in either order of $a,a_h$. Replacing
+$p(t,y+h e_j)$ by $p(a,y)$ in the integral from $a$ to $a_h$
+costs at most $|a_h-a|$ times the supremum of their difference
+in norm between those endpoints. This supremum tends to zero
+by continuity at $(a,y)$, and $(a_h-a)/h\to\partial_jf(y)$.
+It follows that
 \[
  \partial_j P(y)=\int_\ell^{f(y)}\partial_j p(t,y)\,dt+
                    \partial_j f(y)p(f(y),y).
 \]
 Both terms are continuous by uniform continuity of the
 integrands on local compact products and continuity of $f$.
-Thus $P$ is $C^1$ and supported in $K$. Choose $R>0$ with
-$K\subset(-R,R)^3$. Each $\partial_jP^j$ is bounded with compact
-support. Apply Fubini on $[-R,R]^3$, then the interval increment
-formula in $y^j$. The endpoint values of $P^j$ are both zero,
-so $\int_{\mathbb R^3}\partial_jP^j=0$ for every $j$. Summing the displayed derivatives in the
-matching components yields
+Each $P^j$ vanishes outside $K$ and has a continuous partial
+derivative in direction $j$. Apply Lemma~\ref{st:fd020-1:compact-partial} in
+dimension three to $P^j$ in direction $j$. This gives
+$\int_{\mathbb R^3}\partial_jP^j=0$ for every $j$. Summing the
+displayed derivatives in the matching components yields
 \[
  \int_{\mathbb R^3}\int_\ell^{f(y)}\operatorname{div}_y p(t,y)\,dt\,dy
  =-\int_{\mathbb R^3}Df(y)\cdot p(f(y),y)\,dy .
@@ -9763,13 +10076,22 @@ The equation reads
        -\Gamma^d_{ab}L_{d\nu}-\Gamma^d_{a\nu}L_{bd}\bigr)
        +\operatorname{Ric}_\nu{}^d u_d .
 \]
-Expanding $\partial_a L_{b\nu}$ leaves just
-$\partial_{ab}u_\nu$ at second order. The other terms consist
-of derivatives of Christoffels times $u$, Christoffels times
-first derivatives, pairs of Christoffels times $u$, and the
-Ricci term, with the displayed contractions. Moving them to
-the right gives the matrices and the equation extends by
-continuity to the face.
+For clarity, let $(M_a)_\nu{}^d=\Gamma^d_{a\nu}$ and
+$\mathcal S_\nu{}^d=\operatorname{Ric}_\nu{}^d$ act on columns.
+Substitute $L_b=\partial_bu-M_bu$ into the display. The two
+first-order terms involving $M$ agree after exchanging $a,b$,
+so the right-hand matrices are
+\[
+ \begin{aligned}
+ B^d &=g^{ab}\Gamma^d_{ab}I_4+2g^{ad}M_a,\\
+ B_* &=g^{ab}(\partial_a M_b-\Gamma^d_{ab}M_d-M_aM_b)-\mathcal S .
+ \end{aligned}
+\]
+In particular these matrices use only the fixed metric and
+its first two derivatives. Inversion is smooth on the region,
+so all their derivatives extend continuously to the face and
+the equation holds there. No gauge vanishing is used to
+obtain this homogeneous linear system.
 
 For (2) put $u=g-\widetilde g$ in an orthonormal basis of the
 ten-dimensional space of symmetric matrices with its entry norm.
@@ -10329,7 +10651,8 @@ give the weak Sobolev bound by the weak jet lemma.
 Let $(X,\mu)$ be a measure space, $E$ a finite-dimensional real
 Euclidean space, $1\le p<\infty$, and $A:X\to E$ measurable.
 Let $m_n:X\to[0,\infty)$ be measurable and increasing pointwise
-to a finite measurable $m$. If $\|m_n A\|_p\le H$ for every
+to a finite measurable $m$. If $m_n A\in L^p(\mu;E)$ and
+$\|m_n A\|_p\le H$ for every
 $n\in\mathbb N$, with $H$ a finite nonnegative real, then
 $mA\in L^p(\mu;E)$ and $\|mA\|_p\le H$.
 \end{lemma}
@@ -10679,6 +11002,7 @@ lemma. Thus $b_p\le\|U\|_{H^1}\le u_*$. Both time signs give
  \|w_lDU(t)\|_2\le C(\Lambda,R_n)
              (L N_\alpha+a_Wu_*)=:D_* .
 \]
+Each $w_lDU(t)$ is in $L^2$ since $w_l\le l$ and $U(t)\in H^2$.
 At every time pass to $w_l\uparrow w$ by the weight-limit
 lemma at exponent two on the measurable $DU(t)$. Now the
 weighted Sobolev bound gives
@@ -10775,8 +11099,10 @@ $\int\kappa_R e(-b)\le H_0s(-b)^2$ give
 For each fixed $R_0$, the left side with $R_0$ is bounded
 by the right side for every $R\ge R_0$, by monotonicity.
 Taking the infimum over these $R$ removes the $2J_0/R$ term.
-Apply Lemma~\ref{st:fd029-6:weight-limit} to the square-root
-cutoffs with $p=2$ and the resulting common bound.
+Each $\sqrt{\kappa_R}\, Z_f$ is continuous with compact support,
+hence square integrable. Apply Lemma~\ref{st:fd029-6:weight-limit}
+to the square-root cutoffs with $p=2$ and the resulting common
+bound on the norms.
 \end{proof}
 
 \subsection{Harmonic coordinates on a common buffered domain}

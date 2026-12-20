@@ -474,6 +474,35 @@ def edges_table(book):
             print(k, x, int(x in content), int(x in notes), sep="\t")
 
 
+def proof_plan(book, targets, after):
+    """List each target and every recorded prerequisite once, in proof order."""
+    def closure(labels):
+        names = []
+        for label in labels:
+            name = book.owner.get(label)
+            check(name is not None, f"Unknown argument {label}")
+            names.append(name)
+        return reach(book.edges, names)
+
+    required = closure(targets)
+    covered = closure(after)
+    remaining = required - covered
+    print("order", "packet", "location", "kind", "label", "local_inputs",
+          "direct_library_names", sep="\t")
+    library = set()
+    for name in book.sequence:
+        if name in remaining:
+            u = book.units[name]
+            names = set(LIB.findall(clean(u.text)))
+            library.update(names)
+            print(book.rank[name], book.packet_for[name], u.location, u.kind,
+                  name, len(book.edges[name]), len(names), sep="\t")
+    print(f"{len(required)} units including targets, "
+          f"{len(required & covered)} also in the earlier selection, "
+          f"{len(remaining)} listed, {len(library)} distinct library names in this list.",
+          file=sys.stderr)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     cmd = parser.add_subparsers(dest="cmd", required=True)
@@ -488,6 +517,10 @@ def main():
     cmd.add_parser("export", help="Write one part's review packets under build/").add_argument("number", type=int)
     cmd.add_parser("refs", help="Find direct inputs and users").add_argument("key")
     cmd.add_parser("library", help="Locate library names cited in a unit").add_argument("key")
+    plan = cmd.add_parser("plan", help="List targets and all recorded inputs in proof order (TSV)")
+    plan.add_argument("targets", nargs="+", metavar="LABEL")
+    plan.add_argument("--after", action="append", default=[], metavar="LABEL",
+                      help="Omit this earlier target and its recorded inputs (repeatable)")
     cmd.add_parser("edges", help="Print all direct edges as TSV")
     cmd.add_parser("check", help="Check review order and both size limits")
     args = parser.parse_args()
@@ -506,6 +539,8 @@ def main():
                 print(path.relative_to(ROOT))
     elif args.cmd == "edges":
         edges_table(book)
+    elif args.cmd == "plan":
+        proof_plan(book, args.targets, args.after)
     elif args.cmd == "check":
         verify_groups(book)
     elif args.cmd == "refs":

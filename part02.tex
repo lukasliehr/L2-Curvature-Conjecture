@@ -92,10 +92,13 @@ and so is the product by\newline
 \mathlib{TopologicalSpace.instSecondCountableTopologyForallOfCountable}.
 Transfer this property along the embedding given by the equivalence
 using \mathlib{Topology.IsEmbedding.secondCountableTopology}.
-The second-countability instance for continuous linear maps with
-finite-dimensional domain and second-countable target, in
-\mathlib{Mathlib.Analysis.Normed.Module.FiniteDimension}, applies to
-$\mathcal L(E,E)$.
+For $d=\dim E$, use \mathlib{ContinuousLinearEquiv.arrowCongr}
+with this basis equivalence on the domain and the identity on the
+target. Then \mathlib{ContinuousLinearEquiv.piRing} identifies the
+resulting maps $\mathbb R^{\mathrm{Fin}(d)}\to E$ with their $d$
+values on the coordinate vectors by a continuous linear equivalence.
+Thus $\mathcal L(E,E)$ is second-countable by the same product and
+embedding arguments, including $d=0$.
 
 \textit{3. Classes and norms.}
 Since $F$ is metric and second-countable, a measurable
@@ -257,8 +260,7 @@ bound $\max(M,\alpha)$ there.
 Use the following real cases. If $f:E\to F$ has Fr\'echet derivative
 $A$ at $x\in E$ and $g:F\to G$ has Fr\'echet derivative $B$ at
 $f(x)$, then $g\circ f$ has derivative $B\circ A$ at $x$ by
-\mathlib{HasFDerivAt.comp}. Here $E,F,G$ are real topological vector
-spaces with continuous addition and continuous scalar multiplication.
+\mathlib{HasFDerivAt.comp}. Here $E,F,G$ are real normed spaces.
 
 Let $I$ be a finite index type with decidable equality and let
 $E,F_i,G$ be real normed spaces for $i\in I$. Write $\mathcal M$ for
@@ -360,41 +362,19 @@ If $\|w(x)\|_W\le |f(x)g(x)|$ for $\mu$-a.e.\ $x$, then
 \]
 In particular this holds for $W=\mathbb R$ and $w=fg$.
 \end{lemma}
-\uses{Definition~\ref{st:hilbert-a:conventions} (extended seminorms,
-membership, and real norms).\newline
-\mathlib{Measurable.stronglyMeasurable}, \mathlib{Measurable.mul},
-\newline\mathlib{ENNReal.HolderTriple.of},
-\newline\mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm},
-\newline\mathlib{MeasureTheory.eLpNorm_mono_ae}, \mathlib{ENNReal.mul_lt_top},
-\newline\mathlib{ENNReal.toReal_mono}, and \mathlib{ENNReal.toReal_mul}.}
+\uses{Definition~\ref{st:hilbert-a:conventions} (norms),
+Lemma~\ref{st:xb-007:holder} (dominated product),
+\mathlib{Measurable.stronglyMeasurable}, \mathlib{Measurable.mul}
+(Borel representatives).}
 \begin{proof}
-Write $N_s$ for the extended seminorm at exponent $s$ for $\mu$.
 Since $W$ and $\mathbb R$ are second-countable metric spaces with
 their Borel $\sigma$-algebras, the measurable maps $f,g,w$ are
-strongly measurable by \mathlib{Measurable.stronglyMeasurable}.
-Each is therefore its own strongly measurable representative.
-The product $fg$ is measurable by \mathlib{Measurable.mul} for
-the Borel real multiplication.
-Use \mathlib{ENNReal.HolderTriple.of} for $p,q$. Its third exponent
-is $(p^{-1}+q^{-1})^{-1}=(r^{-1})^{-1}=r$, including for $r=\infty$.
-In \mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm}, take the
-scalar and target both to be $\mathbb R$ with ordinary
-multiplication. Use the a.e.\ strong measurability of $f,g$ and
-the triple just constructed. For $w$, use its a.e.\ strong
-measurability and the assumed norm bound in
-\mathlib{MeasureTheory.eLpNorm_mono_ae}. By the compatibility in
-Definition~\ref{st:hilbert-a:conventions}, these give
-\[
- N_r(w)\le N_r(fg)\le N_p(f)N_q(g)<\infty .
-\]
-The last step is \mathlib{ENNReal.mul_lt_top} with the two
-finiteness hypotheses. Hence $[w]\in L^r(\mu;W)$.
-The right-hand product is finite, so
-\mathlib{ENNReal.toReal_mono} permits taking real values in the
-bound. By \mathlib{ENNReal.toReal_mul} the real value of the
-product is $\|[f]\|_p\|[g]\|_q$. The left-hand real value is
-$\|[w]\|_r$ by the same norm convention. For $w=fg$ the norm
-bound holds with equality at every $x$.
+strongly measurable. Apply the dominated product bound to
+$f,g,w$ with $c=1$ and $|fg|=|f||g|$. The two input seminorms
+are finite by membership. We obtain both $[w]\in L^r$ and the
+claimed norm estimate, also when a factor has zero norm.
+For $w=fg$ use measurability of multiplication and equality in
+the pointwise bound.
 \end{proof}
 
 \begin{lemma}[Power estimate on a strict level set]
@@ -753,7 +733,10 @@ nonempty open set in $X$ has positive volume.
 \uses{Proposition~\ref{sc:coarea:volume}(i)--(iii);
 \mathlib{IsCompact.exists_isMinOn}, \mathlib{IsCompact.exists_isMaxOn};
 \newline\mathlib{FiniteDimensional.proper_real}, \mathlib{isCompact_sphere},
-\mathlib{IsCompact.prod};\newline
+\mathlib{IsCompact.prod},
+\mathlib{MeasureTheory.exists_measurable_superset_of_null},
+\mathlib{instIsAddHaarMeasureVolume}, \mathlib{Metric.measure_ball_pos},
+\mathlib{volume_euclideanSpace_eq_dirac} and
 \mathlib{TopologicalSpace.isOpen_iUnion_countable}.}
 \begin{proof}
 For $d>0$, Proposition~\ref{sc:coarea:volume}(i)--(iii) applies to
@@ -765,20 +748,26 @@ on $K$ times the Euclidean unit sphere. The sphere is compact
 in the proper finite-dimensional real space and nonempty since
 $d>0$. Its product with $K$ is compact and nonempty. The functions are continuous and strictly positive,
 so their attained minima are positive. Homogeneity in $\xi$ gives
-the stated norm comparison. To show null-set equivalence, suppose $\int_A\rho\,dy=0$.
+the stated norm comparison. For a Borel $A\subseteq D$ suppose
+$\int_A\rho\,dy=0$.
 Then
 $|A\cap\{\rho\ge1/j\}|\le j\int_A\rho\,dy=0$ for every $j\ge1$.
+These intersections cover $A$ by strict positivity.
 Conversely a Lebesgue null Borel set has zero weighted integral.
+For an arbitrary null set first take a measurable null superset
+for the measure in which nullity is given. That superset is
+null for the other measure by the Borel case, hence so is the set.
 The completions add subsets of exactly the same null Borel sets.
 Use Borel representatives and positive and negative parts to use
 the formula also for completed integrable real functions.
-Every nonempty open set contains a coordinate ball of positive
-Lebesgue volume, since a ball of radius $r>0$ contains the cube
-of side $r/d$ about its centre, of measure $(r/d)^d$.
-Its volume is positive by null-set equivalence.
+Every nonempty open set contains the inverse chart image of a
+ball of positive radius. Euclidean volume is additive Haar, so
+the ball has positive measure by \mathlib{Metric.measure_ball_pos}.
+Its inverse image has positive volume by null-set equivalence.
 For $d=0$ the charts are points and $\rho=1$ by the empty
 determinant convention. Volume is counting measure and $dy$ has
-unit mass on $\mathbb R^0$. The singleton chart cover has a countable
+unit mass on $\mathbb R^0$ by \mathlib{volume_euclideanSpace_eq_dirac}
+with empty index type. The singleton chart cover has a countable
 subcover by second countability and the open union theorem. A compact
 subset is finite by compactness applied to its singleton cover.
 The norm comparison has only the zero covector in this case.
@@ -798,12 +787,19 @@ and $\psi_\varepsilon''(s)\ge0$ everywhere, such that for every $s\in\mathbb R$,
  \end{aligned}
 \]
 \end{lemma}
-\uses{\mathlib{Mathlib.Analysis.SpecialFunctions.SmoothTransition}
-(smooth separator),
+\uses{\mathlib{Real.smoothTransition.contDiff},
+\mathlib{Real.smoothTransition.nonneg}, \mathlib{Real.smoothTransition.le_one},
+\newline\mathlib{Real.smoothTransition.zero_of_nonpos} and
+\mathlib{Real.smoothTransition.one_of_one_le} (smooth separator),
 \mathlib{Real.smoothTransition.monotone} and
 \mathlib{Monotone.deriv_nonneg} (second derivative),
-\newline\mathlib{Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic}
-(integrability, splitting, comparison and constants);
+\newline\mathlib{Continuous.intervalIntegrable} and
+\mathlib{Continuous.stronglyMeasurableAtFilter},
+\newline\mathlib{intervalIntegral.integral_add_adjacent_intervals},
+\mathlib{intervalIntegral.integral_mono_on},
+\newline\mathlib{intervalIntegral.integral_const},
+\mathlib{intervalIntegral.integral_sub} and
+\mathlib{intervalIntegral.integral_symm},
 \newline\mathlib{intervalIntegral.integral_hasDerivAt_right},
 \mathlib{hasDerivAt_iff_hasFDerivAt},\newline
 \mathlib{ContDiff.smul} and \mathlib{contDiff_infty_iff_fderiv}.}
@@ -815,8 +811,9 @@ Put
  m(\sigma)=\eta((\sigma-c)/\varepsilon),\qquad
  \psi_\varepsilon(s)=\int_c^s m(\sigma)\,d\sigma .
 \]
-The continuous $m$ is strongly measurable and interval-integrable
-on every compact segment for Lebesgue measure. The fundamental
+The continuous $m$ is strongly measurable at every neighbourhood
+filter and interval-integrable on every compact segment for Lebesgue
+measure, as are the constants and $1-m$. The fundamental
 theorem gives $\psi'_\varepsilon(s)=m(s)$, which satisfies the
 indicator bounds since $\varepsilon>0$. The affine argument is
 increasing, so $m$ is nondecreasing. Its derivative
@@ -827,8 +824,9 @@ map on $\mathbb R$. It is smooth by \mathlib{ContDiff.smul},
 so differentiability and \mathlib{contDiff_infty_iff_fderiv}
 give smoothness of $\psi_\varepsilon$.
 
-For $s\le c$ the integrand is zero throughout $[s,c]$, giving
-$\psi_\varepsilon(s)=0$, in particular at $s=0$. For $s>c$ integrate
+For $s\le c$ reverse the interval and compare $m$ from both sides
+with zero on $[s,c]$. This gives $\psi_\varepsilon(s)=0$,
+in particular at $s=0$. For $s>c$ integrate
 $0\le m\le1$ to get $0\le\psi_\varepsilon(s)\le s-c$. Put
 $a=\min(s,c+\varepsilon)$. If $a<s$ then $m=1$ on $[a,s]$.
 Splitting at $a$ therefore gives
@@ -907,8 +905,10 @@ Let $Y$ be a Banach space, $C\subset Y$ a nonempty closed subset, $q\in[0,1)$, a
  \label{sc:hilbert:contraction-bound}
 \end{equation}
 \end{lemma}
-\uses{\mathlib{IsClosed.isComplete};
-\mathlib{Mathlib.Topology.MetricSpace.Contracting}.}
+\uses{\mathlib{IsClosed.completeSpace_coe},
+\mathlib{ContractingWith}, \mathlib{ContractingWith.fixedPoint},
+\newline\mathlib{ContractingWith.fixedPoint_isFixedPt} and
+\mathlib{ContractingWith.fixedPoint_unique}.}
 \begin{proof}
 With the induced metric $\operatorname{dist}(x,y)=\|x-y\|$, $C$
 is complete because it is closed in $Y$. It is nonempty by
@@ -943,10 +943,10 @@ Define $\mathcal A_a\in\mathcal L(H,H^*)$ by
 $(\mathcal A_av)(z)=a(v,z)$. For each $v$, linearity of the second
 slot and its bound make this a functional of norm at most
 $M\|v\|_H$. Linearity of the first slot gives linearity into $H^*$.
-Taking the supremum for $\|v\|_H\le1$ gives
-$\|\mathcal A_a\|\le M$. This is the construction of the
-bounded curried bilinear map in
-\mathlib{Mathlib.Analysis.Normed.Operator.Bilinear}.
+Apply \mathlib{LinearMap.mkContinuous} and
+\mathlib{LinearMap.mkContinuous_norm_le} first to $z\mapsto a(v,z)$
+with nonnegative bound $M\|v\|_H$, then to $v\mapsto a(v,\cdot)$
+with bound $M\ge0$. This gives $\|\mathcal A_a\|\le M$.
 \end{definition}
 
 \begin{theorem}[Uniform implicit function on a fixed ball]
@@ -984,11 +984,12 @@ where $\pi$ runs through the partitions of $\{1,\ldots,j\}$ into nonempty blocks
 Lemma~\ref{sc:hilbert:resolvent}(2) (partial inverse bound);
 item~\ref{st:hilbert-a:bg-calculus} (segment inequality and
 differentiation of composition and evaluation);
-\mathlib{Mathlib.Analysis.Normed.Lp.ProdLp} (sum-norm product);
-\newline\mathlib{Mathlib.Analysis.Calculus.ContDiff.Defs} and
-\mathlib{Mathlib.Analysis.Calculus.ContDiff.Comp}, with smooth
-inversion from\newline
-\mathlib{Mathlib.Analysis.Calculus.ContDiff.Operations}.}
+\mathlib{WithLp.prod_norm_eq_of_L1} and
+\mathlib{WithLp.prodContinuousLinearEquiv} (sum-norm product),
+\newline\mathlib{ContDiffOn.fderiv_of_isOpen},
+\mathlib{ContDiffOn.comp} and \mathlib{ContDiffOn.clm_comp},
+\newline{\small \mathlib{ContinuousLinearMap.IsInvertible.contDiffAt_map_inverse}}
+(inversion).}
 \begin{proof}
 Step 1 (existence and Lipschitz bound). The sum-norm product is
 the $p=1$ product of \mathlib{WithLp.prod_norm_eq_of_L1}.
@@ -1034,23 +1035,30 @@ Step~1 bounds $\|h\|+\|\Delta s\|$ by $(1+KM_1)\|h\|$.
 Applying $A_x^{-1}$ gives the stated derivative with
 $\|Ds(x)\|\le K\|B_x\|\le KM_1$.
 
-Step 3 (higher regularity). On $P$, $x\mapsto(x,s(x))$ takes
-values in $O$. If $s$ is $C^m$ on $P$ with $0\le m<k$, then
-$DF$ is $C^m$ on $O$, and composing with this graph and with
-the two fixed coordinate inclusions gives $A_x,B_x$ of class
-$C^m$. The graph is $C^m$ since its two components are $C^m$
-and the product equivalence is continuous linear. At each $x$, $A_x$ has the bounded two-sided inverse
-of Step~2. Hence
-{\small \mathlib{ContinuousLinearMap.IsInvertible.contDiffAt_map_inverse}}
-applies at $A_x$, with domain Banach space $Y$. The inverse
-map in this declaration agrees with $A_x^{-1}$ when evaluated
-on these invertible operators. Composing with $x\mapsto A_x$
-gives $C^m$ regularity there for $x\mapsto A_x^{-1}$.
-By \mathlib{ContDiffOn.clm_comp}, $x\mapsto -A_x^{-1}B_x$
-is $C^m$. The differentiability in Step~2 and
-\mathlib{contDiffOn_succ_iff_fderiv_of_isOpen} show that
-$s$ is $C^{m+1}$. Start at $m=0$ by Step~1. For $k=\infty$
-the induction gives every finite order on $P$.
+Step 3 (higher regularity). Suppose $s$ is $C^m$ on $P$ for
+finite $0\le m<k$. The graph $x\mapsto(x,s(x))$ is $C^m$ by
+\mathlib{contDiffOn_id}, \mathlib{ContDiffOn.prodMk} and
+\mathlib{ContDiffOn.continuousLinearMap_comp} with the inverse
+product equivalence. Since $m+1\le k$ and $O$ is open, $DF$ is
+$C^m$ on $O$. The graph maps $P$ into $O$. Compose $DF$ with
+this graph, then precompose the resulting operators with the
+fixed coordinate inclusions, constant maps by
+\mathlib{contDiffOn_const}. This gives $A_x,B_x$ of class $C^m$.
+At each $x\in P$, the bounded two-sided inverse from Step~2 gives
+\mathlib{ContinuousLinearMap.IsInvertible.of_inverse}. The cited
+inversion theorem thus applies at $A_x$, with domain Banach
+space $Y$. The inverse map in that theorem agrees with $A_x^{-1}$
+by \mathlib{ContinuousLinearMap.inverse_eq}. Since $P$ is open, apply
+\mathlib{ContDiffOn.contDiffAt}, \mathlib{ContDiffAt.comp} and
+\mathlib{ContDiffAt.contDiffWithinAt} pointwise. This gives
+$C^m$ regularity on $P$ for $x\mapsto A_x^{-1}$.
+By \mathlib{ContDiffOn.clm_comp} and \mathlib{ContDiffOn.neg},
+$x\mapsto -A_x^{-1}B_x$ is $C^m$. Use \mathlib{ContDiffOn.congr}
+with Step~2 to transfer this to $Ds$ on $P$. The differentiability
+there and \mathlib{contDiffOn_succ_iff_fderiv_of_isOpen} give
+$C^{m+1}$ regularity of $s$ since $m$ is finite. Start at $m=0$
+by Step~1 and \mathlib{contDiffOn_zero}. For $k=\infty$ apply
+\mathlib{contDiffOn_infty} to the resulting finite orders.
 
 Step 4 (constants). Put $H(x)=(x,s(x))$. For each finite $1\le j\le k$
 and directions $v_1,\ldots,v_j\in X$, the chain rule gives the case
@@ -1060,18 +1068,21 @@ $j=1$ of
  =\sum_{\pi}D^{|\pi|}F(H(x))
       \bigl[D^{|A|}H(x)[v_i:i\in A]:A\in\pi\bigr].
 \]
-Use increasing index order in each block and increasing least index
-to order the blocks. Use the derivative convention in which the new
-direction is in the last slot of the iterated derivative. For the
-induction keep $v_1,\ldots,v_j$
-fixed and differentiate each evaluation in direction $v_{j+1}$.
-Differentiating its outer $F$ derivative gives one additional
-argument $DH(x)v_{j+1}$. This is the new singleton (last in the
-chosen block order). Differentiating a block argument adds
-$v_{j+1}$ in that block. These operations enumerate every
-partition of $\{1,\ldots,j+1\}$ exactly once, by deleting $j+1$.
-The derivative of the finite sum and the evaluation rule in
-item~\ref{st:hilbert-a:bg-calculus} justify this induction.
+Use increasing indices within each block and order the blocks by
+increasing greatest index. For $j<k$, label the old directions
+$v_2,\ldots,v_{j+1}$ and differentiate along $v_1$. All derivatives
+of order at most $j$ in this calculation are differentiable by
+\mathlib{ContDiffAt.differentiableAt_iteratedFDeriv} on the open
+domains. By \mathlib{iteratedFDeriv_succ_apply_left} and\newline
+\mathlib{DifferentiableAt.iteratedFDeriv_succ_apply_left'} the
+new direction occupies the first slot, also for evaluation at
+fixed old directions. Differentiating the outer derivative of $F$
+adds $DH(x)v_1$ as first argument, giving the new singleton.
+Differentiating a block argument prepends $v_1$ to that block
+without changing its greatest index. Deleting $1$ recovers a
+unique former partition and one of these operations. This proves
+the formula by \mathlib{HasFDerivAt.fun_sum} and the evaluation
+rule in item~\ref{st:hilbert-a:bg-calculus}.
 
 For $j\ge2$ the left side is zero because $F\circ H=0$ on $P$.
 The term with one block is
@@ -1103,9 +1114,10 @@ The map $S_a:H^*\to H$, $S_a\ell:=u$, is linear, $\mathcal A_aS_a=\mathrm{id}_{H
 \end{equation}
 \end{theorem}
 \uses{Definition~\ref{st:hilbert-a:form-operator} (currying);
-\mathlib{Mathlib.Analysis.InnerProductSpace.Dual} (real Riesz isometry);
-\mathlib{Mathlib.Analysis.InnerProductSpace.LaxMilgram}
-(coercive linear equivalence and its evaluation).}
+\mathlib{InnerProductSpace.toDual} and
+\mathlib{InnerProductSpace.toDual_apply_apply} (real Riesz isometry),
+\newline\mathlib{IsCoercive} and
+\mathlib{IsCoercive.continuousLinearEquivOfBilin}.}
 \begin{proof}
 Step 1 (invertibility). Write $R:H\to H^*$ for the real Riesz
 isometry $Rv=\langle v,\cdot\rangle_H$. The bound for $a$
@@ -1115,7 +1127,8 @@ $\alpha>0$, the given diagonal inequality is the predicate
 \mathlib{IsCoercive} on this curried map. Apply
 \mathlib{IsCoercive.continuousLinearEquivOfBilin} to get an
 equivalence $U:H\to H$ with $\langle Uv,z\rangle_H=a(v,z)$
-by the evaluation formula in that module. Thus $\mathcal A_a=RU$.
+by \mathlib{IsCoercive.continuousLinearEquivOfBilin_apply}.
+Thus $\mathcal A_a=RU$.
 Both factors are invertible, so $S_a=U^{-1}R^{-1}$ is linear
 and is the two-sided inverse. For every $\ell\in H^*$ this proves
 existence and uniqueness in \eqref{sc:hilbert:variational-equation}.
@@ -1180,8 +1193,8 @@ and for each finite $0\le m\le r$
 \]
 \end{lemma}
 \uses{Definition~\ref{st:hilbert-a:Cr} (norm-derivative limit);
-\mathlib{Mathlib.Data.Nat.Choose.Basic} (Pascal's identity
-and the two extremal binomial coefficients).}
+\mathlib{Nat.choose_succ_succ}, \mathlib{Nat.choose_zero_right}
+and \mathlib{Nat.choose_self}.}
 \begin{proof}
 Step 1 (continuity). At $t\in I$, bilinearity and the bound give
 \begin{align*}
@@ -2587,62 +2600,69 @@ The first two evaluations are \mathlib{Nat.choose_zero_right} and
 \end{enumerate}
 \end{remark}
 \uses{Theorem~\ref{sc:fourier:plancherel}(a) and
-Definition~\ref{st:fourier:conventions} (B1) (both transforms
+Definition~\ref{st:fourier:conventions} for (B1) (both transforms
 on classes, signs and real inclusion).
-Lemma~\ref{st:fm011-1:polar} (B7).
+Lemma~\ref{st:fm011-1:polar} for (B7).
 Remark~\ref{st:fourier:background}, item~\ref{st:fourier:bg-bochner}
-and Lemma~\ref{st:fm004-1:product-volume} (B8, Borel versions).
-Lemmas~\ref{st:xb-007:holder} and \ref{st:fourier:test-separation} (B8).
-Lemmas~\ref{st:fm007-1:power-series}, \ref{st:fm007-1:cutoff} (B9).
-Lemmas~\ref{st:fm007-1:smooth-limits}, \ref{st:xb-007:implicit-graph} (B10).
-Lemma~\ref{st:xb-007:substitution} (B11).
-Theorem~\ref{sc:hilbert:coercive} (B13).
+and Lemma~\ref{st:fm004-1:product-volume} for (B8, Borel versions).
+Lemmas~\ref{st:xb-007:holder} and \ref{st:fourier:test-separation} for (B8).
+Lemmas~\ref{st:fm007-1:power-series}, \ref{st:fm007-1:cutoff} for (B9).
+Lemmas~\ref{st:fm007-1:smooth-limits}, \ref{st:xb-007:implicit-graph} for (B10).
+Lemma~\ref{st:xb-007:substitution} for (B11).
+Theorem~\ref{sc:hilbert:coercive} for (B13).
 Definition~\ref{st:hilbert-a:Cr} and
-Lemmas~\ref{st:hilbert-a:leibniz}, \ref{st:xb-007:interval-calculus} (B14).
-Lemma~\ref{st:fm005-1:classical-weak} (B15).}
+Lemmas~\ref{st:hilbert-a:leibniz}, \ref{st:xb-007:interval-calculus} for (B14).
+Lemma~\ref{st:fm005-1:classical-weak} for (B15).}
 
 \begin{lemma}[H\"older for scalar products of norms]
 \label{st:xb-007:holder}
-Let $(X,\mu)$ be a measure space, $E,F$ normed spaces over
-$\mathbb R$ or $\mathbb C$, and $f:X\to E$, $g:X\to F$
-a.e.\ strongly measurable. For $1\le p,q,r\le\infty$ suppose
-$p^{-1}+q^{-1}=r^{-1}$, with $\infty^{-1}=0$. Write $N_p$ for the
-extended seminorm, given by the $p$th root of the integral of
-the norm to the $p$th power for finite $p$ and by the essential
-supremum for $p=\infty$. Assume that
-$N_p(f;\mu)$ and $N_q(g;\mu)$ are finite. Then $|f||g|$ is
-a.e.\ strongly measurable and has finite $N_r$, with
+Let $(X,\mu)$ be a measure space, $E,F$ normed additive commutative
+groups, and $f:X\to E$, $g:X\to F$ a.e.\ strongly measurable.
+For $1\le p,q,r\le\infty$ suppose $p^{-1}+q^{-1}=r^{-1}$,
+with $\infty^{-1}=0$. Write $N_p$ for the extended seminorm,
+the $p$th root of the integral of the norm to the $p$th power
+for finite $p$ and the essential supremum for $p=\infty$.
+Assume $N_p(f),N_q(g)<\infty$. Then $|f||g|\in L^r(\mu)$ with
+$\bigl\|\,|f|\,|g|\,\bigr\|_r\le\|f\|_p\|g\|_q$.
+
+More generally, let $G$ be a normed additive commutative group,
+$h:X\to G$ a.e.\ strongly measurable, and $c\ge0$ real.
+If $|h|\le c|f||g|$ a.e., then
 \[
- \bigl\|\,|f|\,|g|\,\bigr\|_{L^r(\mu)}
-   \le \|f\|_{L^p(\mu)}\|g\|_{L^q(\mu)}.
+ N_r(h)\le cN_p(f)N_q(g)<\infty,\qquad
+ \|h\|_r\le c\|f\|_p\|g\|_q.
 \]
+Use the extended image of $c$ in the first estimate and finite
+real values in the second.
 \end{lemma}
-\uses{\mathlib{MeasureTheory.AEStronglyMeasurable.norm},
-\mathlib{MeasureTheory.AEStronglyMeasurable.mul},
-\mathlib{MeasureTheory.eLpNorm_norm},
-\mathlib{MeasureTheory.Lp.norm_def},
+\uses{\mathlib{MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal},
+\mathlib{MeasureTheory.eLpNorm_exponent_top} and
+\mathlib{MeasureTheory.eLpNormEssSup_eq_essSup_enorm} (norms),
+\mathlib{MeasureTheory.AEStronglyMeasurable.norm},
+\mathlib{MeasureTheory.AEStronglyMeasurable.mul} (products of lengths),
+\mathlib{MeasureTheory.eLpNorm_mono_ae},
 \mathlib{ENNReal.HolderTriple} and
-\linebreak[4]\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}.}
+\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}
+(domination and product),
+\mathlib{ENNReal.ofReal_ne_top}, \mathlib{ENNReal.mul_lt_top}, \mathlib{ENNReal.toReal_mono},
+\mathlib{ENNReal.toReal_mul}, \mathlib{ENNReal.toReal_ofReal}
+and \mathlib{MeasureTheory.Lp.norm_def} (real norm).}
 \begin{proof}
-The scalar functions $|f|,|g|$ are a.e.\ strongly measurable by the
-norm rule, and so is their product by the multiplication rule.
-For $a\in\mathbb R$, the linear map $B(a):b\mapsto ab$ on
-$\mathbb R$ has norm $|a|$ by $|ab|=|a||b|$ and evaluation at
-$b=1$. The map $a\mapsto B(a)$ is real linear and has norm one
-by evaluation at $a=1$. Thus it is a curried bounded bilinear map
-$\mathbb R\to\mathcal L(\mathbb R,\mathbb R)$.
-Use the extended-norm H\"older declaration with this map, the inputs
-$|f|,|g|$, and $p,q,r$ as extended nonnegative numbers.
-The assumed reciprocal identity is the field of
-\mathlib{ENNReal.HolderTriple}, including when $p$ or $q$ is infinite.
-The norm of a norm function equals that of the original map by
-\mathlib{MeasureTheory.eLpNorm_norm}. Hence
+Apply the product estimate to the original $f,g$ and the real
+operation $b(x,y)=c|x||y|$ with bound $c$ as a nonnegative real.
+Its pointwise norm bound is equality, and the reciprocal
+identity is the field of \mathlib{ENNReal.HolderTriple}.
+With $z(x)=b(f(x),g(x))$, domination gives
 \[
- N_r(|f||g|;\mu)\le N_p(f;\mu) N_q(g;\mu)<\infty.
+ N_r(h)\le N_r(z)\le c N_p(f)N_q(g)<\infty.
 \]
-The two factors on the right are finite, so this inequality of
-extended numbers converts to the asserted inequality of real norms,
-including when either factor is zero.
+The rightmost product is finite by two applications of
+\mathlib{ENNReal.mul_lt_top}. This proves membership for $h$ by
+its assumed measurability. Conversion to real values is monotone
+below the finite upper bound and preserves both products.
+For the first assertion take $c=1$ and $h=|f||g|$.
+The norm and multiplication rules give a.e.\ strong measurability
+of this product, and the domination is equality.
 \end{proof}
 
 \begin{lemma}[Smooth local graph of zeros]
@@ -2837,9 +2857,12 @@ smooth and its $j$-th derivative is the limit of $D^jf_n$.
 \end{lemma}
 \uses{Derivative limit \mathlib{hasFDerivAt_of_tendstoUniformlyOn}.
 Continuity of limits \linebreak[4]\mathlib{TendstoLocallyUniformlyOn.continuousOn}.
-Derivative of an iterated derivative and order zero identification
-\linebreak[4]\mathlib{Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries}.
-Finite-order smoothness
+Iterated derivatives\linebreak[4]
+\mathlib{ContDiffAt.differentiableAt_iteratedFDeriv},
+\mathlib{iteratedFDeriv_succ_apply_left} and
+\mathlib{iteratedFDeriv_zero_eq_comp}.
+Smoothness on an open set by \mathlib{IsOpen.uniqueDiffOn},
+\mathlib{iteratedFDerivWithin_of_isOpen} and
 \linebreak[4]\mathlib{contDiffOn_iff_continuousOn_differentiableOn}.}
 \begin{proof}
 At each order $j\in\mathbb N_0$, the local uniform limits agree
@@ -2855,9 +2878,10 @@ multilinear maps with their value via
 $\mathcal C_j$ turn a $(j+1)$-linear map $A$ into the linear map
 $v\mapsto\bigl((v_1,\dots,v_j)\mapsto A(v,v_1,\dots,v_j)\bigr)$.
 The equality of norms follows by taking successive suprema over
-the unit balls. By \mathlib{iteratedFDeriv_succ_apply_left}
-and smoothness, the derivative of $D^jf_n$ at every point of $W$
-is $\mathcal C_j D^{j+1}f_n$. Extend the maps by zero outside
+the unit balls. Smoothness on the open domain gives
+differentiability of $D^jf_n$ at every point of $W$ since $j$
+is finite. By \mathlib{iteratedFDeriv_succ_apply_left} its
+derivative is $\mathcal C_j D^{j+1}f_n$. Extend the maps by zero outside
 $U$ when applying the ambient theorem. Derivatives on $W$ are
 preserved since $U$ is open. The derivative maps converge
 uniformly on $W$ to $\mathcal C_j g_{j+1}$ by the isometry,
@@ -2867,10 +2891,11 @@ with index filter $\mathrm{atTop}$ on $\mathbb N$ and evaluation
 point $x\in W$. It gives $Dg_j(x)=\mathcal C_j g_{j+1}(x)$.
 
 Starting with $g_0=f$, these identities identify every iterated
-derivative with $g_j$ by induction. Since all the $g_j$ are
-continuous and differentiable on the open $U$, their derivatives
-within $U$ agree there with the ambient ones. The finite-order
-criterion gives $C^m$ on $U$ for every $m\in\mathbb N_0$.
+derivative with $g_j$ by induction. On the open $U$ the iterated
+derivatives within $U$ agree with the ambient ones. Thus they
+are continuous and differentiable on $U$. Openness also gives
+uniqueness of derivatives there, so the cited criterion applies
+at order $\infty$.
 \end{proof}
 
 \begin{lemma}[Powers and their series]
@@ -2890,10 +2915,11 @@ equal to one. The derivative vanishes for $k>n$.
 \uses{Lemma~\ref{st:fm007-1:smooth-limits}; bounded bilinear
 multiplication is smooth, by \mathlib{IsBoundedBilinearMap.contDiff}.}
 \begin{proof}
-At order zero the expression is $z^n$. Differentiating a word
-by the product rule inserts the new direction in each position
-still occupied by $z$. Each placement at order $k+1$ comes from the
-unique placement obtained by deleting its last direction, so the
+At order zero the expression is $z^n$. At order $k+1$ label the
+old directions $h_2,\ldots,h_{k+1}$. Differentiating a word
+along $h_1$ inserts it in each position still occupied by $z$.
+Replacing the unique labelled $h_1$ by $z$ recovers the old
+placement and the position that was differentiated. Thus the
 number of terms at order $k$ is $n(n-1)\cdots(n-k+1)$. The norm bound
 follows by submultiplicativity without inserting any factor of the
 unit into a word. At order zero the constant term has norm
@@ -2916,8 +2942,9 @@ in $U$.
 \uses{\mathlib{IsOpen.exists_contDiff_support_eq} (prescribed nonzero set),
 \mathlib{ContDiff.add} and \mathlib{ContDiff.div} (smooth quotient).
 Finite cover \mathlib{IsCompact.elim_finite_subcover}.
-Compact closed balls in Euclidean space
-\linebreak[4]\mathlib{Mathlib.Topology.MetricSpace.ProperSpace}.}
+Compactness by \mathlib{FiniteDimensional.proper_real},
+\mathlib{ProperSpace.isCompact_closedBall}, \mathlib{isCompact_iUnion},
+\mathlib{IsCompact.isClosed} and \mathlib{IsCompact.of_isClosed_subset}.}
 \begin{proof}
 If $K=\varnothing$ take $\chi=0$. If $d=0$ and $K$ is nonempty,
 $K=U=\mathbb R^0$ is a singleton, so take $\chi=1$.
@@ -4326,7 +4353,16 @@ and $\sup_{i\in I}a_i\in[0,\infty]$ ($=0$ if $I=\emptyset$). The sum is the
 For a family of normed spaces $(E_i)_{i\in I}$ and $a\in\prod_i E_i$,
 put $\|a\|_{\ell^2(I;E)}=\|(\|a_i\|_{E_i})_i\|_{\ell^2(I)}$.
 The space of families with finite such norm is \mathlib{lp} at
-exponent $2$. When all $E_i$ equal $\mathbb R$ or all equal
+exponent $2$. Indeed, membership at this exponent means real
+summability of $\|a_i\|^2$. If the extended sum is finite with
+real value $s$, the finite sums directed by inclusion tend to
+$s$. For every $\epsilon>0$ one of them exceeds $s-\epsilon$,
+and every larger index set gives a sum between that value and
+$s$. Conversely a finite real sum bounds every finite subsum
+by nonnegativity and is their least upper bound by convergence.
+Thus \mathlib{lp.norm_rpow_eq_tsum} at exponent $2$ identifies
+the norm with the real value of the displayed square root.
+When all $E_i$ equal $\mathbb R$ or all equal
 $\mathbb C$, write $\ell^2(I)$ with the indicated scalar field.
 \item[(3)] Let $(X,\mathcal A,\mu)$ be a measure space, $V$ a real or complex normed space and $f\colon X\to V$ a map such that $|f|\colon X\to[0,\infty)$, $|f|(x)=\|f(x)\|_V$, is measurable. For measurable $U\subset X$ and $1\le p<\infty$,
 \[
@@ -4909,8 +4945,9 @@ $R\to\infty$.
 Proposition~\ref{st:geometry:riemannian-distance} (components and compact balls),
 Lemmas~\ref{st:fm006-1:finite-partition} (smooth weights)
 and~\ref{st:fe006-1:positive-part} (smooth positive part),
-Remark~\ref{st:sequence:background}(B3),(B13),(B14),(B17)
-(finite sums, scalar derivatives, extrema and orthonormal bases),
+Lemma~\ref{st:xb-010:diagonal-form} (orthonormal basis for $g_x$),
+Remark~\ref{st:sequence:background}(B3),(B13),(B14)
+(finite sums, scalar derivatives and extrema),
 \mathlib{IsCompact.elim_finite_subcover} (finite chart and sample lists),
 \mathlib{ContDiff.sqrt} (positive square roots).}
 \begin{proof}
@@ -4953,7 +4990,10 @@ Fix $R>0$. Put $\chi=w_R$, $L=1/R$ and $K=\operatorname{supp}\chi$.
 If $K$ is empty take $\chi_R=0$. Otherwise proceed as follows.
 
 \emph{2. Choose charts and weights.}
-At each $x\in K$ choose a $g_x$-orthonormal basis by (B17).
+At each $x\in K$ the chart differential identifies $T_xM$
+linearly with $\mathbb R^n$. Apply Lemma~\ref{st:xb-010:diagonal-form}
+to the positive definite form $g_x$ on this finite-dimensional
+space. Its diagonal weights are all one.
 Compose a chart with the linear isomorphism taking the coordinate
 vectors of this basis to the standard basis. The new tangent
 coordinate basis is orthonormal at $x$.
@@ -5904,43 +5944,23 @@ at most $\|u\|_p\|v\|_q$.
 $fg$ is integrable and $\int fg\,d\mu\le\|f\|_2\|g\|_2$.
 \end{enumerate}
 \end{lemma}
-\uses{\newline
-\mathlib{ENNReal.holderTriple_iff};\newline
-\mathlib{MeasureTheory.Lp.memLp},\newline
-\mathlib{MeasureTheory.Lp.norm_def};\newline
-\mathlib{MeasureTheory.MemLp.smul},\newline
-\mathlib{MeasureTheory.MemLp.norm};\newline
-\mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm};\newline
-\mathlib{MeasureTheory.eLpNorm_norm};\newline
-\mathlib{ENNReal.mul_ne_top},\newline
-\mathlib{ENNReal.toReal_mono},\newline
-\mathlib{ENNReal.toReal_mul};\newline
-\mathlib{MeasureTheory.memLp_one_iff_integrable};\newline
-\mathlib{MeasureTheory.eLpNorm_one_eq_lintegral_enorm},\newline
-\mathlib{MeasureTheory.integral_norm_eq_lintegral_enorm};\newline
-\mathlib{MeasureTheory.integral_congr_ae}.}
+\uses{Lemma~\ref{st:xb-007:holder} (dominated products),
+\mathlib{MeasureTheory.Lp.memLp}, \mathlib{MeasureTheory.Lp.norm_def},
+\mathlib{MeasureTheory.AEStronglyMeasurable.smul} (representatives),
+\mathlib{MeasureTheory.memLp_one_iff_integrable},
+\mathlib{MeasureTheory.eLpNorm_one_eq_lintegral_enorm},
+\mathlib{MeasureTheory.integral_norm_eq_lintegral_enorm}
+and \mathlib{MeasureTheory.integral_congr_ae} (integrals).}
 \begin{proof}
-(a) Choose the $L^p,L^q$ representatives; each satisfies the
-respective \mathlib{MeasureTheory.MemLp} by \mathlib{MeasureTheory.Lp.memLp}.
-This supplies a.e.\ strong measurability and $e_p(f),e_q(g)<\infty$.
-Changing either factor on a null set only changes the product
-on the union of the two null sets. The scalar action of $\mathbb K$
-on $E$ is a bounded action with zero, since
-$\|az\|=|a|\|z\|$ and $0z=0$. The reciprocal identity gives
-\mathlib{ENNReal.HolderTriple} by \mathlib{ENNReal.holderTriple_iff}.
-Apply \mathlib{MeasureTheory.MemLp.smul} with these data to get
-the asserted membership. Apply
-\mathlib{MeasureTheory.eLpNorm_smul_le_mul_eLpNorm} with the same
-exponents and the a.e.\ strong measurability just verified to get
-$e_r(fg)\le e_p(f)e_q(g)$. The right side is finite by
-\mathlib{ENNReal.mul_ne_top}. Thus \mathlib{ENNReal.toReal_mono},
-\mathlib{ENNReal.toReal_mul} and \mathlib{MeasureTheory.Lp.norm_def}
-give the estimate in the real norms, including an exponent $\infty$.
-For the product of lengths, \mathlib{MeasureTheory.MemLp.norm}
-puts the lengths in the corresponding real $L^p,L^q$ spaces, and
-\mathlib{MeasureTheory.eLpNorm_norm} gives their unchanged seminorms
-using the a.e.\ strong measurability of $u,v$. Apply the scalar
-estimate with $\mathbb K=E=\mathbb R$ to those lengths.
+(a) Choose the $L^p,L^q$ representatives using
+\mathlib{MeasureTheory.Lp.memLp}. They are a.e.\ strongly
+measurable with finite extended seminorms. Changing either
+representative changes the product only on the union of the
+two null sets. The scalar action is continuous and gives
+a.e.\ strong measurability of $fg$. Apply the dominated
+product lemma to $f,g,fg$ with $c=1$ using $\|az\|=|a|\|z\|$.
+For $u,v$ use its assertion on the product of lengths directly.
+This proves both class estimates in the same real norm convention.
 
 (b) Take $p=q=2$, $r=1$ in (a). Then
 \mathlib{MeasureTheory.memLp_one_iff_integrable} gives integrability.
@@ -6163,17 +6183,13 @@ Let $s=(s_a)_{a\in I}$, $t=(t_b)_{b\in J}$ with $s_a,t_b\ge0$, $\|s\|_{\ell^2}^2
 \end{equation}
 If $q_{ab}\in\mathbb C$ satisfy $|q_{ab}|\le k_{ab}s_at_b$ for all $a,b$, then $(q_{ab})$ is absolutely summable and $|\sum_{a,b}q_{ab}|\le\sqrt{AB}\|s\|_{\ell^2}\|t\|_{\ell^2}$.
 \end{corollary}
-\uses{Remark~\ref{st:operator-a:background}, (B3) on finite counting
-measure and (B27) for absolute summability;\newline
-\mathlib{MeasureTheory.integral_count} (finite sums).}
+\uses{\mathlib{Finset.sum_mul_sq_le_sq_mul_sq} (finite Cauchy--Schwarz)
+and Lemma~\ref{st:xb-009:absolute-sums} (absolute summability).}
 \begin{proof}
-Let $I_0\subset I$, $J_0\subset J$ be finite. Give $I_0\times J_0$
-the power set $\sigma$-algebra and counting measure. The functions
-$k_{ab}^{1/2}s_a$ and $k_{ab}^{1/2}t_b$ are measurable, real
-nonnegative and bounded on this finite measure space, hence in
-$L^2$. Apply (B3) to them, write the integrals as finite sums by
-\mathlib{MeasureTheory.integral_count}, and use the row and column
-bounds to obtain
+Let $I_0\subset I$, $J_0\subset J$ be finite. Apply finite
+Cauchy--Schwarz on $I_0\times J_0$ to $k_{ab}^{1/2}s_a$ and
+$k_{ab}^{1/2}t_b$. Take nonnegative square roots and use the row
+and column bounds to obtain
 \begin{align*}
  \sum_{a\in I_0,\,b\in J_0}k_{ab}s_at_b
  &\le \Bigl(\sum_{a\in I_0}s_a^2\sum_{b\in J_0}k_{ab}\Bigr)^{1/2}
@@ -6186,7 +6202,7 @@ rectangle sum, so the supremum gives \eqref{sc:operator:matrix-schur}.
 For the last assertion, each finite sum of $|q_{ab}|$ is at most
 the corresponding sum of $k_{ab}s_at_b$. Thus the supremum of the
 finite sums of $|q_{ab}|$ is at most the finite right-hand side of
-\eqref{sc:operator:matrix-schur}. Apply (B27) to the complex family
+\eqref{sc:operator:matrix-schur}. Apply Lemma~\ref{st:xb-009:absolute-sums} to the complex family
 indexed by $I\times J$ to obtain absolute summability and the bound
 for $|\sum q_{ab}|$.
 \end{proof}
@@ -6765,8 +6781,10 @@ $\infty$.
 \mathlib{mfderiv_comp} and \mathlib{mfderiv_eq_fderiv}
 (differentials);
 \mathlib{TangentBundle.trivializationAt_apply} (tangent coordinates);
-\mathlib{Mathlib.Geometry.Manifold.VectorBundle.Hom} (bundle of fibre
-maps); \mathlib{Bundle.Trivialization.contMDiffAt_section_iff}
+\mathlib{TangentBundle.contMDiffVectorBundle},
+\mathlib{Bundle.Trivial.contMDiffVectorBundle} and
+\mathlib{ContMDiffVectorBundle.continuousLinearMap} (smooth bundles),
+\mathlib{Bundle.Trivialization.contMDiffAt_section_iff}
 (section regularity); \mathlib{LinearEquiv.toContinuousLinearEquiv}
 and \mathlib{ContinuousLinearMap.contDiff} (matrix coordinates);
 \mathlib{Bundle.ContMDiffRiemannianMetric} (metric fields).}
@@ -6806,23 +6824,27 @@ Euclidean models, \mathlib{mfderiv_eq_fderiv} gives
  D(\psi\circ f\circ\chi^{-1})(\chi(p))
    = C_\psi(f(p))\circ df_p\circ C_\chi(p)^{-1}.
 \]
-At $f=\operatorname{id}_M$, the manifold differential is the
-identity by \mathlib{mfderiv_id}. Write $a_p$ for the given atlas
-chart centred at $p$. At $p$, its differential is the identity
-in the model coordinates used by mathlib's tangent fibre, by
-\mathlib{mfderiv_extChartAt_self}. If $\chi$ is the given atlas
-chart used in a tangent trivialization, then
-\mathlib{TangentBundle.trivializationAt_apply} gives its fibre
-coordinate at $p$ as $D(\chi\circ a_p^{-1})(a_p(p))$.
-The model range is the whole space, so
-\mathlib{fderivWithin_univ} converts the derivative in this formula.
-By the displayed chain formula with $f=\operatorname{id}_M$,
-the fibre map is $C_\chi(p)C_{a_p}(p)^{-1}=C_\chi(p)$.
-For any other compatible chart, its fibre map differs from
-that of the given atlas chart by the derivative of their
-base transition. Both transition derivatives are smooth by
-\mathlib{ContDiffOn.fderiv_of_isOpen} on the two open overlaps,
-so this identifies the tangent bundle in any compatible chart.
+Write $a_x$ for the preferred atlas chart at $x$. Fix the
+tangent trivialization at $p$ and let $x$ vary in the source
+of $a_p$. The model range is the whole space, so
+\mathlib{TangentBundle.trivializationAt_apply} at $(x,v)$
+and \mathlib{fderivWithin_univ} give fibre coordinate
+\[
+ D(a_p\circ a_x^{-1})(a_x(x))v
+   =C_{a_p}(x)C_{a_x}(x)^{-1}v=C_{a_p}(x)v .
+\]
+The first equality uses the displayed chain formula for
+$f=\operatorname{id}_M$ and \mathlib{mfderiv_id}. The second
+uses \mathlib{mfderiv_extChartAt_self} at $x$, which identifies
+$C_{a_x}(x)$ with the identity in the model of the tangent fibre.
+For an arbitrary compatible chart $\chi$ at $p$, on the open
+overlap the same chain formula gives
+\[
+ C_\chi(x)=D(\chi\circ a_p^{-1})(a_p(x))\,C_{a_p}(x).
+\]
+The matrix changing the fibre coordinates and its inverse are
+smooth there by \mathlib{ContDiffOn.fderiv_of_isOpen} applied
+to the two smooth base transitions.
 
 For the metric assertion in a tangent chart, with $e_i$ the
 standard coordinate vectors, the coefficient matrix of a continuous
@@ -6834,18 +6856,40 @@ Bilinear forms on each finite-dimensional fibre are continuous,
 since the displayed finite sum is continuous in the two input
 vectors. \mathlib{LinearEquiv.toContinuousLinearEquiv} and
 \mathlib{ContinuousLinearMap.contDiff} give smoothness of both
-coordinate operations. The two applications of the bundle
-of fibre maps, first in the second argument and then in the
-first, use the tangent trivialization in each argument and
-the trivial scalar bundle in the output
-(\mathlib{Mathlib.Geometry.Manifold.VectorBundle.Hom}).
+coordinate operations. Use order $\infty$ for the tangent and
+trivial real bundles, since $\infty+1=\infty$ in the tangent
+bundle hypothesis. Apply the smooth bundle construction for
+continuous linear maps twice, first from the tangent bundle to
+the scalar bundle and then from the tangent bundle to that dual
+bundle. The fibres are real topological vector spaces, with
+continuous addition and scalar multiplication.
 Apply \mathlib{Bundle.Trivialization.contMDiffAt_section_iff}
-at each base point with a trivialization from the atlas of
-this bundle. These trivializations are induced by the
-trivializations of the tangent and scalar bundles.
-The smoothness of the local representatives in these charts,
-in either direction, is equivalent to that of their matrix
-functions. Here smoothness of the representatives on the base
+at $p$ with the preferred trivialization of this iterated
+bundle of maps. By \mathlib{FiberBundle.trivialization_mem_atlas}
+and \mathlib{FiberBundle.mem_baseSet_trivializationAt} each
+preferred trivialization belongs to its atlas and its open base
+contains $p$. On the intersection of these bases the representative is
+\[
+ (v,w)\longmapsto
+ g_x(C_{a_p}(x)^{-1}v,C_{a_p}(x)^{-1}w).
+\]
+Indeed, \mathlib{hom_trivializationAt} and
+\mathlib{Bundle.Trivialization.continuousLinearMap_apply}
+precompose with the inverse fibre coordinate and postcompose
+with the target coordinate. On these bases,
+\mathlib{Bundle.Trivialization.continuousLinearMapAt_apply_of_mem}
+identifies each forward map with the fibre coordinate, and
+\mathlib{Bundle.Trivialization.continuousLinearMapAt_symmL}
+identifies the backward tangent map with its inverse by
+bijectivity. Thus each argument uses $C_{a_p}(x)^{-1}$. The
+scalar output is unchanged by \mathlib{Bundle.Trivial.eq_trivialization}
+and \mathlib{Bundle.Trivial.continuousLinearMapAt_trivialization}.
+Its coefficient
+matrix is therefore the one in $a_p$. In the chart $\chi$ it
+becomes $B(x)^T g_{(a_p)}(a_p(x))B(x)$, where
+$B(x)=D(a_p\circ\chi^{-1})(\chi(x))$. Smoothness of both
+transition derivatives transfers matrix regularity in either
+direction. Here smoothness of the representatives on the base
 can be tested after composing with the inverse chart, by
 \mathlib{ContMDiffAt.comp} and \mathlib{contMDiffAt_iff_contDiffAt}.
 
@@ -6884,8 +6928,11 @@ write $Xu=du(X)$. Then $[X,Y]u=X(Yu)-Y(Xu)$.
 \uses{Lemma~\ref{st:xb-010:chart-differential} (chart derivatives);
 \mathlib{VectorField.mpullback_mlieBracket} and
 \mathlib{VectorField.mpullback_apply} (pullback);
-\mathlib{Mathlib.Geometry.Manifold.VectorField.LieBracket} and
-\mathlib{Mathlib.Analysis.Calculus.VectorField}
+\mathlib{VectorField.mlieBracketWithin_eq_lieBracketWithin},
+\mathlib{VectorField.mlieBracketWithin_univ},
+\mathlib{VectorField.lieBracketWithin_univ},
+\mathlib{VectorField.lieBracket_eq} and
+\mathlib{VectorField.fderiv_apply_lieBracket}
 (identity model, component formula and action on functions).}
 }
 \begin{proof}\begin{sloppypar}
@@ -7011,15 +7058,11 @@ or has nonzero determinant.
 \begin{proof}
 Extend $f$ by zero outside $O$. Its germs on $O$ are unchanged.
 Since $k\ge1$, the derivative on $O$ exists and varies
-continuously in operator norm. On the complete space $E$ the
-range of continuous linear self-equivalences in the continuous
-endomorphisms is open by \mathlib{ContinuousLinearEquiv.isOpen}.
-Pull this open set back along $x\mapsto L^{-1}Df(x)$ on $O$.
-This map is continuous since the change in operator norm is at
-most $\|L^{-1}\|$ times the change of $Df$. The resulting $W$ is
-open and contains $a$, since $L^{-1}Df(a)=I$. For every $x\in W$
-choose a self-equivalence representing $L^{-1}Df(x)$. Composing
-with $L$ gives a continuous linear equivalence representing $Df(x)$.
+continuously in operator norm. Since $E$ is complete,
+\mathlib{ContinuousLinearEquiv.isOpen} gives openness of the
+set of continuous linear equivalences in the bounded linear maps
+from $E$ to $F$. Its preimage $W$ under $Df$ in $O$ is therefore
+open and contains $a$ since $Df(a)=L$.
 
 The inverse function construction at $a$ with derivative $L$ and
 $k\ne0$ yields an open partial homeomorphism $P$ whose forward map
@@ -7046,13 +7089,15 @@ $A(s)$ invertible. Then
 $(\det A)'(s)=\det A(s)\operatorname{tr}(A(s)^{-1}A'(s))$.
 \end{lemma}
 {\sloppy
-\uses{\mathlib{Matrix.det_apply} (finite permutation sum);
+\uses{\mathlib{Matrix.det_apply'} (finite permutation sum);
 \mathlib{Matrix.det_updateCol_sum} (column replacement);
-\mathlib{Mathlib.Analysis.Calculus.FDeriv.Mul} and
-\mathlib{Mathlib.Analysis.Calculus.FDeriv.Add} (finite differentiation).}
+\mathlib{HasFDerivAt.finsetProd}, \mathlib{HasFDerivAt.mul} and
+\mathlib{HasFDerivAt.fun_sum} (finite differentiation).}
 }
 \begin{proof}
-Write $A=A(s)$ and $C=A^{-1}A'(s)$. Differentiating
+Write $A=A(s)$ and $C=A^{-1}A'(s)$. Each entry is differentiable
+at $s$ by continuous linear projection, and the permutation signs
+are real constants. Differentiating
 $\sum_{\sigma}\operatorname{sgn}(\sigma)\prod_j A_{\sigma(j)j}$
 at $s$ differentiates one entry in column $j$ in each term.
 Regroup by $j$ to obtain $\sum_j\det(A[j\leftarrow A'_j])$,
@@ -7078,7 +7123,10 @@ $\frac{d}{dt}\int_\Omega F(t,x)\,dx=\int_\Omega\partial_t F(t,x)\,dx$.
 {\sloppy
 \uses{The interval fundamental theorem
 \mathlib{intervalIntegral.integral_deriv_of_contDiffOn_Icc};
-Fubini (\mathlib{MeasureTheory.integral_prod}); differentiating
+Fubini (\mathlib{MeasureTheory.integral_prod},
+\mathlib{LinearIsometryEquiv.measurePreserving},
+\mathlib{WithLp.volume_preserving_ofLp},
+\mathlib{MeasureTheory.Measure.volume_eq_prod}); differentiating
 a dominated parametric integral
 (\mathlib{hasDerivAt_integral_of_dominated_loc_of_deriv_le}).}
 }
@@ -7089,7 +7137,13 @@ $\Omega$ there is a neighbourhood disjoint from the closed set $K$,
 and inside $\Omega$ the extension agrees with $F$. Its derivative
 is continuous and supported in $K$, so it is integrable by
 boundedness and finite volume of a box containing $K$.
-Choose $L>0$ so $K\subset(-L,L)^q$. At each choice of the other
+Choose $L>0$ so $K\subset(-L,L)^q$. Splitting off coordinate
+$a$ is a linear isometric equivalence to the Hilbert product
+of $\mathbb R$ and $\mathbb R^{q-1}$ by the sum of squares.
+It preserves volume, as does passage to the ordinary product
+with its product measure by the cited volume formulas. This
+works also for $q=1$, with the other factor a singleton.
+At each choice of the other
 coordinates, integrating in coordinate $a$ on $[-L,L]$ gives
 $F|_{x^a=L}-F|_{x^a=-L}=0$ by the fundamental theorem. Fubini
 now gives zero on the box and hence on $\Omega$.
@@ -7175,10 +7229,8 @@ $1\le p\le q\le\infty$, a measurable function $f$ on $U$ satisfies
 $\|f\|_{L^p(U)}\le\mu(U)^{1/p-1/q}\|f\|_{L^q(U)}$, with both
 norms taken for the restricted measure.
 \end{lemma}
-{\sloppy
-\uses{\mathlib{MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm}
-(two-factor H\"older for exponents forming a HolderTriple).}
-}
+\uses{Lemma~\ref{st:xb-007:holder} (two factors),
+\mathlib{Measurable.stronglyMeasurable} (scalar inputs).}
 \begin{proof}
 All scalar measurable factors are almost everywhere strongly
 measurable, and absolute values may replace the factors since
@@ -7188,9 +7240,11 @@ so $r_j\in[1,\infty]$, including $r_j=\infty$ for zero sum.
 For $j=1$ the desired partial bound is equality. For $j>1$,
 the exponents $(r_{j-1},p_j,r_j)$ satisfy the reciprocal
 identity for a HolderTriple, including infinite exponents.
-Apply two-factor H\"older to the measurable product of the
-first $j-1$ factors and to $f_j$, with scalar multiplication
-of real absolute values, whose norm bound has constant $1$.
+Apply the product-of-lengths bound to the product of the
+first $j-1$ factors and to $f_j$. These inputs are measurable
+as real or complex functions, hence strongly measurable in
+their second-countable targets. The preceding induction step
+supplies the finite seminorm of the first input.
 This shows the $j$-factor norm is finite and bounded by the
 product of the first $j$ norms. Take $j=N$.
 For the embedding the assertion is automatic if the right-hand
@@ -7256,8 +7310,14 @@ all remaining slots. Empty sums and products have values $0$ and $1$.
 \end{definition}
 {\sloppy
 \uses{Lemma~\ref{st:xb-010:chart-differential} (tangent coordinates).
-The basis constructions are \mathlib{Module.Basis.dualBasis}
-and \mathlib{Module.Basis.tensorProduct}.}
+The basis constructions are \mathlib{Module.Basis.dualBasis},
+\mathlib{Module.Basis.dualBasis_apply_self},
+\mathlib{Module.Basis.tensorProduct} and
+\mathlib{Module.Basis.tensorProduct_apply}. For the finite indices use
+\mathlib{Fin.consEquiv}, \mathlib{Fin.appendEquiv},
+\mathlib{Module.Basis.reindex}, \mathlib{Module.Basis.reindex_apply},
+\mathlib{Module.Basis.equivFun} and
+\mathlib{Module.Basis.equivFun_symm_apply}.}
 }
 \begin{proof}
 In the identity model, Lemma~\ref{st:xb-010:chart-differential}
@@ -7271,8 +7331,35 @@ maximal atlas at $p$, the lemma for the smooth identity of $M$ gives
 \]
 Applying $(dy_p)^{-1}$ gives the vector transition. Evaluating
 $dy^a$ on each $\partial_{x^i}$ gives the dual transition.
-Iterating the tensor product basis construction starting with
-$1$ in the scalar fibre gives the indicated component arrays.
+
+For clarity, fix a parenthesization once. Put $V=T_pM$ and
+$I_a=\{\text{functions from }\operatorname{Fin}(a)
+\text{ to }\operatorname{Fin}(m)\}$. For either $W=V$ or $W=V^*$
+use $W^{\otimes 0}=\mathbb R$ with basis $1$ indexed by the
+unique empty tuple, and $W^{\otimes(a+1)}=W\otimes W^{\otimes a}$.
+The covector basis is the dual basis just computed, since the
+two families agree on every basis vector. The tensor product
+basis at the next step has index $\operatorname{Fin}(m)\times I_a$.
+Reindex by prepending the first entry, using
+\mathlib{Fin.consEquiv} with constant family
+$\operatorname{Fin}(m)$. Its inverse reads the head and tail.
+Thus at $(I,J)\in I_r\times I_s$ the mixed basis element $b_{I,J}$
+has the vector factors of $I$ followed by the covector factors
+of $J$, in the fixed parentheses.
+
+The basis equivalence identifies the fibre linearly with real
+arrays on $I_r\times I_s$. The inverse is the finite sum
+$F=\sum_{I,J} F^I{}_J b_{I,J}$. In type $(0,0)$ the single
+coefficient is the scalar under the multiplication identification.
+If $m=0$ and $r+s>0$, there are no indices and the fibre is zero.
+Evaluation on the corresponding ordered dual and vector bases
+recovers each coefficient by a product of Kronecker deltas.
+For products take the two concatenations of tuples independently,
+using \mathlib{Fin.appendEquiv} on the upper and lower words.
+Splitting after the first $r$ and the first $s$ entries inverts
+these concatenations. Hence one can compute every product on
+arrays without identifying differently parenthesized tensor
+products by equality.
 \end{proof}
 
 \begin{lemma}[Chart independence of the tensor operations]\label{st:geometry:tensor-operations}
@@ -7306,6 +7393,11 @@ gives the displayed formula, including the empty product.
 It also gives the composite rule for all tensors by substitution.
 
 Products concatenate the factors and distribute finite sums.
+More explicitly, after fixing the output words the split into
+the two subwords in each variance is unique. The transition
+coefficient for a concatenation is the product of those for
+the two subwords. Summing independently over their input words
+gives the product of the two transformed entries.
 For a contraction of slots $i_b,j_c$, sum the common new
 index first. Its two factors give
 $\sum_d B^d_{i_b}A^{j_c}_d=\delta^{j_c}_{i_b}$.
@@ -7417,9 +7509,11 @@ Remark~\ref{st:geometry:background}, items~\ref{st:geometry:bg-bundle}
 (including interval derivatives), \ref{st:geometry:bg-euclidean-weak} (interval
 fundamental theorem), \ref{st:geometry:bg-metric-analysis}
 (compactness) and~\ref{st:weighted-end-change:bg-continuity}
-(finite subcovers). Use the integral rules on subdivision,
-reversal and affine substitution in
-\mathlib{Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic},
+(finite subcovers). Use \mathlib{intervalIntegral.integral_congr_uIoo},
+\mathlib{intervalIntegral.integral_add_adjacent_intervals},
+\mathlib{intervalIntegral.integral_comp_sub_left},
+\mathlib{intervalIntegral.integral_const_mul},
+\mathlib{intervalIntegral.smul_integral_comp_mul_add},
 \mathlib{MeasureTheory.norm_integral_le_integral_norm} and
 \mathlib{intervalIntegral.norm_integral_le_of_norm_le_const}.}
 }
@@ -7446,14 +7540,16 @@ to its centre. Therefore $P$ is closed in $M_0$, and $P=M_0$
 by connectedness and the constant path at $p$.
 The speed is independent of tangent coordinates since $g$ is
 a tensor, and on each piece it has a bounded continuous
-extension to the endpoints. Thus it is measurable and integrable,
-and changing its finite set of endpoint values leaves $L_g$
-unchanged. For reversal the speed is $|\dot c(1-u)|_g$ away
-from endpoints, so affine substitution gives the same length.
-For concatenation, place the first path on $[0,1/2]$ and the
-second on $[1/2,1]$. By the chain rule the speeds double and
-affine substitution cancels the factor of two, giving the sum
-of lengths. Constant paths give $d_g(p,p)=0$. Reversal gives
+extension to the endpoints. Thus it is measurable and integrable.
+Split at subdivision points and use equality on each open piece
+to ignore its endpoints, since Lebesgue measure has null singletons.
+For reversal the speed is $|\dot c(1-u)|_g$ away from endpoints,
+so substitution of $1-u$ gives the same length. For concatenation,
+use $2u$ on $[0,1/2]$ and $2u-1$ on $[1/2,1]$. The chain rule
+doubles the speeds. Pull out the factor $2$ on each half and use
+the affine integral rule with slope $2$ and offsets $0,-1$,
+respectively, giving the sum of lengths.
+Constant paths give $d_g(p,p)=0$. Reversal gives
 symmetry. Given $\epsilon>0$, concatenate paths with lengths within
 $\epsilon/2$ of the respective infima, obtaining the triangle
 inequality after letting $\epsilon\downarrow0$.
@@ -7843,7 +7939,9 @@ quotients have a unique limit. The remaining term uses only
 $X(p),Y(p)$.
 For every $X_p$ a curve of this kind exists locally as a straight
 segment in chart coordinates with initial velocity the components
-of $X_p$.
+of $X_p$. For $D_{X_p}Y$ one can take the local field with these
+constant components. If two such choices agree at $p$ their
+values in the formula agree there, since $X$ is never differentiated.
 
 Step 2 (compatibility in one chart). Put $\Gamma_{kij}=g_{k\ell}\Gamma^\ell_{ij}=\frac12(\partial_ig_{jk}+\partial_jg_{ik}-\partial_kg_{ij})$. Direct substitution gives
 \[
@@ -7866,7 +7964,12 @@ with the restricted metric. Let $D'$ be any torsion-free connection compatible w
 by zero torsion, which is \eqref{sc:geometry:koszul} for $D'$. The bracket on $W$ is intrinsic by Lemma~\ref{st:geometry:bracket}.
 Thus for any two such connections and fixed smooth $X,Y$ on $W$,
 the difference of their values pairs to zero with every smooth
-$Z$ on $W$. Write the difference as $Z_0$. For $p\in W$ and $v\in T_pM$, let $x$ be a chart on $U\subset W$ at $p$, $v=v^i\partial_i$, and $\varphi$ a cut-off function (item~\ref{st:geometry:bg-bump}) chosen with $K=\{x(p)\}$, equal to $1$ near that point and
+$Z$ on $W$. Write the difference as $Z_0$. For an indefinite
+metric the single choice $Z=Z_0$ would not detect a nonzero
+null vector. Instead, for $p\in W$ and $v\in T_pM$, let $x$
+be a chart on $U\subset W$ at $p$, write $v=v^i\partial_i$,
+and choose $\varphi$ by item~\ref{st:geometry:bg-bump} with
+$K=\{x(p)\}$, equal to $1$ near that point and
 supported in a compact subset of $x(U)$. Extend
 $(\varphi\circ x)v^i\partial_i$ by zero. The chart inverse
 takes the support of $\varphi$ to a compact and hence closed
@@ -7877,10 +7980,19 @@ for all $v$, and nondegeneracy gives equality at $p$.
 
 Step 4 (patching and the change of coefficients). On an overlap
 $W$ the two chart rules of Steps 1 and 2 apply to all smooth
-fields on $W$ itself. Step 3 makes them equal. They therefore
-define a smooth field $D_XY$ for global fields by using the local
-formula at each point. Restriction to smaller open sets commutes
-with this construction since ordinary differentiation is local.
+fields on $W$ itself. Step 3 makes them equal. More generally
+for an open $O\subset M$ and $X,Y$ defined only on $O$, take
+the rule at each $p\in O$ in any chart restricted to $O$.
+The overlap equality gives independence of this choice.
+On the whole source of each restricted chart the resulting field
+has the smooth expression of Step 1, hence is smooth on $O$.
+For an open $O'\subset O$ the components of the restricted fields
+and their partials agree on $O'$ by locality. Thus
+\[
+ (D^O_XY)|_{O'}=D^{O'}_{X|_{O'}}(Y|_{O'}).
+\]
+This constructs a compatible family of operations on open sets
+without extending arbitrary local fields globally.
 The axioms, compatibility and torsion identity hold chartwise.
 Step 3 on $M$ gives uniqueness and the Koszul identity.
 
@@ -7980,8 +8092,14 @@ expansion. This also proves uniqueness.
 
 The local formula is smooth and $C^\infty(U)$-linear in $X$
 since its entries only use $X^i$, without derivatives of $X$.
-It therefore gives the smooth tensor $DF$ with the new lower
-slot. For any field $A$ with a first lower slot and any vector
+In the array convention of Definition~\ref{st:geometry:tensors-def},
+index the new lower word by its head $i$ and old tail $J$.
+At each point choose a local field $X$ with the desired value
+by taking constant components in the chart. The evaluation just
+shown to be independent of chart is linear in that value.
+Consequently the head transforms as a covector and the remaining
+indices transform as those of $F$. This defines $DF$ on the
+whole overlap. For any field $A$ with a first lower slot and any vector
 field $Y$, apply the rules on each elementary product to the
 contraction $A(Y)$. On a covector factor this is
 $X(\alpha(Y))=(D_X\alpha)(Y)+\alpha(D_XY)$,
@@ -8051,9 +8169,19 @@ and the scalar function $\mathcal R(X,Y,Z,W)$ by
  \label{sc:geometry:curvature-convention}
 \end{equation}
 The operations $R,\mathcal R$ define smooth tensors of types $(1,3)$ and $(0,4)$.
-In a chart, $R(\partial_i,\partial_j)\partial_\ell=R^k{}_{\ell ij}\partial_k$ and $\mathcal R_{ijk\ell}=\mathcal R(\partial_i,\partial_j,\partial_k,\partial_\ell)=g_{ka}R^a{}_{\ell ij}$.
+For the mixed tensor the lower slots are ordered as the vector
+acted on followed by the two curvature directions. Thus its
+evaluation on a covector $\lambda$ and three vectors $(Z,X,Y)$
+is $\lambda(R(X,Y)Z)$. In a chart,
+\[
+ R(\partial_i,\partial_j)\partial_\ell=R^k{}_{\ell ij}\partial_k,
+ \qquad
+ \mathcal R_{ijk\ell}=\mathcal R(\partial_i,\partial_j,\partial_k,\partial_\ell)
+                    =g_{ka}R^a{}_{\ell ij}.
+\]
 \end{definition}
-\uses{Definitions~\ref{st:geometry:connection-def} (local rules)
+\uses{Theorem~\ref{sc:geometry:levi-civita} (compatible local connections),
+Definitions~\ref{st:geometry:connection-def} (local rules)
 and~\ref{st:geometry:tensors-def} (tensor bases),
 Lemma~\ref{st:geometry:bracket} (components and scalar action)
 and item~\ref{st:geometry:bg-product-rule} (products).}
@@ -8072,10 +8200,12 @@ The resulting value is trilinear in the three values alone,
 with smooth coefficients since brackets and connection outputs
 are smooth. On overlaps the rules restrict to the common open
 set and any three values extend by constant chart components,
-so this trilinear map is the same in both charts. Its coefficients
-in a basis and three dual bases define the $(1,3)$ tensor.
-Pairing the output on $X,Y,W$ with $Z$ gives the indicated
-smooth $(0,4)$ tensor. In dimension zero both tensors vanish.
+so this trilinear map is the same in both charts. Its basis
+expansion in the specified order is
+$R^k{}_{\ell ij}\partial_k\otimes dx^\ell\otimes dx^i\otimes dx^j$.
+Pairing the output with $Z$ and inserting $(W,X,Y)$ into the
+three lower slots yields $\mathcal R(X,Y,Z,W)$ with the indicated
+smooth coefficients. In dimension zero both tensors vanish.
 \end{proof}
 
 \begin{lemma}[Curvature is a tensor; coordinate formula]\label{st:geometry:curvature-tensor}
@@ -8273,7 +8403,8 @@ Let $g$ be a smooth metric on a manifold $M$, with Levi-Civita
 connection $D$ and curvature $R$ of Definition~\ref{st:geometry:curvature-def}.
 In any chart use components of $D^2$ from
 Definition~\ref{st:geometry:tensor-derivative}, so that $D_iD_j$
-includes differentiation of the $j$ slot. for a smooth function $f$, $D_iD_jf=D_jD_if$; for a smooth vector field $V$,
+includes differentiation of the $j$ slot. For a smooth function $f$,
+$D_iD_jf=D_jD_if$. For a smooth vector field $V$,
 \[
  D_iD_jV^k-D_jD_iV^k=R^k{}_{\ell ij}V^\ell ;
 \]
@@ -8477,6 +8608,9 @@ symmetry); Remark~\ref{st:geometry:background},
 items~\ref{st:geometry:bg-schwarz} and~\ref{st:geometry:bg-product-rule}.}
 \begin{proof}
 Step 1 (matrix form). In a chart let $G_i$ be the matrix with entries $(G_i)^k{}_\ell=\Gamma^k_{i\ell}$ and $F_{ij}$ the matrix with entries $(F_{ij})^k{}_\ell=R^k{}_{\ell ij}$.
+In particular the component of $(D_iR)(\partial_j,\partial_k)$
+in row $a$, column $b$ is $(DR)^a{}_{i b j k}$. The new derivative
+slot precedes the input vector slot.
 For two matrices use $[A,B]=AB-BA$. Then \eqref{sc:geometry:curvature-components} reads
 \[
  F_{ij}=\partial_iG_j-\partial_jG_i+[G_i,G_j],
@@ -8543,7 +8677,8 @@ for the one-form $df$); Lemma~\ref{st:geometry:tensor-derivative-props}
 ($\operatorname{Ric}_{jc}=g^{ik}\mathcal R_{ijkc}$);
 Proposition~\ref{sc:geometry:algebraic-bianchi} (last-pair sign).}
 \begin{proof}
-Step 1. By Lemma~\ref{st:geometry:tensor-derivative-props}(4), $D_kf_j=D_jf_k$, i.e.\ $D^2f$ is symmetric; For the symmetric field $H_{kj}=D_kf_j$, the component derivative
+Step 1. By Lemma~\ref{st:geometry:tensor-derivative-props}(4),
+$D_kf_j=D_jf_k$. For the symmetric field $H_{kj}=D_kf_j$, the component derivative
 $D_iH_{kj}=\partial_iH_{kj}-\Gamma^a_{ik}H_{aj}-\Gamma^a_{ij}H_{ka}$
 is unchanged on interchanging $k,j$, since the two Christoffel
 terms exchange. Thus $D_iD_kf_j=D_iD_jf_k$. By \eqref{sc:geometry:tensor-commutation} applied to the one-form $df$,
@@ -9637,7 +9772,7 @@ $dX_s^{\rm amb}$ gives the result.
 \label{st:fd010-1:normal-second-form}
 Let $I$ be an open real interval, $U\subset\mathbb R^{m-1}$ open,
 and $(M,g)$ a smooth Lorentzian manifold of dimension $m\ge2$.
-Let $X:I\times U\to M$ restrict at each $s$ to a smooth embedding
+Let $X:I\times U\to M$ be continuous and restrict at each $s$ to a smooth embedding
 onto a spacelike hypersurface, with a unit timelike field $T$
 along $X$ normal to each image, so $g(T,\partial_i X)=0$.
 Assume $X,T$ have components in $C_t^1 C_x^\infty$
@@ -10674,8 +10809,8 @@ symmetric positive definite bilinear form in a basis of a
 $q$-dimensional real vector space. Then $\det B>0$.
 \end{lemma}
 \uses{Remark~\ref{st:geometry:background}, item~\ref{st:geometry:bg-linear}(a)
-(diagonal basis); \mathlib{Mathlib.LinearAlgebra.Matrix.Determinant.Basic}
-(determinant of the identity, products and transposes).}
+(diagonal basis), \mathlib{Matrix.det_one}, \mathlib{Matrix.det_mul}
+and \mathlib{Matrix.det_transpose}.}
 \begin{proof}
 Apply item~\ref{st:geometry:bg-linear}(a) to the given symmetric
 bilinear form on the finite-dimensional real space. If $S$ is the
@@ -10716,9 +10851,11 @@ items~\ref{st:geometry:bg-bundle}, \ref{st:geometry:bg-chain}
 (smooth chart changes and their derivatives);
 Remark~\ref{st:geometry:background}, items~\ref{st:geometry:bg-linear}(a)
 (orthonormal basis) and~\ref{st:geometry:bg-product-rule} (smooth
-polynomials); \mathlib{Mathlib.LinearAlgebra.Matrix.Determinant.Basic}
-(alternation, product, transpose and block determinants);
-\mathlib{Mathlib.Analysis.Real.Sqrt} (positive square root);
+polynomials), \mathlib{Matrix.detRowAlternating}, \mathlib{Matrix.det_apply},
+\mathlib{Matrix.det_mul}, \mathlib{Matrix.det_transpose},
+\mathlib{Matrix.det_one} and \mathlib{Matrix.det_succ_row_zero},
+\mathlib{Real.sqrt_mul}, \mathlib{Real.sqrt_sq}, \mathlib{Real.sq_sqrt},
+\mathlib{Real.sqrt_pos_of_pos} and
 \mathlib{Real.contDiffAt_sqrt} (smoothness there).}
 \begin{proof}
 Use the product charts $X=(t,x)$ from the given spatial atlas,
@@ -10740,9 +10877,9 @@ On the slice, Lemma~\ref{st:geometry:tensor-operations} for the
 two spatial charts and the covariant metric gives
 $(h_x)_{ij}=\sum_{a,b}A^a_i A^b_j(h_y)_{ab}$,
 that is, $h_x=A^{\mathsf T}h_yA$.
-Only the permutations fixing the time index can contribute to the
-determinant of $\operatorname{diag}(1,A)$, and their terms sum to
-$\det A$. Determinant multiplication therefore gives
+Expand $\operatorname{diag}(1,A)$ along row $0$ in dimension
+$3+1$. Only column $0$ contributes, with sign $+1$ and minor $A$.
+Determinant multiplication therefore gives
 \[
  \det C_y(v)=(\det A)\det C_x(v),\qquad
  \det h_x=(\det A)^2\det h_y .
@@ -10750,11 +10887,12 @@ $\det A$. Determinant multiplication therefore gives
 Both metric matrices represent the symmetric positive definite
 form $h(t)$ in slice bases, so their determinants are positive
 by Lemma~\ref{st:fm010-3:gram}.
-As $\det A>0$, the positive square roots satisfy
-$\sqrt{\det h_x}=(\det A)\sqrt{\det h_y}$, by squaring and uniqueness
-of a positive square root. The local values therefore agree. The
-local form is multilinear and alternating by the determinant's
-column formula. Its coordinate coefficient is smooth by
+Since $(\det A)^2\ge0$, split the square root of the product
+and use $\det A>0$ to get
+$\sqrt{\det h_x}=(\det A)\sqrt{\det h_y}$.
+The local values therefore agree. The determinant is alternating
+multilinear in its rows by definition, hence also in its columns
+by transposition. The coefficient $n\sqrt{\det h_x}$ is smooth by
 item~\ref{st:geometry:bg-product-rule}, since the determinant is
 a finite sum of products of the smooth entries of $h_x$,
 \mathlib{Real.contDiffAt_sqrt} applies at its positive values,
@@ -10781,8 +10919,10 @@ of a spatial basis changes from $S_x$ to $S_y=AS_x$, so its
 nonzero determinant has the same sign in all the given charts.
 Negate its first vector if that sign is negative. In any positive orthonormal
 basis let $S$ be its component matrix. Then $S^{\mathsf T}h_x S=I_3$,
-so $(\det S)^2\det h_x=1$ and $\det S\sqrt{\det h_x}=1$.
-The component determinant for $(T,f_1,f_2,f_3)$ is $n^{-1}\det S$.
+so $(\det S)^2\det h_x=1$. The positive number $\det S\sqrt{\det h_x}$
+has square $1$, so equals $1$.
+Expansion along row $0$ gives component determinant $n^{-1}\det S$
+for $(T,f_1,f_2,f_3)$.
 Insertion into the local formula gives the normalization. An
 alternating four-linear form is determined by its value on one
 basis, since expanding four vectors in that basis eliminates all

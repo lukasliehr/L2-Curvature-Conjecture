@@ -216,9 +216,38 @@ The bound $\|\int F\|\le\int\|F\|$ follows from\newline
 
 \item[(22)] For real $s$, $|\exp(is)|=1$ by
 \mathlib{Complex.norm_exp_ofReal_mul_I}.
+For a Borel angular cap $E$ and $0<a<A<\infty$ choose a Borel
+$L^2(d\xi)$ representative $h$ zero outside
+$\{\lambda\omega:\omega\in E,\ a\le\lambda\le A\}$.
+For each bounded Borel $m:[a,A]\to\mathbb C$ set
+\[
+ F_m(s,\omega)=\int_a^A e^{i\lambda s}m(\lambda)
+             h(\lambda\omega)\lambda^2\,d\lambda .
+\]
+Assign zero for all $s$ on the Borel angular set where
+$\int_a^A |h(\lambda\omega)|^2\lambda^2\,d\lambda=\infty$.
+It is null by polar integration. Off it the radial input belongs
+to $L^2(d\lambda)$ by $\lambda\le A$ and hence to $L^1(d\lambda)$
+by the finite interval length. Thus this same exceptional set
+works for all $m$. Extending $m$ by zero, radial Plancherel gives
+joint Borel measurability, continuity in $s$ and
+\[
+ \int_E\int_{\mathbb R}|F_m(s,\omega)|^2\,ds\,d\omega
+   =2\pi\int_{\mathbb R^3}|m(|\xi|)|^2|\xi|^2|h(\xi)|^2\,d\xi .
+\]
+Indeed $mh\in L^1$ by the finite annular volume and $|\xi|mh\in L^2$.
+The extra zero assignment changes only a Borel null set of
+angles. For two versions of $h$, polar integration of the
+disagreement indicator shows that off one angular null set
+the radial inputs agree a.e.\ in $\lambda$ for every $m$.
+Consequently one may substitute any Borel level $s=s(\omega)$
+without changing the angular class. In particular $m=1/\lambda$
+gives squared norm $2\pi\|h\|_2^2$ before this substitution.
 \end{enumerate}
 \end{remark}
-\uses{The cited results and library declarations in the individual items.}
+\uses{The cited library declarations, Proposition~\ref{sc:coarea:polar}
+and Lemma~\ref{st:coarea:radial-plancherel}(i)--(iii)
+(polar integration and the unscaled exponential).}
 
 \section{Distance in a global Euclidean chart}
 \label{repair:error:null-section}
@@ -285,6 +314,8 @@ $d_g(x_n,x)\le\sqrt A|x_n-x|\to0$.
 
 For the increasing phase the expansion gives
 $\square_{\mathbf g}u=-b^{-1}\operatorname{tr}\chi$.
+The exterior lemma writes $c=\square_{\mathbf g}u$, the
+negative of the coefficient $c$ in Definition~\ref{st:angular:cap-def}.
 Here we estimate the part outside the fixed ball. The compact
 scalar and its transport source are estimated on the selected
 prefix in Lemma~\ref{st:fd147-3:cut-heat}. Both bounds are uniform in
@@ -1048,18 +1079,18 @@ that same $E$.
 Proposition~\ref{sc:coarea:polar} (polar substitution);
 Lemma~\ref{st:coarea:radial-plancherel}(ii), (iii) (Borel radial
 transform and agreement);
-\par\noindent\mathlib{AEMeasurable.measurable_mk} (Borel representative);
-\par\noindent\mathlib{Mathlib.MeasureTheory.Integral.MeanInequalities}
-(Cauchy--Schwarz);
+Remark~\ref{st:ff136-1:background}(1) (Borel representative);
+Lemma~\ref{st:xb-112:finite-measure-holder} (finite spectral support);
 \par\noindent\mathlib{MeasureTheory.integral_prod} (Fubini);
 \par\noindent{\small\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_right'}}
 (Borel parameter integrals).}
 \begin{proof}
-A measurable representative of the class admits a Borel version by
-the cited measurable-version theorem. Multiplication by $1_E$ preserves
-equality almost everywhere since the class vanishes off $E$.
-For $R>0$ with $E\subset\{\xi:|\xi|\le R\}$,
-Cauchy--Schwarz and the definition of $E$ give
+Use the function coercion of the complex $L^2(d\xi)$ class.
+It is Borel by item (1), and cutting it to the compact set $E$
+preserves its class by the support hypothesis.
+For $R>0$ with $E\subset\{\xi:|\xi|\le R\}$, apply the
+finite-measure lemma with $r=1,q=2$ and $\mathbb C$ viewed
+as a real normed space. Together with $|\xi|\le R$ on $E$ this gives
 \[
  \|h\|_1\le |E|^{1/2}\|h\|_2,\qquad
  \||\xi|h\|_2\le R\|h\|_2 .
@@ -1089,12 +1120,10 @@ Their integrals then agree for every $x$, as do the slice
 restrictions.
 \end{proof}
 
-For the interior cutoff calculation write
-$c=b^{-1}\tau$. When the physical convention is
-$\square_{\mathbf g}u=-b^{-1}\tau$, the localized amplitude
-$\chi_0 c\beta^p$ therefore equals
-$-\chi_0(\square_{\mathbf g}u)\beta^p$. This identity fixes
-the sign before the two factors in a pairing are multiplied.
+The cap estimates use $b^{-1}\tau$ as their trace symbol.
+In the signed prefix below $c$ denotes $\square_{\mathbf g}u$,
+so the amplitude in each cap is
+$\chi_0 b^{-1}\tau\beta^p=-\chi_0 c\beta^p$.
 
 \begin{lemma}[Polynomial weights]\label{st:aggregation:weights}
 For $\kappa>0$ and $r\in\mathbb N_0$, put
@@ -1105,13 +1134,16 @@ $|\beta|\le\kappa/2$ and every integer $p\ge r$,
  p^r|\beta|^{p-r}\le K_r\kappa^p .
 \]
 \end{lemma}
-\uses{\mathlib{Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero}
-(decay of a polynomial times an exponential).}
+\uses{\mathlib{tendsto_pow_const_mul_const_pow_of_lt_one}
+(polynomial times a geometric sequence),
+\mathlib{le_csSup} (upper bound for an element of a bounded set).}
 \begin{proof}
-Set $a=\log 2>0$. The sequence $q^r2^{-q}=a^{-r}(aq)^re^{-aq}$
-tends to zero by the cited limit, and is bounded since its tail
-is bounded by one and the initial segment is finite.
-For $p\ge r$,
+Use the natural exponent $r$ and the real ratio $1/2\in[0,1)$.
+The sequence $(q:\mathbb R)^r(1/2)^q$ tends to zero by the
+cited limit. Its range is bounded above by the maximum of one
+and the finitely many values before the tail bounded by one.
+Thus each value, in particular the one at $p$, is at most the
+real supremum. For $p\ge r$,
 \[
  p^r|\beta|^{p-r}\le p^r(\kappa/2)^{p-r}
      =(2/\kappa)^r\,p^r2^{-p}\kappa^p\le K_r\kappa^p .
@@ -1149,28 +1181,19 @@ $\#E\le16a^{-2}$. For any $x\in\mathbb S^2$ and $D\ge0$,
  \#\{\nu\in E:|\nu-x|\le D\}\le(1+2D/a)^2 .
 \]
 \end{lemma}
-\uses{Proposition~\ref{sc:coarea:polar}, step 4
-(spherical chart with density $\sin\theta$);
-\par\noindent{\small\mathlib{intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le}}
-(FTC for the sine).}
+\uses{Proposition~\ref{sc:coarea:polar} (identification of area),
+Lemma~\ref{st:fm149-1:chord} (open and closed chord caps),
+\mathlib{MeasureTheory.measure_biUnion_finset} and
+\mathlib{MeasureTheory.measureReal_mono} (packing).}
 \begin{proof}
-Use an orthonormal basis with north pole the ball centre in the
-chart of Proposition~\ref{sc:coarea:polar}. The same density formula
-holds in that basis since its coordinate Gram matrix is unchanged by
-an orthogonal change of basis. The squared chord is
-$2(1-\cos\theta)$. For $0<a<2$, the latitude at
-$\theta_a=\arccos(1-a^2/2)$ is null by the chart formula and
-the omitted seam is null by the same proposition. The integrand
-is continuous on $[0,\theta_a]$ and $-\cos\theta$ is its
-antiderivative there, with the endpoint derivatives given by
-restriction. The cap mass is
-\[
- 2\pi\int_0^{\theta_a}\sin\theta\,d\theta
- =2\pi(1-\cos\theta_a)=\pi a^2 .
-\]
-For $a\ge2$, at most the antipodal point is omitted and the mass
-is $4\pi$. For packing, the open $a/2$-balls around the members
-of $E$ are disjoint by the triangle inequality. Divide $4\pi$
+The induced area agrees with Euclidean surface measure by
+Proposition~\ref{sc:coarea:polar}. Apply the cap formula in
+Lemma~\ref{st:fm149-1:chord}, using $\min(a^2,4)=\min(a,2)^2$.
+For packing, the open $a/2$-balls around the members of $E$
+are pairwise disjoint by the triangle inequality. These balls
+are Borel and the measure of their union is the sum of their
+measures, also as real numbers since the sphere has finite area.
+Divide $4\pi$
 by their common area $\pi a^2/4$ for the global bound. If their
 centres lie within $D$ of $x$ their union is contained in the
 open ball of radius $D+a/2$ centred at $x$. Dividing its area,
@@ -1277,7 +1300,8 @@ by continuity.
 On a smooth optical slab of Definition~\ref{st:fm136-1:optical-slab}
 take $\nu\in\mathbb S^2$, $\Lambda\ge1$, $k\in\mathbb N_0$,
 a bounded Borel angular weight $\eta_\nu$ independent of spacetime
-and an annular datum $h$ of Definition~\ref{st:gp1-s136:spectral}.
+and $h\in L^2(\mathcal A_\Lambda)$ in the representative
+convention of Definition~\ref{st:gp1-s136:spectral}.
 Write $A^\nu_\alpha h=A_{\eta_\nu\alpha}h$,
 $h_1=(|\xi|/\Lambda)h$ and use $w,\mathsf B_\nu,R_{\omega\nu}$ from
 Lemma~\ref{st:aggregation:w-transport}. For a smooth scalar
@@ -1321,12 +1345,22 @@ before inserting $\eta_\nu h$ or $\eta_\nu h_1$. On a compact
 spacetime chart box, including one meeting a cap, their frame
 coefficients and the first spacetime derivatives of the kernel
 in $U$ are bounded uniformly on the compact annulus. The
-direction map is smooth there. Thus the integrands and the
-derivatives used on the interior are Borel with common integrable
-majorant $C\|\eta_\nu\|_\infty |h|$. Dominated convergence gives
-continuity even at either end. Inside use a smaller open box
-and differentiate under the integral. The connection matrices
-are independent of frequency and act through finite sums.
+direction map is smooth there. In a fixed chart trivialization
+write each integrand as a finite array, extended by zero off
+the annulus. Its entries and the entries of its interior
+derivative are Borel in frequency. For $U$ the derivative
+operator norm is bounded on the same box by
+$C(\sup|\eta_\nu|)|h|$ by Cauchy--Schwarz in the coordinate
+slots. This also dominates the values in $U,V$, after increasing
+the box constant. Dominated convergence gives continuity even
+at either end. At an interior point use a smaller open box as
+the common neighbourhood in the parameter integral theorem.
+The value there is integrable, the derivative array at the point
+is strongly measurable by finite dimension, and the coordinate
+derivative exists at every point of the box for every frequency,
+including the zero extension. Thus the real Fr\'echet derivative
+passes through the integral. The connection matrices are
+independent of frequency and act through finite sums.
 
 With $\lambda=|\xi|$,
 \[
@@ -1831,7 +1865,8 @@ Theorem~\ref{st:initial-defects:normalized-data:theorem}(1)
 (normalization and reversal of the second form);
 Definitions~\ref{st:fm096-2:cap-data}, \ref{st:fm096-2:cap-seed}
 (physical cap and initialized seed);
-Definition~\ref{st:aggregation:caps} (cap data and separation).}
+Definition~\ref{st:aggregation:caps} (cap data and separation);
+Corollary~\ref{sc:coarea:ambient-null-adjoint}(a) (null divergence).}
 
 \begin{proof}
 To verify the seed identification, unpack
@@ -1854,6 +1889,18 @@ $\operatorname{supp}\varphi\subset\overline B_{3/2}$, so its
 zero extension of the correction gives the displayed $U$ on
 the whole chart. At zero size the seed definition gives the
 affine inverse directly.
+
+For either increasing-time choice the smooth product clock
+has squared inverse length $-n^{-2}$, spacelike levels and only
+the two time faces as boundary. At each angle $Tu=|\nabla u|=a>0$
+gives $\operatorname{grad}_{\mathbf g}u=-aL$.
+The null divergence formula and $La=-aL(\log b)$ give
+\[
+ \square_{\mathbf g}u=-La-a\big(\tau+L(\log b)\big)
+ =-a\tau=c .
+\]
+Thus $af=-\chi_0 c\beta^p$ in each spectral integral,
+including on the actual time faces.
 \end{proof}
 
 \begin{definition}[Ordinary and differentiated cut-source data]
@@ -2587,12 +2634,16 @@ addition and finite sums of integrable functions by
 \mathlib{MeasureTheory.Integrable.add},
 \mathlib{MeasureTheory.integral_add} and
 \mathlib{MeasureTheory.integral_finsetSum}.
-\item[(4)] A $\sigma$-finite measure is s-finite, and restriction,
-products of two s-finite measures and weighting by a nonnegative
+\item[(4)] A $\sigma$-finite measure is s-finite by
+\mathlib{MeasureTheory.instSFiniteOfSigmaFinite}.
+For an s-finite measure write $\mu=\sum_{n\ge0}\mu_n$ with
+finite $\mu_n$ by \mathlib{MeasureTheory.SFinite}. On any set $E$,
+$\mu|_E=\sum_n(\mu_n|_E)$ by
+\mathlib{MeasureTheory.Measure.restrict_sum_of_countable}.
+Each term is finite since $\mu_n|_E\le\mu_n$ by
+\mathlib{MeasureTheory.Measure.restrict_le_self}.
+Products of two s-finite measures and weighting by a nonnegative
 density preserve s-finiteness by
-the instances for a sigma-finite measure and a restriction in
-\mathlib{Mathlib.MeasureTheory.Measure.Typeclasses.SFinite}
-(lines 191 and 76 of the fixed revision),
 \mathlib{MeasureTheory.Measure.prod.instSFinite} and
 \mathlib{MeasureTheory.Measure.withDensity.instSFinite}.
 For two s-finite measures and a Bochner integrable complex function
@@ -2808,9 +2859,21 @@ right side is $C_{RK}e^2\sum_\Gamma\gamma_\nu^2=C_{RK}\mathcal E$.
 
 \begin{lemma}[Passing from one comparison per pair to a sum in both orders]
 \label{st:ff136-1:orders}
-For any test of Definition~\ref{st:ff136-1:test} let
-$Y:\mathcal P\to\mathbb R$, $x:\mathcal D\to\mathbb R$ and
-$k_*\in\mathbb R$. Suppose that for each $o=(\nu,\nu')\in\mathcal D$,
+Let $I$ be a finite type and $\mathcal P$ a set of two-element
+subsets of $I$. Put
+\[
+ \mathcal D=\{(i,j)\in I^2:i\ne j,\ \{i,j\}\in\mathcal P\},
+ \qquad \overline{(i,j)}=(j,i).
+\]
+For any real function $z$ on $\mathcal D$ and any listing
+$o_P$ of each $P\in\mathcal P$,
+\[
+ \sum_{o\in\mathcal D}z(o)=
+       \sum_{P\in\mathcal P}\big(z(o_P)+z(\bar o_P)\big).
+\]
+Let $Y:\mathcal P\to\mathbb R$, $x,W:\mathcal D\to\mathbb R$
+and $k_*\in\mathbb R$. Suppose $W(\bar o)=W(o)=W_o$ and
+for each $o=(\nu,\nu')\in\mathcal D$,
 \[
  Y(\{\nu,\nu'\})\le x(o)+x(\bar o)+k_*W_o .
 \]
@@ -2820,9 +2883,10 @@ Then
                         +\frac{k_*}{2}\sum_{o\in\mathcal D}W_o .
 \]
 \end{lemma}
-\uses{Definition~\ref{st:ff136-1:test} (pairs),
-Lemma~\ref{st:ff136-1:mass} (weight symmetry),
-Remark~\ref{st:ff136-1:background}(5) (finite sums).}
+\uses{\mathlib{Fintype.sum_equiv}, \mathlib{Fintype.sum_prod_type}
+and \mathlib{Fintype.sum_bool} (finite reindexing),
+\mathlib{Finset.sum_le_sum}, \mathlib{Finset.sum_add_distrib}
+and \mathlib{Finset.mul_sum} (comparison and linearity).}
 \begin{proof}
 For each $P\in\mathcal P$ choose a listing $o_P=(a_P,b_P)$
 of its two distinct elements. The map
@@ -2832,22 +2896,16 @@ of its two distinct elements. The map
  (P,\mathrm{true})\mapsto o_P,\quad
  (P,\mathrm{false})\mapsto\bar o_P
 \]
-is an equivalence. Indeed both images are separated, and the
+is an equivalence. Indeed both images belong to $\mathcal D$, and the
 inverse at $(a,b)$ takes $P=\{a,b\}$ and the truth value of
 $a=a_P$. If true then $b=b_P$ by distinctness, and if false
 then $a=b_P$, $b=a_P$. Conversely the two images recover $P$
 and respectively true and false since $a_P\ne b_P$.
-For $z:\mathcal D\to\mathbb R$, apply item (5) with this
-equivalence and the pullback of $z$, then sum over the Boolean
-factor. Thus
-\[
- \sum_{o\in\mathcal D}z(o)=\sum_{P\in\mathcal P}
-                        \bigl(z(o_P)+z(\bar o_P)\bigr).
-\]
-Use $z(o)=x(o)+(k_*/2)W_o$. By Lemma~\ref{st:ff136-1:mass},
-$W_{\bar o_P}=W_{o_P}$, so each parenthesis is
+Reindex by this equivalence, then sum over the Boolean factor.
+This proves the identity. Apply it to $z(o)=x(o)+(k_*/2)W_o$.
+Since $W_{\bar o_P}=W_{o_P}$, each parenthesis is
 $x(o_P)+x(\bar o_P)+k_*W_{o_P}\ge Y(P)$.
-Sum the inequalities and distribute the sum of $z$ by item (5).
+Sum the inequalities and distribute the sum of $z$.
 This also applies to the empty sets.
 \end{proof}
 
@@ -2915,8 +2973,11 @@ $W_{\bar o}=W_o$ from Lemma~\ref{st:ff136-1:mass}. This gives
  Y(P)\le\operatorname{Re}X_o+\operatorname{Re}X_{\bar o}
            +(K_F+2(2K_S+4K_G))W_o .
 \]
-Use Lemma~\ref{st:ff136-1:orders} with $x(o)=\operatorname{Re}X_o$
-and $k_*=K_F+2(2K_S+4K_G)$. Dividing this coefficient by two
+Use Lemma~\ref{st:ff136-1:orders} on $I=\Gamma(\Omega)$ and
+the separated two-element subsets. Their ordered lifts are exactly
+$\mathcal D$. Take $x(o)=\operatorname{Re}X_o$, the symmetric
+$W$ of the mass lemma and $k_*=K_F+2(2K_S+4K_G)$.
+Dividing this coefficient by two
 gives the claimed coefficient.
 \end{proof}
 
@@ -2943,7 +3004,7 @@ since $\chi_0$ vanishes on a neighbourhood. Require
      \le (1+\epsilon_N)|v|,\qquad \epsilon_N=1/2400
 \]
 for every $X,\omega$ and $v\in T_\omega\mathbb S^2$.
-A two-sided chord constant $K_N\ge1$ bounds the ratio of
+Call $K_N\ge1$ a two-sided chord constant if it bounds the ratio of
 $|M_X(\omega)-M_X(\omega')|$ to $|\omega-\omega'|$
 between $K_N^{-1}$ and $K_N$ at every $X$ and distinct pair.
 Use $d\sigma$ for round area on either sphere and set
@@ -2955,71 +3016,110 @@ Lemma~\ref{st:xb-136:frames-jacobian} (smooth frame).}
 
 \begin{lemma}[The full tangent-sphere map]
 \label{st:fd136-3:cross-map}
-Take the data of Definition~\ref{st:fd136-3:cross-data}.
-The number $K_N=16/15$ is an admissible two-sided chord
-constant. For any admissible $K_N$ and every $X\in E$,
-$M_X:\mathbb S^2\to\mathbb S^2$ is a smooth diffeomorphism,
-with smooth inverse $A_X$. The positive area Jacobian
-$J_X(\omega)=|\det d_\omega M_X|$ in round orthonormal bases
-is continuous in angle, lies in $[K_N^{-2},K_N^2]$, and satisfies
+Use the Euclidean unit sphere $S$ and its Borel area $\sigma$
+of Definition~\ref{st:p1-sphere:forms}. Let $M:S\to S$ be smooth,
+with $(1-\epsilon)|v|\le|d_\omega M[v]|\le(1+\epsilon)|v|$
+on every tangent plane, $0\le\epsilon\le1/2400$.
+Then $M$ is a diffeomorphism. The ratios of image to source
+chords for distinct points lie in $[K_N^{-1},K_N]$ for $K_N=16/15$.
+For any $K_N\ge1$ with these chord bounds, the round area
+Jacobian $J(\omega)=|\det d_\omega M|$ in orthonormal bases
+is continuous, lies in $[K_N^{-2},K_N^2]$, and satisfies
 \[
- \int_{\mathbb S^2} g(z)\,d\sigma(z)
- =\int_{\mathbb S^2} g(M_X(\omega))J_X(\omega)\,d\sigma(\omega)
+ \int_S g(z)\,d\sigma(z)
+ =\int_S g(M(\omega))J(\omega)\,d\sigma(\omega)
 \]
 for Borel nonnegative $g$ and for absolutely integrable complex $g$.
 \end{lemma}
-\uses{Definition~\ref{st:fd136-3:cross-data} (differential bounds),
+\uses{Definition~\ref{st:p1-sphere:forms} (measure),
 Lemmas~\ref{st:fd119-1:chords} and \ref{st:xb-136:frames-jacobian}
 (chord and determinant estimates),
-Proposition~\ref{sc:coarea:volume}(v) (round densities),
-Remark~\ref{st:aggregation:fixed-boundary:background}(32)
-(change of variables).}
+Lemma~\ref{st:fm004-1:polar-measure} (area in any parametrization),
+\mathlib{MeasureTheory.Measure.map_apply},
+\mathlib{MeasureTheory.Measure.ext}, \mathlib{MeasureTheory.withDensity_apply},
+\mathlib{MeasureTheory.lintegral_map} and
+\mathlib{MeasureTheory.lintegral_withDensity_eq_lintegral_mul}
+(image and weighted measures).}
 \begin{proof}
-Fix $X\in E$. The map $M_X$ between unit spheres in $\mathbb R^3$
-is smooth and satisfies the differential hypotheses of the
-chord lemma with $\epsilon_N<1$. It gives a diffeomorphism and
-chord ratios between $1-\epsilon_N$ and $1+\epsilon_N$.
-This holds also off $E$, so $K_N=16/15$ works since
-$15/16\le 1-\epsilon_N$ and $1+\epsilon_N\le16/15$.
+Apply the chord lemma with both spaces equal to Euclidean
+$\mathbb R^3$ and $\epsilon<1$. It gives a smooth inverse and
+chord ratios between $1-\epsilon$ and $1+\epsilon$, hence
+between $15/16$ and $16/15$.
 For any admissible $K_N$, apply both chord bounds to $\omega$
 and $\cos(t)\omega+\sin(t)v$ for a unit tangent $v$.
-Divide by $|t|$ and pass to zero to obtain
-$K_N^{-1}\le|d_\omega M_X[v]|\le K_N$.
-The plane determinant lemma gives the Jacobian bounds. In source and
-target round charts with metric matrices $g_{\rm src},g_{\rm tgt}$,
-the derivative matrix $D$ of the coordinate expression of $M_X$
-on the intersection with the target chart's preimage satisfies
+Divide by $|t|$ and pass to zero. The curve has velocity $v$
+at zero, so $K_N^{-1}\le|d_\omega M[v]|\le K_N$.
+The plane determinant lemma gives the Jacobian bounds.
+
+Use the same parameter domain for the two area integrals.
+For a coordinate hemisphere parametrization $u:U\to S$,
+$M\circ u$ is again an injective smooth parametrization with
+open image, continuous inverse and injective derivative.
+Write $j_u=\sqrt{\det((Du)^{\mathsf T}Du)}$ and likewise for
+$M\circ u$. At a single $y\in U$ use orthonormal bases in the
+two tangent planes. If $B$ represents $Du_y$ into the first
+plane and $D$ represents $d_{u(y)}M$ between the planes, then
 \[
- J_X^2\det g_{\rm src}=\det(D^{\mathsf T}g_{\rm tgt}D)
-                     =|\det D|^2\det g_{\rm tgt}.
+ j_{M\circ u}(y)=|\det(DB)|=J(u(y))j_u(y).
 \]
-Thus $J_X$ is continuous, and applying
-item (32) with the target density gives the integral formula there.
-A finite chart cover at fixed $X$ can be split into disjoint
-Borel pieces by removing prior pieces. Sum the nonnegative formulas
-and then the real and imaginary signed parts in the integrable case.
+This ratio of continuous densities with $j_u>0$ proves continuity
+of $J$, without choosing tangent bases continuously.
+The area lemma at $d=3$ identifies the image under $u$ of
+$j_u\,dy$ on $U$ with $\sigma$ restricted to $u(U)$ by equality
+on all Borel sets. Thus for Borel $B'\subset u(U)$,
+\[
+ \sigma(M(B'))=\int_{u^{-1}(B')}j_{M\circ u}(y)\,dy
+              =\int_{B'}J(\omega)\,d\sigma(\omega).
+\]
+Here $M(B')$ is Borel by continuity of $M^{-1}$. In the second
+equality integrate the masked nonnegative $J$ against that image
+measure. Disjointize the six hemispheres in a fixed order and
+add, using injectivity on their union. Taking $B'=M^{-1}(A)$
+for every Borel $A$ gives $M_*(J\,d\sigma)=\sigma$.
+The two integration rules give the claim for nonnegative Borel
+functions, then for complex ones by applying the result to the
+modulus and the signed parts of the two coordinates.
 \end{proof}
 
 \begin{lemma}[The transported separation mask]
 \label{st:fd136-3:cross-mask}
-Take the data of Definition~\ref{st:fd136-3:cross-data} with an
-admissible $K_N$ and the maps of Lemma~\ref{st:fd136-3:cross-map}.
-For $X\in E$ define
+Let $S,\sigma$ be as in Definition~\ref{st:p1-sphere:forms}.
+Let $M:S\to S$ be a Borel bijection with Borel inverse $A$,
+chord ratios in $[K_N^{-1},K_N]$ for $K_N\ge1$, and
+$M_*(J\,d\sigma)=\sigma$ for a Borel $K_N^{-2}\le J\le K_N^2$.
+Let $\rho>0$, $0<2c_*<r_*$ and $\Gamma\subset S$ be finite.
+Suppose the nonnegative Borel weights $\eta_\nu$ sum to one
+and vanish off the closed chord balls $B_\nu$ of radius $c_*\rho$.
+Put $c_{\rm m}=(r_*-2c_*)/K_N$, $C_1=K_N(r_*+2c_*)$ and
 \[
  m_0(\omega,\omega')=
  \sum_{\nu,\nu'\in\Gamma,\ |\nu-\nu'|\ge r_*\rho}
             \eta_\nu(\omega)\eta_{\nu'}(\omega'),\qquad
- m_X(z,w)=m_0(A_X(z),A_X(w)).
+ m(z,w)=m_0(A(z),A(w)).
 \]
-At fixed $X$, $m_X$ is Borel and admissible for $(\rho,c_{\rm m},C_1)$
-in Definition~\ref{st:p1-sphere:forms}. On $\Omega^2$ the formula
-for $m_0$ equals the sum over the ordered separated pairs in
-$\Gamma(\Omega)$. Every pair in its sum with nonzero weight has
-$|M_X(\omega)-M_X(\omega')|\ge c_{\rm m}\rho$.
+Then $m$ is Borel and admissible for $(\rho,c_{\rm m},C_1)$.
+On $\Omega^2$ for $\Omega\subset S$ one can restrict both centres
+in $m_0$ to those with $B_\nu\cap\Omega\ne\varnothing$.
+If $W:S\to\mathbb C^3$ is Borel, square integrable and
+$M(\omega)\cdot W(\omega)=0$, then with $D=M(\omega)-M(\omega')$
+and zero integrand at $D=0$,
+\[
+ \operatorname{Re}\iint -4m_0(\omega,\omega')
+ \frac{(D\cdot W(\omega))\overline{(D\cdot W(\omega'))}}{|D|^4}
+ \,d\sigma(\omega)d\sigma(\omega')
+ \le K(c_{\rm m},C_1)K_N^2\|W\|_2^2 .
+\]
+The integral is absolutely convergent.
 \end{lemma}
-\uses{Definitions~\ref{st:fd136-3:cross-data}, \ref{st:aggregation:caps},
-\ref{st:p1-sphere:forms} (partition and admissibility).
-Lemma~\ref{st:fd136-3:cross-map} (smooth inverse at fixed $X$).}
+\uses{Definition~\ref{st:p1-sphere:forms} (admissibility),
+Lemmas~\ref{st:angular:area} and \ref{st:fm115-3:product-integral}
+(finite area and product domination),
+Theorem~\ref{st:p1-sphere:upper} (one-sided estimate),
+\mathlib{MeasureTheory.lintegral_map},
+\mathlib{MeasureTheory.lintegral_withDensity_eq_lintegral_mul}
+(image and density),
+\mathlib{MeasureTheory.lintegral_prod} and
+\mathlib{MeasureTheory.integral_prod} (integration on the product).}
 \begin{proof}
 The full ordered sum of the products of the nonnegative Borel
 weights is one. The separated sub-sum is symmetric because it
@@ -3029,12 +3129,39 @@ $\big||\nu-\nu'|-|\omega-\omega'|\big|\le2c_*\rho$.
 Thus $m_0=0$ at chords below $(r_*-2c_*)\rho$ and $m_0=1$
 at chords above $(r_*+2c_*)\rho$. Applying the chord inequalities
 in the two directions gives the required zero and one regions
-after composition with $A_X$. The composition is Borel.
-Also $0<c_{\rm m}\le C_1$ since $r_*\ge1$, $c_*\le1/8$
-and $K_N\ge1$. On $\Omega$ a weight indexed outside
-$\Gamma(\Omega)$ vanishes by cap support. Finally each nonzero
-separated term has original angle chord at least
-$(r_*-2c_*)\rho$, which gives the last bound.
+after composition with $A$. The composition is Borel, and
+$0<c_{\rm m}\le C_1$ since $r_*>2c_*$ and $K_N\ge1$.
+The restriction on $\Omega^2$ follows by cap support. Keep the
+full mask for admissibility, including outside this set.
+
+On the support of a nonzero summand $|D|\ge c_{\rm m}\rho$.
+Thus the integrand is bounded in modulus by
+$4(c_{\rm m}\rho)^{-2}|W(\omega)||W(\omega')|$, integrable
+by the product lemma. This use of $\rho^{-2}$ proves existence
+only. For any nonnegative Borel $b$ the image formula applied to
+$(b/J)\circ A$ gives
+\[
+ \int_S b\,d\sigma=\int_S \frac{b(A(z))}{J(A(z))}\,d\sigma(z).
+\]
+Apply this identity successively in the two variables of a
+nonnegative Borel function using Tonelli on the finite sphere.
+It gives the corresponding product substitution with the product
+of the two reciprocal densities. Applying it first to the modulus
+and then to the positive and negative parts of the real and
+imaginary coordinates gives the same substitution for the signed
+integral.
+
+Put $Z(z)=W(A(z))/J(A(z))$. This is a Borel tangent field.
+Applying the one-variable formula to $b=|W|^2/J$ gives
+\[
+ \|Z\|_2^2=\int_S |W(\omega)|^2/J(\omega)\,d\sigma(\omega)
+          \le K_N^2\|W\|_2^2 .
+\]
+The product substitution turns $D$ into $z-w$ and the mask into
+$m$. The two positive real density factors enter $Z(z)$ and
+$\overline{Z(w)}$ respectively. The resulting integral is exactly
+the quadratic form of Theorem~\ref{st:p1-sphere:upper} on $Z$.
+Apply its upper bound to the real part.
 \end{proof}
 
 \begin{lemma}[Radial data on the original angular sphere]
@@ -3148,7 +3275,17 @@ the section is Borel and integrable, using finite spectral
 measures and the smooth volume density on countably many
 compact boxes. Off $E$ both derivatives vanish.
 
-Fix $X\in E$. Put $z=M_X(\omega)$, $w=M_X(\omega')$,
+Fix $X\in E$. Apply Lemma~\ref{st:fd136-3:cross-map} to
+$M=M_X$ at $\epsilon=1/2400$ in the given angle-independent
+orthonormal frame. It gives a Borel inverse and the positive
+Jacobian with the required area formula at the chosen $K_N$.
+Here the area in the mask lemma agrees with induced round area
+by Lemma~\ref{st:fm004-1:polar-measure} for $d=3$. Take the
+weights of the full partition with $\rho=\Lambda^{-1/2}$.
+The cap support and $2c_*<r_*$ give the mask $m_0$ of
+Lemma~\ref{st:fd136-3:cross-mask}.
+
+Put $z=M_X(\omega)$, $w=M_X(\omega')$,
 $D=z-w$. The vectors $V,U$ are perpendicular to $N,N'$,
 respectively. Thus the sign lemma gives
 $VF=-D\cdot P_\omega(X)$, $UG=D\cdot P_{\omega'}(X)$
@@ -3170,29 +3307,15 @@ the real part of the integral of
 \]
 set to zero on $D=0$, where no separated product contributes.
 
-Only now use the inverse $A_X$ at this fixed point.
-For nonnegative Borel $b$ apply the area formula to
-$z\mapsto b(A_X(z))/J_X(A_X(z))$. The positive Jacobian cancels
-and gives
-\[
- \int b(\omega)\,d\sigma(\omega)
- =\int b(A_X(z))J_X(A_X(z))^{-1}\,d\sigma(z).
-\]
-Thus $Z(z)=W_X(A_X(z))/J_X(A_X(z))$ is Borel, tangent to $z$
-and satisfies
-\[
- \|Z\|_2^2=\int |W_X(\omega)|^2J_X(\omega)^{-1}\,d\sigma(\omega)
-        \le K_N^2 R_{\rm rad}(X).
-\]
-Apply the same substitution in both slots, first to the modulus
-by Tonelli and then to the integrable signed parts by Fubini.
-The two inverse factors are real and positive. Absorbing one
-into each field gives exactly the form of the sphere theorem
-at $Z$ and $m_X$. Its area, defined by three times the open
-unit cone volume, equals the induced round area by the polar
-measure lemma. Since $\rho>0$, $0<c_{\rm m}\le C_1$, the mask
-is admissible and $Z\in\mathcal V$, the one-sided estimate
-gives the claimed bound.
+By Lemma~\ref{st:fd136-3:cross-radial}, $W_X$ is Borel,
+$M_X(\omega)\cdot W_X(\omega)=0$ and its squared norm is
+$R_{\rm rad}(X)<\infty$. It vanishes off $\Omega$, so the full
+mask may be used even though the pair sum was taken only over
+$\Gamma(\Omega)$. The inequality in the mask lemma is now
+the desired bound. The inverse map was used only at this
+fixed $X$. Both sides of the resulting inequality are Borel
+in the original variables, so no measurability of a choice
+of inverse maps or tangent bases in $X$ is needed.
 \end{proof}
 
 \subsection{Coarea and the uniform angular bound}
@@ -3244,8 +3367,10 @@ Theorem~\ref{st:p1-sphere:upper} (numerical constant),
 Remark~\ref{st:ff136-1:background}(2),(3)
 (real parts and finite sums).}
 \begin{proof}
-Use the chord constant of the sphere-map lemma or any other
-admissible constant on this slab. Integrate the pointwise
+Apply the sphere-map lemma to each $M_X$, using the common
+differential bounds of Definition~\ref{st:fd136-3:cross-data}
+also off $E$. Thus $16/15$ works simultaneously, or one may
+use any other admissible constant on this slab. Integrate the pointwise
 bound of Lemma~\ref{st:fd136-3:cross-synthesis} with respect to
 $dV$. Each complex section is integrable there. Hence the
 integral of the left side equals the stated finite sum,
@@ -3413,9 +3538,10 @@ Definition~\ref{st:p1-pullback:domain}, so the witness restricts.
 \label{st:fm136-5:tensor-coarea}
 Let $\Sigma$ be a second-countable smooth three-manifold without
 boundary and $\mathcal M=[0,S]\times\Sigma$, $0\le S<\infty$.
-Take smooth Riemannian slice metrics $g_t$, a smooth lapse $0<n\le1$
-and a smooth real $u$ on $\mathcal M\times\mathbb S^2$ with
-$0<b_\omega=|\nabla u_\omega|^{-1}\le b_+<\infty$.
+Fix a finite $b_+\ge0$. Take smooth Riemannian slice metrics
+$g_t$, a smooth lapse $0<n\le1$ and a smooth real $u$ on
+$\mathcal M\times\mathbb S^2$ with
+$0<b_\omega=|\nabla u_\omega|^{-1}\le b_+$.
 Use the slice gradient and just the spatial data at $S=0$.
 Smoothness may be taken within the slab, also for the bundle
 data below. For $S>0$ the proof uses smoothness on the interior,
@@ -3481,6 +3607,8 @@ Remark~\ref{st:error:physical-symbol:background}(3),(4),(6),(20),(22)
 (Tonelli, Cauchy--Schwarz, Fubini, finite-dimensional integrals
 and phase modulus).}
 \begin{proof}
+If $\Sigma$ is empty, the base integrals vanish and the last
+row has $B_\mu=0\le b_+$. Otherwise $b_+>0$.
 For annular data, Cauchy--Schwarz against the indicator of the
 bounded annulus gives $\|g\|_1\le|\mathcal A_\Lambda|^{1/2}\|g\|_2$,
 and $\|\lambda g\|_2\le2\Lambda\|g\|_2$.
@@ -4835,17 +4963,19 @@ Remark~\ref{st:a17-b2-geometry:background}(1) (Fubini).}
 \label{st:fd137-2:absolute-caps}
 Use Definition~\ref{st:fm144-1:geometry-cap-input}. On either
 cap with centre $\sigma$ take $t\in[0,S]$ and a smooth
-spatial tensor symbol $Y$ supported on the cutoff cylinder.
-Assume $\|Y_\omega(t)\|_{L^2(P_{t,z,\omega})}\le K_b e$ for
+spatial tensor symbol $Y$ on the product with the cap,
+supported on the cutoff cylinder. Fix any finite $M_Y\ge0$.
+Assume $\|Y_\omega(t)\|_{L^2(P_{t,z,\omega})}\le M_Y$ for
 every label $z$ and angle $\omega$ in the cap. This includes
 $Y=Nf$ and $Y=(d_P f)^\sharp$ when the full spatial gradient
 satisfies this bound, by contraction with the unit normal or
 orthogonal projection. For every rank $m\ge0$ one has
 \[
  \|A_\sigma^m[Y;v_1](t)\|_{L^2(d\mu_t)}
-     \le C K_b D_m e\gamma_\sigma\sqrt\Lambda .
+ \le 2\pi c_*(Kc_*)^m M_Y\gamma_\sigma\sqrt\Lambda
+ \le 2\pi D_m M_Y\gamma_\sigma\sqrt\Lambda .
 \]
-Here $C$ depends only on the fixed geometry and cap bounds.
+Here $K$ is the chord bound of the geometry datum.
 \end{lemma}
 \uses{Definitions~\ref{st:fm144-1:geometry-cap-input},
 \ref{st:fm144-1:scalar-cap-input}, \ref{st:fm137-1:physical-cap-input}
@@ -4869,12 +4999,14 @@ compactness. Thus the polar fibre formula of the physical cap
 gives exactly $A_J g$, including on each endpoint slice.
 The observer length on spatial slots is the spatial length.
 Since $|w_\sigma|\le Kc_*$ the section supremum of $J$ at
-the chosen time is at most $(Kc_*)^mK_b e$.
+the chosen time is at most $(Kc_*)^m M_Y$.
 The cap has area $\pi\delta^2$ since $0<\delta\le1$.
-The slice estimate therefore costs at most
-$2\pi\delta (Kc_*)^m K_b e\Lambda\gamma_\sigma$.
+Thus the squared slice estimate is at most
+$\pi\delta^2(2\pi b_+)(Kc_*)^{2m}M_Y^2\Lambda^2\gamma_\sigma^2$.
+Taking square roots gives $2\pi\delta (Kc_*)^m M_Y\Lambda\gamma_\sigma$.
 Use $\Lambda\delta=c_*\sqrt\Lambda\le\sqrt\Lambda$ and
-$(Kc_*)^m\le D_m$. This includes rank and mass zero.
+$(Kc_*)^m\le D_m$. This includes rank zero, vanishing mass
+and $M_Y=0$.
 \end{proof}
 
 \begin{lemma}[Normal, endpoint and temporal commutator terms]
@@ -4921,14 +5053,15 @@ zero and the indicated scalar or derivative. The normal input
 gives the $L'G$ bound and the $F$ estimate on both actual
 slices at radial index one. Its section estimate for the
 full gradient gives the $X'$ cap estimate on those slices
-by Lemma~\ref{st:fd137-2:absolute-caps}. Use the geometry
+by Lemma~\ref{st:fd137-2:absolute-caps} with $M_Y=K_b e$.
+Use the geometry
 bound $\|\ell\|_\infty\le K_1\eta$ in the last row.
 All slot lengths are bounded for fixed data on the compact
 cutoff cylinder times the caps and zero off it. The outside
 fields are bounded on this cylinder. Thus the raw product
 and cap tests in the bulk follow from the compact adjoint
 lemma and on the two slices from the same bounds times
-$\|v\|_1^2$ or $4(Kc_*)^m\|v\|_1$ for an individual rank.
+$\|v\|_1^2$ or $4(K_{\rm ch}c_*)^m\|v\|_1$ for an individual rank.
 In particular the slice cylinder intersection has finite
 measure by smoothness of its volume density.
 
@@ -5106,6 +5239,8 @@ test and every $o\in\mathcal D$,
 \ref{st:angular:products} (physical test and measures),
 Lemmas~\ref{st:angular:pair-bounds} and
 \ref{st:p1-adjoint:identity} (separation, currents and product orders),
+Lemmas~\ref{st:angular:sign}, \ref{st:fd144-1:separate} and
+\ref{st:fd144-1:single-slots} (principal term and its angular degree),
 Theorem~\ref{st:p1-source:tests} (two source estimates),
 Definitions~\ref{st:fd144-2:pair} and \ref{st:fd137-2:data}
 (matched records),
@@ -5148,6 +5283,21 @@ the absolutely integrable terms by item (3) gives
      &+I_o[CF[L',U]G]+I_o[CHF\,U(G)] .
  \end{aligned}
 \]
+To identify the term retained in $X_o$, set $D=N-N'$ and
+let $X,X'$ be the spatial metric duals of $d_PF,d_{P'}G$
+on their respective screens. Thus $VF=-g_t(D,X)$ and
+$U(G)=g_t(D,X')$. By Lemma~\ref{st:angular:sign} in the common
+orthonormal frame, its amplitude including the polar densities is
+\[
+ \lambda^2(\lambda')^2 C(VF)U(G)
+   =-4\lambda\lambda'\frac{g_t(D,X)g_t(D,X')}{|D|^4}.
+\]
+The two screen derivatives have individual cap costs
+$\sqrt\Lambda$ each. Applying separation directly to
+$V\otimes U/q^2$ would give inverse degree two, hence the factor
+$\Lambda^{-2}\theta^{-2}\Lambda=r^{-2}$ with no frequency gain.
+We keep the signed $X_o$ intact for the angular sum.
+
 In the notation of the spatial formula, $g_t(\ell,N')=N'\log n$,
 so $d',H$ agree. The smooth phases and compact inputs of the
 prepared pair meet the pointwise hypotheses. Since
@@ -5183,7 +5333,19 @@ angle applies in the reverse order, with the same $E_o$ and $r$.
 \section{The shear cross term}
 \label{repair:vino-increment:section}
 
-For the scalar family $f_p=\vartheta_{\mathrm{int}}\tau(b-1)^p$ this section writes the transport cap $A_{Lf}$ at a cap centre $\mu$ as the contraction of the frozen rough shear $Y_\mu$ with a cap bounded in $L^2$ and $L^6$, plus a cap bounded in $L^2$. It derives the bound of the product of a cap weighted by a geometric coefficient at one cap with the transport cap at another cap, and the bound $\|A_{Lf}\|_{L^2}\le Ce\Lambda^{5/12}$.
+For $f_p=\chi_0\tau(b-1)^p$, Theorem~\ref{st:a17-transport-cap:decomposition}
+splits the cap with symbol $Lf_p$ at centre $\nu$ as
+$|\chi_\nu|U+V$. The coefficient is the length of the full
+screen form at the centre. The $L^2$ and $L^6$ bounds on $U$
+and the $L^2$ bound on $V$ give
+\[
+ \|A_\nu^k[Lf_p]\|_{L^2(dV)}
+ \le D_k\,\eta\kappa^p\gamma_\nu\Lambda^{5/12}.
+\]
+In Lemma~\ref{st:fd139-1:test-transport} we keep the split
+when testing against the opposite cap. The difference of the
+two localized shear terms in $L^6(dV)$ then supplies a factor
+of the distance between the centres.
 
 \begin{remark}[Background results for the cap estimates]
 \label{st:a17-transport-cap:background}
@@ -5361,53 +5523,20 @@ Let $a,b,c\in[1,\infty]$ satisfy $1/a+1/b=1/c$ with
 $1/\infty=0$. If $\|u\|_a,\|v\|_b<\infty$, then
 $\|uv\|_c\le\|u\|_a\|v\|_b<\infty$.
 \end{lemma}
-\uses{\mathlib{ENNReal.lintegral_Lp_mul_le_Lq_mul_Lr} and
-\mathlib{Real.holderTriple_iff} (finite exponents).
-\par
-\mathlib{ENNReal.measurable_ofReal} and \mathlib{Measurable.comp}
-(measurable coercion).
-\par
-\mathlib{MeasureTheory.ae_le_eLpNormEssSup} (essential bound).
-\par
-\mathlib{MeasureTheory.lintegral_mono_ae} and
-\mathlib{MeasureTheory.lintegral_const_mul'} (endpoint integral).}
+\uses{Lemma~\ref{st:common:extended-holder} (extended products),
+\mathlib{ENNReal.measurable_ofReal}, \mathlib{Measurable.comp}
+and \mathlib{ENNReal.ofReal_mul} (nonnegative inputs).}
 \begin{proof}
-If $a,b$ are finite then $c$ is finite. Since $0<a$, $0<b$
-and $a^{-1}+b^{-1}=c^{-1}$, the cited equivalence gives the
-H\"older triple with input exponents $a,b$ and output exponent
-$c$. Write $\tilde u,\tilde v$ for the functions with values in
-$[0,\infty]$ obtained by coercion.
-They are measurable by composition with \mathlib{ENNReal.measurable_ofReal},
-hence a.e.\ measurable. For $p=c$, $q=a$, $r=b$ one has
-$0<p<q$ since $1/c=1/a+1/b>1/a>0$.
-This gives both strict inequalities and the reciprocal equality
-required by the finite-exponent integral estimate, yielding
-\[
- \left(\int_X^- (\tilde u\tilde v)^c\,d\mu\right)^{1/c}
- \le
- \left(\int_X^- \tilde u^a\,d\mu\right)^{1/a}
- \left(\int_X^- \tilde v^b\,d\mu\right)^{1/b}.
-\]
-These are the three norm expressions in the statement, and the
-right side is finite by hypothesis.
-
-If exactly one input exponent is infinite, commute the factors
-if needed so that $b=\infty$ and $c=a<\infty$. Put
-$M=\|v\|_\infty<\infty$. The essential bound gives $v\le M$
-a.e., so $(uv)^a\le M^a u^a$ a.e. The monotonicity and
-constant-multiple declarations give
-\[
- \int_X^- (uv)^a\,d\mu
- \le \int_X^- M^a u^a\,d\mu
- = M^a\int_X^- u^a\,d\mu .
-\]
-The constant $M^a$ is finite, including for $M=0$. Also
-$\int_X^-u^a\,d\mu$ is finite because its positive $a$-th
-root is finite. Taking the nonnegative $a$-th root gives the
-bound. If $a=b=\infty$, then $c=\infty$. The two essential
-bounds hold simultaneously a.e., so $uv\le\|u\|_\infty
-\|v\|_\infty$ a.e. The definition of the essential supremum
-gives the claimed inequality.
+Take $f=\operatorname{ofReal}\circ u$ and
+$g=\operatorname{ofReal}\circ v$ after viewing both inputs as
+measurable real functions. They are measurable, hence a.e.\
+measurable, and $fg=\operatorname{ofReal}\circ(uv)$ by
+nonnegativity. The extended seminorm of each of these three
+functions is exactly the norm in the statement, by the
+positive finite exponent formula or the essential supremum
+formula. Apply the extended product inequality at
+$(p,q,r)=(a,b,c)$ with the given reciprocal identity.
+The two bounds on the inputs make the product finite.
 \end{proof}
 
 \begin{lemma}[Interval bounds from a continuous derivative]
@@ -5478,49 +5607,44 @@ For a nonnegative jointly measurable field on $Y\times X$, the
 section essential supremum in $y$ is a measurable function of $x$,
 using zero when $\sigma=0$.
 \end{lemma}
-\uses{\mathlib{MeasureTheory.lintegral_prod},
-\mathlib{MeasureTheory.lintegral_iSup},
+\uses{Lemmas~\ref{st:fm004-1:mixed-integral} (mixed norms)
+and \ref{st:xb-109:lp-interpolation} (interpolation);
 \mathlib{Measurable.lintegral_prod_right'} and
 \mathlib{Measurable.lintegral_prod_left'} (nonnegative integrals);
-\mathlib{Measurable.stronglyMeasurable},
-\par\noindent{\small\mathlib{MeasureTheory.StronglyMeasurable.integral_prod_left'}}
-\par\noindent and \mathlib{MeasureTheory.norm_integral_le_integral_norm}
-(Bochner sections and norm bound);
-\mathlib{ENNReal.lintegral_mul_le_Lp_mul_Lq} (H\"older).}
+\mathlib{MeasureTheory.lintegral_count}, \mathlib{Summable.of_norm},
+\mathlib{measurable_of_tendsto_metrizable}
+(series and pointwise limits);
+\mathlib{Measurable.stronglyMeasurable} (finite-dimensional fields).}
 \begin{proof}
-Write $g=|H|$, $v(y)=\|g(y,\cdot)\|_q$ and $L=\int v\,d\sigma$.
-Parameter integration of $g^q$ gives measurability of $v$.
-For $y$ with $v(y)=0$ the section vanishes almost everywhere.
-Tonelli gives zero contribution from these sections for almost
-every $x$. Those with $v(y)=\infty$ form a $\sigma$-null set
-since $L$ is finite. Thus $L=0$ gives $G=0$ almost everywhere.
-For $q=1$ Tonelli gives equality. For $q>1$ and $L>0$ apply
-H\"older in $y$ with exponents $q,q/(q-1)$ to $(g/v)v^{1/q}$
-and $v^{1-1/q}$ on $0<v<\infty$. Raising the bound to $q$
-and using Tonelli gives
-\[
- \int G^q\,d\mu\le L^{q-1}
- \int_{0<v<\infty} v(y)^{1-q}\int_X g(y,x)^q\,d\mu\,d\sigma
- =L^q .
-\]
-In finite dimension the joint map into $E$ and its sections are
-strongly measurable, using the second-countable Borel norm
-topology. The section integral in $y$ is strongly measurable
-in $x$ by $\sigma$-finiteness of the first factor. Where
-$G(x)<\infty$ the section is integrable and its integral has
-norm at most $G(x)$. This conull estimate proves the
-Bochner assertion. For interpolation the two endpoint weights
-give identities. For $0<\theta<1$ and finite $b$, factor
-$|U|^q=|U|^{(1-\theta)q}|U|^{\theta q}$. The H\"older exponents
-$a/((1-\theta)q)$ and $b/(\theta q)$ are conjugate and strictly
-greater than one, since their reciprocals are positive with sum
-one. This includes $a=b=q$. At $b=\infty$ the relation gives
-$a/q=1-\theta$, so the bound follows by integrating
-$|U|^q\le |U|^a\|U\|_\infty^{q-a}$ almost everywhere.
-If an endpoint norm is zero, $U=0$ almost everywhere.
-For the series apply the first assertion to counting measure and
-$H(i,x)=|U_i(x)|$; the same estimate on each tail bounds the
-$L^q$ norm of the error by $\sum_{i>N}\|U_i\|_q\to0$.
+Integrating $|H(y,x)|^q$ in $x$ and $|H(y,x)|$ in $y$
+gives measurable section norms and $G$, respectively.
+Apply Lemma~\ref{st:fm004-1:mixed-integral} at $p=q$ to
+$(x,y)\mapsto H(y,x)$. The coordinate swap is product-measurable,
+and $E$ is complete and second-countable, so this map is strongly
+measurable. Both measures are sigma-finite and the assumed integral
+is exactly the lemma's $M$. Its $w$ is $G$, and the Bochner section
+integral uses the same zero convention.
+
+For $0<\theta<1$, $U$ is strongly measurable by the same
+finite-dimensional argument. Apply Lemma~\ref{st:xb-109:lp-interpolation}
+with $p_0=a,p_1=b,r=q$ and the two finite norms. This includes
+$b=\infty$ and a vanishing norm. The two endpoint weights give
+identities.
+
+For the series use counting measure on the discrete natural
+numbers. The map $(i,x)\mapsto |U_i(x)|$ is measurable since
+the preimage of a Borel set is the countable union of its
+measurable pieces on $\{i\}\times X$. Thus the first assertion
+gives $\sum_i|U_i|\in L^q$ and the measurable set
+$A=\{x:\sum_i|U_i(x)|<\infty\}$ is conull.
+For $x\in A$ the series is summable in the complete space $E$
+by \mathlib{Summable.of_norm}. The measurable partial sums
+$\mathbf1_A\sum_{i\le N}U_i$ converge everywhere to the
+specified representative. This gives measurability by the
+pointwise limit theorem in the metrizable Borel target. On $A$
+the error is bounded by the sum of the remaining lengths.
+Apply the first assertion to the tail to bound the $L^q$ error
+by $\sum_{i>N}\|U_i\|_q\to0$.
 For a nonnegative field $F$, its section essential supremum is
 above $r\ge0$ exactly when the section $\{y:F(y,x)>r\}$ has
 positive $\sigma$ measure. Indeed this section is the union over
@@ -5545,10 +5669,10 @@ $D_Z R_\epsilon(F)=\operatorname{Re}\langle F,D_ZF\rangle/
 (|F|^2+\epsilon^2)^{1/2}$ and
 $|D_Z R_\epsilon(F)|\le |D_ZF|$.
 \end{lemma}
-\uses{\mathlib{Mathlib.Analysis.InnerProductSpace.Basic}
-(Cauchy--Schwarz and the squared Hilbert norm);
-\mathlib{Mathlib.Analysis.Calculus.Deriv.Comp} and
-\mathlib{Real.hasDerivAt_sqrt} (scalar chain rule).}
+\uses{\mathlib{Finset.sum_mul_sq_le_sq_mul_sq} (finite Cauchy--Schwarz),
+\mathlib{abs_norm_sub_norm_le} (reverse triangle inequality),
+Lemma~\ref{st:fm135-1:regularized-norm} (derivative) and
+\mathlib{inner_re_symm} (order of the pairing).}
 \begin{proof}
 In orthonormal tensor bases, $\sum_{i,j}|F_iG_j|^2=
 (\sum_i|F_i|^2)(\sum_j|G_j|^2)$. The pairing is
@@ -5560,10 +5684,10 @@ For $a,b\ge0$ the difference of the regularized lengths at $a,b$
 has absolute value
 $|a-b|(a+b)/(\sqrt{a^2+\epsilon^2}+\sqrt{b^2+\epsilon^2})\le |a-b|$.
 Apply this with $a=|F|$, $b=|G|$ and use the reverse triangle
-inequality. Metric compatibility differentiates $\langle F,F\rangle$
-to $2\operatorname{Re}\langle F,D_ZF\rangle$. The scalar chain rule
-with the positive square-root argument gives the claimed derivative;
-Cauchy--Schwarz and $|F|\le\sqrt{|F|^2+\epsilon^2}$ give its bound.
+inequality. Apply the regularized norm lemma on the real or
+Hermitian tensor bundle with the given compatible connection,
+$Y=F$ and $a=\epsilon>0$. It gives the derivative and its bound
+since interchanging the slots preserves the real part.
 \end{proof}
 
 \subsection{A cross-angle product bound from the actual shear split}
@@ -5788,7 +5912,7 @@ $\eta_\nu(Kc_*)^k$. For $2\le q<\infty$ the integrated
 bound costs $C(Kc_*)^k\Lambda^{3/2-1/q}\delta\gamma_\nu A_q$.
 For the supported estimate at $1\le q\le2$ the cost is
 $C(Kc_*)^k\Lambda\delta\gamma_\nu(1+|I|)^{1/q-1/2}A_q$.
-Use $\delta\le\Lambda^{-1/2}$ in both bounds.
+In both bounds use $\delta=c_*\Lambda^{-1/2}$ and $c_*\le1$.
 
 For the mixed product apply H\"older on the slab at each
 good angle before angular integration. Since $1/6+1/2=2/3$,
@@ -5798,7 +5922,8 @@ good angle before angular integration. Since $1/6+1/2=2/3$,
 \]
 Use the essential bound for the first factor, measurable
 in angle by parameter integration, and the same Minkowski
-argument at $3/2$ to obtain the asserted power $1/2$.
+argument at $3/2$. The frequency factor is
+$\Lambda\delta=c_*\sqrt\Lambda$.
 For the second inequality with $q<\infty$, bound the section norm
 by $\|H_\omega\|_{L^q(dV)}\sup_s|F_a(s,\omega)|$ and apply integral
 Minkowski. The integrable angular majorant gives
@@ -5807,8 +5932,11 @@ bound. For $q=\infty$ the joint Borel set where $|H_\omega|$ exceeds
 that symbol bound has almost all $dV$ sections null. Tonelli gives
 an angular null section at almost every slab point. Integrating
 the pointwise bounds for $H_\omega$ and $F_a$ over the remaining
-angles gives the same majorant. In both cases use
-$\Lambda^{3/2}\delta\le\Lambda$. Each finite estimate gives absolute
+angles gives the same majorant. In both cases
+$\Lambda^{3/2}\delta=c_*\Lambda$. Thus the four cap bounds in
+the statement hold with one additional factor $c_*$ from angular area,
+independently of the $k$ factors from the increments.
+Each finite estimate gives absolute
 convergence almost everywhere. Multiplication by a common Borel
 indicator commutes with the integrals and decreases the symbol
 norms.
@@ -5841,8 +5969,10 @@ screen tensor $\mathbf g(\mathbf D_{\cdot}L_\omega,\cdot)$, extended
 by zero on $N_\omega$. Write $\tau_\omega=\operatorname{tr}\chi_\omega$,
 $\widehat\chi_\omega=\chi_\omega-\tau_\omega g_{P}/2$ and
 $d_\omega=k(N_\omega,N_\omega)-N_\omega\log n$, with
-$k=-\mathbf g(\mathbf D T,\cdot)$ in the spatial slots. Use a jointly Borel split $\widehat\chi=X^o+Y^o$ into
-real spatial two-tensors on the cap. Write $X=X^o$, $Y=Y^o$.
+$k=-\mathbf g(\mathbf D T,\cdot)$ in the spatial slots. Use a
+jointly Borel split $\widehat\chi=X^o+Y^o$ into real spatial
+two-tensors at every angle in the cap, including $\omega=\nu$.
+Write $X=X^o$, $Y=Y^o$.
 Fix $K_{\rm sh}\ge1$ independently of the size, aperture,
 centre, degree, frequency and spectral datum. Require
 $|X|\le K_{\rm sh}\eta$ pointwise and
@@ -6781,9 +6911,11 @@ at a level $z\in\mathbb R$. Then $H_z$ with
 $\Psi(t,y)=\Phi(t,z,y)$ is a short null slab of chart constant $K$
 in Definition~\ref{st:short-null:setting}(1).
 Write $J(t,y)=\sqrt{\det(\Psi(t,\cdot)^*g_t)_{AB}}$ in its
-two spatial coordinates. Then $K^{-1}\le J\le K$,
-$dt\,dA_t=J\,dt\,dy$, and the leaf Levi--Civita connection and
-the projected time connection there are $\nabla_P$ and $\nabla^P_L$.
+two spatial coordinates. Then $K^{-1}\le J\le K$ and
+$dt\,dA_t=J\,dt\,dy$. The section Levi--Civita connection is
+$\nabla_P$. The projected derivative along the normalized
+generator is $\nabla^P_L$. In the transported time coordinate
+the derivative is $D_t^{\rm scr}=n\nabla^P_L$ after pullback.
 For spatial fields $X,Y$, the spatial projection of
 $\mathbf D_XY$ is $\nabla_XY$.
 On $(0,S)\times\mathbb R^3$, $U=-u$ is a datum of
@@ -6823,8 +6955,15 @@ For tangent fields $X,Y,Z$ on the section, the identity
 follows by pairing the spacetime metric identity with screen
 vectors and projecting the torsion identity, since $[X,Y]$ is
 tangent to the section. Uniqueness of the Levi--Civita connection
-identifies the section connection. The time connection is
-projection in the $L$ direction by its definition.
+identifies the section connection. For any smooth screen tensor
+$F$, linearity of the connection in the differentiating vector
+and $d\Psi(\partial_t)=nL$ give
+\[
+ (\Psi^*\nabla^P)_{\partial_t}(\Psi^*F)
+     =\Psi^*(n\nabla^P_L F).
+\]
+Here the pullback is in the screen bundle, and the identity
+extends to both caps by continuity.
 The spatial projection for spatial $X,Y$ follows from the
 equality of spatial Christoffel symbols in
 \eqref{sc:geometry:foliation-christoffel} in the normal product.
@@ -7229,8 +7368,10 @@ by $h=-(1+s)q$.
 
 For each spectral pair and fixed time apply the weighted
 spatial adjoint lemma on the boundaryless slice with the real
-field $W$ and complex functions $\mathcal R/h$ and $e^{i\Phi}$. They
-are $C^1$, with compact common support by localization of $\mathcal R$.
+field $W$ and complex functions $\mathcal R/h$ and $e^{i\Phi}$.
+All are $C^1$. The supports of the two functions intersect in
+$\operatorname{supp}(\mathcal R/h)$, compact by localization of
+$\mathcal R$ and $h>0$.
 The product rule for $\mathcal R W/h$ follows from the divergence
 density formula in Lemma~\ref{st:coarea:connection-identities}.
 With weight $w=n$ for a bulk slice and $w=1$ for an endpoint
@@ -7394,10 +7535,10 @@ $L^2(d\mu_t)$ and the bound $K_be$ for $\nabla f$ on each
 section in $L^2(dA_t)$. For $Zf$ the section bound is
 $C\eta e$ by $|f|\le Ce$ of field (4) and the two
 section bounds in field (3), since $\Theta$ is the projected
-tangential derivative of $N$. Lemma~\ref{st:fd137-2:absolute-caps}
-is linear in its section bound $K_b e$. Use $K_b$ of the
-normal record for $\nabla f$ and $C\eta$ in its place for
-$Zf$. This gives respective slice costs $\sqrt\Lambda$
+tangential derivative of $N$. Use
+Lemma~\ref{st:fd137-2:absolute-caps} at $M_Y=K_b e$ for
+$\nabla f$ and at $M_Y=C\eta e$ for $Zf$. This gives
+respective slice costs $\sqrt\Lambda$
 and $\eta\sqrt\Lambda$. Pair each with the undifferentiated
 opposite scalar by Cauchy--Schwarz since $J=f$. The weights
 multiply to $D_mD_{m'}E$ in either order, also at zero mass.

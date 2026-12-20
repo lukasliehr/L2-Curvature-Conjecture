@@ -1,7 +1,7 @@
 # Formalization handoff
 
-The checked root includes 458 modules and 7,146 audited declarations. The
-ledger records 183 of 2,533 complete labels (7.22%) and four partial labels.
+The checked root includes 487 modules and 7,559 audited declarations. The
+ledger records 193 of 2,533 complete labels (7.62%) and two partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -12,8 +12,8 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    [ledger.tsv](ledger.tsv) together with `python3 ../review/review.py unit LABEL`
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
-2. Entries 1–153 are verified. Next finish density on balls, homogeneous
-   Sobolev estimates, weak calculus and the chosen extension on the ball.
+2. Entries 1–169 are verified. Next prove the weighted product estimates,
+   the complete ball extension estimates and the exterior right inverses.
    The 122–204 milestone ends at the smooth vacuum extension in Part 8.
    The graph closure and smoothness arguments require the same operator
    at every order. The Fourier foundation is described in
@@ -27,9 +27,15 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    [distance](docs/distance.md), [volume measures](docs/measure.md) and
    [the Weyl array calculation](docs/arrays.md). The [Part 20 proof](../part20.tex#L2729-L2855)
    now computes the divergence of the current by contraction directly.
-4. The [integrating-factor proof](Curvature/Wave/IntegratingFactor.lean)
+4. The [implicit ball theorem](Curvature/Hilbert/Implicit.lean) uses
+   `WithLp 1` for the quantitative estimates and the ordinary product for
+   local implicit functions. Continuity identifies the closed-ball solution
+   at every point. The [partition recurrence](Curvature/Hilbert/Implicit/Constants.lean)
+   only uses earlier constants. The [proof in Part 2](../part02.tex#L952-L1097)
+   now uses these same steps.
+5. The [integrating-factor proof](Curvature/Wave/IntegratingFactor.lean)
    uses continuous induction and a single regularization parameter, as in
-   [the revised Part 4](../part04.tex#L440-L490). Both TeX edits passed
+   [the revised Part 4](../part04.tex#L440-L490). All three TeX edits passed
    `make`, `make check` and `make verify` without changes to the part map or
    the source ranges. Neither main statement changed.
 

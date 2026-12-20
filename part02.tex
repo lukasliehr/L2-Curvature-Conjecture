@@ -986,10 +986,10 @@ item~\ref{st:hilbert-a:bg-calculus} (segment inequality and
 differentiation of composition and evaluation);
 \mathlib{WithLp.prod_norm_eq_of_L1} and
 \mathlib{WithLp.prodContinuousLinearEquiv} (sum-norm product),
-\newline\mathlib{ContDiffOn.fderiv_of_isOpen},
-\mathlib{ContDiffOn.comp} and \mathlib{ContDiffOn.clm_comp},
-\newline{\small \mathlib{ContinuousLinearMap.IsInvertible.contDiffAt_map_inverse}}
-(inversion).}
+\newline\mathlib{ContDiffAt.eventually_apply_eq_iff_implicitFunction},
+\newline\mathlib{ContDiffAt.contDiffAt_implicitFunction} and
+\newline\mathlib{ContDiffAt.hasStrictFDerivAt_implicitFunction}
+(local branch), \mathlib{iteratedFDeriv_comp} (partition formula).}
 \begin{proof}
 Step 1 (existence and Lipschitz bound). The sum-norm product is
 the $p=1$ product of \mathlib{WithLp.prod_norm_eq_of_L1}.
@@ -1021,68 +1021,68 @@ the two fixed-point values. The result is
  (1-q)\|s(x)-s(x')\|\le\|Q\|M_1\|x-x'\|.
 \]
 
-Step 2 (derivative). For $x\in P$ put $A_x=D_yF(x,s(x))$ and
+Step 2 (partial inverse and local equation).
+Fix $x\in P$. Put $A_x=D_yF(x,s(x))$ and
 $B_x=D_xF(x,s(x))$. In Lemma~\ref{sc:hilbert:resolvent}(2) take
 $E_0=Y$, $E_1=Z$, $A=L$, $S=Q$ and $\widetilde A=A_x$.
-Then $\|Q(A_x-L)\|\le q<1$ and $\|A_x^{-1}\|\le K$.
-For $h\to0$ with $x+h\in P$ put $\Delta s=s(x+h)-s(x)$.
-Fr\'echet differentiability at $(x,s(x))\in O$ and the two
-zero values of $F$ give
+Then $\|Q(A_x-L)\|=\|\mathrm{id}_Y-QA_x\|\le q<1$.
+Thus $A_x$ is a continuous linear equivalence with
+$\|A_x^{-1}\|\le\|Q\|/(1-q)=K$.
+
+Let $\iota$ be the inverse product equivalence of Step~1, from
+the ordinary product to the sum-norm product. At $u=(x,s(x))$
+in the ordinary product, $F\circ\iota$ is $C^k$ because
+$\iota u\in O$ and $O$ is open. Its derivative is
+$DF(\iota u)\circ\iota$. Composing with the ordinary
+coordinate inclusions gives exactly $B_x$ and $A_x$.
+All three spaces are real Banach spaces, $k\ne0$, and the
+second partial is invertible. The cited implicit-function
+results at $u$ therefore give a map $\psi_x:X\to Y$,
+of class $C^k$ at $x$, with derivative $-A_x^{-1}B_x$.
+In a neighbourhood of $u$ they give the equivalence
 \[
- 0=B_xh+A_x\Delta s+o(\|h\|+\|\Delta s\|).
+  F(\iota(t,y))=F(\iota u)=0
+  \quad\Longleftrightarrow\quad \psi_x(t)=y .
 \]
-Step~1 bounds $\|h\|+\|\Delta s\|$ by $(1+KM_1)\|h\|$.
-Applying $A_x^{-1}$ gives the stated derivative with
+
+Step 3 (identification with the fixed point).
+By Step~1 the graph $t\mapsto(t,s(t))$ is continuous at $x$
+in the ordinary product. Since $P$ is open, for all $t$ in
+a neighbourhood of $x$ this graph is defined and lies in the
+neighbourhood of the equivalence. Its equation holds there,
+so $s(t)=\psi_x(t)$. This uses continuity of the fixed point
+even when $s(x)$ belongs to the boundary of $C$. No assertion
+that the local branch stays in $C$ is needed beforehand.
+Equality near $x$ transfers both $C^k$ regularity at $x$
+and the derivative formula to $s$. Repeating at every point
+gives $C^k$ regularity on $P$, including for $k=\infty$.
+The norm of the horizontal inclusion is at most one by
+the sum formula. Thus $\|B_x\|\le M_1$ and
 $\|Ds(x)\|\le K\|B_x\|\le KM_1$.
 
-Step 3 (higher regularity). Suppose $s$ is $C^m$ on $P$ for
-finite $0\le m<k$. The graph $x\mapsto(x,s(x))$ is $C^m$ by
-\mathlib{contDiffOn_id}, \mathlib{ContDiffOn.prodMk} and
-\mathlib{ContDiffOn.continuousLinearMap_comp} with the inverse
-product equivalence. Since $m+1\le k$ and $O$ is open, $DF$ is
-$C^m$ on $O$. The graph maps $P$ into $O$. Compose $DF$ with
-this graph, then precompose the resulting operators with the
-fixed coordinate inclusions, constant maps by
-\mathlib{contDiffOn_const}. This gives $A_x,B_x$ of class $C^m$.
-At each $x\in P$, the bounded two-sided inverse from Step~2 gives
-\mathlib{ContinuousLinearMap.IsInvertible.of_inverse}. The cited
-inversion theorem thus applies at $A_x$, with domain Banach
-space $Y$. The inverse map in that theorem agrees with $A_x^{-1}$
-by \mathlib{ContinuousLinearMap.inverse_eq}. Since $P$ is open, apply
-\mathlib{ContDiffOn.contDiffAt}, \mathlib{ContDiffAt.comp} and
-\mathlib{ContDiffAt.contDiffWithinAt} pointwise. This gives
-$C^m$ regularity on $P$ for $x\mapsto A_x^{-1}$.
-By \mathlib{ContDiffOn.clm_comp} and \mathlib{ContDiffOn.neg},
-$x\mapsto -A_x^{-1}B_x$ is $C^m$. Use \mathlib{ContDiffOn.congr}
-with Step~2 to transfer this to $Ds$ on $P$. The differentiability
-there and \mathlib{contDiffOn_succ_iff_fderiv_of_isOpen} give
-$C^{m+1}$ regularity of $s$ since $m$ is finite. Start at $m=0$
-by Step~1 and \mathlib{contDiffOn_zero}. For $k=\infty$ apply
-\mathlib{contDiffOn_infty} to the resulting finite orders.
-
-Step 4 (constants). Put $H(x)=(x,s(x))$. For each finite $1\le j\le k$
-and directions $v_1,\ldots,v_j\in X$, the chain rule gives the case
-$j=1$ of
+Step 4 (constants). Put $H(x)=(x,s(x))$ in the sum-norm
+product. For each finite $1\le j\le k$ this graph is $C^j$
+at $x$ by Step~3 and the fixed product equivalence. The outer
+map $F$ is $C^j$ at $H(x)\in O$. Apply
+\mathlib{iteratedFDeriv_comp} at that finite order and evaluate
+on directions $v_1,\ldots,v_j\in X$ to obtain
 \[
  D^j(F\circ H)(x)[v_1,\ldots,v_j]
  =\sum_{\pi}D^{|\pi|}F(H(x))
       \bigl[D^{|A|}H(x)[v_i:i\in A]:A\in\pi\bigr].
 \]
-Use increasing indices within each block and order the blocks by
-increasing greatest index. For $j<k$, label the old directions
-$v_2,\ldots,v_{j+1}$ and differentiate along $v_1$. All derivatives
-of order at most $j$ in this calculation are differentiable by
-\mathlib{ContDiffAt.differentiableAt_iteratedFDeriv} on the open
-domains. By \mathlib{iteratedFDeriv_succ_apply_left} and\newline
-\mathlib{DifferentiableAt.iteratedFDeriv_succ_apply_left'} the
-new direction occupies the first slot, also for evaluation at
-fixed old directions. Differentiating the outer derivative of $F$
-adds $DH(x)v_1$ as first argument, giving the new singleton.
-Differentiating a block argument prepends $v_1$ to that block
-without changing its greatest index. Deleting $1$ recovers a
-unique former partition and one of these operations. This proves
-the formula by \mathlib{HasFDerivAt.fun_sum} and the evaluation
-rule in item~\ref{st:hilbert-a:bg-calculus}.
+The two Taylor series in this formula have as coefficients the
+iterated derivatives themselves. Their composition sums over
+partitions with increasing indices in each block and blocks
+ordered by increasing greatest index. There is no factorial
+divisor. Each block is nonempty, its increasing parametrization
+is unique, and disjointness and coverage give
+$\sum_{A\in\pi}|A|=j$. For a single block the increasing
+parametrization is the identity on the entire direction list.
+Every partition with at least two blocks uses only block sizes
+strictly below $j$. Thus the recurrence for the constants
+determines each $C_j$ from $K$, the bounds $M_i$ through
+order $j$ and the earlier constants.
 
 For $j\ge2$ the left side is zero because $F\circ H=0$ on $P$.
 The term with one block is

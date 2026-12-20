@@ -22,7 +22,8 @@ The [handoff](LeanCode/HANDOFF.md) records the current proof work. The
 the [dependency report](LeanCode/verified.tsv) records verified dependencies.
 Run `python3 LeanCode/scripts/check.py --summary` for label coverage and
 `python3 LeanCode/scripts/check.py` for a build, kernel replay and axiom audit.
-The formalization simplified [Lemma 18.7](part04.tex#L440-L490) by continuous
+The formalization identifies the fixed point with a local smooth branch in
+[Theorem 6.16](part02.tex#L952-L1097). It simplifies [Lemma 18.7](part04.tex#L440-L490) by continuous
 induction on a regularized energy bound. It also gives a direct contraction
 calculation for the current in [Corollary 135.9](part20.tex#L2729-L2855).
 
@@ -91,7 +92,7 @@ python3 review/review.py library st:fe001-1:local
 
 The independent [Weyl check](review/check_weyl.py) compares the traced curvature action, crossed contraction and projected table on all 55 basis pairs by integer arithmetic.
 
-`refs` lists direct inputs and callers. `library` gives candidate source locations from [the library index](review/mathlib.tsv). Check the exact signatures and hypotheses against Lean `v4.32.1` and mathlib `520045ab14e26149ee970e2e617ca04b09bde5d6`. The table gives source locations for 1,736 named references. A generator row points to the source of a generated declaration, such as a multiplicative theorem used to obtain its additive version. The other rows locate named declarations directly. The source link alone cannot establish that the hypotheses hold.
+`refs` lists direct inputs and callers. `library` gives candidate source locations from [the library index](review/mathlib.tsv). Check the exact signatures and hypotheses against Lean `v4.32.1` and mathlib `520045ab14e26149ee970e2e617ca04b09bde5d6`. The table gives source locations for 1,733 named references. A generator row points to the source of a generated declaration, such as a multiplicative theorem used to obtain its additive version. The other rows locate named declarations directly. The source link alone cannot establish that the hypotheses hold.
 
 To isolate a smaller proof, `plan` prints a tab-separated list of the requested arguments and all their recorded prerequisites, each once in dependency order. Use `--after LABEL` to omit an earlier selection and all its prerequisites. Repeat the flag for multiple earlier selections. The first example gives a stand-alone finite counting lemma. The second gives the six finite-array arguments. The last isolates the change of angular variables and the mask estimate after the one-sided sphere bound.
 

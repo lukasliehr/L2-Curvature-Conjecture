@@ -11,7 +11,7 @@ import Curvature.Calculus.ParameterODE
 import Curvature.DivCurl.Assembly
 import Curvature.DivCurl.Notation
 import Curvature.Elliptic.CZBackground
-import Curvature.Elliptic.DifferenceQuotient
+import Curvature.Elliptic.DifferenceQuotient.LocalHessian
 import Curvature.Elliptic.QuotientEnergy.Global
 import Curvature.Elliptic.Space
 import Curvature.Extension.Classical

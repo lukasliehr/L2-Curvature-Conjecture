@@ -1,7 +1,7 @@
 # Formalization handoff
 
-The checked root includes 886 modules and 14,235 audited declarations. The
-ledger records 276 of 2,533 complete labels (10.90%) and two partial labels.
+The checked root includes 889 modules and 14,256 audited declarations. The
+ledger records 277 of 2,533 complete labels (10.94%) and one partial label.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -13,8 +13,24 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–249 are verified. Next close entry 250,
-   [Lemma 11.30](../part03.tex#L1736-L1937).
+2. Entries 1–251 are verified. Next start entry 252,
+   [global estimates in gradient norms](../part02.tex#L3584-L3717).
+   Use the [whole-space proof of Lemma 7.17](Curvature/Elliptic/QuotientEnergy/Global.lean),
+   its [energy identities](Curvature/Elliptic/QuotientEnergy.lean)
+   and the [spatial product rule](Curvature/Elliptic/SpatialLeibniz.lean).
+   At each order first apply `quotient_energy` to the differentiated
+   equation, then derive the sharper estimate from the full product
+   expansion. Keep the energy identity for every coordinate k with
+   positive multiplicity and every energy test. The coefficient norm in
+   the recurrence is the matrix operator norm. Use the sum of L² norms of
+   multi-index derivatives, including order zero, for the Sobolev sizes.
+   The two main theorems are separate later goals.
+
+   [Lemma 11.30](../part03.tex#L1736-L1937) is now complete. The [global
+   choice of local weak Hessian](Curvature/Elliptic/DifferenceQuotient/LocalHessian.lean)
+   uses [compact cutoffs and local constants](Curvature/Elliptic/DifferenceQuotient/LocalBounds.lean)
+   and [gluing by test separation](Curvature/Elliptic/DifferenceQuotient/Glue.lean).
+   `LocalHessian.estimate` applies to this same representative on every plateau.
    The [variable-coefficient Hessian estimate](Curvature/Elliptic/DifferenceQuotient.lean)
    is proved as `variable_interior`. It includes the full constant, ordered
    weak Hessian and Cartesian certificate on the open plateau. The
@@ -22,14 +38,6 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    uses an approximation in the restricted measure, with the
    [uniform bound](Curvature/Elliptic/DifferenceQuotient/Uniform.lean)
    and [smooth convergence](Curvature/Elliptic/DifferenceQuotient/SmoothConvergence.lean).
-   The remaining qualitative statement requires cutoffs for each compact
-   subset, local ellipticity constants from compactness and gluing the weak
-   derivatives on overlaps. Use `euclidean_cutoff`, the compactness of the
-   product with the unit sphere, `CompactExhaustion.choice` on the open
-   subtype and `HasWeakDeriv.unique`.
-   [Lemma 7.17](../part02.tex#L3458-L3537) now has its own
-   [whole-space proof](Curvature/Elliptic/QuotientEnergy/Global.lean).
-   Continue at entry 252 with that lemma and the spatial product rule.
    The 205–317 milestone ends at the uniform harmonic radius.
    See the [chart conventions](Curvature/Harmonic/Chart.lean) and
    [restriction lemma](Curvature/Harmonic/Restriction.lean).
@@ -45,7 +53,7 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    index the positive levels by n+1 and carry a proof of availability for
    each chart. The [diagonal lemma](Curvature/Harmonic/Diagonal.lean)
    handles countably many properties stable under subsequences and
-   finite initial changes. Outstanding entries before 278 are 250, 252,
+   finite initial changes. Outstanding entries before 278 are 252,
    262, 273, 275 and 276. Entry 566 remains partial.
 
    The [single extension](Curvature/Extension/Classical.lean) completes

@@ -1,0 +1,51 @@
+# Lean formalization of the bounded curvature theorems
+
+This is a work in progress. Both main theorems are open. The statements in
+[Part 1](../part01.tex) and the [formalization order](../review/third-assessment.md#formalization-order)
+govern the translation. Start with the [handoff](HANDOFF.md) and [ledger](ledger.tsv).
+
+## Reproduce the checks
+
+Run these commands from this directory with Elan, Git and Python 3.10 or later.
+Lake uses the committed manifest. The first run downloads the pinned dependencies.
+
+```sh
+lean --version
+lake exe cache get
+python3 scripts/check.py
+```
+
+Lean is pinned to 4.32.1 and mathlib to
+`520045ab14e26149ee970e2e617ca04b09bde5d6`. Use `lake build` for incremental
+compilation and `lake build Curvature.Bootstrap.FirstLoss` for a single module.
+Do not update dependencies during ordinary verification.
+
+The check builds [Curvature.lean](Curvature.lean), compares the installed revisions
+with the manifest, and runs Lean's kernel replay tool on the project. In parallel,
+[Audit.lean](scripts/Audit.lean) checks every declaration of every imported project
+module by module of origin, including private helpers and generated declarations.
+It rejects project axioms and any transitive axiom outside `propext`,
+`Classical.choice` and `Quot.sound`. This includes the axiom emitted by an
+unfinished proof. Kernel replay uses the same Lean installation and relies on
+the pinned imports.
+
+## Maintain the correspondence
+
+* [ledger.tsv](ledger.tsv) follows [order.tsv](../review/order.tsv) exactly. An
+  `open` row has no formal result claimed. A `partial` row names proved fragments
+  and records the remaining work. A `verified` row is a human assessment that
+  the checked declarations cover the mathematical unit. This includes definitions
+  and background remarks. The check cannot establish correspondence to TeX.
+* [verified.tsv](verified.tsv) is generated. It records each mapped declaration's
+  actual module, transitive axiom set and public project dependencies found by
+  following both types and proof terms through private helpers. A dash denotes
+  an empty list. For the separate TeX dependency graph use
+  `python3 ../review/review.py refs LABEL`.
+* Add a module to the import graph, update the corresponding ledger rows with
+  space-separated qualified names, and run `python3 scripts/check.py --record`.
+  Inspect the diff, then run `python3 scripts/check.py`. During concurrent
+  drafting, `--imports-only` allows extra source files outside the root's
+  import graph. The default check rejects such files.
+
+Keep every source and scratch file under this directory. Use `.lake/` for
+discardable experiments. Include the TeX label in the source docstring.

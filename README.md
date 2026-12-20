@@ -17,7 +17,8 @@ The [coverage table](review/coverage.tsv) gives a row for every section. The [ch
 
 ## Formalization
 
-The [handoff](LeanCode/HANDOFF.md) records the current proof work. The
+Use the [local restart prompt](LeanCode/RESUME.md) to continue in a new
+Codex session. The [handoff](LeanCode/HANDOFF.md) records the current proof work. The
 [ledger](LeanCode/ledger.tsv) maps the scheduled labels to declarations and
 the [dependency report](LeanCode/verified.tsv) records verified dependencies.
 Run `python3 LeanCode/scripts/check.py --summary` for label coverage and

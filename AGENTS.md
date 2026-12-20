@@ -1,3 +1,75 @@
+# Continuing the Lean 4 formalization
+
+For a formalization session, continue the existing project. Read the
+[formalization guide](README.md#formalization), [section index](review/README.md),
+[mathematical review](review/third-assessment.md), [dependency schedule](review/order.tsv),
+[Lean instructions](LeanCode/README.md) and [current handoff](LeanCode/HANDOFF.md).
+The [session prompt](LeanCode/RESUME.md) can be used in a new account.
+The review example below applies to review assignments only.
+
+## Team and architecture
+
+* Use Astra 6.3 (`gpt-6.3-astra`) at Max (`max`) for the coordinator. Use
+  up to six concurrent Astra 6.3 subagents. Default to XHigh (`xhigh`).
+  Use Max for foundational architecture, important shared definitions,
+  particularly difficult mathematical arguments and closing gaps. Reassign
+  agents and change effort as difficulty and remaining allowance warrant.
+  Report any unavailable model or effort setting accurately. Only the
+  coordinator assigns agents. Subagents work within their assigned files
+  and return proof status, verification results and remaining obligations.
+* The coordinator owns shared interfaces, the root import list, ledger,
+  generated report, handoff and integration commits. Assign disjoint files
+  and independent tasks. Parallelize compilation and verification when
+  beneficial. Keep a single writer for each file and for project-wide
+  verification reports. Reuse Lake's compiled imports.
+* Investigate foundational choices at Max before extending them, especially
+  tensors, Sobolev spaces, manifolds, measures and differential operators.
+  Read the relevant [design notes](LeanCode/docs/), prefer pinned mathlib
+  abstractions and test important choices with representative proofs.
+  Avoid premature generalization and duplicate definitions.
+
+## Mathematical and verification requirements
+
+* Formalize all scheduled arguments. Start at the first unfinished ledger
+  entry. Check implicit hypotheses and dependencies independently. Preserve
+  both main theorems exactly, including quantifiers, allowed dependencies,
+  uniform constants and separate scopes. Keep their proof routes independent.
+* Give self-contained proofs based on mathlib. No custom axioms, `sorry`,
+  `admit`, hidden placeholders, unproved assumptions, strengthened hypotheses
+  or weakened conclusions. Prove intermediate results with their actual
+  hypotheses. Keep a label partial until its entire mathematical content
+  is covered. Check statements against TeX as well as running the kernel.
+* Repair mathematical gaps and simplify arguments where this reduces Lean
+  work while preserving rigor. Update TeX for substantive corrections and
+  improvements. Follow the editing and caller checks below.
+* Keep **all Lean code** under `LeanCode/`, including experiments in
+  `LeanCode/.lake/`. Run Lean and Lake from `LeanCode/`. Keep the committed
+  Lean 4.32.1 toolchain and mathlib revision
+  `520045ab14e26149ee970e2e617ca04b09bde5d6`. Preserve the manifest.
+* Compile continuously with `lake build` and the module being edited,
+  for example `lake build Curvature.Harmonic.WeakMetric`. Integrate every completed module into
+  `Curvature.lean`. Update `ledger.tsv` and regenerate `verified.tsv`
+  with `python3 scripts/check.py --record --incremental`. Inspect the
+  changes and verify with `python3 scripts/check.py --incremental`.
+  Run `python3 scripts/check.py` for full replay at milestones and handoff.
+  These checks include the transitive axiom audit of all project
+  declarations. Only `propext`, `Classical.choice` and `Quot.sound` are
+  allowed. Never count unintegrated files or use `--imports-only` for signoff.
+
+## Persistence
+
+Work autonomously and efficiently until the entire formalization is complete
+or the **active account** has 3% of its weekly allowance left. Check the
+live weekly meter, including the cost of parallel work. Allow time to
+verify, commit and leave a clean handoff. If the meter is unavailable,
+say so and avoid inventing a percentage. Keep the TeX-to-Lean ledger,
+verified dependencies, outstanding obligations, design notes and
+`LeanCode/HANDOFF.md` current. Commit verified work locally about every
+90 minutes and at major milestones. Report coverage periodically and at
+handoff using `python3 scripts/check.py --summary` after verification.
+Count fully verified labels divided by all 2,533 scheduled labels.
+Partial labels contribute zero. Record the exact next steps for resuming.
+
 # Reviewing the curvature blueprint
 
 Start with [the two scopes and part map](README.md) and [the section index](review/README.md). Work from `main.tex` and the twenty root-level `partNN.tex` files. Treat this as a fresh review. Keep `Historic_Old/` outside the search path unless explicitly comparing editions.

@@ -3,6 +3,7 @@
 This is a work in progress. Both main theorems are open. The statements in
 [Part 1](../part01.tex) and the [formalization order](../review/third-assessment.md#formalization-order)
 govern the translation. Start with the [handoff](HANDOFF.md) and [ledger](ledger.tsv).
+For a new Codex session, see the [local restart instructions and prompt](RESUME.md).
 
 ## Reproduce the checks
 

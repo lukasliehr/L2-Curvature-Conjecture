@@ -1,5 +1,10 @@
 # Formalization handoff
 
+For an account switch, use the [local session prompt](RESUME.md) and
+[coordinator instructions](../AGENTS.md#continuing-the-lean-4-formalization).
+The new account uses its own weekly meter. The existing checkout retains
+its local Lake cache. All work through this handoff is committed locally.
+
 The checked root includes 905 modules and 14,468 audited declarations. The
 ledger records 279 of 2,533 complete labels (11.01%) and one partial label.
 Neither main theorem has been formalized. See [the build instructions](README.md)
@@ -8,7 +13,8 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
 ## Resume in schedule order
 
 1. Run `git status --short`, `python3 scripts/check.py --summary` and
-   `python3 scripts/check.py`. Use the first non-verified line of
+   `python3 scripts/check.py --incremental` in the existing checkout.
+   Use the full check for a fresh checkout. Use the first non-verified line of
    [ledger.tsv](ledger.tsv) together with `python3 ../review/review.py unit LABEL`
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
@@ -107,6 +113,27 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    follow the Lean argument. All TeX edits passed
    `make`, `make check` and `make verify` without changes to the part map or
    the source ranges. Neither main statement changed.
+
+## Suggested initial assignments for batch 42
+
+The coordinator should first agree on the weak array, translation and norm
+signatures. These are proposed tasks for the current frontier. Reassign
+them as needed and keep each new module under `Curvature/Harmonic/`.
+The coordinator integrates the results for 273 and checks uniformity in
+the difference step and the treatment of the a.e. representatives.
+
+| Entry | Effort | Separate file | Initial goal |
+|---|---|---|---|
+| 273 | Max | `Localization.lean` | Localize the nine metric components in H² using the [cutoff lemmas](Curvature/Sobolev/LocalSmoothness/Cutoff.lean). |
+| 273 | Max | `DifferenceFourier.lean` | Prove the Fourier difference bounds and the converse regularity step by Fatou. |
+| 273 | XHigh | `DifferenceProducts.lean` | Prove the translated product and inverse rules with exact shift and order counts. |
+| 273 | Max | `FirstDifference.lean` | Close the first-order nonlinear estimate by absorption, uniformly in the step size. |
+| 275 | XHigh | `InteriorHessian.lean` | Prove the small principal part estimate uniformly in the number of components. |
+| 276 | XHigh | `LimitBackground.lean` | Check and formalize the six background items, including uniform subsequence extraction. |
+
+Entries 274 and 277 are already complete. Read the results for 275 and 276
+before assembling the common-chart limit in 278. Entry 566 still needs
+the Borel leaf integrals and the remaining geometric norm identities.
 
 ## Shared conventions
 

@@ -6,7 +6,7 @@ specific unresolved mathematical assertions listed below.
 
 | Order | TeX unit | Lean modules and scope |
 |---|---|---|
-| 33 | [4.1 `st:fourier:conventions`](../../part01.tex#L3461-L3540) | [Fourier](../Curvature/Sobolev/Fourier.lean) sets `Domain d`, `pairing` and `kernel`. [Complexification](../Curvature/Sobolev/Complexification.lean) proves the real inclusion and projection formulas. [Coordinates](../Curvature/Sobolev/Coordinates.lean) gives `essSupport`, `coordinateDirections`, `monomial`, `HasWeakPartial` and `HasWeakGradient`. [Weight](../Curvature/Sobolev/Weight.lean) gives `weight`. [Cutoff](../Curvature/Sobolev/Cutoff.lean) gives `cutoff`, `Mollifier`, `Mollifier.dilate` and `Mollifier.convolve`. The Schwartz convention is checked at 160. |
+| 33 | [4.1 `st:fourier:conventions`](../../part01.tex#L3461-L3540) | [Fourier](../Curvature/Sobolev/Fourier.lean) sets `Domain d`, `pairing` and `kernel`. [Complexification](../Curvature/Sobolev/Complexification.lean) proves the real inclusion and projection formulas. [Coordinates](../Curvature/Sobolev/Coordinates.lean) gives `essSupport`, `coordinateDirections`, `monomial`, `HasWeakPartial` and `HasWeakGradient`. [Weight](../Curvature/Sobolev/Weight.lean) gives `weight`. [Cutoff](../Curvature/Sobolev/Cutoff.lean) gives `cutoff`, `Mollifier`, `Mollifier.dilate` and `Mollifier.convolve`. [OpenTests](../Curvature/Sobolev/OpenTests.lean) checks extension by zero of tests and local integrability for the translated convolution. The Schwartz convention is checked at 160. |
 | 38 | [29.4 `st:xb-031:commuting-partials`](../../part06.tex#L3040-L3108) | [Directional](../Curvature/Sobolev/Directional.lean) proves `directional_perm`, `directional_eq_iteratedFDeriv` and `commuting_partials` for derivatives up to the stated order on an open set. The outermost derivative occupies the first slot. |
 | 47 | [4.8 `st:xb-004:extended-representatives`](../../part01.tex#L4121-L4145) | [Representatives](../Curvature/Sobolev/Representatives.lean) proves `extendedRepresentative` for an arbitrary measurable space, plus `trimCompletion` and `lintegral_completion`. |
 | 49 | [9.11 `sc:operator:neumann`](../../part02.tex#L6244-L6272) | [Operators](../Curvature/Sobolev/Operators.lean) proves `neumann` in the operator ring. The sum through index N converges in operator norm to the two-sided inverse. The estimate uses the upper bound on the identity norm, so includes the zero space. |
@@ -17,8 +17,8 @@ specific unresolved mathematical assertions listed below.
 | 161 | [4.22 `st:fourier:foundational-fourier`](../../part01.tex#L5003-L5059) | [Fourier](../Curvature/Sobolev/Fourier.lean) proves `schwartz_integrals`, `schwartz_inverse`, `schwartz_derivative` and `schwartz_plancherel`. Use `MonomialDecay.toSchwartz` for the coordinate formulation. |
 | 162 | [4.23 `sc:fourier:plancherel`](../../part01.tex#L5061-L5227) | **Partial.** [Fourier](../Curvature/Sobolev/Fourier.lean) proves (a) by `plancherel_extension` and `plancherel` on `Lp E 2 volume`. |
 | 163 | [4.24 `st:fourier:integral-plancherel`](../../part01.tex#L5229-L5286) | [IntegralPlancherel](../Curvature/Sobolev/IntegralPlancherel.lean) proves `integral_plancherel` for a single representative in both spaces. [Fourier](../Curvature/Sobolev/Fourier.lean) supplies absolute convergence at every frequency, continuity, invariance under a.e. equality and the uniform bound with constant one. |
-| 164 | [4.25 `st:fourier:Hs-def`](../../part01.tex#L5291-L5393) | **Partial.** [Hs](../Curvature/Sobolev/Hs.lean) constructs the complex Hilbert space, its dense Schwartz embedding and its weighted integrals. [Inclusion](../Curvature/Sobolev/Inclusion.lean) constructs the inclusions and physical realization. |
-| 165 | [4.26 `sc:fourier:hilbert-spaces`](../../part01.tex#L5395-L5469) | **Partial.** [Inclusion](../Curvature/Sobolev/Inclusion.lean) proves (d) on the complex space and `Hs.mem_range_physical_iff` for all nonnegative orders. |
+| 164 | [4.25 `st:fourier:Hs-def`](../../part01.tex#L5291-L5393) | [Hs](../Curvature/Sobolev/Hs.lean) constructs the complex Hilbert space, its dense Schwartz embedding and its weighted integrals. [Inclusion](../Curvature/Sobolev/Inclusion.lean) constructs the inclusions and physical realization. [TestAction](../Curvature/Sobolev/TestAction.lean) proves compact smooth frequency density, absolute integrability of the bilinear action and its formula. [Conjugation](../Curvature/Sobolev/Conjugation.lean) and [RealSpace](../Curvature/Sobolev/RealSpace.lean) construct the closed real Hilbert subspace and identify all real physical classes. |
+| 165 | [4.26 `sc:fourier:hilbert-spaces`](../../part01.tex#L5395-L5469) | **Partial.** [Inclusion](../Curvature/Sobolev/Inclusion.lean) proves (d) on the complex space and `Hs.mem_range_physical_iff` for all nonnegative orders. [TestAction](../Curvature/Sobolev/TestAction.lean) completes (a) and proves the action estimate and separation in (c). |
 
 ## Using the definitions
 
@@ -51,13 +51,22 @@ specific unresolved mathematical assertions listed below.
   property. `Hs.lower` requires `r ≤ s`, is contractive, preserves the
   Fourier class and agrees with the identity on the Schwartz core.
   `Hs.physical` requires `0 ≤ s` and uses the inverse unitary transform.
+  `Hs.action` sends the completed space continuously into vector-valued
+  tempered distributions with the pointwise topology. Reflection in the
+  Schwartz test is essential in `Hs.action_integral` and `Hs.action_norm_le`.
+
+* The real Sobolev space is the closed submodule `Hs.realSpace s d E`.
+  Conjugating the Fourier kernel gives `fourier_conjugate`. The real-linear
+  isometric involution `Hs.reflectStar` acts by conjugation after reflection.
+  The average `Hs.projectReal` is contractive, takes a Schwartz map to its
+  real part and fixes exactly the desired subspace. This gives
+  `Hs.dense_ofRealSchwartz`. The equivalence `Hs.mem_realSpace_iff_physical`
+  is restricted to nonnegative orders.
 
 ## Remaining analysis
 
 Section 4 still requires the equivalence between weak partials and square-integrable
-Fourier multipliers, including the multinomial identity in 4.23 (b)–(c). The
-real fixed-point space, compact frequency density and negative-order test action
-in 4.25 remain open. So do compact physical density, the seminorm estimate,
-test separation in the completed Sobolev space and the integer-order assertions
-of 4.26. The embeddings and traces elsewhere in §§4–5 require their own proofs.
+Fourier multipliers, including the multinomial identity in 4.23 (b)–(c). Compact
+physical density, the explicit seminorm bound and the integer-order assertions
+of 4.26 remain open. The embeddings and traces elsewhere in §§4–5 require their own proofs.
 These files do not certify downstream callers.

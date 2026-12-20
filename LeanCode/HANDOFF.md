@@ -1,30 +1,33 @@
 # Formalization handoff
 
-The root imports 88 modules including the root and contains 1,691 audited
-declarations. The ledger records 42 complete labels and 13 partial labels.
+The checked root includes 161 modules and 2,811 audited declarations. The
+ledger records 69 of 2,533 complete labels (2.72%) and 13 partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
 ## Resume in schedule order
 
-1. Run `git status --short` and `python3 scripts/check.py`. Use the first
-   non-verified line of [ledger.tsv](ledger.tsv) together with
-   `python3 ../review/review.py unit LABEL` and `refs LABEL`.
-2. Entries 1–27 are checked, including the full [factor-three calculation](docs/arrays.md),
-   [one-sided sphere inequality](Curvature/Angular/Upper.lean), Euclidean
-   polar density and shortest arcs. Use the actual tangent inclusion in
-   `Curvature/Angular/Arc/Differential.lean` for the sphere differential.
-   Continue with the sphere inverse, chord bounds and area Jacobian at
-   entries 28, 29 and 31. The determinant and frame results at 30 are ready.
-   The [transported mask](Curvature/Angular/CrossMask.lean) at 32 takes the
-   Borel change of variables as a hypothesis as in TeX.
-3. Entry 33 is checked. Next prove the within-interval calculus at 34 and 39
-   and the shrinking cone argument through 46. Entries 35 and 38 are checked.
-   [Sobolev notes](docs/sobolev.md) and [measure notes](docs/measure.md)
-   describe the class and integration conventions.
-4. See [geometry notes](docs/geometry.md) for what the local calculations
-   supply and what still needs to be proved globally. Check partial rows
-   before relying on them.
+1. Run `git status --short`, `python3 scripts/check.py --summary` and
+   `python3 scripts/check.py`. Use the first non-verified line of
+   [ledger.tsv](ledger.tsv) together with `python3 ../review/review.py unit LABEL`
+   and `refs LABEL`.
+2. Entries 1–49 are verified. The next group is 50–56 on coordinate
+   differentials, brackets, mixed tensor operations and chart measures.
+   Use [the existing chart and fibre proofs](docs/geometry.md),
+   [measure conventions](docs/measure.md), [array calculations](docs/arrays.md)
+   and [Sobolev realizations](docs/sobolev.md). Entry 52 is checked. The
+   47–121 milestone ends at the maximal-slice div–curl bound.
+3. [Finite propagation](Curvature/Wave/FinitePropagation.lean) instantiates the
+   local uniqueness arguments with [the proved cone estimate](Curvature/Wave/ConeEstimate.lean).
+   The speed test and the example from spatial operator norms stand separately.
+   The [integrating-factor proof](Curvature/Wave/IntegratingFactor.lean)
+   uses continuous induction and a single regularization parameter. This
+   simplification was carried into [Part 4](../part04.tex#L440-L490).
+   The PDF, indexes, checksums and byte-for-byte rebuild passed with unchanged
+   page and source ranges.
+4. The ledger contains additional geometry and Fourier results, including
+   the negative-order dual pairing, proved while testing shared definitions.
+   Consult the remaining obligations on each partial row before using it.
 
 ## Shared conventions
 

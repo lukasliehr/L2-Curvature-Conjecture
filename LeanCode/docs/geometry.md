@@ -3,7 +3,7 @@
 ## Checked results
 
 Each file below is a module under `Curvature.Geometry`. Declarations live in
-`Curvature` or `Curvature.Chart`. The table distinguishes a complete lemma from
+`Curvature`, `Curvature.Chart` or `Curvature.Observer`. The table distinguishes a complete lemma from
 the part of a larger argument proved in the file.
 
 | Module | Blueprint | Checked scope |
@@ -20,6 +20,12 @@ the part of a larger argument proved in the file.
 | [Observer](../Curvature/Geometry/Observer.lean) | [`st:fm010-1:observer-frame`](../../part02.tex#L7687-L7709), [`st:geometry:observer-def` (1)](../../part02.tex#L7711) | `LorentzFrame.adapt` gives a frame with the prescribed timelike unit vector. `spatial_span`, `ortho` and `observer_pos` identify the orthogonal complement and prove positivity. |
 | [Contraction](../Curvature/Geometry/Contraction.lean) | [`st:geometry:observer-def` (2)](../../part02.tex#L7711), [`st:zp-s208:observer-norms`](../../part20.tex#L7749) | `OrthoFrame.contract_eq_sum`, `contract_nonneg` and `contract_eq` give the inverse-matrix contraction, positivity and basis independence for every covariant rank. `LorentzFrame.observer_contract_map` transports squared lengths with the observer. |
 | [MetricExtension](../Curvature/Geometry/MetricExtension.lean), [ComponentExtension](../Curvature/Geometry/ComponentExtension.lean) | [`st:zp-s208:cap-jets`](../../part20.tex#L4921-L4994) | `exists_metric_extension_of_entries` gives an open smooth metric extension of the same signature from individual component extensions. `Form.eventually_congruent` proves local constancy of signature directly. |
+| [ManifoldMetric](../Curvature/Geometry/ManifoldMetric.lean) | [`st:coarea:conventions` (C1)](../../part06.tex#L5102), [`st:zp-s208:cap-jets`](../../part20.tex#L4921) | `chartD`, `chartMetric` and `chartMetric_map` connect a bilinear field on mathlib tangent spaces to the chart model. `exists_metricRepresentative` supplies the metric extension from the coordinate hypotheses. |
+| [ManifoldJets](../Curvature/Geometry/ManifoldJets.lean), [Ambient](../Curvature/Geometry/Ambient.lean) | [`st:zp-s208:cap-jets`](../../part20.tex#L4921), [`st:fm203-1:isometry`](../../part19.tex#L7957-L8051), [`st:ff001-1:observer`](../../part01.tex#L1335) | `SmoothMetric.jet` computes a tensor on the full manifold tangent space. `jet_eq`, `jet_on`, `jet_map` and `differential_invertible` give the compatible chart formulas and isometry identities. `observerSq_nonneg` and `observerSq_map` give positivity and transport with the observer. |
+| [HalfSpaceInverse](../Curvature/Geometry/HalfSpaceInverse.lean) | [`st:fm029-2:half-space` (2)](../../part05.tex#L8611-L8659) | `halfSpace_sign`, `halfSpaceInverse` and `euclideanHalfSpaceInverse` prove the inverse preserves the face and the allowed side, using strict monotonicity on transverse lines. |
+| [Ricci](../Curvature/Geometry/Ricci.lean), [Intrinsic](../Curvature/Geometry/Intrinsic.lean) | [`st:geometry:ricci-def`](../../part02.tex#L8292), [`st:fm203-1:isometry`](../../part19.tex#L7957-L8051) | `ricci` traces the endomorphism $u \mapsto R(u,v)w$. `scalarCurvature` traces the raised-index operator. `SmoothMetric.ricciJet`, `scalar` and `Vacuum` give the geometric definitions, with chart and transport formulas. |
+| [Bianchi](../Curvature/Geometry/Bianchi.lean) | [`sc:geometry:algebraic-bianchi`](../../part02.tex#L8245-L8290) | `SmoothMetric.mixed_eq` and `lower_mixed` identify the vector curvature with the lowered tensor. `four_swap_first`, `four_swap_last`, `pair_symmetry` and `first_bianchi` prove the identities on actual tangent spaces. |
+| [RicciFrames](../Curvature/Geometry/RicciFrames.lean) | [`st:geometry:ricci-frames`](../../part02.tex#L8310-L8348) | `IsMetricOn.ricci_eq_sum`, `scalar_eq_sum` and `SmoothMetric.signed_traces` give the component and frame identities. `SmoothMetric.ricciValue_symm` and `ricciValue_on` supply symmetry and smooth chart representatives, using `IsMetricOn.smooth_ricci`. |
 
 A map on an open chart domain is represented by a total function with hypotheses
 restricted to the domain. The local inverse is restricted to the open set where the
@@ -66,6 +72,16 @@ Likewise, restricting a curvature jet to a leaf changes its base point to
 
 ## Manifold integration and remaining obligations
 
+`SmoothMetric I g` records symmetry, injectivity of index lowering and smooth scalar
+entry extensions. `SmoothMetric.jet` chooses an extension at each point.
+`HasChartExtensions I I id` expresses the smooth open extension convention
+on chart transitions. Under this condition `SmoothMetric.jet_on` gives one
+smooth representative across all points of each chart neighbourhood, including
+the face. For a map between manifolds, `HasChartExtensions I J Φ` is the same
+local condition with the given map inserted. Its chart derivative acts by
+`mfderiv I J Φ` on all ambient slots. The isometry proofs allow independent
+source and target carrier universes.
+
 * Use separate universe-polymorphic carriers with `ChartedSpace`, `IsManifold`,
   Hausdorffness, second countability and Borel measurable structures.
   The initial boundaryless model is `EuclideanSpace ℝ (Fin 3)`. The spacetime face
@@ -81,9 +97,9 @@ Likewise, restricting a curvature jet to a leaf changes its base point to
   Levi-Civita condition. Use the Lorentzian form for the connection and the
   positive observer form of [Part 20](../../part20.tex#L7749-L7807) for the size.
   Spatial sizes instead use the induced positive metric.
-* The chart results above still require gluing on the manifold, mixed tensors, and measure theory before they can supply the
-  manifold statements in full. An isometry taking a face to an interior cut
-  requires the full ambient differential as in [132.6](../../part19.tex#L7957-L8051).
+* Remaining geometry includes mixed tensor derivatives, a global connection on all
+  open subsets, the clock and second-form identities, and geometric
+  measures. The curvature hierarchy above covers fully covariant slots.
 * The geometric constructions used in the theorem statements must come from the
   data and the actual metric. The [construction](../../part01.tex#L1586-L1625)
   assumes finiteness at every initial order. The [given-development estimate](../../part01.tex#L1890-L1932)

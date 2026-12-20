@@ -28,6 +28,11 @@ particular point, including a cap, needs its own representative or trace.
   The identity pushes the completion to the original measure, allowing
   transfer of the Bochner integral of the same selected representative.
   Use `measurePreserving_completion` for coordinate changes on both completions.
+* [Substitution](../Curvature/Measure/Substitution.lean) proves Lemma 10.9.
+  The inverse chart sends arbitrary null subsets to null sets. Pullback
+  therefore respects a.e. equality. The nonnegative integral identity
+  uses the completions of the two restricted measures and the ordinary
+  derivative only on the open source.
 
 ## Products, volumes and cuts
 
@@ -68,3 +73,10 @@ of the Gram determinant. [PolarChart](../Curvature/Measure/PolarChart.lean)
 integrates over the precise Borel preimage inside the chart domain.
 [Surface](../Curvature/Measure/Surface.lean) proves uniqueness from all
 regular chart formulas using two stereographic charts with antipodal poles.
+
+The [round arc lemmas](../Curvature/Angular/Arc.lean) use the differential
+of the inclusion to identify tangent vectors with vectors in the ambient
+orthogonal plane. `Curvature.Angular.tangentIncl` supplies the metric for
+the [inverse](../Curvature/Angular/Arc/Inverse.lean) and
+[chord](../Curvature/Angular/Arc/Chords.lean) estimates. The sign of a
+chosen frame plays no role in the Gram determinant.

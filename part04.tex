@@ -452,41 +452,41 @@ Then for every $t\in[t_0,t_1]$
 \]
 \end{lemma}
 \uses{Item~\ref{st:wave:bg-calculus}(c) (dominated convergence),
+\mathlib{intervalIntegral.continuousOn_primitive_interval},
 \mathlib{intervalIntegral.integral_add_adjacent_intervals},
 \mathlib{intervalIntegral.integral_mono_on},
-\mathlib{intervalIntegral.integral_const},
 \mathlib{Real.add_one_le_exp}, \mathlib{Real.exp_add},
-\mathlib{Real.continuous_exp} and \mathlib{Real.continuous_sqrt}.}
+\mathlib{Real.continuous_exp}, \mathlib{Real.continuous_sqrt},
+\mathlib{IsClosed.isClosed_le} and
+\mathlib{IsClosed.Icc_subset_of_forall_mem_nhdsWithin}.}
 \begin{proof}
 Put $h=2\alpha E+\beta\sqrt E$,
-$R(s)=E(t_0)+\int_{t_0}^s h$. For any finite upper bound $M$
-on $E$, $0\le h\le 2M\alpha+\sqrt M\beta$, so $h$ is integrable.
+$R(s)=E(t_0)+\int_{t_0}^s h$,
+$A_{ab}=\int_a^b\alpha$ and $B_{ab}=\int_a^b\beta$.
+For any finite upper bound $M$ on $E$,
+$0\le h\le2M\alpha+\sqrt M\beta$, so $h$ is integrable.
 Thus $R$ is nondecreasing and $E+\Phi\le R$ pointwise.
+All three primitives are continuous by dominated convergence
+of the interval indicators away from their moving endpoint.
 
-Fix $t\in[t_0,t_1]$. At $t=t_0$, necessarily $\Phi(t_0)=0$.
-Otherwise take $\delta,\epsilon>0$, $c=1+\epsilon$ and
-$U=\sqrt{R+\delta}$. Subdivide $[t_0,t]$ into equal intervals
-so short that $U(b)\le cU(a)$ on each piece $[a,b]$.
-Indeed $\int_{\{h>N\}}h\to0$ on $[t_0,t]$ by dominated
-convergence with majorant $h$. Choose $N\ge1$ making this
-integral less than $(c^2-1)\delta/2$, and the subdivision with
-$N(b-a)<(c^2-1)\delta/2$. Then
-$U(b)^2-U(a)^2=\int_a^b h\le(c^2-1)\delta$ and $U(a)^2\ge\delta$.
-
-Write $A_{ab}=\int_a^b\alpha$, $B_{ab}=\int_a^b\beta$.
-Since $E(s)\le U(b)^2$ on the piece,
+Fix $\delta>0$, set $c=1+\delta$, $U=\sqrt{R+\delta}$ and
+$V(s)=e^{c^2 A_{t_0s}}(U(t_0)+cB_{t_0s}/2)$.
+The set where $U\le V$ is closed in $[t_0,t_1]$ and contains $t_0$.
+At any such $a<t_1$, continuity and $U(a)>0$ give
+$U(b)\le cU(a)$ for all sufficiently close $b>a$ in the interval.
+The identity $U(b)^2-U(a)^2=\int_a^b h$ and
+$E(s)\le U(b)^2$ for $a\le s\le b$ give
 \[
  U(b)-U(a)
  \le \frac{2U(b)^2 A_{ab}+U(b)B_{ab}}{2U(a)}
  \le c^2 U(a)A_{ab}+\tfrac c2 B_{ab}.
 \]
-Thus $U(b)\le e^{c^2 A_{ab}}U(a)+cB_{ab}/2$.
-Inductively $U(b)\le e^{c^2 A_{t_0 b}}(U(t_0)+cB_{t_0 b}/2)$,
+Thus $U(b)\le e^{c^2 A_{ab}}V(a)+cB_{ab}/2\le V(b)$,
 since adjacent integrals add and $e^{c^2 A_{t_0 b}}\ge1$.
-At $b=t$ this bound is independent of the subdivision.
-First let $\epsilon\downarrow0$, then $\delta\downarrow0$.
-Continuity even at zero gives the stated estimate since
-$E(t)+\Phi(t)\le R(t)$.
+Continuous induction gives $U\le V$ throughout $[t_0,t_1]$.
+For each $t$ we have $\sqrt{E(t)+\Phi(t)}\le V(t)$.
+Letting $\delta\downarrow0$ gives the assertion by continuity,
+also at zero initial energy and on a singleton interval.
 \end{proof}
 
 \begin{proposition}[Finite propagation and local uniqueness]\label{sc:wave:finite-propagation}

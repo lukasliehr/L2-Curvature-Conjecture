@@ -2,9 +2,9 @@
 
 [Full PDF](main.pdf) · [Master TeX](main.tex) · [Full mathematical review](review/third-assessment.md) · [Section index](review/README.md) · [Review instructions](AGENTS.md)
 
-This twenty-part mathematical blueprint is based on revision 43. The **1,861 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence. The revised blueprint is ready for formalization to begin. Formal verification remains outstanding.
+This twenty-part mathematical blueprint is based on revision 43. The **1,861 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence. The [Lean formalization](LeanCode/README.md) is in progress. Both main theorems remain open.
 
-The [coverage table](review/coverage.tsv) gives a row for every section. The [change table](review/changes.tsv) identifies 552 arguments revised since the twenty-part checkout at 933df11 and their current callers. Both theorem statements are unchanged from the starting checkout.
+The [coverage table](review/coverage.tsv) gives a row for every section. The [change table](review/changes.tsv) records the 552 arguments revised in the mathematical review after the twenty-part checkout at 933df11 and their callers at that stage. Both theorem statements are unchanged from the starting checkout.
 
 ## The two results
 
@@ -15,7 +15,15 @@ The [coverage table](review/coverage.tsv) gives a row for every section. The [ch
 
 [Section 2](part01.tex#L3116) explains the argument. [Section 3](part01.tex#L3258) states the conventions and the status of the draft. The construction is assembled in [Section 137](part20.tex#L4418), followed by [uniqueness in Section 138](part20.tex#L8991).
 
-## Start formalization
+## Formalization
+
+The [handoff](LeanCode/HANDOFF.md) records the current proof work. The
+[ledger](LeanCode/ledger.tsv) maps the scheduled labels to declarations and
+the [dependency report](LeanCode/verified.tsv) records verified dependencies.
+Run `python3 LeanCode/scripts/check.py --summary` for label coverage and
+`python3 LeanCode/scripts/check.py` for a build, kernel replay and axiom audit.
+The formalization simplified [Lemma 18.7](part04.tex#L440-L490) by continuous
+induction on a regularized energy bound.
 
 Use Lean `v4.32.1` with [mathlib at the fixed revision](https://github.com/leanprover-community/mathlib4/tree/520045ab14e26149ee970e2e617ca04b09bde5d6). The [follow-up check](review/third-assessment.md#follow-up-check-before-formalization) records the last corrections and [Lemma 1.18](part01.tex#L1452-L1584) gives a sufficient decay condition for the smooth data. Keep the two theorem statements and their hypothesis lists separate.
 
@@ -82,7 +90,7 @@ python3 review/review.py library st:fe001-1:local
 
 The independent [Weyl check](review/check_weyl.py) compares the traced curvature action, crossed contraction and projected table on all 55 basis pairs by integer arithmetic.
 
-`refs` lists direct inputs and callers. `library` gives candidate source locations from [the library index](review/mathlib.tsv). Check the exact signatures and hypotheses against Lean `v4.32.1` and mathlib `520045ab14e26149ee970e2e617ca04b09bde5d6`. The table gives source locations for 1,733 named references. A generator row points to the source of a generated declaration, such as a multiplicative theorem used to obtain its additive version. The other rows locate named declarations directly. The source link alone cannot establish that the hypotheses hold.
+`refs` lists direct inputs and callers. `library` gives candidate source locations from [the library index](review/mathlib.tsv). Check the exact signatures and hypotheses against Lean `v4.32.1` and mathlib `520045ab14e26149ee970e2e617ca04b09bde5d6`. The table gives source locations for 1,736 named references. A generator row points to the source of a generated declaration, such as a multiplicative theorem used to obtain its additive version. The other rows locate named declarations directly. The source link alone cannot establish that the hypotheses hold.
 
 To isolate a smaller proof, `plan` prints a tab-separated list of the requested arguments and all their recorded prerequisites, each once in dependency order. Use `--after LABEL` to omit an earlier selection and all its prerequisites. Repeat the flag for multiple earlier selections. The first example gives a stand-alone finite counting lemma. The second gives the six finite-array arguments. The last isolates the change of angular variables and the mask estimate after the one-sided sphere bound.
 

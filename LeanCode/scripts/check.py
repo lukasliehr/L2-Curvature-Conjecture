@@ -71,6 +71,16 @@ def transitive(name, decls):
     return sorted(n for n in seen if n != name and n.startswith("Curvature."))
 
 
+def summary(ledger):
+    counts = Counter(r["status"] for r in ledger)
+    complete = counts["verified"]
+    print(f"Blueprint coverage {complete}/{len(ledger)} ({complete / len(ledger):.2%}), "
+          f"{counts['partial']} partial, {counts['open']} open")
+    pending = next((r for r in ledger if r["status"] != "verified"), None)
+    if pending:
+        print(f"First unfinished entry {pending['order']} {pending['label']} — {pending['remaining']}")
+
+
 def check_ledger(decls, record):
     schedule = rows(ROOT.parent / "review/order.tsv")
     ledger = rows(LEDGER)
@@ -99,7 +109,7 @@ def check_ledger(decls, record):
     else:
         require(REPORT.read_text(encoding="utf-8") == report.getvalue(),
                 "Dependency report changed. Review the ledger and rerun with --record")
-    print("TeX coverage", dict(Counter(r["status"] for r in ledger)))
+    summary(ledger)
 
 
 def main():
@@ -107,7 +117,11 @@ def main():
     parser.add_argument("--record", action="store_true", help="regenerate verified.tsv")
     parser.add_argument("--imports-only", action="store_true",
                         help="while drafting, allow extra sources outside the import graph")
+    parser.add_argument("--summary", action="store_true", help="show ledger counts without checking")
     args = parser.parse_args()
+    if args.summary:
+        summary(rows(LEDGER))
+        return
     subprocess.run(["lake", "build", "Curvature"], check=True, cwd=ROOT)
     check_pins()
     with subprocess.Popen(["lake", "env", "leanchecker", "Curvature"], cwd=ROOT,

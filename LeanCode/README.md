@@ -29,6 +29,13 @@ It rejects project axioms and any transitive axiom outside `propext`,
 unfinished proof. Kernel replay uses the same Lean installation and relies on
 the pinned imports.
 
+## Read coverage
+
+`python3 scripts/check.py --summary` prints the last recorded label counts and
+the first unfinished entry without building. The percentage counts verified
+labels divided by all scheduled labels. Partial labels contribute zero. A short
+definition and a long theorem have equal weight, so this is not a time estimate.
+
 ## Maintain the correspondence
 
 * [ledger.tsv](ledger.tsv) follows [order.tsv](../review/order.tsv) exactly. An

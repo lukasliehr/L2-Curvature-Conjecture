@@ -1,6 +1,6 @@
 # Formalization handoff
 
-The checked root includes 880 modules and 14,178 audited declarations. The
+The checked root includes 886 modules and 14,235 audited declarations. The
 ledger records 276 of 2,533 complete labels (10.90%) and two partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
@@ -14,14 +14,19 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
 2. Entries 1–249 are verified. Next close entry 250,
-   [Lemma 11.30](../part03.tex#L1736-L1937). Start with
-   [the reduction](Curvature/Elliptic/DifferenceQuotient/Interior.lean)
-   and the [constant-coefficient case](Curvature/Elliptic/DifferenceQuotient.lean).
-   The unproved part of Step 1 is the convergence of the divergence
-   commutator on the compact set. Prove the uniform L² estimate from
-   [the kernel majorant](../part03.tex#L1815-L1853), use density and
-   then apply `interior_of_commutator`. For the qualitative statement
-   exhaust the open set and identify weak derivatives on overlaps.
+   [Lemma 11.30](../part03.tex#L1736-L1937).
+   The [variable-coefficient Hessian estimate](Curvature/Elliptic/DifferenceQuotient.lean)
+   is proved as `variable_interior`. It includes the full constant, ordered
+   weak Hessian and Cartesian certificate on the open plateau. The
+   [commutator limit](Curvature/Elliptic/DifferenceQuotient/Commutator.lean)
+   uses an approximation in the restricted measure, with the
+   [uniform bound](Curvature/Elliptic/DifferenceQuotient/Uniform.lean)
+   and [smooth convergence](Curvature/Elliptic/DifferenceQuotient/SmoothConvergence.lean).
+   The remaining qualitative statement requires cutoffs for each compact
+   subset, local ellipticity constants from compactness and gluing the weak
+   derivatives on overlaps. Use `euclidean_cutoff`, the compactness of the
+   product with the unit sphere, `CompactExhaustion.choice` on the open
+   subtype and `HasWeakDeriv.unique`.
    [Lemma 7.17](../part02.tex#L3458-L3537) now has its own
    [whole-space proof](Curvature/Elliptic/QuotientEnergy/Global.lean).
    Continue at entry 252 with that lemma and the spatial product rule.

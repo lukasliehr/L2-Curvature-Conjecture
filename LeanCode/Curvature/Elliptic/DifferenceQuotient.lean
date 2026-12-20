@@ -1,15 +1,15 @@
-import Curvature.Elliptic.DifferenceQuotient.Interior
+import Curvature.Elliptic.DifferenceQuotient.Commutator
 import Curvature.Extension.Ball.Density.Approximation.Norms
 import Curvature.Sobolev.ComplexTests
 
 /-!
-# Interior H² on a plateau for a constant coefficient
+# Interior H² on a plateau for a variable coefficient
 
-Part 3, Lemma 11.30 (`st:cz-b:difference-quotient`), constant-coefficient
-case of the quantitative estimate. For variable coefficients
-`interior_of_commutator` in the imported module states the remaining
-convergence hypothesis explicitly. The overall local regularity lemma
-is still open.
+Part 3, Lemma 11.30 (`st:cz-b:difference-quotient`). The quantitative
+estimate uses the prescribed constant. Coefficient derivatives are
+controlled on the compact neighbourhood. Ellipticity is only needed
+on the support of the cutoff. The local statement on all of the open
+set requires a separate exhaustion argument.
 -/
 
 open Filter MeasureTheory Metric Set TopologicalSpace
@@ -62,6 +62,47 @@ theorem constant_commutator (ρ : Mollifier (Domain d))
     · rw [indicator_of_notMem hy, indicator_of_notMem hy, map_zero]
   rw [commutator, he, sub_self]
 
+/-- The ordered Hessian on the plateau and its quantitative L² estimate.
+The constant is uniform in the clearance, the domain and the cutoff. -/
+theorem variable_interior {q : Domain d → Coefficient d} {L : ℝ} (hK : IsCompact K) (hδ : 0 < δ)
+    (hs : cthickening δ K ⊆ Ω) (hq : ContDiffOn ℝ ∞ q Ω)
+    (hd : ∀ z ∈ cthickening δ K, ∀ v, ‖fderiv ℝ q z v‖ ≤ L * ‖v‖) (hη : ContDiff ℝ ∞ η)
+    (hb : Bounds q η K a b L M) (hw : HasWeakGradient Ω u G)
+    (hu : MemLp u 2 (volume.restrict (cthickening δ K)))
+    (hg : MemLp G 2 (volume.restrict (cthickening δ K)))
+    (hf : MemLp f 2 (volume.restrict (cthickening δ K)))
+    (h : WeakDivergence Ω (applyField q G) f) :
+    ∃ H : Domain d → Gradient d (Domain d),
+      OrderedData (plateau η) 2 2 u G H ∧
+      (∃ U, CartesianData (plateau η) 2 2 u U) ∧
+      size H (volume.restrict (plateau η : Set (Domain d))) ≤
+        constant d a b * (size f (volume.restrict (cthickening δ K)) +
+          (L+M)*size G (volume.restrict (cthickening δ K))) := by
+  obtain ⟨ρ, hρ, -⟩ := exists_unit_mollifier (V := Domain d)
+  let ε := fun n : ℕ ↦ δ * (1 / (((n+1 : ℕ) : ℝ) + 1))
+  have hε (n) : 0 < ε n := by unfold ε; positivity
+  have ht : Tendsto ε atTop (𝓝 0) := by
+    have h₀ := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp (tendsto_add_atTop_nat 1)
+    simpa only [ε, Function.comp_def, mul_zero] using h₀.const_mul δ
+  have hr (n) : ε n * ρ.radius < δ := by
+    rw [hρ, mul_one]
+    apply mul_lt_of_lt_one_right hδ
+    rw [div_lt_one (by positivity)]
+    simp
+    positivity
+  have hA : IsCompact (cthickening δ K) := hK.cthickening
+  obtain ⟨H, hH, ht', hh⟩ := interior_of_commutator ρ hε hK hδ hs hq hη hb hw
+    hg hf h ht hr (commutator_tendsto ρ hε hb.d_nonneg hK hA
+      (fun _ hx => closedBall_subset_cthickening hx _ (mem_closedBall_self hδ.le)) hs hq hd hg ht
+      (fun n _ hx => (closedBall_near (hr n) hx).self_of_nhds))
+  have hk : (plateau η : Set (Domain d)) ⊆ cthickening δ K :=
+    (plateau_subset hb.support).trans fun _ hx ↦
+      closedBall_subset_cthickening hx _ (mem_closedBall_self hδ.le)
+  have hm := Measure.restrict_mono_set (volume : Measure (Domain d)) hk
+  obtain ⟨ho, hc⟩ := hessian_cartesian (V := plateau η) (hk.trans hs) hw (hu.mono_measure hm)
+    (hg.mono_measure hm) hH ht'
+  exact ⟨H, ho, hc, hh⟩
+
 /-- Every compact plateau, every positive clearance, and the precise
 constant of the lemma with coefficient derivative bound zero. -/
 theorem constant_interior (hK : IsCompact K) (hδ : 0 < δ)
@@ -77,27 +118,7 @@ theorem constant_interior (hK : IsCompact K) (hδ : 0 < δ)
       size H (volume.restrict (plateau η : Set (Domain d))) ≤
         constant d a b * (size f (volume.restrict (cthickening δ K)) +
           M*size G (volume.restrict (cthickening δ K))) := by
-  obtain ⟨ρ, hρ, -⟩ := exists_unit_mollifier (V := Domain d)
-  let ε := fun n : ℕ ↦ δ * (1 / (((n+1 : ℕ) : ℝ) + 1))
-  have hε (n) : 0 < ε n := by unfold ε; positivity
-  have ht : Tendsto ε atTop (𝓝 0) := by
-    have h₀ := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp (tendsto_add_atTop_nat 1)
-    simpa only [ε, Function.comp_def, mul_zero] using h₀.const_mul δ
-  have hr (n) : ε n * ρ.radius < δ := by
-    rw [hρ, mul_one]
-    apply mul_lt_of_lt_one_right hδ
-    rw [div_lt_one (by positivity)]
-    simp
-    positivity
-  have hA : IsCompact (cthickening δ K) := hK.cthickening
-  obtain ⟨H, hH, ht', hh⟩ := interior_of_commutator ρ hε hK hδ hs contDiffOn_const hη hb hw
-    hg hf h ht hr (by simp [constant_commutator ρ hε Q hA.measurableSet hg])
-  have hk : (plateau η : Set (Domain d)) ⊆ cthickening δ K :=
-    (plateau_subset hb.support).trans fun _ hx ↦
-      closedBall_subset_cthickening hx _ (mem_closedBall_self hδ.le)
-  have hm := Measure.restrict_mono_set (volume : Measure (Domain d)) hk
-  obtain ⟨ho, hc⟩ := hessian_cartesian (V := plateau η) (hk.trans hs) hw (hu.mono_measure hm)
-    (hg.mono_measure hm) hH ht'
-  exact ⟨H, ho, hc, by simpa only [zero_add] using hh⟩
+  simpa only [zero_add] using variable_interior hK hδ hs contDiffOn_const
+    (by intros; simp) hη hb hw hu hg hf h
 
 end Curvature.Elliptic.DifferenceQuotient

@@ -1,7 +1,7 @@
 # Formalization handoff
 
-The checked root includes 894 modules and 14,325 audited declarations. The
-ledger records 277 of 2,533 complete labels (10.94%) and two partial labels.
+The checked root includes 898 modules and 14,395 audited declarations. The
+ledger records 278 of 2,533 complete labels (10.98%) and one partial label.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -13,29 +13,28 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–251 are verified. Next complete entry 252,
-   [global estimates in gradient norms](../part02.tex#L3584-L3717).
-   Use the [whole-space proof of Lemma 7.17](Curvature/Elliptic/QuotientEnergy/Global.lean),
-   its [energy identities](Curvature/Elliptic/QuotientEnergy.lean)
-   and the [spatial product rule](Curvature/Elliptic/SpatialLeibniz.lean).
-   [Counting and recurrence](Curvature/Elliptic/GradientEstimates/Count.lean)
-   prove the numerical step with `constant a M (j+1)` representing C_j.
-   The [correction and source estimates](Curvature/Elliptic/GradientEstimates/Flux.lean)
-   bound the finite nonzero Leibniz terms in the matrix operator norm.
-   The [weak equations](Curvature/Elliptic/GradientEstimates/Equation.lean)
-   apply once the indicated multi-index derivatives exist. In `energy_order`
-   use η = α − e_k for each allowed k. The scalar term has one fewer derivative.
-   To finish the induction, use [corrected_h1](Curvature/Elliptic/GradientEstimates/CorrectionH1.lean)
-   for the order-j flux, package the differentiated unknown
-   in the homogeneous energy space using
-   [energy_representative](Curvature/Elliptic/GradientEstimates/Energy.lean), and apply
-   `quotient_energy` to `equation_order` for the extra derivative. Identify
-   the arrays by weak uniqueness. Use the actual operator essential suprema
-   M_j, `energy_order`, `source_bound`, `test_energy` and `recurrence` to
-   deduce the stated sum of L² norms of multi-index derivatives. Include
-   order zero and keep every permissible choice of k in the energy identity.
-   The two main theorems are separate later goals.
+2. Entries 1–261 are verified. Next start entry 262,
+   [restriction to a component](../part03.tex#L6870-L6912). Use the open
+   subtype `componentDomain X p` and the [distance library](docs/distance.md).
+   Define the metric pulled back by the inclusion. Check the derivative of
+   the inclusion on tangent fibres before comparing path lengths. A curve
+   starting inside the component stays there by connectedness. Restrict its
+   representative only on the relevant closed interval. Transfer the volume
+   by the uniqueness of chart densities, then use agreement of the metric
+   coefficients for Ricci norms, the Laplacian and the Hessian bound.
+   Transfer charts in both directions and identify the suprema, including
+   the empty family. See [the definitions](Curvature/Harmonic/Chart.lean).
 
+   The [global estimates in gradient norms](../part02.tex#L3584-L3717)
+   are proved as [gradient_estimates](Curvature/Elliptic/GradientEstimates.lean).
+   The [higher regularity induction](Curvature/Elliptic/GradientEstimates/Regular.lean)
+   uses [one derivative of gain](Curvature/Elliptic/GradientEstimates/Gain.lean)
+   with [Lemma 7.17](Curvature/Elliptic/QuotientEnergy/Global.lean).
+   The [coefficient maxima](Curvature/Elliptic/GradientEstimates/Constants.lean)
+   are the actual essential suprema of the derivative operator norms.
+   In the [recurrence](Curvature/Elliptic/GradientEstimates/Count.lean)
+   `constant a M (j+1)` represents C_j. The [energy identities](Curvature/Elliptic/GradientEstimates/Equation.lean)
+   hold for every admissible distinguished coordinate and test.
    [Lemma 11.30](../part03.tex#L1736-L1937) is now complete. The [global
    choice of local weak Hessian](Curvature/Elliptic/DifferenceQuotient/LocalHessian.lean)
    uses [compact cutoffs and local constants](Curvature/Elliptic/DifferenceQuotient/LocalBounds.lean)
@@ -63,8 +62,8 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    index the positive levels by n+1 and carry a proof of availability for
    each chart. The [diagonal lemma](Curvature/Harmonic/Diagonal.lean)
    handles countably many properties stable under subsequences and
-   finite initial changes. Outstanding entries before 278 are 252,
-   262, 273, 275 and 276. Entry 566 remains partial.
+   finite initial changes. Outstanding entries before 278 are 262,
+   273, 275 and 276. Entry 566 remains partial.
 
    The [single extension](Curvature/Extension/Classical.lean) completes
    milestone 122–204 as `Curvature.Extension.Classical.single_extension`. The [array convolution](Curvature/Extension/Radial/ArrayConvolution.lean)

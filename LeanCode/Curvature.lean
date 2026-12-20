@@ -12,7 +12,7 @@ import Curvature.DivCurl.Assembly
 import Curvature.DivCurl.Notation
 import Curvature.Elliptic.CZBackground
 import Curvature.Elliptic.DifferenceQuotient.LocalHessian
-import Curvature.Elliptic.GradientEstimates.CorrectionH1
+import Curvature.Elliptic.GradientEstimates
 import Curvature.Elliptic.Space
 import Curvature.Extension.Classical
 import Curvature.Extension.Classical.Residual

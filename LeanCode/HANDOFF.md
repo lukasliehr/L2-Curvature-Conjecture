@@ -1,7 +1,7 @@
 # Formalization handoff
 
-The checked root includes 898 modules and 14,395 audited declarations. The
-ledger records 278 of 2,533 complete labels (10.98%) and one partial label.
+The checked root includes 905 modules and 14,468 audited declarations. The
+ledger records 279 of 2,533 complete labels (11.01%) and one partial label.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -13,18 +13,23 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–261 are verified. Next start entry 262,
-   [restriction to a component](../part03.tex#L6870-L6912). Use the open
-   subtype `componentDomain X p` and the [distance library](docs/distance.md).
-   Define the metric pulled back by the inclusion. Check the derivative of
-   the inclusion on tangent fibres before comparing path lengths. A curve
-   starting inside the component stays there by connectedness. Restrict its
-   representative only on the relevant closed interval. Transfer the volume
-   by the uniqueness of chart densities, then use agreement of the metric
-   coefficients for Ricci norms, the Laplacian and the Hessian bound.
-   Transfer charts in both directions and identify the suprema, including
-   the empty family. See [the definitions](Curvature/Harmonic/Chart.lean).
+2. Entries 1–272 are verified. Next start entry 273,
+   [smoothness of weak Ricci-flat limits](../part03.tex#L8068-L8274).
+   The [weak equations](Curvature/Harmonic/WeakMetric.lean) and
+   [L⁶ bounds for first derivatives](Curvature/Harmonic/Integrability.lean)
+   are available. Start with a cutoff extension of the nine scalar
+   components to global H². Prove the finite-difference bounds with the
+   actual Fourier normalization, keeping the first difference separate
+   since its nonlinear terms require absorption. The target for each k
+   is a local H^(k+2) representative. The neighbourhood may shrink
+   with k. Once smooth, apply `weak_iff_classical` for the equations.
 
+   [Restriction to a component](../part03.tex#L6870-L6912) is complete.
+   The [metric on an open subtype](Curvature/Harmonic/RestrictedMetric.lean)
+   agrees on tangent fibres. See [distance and balls](Curvature/Harmonic/ComponentDistance.lean),
+   [Ricci and volume](Curvature/Harmonic/RestrictedRicci.lean), and
+   [chart transfer and radius](Curvature/Harmonic/Component.lean).
+   The ball homeomorphisms are the subtype inclusions on points.
    The [global estimates in gradient norms](../part02.tex#L3584-L3717)
    are proved as [gradient_estimates](Curvature/Elliptic/GradientEstimates.lean).
    The [higher regularity induction](Curvature/Elliptic/GradientEstimates/Regular.lean)
@@ -62,8 +67,8 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    index the positive levels by n+1 and carry a proof of availability for
    each chart. The [diagonal lemma](Curvature/Harmonic/Diagonal.lean)
    handles countably many properties stable under subsequences and
-   finite initial changes. Outstanding entries before 278 are 262,
-   273, 275 and 276. Entry 566 remains partial.
+   finite initial changes. Outstanding entries before 278 are 273,
+   275 and 276. Entry 566 remains partial.
 
    The [single extension](Curvature/Extension/Classical.lean) completes
    milestone 122–204 as `Curvature.Extension.Classical.single_extension`. The [array convolution](Curvature/Extension/Radial/ArrayConvolution.lean)

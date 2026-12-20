@@ -34,6 +34,7 @@ import Curvature.Geometry.MetricDefinitions.ParallelFamily
 import Curvature.Geometry.ObserverScaling
 import Curvature.Geometry.ObserverSize
 import Curvature.Geometry.ThreeCurvature
+import Curvature.Harmonic.Component
 import Curvature.Harmonic.Diagonal
 import Curvature.Harmonic.Integrability
 import Curvature.Harmonic.Margin

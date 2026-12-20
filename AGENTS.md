@@ -1,31 +1,31 @@
-# Working on the curvature blueprint
+# Reviewing the curvature blueprint
 
-## Start with the current text
+Start with [the two scopes and part map](README.md) and [the section index](review/README.md). Work from `main.tex` and the twenty root-level `partNN.tex` files. Treat this as a fresh review. Keep `Historic_Old/` outside the search path unless explicitly comparing editions.
 
-Read [the latest audit](audit/READINESS.md) and [the two theorem scopes](audit/GIVEN.md). The working text is [manuscript/main.tex](manuscript/main.tex) and its included splits. The original [SPLIT-CLEAN/](SPLIT-CLEAN/) is a frozen source snapshot. Keep its file bytes intact.
+## Assign a part
 
-The two roots are `thm:main` and `thm:given-development`. The second is an independent estimate on a prescribed solution. Preserve that distinction. Explain any proposed change to a theorem's assumptions or conclusions.
+A useful assignment for a new session is
 
-## Inspect one argument at a time
+> Review Part 8 in full, one packet at a time. Check mathematical rigor, the hypotheses of each application, clarity of the TeX split and what is missing for a Lean formalization. Trace inputs from other parts. Report findings with labels and file lines, and distinguish confirmed errors from missing detail and optional simplifications. State exactly what you covered.
 
-From the repository root, run
+Substitute the requested part number. Use disjoint parts or packet ranges for parallel review. When reporting a cross-part issue, name both the caller and the supplying label. A review of a caller may be conditional on a separate check of the cited result.
 
-```sh
-python3 scripts/extract.py st:p1-signed:theorem --inputs --hypotheses
-python3 scripts/extract.py thm:given-development --closure --after thm:main
-python3 scripts/extract.py --batch 1 --inputs
-```
+1. Run `git status --short`. Read the part heading, opening conventions and standing assumptions in context. List its packets with `python3 review/review.py part 8`. The output includes the other parts it cites.
+2. Run `python3 review/review.py packet 08.01`. Read the supplied declarations, then the selected text. Continue through the last packet. `python3 review/review.py export 8` writes the same excerpts to `build/part08/`. Track the range actually checked.
+3. For an individual argument, use `python3 review/review.py unit LABEL` and `python3 review/review.py refs LABEL`. Inspect references in the statement, Uses block and proof. Look up each supplier in its own context, including its proof when relying on a choice made there. Check introductory prose and unlabelled hypotheses separately.
+4. For a prerequisite-first review, use `python3 review/review.py batch 1` and proceed through [the schedule](review/order.tsv). A smaller batch number does not certify a result. The order follows explicit TeX citations and does not settle implicit dependencies.
+5. Check every intended external result against the pinned source. `python3 review/review.py library LABEL` gives location hints. The documented basis is Lean `v4.32.1` with mathlib `520045ab14e26149ee970e2e617ca04b09bde5d6`.
 
-Look up current TeX ranges in [page-index.tsv](audit/page-index.tsv). Trace both suppliers and callers in [working-edges.tsv](audit/working-edges.tsv). The `from` column names the user of a result, and `requires` names its input. The reduced scheduling graph is for ordering only. Check chapter conventions and standing hypotheses in the surrounding text. Some citations occur only in the proof.
+## What to verify
 
-## Edit and test
+- **Scope.** Keep `thm:main` and `thm:given-development` independent. The former assumes finiteness at all intrinsic orders. The latter is an estimate on a prescribed smooth admissible solution with order-specific initial finiteness. Check that the proof does not use a conclusion to establish a hypothesis.
+- **Quantifiers.** Record the types, domains, regularity, signs and measures. Identify which constants are chosen before the data, which are uniform and which witnesses must coincide at different uses. Verify zero data, empty families, singleton windows, both caps and unattained endpoints.
+- **Analysis.** Check weak versus classical derivatives, representatives of equivalence classes, operator domains and extensions, limits of finite sums, orientation, tensor slots and changes between coordinate and geometric measures.
+- **Lean preparation.** Specify the proposed lemma signature, relevant structures, coercions and missing auxiliary results. Distinguish library lookup, TeX reasoning and actual kernel verification. A successful build or an acyclic graph cannot replace a proof.
+- **Reporting.** For each issue give the label, current file and lines, the precise inference at risk, the required hypothesis or corrected calculation, and the affected callers. Report remaining unverified inputs even when no error was found.
 
-1. Run `git status --short`. For a draft, edit the affected `manuscript/S*.tex` files and keep labels stable. Keep each statement, its inputs and its proof together. Preserve the same constants and witnesses at every use. Check zero data, boundary times, domains of operators, and changes of measure where applicable.
-2. Run `make pdf` to compile the draft without replacing the checked PDFs. Generated readers and line indexes describe the last indexed edition. Direct edits can make those indexes stale.
-3. For reproducible regeneration, record changes under [repairs/](repairs/). Original line edits use `apply.tsv`. Later whole-unit replacements use [the readiness manifest](repairs/readiness/changes.tsv) with old and new SHA-256 digests. Check [working.py](scripts/working.py) and [readiness_patch.py](scripts/readiness_patch.py) before changing either layer. Save direct edits before regeneration. **Running `python3 scripts/working.py` overwrites generated splits.**
-4. Follow [GUIDE.md](GUIDE.md) to refresh the readers and indexes. Recheck affected callers and update the evidence when changing an argument. Keep historical baselines intact. A failed hash or coverage assertion calls for reviewing the altered unit and updating the relevant record.
-5. On a synchronized edition run `make check` and `make verify`. They check the recorded dependencies, selected arithmetic, files and builds. They do not prove the mathematics. Keep temporary files under `tmp/`.
+## If editing is requested
 
-## Later formalization
+Preserve the existing monochrome `amsart` style and stable labels. Keep each statement, its inputs and its proof together. Explain any proposed change of assumptions or conclusions. Recheck all callers of a changed result. Keep both main theorem statements and proofs in Part 1 and the final assembly in Part 20.
 
-The current task is TeX review. Start Lean work when requested. The documented basis is mathlib `520045ab14e26149ee970e2e617ca04b09bde5d6` with Lean `v4.32.1`. The [sphere argument](reader/sphere/sphere.tex) is a small self-contained starting point for the recorded references. Treat [source notes](audit/foundation-review.tsv) as guidance for checking exact hypotheses and types. Keep proof-assistant verification status separate from the TeX review.
+Run `make` to update the PDF and generated indexes, then `make check` and `make verify`. Check the part map and cited source lines in the root README after pagination changes. Update `review/mathlib.tsv` for a new external name after checking the exact source. The optional `make compare` checks for equality with the reorganization baseline and is expected to flag future changes to the mathematics.

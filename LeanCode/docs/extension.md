@@ -66,3 +66,31 @@ supplies the linearization and the enhanced quadratic estimate. The
 [concrete selection](../Curvature/Extension/Classical/Low/Selection.lean)
 instantiates the argument on the weighted Hilbert classes with the fixed
 transition and proves the sign rule using the actual operators.
+
+## The assembled theorem
+
+[Classical.lean](../Curvature/Extension/Classical.lean) proves
+`Curvature.Extension.Classical.single_extension` with no inputs beyond
+the fixed choices of Section 42. The companion theorem `extension`
+works with any constants and selection satisfying the preceding results.
+
+* [Low](../Curvature/Extension/Classical/Low.lean) proves support in
+  the exterior by cutting the source alone. Weak locality and the
+  contraction estimate force equality of the two corrections.
+* [Boundary](../Curvature/Extension/Classical/Boundary.lean) proves
+  smoothness and the bound in translated low norms. The
+  [scaled chain rule](../Curvature/Calculus/ScaledGraph.lean) subtracts
+  the graph with zero seed. The normalization uses the same scale for
+  every derivative and the [zero case](../Curvature/Extension/Classical/Boundary/Composition.lean)
+  avoids dividing by the size of the data.
+* [Interior](../Curvature/Extension/Classical/Interior.lean) gives one
+  smallness threshold before the order. The localized derivatives are
+  computed in the restricted L² space. The perturbation argument proves
+  locality there without point evaluation of a general L² element.
+* [The conclusions](../Curvature/Extension/Classical/Final/Conclusions.lean)
+  include the pointwise equations, matching jets, both signs, reapplication
+  to global input and length completeness. They refer to the same fields
+  for both low estimates, all integer orders, every real scale at least
+  four, the dyadic sequence and the transition shell. The radius is
+  `dataThreshold`, the low constant is `extensionConstant`, and the two
+  positive families are chosen outside the quantifier over data.

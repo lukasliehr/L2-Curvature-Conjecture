@@ -1,7 +1,7 @@
 # Formalization handoff
 
-The checked root includes 684 modules and 11,351 audited declarations. The
-ledger records 224 of 2,533 complete labels (8.84%) and four partial labels.
+The checked root includes 773 modules and 12,434 audited declarations. The
+ledger records 230 of 2,533 complete labels (9.08%) and one partial label.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -13,16 +13,17 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–198 are verified. The [array convolution](Curvature/Extension/Radial/ArrayConvolution.lean)
+2. Entries 1–225 are verified. Next continue the elliptic spaces at
+   entry 226. The 205–317 milestone is the uniform harmonic radius.
+   The [single extension](Curvature/Extension/Classical.lean) completes
+   milestone 122–204 as `Curvature.Extension.Classical.single_extension`. The [array convolution](Curvature/Extension/Radial/ArrayConvolution.lean)
    covers the weighted gain. The [right inverse](Curvature/Extension/Radial/RightInverse.lean),
    [residual](Curvature/Extension/Classical/Residual.lean) and
    [selection](Curvature/Extension/Classical/Low/Selection.lean) use the same
-   Hilbert classes. Next prove support, smoothness and higher exterior estimates
-   at entries 199–201, then assemble the single extension at 204. See [the extension notes](docs/extension.md)
+   Hilbert classes. See [the extension notes](docs/extension.md)
    for the exact norms, shell summation and the abstract selection lemma. The ball operator
    now has a [uniform estimate at every order](Curvature/Extension/Ball.lean),
    and the [free seed](Curvature/Extension/Classical/Free.lean) is verified.
-   The 122–204 milestone ends at the smooth vacuum extension in Part 8.
    The graph closure and smoothness arguments require the same operator
    at every order. The Fourier foundation is described in
    [Sobolev notes](docs/sobolev.md) and [the library map](docs/fourier-background.md).
@@ -46,7 +47,9 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    [the revised Part 4](../part04.tex#L440-L490). The [linear system](Curvature/Calculus/ParameterODE.lean)
    uses exponential conjugation for the ordered series and rescaling for
    joint smoothness on the closed slab. Its [Part 7 proof](../part07.tex#L11323-L11374)
-   now cites the Volterra and Neumann arguments. All four TeX edits passed
+   now cites the Volterra and Neumann arguments. The revised
+   [dyadic sum](../part05.tex#L6211-L6224) and [boundary estimates](../part08.tex#L857-L870)
+   follow the Lean argument. All TeX edits passed
    `make`, `make check` and `make verify` without changes to the part map or
    the source ranges. Neither main statement changed.
 

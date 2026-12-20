@@ -26,9 +26,12 @@ the statements checked here from the surrounding material.
 | 167 | [4.43 `st:fd004-1:real-sobolev`](../../part01.tex#L6875-L6915) | [RealInteger](../Curvature/Sobolev/RealInteger.lean) proves `Hs.mem_real_integer_iff`. [RealSobolev](../Curvature/Sobolev/RealSobolev.lean) proves `Hs.dense_real_compact`, `Hs.real_integer_norm_sq`, `Hs.real_integer_norm_bounds`, `Hs.real_exists_gradient` and `Hs.real_norm_one_sq`. |
 | 193 | [25.1 `st:fm027-1:local-tools`](../../part05.tex#L5864-L5897) | [LocalTools](../Curvature/Sobolev/LocalTools.lean) gives `local_cutoff`, `HasWeakDeriv.closed` and `closed_weak_partials`. The hypotheses use convergence on every compact subset and include local square integrability of the limits. |
 | 195, convolution estimates | [25.5 `sc:ce-radial:first-order`](../../part05.tex#L6130-L6312) | [HomogeneousConvolution](../Curvature/Sobolev/HomogeneousConvolution.lean) proves `Curvature.Extension.Radial.homogeneous_top_derivatives` and [Lower](../Curvature/Sobolev/HomogeneousConvolution/Lower.lean) proves `homogeneous_lower_derivatives` for complex scalar kernels with bounded-support L² data. [Separated](../Curvature/Sobolev/HomogeneousConvolution/Separated.lean) covers separated shells. [Summed](../Curvature/Sobolev/HomogeneousConvolution/Summed.lean) passes the unweighted top bound to the sum. |
+| 201, interior Hölder step | [42.11 `st:classical-extension:annulus-higher`](../../part08.tex#L920-L1171) | [Holder](../Curvature/Extension/Classical/Interior/Holder.lean) proves `Curvature.Extension.Classical.Interior.interior_holder` from the shell extension bounds and the lower metric inequality. |
+| 204, shell estimates | [42.12 `repair:classical-extension:theorem`](../../part08.tex#L1173-L1409) | [Dyadic](../Curvature/Extension/Classical/Final/Dyadic.lean) proves `Curvature.Extension.Classical.Final.AnnulusBound.dyadic`, `.transition` and `.exterior` from the all-scale estimate. `envelope_sum_sq` evaluates the prescribed series. |
 | 218, approximation | [4.31 `st:fourier:ball-extension`](../../part01.tex#L5793-L5954) | [Approximation](../Curvature/Extension/Ball/Density/Approximation.lean) proves `ordered_approximation`, `directional_closed`, `gradient_closed` and `hessian_closed` for finite $p≥1$. [Norms](../Curvature/Extension/Ball/Density/Approximation/Norms.lean) gives `ordered_iff_cartesian` and both norm comparisons. [Density](../Curvature/Extension/Ball/Density.lean) assembles the extension. |
 | 219 | [4.32 `st:fourier:morrey`](../../part01.tex#L5956-L6070) | [Morrey](../Curvature/Sobolev/Morrey.lean) gives `Morrey.whole`, `Morrey.on_ball`, the pointwise and supremum forms, and the explicit $d=3,p=4$ exponent. [Oscillation](../Curvature/Sobolev/Morrey/Oscillation.lean) gives the gradient-only inequality in dimension three. |
 | 220 | [4.39 `sc:fourier:homogeneous-completion`](../../part01.tex#L6494-L6616) | [Core](../Curvature/Sobolev/Homogeneous/Core.lean) constructs the test inner product and its completion. [Extension](../Curvature/Sobolev/Homogeneous/Extension.lean) constructs `Homogeneous.J` and proves uniqueness, the bound, the gradient identity and injectivity. [Range](../Curvature/Sobolev/Homogeneous/Range.lean) identifies its exact image and transports the gradient Hilbert structure to it. |
+| 223 | [4.28 `st:fourier:vector-distributions`](../../part01.tex#L5526-L5644) | [VectorDistribution](../Curvature/Sobolev/VectorDistribution.lean) proves the common distribution realization and closed agreement of the real and complex injections. [Basic](../Curvature/Sobolev/VectorDistribution/Basic.lean) proves the topological vector space assertions and `closed_agreement` for arbitrary continuous maps. |
 | 225 | [4.36 `st:fourier:H1-L6`](../../part01.tex#L6287-L6305) | [Homogeneous](../Curvature/Sobolev/Homogeneous.lean) proves `Homogeneous.h1_l6` and `Homogeneous.h1_l6_of_partials`, with the same $S_3$ and both a.e. identities for the canonical representative. |
 | 971 | [4.27 `st:fourier:duality`](../../part01.tex#L5471-L5524) | [Duality](../Curvature/Sobolev/Duality.lean) constructs the conjugate-linear isometry onto the complex linear dual by Riesz representation. In the scalar case `Hs.bilinearDuality` is complex linear, and `Hs.bilinearDuality_unique` identifies the unique extension of the test action. |
 
@@ -146,6 +149,19 @@ in 4.25 and the real data in 4.23 are checked separately.
   target use `attribute [local instance] InnerProductSpace.complexToReal`
   in the caller's section. Both scalar specializations use the original
   target norm.
+* **Vector distributions.** `VectorDistribution.Space d 𝕜 E` is a
+  submodule of the product over compactly supported scalar tests.
+  Its compact-set bound sums the pointwise supremum norms through the
+  chosen finite order. [Local](../Curvature/Sobolev/VectorDistribution/Local.lean)
+  supplies `L1Loc.tendsto_iff` for the seminorms on compact sets.
+  [Integral](../Curvature/Sobolev/VectorDistribution/Integral.lean)
+  checks the integration map on a.e. classes. The
+  [complex](../Curvature/Sobolev/VectorDistribution/Complex.lean)
+  injection is faithful on compact tests by Schwartz density.
+  The [real](../Curvature/Sobolev/VectorDistribution/Real.lean) action
+  commutes with the real inclusion first on the real Schwartz core
+  and then by density at all orders. Decomposing a complex test into
+  its real and imaginary parts gives injectivity on real tests.
 * **Morrey's estimate.** The polar formula and the line segment estimate
   yield the average deviation bound with coefficient $R^d/d$. The
   exponents use `Real.conjExponent p` and the formulas of 4.32.

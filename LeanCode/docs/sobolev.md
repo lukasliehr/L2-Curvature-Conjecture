@@ -25,7 +25,11 @@ the statements checked here from the surrounding material.
 | 166 | [4.30 `sc:fourier:embedding`](../../part01.tex#L5703-L5791) | [Embedding](../Curvature/Sobolev/Embedding.lean) constructs the continuous representative and proves its uniqueness, decay and supremum estimate. [EmbeddingDerivative](../Curvature/Sobolev/EmbeddingDerivative.lean) and [RealEmbedding](../Curvature/Sobolev/RealEmbedding.lean) prove the derivative statements of (b). [Interpolation](../Curvature/Sobolev/Interpolation.lean) gives `Hs.interpolation` and `Hs.real_interpolation` for (c). |
 | 167 | [4.43 `st:fd004-1:real-sobolev`](../../part01.tex#L6875-L6915) | [RealInteger](../Curvature/Sobolev/RealInteger.lean) proves `Hs.mem_real_integer_iff`. [RealSobolev](../Curvature/Sobolev/RealSobolev.lean) proves `Hs.dense_real_compact`, `Hs.real_integer_norm_sq`, `Hs.real_integer_norm_bounds`, `Hs.real_exists_gradient` and `Hs.real_norm_one_sq`. |
 | 193 | [25.1 `st:fm027-1:local-tools`](../../part05.tex#L5864-L5897) | [LocalTools](../Curvature/Sobolev/LocalTools.lean) gives `local_cutoff`, `HasWeakDeriv.closed` and `closed_weak_partials`. The hypotheses use convergence on every compact subset and include local square integrability of the limits. |
-| 195, bounded support | [25.5 `sc:ce-radial:first-order`](../../part05.tex#L6130-L6312) | [HomogeneousConvolution](../Curvature/Sobolev/HomogeneousConvolution.lean) proves the top-order bound in `Curvature.Extension.Radial.homogeneous_top_derivatives`. [Lower](../Curvature/Sobolev/HomogeneousConvolution/Lower.lean) proves `homogeneous_lower_derivatives`. These results apply to complex scalar entries and bounded-support L² data. |
+| 195, convolution estimates | [25.5 `sc:ce-radial:first-order`](../../part05.tex#L6130-L6312) | [HomogeneousConvolution](../Curvature/Sobolev/HomogeneousConvolution.lean) proves `Curvature.Extension.Radial.homogeneous_top_derivatives` and [Lower](../Curvature/Sobolev/HomogeneousConvolution/Lower.lean) proves `homogeneous_lower_derivatives` for complex scalar kernels with bounded-support L² data. [Separated](../Curvature/Sobolev/HomogeneousConvolution/Separated.lean) covers separated shells. [Summed](../Curvature/Sobolev/HomogeneousConvolution/Summed.lean) passes the unweighted top bound to the sum. |
+| 218, approximation | [4.31 `st:fourier:ball-extension`](../../part01.tex#L5793-L5954) | [Approximation](../Curvature/Extension/Ball/Density/Approximation.lean) proves `ordered_approximation`, `directional_closed`, `gradient_closed` and `hessian_closed` for finite $p≥1$. [Norms](../Curvature/Extension/Ball/Density/Approximation/Norms.lean) gives `ordered_iff_cartesian` and both norm comparisons. [Density](../Curvature/Extension/Ball/Density.lean) assembles the extension. |
+| 219 | [4.32 `st:fourier:morrey`](../../part01.tex#L5956-L6070) | [Morrey](../Curvature/Sobolev/Morrey.lean) gives `Morrey.whole`, `Morrey.on_ball`, the pointwise and supremum forms, and the explicit $d=3,p=4$ exponent. [Oscillation](../Curvature/Sobolev/Morrey/Oscillation.lean) gives the gradient-only inequality in dimension three. |
+| 220 | [4.39 `sc:fourier:homogeneous-completion`](../../part01.tex#L6494-L6616) | [Core](../Curvature/Sobolev/Homogeneous/Core.lean) constructs the test inner product and its completion. [Extension](../Curvature/Sobolev/Homogeneous/Extension.lean) constructs `Homogeneous.J` and proves uniqueness, the bound, the gradient identity and injectivity. [Range](../Curvature/Sobolev/Homogeneous/Range.lean) identifies its exact image and transports the gradient Hilbert structure to it. |
+| 225 | [4.36 `st:fourier:H1-L6`](../../part01.tex#L6287-L6305) | [Homogeneous](../Curvature/Sobolev/Homogeneous.lean) proves `Homogeneous.h1_l6` and `Homogeneous.h1_l6_of_partials`, with the same $S_3$ and both a.e. identities for the canonical representative. |
 | 971 | [4.27 `st:fourier:duality`](../../part01.tex#L5471-L5524) | [Duality](../Curvature/Sobolev/Duality.lean) constructs the conjugate-linear isometry onto the complex linear dual by Riesz representation. In the scalar case `Hs.bilinearDuality` is complex linear, and `Hs.bilinearDuality_unique` identifies the unique extension of the test action. |
 
 ## Using the definitions
@@ -133,7 +137,24 @@ in 4.25 and the real data in 4.23 are checked separately.
   provide one sequence with gradients converging in $L^2$. A subsequence
   of the smoothing errors converges almost everywhere. Fatou's lemma
   applied first to the fields and then to differences with a fixed
-  approximant gives both the sharp stated factor and convergence in $L^6$.
+  approximant gives both the stated factor and convergence in $L^6$.
+* **Homogeneous space.** `Homogeneous.Space 𝕜 E` is the closure of the
+  gradients of tests in the Hilbert space of L² tuples. Its map into
+  L⁶ is isometric onto `Homogeneous.DotH1 𝕜 E` with the gradient norm.
+  `Homogeneous.mem_range_iff` characterizes that image by real scalar
+  weak tests, including for complex fields. For a general complex
+  target use `attribute [local instance] InnerProductSpace.complexToReal`
+  in the caller's section. Both scalar specializations use the original
+  target norm.
+* **Morrey's estimate.** The polar formula and the line segment estimate
+  yield the average deviation bound with coefficient $R^d/d$. The
+  exponents use `Real.conjExponent p` and the formulas of 4.32.
+  [Weak](../Curvature/Sobolev/Morrey/Weak.lean) uses smooth mollifications
+  directly since no compact support is needed for the smooth bounds.
+  An a.e. convergent subsequence identifies the pointwise limit.
+  The ball theorem uses the standard cutoff and the same extension in
+  both estimates. `Morrey.Bounds.combined` converts its two sizes to
+  the bound by $M_1N_{1,p}$.
 * **Cartesian derivatives.** In [WeightedEmbedding](../Curvature/Sobolev/WeightedEmbedding.lean)
   the namespace is `Curvature.Weighted`. For any nonnegative integer $m$,
   `MemSobolev.exists_realSpace` constructs the Fourier class of a whole-space

@@ -1,7 +1,7 @@
 # Formalization handoff
 
-The checked root includes 633 modules and 10,539 audited declarations. The
-ledger records 219 of 2,533 complete labels (8.65%) and five partial labels.
+The checked root includes 684 modules and 11,351 audited declarations. The
+ledger records 224 of 2,533 complete labels (8.84%) and four partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -13,9 +13,12 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–195 are verified. The [array convolution](Curvature/Extension/Radial/ArrayConvolution.lean)
-   covers the weighted gain. Next finish entry 196, then the smooth residual and
-   the selection at entries 197–198. See [the extension notes](docs/extension.md)
+2. Entries 1–198 are verified. The [array convolution](Curvature/Extension/Radial/ArrayConvolution.lean)
+   covers the weighted gain. The [right inverse](Curvature/Extension/Radial/RightInverse.lean),
+   [residual](Curvature/Extension/Classical/Residual.lean) and
+   [selection](Curvature/Extension/Classical/Low/Selection.lean) use the same
+   Hilbert classes. Next prove support, smoothness and higher exterior estimates
+   at entries 199–201, then assemble the single extension at 204. See [the extension notes](docs/extension.md)
    for the exact norms, shell summation and the abstract selection lemma. The ball operator
    now has a [uniform estimate at every order](Curvature/Extension/Ball.lean),
    and the [free seed](Curvature/Extension/Classical/Free.lean) is verified.

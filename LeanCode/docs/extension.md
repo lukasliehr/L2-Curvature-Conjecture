@@ -47,7 +47,10 @@ differential expression has no integrability assumption at infinity.
   controls the sum of absolute values almost everywhere.
 * [Single-kernel testing](../Curvature/Extension/Radial/RightInverse/Testing.lean)
   provides the matrix testing identities for compact and weighted sources.
-  Their application to the assembled right inverses belongs to entry 196.
+  [The assembled operator](../Curvature/Extension/Radial/RightInverse.lean)
+  translates the cutoff before applying the same kernels at every parameter.
+  Its smoothness uses operator norm. The support and inverse conclusions use
+  the unshifted operator and a source vanishing on the inner ball.
 
 ## The selection argument
 
@@ -58,5 +61,8 @@ derivative. The translation and seed are the parameter. The theorem
 constructs one branch with all derivative estimates in the same window.
 `IsBranch.at_zero_translation` restricts it to the closed seed ball and
 `IsBranch.independent` compares numerical choices. The estimate for the
-correction depends on the seed norm alone. The ledger leaves entry 198
-partial until the concrete maps and symmetry have been supplied.
+correction depends on the seed norm alone. The [residual map](../Curvature/Extension/Classical/Residual.lean)
+supplies the linearization and the enhanced quadratic estimate. The
+[concrete selection](../Curvature/Extension/Classical/Low/Selection.lean)
+instantiates the argument on the weighted Hilbert classes with the fixed
+transition and proves the sign rule using the actual operators.

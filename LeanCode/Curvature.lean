@@ -36,9 +36,16 @@ import Curvature.Geometry.ObserverSize
 import Curvature.Geometry.ThreeCurvature
 import Curvature.Harmonic.Component
 import Curvature.Harmonic.Diagonal
+import Curvature.Harmonic.Flat
 import Curvature.Harmonic.Integrability
+import Curvature.Harmonic.InteriorHessian
+import Curvature.Harmonic.LimitBackground
 import Curvature.Harmonic.Margin
+import Curvature.Harmonic.MetricLimits
+import Curvature.Harmonic.Realization.Basic
+import Curvature.Harmonic.Realization.Quotient
 import Curvature.Harmonic.Samples
+import Curvature.Harmonic.SelectSamples
 import Curvature.Harmonic.Spaces
 import Curvature.Harmonic.TensorNorm
 import Curvature.Harmonic.Volume
@@ -50,6 +57,7 @@ import Curvature.Measure.NormalizedData
 import Curvature.Measure.RadialTail
 import Curvature.Optical.Flow
 import Curvature.Sobolev.LocalSmoothness
+import Curvature.Sobolev.SmoothWeak
 import Curvature.Tensor.Derivative
 import Curvature.Wave.FinitePropagation
 import Curvature.Wave.System.Spaces

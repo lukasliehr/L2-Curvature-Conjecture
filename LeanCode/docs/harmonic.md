@@ -1,0 +1,83 @@
+# Harmonic charts and their limits
+
+The [weak equations](../Curvature/Harmonic/WeakMetric.lean) use real
+three-by-three matrices with the Frobenius norm. The gradient direction
+precedes the matrix indices. The Hessian has its outer derivative first.
+Use `letI := InteriorHessian.frobeniusInner 3` locally to apply a result
+requiring an inner product on this matrix type. The underlying norm and
+Borel measure do not change.
+
+## Interior regularity
+
+[Proposition 17.24](../Curvature/Harmonic/FixedChart.lean) constructs its
+weak limit independently of the [smoothness argument](../Curvature/Harmonic/RicciFlatSmooth.lean).
+The latter starts with a continuous metric and a single pair of weak
+derivative arrays. `LocalRegular (n+2) g x` uses one open neighbourhood
+for all nine entries at the chosen order. The neighbourhood may shrink
+in the induction.
+
+* [Localization](../Curvature/Harmonic/Localization.lean) differentiates
+  compact products globally. Restriction and uniqueness identify the
+  global jets on the region of agreement.
+* [Finite differences](../Curvature/Harmonic/Difference.lean) use
+  positive steps tending to zero. A `Controlled` family includes finite
+  membership and an eventual bound. The factor for `Uniform` is one.
+  For each fixed step, [translated equalities](../Curvature/Harmonic/DifferenceProducts/Leibniz.lean)
+  use finitely many translates of null sets.
+* The [Fourier symbol](../Curvature/Harmonic/DifferenceFourier/Symbol.lean)
+  is proved for arbitrary L² representatives by density. Its derivative
+  uses the factor $2πi$. The [frozen estimate](../Curvature/Harmonic/Frozen.lean)
+  first sums the squared norms of all ordered Hessian entries. The
+  [variable coefficient argument](../Curvature/Harmonic/Variable.lean)
+  absorbs the Frobenius error at most $1/(2Λ)$ on the cutoff support.
+* The [first step](../Curvature/Harmonic/FirstControl.lean) puts the
+  cutoff on the unshifted difference. Sum over the nine equations before
+  absorbing the square root of the total Hessian size. At [higher orders](../Curvature/Harmonic/HigherControl.lean)
+  the graded product estimates use L², L⁴ and L∞. The [regularity step](../Curvature/Harmonic/RegularityStep.lean)
+  handles the terms where a derivative hits the cutoff in both cases.
+* The [converse criterion](../Curvature/Harmonic/DifferenceFourier.lean)
+  needs just the diagonal Hessian in the direction of each difference.
+  Fatou gives the three pure powers of the frequency. Their sum and
+  the L² term control the entire Sobolev weight. The continuous representative
+  agrees everywhere with each local embedding, so `WeakHarmonicRicciFlat.smooth`
+  gives the gauge and both coordinate and geometric Ricci vanishing
+  for the original metric.
+
+## Limits on one ball
+
+[The fixed chart hypotheses](../Curvature/Harmonic/FixedChart.lean) use
+the sum of the L² sizes of the field and the two derivative arrays.
+`bounded_of_smooth` supplies the weak data from an upper bound and
+smoothness on the larger ball. The [interior estimate](../Curvature/Harmonic/InteriorHessian.lean)
+has a constant independent of the number of components.
+
+[Compactness](../Curvature/Harmonic/FixedChart/Compact.lean) uses one
+subsequence for all smaller rational radii. Interpolation gives Cauchy
+gradients in L² and L⁴. [Products](../Curvature/Harmonic/FixedChart/Products.lean)
+use the Ricci polynomial's bidegree on the indicated Lᵖ classes. Comparing
+two smooth equations gives the [principal contraction estimate](../Curvature/Harmonic/FixedChart/Equation.lean)
+before either Hessian has a limit. The resulting limits agree on smaller
+balls by test separation. The [weak equations](../Curvature/Harmonic/FixedChart/Passage.lean)
+use uniqueness in L² to identify the L⁴ gradient limit with the chosen jet.
+
+## Sample labels and the metric development
+
+[Selection](../Curvature/Harmonic/SelectSamples.lean) uses level n in Lean
+for the positive level n+1 of the text. Only the last generation of each
+finite tree needs a label. A point within one step of the previous radial
+level is found by cutting a nearly shortest curve at a distance level.
+Each label gets a fixed chart at each index on its defining tail.
+[Restriction](../Curvature/Harmonic/Subsamples.lean) keeps the labels
+and changes the thresholds to their least retained indices. The
+[metric limits](../Curvature/Harmonic/MetricLimits.lean) select one
+subsequence across labels and apply the interior estimates on that
+subsequence, giving convergence in both H² norm conventions.
+
+[The Euclidean criterion](../Curvature/Harmonic/Flat.lean) is independent
+of smooth geometry. Local isometries on convex domains are 1-Lipschitz
+by continuous induction on a segment. Charts on a compact ball have a
+common recentering radius, allowing extension by gluing overlapping balls.
+Lifting chains works from every starting lift. A nontrivial deck
+transformation would generate more disjoint equal-radius balls than fit
+inside the available Euclidean volume. Thus the development is injective
+and the inverse is the required pointed isometry.

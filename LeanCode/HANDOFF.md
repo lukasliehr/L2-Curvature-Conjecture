@@ -5,8 +5,8 @@ For an account switch, use the [local session prompt](RESUME.md) and
 The new account uses its own weekly meter. The existing checkout retains
 its local Lake cache. All work through this handoff is committed locally.
 
-The checked root includes 905 modules and 14,468 audited declarations. The
-ledger records 279 of 2,533 complete labels (11.01%) and one partial label.
+The checked root includes 974 modules and 15,282 audited declarations. The
+ledger records 289 of 2,533 complete labels (11.41%) and three partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -19,16 +19,24 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–272 are verified. Next start entry 273,
-   [smoothness of weak Ricci-flat limits](../part03.tex#L8068-L8274).
-   The [weak equations](Curvature/Harmonic/WeakMetric.lean) and
-   [L⁶ bounds for first derivatives](Curvature/Harmonic/Integrability.lean)
-   are available. Start with a cutoff extension of the nine scalar
-   components to global H². Prove the finite-difference bounds with the
-   actual Fourier normalization, keeping the first difference separate
-   since its nonlinear terms require absorption. The target for each k
-   is a local H^(k+2) representative. The neighbourhood may shrink
-   with k. Once smooth, apply `weak_iff_classical` for the equations.
+2. Entries 1–283 are verified, along with entry 293. Start with
+   [distance realizations](../part03.tex#L8781-L8803) at 284. The
+   [definition](Curvature/Harmonic/Realization/Basic.lean) and
+   [separation quotient](Curvature/Harmonic/Realization/Quotient.lean)
+   are available. Bound the supremum of the distance errors and show it
+   tends to zero. Entry 292 still needs the simultaneous extraction,
+   limit pseudometric and metric realization. Entry 566 remains partial.
+
+   See the [harmonic chart notes](docs/harmonic.md) for the new proof
+   interfaces. [Lemma 17.32](Curvature/Harmonic/RicciFlatSmooth.lean)
+   proves the smoothness of the original continuous weak metric.
+   [Proposition 17.24](Curvature/Harmonic/FixedChart.lean) proves strong
+   convergence on all smaller balls. The [sample selection](Curvature/Harmonic/SelectSamples.lean),
+   [chart bounds](Curvature/Harmonic/ChartBounds.lean) and
+   [simultaneous smooth limits](Curvature/Harmonic/MetricLimits.lean)
+   share one family of labels with explicit thresholds. The
+   [metric criterion](Curvature/Harmonic/Flat.lean) requires only the
+   three properties in its statement and compact pointed balls.
 
    [Restriction to a component](../part03.tex#L6870-L6912) is complete.
    The [metric on an open subtype](Curvature/Harmonic/RestrictedMetric.lean)
@@ -73,8 +81,8 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    index the positive levels by n+1 and carry a proof of availability for
    each chart. The [diagonal lemma](Curvature/Harmonic/Diagonal.lean)
    handles countably many properties stable under subsequences and
-   finite initial changes. Outstanding entries before 278 are 273,
-   275 and 276. Entry 566 remains partial.
+   finite initial changes. Entry 566 still needs Borel leaf integrals
+   and the remaining geometric norm identities.
 
    The [single extension](Curvature/Extension/Classical.lean) completes
    milestone 122–204 as `Curvature.Extension.Classical.single_extension`. The [array convolution](Curvature/Extension/Radial/ArrayConvolution.lean)
@@ -113,27 +121,6 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    follow the Lean argument. All TeX edits passed
    `make`, `make check` and `make verify` without changes to the part map or
    the source ranges. Neither main statement changed.
-
-## Suggested initial assignments for batch 42
-
-The coordinator should first agree on the weak array, translation and norm
-signatures. These are proposed tasks for the current frontier. Reassign
-them as needed and keep each new module under `Curvature/Harmonic/`.
-The coordinator integrates the results for 273 and checks uniformity in
-the difference step and the treatment of the a.e. representatives.
-
-| Entry | Effort | Separate file | Initial goal |
-|---|---|---|---|
-| 273 | Max | `Localization.lean` | Localize the nine metric components in H² using the [cutoff lemmas](Curvature/Sobolev/LocalSmoothness/Cutoff.lean). |
-| 273 | Max | `DifferenceFourier.lean` | Prove the Fourier difference bounds and the converse regularity step by Fatou. |
-| 273 | XHigh | `DifferenceProducts.lean` | Prove the translated product and inverse rules with exact shift and order counts. |
-| 273 | Max | `FirstDifference.lean` | Close the first-order nonlinear estimate by absorption, uniformly in the step size. |
-| 275 | XHigh | `InteriorHessian.lean` | Prove the small principal part estimate uniformly in the number of components. |
-| 276 | XHigh | `LimitBackground.lean` | Check and formalize the six background items, including uniform subsequence extraction. |
-
-Entries 274 and 277 are already complete. Read the results for 275 and 276
-before assembling the common-chart limit in 278. Entry 566 still needs
-the Borel leaf integrals and the remaining geometric norm identities.
 
 ## Shared conventions
 

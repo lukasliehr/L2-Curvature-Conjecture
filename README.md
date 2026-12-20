@@ -31,6 +31,8 @@ and uses the Volterra inverse to include both endpoints.
 [Lemma 7.17](part02.tex#L3458-L3537) obtains the global Hessian by
 translations and weak compactness. This removes its dependence on the
 local regularity lemma.
+The [lower chart inclusion](part03.tex#L7736-L7755) follows by continuous
+induction on a segment in the [image of a compact ball](LeanCode/Curvature/Harmonic/Buffer.lean).
 [Theorem 42.12](part08.tex#L1173-L1409) is formalized in
 [Classical.lean](LeanCode/Curvature/Extension/Classical.lean).
 Its prerequisites now use a [telescoping multiplier estimate](part05.tex#L6211-L6224),

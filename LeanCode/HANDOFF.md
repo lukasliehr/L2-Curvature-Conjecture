@@ -1,7 +1,7 @@
 # Formalization handoff
 
-The checked root includes 867 modules and 13,932 audited declarations. The
-ledger records 267 of 2,533 complete labels (10.54%) and two partial labels.
+The checked root includes 880 modules and 14,178 audited declarations. The
+ledger records 276 of 2,533 complete labels (10.90%) and two partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -28,6 +28,21 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    The 205–317 milestone ends at the uniform harmonic radius.
    See the [chart conventions](Curvature/Harmonic/Chart.lean) and
    [restriction lemma](Curvature/Harmonic/Restriction.lean).
+   The [lower ball inclusion](Curvature/Harmonic/Buffer.lean) and
+   [distance estimate](Curvature/Harmonic/Distance.lean) use segments in
+   a single chart. See the [revised proof](../part03.tex#L7736-L7755).
+   [Weak harmonic Ricci-flat metrics](Curvature/Harmonic/WeakMetric.lean)
+   use ordered weak jets with pointwise comparability. The local
+   [integrability proof](Curvature/Harmonic/Integrability.lean) uses
+   the bidegree certificate before imposing either equation. Use
+   [pointwise estimates](Curvature/Harmonic/WeakBounds.lean) for the
+   smoothness argument at 273. The samples at [entry 274](Curvature/Harmonic/Samples.lean)
+   index the positive levels by n+1 and carry a proof of availability for
+   each chart. The [diagonal lemma](Curvature/Harmonic/Diagonal.lean)
+   handles countably many properties stable under subsequences and
+   finite initial changes. Outstanding entries before 278 are 250, 252,
+   262, 273, 275 and 276. Entry 566 remains partial.
+
    The [single extension](Curvature/Extension/Classical.lean) completes
    milestone 122–204 as `Curvature.Extension.Classical.single_extension`. The [array convolution](Curvature/Extension/Radial/ArrayConvolution.lean)
    covers the weighted gain. The [right inverse](Curvature/Extension/Radial/RightInverse.lean),

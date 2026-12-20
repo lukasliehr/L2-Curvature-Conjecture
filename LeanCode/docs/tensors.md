@@ -44,3 +44,29 @@ On a positive metric the orthonormal component norm is the square root of the
 sum of all squared entries. On spacetime use the positive observer metric
 to measure the ambient curvature jets, even when the base point lies on a
 three-dimensional leaf. See [the chart and cap notes](geometry.md).
+
+## Derivative tests
+
+[Derivative](../Curvature/Tensor/Derivative.lean) assembles the geometric
+derivative, the one-form rule and the scalar Hessian. For any basis of the
+model, `covariantDerivative b hg F` places the direction first in the group
+of lower slots. Insert a vector with `insert 0`. The two-insertion formula
+`covariantDerivative_twice` includes the derivative of the inner direction.
+
+The proof of chart independence uses [the derivative of the Jacobian](../Curvature/Tensor/Derivative/Charts.lean)
+and the two variances of the tensor action. To differentiate a product in a
+fixed direction, [Moving](../Curvature/Tensor/Derivative/Moving.lean) changes
+the frame by the inverse of `1 + t Γ` near zero, where Γ is the connection
+matrix in that direction at the base point. All fields are evaluated in the
+same frame. This gives the product and contraction rules, and the parallelism
+of both the metric and its inverse. [Commutation](../Curvature/Tensor/Commutation.lean)
+proves the signed commutator on every slot in an arbitrary basis.
+
+[Corollary 135.9](../Curvature/DivCurl/Assembly.lean) tests these choices
+together. The current is the contraction of the twice-raised second form
+with its derivative. Its divergence is computed with the product rule and
+the two negative curvature actions. The proof uses the actual tensors from
+the embedded maximal hypersurface, even at an ambient face. The compact
+estimate is available without a global finiteness hypothesis. The global
+estimate uses the cutoff sequence and the finite initial L² class of the
+second form. It passes to the limit in extended norms.

@@ -3,7 +3,7 @@
 ## Checked results
 
 Each file below is a module under `Curvature.Geometry`. Declarations live in
-`Curvature`, `Curvature.Chart`, `Curvature.Atlas`, `Curvature.SmoothMetric` or `Curvature.Observer`. The table distinguishes a complete lemma from
+`Curvature` and its indicated subnamespaces. The table distinguishes a complete lemma from
 the part of a larger argument proved in the file.
 
 | Module | Blueprint | Checked scope |
@@ -29,6 +29,15 @@ the part of a larger argument proved in the file.
 | [Atlas](../Curvature/Geometry/Atlas.lean), [MetricAtlas](../Curvature/Geometry/MetricAtlas.lean), [Riemannian](../Curvature/Geometry/Riemannian.lean) | [`st:xb-010:chart-differential`](../../part02.tex#L6755-L6915), schedule 50 | `Atlas.differential`, `coordinateBasis`, `coordinate_deriv` and `transition_apply` cover maximal-atlas coordinates. `smoothEntries_iff_riemannianMetric` proves equivalence to the mathlib structure, using `bounded_unit` and the preferred trivialization. |
 | [Bracket](../Curvature/Geometry/Bracket.lean) | [`st:xb-010:chart-bracket`](../../part02.tex#L6917-L6989), schedule 51 | `Atlas.chart_bracket`, `chart_bracket_sum` and `bracket_action` give the coordinate difference, the sum on a finite basis and the scalar commutator on an open domain. |
 | [InverseMetric](../Curvature/Geometry/InverseMetric.lean) | [`st:geometry:inverse-metric`](../../part02.tex#L7639-L7685), schedule 55 | `IsMetricOn.smooth_inverse_entry`, `inverse_deriv`, `cometric_deriv` and `inverse_entry_deriv` prove smoothness and differentiation, including the double sum. `SmoothMetric.invertible`, `inverse_map` and `inverse_entry` handle coordinate independence. |
+| [Connection](../Curvature/Geometry/Connection.lean), [AtlasConnection](../Curvature/Geometry/AtlasConnection.lean) | [`sc:geometry:levi-civita`](../../part02.tex#L7872), [`st:fm203-1:isometry`](../../part19.tex#L7957-L8051) | `SmoothMetric.vectorDerivative` uses the full tangent spaces. `vectorDerivative_map` handles pullbacks and `vectorDerivative_inChart` works in every maximal-atlas chart in a boundaryless model. |
+| [RegularSections](../Curvature/Geometry/RegularSections.lean) | [`st:geometry:bracket`](../../part02.tex#L7823) | `Atlas.regularOn_iff_coords`, `bracket_transition`, `bracket_continuous` and `bracket_smooth` prove regularity and coordinate independence on arbitrary open domains. |
+| [OpenConnection](../Curvature/Geometry/OpenConnection.lean), [LeviCivita](../Curvature/Geometry/LeviCivita.lean), [ConnectionCoordinates](../Curvature/Geometry/ConnectionCoordinates.lean) | [`st:geometry:connection-def` and `sc:geometry:levi-civita`](../../part02.tex#L7849-L8011) | `SmoothMetric.isLeviCivitaOn`, `IsLeviCivitaOn.koszul`, `SmoothMetric.cov_unique` and `leviCivita` give existence and uniqueness on every open set. `vectorDerivative_curve` permits either endpoint on any nontrivial interval. `christoffel_components`, `christoffel_transition`, `cov_components` and `cov_constant` recover the chart identities. |
+| [GeometricCurvature](../Curvature/Geometry/GeometricCurvature.lean), [CurvatureTensor](../Curvature/Geometry/CurvatureTensor.lean) | [`st:geometry:curvature-def` and `st:geometry:curvature-tensor`](../../part02.tex#L8159-L8243) | `SmoothMetric.mixed_eq_commutator` proves the intrinsic commutator on open sets. `curvatureTensor`, `mixedTensor`, their evaluation and component formulas and the two smoothness proofs give actual tensor-product fields. |
+| [Clock](../Curvature/Geometry/Clock.lean), [ClockTransport](../Curvature/Geometry/ClockTransport.lean), [Levels](../Curvature/Geometry/Levels.lean) | [`st:wave-atlas:normal-field`](../../part19.tex#L7824), [`st:fm203-1:isometry`](../../part19.tex#L7957-L8051) | `normal_unit`, `normal_future`, `SmoothMetric.smooth_normal`, `level_tangent`, `velocity_coord`, `normal_at_unit_time_row` and `secondForm_map` use the actual clock gradient and preserve the clock kernels. |
+| [Current/Lengths](../Curvature/Geometry/Current/Lengths.lean), [Current/Algebra](../Curvature/Geometry/Current/Algebra.lean) | [`st:ordinary:current`](../../part11.tex#L1246) | `Current.divergence_identity` and `divergence_estimate` prove the ordered sums and estimates in a normal frame. |
+| [EmbeddedClock](../Curvature/Geometry/EmbeddedClock.lean) | [`st:wave-atlas:normal-field`](../../part19.tex#L7824-L7861), [`st:fm203-1:isometry`](../../part19.tex#L7957-L8051) | `normal_future_oriented`, `IsLorentzian.level_normal`, `SmoothMetric.derivativeAlong_restrict`, `level_secondForm`, `normal_future_map` and `embedded_level_transport` use the shared orientation and the geometric induced tensors. |
+| [ObserverTensor](../Curvature/Geometry/ObserverTensor.lean), [ObserverMeasure](../Curvature/Geometry/ObserverMeasure.lean), [ObserverSize](../Curvature/Geometry/ObserverSize.lean) | [`st:geometry:observer-def`](../../part02.tex#L7711-L7748) | `IsLorentzian.observerSquared_ortho`, `observerSquared_components`, `observerSquared_covariant`, `Observer.measurable_observerSquared` and `IsLorentzian.observerL2` cover mixed tensors, chart gluing, extended sizes and a.e. equality. |
+| [Current](../Curvature/Geometry/Current.lean) and [its supporting modules](../Curvature/Geometry/Current) | [`st:ordinary:current`](../../part11.tex#L1246-L1310) | `Current.ordinary_current_any_basis` proves the estimate with constant $4m^2$ and the exact curvature identity for $Q=0$. The frame computations start with `Current.ordinary_current`, then `Current.Bound.change` removes the choice of normal frame. |
 
 A map on an open chart domain is represented by a total function with hypotheses
 restricted to the domain. The local inverse is restricted to the open set where the
@@ -100,11 +109,53 @@ source and target carrier universes.
   Levi-Civita condition. Use the Lorentzian form for the connection and the
   positive observer form of [Part 20](../../part20.tex#L7749-L7807) for the size.
   Spatial sizes instead use the induced positive metric.
-* Remaining geometry includes mixed tensor derivatives, a global connection on all
-  open subsets, the clock and second-form identities, and geometric
-  measures. The curvature hierarchy above covers fully covariant slots.
+* The mixed algebra lives in [Tensor](../Curvature/Tensor). The ambient curvature
+  hierarchy above covers fully covariant slots. Work on arbitrary mixed tensor
+  iterates at a face, metric volume and distance is tracked separately in
+  [the ledger](../ledger.tsv).
 * The geometric constructions used in the theorem statements must come from the
   data and the actual metric. The [construction](../../part01.tex#L1586-L1625)
   assumes finiteness at every initial order. The [given-development estimate](../../part01.tex#L1890-L1932)
   starts from a prescribed admissible development and uses order-specific
   finiteness. Neither theorem follows from the chart lemmas alone.
+
+## Scope of the geometric interfaces
+
+* **Entry 232, `st:geometry:observer-def`.** The input is a unit timelike observer
+  and a tensor with arbitrary upper and lower ranks. The metric equivalence is
+  constructed from the positive observer form. In a Lorentz frame adapted to the
+  observer, `Tensor.metricPair_ortho` gives the sum of squares. In arbitrary
+  coordinates a metric matrix appears in each vector slot and its inverse in each
+  covector slot. The measurable field theorem applies over a continuous
+  parametrization from a second-countable space whose opens are measurable.
+  This includes any subset of the manifold with its relative topology. It assumes
+  measurable components in every chart patch and proves measurability after
+  contraction. The extended size agrees with the scalar length's `eLpNorm`,
+  respects a.e. equality and scalar multiplication, has the triangle inequality,
+  and vanishes exactly for a.e. zero sections. `Observer.zeroExtend_conull`
+  treats data given only on a measurable conull subset.
+* **Entry 513, `st:wave-atlas:normal-field`.** With a timelike clock gradient the
+  chosen lapse is positive and the velocity has clock differential one. The
+  orientation hypothesis says that the negative gradient is future in
+  `DivCurl.TimeOrientation`. It implies the normalized field is future.
+  `IsLorentzian.level_normal` proves smoothness, unit length, orthogonality and
+  positivity for restrictions to immersed clock levels. The component formula
+  uses the actual inverse metric, with the time index supplied explicitly.
+* **Entry 514, `st:fm203-1:isometry`.** A smooth equal-dimensional pullback
+  transports all ambient curvature slots. Equality of clock differentials then
+  transports the gradients, lapse, oriented normals and clock kernels.
+  `SmoothMetric.embedded_level_transport` assumes the level maps commute with the
+  given ambient map and gives the pullback identities for `inducedField` and
+  `Hypersurface.secondForm`. The proof works with boundary models on either side.
+  It requires neither an ambient field equation nor equality of clock values.
+* **Entry 566, `st:zp-s208:observer-norms`.** The pointwise contraction and
+  abstract measured-space lemmas alone do not supply a development, a full
+  geometric leaf, its Borel volume, or the observer family with its regularity.
+  Those inputs and the full integral and time-window conclusions remain separate.
+* **Entry 106, `st:ordinary:current`.** `Current.SmoothConnection` requires
+  `ContMDiffCovariantDerivativeOn` on every open set. The estimate uses the
+  metric compatibility of the target connection. The source needs no additional
+  metricity hypothesis. The normal-frame proof keeps all boundary directions
+  through derivatives within the extended chart target, and
+  `Current.curvatureMap_eq` identifies the commutator with the curvature of
+  the given connection.

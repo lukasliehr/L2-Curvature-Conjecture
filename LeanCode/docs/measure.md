@@ -33,6 +33,9 @@ particular point, including a cap, needs its own representative or trace.
   therefore respects a.e. equality. The nonnegative integral identity
   uses the completions of the two restricted measures and the ordinary
   derivative only on the open source.
+  [GeometryBackground](../Curvature/Measure/GeometryBackground.lean)
+  treats Bochner integrals on those same completions, including complex
+  integrands and both directions of the integrability equivalence.
 
 ## Products, volumes and cuts
 
@@ -64,6 +67,19 @@ model vector space at every valid coordinate, including a face. Use
 For a smooth embedding use [the pullback](../Curvature/Measure/ChartDensity/Embedding.lean)
 in both tensor slots. Nondegeneracy of this restriction is separate
 for an indefinite metric. A positive ambient metric gives it automatically.
+For an [affine slice](../Curvature/Measure/ChartDensity/Slice.lean)
+`hS : IsEmbeddedSlice N E S`, use `letI := hS.charted` and
+`letI := hS.manifold` to install the submanifold structure on the subtype.
+`hS.induced_in_slice` identifies the same pullback with the components
+in the free coordinate directions.
+
+[Divergence](../Curvature/Measure/Divergence.lean) proves the integration
+by parts formula for a C¹ test and a C¹ field when only the intersection
+of their supports is compact. In each chart the contraction of the
+Christoffel symbols is the derivative of the logarithm of the density.
+A finite smooth partition localizes the scalar test to the charts.
+The [vector tensor identification](../Curvature/Tensor/Vector.lean)
+computes the same divergence by contraction of the covariant derivative.
 
 A positive a.e. measurable weight gives the same null sets by
 `withDensity_absolutelyContinuous` and `withDensity_absolutelyContinuous'`.
@@ -72,7 +88,13 @@ face chart the weight for `ν_t` is the section area density, and `ν_L` has the
 additional lapse factor. Both measures charge each individual time face
 with zero mass. A value of an ambient a.e. class along a fixed null
 hypersurface cannot be inferred by restricting its representative.
-The general coarea identities and face trace theorems are still open.
+[Coarea](../Curvature/Measure/Coarea.lean) contains the conventions in
+Definition 30.6. For a complex section integral,
+`Coarea.finiteSections` is the measurable set of parameters with finite
+absolute integral. `Coarea.sectionIntegral` assigns zero on its complement.
+The complement is null once the nonnegative disintegration is proved and
+the original complex function is integrable. The general coarea identities
+and face trace theorems are still open.
 
 ## Spherical surface measure
 

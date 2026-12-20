@@ -137,7 +137,7 @@ def main():
     subprocess.run(["lake", "build", "Curvature"], check=True, cwd=ROOT)
     check_pins()
     with subprocess.Popen(["lake", "env", "leanchecker", "Curvature"], cwd=ROOT,
-                          env={**os.environ, "LEAN_NUM_THREADS": "3"}) as replay:
+                          env={**os.environ, "LEAN_NUM_THREADS": os.environ.get("LEAN_NUM_THREADS", "5")}) as replay:
         modules, decls = audit()
         require(replay.wait() == 0, "Lean kernel replay failed")
     sources = {"Curvature"} | {".".join(p.relative_to(ROOT).with_suffix("").parts)

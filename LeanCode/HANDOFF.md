@@ -1,7 +1,7 @@
 # Formalization handoff
 
-The checked root includes 248 modules and 4,146 audited declarations. The
-ledger records 108 of 2,533 complete labels (4.26%) and eight partial labels.
+The checked root includes 415 modules and 6,508 audited declarations. The
+ledger records 165 of 2,533 complete labels (6.51%) and two partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -10,26 +10,25 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
 1. Run `git status --short`, `python3 scripts/check.py --summary` and
    `python3 scripts/check.py`. Use the first non-verified line of
    [ledger.tsv](ledger.tsv) together with `python3 ../review/review.py unit LABEL`
-   and `refs LABEL`. The report lists transitive axioms and the edges between
-   mapped declarations. The generated full graph is local to the build.
-2. Entries 1–88 are verified. Next finish the explicit coordinate and curve
-   statements of the Levi-Civita theorem and the extension to mixed tensors
-   at entries 89–93. Use [the existing chart and fibre proofs](docs/geometry.md),
-   [mixed tensor operations](docs/tensors.md), [Riemannian distance](docs/distance.md)
-   and [volume measures](docs/measure.md). The current milestone ends at
-   entry 121, the maximal-slice div–curl bound.
-3. [Finite propagation](Curvature/Wave/FinitePropagation.lean) instantiates the
-   local uniqueness arguments with [the proved cone estimate](Curvature/Wave/ConeEstimate.lean).
-   The speed test and the example from spatial operator norms stand separately.
-   The [integrating-factor proof](Curvature/Wave/IntegratingFactor.lean)
-   uses continuous induction and a single regularization parameter. This
-   simplification was carried into [Part 4](../part04.tex#L440-L490).
-   The PDF, indexes, checksums and byte-for-byte rebuild passed with unchanged
-   page and source ranges.
-4. The ledger contains additional [Fourier results](docs/sobolev.md) and
-   geometry results proved while testing shared definitions. The
-   [finite-array conventions](docs/arrays.md) specify the frame signs.
-   Consult each partial row before using the corresponding TeX unit.
+   and `refs LABEL`. The report lists transitive axioms and edges between
+   mapped declarations. Full dependency details are local to the build.
+2. Entries 1–132 are verified. Next finish coordinate Sobolev facts, weighted
+   graph completions, weak calculus and the chosen extension on the ball.
+   The 122–204 milestone ends at the smooth vacuum extension in Part 8.
+   The graph closure and smoothness arguments require the same operator
+   at every order. The Fourier foundation is described in
+   [Sobolev notes](docs/sobolev.md) and [the library map](docs/fourier-background.md).
+3. The [div–curl corollary](Curvature/DivCurl/Assembly.lean) exposes the full
+   statement as `Curvature.DivCurl.MaximalVacuum.divcurl_spacetime`. See
+   [mixed tensor operations](docs/tensors.md), [geometric jets](docs/geometry.md),
+   [distance](docs/distance.md), [volume measures](docs/measure.md) and
+   [the Weyl array calculation](docs/arrays.md). The [Part 20 proof](../part20.tex#L2729-L2855)
+   now computes the divergence of the current by contraction directly.
+4. The [integrating-factor proof](Curvature/Wave/IntegratingFactor.lean)
+   uses continuous induction and a single regularization parameter, as in
+   [the revised Part 4](../part04.tex#L440-L490). Both TeX edits passed
+   `make`, `make check` and `make verify` without changes to the part map or
+   the source ranges. Neither main statement changed.
 
 ## Shared conventions
 

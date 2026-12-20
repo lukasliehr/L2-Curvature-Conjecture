@@ -53,7 +53,8 @@ theorem single_coordinate_perm (j : Fin d) :
   rw [← he]
   exact coordinateDirections_perm [j]
 
-theorem hasL2Partials_gradient {f : L2Class d E} (h : HasL2Partials 1 f) :
+omit [InnerProductSpace ℂ E] in
+theorem hasL2Partials_gradient [NormedSpace ℝ E] {f : L2Class d E} (h : HasL2Partials 1 f) :
     ∃ g : L2Class d (Gradient d E), HasWeakGradient ⊤ f g := by
   have hw (j : Fin d) : ∃ G : L2Class d E, HasWeakDeriv volume ⊤ [axis j] f G := by
     obtain ⟨G, hG⟩ := h (Pi.single j 1) (by simp)

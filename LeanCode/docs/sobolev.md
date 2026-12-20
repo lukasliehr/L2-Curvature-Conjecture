@@ -24,6 +24,8 @@ the statements checked here from the surrounding material.
 | 165 | [4.26 `sc:fourier:hilbert-spaces`](../../part01.tex#L5395-L5469) | [TestAction](../Curvature/Sobolev/TestAction.lean) and [Hs](../Curvature/Sobolev/Hs.lean) give (a). [SchwartzDensity](../Curvature/Sobolev/SchwartzDensity.lean) gives (b). [Seminorm](../Curvature/Sobolev/Seminorm.lean), [Compatibility](../Curvature/Sobolev/Compatibility.lean) and [TestAction](../Curvature/Sobolev/TestAction.lean) give (c). [Inclusion](../Curvature/Sobolev/Inclusion.lean) proves (d). [IntegerOrder](../Curvature/Sobolev/IntegerOrder.lean) and [Gradient](../Curvature/Sobolev/Gradient.lean) give (e). |
 | 166 | [4.30 `sc:fourier:embedding`](../../part01.tex#L5703-L5791) | [Embedding](../Curvature/Sobolev/Embedding.lean) constructs the continuous representative and proves its uniqueness, decay and supremum estimate. [EmbeddingDerivative](../Curvature/Sobolev/EmbeddingDerivative.lean) and [RealEmbedding](../Curvature/Sobolev/RealEmbedding.lean) prove the derivative statements of (b). [Interpolation](../Curvature/Sobolev/Interpolation.lean) gives `Hs.interpolation` and `Hs.real_interpolation` for (c). |
 | 167 | [4.43 `st:fd004-1:real-sobolev`](../../part01.tex#L6875-L6915) | [RealInteger](../Curvature/Sobolev/RealInteger.lean) proves `Hs.mem_real_integer_iff`. [RealSobolev](../Curvature/Sobolev/RealSobolev.lean) proves `Hs.dense_real_compact`, `Hs.real_integer_norm_sq`, `Hs.real_integer_norm_bounds`, `Hs.real_exists_gradient` and `Hs.real_norm_one_sq`. |
+| 193 | [25.1 `st:fm027-1:local-tools`](../../part05.tex#L5864-L5897) | [LocalTools](../Curvature/Sobolev/LocalTools.lean) gives `local_cutoff`, `HasWeakDeriv.closed` and `closed_weak_partials`. The hypotheses use convergence on every compact subset and include local square integrability of the limits. |
+| 195, bounded support | [25.5 `sc:ce-radial:first-order`](../../part05.tex#L6130-L6312) | [HomogeneousConvolution](../Curvature/Sobolev/HomogeneousConvolution.lean) proves the top-order bound in `Curvature.Extension.Radial.homogeneous_top_derivatives`. [Lower](../Curvature/Sobolev/HomogeneousConvolution/Lower.lean) proves `homogeneous_lower_derivatives`. These results apply to complex scalar entries and bounded-support L² data. |
 | 971 | [4.27 `st:fourier:duality`](../../part01.tex#L5471-L5524) | [Duality](../Curvature/Sobolev/Duality.lean) constructs the conjugate-linear isometry onto the complex linear dual by Riesz representation. In the scalar case `Hs.bilinearDuality` is complex linear, and `Hs.bilinearDuality_unique` identifies the unique extension of the test action. |
 
 ## Using the definitions
@@ -140,6 +142,17 @@ in 4.25 and the real data in 4.23 are checked separately.
   `MemSobolev.exists_continuous_two` gives a continuous version with
   pointwise bound $4c_{3,2}$ times the Cartesian norm, independent of the
   real target dimension.
+* **Homogeneous convolution.** For gain one or two the input may vanish
+  only almost everywhere outside a ball. [Local](../Curvature/Sobolev/HomogeneousConvolution/Local.lean)
+  proves local L² convergence and absolute convergence almost everywhere,
+  using [Young's estimate](../Curvature/Extension/Radial/Young.lean).
+  [Multiplier](../Curvature/Sobolev/HomogeneousConvolution/Multiplier.lean)
+  bounds the dyadic series by telescoping the differences of $t/(1+t)$.
+  At gain two the extra cutoff derivative is dominated on every ball
+  by a multiple of $\lVert K(x)\rVert/\lVert x\rVert$.
+  [LowerDerivative](../Curvature/Sobolev/HomogeneousConvolution/LowerDerivative.lean)
+  passes to the limit in local L¹. The weighted shell summation for
+  unbounded support and the array estimates lie outside these modules.
 
 ## Scope limits
 

@@ -1,7 +1,7 @@
 # Formalization handoff
 
-The checked root includes 581 modules and 9,278 audited declarations. The
-ledger records 215 of 2,533 complete labels (8.49%) and seven partial labels.
+The checked root includes 633 modules and 10,539 audited declarations. The
+ledger records 219 of 2,533 complete labels (8.65%) and five partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -13,8 +13,8 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–194 are verified. Next finish the weighted homogeneous
-   convolution and exterior right inverses, then the smooth residual and
+2. Entries 1–195 are verified. The [array convolution](Curvature/Extension/Radial/ArrayConvolution.lean)
+   covers the weighted gain. Next finish entry 196, then the smooth residual and
    the selection at entries 197–198. See [the extension notes](docs/extension.md)
    for the exact norms, shell summation and the abstract selection lemma. The ball operator
    now has a [uniform estimate at every order](Curvature/Extension/Ball.lean),
@@ -40,7 +40,10 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    now uses these same steps.
 5. The [integrating-factor proof](Curvature/Wave/IntegratingFactor.lean)
    uses continuous induction and a single regularization parameter, as in
-   [the revised Part 4](../part04.tex#L440-L490). All three TeX edits passed
+   [the revised Part 4](../part04.tex#L440-L490). The [linear system](Curvature/Calculus/ParameterODE.lean)
+   uses exponential conjugation for the ordered series and rescaling for
+   joint smoothness on the closed slab. Its [Part 7 proof](../part07.tex#L11323-L11374)
+   now cites the Volterra and Neumann arguments. All four TeX edits passed
    `make`, `make check` and `make verify` without changes to the part map or
    the source ranges. Neither main statement changed.
 

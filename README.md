@@ -26,6 +26,8 @@ The formalization identifies the fixed point with a local smooth branch in
 [Theorem 6.16](part02.tex#L952-L1097). It simplifies [Lemma 18.7](part04.tex#L440-L490) by continuous
 induction on a regularized energy bound. It also gives a direct contraction
 calculation for the current in [Corollary 135.9](part20.tex#L2729-L2855).
+The [parameterized ODE proof](part07.tex#L11323-L11374) rescales time
+and uses the Volterra inverse to include both endpoints.
 
 Use Lean `v4.32.1` with [mathlib at the fixed revision](https://github.com/leanprover-community/mathlib4/tree/520045ab14e26149ee970e2e617ca04b09bde5d6). The [follow-up check](review/third-assessment.md#follow-up-check-before-formalization) records the last corrections and [Lemma 1.18](part01.tex#L1452-L1584) gives a sufficient decay condition for the smooth data. Keep the two theorem statements and their hypothesis lists separate.
 

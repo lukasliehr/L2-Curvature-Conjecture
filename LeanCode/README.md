@@ -21,13 +21,37 @@ compilation and `lake build Curvature.Bootstrap.FirstLoss` for a single module.
 Do not update dependencies during ordinary verification.
 
 The check builds [Curvature.lean](Curvature.lean), compares the installed revisions
-with the manifest, and runs Lean's kernel replay tool on the project. In parallel,
+with the manifest, and runs Lean's kernel replay tool on the project. The separate
 [Audit.lean](scripts/Audit.lean) checks every declaration of every imported project
 module by module of origin, including private helpers and generated declarations.
 It rejects project axioms and any transitive axiom outside `propext`,
 `Classical.choice` and `Quot.sound`. This includes the axiom emitted by an
 unfinished proof. Kernel replay uses the same Lean installation and relies on
 the pinned imports.
+
+### Incremental verification
+
+Lake reuses the compiled `.olean` files in `.lake/`. The number of Lake jobs
+includes cached results. During development, run the following command
+to reuse successful kernel replays as well.
+
+```sh
+python3 scripts/check.py --incremental
+```
+
+This still runs the build, pin checks, whole-project transitive axiom audit,
+source coverage check and ledger comparison. The first run without a cache
+performs full replay. Later runs compare hashes of the local project
+`.olean` files, including private and server parts, and Lake's dependency
+hash for each module. This covers source changes and the transitive imports
+recorded in Lake's build trace. Changes to the checker script, manifest,
+toolchain pin or Lake configuration invalidate the cache too.
+
+The pinned `leanchecker` accepts module prefixes. Selecting a changed module
+also replays any modules below its prefix. Import-only modules have no
+declarations to replay. The cache in `.lake/build/curvature-replay.json`
+is local and disposable. Use the default `python3 scripts/check.py` for
+a full replay independent of that cache at milestones and before handoff.
 
 ## Read coverage
 

@@ -1,6 +1,6 @@
 # Fourier analysis and weak derivatives
 
-All declarations below are in `Curvature.Sobolev`. The table follows
+Unless qualified, declarations below are in `Curvature.Sobolev`. The table follows
 [the schedule](../../review/order.tsv). The scope notes distinguish
 the statements checked here from the surrounding material.
 
@@ -11,14 +11,19 @@ the statements checked here from the surrounding material.
 | 47 | [4.8 `st:xb-004:extended-representatives`](../../part01.tex#L4121-L4145) | [Representatives](../Curvature/Sobolev/Representatives.lean) proves `extendedRepresentative` for an arbitrary measurable space, plus `trimCompletion` and `lintegral_completion`. |
 | 49 | [9.11 `sc:operator:neumann`](../../part02.tex#L6244-L6272) | [Operators](../Curvature/Sobolev/Operators.lean) proves `neumann` in the operator ring. The sum through index N converges in operator norm to the two-sided inverse. The estimate uses the upper bound on the identity norm, so includes the zero space. |
 | 131 | [4.16 `st:fourier:background-completion`](../../part01.tex#L4562-L4635) | [Operators](../Curvature/Sobolev/Operators.lean) uses `UniformSpace.Completion.toComplₗᵢ` with `completion_dense` and `completion_inner`. The statements `extension_of_dense_isometry`, `extension_of_dense_submodule` and `extension_to_completion` give existence, uniqueness and equality of operator norms. |
+| 133 | [4.17 `st:fm004-1:coordinate-sobolev`](../../part01.tex#L4637-L4688) | [Grid](../Curvature/Sobolev/Grid.lean) proves the three-marginal estimate. [GridLines](../Curvature/Sobolev/GridLines.lean) proves `Grid.coordinate_sobolev_slab` with the planar initial trace. [CoordinateSobolev](../Curvature/Sobolev/CoordinateSobolev.lean) proves `coordinate_sobolev` on Euclidean space. |
 | 134 | [4.21 `st:fourier:test-separation`](../../part01.tex#L4950-L5001) | [WeakDerivative](../Curvature/Sobolev/WeakDerivative.lean) proves `test_separation_compact` for the Borel measure. [CompletedTests](../Curvature/Sobolev/CompletedTests.lean) proves `test_separation_completion` by extending each compact restriction by zero and applying [the Bochner representative theorem](../Curvature/Measure/Completion.lean). |
+| 135 | [4.29 `st:fm004-1:weighted-interpolation`](../../part01.tex#L5646-L5701) | [Threshold](../Curvature/Sobolev/Threshold.lean) proves `embeddingConstant_lt_top_iff` and `weighted_l1`. [Interpolation](../Curvature/Sobolev/Interpolation.lean) proves `weighted_interpolation` in extended norms and `weighted_interpolation_real` in real norms. |
 | 150 | [4.2 `st:fourier:cutoff-choices`](../../part01.tex#L3542-L3583) | [Cutoff](../Curvature/Sobolev/Cutoff.lean) uses the prescribed `Real.smoothTransition` formula, proves the majorant and normalizes the radius-one mollifier. [ComplexTests](../Curvature/Sobolev/ComplexTests.lean) proves `weakDeriv_iff_complex_tests` and `weakDeriv_embed_iff`. |
+| 155 | [4.35 `sc:fourier:sobolev-three`](../../part01.tex#L6188-L6285) | [ThreeSmooth](../Curvature/Sobolev/ThreeSmooth.lean) proves `sobolev_three_smooth` for (a). [ThreeCutoff](../Curvature/Sobolev/ThreeCutoff.lean) proves `cutoffError_bound` and `cutoffError_tendsto` for (b). [ThreeApproximation](../Curvature/Sobolev/ThreeApproximation.lean) and [Three](../Curvature/Sobolev/Three.lean) give `sobolev_three` and `sobolev_three_approximation` for (c). |
 | 160 | [11.16 `st:fd011-1:schwartz-coordinates`](../../part03.tex#L715-L763) | [SchwartzCoordinates](../Curvature/Sobolev/SchwartzCoordinates.lean) proves `schwartz_coordinates` and `extendedSeminorm_schwartz`. The operator-norm bound sums all ordered coordinate evaluations. The proof counts repeated directions before commuting them. |
 | 161 | [4.22 `st:fourier:foundational-fourier`](../../part01.tex#L5003-L5059) | [Fourier](../Curvature/Sobolev/Fourier.lean) proves `schwartz_integrals`, `schwartz_inverse`, `schwartz_derivative` and `schwartz_plancherel`. Use `MonomialDecay.toSchwartz` for the coordinate formulation. |
 | 162 | [4.23 `sc:fourier:plancherel`](../../part01.tex#L5061-L5227) | [Fourier](../Curvature/Sobolev/Fourier.lean) proves (a) by `plancherel_extension` and `plancherel` on `Lp E 2 volume`. [WeakFourier](../Curvature/Sobolev/WeakFourier.lean) proves (b) and the multiplier criterion for arbitrary lists. [Multinomial](../Curvature/Sobolev/Multinomial.lean) and [IntegerOrder](../Curvature/Sobolev/IntegerOrder.lean) prove the exact identities of (c). [RealInteger](../Curvature/Sobolev/RealInteger.lean) transfers them to real input. |
 | 163 | [4.24 `st:fourier:integral-plancherel`](../../part01.tex#L5229-L5286) | [IntegralPlancherel](../Curvature/Sobolev/IntegralPlancherel.lean) proves `integral_plancherel` for a single representative in both spaces. [Fourier](../Curvature/Sobolev/Fourier.lean) supplies absolute convergence at every frequency, continuity, invariance under a.e. equality and the uniform bound with constant one. |
 | 164 | [4.25 `st:fourier:Hs-def`](../../part01.tex#L5291-L5393) | [Hs](../Curvature/Sobolev/Hs.lean) constructs the complex Hilbert space, its dense Schwartz embedding and its weighted integrals. [Inclusion](../Curvature/Sobolev/Inclusion.lean) constructs the inclusions and physical realization. [TestAction](../Curvature/Sobolev/TestAction.lean) proves compact smooth frequency density, absolute integrability of the bilinear action and its formula. [Conjugation](../Curvature/Sobolev/Conjugation.lean) and [RealSpace](../Curvature/Sobolev/RealSpace.lean) construct the closed real Hilbert subspace and identify all real physical classes. |
 | 165 | [4.26 `sc:fourier:hilbert-spaces`](../../part01.tex#L5395-L5469) | [TestAction](../Curvature/Sobolev/TestAction.lean) and [Hs](../Curvature/Sobolev/Hs.lean) give (a). [SchwartzDensity](../Curvature/Sobolev/SchwartzDensity.lean) gives (b). [Seminorm](../Curvature/Sobolev/Seminorm.lean), [Compatibility](../Curvature/Sobolev/Compatibility.lean) and [TestAction](../Curvature/Sobolev/TestAction.lean) give (c). [Inclusion](../Curvature/Sobolev/Inclusion.lean) proves (d). [IntegerOrder](../Curvature/Sobolev/IntegerOrder.lean) and [Gradient](../Curvature/Sobolev/Gradient.lean) give (e). |
+| 166 | [4.30 `sc:fourier:embedding`](../../part01.tex#L5703-L5791) | [Embedding](../Curvature/Sobolev/Embedding.lean) constructs the continuous representative and proves its uniqueness, decay and supremum estimate. [EmbeddingDerivative](../Curvature/Sobolev/EmbeddingDerivative.lean) and [RealEmbedding](../Curvature/Sobolev/RealEmbedding.lean) prove the derivative statements of (b). [Interpolation](../Curvature/Sobolev/Interpolation.lean) gives `Hs.interpolation` and `Hs.real_interpolation` for (c). |
+| 167 | [4.43 `st:fd004-1:real-sobolev`](../../part01.tex#L6875-L6915) | [RealInteger](../Curvature/Sobolev/RealInteger.lean) proves `Hs.mem_real_integer_iff`. [RealSobolev](../Curvature/Sobolev/RealSobolev.lean) proves `Hs.dense_real_compact`, `Hs.real_integer_norm_sq`, `Hs.real_integer_norm_bounds`, `Hs.real_exists_gradient` and `Hs.real_norm_one_sq`. |
 | 971 | [4.27 `st:fourier:duality`](../../part01.tex#L5471-L5524) | [Duality](../Curvature/Sobolev/Duality.lean) constructs the conjugate-linear isometry onto the complex linear dual by Riesz representation. In the scalar case `Hs.bilinearDuality` is complex linear, and `Hs.bilinearDuality_unique` identifies the unique extension of the test action. |
 
 ## Using the definitions
@@ -105,10 +110,40 @@ in 4.25 and the real data in 4.23 are checked separately.
   `decaySup_bdd` justifies the real suprema in the bound.
   `Hs.action_separates` proves injectivity. `Hs.negative_duality_ofSchwartz`
   recovers the physical product integral with no conjugation.
+* **Fourier embedding.** `embeddingConstant d σ` uses the full extended
+  integral of the inverse weight squared. In positive dimension
+  `critical_weight_not_memLp` compares the radial tail at $σ=d/2$ with
+  $1/r$. Monotonicity then rules out every smaller exponent.
+  `Hs.representative` and `Hs.realRepresentative` use the inverse integral
+  on the same frequency class. Their $C^k$ theorems assume $s>k+d/2$.
+  At each multi-index of degree at most $k$, `Hs.partial_bound` and
+  `Hs.real_partial_bound` retain the constants at both $s-|α|$ and $s-k$.
+  Interpolation handles zero fields and both endpoints separately.
+* **Three-dimensional estimates.** The slab version of 4.17 uses
+  derivatives within the closed slab and requires one compact set
+  containing every spatial support. The whole-space result uses the
+  ordered axes of `Domain 3` via `Grid.volume_space`. For 4.35 the
+  scalar fourth-power argument gives $S_3=4/\sqrt3$. The closed annulus
+  has volume $28πR^3/3$. The cutoff constant uses the actual essential
+  supremum of the unscaled gradient. Under either size hypothesis,
+  [the weak product rule](../Curvature/Measure/Mollifier/Product.lean)
+  and [compact H¹ approximation](../Curvature/Measure/Mollifier/H1.lean)
+  provide one sequence with gradients converging in $L^2$. A subsequence
+  of the smoothing errors converges almost everywhere. Fatou's lemma
+  applied first to the fields and then to differences with a fixed
+  approximant gives both the sharp stated factor and convergence in $L^6$.
+* **Cartesian derivatives.** In [WeightedEmbedding](../Curvature/Sobolev/WeightedEmbedding.lean)
+  the namespace is `Curvature.Weighted`. For any nonnegative integer $m$,
+  `MemSobolev.exists_realSpace` constructs the Fourier class of a whole-space
+  Cartesian Sobolev field and bounds its squared norm between the Cartesian
+  square sum and $4^m$ times that sum. At order two
+  `MemSobolev.exists_continuous_two` gives a continuous version with
+  pointwise bound $4c_{3,2}$ times the Cartesian norm, independent of the
+  real target dimension.
 
 ## Scope limits
 
-The table covers the named units only. Other background remarks in §4,
-the subsequent embeddings, product and trace estimates, the weighted
-spaces of §5 and all downstream geometric callers need their own checks.
-No open statement in those parts is used as an assumed lemma here.
+The table covers the named units only. Product and trace estimates, the
+remaining weighted-space results of §5 and geometric callers require
+separate checks. No open statement in those parts is used as an assumed
+lemma here.

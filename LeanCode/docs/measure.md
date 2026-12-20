@@ -117,3 +117,64 @@ orthogonal plane. `Curvature.Angular.tangentIncl` supplies the metric for
 the [inverse](../Curvature/Angular/Arc/Inverse.lean) and
 [chord](../Curvature/Angular/Arc/Chords.lean) estimates. The sign of a
 chosen frame plays no role in the Gram determinant.
+
+## Euclidean changes of variables
+
+| TeX label | Lean module and entry points |
+| --- | --- |
+| `st:xb-004:affine-volume` | [Affine](../Curvature/Measure/Affine.lean) provides `affine_pushforward`, `affine_lintegral` and `affine_integrable`. The pushforward factor is the reciprocal absolute determinant. |
+| `st:xb-004:completed-products` | [CompletedProducts](../Curvature/Measure/CompletedProducts.lean) provides `measurable_completed_product`, `measurePreserving_completed_product` and `completed_product_representative`. Only the stated inclusion of σ-algebras is used. |
+| `st:fm011-1:polar` | [PolarIntegral](../Curvature/Measure/PolarIntegral.lean) provides `measurePreserving_polar_three`, `lintegral_polar_three`, `integral_polar_three` and `polar_preimage_null` with `Angular.σ` of total mass `4π`. |
+| `st:xb-012:affine-volume` | [Dilation](../Curvature/Measure/Dilation.lean) provides `dilation_image`, `dilation_map_restrict`, `dilation_lintegral` and `dilation_integral`, each also with suffix `_completion`. `scaled_null` transports null sets both ways. |
+| `st:xb-059:completion-integrals` | [NormalizedData](../Curvature/Measure/NormalizedData.lean) provides `completion_integrals` for arbitrary original measures. |
+| `st:fd059-1:background` | [NormalizedData](../Curvature/Measure/NormalizedData.lean) provides `NormalizedData.compactness`, `volume_properties`, `null_filter` and `continuous_eq_of_ae_eq` in the same namespace. |
+| `st:xb-067:length-triangle` | [LengthTriangle](../Curvature/Measure/LengthTriangle.lean) provides `length_triangle` and `length_norm_formula` through the endpoint at infinity. `eLpNorm_tsum_le_tsum` bounds an a.e. convergent series by the sum of its extended norms. |
+
+For the collar estimate in `sc:extension:all-orders`,
+[PolarCollar](../Curvature/Measure/PolarCollar.lean) gives
+`Extension.Ball.collar_lintegral_le` with factor `4 / B` for the
+reflected exterior region, and `Extension.Ball.unit_sphere_null`.
+These two facts supply the geometric integration step in Theorem 24.7.
+
+## Parameter integrals and Sobolev approximation
+
+[ParameterDerivatives](../Curvature/Measure/ParameterDerivatives.lean)
+proves `st:fe004-1:parameter-derivatives` as `Fourier.parameter_derivatives`.
+Each multi-index has its own integrable majorant. The proof first obtains
+line derivatives, assembles their continuous differential and then
+iterates, including order zero.
+
+[Mollifier](../Curvature/Measure/Mollifier.lean) collects
+`sc:fourier:density`. Within `Curvature.Sobolev` the entry points are
+
+| Item | Statements |
+| --- | --- |
+| (a), (b) | `exists_test_approximation` and `tendsto_translate`, each also with suffix `_completion`. |
+| (c) | `Mollifier.contDiff_convolve`, `directional_convolve`, `convolve_support`, `tendsto_convolve` and `tendsto_convolve_completion` in the same namespace. Support uses the essential support of the input class. |
+| (d) | `Mollifier.weak_derivative_interior` states the strict distance condition using extended distance so that the empty complement is allowed. `Mollifier.weak_derivative` handles every finite list of directions. |
+| (e) | `HasWeakDeriv.mul_cutoff` and `HasWeakGradient.mul_cutoff` require smoothness of the scalar coefficient only in the open domain. |
+| (f) | `Mollifier.tendsto_integral_convolve` gives convergence of the local norm integral on any compact set. |
+
+[H1](../Curvature/Measure/Mollifier/H1.lean) uses one radius for both
+the field and its Euclidean gradient array in
+`Sobolev.exists_compact_H1_approximation`.
+[BallsDensity](../Curvature/Measure/BallsDensity.lean) proves
+`st:fourier:balls-density` as `Sobolev.HasWeakDeriv.integral_eq_zero` and
+`Sobolev.balls_density`. The latter constructs a single sequence of smooth
+functions for the sum over all multi-indices through order `k`. It mollifies
+the zero extensions and evaluates at contracted points. The resulting
+kernel has closed support inside the original open ball at each point
+where the derivative identity is used. This order of operations needs no
+boundary values. `Sobolev.hasWeakPartial_of_contDiffOn` identifies the
+classical partials of each approximant with its weak derivatives.
+
+## Euclidean comparison of length distances
+
+[EuclideanComparison](../Curvature/Geometry/EuclideanComparison.lean)
+proves `st:fm132-1:metric-comparison` as
+`IsRiemannian.metric_comparison`. The lower bound is proved first for
+each closed path piece and then for every finite admissible subdivision.
+The upper bound uses a straight segment. The completeness conclusion
+specifies the uniform structure of the metric defined by the path
+infimum, while convergence in the atlas topology follows from the
+existing metric topology identity.

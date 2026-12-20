@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import csv
+import hashlib
 import io
 import json
 import os
@@ -14,6 +15,7 @@ PIN = "520045ab14e26149ee970e2e617ca04b09bde5d6"
 TOOLCHAIN = "leanprover/lean4:v4.32.1"
 LEDGER = ROOT / "ledger.tsv"
 REPORT = ROOT / "verified.tsv"
+REPLAY_CACHE = ROOT / ".lake/build/curvature-replay.json"
 
 
 def require(condition, message):
@@ -64,6 +66,55 @@ def audit():
             print(line)
     require("Curvature" in modules and declarations, "No project declarations found")
     return modules, declarations
+
+
+def replay_inputs(modules):
+    """Include actual olean parts and Lake's source and transitive import fingerprint."""
+    base = ROOT / ".lake/build/lib/lean"
+    seed = hashlib.sha256()
+    for path in ("lean-toolchain", "lakefile.toml", "lake-manifest.json", "scripts/check.py"):
+        seed.update((ROOT / path).read_bytes())
+    keys = {}
+    for mod in modules:
+        stem = base.joinpath(*mod.split("."))
+        digest = seed.copy()
+        trace = json.loads(stem.with_suffix(".trace").read_text())
+        digest.update(trace["depHash"].encode())
+        for suffix in (".olean", ".olean.server", ".olean.private"):
+            part = stem.with_suffix(suffix)
+            if suffix == ".olean" or part.exists():
+                digest.update(suffix.encode())
+                digest.update(hashlib.sha256(part.read_bytes()).digest())
+        keys[mod] = digest.hexdigest()
+    return keys
+
+
+def replay_targets(keys, decls):
+    """Every prefix passed to leanchecker also checks its submodules."""
+    try:
+        old = json.loads(REPLAY_CACHE.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return ["Curvature"]
+    if not isinstance(old, dict):
+        return ["Curvature"]
+    # An import-only umbrella contains no kernel declarations to replay.
+    nonempty = {d["module"] for d in decls.values()}
+    changed = {m for m in nonempty if old.get(m) != keys[m]}
+    return sorted(m for m in changed
+                  if not any(m.startswith(parent + ".") for parent in changed))
+
+
+def replay(modules, decls, incremental):
+    before = replay_inputs(modules)
+    targets = replay_targets(before, decls) if incremental else ["Curvature"]
+    if targets:
+        subprocess.run(["lake", "env", "leanchecker", *targets], cwd=ROOT, check=True,
+                       env={**os.environ, "LEAN_NUM_THREADS": os.environ.get("LEAN_NUM_THREADS", "5")})
+    require(before == replay_inputs(modules), "Project artifacts changed during replay. Run again.")
+    tmp = REPLAY_CACHE.with_suffix(f".{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(before, sort_keys=True))
+    tmp.replace(REPLAY_CACHE)
+    return sum(any(m == t or m.startswith(t + ".") for t in targets) for m in modules)
 
 
 def links(name, decls, anchors):
@@ -129,6 +180,8 @@ def main():
     parser.add_argument("--record", action="store_true", help="regenerate verified.tsv")
     parser.add_argument("--imports-only", action="store_true",
                         help="while drafting, allow extra sources outside the import graph")
+    parser.add_argument("--incremental", action="store_true",
+                        help="reuse successful kernel replays for unchanged local build artifacts")
     parser.add_argument("--summary", action="store_true", help="show ledger counts without checking")
     args = parser.parse_args()
     if args.summary:
@@ -136,16 +189,14 @@ def main():
         return
     subprocess.run(["lake", "build", "Curvature"], check=True, cwd=ROOT)
     check_pins()
-    with subprocess.Popen(["lake", "env", "leanchecker", "Curvature"], cwd=ROOT,
-                          env={**os.environ, "LEAN_NUM_THREADS": os.environ.get("LEAN_NUM_THREADS", "5")}) as replay:
-        modules, decls = audit()
-        require(replay.wait() == 0, "Lean kernel replay failed")
+    modules, decls = audit()
     sources = {"Curvature"} | {".".join(p.relative_to(ROOT).with_suffix("").parts)
                               for p in (ROOT / "Curvature").rglob("*.lean")}
     require(not (modules - sources), f"Missing sources for {modules - sources}")
     if not args.imports_only:
         require(modules == sources, f"Outside Curvature.lean imports: {sources - modules}")
-    print(f"Replayed {len(modules)} modules and audited {len(decls)} declarations")
+    count = replay(modules, decls, args.incremental)
+    print(f"Replayed {count}/{len(modules)} modules and audited {len(decls)} declarations")
     check_ledger(decls, args.record)
     details = ROOT / ".lake/build/curvature-audit.json"
     details.write_text(json.dumps(decls, ensure_ascii=False, sort_keys=True), encoding="utf-8")

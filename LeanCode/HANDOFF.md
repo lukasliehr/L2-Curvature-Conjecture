@@ -1,7 +1,7 @@
 # Formalization handoff
 
-The checked root includes 487 modules and 7,559 audited declarations. The
-ledger records 193 of 2,533 complete labels (7.62%) and two partial labels.
+The checked root includes 518 modules and 8,132 audited declarations. The
+ledger records 207 of 2,533 complete labels (8.17%) and six partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -12,8 +12,11 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    [ledger.tsv](ledger.tsv) together with `python3 ../review/review.py unit LABEL`
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
+   Use `--incremental` during development to reuse unchanged kernel checks.
 2. Entries 1–169 are verified. Next prove the weighted product estimates,
-   the complete ball extension estimates and the exterior right inverses.
+   the constraint spaces and the exterior right inverses. The ball operator
+   now has a [uniform estimate at every order](Curvature/Extension/Ball.lean),
+   and the [free seed](Curvature/Extension/Classical/Free.lean) is verified.
    The 122–204 milestone ends at the smooth vacuum extension in Part 8.
    The graph closure and smoothness arguments require the same operator
    at every order. The Fourier foundation is described in

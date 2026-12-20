@@ -22,7 +22,14 @@ def require(condition, message):
 
 
 def output(*args):
-    return subprocess.check_output(args, text=True, cwd=ROOT)
+    result = subprocess.run(args, text=True, cwd=ROOT, stdout=subprocess.PIPE)
+    if result.returncode:
+        # Keep actual Lean diagnostics even when the audit emits a large declaration list.
+        for line in result.stdout.splitlines():
+            if not line.startswith(("module\t", "decl\t")):
+                print(line)
+        result.check_returncode()
+    return result.stdout
 
 
 def rows(path):
@@ -59,16 +66,20 @@ def audit():
     return modules, declarations
 
 
-def transitive(name, decls):
-    pending, seen = [name], set()
+def links(name, decls, anchors):
+    """Stop at the next ledger entry on each path through unlabelled helpers."""
+    pending, seen, found = [name], set(), set()
     while pending:
         n = pending.pop()
         if n in seen:
             continue
         seen.add(n)
         require(n in decls, f"Missing project dependency {n}")
-        pending.extend(decls[n]["dependencies"])
-    return sorted(n for n in seen if n != name and n.startswith("Curvature."))
+        if n != name and n in anchors:
+            found.add(n)
+        else:
+            pending.extend(decls[n]["dependencies"])
+    return sorted(found)
 
 
 def summary(ledger):
@@ -87,9 +98,10 @@ def check_ledger(decls, record):
     require([(r["order"], r["label"]) for r in ledger] ==
             [(r["order"], r["label"]) for r in schedule],
             "Ledger must contain each scheduled label exactly once in order")
+    anchors = {name for row in ledger for name in row["declarations"].split()}
     report = io.StringIO()
     write = csv.writer(report, delimiter="\t", lineterminator="\n").writerow
-    write(["order", "label", "module", "declaration", "transitive_axioms", "project_dependencies"])
+    write(["order", "label", "module", "declaration", "transitive_axioms", "linked_declarations"])
     for entry, tex in zip(ledger, schedule):
         label = entry["label"]
         status = entry["status"]
@@ -101,7 +113,7 @@ def check_ledger(decls, record):
             require(name in decls, f"{label}: {name} is missing from the built project")
             decl = decls[name]
             write([entry["order"], label, decl["module"], name,
-                   " ".join(decl["axioms"]) or "-", " ".join(transitive(name, decls)) or "-"])
+                   " ".join(decl["axioms"]) or "-", " ".join(links(name, decls, anchors)) or "-"])
         if status == "verified" and tex["kind"] not in ("definition", "remark"):
             require(any(decls[n]["theorem"] for n in names), f"{label}: missing theorem")
     if record:
@@ -135,6 +147,8 @@ def main():
         require(modules == sources, f"Outside Curvature.lean imports: {sources - modules}")
     print(f"Replayed {len(modules)} modules and audited {len(decls)} declarations")
     check_ledger(decls, args.record)
+    details = ROOT / ".lake/build/curvature-audit.json"
+    details.write_text(json.dumps(decls, ensure_ascii=False, sort_keys=True), encoding="utf-8")
 
 
 if __name__ == "__main__":

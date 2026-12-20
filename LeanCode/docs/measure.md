@@ -44,20 +44,35 @@ zero, even if `ν` is infinite. An initial atom must be supplied separately.
 An a.e. identity for the product gives a section identity for almost every
 time. Applying it at a designated time requires additional evidence.
 
-For [Section 30](../../part06.tex#L4768), the intended local chart measure
-is `((volume.restrict A).withDensity (fun y ↦ ENNReal.ofReal (w y))).map X`
-for a Borel parameter set `A`, an ambient extension of the chart `X`, and
-the chart weight `w = √|det G|`. Equivalently, on the subtype use
-`volume.comap Subtype.val` before applying the density. A positive a.e.
-measurable weight gives the same null sets by
+[ChartDensity](../Curvature/Measure/ChartDensity.lean) implements Lemma 19.22
+and Proposition 30.9. For a parametrization `X` on a Borel set `A`,
+`DensityChart.localMeasure` first uses `volume.comap Subtype.val` on
+the subtype `A`, applies the weight via `withDensity`, and pushes forward
+by the restricted map. [Gluing](../Curvature/Measure/ChartDensity/Glue.lean)
+uses a countable subcover and assigns each point to the first chart
+containing it. Agreement on overlaps recovers all original chart values.
+
+For `hg : SmoothMetric I g` the geometric measure is `hg.volumeMeasure b`,
+where `b` is an orthonormal basis of the Euclidean model, for example
+`EuclideanSpace.basisFun (Fin d) ℝ`. The weight is `√|det G|`.
+The [basis independence theorem](../Curvature/Measure/ChartDensity/Euclidean.lean)
+also verifies the exact normalization for a Euclidean metric. A
+`MetricCoordinates I M` chart may be C¹. Its `paramD` acts on the entire
+model vector space at every valid coordinate, including a face. Use
+`hg.volumeMeasure_restrict b X` for the chart measure, and
+`hg.lintegral_volumeMeasure_cover b` for a countable covering.
+For a smooth embedding use [the pullback](../Curvature/Measure/ChartDensity/Embedding.lean)
+in both tensor slots. Nondegeneracy of this restriction is separate
+for an indefinite metric. A positive ambient metric gives it automatically.
+
+A positive a.e. measurable weight gives the same null sets by
 `withDensity_absolutelyContinuous` and `withDensity_absolutelyContinuous'`.
 This comparison applies to arbitrary subsets of null sets. In a transported
 face chart the weight for `ν_t` is the section area density, and `ν_L` has the
 additional lapse factor. Both measures charge each individual time face
 with zero mass. A value of an ambient a.e. class along a fixed null
 hypersurface cannot be inferred by restricting its representative.
-The general chart gluing, coarea identities, and face trace theorems are
-still open.
+The general coarea identities and face trace theorems are still open.
 
 ## Spherical surface measure
 

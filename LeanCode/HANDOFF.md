@@ -1,7 +1,7 @@
 # Formalization handoff
 
-The checked root includes 161 modules and 2,811 audited declarations. The
-ledger records 69 of 2,533 complete labels (2.72%) and 13 partial labels.
+The checked root includes 248 modules and 4,146 audited declarations. The
+ledger records 108 of 2,533 complete labels (4.26%) and eight partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -10,13 +10,14 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
 1. Run `git status --short`, `python3 scripts/check.py --summary` and
    `python3 scripts/check.py`. Use the first non-verified line of
    [ledger.tsv](ledger.tsv) together with `python3 ../review/review.py unit LABEL`
-   and `refs LABEL`.
-2. Entries 1–49 are verified. The next group is 50–56 on coordinate
-   differentials, brackets, mixed tensor operations and chart measures.
-   Use [the existing chart and fibre proofs](docs/geometry.md),
-   [measure conventions](docs/measure.md), [array calculations](docs/arrays.md)
-   and [Sobolev realizations](docs/sobolev.md). Entry 52 is checked. The
-   47–121 milestone ends at the maximal-slice div–curl bound.
+   and `refs LABEL`. The report lists transitive axioms and the edges between
+   mapped declarations. The generated full graph is local to the build.
+2. Entries 1–88 are verified. Next finish the explicit coordinate and curve
+   statements of the Levi-Civita theorem and the extension to mixed tensors
+   at entries 89–93. Use [the existing chart and fibre proofs](docs/geometry.md),
+   [mixed tensor operations](docs/tensors.md), [Riemannian distance](docs/distance.md)
+   and [volume measures](docs/measure.md). The current milestone ends at
+   entry 121, the maximal-slice div–curl bound.
 3. [Finite propagation](Curvature/Wave/FinitePropagation.lean) instantiates the
    local uniqueness arguments with [the proved cone estimate](Curvature/Wave/ConeEstimate.lean).
    The speed test and the example from spatial operator norms stand separately.
@@ -25,9 +26,10 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    simplification was carried into [Part 4](../part04.tex#L440-L490).
    The PDF, indexes, checksums and byte-for-byte rebuild passed with unchanged
    page and source ranges.
-4. The ledger contains additional geometry and Fourier results, including
-   the negative-order dual pairing, proved while testing shared definitions.
-   Consult the remaining obligations on each partial row before using it.
+4. The ledger contains additional [Fourier results](docs/sobolev.md) and
+   geometry results proved while testing shared definitions. The
+   [finite-array conventions](docs/arrays.md) specify the frame signs.
+   Consult each partial row before using the corresponding TeX unit.
 
 ## Shared conventions
 

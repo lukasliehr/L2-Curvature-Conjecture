@@ -44,9 +44,11 @@ definition and a long theorem have equal weight, so this is not a time estimate.
   the checked declarations cover the mathematical unit. This includes definitions
   and background remarks. The check cannot establish correspondence to TeX.
 * [verified.tsv](verified.tsv) is generated. It records each mapped declaration's
-  actual module, transitive axiom set and public project dependencies found by
-  following both types and proof terms through private helpers. A dash denotes
-  an empty list. For the separate TeX dependency graph use
+  actual module and transitive axiom set. The last column follows types and
+  bodies through unlabelled helpers to the next mapped declarations on each
+  path. A dash denotes an empty list. Full direct edges, including internal
+  and generated declarations, are written locally to
+  `.lake/build/curvature-audit.json`. For the separate TeX dependency graph use
   `python3 ../review/review.py refs LABEL`.
 * Add a module to the import graph, update the corresponding ledger rows with
   space-separated qualified names, and run `python3 scripts/check.py --record`.

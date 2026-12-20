@@ -1,8 +1,8 @@
 # Fourier analysis and weak derivatives
 
 All declarations below are in `Curvature.Sobolev`. The table follows
-[the schedule](../../review/order.tsv). Entries marked **partial** have
-specific unresolved mathematical assertions listed below.
+[the schedule](../../review/order.tsv). The scope notes distinguish
+the statements checked here from the surrounding material.
 
 | Order | TeX unit | Lean modules and scope |
 |---|---|---|
@@ -15,10 +15,11 @@ specific unresolved mathematical assertions listed below.
 | 150 | [4.2 `st:fourier:cutoff-choices`](../../part01.tex#L3542-L3583) | [Cutoff](../Curvature/Sobolev/Cutoff.lean) uses the prescribed `Real.smoothTransition` formula, proves the majorant and normalizes the radius-one mollifier. [ComplexTests](../Curvature/Sobolev/ComplexTests.lean) proves `weakDeriv_iff_complex_tests` and `weakDeriv_embed_iff`. |
 | 160 | [11.16 `st:fd011-1:schwartz-coordinates`](../../part03.tex#L715-L763) | [SchwartzCoordinates](../Curvature/Sobolev/SchwartzCoordinates.lean) proves `schwartz_coordinates` and `extendedSeminorm_schwartz`. The operator-norm bound sums all ordered coordinate evaluations. The proof counts repeated directions before commuting them. |
 | 161 | [4.22 `st:fourier:foundational-fourier`](../../part01.tex#L5003-L5059) | [Fourier](../Curvature/Sobolev/Fourier.lean) proves `schwartz_integrals`, `schwartz_inverse`, `schwartz_derivative` and `schwartz_plancherel`. Use `MonomialDecay.toSchwartz` for the coordinate formulation. |
-| 162 | [4.23 `sc:fourier:plancherel`](../../part01.tex#L5061-L5227) | **Partial.** [Fourier](../Curvature/Sobolev/Fourier.lean) proves (a) by `plancherel_extension` and `plancherel` on `Lp E 2 volume`. |
+| 162 | [4.23 `sc:fourier:plancherel`](../../part01.tex#L5061-L5227) | [Fourier](../Curvature/Sobolev/Fourier.lean) proves (a) by `plancherel_extension` and `plancherel` on `Lp E 2 volume`. [WeakFourier](../Curvature/Sobolev/WeakFourier.lean) proves (b) and the multiplier criterion for arbitrary lists. [Multinomial](../Curvature/Sobolev/Multinomial.lean) and [IntegerOrder](../Curvature/Sobolev/IntegerOrder.lean) prove the exact identities of (c). [RealInteger](../Curvature/Sobolev/RealInteger.lean) transfers them to real input. |
 | 163 | [4.24 `st:fourier:integral-plancherel`](../../part01.tex#L5229-L5286) | [IntegralPlancherel](../Curvature/Sobolev/IntegralPlancherel.lean) proves `integral_plancherel` for a single representative in both spaces. [Fourier](../Curvature/Sobolev/Fourier.lean) supplies absolute convergence at every frequency, continuity, invariance under a.e. equality and the uniform bound with constant one. |
 | 164 | [4.25 `st:fourier:Hs-def`](../../part01.tex#L5291-L5393) | [Hs](../Curvature/Sobolev/Hs.lean) constructs the complex Hilbert space, its dense Schwartz embedding and its weighted integrals. [Inclusion](../Curvature/Sobolev/Inclusion.lean) constructs the inclusions and physical realization. [TestAction](../Curvature/Sobolev/TestAction.lean) proves compact smooth frequency density, absolute integrability of the bilinear action and its formula. [Conjugation](../Curvature/Sobolev/Conjugation.lean) and [RealSpace](../Curvature/Sobolev/RealSpace.lean) construct the closed real Hilbert subspace and identify all real physical classes. |
-| 165 | [4.26 `sc:fourier:hilbert-spaces`](../../part01.tex#L5395-L5469) | **Partial.** [Inclusion](../Curvature/Sobolev/Inclusion.lean) proves (d) on the complex space and `Hs.mem_range_physical_iff` for all nonnegative orders. [TestAction](../Curvature/Sobolev/TestAction.lean) completes (a) and proves the action estimate and separation in (c). |
+| 165 | [4.26 `sc:fourier:hilbert-spaces`](../../part01.tex#L5395-L5469) | [TestAction](../Curvature/Sobolev/TestAction.lean) and [Hs](../Curvature/Sobolev/Hs.lean) give (a). [SchwartzDensity](../Curvature/Sobolev/SchwartzDensity.lean) gives (b). [Seminorm](../Curvature/Sobolev/Seminorm.lean), [Compatibility](../Curvature/Sobolev/Compatibility.lean) and [TestAction](../Curvature/Sobolev/TestAction.lean) give (c). [Inclusion](../Curvature/Sobolev/Inclusion.lean) proves (d). [IntegerOrder](../Curvature/Sobolev/IntegerOrder.lean) and [Gradient](../Curvature/Sobolev/Gradient.lean) give (e). |
+| 971 | [4.27 `st:fourier:duality`](../../part01.tex#L5471-L5524) | [Duality](../Curvature/Sobolev/Duality.lean) constructs the conjugate-linear isometry onto the complex linear dual by Riesz representation. In the scalar case `Hs.bilinearDuality` is complex linear, and `Hs.bilinearDuality_unique` identifies the unique extension of the test action. |
 
 ## Using the definitions
 
@@ -54,7 +55,6 @@ specific unresolved mathematical assertions listed below.
   `Hs.action` sends the completed space continuously into vector-valued
   tempered distributions with the pointwise topology. Reflection in the
   Schwartz test is essential in `Hs.action_integral` and `Hs.action_norm_le`.
-
 * The real Sobolev space is the closed submodule `Hs.realSpace s d E`.
   Conjugating the Fourier kernel gives `fourier_conjugate`. The real-linear
   isometric involution `Hs.reflectStar` acts by conjugation after reflection.
@@ -63,10 +63,52 @@ specific unresolved mathematical assertions listed below.
   `Hs.dense_ofRealSchwartz`. The equivalence `Hs.mem_realSpace_iff_physical`
   is restricted to nonnegative orders.
 
-## Remaining analysis
+## Exact hypotheses and additional checks
 
-Section 4 still requires the equivalence between weak partials and square-integrable
-Fourier multipliers, including the multinomial identity in 4.23 (b)–(c). Compact
-physical density, the explicit seminorm bound and the integer-order assertions
-of 4.26 remain open. The embeddings and traces elsewhere in §§4–5 require their own proofs.
-These files do not certify downstream callers.
+The domain for 4.23–4.27 is Euclidean, with `Fin d` coordinates. The
+positive-dimension constraint is `[NeZero d]` where needed, in particular
+for the scalar decay integral. Several operator and multiplier formulas
+also hold in dimension zero. A complex target in 4.23–4.27 is a complete
+complex inner-product space, as supplied by finite dimensionality in the
+text. The real-coordinate construction uses `[FiniteDimensional ℝ E]`.
+The space in 4.26 is stated with a complex target. The real realization
+in 4.25 and the real data in 4.23 are checked separately.
+
+* **Plancherel.** `weakDeriv_iff_fourier` starts with two square-integrable
+  classes. `exists_weak_coordinate_iff` requires only the original class
+  and tests finiteness of the multiplier without the constant. Weak
+  equations first extend from compact tests using `truncate_tendsto`,
+  proved in every Schwartz seminorm. The frequency test argument uses
+  local integrability before deducing global square integrability.
+  `exists_real_derivative` projects a complex derivative and uses uniqueness
+  to identify the projected derivative's image with the same class.
+* **Integer weights.** `indices d m` contains exactly the multi-indices
+  of total degree at most `m`. `coefficient_factorial` proves
+  $b_{m,α}=m!/((m-|α|)!α!)$ and `coefficient_sum` gives $(d+1)^m$.
+  `weighted_norm_sq` and `weighted_norm_bounds` work for every chosen
+  family of derivatives through order `m`. The required integrability
+  follows from `hasL2Partials_iff`. At order one `Hs.exists_gradient`
+  constructs the tuple as one square-integrable class and `Hs.norm_one_sq`
+  proves the identity with its full product norm.
+* **The physical boundary order.** [OrderZero](../Curvature/Sobolev/OrderZero.lean)
+  proves `Hs.zeroEquiv` and `Hs.realZeroEquiv`, including surjectivity in
+  the real case. For nonnegative order `Hs.realPhysical_embed` identifies
+  the embedded real class a.e. and `Hs.realPhysical_ofSchwartz` recovers the
+  original real Schwartz input. `Hs.action_physical` identifies the action
+  with integration against the physical field.
+* **The test action at opposite orders.** `Hs.negative_action_bounds`
+  uses a natural number `k` satisfying `s ≤ k`. The factor is
+  $(d+1)^{k/2}c_d$, with exactly
+  $c_d^2=\int(1+\lVert x\rVert)^{-2d}\,dx$. The pinned
+  `integrable_one_add_norm` proves finiteness. This bypasses the
+  intermediate estimate by the area of a sphere in the printed proof.
+  `decaySup_bdd` justifies the real suprema in the bound.
+  `Hs.action_separates` proves injectivity. `Hs.negative_duality_ofSchwartz`
+  recovers the physical product integral with no conjugation.
+
+## Scope limits
+
+The table covers the named units only. Other background remarks in §4,
+the subsequent embeddings, product and trace estimates, the weighted
+spaces of §5 and all downstream geometric callers need their own checks.
+No open statement in those parts is used as an assumed lemma here.

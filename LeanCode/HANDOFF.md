@@ -1,7 +1,7 @@
 # Formalization handoff
 
-The checked root includes 889 modules and 14,256 audited declarations. The
-ledger records 277 of 2,533 complete labels (10.94%) and one partial label.
+The checked root includes 894 modules and 14,325 audited declarations. The
+ledger records 277 of 2,533 complete labels (10.94%) and two partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -13,17 +13,27 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–251 are verified. Next start entry 252,
+2. Entries 1–251 are verified. Next complete entry 252,
    [global estimates in gradient norms](../part02.tex#L3584-L3717).
    Use the [whole-space proof of Lemma 7.17](Curvature/Elliptic/QuotientEnergy/Global.lean),
    its [energy identities](Curvature/Elliptic/QuotientEnergy.lean)
    and the [spatial product rule](Curvature/Elliptic/SpatialLeibniz.lean).
-   At each order first apply `quotient_energy` to the differentiated
-   equation, then derive the sharper estimate from the full product
-   expansion. Keep the energy identity for every coordinate k with
-   positive multiplicity and every energy test. The coefficient norm in
-   the recurrence is the matrix operator norm. Use the sum of L² norms of
-   multi-index derivatives, including order zero, for the Sobolev sizes.
+   [Counting and recurrence](Curvature/Elliptic/GradientEstimates/Count.lean)
+   prove the numerical step with `constant a M (j+1)` representing C_j.
+   The [correction and source estimates](Curvature/Elliptic/GradientEstimates/Flux.lean)
+   bound the finite nonzero Leibniz terms in the matrix operator norm.
+   The [weak equations](Curvature/Elliptic/GradientEstimates/Equation.lean)
+   apply once the indicated multi-index derivatives exist. In `energy_order`
+   use η = α − e_k for each allowed k. The scalar term has one fewer derivative.
+   To finish the induction, use [corrected_h1](Curvature/Elliptic/GradientEstimates/CorrectionH1.lean)
+   for the order-j flux, package the differentiated unknown
+   in the homogeneous energy space using
+   [energy_representative](Curvature/Elliptic/GradientEstimates/Energy.lean), and apply
+   `quotient_energy` to `equation_order` for the extra derivative. Identify
+   the arrays by weak uniqueness. Use the actual operator essential suprema
+   M_j, `energy_order`, `source_bound`, `test_energy` and `recurrence` to
+   deduce the stated sum of L² norms of multi-index derivatives. Include
+   order zero and keep every permissible choice of k in the energy identity.
    The two main theorems are separate later goals.
 
    [Lemma 11.30](../part03.tex#L1736-L1937) is now complete. The [global

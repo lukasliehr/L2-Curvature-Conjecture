@@ -249,3 +249,22 @@ completed ball volumes at every real radius in dimensions two and three.
 [RadialTail](../Curvature/Measure/RadialTail.lean) gives `radial_tail` for
 `st:fm011-1:radial-tail`. The indicator of the closed ray reduces the
 radial density to the inverse square, retaining its exact integral.
+
+## Interior Hessian estimates in progress
+
+[DifferenceQuotient](../Curvature/Elliptic/DifferenceQuotient.lean)
+contains partial results for `st:cz-b:difference-quotient` (Lemma 11.30).
+In `Curvature.Elliptic.DifferenceQuotient`, `smooth_estimate` gives the
+ordered Hessian estimate with the stated constant. The proof completes
+the square pointwise and cancels the integrated residual using two
+integrations by parts. `hessian_limit` transfers this estimate along a
+sequence for which both the gradient and flux divergence converge in L².
+`interior_of_commutator` constructs that sequence from the local weak
+equation assuming L² convergence of the specified flux commutator to zero.
+`constant_commutator` proves that term vanishes identically for constant
+coefficients. `constant_interior` gives both ordered and multi-index H²
+membership on the chosen plateau in this case.
+
+The variable-coefficient commutator convergence and the assembly of
+local estimates by exhaustion remain open. No result here asserts the
+full variable-coefficient regularity lemma.

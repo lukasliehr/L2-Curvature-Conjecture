@@ -28,7 +28,7 @@ Later citations count distinct pairs of labelled arguments. Prose outside those 
 
 ## Part 2 · Energy spaces, operators and geometric identities
 
-[part02.tex](../part02.tex) · [PDF pp. 86–192](../main.pdf#page=86) · 164 arguments · 25 packets · 56 citations to later parts
+[part02.tex](../part02.tex) · [PDF pp. 86–192](../main.pdf#page=86) · 164 arguments · 25 packets · 55 citations to later parts
 
 | Section | TeX heading | PDF page | Packets |
 |---:|:---|---:|:---|

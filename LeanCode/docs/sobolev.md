@@ -33,6 +33,9 @@ the statements checked here from the surrounding material.
 | 220 | [4.39 `sc:fourier:homogeneous-completion`](../../part01.tex#L6494-L6616) | [Core](../Curvature/Sobolev/Homogeneous/Core.lean) constructs the test inner product and its completion. [Extension](../Curvature/Sobolev/Homogeneous/Extension.lean) constructs `Homogeneous.J` and proves uniqueness, the bound, the gradient identity and injectivity. [Range](../Curvature/Sobolev/Homogeneous/Range.lean) identifies its exact image and transports the gradient Hilbert structure to it. |
 | 223 | [4.28 `st:fourier:vector-distributions`](../../part01.tex#L5526-L5644) | [VectorDistribution](../Curvature/Sobolev/VectorDistribution.lean) proves the common distribution realization and closed agreement of the real and complex injections. [Basic](../Curvature/Sobolev/VectorDistribution/Basic.lean) proves the topological vector space assertions and `closed_agreement` for arbitrary continuous maps. |
 | 225 | [4.36 `st:fourier:H1-L6`](../../part01.tex#L6287-L6305) | [Homogeneous](../Curvature/Sobolev/Homogeneous.lean) proves `Homogeneous.h1_l6` and `Homogeneous.h1_l6_of_partials`, with the same $S_3$ and both a.e. identities for the canonical representative. |
+| 226 | [7.9 `st:elliptic:conventions`](../../part02.tex#L2970-L3077) | [Conventions](../Curvature/Elliptic/Conventions.lean) and its submodules fix the ordered arrays, graph norms, distributional equations, completion and Fourier bridges in `Curvature.Elliptic`. |
+| 227 | [7.10 `st:elliptic:H1-L6`](../../part02.tex#L3079-L3092) | [Conventions](../Curvature/Elliptic/Conventions.lean) proves `Curvature.Elliptic.H1.l6` and `H1.six_norm`, including identification with the homogeneous class and its gradient. |
+| 228 | [7.11 `sc:elliptic:X`](../../part02.tex#L3094-L3214) | [Space](../Curvature/Elliptic/Space.lean) gives `Curvature.Elliptic.X.complete`, `approximate_joint`, `completion`, `unique_continuous`, `essential_sup`, `sobolev`, `sup_rpow`, `sup_bound` and `convergence`. |
 | 971 | [4.27 `st:fourier:duality`](../../part01.tex#L5471-L5524) | [Duality](../Curvature/Sobolev/Duality.lean) constructs the conjugate-linear isometry onto the complex linear dual by Riesz representation. In the scalar case `Hs.bilinearDuality` is complex linear, and `Hs.bilinearDuality_unique` identifies the unique extension of the test action. |
 
 ## Using the definitions
@@ -190,6 +193,64 @@ in 4.25 and the real data in 4.23 are checked separately.
   [LowerDerivative](../Curvature/Sobolev/HomogeneousConvolution/LowerDerivative.lean)
   passes to the limit in local L¹. The weighted shell summation for
   unbounded support and the array estimates lie outside these modules.
+
+## Interior and dyadic applications
+
+The [interior Hölder proof](../Curvature/Extension/Classical/Interior/Holder.lean)
+uses the control hypotheses in [Interior.Basic](../Curvature/Extension/Classical/Interior/Basic.lean).
+For each fixed direction tuple, the two weighted bounds give an L⁶
+bound for that derivative on the neighbourhood where its extension
+agrees. The same holds for each of the three derivatives one order
+higher. Morrey's ball estimate at $p=6$ gives a pointwise bound on a
+smaller neighbourhood. The trace projection is smooth on a compact
+convex set of metric values satisfying the given quadratic lower bound.
+Each positive-order chain rule term retains a factor of the small data
+size. A segment estimate for nearby points and two pointwise bounds
+for more distant pairs then give the claimed Hölder size.
+
+The [dyadic application](../Curvature/Extension/Classical/Final/Dyadic.lean)
+starts from `AnnulusBound` for every real scale at least four. It uses
+the exact identity $\sum_{j\ge 3}e_j^2=\delta^2/4$. The scale four
+estimate controls the transition shell with no increase of the constant.
+For exterior derivatives the scale $1+\lVert x\rVert$ is held fixed
+during differentiation, and `inverse_weight_bound` gives the majorant
+with factor $(1+4π^2)c_{3,2}$.
+
+## Elliptic space conventions
+
+In `Curvature.Elliptic`, the target `Form V` has three ordered entries,
+and `Hessian V` is `Form (Form V)`. The identity `weak_hessian_eq`
+identifies the ordered weak Hessian with the weak gradient of the first
+derivative tuple. The first index is the outer derivative. In
+[Equations](../Curvature/Elliptic/Conventions/Equations.lean) the
+coefficient matrix is measured entrywise on the open domain, and local
+integrability is required for every individual product.
+`divergence_identity_iff` checks the signs when the matrix is the identity.
+
+[Spaces](../Curvature/Elliptic/Conventions/Spaces.lean) uses closed
+derivative graphs inside `WithLp 1` products. This gives the prescribed
+sum over derivative orders. Within each order the Hilbert tuple norm
+counts all entries. At order two both mixed entries occur.
+[Integer](../Curvature/Elliptic/Conventions/Integer.lean) checks agreement
+of these sets with the Fourier classes for both scalar fields.
+
+The [density argument](../Curvature/Elliptic/Space/Density.lean) truncates
+the weak field, differentiating the physical cutoff twice. The second
+cutoff derivative has L³ norm equal to the unit-scale norm divided by
+the radius. Mollifying the compact truncations gives one sequence
+converging in both derivative norms and in L⁶.
+[Fourier](../Curvature/Elliptic/Space/Fourier.lean) evaluates the two
+ordered Fourier multipliers. The two radial integrals are $4πR$ and
+$4π/R$. [Pointwise](../Curvature/Elliptic/Space/Pointwise.lean) adds
+a positive tolerance to the two derivative sizes before optimizing the
+radius, so the estimate also covers zero sizes. The
+[representative](../Curvature/Elliptic/Space/Representative.lean) is a
+continuous linear map into $C_0$ with the uniform norm. Its almost
+everywhere agreement with the original L⁶ class follows by extracting a
+subsequence from the same smooth approximants. `X.coreEquiv` identifies
+tests with their image carrying the X norm. `X.completion` supplies
+a linear isometric equivalence from the completion of that image to X,
+agreeing on every test.
 
 ## Scope limits
 

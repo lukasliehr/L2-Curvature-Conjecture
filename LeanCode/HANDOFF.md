@@ -1,7 +1,7 @@
 # Formalization handoff
 
-The checked root includes 833 modules and 13,399 audited declarations. The
-ledger records 256 of 2,533 complete labels (10.11%) and two partial labels.
+The checked root includes 867 modules and 13,932 audited declarations. The
+ledger records 267 of 2,533 complete labels (10.54%) and two partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -13,8 +13,21 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–227 are verified. Continue the elliptic graph space at
-   entry 228 and the interior elliptic estimate at 250. The 205–317 milestone is the uniform harmonic radius.
+2. Entries 1–249 are verified. Next close entry 250,
+   [Lemma 11.30](../part03.tex#L1736-L1937). Start with
+   [the reduction](Curvature/Elliptic/DifferenceQuotient/Interior.lean)
+   and the [constant-coefficient case](Curvature/Elliptic/DifferenceQuotient.lean).
+   The unproved part of Step 1 is the convergence of the divergence
+   commutator on the compact set. Prove the uniform L² estimate from
+   [the kernel majorant](../part03.tex#L1815-L1853), use density and
+   then apply `interior_of_commutator`. For the qualitative statement
+   exhaust the open set and identify weak derivatives on overlaps.
+   [Lemma 7.17](../part02.tex#L3458-L3537) now has its own
+   [whole-space proof](Curvature/Elliptic/QuotientEnergy/Global.lean).
+   Continue at entry 252 with that lemma and the spatial product rule.
+   The 205–317 milestone ends at the uniform harmonic radius.
+   See the [chart conventions](Curvature/Harmonic/Chart.lean) and
+   [restriction lemma](Curvature/Harmonic/Restriction.lean).
    The [single extension](Curvature/Extension/Classical.lean) completes
    milestone 122–204 as `Curvature.Extension.Classical.single_extension`. The [array convolution](Curvature/Extension/Radial/ArrayConvolution.lean)
    covers the weighted gain. The [right inverse](Curvature/Extension/Radial/RightInverse.lean),

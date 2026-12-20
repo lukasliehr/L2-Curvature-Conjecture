@@ -28,6 +28,9 @@ induction on a regularized energy bound. It also gives a direct contraction
 calculation for the current in [Corollary 135.9](part20.tex#L2729-L2855).
 The [parameterized ODE proof](part07.tex#L11323-L11374) rescales time
 and uses the Volterra inverse to include both endpoints.
+[Lemma 7.17](part02.tex#L3458-L3537) obtains the global Hessian by
+translations and weak compactness. This removes its dependence on the
+local regularity lemma.
 [Theorem 42.12](part08.tex#L1173-L1409) is formalized in
 [Classical.lean](LeanCode/Curvature/Extension/Classical.lean).
 Its prerequisites now use a [telescoping multiplier estimate](part05.tex#L6211-L6224),
@@ -99,7 +102,7 @@ python3 review/review.py library st:fe001-1:local
 
 The independent [Weyl check](review/check_weyl.py) compares the traced curvature action, crossed contraction and projected table on all 55 basis pairs by integer arithmetic.
 
-`refs` lists direct inputs and callers. `library` gives candidate source locations from [the library index](review/mathlib.tsv). Check the exact signatures and hypotheses against Lean `v4.32.1` and mathlib `520045ab14e26149ee970e2e617ca04b09bde5d6`. The table gives source locations for 1,733 named references. A generator row points to the source of a generated declaration, such as a multiplicative theorem used to obtain its additive version. The other rows locate named declarations directly. The source link alone cannot establish that the hypotheses hold.
+`refs` lists direct inputs and callers. `library` gives candidate source locations from [the library index](review/mathlib.tsv). Check the exact signatures and hypotheses against Lean `v4.32.1` and mathlib `520045ab14e26149ee970e2e617ca04b09bde5d6`. The table gives source locations for 1,734 named references. A generator row points to the source of a generated declaration, such as a multiplicative theorem used to obtain its additive version. The other rows locate named declarations directly. The source link alone cannot establish that the hypotheses hold.
 
 To isolate a smaller proof, `plan` prints a tab-separated list of the requested arguments and all their recorded prerequisites, each once in dependency order. Use `--after LABEL` to omit an earlier selection and all its prerequisites. Repeat the flag for multiple earlier selections. The first example gives a stand-alone finite counting lemma. The second gives the six finite-array arguments. The last isolates the change of angular variables and the mask estimate after the one-sided sphere bound.
 
@@ -111,7 +114,7 @@ python3 review/review.py plan st:fd136-3:cross-map st:fd136-3:cross-mask --after
 
 The counts refer to explicit TeX citations. Omitting a selection assumes its results are available.
 
-Both packet systems fit 24 KiB of selected text and 96 KiB including the supplied input declarations. These are byte limits. Each excerpt is for reading, with chapter conventions and the proofs of its inputs available separately. To print just the selected text, add `--body-only`. To export the 14,853 direct dependency pairs, run `python3 review/review.py edges > edges.tsv`. The first column is the caller.
+Both packet systems fit 24 KiB of selected text and 96 KiB including the supplied input declarations. These are byte limits. Each excerpt is for reading, with chapter conventions and the proofs of its inputs available separately. To print just the selected text, add `--body-only`. To export the 14,851 direct dependency pairs, run `python3 review/review.py edges > edges.tsv`. The first column is the caller.
 
 ## Build and check
 

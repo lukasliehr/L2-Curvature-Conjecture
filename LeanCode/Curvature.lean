@@ -1,6 +1,5 @@
 import Curvature.Algebra.Estimate
 import Curvature.Algebra.FactorThree
-import Curvature.Analysis.ConvexPrimitive
 import Curvature.Analysis.GlobalInverse
 import Curvature.Analysis.RadialCutoff
 import Curvature.Analysis.Sublevel
@@ -12,8 +11,9 @@ import Curvature.Calculus.ParameterODE
 import Curvature.DivCurl.Assembly
 import Curvature.DivCurl.Notation
 import Curvature.Elliptic.CZBackground
-import Curvature.Elliptic.Space.Density
-import Curvature.Elliptic.SpatialLeibniz
+import Curvature.Elliptic.DifferenceQuotient
+import Curvature.Elliptic.QuotientEnergy.Global
+import Curvature.Elliptic.Space
 import Curvature.Extension.Classical
 import Curvature.Extension.Classical.Residual
 import Curvature.Extension.Radial.ArrayConvolution
@@ -22,10 +22,12 @@ import Curvature.Geometry.AlongMap
 import Curvature.Geometry.Background
 import Curvature.Geometry.ChartInverse
 import Curvature.Geometry.Current
+import Curvature.Geometry.CurvatureScaling
 import Curvature.Geometry.CurvatureTensor
 import Curvature.Geometry.EmbeddedClock
 import Curvature.Geometry.Frames
 import Curvature.Geometry.HalfSpaceInverse
+import Curvature.Geometry.HarmonicBackground
 import Curvature.Geometry.JetScaling
 import Curvature.Geometry.MetricDefinitions
 import Curvature.Geometry.MetricDefinitions.ParallelFamily
@@ -33,6 +35,12 @@ import Curvature.Geometry.ObserverScaling
 import Curvature.Geometry.ObserverSize
 import Curvature.Geometry.RicciCoordinates
 import Curvature.Geometry.ThreeCurvature
+import Curvature.Harmonic.CompactBalls
+import Curvature.Harmonic.Interpolation
+import Curvature.Harmonic.Laplacian
+import Curvature.Harmonic.Restriction
+import Curvature.Harmonic.Spaces
+import Curvature.Harmonic.TensorNorm
 import Curvature.Hilbert.Background
 import Curvature.Hypersurface
 import Curvature.LinearAlgebra.OrderedSpectrum
@@ -40,7 +48,6 @@ import Curvature.Measure.ChartDensity.Slice
 import Curvature.Measure.NormalizedData
 import Curvature.Measure.RadialTail
 import Curvature.Optical.Flow
-import Curvature.Sobolev.Ball
 import Curvature.Sobolev.LocalSmoothness
 import Curvature.Tensor.Derivative
 import Curvature.Wave.FinitePropagation

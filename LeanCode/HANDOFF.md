@@ -1,7 +1,7 @@
 # Formalization handoff
 
-The checked root includes 415 modules and 6,508 audited declarations. The
-ledger records 165 of 2,533 complete labels (6.51%) and two partial labels.
+The checked root includes 458 modules and 7,146 audited declarations. The
+ledger records 183 of 2,533 complete labels (7.22%) and four partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -12,12 +12,15 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    [ledger.tsv](ledger.tsv) together with `python3 ../review/review.py unit LABEL`
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
-2. Entries 1–132 are verified. Next finish coordinate Sobolev facts, weighted
-   graph completions, weak calculus and the chosen extension on the ball.
+2. Entries 1–153 are verified. Next finish density on balls, homogeneous
+   Sobolev estimates, weak calculus and the chosen extension on the ball.
    The 122–204 milestone ends at the smooth vacuum extension in Part 8.
    The graph closure and smoothness arguments require the same operator
    at every order. The Fourier foundation is described in
    [Sobolev notes](docs/sobolev.md) and [the library map](docs/fourier-background.md).
+   The [weighted spaces](docs/weighted.md) use the closed graph of weak
+   derivatives in a finite Hilbert sum. See [Products](Curvature/Calculus/Products.lean)
+   for the partition formula and uniform bounds including order zero.
 3. The [div–curl corollary](Curvature/DivCurl/Assembly.lean) exposes the full
    statement as `Curvature.DivCurl.MaximalVacuum.divcurl_spacetime`. See
    [mixed tensor operations](docs/tensors.md), [geometric jets](docs/geometry.md),

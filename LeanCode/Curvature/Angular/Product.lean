@@ -57,6 +57,13 @@ theorem lpNorm_one_le_two (hX : MemLp X 2 σ) :
   rw [mul_pow, Real.sq_sqrt (by positivity), sq, sq, ← mul_assoc]
   exact (product_integral hX hX).2.2
 
+/-- Squared L² norm as an integral, for real and complex fields alike. -/
+theorem lpNorm_two_sq_eq_integral (hX : MemLp X 2 σ) :
+    lpNorm X 2 σ ^ 2 = ∫ z, ‖X z‖ ^ 2 ∂σ := by
+  rw [lpNorm_eq_integral_norm_rpow_toReal two_ne_zero ENNReal.ofNat_ne_top hX.1]
+  simp only [ENNReal.toReal_ofNat, Real.rpow_two, ← one_div, ← Real.sqrt_eq_rpow]
+  exact Real.sq_sqrt (integral_nonneg fun _ => sq_nonneg _)
+
 /-- Class version. The canonical representatives of the two L² classes are
 strongly measurable, and `ae_pair_congr` handles any change of versions. -/
 theorem product_integral_Lp (X : Lp E 2 σ) (Y : Lp F 2 σ) :

@@ -1,7 +1,7 @@
 # Formalization handoff
 
-The root imports 34 modules including the root and contains 834 audited
-declarations. The ledger records 22 complete labels and 13 partial labels.
+The root imports 88 modules including the root and contains 1,691 audited
+declarations. The ledger records 42 complete labels and 13 partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -10,17 +10,21 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
 1. Run `git status --short` and `python3 scripts/check.py`. Use the first
    non-verified line of [ledger.tsv](ledger.tsv) together with
    `python3 ../review/review.py unit LABEL` and `refs LABEL`.
-2. Entries 1–16 are checked, including the full [factor-three calculation](docs/arrays.md)
-   and the sphere measure and product bounds. In 17–23 use the angular types
-   in `Curvature/Angular/Sphere.lean` and `Forms.lean`. Use `MemLp X 2 σ`,
-   `Tangent X`, `lpNorm X 2 σ` for representatives. Keep the final estimate
-   one-sided. The separation mask is only completed-measurable.
-3. Entry 24 is checked. Entry 25 has the polar map and dimension-one case.
-   Prove the chart density. Entry 26 is checked. Continue with 27–32.
+2. Entries 1–27 are checked, including the full [factor-three calculation](docs/arrays.md),
+   [one-sided sphere inequality](Curvature/Angular/Upper.lean), Euclidean
+   polar density and shortest arcs. Use the actual tangent inclusion in
+   `Curvature/Angular/Arc/Differential.lean` for the sphere differential.
+   Continue with the sphere inverse, chord bounds and area Jacobian at
+   entries 28, 29 and 31. The determinant and frame results at 30 are ready.
+   The [transported mask](Curvature/Angular/CrossMask.lean) at 32 takes the
+   Borel change of variables as a hypothesis as in TeX.
+3. Entry 33 is checked. Next prove the within-interval calculus at 34 and 39
+   and the shrinking cone argument through 46. Entries 35 and 38 are checked.
+   [Sobolev notes](docs/sobolev.md) and [measure notes](docs/measure.md)
+   describe the class and integration conventions.
 4. See [geometry notes](docs/geometry.md) for what the local calculations
-   supply and what still needs to be proved globally. The weak derivative,
-   Fourier and completion tests are under `Curvature/Sobolev/`. Check the
-   partial rows of the ledger before relying on any of them.
+   supply and what still needs to be proved globally. Check partial rows
+   before relying on them.
 
 ## Shared conventions
 

@@ -1,0 +1,70 @@
+# Measures and representatives
+
+The measure is an explicit `Measure X` at each use. Keep coordinates, geometric
+volume, and measures on a face as separate arguments. The declarations below
+are in the `Curvature` namespace. The ledger records the correspondence to TeX.
+
+## Representatives
+
+[Part 1, Section 3](../../part01.tex#L3268) distinguishes an a.e. class from
+a value at a point. Use `MemLp f p μ` to record a.e. strong measurability and
+finiteness of `eLpNorm f p μ`. Use `hf.toLp f` to form the class and
+`Lp.norm_toLp` to compute its real norm. The representative of a class
+agrees with the given function almost everywhere. Any assertion about a
+particular point, including a cap, needs its own representative or trace.
+
+* [Holder](../Curvature/Measure/Holder.lean) proves Lemma 7.2. The hypothesis
+  `p⁻¹ + q⁻¹ = r⁻¹` uses `ℝ≥0∞`, so both infinite exponents are allowed.
+  The dominated estimate first bounds the extended seminorm. The product
+  of finite norms gives the finite upper bound needed by `ENNReal.toReal_mono`.
+* [Representative](../Curvature/Measure/Representative.lean) proves Lemmas
+  19.19 and 80.9. The predicate `NullMeasurable f μ` expresses measurability
+  on the completion. For a second-countable Borel target one can choose an
+  originally measurable version. Separate theorems impose nonnegativity or
+  a norm bound at **every** point, even when the essential bound is zero.
+* [Completion](../Curvature/Measure/Completion.lean) proves the representative
+  and integral claims of Lemma 4.14. For a nonseparable target the completed
+  a.e. strong measurability witness supplies an a.e. separable range.
+  The identity pushes the completion to the original measure, allowing
+  transfer of the Bochner integral of the same selected representative.
+  Use `measurePreserving_completion` for coordinate changes on both completions.
+
+## Products, volumes and cuts
+
+[ProductVolume](../Curvature/Measure/ProductVolume.lean) finishes Lemma 4.14.
+The Euclidean factors use `EuclideanSpace ℝ (Fin n)`. In product coordinates
+`(volume.restrict I).prod ν` is the measure for a time window `I` and a fixed
+spatial measure `ν`. Restricting time to an empty set or a singleton gives
+zero, even if `ν` is infinite. An initial atom must be supplied separately.
+An a.e. identity for the product gives a section identity for almost every
+time. Applying it at a designated time requires additional evidence.
+
+For [Section 30](../../part06.tex#L4768), the intended local chart measure
+is `((volume.restrict A).withDensity (fun y ↦ ENNReal.ofReal (w y))).map X`
+for a Borel parameter set `A`, an ambient extension of the chart `X`, and
+the chart weight `w = √|det G|`. Equivalently, on the subtype use
+`volume.comap Subtype.val` before applying the density. A positive a.e.
+measurable weight gives the same null sets by
+`withDensity_absolutelyContinuous` and `withDensity_absolutelyContinuous'`.
+This comparison applies to arbitrary subsets of null sets. In a transported
+face chart the weight for `ν_t` is the section area density, and `ν_L` has the
+additional lapse factor. Both measures charge each individual time face
+with zero mass. A value of an ambient a.e. class along a fixed null
+hypersurface cannot be inferred by restricting its representative.
+The general chart gluing, coarea identities, and face trace theorems are
+still open.
+
+## Spherical surface measure
+
+[Polar](../Curvature/Measure/Polar.lean) proves the cone and total mass
+formulas, the dimension-one counting rule, and the polar pushforward
+in Lemma 4.15. The source is the positive radial ray times the unit sphere.
+The radial measure is `Measure.volumeIoiPow (finrank ℝ E - 1)` and the
+angular measure is `(volume : Measure E).toSphere`.
+
+[PolarJacobian](../Curvature/Measure/PolarJacobian.lean) proves that the
+absolute cone determinant equals the radial power times the square root
+of the Gram determinant. [PolarChart](../Curvature/Measure/PolarChart.lean)
+integrates over the precise Borel preimage inside the chart domain.
+[Surface](../Curvature/Measure/Surface.lean) proves uniqueness from all
+regular chart formulas using two stereographic charts with antipodal poles.

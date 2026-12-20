@@ -1,29 +1,26 @@
 # Formalization handoff
 
-The last checked root imports 17 modules including the root and contains 254
-kernel-audited declarations. The ledger records 18 complete labels and two
-partial labels. Neither main theorem has been formalized. See [the build
-instructions](README.md) for reproduction. All paths below are relative to
-`LeanCode/` unless stated otherwise.
+The root imports 34 modules including the root and contains 834 audited
+declarations. The ledger records 22 complete labels and 13 partial labels.
+Neither main theorem has been formalized. See [the build instructions](README.md)
+for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
 ## Resume in schedule order
 
 1. Run `git status --short` and `python3 scripts/check.py`. Use the first
    non-verified line of [ledger.tsv](ledger.tsv) together with
    `python3 ../review/review.py unit LABEL` and `refs LABEL`.
-2. Entries 1–9 are checked. Complete 122.6 (`st:cartan-wave:factor-three`)
-   in `Curvature/Algebra/`. Use the exact block definitions in `Components`,
-   the spatial reconstruction in `ThreeDimensional`, `B_W` in `Blocks`,
-   and `M_time` and `M_space` in `Square`. Prove reconstruction, vanishing
-   Ricci trace, polarization, the weighted sum and the wedge estimate. A
-   linear combination need not itself have Weyl symmetries.
-3. Entries 11–13 are checked. Continue with 14–23 on the sphere using
-   `Measure.toSphere`, the Schur lemma, and the original signed upper bound.
-   Entry 24 is checked. Entry 25 needs the polar map, the dimension-one
-   calculation and the chart density. Entry 26 is checked.
-4. The independent analysis and geometry tests at 47, 49, 131 and 320
-   are checked. Half-space inverse preservation and the geometric cap
-   transitions remain open. See rows 67 and 112.
+2. Entries 1–16 are checked, including the full [factor-three calculation](docs/arrays.md)
+   and the sphere measure and product bounds. In 17–23 use the angular types
+   in `Curvature/Angular/Sphere.lean` and `Forms.lean`. Use `MemLp X 2 σ`,
+   `Tangent X`, `lpNorm X 2 σ` for representatives. Keep the final estimate
+   one-sided. The separation mask is only completed-measurable.
+3. Entry 24 is checked. Entry 25 has the polar map and dimension-one case.
+   Prove the chart density. Entry 26 is checked. Continue with 27–32.
+4. See [geometry notes](docs/geometry.md) for what the local calculations
+   supply and what still needs to be proved globally. The weak derivative,
+   Fourier and completion tests are under `Curvature/Sobolev/`. Check the
+   partial rows of the ledger before relying on any of them.
 
 ## Shared conventions
 

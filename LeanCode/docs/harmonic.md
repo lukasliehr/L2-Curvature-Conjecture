@@ -81,3 +81,49 @@ Lifting chains works from every starting lift. A nontrivial deck
 transformation would generate more disjoint equal-radius balls than fit
 inside the available Euclidean volume. Thus the development is injective
 and the inverse is the required pointed isometry.
+
+## Euclidean approximation and glued coordinates
+
+* [Distance realization](../Curvature/Harmonic/Realization.lean) uses
+  the separation quotient of the disjoint union of the open balls.
+  Its pair errors concern the actual tail of each label pair. The
+  [open cover](../Curvature/Harmonic/OpenCover.lean) uses compact images
+  to pass the coordinate buffer to the limit. The strict two-link
+  splitting property in [LimitChains](../Curvature/Harmonic/LimitChains.lean)
+  yields chains with any requested mesh. [LimitGrowth](../Curvature/Harmonic/LimitGrowth.lean)
+  chooses a finite separated family in the limit before using the
+  lower volume bound at that integer.
+* [Flat coordinates](../Curvature/Harmonic/Flatten.lean) stay on the
+  original Euclidean domain. The [radial transport](../Curvature/Harmonic/Flatten/Parallel.lean)
+  uses ODE uniqueness after rescaling time. For a constant direction v
+  and radial vector field P, the derivative Z of the transported field
+  in direction v satisfies $∇_P Z=-Z$. Along a ray, $tZ$ solves the
+  homogeneous system with zero initial data. This includes the centre
+  without division by t. Compare distances after composing the sample
+  chart with this flattening, restricting to a quarter of its target
+  radius for the exact lower bound.
+* [Transitions](../Curvature/Harmonic/Transition.lean) take the larger
+  of the two first available indices. The difference equation has
+  forcing $(A-A_j):D^2T$. The [two gains](../Curvature/Harmonic/Transition/Gain.lean)
+  localize the ordered first and second partials before absorption.
+  Each step gives uniform convergence on its plateau. [Mixed convergence](../Curvature/Harmonic/Mixed/Norms.lean)
+  is equivalent to convergence in both the C² sum and H³ square-sum
+  norms. The [cutoff argument](../Curvature/Harmonic/LimitCutoffs.lean)
+  uses this on each overlap and uniform separation off the support.
+* [Compactness](../Curvature/Harmonic/Compactness.lean) first restricts
+  the chart distances, then the metrics. The lower volume bound is
+  transported separately for each integer. The chart family in
+  [EuclideanData](../Curvature/Harmonic/Approximation.lean) is finite
+  with index n referring to the original manifold at start + n. Its
+  coordinate maps have a common domain and all cutoff tests use that
+  same sequence. Outside the connected case, the distance finiteness
+  clause is explicit.
+* [Gluing](../Curvature/Harmonic/Gluing.lean) uses the fixed limit
+  denominator and recentres at the actual pointed base. The
+  [local inversion](../Curvature/Harmonic/LocalGluing.lean) and
+  [pointed image](../Curvature/Harmonic/PointedImage/Eventual.lean)
+  preserve the radius-eight source and the radius-seven target.
+  The [metric change](../Curvature/Harmonic/MetricChange.lean) estimates
+  the norm after applying an arbitrary restricted diffeomorphism,
+  with constants chosen before the domain. In the [glued metric](../Curvature/Harmonic/GluedMetric.lean)
+  sum the estimates over the finite cover of the radius-four ball.

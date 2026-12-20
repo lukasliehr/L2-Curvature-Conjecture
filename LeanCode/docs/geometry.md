@@ -33,6 +33,7 @@ the part of a larger argument proved in the file.
 | [RegularSections](../Curvature/Geometry/RegularSections.lean) | [`st:geometry:bracket`](../../part02.tex#L7823) | `Atlas.regularOn_iff_coords`, `bracket_transition`, `bracket_continuous` and `bracket_smooth` prove regularity and coordinate independence on arbitrary open domains. |
 | [OpenConnection](../Curvature/Geometry/OpenConnection.lean), [LeviCivita](../Curvature/Geometry/LeviCivita.lean), [ConnectionCoordinates](../Curvature/Geometry/ConnectionCoordinates.lean) | [`st:geometry:connection-def` and `sc:geometry:levi-civita`](../../part02.tex#L7849-L8011) | `SmoothMetric.isLeviCivitaOn`, `IsLeviCivitaOn.koszul`, `SmoothMetric.cov_unique` and `leviCivita` give existence and uniqueness on every open set. `vectorDerivative_curve` permits either endpoint on any nontrivial interval. `christoffel_components`, `christoffel_transition`, `cov_components` and `cov_constant` recover the chart identities. |
 | [GeometricCurvature](../Curvature/Geometry/GeometricCurvature.lean), [CurvatureTensor](../Curvature/Geometry/CurvatureTensor.lean) | [`st:geometry:curvature-def` and `st:geometry:curvature-tensor`](../../part02.tex#L8159-L8243) | `SmoothMetric.mixed_eq_commutator` proves the intrinsic commutator on open sets. `curvatureTensor`, `mixedTensor`, their evaluation and component formulas and the two smoothness proofs give actual tensor-product fields. |
+| [AlongMap](../Curvature/Geometry/AlongMap.lean) and [supporting modules](../Curvature/Geometry/AlongMap) | [`st:geometry:along-map`](../../part02.tex#L8462-L8583), schedule 234 | `AlongMap.along_map` proves continuity, metric compatibility, zero torsion and the curvature commutator along a C¹ map. `coords_D`, `components` and `D_pullback` give the coordinate formula and its agreement with the ambient derivative. |
 | [Clock](../Curvature/Geometry/Clock.lean), [ClockTransport](../Curvature/Geometry/ClockTransport.lean), [Levels](../Curvature/Geometry/Levels.lean) | [`st:wave-atlas:normal-field`](../../part19.tex#L7824), [`st:fm203-1:isometry`](../../part19.tex#L7957-L8051) | `normal_unit`, `normal_future`, `SmoothMetric.smooth_normal`, `level_tangent`, `velocity_coord`, `normal_at_unit_time_row` and `secondForm_map` use the actual clock gradient and preserve the clock kernels. |
 | [Current/Lengths](../Curvature/Geometry/Current/Lengths.lean), [Current/Algebra](../Curvature/Geometry/Current/Algebra.lean) | [`st:ordinary:current`](../../part11.tex#L1246) | `Current.divergence_identity` and `divergence_estimate` prove the ordered sums and estimates in a normal frame. |
 | [EmbeddedClock](../Curvature/Geometry/EmbeddedClock.lean) | [`st:wave-atlas:normal-field`](../../part19.tex#L7824-L7861), [`st:fm203-1:isometry`](../../part19.tex#L7957-L8051) | `normal_future_oriented`, `IsLorentzian.level_normal`, `SmoothMetric.derivativeAlong_restrict`, `level_secondForm`, `normal_future_map` and `embedded_level_transport` use the shared orientation and the geometric induced tensors. |
@@ -52,6 +53,16 @@ to symmetric $X$. For such $X$, $F(X)$ is congruent to $B$ via
 $I+B^{-1}X/2$. This gives the extension directly from the inverse theorem.
 It does not prove the eigenvalue perturbation bound of
 [the separate spectrum lemma](../../part05.tex#L8659).
+
+For [derivatives along a map](../../part02.tex#L8462-L8583), the hypotheses
+in `AlongMap.Regular` and `AlongMap.Mixed` specify only the derivatives
+of the components in the indicated parameter directions.
+`regularAt_iff_components` and `mixedAt_iff_components` show that testing
+each scalar coordinate suffices. The two applications of the real mean
+value theorem in `MixedAt.scalar_commute` identify the four-point
+difference quotient at two possibly different interior points. Continuity
+of both mixed partials gives equality at the base point. The proof never
+requires pure second derivatives or a twice differentiable map.
 
 ## Keep directions ambient
 

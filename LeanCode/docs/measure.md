@@ -178,3 +178,74 @@ The upper bound uses a straight segment. The completeness conclusion
 specifies the uniform structure of the metric defined by the path
 infimum, while convergence in the atlas topology follows from the
 existing metric topology identity.
+
+## Weak calculus and the elliptic background
+
+| TeX label | Lean module and entry points |
+| --- | --- |
+| `st:xb-007:interval-calculus` | [Interval](../Curvature/Calculus/Interval.lean) gives `Time.interval_integrable`, `interval_linear`, `interval_primitive`, `interval_increment`, `interval_increment_derivWithin` and `interval_same` in the same namespace. The integral uses the zero extension and the primitive has an arbitrary base point. |
+| `st:fm007-1:smooth-limits` | [SmoothLimits](../Curvature/Calculus/SmoothLimits.lean) gives `smooth_limits` and `smooth_limits_of_derivatives`. The open neighbourhood may depend on the derivative order and the point. |
+| `st:fm007-1:power-series` | [PowerSeries](../Curvature/Calculus/PowerSeries.lean) gives `PowerSeries.smooth_series` and `uniform_derivatives`. [Powers](../Curvature/Calculus/PowerSeries/Powers.lean) gives `iteratedFDeriv_power`, `norm_iteratedFDeriv_power` and `iteratedFDeriv_power_zero`. Embeddings index labelled positions in noncommutative products. |
+| `st:fm007-1:cutoff` | [Cutoff](../Curvature/Calculus/Cutoff.lean) gives `smooth_compact_cutoff`, including empty sets and dimension zero. |
+| `st:xb-007:substitution` | [Diffeomorphism](../Curvature/Measure/Diffeomorphism.lean) gives `diffeomorphism_substitution` on both completed restrictions. |
+| `st:xb-011:threshold`, `st:xb-011:power-tail`, `st:xb-011:mixed-partials` | [PowerBounds](../Curvature/Measure/PowerBounds.lean) gives `power_threshold`, `power_tail`, `inverse_square_tail` and `mixed_coordinate_partials`, with actual line derivatives. |
+| `st:xb-011:dense-extension` | [Operators](../Curvature/Sobolev/Operators.lean) gives `Sobolev.extension_of_dense_submodule`, with equality of norms and uniqueness of the extension. |
+| `st:fm013-1:spectral-bounds` | [SpectralBounds](../Curvature/Measure/SpectralBounds.lean) gives `spectral_expansion`, `spectral_bounds` and `inverse_eigenvalues` in the original eigenbasis. |
+| `st:fm011-1:borel`, `st:fm011-1:test-convolution` | [TestConvolution](../Curvature/Measure/TestConvolution.lean) gives `Sobolev.euclidean_borel_representative`, `test_convolution` and `test_convolution_partial`. The latter starts with a Lebesgue measurable kernel and local integrability of its norm. |
+| `st:elliptic:background` | [Elliptic background](../Curvature/Elliptic/Background.lean) lists the shared proofs by item. The three submodules supply the Fourier, integration, matrix and calculus applications. |
+
+## Application to extension across spheres
+
+[Density](../Curvature/Extension/Ball/Density.lean) gives
+`Extension.Ball.Density.Cutoff.ball_extension` for
+`st:fourier:ball-extension`. One linear map on Lᵖ respects every
+ordered derivative space through order two. Its constants are
+`Cutoff.M₀`, `Cutoff.M₁` and `Cutoff.M₂`. The scaled reflections use
+the same measure estimate for all real slopes from one to two.
+The ordered gradient and Hessian control the multi-index norm in
+both directions. The first-derivative matching across the inner sphere
+and the Lipschitz bound on the derivative give the weak Hessian,
+including the seam. The density argument also covers the exponent one.
+
+The following files supply steps of longer results, each identified
+by its calling label.
+
+* For `sc:ce-radial:momentum-right-inverse`, [Testing](../Curvature/Extension/Radial/RightInverse/Testing.lean)
+  proves the scalar and vector kernel identities against compact
+  adjoint tests for the full weighted class, `K₂_weighted_test` and
+  `K₁_weighted_test`. Direct Fubini is justified by estimating the
+  distant part using the square-integrable inverse-square weight.
+* For `st:classical-extension:smooth`, [Weak](../Curvature/Extension/Classical/Boundary/Weak.lean)
+  proves `translation_pair` and `translation_correction`. They transport
+  derivatives of the Banach-space paths to weak derivatives on all of
+  Euclidean space and fix smooth representatives independent of order.
+  [Source](../Curvature/Extension/Classical/Boundary/Weak/Source.lean)
+  verifies smoothness of the classical source and constraint expressions.
+* For `st:classical-extension:annulus-higher`, [Shells](../Curvature/Extension/Classical/Interior/Shells.lean)
+  supplies nested shells, the two cutoff families, their separation and
+  all-order derivative bounds. Each is a regularized indicator at a fixed
+  fraction of the interpolation width. [LocalKernel](../Curvature/Extension/Classical/Interior/LocalKernel.lean)
+  proves `kernel_local_integrable`, `kernel_local_smooth`,
+  `kernel_local_derivative` and `kernel_add`.
+* For `repair:classical-extension:theorem`, item (3), [Tame](../Curvature/Extension/Classical/Final/Tame.lean)
+  proves `tame_bound`. Splitting each word after at most m extra
+  derivatives gives the two low-space bounds on the ball of radius
+  three. The exterior bound uses the same scale-independent majorant
+  for every derivative. The theorem includes m equal to zero.
+
+## Extended seminorms and radial tails
+
+[ExtendedHolder](../Curvature/Measure/ExtendedHolder.lean) gives
+`extended_holder` for `st:common:extended-holder`, including zero or
+infinite exponents and an infinite scaling factor.
+`holder_extended_real` and `holder_extended_endpoint` give the
+finite-norm conclusions of `st:xb-011:holder`.
+The [Calderón–Zygmund background](../Curvature/Elliptic/CZBackground.lean)
+maps `st:cz-a:background` by item, including the direction of Tonelli
+that needs s-finiteness of just the inner measure.
+
+[BallVolume](../Curvature/Measure/BallVolume.lean) computes Borel and
+completed ball volumes at every real radius in dimensions two and three.
+[RadialTail](../Curvature/Measure/RadialTail.lean) gives `radial_tail` for
+`st:fm011-1:radial-tail`. The indicator of the closed ray reduces the
+radial density to the inverse square, retaining its exact integral.

@@ -278,3 +278,46 @@ preparation as an input. It applies to a given smooth admissible
 development over either endpoint convention and needs only the
 zeroth initial order. Existence of the preparation and the two final
 theorems are separate obligations.
+
+## Higher estimates and propagation
+
+[The physical prefix](../Curvature/Registration/Prefix/Physical.lean)
+stores an actual development on the closed interval. The
+[choice of parameters](../Curvature/Registration/Prefix/Parameters.lean)
+precedes the physical bounds. Its radius and the low comparison
+radius use the same registration witness at different inputs.
+
+The [induction](../Curvature/Registration/Prefix/Induction.lean) uses a
+nondecreasing common constant for all earlier orders and a decreasing
+positive width. [At one step](../Curvature/Registration/Prefix/Induction/Step.lean)
+first absorb the energy of each member, known to be finite. For
+products of two lower orders, a single diagonal of the double sum
+of nonnegative squares is bounded by the whole sum. The additive
+reference offset always multiplies a physical factor. The terminal
+patch estimate then gives a finite real endpoint inequality. This
+allows the second absorption without subtracting any time supremum.
+The propagation cost is a power with exponent the ceiling of the
+fixed time bound divided by the chosen step length.
+
+[The schedule](../Curvature/Registration/Prefix/Induction/Schedule.lean)
+keeps the estimates for arbitrary family index types as well as the
+indices of centres chosen on the terminal leaf. The constants are
+defined independently of both types. The harmonic scale, initial
+sizes and observer sums use one physical input at every earlier
+order. Returning to the original metric costs exactly r⁻ʲ at
+order j.
+
+[The higher choice](../Curvature/Main/Higher.lean) has a guarantee
+conditional on finiteness at each included leaf at the chosen order.
+[The prefix theorem](../Curvature/Main/Prefix.lean) constructs such a
+choice from the same low record. [Propagation](../Curvature/Introduction/Propagation.lean)
+removes the leafwise premise on a prescribed closed interval. An
+initial interval of finiteness follows from the
+[exterior graph argument](../Curvature/Introduction/Propagation/Local.lean)
+and compact core. On each closed prefix, pass through its actual
+half-space atlas and transport the estimates back to the original
+model. A singleton application of intrinsic recovery provides the
+finite input for a restart strictly before the endpoint. The lower
+limit at the endpoint uses the [integrals on fixed labels](../Curvature/Introduction/Propagation/Integrals.lean).
+Only the requested intrinsic order is used. Neither this argument
+nor the low estimate constructs a development.

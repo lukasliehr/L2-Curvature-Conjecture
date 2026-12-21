@@ -82,3 +82,31 @@ graph. The [energy proof](../Curvature/ScalarRegion/Energy.lean)
 first bounds each actual supremum using the finite absolute divergence
 of its current. This permits absorption in real numbers, including
 for the empty array and the empty family of faces.
+
+## Higher derivatives on a registered window
+
+The [graph estimate](../Curvature/Registration/Prefix/Trace.lean)
+bounds the fourth power of the connection by integrating over full
+normal columns, including the part below the earlier graph.
+For [section estimates](../Curvature/SpatialCap/Cut.lean), shifting
+the smooth transition by one unit preserves the function and its
+spatial derivative on an open neighbourhood of the closed inequality.
+Only volume-null conclusions use the zero volume of a sphere. The
+section estimate includes its whole intersection with that sphere.
+See [Part 19](../../part19.tex#L2502-L2577).
+
+The [higher flux](../Curvature/Registration/Prefix/JetFlux.lean)
+inserts L in the first curvature slot after all derivative slots. The [row identity](../Curvature/Registration/Prefix/JetFlux/Rows.lean)
+recovers the missing direction from the Lorentz trace and the three
+orthogonal projections of the spatial frame. [The proof](../../part19.tex#L4403-L4441)
+therefore involves no derivatives of an auxiliary screen basis.
+[The chart-to-face identity](../Curvature/Registration/Prefix/JetMeasure.lean)
+relates the area on each fixed section to the intrinsic section
+measure and then integrates in the original clock.
+
+For [the wave source](../Curvature/Registration/Prefix/Source.lean)
+the four differentiated directions have to refer to one coefficient
+and the same cut. Combine them before taking an absolute value.
+The terms with the highest reference index then use just the
+zeroth physical flux. The [connection products](../Curvature/ScalarRegion/ConnectionProducts.lean)
+account for all covariant slots, including the old derivative slots.

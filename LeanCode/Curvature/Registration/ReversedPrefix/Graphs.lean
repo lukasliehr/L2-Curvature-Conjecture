@@ -62,11 +62,18 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace TimeCut.Half M] [IsManif
     [∀ s : J, ChartedSpace X (Leaf J t s)] [∀ s : J, IsManifold S ∞ (Leaf J t s)]
     (h : Physical R g J t F 0 b D.g)
 
-theorem graphs_of_match (hs : h.Smooth) (hz : h.Vacuum)
+/-- The exterior propagation argument (`st:fe001-1:local`) uses a
+single tolerance chosen from the annular wave and the cutoff. -/
+theorem small_graphs_of_match (hs : h.Smooth) (hz : h.Vacuum)
     (hg : h.param.metric 0 = D.g) (hk : h.param.second h.space 0 = D.k)
-    (hA : 0 ≤ A) (hB : 1 ≤ B) (ht : b ≤ SmallGraph.delta a (1/100) A B)
+    (hA : 0 ≤ A) (hB : 1 ≤ B) {ε : ℝ} (hε : 0 < ε) (ht : b ≤ SmallGraph.delta a ε A B)
     (hn : ∀ p, lapse R g t p ≤ 1) (ha : ∀ p, Real.sqrt (g p (acceleration h p) (acceleration h p)) ≤ A)
-    (H : EndModel.Match D x a B G χ) : WaveHit.graphs h G a χ := by
+    (H : EndModel.Match D x a B G χ) :
+    letI := h.reflection.charts (t := t)
+    letI := h.reflection.manifold (t := t)
+    ∃ (c : J) (e : OpenPartialHomeomorph (Leaf J (h.reflection.clock t) c) X),
+      c.val = b ∧ SmallGraph.Conclusion h.reverse (SmallGraph.cylinder a 6) G e ε ∧
+      χ.source = (h.reverse.slice c) ⁻¹' e.source ∧ ∀ x ∈ χ.source, e (h.reverse.slice c x) = χ x := by
   letI := h.reflection.charts (t := t)
   letI := h.reflection.manifold (t := t)
   let c : J := ⟨b,h.interval.ge (right_mem_Icc.mpr h.lt.le)⟩
@@ -81,7 +88,7 @@ theorem graphs_of_match (hs : h.Smooth) (hz : h.Vacuum)
       exact ha p
     obtain ⟨h₁,h₂⟩ := h.reverse_terminal c rfl
     have hat := IsometricPullback.chart_atlas E.symm H.chart
-    exact SmallGraph.small_graphs C.height (by norm_num : (0:ℝ) < 1/100) hA hB
+    exact SmallGraph.small_graphs C.height hε hA hB
       (h.reverse_smooth hs) (h.reverse_vacuum hz) (c := c) rfl ht hl hu
       C.lorentz C.orient C.future (fun q => C.space q q.property) C.vacuumField
       C.model.norm C.inverse C.derivative C.model.close C.model.row C.lower hat H.target
@@ -92,6 +99,13 @@ theorem graphs_of_match (hs : h.Smooth) (hz : h.Vacuum)
     simp
   · intro z _
     exact congrArg χ (E.symm_apply_apply z)
+
+theorem graphs_of_match (hs : h.Smooth) (hz : h.Vacuum)
+    (hg : h.param.metric 0 = D.g) (hk : h.param.second h.space 0 = D.k)
+    (hA : 0 ≤ A) (hB : 1 ≤ B) (ht : b ≤ SmallGraph.delta a (1/100) A B)
+    (hn : ∀ p, lapse R g t p ≤ 1) (ha : ∀ p, Real.sqrt (g p (acceleration h p) (acceleration h p)) ≤ A)
+    (H : EndModel.Match D x a B G χ) : WaveHit.graphs h G a χ :=
+  h.small_graphs_of_match hs hz hg hk hA hB (by norm_num : (0:ℝ) < 1/100) ht hn ha H
 
 end Physical
 end Curvature.Registration

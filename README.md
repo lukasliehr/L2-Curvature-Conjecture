@@ -4,7 +4,7 @@
 
 This twenty-part mathematical blueprint is based on revision 43. The **1,861 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
 
-The [Lean formalization](LeanCode/README.md) covers **30.56%** of the blueprint (774 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
+The [Lean formalization](LeanCode/README.md) covers **32.49%** of the blueprint (823 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
 
 The [coverage table](review/coverage.tsv) gives a row for every section. The [change table](review/changes.tsv) records the 552 arguments revised in the mathematical review after the twenty-part checkout at 933df11 and their callers at that stage. Both theorem statements are unchanged from the starting checkout.
 
@@ -87,6 +87,12 @@ of [Proposition 137.43](part20.tex#L7842-L8002), conditional on a common
 preparation. The [revised contraction proof](part18.tex#L7062-L7114)
 uses bounded real column maps. The [distance bound](part18.tex#L7817-L7841)
 follows by induction along approximate segments.
+With the same preparation, [the higher estimates](LeanCode/Curvature/Main/Prefix.lean)
+apply at any one finite initial order.
+[Propagation](LeanCode/Curvature/Introduction/Propagation.lean) removes the
+leafwise finiteness assumption in [Lemma 1.29](part01.tex#L3040-L3114).
+The proof uses the [closed sections](part19.tex#L2502-L2577)
+and the [curvature slot estimate](part19.tex#L4403-L4441).
 
 Use Lean `v4.32.1` with [mathlib at the fixed revision](https://github.com/leanprover-community/mathlib4/tree/520045ab14e26149ee970e2e617ca04b09bde5d6). The [follow-up check](review/third-assessment.md#follow-up-check-before-formalization) records the last corrections and [Lemma 1.18](part01.tex#L1452-L1584) gives a sufficient decay condition for the smooth data. Keep the two theorem statements and their hypothesis lists separate.
 

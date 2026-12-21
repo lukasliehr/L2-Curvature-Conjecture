@@ -244,3 +244,35 @@ majorant sequence and one family of coefficients on the signed
 assignment. The positive member supplies the intrinsic sharp data,
 while the reversed terminal member supplies the coefficients and
 phases. Every producing cap must satisfy the same inequalities.
+
+## Initial jets and spatial products
+
+[The slot formulas](../Curvature/Terminal/Slots.lean) allow an
+arbitrary smooth unit timelike normal along the embedding. The
+[order-zero calculation](../Curvature/Terminal/Slots/OrderZero.lean)
+only needs the Ricci equation at the point. In positive orders use
+vacuum on the manifold and the one-sided derivatives through its
+boundary. Each spatial derivative differentiates the contraction
+list and corrects each old argument for the change of frame. An
+exchange of two ambient derivatives adds products of lower orders.
+When all derivatives are normal, use the differentiated Bianchi or
+divergence identity before moving a spatial derivative to the front.
+
+[The initial hierarchy](../Curvature/Sequence/InitialHierarchy.lean)
+uses a paired current on the complete spatial slice. The adjacent
+bound for smooth covariant fields also applies to an arbitrary
+two-tensor. Logarithmic interpolation is used after accounting for
+zeros. [Products](../Curvature/Terminal/InitialProducts.lean) choose
+one Ricci jet, one derivative of the second form or two copies of
+the undifferentiated second form as the square-integrable factor.
+For the remaining factors the scalar length regularization gives
+the supremum bound. A metric entry in an orthonormal frame has
+absolute value at most one and spends no derivative order.
+
+[The contraction estimate](../Curvature/Terminal/InitialJets/Contractions.lean)
+uses a basis chosen at one point. The majorant depends only on
+continuous tensor lengths and the coefficients of the universal
+expressions. Its integral uses the completed spatial volume. The
+[ambient jet bound](../Curvature/Terminal/InitialJets.lean) includes
+normal positions among both the curvature and derivative indices.
+Its constant is fixed by the order, low bound and volume test.

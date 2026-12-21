@@ -6,10 +6,10 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The checked root includes 3,324 modules and 51,881 audited declarations.
-The ledger records 774 of 2,533 complete labels (30.56%), three partial
-and 1,756 open. The milestone used a full Worldstream kernel replay
-while recording the report and an incremental comparison of the result.
+The checked root includes 3,611 modules and 56,280 audited declarations.
+The ledger records 823 of 2,533 complete labels (32.49%), six partial
+and 1,704 open. The combined milestone check used a full Worldstream
+kernel replay while recording the report and an incremental comparison.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -23,36 +23,44 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Verified entries are 1–762, 766–769, 772, 774, 776, 779, 782,
-   795, 971 and 1320. Three entries are partial. The next milestone
-   is the [higher prefix estimate](../part20.tex#L8037-L8151) at 799.
-   * Start with [metric pairings](../part11.tex#L246-L332) at 763
-     and the background at 764. The [trace inequality](../part11.tex#L438-L521)
-     at 765 needs the stated C¹ regularity, including at the boundary.
-     Compare the derivative conventions in [the tensor notes](docs/tensors.md)
-     and [the Cartan identities](Curvature/Connection/Identities.lean).
-   * For 770 the [adjacent estimate](Curvature/Sequence/InitialHierarchy/Adjacent.lean)
-     handles an arbitrary smooth covariant field on the complete manifold.
-     Specialize it to the two jet sequences and finish the interpolation
-     and product bounds in [Part 17](../part17.tex#L2891-L3040).
-     For 771 and 773 keep the single-point vacuum hypothesis where
-     specified. A maximal vacuum embedding is available in 783, which
-     uses the product estimates at 781.
-   * In 775 [the frame comparison](Curvature/ScalarRegion/MetricNorm/Basic.lean)
-     still needs the measurable differential and integral bounds. For
-     777 use [the distribution calculation](Curvature/Analysis/Lorentz/Two/Distribution.lean),
-     [the dyadic bounds](Curvature/Analysis/Lorentz/Two/Dyadic.lean)
-     and [the product estimate](Curvature/Analysis/Lorentz/Two/Product.lean)
-     to finish interpolation and the concrete products. Then prove
-     the Euclidean endpoint bound at 778 and the section estimates
-     at 780. The [measurable cuts](Curvature/SpatialCap/MeasurableCuts.lean)
-     at 779 include the whole closed intersection.
-   * For 784 onward use the [harmonic cap test](Curvature/Registration/Prefix/HarmonicCap.lean),
-     [uniform prefix parameters](Curvature/Registration/Prefix/Parameters.lean)
-     and [terminal bounds](Curvature/Terminal/Bounds.lean). The
-     [cap integral identities](Curvature/Registration/Family/Caps.lean)
-     hold at all orders. Keep the signed assignment fixed across the
-     low and higher arguments.
+2. Verified entries are 1–810, 813–821, 827, 831, 971 and 1320.
+   Continue in the 806–958 milestone, which ends at the local
+   development on a common atlas. The partial entries are 811,
+   812, 822–824 and 829.
+   * For 811–812, finish the [coordinate spaces and calculus](../part07.tex#L9237-L9324).
+     [The buffer window](Curvature/Connection/Buffer/Window.lean)
+     distinguishes constant extensions on a singleton. The gauge norm
+     uses an array gradient. The general integer Sobolev norm sums
+     over the multi-indices. Use [the mixed derivative rule](Curvature/Connection/Buffer/Jets.lean)
+     in proving the two bounded products and smooth substitution
+     on the open domain given by the closure of the range.
+   * In [the Euclidean estimates](../part03.tex#L765-L1117), 822 still
+     needs the Newton kernel and weak Hessian argument. The
+     [L² multipliers](Curvature/Analysis/CalderonZygmund/Setting.lean)
+     and [sum of Hessian squares](Curvature/Analysis/CalderonZygmund/Newton/Isometry.lean)
+     are available. For 823 complete the dyadic sign bound and
+     approximation, then use [interpolation](Curvature/Analysis/CalderonZygmund/Interpolation/Estimate.lean)
+     and duality. In 824 combine the
+     [averaged symbol pairing](Curvature/Analysis/CalderonZygmund/Strong/Pairing.lean)
+     with 823 and the Hessian identity.
+   * Complete the [wave atlas notation](../part19.tex#L7719-L7793)
+     at 828 and check it against [the controlled atlas](Curvature/WaveAtlas/Atlas.lean)
+     before closing 829. Use a single selection of distinct charts
+     in the [mixed collar](../part06.tex#L18-L109). The selected set
+     can contain fewer elements than the number of core labels if
+     a chart occurs repeatedly.
+
+   The 759–799 milestone reaches [the higher choice](Curvature/Main/Prefix.lean)
+   and the 800–805 milestone reaches [propagation](Curvature/Introduction/Propagation.lean).
+   The latter uses one finite intrinsic order on a prescribed
+   interval. Its conditional input can be supplied by the former
+   for the same preparation. See the [initial jets](docs/tensors.md#initial-jets-and-spatial-products),
+   [fixed-face estimates](docs/bel.md#higher-derivatives-on-a-registered-window)
+   and [prefix induction](docs/registration.md#higher-estimates-and-propagation).
+   The revisions to [closed-section filling](../part19.tex#L2502-L2577)
+   and [the flux identity](../part19.tex#L4403-L4441) passed
+   `make`, `make check` and `make verify` without changes to the
+   page or dependency indexes.
 
    The 585–758 milestone ends at [the smooth a priori estimate](Curvature/Main/Apriori.lean).
    [The low record](Curvature/Main/LowRecord.lean) assumes a

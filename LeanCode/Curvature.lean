@@ -10,6 +10,7 @@ import Curvature.Bootstrap.FirstLoss
 import Curvature.Calculus.ClosedFlow
 import Curvature.Calculus.ContinuityBackground
 import Curvature.Calculus.DirectionalProduct
+import Curvature.Calculus.IntervalBound
 import Curvature.Calculus.IntrinsicPolynomials
 import Curvature.Calculus.MetricMatrix
 import Curvature.Calculus.OpenAgreement
@@ -20,8 +21,8 @@ import Curvature.Calculus.ScalarBound
 import Curvature.Calculus.Segment
 import Curvature.Calculus.SeparatedCenters
 import Curvature.Calculus.SqrtLiminf
-import Curvature.DivCurl.Assembly
 import Curvature.DivCurl.Notation
+import Curvature.DivCurl.Recovery.Gauss
 import Curvature.Einstein.ArrayBounds
 import Curvature.Einstein.CanonicalSlab
 import Curvature.Einstein.Cap
@@ -80,6 +81,7 @@ import Curvature.Graph.Background
 import Curvature.Graph.ExactH
 import Curvature.Graph.ExactH.Intrinsic
 import Curvature.Graph.MaximalTangency
+import Curvature.Green.CompactCaps
 import Curvature.Green.Comparison
 import Curvature.Green.Conventions
 import Curvature.Green.Ends
@@ -87,6 +89,7 @@ import Curvature.Green.Energy
 import Curvature.Green.Laplacian
 import Curvature.Green.ProperComparison
 import Curvature.Green.Truncation
+import Curvature.Harmonic.Buffered
 import Curvature.Harmonic.Compactness
 import Curvature.Harmonic.Component
 import Curvature.Harmonic.Diagonal
@@ -94,7 +97,6 @@ import Curvature.Harmonic.Exterior.Orders
 import Curvature.Harmonic.Flat
 import Curvature.Harmonic.GluedMetric
 import Curvature.Harmonic.Integrability
-import Curvature.Harmonic.InteriorFirst
 import Curvature.Harmonic.InteriorHessian
 import Curvature.Harmonic.LimitBackground
 import Curvature.Harmonic.Margin
@@ -113,7 +115,7 @@ import Curvature.Hilbert.Sections
 import Curvature.Hypersurface
 import Curvature.Introduction.AtlasBackground
 import Curvature.Introduction.Background
-import Curvature.Introduction.Development
+import Curvature.Introduction.Development.Controlled
 import Curvature.Introduction.Size
 import Curvature.Introduction.SizeBackground
 import Curvature.Introduction.VolumeRadius
@@ -133,8 +135,7 @@ import Curvature.Registration.Setting.Cap
 import Curvature.Registration.Setting.Cutoffs
 import Curvature.Registration.SmallGraph.Theorem
 import Curvature.Sequence.Bundle
-import Curvature.Sequence.ControlledCover
-import Curvature.Sequence.CoverChart
+import Curvature.Sequence.ChartSobolev
 import Curvature.Sequence.DistanceCutoffs
 import Curvature.Sequence.GlobalSobolev
 import Curvature.Sequence.Holder
@@ -148,7 +149,9 @@ import Curvature.Weighted.Anchored
 import Curvature.Weighted.Background
 import Curvature.Weighted.ChartSubstitution
 import Curvature.Weighted.Conventions
+import Curvature.Weighted.ExteriorCutoff.Six
 import Curvature.Weighted.FilledMetric
 import Curvature.Weighted.GeometricOps
+import Curvature.Weighted.SmallFill.Fill
 import Curvature.Weighted.Special
 import Curvature.Weighted.TensorTransfer

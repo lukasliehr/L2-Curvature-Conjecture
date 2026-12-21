@@ -99,3 +99,43 @@ with the continuous derivative of a C¹ section, and
 completed norms. [Weighted contractions](../Curvature/Tensor/WeightedContractions.lean)
 encode disjoint pairs and the order of the free slots by one permutation.
 The intrinsic interpretation uses [the initial data jets](../Curvature/Introduction/Size.lean).
+
+## Maximal leaves and local chart bounds
+
+[The curvature estimate](../Curvature/DivCurl/CurvatureByData.lean)
+uses the same adapted frame throughout. The
+[Kronecker calculation](../Curvature/DivCurl/SpatialBounds.lean)
+gives squared length twelve for the difference of the two products.
+Together with the scalar constraint this yields the pointwise
+coefficients 12, 4 and 4 and the final constant 19. The L² estimate
+allows infinite norms. [The restricted ambient jets](../Curvature/DivCurl/AmbientJets.lean)
+retain every ambient slot. Their zeroth length agrees with the
+div–curl convention.
+
+[The two chart estimates](../Curvature/Sequence/ChartSobolev.lean)
+use a single constant independent of rank and connection. The
+[positive regularization](../Curvature/Sequence/ChartSobolev/Regularized.lean)
+keeps the derivative estimate valid at zeros. Its additive error is
+measured on the fixed Euclidean disk and tends to zero there.
+[The density bounds](../Curvature/Sequence/ChartDensity.lean)
+supply the powers of the physical scale separately for each side.
+The [final limit](../Curvature/Sequence/ChartSobolev.lean) uses
+extended nonnegative values throughout.
+
+## Intrinsic recovery
+
+[Theorem 135.13](../../part20.tex#L3057-L3246) is partial.
+[The zeroth-order bound](../Curvature/DivCurl/Recovery/Gauss.lean)
+uses the spatial projection of the observer array. Its norm is
+bounded by the ambient length, and the two products of the second
+form each cost its squared pointwise length. Integration uses
+the completed measure.
+
+[The scalar cutoff estimate](../Curvature/DivCurl/Recovery/Absorption.lean)
+uses X for the sum of the weighted derivative norms. For X at least
+one, square the quadratic inequality, use the fourth-power estimate
+and cancel X³. This gives a polynomial bound even when the data vanish.
+The argument only needs eventual bounds, so there is no reindexing
+when discarding the initial part of a cutoff sequence. The proof
+passes directly to lower limits of extended norms. Its two inputs
+must still be proved for the geometric fields in each application.

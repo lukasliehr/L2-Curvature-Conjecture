@@ -152,3 +152,16 @@ norm finite before using its real value.
   balls, volume and Ricci norm give the identical bound in every
   universe. [Scaling back](../Curvature/Harmonic/RadiusTheorem/Estimate.lean)
   uses the original radius and Ricci size.
+
+## Metric and two-tensor estimates
+
+[The buffered estimates](../Curvature/Harmonic/Buffered.lean)
+use one harmonic chart on its whole prescribed source. The metric
+estimate uses the half-radius ball for two derivatives and the
+quarter-radius ball for the first derivative in L⁶. The tensor
+estimates use the latter ball. [Coordinate components](../Curvature/Harmonic/Buffered/Coordinates.lean)
+place the derivative first. [Raising a Christoffel index](../Curvature/Harmonic/Buffered/Contractions.lean)
+uses the operator bound on each vector, while the two connection
+corrections use the sum of squares over all three free indices.
+[The volume comparison](../Curvature/Harmonic/Buffered/Volume.lean)
+keeps the factors from the density and tensor rank distinct.

@@ -3,10 +3,10 @@
 For an account switch, use the [local session prompt](RESUME.md) and
 [coordinator instructions](../AGENTS.md#continuing-the-lean-4-formalization).
 The new account uses its own weekly meter. The existing checkout retains
-its local Lake cache. All work through this handoff is committed locally.
+its local Lake cache. All verified work through this handoff is committed locally.
 
-The checked root includes 2,098 modules and 31,349 audited declarations. The
-ledger records 526 of 2,533 complete labels (20.77%) and one partial label.
+The checked root includes 2,136 modules and 31,828 audited declarations. The
+ledger records 540 of 2,533 complete labels (21.32%) and two partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -19,15 +19,57 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–524 are verified, along with 554 and 971. Entry 566 remains
-   partial. Next start at 525,
-   [the exterior cutoff estimate](../part20.tex#L102-L167).
-   Reuse [the radial cutoff and dilation](Curvature/Weighted/FilledMetric.lean).
-   The derivative bounds use the ordered Cartesian norms, with both orders
-   of mixed Hessian terms. Handle both orders one and two and the exact
-   factor of the sum of weighted norms. Use [the ordered arrays](Curvature/Weighted/Ordered.lean)
-   and [norm comparison](Curvature/Weighted/Conventions.lean).
-   The cutoff estimates enter the [small fill](../part20.tex#L169-L251).
+2. Entries 1–538 are verified, along with 554 and 971. Entries 539
+   and 566 remain partial. Resume with 539,
+   [intrinsic estimates by covariant commutation](../part20.tex#L3057-L3246).
+   The conclusion is an order-dependent bound chosen before the manifold
+   and data. Its inputs are the order, the three cover parameters and the
+   single bound B. Keep B = 0 and the case of one derivative.
+
+   [The Gauss bound](Curvature/DivCurl/Recovery/Gauss.lean) gives
+   the spatial curvature L² estimate from the zeroth ambient jet and
+   the fourth norm of k. [The scalar cutoff argument](Curvature/DivCurl/Recovery/Absorption.lean)
+   covers interpolation, uniform absorption and removal of the cutoffs.
+   It takes two inequalities on a tail of the sequence. Their geometric
+   proofs and the following steps are still required.
+
+   * Begin with [the ambient jets](Curvature/DivCurl/AmbientJets.lean).
+     Insert the unit normal or the differential of the embedding in every
+     old slot, including derivative slots. Reuse
+     [temporal components](Curvature/Tensor/WeightedContractions/Temporal.lean)
+     and inject the free spatial indices into the adapted frame with zero
+     in each normal slot. This bounds each component array by the full
+     length. Sum over the subsets for the factor 2^(4+a). Use
+     [the local extensions](Curvature/DivCurl/Extension.lean) for an
+     embedding that touches an ambient face.
+     Two optional experiments in `.lake/frontier-next/Frontier/` are
+     excluded from the build and ledger. `Slots.lean` passed a standalone
+     check of this pointwise argument. `Regular.lean` still has a type
+     mismatch in smooth multilinear evaluation at the currying step.
+     Neither experiment is needed to reproduce the checked project.
+   * Connect the spatial tensor fields to the bundle sections accepted
+     by [global Sobolev](Curvature/Sequence/GlobalSobolev.lean).
+     For a finite list as in [Step 1](../part20.tex#L3111-L3134)
+     take z to be the sum of the lengths and X the sum of the cutoff
+     derivative norms. Derive the L⁶ inequality in `Recovery.cutoff_bound`
+     by the product rule and global Sobolev. For the restricted jets,
+     use the slot corrections to prove its quadratic inequality. Keep the L² hypothesis
+     on the derivative of k and the L⁴ hypothesis on k. The statement
+     does not assume an L² bound on k.
+   * For the induction keep the first original slot of k as the input
+     of [the current](Curvature/Geometry/Current.lean). Apply
+     [commutation](Curvature/Tensor/Commutation.lean) to every covariant
+     slot and use [weighted contractions](Curvature/Tensor/WeightedContractions.lean).
+     The last step traces the differentiated Gauss identity.
+
+   [Exterior cutoff estimates](Curvature/Weighted/ExteriorCutoff/Estimate.lean)
+   and [small filled metrics](Curvature/Weighted/SmallFill/Fill.lean)
+   use the ordered Cartesian norms. [Compact caps](Curvature/Green/CompactCaps.lean)
+   allow the lower bound to start farther out. [Local chart estimates](Curvature/Sequence/ChartSobolev.lean)
+   give both bounds with one numerical constant.
+   [The harmonic coordinate estimates](Curvature/Harmonic/Buffered.lean)
+   apply to a smooth covariant two-tensor. For the hypotheses on a
+   prescribed window see [the control definition](Curvature/Introduction/Development/Controlled.lean).
 
    [Small graphs](Curvature/Registration/SmallGraph/Theorem.lean) now
    derives the oriented cap isometry from equality of the two fundamental

@@ -94,3 +94,15 @@ then puts the limit time in the interval. This is the argument in
 uniqueness identifies this product with the given one.
 [Maximal slabs](../Curvature/Geometry/MaximalSlab.lean) also verify
 the boundary equality before using the temporal spacetime API.
+
+## Prescribed developments
+
+[The standing assumptions](../Curvature/Introduction/Development/Setting.lean)
+separate the order-zero size and volume radius from the cutoff
+condition and the provisional curvature bound. The
+[low-order window](../Curvature/Introduction/Development/Controlled.lean)
+is a nonempty compact interval in the original forward time subtype.
+It may be a singleton or omit zero. The initial measure is still
+transported by the diffeomorphism at time zero. Lapse smoothness
+on each full leaf follows by composing spatial smoothness in the
+original labels with the inverse slice map.

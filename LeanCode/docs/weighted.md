@@ -136,3 +136,25 @@ derivative arrays give the second and third derivatives in Lemma 133.2.
 uses the pullback identities to prove smoothness of both image fields
 and carries the two different weights to the image. The quadratic
 bounds on the resulting metric are 8/25 and 8/3.
+
+## Cutting off an exterior metric
+
+[The exterior estimate](../Curvature/Weighted/ExteriorCutoff/Estimate.lean)
+uses a sum of L² sizes of the ordered arrays. Its
+[comparison with the multi-index norm](../Curvature/Weighted/ExteriorCutoff/Size.lean)
+applies on the specified exterior. The product vanishes on the closed
+inner ball together with both derivatives. This permits measuring the
+input on the exterior of the moving radius. The
+[tail limit](../Curvature/Weighted/SmallFill/Tail.lean) does not assume
+that the original input has a global Sobolev extension.
+
+For [the small fill](../Curvature/Weighted/SmallFill/Fill.lean) use
+the compact symmetric ball of radius 1/4 about the identity for the
+[density estimates](../Curvature/Harmonic/Finish/Coefficient/Chain.lean).
+The [quadratic gradient term](../Curvature/Weighted/SmallFill/Quadratic.lean)
+pairs a weighted L⁶ norm with an unweighted L³ norm. The chosen integer
+radius works simultaneously for the metric, positivity and density.
+For [the separate sixth-power estimate](../Curvature/Weighted/ExteriorCutoff/Six.lean)
+the inner radius may be arbitrarily small. A cutoff with an open
+plateau allows extension by zero before applying the weighted
+whole-space inequality.

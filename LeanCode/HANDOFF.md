@@ -6,12 +6,10 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The checked root includes 5,687 modules and 89,836 audited declarations.
-The ledger records 1,130 of 2,533 complete labels (44.61%), no partial
-labels and 1,403 open. Worldstream replayed the full 5,681-module
-checkpoint at `3fdd37f`. The follow-up integrated six modules for
-entry 1,120 with incremental replay and a fresh transitive axiom
-audit of every declaration. The report comparison passed.
+The checked root includes 5,699 modules and 89,950 audited declarations.
+The ledger records 1,131 of 2,533 complete labels (44.65%), one partial
+and 1,401 open. Worldstream replayed every module and audited all
+transitive axioms. The incremental comparison checks the saved report.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -25,34 +23,35 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Verified entries are 1–1,124, 1,126, 1,128, 1,131, 1,132,
-   1,301 and 1,320. The 993–1,080 milestone is complete.
-   Continue with the two-sided initial inverse, through entry 1,256.
-   * Start with [entry 1,125](../part08.tex#L9810-L9868).
-     Use the [prefix conventions](Curvature/Initial/Continuity/Prefix.lean)
-     and the assumed extension of the graph. The [extension theorem](Curvature/Initial/GraphExtension.lean)
-     provides this geometry in the application to incoming graphs.
-     For 1,125 keep the arbitrary open extension of the statement.
-     Construct the [regular level datum](Curvature/Initial/LocalLevels.lean)
-     on its image and on the open interior of the prefix. Identify
-     the lapse, normal, projection, shape, curvature and leaf geometry
-     with the values from the same graph on the closed prefix.
-   * Use [the structure equations](Curvature/Initial/Structure.lean)
-     on the open extension for parts (a)–(e). For (f) the phase
-     equation is only given on the prefix. Work on its interior
-     and use continuity at fixed horizontal coordinates for both
-     caps. Derive the acceleration bound 4/3 from the lower lapse
-     bound 3/4. The graph estimates in [entry 1,126](Curvature/Initial/ConnectionTrace.lean)
-     already include the connection and the Hessian.
-   * For [entry 1,127](../part08.tex#L9277-L9366) use the
-     [lapse sources](Curvature/Initial/Structure/Sources.lean),
-     [normal estimates](Curvature/Initial/Structure/NormalDerivatives/Estimate.lean),
-     [constraint calculation](Curvature/Initial/Structure/Reduction.lean)
-     and [scalar commutators](docs/initial.md#scalar-commutators).
-     The last formula is `Data.lapse_commutator` in
-     [the lapse module](Curvature/Initial/Structure/Commutator/Lapse.lean).
-     Retain the uniform pointwise constant and both defect terms.
-     Continue with 1,129 and 1,130 in Part 9 and 1,133 in Part 8.
+2. Verified entries are 1–1,126, 1,128, 1,131, 1,132, 1,301
+   and 1,320. The 993–1,080 milestone is complete. Continue with
+   the two-sided initial inverse, through entry 1,256.
+   * Start with [entry 1,127](../part08.tex#L9277-L9366). The
+     [normal lapse equation](Curvature/Initial/Structure/NormalLapse.lean)
+     proves PI:r23 in `Data.normal_lapse_equation` on each level.
+     This label counts zero until the uniform pointwise estimate
+     PI:r24 for h₁ is also proved. Keep the two constraint defects
+     separate and use only the stated bounds 1/2 ≤ a ≤ 3/2.
+   * Apply [the scalar commutator](Curvature/Initial/Structure/Commutator/Lapse.lean)
+     in an orthonormal leaf frame. Estimate the derivative of
+     B = aθ using the vanishing normal slots. Use
+     [the acceleration formula](Curvature/Initial/Structure/Acceleration.lean)
+     and [normal derivatives](Curvature/Initial/Structure/NormalDerivatives.lean)
+     to control the normal derivative of α, including its normal
+     component. Cancel the two terms in q times the leaf gradient
+     before estimating. Differentiate all three factors of k(α,N).
+   * Use [the combined source](Curvature/Initial/Structure/Reduction.lean)
+     and [the trace identities](Curvature/Initial/Structure/Sources.lean)
+     to bound the remaining contractions. Retain the numerical
+     constant independently of the metric, leaf and point. Continue
+     with 1,129 and 1,130 in Part 9 and 1,133 in Part 8.
+
+   [The graph prefix](Curvature/Initial/PrefixLevels.lean) identifies
+   the connection and Gaussian curvature in the actual horizontal
+   coordinates. [The cap argument](Curvature/Initial/PrefixLevels/Caps.lean)
+   only uses the phase relation on the closed prefix. See
+   [the scalar commutators](docs/initial.md#scalar-commutators)
+   and [the prefix notes](docs/initial.md#closed-prefix-geometry).
 
    [The uniform strip theorem](Curvature/Initial/Strip.lean) uses
    the supplied improvement witness and covers zero data separately.

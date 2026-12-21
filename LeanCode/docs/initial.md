@@ -198,3 +198,28 @@ integrable. [The first-order spaces](../Curvature/Initial/Inversion/Spaces.lean)
 use the square sum over signs and the sum of the value and derivative
 norms. [The earlier Hilbert spaces](../Curvature/FIO/Coupled.lean)
 use the square sum for both operations.
+
+## Closed prefix geometry
+
+[The level chart](../Curvature/Initial/PrefixLevels/Chart.lean)
+uses the horizontal projection globally on an attained leaf.
+Its inverse inserts the graph height at that time. In these
+coordinates [the metric coefficients](../Curvature/Initial/PrefixLevels/Metric.lean)
+are exactly the pullback matrix. The coordinate formulas for
+the Levi-Civita connection and for half the scalar curvature
+then identify the connection and Gaussian curvature.
+
+For the phase equation at a cap use
+[uniqueness of the differential](../Curvature/Initial/PrefixLevels/Caps.lean)
+on the closed image. The prefix has positive time length,
+and the derivative of the graph map is onto at every point.
+Two ambient smooth functions agreeing on the closed image therefore
+have the same differential there. This uses no equation outside
+the prefix. The [acceleration comparison](../Curvature/Initial/PrefixLevels/Acceleration.lean)
+uses the pointwise lower lapse bound.
+
+In the [normal lapse equation](../Curvature/Initial/Structure/NormalLapse.lean)
+differentiate the source on the open domain. The divergence
+of the restricted one-form changes sign when passing to H.
+Differentiating the normal slot of J contributes the acceleration.
+The remaining estimate for h₁ is recorded separately in the ledger.

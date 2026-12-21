@@ -389,6 +389,7 @@ import Curvature.Initial.Physical
 import Curvature.Initial.Planar.Fourth
 import Curvature.Initial.Planar.Hodge
 import Curvature.Initial.PlanarHeat
+import Curvature.Initial.PrefixLevels
 import Curvature.Initial.ProductTrace
 import Curvature.Initial.Propagation
 import Curvature.Initial.RadialCutoff
@@ -407,6 +408,7 @@ import Curvature.Initial.Structure.Normal
 import Curvature.Initial.Structure.NormalDerivatives
 import Curvature.Initial.Structure.NormalDerivatives.Estimate
 import Curvature.Initial.Structure.NormalDerivatives.First
+import Curvature.Initial.Structure.NormalLapse
 import Curvature.Initial.Structure.Reduction
 import Curvature.Initial.Structure.Reduction.Commutation
 import Curvature.Initial.Structure.Reduction.Divergence

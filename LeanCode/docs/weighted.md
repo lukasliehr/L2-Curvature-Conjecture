@@ -175,3 +175,82 @@ form and almost everywhere for the weak operator. Restricting the
 global inverse gives the new chart. [The integer-order statement](../Curvature/Harmonic/Exterior/Data.lean)
 keeps this chart fixed as the order and outer radius vary. At order q
 at least two it uses only the finiteness of the initial size of order q−1.
+
+## One atlas for the scalar inverse
+
+[CoreAtlas](../Curvature/Weighted/Elliptic/Basic.lean) contains the charts,
+the partition, the weight and the end radii. Its parameters are fixed
+before a metric is supplied. `AtlasData hg` adds comparison on the full
+charts and weighted decay. Core and end labels form a disjoint sum, so
+counting both kinds of pieces never identifies labels by their indices.
+[The partition Hilbert space](../Curvature/Weighted/Elliptic/Hilbert.lean)
+is a closed subspace of a finite Hilbert sum. Its norm uses the Fourier
+integer norm on cores and the multi-index weighted norm on the ends.
+The measurable reading of a field and the assembly of its pieces agree
+almost everywhere for every allowed metric. [Uniform comparison](../Curvature/Weighted/Elliptic/Source/Uniform.lean)
+gives constants with the atlas and numerical comparison parameter as
+arguments, including arbitrary covariant and contravariant slot counts.
+
+The [common test constant](../Curvature/Weighted/Elliptic/Completion/Uniform.lean)
+can be chosen by selecting any admissible metric once on a nonempty
+class. The empty class uses one. Disjointifying the cover keeps the
+exact powers of the comparison factor. The scalar L⁶ power is 1/4 and
+the dual L² power is 5/4. [Energy realization](../Curvature/Weighted/Elliptic/Completion/Realization.lean)
+uses smooth compact approximants of each partition piece. For a core
+one cuts off around the compact support. On an end one cuts off the
+compact complement of the chart inside the complement of the support,
+then subtracts the cutoff from one. The derivative of either multiplier
+is compactly supported. The pulled back tests converge in L⁶ and are
+Cauchy in energy. Weak uniqueness identifies the differential after
+summing. [Hardy](../Curvature/Weighted/Elliptic/Hardy.lean) uses Fatou on
+a subsequence of the common approximants and applies to any test
+Sobolev constant, including the atlas-wide choice.
+
+The [weak operator](../Curvature/Weighted/Elliptic/Operator.lean) is a
+representative defined on a countable chart cover. The second derivative
+of a transition cancels in the covariant Hessian and taking a trace
+in the transported basis gives agreement almost everywhere.
+[The energy form](../Curvature/Weighted/Elliptic/Solution/Form.lean)
+has coercivity constant one. The map into the dual, the integral weak
+equation and all three absolute integrability conditions refer to the
+same scalar representatives. [The test transfer](../Curvature/Weighted/Elliptic/Critical/Weak.lean)
+works in both directions. The chart-to-manifold direction uses a finite
+sum of partition tests followed by density.
+
+For [the central inverse](../Curvature/Weighted/Elliptic/Critical.lean),
+take a common radius R with 7 times the exterior error at most 1/2.
+Keep the recovery constant on the [specified compact buffers](../Curvature/Weighted/Elliptic/Critical/Compact/Recovery.lean)
+as a separate argument. The estimate first absorbs the finite truncated
+norm, then passes to the limit over balls by monotone convergence of
+the three ordered square integrals. The real inverse estimate uses the
+weighted L² norm of the source. [UniformCentral](../Curvature/Weighted/Elliptic/UniformCentral.lean)
+chooses the radius and recovery constant before the metric, second form,
+potential and right-hand side. [The lapse](../Curvature/Weighted/Elliptic/Lapse.lean)
+uses the two inverses at the given potential and at zero together with
+a common radius.
+
+For [conjugation](../Curvature/Weighted/Elliptic/Conjugation.lean) let
+λ = log w. Multiplication by cos λ and sin λ has zero growth in each
+partition norm. Applying the scalar Laplacian to these two products
+and using the circle identity isolates both corrections. The
+zero-potential forward bound therefore controls both correction norms.
+[Fourth-power recovery](../Curvature/Weighted/Elliptic/GraphRecovery.lean)
+freezes the principal coefficient near each support. Integrating over
+every centre of the cutoffs turns the two multiplicities into the
+volumes of balls of radii r and 2r. The global Hessian norm may still
+be infinite when applying Tonelli. The factor 8 between the volumes
+is independent of the radius. The resulting graph bounds accept
+common upper caps on both metric derivatives and the potential.
+
+[The shifted inverse](../Curvature/Graph/Shifted.lean) uses one
+positive shift for every member of the auxiliary Jacobi family.
+The central inverse and the two correction norms have separate
+uniform bounds. [The perturbation](../Curvature/Graph/Shifted/Hilbert/Perturbation.lean)
+is strictly below one half. Conjugate using the two weight
+isomorphisms before lifting the equivalence to the mixed graph
+norms. [The margin argument](../Curvature/Graph/Shifted/Margin.lean)
+uses the two inclusions on the same representatives. Injectivity
+identifies the preimages and full support of metric volume identifies
+the continuous lapse everywhere. [Label estimates](../Curvature/Graph/Labels.lean)
+hold on the working sets and their enlargements. The transfer uses
+any fixed ordering and is independent of it on compatible inputs.

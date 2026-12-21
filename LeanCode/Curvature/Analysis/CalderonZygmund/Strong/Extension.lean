@@ -1,3 +1,4 @@
+import Curvature.Analysis.CalderonZygmund.Interpolation.Threshold
 import Curvature.Analysis.CalderonZygmund.Strong.Core
 
 /-!
@@ -15,9 +16,7 @@ noncomputable section
 
 namespace Curvature.Elliptic.CZ.Strong
 
-def Estimate (T : L2 →L[ℂ] L2) (p K : ℝ) : Prop :=
-  ∀ f : L2, eLpNorm (T f) (ENNReal.ofReal p) volume ≤
-    ENNReal.ofReal K * eLpNorm f (ENNReal.ofReal p) volume
+abbrev Estimate := Interpolation.Estimate
 
 variable {p K : ℝ} [Fact (1 ≤ ENNReal.ofReal p)] {T : L2 →L[ℂ] L2}
 

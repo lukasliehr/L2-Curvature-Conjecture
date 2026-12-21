@@ -284,3 +284,24 @@ classes, the physical L² inclusion and the weak spatial derivative.
 The optional self-adjoint operator has compatible actions on H¹ and
 L². [Frequency projection](../Curvature/Wave/Projection.lean) supplies
 both actions and the gain and tail estimates.
+
+## Newton potentials and localization
+
+For [Newton potentials](../Curvature/Analysis/CalderonZygmund/Newton.lean),
+the first derivatives and the Hessian entries are in L² by the same
+inverse-square tail bound, applied to the data and its first
+derivatives. The Fourier derivative identities can then be applied to
+the gradient. Symmetry and the trace identity determine every Hessian
+entry off the frequency origin. The potential itself need not lie
+in L². [Interpolation](../Curvature/Analysis/CalderonZygmund/Interpolation.lean)
+and the rotation formula lead to [the strong extensions](../Curvature/Analysis/CalderonZygmund/Strong.lean).
+Their agreement on common inputs matters when passing to an almost
+everywhere subsequence of the L² iterates.
+
+[Freezing](../Curvature/Analysis/CalderonZygmund/Frozen.lean) uses the
+spectral bounds for a single matrix and the exact Jacobian factors.
+The [cutoff estimate](../Curvature/Analysis/CalderonZygmund/CutoffStep.lean)
+controls the full ordered weak Hessian for real and complex scalar
+inputs. The [iteration](../Curvature/Analysis/CalderonZygmund/Iteration.lean)
+contracts in L² and gives a uniform Lᵖ bound before passage to the
+limit. The input Hessian is only required to be locally in L².

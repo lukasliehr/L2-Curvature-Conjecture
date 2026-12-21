@@ -71,5 +71,36 @@ theorem hasData_iff :
       simp only [block_succ,prepend_succ,Matrix.smul_apply,smul_eq_mul,P.second hu]
       ring
 
+
+open MeasureTheory in
+/-- The gauge may also be stated almost everywhere on the open
+spatial patch. Only continuity of the within first jet is needed. -/
+theorem hasData_of_ae
+    (hc : ∀ᵐ x ∂volume.restrict U, ∀ i,
+      gauge (g (point 0 x)) (jetWithin (patch J U) g (point 0 x)) i = 0) :
+    HasData (patch J U) g (g₀ (first g)) (g₁ (first g) (secondForm (patch J U) g)) := by
+  have hm : MapsTo (point 0) U (patch J U) :=
+    fun _ hx => CanonicalData.mem_patch.mpr ⟨P.zero,hx⟩
+  have ht : ContinuousOn (fun x => jetWithin (patch J U) g (point 0 x) 0) U :=
+    ((P.smooth.continuousOn_fderivWithin (CanonicalData.patch_uniqueDiff J P.openSet)
+      le_rfl).clm_apply continuousOn_const).comp CanonicalData.slice_smooth.continuous.continuousOn hm
+  have he (i j : Fin 4) :
+      ContinuousOn (fun x => (jetWithin (patch J U) g (point 0 x) 0).val i j) U :=
+    ((entry 4 i j).comp (selfAdjoint.submodule ℝ (Mat 4)).subtypeL).continuous.comp_continuousOn ht
+  apply P.hasData_iff.mpr
+  intro x hx i
+  have hh : ContinuousOn (fun x => gauge (g (point 0 x))
+      (jetWithin (patch J U) g (point 0 x)) i) U := by
+    cases i using Fin.cases with
+    | zero =>
+      exact ((continuousOn_const.mul (he 0 0)).add P.patch_data.trace_continuous).congr
+        (fun _ hx => P.gauge_time hx)
+    | succ i =>
+      exact ((he 0 i.succ).neg.add (P.patch_data.shift_continuous i)).congr
+        (fun _ hx => P.gauge_space hx i)
+  exact Measure.eqOn_of_ae_eq (μ := volume) (g := fun _ => (0:ℝ))
+    (hc.mono fun _ h => h i) hh continuousOn_const
+    (by rw [P.openSet.interior_eq]; exact subset_closure) hx
+
 end HarmonicData
 end Curvature.Einstein

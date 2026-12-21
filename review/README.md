@@ -45,12 +45,12 @@ Later citations count distinct pairs of labelled arguments. Prose outside those 
 | Section | TeX heading | PDF page | Packets |
 |---:|:---|---:|:---|
 | 11 | [Singular integrals, Lorentz spaces and local elliptic regularity](../part03.tex#L5) | [193](../main.pdf#page=193) | 03.01–03.05 |
-| 12 | [Euclidean volume and the cube estimate](../part03.tex#L1939) | [212](../main.pdf#page=212) | 03.05–03.06 |
-| 13 | [Global energy normalization and scalar potentials](../part03.tex#L2277) | [215](../main.pdf#page=215) | 03.06–03.08 |
-| 14 | [Coordinate calculus and radial integration](../part03.tex#L3342) | [226](../main.pdf#page=226) | 03.08–03.09 |
-| 15 | [A coordinate differentiability criterion](../part03.tex#L3488) | [228](../main.pdf#page=228) | 03.09 |
-| 16 | [Weighted scalar inverses on Euclidean ends](../part03.tex#L3526) | [229](../main.pdf#page=229) | 03.09–03.15 |
-| 17 | [The harmonic radius under $L^2$ curvature and volume bounds](../part03.tex#L6205) | [254](../main.pdf#page=254) | 03.15–03.25 |
+| 12 | [Euclidean volume and the cube estimate](../part03.tex#L1942) | [212](../main.pdf#page=212) | 03.05–03.06 |
+| 13 | [Global energy normalization and scalar potentials](../part03.tex#L2280) | [215](../main.pdf#page=215) | 03.06–03.08 |
+| 14 | [Coordinate calculus and radial integration](../part03.tex#L3345) | [226](../main.pdf#page=226) | 03.08–03.09 |
+| 15 | [A coordinate differentiability criterion](../part03.tex#L3491) | [228](../main.pdf#page=228) | 03.09 |
+| 16 | [Weighted scalar inverses on Euclidean ends](../part03.tex#L3529) | [229](../main.pdf#page=229) | 03.09–03.15 |
+| 17 | [The harmonic radius under $L^2$ curvature and volume bounds](../part03.tex#L6193) | [254](../main.pdf#page=254) | 03.15–03.25 |
 
 ## Part 4 · Wave energy and the parabolic graph equation
 

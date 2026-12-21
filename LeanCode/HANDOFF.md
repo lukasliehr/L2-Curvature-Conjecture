@@ -6,10 +6,11 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The checked root includes 3,611 modules and 56,280 audited declarations.
-The ledger records 823 of 2,533 complete labels (32.49%), six partial
-and 1,704 open. The combined milestone check used a full Worldstream
-kernel replay while recording the report and an incremental comparison.
+The checked root includes 4,109 modules and 64,447 audited declarations.
+The ledger records 907 of 2,533 complete labels (35.81%), zero partial
+and 1,626 open. The incremental checkpoint replayed 510 modules on
+Worldstream and audited the entire root. The preceding full replay
+covered the higher-order and propagation milestones.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -23,32 +24,44 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Verified entries are 1–810, 813–821, 827, 831, 971 and 1320.
-   Continue in the 806–958 milestone, which ends at the local
-   development on a common atlas. The partial entries are 811,
-   812, 822–824 and 829.
-   * For 811–812, finish the [coordinate spaces and calculus](../part07.tex#L9237-L9324).
-     [The buffer window](Curvature/Connection/Buffer/Window.lean)
-     distinguishes constant extensions on a singleton. The gauge norm
-     uses an array gradient. The general integer Sobolev norm sums
-     over the multi-indices. Use [the mixed derivative rule](Curvature/Connection/Buffer/Jets.lean)
-     in proving the two bounded products and smooth substitution
-     on the open domain given by the closure of the range.
-   * In [the Euclidean estimates](../part03.tex#L765-L1117), 822 still
-     needs the Newton kernel and weak Hessian argument. The
-     [L² multipliers](Curvature/Analysis/CalderonZygmund/Setting.lean)
-     and [sum of Hessian squares](Curvature/Analysis/CalderonZygmund/Newton/Isometry.lean)
-     are available. For 823 complete the dyadic sign bound and
-     approximation, then use [interpolation](Curvature/Analysis/CalderonZygmund/Interpolation/Estimate.lean)
-     and duality. In 824 combine the
-     [averaged symbol pairing](Curvature/Analysis/CalderonZygmund/Strong/Pairing.lean)
-     with 823 and the Hessian identity.
-   * Complete the [wave atlas notation](../part19.tex#L7719-L7793)
-     at 828 and check it against [the controlled atlas](Curvature/WaveAtlas/Atlas.lean)
-     before closing 829. Use a single selection of distinct charts
-     in the [mixed collar](../part06.tex#L18-L109). The selected set
-     can contain fewer elements than the number of core labels if
-     a chart occurs repeatedly.
+2. Verified entries are 1–905, 971 and 1320. Continue in the 806–958
+   milestone, which ends at the local development on a common atlas.
+   The first open result is [entry 906](../part06.tex#L1788-L1874).
+   * Use [the fixed strip](Curvature/Graph/Strip.lean) for the actual
+     spacetime jets, path values and attained maxima. Entry 906 needs
+     the estimate for arbitrary continuous paths with the stated
+     small displacement. Localize the second derivative in spacetime
+     and interpolate at order j+1. Keep the same cutoff radius when
+     integrating in the label centre.
+   * For [entry 907](../part06.tex#L1876-L2095) separate the bounds for
+     the envelopes, the compact set of admissible first jets, spatial
+     derivatives of the normal flow and higher derivatives of the graph
+     coefficients. Use [the signed formula](Curvature/Graph/ExactH/Jet.lean).
+     Retain a squared first jet or a jet of order at least two in each
+     time derivative of the lower order term. A single first jet can
+     occur for pure slope derivatives.
+   * In [entries 908–914](../part06.tex#L762-L829) combine the rectangle
+     contraction and [the initial Jacobi identity](../part06.tex#L194-L246)
+     with [smooth substitution](../part06.tex#L2097-L2271), the
+     [moving spatial labels](../part06.tex#L2273-L2450) and
+     [the smooth clock](../part06.tex#L2452-L2493). Use the same
+     [shifted inverse](Curvature/Graph/Shifted.lean) and
+     [label estimates](Curvature/Graph/Labels.lean) for the family.
+     Keep the sum norm on the height parameter and correction.
+     [Entry 912](../part20.tex#L2040-L2075) treats the radial end.
+     The target is [the ordered graph family](../part06.tex#L1203-L1361).
+   * The [fixed collar](Curvature/WaveAtlas/Construction.lean) includes
+     the enlarged atlas, the selection and the filled metrics on the
+     longer slabs. The [auxiliary geometry](Curvature/Graph/AEAtlas.lean)
+     keeps the same restricted exterior chart. See the [wave notes](docs/einstein.md#fixed-wave-collar),
+     [elliptic notes](docs/weighted.md#one-atlas-for-the-scalar-inverse)
+     and [Newton potential estimates](docs/sobolev.md#newton-potentials-and-localization).
+     The [Part 3 proofs](../part03.tex) now include the direct Fourier
+     identification, reference metric comparison, supported approximation,
+     Fatou limit, weak Hessian transformation, trigonometric multipliers
+     and averaging over all ball centres. All manuscript checks passed.
+     The schedule retained all label indices. The rebuilt PDF has
+     1,861 pages and the dependency graph has 14,849 direct edges.
 
    The 759–799 milestone reaches [the higher choice](Curvature/Main/Prefix.lean)
    and the 800–805 milestone reaches [propagation](Curvature/Introduction/Propagation.lean).
@@ -198,7 +211,7 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    [metric criterion](Curvature/Harmonic/Flat.lean) requires only the
    three properties in its statement and compact pointed balls.
 
-   [Restriction to a component](../part03.tex#L6870-L6912) is complete.
+   [Restriction to a component](../part03.tex#L6858-L6900) is complete.
    The [metric on an open subtype](Curvature/Harmonic/RestrictedMetric.lean)
    agrees on tangent fibres. See [distance and balls](Curvature/Harmonic/ComponentDistance.lean),
    [Ricci and volume](Curvature/Harmonic/RestrictedRicci.lean), and
@@ -214,7 +227,7 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    In the [recurrence](Curvature/Elliptic/GradientEstimates/Count.lean)
    `constant a M (j+1)` represents C_j. The [energy identities](Curvature/Elliptic/GradientEstimates/Equation.lean)
    hold for every admissible distinguished coordinate and test.
-   [Lemma 11.30](../part03.tex#L1736-L1937) is now complete. The [global
+   [Lemma 11.30](../part03.tex#L1739-L1940) is now complete. The [global
    choice of local weak Hessian](Curvature/Elliptic/DifferenceQuotient/LocalHessian.lean)
    uses [compact cutoffs and local constants](Curvature/Elliptic/DifferenceQuotient/LocalBounds.lean)
    and [gluing by test separation](Curvature/Elliptic/DifferenceQuotient/Glue.lean).
@@ -231,7 +244,7 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    [restriction lemma](Curvature/Harmonic/Restriction.lean).
    The [lower ball inclusion](Curvature/Harmonic/Buffer.lean) and
    [distance estimate](Curvature/Harmonic/Distance.lean) use segments in
-   a single chart. See the [revised proof](../part03.tex#L7736-L7755).
+   a single chart. See the [revised proof](../part03.tex#L7724-L7743).
    [Weak harmonic Ricci-flat metrics](Curvature/Harmonic/WeakMetric.lean)
    use ordered weak jets with pointwise comparability. The local
    [integrability proof](Curvature/Harmonic/Integrability.lean) uses

@@ -4,7 +4,7 @@
 
 This twenty-part mathematical blueprint is based on revision 43. The **1,861 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
 
-The [Lean formalization](LeanCode/README.md) covers **32.49%** of the blueprint (823 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
+The [Lean formalization](LeanCode/README.md) covers **35.81%** of the blueprint (907 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
 
 The [coverage table](review/coverage.tsv) gives a row for every section. The [change table](review/changes.tsv) records the 552 arguments revised in the mathematical review after the twenty-part checkout at 933df11 and their callers at that stage. Both theorem statements are unchanged from the starting checkout.
 
@@ -35,9 +35,9 @@ and uses the Volterra inverse to include both endpoints.
 [Lemma 7.17](part02.tex#L3458-L3537) obtains the global Hessian by
 translations and weak compactness. This removes its dependence on the
 local regularity lemma.
-The [lower chart inclusion](part03.tex#L7736-L7755) follows by continuous
+The [lower chart inclusion](part03.tex#L7724-L7743) follows by continuous
 induction on a segment in the [image of a compact ball](LeanCode/Curvature/Harmonic/Buffer.lean).
-[Theorem 17.64](part03.tex#L10342) gives a uniform three-dimensional
+[Theorem 17.64](part03.tex#L10330) gives a uniform three-dimensional
 [harmonic radius bound](LeanCode/Curvature/Harmonic/RadiusTheorem.lean).
 The [proof notes](LeanCode/docs/harmonic.md#uniform-radius) explain the
 choice of one numerical constant across manifold universes.
@@ -54,7 +54,7 @@ of a compact cap.
 with the prescribed radius and a neighbourhood of the lifted rim.
 [The proof of maximal tangency](part06.tex#L834-L991) uses a
 [local minimum of the barrier comparison](LeanCode/Curvature/Graph/MaximalTangency.lean).
-[Proposition 17.68](part03.tex#L10577-L10805) gives the
+[Proposition 17.68](part03.tex#L10565-L10793) gives the
 [exterior order estimates](LeanCode/Curvature/Harmonic/Exterior/Orders.lean)
 in a fixed harmonic chart. The
 [anchored correction](part20.tex#L253-L392) uses local regularity
@@ -171,7 +171,7 @@ python3 review/review.py plan st:fd136-3:cross-map st:fd136-3:cross-mask --after
 
 The counts refer to explicit TeX citations. Omitting a selection assumes its results are available.
 
-Both packet systems fit 24 KiB of selected text and 96 KiB including the supplied input declarations. These are byte limits. Each excerpt is for reading, with chapter conventions and the proofs of its inputs available separately. To print just the selected text, add `--body-only`. To export the 14,851 direct dependency pairs, run `python3 review/review.py edges > edges.tsv`. The first column is the caller.
+Both packet systems fit 24 KiB of selected text and 96 KiB including the supplied input declarations. These are byte limits. Each excerpt is for reading, with chapter conventions and the proofs of its inputs available separately. To print just the selected text, add `--body-only`. To export the 14,849 direct dependency pairs, run `python3 review/review.py edges > edges.tsv`. The first column is the caller.
 
 ## Build and check
 

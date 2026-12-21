@@ -46,7 +46,7 @@ adapted frame, its identification of the inverse metric and observer norm,
 and the Weyl properties of each derivative with its derivative slots fixed.
 The substitution precedes expansion of the first factor. The projection
 has fixed frame coefficients and the calculation takes no derivative of it.
-The [three-dimensional chart formula](../../part03.tex#L7868-L7896)
+The [three-dimensional chart formula](../../part03.tex#L7856-L7884)
 also requires identification of orthonormal traces with the geometric
 Ricci and scalar curvatures.
 

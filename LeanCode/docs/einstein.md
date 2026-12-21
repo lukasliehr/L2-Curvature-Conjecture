@@ -166,3 +166,38 @@ is retained, and the integral is against Lebesgue measure in the three
 base coordinates. The [strip bounds](../Curvature/Einstein/EndWaves/Strip.lean)
 use the canonical coefficient region for the Lorentz signature and the
 first-jet bound for the time increment.
+
+## Fixed wave collar
+
+[The filled packet](../Curvature/Einstein/Filled.lean) selects the time
+width and low coefficient before introducing the family. The
+[table](../Curvature/Einstein/Filled/Low.lean) includes boundedness of
+the five real sets of norms used in the suprema. This lets a caller
+take an estimate at any single time in the closed interval. The
+[higher arrays](../Curvature/Einstein/Filled/Ordered.lean) retain every
+ordered spacetime word and all matrix entries. For the weighted end
+estimate [select the purely spatial words](../Curvature/WaveAtlas/EndSize.lean)
+by the injection sending each letter to its successor. At orders one
+and two the squared spatial sum is bounded by the squared spacetime
+sum. The zeroth component keeps the original metric deviation.
+
+The [normal comparison](../Curvature/WaveAtlas/Transition.lean) uses the
+harmonic time coordinate and the speed bound on the first metric only.
+It treats both directions of time and includes the boundary of each
+moving ball. [Local agreement](../Curvature/WaveAtlas/Local.lean) supplies
+a width before choosing a common label in the overlap.
+[The normal product](../Curvature/WaveAtlas/Product.lean) is the product
+of the open interval subtype with the label manifold. Its time field
+and the sign of the clock gradient give the required orientation.
+The placement diffeomorphism identifies it with the corresponding
+open subset in the ambient product.
+
+[Construction.Plan](../Curvature/WaveAtlas/Construction/Plan.lean) fixes
+the enlargement, the selection and the low parameters independently
+of the family and higher caps. [The output](../Curvature/WaveAtlas/Construction.lean)
+retains the larger normal products, the filled solutions and the
+restricted wave charts. The extension includes points outside the
+image of a shorter chart. All end translations use one end solution.
+The [jet bounds](../Curvature/WaveAtlas/JetBounds.lean) use only higher
+caps with indices 3 through p+1. For the first derivative this set
+is empty. Repeated original charts count only once in the selection.

@@ -1,8 +1,8 @@
 # Mixed tensors and coordinate changes
 
 The files under [Tensor](../Curvature/Tensor/) implement
-[10.11–10.12](../../part02.tex#L7257-L7413) and the slot operations of
-[10.15](../../part02.tex#L7639-L7685). Fibre algebra works over a real module
+[10.11–10.12](../../part02.tex#L7258-L7414) and the slot operations of
+[10.15](../../part02.tex#L7640-L7686). Fibre algebra works over a real module
 with no chosen norm. Geometric applications use the actual tangent space at
 the base point. All slot indices start at zero.
 

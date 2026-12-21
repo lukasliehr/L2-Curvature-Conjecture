@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The checked root includes 4,109 modules and 64,447 audited declarations.
-The ledger records 907 of 2,533 complete labels (35.81%), zero partial
-and 1,626 open. The incremental checkpoint replayed 510 modules on
+The checked root includes 4,510 modules and 71,309 audited declarations.
+The ledger records 953 of 2,533 complete labels (37.62%), five partial
+and 1,575 open. The incremental checkpoint replayed 401 modules on
 Worldstream and audited the entire root. The preceding full replay
 covered the higher-order and propagation milestones.
 Neither main theorem has been formalized. See [the build instructions](README.md)
@@ -24,44 +24,57 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Verified entries are 1–905, 971 and 1320. Continue in the 806–958
-   milestone, which ends at the local development on a common atlas.
-   The first open result is [entry 906](../part06.tex#L1788-L1874).
-   * Use [the fixed strip](Curvature/Graph/Strip.lean) for the actual
-     spacetime jets, path values and attained maxima. Entry 906 needs
-     the estimate for arbitrary continuous paths with the stated
-     small displacement. Localize the second derivative in spacetime
-     and interpolate at order j+1. Keep the same cutoff radius when
-     integrating in the label centre.
-   * For [entry 907](../part06.tex#L1876-L2095) separate the bounds for
-     the envelopes, the compact set of admissible first jets, spatial
-     derivatives of the normal flow and higher derivatives of the graph
-     coefficients. Use [the signed formula](Curvature/Graph/ExactH/Jet.lean).
-     Retain a squared first jet or a jet of order at least two in each
-     time derivative of the lower order term. A single first jet can
-     occur for pure slope derivatives.
-   * In [entries 908–914](../part06.tex#L762-L829) combine the rectangle
-     contraction and [the initial Jacobi identity](../part06.tex#L194-L246)
-     with [smooth substitution](../part06.tex#L2097-L2271), the
-     [moving spatial labels](../part06.tex#L2273-L2450) and
-     [the smooth clock](../part06.tex#L2452-L2493). Use the same
-     [shifted inverse](Curvature/Graph/Shifted.lean) and
-     [label estimates](Curvature/Graph/Labels.lean) for the family.
-     Keep the sum norm on the height parameter and correction.
-     [Entry 912](../part20.tex#L2040-L2075) treats the radial end.
-     The target is [the ordered graph family](../part06.tex#L1203-L1361).
-   * The [fixed collar](Curvature/WaveAtlas/Construction.lean) includes
-     the enlarged atlas, the selection and the filled metrics on the
-     longer slabs. The [auxiliary geometry](Curvature/Graph/AEAtlas.lean)
-     keeps the same restricted exterior chart. See the [wave notes](docs/einstein.md#fixed-wave-collar),
-     [elliptic notes](docs/weighted.md#one-atlas-for-the-scalar-inverse)
-     and [Newton potential estimates](docs/sobolev.md#newton-potentials-and-localization).
-     The [Part 3 proofs](../part03.tex) now include the direct Fourier
-     identification, reference metric comparison, supported approximation,
-     Fatou limit, weak Hessian transformation, trigonometric multipliers
-     and averaging over all ball centres. All manuscript checks passed.
-     The schedule retained all label indices. The rebuilt PDF has
-     1,861 pages and the dependency graph has 14,849 direct edges.
+2. Verified entries are 1–934, 936–939, 941–944, 950–957, 971, 1301
+   and 1320. Continue in the 806–958 milestone, which ends at the local
+   development on a common atlas. The five partial entries each contribute
+   zero to the count.
+   * Start with [entry 935](../part02.tex#L2177-L2300). The
+     [pointwise induction](Curvature/Hilbert/NFAtlas/Induction.lean) and
+     [transfer of intrinsic jets](Curvature/Hilbert/NFAtlas/Transfer.lean)
+     are proved. Integrate the metric increments, assemble the weak chart
+     norms and choose a bound nondecreasing in the allowed real inputs.
+     Keep the original smaller domains and the dependence on order q+3.
+   * In [entry 940](../part20.tex#L926-L1131) the
+     [annular energy comparison](Curvature/Restart/WeightedData/Integrable.lean)
+     and [tail estimates](Curvature/Restart/WeightedData/Continuity/Exhaust.lean)
+     are available. Differentiate the compact energy. Cancel the third
+     derivatives using [the evolution identities](Curvature/Restart/WeightedTransport.lean)
+     and the differentiated momentum constraint. Apply the rate and tail
+     estimates to the actual solution. Treat the terminal time separately,
+     without assuming any estimate there.
+   * For [entry 945](../part20.tex#L3988-L4062), use
+     [the end and chart records](Curvature/ClassicalLapse/InitialCharts/Basic.lean).
+     Construct the end dilation, finite core cover and initial Sobolev bound.
+     [Entry 946](../part20.tex#L4175-L4309) has the
+     [cutoffs](Curvature/ClassicalLapse/KineticBound/Cutoff.lean)
+     and [variation estimates](Curvature/ClassicalLapse/KineticBound/Variation.lean).
+     Prove pointwise kinetic differentiation and the compact momentum
+     integration by parts. Apply the bounds before removing the cutoff.
+   * Combine these results in [entry 947](../part20.tex#L4311-L4416).
+     Keep the initial atlas fixed before the choice of development or
+     endpoint. In [948](../part20.tex#L8462-L8552) reconstruct the end
+     atlas with a compact core. In [949](../part20.tex#L1133-L1325)
+     use estimates on compact prefixes, scale back to the original end
+     and apply 940. The open and closed cases share the bounds below
+     the terminal time. Only the closed case supplies the terminal fields.
+   * For [entry 958](../part19.tex#L8426-L8609), take
+     [the ordered solution](Curvature/Graph/Ordered.lean) once.
+     Use the [selected interval](Curvature/Restart/Selected.lean)
+     and the [time cut](Curvature/Restart/GraphSlab.lean) at one
+     quarter of the ordered width. The [closed vacuum and normal](Curvature/Restart/GraphSlab/Vacuum.lean)
+     and [all intrinsic sizes](Curvature/Graph/Intrinsic/Recovery.lean)
+     are proved. Identify the full levels and transfer both tensors and
+     the size bounds. Obtain the normal product through both caps, then
+     use 949 to prove admissibility and retain one atlas for the whole
+     development. Keep the time and all size constants independent of
+     this last continuity argument.
+   * See [the graph construction](docs/graphs.md) and
+     [normal-coordinate estimates](docs/normal.md). Parts 2 and 6
+     now give the sharper Ricci calculation, the derivative and
+     substitution estimates, and the complete-graph cutoff argument.
+     The manuscript passed `make`, `make check` and `make verify`.
+     It has 1,861 pages and 14,848 direct dependency edges. All
+     2,533 labels retain their schedule indices.
 
    The 759–799 milestone reaches [the higher choice](Curvature/Main/Prefix.lean)
    and the 800–805 milestone reaches [propagation](Curvature/Introduction/Propagation.lean).
@@ -217,7 +230,7 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    [Ricci and volume](Curvature/Harmonic/RestrictedRicci.lean), and
    [chart transfer and radius](Curvature/Harmonic/Component.lean).
    The ball homeomorphisms are the subtype inclusions on points.
-   The [global estimates in gradient norms](../part02.tex#L3584-L3717)
+   The [global estimates in gradient norms](../part02.tex#L3585-L3718)
    are proved as [gradient_estimates](Curvature/Elliptic/GradientEstimates.lean).
    The [higher regularity induction](Curvature/Elliptic/GradientEstimates/Regular.lean)
    uses [one derivative of gain](Curvature/Elliptic/GradientEstimates/Gain.lean)

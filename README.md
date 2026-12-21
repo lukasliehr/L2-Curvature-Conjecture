@@ -4,7 +4,7 @@
 
 This twenty-part mathematical blueprint is based on revision 43. The **1,861 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
 
-The [Lean formalization](LeanCode/README.md) covers **35.81%** of the blueprint (907 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
+The [Lean formalization](LeanCode/README.md) covers **37.62%** of the blueprint (953 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
 
 The [coverage table](review/coverage.tsv) gives a row for every section. The [change table](review/changes.tsv) records the 552 arguments revised in the mathematical review after the twenty-part checkout at 933df11 and their callers at that stage. Both theorem statements are unchanged from the starting checkout.
 
@@ -32,7 +32,7 @@ induction on a regularized energy bound. It also gives a direct contraction
 calculation for the current in [Corollary 135.9](part20.tex#L2729-L2855).
 The [parameterized ODE proof](part07.tex#L11323-L11374) rescales time
 and uses the Volterra inverse to include both endpoints.
-[Lemma 7.17](part02.tex#L3458-L3537) obtains the global Hessian by
+[Lemma 7.17](part02.tex#L3459-L3538) obtains the global Hessian by
 translations and weak compactness. This removes its dependence on the
 local regularity lemma.
 The [lower chart inclusion](part03.tex#L7724-L7743) follows by continuous
@@ -49,7 +49,7 @@ use a single forward evolution from the left endpoint.
 [Proposition 27.26](part05.tex#L8799-L8993) gives a
 [matching isometry](LeanCode/Curvature/Einstein/Cap.lean) on a neighbourhood
 of a compact cap.
-[Proposition 32.10](part06.tex#L9064-L9332) proves
+[Proposition 32.10](part06.tex#L9070-L9338) proves
 [continuation of registered graphs](LeanCode/Curvature/Registration/Crossing.lean)
 with the prescribed radius and a neighbourhood of the lifted rim.
 [The proof of maximal tangency](part06.tex#L834-L991) uses a
@@ -93,6 +93,15 @@ apply at any one finite initial order.
 leafwise finiteness assumption in [Lemma 1.29](part01.tex#L3040-L3114).
 The proof uses the [closed sections](part19.tex#L2502-L2577)
 and the [curvature slot estimate](part19.tex#L4403-L4441).
+
+The [ordered graph construction](LeanCode/docs/graphs.md) gives
+one weight and a common time for the family.
+The [intrinsic estimates](LeanCode/Curvature/Graph/Intrinsic/Recovery.lean)
+hold on the same graphs at every order. The
+[closed slab](LeanCode/Curvature/Restart/GraphSlab.lean) has full
+Cauchy levels through both boundary faces. The remaining
+[normal-coordinate estimates](LeanCode/docs/normal.md) are needed
+for the common development in [Theorem 132.13](part19.tex#L8426-L8609).
 
 Use Lean `v4.32.1` with [mathlib at the fixed revision](https://github.com/leanprover-community/mathlib4/tree/520045ab14e26149ee970e2e617ca04b09bde5d6). The [follow-up check](review/third-assessment.md#follow-up-check-before-formalization) records the last corrections and [Lemma 1.18](part01.tex#L1452-L1584) gives a sufficient decay condition for the smooth data. Keep the two theorem statements and their hypothesis lists separate.
 
@@ -171,7 +180,7 @@ python3 review/review.py plan st:fd136-3:cross-map st:fd136-3:cross-mask --after
 
 The counts refer to explicit TeX citations. Omitting a selection assumes its results are available.
 
-Both packet systems fit 24 KiB of selected text and 96 KiB including the supplied input declarations. These are byte limits. Each excerpt is for reading, with chapter conventions and the proofs of its inputs available separately. To print just the selected text, add `--body-only`. To export the 14,849 direct dependency pairs, run `python3 review/review.py edges > edges.tsv`. The first column is the caller.
+Both packet systems fit 24 KiB of selected text and 96 KiB including the supplied input declarations. These are byte limits. Each excerpt is for reading, with chapter conventions and the proofs of its inputs available separately. To print just the selected text, add `--body-only`. To export the 14,848 direct dependency pairs, run `python3 review/review.py edges > edges.tsv`. The first column is the caller.
 
 ## Build and check
 

@@ -1,6 +1,6 @@
 # The Riemannian distance
 
-[Proposition 10.14](../../part02.tex#L7485-L7637), `st:geometry:riemannian-distance`,
+[Proposition 10.14](../../part02.tex#L7486-L7638), `st:geometry:riemannian-distance`,
 is implemented in [Curvature.Geometry.Distance](../Curvature/Geometry/Distance.lean)
 and its imports. The declarations use the namespace `Curvature.IsRiemannian`
 unless otherwise indicated.

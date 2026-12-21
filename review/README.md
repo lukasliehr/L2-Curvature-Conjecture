@@ -33,10 +33,10 @@ Later citations count distinct pairs of labelled arguments. Prose outside those 
 | Section | TeX heading | PDF page | Packets |
 |---:|:---|---:|:---|
 | 6 | [Coercive energy equations and their parameter derivatives](../part02.tex#L5) | [86](../main.pdf#page=86) | 02.01–02.06 |
-| 7 | [Homogeneous estimates, rotations and scalar potentials](../part02.tex#L2301) | [108](../main.pdf#page=108) | 02.06–02.10 |
-| 8 | [Interpolation, localization, and the closure of regional energies](../part02.tex#L4326) | [128](../main.pdf#page=128) | 02.10–02.13 |
-| 9 | [Operator estimates and completion](../part02.tex#L5689) | [141](../main.pdf#page=141) | 02.13–02.15 |
-| 10 | [Geometric identities and conventions](../part02.tex#L6362) | [148](../main.pdf#page=148) | 02.15–02.25 |
+| 7 | [Homogeneous estimates, rotations and scalar potentials](../part02.tex#L2302) | [108](../main.pdf#page=108) | 02.06–02.10 |
+| 8 | [Interpolation, localization, and the closure of regional energies](../part02.tex#L4327) | [128](../main.pdf#page=128) | 02.10–02.13 |
+| 9 | [Operator estimates and completion](../part02.tex#L5690) | [141](../main.pdf#page=141) | 02.13–02.15 |
+| 10 | [Geometric identities and conventions](../part02.tex#L6363) | [148](../main.pdf#page=148) | 02.15–02.25 |
 
 ## Part 3 · Elliptic regularity and the harmonic radius
 
@@ -78,15 +78,15 @@ Later citations count distinct pairs of labelled arguments. Prose outside those 
 
 ## Part 6 · Maximal graphs, null measures and registration
 
-[part06.tex](../part06.tex) · [PDF pp. 486–589](../main.pdf#page=486) · 143 arguments · 25 packets · 48 citations to later parts
+[part06.tex](../part06.tex) · [PDF pp. 486–589](../main.pdf#page=486) · 143 arguments · 25 packets · 47 citations to later parts
 
 | Section | TeX heading | PDF page | Packets |
 |---:|:---|---:|:---|
 | 28 | [Maximal graphs](../part06.tex#L5) | [486](../main.pdf#page=486) | 06.01–06.07 |
-| 29 | [Characteristics of the eikonal equation and a global chart criterion](../part06.tex#L2789) | [512](../main.pdf#page=512) | 06.07–06.12 |
-| 30 | [Volume densities, the coarea formula and measures on null hypersurfaces](../part06.tex#L4768) | [530](../main.pdf#page=530) | 06.12–06.17 |
-| 31 | [Fractional integration, interpolation and an abstract Strichartz estimate](../part06.tex#L7027) | [553](../main.pdf#page=553) | 06.17–06.20 |
-| 32 | [A registration map and compact comparison domains](../part06.tex#L8356) | [567](../main.pdf#page=567) | 06.20–06.25 |
+| 29 | [Characteristics of the eikonal equation and a global chart criterion](../part06.tex#L2795) | [512](../main.pdf#page=512) | 06.07–06.12 |
+| 30 | [Volume densities, the coarea formula and measures on null hypersurfaces](../part06.tex#L4774) | [530](../main.pdf#page=530) | 06.12–06.17 |
+| 31 | [Fractional integration, interpolation and an abstract Strichartz estimate](../part06.tex#L7033) | [553](../main.pdf#page=553) | 06.17–06.20 |
+| 32 | [A registration map and compact comparison domains](../part06.tex#L8362) | [567](../main.pdf#page=567) | 06.20–06.25 |
 
 ## Part 7 · Small data and the Coulomb frame
 

@@ -19,7 +19,7 @@ Xeonhetzner. In other checkouts use the local commands below.
 ## Team and architecture
 
 * Use Astra 6.3 (`gpt-6.3-astra`) at Max (`max`) for the coordinator. Use
-  up to six concurrent Astra 6.3 subagents. Default to XHigh (`xhigh`).
+  up to eight concurrent Astra 6.3 subagents. Default to XHigh (`xhigh`).
   Use Max for foundational architecture, important shared definitions,
   particularly difficult mathematical arguments and closing gaps. Reassign
   agents and change effort as difficulty and remaining allowance warrant.

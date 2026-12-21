@@ -8,7 +8,7 @@ for the configured checkout. Keep a single coordinator for this repository.
 > Continue the full Lean 4 formalization from LeanCode/HANDOFF.md.
 > Follow AGENTS.md and LeanCode/WORLDSTREAM.md, the READMEs, the mathematical
 > review and review/order.tsv. Use Astra 6.3 Max for the coordinator and up
-> to six simultaneous Astra 6.3 subagents with disjoint files. Default to
+> to eight simultaneous Astra 6.3 subagents with disjoint files. Default to
 > XHigh and use Max for shared definitions, architecture and difficult proofs.
 > Edit and commit on Xeonhetzner. Run all Lean builds, experiments and
 > verification on Worldstream using LeanCode/scripts/worldstream.py.
@@ -36,7 +36,7 @@ Only one coordinating session should edit this checkout at a time.
 > LeanCode/HANDOFF.md. Follow all formalization and verification instructions
 > in the root AGENTS.md, README.md, LeanCode/README.md, the mathematical review
 > and review/order.tsv. Use Astra 6.3 Max for the coordinator. I explicitly
-> authorize up to six simultaneous Astra 6.3 reasoning subagents. Default to
+> authorize up to eight simultaneous Astra 6.3 reasoning subagents. Default to
 > XHigh and switch to Max for architecture, shared definitions, difficult
 > proofs and closing gaps. Allocate work dynamically with disjoint file
 > ownership. Keep all Lean code in LeanCode and use the exact committed pins.

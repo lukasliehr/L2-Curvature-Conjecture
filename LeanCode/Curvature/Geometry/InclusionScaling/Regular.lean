@@ -33,7 +33,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "I" => 𝓘(ℝ, E)
 
 include h in
-private theorem position_deriv (hψ : MDifferentiableAt I I ψ x)
+theorem position_deriv (hψ : MDifferentiableAt I I ψ x)
     (ha : j (ψ x) ∈ (extChartAt J a).source) (u : E) :
     fderiv ℝ (extChartAt J a ∘ j ∘ ψ) x u =
       chartD J a (j (ψ x)) (mfderiv I J j (ψ x) (mfderiv I I ψ x u)) := by
@@ -46,7 +46,7 @@ private theorem position_deriv (hψ : MDifferentiableAt I I ψ x)
 
 /-- The coordinate connection formula for any parametrization of
 the source, with the ambient chart fixed independently of the point. -/
-private theorem derivative_chart (hψ : MDifferentiableAt I I ψ x)
+theorem derivative_chart (hψ : MDifferentiableAt I I ψ x)
     (A : MetricRepresentative J g a (j (ψ x)) G V) (u : E) :
     let f := extChartAt J a ∘ j ∘ ψ
     let B := fun y => chartD J a (j (ψ y)) (T (ψ y))

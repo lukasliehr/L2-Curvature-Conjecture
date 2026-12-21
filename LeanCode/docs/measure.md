@@ -268,3 +268,21 @@ membership on the chosen plateau in this case.
 The variable-coefficient commutator convergence and the assembly of
 local estimates by exhaustion remain open. No result here asserts the
 full variable-coefficient regularity lemma.
+
+## Coarea and temporal slabs
+
+[Adapted charts](../Curvature/Measure/Coarea/FoliationChart.lean) split
+the submersion differential by continuous linear coordinates. The
+restriction to a level gives a smooth embedded slice and the free
+directions span its tangent space. The block elimination identity
+identifies the Jacobian without requiring the normal coordinates to
+be orthogonal. [Polar integration](../Curvature/Measure/Coarea/Polar.lean)
+uses the induced sphere metric and its mass of 4π.
+
+[Temporal coarea](../Curvature/Measure/Coarea/Temporal.lean) uses
+ordinary C¹ inverse coordinates for disintegration. Chart measures,
+slice volumes and the positive lapse relate the joint measure to the
+absolute spacetime volume. Keep the distinction between an empty slice
+and an included endpoint of spacetime. The former carries the zero
+measure. The latter can have nonzero induced volume while having zero
+ambient measure. See the [time convention](temporal.md).

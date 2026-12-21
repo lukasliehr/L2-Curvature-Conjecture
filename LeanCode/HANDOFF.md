@@ -5,8 +5,8 @@ For an account switch, use the [local session prompt](RESUME.md) and
 The new account uses its own weekly meter. The existing checkout retains
 its local Lake cache. All work through this handoff is committed locally.
 
-The checked root includes 1,155 modules and 17,283 audited declarations. The
-ledger records 343 of 2,533 complete labels (13.54%) and four partial labels.
+The checked root includes 1,313 modules and 20,121 audited declarations. The
+ledger records 376 of 2,533 complete labels (14.84%) and five partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -19,12 +19,24 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–336 are verified. Next start at 337,
-   the [adapted charts](Curvature/Measure/Coarea/FoliationChart/Linear.lean).
-   Prove the level and tangent identifications, then the block
-   calculation at 338. Entries 339–341 and 345 are complete. Finish
-   measurable bundle data (344) and the [energy graph](Curvature/Hilbert/EnergyGraph.lean)
-   identification (347). Entry 566 also remains partial.
+2. Entries 1–367 are verified. Next start at 368. The
+   [time and level notes](docs/temporal.md) describe the interfaces.
+   [The normal](Curvature/Geometry/Temporal/Leaf.lean) is smooth on
+   each full level. Extract the local extension from its proof and
+   identify the derivative for every extension agreeing on the
+   level near the point. For 369–373 use the
+   [parameter fields](Curvature/Geometry/Temporal/Fields.lean) and
+   [open normal evolution](Curvature/Geometry/NormalEvolution.lean).
+   The chart derivative, full parameter regularity and continuation
+   to the ends are still needed. At 375 combine the cut atlas and
+   Cauchy transfer with the induced leaf charts. Entry 566 remains
+   partial. Entries 374, 378, 381, 383–384 and 554 are verified.
+
+   [Initial data](Curvature/Introduction/Maximal.lean) include the
+   vacuum constraints on the labelled carrier. The [end chart](Curvature/Introduction/End.lean)
+   and [volume radius](Curvature/Introduction/VolumeRadius.lean) are
+   separate. See also the [manifold energy space](Curvature/Hilbert/ManifoldEnergy.lean)
+   and [measurable sections](Curvature/Hilbert/Sections.lean).
 
    The [uniform harmonic radius theorem](Curvature/Harmonic/RadiusTheorem.lean)
    is proved as `Curvature.Harmonic.radius_theorem`. Apply

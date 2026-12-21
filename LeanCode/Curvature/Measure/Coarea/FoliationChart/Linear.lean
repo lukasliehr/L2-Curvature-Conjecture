@@ -42,30 +42,39 @@ theorem complete_differential (split : V ≃L[ℝ] N × E) {L : V →L[ℝ] N}
     exact h₂
   exact congrArg Subtype.val ((map_eq_zero_iff A A.injective).mp hh)
 
-theorem local_coordinates (split : V ≃L[ℝ] N × E) {O : Set V} {p : V} {f : V → N}
-    (ho : IsOpen O) (hp : p ∈ O) (hs : ContDiffOn ℝ ∞ f O)
+open scoped ContDiff in
+theorem local_coordinates_of_le {k : ℕ∞ω} (hk : 1 ≤ k) (split : V ≃L[ℝ] N × E) {O : Set V} {p : V} {f : V → N}
+    (ho : IsOpen O) (hp : p ∈ O) (hs : ContDiffOn ℝ k f O)
     (hd : Function.Surjective (fderiv ℝ f p)) :
     ∃ ψ : OpenPartialHomeomorph V V, p ∈ ψ.source ∧ ψ.source ⊆ O ∧
-      ContDiffOn ℝ ∞ ψ ψ.source ∧ ContDiffOn ℝ ∞ ψ.symm ψ.target ∧
+      ContDiffOn ℝ k ψ ψ.source ∧ ContDiffOn ℝ k ψ.symm ψ.target ∧
       ∀ x, (split (ψ x)).1 = f x := by
   obtain ⟨B,hB⟩ := complete_differential split hd
   let φ := fun x => split.symm (f x,B x)
-  have hc : ContDiffOn ℝ ∞ φ O :=
+  have hc : ContDiffOn ℝ k φ O :=
     split.symm.contDiff.comp_contDiffOn (hs.prodMk B.contDiff.contDiffOn)
   have hi : Function.Injective (fderiv ℝ φ p) := by
-    have hd' := ((hs.contDiffAt (ho.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt
+    have hd' := ((hs.contDiffAt (ho.mem_nhds hp)).differentiableAt (ENat.one_le_iff_ne_zero_withTop.mp hk)).hasFDerivAt
     have H := split.symm.toContinuousLinearMap.hasFDerivAt.comp p
       (hd'.prodMk B.hasFDerivAt)
     change Function.Injective (fderiv ℝ (split.symm.toContinuousLinearMap ∘
       (fun x => (f x,B x))) p)
     rw [H.fderiv]
     exact split.symm.injective.comp hB
-  obtain ⟨ψ,hψ,hp',hsub,h₁,h₂⟩ := smoothLocalInverse_of_injective ho hp hc (by simp) hi
+  obtain ⟨ψ,hψ,hp',hsub,h₁,h₂⟩ := smoothLocalInverse_of_injective ho hp hc hk hi
   refine ⟨ψ,hp',hsub,h₁,h₂,fun x => ?_⟩
   rw [hψ,show φ x = _ from rfl,ContinuousLinearEquiv.apply_symm_apply]
 
-omit [FiniteDimensional ℝ V] in
-theorem independent_surjective {k : ℕ} (L : V →L[ℝ] EuclideanSpace ℝ (Fin k))
+theorem local_coordinates (split : V ≃L[ℝ] N × E) {O : Set V} {p : V} {f : V → N}
+    (ho : IsOpen O) (hp : p ∈ O) (hs : ContDiffOn ℝ ∞ f O)
+    (hd : Function.Surjective (fderiv ℝ f p)) :
+    ∃ ψ : OpenPartialHomeomorph V V, p ∈ ψ.source ∧ ψ.source ⊆ O ∧
+      ContDiffOn ℝ ∞ ψ ψ.source ∧ ContDiffOn ℝ ∞ ψ.symm ψ.target ∧
+      ∀ x, (split (ψ x)).1 = f x :=
+  local_coordinates_of_le (by simp) split ho hp hs hd
+
+theorem independent_surjective {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
+    [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] {k : ℕ} (L : V →L[ℝ] EuclideanSpace ℝ (Fin k))
     {D : Fin k → V →L[ℝ] ℝ} (hd : ∀ i x, L x i = D i x) (hi : LinearIndependent ℝ D) :
     Function.Surjective L := by
   let b := (EuclideanSpace.basisFun (Fin k) ℝ).toBasis

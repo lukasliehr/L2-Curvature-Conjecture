@@ -258,3 +258,29 @@ The table covers the named units only. Product and trace estimates, the
 remaining weighted-space results of §5 and geometric callers require
 separate checks. No open statement in those parts is used as an assumed
 lemma here.
+
+## The geometric energy space
+
+[Sections](../Curvature/Hilbert/Sections.lean) treats a measurable
+section as a function taking values in the actual fibre at each point.
+The [a.e. quotient](../Curvature/Hilbert/SectionL2.lean) is transported
+to Euclidean L² by a measurable orthonormal frame. This equivalence
+preserves the integral pairing and is independent of the choice of
+frame via the change-of-frame map. Rank zero gives a subsingleton.
+
+[EnergySpace](../Curvature/Hilbert/EnergyClosure.lean) uses the closure
+of the graph of the differential on the tests. The Sobolev inequality
+bounds the first projection by the second. To obtain an actual space of
+L⁶ values, [local weak tests](../Curvature/Hilbert/ManifoldEnergy/Weak.lean)
+prove that a fixed first projection determines the differential.
+[ManifoldEnergy](../Curvature/Hilbert/ManifoldEnergy.lean) represents
+the gradient in measurable tangent coordinates and lowers with the
+metric for the cotangent representative. Both truncations have
+the strict indicators of Lemma 6.13. In particular no derivative is
+assigned by choosing a value for a step function at the threshold.
+
+[Slice energy](../Curvature/Wave/SobolevEnergy.lean) uses real Sobolev
+classes, the physical L² inclusion and the weak spatial derivative.
+The optional self-adjoint operator has compatible actions on H¹ and
+L². [Frequency projection](../Curvature/Wave/Projection.lean) supplies
+both actions and the gain and tail estimates.

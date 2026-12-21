@@ -1,9 +1,10 @@
 # Formalization handoff
 
-For an account switch, use the [local session prompt](RESUME.md) and
+For an account switch, use the [session prompt](RESUME.md) and
 [coordinator instructions](../AGENTS.md#continuing-the-lean-4-formalization).
-The new account uses its own weekly meter. The existing checkout retains
-its local Lake cache. All verified work through this handoff is committed locally.
+The new account uses its own weekly meter. On Xeonhetzner open
+`/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
+Worldstream retains the compiled imports and kernel replay cache.
 
 The checked root includes 2,136 modules and 31,828 audited declarations. The
 ledger records 540 of 2,533 complete labels (21.32%) and two partial labels.
@@ -12,8 +13,9 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
 
 ## Resume in schedule order
 
-1. Run `git status --short`, `python3 scripts/check.py --summary` and
-   `python3 scripts/check.py --incremental` in the existing checkout.
+1. Run `git status --short` and `python3 scripts/check.py --summary`.
+   On Xeonhetzner run `python3 scripts/worldstream.py check --incremental`.
+   For a local build run `python3 scripts/check.py --incremental`.
    Use the full check for a fresh checkout. Use the first non-verified line of
    [ledger.tsv](ledger.tsv) together with `python3 ../review/review.py unit LABEL`
    and `refs LABEL`. The report lists transitive axioms and edges between
@@ -42,8 +44,10 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
      length. Sum over the subsets for the factor 2^(4+a). Use
      [the local extensions](Curvature/DivCurl/Extension.lean) for an
      embedding that touches an ambient face.
-     Two optional experiments in `.lake/frontier-next/Frontier/` are
-     excluded from the build and ledger. `Slots.lean` passed a standalone
+     The [two optional experiments](docs/entry-539.patch) are restored
+     under `.lake/scratch/Frontier/` on Xeonhetzner and excluded from the
+     build and ledger. See [scratch commands](WORLDSTREAM.md#entry-539-drafts).
+     `Slots.lean` passed a standalone
      check of this pointwise argument. `Regular.lean` still has a type
      mismatch in smooth multilinear evaluation at the currying step.
      Neither experiment is needed to reproduce the checked project.

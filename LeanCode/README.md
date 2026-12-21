@@ -3,7 +3,10 @@
 This is a work in progress. Both main theorems are open. The statements in
 [Part 1](../part01.tex) and the [formalization order](../review/third-assessment.md#formalization-order)
 govern the translation. Start with the [handoff](HANDOFF.md) and [ledger](ledger.tsv).
-For a new Codex session, see the [local restart instructions and prompt](RESUME.md).
+For a new Codex session, see the [restart instructions and prompt](RESUME.md).
+The configured Xeonhetzner checkout uses [Worldstream](WORLDSTREAM.md)
+for all Lean commands, including verification. The local instructions below
+also describe the checks performed on the builder.
 
 ## Reproduce the checks
 

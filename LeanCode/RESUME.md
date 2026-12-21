@@ -1,4 +1,28 @@
-# Resume a local formalization session
+# Resume a formalization session
+
+## Xeonhetzner with Worldstream builds
+
+Open `/home/lukas/L2C-Lean-Astra-V2` on Xeonhetzner. Use this prompt
+for the configured checkout. Keep a single coordinator for this repository.
+
+> Continue the full Lean 4 formalization from LeanCode/HANDOFF.md.
+> Follow AGENTS.md and LeanCode/WORLDSTREAM.md, the READMEs, the mathematical
+> review and review/order.tsv. Use Astra 6.3 Max for the coordinator and up
+> to six simultaneous Astra 6.3 subagents with disjoint files. Default to
+> XHigh and use Max for shared definitions, architecture and difficult proofs.
+> Edit and commit on Xeonhetzner. Run all Lean builds, experiments and
+> verification on Worldstream using LeanCode/scripts/worldstream.py.
+> Preserve both main statements, their independent scopes and the pinned
+> dependencies. Prove each obligation rigorously, check the mathematics,
+> update TeX for substantive repairs and maintain the ledger, reports,
+> design notes and handoff. Report verified coverage periodically. Commit
+> about every 90 minutes and at major milestones. Push verified checkpoints
+> to origin/main without force. Work autonomously until complete or this
+> account has 3% of its weekly allowance remaining. Leave a clean handoff.
+
+Use the [remote start checks](WORLDSTREAM.md#start-a-session) on this host.
+
+## Local-only alternative
 
 Open the existing repository root in the new Codex account. Select
 **Astra 6.3, Max** for the coordinator and enable subagents if the
@@ -6,7 +30,7 @@ client offers a separate setting. A repository can carry the instructions,
 but the active client and account determine model access and effort.
 Only one coordinating session should edit this checkout at a time.
 
-## Paste into a new session
+### Paste into a local session
 
 > Continue the complete Lean 4 formalization of this repository from
 > LeanCode/HANDOFF.md. Follow all formalization and verification instructions
@@ -25,7 +49,7 @@ Only one coordinating session should edit this checkout at a time.
 > or this account has only 3% of its weekly allowance remaining. Leave a
 > clean, reproducible handoff. Keep this work local.
 
-## Start the checks
+### Start the local checks
 
 Run from the repository root. Read the current branch and uncommitted changes
 before assigning files. The local branch can contain progress absent from

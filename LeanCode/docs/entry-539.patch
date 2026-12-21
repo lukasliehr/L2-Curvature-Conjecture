@@ -1,0 +1,236 @@
+diff --git a/LeanCode/.lake/scratch/Frontier/Slots.lean b/LeanCode/.lake/scratch/Frontier/Slots.lean
+new file mode 100644
+index 0000000..332697d
+--- /dev/null
++++ b/LeanCode/.lake/scratch/Frontier/Slots.lean
+@@ -0,0 +1,101 @@
++import Curvature.DivCurl.Recovery.Gauss
++import Curvature.Tensor.WeightedContractions.Temporal
++
++/-!
++# Spatial and normal slots of an ambient curvature jet
++
++For `st:a21-intrinsic-recovery:bounds` a chosen subset of the slots
++is filled with the future normal. Enumerate the free positions in
++increasing order, including for the empty set of free positions.
++The resulting spatial array is a subarray of the adapted ambient one.
++-/
++
++open Filter Module MeasureTheory Set Manifold
++open scoped ENNReal ContDiff Manifold Topology
++noncomputable section
++
++namespace Curvature.DivCurl.MaximalVacuum
++
++variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
++    [NormedAddCommGroup F] [NormedSpace ℝ F]
++    {K : Type*} [TopologicalSpace K] {J : ModelWithCorners ℝ F K}
++    {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
++    [ChartedSpace E M] [ChartedSpace K N]
++    [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
++    [IsManifold 𝓘(ℝ, E) ∞ M] [IsManifold J ∞ N]
++    {g : BilinearField J N} {j : M → N} {T : ∀ p : M, TangentSpace J (j p)}
++    {o : TimeOrientation J g} (h : MaximalVacuum (E := E) g j T o)
++
++open Tensor.WeightedContractions
++local notation "I" => 𝓘(ℝ,E)
++
++def slotEmbedding {s : ℕ} (τ : Finset (Fin s)) :
++    (Fin (s - τ.card) → Spatial) ↪ (Fin s → Slot) where
++  toFun a i := Sum.elim (fun _ => 0) (Fin.succ ∘ a) ((slotOrder τ).symm i)
++  inj' := by
++    intro a b he
++    funext k
++    have hh := congrFun he (slotOrder τ (.inr k))
++    simp only [Equiv.symm_apply_apply,Sum.elim_inr,Function.comp_apply,Fin.succ_inj] at hh
++    exact hh
++
++def U (a : ℕ) (τ : Finset (Fin (4+a))) (p : M) :
++    Tensor (TangentSpace I p) 0 (4+a-τ.card) :=
++  letI := tangent_finite I p
++  letI := tangent_finite J (j p)
++  temporal τ (T p) (mfderiv I J j p).toLinearMap (h.W a p)
++
++theorem U_components (a : ℕ) (τ : Finset (Fin (4+a))) (p : M) (b : Frame h.spatial p)
++    (v : Fin (4+a-τ.card) → Spatial) :
++    Tensor.components b.val 0 _ (h.U a τ p) (Fin.elim0,v) =
++      Tensor.components (h.adapted b) 0 _ (h.W a p) (Fin.elim0,slotEmbedding τ v) := by
++  letI := tangent_finite I p
++  letI := tangent_finite J (j p)
++  rw [U,temporal_components,Tensor.components_eq_evaluate,← Tensor.covariant_apply]
++  apply congrArg (Tensor.covariantEquiv _ _ (h.W a p))
++  funext k
++  obtain ⟨i,rfl⟩ := (slotOrder τ).surjective k
++  cases i with
++  | inl i =>
++    simp only [arguments,slotEmbedding,Function.Embedding.coeFn_mk,Equiv.symm_apply_apply,
++      Function.comp_apply,Sum.elim_inl,adapted_zero]
++  | inr i =>
++    simp only [arguments,slotEmbedding,Function.Embedding.coeFn_mk,Equiv.symm_apply_apply,
++      Function.comp_apply,Sum.elim_inr,adapted_succ]
++    rfl
++
++theorem U_length_le (a : ℕ) (τ : Finset (Fin (4+a))) (p : M) :
++    h.spatial.tensorNorm (h.U a τ p) ≤ h.WLength a p := by
++  obtain ⟨b⟩ := frame_nonempty h.spatial h.spatial_dim p
++  apply le_of_sq_le_sq _ (show 0 ≤ h.WLength a p from Real.sqrt_nonneg _)
++  rw [tensorNorm_components h.spatial b (h.U a τ),arrayNorm_sq,WLength,
++    h.ambient.observerNorm_sq,h.ambient.observerSquared_ortho (h.unit p)
++      (h.lorentz b) (h.adapted_zero b)]
++  simp only [Tensor.Index,Fintype.sum_prod_type,Fintype.sum_subsingleton _ Fin.elim0,
++    h.U_components]
++  have hi := Finset.sum_le_sum_of_subset_of_nonneg
++    (Finset.subset_univ (Finset.univ.map (slotEmbedding τ)))
++    (f := fun i => Tensor.components (h.adapted b) 0 _ (h.W a p) (Fin.elim0,i) ^ 2)
++    (fun _ _ _ => sq_nonneg _)
++  rw [Finset.sum_map] at hi
++  exact hi
++
++def u (a : ℕ) (p : M) : ℝ := ∑ τ, h.spatial.tensorNorm (h.U a τ p)
++
++theorem u_le (a : ℕ) (p : M) : h.u a p ≤ (2:ℝ)^(4+a) * h.WLength a p := by
++  unfold u
++  exact (Finset.sum_le_sum (fun τ _ => h.U_length_le a τ p)).trans_eq (by simp)
++
++variable [MeasurableSpace E] [BorelSpace E] [MeasurableSpace M] [BorelSpace M]
++    [SecondCountableTopology M] {ι : Type*} [Fintype ι] [DecidableEq ι]
++    (b : OrthonormalBasis ι ℝ E)
++
++theorem u_l2 (a : ℕ) :
++    h.spatial.scalarLp b 2 univ (h.u a) ≤ ENNReal.ofReal ((2:ℝ)^(4+a)) * h.WSize b a 2 := by
++  rw [WSize,IsRiemannian.scalarLp_univ,IsRiemannian.scalarLp_univ]
++  refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul (.of_forall fun x => ?_) _
++  have hn : 0 ≤ h.u a x := Finset.sum_nonneg fun _ _ => Real.sqrt_nonneg _
++  rw [Real.norm_of_nonneg hn,Real.norm_of_nonneg (show 0 ≤ h.WLength a x from Real.sqrt_nonneg _)]
++  exact h.u_le a x
++
++end Curvature.DivCurl.MaximalVacuum
+diff --git a/LeanCode/.lake/scratch/Frontier/Regular.lean b/LeanCode/.lake/scratch/Frontier/Regular.lean
+new file mode 100644
+index 0000000..7a66b31
+--- /dev/null
++++ b/LeanCode/.lake/scratch/Frontier/Regular.lean
+@@ -0,0 +1,123 @@
++import Frontier.Slots
++import Curvature.Introduction.Size.Jets
++
++/-!
++# Smooth spatial restrictions of the ambient jets
++
++For `st:a21-intrinsic-recovery:bounds` choose a single ambient
++representative near each image point. Its curvature jet, normal
++components and the differential of the embedding are evaluated
++in the same chart. This also covers a hypersurface in a face.
++-/
++
++open Filter Module MeasureTheory Set Manifold
++open scoped ENNReal ContDiff Manifold Topology
++noncomputable section
++
++namespace Curvature.DivCurl.MaximalVacuum
++
++variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
++    [NormedAddCommGroup F] [NormedSpace ℝ F]
++    {K : Type*} [TopologicalSpace K] {J : ModelWithCorners ℝ F K}
++    {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
++    [ChartedSpace E M] [ChartedSpace K N]
++    [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
++    [IsManifold 𝓘(ℝ, E) ∞ M] [IsManifold J ∞ N]
++    {g : BilinearField J N} {j : M → N} {T : ∀ p : M, TangentSpace J (j p)}
++    {o : TimeOrientation J g} (h : MaximalVacuum (E := E) g j T o)
++
++open Tensor.WeightedContractions
++local notation "I" => 𝓘(ℝ,E)
++
++set_option backward.isDefEq.respectTransparency false in
++private theorem smooth_evaluation {s : ℕ} {O : Set E} {B : E → F [×s]→L[ℝ] ℝ}
++    {v : E → Fin s → F} (hB : ContDiffOn ℝ ∞ B O)
++    (hv : ∀ i, ContDiffOn ℝ ∞ (fun x => v x i) O) :
++    ContDiffOn ℝ ∞ (fun x => B x (v x)) O := by
++  induction s with
++  | zero =>
++    let w : Fin 0 → F := Fin.elim0
++    exact ((ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => F) ℝ w).contDiff.comp_contDiffOn
++      hB).congr fun x _ => congrArg (B x) (Subsingleton.elim _ _)
++  | succ n ih =>
++    let L : (F [×n+1]→L[ℝ] ℝ) ≃ₗᵢ[ℝ] (F →L[ℝ] (F [×n]→L[ℝ] ℝ)) :=
++      continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (n+1) => F) ℝ
++    let D : (F [×n+1]→L[ℝ] ℝ) →ₗ[ℝ] (F →L[ℝ] (F [×n]→L[ℝ] ℝ)) :=
++      { toFun := fun f => f.curryLeft
++        map_add' := fun _ _ => rfl
++        map_smul' := fun _ _ => rfl }
++    have hd : ∀ l, ‖D l‖ ≤ 1 * ‖l‖ := fun l => by rw [one_mul]; exact (L.norm_map l).le
++    have hL : ContDiff ℝ ∞ (D.mkContinuous 1 hd) := (D.mkContinuous 1 hd).contDiff
++    have hh := hL.comp_contDiffOn hB
++    have hc : ContDiffOn ℝ ∞ (fun x => (B x).curryLeft (v x 0)) O := by
++      exact hh.clm_apply (hv 0)
++    refine (ih (v := fun x => Fin.tail (v x)) hc (fun i => hv i.succ)).congr ?_
++    intro x _
++    rw [ContinuousMultilinearMap.curryLeft_apply,Fin.cons_self_tail]
++
++variable {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι ℝ E)
++
++theorem U_regular (a : ℕ) (τ : Finset (Fin (4+a))) :
++    Tensor.RegularOn b ∞ (h.U a τ) univ := by
++  letI := FiniteDimensional.complete ℝ F
++  intro χ hχ l k
++  rw [preimage_univ,inter_univ]
++  rw [show l = Fin.elim0 from Subsingleton.elim _ _]
++  apply χ.open_target.contDiffOn_iff.mpr
++  intro x hx
++  obtain ⟨p,hp,rfl⟩ := χ.surjOn hx
++  obtain ⟨G,V,A⟩ := h.ambient.local_extension (j p) (j p) (mem_extChartAt_source _)
++  let f := position J j χ (j p)
++  let n := normalCoord J T χ (j p)
++  let O := patch J j χ (j p) ∩ f ⁻¹' V
++  have hf : ContDiffOn ℝ ∞ f (patch J j χ (j p)) := h.position_smooth hχ _
++  have hn : ContDiffOn ℝ ∞ n (patch J j χ (j p)) := h.normalCoord_smooth hχ _
++  have ho := h.patch_open χ (j p)
++  have hO : IsOpen O := hf.continuousOn.isOpen_inter_preimage ho A.metric.isOpen
++  have hx : χ p ∈ O :=
++    ⟨mem_patch hp A.source, by change position J j χ (j p) (χ p) ∈ V; rw [position_apply hp]; exact A.mem⟩
++  have hdf : ContDiffOn ℝ ∞ (fderiv ℝ f) O :=
++    (hf.fderiv_of_isOpen ho (by simp : (∞:ℕ∞ω)+1 ≤ (∞:ℕ∞ω))).mono inter_subset_left
++  let v := fun y => arguments τ (n y) (fderiv ℝ f y).toLinearMap (b ∘ k)
++  have hv (i) : ContDiffOn ℝ ∞ (fun y => v y i) O := by
++    obtain ⟨i,rfl⟩ := (slotOrder τ).surjective i
++    cases i with
++    | inl i =>
++      simp only [v,arguments,Equiv.symm_apply_apply,Sum.elim_inl]
++      exact hn.mono inter_subset_left
++    | inr i =>
++      simp only [v,arguments,Equiv.symm_apply_apply,Sum.elim_inr,Function.comp_apply]
++      exact hdf.clm_apply contDiffOn_const
++  have hu := smooth_evaluation (v := v) ((A.metric.smooth_curvatureJet a).comp
++    (s := O) (hf.mono inter_subset_left) inter_subset_right) hv
++  apply (hu.contDiffAt (hO.mem_nhds hx)).congr_of_eventuallyEq
++  filter_upwards [hO.mem_nhds hx] with y hy
++  obtain ⟨q,hq,rfl⟩ := χ.surjOn hy.1.1
++  have ha : j q ∈ (extChartAt J (j p)).source := by
++    have H : j (χ.symm (χ q)) ∈ (extChartAt J (j p)).source := hy.1.2
++    rwa [χ.left_inv hq] at H
++  have hV : extChartAt J (j p) (j q) ∈ V := by rw [← position_apply (J := J) hq]; exact hy.2
++  letI := tangent_finite I q
++  letI := tangent_finite J (j q)
++  rw [Tensor.inChart_apply b hχ hq,U,temporal_components,h.W_apply]
++  change h.ambient.jet a (j q) _ = _
++  rw [h.ambient.jet_on h.atlas A a ha hV]
++  change _ = Chart.curvatureJet G a (position J j χ (j p) (χ q)) (v (χ q))
++  rw [position_apply hq]
++  apply congrArg (Chart.curvatureJet G a (extChartAt J (j p) (j q)))
++  funext i
++  obtain ⟨i,rfl⟩ := (slotOrder τ).surjective i
++  cases i with
++  | inl i =>
++    simp only [v,arguments,Equiv.symm_apply_apply,Sum.elim_inl,n,normalCoord_apply hq]
++  | inr i =>
++    simp only [v,arguments,Equiv.symm_apply_apply,Sum.elim_inr,Function.comp_apply]
++    have hh := h.position_deriv hχ hq ha (Atlas.coordinateBasis hχ hq b (k i))
++    rw [Atlas.coordinateBasis_apply,ContinuousLinearEquiv.apply_symm_apply] at hh
++    exact hh.symm
++
++theorem u_continuous (a : ℕ) : Continuous (h.u a) :=
++  continuous_finsetSum _ fun τ _ => h.spatial.continuous_tensorNorm_regular
++    (h.U_regular (finBasis ℝ E) a τ).coarea
++
++end Curvature.DivCurl.MaximalVacuum

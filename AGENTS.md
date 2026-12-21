@@ -7,6 +7,15 @@ For a formalization session, continue the existing project. Read the
 The [session prompt](LeanCode/RESUME.md) can be used in a new account.
 The review example below applies to review assignments only.
 
+Run `git config --local --bool --get l2c.worldstream` to identify a remote
+build checkout. When it prints `true`, **all agents** must follow the
+[Worldstream workflow](LeanCode/WORLDSTREAM.md). Edit and use Git on
+Xeonhetzner. From `LeanCode/`, use `python3 scripts/worldstream.py build`
+for Lake and `python3 scripts/worldstream.py check` with the usual check
+flags. Run scratch Lean through the same wrapper. Only the coordinator
+records the report. The local summary, TeX and review commands stay on
+Xeonhetzner. In other checkouts use the local commands below.
+
 ## Team and architecture
 
 * Use Astra 6.3 (`gpt-6.3-astra`) at Max (`max`) for the coordinator. Use

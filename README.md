@@ -34,6 +34,10 @@ translations and weak compactness. This removes its dependence on the
 local regularity lemma.
 The [lower chart inclusion](part03.tex#L7736-L7755) follows by continuous
 induction on a segment in the [image of a compact ball](LeanCode/Curvature/Harmonic/Buffer.lean).
+[Theorem 17.64](part03.tex#L10342) gives a uniform three-dimensional
+[harmonic radius bound](LeanCode/Curvature/Harmonic/RadiusTheorem.lean).
+The [proof notes](LeanCode/docs/harmonic.md#uniform-radius) explain the
+choice of one numerical constant across manifold universes.
 [Theorem 42.12](part08.tex#L1173-L1409) is formalized in
 [Classical.lean](LeanCode/Curvature/Extension/Classical.lean).
 Its prerequisites now use a [telescoping multiplier estimate](part05.tex#L6211-L6224),

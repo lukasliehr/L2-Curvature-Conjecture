@@ -5,8 +5,8 @@ For an account switch, use the [local session prompt](RESUME.md) and
 The new account uses its own weekly meter. The existing checkout retains
 its local Lake cache. All work through this handoff is committed locally.
 
-The checked root includes 1,079 modules and 16,486 audited declarations. The
-ledger records 309 of 2,533 complete labels (12.20%) and four partial labels.
+The checked root includes 1,155 modules and 17,283 audited declarations. The
+ledger records 343 of 2,533 complete labels (13.54%) and four partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -19,21 +19,21 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–301 are verified. Next start at 302,
-   [the cutoff coefficient](../part03.tex#L9613-L9692). The
-   [density map](Curvature/Harmonic/Finish/Density.lean) and
-   [pointwise estimates](Curvature/Harmonic/Finish/Coefficient/Chain.lean)
-   and [majorant](Curvature/Harmonic/Finish/Coefficient/Majorant.lean)
-   are available. Apply the radial cutoff, prove compact support of
-   the perturbation and combine the three bounds. Entry 305 needs the
-   solution operator and test characterization after the
-   [coercive form](Curvature/Elliptic/WindowEnergy/Coefficient.lean).
-   At 306 use this operator for each column, obtain a smooth correction,
-   prove a uniform estimate for its gradient and apply the metric-change
-   lemma. The [ball inclusion and final size test](Curvature/Harmonic/Finish/Chart/Bounds.lean)
-   are available. The [pointed image](Curvature/Harmonic/PointedImage/Eventual.lean)
-   and [glued metric estimate](Curvature/Harmonic/GluedMetric.lean) are
-   ready for 307. Entry 566 remains partial.
+2. Entries 1–336 are verified. Next start at 337,
+   the [adapted charts](Curvature/Measure/Coarea/FoliationChart/Linear.lean).
+   Prove the level and tangent identifications, then the block
+   calculation at 338. Entries 339–341 and 345 are complete. Finish
+   measurable bundle data (344) and the [energy graph](Curvature/Hilbert/EnergyGraph.lean)
+   identification (347). Entry 566 also remains partial.
+
+   The [uniform harmonic radius theorem](Curvature/Harmonic/RadiusTheorem.lean)
+   is proved as `Curvature.Harmonic.radius_theorem`. Apply
+   `radius_lower_bound` for the bound on a given manifold.
+   [The corrected chart](Curvature/Harmonic/Finish/Chart.lean) uses
+   the [window energy solution](Curvature/Elliptic/WindowEnergy.lean)
+   and the cutoff coefficient. [The small model](Curvature/Harmonic/SmallCarrier.lean)
+   makes the positive constant uniform across all carrier universes.
+   See the [proof notes](docs/harmonic.md#uniform-radius).
 
    The [compactness theorem](Curvature/Harmonic/Compactness.lean) is
    proved at scale one. Its [Euclidean identification](Curvature/Harmonic/Compactness/Identify.lean)
@@ -41,8 +41,8 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    [chains](Curvature/Harmonic/LimitChains.lean), [growth](Curvature/Harmonic/LimitGrowth.lean)
    and [transition convergence](Curvature/Harmonic/Transition.lean).
    [Spatial scaling](Curvature/Geometry/SpatialScaling.lean) includes
-   extended distances, volume and the square integral. The remaining
-   scaling entries before 313 are 309, 311 and 312.
+   extended distances, volume and the square integral. The [spacetime scaling proof](Curvature/Geometry/Scaling.lean)
+   includes curvature norms, the spatial jets and the induced volume.
 
    See the [harmonic chart notes](docs/harmonic.md) for the new proof
    interfaces. [Lemma 17.32](Curvature/Harmonic/RicciFlatSmooth.lean)

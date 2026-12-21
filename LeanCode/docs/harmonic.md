@@ -127,3 +127,28 @@ and the inverse is the required pointed isometry.
   the norm after applying an arbitrary restricted diffeomorphism,
   with constants chosen before the domain. In the [glued metric](../Curvature/Harmonic/GluedMetric.lean)
   sum the estimates over the finite cover of the radius-four ball.
+
+## Uniform radius
+
+[Theorem 17.64](../Curvature/Harmonic/RadiusTheorem.lean) uses one
+positive function of the volume parameter and the tolerance. The proof
+retains the compact closed ball alternative and first proves the Ricci
+norm finite before using its real value.
+
+* [The energy solution](../Curvature/Elliptic/WindowEnergy.lean) is
+  identified by tests. [The chart correction](../Curvature/Harmonic/Finish/Chart.lean)
+  applies it column by column. The all-orders estimates give smooth
+  representatives. Smallness controls their gradients, which allows the
+  change of coordinates on the prescribed inner ball.
+* [Point selection](../Curvature/Harmonic/Blowup.lean) produces one
+  sequence of rescaled spaces from failure of the normalized estimate.
+  [Compactness](../Curvature/Harmonic/Compactness.lean) and
+  [flat improvement](../Curvature/Harmonic/FlatImprovement.lean)
+  contradict its upper radius bound.
+* [The numerical choice](../Curvature/Harmonic/RadiusTheorem/Constant.lean)
+  uses the first successful reciprocal bound over small carriers.
+  [Second countability and separation](../Curvature/Harmonic/SmallCarrier/Basic.lean)
+  encode points by subsets of the naturals. The transported charts,
+  balls, volume and Ricci norm give the identical bound in every
+  universe. [Scaling back](../Curvature/Harmonic/RadiusTheorem/Estimate.lean)
+  uses the original radius and Ricci size.

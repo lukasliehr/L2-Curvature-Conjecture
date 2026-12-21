@@ -6,8 +6,8 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The checked root includes 2,427 modules and 35,860 audited declarations. The
-ledger records 595 of 2,533 complete labels (23.49%), zero partial and 1,938 open.
+The checked root includes 2,955 modules and 45,127 audited declarations. The
+ledger records 706 of 2,533 complete labels (27.87%), five partial and 1,822 open.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -21,17 +21,43 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–588, 590–593, 597–598 and 971 are verified.
-   Resume with 589, [cutoff background](../part04.tex#L2949-L3133).
-   Include countably generated filters in dominated convergence,
-   within derivatives on measurable sets and the completed measure
-   in the transport of null classes.
-   Then work through 594–596, [the heat background](../part05.tex#L20-L268),
-   [continuous calculus](../part05.tex#L548-L648) and
-   [the bundle over the plane](../part05.tex#L673-L761). Use the
-   first-linear Hilbert pairing and the existing [section spaces](Curvature/Hilbert/Sections.lean).
-   The [time dilation rules](Curvature/Heat/Dilation.lean)
-   and the [measure limits](Curvature/Heat/MeasureLimits.lean) are available.
+2. Entries 1–695, 697, 699, 702–703, 707–709, 772, 776, 795
+   and 971 are verified. The five partial entries are 696, 701, 704,
+   710 and 711. Continue in the 585–758 milestone.
+   * For 696, [the matched data](Curvature/Registration/MatchedData.lean)
+     retain both carriers, all cap labels and the original clocks.
+     Compare [the relative chart](Curvature/Registration/MatchedData/Reference.lean)
+     with [Definition 32.15](../part06.tex#L9502-L9577). State ambient
+     smooth extension on both chart directions at the cap in addition
+     to the existing within derivatives. Check the corresponding
+     convention on the joint phase functions in 710 and 711.
+   * For 698 and 700, use [the terminal setting](Curvature/Registration/TerminalSetting.lean),
+     [the metric extension](Curvature/Registration/ReferenceExtension.lean)
+     and [the cap theorem](Curvature/Einstein/Cap.lean) for the initial
+     isometry. Retain the local inverse of the column height at both
+     time faces. The [graph metric and speed proof](Curvature/Registration/GraphMetric.lean)
+     uses the derivative of the map on the permitted side.
+   * Finish [the ball bound](../part06.tex#L9579-L9632) at the radius
+     in [the threshold](Curvature/Registration/Threshold.lean). Combine the
+     [tilted fourth norm](Curvature/Registration/TiltedK.lean),
+     [boost derivatives](Curvature/Registration/BoostDerivatives.lean)
+     and [vertical estimate](Curvature/Registration/BoostImprovement/Vertical.lean)
+     for 704. The terminal infimum and comparison are 705–706.
+   * [The reference slab](Curvature/Registration/ReferenceSlab.lean)
+     and [the signed choice](Curvature/Registration/SignedReference.lean)
+     share the original labels and the frame with the phase families.
+     Check that identical joined fields select the same witnesses
+     before applying the face, strip and window arguments.
+
+   The [closed-form proofs](docs/heat.md) cover the plane and general
+   manifold constructions. The [null integration notes](docs/measure.md#null-hypersurfaces)
+   describe the lapse and area factors. The [Bel–Robinson notes](docs/bel.md)
+   cover the selected and unselected faces and the
+   [comparison balances](Curvature/Bel/Comparison.lean). The
+   [Cartan derivative conventions](docs/tensors.md#derivative-slots-through-a-boundary)
+   use the full tangent space on the caps. The
+   [representation](Curvature/Cartan/Represented.lean) works in the
+   local Hilbert classes for each compact set.
 
    The 318–584 milestone ends with
    [labelled common-strip comparison](Curvature/Registration/CommonStrip.lean).
@@ -48,7 +74,8 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    [the logarithmic lapse estimate](Curvature/Green/LogLapse.lean)
    give the uniform bounds for the comparison.
    The [slab convention](../part18.tex#L8819-L8833) now uses rational
-   superlevels for joint measurability. Entry 646 remains open.
+   superlevels for joint measurability. The [mixed norms](Curvature/Cartan/MixedNorms.lean)
+   use one exceptional time set for every exponent.
 
    [Exterior cutoff estimates](Curvature/Weighted/ExteriorCutoff/Estimate.lean)
    and [small filled metrics](Curvature/Weighted/SmallFill/Fill.lean)

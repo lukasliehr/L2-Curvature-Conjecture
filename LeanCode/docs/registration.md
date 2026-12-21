@@ -172,3 +172,27 @@ times identifies the second form. At zero the two initial pullbacks
 supply the identity. No one-sided finiteness test is imposed at a
 last common point. The map on the two cuts is exactly the first
 normal product composed with the inverse of the second.
+
+## Signed cap data and tilted graphs
+
+The [matched data](../Curvature/Registration/MatchedData.lean) keep
+both carriers, their clocks, the full initial fibres and the partial
+isometry between open subsets of those fibres. All the metric and
+second-form tests use the given identification. The [terminal metric
+extension](../Curvature/Registration/ReferenceExtension.lean) is a
+separate open spacetime. The vacuum requirement on the extension
+only concerns the original strict past.
+
+For the reference second form, [project both arguments](../Curvature/Registration/TiltedK/Regular/Field.lean)
+before taking the full covariant derivative. Extendibility in local
+charts gives regularity even at the boundary. The observer length
+of the form agrees with its intrinsic leaf length by the
+[frame calculation](../Curvature/Registration/BoostDerivatives/Matched.lean).
+In the product rule for the Lorentzian squared contraction, the
+undifferentiated factor vanishes in normal slots. Thus the product
+equals the ordered observer contraction even though the derivative
+may have nonzero normal entries. [Differentiating its square](../Curvature/Registration/TiltedK/Derivative.lean)
+proves the fourth-power estimate, including at a zero of the form.
+[The graph estimate](../Curvature/Registration/TiltedK.lean) needs
+only a Borel height with the prescribed range. Integrating each
+time column first allows the use of full fixed-time slice bounds.

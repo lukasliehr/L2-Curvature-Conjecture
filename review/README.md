@@ -61,7 +61,7 @@ Later citations count distinct pairs of labelled arguments. Prose outside those 
 | 18 | [Linear wave equations: energy, domain of dependence and existence](../part04.tex#L5) | [297](../main.pdf#page=297) | 04.01–04.05 |
 | 19 | [The Bel–Robinson tensor and the curvature energy current](../part04.tex#L1848) | [315](../main.pdf#page=315) | 04.05–04.11 |
 | 20 | [Heat equations and local construction of the initial phase](../part04.tex#L4867) | [344](../main.pdf#page=344) | 04.11–04.15 |
-| 21 | [Continuation of the initial graph](../part04.tex#L6728) | [361](../main.pdf#page=361) | 04.15–04.17 |
+| 21 | [Continuation of the initial graph](../part04.tex#L6728) | [362](../main.pdf#page=362) | 04.15–04.17 |
 
 ## Part 5 · Heat flow, trace estimates and local existence
 

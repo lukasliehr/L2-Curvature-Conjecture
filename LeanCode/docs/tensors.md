@@ -195,3 +195,31 @@ of its cover depends only on the two low tests. The explicit bound
 at order zero is 11K. [Pointwise application in time](../Curvature/Introduction/Development/LeafEstimates.lean)
 uses the same function of the bounds at every included time. The
 time set may be arbitrary, in particular a singleton.
+
+## Derivative slots through a boundary
+
+[Local representatives](../Curvature/Cartan/CurvatureSign/Local.lean)
+are smooth extensions in a compatible chart at a point. Comparing any
+two through the centred chart permits repeated derivatives on an open
+subset, including full transverse derivatives at a face. On a field
+smooth everywhere, `Cap.localDerivative_global` identifies this operation
+with `Cap.derivative`. [The Hessian calculation](../Curvature/Cartan/CurvatureSign/Hessian.lean)
+accounts for the inserted inner direction before antisymmetrization.
+The manifold bracket is computed within the model range.
+
+In [the Cartan convention](../Curvature/Cartan/CurvatureSign/Raising.lean),
+raising slot three of the curvature gives the endomorphism. Raising
+slot four gives its negative. [The Ricci identity](../Curvature/Cartan/Ricci.lean)
+acts on every lower slot with the latter sign and includes the empty
+sum on scalars. [Complex observer norms](../Curvature/Cartan/Conventions/Observer.lean)
+split into the two real ordered square sums, each independent of the
+adapted frame. The [two-form symmetry space](../Curvature/Cartan/Conventions/Slots.lean)
+imposes the two skew relations first. Pair exchange, the cyclic sum
+and zero trace are additional properties.
+
+The [screen calculus](../Curvature/Geometry/Optical.lean) extends a
+screen tensor by projecting each input. Differentiating a different
+extension can change the derivative restricted to the screen.
+[The correction](../Curvature/Geometry/Optical/Derivative.lean)
+has one term for each slot, with the complementary projection of the
+differentiated vector in that slot.

@@ -303,3 +303,29 @@ to obtain a jointly measurable rearrangement. Integrating in the
 rearrangement variable then gives measurability of the time-dependent
 Lorentz norm, including infinite values. The proof in the blueprint
 no longer needs an extra assertion in Lemma 31.17.
+
+[Mixed slab sizes](../Curvature/Cartan/MixedNorms.lean) use the Borel
+family of slice measures pushed to spacetime. The integrated measure
+has exactly the same null sets as the volume weighted by the lapse.
+Consequently two versions of a mask and its finite magnitude agree
+almost everywhere on almost every slice. One exceptional time set
+works for every exponent. For the essential supremum, an upper ray
+is detected by positive measure of the corresponding strict superlevel.
+For the Lorentz norms, [rational levels](../Curvature/Analysis/Lorentz/Slices.lean)
+give the Borel rearrangement used in the revised slab proof.
+
+## Null hypersurfaces
+
+[Normalized insertion](../Curvature/Bel/Boundary.lean) constructs the
+measure for a null normal L, independently of the continuous vector
+used to pair to minus one with L. Scaling L by a positive function
+divides the measure by the same function. The time chart factors
+the density as lapse times the area of the section. The parametrized
+Tonelli formula remains valid with infinite integrals.
+[Optical sheets](../Curvature/Measure/Coarea/NullMeasures.lean) and
+[embedded faces](../Curvature/Atoms/FaceMeasure.lean) retain the
+actual endpoint sections and zero hypersurface mass for each single
+time. For differentiation along a null face use the positive form
+pulled back by spatial projection along T. The lifted generator and
+an orthonormal section basis are orthonormal for that form. See the
+[proof in Part 7](../../part07.tex#L2752-L2777).

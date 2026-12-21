@@ -4,7 +4,7 @@
 
 This twenty-part mathematical blueprint is based on revision 43. The **1,861 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
 
-The [Lean formalization](LeanCode/README.md) covers **23.49%** of the blueprint (595 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
+The [Lean formalization](LeanCode/README.md) covers **27.87%** of the blueprint (706 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
 
 The [coverage table](review/coverage.tsv) gives a row for every section. The [change table](review/changes.tsv) records the 552 arguments revised in the mathematical review after the twenty-part checkout at 933df11 and their callers at that stage. Both theorem statements are unchanged from the starting checkout.
 
@@ -72,6 +72,15 @@ and the [logarithmic lapse bound](LeanCode/Curvature/Green/LogLapse.lean)
 enter the comparison of developments. [Lemma 28.13](part06.tex#L996-L1163)
 identifies the [common strip](LeanCode/Curvature/Registration/CommonStrip.lean)
 in the original time and initial labels.
+The [resolvent](LeanCode/Curvature/Heat/Resolvent.lean) has a closed,
+self-adjoint generator. The [heat notes](LeanCode/docs/heat.md) describe
+the weak derivative and form domain. On a
+[null face](part07.tex#L2752-L2777), spatial projection gives a smooth
+metric for differentiating along the face. The
+[graph trace](part04.tex#L4376-L4441) uses the spatial Jacobian on the
+compact intersection. The [Bel–Robinson argument](LeanCode/docs/bel.md)
+gives the [closed curvature balances](LeanCode/Curvature/Bel/Comparison.lean)
+for the time and optical cuts.
 
 Use Lean `v4.32.1` with [mathlib at the fixed revision](https://github.com/leanprover-community/mathlib4/tree/520045ab14e26149ee970e2e617ca04b09bde5d6). The [follow-up check](review/third-assessment.md#follow-up-check-before-formalization) records the last corrections and [Lemma 1.18](part01.tex#L1452-L1584) gives a sufficient decay condition for the smooth data. Keep the two theorem statements and their hypothesis lists separate.
 

@@ -45,3 +45,93 @@ lift estimate. The bounded projected equation can use a continuous
 primitive of the forcing even when the latter has no continuous
 representative. The required inverse bound is 9 on the duration
 range of [Corollary 20.6](../../part04.tex#L5364-L5491).
+
+## The zero-trace inverse
+
+[Completeness](../Curvature/Parabolic/EnergySpace/Complete.lean)
+is proved for the full energy space and its zero-trace subspace.
+For a convergent sequence of triples take an almost-everywhere
+convergent subsequence of the lifts. Uniform convergence of the
+paths gives the compatibility identity for the limit. The bounded
+primitive operator passes the other identity to the limit at every
+time. Evaluation at zero is continuous.
+
+[The band equation](../Curvature/Parabolic/HeatInverse/Volterra.lean)
+uses a continuous primitive of the projected forcing. For any
+energy triple project its identity onto a bounded band and apply
+[the quadratic rule](../Curvature/Parabolic/HeatInverse/Quadratic.lean)
+to the underlying real space. The estimate for the actual triple
+follows by strong convergence. For a duration at most four, the
+trace path costs three, the lift five and the velocity one.
+The [heat operator](../Curvature/Parabolic/HeatInverse/Inverse.lean)
+therefore has closed range. Its range contains every projection
+of each forcing term. Density proves surjectivity and the same
+estimate proves uniqueness. [Both scalar fields](../Curvature/Parabolic/HeatInverse.lean)
+have the bound 9, with a separate zero-trace bound on every
+positive interval.
+
+## One solution at every order
+
+[Time jets](../Curvature/Parabolic/SmoothGraph/Steps.lean) record
+smooth maps of the parameters into spaces of continuous paths.
+Differentiate the increment between arbitrary times to commute
+the parameter and time derivatives. The chain rule for
+[the seven path entries](../Curvature/Parabolic/SmoothGraph/Arguments.lean)
+keeps the four ordered second derivatives separate. Only the
+original point of the substituted path is constrained to the open
+set. The displacement identity passes to successive time jets
+by bounded evaluation and uniqueness on a nondegenerate interval.
+[The spatial lift](../Curvature/Parabolic/SmoothGraph/Spatial.lean)
+uses powers of the shifted Laplacian in the displacement variable,
+then inverts their symbols. Equality in the common order-zero
+space lifts the time increments to every spatial order.
+[Pointwise regularity](../Curvature/Parabolic/Pointwise.lean)
+gives joint smoothness on the closed strip. Suprema over the whole
+plane use bounded spatial evaluation at a sufficiently high order
+and compactness in parameters and time.
+
+The [smooth fixed point](../Curvature/Parabolic/Graph/Solve.lean)
+is selected directly in the closed energy unit ball as in
+[Part 4](../../part04.tex#L6563-L6681). The bound 1/2 puts the
+point in the open ball. The Lipschitz bound 1/4 there gives
+the inverse of the unknown derivative by a Neumann series.
+Continuity keeps each local implicit solution in the ball, so
+uniqueness identifies it with the original choice. The
+[forcing](../Curvature/Parabolic/Graph/FamilyForcing.lean)
+uses the enlarged disk for joint smoothness and the shifted
+original disk for the estimates. The exterior value at zero
+slope vanishes on both. [Translation](../Curvature/Parabolic/Graph/Translate/Forcing.lean)
+preserves the equation almost everywhere and its fixed point
+at every time. The [primitive](../Curvature/Parabolic/Graph/Primitive.lean)
+uses the square-integrable lift for the Hessian and the continuous
+path for the slope. The [family result](../Curvature/Parabolic/Graph/Restart.lean)
+and the [individual result](../Curvature/Parabolic/Graph/Individual.lean)
+use the same duration, including parameter dimension zero.
+
+## Continuation and comparison
+
+[Ordered derivatives](../Curvature/Parabolic/Continuation/Ordered.lean)
+carry the full Hilbert sum over the coordinate word. The
+[adjacent inequalities](../Curvature/Parabolic/Continuation/GN.lean)
+use the derivative of the radial power map at zero as well as
+at nonzero inputs. Logarithmic convexity includes both zero
+endpoints. In [the differentiated forcing](../Curvature/Parabolic/Continuation/ForcingFive.lean)
+every highest-weight term either retains a small leading matrix
+or has at least two positive-order factors. Lower-order terms
+can depend on the input bounds. The [numerical threshold](../Curvature/Parabolic/Continuation/Threshold.lean)
+uses only the first group. The [sixth-order estimate](../Curvature/Parabolic/Continuation/Sixth.lean)
+applies on every attained prefix before taking the supremum
+on the half-open interval.
+
+The [maximum test](../Curvature/Parabolic/Continuation/Maximum.lean)
+uses the same line argument as graph tangency at regularity two.
+The matrix square root provides a sum of directional tests on
+the plane. [The barrier](../Curvature/Parabolic/Continuation/Barrier.lean)
+works with either sign, unbounded exterior domains and zero
+data. This supplies [interval uniqueness](../Curvature/Parabolic/Continuation/Uniqueness.lean).
+The [weighted estimates](../Curvature/Parabolic/Continuation/Weighted.lean)
+and [overlapping windows](../Curvature/Parabolic/Continuation/Windows.lean)
+retain actual endpoint derivatives. The windows are chosen from
+a single central parameter and successive open neighbourhoods
+shrink only finitely many times. Agreement on the extensions
+comes from uniqueness, including beyond the original last time.

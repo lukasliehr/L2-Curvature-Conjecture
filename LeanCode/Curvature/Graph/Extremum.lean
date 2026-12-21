@@ -18,7 +18,7 @@ noncomputable section
 
 namespace Curvature.Graph.Tangency
 
-open Sobolev (axis)
+open Sobolev (Domain axis)
 open RicciCoordinates (Mat)
 
 private theorem second_nonnegative {q d : ℝ → ℝ} {a : ℝ}
@@ -45,7 +45,7 @@ private theorem second_nonnegative {q d : ℝ → ℝ} {a : ℝ}
     (sub_nonneg.mpr hu.le)) htt.1.le)
 
 theorem minimum_hessian {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {f : E → ℝ} {x : E} (hf : ContDiffAt ℝ ∞ f x) (hm : IsLocalMin f x) (v : E) :
+    {f : E → ℝ} {x : E} (hf : ContDiffAt ℝ 2 f x) (hm : IsLocalMin f x) (v : E) :
     0 ≤ fderiv ℝ (fderiv ℝ f) x v v := by
   let L : ℝ → E := fun t => x + t • v
   have hL (t : ℝ) : HasDerivAt L v t := by
@@ -54,32 +54,33 @@ theorem minimum_hessian {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   have hc : Tendsto L (𝓝 0) (𝓝 x) := he ▸ (hL 0).continuousAt.tendsto
   have hd : DifferentiableAt ℝ (fderiv ℝ f) (L 0) := by
     rw [he]
-    exact (hf.fderiv_right (m := ∞) (by simp)).differentiableAt (by simp)
+    exact (hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by simp)
   have h₂ := (hd.hasFDerivAt.comp_hasDerivAt 0 (hL 0)).clm_apply (hasDerivAt_const (0:ℝ) v)
   simp only [Function.comp_apply,he,map_zero,add_zero] at h₂
   apply second_nonnegative (q := f ∘ L) (d := fun t => fderiv ℝ f (L t) v) _ _ _ h₂
   · rw [Function.comp_apply,he]
     exact hc.eventually hm
-  · filter_upwards [hc.eventually ((hf.of_le (by simp : (1:ℕ∞ω) ≤ ∞)).eventually
+  · filter_upwards [hc.eventually ((hf.of_le (by norm_num : (1:ℕ∞ω) ≤ 2)).eventually
       (by simp))] with t ht
     exact (ht.differentiableAt one_ne_zero).hasFDerivAt.comp_hasDerivAt _ (hL t)
   · rw [he,hm.fderiv_eq_zero]
     rfl
 
 open scoped MatrixOrder in
-theorem contraction_nonnegative {A : Mat 3} (ha : A.PosSemidef) {B : Hess}
+theorem contraction_nonnegative {n : ℕ} {A : Mat n} (ha : A.PosSemidef)
+    {B : Domain n →L[ℝ] Domain n →L[ℝ] ℝ}
     (hb : ∀ v, 0 ≤ B v v) : 0 ≤ ∑ i, ∑ j, A i j * B (axis i) (axis j) := by
   let Q := CFC.sqrt A
   have hs : Q.IsSymm := Matrix.isHermitian_iff_isSymm.mp
     (Matrix.nonneg_iff_posSemidef.mp (CFC.sqrt_nonneg A)).isHermitian
   have he : Q * Q = A := (sq Q).symm.trans (CFC.sq_sqrt A ha.nonneg)
-  let v (k : Fin 3) : X := ∑ i, Q i k • axis i
+  let v (k : Fin n) : Domain n := ∑ i, Q i k • axis i
   have hh (k) : B (v k) (v k) = ∑ i, ∑ j, Q i k * Q k j * B (axis i) (axis j) := by
     unfold v
-    rw [map_sum (B : X →L[ℝ] Slope),sum_apply]
+    rw [map_sum (B : Domain n →L[ℝ] Domain n →L[ℝ] ℝ),sum_apply]
     apply Finset.sum_congr rfl
     intro i _
-    rw [map_smul (B : X →L[ℝ] Slope),smul_apply,map_sum,Finset.smul_sum]
+    rw [map_smul (B : Domain n →L[ℝ] Domain n →L[ℝ] ℝ),smul_apply,map_sum,Finset.smul_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [map_smul,smul_eq_mul,smul_eq_mul,hs.apply j k,mul_assoc]
   refine (Finset.sum_nonneg (s := Finset.univ) fun k _ => hb (v k)).trans_eq ?_
@@ -94,7 +95,7 @@ variable {A : Mat 3} {x : X} {f : X → ℝ}
 
 theorem minimum_nonneg (ha : A.PosDef) (hf : ContDiffAt ℝ ∞ f x) (hm : IsLocalMin f x) :
     0 ≤ ∑ i, ∑ j, A i j * fderiv ℝ (fderiv ℝ f) x (axis i) (axis j) :=
-  contraction_nonnegative ha.posSemidef (minimum_hessian hf hm)
+  contraction_nonnegative ha.posSemidef (minimum_hessian (hf.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)) hm)
 
 theorem maximum_nonpos (ha : A.PosDef) (hf : ContDiffAt ℝ ∞ f x) (hm : IsLocalMax f x) :
     (∑ i, ∑ j, A i j * fderiv ℝ (fderiv ℝ f) x (axis i) (axis j)) ≤ 0 := by

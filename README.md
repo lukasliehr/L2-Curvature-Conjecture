@@ -2,9 +2,9 @@
 
 [Full PDF](main.pdf) · [Master TeX](main.tex) · [Full mathematical review](review/third-assessment.md) · [Section index](review/README.md) · [Review instructions](AGENTS.md)
 
-This twenty-part mathematical blueprint is based on revision 43. The **1,862 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
+This twenty-part mathematical blueprint is based on revision 43. The **1,863 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
 
-The [Lean formalization](LeanCode/README.md) covers **39.99%** of the blueprint (1,013 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
+The [Lean formalization](LeanCode/README.md) covers **42.64%** of the blueprint (1,080 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
 
 The [coverage table](review/coverage.tsv) gives a row for every section. The [change table](review/changes.tsv) records the 552 arguments revised in the mathematical review after the twenty-part checkout at 933df11 and their callers at that stage. Both theorem statements are unchanged from the starting checkout.
 
@@ -30,7 +30,7 @@ The formalization identifies the fixed point with a local smooth branch in
 [Theorem 6.16](part02.tex#L952-L1097). It simplifies [Lemma 18.7](part04.tex#L440-L490) by continuous
 induction on a regularized energy bound. It also gives a direct contraction
 calculation for the current in [Corollary 135.9](part20.tex#L2731-L2857).
-The [parameterized ODE proof](part07.tex#L11323-L11374) rescales time
+The [parameterized ODE proof](part07.tex#L11325-L11376) rescales time
 and uses the Volterra inverse to include both endpoints.
 [Lemma 7.17](part02.tex#L3459-L3538) obtains the global Hessian by
 translations and weak compactness. This removes its dependence on the
@@ -106,7 +106,9 @@ in [Theorem 132.13](part19.tex#L8426-L8609).
 [Resolvent interpolation](LeanCode/docs/heat.md#fractional-orders-and-spectral-bands)
 identifies the fractional norms used for heat bands and the plane
 frame comparison. The [parabolic estimates](LeanCode/docs/parabolic.md)
-control products and smooth substitution on the plane.
+give a common restart time and smooth dependence for the graph equation.
+The [initial graph estimates](LeanCode/docs/initial.md) propagate the
+spatial bounds on the auxiliary strip given a uniform improvement witness.
 
 Use Lean `v4.32.1` with [mathlib at the fixed revision](https://github.com/leanprover-community/mathlib4/tree/520045ab14e26149ee970e2e617ca04b09bde5d6). The [follow-up check](review/third-assessment.md#follow-up-check-before-formalization) records the last corrections and [Lemma 1.18](part01.tex#L1452-L1584) gives a sufficient decay condition for the smooth data. Keep the two theorem statements and their hypothesis lists separate.
 
@@ -135,19 +137,19 @@ The master includes one TeX file per part, in the order below. Each part starts 
 | 5 | [Heat flow, trace estimates and local existence](part05.tex) | 22–27 | [376–486](main.pdf#page=376) |
 | 6 | [Maximal graphs, null measures and registration](part06.tex) | 28–32 | [487–590](main.pdf#page=487) |
 | 7 | [Small data and the Coulomb frame](part07.tex) | 33–40 | [591–702](main.pdf#page=591) |
-| 8 | [Constraint extension and the initial optical function](part08.tex) | 41–55 | [703–813](main.pdf#page=703) |
-| 9 | [Fourier integral operators and the initial inverse](part09.tex) | 56–68 | [814–876](main.pdf#page=814) |
-| 10 | [Exterior geometry, transported frames and cap traces](part10.tex) | 69–74 | [877–963](main.pdf#page=877) |
-| 11 | [Optical estimates and curvature potentials](part11.tex) | 75–79 | [964–1060](main.pdf#page=964) |
-| 12 | [Angular alignment and the optical bootstrap](part12.tex) | 80–84 | [1061–1145](main.pdf#page=1061) |
-| 13 | [Signed angular sums and shear](part13.tex) | 85–93 | [1146–1215](main.pdf#page=1146) |
-| 14 | [Quadratic contractions and the scalar error](part14.tex) | 94–98 | [1216–1300](main.pdf#page=1216) |
-| 15 | [Strichartz estimates for the parametrix](part15.tex) | 99–103 | [1301–1379](main.pdf#page=1301) |
-| 16 | [Wave representation and bilinear estimates](part16.tex) | 104–111 | [1380–1481](main.pdf#page=1380) |
-| 17 | [Elliptic recovery and higher derivatives](part17.tex) | 112–118 | [1482–1570](main.pdf#page=1482) |
-| 18 | [The bootstrap argument and transfer of the bounds](part18.tex) | 119–125 | [1571–1681](main.pdf#page=1571) |
-| 19 | [Higher-order energy and local continuation](part19.tex) | 126–132 | [1682–1772](main.pdf#page=1682) |
-| 20 | [Continuation, proof of the main theorem and uniqueness](part20.tex) | 133–138 | [1773–1860](main.pdf#page=1773) |
+| 8 | [Constraint extension and the initial optical function](part08.tex) | 41–55 | [703–814](main.pdf#page=703) |
+| 9 | [Fourier integral operators and the initial inverse](part09.tex) | 56–68 | [815–877](main.pdf#page=815) |
+| 10 | [Exterior geometry, transported frames and cap traces](part10.tex) | 69–74 | [878–964](main.pdf#page=878) |
+| 11 | [Optical estimates and curvature potentials](part11.tex) | 75–79 | [965–1061](main.pdf#page=965) |
+| 12 | [Angular alignment and the optical bootstrap](part12.tex) | 80–84 | [1062–1146](main.pdf#page=1062) |
+| 13 | [Signed angular sums and shear](part13.tex) | 85–93 | [1147–1216](main.pdf#page=1147) |
+| 14 | [Quadratic contractions and the scalar error](part14.tex) | 94–98 | [1217–1301](main.pdf#page=1217) |
+| 15 | [Strichartz estimates for the parametrix](part15.tex) | 99–103 | [1302–1380](main.pdf#page=1302) |
+| 16 | [Wave representation and bilinear estimates](part16.tex) | 104–111 | [1381–1482](main.pdf#page=1381) |
+| 17 | [Elliptic recovery and higher derivatives](part17.tex) | 112–118 | [1483–1571](main.pdf#page=1483) |
+| 18 | [The bootstrap argument and transfer of the bounds](part18.tex) | 119–125 | [1572–1682](main.pdf#page=1572) |
+| 19 | [Higher-order energy and local continuation](part19.tex) | 126–132 | [1683–1773](main.pdf#page=1683) |
+| 20 | [Continuation, proof of the main theorem and uniqueness](part20.tex) | 133–138 | [1774–1861](main.pdf#page=1774) |
 
 The [references](main.pdf#page=1860) follow Part 20. The title page, preamble, part inputs and bibliography live in [main.tex](main.tex). Compile that file from the repository root. Part files share its notation, numbering and bibliography.
 

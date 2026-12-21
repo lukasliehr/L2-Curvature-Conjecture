@@ -4,7 +4,7 @@
 
 This twenty-part mathematical blueprint is based on revision 43. The **1,863 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
 
-The [Lean formalization](LeanCode/README.md) covers **44.65%** of the blueprint (1,131 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
+The [Lean formalization](LeanCode/README.md) covers **45.56%** of the blueprint (1,154 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
 
 The [coverage table](review/coverage.tsv) gives a row for every section. The [change table](review/changes.tsv) records the 552 arguments revised in the mathematical review after the twenty-part checkout at 933df11 and their callers at that stage. Both theorem statements are unchanged from the starting checkout.
 
@@ -111,6 +111,11 @@ The [initial graph estimates](LeanCode/docs/initial.md) propagate the
 spatial bounds on the auxiliary strip given a uniform improvement witness.
 The [regular level identities](LeanCode/docs/initial.md#regular-levels)
 give the Riccati and lapse equations. The
+[graph trace estimate](LeanCode/docs/initial.md#tangential-estimate-for-an-ambient-vector)
+and [angular variations](LeanCode/docs/initial.md#angular-variations-on-a-fixed-strip)
+control the first variations of the normal and second form.
+The [spectral core](LeanCode/Curvature/FIO/Spectral.lean) uses one
+sequence for the value and radius norms. The
 [interior derivative estimates](LeanCode/docs/parabolic.md#interior-estimates)
 cover the upper time face. The
 [initial data map](LeanCode/docs/initial.md#traces-and-the-data-map)
@@ -193,7 +198,7 @@ python3 review/review.py plan st:fd136-3:cross-map st:fd136-3:cross-mask --after
 
 The counts refer to explicit TeX citations. Omitting a selection assumes its results are available.
 
-Both packet systems fit 24 KiB of selected text and 96 KiB including the supplied input declarations. These are byte limits. Each excerpt is for reading, with chapter conventions and the proofs of its inputs available separately. To print just the selected text, add `--body-only`. To export the 14,848 direct dependency pairs, run `python3 review/review.py edges > edges.tsv`. The first column is the caller.
+Both packet systems fit 24 KiB of selected text and 96 KiB including the supplied input declarations. These are byte limits. Each excerpt is for reading, with chapter conventions and the proofs of its inputs available separately. To print just the selected text, add `--body-only`. To export the 14,852 direct dependency pairs, run `python3 review/review.py edges > edges.tsv`. The first column is the caller.
 
 ## Build and check
 

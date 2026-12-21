@@ -6,10 +6,11 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The checked root includes 5,699 modules and 89,950 audited declarations.
-The ledger records 1,131 of 2,533 complete labels (44.65%), one partial
-and 1,401 open. Worldstream replayed every module and audited all
-transitive axioms. The incremental comparison checks the saved report.
+The checked root includes 5,955 modules and 94,932 audited declarations.
+The ledger records 1,154 of 2,533 complete labels (45.56%), one partial
+and 1,378 open. Worldstream replayed 265 modules at this checkpoint,
+reused the other kernel checks and audited all transitive axioms.
+The incremental comparison passed with the saved report.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -23,28 +24,43 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Verified entries are 1–1,126, 1,128, 1,131, 1,132, 1,301
-   and 1,320. The 993–1,080 milestone is complete. Continue with
-   the two-sided initial inverse, through entry 1,256.
-   * Start with [entry 1,127](../part08.tex#L9277-L9366). The
-     [normal lapse equation](Curvature/Initial/Structure/NormalLapse.lean)
-     proves PI:r23 in `Data.normal_lapse_equation` on each level.
-     This label counts zero until the uniform pointwise estimate
-     PI:r24 for h₁ is also proved. Keep the two constraint defects
-     separate and use only the stated bounds 1/2 ≤ a ≤ 3/2.
-   * Apply [the scalar commutator](Curvature/Initial/Structure/Commutator/Lapse.lean)
-     in an orthonormal leaf frame. Estimate the derivative of
-     B = aθ using the vanishing normal slots. Use
-     [the acceleration formula](Curvature/Initial/Structure/Acceleration.lean)
-     and [normal derivatives](Curvature/Initial/Structure/NormalDerivatives.lean)
-     to control the normal derivative of α, including its normal
-     component. Cancel the two terms in q times the leaf gradient
-     before estimating. Differentiate all three factors of k(α,N).
-   * Use [the combined source](Curvature/Initial/Structure/Reduction.lean)
-     and [the trace identities](Curvature/Initial/Structure/Sources.lean)
-     to bound the remaining contractions. Retain the numerical
-     constant independently of the metric, leaf and point. Continue
-     with 1,129 and 1,130 in Part 9 and 1,133 in Part 8.
+2. Verified entries are 1–1,142, 1,148–1,150, 1,153, 1,155–1,158,
+   1,162, 1,165, 1,301 and 1,320. The 993–1,080 milestone is
+   complete. Continue with the two-sided initial inverse through entry 1,256.
+   * Start with [entry 1,143](../part08.tex#L5706-L5957). The
+     [first forcing bound](Curvature/Initial/ForcedStrip/Forcing/First.lean)
+     gives the order-zero estimate for 𝓛v. Prove the mixed
+     order −3/2 estimate for 𝓛r at the same first threshold.
+     The [two closed identities](Curvature/Initial/ForcedStrip/Forcing/Cancellation/Caps.lean)
+     give the commutator and the normal derivative of the leaf Laplacian.
+     Use the [weighted products](Curvature/Initial/ForcedStrip/Forcing/Weak/Lapse.lean)
+     and the divergence estimates at orders 0 and −1/2.
+   * Integrate [the derivative of J](Curvature/Initial/ForcedStrip/Forcing/Joint.lean).
+     Keep the fluxes tangent and the two differentiated defects separate,
+     using the given compact support and volume. For [the derivative of P](Curvature/Initial/ForcedStrip/Forcing/Products.lean)
+     use the [velocity remainder](Curvature/Initial/ForcedStrip/Forcing/Velocity/Bulk.lean).
+     Bound the remaining strong terms in the mixed first spatial norm,
+     then apply the negative-order embedding. Handle the three weak
+     products separately. Time endpoints have zero Lebesgue measure.
+   * Continue with the [first angular bounds](../part08.tex#L6573-L6680)
+     and the second variation estimates, entries 1,144–1,147. Use the
+     [thresholds](Curvature/Initial/ForcedStrip/FirstThresholds.lean)
+     throughout. The next open entries are 1,151–1,152 and 1,154 in Part 10.
+
+   The [initial graph notes](docs/initial.md#angular-variations-on-a-fixed-strip)
+   cover both caps, the [graph estimate](Curvature/Initial/ForcedStrip/VectorTrace.lean)
+   and the first variations of [the normal](Curvature/Initial/ForcedStrip/FirstNormal.lean)
+   and [the second form](Curvature/Initial/ForcedStrip/FirstTheta.lean).
+   The [normal lapse source](Curvature/Initial/Structure/NormalLapse/Estimate.lean)
+   has a uniform estimate with constant 700. For the signed operators
+   see [the spectral notes](docs/initial.md#spectral-spaces-and-the-signed-operators).
+   The [spatial remainder estimates](Curvature/Initial/SpatialRemainders.lean)
+   retain every ordered spatial index and the exact drift.
+   The revised [Part 8 argument](../part08.tex#L6139-L6322) and
+   [cancellation](../part08.tex#L5902-L5926) passed `make`, `make check`
+   and `make verify`. The part map, source lines and dependency schedule
+   positions are unchanged. Some packet numbers and PDF destinations
+   within Part 8 changed.
 
    [The graph prefix](Curvature/Initial/PrefixLevels.lean) identifies
    the connection and Gaussian curvature in the actual horizontal

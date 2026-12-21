@@ -222,4 +222,129 @@ In the [normal lapse equation](../Curvature/Initial/Structure/NormalLapse.lean)
 differentiate the source on the open domain. The divergence
 of the restricted one-form changes sign when passing to H.
 Differentiating the normal slot of J contributes the acceleration.
-The remaining estimate for h₁ is recorded separately in the ledger.
+The [pointwise estimate](../Curvature/Initial/Structure/NormalLapse/Estimate.lean)
+uses the same source with numerical constant 700. It only uses the
+lapse bounds at the point. In the [commutator estimate](../Curvature/Initial/Structure/NormalLapse/Commutator.lean)
+the trace of the derivative of B uses an ambient frame, while the
+leaf divergence uses the two included tangent vectors. The
+[normal derivative of the acceleration](../Curvature/Initial/Structure/NormalLapse/Acceleration/Normal.lean)
+has a normal component. The two tangential terms involving q cancel
+before taking absolute values. All [three product terms](../Curvature/Initial/Structure/NormalLapse/Acceleration.lean)
+in the derivative of k(α,N) remain. The [trace bounds](../Curvature/Initial/Structure/NormalLapse/Traces.lean)
+apply to the full ambient covariant derivatives. The [tensor estimates](../Curvature/Geometry/TensorEvaluation.lean)
+work in both the ambient and induced metrics.
+
+## Angular variations on a fixed strip
+
+The [level comparison](../Curvature/Initial/ForcedStrip/Levels.lean)
+starts with the prescribed global Cartesian phase on the open interior.
+At a cap take a smooth local extension. Its spatial differential agrees
+with the within differential on the closed strip by uniqueness.
+The [leaf chart](../Curvature/Initial/ForcedStrip/Levels/Chart.lean)
+identifies the inverse germ with the horizontal graph. This gives
+the endpoint connection and Hessian formulas without using the
+phase equation outside the strip.
+
+The [round variations](../Curvature/Initial/ForcedStrip/Angular/Round.lean)
+differentiate along a great circle while holding the physical point
+fixed. The [incoming values](../Curvature/Initial/ForcedStrip/Angular/Collar.lean)
+follow from the open collar and continuity at its lower end. The
+[operator variations](../Curvature/Initial/ForcedStrip/LapseVariation.lean)
+keep a fixed scalar germ when defining the coefficient derivatives.
+Applying the product rule to the moving lapse adds the terms with
+the differentiated input. In the second variation the normal-normal
+Hessian contributes the positive coefficient of Nq.
+
+The [reciprocal powers](../Curvature/Initial/ForcedStrip/LapseMultipliers.lean)
+act on the scalar horizontal Sobolev classes by duality against compact
+tests. The same action applies to every Cartesian component. The
+[thresholds](../Curvature/Initial/ForcedStrip/FirstThresholds.lean)
+fix these bounds and the graph estimate before the datum. The
+[first normal estimates](../Curvature/Initial/ForcedStrip/FirstNormal.lean)
+use the larger threshold for the first derivatives and the smaller
+joint threshold for the trace result. [Fatou's lemma](../Curvature/Initial/ForcedStrip/FirstNormal/Gradient/Fatou.lean)
+upgrades the essential bounds to bounds at all times. In the
+[projected Riccati variation](../Curvature/Initial/ForcedStrip/FirstTheta/Riccati/Variation.lean)
+the terms containing r times the second form cancel. The
+[full derivative](../Curvature/Initial/ForcedStrip/FirstTheta/Slots.lean)
+also uses the two normal rows, including the double normal slot.
+The [first variation estimate](../Curvature/Initial/ForcedStrip/FirstTheta.lean)
+uses the zero incoming trace to control the undifferentiated tensor.
+
+## Tangential estimate for an ambient vector
+
+The [graph estimate](../Curvature/Initial/ForcedStrip/VectorTrace.lean)
+uses the [fields and norms](../Curvature/Initial/ForcedStrip/VectorTrace/Basic.lean)
+from Proposition 49.20. The derivative identity for the vector is
+assumed only on tangent arguments. The constant vector is subtracted
+only in the horizontal components and the final Euclidean supremum.
+The [transferred norms](../Curvature/Initial/ForcedStrip/VectorTrace/Transfer.lean)
+use the lapse times the area density to pass between the strip and
+the planar product measure in both directions.
+
+The [same second derivative array](../Curvature/Initial/ForcedStrip/VectorTrace/Geometry.lean)
+can be computed in coordinates, by differentiating the tangent
+identity, or by subtracting the intrinsic connection. The horizontal
+projection of the derivative of a graph column vanishes. Recover
+that vertical vector from its normal component, then project the
+ambient covariant derivative to control the leaf connection. The
+[error estimates](../Curvature/Initial/ForcedStrip/VectorTrace/Errors.lean)
+use the derivatives of both the ambient connection and the
+endomorphism. In the [elliptic estimate](../Curvature/Initial/ForcedStrip/VectorTrace/Elliptic.lean)
+symmetry of the ordered second partials controls the antisymmetric
+part of the tangential array. The [planar calculation](../Curvature/Initial/ForcedStrip/VectorTrace/Plane.lean)
+identifies the Fourier derivatives with the classical ones.
+
+For [time regularity](../Curvature/Initial/ForcedStrip/VectorTrace/Time.lean)
+apply the trace assumption directly to each scalar entry of the
+connection evaluated on the normal. Its full derivative is controlled
+by the spatial derivative of the connection and the two fourth-power
+bounds. The [incoming trace](../Curvature/Initial/ForcedStrip/VectorTrace/Incoming.lean)
+holds for every time, including the two endpoints. The strong paths
+supply finiteness before [absorption](../Curvature/Initial/ForcedStrip/VectorTrace/Absorb.lean).
+The argument uses no division by the data norm.
+
+## Spectral spaces and the signed operators
+
+The [operator conventions](../Curvature/Analysis/Operator.lean)
+use the first-linear pairing and the inherited norm on the range.
+The [homogeneous spectral pair](../Curvature/FIO/Spectral/Spaces.lean)
+stores both components after multiplication by the radius, with the
+unweighted representative set to zero at the null origin. The
+[core approximation](../Curvature/FIO/Spectral.lean) approximates
+the sum of the value and radius coordinates by punctured tests.
+Dividing by one plus the radius gives a single sequence converging
+in both norms. The first-order graph and the homogeneous energy
+target use the existing realizations.
+
+The [phase operators](../Curvature/Initial/Bounds.lean) use arbitrary
+frequency balls, including low frequencies. On annular inputs they
+agree with the original inversion operators. The [graph data](../Curvature/Initial/Bounds/Graphs.lean)
+have no prescribed affine exterior. For the [scalar assembly](../Curvature/Initial/ScalarAssembly.lean)
+the metric has a flat exterior, while the affine phase exterior is
+a separate comparison hypothesis. [Radial integration](../Curvature/Initial/ScalarAssembly/Rays.lean)
+has one exceptional set of directions independent of the spatial
+point and amplitude. The [radial Plancherel theorem](../Curvature/Initial/RadialPlancherel.lean)
+adds the exceptional set for the second radial integral and uses the
+same null-set convention for all real values of the line parameter.
+
+## Joint angular forcing
+
+For [the first source](../Curvature/Initial/ForcedStrip/Forcing/First.lean)
+the bound in order zero holds at the first threshold. In particular
+it uses no graph estimate for second derivatives of W. The two
+[commutator formulas](../Curvature/Initial/ForcedStrip/Forcing/Cancellation/Caps.lean)
+hold through the caps. The terms containing the product of r and
+the leaf Laplacian of a cancel before estimating the normal derivative.
+
+The [normal derivative of J](../Curvature/Initial/ForcedStrip/Forcing/Joint.lean)
+contains three divergences and the two separate differentiated
+constraint defects. The flux from the joint identity uses the
+tangential projection of the metric dual. The [velocity derivative](../Curvature/Initial/ForcedStrip/Forcing/Velocity/Identity.lean)
+cancels the two products of r and the tangential gradient of a.
+Its [remainder](../Curvature/Initial/ForcedStrip/Forcing/Velocity/Bulk.lean)
+is controlled in the second mixed norm. The [derivative of P](../Curvature/Initial/ForcedStrip/Forcing/Products/Identity.lean)
+keeps the multiplicity two of both weak products from the last slot of k.
+In the [weak estimates](../Curvature/Initial/ForcedStrip/Forcing/Weak/Lapse.lean),
+apply the reciprocal lapse multiplier to the input of order one half
+before forming the product of order minus three halves.

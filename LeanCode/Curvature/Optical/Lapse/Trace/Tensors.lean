@@ -1,3 +1,4 @@
+import Curvature.Geometry.TensorEvaluation
 import Curvature.Optical.Lapse.Pairing.Tensor
 import Curvature.Optical.Lapse.Trace.Manifold
 import Curvature.Optical.Lapse.Trace.Power
@@ -30,19 +31,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold S ∞ M
     {K m p : ℝ} (e : X ≃ₘ^∞⟮S,S⟯ M)
 
 theorem insert_le (U : Tensor (TangentSpace S x) 0 (d+1)) (v : TangentSpace S x) :
-    hg.tensorNorm (Tensor.insert 0 v U) ≤ √(g x v v) * hg.tensorNorm U := by
-  obtain ⟨B,hB⟩ := hg.exists_ortho x
-  have hn : 0 ≤ g x v v := (hB.squared v).symm ▸ Finset.sum_nonneg fun _ _ => sq_nonneg _
-  refine le_of_sq_le_sq ?_ (by exact mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
-  rw [hg.covariant_square_ortho B hB,mul_pow,Real.sq_sqrt hn,hg.covariant_square_ortho B hB,
-    DivCurl.sum_tuples_succ,Finset.sum_comm,Finset.mul_sum]
-  refine Finset.sum_le_sum fun I _ => ?_
-  rw [insert_first]
-  simp only [Basis.dualBasis_apply]
-  change _ ≤ (g x).toBilinForm v v * _
-  rw [hB.squared]
-  exact Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun j => B.repr v j)
-    (fun j => components B 0 (d+1) U (Fin.elim0,Fin.cons j I))
+    hg.tensorNorm (Tensor.insert 0 v U) ≤ √(g x v v) * hg.tensorNorm U :=
+  hg.insert_le U v
 
 theorem square_regular (hF : RegularOn b 1 F univ) :
     ContMDiff S I₀ 1 (fun x => hg.tensorNorm (F x) ^ 2) := by
@@ -59,12 +49,8 @@ theorem square_bound (hF : RegularOn b 1 F univ) (x : M) (v : TangentSpace S x) 
   have hp : metricPair (hg.flat x) 0 d (F x) A = metricPair (hg.flat x) 0 d A (F x) := by
     rw [metricPair_ortho he,metricPair_ortho he]
     exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
-  have hcs : |metricPair (hg.flat x) 0 d A (F x)| ≤ hg.tensorNorm A * hg.tensorNorm (F x) := by
-    refine le_of_sq_le_sq ?_ (by exact mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
-    rw [sq_abs,mul_pow,Bochner.tensorNorm_sq,Bochner.tensorNorm_sq,metricPair_ortho he,
-      metricPair_ortho he,metricPair_ortho he]
-    simpa only [sq] using Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
-      (components B 0 d A) (components B 0 d (F x))
+  have hcs : |metricPair (hg.flat x) 0 d A (F x)| ≤ hg.tensorNorm A * hg.tensorNorm (F x) :=
+    hg.abs_tensorPair_le _ _
   have hq : mvfderiv S (fun y => hg.tensorNorm (F y) ^ 2) x v =
       2 * metricPair (hg.flat x) 0 d A (F x) := by
     simp only [Bochner.tensorNorm_sq]

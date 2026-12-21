@@ -117,12 +117,12 @@ Later citations count distinct pairs of labelled arguments. Prose outside those 
 | 46 | [Constraint defects in the auxiliary initial-phase construction](../part08.tex#L3227) | [733](../main.pdf#page=733) | 08.08–08.09 |
 | 47 | [Plane estimates for the initial strip](../part08.tex#L3848) | [738](../main.pdf#page=738) | 08.09 |
 | 48 | [Graph estimates for the initial phase](../part08.tex#L3898) | [739](../main.pdf#page=739) | 08.09–08.10 |
-| 49 | [Angular derivatives of the initial phase and their traces](../part08.tex#L4113) | [741](../main.pdf#page=741) | 08.10–08.19 |
-| 50 | [Differentiation on a closed slab](../part08.tex#L8561) | [781](../main.pdf#page=781) | 08.19–08.20 |
+| 49 | [Angular derivatives of the initial phase and their traces](../part08.tex#L4113) | [741](../main.pdf#page=741) | 08.10–08.20 |
+| 50 | [Differentiation on a closed slab](../part08.tex#L8561) | [781](../main.pdf#page=781) | 08.20 |
 | 51 | [A radial cutoff](../part08.tex#L8927) | [785](../main.pdf#page=785) | 08.20 |
 | 52 | [Calculus inequalities on the initial slice](../part08.tex#L8979) | [785](../main.pdf#page=785) | 08.20 |
-| 53 | [Construction of the foliation and regularity with respect to $x$](../part08.tex#L9022) | [786](../main.pdf#page=786) | 08.20–08.25 |
-| 54 | [Littlewood-Paley theory on $P_u$ and consequences](../part08.tex#L11480) | [807](../main.pdf#page=807) | 08.25–08.26 |
+| 53 | [Construction of the foliation and regularity with respect to $x$](../part08.tex#L9022) | [786](../main.pdf#page=786) | 08.20–08.26 |
+| 54 | [Littlewood-Paley theory on $P_u$ and consequences](../part08.tex#L11480) | [808](../main.pdf#page=808) | 08.26 |
 | 55 | [Estimates for $\nabla _N a$ and $\nabla _N^2a$](../part08.tex#L11548) | [808](../main.pdf#page=808) | 08.26–08.27 |
 
 ## Part 9 · Fourier integral operators and the initial inverse

@@ -36,7 +36,7 @@ variable [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
 local notation "I" => 𝓘(ℝ,E)
 
 omit [IsManifold I ∞ M] in
-private theorem covDeriv_components (b : Basis ι ℝ E) (χ : OpenPartialHomeomorph M E)
+theorem covDeriv_components (b : Basis ι ℝ E) (χ : OpenPartialHomeomorph M E)
     {F : Field E M 0 q} {A : E → E [×q]→L[ℝ] ℝ} {x : E} (hA : DifferentiableAt ℝ A x)
     (i : Fin 0 → ι) (j : Fin (q+1) → ι)
     (he : ∀ k, inChart b χ F i k =ᶠ[𝓝 x] fun y => A y (b ∘ k)) :

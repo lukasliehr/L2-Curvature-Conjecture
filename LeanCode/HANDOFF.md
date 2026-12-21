@@ -6,8 +6,8 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The checked root includes 2,136 modules and 31,828 audited declarations. The
-ledger records 540 of 2,533 complete labels (21.32%) and two partial labels.
+The checked root includes 2,211 modules and 32,933 audited declarations. The
+ledger records 555 of 2,533 complete labels (21.91%) and three partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -21,50 +21,43 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–538 are verified, along with 554 and 971. Entries 539
-   and 566 remain partial. Resume with 539,
+2. Entries 1–538, 540–551, 553–554, 558–559 and 971 are verified.
+   Entries 539, 556 and 566 remain partial. Resume with 539,
    [intrinsic estimates by covariant commutation](../part20.tex#L3057-L3246).
-   The conclusion is an order-dependent bound chosen before the manifold
-   and data. Its inputs are the order, the three cover parameters and the
-   single bound B. Keep B = 0 and the case of one derivative.
+   Choose the final bound from the order, three cover parameters and
+   the single input B before the carrier and data. Include B = 0 and
+   m = 1. No global second norm of k is available.
 
-   [The Gauss bound](Curvature/DivCurl/Recovery/Gauss.lean) gives
-   the spatial curvature L² estimate from the zeroth ambient jet and
-   the fourth norm of k. [The scalar cutoff argument](Curvature/DivCurl/Recovery/Absorption.lean)
-   covers interpolation, uniform absorption and removal of the cutoffs.
-   It takes two inequalities on a tail of the sequence. Their geometric
-   proofs and the following steps are still required.
+   * [The ambient cutoff proof](Curvature/DivCurl/Recovery/AmbientCutoff.lean)
+     gives the fourth and sixth norms of the restricted jets. The
+     [tensor estimates](Curvature/DivCurl/Recovery/Sobolev.lean) include
+     the initial fourth-norm alternative and the pointwise estimate.
+     [The scalar argument](Curvature/DivCurl/Recovery/FiniteCutoff.lean)
+     uses the actual finite sum of cutoff derivative norms.
+   * For the [induction hypotheses](Curvature/DivCurl/Recovery/Control.lean),
+     use [the ordered restriction recurrence](Curvature/DivCurl/Recovery/Restrict/Bounds.lean)
+     to bound the second norms of uJet a t through a+t = n+1 and the
+     fourth norms through n. Each product at top order uses two fourth
+     norms. At lower orders the k derivative is bounded pointwise.
+   * [Commutation](Curvature/DivCurl/Recovery/Commute.lean) bounds the
+     divergence and curl by one scalar source. Differentiate Gauss
+     with the ordered product rule and bound the source in L². At
+     n = 0 use the third power of k in L² via the sixth norm.
+     [The current](Curvature/DivCurl/Recovery/Current.lean) yields the
+     next derivative and both lower norms. Use the pointwise bound
+     to advance the induction. [The Ricci trace](Curvature/DivCurl/Recovery/Commute/Ricci.lean)
+     controls the remaining terms of the finite sum.
 
-   * Begin with [the ambient jets](Curvature/DivCurl/AmbientJets.lean).
-     Insert the unit normal or the differential of the embedding in every
-     old slot, including derivative slots. Reuse
-     [temporal components](Curvature/Tensor/WeightedContractions/Temporal.lean)
-     and inject the free spatial indices into the adapted frame with zero
-     in each normal slot. This bounds each component array by the full
-     length. Sum over the subsets for the factor 2^(4+a). Use
-     [the local extensions](Curvature/DivCurl/Extension.lean) for an
-     embedding that touches an ambient face.
-     The [two optional experiments](docs/entry-539.patch) are restored
-     under `.lake/scratch/Frontier/` on Xeonhetzner and excluded from the
-     build and ledger. See [scratch commands](WORLDSTREAM.md#entry-539-drafts).
-     `Slots.lean` passed a standalone
-     check of this pointwise argument. `Regular.lean` still has a type
-     mismatch in smooth multilinear evaluation at the currying step.
-     Neither experiment is needed to reproduce the checked project.
-   * Connect the spatial tensor fields to the bundle sections accepted
-     by [global Sobolev](Curvature/Sequence/GlobalSobolev.lean).
-     For a finite list as in [Step 1](../part20.tex#L3111-L3134)
-     take z to be the sum of the lengths and X the sum of the cutoff
-     derivative norms. Derive the L⁶ inequality in `Recovery.cutoff_bound`
-     by the product rule and global Sobolev. For the restricted jets,
-     use the slot corrections to prove its quadratic inequality. Keep the L² hypothesis
-     on the derivative of k and the L⁴ hypothesis on k. The statement
-     does not assume an L² bound on k.
-   * For the induction keep the first original slot of k as the input
-     of [the current](Curvature/Geometry/Current.lean). Apply
-     [commutation](Curvature/Tensor/Commutation.lean) to every covariant
-     slot and use [weighted contractions](Curvature/Tensor/WeightedContractions.lean).
-     The last step traces the differentiated Gauss identity.
+   Next open is 552, [uniform graph bounds](../part01.tex#L2027-L2269).
+   Start from [harmonic data](Curvature/Harmonic/Exterior/Data.lean)
+   and the [first-order state](Curvature/Einstein/StateEquation.lean).
+   The [weighted atlas](Curvature/Introduction/Development/Atlas.lean),
+   [common exterior](Curvature/Introduction/Development/ProperEnd.lean)
+   and [window comparison](Curvature/Introduction/Development/WindowMetric.lean)
+   use the full exterior classes. For 556 the unshifted restriction
+   and [atlas transport](Curvature/Introduction/Development/AtlasCut.lean)
+   are proved. The shifted development with the given labelling still
+   needs the translated clock, product and initial pullbacks.
 
    [Exterior cutoff estimates](Curvature/Weighted/ExteriorCutoff/Estimate.lean)
    and [small filled metrics](Curvature/Weighted/SmallFill/Fill.lean)

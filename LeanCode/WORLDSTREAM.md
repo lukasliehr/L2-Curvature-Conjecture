@@ -55,20 +55,15 @@ refreshed. Read the current TeX and notes from the editing checkout.
 
 ## Entry 539 drafts
 
-The [handoff patch](docs/entry-539.patch) preserves both experiments
-outside the verified library. They are already present on Xeonhetzner.
-In a new checkout with neither draft, run
-`git apply LeanCode/docs/entry-539.patch` once from the repository root.
-From `LeanCode/` compile the first draft before working on the second.
+The [archived scratch patch](docs/entry-539.patch) predates the
+integrated proofs in [Slots.lean](Curvature/DivCurl/Recovery/Slots.lean)
+and [Regular.lean](Curvature/DivCurl/Recovery/Regular.lean).
+Both now build as project modules. A fresh checkout needs no patch.
+For a focused check use the following command.
 
 ```sh
-python3 scripts/worldstream.py lean --root=.lake/scratch -o .lake/scratch/Frontier/Slots.olean .lake/scratch/Frontier/Slots.lean
-python3 scripts/worldstream.py lean --root=.lake/scratch .lake/scratch/Frontier/Regular.lean
+python3 scripts/worldstream.py build Curvature.DivCurl.Recovery.AmbientCutoff
 ```
-
-The second command reproduces an open proof issue. The scratch search
-path is enabled only for the wrapper's `lean` command. Integrate finished
-proofs under `Curvature/`, then run all project checks before counting them.
 
 ## Verify and save a checkpoint
 

@@ -158,3 +158,20 @@ For [the separate sixth-power estimate](../Curvature/Weighted/ExteriorCutoff/Six
 the inner radius may be arbitrarily small. A cutoff with an open
 plateau allows extension by zero before applying the weighted
 whole-space inequality.
+
+## The full end and harmonic data
+
+[The pointwise estimate](../Curvature/Weighted/ExteriorMetric/Pointwise.lean)
+dilates a unit ball whose closure stays in the original end. Its numerical
+constant is independent of the inner radius and the target array.
+[Compact cores](../Curvature/Green/EndCores.lean) need an upper comparison
+on the entire exterior. The lower comparison can start farther out.
+
+[The harmonic change of coordinates](../Curvature/Harmonic/Exterior/Coordinates.lean)
+uses the same fill radius L for all columns and the new exterior of
+radius 3L. The correction has derivative at most 1/4 in Frobenius norm.
+The filled equation is available pointwise in divergence and Christoffel
+form and almost everywhere for the weak operator. Restricting the
+global inverse gives the new chart. [The integer-order statement](../Curvature/Harmonic/Exterior/Data.lean)
+keeps this chart fixed as the order and outer radius vary. At order q
+at least two it uses only the finiteness of the initial size of order q−1.

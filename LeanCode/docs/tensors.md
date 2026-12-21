@@ -137,5 +137,40 @@ one, square the quadratic inequality, use the fourth-power estimate
 and cancel X³. This gives a polynomial bound even when the data vanish.
 The argument only needs eventual bounds, so there is no reindexing
 when discarding the initial part of a cutoff sequence. The proof
-passes directly to lower limits of extended norms. Its two inputs
-must still be proved for the geometric fields in each application.
+passes directly to lower limits of extended norms. The two geometric applications
+below supply the required sixth-norm and quadratic estimates.
+
+[Spatial restrictions](../Curvature/DivCurl/Recovery/Slots.lean)
+enumerate the spatial positions in increasing order. The empty
+tuple contributes one scalar entry. The [insertion formula](../Curvature/DivCurl/Recovery/Insertion/Derivative.lean)
+uses a straightened extension in which the normal and the spatial
+inclusion are constant on the slice. The two negative correction
+terms come from the normal part of the tangential derivative and
+the tangential derivative of the normal. The construction is valid
+when the image touches a face. In [the iterated formula](../Curvature/DivCurl/Recovery/Restrict/Equation.lean)
+the zero labels identify the normal positions. Keep the two indices
+of the inverse metric distinct until every derivative has been taken.
+
+[The tensor Sobolev estimates](../Curvature/DivCurl/Recovery/Sobolev.lean)
+use the trivial real line on the controlled cover. The regularized
+length of a tensor of length f is √(f² + t²) − t for t positive.
+This is smooth, lies between zero and f and costs at most the length
+of the covariant derivative in the differential estimate. The
+subtraction keeps the bound integrable whenever the input length
+is integrable, even at infinite volume. The [finite cutoff argument](../Curvature/DivCurl/Recovery/TensorCutoff.lean)
+allows different ranks. [The ambient application](../Curvature/DivCurl/Recovery/AmbientCutoff.lean)
+uses second norms of successive jets and the fourth norm of k.
+
+[Ordered differentiation](../Curvature/DivCurl/Recovery/Commute/Ordered.lean)
+uses a moving basis parallel to first order at the base point.
+Equality at order zero for all bases implies equality for all ordered
+derivatives. This gives the [adjacent exchange](../Curvature/DivCurl/Recovery/Commute/Exchange.lean)
+on all original and derivative slots. The [recovery current](../Curvature/DivCurl/Recovery/Current.lean)
+takes any distinguished covariant slot. Its divergence is the full
+squared derivative length minus half the squared alternating length,
+minus the squared trace length, plus the paired commutator. For
+the (n+1)-st derivative of k choose slot n+1 in zero-based indexing.
+The other derivative slots remain in order. Compact testing and
+absorption require a bound on the field, curvature and both sources
+in L². The next derivative is only known integrable after cutoff
+until the limit is taken.

@@ -106,3 +106,25 @@ It may be a singleton or omit zero. The initial measure is still
 transported by the diffeomorphism at time zero. Lapse smoothness
 on each full leaf follows by composing spatial smoothness in the
 original labels with the inverse slice map.
+
+## Weighted continuous end atlases
+
+[An end atlas](../Curvature/Introduction/Development/Atlas/Basic.lean)
+over a nonempty interval has one relatively closed core and one
+clock-preserving homeomorphism. Its spatial charts are smooth on
+each leaf. The inverse formula follows by injectivity of the ambient
+homeomorphism. The intersection with a single time is compact by
+the core condition. [Weighted continuity](../Curvature/Introduction/Development/Atlas/Fields.lean)
+concerns the two Hilbert classes on the full Euclidean exterior of
+radius one. Spatial derivatives of differences suffice to test this
+joint continuity. No time derivatives of the spatial charts enter.
+
+[The common exterior](../Curvature/Introduction/Development/ProperEnd.lean)
+excludes labels from the base cap, the intervening slab core and the
+lifted sphere. On the remaining labels the spatial radius is continuous
+throughout the compact interval. [The uniform comparison](../Curvature/Introduction/Development/WindowMetric.lean)
+uses one bound on the sum of both class norms and one radius for the
+requested accuracy. [Transport through a cut](../Curvature/Introduction/Development/AtlasCut.lean)
+uses pullback of both forms on the full leaves. The Cartesian arrays
+then agree on exactly the original exterior. This proves admissibility
+of the initial-labelled restriction, including for a C¹ clock.

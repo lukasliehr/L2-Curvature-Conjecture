@@ -137,3 +137,14 @@ give the moving boundary term. [The compact flux identity](../Curvature/Einstein
 is then applied to a cutoff current. [The integrated estimate](../Curvature/Einstein/FluxEstimate.lean)
 keeps the original slice bounds, lets the cutoff radius grow, and
 only then uses the common norm bound to remove the cutoff.
+
+## First-order state on the filled region
+
+[The first-order system](../Curvature/Einstein/StateEquation.lean)
+uses the Euclidean state of forty real components and the Hilbert sum
+of its three spatial derivatives. Both equations hold on any open set
+where the smooth metric has values in the filled region and satisfies
+the reduced equation. The source is polarized before inversion of the
+time block. The norm bound uses the suprema of the solved coefficients
+over that same region. The [coercivity calculation](../Curvature/Einstein/StateEquation/Coefficients.lean)
+gives the lower constant 1/(2Λ) for the time block.

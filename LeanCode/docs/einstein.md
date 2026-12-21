@@ -44,3 +44,42 @@ complement in the symmetric subspace. The
 [canonical sets](../Curvature/Einstein/CanonicalRegions.lean)
 control both a matrix and its inverse. [Cauchy data](../Curvature/Einstein/Cauchy.lean)
 use time index zero and the within-derivative on each included time face.
+
+## The reduced equation and the frozen solve
+
+[The reduced source](../Curvature/Einstein/Reduced.lean) uses the
+first-derivative index before both metric slots. The
+[Ricci expansion](../Curvature/Einstein/Ricci.lean) holds on relative
+open sets up to the included faces. [The frozen system](../Curvature/Einstein/Frozen.lean)
+uses five rows for each component. [The cone speed](../Curvature/Einstein/ConeSpeed.lean)
+is the maximum length of the spatial part of a null vector with time
+part one. The [local harmonic functions](../Curvature/Einstein/LocalWave.lean)
+are solved on a smaller cylinder after cutting off the coefficients.
+The [two-sided proof](../Curvature/Wave/Centered.lean) solves backwards
+to find the left datum, then forwards for twice the time. Uniqueness
+on the first half gives the identity initial jet at the centre.
+
+The derivative state in [Reduction](../Curvature/Einstein/Reduction.lean)
+has four rows, each one in the ten-dimensional symmetric subspace with
+its Euclidean entry norm. `Reduction.row` and `Reduction.pack` identify
+this state with forty real components. For the coefficient map,
+`Reduction.decode` returns the symmetric matrix in the operator norm.
+
+[Curve](../Curvature/Einstein/State/Basic.lean) records one continuous
+representative per slice and compatible real Sobolev lifts at every
+order. The [Hilbert graph](../Curvature/Einstein/State/Graph.lean)
+uses the exact Fourier weights for a linear isometry and recovers
+its input by the adjoint. The numerical size used in estimates counts
+each multi-index only once. The distinction preserves the initial
+factor in [the energy inequality](../Curvature/Einstein/State/Normalized.lean).
+[Time integration](../Curvature/Einstein/State/Primitive.lean) commutes
+with the physical inclusions and spatial jet evaluations. Only the
+increment of the metric is integrated in the Sobolev spaces.
+
+[The product calculus](../Curvature/Einstein/State/Calculus.lean)
+separates bounded coefficient jets from square-integrable state jets.
+The [commutator estimate](../Curvature/Einstein/State/Commutator.lean)
+accounts for every differentiated factor and avoids any assumption on
+the low norm of the new solution at order two. [The frozen step](../Curvature/Einstein/State/Linear.lean)
+uses both time directions and recovers the spatial gradient by the
+row equations and the same oriented primitive.

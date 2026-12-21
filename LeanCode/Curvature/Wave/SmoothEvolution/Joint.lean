@@ -23,7 +23,7 @@ variable {d q : ℕ} {s T : ℝ} {k : ℕ}
 
 set_option maxHeartbeats 450000
 
-private theorem slab_partials {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem slab_partials {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f A : Point d → E} {B : Point d → Eucl d →L[ℝ] E}
     (hT : 0 < T) (hf : ContinuousOn f (slab T))
     (ha : ContDiffOn ℝ k A (slab T)) (hb : ContDiffOn ℝ k B (slab T))
@@ -65,33 +65,8 @@ variable [NeZero d]
 
 /-- Evaluation with the supremum topology on the spatial representative. -/
 def representativeMap (hs : (d : ℝ)/2 < s) {q : ℕ} :
-    H d q s →L[ℝ] (Eucl d →ᵇ Eucl q) := by
-  have hs₀ : 0 ≤ s := (by positivity : 0 ≤ (d : ℝ)/2).trans hs.le
-  let R : H d q s →ₗ[ℝ] (Eucl d →ᵇ Eucl q) :=
-    { toFun := fun u => BoundedContinuousFunction.ofNormedAddCommGroup
-        (Hs.realRepresentative u) (Hs.realRepresentative_continuous hs u)
-        _ (Hs.realRepresentative_bound hs u)
-      map_add' := by
-        intro u v
-        have h : Hs.realRepresentative u + Hs.realRepresentative v =
-            Hs.realRepresentative (u+v : H d q s) := by
-          apply Hs.realRepresentative_unique hs _ (hs₀ := hs₀)
-            ((Hs.realRepresentative_continuous hs u).add (Hs.realRepresentative_continuous hs v))
-          rw [map_add]
-          exact ((Hs.realRepresentative_ae hs u hs₀).add
-            (Hs.realRepresentative_ae hs v hs₀)).trans (Lp.coeFn_add _ _).symm
-        exact BoundedContinuousFunction.ext fun x => congrFun h.symm x
-      map_smul' := by
-        intro c u
-        have h : c • Hs.realRepresentative u = Hs.realRepresentative (c • u : H d q s) := by
-          apply Hs.realRepresentative_unique hs _ (hs₀ := hs₀)
-            ((Hs.realRepresentative_continuous hs u).const_smul c)
-          rw [map_smul]
-          exact ((Hs.realRepresentative_ae hs u hs₀).const_smul c).trans (Lp.coeFn_smul c _).symm
-        exact BoundedContinuousFunction.ext fun x => congrFun h.symm x }
-  refine LinearMap.mkContinuous (𝕜 := ℝ) (𝕜₂ := ℝ)
-    (E := H d q s) (F := Eucl d →ᵇ Eucl q) R (embeddingConstant d s).toReal fun u => ?_
-  exact BoundedContinuousFunction.norm_le_of_nonempty.mpr (Hs.realRepresentative_bound hs u)
+    H d q s →L[ℝ] (Eucl d →ᵇ Eucl q) :=
+  Hs.representativeMap hs
 
 theorem representativeMap_apply (hs : (d : ℝ)/2 < s) (u : H d q s) (x : Eucl d) :
     representativeMap hs u x = Hs.realRepresentative u x := rfl

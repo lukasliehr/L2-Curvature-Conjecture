@@ -5,8 +5,8 @@ For an account switch, use the [local session prompt](RESUME.md) and
 The new account uses its own weekly meter. The existing checkout retains
 its local Lake cache. All work through this handoff is committed locally.
 
-The checked root includes 1,483 modules and 22,609 audited declarations. The
-ledger records 401 of 2,533 complete labels (15.83%) and one partial label.
+The checked root includes 1,631 modules and 24,957 audited declarations. The
+ledger records 434 of 2,533 complete labels (17.13%) and three partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -19,15 +19,28 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–397 are verified. Next start at 398,
-   [the reduced Ricci source](../part05.tex#L7954-L8028).
-   Use [the symmetric first jets](Curvature/Einstein/Basic.lean)
-   and the [coordinate Cauchy equation](Curvature/Einstein/Cauchy.lean).
+2. Entries 1–426 are verified. Next start at 427, the
+   [uniform iteration](../part05.tex#L9488-L9608). Combine
+   [the difference estimate](Curvature/Einstein/State/Difference.lean)
+   and [signed energy](Curvature/Einstein/State/Energy.lean) into
+   the integrated contraction before choosing the common time.
+   Use [the order-two bound](Curvature/Einstein/State/Normalized.lean)
+   before invoking the higher-order estimates. The
+   [frozen step](Curvature/Einstein/State/Linear.lean) gives the
+   new gradient identity independently of its range.
+   [Stationary data](Curvature/Einstein/State/Stationary.lean)
+   and the [scalar recurrence](Curvature/Einstein/State/Recurrence.lean)
+   are available. For 428 pass to the limits at every order, then
+   recover the pointwise equation and smoothness. Entries 427, 428
+   and 566 remain partial. Entries 431–434 are verified.
+
    The [matrix-region notes](docs/einstein.md) distinguish operator
-   norms from the full Cartesian entry norms. Entry 566 remains
-   partial. The [linear system](Curvature/Wave/Euclidean.lean)
-   and [compact-data theorem](Curvature/Wave/CompactEvolution.lean)
-   are available for the wave reduction.
+   norms from the full Cartesian entry norms. [Local harmonic functions](Curvature/Einstein/LocalWave.lean)
+   are constructed on a two-sided cylinder. The [updated argument](../part05.tex#L8519-L8584)
+   uses one forward solution on the translated interval. The
+   [physical slab](Curvature/Registration/Physical.lean) includes
+   the clock translation. [Reversal](Curvature/Registration/Reversal.lean)
+   transfers the normal and the second form.
 
    The [normal parametrization identities](Curvature/Geometry/Temporal/Evolution.lean)
    include both time ends. [Normalized developments](Curvature/Introduction/Development.lean)

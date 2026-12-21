@@ -5,8 +5,8 @@ For an account switch, use the [local session prompt](RESUME.md) and
 The new account uses its own weekly meter. The existing checkout retains
 its local Lake cache. All work through this handoff is committed locally.
 
-The checked root includes 1,747 modules and 26,579 audited declarations. The
-ledger records 452 of 2,533 complete labels (17.84%) and two partial labels.
+The checked root includes 1,863 modules and 28,101 audited declarations. The
+ledger records 472 of 2,533 complete labels (18.63%) and three partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -19,18 +19,31 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–446 and 450–451 are verified. Next start at 447,
-   [transport on the physical slab](../part06.tex#L8621-L8716).
-   The [coordinate solution](Curvature/Registration/Scalar/Flow.lean)
-   and [intrinsic line uniqueness](Curvature/Registration/Scalar/Uniqueness.lean)
-   are available. Pull the terminal data back by the terminal slice
-   diffeomorphism. Use [the frame](Curvature/Registration/Scalar/Frame.lean)
-   and [the derivative along the line](Curvature/Registration/Scalar/Along.lean)
-   to identify chart solutions on overlaps. Apply
-   [smoothness in physical charts](Curvature/Registration/Scalar/Smooth.lean)
-   to that same pair and verify the terminal differential.
-   The other partial entry is 566. See [the registered graph](Curvature/Registration/Graph.lean)
-   for the hypotheses actually used by implicit differentiation.
+2. Entries 1–466, 470 and 472 are verified. Next start at 467,
+   [the bundle tensor derivative](../part02.tex#L4774-L4884).
+   [Ordered forms and their evaluation](Curvature/Sequence/Bundle/Basic.lean)
+   use mathlib's multilinear maps and bundle covariant derivative.
+   Prove the cancellation of the scalar derivative in each old
+   slot of `rate`, and its independence of the local test fields.
+   Construct the new multilinear map with the covariant direction
+   first. Prove smoothness, the chart formula and invariance of
+   all pairings under orthonormal changes of basis. For 468 combine
+   [distance exhaustion](Curvature/Sequence/DistanceCutoffs/Exhaustion.lean),
+   [normalized patches](Curvature/Sequence/DistanceCutoffs/Charts.lean)
+   and the [smooth envelope](Curvature/Sequence/DistanceCutoffs/Envelope.lean)
+   with a partition while retaining both pointwise error bounds.
+   The remaining partial entry is 566.
+
+   The [registration field](Curvature/Registration/Scalar.lean)
+   and [continuation through the lower cap](Curvature/Registration/Crossing.lean)
+   are verified. Use the [registration notes](docs/registration.md)
+   to distinguish the rim from the strict spatial domain.
+   [Green's energy inverse](Curvature/Green/Inverse.lean) and
+   [its truncation bounds](Curvature/Green/Truncation.lean) use
+   [the weak differential](Curvature/Green/Weak.lean) and
+   [the manifold energy space](Curvature/Green/Energy.lean).
+   The [intrinsic initial sizes](Curvature/Introduction/Size.lean)
+   are `MaximalData.P`, including order zero and infinite values.
 
    The [canonical solution](Curvature/Einstein/CanonicalSlab.lean)
    has a time and all mixed derivative constants independent of the

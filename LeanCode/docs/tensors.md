@@ -124,7 +124,8 @@ extended nonnegative values throughout.
 
 ## Intrinsic recovery
 
-[Theorem 135.13](../../part20.tex#L3057-L3246) is partial.
+[Theorem 135.13](../../part20.tex#L3057-L3246) is proved as
+[`MaximalVacuum.intrinsic_bounds`](../Curvature/DivCurl/Recovery.lean).
 [The zeroth-order bound](../Curvature/DivCurl/Recovery/Gauss.lean)
 uses the spatial projection of the observer array. Its norm is
 bounded by the ambient length, and the two products of the second
@@ -174,3 +175,23 @@ The other derivative slots remain in order. Compact testing and
 absorption require a bound on the field, curvature and both sources
 in L². The next derivative is only known integrable after cutoff
 until the limit is taken.
+
+[The quantitative induction](../Curvature/DivCurl/Recovery.lean)
+keeps the two indices of uJet separate. They count ambient derivatives
+before restriction and intrinsic derivatives afterwards. At stage n,
+[the recurrence](../Curvature/DivCurl/Recovery/Restrict/Bounds.lean)
+bounds the L² sizes up to total order n+1 and the L⁴ sizes through n.
+For a product in the first estimate use two fourth norms. In the
+second estimate every derivative falling on k has order below n,
+so its pointwise bound is available. The [curvature estimates](../Curvature/DivCurl/Recovery/CurvatureEstimates.lean)
+at n = 0 pair the zeroth restricted jet with k and use the sixth
+norm for the cubic term. The first pointwise bound on k follows
+only after this step. The final Ricci trace uses the differentiated
+Gauss equation, including at the first positive order.
+
+[The complete leaf](../Curvature/DivCurl/LeafRecovery.lean) uses the
+finite second norm of k for the initial div–curl bound. The radius
+of its cover depends only on the two low tests. The explicit bound
+at order zero is 11K. [Pointwise application in time](../Curvature/Introduction/Development/LeafEstimates.lean)
+uses the same function of the bounds at every included time. The
+time set may be arbitrary, in particular a singleton.

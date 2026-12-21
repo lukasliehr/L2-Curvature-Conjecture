@@ -6,8 +6,8 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The checked root includes 2,211 modules and 32,933 audited declarations. The
-ledger records 555 of 2,533 complete labels (21.91%) and three partial labels.
+The checked root includes 2,427 modules and 35,860 audited declarations. The
+ledger records 595 of 2,533 complete labels (23.49%), zero partial and 1,938 open.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -21,43 +21,34 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–538, 540–551, 553–554, 558–559 and 971 are verified.
-   Entries 539, 556 and 566 remain partial. Resume with 539,
-   [intrinsic estimates by covariant commutation](../part20.tex#L3057-L3246).
-   Choose the final bound from the order, three cover parameters and
-   the single input B before the carrier and data. Include B = 0 and
-   m = 1. No global second norm of k is available.
+2. Entries 1–588, 590–593, 597–598 and 971 are verified.
+   Resume with 589, [cutoff background](../part04.tex#L2949-L3133).
+   Include countably generated filters in dominated convergence,
+   within derivatives on measurable sets and the completed measure
+   in the transport of null classes.
+   Then work through 594–596, [the heat background](../part05.tex#L20-L268),
+   [continuous calculus](../part05.tex#L548-L648) and
+   [the bundle over the plane](../part05.tex#L673-L761). Use the
+   first-linear Hilbert pairing and the existing [section spaces](Curvature/Hilbert/Sections.lean).
+   The [time dilation rules](Curvature/Heat/Dilation.lean)
+   and the [measure limits](Curvature/Heat/MeasureLimits.lean) are available.
 
-   * [The ambient cutoff proof](Curvature/DivCurl/Recovery/AmbientCutoff.lean)
-     gives the fourth and sixth norms of the restricted jets. The
-     [tensor estimates](Curvature/DivCurl/Recovery/Sobolev.lean) include
-     the initial fourth-norm alternative and the pointwise estimate.
-     [The scalar argument](Curvature/DivCurl/Recovery/FiniteCutoff.lean)
-     uses the actual finite sum of cutoff derivative norms.
-   * For the [induction hypotheses](Curvature/DivCurl/Recovery/Control.lean),
-     use [the ordered restriction recurrence](Curvature/DivCurl/Recovery/Restrict/Bounds.lean)
-     to bound the second norms of uJet a t through a+t = n+1 and the
-     fourth norms through n. Each product at top order uses two fourth
-     norms. At lower orders the k derivative is bounded pointwise.
-   * [Commutation](Curvature/DivCurl/Recovery/Commute.lean) bounds the
-     divergence and curl by one scalar source. Differentiate Gauss
-     with the ordered product rule and bound the source in L². At
-     n = 0 use the third power of k in L² via the sixth norm.
-     [The current](Curvature/DivCurl/Recovery/Current.lean) yields the
-     next derivative and both lower norms. Use the pointwise bound
-     to advance the induction. [The Ricci trace](Curvature/DivCurl/Recovery/Commute/Ricci.lean)
-     controls the remaining terms of the finite sum.
-
-   Next open is 552, [uniform graph bounds](../part01.tex#L2027-L2269).
-   Start from [harmonic data](Curvature/Harmonic/Exterior/Data.lean)
-   and the [first-order state](Curvature/Einstein/StateEquation.lean).
-   The [weighted atlas](Curvature/Introduction/Development/Atlas.lean),
-   [common exterior](Curvature/Introduction/Development/ProperEnd.lean)
-   and [window comparison](Curvature/Introduction/Development/WindowMetric.lean)
-   use the full exterior classes. For 556 the unshifted restriction
-   and [atlas transport](Curvature/Introduction/Development/AtlasCut.lean)
-   are proved. The shifted development with the given labelling still
-   needs the translated clock, product and initial pullbacks.
+   The 318–584 milestone ends with
+   [labelled common-strip comparison](Curvature/Registration/CommonStrip.lean).
+   See the [registration notes](docs/registration.md) for the role
+   of both segments, the closed prefix, the restart and the last
+   common time. [Shifted cuts](Curvature/Introduction/Development/Shift.lean)
+   retain the prescribed labelling of the new initial leaf.
+   The [observer sizes](Curvature/Introduction/Development/Observer.lean)
+   include the measure and geometric norm identities. For the
+   [two-order induction](Curvature/DivCurl/Recovery.lean) and
+   [its application to complete leaves](Curvature/DivCurl/LeafRecovery.lean)
+   see [the tensor notes](docs/tensors.md#intrinsic-recovery).
+   [Exterior waves](Curvature/Einstein/EndWaves.lean) and
+   [the logarithmic lapse estimate](Curvature/Green/LogLapse.lean)
+   give the uniform bounds for the comparison.
+   The [slab convention](../part18.tex#L8819-L8833) now uses rational
+   superlevels for joint measurability. Entry 646 remains open.
 
    [Exterior cutoff estimates](Curvature/Weighted/ExteriorCutoff/Estimate.lean)
    and [small filled metrics](Curvature/Weighted/SmallFill/Fill.lean)
@@ -84,9 +75,6 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    are covered in the [weighted notes](docs/weighted.md#exterior-equations-and-coordinate-changes).
    [The integrated graph estimate](Curvature/Einstein/FluxEstimate.lean)
    and [maximal tangency](Curvature/Graph/MaximalTangency.lean) are also complete.
-   For entry 566 the remaining tasks are Borel leaf integrals and
-   the geometric norm identities. Reuse [the initial sizes](Curvature/Introduction/Size.lean)
-   and [isometric pullbacks](Curvature/Geometry/IsometricPullbacks.lean).
 
    The [registration field](Curvature/Registration/Scalar.lean)
    and [continuation through the lower cap](Curvature/Registration/Crossing.lean)
@@ -202,8 +190,7 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    index the positive levels by n+1 and carry a proof of availability for
    each chart. The [diagonal lemma](Curvature/Harmonic/Diagonal.lean)
    handles countably many properties stable under subsequences and
-   finite initial changes. Entry 566 still needs Borel leaf integrals
-   and the remaining geometric norm identities.
+   finite initial changes.
 
    The [single extension](Curvature/Extension/Classical.lean) completes
    milestone 122–204 as `Curvature.Extension.Classical.single_extension`. The [array convolution](Curvature/Extension/Radial/ArrayConvolution.lean)

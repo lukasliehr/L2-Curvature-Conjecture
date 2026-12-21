@@ -163,10 +163,12 @@ source and target carrier universes.
   given ambient map and gives the pullback identities for `inducedField` and
   `Hypersurface.secondForm`. The proof works with boundary models on either side.
   It requires neither an ambient field equation nor equality of clock values.
-* **Entry 566, `st:zp-s208:observer-norms`.** The pointwise contraction and
-  abstract measured-space lemmas alone do not supply a development, a full
-  geometric leaf, its Borel volume, or the observer family with its regularity.
-  Those inputs and the full integral and time-window conclusions remain separate.
+* **Entry 566, `st:zp-s208:observer-norms`.** [The full-leaf norms](../Curvature/Introduction/Development/Observer.lean)
+  use the Borel measure of the induced leaf metric. Every derivative
+  slot of the ambient jet stays ambient. The squared length is smooth
+  on the leaf, including at an attained face. The [isometry result](../Curvature/Introduction/Development/ObserverTransfer.lean)
+  identifies the actual full leaves on the two capped developments
+  and preserves both forms, all volume radii and all observer sums.
 * **Entry 106, `st:ordinary:current`.** `Current.SmoothConnection` requires
   `ContMDiffCovariantDerivativeOn` on every open set. The estimate uses the
   metric compatibility of the target connection. The source needs no additional

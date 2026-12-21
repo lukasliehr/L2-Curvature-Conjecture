@@ -286,3 +286,20 @@ absolute spacetime volume. Keep the distinction between an empty slice
 and an included endpoint of spacetime. The former carries the zero
 measure. The latter can have nonzero induced volume while having zero
 ambient measure. See the [time convention](temporal.md).
+
+## Product classes and rearrangement
+
+[The product isometry](../Curvature/Fourier/ProductL2.lean) takes the
+class of a jointly measurable function to its family of slice classes.
+For the reverse construction almost everywhere strong measurability of
+the family already gives a joint representative. Square integrability
+enters the norm identity. For completed measures, the source of the
+isometry uses the completion of the full product.
+
+[Rearrangement](../Curvature/Analysis/Lorentz.lean) uses extended
+nonnegative values. In [the slab convention](../../part18.tex#L8819-L8833)
+test strict distribution inequalities at nonnegative rational levels
+to obtain a jointly measurable rearrangement. Integrating in the
+rearrangement variable then gives measurability of the time-dependent
+Lorentz norm, including infinite values. The proof in the blueprint
+no longer needs an extra assertion in Lemma 31.17.

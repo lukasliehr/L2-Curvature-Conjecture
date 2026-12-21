@@ -4,7 +4,7 @@
 
 This twenty-part mathematical blueprint is based on revision 43. The **1,861 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
 
-The [Lean formalization](LeanCode/README.md) covers **21.91%** of the blueprint (555 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
+The [Lean formalization](LeanCode/README.md) covers **23.49%** of the blueprint (595 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
 
 The [coverage table](review/coverage.tsv) gives a row for every section. The [change table](review/changes.tsv) records the 552 arguments revised in the mathematical review after the twenty-part checkout at 933df11 and their callers at that stage. Both theorem statements are unchanged from the starting checkout.
 
@@ -64,6 +64,14 @@ of the [differentiated flux](LeanCode/Curvature/Weighted/Anchored/Regularity.lea
 Its prerequisites now use a [telescoping multiplier estimate](part05.tex#L6211-L6224),
 [scaled partitions](part08.tex#L857-L870) and
 [local differentiation of translated fields](part08.tex#L1079-L1115).
+[Theorem 135.13](part20.tex#L3057-L3246) obtains
+[intrinsic bounds](LeanCode/Curvature/DivCurl/Recovery.lean) by tracking
+the ambient and intrinsic derivative orders separately.
+[Exterior wave coordinates](LeanCode/Curvature/Einstein/EndWaves.lean)
+and the [logarithmic lapse bound](LeanCode/Curvature/Green/LogLapse.lean)
+enter the comparison of developments. [Lemma 28.13](part06.tex#L996-L1163)
+identifies the [common strip](LeanCode/Curvature/Registration/CommonStrip.lean)
+in the original time and initial labels.
 
 Use Lean `v4.32.1` with [mathlib at the fixed revision](https://github.com/leanprover-community/mathlib4/tree/520045ab14e26149ee970e2e617ca04b09bde5d6). The [follow-up check](review/third-assessment.md#follow-up-check-before-formalization) records the last corrections and [Lemma 1.18](part01.tex#L1452-L1584) gives a sufficient decay condition for the smooth data. Keep the two theorem statements and their hypothesis lists separate.
 

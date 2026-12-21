@@ -165,3 +165,26 @@ uses the operator bound on each vector, while the two connection
 corrections use the sum of squares over all three free indices.
 [The volume comparison](../Curvature/Harmonic/Buffered/Volume.lean)
 keeps the factors from the density and tensor rank distinct.
+
+## Uniform charts, covers and the logarithmic lapse
+
+[The physical radius](../Curvature/Harmonic/PhysicalRadius.lean)
+uses half the global lower bound at the unit ball. The resulting
+chart is available before rescaling and without attainment of the
+harmonic radius. [Small rescaled data](../Curvature/Harmonic/SmallBalls.lean)
+follow by dilating in this chart. The derivative norms of the
+metric acquire a factor √r and the fourth norm of the second form
+a factor r to the power 1/4. The [controlled cover](../Curvature/Sequence/IntrinsicCover.lean)
+uses tolerance 1/20 and coordinate radius 24, with the same constants
+for the Borel and completed versions of the low tests.
+
+[The logarithmic lapse](../Curvature/Green/LogLapse.lean) uses this
+physical radius at tolerance ε₁. The [pointwise Bochner argument](../Curvature/Green/LogLapse/Bochner.lean)
+keeps the Hessian and the fourth power of the logarithmic gradient.
+After the outer cutoff estimate, [the Green inverse](../Curvature/Green/LogLapse/Local/Point.lean)
+is tested with the inner cutoff times the square root of one plus the
+gradient square. A normalized indicator on any nonempty strict superlevel
+set would contradict the uniform bound on these integrals. This gives
+the pointwise inequality. [Physical low bounds](../Curvature/Introduction/Development/PhysicalLow.lean)
+use the actual lapse equation on the leaf and its normalization, with
+no positive lower bound uniform in the datum.

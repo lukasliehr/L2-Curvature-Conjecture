@@ -126,3 +126,49 @@ uses a Lipschitz bound in the lower jets while keeping one Hessian
 fixed. The exponential comparison attains an ambient local minimum
 even if a minimizer lies on the outer sphere. This avoids taking
 a boundary derivative there.
+
+## Comparing developments on their common strip
+
+[The wave model](../Curvature/Einstein/EndWaves.lean) is chosen on a
+truncated annulus and then [translated to the given centre](../Curvature/Registration/EndModel.lean).
+The reversed terminal leaf has the original metric and the negative
+of the original second form. [The prefix construction](../Curvature/Registration/ReversedPrefix.lean)
+compares both developments with one model. It transports the normal
+acceleration through the inclusion of the cut, including its upper face.
+
+[The two segments](../Curvature/Registration/WaveHit.lean) are contained
+in the two domains of a single local isometry. A compact substrip of
+coordinate radius 5/2 gives continuity of the inverse. Inverting local
+extensions supplies smoothness even on the initial face. In the compact
+part use [cap matching](../Curvature/Registration/CoreMatch.lean)
+and [product neighbourhoods](../Curvature/Registration/CoreRegion/Tube.lean)
+on both sides. The target neighbourhood contains each preceding normal
+segment. The target clock increases at least as fast as source proper
+time by [the unit-vector estimate](../Curvature/Registration/CoreRegion/Speed.lean).
+[Integrated lapse](../Curvature/Registration/IntegratedLapse.lean) uses
+pointwise normalization at infinity. The [paired registration](../Curvature/Registration/Pair.lean)
+fixes one width for every label and both orders of comparison.
+
+A [source hit](../Curvature/Registration/HitHeight.lean) only requires
+the source segment. Isometry uniqueness from the initial first jet
+makes the height independent of the witness. At a positive maximum
+the [two graph equations](../Curvature/Registration/HitTangency/Chart.lean)
+hold in one interior chart. [Tangency](../Curvature/Registration/HitTangency.lean)
+and noncompactness give the upper bound. Only now use the second
+segment to reverse the hit and get equality. [Normal-orbit uniqueness](../Curvature/Registration/HitLabels.lean)
+identifies the spatial labels throughout the preceding segment.
+[Local comparison](../Curvature/Registration/LocalAgreement.lean)
+extends the metric and lapse equality to the closed prefix.
+
+[Restart data](../Curvature/Registration/RestartData.lean) put both
+forms back on the common original label manifold. Either side can
+supply the finite first order. [Restart comparison](../Curvature/Registration/Restart.lean)
+uses translated half-space cuts for both developments. Thus the
+original model spaces and carrier universes can be independent.
+[Complete-strip matching](../Curvature/Registration/CommonStrip.lean)
+uses continuous induction up to each included time separately. At a
+positive restart time the within-derivative of the metric from earlier
+times identifies the second form. At zero the two initial pullbacks
+supply the identity. No one-sided finiteness test is imposed at a
+last common point. The map on the two cuts is exactly the first
+normal product composed with the inverse of the second.

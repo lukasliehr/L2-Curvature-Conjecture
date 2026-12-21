@@ -148,3 +148,21 @@ the reduced equation. The source is polarized before inversion of the
 time block. The norm bound uses the suprema of the solved coefficients
 over that same region. The [coercivity calculation](../Curvature/Einstein/StateEquation/Coefficients.lean)
 gives the lower constant 1/(2Λ) for the time block.
+
+## Waves on increasing annuli
+
+[The end waves](../Curvature/Einstein/EndWaves.lean) use only the single
+finite initial order m. The [truncation](../Curvature/Einstein/EndWaves/Truncation.lean)
+keeps the order-zero metric deviation in its weighted space. A derivative
+of the cutoff supplies the missing weight. [The common evolution](../Curvature/Einstein/EndWaves/Slab.lean)
+uses the uniform order-(m+1) bound on the state, while compact support
+gives qualitative finiteness at all orders for each fixed truncation.
+
+The [graph estimate](../Curvature/Einstein/EndWaves/Flux.lean) applies
+the flux inequality to each spatial jet with one slope bound and sums
+the squared estimates. [Curvature derivatives](../Curvature/Einstein/EndWaves/Curvature.lean)
+are bounded before evaluating along the graph. Every ambient direction
+is retained, and the integral is against Lebesgue measure in the three
+base coordinates. The [strip bounds](../Curvature/Einstein/EndWaves/Strip.lean)
+use the canonical coefficient region for the Lorentz signature and the
+first-jet bound for the time increment.

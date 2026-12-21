@@ -128,3 +128,20 @@ requested accuracy. [Transport through a cut](../Curvature/Introduction/Developm
 uses pullback of both forms on the full leaves. The Cartesian arrays
 then agree on exactly the original exterior. This proves admissibility
 of the initial-labelled restriction, including for a C¹ clock.
+
+## Changing the starting leaf
+
+[Shifted cuts](../Curvature/Introduction/Development/Shift.lean)
+start at the minimum of any retained interval of positive length.
+Translation acts on the real clock. The spatial change of labels
+is constant along the normal flow. This gives the prescribed initial
+embedding on the new half-space model and transports both forms,
+even when the two original spacetime models differ. The new
+development is smooth when the original clock is smooth.
+
+[Curvature continuity](../Curvature/Introduction/Development/CurvatureContinuity.lean)
+uses a compact time neighbourhood of each included time. Choose
+the exterior bound on the second form there before specifying the
+accuracy of the tail estimate. The same compact region of initial
+labels then serves throughout the neighbourhood. See also the
+[unit volume comparison](../Curvature/Introduction/Development/VolumeContinuity.lean).

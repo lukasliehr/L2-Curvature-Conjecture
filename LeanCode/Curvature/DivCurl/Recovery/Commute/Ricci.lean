@@ -5,9 +5,9 @@ import Curvature.Introduction.Size.Ricci
 # Taking the Ricci trace at every order
 
 In the last paragraph of `st:a21-intrinsic-recovery:bounds`, Ricci is
-the first-third contraction of curvature. Pair symmetry implements it
-by the first slot of the mixed tensor, whose remaining lower slots
-are ordered as the acted-on vector and the two curvature directions.
+the first-third contraction of curvature. The mixed tensor has its lower
+slots ordered as the acted-on vector and the two curvature directions.
+Trace its output against the first curvature direction.
 -/
 
 open Filter Module Set

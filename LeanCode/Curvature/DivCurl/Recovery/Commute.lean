@@ -1,4 +1,5 @@
 import Curvature.DivCurl.Recovery.Commute.Bounds
+import Curvature.DivCurl.Recovery.Commute.Gauss
 import Curvature.DivCurl.Recovery.Commute.Ricci
 
 /-!
@@ -6,6 +7,6 @@ import Curvature.DivCurl.Recovery.Commute.Ricci
 
 The component estimates of step 2 in `st:a21-intrinsic-recovery:bounds`
 use the first original slot of the second form after any positive
-number of covariant derivatives. The Ricci trace uses the same
-parallel contraction at every order.
+number of covariant derivatives. The differentiated Gauss identity
+and the Ricci trace use the same ordered product and contraction rules.
 -/

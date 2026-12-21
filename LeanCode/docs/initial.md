@@ -88,3 +88,88 @@ domain. The inverse agrees with the physical root on the closed
 strip and has positive vertical derivative equal to the reciprocal
 speed. The extended inverse is smooth near each cap. The overlap
 argument compares physical phases on the same region.
+
+[The strip theorem](../Curvature/Initial/Strip.lean) fixes the
+normalized-data constant, then the preparation constant and
+improvement witness, then the input. [The case split](../Curvature/Initial/Strip/Uniform.lean)
+uses the prescribed minimum threshold. At size zero,
+[continuity](../Curvature/Initial/Strip/Data.lean) identifies the
+fields pointwise. The affine graph is maximal on the entire
+half-line and [its estimates](../Curvature/Initial/Strip/FlatBounds.lean)
+use the actual cap of every prefix. At positive size the bootstrap
+applies in every orthogonal frame. [The moving family](../Curvature/Initial/Strip/Frame.lean)
+uses those same maximal solutions for the parameter estimates.
+The theorem takes an improvement witness as input. Its construction
+is a later obligation.
+
+[The angular datum](../Curvature/Initial/ForcedStrip.lean) fixes
+the finite tensor collection before the common constant. The leaf
+calculus inequalities are hypotheses of this definition. In
+particular [contraction](../Curvature/Initial/ForcedStrip/Leaf/Contraction.lean)
+and [multiplication](../Curvature/Initial/ForcedStrip/Leaf/Multiplier.lean)
+specify the actual dual actions on tests. Tangent divergence uses
+the closure of the compact tangent tests and a separate estimate
+on smooth arguments. The [cap derivatives](../Curvature/Initial/ForcedStrip/Cap.lean)
+follow from the smooth local extensions of the phase and the
+nonvanishing spatial differential. [Measurability](../Curvature/Initial/ForcedStrip/Measurable.lean)
+includes infinite Sobolev sizes. The [strip volume formula](../Curvature/Initial/ForcedStrip/Volume.lean)
+uses the lapse times the leaf measure and proves the comparison
+with factor √2 under the specified smallness assumption.
+
+## Regular levels
+
+The open set in [the level data](../Curvature/Initial/LocalLevels.lean)
+can be smaller than the ambient manifold. Every attained level has
+the induced metric and the [positive unit normal](../Curvature/Initial/LevelData.lean).
+All differentiations are local. The [trace splitting](../Curvature/Initial/LevelData/TraceSplit.lean)
+retains the double normal term when deriving the scalar Hessian
+formulas. [The projected gradient](../Curvature/Initial/Structure/Hessian.lean)
+uses the ambient metric dual of the differential.
+
+For [the Riccati calculation](../Curvature/Initial/Structure/Riccati.lean)
+extend the first argument with values in the nearby tangent
+planes. In [the normal commutator](../Curvature/Initial/Structure/Motion.lean)
+the mixed curvature acts on the normal. Interchanging the last
+two slots supplies the minus sign. The acceleration product
+cancels against the corresponding term in
+[the derivative of the acceleration](../Curvature/Initial/Structure/Acceleration.lean).
+The [surface Ricci identity](../Curvature/Initial/Structure/Surface.lean)
+uses the two-dimensional scalar curvature divided by two.
+[Codazzi](../Curvature/Initial/Structure/Codazzi.lean) contracts
+the derivative and first tensor slots. The [lapse equation](../Curvature/Initial/Structure.lean)
+uses the phase relation only after deriving the traced evolution.
+
+The [normal estimates](../Curvature/Initial/Structure/NormalDerivatives/Estimate.lean)
+lower the output slot before differentiating. Compare the
+difference of the two rank-three tensors in an orthonormal frame
+to retain coefficient one on the derivative of the second form.
+For [the combined source](../Curvature/Initial/Structure/Reduction.lean),
+the [local scalar product rule](../Curvature/Initial/Structure/Reduction/Scalar.lean)
+uses smoothness on the open set. [The expansion](../Curvature/Initial/Structure/Reduction/Expansion.lean)
+includes both curvature actions. The bound 324 is absolute.
+[The divergence calculation](../Curvature/Initial/Structure/Reduction/Dual.lean)
+raises the restricted one-form with the leaf metric and allows
+an arbitrary smooth ambient test field.
+
+## Traces and the data map
+
+The [hyperplane trace](../Curvature/Fourier/HyperplaneTrace.lean)
+uses both ends of a line for the squared constant 1/2.
+For [Borel graphs](../Curvature/Fourier/GraphTrace.lean), choose a
+single representative with continuous vertical lines. Agreement
+outside one null set of horizontal variables then holds at every
+height. Smooth Lipschitz flattening acts on the same physical
+classes with norm at most one plus the Lipschitz constant.
+
+[The unitary normalization](../Curvature/Fourier/Normalization.lean)
+applies the frequency dilation after the transform with the
+2π phase. [The homogeneous isometry](../Curvature/FIO/Homogeneous.lean)
+has range all of complex scalar L². The [position](../Curvature/Initial/Inversion.lean)
+is an inverse integral plus a smooth compactly supported correction.
+The first row uses this very position in the homogeneous space.
+The second is a pointwise smooth function. [Its realization](../Curvature/Initial/Inversion/Operator.lean)
+as a pair of L² classes uses the subspace on which it is square
+integrable. [The first-order spaces](../Curvature/Initial/Inversion/Spaces.lean)
+use the square sum over signs and the sum of the value and derivative
+norms. [The earlier Hilbert spaces](../Curvature/FIO/Coupled.lean)
+use the square sum for both operations.

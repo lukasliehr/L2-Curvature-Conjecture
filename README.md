@@ -4,7 +4,7 @@
 
 This twenty-part mathematical blueprint is based on revision 43. The **1,863 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
 
-The [Lean formalization](LeanCode/README.md) covers **42.64%** of the blueprint (1,080 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
+The [Lean formalization](LeanCode/README.md) covers **44.57%** of the blueprint (1,129 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
 
 The [coverage table](review/coverage.tsv) gives a row for every section. The [change table](review/changes.tsv) records the 552 arguments revised in the mathematical review after the twenty-part checkout at 933df11 and their callers at that stage. Both theorem statements are unchanged from the starting checkout.
 
@@ -109,6 +109,12 @@ frame comparison. The [parabolic estimates](LeanCode/docs/parabolic.md)
 give a common restart time and smooth dependence for the graph equation.
 The [initial graph estimates](LeanCode/docs/initial.md) propagate the
 spatial bounds on the auxiliary strip given a uniform improvement witness.
+The [regular level identities](LeanCode/docs/initial.md#regular-levels)
+give the Riccati and lapse equations. The
+[interior derivative estimates](LeanCode/docs/parabolic.md#interior-estimates)
+cover the upper time face. The
+[initial data map](LeanCode/docs/initial.md#traces-and-the-data-map)
+uses the same frequency normalization in the two signed branches.
 
 Use Lean `v4.32.1` with [mathlib at the fixed revision](https://github.com/leanprover-community/mathlib4/tree/520045ab14e26149ee970e2e617ca04b09bde5d6). The [follow-up check](review/third-assessment.md#follow-up-check-before-formalization) records the last corrections and [Lemma 1.18](part01.tex#L1452-L1584) gives a sufficient decay condition for the smooth data. Keep the two theorem statements and their hypothesis lists separate.
 

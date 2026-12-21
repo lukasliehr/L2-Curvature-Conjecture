@@ -6,11 +6,11 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The checked root includes 5,392 modules and 84,661 audited declarations.
-The ledger records 1,080 of 2,533 complete labels (42.64%), two partial
-and 1,451 open. The latest incremental check follows the full replay
-through the common development, spectral bands and frame comparison.
-Every declaration is included in the transitive axiom audit.
+The checked root includes 5,681 modules and 89,730 audited declarations.
+The ledger records 1,129 of 2,533 complete labels (44.57%), one partial
+and 1,403 open. Worldstream performed a full kernel replay and an
+incremental comparison of the generated dependency report. Every
+declaration is included in the transitive axiom audit.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -24,28 +24,55 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Verified entries are 1–1,068, 1,070–1,079, 1,301 and 1,320.
-   The 993–1,080 milestone has two partial entries. They count zero.
-   * Start with [entry 1,069](../part08.tex#L4386-L4842). The
-     [ambient data](Curvature/Initial/ForcedStrip/Data.lean), phase,
-     geometry, low bounds and [finiteness](Curvature/Initial/ForcedStrip/Finiteness.lean)
-     are in place. Finish the norm comparisons, action on graph tests,
-     tangent extensions and tensor rotations. State (P3) for the fixed
-     finite tensor collection, including the Sobolev extensions and
-     dual action on distributions. Prove smoothness of the angular
-     variations at fixed spatial points through both faces. Assemble
-     the assumptions with a single constant across all directions.
-   * For [entry 1,080](../part08.tex#L11239-L11478) use the
-     [joint charts](Curvature/Initial/Strip/Charts.lean) for the chosen
-     family. First fix the normalized-data constant. Then take the
-     supplied improvement witness and the stated minimum threshold.
-     Prove that zero size gives the flat pair and derive all bounds
-     for the affine maximal solution. For positive size apply
-     [propagation](Curvature/Initial/Propagation.lean) in every
-     orthogonal frame. Keep the actual prefix caps and identify
-     physical phases on overlaps.
-   * Then continue with the [hyperplane trace](../part01.tex#L6820-L6886)
-     and [graph trace](../part01.tex#L6978-L7114) in schedule order.
+2. Verified entries are 1–1,119, 1,121–1,124, 1,126, 1,128,
+   1,131, 1,132, 1,301 and 1,320. The 993–1,080 milestone is
+   complete. Continue with the two-sided initial inverse, through
+   entry 1,256. Only complete labels count towards the percentage.
+   * Start with [entry 1,120](../part08.tex#L9164-L9237), the single
+     partial entry. Use [regular levels](Curvature/Initial/LocalLevels.lean),
+     [the shape operator](Curvature/Initial/LevelData.lean) and
+     [the proved structure equations](Curvature/Initial/Structure.lean).
+     In `Curvature.Initial.LocalLevels.Data` the transport field is
+     the lapse times the normal. [The metric calculation](Curvature/Initial/Structure/Commutator/Metric.lean)
+     gives the trace and the Lie derivative. [The gradient bracket](Curvature/Initial/Structure/Commutator/Gradient.lean)
+     is proved. [The ambient divergence](Curvature/Initial/Structure/Commutator.lean)
+     commutes with the bracket in the stated difference form.
+     Its value on the transport field is c + q.
+   * For tangent X show that the leaf divergence is the ambient
+     divergence minus X(log a). Use the normal component from
+     metric compatibility and the [trace split](Curvature/Initial/LevelData/TraceSplit.lean).
+     Apply this identity to X and its bracket with the transport
+     field. The transport derivative of log a is q, so the two
+     q terms cancel. Specialize to the leaf gradient, use the
+     divergence product rule for cX and the leaf Laplacian product
+     rule for a times Nf, and expand both commutators. At f = a
+     cancel q times the leaf Laplacian of a and identify the
+     contractions in the last display. Use the actual operators
+     from [the lapse sources](Curvature/Initial/Structure/Sources.lean).
+   * Then transfer the level geometry to [graph prefixes](../part08.tex#L9810-L9868)
+     in 1,125. Retain the full open extension and distinguish the
+     phase equation on the interior from its restriction at the caps.
+     Use [the normal estimates](Curvature/Initial/Structure/NormalDerivatives/Estimate.lean),
+     [the constraint calculation](Curvature/Initial/Structure/Reduction.lean)
+     and [the connection estimate](Curvature/Initial/ConnectionTrace.lean)
+     for [entry 1,127](../part08.tex#L9277-L9366). Continue with
+     1,129 and 1,130 in Part 9 and 1,133 in Part 8.
+
+   [The uniform strip theorem](Curvature/Initial/Strip.lean) uses
+   the supplied improvement witness and covers zero data separately.
+   [The angular setting](Curvature/Initial/ForcedStrip.lean) includes
+   the stated calculus inputs as hypotheses. Later instantiations
+   must supply them. [The initial graph notes](docs/initial.md)
+   describe both constructions, the regular level identities and
+   the two distinct norm conventions for the initial data map.
+   See [the common heat profile](docs/heat.md#common-heat-profiles)
+   and [the interior estimate](docs/parabolic.md#interior-estimates).
+   The revised [Part 4 maximum argument](../part04.tex#L7988-L8076)
+   preserves the dependence of constants and thresholds for
+   [the mixed derivative induction](../part04.tex#L7939-L7986) and
+   [the smaller cylinder](../part10.tex#L6830-L6919). The statement,
+   page ranges and dependency edges are unchanged. The revised
+   manuscript passed `make`, `make check` and `make verify`.
 
    The [parabolic proof](docs/parabolic.md) now includes the
    heat inverse, fixed point in the energy ball, geometric restart

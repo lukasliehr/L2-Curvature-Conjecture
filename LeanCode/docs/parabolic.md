@@ -135,3 +135,25 @@ retain actual endpoint derivatives. The windows are chosen from
 a single central parameter and successive open neighbourhoods
 shrink only finitely many times. Agreement on the extensions
 comes from uniqueness, including beyond the original last time.
+
+## Interior estimates
+
+The [next derivative bound](../Curvature/Parabolic/Interior.lean)
+and [its manuscript proof](../../part04.tex#L7988-L8076) use a
+maximum of the cutoff times the squared gradient divided by the
+positive auxiliary function. If the maximum is M, subtract M
+times that auxiliary function from the numerator. The difference
+has a zero maximum at the same point. Differentiating this
+difference avoids derivatives of the reciprocal. Reserve half the
+negative squared Hessian term to absorb the cutoff cross term.
+The [quartic estimate](../Curvature/Parabolic/Interior/Quantitative.lean)
+uses the smallness threshold only when the flag is one. The
+[cutoff](../Curvature/Parabolic/Interior/Cutoff.lean) excludes
+the bottom and sides, leaving the upper face to a one-sided test.
+
+[Mixed derivatives](../Curvature/Parabolic/Interior/Mixed.lean)
+use the zero flag at every order. A spatial derivative costs
+one input order and a time derivative costs two.
+[The overlapping cylinders](../../part10.tex#L6830-L6919) use
+the nonzero flag at orders two and three. Their common smallness
+threshold can still be chosen before the requested higher order.

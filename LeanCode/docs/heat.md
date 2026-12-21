@@ -101,3 +101,25 @@ order-zero space, which identifies both inverses. The [weak
 gradient](../Curvature/Sharp/Frame/Characterization.lean) is tested
 by the real pairing with compact covectors. The formal adjoint
 retains the connection on the old tensor slots.
+
+## Common heat profiles
+
+Start with a [normalized bump](../Curvature/Heat/Profile/Existence.lean).
+Adding the derivative of the time variable times the profile,
+divided by the nonzero integer k, multiplies moment j by
+1 − j/k. This kills the chosen moment and preserves the mass
+and all earlier zeros. [Integration by parts](../Curvature/Heat/Profile/Laurent.lean)
+takes place inside the positive half-line, including for negative
+powers. The [operator integrals](../Curvature/Heat/Profile.lean)
+use continuity for positive times and contraction. Evaluation
+gives the corresponding integral on each vector.
+
+The [common choice](../Curvature/Initial/Dyadic.lean) fixes
+order 64, one profile and one cutoff before the leaf parameter.
+The [leaf construction](../Curvature/Initial/TensorLeaf.lean)
+uses the metric frame on a comparable plane without a global
+integrability assumption on its derivative. The
+[tensor blocks](../Curvature/Initial/TensorBlocks.lean) use
+the same profile in every rank. Their restriction to real
+sections commutes with the integral, and each block is the
+difference of the two adjacent low operators.

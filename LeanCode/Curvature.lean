@@ -402,6 +402,7 @@ import Curvature.Initial.Strip
 import Curvature.Initial.Strip.Charts
 import Curvature.Initial.Structure
 import Curvature.Initial.Structure.Commutator
+import Curvature.Initial.Structure.Commutator.Lapse
 import Curvature.Initial.Structure.Normal
 import Curvature.Initial.Structure.NormalDerivatives
 import Curvature.Initial.Structure.NormalDerivatives.Estimate

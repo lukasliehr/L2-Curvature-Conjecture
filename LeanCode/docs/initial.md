@@ -151,6 +151,31 @@ includes both curvature actions. The bound 324 is absolute.
 raises the restricted one-form with the leaf metric and allows
 an arbitrary smooth ambient test field.
 
+## Scalar commutators
+
+The [calculation in Part 8](../../part08.tex#L9164-L9237) uses
+the density in a moving chart. In Lean the same cancellation
+follows from [the ambient divergence bracket](../Curvature/Initial/Structure/Commutator.lean).
+For a tangent field X, the normal contribution to the ambient
+trace is X(log a). This follows by differentiating its
+orthogonality to N. Subtracting that contribution gives
+[the induced divergence](../Curvature/Initial/Structure/Commutator/Divergence.lean).
+The formula holds for every smooth leaf field whose inclusion
+agrees locally with X.
+
+Write Z for aN. Its ambient divergence is c + q and its action
+on log a is q. The bracket applied to log a cancels the derivative
+of q, leaving Xc. Take X to be the leaf gradient. The
+[scalar calculation](../Curvature/Initial/Structure/Commutator/Scalar.lean)
+uses differentiability of the leaf Laplacian as a function
+of the ambient point. The [intrinsic flux](../Curvature/Initial/Structure/Commutator/Flux.lean)
+is obtained by raising the restricted one-form and applying
+the actual inclusion. The [restriction of B](../Curvature/Initial/Structure/Commutator/Restriction.lean)
+has the expected covariant derivative because both normal slots
+vanish. In the [lapse specialization](../Curvature/Initial/Structure/Commutator/Lapse.lean)
+the two terms containing q times the leaf Laplacian of a cancel.
+The two remaining contractions hold in any orthonormal leaf frame.
+
 ## Traces and the data map
 
 The [hyperplane trace](../Curvature/Fourier/HyperplaneTrace.lean)

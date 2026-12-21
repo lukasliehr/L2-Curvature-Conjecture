@@ -6,11 +6,12 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The checked root includes 5,681 modules and 89,730 audited declarations.
-The ledger records 1,129 of 2,533 complete labels (44.57%), one partial
-and 1,403 open. Worldstream performed a full kernel replay and an
-incremental comparison of the generated dependency report. Every
-declaration is included in the transitive axiom audit.
+The checked root includes 5,687 modules and 89,836 audited declarations.
+The ledger records 1,130 of 2,533 complete labels (44.61%), no partial
+labels and 1,403 open. Worldstream replayed the full 5,681-module
+checkpoint at `3fdd37f`. The follow-up integrated six modules for
+entry 1,120 with incremental replay and a fresh transitive axiom
+audit of every declaration. The report comparison passed.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -24,39 +25,34 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Verified entries are 1–1,119, 1,121–1,124, 1,126, 1,128,
-   1,131, 1,132, 1,301 and 1,320. The 993–1,080 milestone is
-   complete. Continue with the two-sided initial inverse, through
-   entry 1,256. Only complete labels count towards the percentage.
-   * Start with [entry 1,120](../part08.tex#L9164-L9237), the single
-     partial entry. Use [regular levels](Curvature/Initial/LocalLevels.lean),
-     [the shape operator](Curvature/Initial/LevelData.lean) and
-     [the proved structure equations](Curvature/Initial/Structure.lean).
-     In `Curvature.Initial.LocalLevels.Data` the transport field is
-     the lapse times the normal. [The metric calculation](Curvature/Initial/Structure/Commutator/Metric.lean)
-     gives the trace and the Lie derivative. [The gradient bracket](Curvature/Initial/Structure/Commutator/Gradient.lean)
-     is proved. [The ambient divergence](Curvature/Initial/Structure/Commutator.lean)
-     commutes with the bracket in the stated difference form.
-     Its value on the transport field is c + q.
-   * For tangent X show that the leaf divergence is the ambient
-     divergence minus X(log a). Use the normal component from
-     metric compatibility and the [trace split](Curvature/Initial/LevelData/TraceSplit.lean).
-     Apply this identity to X and its bracket with the transport
-     field. The transport derivative of log a is q, so the two
-     q terms cancel. Specialize to the leaf gradient, use the
-     divergence product rule for cX and the leaf Laplacian product
-     rule for a times Nf, and expand both commutators. At f = a
-     cancel q times the leaf Laplacian of a and identify the
-     contractions in the last display. Use the actual operators
-     from [the lapse sources](Curvature/Initial/Structure/Sources.lean).
-   * Then transfer the level geometry to [graph prefixes](../part08.tex#L9810-L9868)
-     in 1,125. Retain the full open extension and distinguish the
-     phase equation on the interior from its restriction at the caps.
-     Use [the normal estimates](Curvature/Initial/Structure/NormalDerivatives/Estimate.lean),
-     [the constraint calculation](Curvature/Initial/Structure/Reduction.lean)
-     and [the connection estimate](Curvature/Initial/ConnectionTrace.lean)
-     for [entry 1,127](../part08.tex#L9277-L9366). Continue with
-     1,129 and 1,130 in Part 9 and 1,133 in Part 8.
+2. Verified entries are 1–1,124, 1,126, 1,128, 1,131, 1,132,
+   1,301 and 1,320. The 993–1,080 milestone is complete.
+   Continue with the two-sided initial inverse, through entry 1,256.
+   * Start with [entry 1,125](../part08.tex#L9810-L9868).
+     Use the [prefix conventions](Curvature/Initial/Continuity/Prefix.lean)
+     and the assumed extension of the graph. The [extension theorem](Curvature/Initial/GraphExtension.lean)
+     provides this geometry in the application to incoming graphs.
+     For 1,125 keep the arbitrary open extension of the statement.
+     Construct the [regular level datum](Curvature/Initial/LocalLevels.lean)
+     on its image and on the open interior of the prefix. Identify
+     the lapse, normal, projection, shape, curvature and leaf geometry
+     with the values from the same graph on the closed prefix.
+   * Use [the structure equations](Curvature/Initial/Structure.lean)
+     on the open extension for parts (a)–(e). For (f) the phase
+     equation is only given on the prefix. Work on its interior
+     and use continuity at fixed horizontal coordinates for both
+     caps. Derive the acceleration bound 4/3 from the lower lapse
+     bound 3/4. The graph estimates in [entry 1,126](Curvature/Initial/ConnectionTrace.lean)
+     already include the connection and the Hessian.
+   * For [entry 1,127](../part08.tex#L9277-L9366) use the
+     [lapse sources](Curvature/Initial/Structure/Sources.lean),
+     [normal estimates](Curvature/Initial/Structure/NormalDerivatives/Estimate.lean),
+     [constraint calculation](Curvature/Initial/Structure/Reduction.lean)
+     and [scalar commutators](docs/initial.md#scalar-commutators).
+     The last formula is `Data.lapse_commutator` in
+     [the lapse module](Curvature/Initial/Structure/Commutator/Lapse.lean).
+     Retain the uniform pointwise constant and both defect terms.
+     Continue with 1,129 and 1,130 in Part 9 and 1,133 in Part 8.
 
    [The uniform strip theorem](Curvature/Initial/Strip.lean) uses
    the supplied improvement witness and covers zero data separately.

@@ -38,6 +38,14 @@ induction on a segment in the [image of a compact ball](LeanCode/Curvature/Harmo
 [harmonic radius bound](LeanCode/Curvature/Harmonic/RadiusTheorem.lean).
 The [proof notes](LeanCode/docs/harmonic.md#uniform-radius) explain the
 choice of one numerical constant across manifold universes.
+[Lemma 27.50](part05.tex#L10496-L10607) constructs the
+[canonical slab](LeanCode/Curvature/Einstein/CanonicalSlab.lean) with uniform
+mixed derivative bounds. The two-sided solves in
+[Lemma 27.20](part05.tex#L8519-L8584) and [Lemma 27.35](part05.tex#L9416-L9486)
+use a single forward evolution from the left endpoint.
+[Proposition 27.26](part05.tex#L8799-L8993) gives a
+[matching isometry](LeanCode/Curvature/Einstein/Cap.lean) on a neighbourhood
+of a compact cap.
 [Theorem 42.12](part08.tex#L1173-L1409) is formalized in
 [Classical.lean](LeanCode/Curvature/Extension/Classical.lean).
 Its prerequisites now use a [telescoping multiplier estimate](part05.tex#L6211-L6224),

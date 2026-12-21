@@ -5,8 +5,8 @@ For an account switch, use the [local session prompt](RESUME.md) and
 The new account uses its own weekly meter. The existing checkout retains
 its local Lake cache. All work through this handoff is committed locally.
 
-The checked root includes 1,631 modules and 24,957 audited declarations. The
-ledger records 434 of 2,533 complete labels (17.13%) and three partial labels.
+The checked root includes 1,747 modules and 26,579 audited declarations. The
+ledger records 452 of 2,533 complete labels (17.84%) and two partial labels.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -19,20 +19,26 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–426 are verified. Next start at 427, the
-   [uniform iteration](../part05.tex#L9488-L9608). Combine
-   [the difference estimate](Curvature/Einstein/State/Difference.lean)
-   and [signed energy](Curvature/Einstein/State/Energy.lean) into
-   the integrated contraction before choosing the common time.
-   Use [the order-two bound](Curvature/Einstein/State/Normalized.lean)
-   before invoking the higher-order estimates. The
-   [frozen step](Curvature/Einstein/State/Linear.lean) gives the
-   new gradient identity independently of its range.
-   [Stationary data](Curvature/Einstein/State/Stationary.lean)
-   and the [scalar recurrence](Curvature/Einstein/State/Recurrence.lean)
-   are available. For 428 pass to the limits at every order, then
-   recover the pointwise equation and smoothness. Entries 427, 428
-   and 566 remain partial. Entries 431–434 are verified.
+2. Entries 1–446 and 450–451 are verified. Next start at 447,
+   [transport on the physical slab](../part06.tex#L8621-L8716).
+   The [coordinate solution](Curvature/Registration/Scalar/Flow.lean)
+   and [intrinsic line uniqueness](Curvature/Registration/Scalar/Uniqueness.lean)
+   are available. Pull the terminal data back by the terminal slice
+   diffeomorphism. Use [the frame](Curvature/Registration/Scalar/Frame.lean)
+   and [the derivative along the line](Curvature/Registration/Scalar/Along.lean)
+   to identify chart solutions on overlaps. Apply
+   [smoothness in physical charts](Curvature/Registration/Scalar/Smooth.lean)
+   to that same pair and verify the terminal differential.
+   The other partial entry is 566. See [the registered graph](Curvature/Registration/Graph.lean)
+   for the hypotheses actually used by implicit differentiation.
+
+   The [canonical solution](Curvature/Einstein/CanonicalSlab.lean)
+   has a time and all mixed derivative constants independent of the
+   chosen data. [Matching at a compact cap](Curvature/Einstein/Cap.lean)
+   covers either inward sign and the product collar clause.
+   The [frozen solve](../part05.tex#L9416-L9486) uses a translated
+   evolution through zero. The [limit argument](../part05.tex#L9610-L9683)
+   passes to a time integral for each fixed spatial point.
 
    The [matrix-region notes](docs/einstein.md) distinguish operator
    norms from the full Cartesian entry norms. [Local harmonic functions](Curvature/Einstein/LocalWave.lean)

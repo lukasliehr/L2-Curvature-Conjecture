@@ -83,3 +83,47 @@ accounts for every differentiated factor and avoids any assumption on
 the low norm of the new solution at order two. [The frozen step](../Curvature/Einstein/State/Linear.lean)
 uses both time directions and recovers the spatial gradient by the
 row equations and the same oriented primitive.
+
+## The common time and the constrained slab
+
+[Parameters](../Curvature/Einstein/State/Parameters.lean) fixes the time,
+the low bound and each order constant from the metric region and the
+initial order-two bound. [One step](../Curvature/Einstein/State/Step.lean)
+uses the low bound to keep the metric in its region. The [distance
+estimate](../Curvature/Einstein/State/Distance.lean) gives geometric
+convergence in order zero. The [higher estimates](../Curvature/Einstein/State/Iteration.lean)
+hold on the same interval for every iterate and order. The
+[interpolation argument](../Curvature/Einstein/State/Limit/Convergence.lean)
+takes the limit in the Banach space of continuous curves at each order.
+
+In [the limiting equation](../Curvature/Einstein/State/Limit/Equation.lean)
+fix a spatial point first. The metric, state and spatial derivatives
+of the next state converge uniformly in time. Compactness of the
+interval and continuity of the coefficient maps suffice for passing
+the time integral to the limit. The [bootstrap](../Curvature/Einstein/State/Limit.lean)
+then works at every Sobolev order. The [mixed derivatives](../Curvature/Einstein/State/MixedBounds.lean)
+and the [sum norm](../Curvature/Einstein/State/Intersection/Space.lean)
+enter [the uniform result](../Curvature/Einstein/State/Uniform.lean).
+
+[Lemma 27.50](../Curvature/Einstein/CanonicalSlab.lean) chooses one
+solution before the constrained open set. [The constraint identities](../Curvature/Einstein/CanonicalSlab/Constraints.lean)
+give both initial gauge jets. [Propagation](../Curvature/Einstein/CanonicalSlab/Propagation.lean)
+uses extended distance from the complement, including the case where
+the constraint holds everywhere.
+
+## Matching spacelike faces
+
+[Proposition 27.26](../Curvature/Einstein/Cap.lean) uses the open cap
+patches as label manifolds. [Relabelling](../Curvature/Einstein/Cap/Relabel.lean)
+pulls the second metric and second form back by the specified
+diffeomorphism. The [pointwise normal](../Curvature/Einstein/Cap/Spacelike.lean)
+is smooth by normalization of the conormal with the common inward sign.
+The [polynomial chart](../Curvature/Einstein/Cap/Normal.lean) fixes
+the metric and its entire first jet. [Gauge uniqueness](../Curvature/Registration/GaugeUniqueness.lean)
+gives the [local isometry](../Curvature/Einstein/Cap/Local.lean).
+[Agreement of germs](../Curvature/Registration/SegmentJet.lean) allows
+[gluing](../Curvature/Einstein/Cap/Gluing.lean) before the compact
+inverse theorem. [Open subtypes](../Curvature/Einstein/Cap/Neighborhood.lean)
+also give a diffeomorphism for the empty compact set, even if a total
+ambient function in one direction does not exist. [Collars](../Curvature/Einstein/Cap/Collar.lean)
+use a single width and the same open label set on the two sides.

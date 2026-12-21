@@ -223,3 +223,24 @@ extension can change the derivative restricted to the screen.
 [The correction](../Curvature/Geometry/Optical/Derivative.lean)
 has one term for each slot, with the complementary projection of the
 differentiated vector in that slot.
+
+## Connection identities and terminal arrays
+
+The [Cartan formula](../Curvature/Connection/Cartan.lean) computes
+the derivative of each moving-frame coefficient including the
+bracket term. The [contracted identity](../Curvature/Connection/Identities.lean)
+identifies the momentum residual with the negative mixed Ricci
+component before imposing vacuum. The temporal and spatial frame
+indices have the same signature conventions in this calculation
+and in the [Cartan wave decomposition](../Curvature/Cartan/Decomposition.lean).
+
+[Terminal arrays](../Curvature/Terminal/Setting.lean) use scalar
+multi-index norms summed over components. The metric difference
+and second form have nine entries each. The four-index curvature
+array uses coordinate spatial vectors and the future normal, and
+its observer jet size still measures all ambient slots.
+[Terminal bounds](../Curvature/Terminal/Bounds.lean) keep one
+majorant sequence and one family of coefficients on the signed
+assignment. The positive member supplies the intrinsic sharp data,
+while the reversed terminal member supplies the coefficients and
+phases. Every producing cap must satisfy the same inequalities.

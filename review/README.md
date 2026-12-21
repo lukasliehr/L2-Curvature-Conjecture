@@ -259,9 +259,9 @@ Later citations count distinct pairs of labelled arguments. Prose outside those 
 |---:|:---|---:|:---|
 | 119 | [The bootstrap for the reference developments and its continuation](../part18.tex#L6) | [1570](../main.pdf#page=1570) | 18.01–18.21 |
 | 120 | [Transfer of the estimates to the given maximal foliation](../part18.tex#L5992) | [1621](../main.pdf#page=1621) | 18.21–18.26 |
-| 121 | [Initial curvature data and comparison of observers](../part18.tex#L8177) | [1642](../main.pdf#page=1642) | 18.26 |
+| 121 | [Initial curvature data and comparison of observers](../part18.tex#L8177) | [1641](../main.pdf#page=1641) | 18.26 |
 | 122 | [The source of the curvature wave equation in Cartan form](../part18.tex#L8293) | [1643](../main.pdf#page=1643) | 18.26–18.29 |
-| 123 | [A weak-$L^3$ bound for the temporal remainder](../part18.tex#L9432) | [1654](../main.pdf#page=1654) | 18.29 |
+| 123 | [A weak-$L^3$ bound for the temporal remainder](../part18.tex#L9432) | [1653](../main.pdf#page=1653) | 18.29 |
 | 124 | [Regional scalar energy for curvature components](../part18.tex#L9810) | [1657](../main.pdf#page=1657) | 18.29–18.31 |
 | 125 | [Registered windows and the curvature flux](../part18.tex#L10587) | [1664](../main.pdf#page=1664) | 18.31–18.35 |
 

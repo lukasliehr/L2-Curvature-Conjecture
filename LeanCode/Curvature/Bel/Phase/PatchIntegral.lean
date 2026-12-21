@@ -59,7 +59,7 @@ theorem lintegral_sigma {n : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpac
 
 namespace Patch
 
-variable {R : Region} {P : Phase R} {v : ℝ} (C : Patch P v) {f : ChartPoint → ℝ≥0∞}
+variable {R : OpticalChart} {P : Phase R} {v : ℝ} (C : Patch P v) {f : ChartPoint → ℝ≥0∞}
 
 theorem ambient_integral (hf : Measurable f) :
     (∫⁻ x in C.e.target, f x ∂(P.ambient v).σ) =

@@ -67,6 +67,15 @@ structure CapReference {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
   target_relative : ∃ U, IsOpen U ∧ y.target = U ∩ p.side
   smooth : ContMDiffOn I D₄ ∞ y.toFun y.source
   inverse_smooth : ContMDiffOn D₄ I ∞ y.invFun y.target
+  /-- The chart germs up to the face, in the local extension convention (C1). -/
+  forward : ∀ q ∈ y.source, ∀ a, q ∈ (extChartAt I a).source →
+    ∃ f W, ChartRepresentative I D₄ y.toFun a (y.toFun q) q f W
+  /-- The inverse is only prescribed on the given side. Its local
+  Euclidean representative is smooth on an open neighbourhood. -/
+  inverse : ∀ z ∈ y.target, ∀ a, y.invFun z ∈ (extChartAt I a).source →
+    ∃ (f : Target → E) (W : Set Target), IsOpen W ∧ z ∈ W ∧ ContDiffOn ℝ ∞ f W ∧
+      ∀ z' ∈ y.target, z' ∈ W → y.invFun z' ∈ (extChartAt I a).source ∧
+        f z' = extChartAt I a (y.invFun z')
   time : ∀ q ∈ y.source, y.toFun q 0 = τ q
   germs : ∀ z ∈ y.target, z 0 = 0 → Coarea.ExtendsAt ∞ y.target z (capMetric I g y)
   contains : p.Q ⊆ y.target

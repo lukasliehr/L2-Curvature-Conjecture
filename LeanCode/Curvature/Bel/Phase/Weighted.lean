@@ -15,7 +15,7 @@ noncomputable section
 
 namespace Curvature.Bel.Phase
 
-variable {R : Region} (P : Phase R) (v : ℝ) {f : ChartPoint → ℝ≥0∞}
+variable {R : OpticalChart} (P : Phase R) (v : ℝ) {f : ChartPoint → ℝ≥0∞}
 
 def weighted (f : ChartPoint → ℝ≥0∞) :=
   R.O.indicator (fun p => ENNReal.ofReal (R.density p / P.b p) * f p)
@@ -40,10 +40,10 @@ theorem area_integral (t : ℝ) (hf : Measurable f) :
   let μ := (P.spatial t v).σ
   have hi : MeasurableEmbedding X := measurableEmbedding_prodMk_left _
   have hx : Continuous X := continuous_const.prodMk continuous_id
-  have hv : MeasurableSet V := (R.toShape.spatialSlice_open R.openW t).measurableSet
+  have hv : MeasurableSet V := (R.spatialSlice_open t).measurableSet
   have hn := R.smoothn.smoothOn.continuousOn.comp (s := V) hx.continuousOn (fun _ h => h)
   have hw := P.weight_continuous.comp (s := V) hx.continuousOn (fun _ h => h)
-  have ha := ((hw.div hn (fun _ h => (R.lapse _ h).1.ne')).aemeasurable
+  have ha := ((hw.div hn (fun _ h => (R.lapse_pos _ h).ne')).aemeasurable
     (μ := μ) hv).ennreal_ofReal
   have hb := ((hf.comp hi.measurable).aemeasurable (μ := μ.restrict V)).mul
     ((hn.aemeasurable hv).ennreal_ofReal)
@@ -55,7 +55,7 @@ theorem area_integral (t : ℝ) (hf : Measurable f) :
   refine (lintegral_withDensity_eq_lintegral_mul₀ ha hb).trans ?_
   apply setLIntegral_congr_fun hv
   intro x h
-  have hp := (R.lapse (X x) h).1
+  have hp := R.lapse_pos (X x) h
   change ENNReal.ofReal (R.density (X x) / P.b (X x) / R.n (X x)) *
       (f (X x) * ENNReal.ofReal (R.n (X x))) = _
   rw [mul_left_comm,← ENNReal.ofReal_mul' hp.le,div_mul_cancel₀ _ hp.ne',mul_comm]

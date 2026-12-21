@@ -16,7 +16,7 @@ namespace Curvature.Bel.Phase.Patch
 
 open Sobolev (axis)
 
-variable {R : Region} {P : Phase R} {v : ℝ} (C : Patch P v) {y : ChartSpace}
+variable {R : OpticalChart} {P : Phase R} {v : ℝ} (C : Patch P v) {y : ChartSpace}
 
 theorem time_column (hy : y ∈ C.ambientParam.Y) (u : ChartSpace) :
     (fderiv ℝ C.ambientParam.e (0,y) (0,u)).1 = u 0 := by
@@ -81,7 +81,7 @@ theorem area_det_nonneg (hy : y ∈ C.ambientParam.Y) (hp : C.ambientParam.X y �
     0 ≤ (C.areaGram y).det := by
   let p := C.ambientParam.X y
   let Y (i : Fin 2) := C.ambientParam.tangent y i.succ
-  obtain ⟨b,hb,ht,_⟩ := R.adapted hp
+  obtain ⟨b,hb,ht⟩ := R.adapted hp
   have ho (i : Fin 2) : R.flat hp (Y i) (b 0) = 0 := by
     rw [ht,R.flat_apply,R.symm hp]
     exact (C.screen_orthogonal hy hp i).1
@@ -113,6 +113,6 @@ theorem area_factor (hy : y ∈ C.ambientParam.Y) (hp : C.ambientParam.X y ∈ R
     (neg_eq_iff_eq_neg.mp (P.normalized p hp))
     (C.screen_orthogonal hy hp 0).1 (C.screen_orthogonal hy hp 1).1
     (C.screen_orthogonal hy hp 0).2 (C.screen_orthogonal hy hp 1).2 (R.symm hp)
-    (R.lapse p hp).1 (C.generator_span hy hp) hdet
+    (R.lapse_pos p hp) (C.generator_span hy hp) hdet
 
 end Curvature.Bel.Phase.Patch

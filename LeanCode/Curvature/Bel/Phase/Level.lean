@@ -16,7 +16,7 @@ noncomputable section
 
 namespace Curvature.Bel.Phase
 
-variable {R : Region} (P : Phase R) {p : ChartPoint}
+variable {R : OpticalChart} (P : Phase R) {p : ChartPoint}
 
 def defining (v : ℝ) (p : ChartPoint) := P.extension p - v
 
@@ -78,7 +78,7 @@ theorem level_eq (v : ℝ) : P.level v = (P.ambient v).Z ∩ R.O := by
     exact ⟨hp,(P.extension_eq hp).symm.trans (sub_eq_zero.mp he)⟩
 
 theorem level_allowed (v : ℝ) : P.level v = (P.ambient v).Z ∩ R.allowed := by
-  rw [P.level_eq]
+  rw [P.level_eq,R.O_eq]
   ext p
   exact and_congr_right fun h => and_iff_right h.1.1
 

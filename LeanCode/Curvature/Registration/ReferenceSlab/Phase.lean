@@ -36,13 +36,38 @@ theorem angularGradient_perp (f : Sphere → ℝ) (θ : Sphere) :
 
 variable {terminal : Bool}
 
+/-- Restricting the joint open extension to a fixed angle leaves a
+smooth ambient function, also at both time faces. -/
+theorem smooth_phase_at {R : UnitSlab terminal} {u : Sphere → R.M → ℝ}
+    (hu : SmoothScalar ((𝓡 2).prod A) (Function.uncurry u)) (θ : Sphere) :
+    SmoothScalar A (u θ) := by
+  intro p a hp
+  obtain ⟨F,D,H⟩ := hu (θ,p) (θ,a)
+    (by rw [extChartAt_prod]; exact ⟨mem_extChartAt_source θ,hp⟩)
+  let J := fun y : E₄ => (extChartAt (𝓡 2) θ θ,y)
+  have hc : ContDiff ℝ ∞ J := contDiff_const.prodMk contDiff_id
+  have hm := H.mem
+  rw [extChartAt_prod] at hm
+  refine ⟨F ∘ J,J ⁻¹' D,H.isOpen.preimage hc.continuous,hm,
+    H.smooth.comp hc.contDiffOn (mapsTo_preimage _ _),fun q hq hz => ?_⟩
+  have he := H.agrees (θ,q)
+  rw [extChartAt_prod] at he
+  exact he ⟨mem_extChartAt_source θ,hq⟩ hz
+
+theorem phase_setting {R : UnitSlab terminal} {u : Sphere → R.M → ℝ}
+    (hu : SmoothScalar ((𝓡 2).prod A) (Function.uncurry u))
+    (hr : ∀ θ p, Coarea.sliceGradient A R.g R.τ (u θ) p ≠ 0) (θ : Sphere) :
+    Coarea.NullSetting (V := X) A R.g R.J R.τ R.Slice R.j (u θ) :=
+  ⟨R.cartan.slab,R.slab.clock,smooth_phase_at hu θ,hr θ⟩
+
 /-- One branch, with a single jointly smooth phase on the original slab.
 Every section uses the complete original leaf. -/
 structure UnitPhase (R : UnitSlab terminal) where
   u : Sphere → R.M → ℝ
-  smooth : ContMDiff ((𝓡 2).prod A) 𝓘(ℝ,ℝ) ∞ (Function.uncurry u)
-  setting : ∀ θ, Coarea.NullSetting (V := X) A R.g R.J R.τ R.Slice R.j (u θ)
-  time : ∀ θ p, (setting θ).Tu p = -((setting θ).b p)⁻¹
+  smooth_extension : SmoothScalar ((𝓡 2).prod A) (Function.uncurry u)
+  regular : ∀ θ p, Coarea.sliceGradient A R.g R.τ (u θ) p ≠ 0
+  time : ∀ θ p, (phase_setting (R := R) smooth_extension regular θ).Tu p =
+    -((phase_setting (R := R) smooth_extension regular θ).b p)⁻¹
   chart : ∀ _ : Sphere, ∀ s : R.J, R.Slice s ≃ₘ^∞⟮S,S⟯ X
   chart_eq : ∀ θ s p, chart θ s p =
     u θ p.val • (θ : X) + angularGradient (fun w => u w p.val) θ
@@ -50,6 +75,12 @@ structure UnitPhase (R : UnitSlab terminal) where
 namespace UnitPhase
 
 variable {R : UnitSlab terminal} (P : UnitPhase R)
+
+theorem smooth : ContMDiff ((𝓡 2).prod A) 𝓘(ℝ,ℝ) ∞ (Function.uncurry P.u) :=
+  Coarea.scalar_contMDiff P.smooth_extension
+
+theorem setting (θ : Sphere) : Coarea.NullSetting (V := X) A R.g R.J R.τ R.Slice R.j (P.u θ) :=
+  phase_setting P.smooth_extension P.regular θ
 
 abbrev b (θ : Sphere) := (P.setting θ).b
 
@@ -65,12 +96,26 @@ theorem unit (θ : Sphere) (p : R.M) : R.g p (P.N θ p) (P.N θ p) = 1 := by
 theorem normal (θ : Sphere) (p : R.M) : R.g p (R.T p) (P.N θ p) = 0 := by
   rw [N,map_neg,(P.setting θ).N_perp,neg_zero]
 
+def sliceN (θ : Sphere) (s : R.J) (p : R.Slice s) : TangentSpace S p :=
+  P.b θ p.val • gradient S (R.γ s) (P.u θ ∘ R.j s) p
+
+theorem slice_gradient (θ : Sphere) (s : R.J) (p : R.Slice s) :
+    gradient S (R.γ s) (P.u θ ∘ R.j s) p = (P.b θ p.val)⁻¹ • P.sliceN θ s p := by
+  rw [sliceN,inv_smul_smul₀ (P.positive θ p.val).ne']
+
+theorem push_sliceN (θ : Sphere) (s : R.J) (p : R.Slice s) :
+    mfderiv S A (R.j s) p (P.sliceN θ s p) = P.N θ p.val := by
+  rw [sliceN,map_smul,UnitSlab.γ,(P.setting θ).gradient_slice,N,Coarea.NullSetting.N,
+    neg_smul,neg_neg]
+  rfl
+
+theorem sliceN_unit (θ : Sphere) (s : R.J) (p : R.Slice s) :
+    R.γ s p (P.sliceN θ s p) (P.sliceN θ s p) = 1 := by
+  rw [UnitSlab.γ,inducedField_apply,P.push_sliceN]
+  exact P.unit θ p.val
+
 theorem tangent (θ : Sphere) (s : R.J) (p : R.Slice s) :
-    ∃ v, mfderiv S A (R.j s) p v = P.N θ p.val := by
-  change P.N θ p.val ∈ LinearMap.range (mfderiv S A (R.j s) p).toLinearMap
-  rw [R.slab.tangent]
-  change mvfderiv A R.τ p.val _ = 0
-  rw [N,map_neg,(P.setting θ).N_tangent,neg_zero]
+    ∃ v, mfderiv S A (R.j s) p v = P.N θ p.val := ⟨_,P.push_sliceN θ s p⟩
 
 theorem null (θ : Sphere) (p : R.M) : R.g p (P.L θ p) (P.L θ p) = 0 := by
   have ht : R.g p (R.T p) (R.T p) = -1 := R.slab.slab.unit p

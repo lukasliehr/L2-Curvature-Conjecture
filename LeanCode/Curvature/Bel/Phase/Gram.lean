@@ -17,7 +17,7 @@ noncomputable section
 
 namespace Curvature.Bel.Phase
 
-variable {R : Region} {P : Phase R} {v : ℝ} {y : ChartSpace}
+variable {R : OpticalChart} {P : Phase R} {v : ℝ} {y : ChartSpace}
     (C : (P.ambient v).Param)
 
 theorem ambient_deriv {p : ChartPoint} (hp : p ∈ R.O) :

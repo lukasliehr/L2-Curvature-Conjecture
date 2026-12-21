@@ -1,6 +1,5 @@
-import Curvature.Bel.Region
+import Curvature.Bel.Phase.Chart
 import Curvature.Bel.LevelCoordinate
-import Curvature.Bel.Region.Extension
 
 /-!
 # Optical data in a comparison chart
@@ -16,7 +15,7 @@ noncomputable section
 
 namespace Curvature.Bel
 
-structure Phase (R : Region) where
+structure Phase (R : OpticalChart) where
   u : ChartPoint → ℝ
   b : ChartPoint → ℝ
   L : ChartPoint → ChartPoint
@@ -30,7 +29,7 @@ structure Phase (R : Region) where
 
 namespace Phase
 
-variable {R : Region} (P : Phase R) {p : ChartPoint}
+variable {R : OpticalChart} (P : Phase R) {p : ChartPoint}
 
 def level (v : ℝ) : Set ChartPoint := {p ∈ R.O | P.u p = v}
 
@@ -92,18 +91,22 @@ theorem compact_level (v : ℝ) {D : Set ChartPoint} (hD : IsCompact D) (hs : D 
   exact hD.of_isClosed_subset (hD.isClosed.isClosed_eq
     (P.smoothu.smoothOn.continuousOn.mono hs) continuousOn_const) (fun _ hx => hx.1)
 
-def extension : ChartPoint → ℝ := (P.smoothu.extend_chart R.openW).choose
+theorem exists_extension : ∃ f, ContDiffOn ℝ ∞ f R.W ∧ EqOn f P.u R.O := by
+  rw [R.O_eq]
+  exact ChartSmooth.extend_side (R.O_eq ▸ P.smoothu) R.openW R.allowed_closed
+
+def extension : ChartPoint → ℝ := P.exists_extension.choose
 
 theorem extension_smooth : ContDiffOn ℝ ∞ P.extension R.W :=
-  (P.smoothu.extend_chart R.openW).choose_spec.1
+  P.exists_extension.choose_spec.1
 
 theorem extension_eq : EqOn P.extension P.u R.O :=
-  (P.smoothu.extend_chart R.openW).choose_spec.2
+  P.exists_extension.choose_spec.2
 
 theorem extension_deriv (hp : p ∈ R.O) :
     fderiv ℝ P.extension p = fderivWithin ℝ P.u R.O p :=
   (ChartSmooth.derivative_eq R.unique R.openW P.extension_smooth
-    (fun _ hx => P.extension_eq hx.1) hp hp.1).symm
+    (fun _ hx => P.extension_eq hx.1) hp (R.sub hp)).symm
 
 /-- Only the spatial differential is tested. -/
 def domain : Set ChartPoint := {p ∈ R.W |
@@ -115,7 +118,7 @@ theorem domain_open : IsOpen P.domain := by
     R.openW isClosed_singleton.isOpen_compl
 
 theorem subset : R.O ⊆ P.domain :=
-  fun _ hp => ⟨hp.1,by rw [P.extension_deriv hp]; exact P.spatial_nonzero hp⟩
+  fun _ hp => ⟨R.sub hp,by rw [P.extension_deriv hp]; exact P.spatial_nonzero hp⟩
 
 end Phase
 end Curvature.Bel

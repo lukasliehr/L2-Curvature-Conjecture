@@ -1,3 +1,4 @@
+import Curvature.Registration.ReferenceSlab.Smooth
 import Curvature.Registration.ReferenceSlab.Bounds
 import Curvature.Registration.ReferenceSlab.Norms
 import Curvature.Registration.ReferenceSlab.Labels
@@ -26,7 +27,6 @@ structure UnitSlab.ReferenceBounds (ph : Fin n → UnitPhase R) (C η : ℝ) : P
   second : (⨆ s, R.kH1 s) + (⨆ s, R.dkSize s) ≤ ENNReal.ofReal (C * η)
   lapse : R.lapseError + R.lapseGradient ≤ ENNReal.ofReal (C * η)
   phase : ∀ i, (ph i).Bounds C η
-  smooth : ∀ i, (ph i).Smooth
   remainder : R.remainder ≤ ENNReal.ofReal (C * η^2)
 
 theorem UnitSlab.ReferenceBounds.optical_bounds {R : UnitSlab terminal} {ph : Fin n → UnitPhase R}

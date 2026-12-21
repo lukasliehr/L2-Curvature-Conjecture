@@ -14,10 +14,10 @@ noncomputable section
 
 namespace Curvature.Bel.Phase
 
-variable {R : Region} (P : Phase R)
+variable {R : OpticalChart} (P : Phase R)
 
-theorem measurable_O (R : Region) : MeasurableSet R.O :=
-  R.openW.measurableSet.inter R.toShape.allowed_closed.measurableSet
+theorem measurable_O (R : OpticalChart) : MeasurableSet R.O := by
+  rw [R.O_eq]; exact R.openW.measurableSet.inter R.allowed_closed.measurableSet
 
 theorem measurable_level (v : ℝ) : MeasurableSet (P.level v) := by
   let W := R.W ∩ P.extension ⁻¹' ({v} : Set ℝ)ᶜ
@@ -25,11 +25,11 @@ theorem measurable_level (v : ℝ) : MeasurableSet (P.level v) := by
     R.openW isClosed_singleton.isOpen_compl
   have he : P.level v = R.O \ W := by
     ext x
-    exact and_congr_right (fun hx => by simp [W,P.extension_eq hx,hx.1])
+    exact and_congr_right (fun hx => by simp [W,P.extension_eq hx,R.sub hx])
   rw [he]
   exact (measurable_O R).diff hw.measurableSet
 
-theorem density_continuous (R : Region) : ContinuousOn R.density R.O := by
+theorem density_continuous (R : OpticalChart) : ContinuousOn R.density R.O := by
   have hg (i j) : ContinuousOn
       (fun p => Chart.gram (R.g p) Region.basis i j) R.O :=
     (R.smoothg.smoothOn.continuousOn.clm_apply continuousOn_const).clm_apply continuousOn_const
@@ -37,6 +37,7 @@ theorem density_continuous (R : Region) : ContinuousOn R.density R.O := by
     simp only [Matrix.det_apply']
     exact continuousOn_finsetSum _ fun σ _ => continuousOn_const.mul
       (continuousOn_finsetProd _ fun i _ => hg _ _)
+  rw [R.density_eq]
   exact he.abs.sqrt
 
 theorem weight_continuous : ContinuousOn (fun p => R.density p / P.b p) R.O :=
@@ -57,7 +58,7 @@ theorem compact_finite (v : ℝ) {K : Set ChartPoint} (hk : IsCompact K)
   exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top
     ((P.ambient v).sigma_finite hk (hs.trans inter_subset_left))
 
-theorem leaf_null (t v : ℝ) : R.leafMeasure t (P.level v) = 0 := by
+theorem leaf_null {R : Region} (P : Phase R) (t v : ℝ) : R.leafMeasure t (P.level v) = 0 := by
   let S := (fun x : ChartSpace => (t,x)) ⁻¹' P.level v
   have hn : MeasureTheory.volume S = 0 := by
     apply measure_null_of_locally_null

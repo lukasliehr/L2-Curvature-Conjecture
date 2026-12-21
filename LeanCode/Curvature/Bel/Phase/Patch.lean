@@ -19,7 +19,7 @@ abbrev Param := ℝ × Plane
 
 def split : Param ≃L[ℝ] ChartSpace := LevelCoordinate.insert (0 : Spatial)
 
-variable {R : Region} (P : Phase R) (v : ℝ)
+variable {R : OpticalChart} (P : Phase R) (v : ℝ)
 
 /-- The chart maps (phase difference, time, free spatial coordinates)
 to the original ambient chart. -/
@@ -94,13 +94,13 @@ theorem X_level {y : Param} (hy : y ∈ C.Y) : C.X y ∈ (P.ambient v).Z :=
   ⟨C.target (C.e.map_source (C.zero_mem hy)),C.level _ (C.zero_mem hy)⟩
 
 theorem X_allowed {y : Param} (hy : y ∈ C.Y) :
-    C.X y ∈ R.O ↔ (R.relative = true → y.1 ≤ R.final) := by
-  rw [Region.Shape.O,mem_inter_iff,and_iff_right (C.X_level hy).1.1]
-  change (R.relative = true → (C.X y).1 ≤ R.final) ↔ _
+    C.X y ∈ R.O ↔ (y.1 ∈ R.times) := by
+  rw [R.O_eq,mem_inter_iff,and_iff_right (C.X_level hy).1.1]
+  change ((C.X y).1 ∈ R.times) ↔ _
   rw [C.X_time hy]
 
 theorem image_level :
-    C.X '' {y ∈ C.Y | R.relative = true → y.1 ≤ R.final} = P.level v ∩ C.e.target := by
+    C.X '' {y ∈ C.Y | y.1 ∈ R.times} = P.level v ∩ C.e.target := by
   rw [P.level_eq]
   ext p
   constructor

@@ -15,7 +15,7 @@ noncomputable section
 
 namespace Curvature.Bel.Phase
 
-variable {R : Region} (P : Phase R) (v : ℝ)
+variable {R : OpticalChart} (P : Phase R) (v : ℝ)
 
 theorem restrict_sigma {n : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V] (L : Cuts.Level n V)

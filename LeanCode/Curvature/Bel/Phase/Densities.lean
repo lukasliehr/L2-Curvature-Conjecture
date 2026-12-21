@@ -31,7 +31,7 @@ private theorem weighted_chart {n : ℕ} {V : Type*} [NormedAddCommGroup V] [Nor
     ((hw.mono inter_subset_left).aemeasurable (ho.inter C.e.open_target.measurableSet)).ennreal_ofReal
     hf.aemeasurable
 
-variable {R : Region} {P : Phase R} {v : ℝ} {f : ChartPoint → ℝ≥0∞}
+variable {R : OpticalChart} {P : Phase R} {v : ℝ} {f : ChartPoint → ℝ≥0∞}
 
 open scoped Classical in
 theorem measure_chart (A : (P.ambient v).Param) (hf : Measurable f) :
@@ -95,7 +95,7 @@ theorem area_column (hy : (t,y) ∈ C.Y) (hp : C.slice t y ∈ R.O) :
   rw [C.slice_eq hy] at hp
   have he := (transverse_density C.ambientParam hs hp).symm.trans (C.area_factor hs hp)
   simp only [inducedArea,C.slice_eq hy,C.slice_derivative hy,C.density_eq t y hy]
-  rw [← mul_div_assoc,mul_comm,he,mul_div_cancel_left₀ _ (R.lapse _ hp).1.ne']
+  rw [← mul_div_assoc,mul_comm,he,mul_div_cancel_left₀ _ (R.lapse_pos _ hp).ne']
   rfl
 
 theorem area_chart (t : ℝ) (hf : Measurable f) :
@@ -108,9 +108,9 @@ theorem area_chart (t : ℝ) (hf : Measurable f) :
   have hw : ContinuousOn (fun x => R.density (t,x) / P.b (t,x) / R.n (t,x))
       (R.spatialSlice t) := (P.weight_continuous.comp hc.continuousOn (fun _ h => h)).div
     (R.smoothn.smoothOn.continuousOn.comp hc.continuousOn (fun _ h => h))
-    (fun _ h => (R.lapse _ h).1.ne')
+    (fun _ h => (R.lapse_pos _ h).ne')
   rw [area,Measure.restrict_map hx.measurable C.e.open_target.measurableSet,hx.lintegral_map]
-  refine (weighted_chart (C.spatialParam t) (R.toShape.spatialSlice_open R.openW t).measurableSet
+  refine (weighted_chart (C.spatialParam t) (R.spatialSlice_open t).measurableSet
     hw (hf.comp hx.measurable)).trans ?_
   apply setLIntegral_congr_fun (C.spatialParam t).openY.measurableSet
   intro y hy

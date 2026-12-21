@@ -40,3 +40,45 @@ interior. See the [revised proof](../../part04.tex#L4376-L4441).
 The [other faces](../Curvature/Bel/OtherTraces.lean) use both clock
 signs and an optional optical restriction. [The balance](../Curvature/Bel/Balance.lean)
 is stated before any specialization to a vacuum curvature current.
+
+## Regional balance and cap energies
+
+In the [regional norms](../Curvature/Regional/Norms.lean) the null
+direction is inserted in the first slot. Pair exchange and skew
+symmetry identify its squared norm with the last-slot convention of
+the [frame bound](../Curvature/Regional/Algebra.lean).
+The [regional trilinear estimate](../Curvature/Regional/Estimate.lean)
+controls the integral of the absolute value on every Borel subset
+using the original regional norms. At a zero of the tensor its
+quadratic pressure vanishes. The normalized multiplier can therefore
+be assigned zero there.
+
+[Balance](../Curvature/Regional/Balance.lean) uses a relative or
+interior chart with the original metric, observer and lapse. Its
+[bulk volume](../Curvature/Regional/BulkMeasures.lean),
+[leaf measure](../Curvature/Regional/ChartMeasures.lean) and
+[fixed-level measures](../Curvature/Regional/Balance/Phase.lean)
+are identified separately. The resulting two estimates control the
+actual slice and phase suprema. With the prescribed smallness tests,
+[absorption](../Curvature/Regional/Interior.lean) bounds the sum of
+their squares by 24 times the incoming graph energy.
+
+On [both caps](../Curvature/Registration/Family/Caps.lean) the
+ambient jet keeps all ordered slots. The three tangent columns alone
+give the volume. The cap chart identities hold on every Borel subset.
+The graph observer is the physical normal transported to the graph.
+The [tilt estimate](../Curvature/Registration/Family/Member/Tilt.lean)
+uses the four-slot change of observer before the integral is
+transferred to the physical cap.
+
+## Scalar cuts
+
+[The scalar divergence inequality](../Curvature/ScalarRegion/ClosedCuts.lean)
+uses the same closed-cut calculus, with either the stress current
+or the value current. The squared radial inequality removes the
+coordinate singularity at the centre since the radius is positive.
+The proof retains the whole top when it coincides with the earlier
+graph. The [energy proof](../Curvature/ScalarRegion/Energy.lean)
+first bounds each actual supremum using the finite absolute divergence
+of its current. This permits absorption in real numbers, including
+for the empty array and the empty family of faces.

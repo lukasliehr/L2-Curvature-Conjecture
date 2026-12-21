@@ -196,3 +196,85 @@ proves the fourth-power estimate, including at a zero of the form.
 [The graph estimate](../Curvature/Registration/TiltedK.lean) needs
 only a Borel height with the prescribed range. Integrating each
 time column first allows the use of full fixed-time slice bounds.
+
+## Terminal continuation and matching
+
+[The cap atlas](../Curvature/Registration/MatchedData/Reference.lean)
+includes ambient germs for the chart and its inverse. The
+[terminal start](../Curvature/Registration/TerminalStart.lean) uses
+the standard four-dimensional half-space models for the same-side
+vacuum matching. The physical inputs can have other manifold models.
+[Cutting the original development](../Curvature/Registration/StripData/Window.lean)
+gives the half-space atlas on the closed interval. The two forms and
+the original transport are identified on the full leaves in
+[the physical comparison](../Curvature/Registration/StripData/Physical.lean).
+
+The [ball bound](../Curvature/Registration/BallSup.lean) and
+[uniform improvement](../Curvature/Registration/BoostImprovement.lean)
+hold before taking the [infimum](../Curvature/Registration/TerminalInfimum.lean)
+over branch times. The closed branch supplies the two face values.
+For the [terminal margin](../Curvature/Registration/TerminalMargin.lean)
+use strict monotonicity on each time column together with the spatial
+coordinates. Compactness gives a continuous inverse on the closed
+region. Restrict its local smooth germs to the permitted side at
+each end, including at the spatial rim.
+
+## Registered families
+
+The [general family](../Curvature/Registration/Family.lean) keeps the
+constants in Definition 125.5 independent. The
+[existence proof](../Curvature/Registration/Family/Windows.lean) makes
+specific choices and returns a witness with a radius for every
+permitted triple of physical bounds and size. It quantifies over
+every physical window and every signed input at that size.
+The reference carrier and its source label type have separate
+universes, independent of the physical spacetime.
+
+* [The harmonic cap](../Curvature/Terminal/Cap.lean) uses the smaller
+  scale λ = r/4 when constructing a family. The ordered weak norms
+  bound the multi-index square sums. Passing to the sum of the nine
+  scalar Sobolev norms costs a factor of three.
+* [The matching map](../Curvature/Registration/Family/Matching.lean)
+  divides chart coordinates by four. Pulling back both covariant
+  slots contributes 1/16. The sharp second form contributes the
+  additional factor four. This gives the two original physical
+  forms at the registration scale r.
+* The [cover](../Curvature/Registration/Family/Cover.lean) selects
+  centres after choosing the charts. Its multiplicity estimate
+  controls the outer patches, the larger harmonic patches and the
+  transported patches. [The strip](../Curvature/Registration/Strip.lean)
+  uses the terminal member of the same selected pair throughout.
+* The [reference cylinder](../Curvature/Registration/Family/Cylinder.lean)
+  and its full faces retain the original normal product, frame and
+  coefficient budget. The [scalar energy estimate](../Curvature/Registration/Family/Energy.lean)
+  is uniform in the finite array dimension. The connection error,
+  acceleration and wave source use the same physical time cuts.
+
+## Uniform low estimates
+
+[One member](../Curvature/Registration/Family/Member/Energy.lean)
+contributes its entire unlapsed face flux and its terminal curvature
+integral. The [window bound](../Curvature/Registration/Family/WindowEnergy.lean)
+sums these inequalities over the countable original index, using
+the inner cover and the outer multiplicity. The factor r cancels
+in the physical curvature comparison.
+
+For the [distance estimate](../Curvature/Registration/Global/Coarse.lean)
+extend the local comparison by induction over distances at most
+n times half a step. An approximate segment from the second point
+gives a shorter pair and one local step. The slack in the path length
+is absorbed by the given coefficient of the elapsed time. The
+[volume proof](../Curvature/Registration/Global/Volume.lean) splits at
+twice this displacement. The [continuation argument](../Curvature/Registration/Global/Apriori.lean)
+uses continuous induction on each included prefix.
+
+[Preparation](../Curvature/Main/Preparation.lean) stores one extension,
+one normalized input and all its terminal bounds. The low scales and
+higher parameters use the same witness and radius function.
+[The low record](../Curvature/Main/LowRecord.lean) computes the time
+and size constants before seeing the datum. The
+[a priori estimate](../Curvature/Main/Apriori.lean) takes the
+preparation as an input. It applies to a given smooth admissible
+development over either endpoint convention and needs only the
+zeroth initial order. Existence of the preparation and the two final
+theorems are separate obligations.

@@ -19,19 +19,20 @@ namespace Curvature.Bel.ChartSmooth
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {S : Region.Shape} {f : ChartPoint → F}
 
-theorem extend_chart (h : ChartSmooth S.O f) (ho : IsOpen S.W) :
-    ∃ g : ChartPoint → F, ContDiffOn ℝ ∞ g S.W ∧ EqOn g f S.O := by
+theorem extend_side {W H : Set ChartPoint} (h : ChartSmooth (W ∩ H) f)
+    (ho : IsOpen W) (hc : IsClosed H) :
+    ∃ g : ChartPoint → F, ContDiffOn ℝ ∞ g W ∧ EqOn g f (W ∩ H) := by
   classical
-  let W : Opens ChartPoint := ⟨S.W,ho⟩
-  letI : LocallyCompactSpace W := ChartedSpace.locallyCompactSpace ChartPoint W
-  let t (x : W) : Set F := if x.val ∈ S.allowed then {f x.val} else univ
-  have hc : ∀ x : W, Convex ℝ (t x) := by
+  let V : Opens ChartPoint := ⟨W,ho⟩
+  letI : LocallyCompactSpace V := ChartedSpace.locallyCompactSpace ChartPoint V
+  let t (x : V) : Set F := if x.val ∈ H then {f x.val} else univ
+  have hcx : ∀ x : V, Convex ℝ (t x) := by
     intro x; unfold t; split
     · exact convex_singleton _
     · exact convex_univ
-  have hl (x : W) : ∃ U ∈ 𝓝 x, ∃ g : W → F, ContMDiffOn 𝓘(ℝ,ChartPoint) 𝓘(ℝ,F) ∞ g U ∧
+  have hl (x : V) : ∃ U ∈ 𝓝 x, ∃ g : V → F, ContMDiffOn 𝓘(ℝ,ChartPoint) 𝓘(ℝ,F) ∞ g U ∧
       ∀ y ∈ U, g y ∈ t y := by
-    by_cases hx : x.val ∈ S.allowed
+    by_cases hx : x.val ∈ H
     · obtain ⟨g,D,hd,hx',hg,he⟩ := h x.val ⟨x.property,hx⟩
       refine ⟨Subtype.val ⁻¹' D,(hd.preimage continuous_subtype_val).mem_nhds hx',
         fun z => g z.val,?_,fun y hy => ?_⟩
@@ -42,22 +43,26 @@ theorem extend_chart (h : ChartSmooth S.O f) (ho : IsOpen S.W) :
         · rename_i hY
           exact mem_singleton_iff.mpr (he ⟨⟨y.property,hY⟩,hy⟩)
         · exact mem_univ _
-    · exact ⟨Subtype.val ⁻¹' S.allowedᶜ,
-        (S.allowed_closed.isOpen_compl.preimage continuous_subtype_val).mem_nhds hx,
+    · exact ⟨Subtype.val ⁻¹' Hᶜ,
+        (hc.isOpen_compl.preimage continuous_subtype_val).mem_nhds hx,
         fun _ => 0,contMDiffOn_const,fun y hy => by unfold t; rw [if_neg hy]; exact mem_univ _⟩
   obtain ⟨G,hG⟩ := exists_contMDiffMap_forall_mem_convex_of_local
-    𝓘(ℝ,ChartPoint) (n := ⊤) hc hl
-  let g (x : ChartPoint) := if hx : x ∈ S.W then G ⟨x,hx⟩ else 0
-  have he (y : W) : g y = G y := dif_pos y.property
+    𝓘(ℝ,ChartPoint) (n := ⊤) hcx hl
+  let g (x : ChartPoint) := if hx : x ∈ W then G ⟨x,hx⟩ else 0
+  have he (y : V) : g y = G y := dif_pos y.property
   refine ⟨g,ho.contDiffOn_iff.mpr (fun x hx => ?_), fun x hx => ?_⟩
   · have hh : ContMDiffAt 𝓘(ℝ,ChartPoint) 𝓘(ℝ,F) ∞ g x := by
-      apply (contMDiffAt_subtype_iff (x := (⟨x,hx⟩ : W))).mp
+      apply (contMDiffAt_subtype_iff (x := (⟨x,hx⟩ : V))).mp
       exact (G.contMDiff _).congr_of_eventuallyEq (.of_forall he)
     exact hh.contDiffAt
   · have hh := hG ⟨x,hx.1⟩
     unfold t at hh
     rw [if_pos hx.2,mem_singleton_iff] at hh
     exact (he ⟨x,hx.1⟩).trans hh
+
+theorem extend_chart (h : ChartSmooth S.O f) (ho : IsOpen S.W) :
+    ∃ g : ChartPoint → F, ContDiffOn ℝ ∞ g S.W ∧ EqOn g f S.O :=
+  extend_side h ho S.allowed_closed
 
 theorem derivative_eq {W O : Set ChartPoint} {p : ChartPoint} {g : ChartPoint → F}
     (hu : UniqueDiffOn ℝ O) (ho : IsOpen W) (hg : ContDiffOn ℝ ∞ g W)

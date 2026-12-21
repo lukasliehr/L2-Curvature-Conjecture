@@ -14,7 +14,7 @@ noncomputable section
 
 namespace Curvature.Bel.Phase.Patch
 
-variable {R : Region} {P : Phase R} {v : ℝ} (C : Patch P v)
+variable {R : OpticalChart} {P : Phase R} {v : ℝ} (C : Patch P v)
 
 def spatialParam (t : ℝ) : (P.spatial t v).Param := by
   let f (z : ℝ × Plane) : ℝ × Param := (z.1,t,z.2)

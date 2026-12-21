@@ -329,3 +329,24 @@ time. For differentiation along a null face use the positive form
 pulled back by spatial projection along T. The lifted generator and
 an orthonormal section basis are orthonormal for that form. See the
 [proof in Part 7](../../part07.tex#L2752-L2777).
+
+## Fixed phases and their cuts
+
+For a fixed direction and level, [section transport](../Curvature/Registration/Family/Measures/Transfer.lean)
+identifies the two induced area measures using the chart columns on
+that section. An almost-everywhere identity in the level parameter
+would leave the actual flux supremum uncontrolled. The two clock
+endpoints carry zero face measure. The
+[retained time masks](../Curvature/Registration/UnitAtoms/Faces.lean)
+therefore have the same restricted measures, even for empty and
+singleton cuts. The [unweighted measure](../Curvature/Registration/Family/Member/Flux.lean)
+uses the section area against time. Its comparison with the
+lapse-weighted measure uses the lower lapse bound before restriction.
+
+[Contraction of an atom](../Curvature/Regional/Atoms.lean) uses the
+real part of each complex scalar class and its bounded real column
+map. All four columns use the same radial profile and the same mask.
+Sum them inside the integral before estimating the norm so that
+the face test acts on the entire null covector. The
+[revised proof](../../part18.tex#L7030-L7114) keeps the factor
+2√2π and covers zero coefficient cost and zero face bound.

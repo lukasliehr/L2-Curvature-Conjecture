@@ -15,7 +15,7 @@ noncomputable section
 
 namespace Curvature.Bel.Phase
 
-variable {R : Region} {P : Phase R} {v : ℝ}
+variable {R : OpticalChart} {P : Phase R} {v : ℝ}
 
 theorem Patch.density_eq (C : Patch P v) (t : ℝ) (y : Plane) (hy : (t,y) ∈ C.Y) :
     (C.spatialParam t).density y = C.ambientParam.density (split (t,y)) := by

@@ -6,8 +6,10 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The checked root includes 2,955 modules and 45,127 audited declarations. The
-ledger records 706 of 2,533 complete labels (27.87%), five partial and 1,822 open.
+The checked root includes 3,324 modules and 51,881 audited declarations.
+The ledger records 774 of 2,533 complete labels (30.56%), three partial
+and 1,756 open. The milestone used a full Worldstream kernel replay
+while recording the report and an incremental comparison of the result.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -21,33 +23,47 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–695, 697, 699, 702–703, 707–709, 772, 776, 795
-   and 971 are verified. The five partial entries are 696, 701, 704,
-   710 and 711. Continue in the 585–758 milestone.
-   * For 696, [the matched data](Curvature/Registration/MatchedData.lean)
-     retain both carriers, all cap labels and the original clocks.
-     Compare [the relative chart](Curvature/Registration/MatchedData/Reference.lean)
-     with [Definition 32.15](../part06.tex#L9502-L9577). State ambient
-     smooth extension on both chart directions at the cap in addition
-     to the existing within derivatives. Check the corresponding
-     convention on the joint phase functions in 710 and 711.
-   * For 698 and 700, use [the terminal setting](Curvature/Registration/TerminalSetting.lean),
-     [the metric extension](Curvature/Registration/ReferenceExtension.lean)
-     and [the cap theorem](Curvature/Einstein/Cap.lean) for the initial
-     isometry. Retain the local inverse of the column height at both
-     time faces. The [graph metric and speed proof](Curvature/Registration/GraphMetric.lean)
-     uses the derivative of the map on the permitted side.
-   * Finish [the ball bound](../part06.tex#L9579-L9632) at the radius
-     in [the threshold](Curvature/Registration/Threshold.lean). Combine the
-     [tilted fourth norm](Curvature/Registration/TiltedK.lean),
-     [boost derivatives](Curvature/Registration/BoostDerivatives.lean)
-     and [vertical estimate](Curvature/Registration/BoostImprovement/Vertical.lean)
-     for 704. The terminal infimum and comparison are 705–706.
-   * [The reference slab](Curvature/Registration/ReferenceSlab.lean)
-     and [the signed choice](Curvature/Registration/SignedReference.lean)
-     share the original labels and the frame with the phase families.
-     Check that identical joined fields select the same witnesses
-     before applying the face, strip and window arguments.
+2. Verified entries are 1–762, 766–769, 772, 774, 776, 779, 782,
+   795, 971 and 1320. Three entries are partial. The next milestone
+   is the [higher prefix estimate](../part20.tex#L8037-L8151) at 799.
+   * Start with [metric pairings](../part11.tex#L246-L332) at 763
+     and the background at 764. The [trace inequality](../part11.tex#L438-L521)
+     at 765 needs the stated C¹ regularity, including at the boundary.
+     Compare the derivative conventions in [the tensor notes](docs/tensors.md)
+     and [the Cartan identities](Curvature/Connection/Identities.lean).
+   * For 770 the [adjacent estimate](Curvature/Sequence/InitialHierarchy/Adjacent.lean)
+     handles an arbitrary smooth covariant field on the complete manifold.
+     Specialize it to the two jet sequences and finish the interpolation
+     and product bounds in [Part 17](../part17.tex#L2891-L3040).
+     For 771 and 773 keep the single-point vacuum hypothesis where
+     specified. A maximal vacuum embedding is available in 783, which
+     uses the product estimates at 781.
+   * In 775 [the frame comparison](Curvature/ScalarRegion/MetricNorm/Basic.lean)
+     still needs the measurable differential and integral bounds. For
+     777 use [the distribution calculation](Curvature/Analysis/Lorentz/Two/Distribution.lean),
+     [the dyadic bounds](Curvature/Analysis/Lorentz/Two/Dyadic.lean)
+     and [the product estimate](Curvature/Analysis/Lorentz/Two/Product.lean)
+     to finish interpolation and the concrete products. Then prove
+     the Euclidean endpoint bound at 778 and the section estimates
+     at 780. The [measurable cuts](Curvature/SpatialCap/MeasurableCuts.lean)
+     at 779 include the whole closed intersection.
+   * For 784 onward use the [harmonic cap test](Curvature/Registration/Prefix/HarmonicCap.lean),
+     [uniform prefix parameters](Curvature/Registration/Prefix/Parameters.lean)
+     and [terminal bounds](Curvature/Terminal/Bounds.lean). The
+     [cap integral identities](Curvature/Registration/Family/Caps.lean)
+     hold at all orders. Keep the signed assignment fixed across the
+     low and higher arguments.
+
+   The 585–758 milestone ends at [the smooth a priori estimate](Curvature/Main/Apriori.lean).
+   [The low record](Curvature/Main/LowRecord.lean) assumes a
+   [preparation](Curvature/Main/Preparation.lean). The existence of such
+   a preparation remains open. See [the family construction](docs/registration.md#registered-families)
+   and [the regional argument](docs/bel.md#regional-balance-and-cap-energies)
+   for the roles of the two scales, the complete phase faces and
+   the actual graph measure. The revised proofs of [contraction](../part18.tex#L7062-L7114)
+   and [coarse distance](../part18.tex#L7817-L7841) use real column maps
+   and induction on subarc lengths. The PDF and its indexes passed
+   `make`, `make check` and `make verify`.
 
    The [closed-form proofs](docs/heat.md) cover the plane and general
    manifold constructions. The [null integration notes](docs/measure.md#null-hypersurfaces)

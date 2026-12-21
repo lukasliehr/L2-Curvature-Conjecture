@@ -20,10 +20,10 @@ namespace Curvature.NormalEvolution
 open Chart RicciCoordinates
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ,E) ∞ M]
-    {g : BilinearField 𝓘(ℝ,E) M} (hg : SmoothMetric 𝓘(ℝ,E) g) {p : M}
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    {g : BilinearField I M} (hg : SmoothMetric I g) {p : M}
 
-local notation "I" => 𝓘(ℝ,E)
 
 private theorem ricci_frame {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Basis ι ℝ (TangentSpace I p)) (T : TangentSpace I p) :
@@ -45,7 +45,7 @@ private theorem ricci_frame {ι : Type*} [Fintype ι] [DecidableEq ι]
   change (b.map L.toLinearEquiv).repr (L.toLinearEquiv _) i = _
   simp
 
-variable {d : ℕ} {T : TangentSpace 𝓘(ℝ,E) p} {v : Fin d → TangentSpace 𝓘(ℝ,E) p} {G : Mat d}
+variable {d : ℕ} {T : TangentSpace I p} {v : Fin d → TangentSpace I p} {G : Mat d}
     (hd : finrank ℝ E = d + 1) (hu : g p T T = -1)
     (ho : ∀ i, g p T (v i) = 0) (hG : G.PosDef) (he : ∀ i j, G i j = g p (v i) (v j))
 
@@ -54,7 +54,7 @@ private def frame (T : TangentSpace I p) (v : Fin d → TangentSpace I p)
 
 include hg hu ho hG he
 
-omit [IsManifold 𝓘(ℝ,E) ∞ M] in
+omit [IsManifold I ∞ M] in
 private theorem coefficients (a : Option (Fin d) → ℝ) (w : TangentSpace I p)
     (hw : ∑ i, a i • frame T v i = w) :
     a none = -g p w T ∧ ∀ j, a (some j) = ∑ i, G⁻¹ i j * g p w (v i) := by

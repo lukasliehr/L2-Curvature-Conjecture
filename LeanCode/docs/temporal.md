@@ -60,3 +60,37 @@ have derivative −1 at an upper end in the real time direction.
   own one-sided derivative at a join. [The Cauchy proof](../Curvature/Introduction/CauchyRestriction.lean)
   uses normal curves for continuation. The [cut atlas](../Curvature/Geometry/TimeCut.lean)
   is on the full subtype with the specified interval of clock values.
+
+## Time derivatives, restrictions and the normal product
+
+On a leaf [the local extension lemma](../Curvature/Geometry/Temporal/NormalExtension.lean)
+identifies the covariant derivative along the inclusion for any smooth
+representative that agrees near the point. In a product chart the
+[orthogonal projection](../Curvature/Geometry/Temporal/Regularity/Projection.lean)
+of a local reference field gives the normal up to normalization.
+[Parameter regularity](../Curvature/Geometry/Temporal/Regularity.lean)
+requires all spatial words of the lapse to be continuous. The metric,
+normal and second form each have one time derivative in addition.
+
+[Interior evolution](../Curvature/Geometry/Temporal/Interior.lean)
+uses a local ambient representative. [Continuation](../Curvature/Geometry/Temporal/Endpoints/Continuation.lean)
+works on relative boxes. A matrix path can be prolonged by its tangent
+line for the [trace computation](../Curvature/Geometry/Temporal/Endpoints/Trace.lean).
+The [resulting identities](../Curvature/Geometry/Temporal/Evolution.lean)
+include the density law and proper acceleration. Only the vacuum
+consequences use the Ricci equation.
+
+A [development](../Curvature/Introduction/Development/Basic.lean)
+is a predicate on the datum, carrier with its atlas, forward interval,
+metric, clock, initial map and product. Each of these objects can occur
+in subsequent statements with its original universe. The [cut](../Curvature/Introduction/Development/Restriction.lean)
+uses the same initial points and transfers both initial tensors.
+The [smooth product](../Curvature/Geometry/NormalProduct.lean) works on
+arbitrary time domains with a prescribed starting leaf.
+At a possible endpoint limit a common local time window works for all
+nearby states. [Maximality](../Curvature/Geometry/NormalProduct/Global/Endpoints.lean)
+then puts the limit time in the interval. This is the argument in
+[Part 20](../../part20.tex#L5099-L5140). On a smooth development,
+uniqueness identifies this product with the given one.
+[Maximal slabs](../Curvature/Geometry/MaximalSlab.lean) also verify
+the boundary equality before using the temporal spacetime API.

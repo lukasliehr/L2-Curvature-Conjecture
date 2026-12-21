@@ -5,8 +5,8 @@ For an account switch, use the [local session prompt](RESUME.md) and
 The new account uses its own weekly meter. The existing checkout retains
 its local Lake cache. All work through this handoff is committed locally.
 
-The checked root includes 1,313 modules and 20,121 audited declarations. The
-ledger records 376 of 2,533 complete labels (14.84%) and five partial labels.
+The checked root includes 1,483 modules and 22,609 audited declarations. The
+ledger records 401 of 2,533 complete labels (15.83%) and one partial label.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -19,18 +19,24 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–367 are verified. Next start at 368. The
-   [time and level notes](docs/temporal.md) describe the interfaces.
-   [The normal](Curvature/Geometry/Temporal/Leaf.lean) is smooth on
-   each full level. Extract the local extension from its proof and
-   identify the derivative for every extension agreeing on the
-   level near the point. For 369–373 use the
-   [parameter fields](Curvature/Geometry/Temporal/Fields.lean) and
-   [open normal evolution](Curvature/Geometry/NormalEvolution.lean).
-   The chart derivative, full parameter regularity and continuation
-   to the ends are still needed. At 375 combine the cut atlas and
-   Cauchy transfer with the induced leaf charts. Entry 566 remains
-   partial. Entries 374, 378, 381, 383–384 and 554 are verified.
+2. Entries 1–397 are verified. Next start at 398,
+   [the reduced Ricci source](../part05.tex#L7954-L8028).
+   Use [the symmetric first jets](Curvature/Einstein/Basic.lean)
+   and the [coordinate Cauchy equation](Curvature/Einstein/Cauchy.lean).
+   The [matrix-region notes](docs/einstein.md) distinguish operator
+   norms from the full Cartesian entry norms. Entry 566 remains
+   partial. The [linear system](Curvature/Wave/Euclidean.lean)
+   and [compact-data theorem](Curvature/Wave/CompactEvolution.lean)
+   are available for the wave reduction.
+
+   The [normal parametrization identities](Curvature/Geometry/Temporal/Evolution.lean)
+   include both time ends. [Normalized developments](Curvature/Introduction/Development.lean)
+   include the initial labels, full clock fibres, Cauchy condition,
+   lapse normalization, and vacuum up to the boundary. The
+   [time and level notes](docs/temporal.md) explain the regularity
+   distinction and [normal product](Curvature/Geometry/NormalProduct.lean).
+   The continuation proof in [Part 20](../part20.tex#L5099-L5140)
+   uses one interval of existence for nearby initial states.
 
    [Initial data](Curvature/Introduction/Maximal.lean) include the
    vacuum constraints on the labelled carrier. The [end chart](Curvature/Introduction/End.lean)

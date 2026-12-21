@@ -50,15 +50,15 @@ theorem SmoothField.restricted_smooth (hX : SmoothField I X) (hj : ContMDiff A I
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-/-- Restricting the ambient derivative agrees with taking the geometric derivative
+/-- Restricting a local ambient derivative agrees with taking the geometric derivative
 of the restricted field, including along an embedding into an attained face. -/
-theorem SmoothMetric.derivativeAlong_restrict (hg : SmoothMetric I g)
-    (hj : MDifferentiableAt A I j p) (hX : SmoothField I X) (u : TangentSpace A p) :
+theorem SmoothMetric.derivativeAlong_local (hg : SmoothMetric I g)
+    (hj : MDifferentiableAt A I j p) {Y : E → E} {U : Set E}
+    (C : VectorRepresentative I X (j p) (j p) Y U) (u : TangentSpace A p) :
     Hypersurface.derivativeAlong A I hg j (fun z => X (j z)) p u =
       hg.vectorDerivative X (j p) (mfderiv A I j p u) := by
   let χ := extChartAt I (j p)
   have hp := mem_extChartAt_source (I := I) (j p)
-  obtain ⟨Y, U, C⟩ := hX (j p) (j p) hp
   have hc : MDifferentiableAt I 𝓘(ℝ, E) χ (j p) :=
     mdifferentiableAt_extChartAt (mem_chart_source H _)
   let Z (z : S) := chartD I (j p) (j z) (X (j z))
@@ -82,6 +82,15 @@ theorem SmoothMetric.derivativeAlong_restrict (hg : SmoothMetric I g)
       (chartD I (j p) (j p) (mfderiv A I j p u)) (Z p)) = _
   rw [heD]
   rfl
+
+/-- Restricting the ambient derivative agrees with taking the geometric derivative
+of the restricted field, including along an embedding into an attained face. -/
+theorem SmoothMetric.derivativeAlong_restrict (hg : SmoothMetric I g)
+    (hj : MDifferentiableAt A I j p) (hX : SmoothField I X) (u : TangentSpace A p) :
+    Hypersurface.derivativeAlong A I hg j (fun z => X (j z)) p u =
+      hg.vectorDerivative X (j p) (mfderiv A I j p u) := by
+  obtain ⟨_,_,C⟩ := hX (j p) (j p) (mem_extChartAt_source _)
+  exact hg.derivativeAlong_local hj C u
 
 omit [FiniteDimensional ℝ E] in
 /-- The past clock gradient determines the future normal for any supplied

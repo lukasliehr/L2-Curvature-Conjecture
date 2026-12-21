@@ -130,5 +130,22 @@ size bound uses the observer norms and the volume lower bound.
 Consequently the finite cap comparison for the size does not
 require a further quantitative bound for the correction. The
 higher-order argument uses the order max(1,q) and keeps the
-same solution for all q. The separate [normal-coordinate estimates](normal.md)
-are needed to finish the development on this interval.
+same solution for all q.
+
+## Common development on the fixed atlas
+
+[The assembly](../Curvature/Restart/Assemble.lean) fixes the wave plan
+and the graph parameters before it receives a family. The time a is
+half the width of the ordered solution. The closed development ends
+at a/2. For each q the [finite dependence argument](../Curvature/Restart/Assemble/Time.lean)
+exhibits an initial segment of the cap sequence determining both
+a and the order-q bound. The parameters themselves use only the
+second and third entries of that sequence.
+
+For each family member the full level is identified with the
+original label manifold. Pulling back its metric and second form
+transfers the intrinsic estimates to the same normal product at
+every time. [The exterior argument](normal.md#weighted-continuity-and-the-terminal-face)
+then supplies admissibility and a single end atlas through the
+closed cap. This last step may use individual qualitative bounds.
+The family time and all quantitative size estimates are already fixed.

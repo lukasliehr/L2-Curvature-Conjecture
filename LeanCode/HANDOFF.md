@@ -6,11 +6,11 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The checked root includes 4,510 modules and 71,309 audited declarations.
-The ledger records 953 of 2,533 complete labels (37.62%), five partial
-and 1,575 open. The incremental checkpoint replayed 401 modules on
-Worldstream and audited the entire root. The preceding full replay
-covered the higher-order and propagation milestones.
+The checked root includes 4,960 modules and 78,277 audited declarations.
+The ledger records 1,013 of 2,533 complete labels (39.99%), two partial
+and 1,518 open. One full Worldstream kernel replay covered the common
+development, spectral bands, frame comparison and the first parabolic
+results. The incremental comparison checks the generated dependency report.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -24,57 +24,45 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Verified entries are 1–934, 936–939, 941–944, 950–957, 971, 1301
-   and 1320. Continue in the 806–958 milestone, which ends at the local
-   development on a common atlas. The five partial entries each contribute
-   zero to the count.
-   * Start with [entry 935](../part02.tex#L2177-L2300). The
-     [pointwise induction](Curvature/Hilbert/NFAtlas/Induction.lean) and
-     [transfer of intrinsic jets](Curvature/Hilbert/NFAtlas/Transfer.lean)
-     are proved. Integrate the metric increments, assemble the weak chart
-     norms and choose a bound nondecreasing in the allowed real inputs.
-     Keep the original smaller domains and the dependence on order q+3.
-   * In [entry 940](../part20.tex#L926-L1131) the
-     [annular energy comparison](Curvature/Restart/WeightedData/Integrable.lean)
-     and [tail estimates](Curvature/Restart/WeightedData/Continuity/Exhaust.lean)
-     are available. Differentiate the compact energy. Cancel the third
-     derivatives using [the evolution identities](Curvature/Restart/WeightedTransport.lean)
-     and the differentiated momentum constraint. Apply the rate and tail
-     estimates to the actual solution. Treat the terminal time separately,
-     without assuming any estimate there.
-   * For [entry 945](../part20.tex#L3988-L4062), use
-     [the end and chart records](Curvature/ClassicalLapse/InitialCharts/Basic.lean).
-     Construct the end dilation, finite core cover and initial Sobolev bound.
-     [Entry 946](../part20.tex#L4175-L4309) has the
-     [cutoffs](Curvature/ClassicalLapse/KineticBound/Cutoff.lean)
-     and [variation estimates](Curvature/ClassicalLapse/KineticBound/Variation.lean).
-     Prove pointwise kinetic differentiation and the compact momentum
-     integration by parts. Apply the bounds before removing the cutoff.
-   * Combine these results in [entry 947](../part20.tex#L4311-L4416).
-     Keep the initial atlas fixed before the choice of development or
-     endpoint. In [948](../part20.tex#L8462-L8552) reconstruct the end
-     atlas with a compact core. In [949](../part20.tex#L1133-L1325)
-     use estimates on compact prefixes, scale back to the original end
-     and apply 940. The open and closed cases share the bounds below
-     the terminal time. Only the closed case supplies the terminal fields.
-   * For [entry 958](../part19.tex#L8426-L8609), take
-     [the ordered solution](Curvature/Graph/Ordered.lean) once.
-     Use the [selected interval](Curvature/Restart/Selected.lean)
-     and the [time cut](Curvature/Restart/GraphSlab.lean) at one
-     quarter of the ordered width. The [closed vacuum and normal](Curvature/Restart/GraphSlab/Vacuum.lean)
-     and [all intrinsic sizes](Curvature/Graph/Intrinsic/Recovery.lean)
-     are proved. Identify the full levels and transfer both tensors and
-     the size bounds. Obtain the normal product through both caps, then
-     use 949 to prove admissibility and retain one atlas for the whole
-     development. Keep the time and all size constants independent of
-     this last continuity argument.
-   * See [the graph construction](docs/graphs.md) and
-     [normal-coordinate estimates](docs/normal.md). Parts 2 and 6
-     now give the sharper Ricci calculation, the derivative and
-     substitution estimates, and the complete-graph cutoff argument.
-     The manuscript passed `make`, `make check` and `make verify`.
-     It has 1,861 pages and 14,848 direct dependency edges. All
-     2,533 labels retain their schedule indices.
+2. Verified entries are 1–1,009, 1,013, 1,014, 1,301 and 1,320.
+   Continue in the 993–1,080 milestone for initial graph regularity
+   and its traces. The partial entries count zero.
+   * Start with [entry 1,010](../part04.tex#L5898-L5947). Commute
+     parameter differentiation with the continuous time increments.
+     Use order k+2 for spatial evaluations of order k. Prove joint
+     smoothness through both time faces, identification of the time
+     jets and uniform mixed bounds on the full plane over compact
+     parameter sets.
+   * [Entry 1,011](../part04.tex#L5949-L6037) starts with the translated
+     primitive at order four. Bootstrap its time derivatives in the
+     path norm and lift each of them to every spatial order by the
+     displacement derivatives. Use injectivity of the order changes
+     to pass the increment identity to the lifted curves.
+   * For [entry 1,012](../part04.tex#L5364-L5491), only the [projection
+     model](Curvature/Parabolic/HeatInverse/Model.lean) is in place.
+     Solve the bounded Volterra problems and prove the squared energy
+     identity up to every time. Retain the bound 9 for 0 < T ≤ 4,
+     including zero forcing. Pass to the energy space and identify
+     both the complex and real Fourier models. Prove the separate
+     zero-trace bound for arbitrary T > 0.
+   * [Entry 1,015](../part04.tex#L6241-L6415) still needs the six-variable
+     derivative bounds with the specified constants. Use these and
+     the [parabolic estimates](docs/parabolic.md) for the uniform
+     contraction and translated regularity in [1,016](../part04.tex#L6465-L6726).
+     Then prove the [graph equation](../part04.tex#L7129-L7179).
+
+   The 806–958 milestone ends at [the common development](Curvature/Restart/Assemble.lean).
+   The [fixed atlas](docs/graphs.md#common-development-on-the-fixed-atlas)
+   and the [weighted end path](docs/normal.md#weighted-continuity-and-the-terminal-face)
+   apply to a family with uniform atlas hypotheses. This does not yet
+   give the construction from intrinsic data in the first main theorem.
+   The 959–966 and 967–992 milestones establish [spectral bands](Curvature/Heat/Bands.lean)
+   and [plane frame comparison](Curvature/Sharp/Frame.lean). See the
+   [interpolation notes](docs/heat.md#fractional-orders-and-spectral-bands).
+   The updated product recurrence, measurability of time sections and
+   compact-prefix argument in Parts 1, 5 and 20 passed `make`, `make check`
+   and `make verify`. The manuscript has 1,862 pages and 14,848 direct
+   dependency edges. All 2,533 labels retain their schedule indices.
 
    The 759–799 milestone reaches [the higher choice](Curvature/Main/Prefix.lean)
    and the 800–805 milestone reaches [propagation](Curvature/Introduction/Propagation.lean).
@@ -168,13 +156,13 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    has a time and all mixed derivative constants independent of the
    chosen data. [Matching at a compact cap](Curvature/Einstein/Cap.lean)
    covers either inward sign and the product collar clause.
-   The [frozen solve](../part05.tex#L9416-L9486) uses a translated
-   evolution through zero. The [limit argument](../part05.tex#L9610-L9683)
+   The [frozen solve](../part05.tex#L9414-L9484) uses a translated
+   evolution through zero. The [limit argument](../part05.tex#L9608-L9681)
    passes to a time integral for each fixed spatial point.
 
    The [matrix-region notes](docs/einstein.md) distinguish operator
    norms from the full Cartesian entry norms. [Local harmonic functions](Curvature/Einstein/LocalWave.lean)
-   are constructed on a two-sided cylinder. The [updated argument](../part05.tex#L8519-L8584)
+   are constructed on a two-sided cylinder. The [updated argument](../part05.tex#L8517-L8582)
    uses one forward solution on the translated interval. The
    [physical slab](Curvature/Registration/Physical.lean) includes
    the clock translation. [Reversal](Curvature/Registration/Reversal.lean)
@@ -186,7 +174,7 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    lapse normalization, and vacuum up to the boundary. The
    [time and level notes](docs/temporal.md) explain the regularity
    distinction and [normal product](Curvature/Geometry/NormalProduct.lean).
-   The continuation proof in [Part 20](../part20.tex#L5099-L5140)
+   The continuation proof in [Part 20](../part20.tex#L5101-L5142)
    uses one interval of existence for nearby initial states.
 
    [Initial data](Curvature/Introduction/Maximal.lean) include the
@@ -288,7 +276,7 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    statement as `Curvature.DivCurl.MaximalVacuum.divcurl_spacetime`. See
    [mixed tensor operations](docs/tensors.md), [geometric jets](docs/geometry.md),
    [distance](docs/distance.md), [volume measures](docs/measure.md) and
-   [the Weyl array calculation](docs/arrays.md). The [Part 20 proof](../part20.tex#L2729-L2855)
+   [the Weyl array calculation](docs/arrays.md). The [Part 20 proof](../part20.tex#L2731-L2857)
    now computes the divergence of the current by contraction directly.
 4. The [implicit ball theorem](Curvature/Hilbert/Implicit.lean) uses
    `WithLp 1` for the quantitative estimates and the ordinary product for
@@ -302,7 +290,7 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    uses exponential conjugation for the ordered series and rescaling for
    joint smoothness on the closed slab. Its [Part 7 proof](../part07.tex#L11323-L11374)
    now cites the Volterra and Neumann arguments. The revised
-   [dyadic sum](../part05.tex#L6211-L6224) and [boundary estimates](../part08.tex#L857-L870)
+   [dyadic sum](../part05.tex#L6209-L6222) and [boundary estimates](../part08.tex#L857-L870)
    follow the Lean argument. All TeX edits passed
    `make`, `make check` and `make verify` without changes to the part map or
    the source ranges. Neither main statement changed.

@@ -21,7 +21,7 @@ local notation "S" => 𝓘(ℝ,X)
 local notation "A" => 𝓘(ℝ,ℝ × X)
 local notation "R" => 𝓘(ℝ,ℝ)
 variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace X Y]
-    [IsManifold S ∞ Y] 
+    [IsManifold S ∞ Y]
     {J I : Opens ℝ}
 
 namespace GraphProduct

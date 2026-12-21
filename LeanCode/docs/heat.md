@@ -51,3 +51,53 @@ The [trace on the lower cut](../Curvature/Atoms/WeakRegular.lean)
 uses the range of the fourth root of the resolvent and the norm of
 its unique preimage. This gives the zero trace space on the empty cut.
 Both null regularity tests retain the same constant.
+
+## Fractional orders and spectral bands
+
+[Quadratic interpolation](../Curvature/Interpolation/Quadratic.lean)
+starts with injections into a common algebraic space. A cost
+is taken only over actual decompositions. Integration on the
+positive half-line gives an extended seminorm with a linear
+finite domain. For a contractive inclusion the [lower bound](../Curvature/Interpolation/Lower.lean)
+uses the same [scalar integral](../Curvature/Interpolation/Constant.lean)
+as the exact resolvent calculation.
+
+For a positive injective contraction R, represent the order-a space
+by the image of R raised to the power a/2 with its preimage norm.
+[Completing the square](../Curvature/Heat/Scale/Minimum.lean) in the
+preimage variable gives the minimum at each positive parameter.
+The bounded calculus commutes with the [truncated integrals](../Curvature/Heat/Scale/Truncated.lean).
+At zero the scalar error need not tend to zero. Multiplication by
+the spectral coordinate controls it uniformly, and density of the
+range of R gives [strong convergence](../Curvature/Heat/Scale/Strong.lean).
+In the reverse direction, finite cost makes the approximate
+preimages Cauchy. The [range identification](../Curvature/Heat/Scale/Range.lean)
+and [operator estimate](../Curvature/Heat/Scale/Operators.lean)
+retain the exact normalization.
+
+[Form interpolation](../Curvature/Heat/FormInterpolation.lean)
+identifies the fixed spaces of conjugation for the real result.
+The [heat bands](../Curvature/Heat/Bands.lean) use one cutoff for
+both sections and covectors. The real and complex half-order
+comparisons use the same normalized cost.
+
+## Plane and frame comparison
+
+[The plane resolution](../Curvature/Sharp/Resolution.lean) gives
+the same Fourier representative for both input classes. The
+[square sum](../Curvature/Sharp/SquareSum.lean) keeps extended
+values and constants uniform in the target dimension. The
+[single block estimate](../Curvature/Sharp/SingleBlock.lean)
+recovers the stationary case by constant extension over a unit
+interval. The [fractional multiplier](../Curvature/Sharp/Fractional.lean)
+uses the same weight for both scalar norms.
+
+For [frame components](../Curvature/Sharp/Frame.lean) the slab norm
+uses coordinate time and Lebesgue measure. The leaf norm uses
+metric volume and contracts the new derivative slot with the
+inverse metric. [Compact tests](../Curvature/Sharp/Frame/Endpoint.lean)
+are dense in both order-one spaces. The extensions agree in the
+order-zero space, which identifies both inverses. The [weak
+gradient](../Curvature/Sharp/Frame/Characterization.lean) is tested
+by the real pairing with compact covectors. The formal adjoint
+retains the connection on the old tensor slots.

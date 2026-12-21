@@ -7,13 +7,13 @@ complex Euclidean arrays from mathlib and the project's
 
 | Order | TeX unit | Lean modules and principal declarations |
 |---|---|---|
-| 137 | [5.2 `st:xb-005:holder`](../../part01.tex#L7527-L7559) | [Holder](../Curvature/Weighted/Holder.lean) gives `size`, `size_product_le`, `finite_holder` and `size_enorm`. The bound for an a.e. dominated length follows from monotonicity. |
-| 138 | [5.6 `st:fm005-1:cutoffs`](../../part01.tex#L7618-L7643) | [Cutoff](../Curvature/Weighted/Cutoff.lean) proves `unit_cutoff` using the existing [Sobolev cutoff](../Curvature/Sobolev/Cutoff.lean). The annular construction `annular_cutoff` leaves a margin at each boundary. |
-| 139 | [5.11 `st:weighted:partition`](../../part01.tex#L7950-L7958) | [Cutoff](../Curvature/Weighted/Cutoff.lean) fixes `θ`, then defines `truncation` and `dyadicTruncation`. The support and plateau bounds in `truncation_properties` hold at every positive scale. |
-| 144 | [5.8 `st:weighted:spaces`](../../part01.tex#L7685-L7785) | [Basic](../Curvature/Weighted/Basic.lean), [Spaces](../Curvature/Weighted/Spaces.lean), [Components](../Curvature/Weighted/Components.lean), [Ordered](../Curvature/Weighted/Ordered.lean), [Special](../Curvature/Weighted/Special.lean) and [Identification](../Curvature/Weighted/Identification.lean) implement the five items below. |
-| 145 | [5.3 `st:fm005-1:sum-bounds`](../../part01.tex#L7561-L7578) | [Sums](../Curvature/Weighted/Sums.lean) proves `norm_sum_sq` for `Fin N`, including an empty sum, and `sequence_bounds` with summability of both derived series. |
-| 147 | [5.1 `st:weighted:background`](../../part01.tex#L7388-L7525) | [Background](../Curvature/Weighted/Background.lean) and [Background.Volume](../Curvature/Weighted/Background/Volume.lean) cover the analysis and measure facts listed below. |
-| 148 | [5.12 `st:weighted:complete`](../../part01.tex#L7960-L8002) | [Tests](../Curvature/Weighted/Tests.lean), [Classes](../Curvature/Weighted/Classes.lean), [Complete](../Curvature/Weighted/Complete.lean), [Identification](../Curvature/Weighted/Identification.lean) and [Hilbert](../Curvature/Weighted/Hilbert.lean) prove the closed graph description, the class identification and the local convergence theorem. |
+| 137 | [5.2 `st:xb-005:holder`](../../part01.tex#L7540-L7572) | [Holder](../Curvature/Weighted/Holder.lean) gives `size`, `size_product_le`, `finite_holder` and `size_enorm`. The bound for an a.e. dominated length follows from monotonicity. |
+| 138 | [5.6 `st:fm005-1:cutoffs`](../../part01.tex#L7631-L7656) | [Cutoff](../Curvature/Weighted/Cutoff.lean) proves `unit_cutoff` using the existing [Sobolev cutoff](../Curvature/Sobolev/Cutoff.lean). The annular construction `annular_cutoff` leaves a margin at each boundary. |
+| 139 | [5.11 `st:weighted:partition`](../../part01.tex#L7963-L7971) | [Cutoff](../Curvature/Weighted/Cutoff.lean) fixes `θ`, then defines `truncation` and `dyadicTruncation`. The support and plateau bounds in `truncation_properties` hold at every positive scale. |
+| 144 | [5.8 `st:weighted:spaces`](../../part01.tex#L7698-L7798) | [Basic](../Curvature/Weighted/Basic.lean), [Spaces](../Curvature/Weighted/Spaces.lean), [Components](../Curvature/Weighted/Components.lean), [Ordered](../Curvature/Weighted/Ordered.lean), [Special](../Curvature/Weighted/Special.lean) and [Identification](../Curvature/Weighted/Identification.lean) implement the five items below. |
+| 145 | [5.3 `st:fm005-1:sum-bounds`](../../part01.tex#L7574-L7591) | [Sums](../Curvature/Weighted/Sums.lean) proves `norm_sum_sq` for `Fin N`, including an empty sum, and `sequence_bounds` with summability of both derived series. |
+| 147 | [5.1 `st:weighted:background`](../../part01.tex#L7401-L7538) | [Background](../Curvature/Weighted/Background.lean) and [Background.Volume](../Curvature/Weighted/Background/Volume.lean) cover the analysis and measure facts listed below. |
+| 148 | [5.12 `st:weighted:complete`](../../part01.tex#L7973-L8015) | [Tests](../Curvature/Weighted/Tests.lean), [Classes](../Curvature/Weighted/Classes.lean), [Complete](../Curvature/Weighted/Complete.lean), [Identification](../Curvature/Weighted/Identification.lean) and [Hilbert](../Curvature/Weighted/Hilbert.lean) prove the closed graph description, the class identification and the local convergence theorem. |
 
 ## Definitions and conventions
 
@@ -93,7 +93,7 @@ No lower bound on the measure of $U$ or $Ω$ is required.
 ## Application to ball extension
 
 [Comparison](../Curvature/Extension/Ball/Comparison.lean) supplies the
-two coordinate estimates for [Theorem 24.7](../../part05.tex#L5779-L5852)
+two coordinate estimates for [Theorem 24.7](../../part05.tex#L5777-L5850)
 in `Curvature.Extension.Ball`. `coordinate_le_iteratedFDeriv` uses unit
 coordinate vectors. `iteratedFDeriv_le_coordinate` bounds the operator
 norm by $3^m$ times the square root of the multi-index square sum. The

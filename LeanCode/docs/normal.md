@@ -90,5 +90,29 @@ arrays. The [cutoff multipliers](../Curvature/Restart/WeightedData/Continuity/Mu
 retain a uniform derivative bound as the outer radius grows.
 The [tail argument](../Curvature/Restart/WeightedData/Continuity/Strong.lean)
 separates strong convergence on compact shells from uniform
-smallness of the remaining exterior integral. To apply it one
-still needs the differential inequality for the compact energy.
+smallness of the remaining exterior integral.
+
+## Weighted continuity and the terminal face
+
+[The flux identity](../Curvature/Restart/WeightedData/Flux.lean)
+combines the two leading wave terms in one divergence. Moving
+the other derivative onto the second form permits the use of
+the differentiated momentum constraint. Both divergences integrate
+to zero before the cutoff is removed. The [energy estimate](../Curvature/Restart/WeightedData/Estimate.lean)
+bounds the derivative by a constant times one plus the energy,
+independently of both radii. Apply the mean value estimate to the
+logarithm of one plus the energy on each compact prefix. This
+gives a common bound and a common modulus for the truncated
+energies. [Weighted continuity](../Curvature/Restart/WeightedData/Continuity.lean)
+follows for the original Hilbert classes. In the closed case
+smooth convergence on fixed shells identifies the terminal fields.
+
+[Initial charts](../Curvature/ClassicalLapse/InitialCharts.lean)
+are fixed before the choice of development. The
+[kinetic estimate](../Curvature/ClassicalLapse/KineticBound.lean)
+uses the momentum equation with compact support before passing
+to the limit. The [uniform chart bounds](../Curvature/Restart/NormalBounds.lean)
+use the original normal labels on every compact prefix of
+the half-open interval. No uniform estimate at the possible
+terminal face is assumed. The continuous path there gives
+admissibility and one weighted end atlas on the closed interval.

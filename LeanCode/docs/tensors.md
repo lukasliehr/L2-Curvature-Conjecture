@@ -124,7 +124,7 @@ extended nonnegative values throughout.
 
 ## Intrinsic recovery
 
-[Theorem 135.13](../../part20.tex#L3057-L3246) is proved as
+[Theorem 135.13](../../part20.tex#L3059-L3248) is proved as
 [`MaximalVacuum.intrinsic_bounds`](../Curvature/DivCurl/Recovery.lean).
 [The zeroth-order bound](../Curvature/DivCurl/Recovery/Gauss.lean)
 uses the spatial projection of the observer array. Its norm is

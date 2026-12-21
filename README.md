@@ -2,9 +2,9 @@
 
 [Full PDF](main.pdf) · [Master TeX](main.tex) · [Full mathematical review](review/third-assessment.md) · [Section index](review/README.md) · [Review instructions](AGENTS.md)
 
-This twenty-part mathematical blueprint is based on revision 43. The **1,861 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
+This twenty-part mathematical blueprint is based on revision 43. The **1,862 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
 
-The [Lean formalization](LeanCode/README.md) covers **37.62%** of the blueprint (953 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
+The [Lean formalization](LeanCode/README.md) covers **39.99%** of the blueprint (1,013 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
 
 The [coverage table](review/coverage.tsv) gives a row for every section. The [change table](review/changes.tsv) records the 552 arguments revised in the mathematical review after the twenty-part checkout at 933df11 and their callers at that stage. Both theorem statements are unchanged from the starting checkout.
 
@@ -15,7 +15,7 @@ The [coverage table](review/coverage.tsv) gives a row for every section. The [ch
 | [Theorem 1.19](part01.tex#L1586) · [page 20](main.pdf#page=20) | Construct a development on a closed interval with uniform bounds. All intrinsic initial orders must be finite. The time and low bound depend on the low size and the lower bound for the unit volume radius. |
 | [Theorem 1.20](part01.tex#L1890) · [page 24](main.pdf#page=24) | Estimate a prescribed smooth admissible development on the available interval. A higher estimate requires initial finiteness through the order in question. The proof is independent of Theorem 1.19. |
 
-[Section 2](part01.tex#L3116) explains the argument. [Section 3](part01.tex#L3258) states the conventions and the status of the draft. The construction is assembled in [Section 137](part20.tex#L4418), followed by [uniqueness in Section 138](part20.tex#L8991).
+[Section 2](part01.tex#L3116) explains the argument. [Section 3](part01.tex#L3258) states the conventions and the status of the draft. The construction is assembled in [Section 137](part20.tex#L4420), followed by [uniqueness in Section 138](part20.tex#L8993).
 
 ## Formalization
 
@@ -29,7 +29,7 @@ Run `python3 LeanCode/scripts/check.py --summary` for label coverage and
 The formalization identifies the fixed point with a local smooth branch in
 [Theorem 6.16](part02.tex#L952-L1097). It simplifies [Lemma 18.7](part04.tex#L440-L490) by continuous
 induction on a regularized energy bound. It also gives a direct contraction
-calculation for the current in [Corollary 135.9](part20.tex#L2729-L2855).
+calculation for the current in [Corollary 135.9](part20.tex#L2731-L2857).
 The [parameterized ODE proof](part07.tex#L11323-L11374) rescales time
 and uses the Volterra inverse to include both endpoints.
 [Lemma 7.17](part02.tex#L3459-L3538) obtains the global Hessian by
@@ -41,12 +41,12 @@ induction on a segment in the [image of a compact ball](LeanCode/Curvature/Harmo
 [harmonic radius bound](LeanCode/Curvature/Harmonic/RadiusTheorem.lean).
 The [proof notes](LeanCode/docs/harmonic.md#uniform-radius) explain the
 choice of one numerical constant across manifold universes.
-[Lemma 27.50](part05.tex#L10496-L10607) constructs the
+[Lemma 27.50](part05.tex#L10494-L10605) constructs the
 [canonical slab](LeanCode/Curvature/Einstein/CanonicalSlab.lean) with uniform
 mixed derivative bounds. The two-sided solves in
-[Lemma 27.20](part05.tex#L8519-L8584) and [Lemma 27.35](part05.tex#L9416-L9486)
+[Lemma 27.20](part05.tex#L8517-L8582) and [Lemma 27.35](part05.tex#L9414-L9484)
 use a single forward evolution from the left endpoint.
-[Proposition 27.26](part05.tex#L8799-L8993) gives a
+[Proposition 27.26](part05.tex#L8797-L8991) gives a
 [matching isometry](LeanCode/Curvature/Einstein/Cap.lean) on a neighbourhood
 of a compact cap.
 [Proposition 32.10](part06.tex#L9070-L9338) proves
@@ -61,10 +61,10 @@ in a fixed harmonic chart. The
 of the [differentiated flux](LeanCode/Curvature/Weighted/Anchored/Regularity.lean).
 [Theorem 42.12](part08.tex#L1173-L1409) is formalized in
 [Classical.lean](LeanCode/Curvature/Extension/Classical.lean).
-Its prerequisites now use a [telescoping multiplier estimate](part05.tex#L6211-L6224),
+Its prerequisites now use a [telescoping multiplier estimate](part05.tex#L6209-L6222),
 [scaled partitions](part08.tex#L857-L870) and
 [local differentiation of translated fields](part08.tex#L1079-L1115).
-[Theorem 135.13](part20.tex#L3057-L3246) obtains
+[Theorem 135.13](part20.tex#L3059-L3248) obtains
 [intrinsic bounds](LeanCode/Curvature/DivCurl/Recovery.lean) by tracking
 the ambient and intrinsic derivative orders separately.
 [Exterior wave coordinates](LeanCode/Curvature/Einstein/EndWaves.lean)
@@ -83,7 +83,7 @@ gives the [closed curvature balances](LeanCode/Curvature/Bel/Comparison.lean)
 for the time and optical cuts.
 [The registered families](LeanCode/Curvature/Registration/Family/Windows.lean)
 supply the [smooth a priori estimate](LeanCode/Curvature/Main/Apriori.lean)
-of [Proposition 137.43](part20.tex#L7842-L8002), conditional on a common
+of [Proposition 137.43](part20.tex#L7844-L8004), conditional on a common
 preparation. The [revised contraction proof](part18.tex#L7062-L7114)
 uses bounded real column maps. The [distance bound](part18.tex#L7817-L7841)
 follows by induction along approximate segments.
@@ -99,9 +99,14 @@ one weight and a common time for the family.
 The [intrinsic estimates](LeanCode/Curvature/Graph/Intrinsic/Recovery.lean)
 hold on the same graphs at every order. The
 [closed slab](LeanCode/Curvature/Restart/GraphSlab.lean) has full
-Cauchy levels through both boundary faces. The remaining
-[normal-coordinate estimates](LeanCode/docs/normal.md) are needed
-for the common development in [Theorem 132.13](part19.tex#L8426-L8609).
+Cauchy levels through both boundary faces. The
+[normal-coordinate estimates](LeanCode/docs/normal.md) give the weighted
+continuity needed for the [common development](LeanCode/Curvature/Restart/Assemble.lean)
+in [Theorem 132.13](part19.tex#L8426-L8609).
+[Resolvent interpolation](LeanCode/docs/heat.md#fractional-orders-and-spectral-bands)
+identifies the fractional norms used for heat bands and the plane
+frame comparison. The [parabolic estimates](LeanCode/docs/parabolic.md)
+control products and smooth substitution on the plane.
 
 Use Lean `v4.32.1` with [mathlib at the fixed revision](https://github.com/leanprover-community/mathlib4/tree/520045ab14e26149ee970e2e617ca04b09bde5d6). The [follow-up check](review/third-assessment.md#follow-up-check-before-formalization) records the last corrections and [Lemma 1.18](part01.tex#L1452-L1584) gives a sufficient decay condition for the smooth data. Keep the two theorem statements and their hypothesis lists separate.
 
@@ -123,26 +128,26 @@ The master includes one TeX file per part, in the order below. Each part starts 
 
 | Part | Subject and source | Sections | PDF pages |
 |---:|:---|---:|---:|
-| 1 | [The main theorems and Fourier analysis](part01.tex) | 1–5 | [6–85](main.pdf#page=6) |
-| 2 | [Energy spaces, operators and geometric identities](part02.tex) | 6–10 | [86–192](main.pdf#page=86) |
-| 3 | [Elliptic regularity and the harmonic radius](part03.tex) | 11–17 | [193–296](main.pdf#page=193) |
-| 4 | [Wave energy and the parabolic graph equation](part04.tex) | 18–21 | [297–374](main.pdf#page=297) |
-| 5 | [Heat flow, trace estimates and local existence](part05.tex) | 22–27 | [375–485](main.pdf#page=375) |
-| 6 | [Maximal graphs, null measures and registration](part06.tex) | 28–32 | [486–589](main.pdf#page=486) |
-| 7 | [Small data and the Coulomb frame](part07.tex) | 33–40 | [590–701](main.pdf#page=590) |
-| 8 | [Constraint extension and the initial optical function](part08.tex) | 41–55 | [702–812](main.pdf#page=702) |
-| 9 | [Fourier integral operators and the initial inverse](part09.tex) | 56–68 | [813–875](main.pdf#page=813) |
-| 10 | [Exterior geometry, transported frames and cap traces](part10.tex) | 69–74 | [876–962](main.pdf#page=876) |
-| 11 | [Optical estimates and curvature potentials](part11.tex) | 75–79 | [963–1059](main.pdf#page=963) |
-| 12 | [Angular alignment and the optical bootstrap](part12.tex) | 80–84 | [1060–1144](main.pdf#page=1060) |
-| 13 | [Signed angular sums and shear](part13.tex) | 85–93 | [1145–1214](main.pdf#page=1145) |
-| 14 | [Quadratic contractions and the scalar error](part14.tex) | 94–98 | [1215–1299](main.pdf#page=1215) |
-| 15 | [Strichartz estimates for the parametrix](part15.tex) | 99–103 | [1300–1378](main.pdf#page=1300) |
-| 16 | [Wave representation and bilinear estimates](part16.tex) | 104–111 | [1379–1480](main.pdf#page=1379) |
-| 17 | [Elliptic recovery and higher derivatives](part17.tex) | 112–118 | [1481–1569](main.pdf#page=1481) |
-| 18 | [The bootstrap argument and transfer of the bounds](part18.tex) | 119–125 | [1570–1680](main.pdf#page=1570) |
-| 19 | [Higher-order energy and local continuation](part19.tex) | 126–132 | [1681–1771](main.pdf#page=1681) |
-| 20 | [Continuation, proof of the main theorem and uniqueness](part20.tex) | 133–138 | [1772–1859](main.pdf#page=1772) |
+| 1 | [The main theorems and Fourier analysis](part01.tex) | 1–5 | [6–86](main.pdf#page=6) |
+| 2 | [Energy spaces, operators and geometric identities](part02.tex) | 6–10 | [87–193](main.pdf#page=87) |
+| 3 | [Elliptic regularity and the harmonic radius](part03.tex) | 11–17 | [194–297](main.pdf#page=194) |
+| 4 | [Wave energy and the parabolic graph equation](part04.tex) | 18–21 | [298–375](main.pdf#page=298) |
+| 5 | [Heat flow, trace estimates and local existence](part05.tex) | 22–27 | [376–486](main.pdf#page=376) |
+| 6 | [Maximal graphs, null measures and registration](part06.tex) | 28–32 | [487–590](main.pdf#page=487) |
+| 7 | [Small data and the Coulomb frame](part07.tex) | 33–40 | [591–702](main.pdf#page=591) |
+| 8 | [Constraint extension and the initial optical function](part08.tex) | 41–55 | [703–813](main.pdf#page=703) |
+| 9 | [Fourier integral operators and the initial inverse](part09.tex) | 56–68 | [814–876](main.pdf#page=814) |
+| 10 | [Exterior geometry, transported frames and cap traces](part10.tex) | 69–74 | [877–963](main.pdf#page=877) |
+| 11 | [Optical estimates and curvature potentials](part11.tex) | 75–79 | [964–1060](main.pdf#page=964) |
+| 12 | [Angular alignment and the optical bootstrap](part12.tex) | 80–84 | [1061–1145](main.pdf#page=1061) |
+| 13 | [Signed angular sums and shear](part13.tex) | 85–93 | [1146–1215](main.pdf#page=1146) |
+| 14 | [Quadratic contractions and the scalar error](part14.tex) | 94–98 | [1216–1300](main.pdf#page=1216) |
+| 15 | [Strichartz estimates for the parametrix](part15.tex) | 99–103 | [1301–1379](main.pdf#page=1301) |
+| 16 | [Wave representation and bilinear estimates](part16.tex) | 104–111 | [1380–1481](main.pdf#page=1380) |
+| 17 | [Elliptic recovery and higher derivatives](part17.tex) | 112–118 | [1482–1570](main.pdf#page=1482) |
+| 18 | [The bootstrap argument and transfer of the bounds](part18.tex) | 119–125 | [1571–1681](main.pdf#page=1571) |
+| 19 | [Higher-order energy and local continuation](part19.tex) | 126–132 | [1682–1772](main.pdf#page=1682) |
+| 20 | [Continuation, proof of the main theorem and uniqueness](part20.tex) | 133–138 | [1773–1860](main.pdf#page=1773) |
 
 The [references](main.pdf#page=1860) follow Part 20. The title page, preamble, part inputs and bibliography live in [main.tex](main.tex). Compile that file from the repository root. Part files share its notation, numbering and bibliography.
 

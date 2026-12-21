@@ -8,6 +8,8 @@ In the comparison step of Proposition 32.10 the extended inverse
 already exists. The velocity to estimate is that of the original
 registration field on the inverse image of the cylinder. The metric
 identity for this field below the cut will follow from transport.
+
+See `sc:registration:crossing-cap`.
 -/
 
 open Filter Module Set IsManifold Manifold

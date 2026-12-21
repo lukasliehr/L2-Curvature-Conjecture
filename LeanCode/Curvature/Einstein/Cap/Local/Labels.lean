@@ -6,6 +6,8 @@ import Curvature.Einstein.Cap.Local.Map
 On the entire face part of the chosen source, the harmonic comparison
 is the identity to first order. Cancelling the common nonzero factor
 −ε in the polynomial chart derivatives gives the normal identity.
+
+See `st:einstein-b:cap-matching:same-side`.
 -/
 
 open Filter Module Set Metric IsManifold Manifold

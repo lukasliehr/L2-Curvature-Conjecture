@@ -6,6 +6,8 @@ import Curvature.Geometry.NormalProduct.ClockChart
 A local diffeomorphism preserving the first coordinate also preserves
 membership in the physical time interval. Thus its inverse on the
 ambient open set restricts to the required side at either face.
+
+See `st:fd034-2:clock-inverse`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

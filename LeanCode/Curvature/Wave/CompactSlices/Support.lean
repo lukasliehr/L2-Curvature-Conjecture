@@ -5,6 +5,8 @@ import Curvature.Wave.CompactSlices.Embedding
 
 The norm estimate is uniform over fields supported in the same compact
 set. The resulting bounded linear map preserves within-time derivatives.
+
+See `st:fe020-3:compact-slices`.
 -/
 
 open Filter MeasureTheory Set

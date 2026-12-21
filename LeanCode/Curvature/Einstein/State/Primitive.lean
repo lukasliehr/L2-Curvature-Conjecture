@@ -9,6 +9,8 @@ Definition 27.33. Integrate in each order and use the physical
 inclusion to compare all lifts. At order two the bounded evaluation
 map identifies the continuous representative with the pointwise
 primitive. This argument also applies to every spatial derivative.
+
+See `st:fd029-3:state`.
 -/
 
 open Filter MeasureTheory Set Module

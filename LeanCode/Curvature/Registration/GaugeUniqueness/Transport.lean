@@ -7,6 +7,8 @@ Apply the local connection transformation to the forward harmonic map.
 Trace its Christoffel term in the transported basis, then in the standard
 basis. This identifies the coordinate gauge in the image without choosing
 any global extensions of the Lorentzian metrics.
+
+See `st:registration:gauge-uniqueness`.
 -/
 
 open Filter Module Set Metric

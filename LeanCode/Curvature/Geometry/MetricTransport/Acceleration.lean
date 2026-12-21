@@ -8,6 +8,8 @@ The connection transformation formula cancels the second derivative of
 the change of variables. At an endpoint, the geodesic equation in an
 ambient germ follows by continuity from the interior. Two extensions
 agreeing on the given side have equal velocity and acceleration there.
+
+See `st:fd029-1:transport`.
 -/
 
 open Filter Module Set

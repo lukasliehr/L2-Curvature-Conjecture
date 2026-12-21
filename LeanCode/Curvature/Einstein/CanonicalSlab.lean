@@ -9,6 +9,8 @@ Lemma 27.50. Choose all constants before either field, and choose one
 solution before the open constraint set. Every such set gives vacuum
 and the four harmonic coordinate equations in its strict region of
 dependence. The extended distance convention includes the whole base.
+
+See `st:fm029-7:canonical-slab`.
 -/
 
 open Filter MeasureTheory Set Matrix

@@ -7,6 +7,8 @@ At the cap the coordinate time lines have zero covariant acceleration.
 Torsion freeness trades the remaining mixed derivatives for derivatives
 of the normal along the inclusion. Metric compatibility then gives each
 entry of the initial time derivative, including the zero mixed row.
+
+See `st:einstein-b:cap-matching:same-side`.
 -/
 
 open Filter Module Set IsManifold Manifold

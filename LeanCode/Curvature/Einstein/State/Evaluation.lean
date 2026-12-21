@@ -8,6 +8,8 @@ For Definition 27.33 and Lemma 27.34, two additional orders suffice in
 dimension three. Differentiating the spatial representative is the
 same as applying the corresponding bounded linear Fourier multiplier
 and then taking its continuous representative.
+
+See `st:fd029-3:state`, `st:fd029-3:jet-products`.
 -/
 
 open Filter MeasureTheory Set Module

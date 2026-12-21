@@ -6,6 +6,8 @@ import Curvature.Registration.SegmentJet.Basic
 
 A local map carries the open directions of both time cones, and
 its inverse has the same smooth chart extension convention at a face.
+
+See `st:einstein-b:cap-matching:same-side`.
 -/
 
 open Filter Module Set IsManifold Manifold

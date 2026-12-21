@@ -6,6 +6,8 @@ import Curvature.Wave.Representatives.Partials
 Project a single unregularized equation to physical L². On each slice
 the residual is continuous and vanishes almost everywhere. Full support
 of Euclidean volume then gives the equation at every spatial point.
+
+See `st:a3-linear-wave:euclidean`.
 -/
 
 open Filter MeasureTheory Set

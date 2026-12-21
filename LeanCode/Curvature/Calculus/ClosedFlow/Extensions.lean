@@ -6,6 +6,8 @@ import Curvature.Calculus.ClosedFlow.Charts
 On a closed time interval times an open set, continuous extensions
 of the joint interior derivatives give the actual within-derivatives.
 Local spatial balls suffice, so no convexity of the open set is needed.
+
+See `st:fm094-1:closed-flow`.
 -/
 
 open Filter Set Metric

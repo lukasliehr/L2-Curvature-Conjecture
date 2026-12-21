@@ -6,6 +6,8 @@ import Curvature.Einstein.Basic
 Definition 27.6 and Lemma 27.7. The eigenvalues are ordered with
 multiplicity. Their least value is realized on a unit vector and is
 continuous in the inverse spatial block by the perturbation inequality.
+
+See `st:einstein-a:setting`, `st:einstein-a:regions`.
 -/
 
 open Filter Module Set Matrix

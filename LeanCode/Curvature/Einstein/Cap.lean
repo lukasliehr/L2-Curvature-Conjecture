@@ -11,6 +11,8 @@ Proposition 27.26. The carriers N and Q are the two open spacelike
 boundary patches. The prescribed diffeomorphism supplies the common
 labels, including for the second product collar. Empty compact sets
 are allowed without any nonemptiness restriction on the ambient spaces.
+
+See `st:einstein-b:cap-matching:same-side`.
 -/
 
 open Filter Module Set IsManifold Manifold TopologicalSpace

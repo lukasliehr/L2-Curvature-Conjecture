@@ -6,6 +6,8 @@ import Curvature.Einstein.State.Derivatives
 For Lemma 27.49 the pointwise within-time derivative is the
 representative of the corresponding derivative at every spatial
 order. Spatial jet evaluation commutes with these derivatives.
+
+See `st:a15-wave:iteration`.
 -/
 
 open Filter MeasureTheory Set Module

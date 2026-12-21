@@ -8,6 +8,8 @@ In Definition 137.2 the derivative of the first smooth coordinate is
 nonzero on the full tangent space. It annihilates the tangent image of
 the level. Raising it gives a nonzero multiple of the clock normal even
 at a time face.
+
+See `st:classical-assembly:setting`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

@@ -9,6 +9,8 @@ import Curvature.Measure.Divergence
 Zero extension is applied only to the compact test. The C² function
 is multiplied by a smooth cutoff equal to one near the support of
 that extension. The resulting derivatives agree there by locality.
+
+See `st:green:conventions`.
 -/
 
 open Filter Module Set IsManifold Manifold

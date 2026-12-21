@@ -7,6 +7,8 @@ Use constant chart components for strict timelike tests. After passing
 to a limit the target pairing cannot vanish, by pulling the reference
 unit normal back to the physical tangent space. Null vectors are
 approximated there by adding a positive multiple of the physical normal.
+
+See `sc:registration:crossing-cap`.
 -/
 
 open Filter Module Set IsManifold Manifold

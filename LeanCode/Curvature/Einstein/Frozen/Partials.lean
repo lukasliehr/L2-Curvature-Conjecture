@@ -11,6 +11,8 @@ Use within-time and ordinary space derivatives, as in the symmetric
 wave system. These are the full coordinate columns of the within
 differential on relatively open subsets of a slab. Their mixed
 derivatives commute also at both time faces.
+
+See `st:einstein-a:frozen-system`.
 -/
 
 open Filter Matrix Module Set

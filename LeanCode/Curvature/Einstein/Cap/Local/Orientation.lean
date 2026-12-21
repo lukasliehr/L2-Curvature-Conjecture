@@ -8,6 +8,8 @@ import Curvature.Geometry.ObserverTensor
 A single future vector and its future image determine preservation of
 the cones at the base point. The strict comparison of local timelike
 reference fields then persists on a relatively open neighborhood.
+
+See `st:einstein-b:cap-matching:same-side`.
 -/
 
 open Filter Module Set IsManifold Manifold

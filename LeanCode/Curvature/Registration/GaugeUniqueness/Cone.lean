@@ -8,6 +8,8 @@ Use the original speed hypothesis only on the common cap. A slightly
 larger speed works on an open neighbourhood for the principal metric.
 The unprojected reduced equations hold strictly on the past side,
 which suffices for the one-sided cone comparison.
+
+See `st:registration:gauge-uniqueness`.
 -/
 
 open Filter Module Set Metric

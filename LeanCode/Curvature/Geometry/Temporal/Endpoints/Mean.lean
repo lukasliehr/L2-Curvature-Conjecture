@@ -8,6 +8,8 @@ import Curvature.Geometry.Temporal.Spatial
 Lemma 10.49. The trace of the electric part uses the full ambient
 tangent space on every leaf. The within-derivative of the trace follows
 from the two matrix equations, before any vacuum assumption.
+
+See `st:fd010-1:normal-velocity`, `st:geometry:normal-parametrization-identities`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

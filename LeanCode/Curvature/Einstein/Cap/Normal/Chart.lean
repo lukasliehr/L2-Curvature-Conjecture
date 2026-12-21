@@ -9,6 +9,8 @@ Use the same labels on both sides of the comparison. The first
 coordinate of every tangential derivative vanishes, and that of
 the transverse derivative is strictly negative. These facts give
 both invertibility and the direction of the half-space inverse.
+
+See `st:einstein-b:cap-matching:same-side`.
 -/
 
 open Filter Module Set IsManifold Manifold

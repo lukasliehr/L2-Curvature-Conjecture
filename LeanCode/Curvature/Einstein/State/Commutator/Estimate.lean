@@ -8,6 +8,8 @@ Apply the two-field tame product bound separately to each monomial.
 Its order-two case only uses the H² norm of V as a coefficient.
 The constants are independent of the slice, clock interval, and
 any supports of the fields.
+
+See `st:fd029-1:normalized-energy`.
 -/
 
 open Filter MeasureTheory Set Module

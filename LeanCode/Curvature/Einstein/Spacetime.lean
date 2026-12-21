@@ -6,6 +6,8 @@ import Curvature.Wave.System.Basic
 
 Lemma 27.20. The spacetime point uses a Euclidean four-vector for the
 metric arrays and the product model for the first-order wave system.
+
+See `st:einstein-b:local-linear`.
 -/
 
 open Filter Module Set Matrix

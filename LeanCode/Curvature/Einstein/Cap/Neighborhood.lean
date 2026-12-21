@@ -7,6 +7,8 @@ An ambient partial homeomorphism has total underlying functions. An
 empty source and empty target must be allowed even when exactly one
 ambient space is empty. We therefore use open subtypes and record the
 ambient representative wherever the domain has a point.
+
+See `st:einstein-b:cap-matching:same-side`.
 -/
 
 open Filter Module Set IsManifold Manifold TopologicalSpace

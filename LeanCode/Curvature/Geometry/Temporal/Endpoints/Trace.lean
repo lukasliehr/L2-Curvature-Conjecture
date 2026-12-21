@@ -7,6 +7,8 @@ import Curvature.Geometry.NormalEvolution.Trace
 Lemma 10.49. Extend each matrix entry by its tangent line on the
 other side of the parameter set and use the inverse and trace rules at
 the chosen point only. No geometric evolution away from the set enters.
+
+See `st:fd010-1:normal-velocity`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

@@ -8,6 +8,8 @@ Lemma 10.49. The extended chart is held fixed while approaching an
 included endpoint from the time interior. Only the validity of the
 equations at interior times and the continuity proved for each term
 on the given domain are needed.
+
+See `st:fd010-1:normal-velocity`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

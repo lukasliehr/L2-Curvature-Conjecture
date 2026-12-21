@@ -8,6 +8,8 @@ are specified on the actual terminal leaf. Uniqueness requires just
 these data and the equations. The constructed pair additionally has
 ambient smooth extensions, agrees with the full differential on the
 terminal leaf, and solves the equations on each closed subsegment.
+
+See `sc:registration:scalar-existence`.
 -/
 
 open Filter Module Set IsManifold Manifold

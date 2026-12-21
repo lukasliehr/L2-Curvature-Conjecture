@@ -7,6 +7,8 @@ import Curvature.Einstein.State.Normalized
 Lemma 27.36, first step. The difference of the two frozen solutions
 is driven by the previous difference. Both time directions use the
 same constants, and the zero initial state removes the initial energy.
+
+See `st:fd029-3:iteration-bounds`.
 -/
 
 open Filter MeasureTheory Set Module

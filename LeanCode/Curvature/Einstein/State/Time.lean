@@ -6,6 +6,8 @@ import Curvature.Einstein.State.Calculus
 For the linear step and the iteration limit, pointwise time equations
 are lifted using a single oriented primitive in each order. Applying a
 spatial evaluation map gives the same time derivative on every jet.
+
+See `st:fd029-3:jet-products`.
 -/
 
 open Filter MeasureTheory Set Module

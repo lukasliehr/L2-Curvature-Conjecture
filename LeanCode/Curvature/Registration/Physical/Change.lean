@@ -6,6 +6,8 @@ import Curvature.Registration.Physical.Basic
 Use a homeomorphism of the real line carrying one interval onto the
 other. The rules below apply uniformly to translating to a forward
 clock and to reversing either included time face.
+
+See `st:registration:slab`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

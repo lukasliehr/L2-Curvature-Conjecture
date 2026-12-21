@@ -8,6 +8,8 @@ import Curvature.Measure.Coarea.Temporal.Volume
 The given time orientation equals the one specified by the clock.
 Thus every full fibre, including an attained time face, gives the
 maximal vacuum embedding used by the div–curl estimates.
+
+See `st:global-maximal:slab`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

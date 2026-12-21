@@ -6,6 +6,8 @@ import Curvature.Einstein.State.Linear
 Lemma 27.31. Commute the spatial derivatives through the normalized
 equation before multiplying by the positive time matrix. The source
 and the entire differentiated family have continuous L² lifts.
+
+See `st:fd029-1:normalized-energy`.
 -/
 
 open Filter MeasureTheory Set Module

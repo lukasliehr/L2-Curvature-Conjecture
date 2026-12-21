@@ -6,6 +6,8 @@ import Curvature.Geometry.TimeCut.Leaf.Domain
 The adjusted coordinates have ambient extensions in both directions
 at every overlap. Under the leaf homeomorphism the spatial chart is
 the original chart restricted to this neighbourhood.
+
+See `st:finite-P1:cauchy-restriction`.
 -/
 
 open Filter Module Set Manifold IsManifold

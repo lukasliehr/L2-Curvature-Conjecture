@@ -8,6 +8,8 @@ component of the ambient differential vanishes along the slice. The
 ordinary inverse function theorem in one smooth slice chart gives a
 C¹ inverse into the given slice manifold. Thus the original induced
 volume applies without changing the differentiable structure.
+
+See `st:coarea:temporal-density`.
 -/
 
 open Filter Set Module Manifold

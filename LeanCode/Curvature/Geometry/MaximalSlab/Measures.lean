@@ -7,6 +7,8 @@ The relabelling diffeomorphism is the identity on the ambient points.
 The identities first transport the rescaled leaf to the old time label
 and then use the constant spatial rescaling on that carrier. All norms
 and integrals here are extended nonnegative quantities.
+
+See `st:global-maximal:slab`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

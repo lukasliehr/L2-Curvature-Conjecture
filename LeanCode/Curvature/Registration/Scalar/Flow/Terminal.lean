@@ -7,6 +7,8 @@ Differentiate the evaluation map to recover the term from the derivative
 of the vector along the line. At the top time the real velocity is the
 one-sided derivative in the increasing time direction. The terminal
 spatial data give the other three columns.
+
+See `sc:registration:scalar-existence`.
 -/
 
 open Filter MeasureTheory Module Set

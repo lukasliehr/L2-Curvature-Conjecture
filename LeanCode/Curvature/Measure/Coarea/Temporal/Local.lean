@@ -7,6 +7,8 @@ Extend the integrand times the spacetime density by zero outside the
 open parameter domain. At each time its integral in the spatial variable
 is exactly the lapse-weighted slice integral, including when that section
 of the chart is empty.
+
+See `st:coarea:temporal-density`.
 -/
 
 open Filter MeasureTheory Set Module Manifold

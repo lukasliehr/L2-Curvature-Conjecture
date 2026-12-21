@@ -6,6 +6,8 @@ import Curvature.Introduction.Size.Jets
 The all-order curvature convention uses multilinear maps in each
 chart. Expanding one changed argument in a basis gives exactly the
 lower-slot sum in the derivative of a tensor field.
+
+See `st:zp-s001:initial-size`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

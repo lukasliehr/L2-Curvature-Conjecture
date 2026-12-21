@@ -10,6 +10,8 @@ The inverse clock component is the given smooth real clock. The
 spatial component is evaluation on the initial leaf followed by the
 inverse initial label map. These same representatives give full rank
 of the forward derivative by the identity on the permitted side.
+
+See `st:main:normal-product`.
 -/
 
 open Filter Module Set Manifold IsManifold

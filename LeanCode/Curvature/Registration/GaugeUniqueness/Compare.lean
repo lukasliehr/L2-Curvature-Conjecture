@@ -6,6 +6,8 @@ import Curvature.Registration.GaugeUniqueness.Pull
 Both inverse maps and their differentials agree on the image cap.
 Use the pullback derivative with the two moving vector arguments to
 obtain the first derivatives of all matrix entries there.
+
+See `st:registration:gauge-uniqueness`.
 -/
 
 open Filter Module Set Metric

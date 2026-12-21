@@ -6,6 +6,8 @@ import Curvature.Einstein.State.Stationary
 
 Lemma 27.36. Only the order-two estimate and the difference estimate
 enter the choice of time. Higher-order estimates use this very time.
+
+See `st:fd029-3:iteration-bounds`.
 -/
 
 open Filter MeasureTheory Set Module

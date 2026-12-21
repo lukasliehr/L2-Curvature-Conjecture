@@ -8,6 +8,8 @@ The derivative is taken within the interval, including at the
 attained ends. The clock chart sends the ambient velocity to (1,V).
 Its differential is injective, so the coordinate equation recovers the
 full manifold equation after inverting the chart.
+
+See `st:main:normal-product`.
 -/
 
 open Filter Module Set Manifold IsManifold

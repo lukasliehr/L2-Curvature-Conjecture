@@ -9,6 +9,8 @@ Definitions 137.2 and 10.47. The level is given by the zero first
 coordinate. This coordinate is smooth, even when the temporal clock
 itself is only C¹. At an attained end, the first coordinate points
 inwards. Changes of coordinates in both directions have open extensions.
+
+See `st:classical-assembly:setting`.
 -/
 
 open Filter MeasureTheory Set IsManifold Manifold

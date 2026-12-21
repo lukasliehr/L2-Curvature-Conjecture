@@ -6,6 +6,8 @@ import Curvature.Einstein.State.Parameters
 Lemma 27.36. The objects iterated here include the common initial
 metric, the range condition and the low bound. In particular the
 frozen solve in the successor step cannot change the time.
+
+See `st:fd029-3:iteration-bounds`.
 -/
 
 open Filter MeasureTheory Set Module

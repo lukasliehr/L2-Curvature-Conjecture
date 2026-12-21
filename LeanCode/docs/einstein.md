@@ -127,3 +127,13 @@ inverse theorem. [Open subtypes](../Curvature/Einstein/Cap/Neighborhood.lean)
 also give a diffeomorphism for the empty compact set, even if a total
 ambient function in one direction does not exist. [Collars](../Curvature/Einstein/Cap/Collar.lean)
 use a single width and the same open label set on the two sides.
+
+## Flux through a graph
+
+[The moving integral](../Curvature/Einstein/GraphFlux/Leibniz.lean)
+is parametrized on the unit interval. The two derivatives arising
+from the change of variables add up to an exact time derivative and
+give the moving boundary term. [The compact flux identity](../Curvature/Einstein/GraphFlux.lean)
+is then applied to a cutoff current. [The integrated estimate](../Curvature/Einstein/FluxEstimate.lean)
+keeps the original slice bounds, lets the cutoff radius grow, and
+only then uses the common norm bound to remove the cutoff.

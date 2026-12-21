@@ -7,6 +7,8 @@ Undoing the normalization on the actual state fibre produces the
 velocity row with source −Q. Symmetry of the metric and commutation
 of mixed derivatives convert the two off-diagonal sums to the factor
 of two in this row. Decoding returns the equation in Sym₄.
+
+See `st:a15-wave:iteration`.
 -/
 
 open Filter MeasureTheory Set Module

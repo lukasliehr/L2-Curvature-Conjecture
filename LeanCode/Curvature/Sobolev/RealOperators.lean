@@ -7,6 +7,8 @@ import Curvature.Sobolev.RealSobolev
 
 The same real operators work for arbitrary finite Euclidean fibres,
 including the symmetric subspace with its entry norm.
+
+See `st:fd029-3:state`.
 -/
 
 open Filter MeasureTheory FourierTransform

@@ -8,6 +8,8 @@ On the entire closed time interval, first integrate the given
 within-derivatives. Uniform convergence controls the oriented
 integrals on both sides of the base time; differentiation of the
 limiting primitive recovers the endpoint derivatives as well.
+
+See `st:fd029-3:iteration-limit`.
 -/
 
 open Filter MeasureTheory Set Module

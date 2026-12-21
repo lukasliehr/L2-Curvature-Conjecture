@@ -9,6 +9,8 @@ closed-time solution at that time is already smooth in the labels.
 Start an open flow from this section with the label appended as a
 constant variable. Uniqueness on the intervening segment identifies
 the open formula with the original solution on the physical side.
+
+See `sc:registration:scalar-existence`.
 -/
 
 open Filter MeasureTheory Module Set Metric

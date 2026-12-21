@@ -6,6 +6,8 @@ import Curvature.Einstein.ConeGauge.Source
 Apply the product rule before contracting. The difference between the
 ordinary and covariant second partial depends linearly on the four
 values and the sixteen first derivatives, with no second gauge jet.
+
+See `st:einstein-a:gauge-wave`, `st:a3-end-wave:cones`.
 -/
 
 open Filter Module Set

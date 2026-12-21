@@ -8,6 +8,8 @@ import Curvature.Geometry.Temporal.Interior.Basis
 Lemma 10.49. A relative neighbourhood of an endpoint suffices. Time
 derivatives of the components are required only on the small box where
 the selected chart is available.
+
+See `st:fd010-1:normal-velocity`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

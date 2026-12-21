@@ -7,6 +7,8 @@ The differential length can be computed in a smooth local orthonormal
 frame around every point. It is continuous and vanishes off the support
 of the original section. Compact support here is the compactness of the
 closure of the set where the section norm is nonzero.
+
+See `st:green:truncation-bounds`.
 -/
 
 open Filter MeasureTheory Set Bundle FiberBundle Manifold IsManifold

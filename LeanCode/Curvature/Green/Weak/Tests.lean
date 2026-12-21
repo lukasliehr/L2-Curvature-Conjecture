@@ -6,6 +6,8 @@ import Curvature.Green.Weak.Local
 The two terms are integrable before the weak identity is imposed.
 The restricted Lebesgue integral agrees with the ambient test integral
 because each test and each derivative is supported inside the open chart.
+
+See `st:green:conventions`.
 -/
 
 open Filter MeasureTheory Module Set Manifold IsManifold

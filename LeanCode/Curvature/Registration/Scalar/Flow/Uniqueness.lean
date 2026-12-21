@@ -7,6 +7,8 @@ import Curvature.Calculus.ClosedFlow.Terminal
 The common point may be either endpoint or in the interior. For a
 prescribed smooth position curve, only the linear-map equation is used.
 The agreement statements remain true on a singleton segment.
+
+See `sc:registration:scalar-existence`.
 -/
 
 open Filter MeasureTheory Module Set

@@ -7,6 +7,8 @@ import Curvature.Geometry.TimeCut.Leaf
 Composing scalar representatives gives smooth extensions at the new
 time faces. The Ricci jet transport theorem applies there because the
 cut inclusion has chart extensions and preserves the metric.
+
+See `st:finite-P1:cauchy-restriction`, `st:main:development`.
 -/
 
 open Filter Module Set Manifold

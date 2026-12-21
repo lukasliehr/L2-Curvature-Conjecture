@@ -7,6 +7,8 @@ The lift and the common inverse agree upstairs on an open layer.
 Strict expansion puts every vertical column at the rim in this
 layer immediately after the cut. Pass the metric and its differential
 to the cap by continuity.
+
+See `sc:registration:crossing-cap`.
 -/
 
 open Filter Module Set Metric IsManifold Manifold

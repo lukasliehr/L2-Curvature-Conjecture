@@ -7,6 +7,8 @@ import Curvature.Geometry.EmbeddedClock
 The normal is the inverse differential applied to the coordinate
 normal. This gives a smooth tangent field on the entire chart source,
 future unit and perpendicular to the kernel of the actual time differential.
+
+See `st:registration:reference-setting`.
 -/
 
 open Filter Module Set IsManifold Manifold Bundle

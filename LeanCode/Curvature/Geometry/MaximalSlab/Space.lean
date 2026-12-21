@@ -7,6 +7,8 @@ The spatial projection of a flattening chart is a chart of the
 *given* smooth embedded fibre. Its derivative is invertible because
 the full chart and the tangent inclusion are injective, and the time
 component vanishes identically.
+
+See `st:global-maximal:slab`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

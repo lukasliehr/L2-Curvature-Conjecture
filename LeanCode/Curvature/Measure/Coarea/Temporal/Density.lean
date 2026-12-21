@@ -10,6 +10,8 @@ import Curvature.Measure.ProductVolume
 The time component of the inverse metric in a C¹ temporal chart
 is the squared length of the gradient. Block elimination on the
 single time row relates the determinant to the spatial minor.
+
+See `st:coarea:temporal-density`.
 -/
 
 open Filter MeasureTheory Set Module Manifold Matrix

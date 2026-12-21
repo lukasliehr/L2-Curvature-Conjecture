@@ -8,6 +8,8 @@ Definition 32.5 (E1)–(E4). The carriers are the physical spacetime,
 its label space, the terminal leaf, and the reference spacetime.
 The embedding is used only on the indicated open set. Both compact
 cutoffs are written as their global extensions by zero.
+
+See `st:registration:reference-setting`.
 -/
 
 open Filter Module Set IsManifold Manifold

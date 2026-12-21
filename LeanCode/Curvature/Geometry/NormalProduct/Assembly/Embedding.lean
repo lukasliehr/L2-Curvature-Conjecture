@@ -6,6 +6,8 @@ import Curvature.Geometry.Temporal.Basic
 The left inverse obtained by projecting a smooth embedding chart
 works with an arbitrary ambient model with corners. In particular
 the time-zero level can lie entirely in the ambient boundary.
+
+See `st:main:normal-product`.
 -/
 
 open Filter Module Set Manifold IsManifold

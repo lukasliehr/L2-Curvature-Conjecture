@@ -6,6 +6,8 @@ import Curvature.Geometry.DifferentialBianchi.Trace
 The contraction pairs the derivative slot with the first curvature
 slot. The off-diagonal entries of the inverse metric occur in both
 orders. The identities hold for every nondegenerate signature.
+
+See `sc:geometry:bianchi`.
 -/
 
 open Filter Module Set

@@ -8,6 +8,8 @@ The scalar complement of the spatial block is negative. Eliminating
 the time entry instead gives a positive definite spatial complement.
 Solving both right-hand sides identifies the corresponding blocks of
 the original matrix without an assumption about either block of z.
+
+See `st:einstein-a:regions`.
 -/
 
 open Filter Matrix Module Set

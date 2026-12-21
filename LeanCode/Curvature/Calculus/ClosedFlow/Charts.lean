@@ -7,6 +7,8 @@ The flow at a fixed parameter is intrinsic. In any parameter chart,
 adjoining a constant coordinate preserves exactly the times of
 existence, including a possible endpoint. This identifies the
 representative in overlapping charts.
+
+See `st:fm094-1:closed-flow`.
 -/
 
 open Filter Set

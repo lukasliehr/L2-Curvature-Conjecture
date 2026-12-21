@@ -9,6 +9,8 @@ import Curvature.Sobolev.WeightedEmbedding
 Definition 27.33. Use a single spatial representative with each
 integer Fourier lift required to represent its class. Smoothness in
 time is imposed separately from the numerical multi-index norm.
+
+See `st:fd029-3:state`, `st:fd029-3:jet-products`.
 -/
 
 open Filter MeasureTheory Set Module

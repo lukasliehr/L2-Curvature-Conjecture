@@ -7,6 +7,8 @@ Projection to an L² slot and reconstruction by the graph adjoint
 both preserve the specified time order on the original set. In
 particular no assumption on endpoints or on the interior of that set
 is needed here.
+
+See `st:fd029-3:jet-products`.
 -/
 
 open Filter MeasureTheory Set Module

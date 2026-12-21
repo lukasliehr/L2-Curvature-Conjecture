@@ -6,6 +6,8 @@ import Curvature.Einstein.Frozen.Partials
 The coordinate identity holds on arbitrary open charts. The wave
 system specialization uses the designated within-time derivative,
 including both time faces, and ordinary spatial derivatives.
+
+See `st:einstein-a:frozen-system`.
 -/
 
 open Filter Matrix Module Set

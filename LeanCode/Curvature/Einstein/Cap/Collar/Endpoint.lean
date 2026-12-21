@@ -7,6 +7,8 @@ import Curvature.Geometry.Time.Ends
 An interval of positive length admits a one-sided window off the
 opposite endpoint. The translation by the given endpoint is an open
 embedding into the interval with its relative topology.
+
+See `st:einstein-b:cap-matching:same-side`.
 -/
 
 open Filter Set

@@ -6,6 +6,8 @@ import Curvature.Einstein.Cap.Basic
 For Proposition 27.26 use the inward coordinate covector and the
 specified common sign. No smoothness assumption on the initial
 pointwise normal is necessary.
+
+See `st:einstein-b:cap-matching:same-side`.
 -/
 
 open Filter Module Set IsManifold Manifold

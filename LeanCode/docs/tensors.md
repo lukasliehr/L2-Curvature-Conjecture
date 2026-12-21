@@ -70,3 +70,32 @@ the embedded maximal hypersurface, even at an ambient face. The compact
 estimate is available without a global finiteness hypothesis. The global
 estimate uses the cutoff sequence and the finite initial L² class of the
 second form. It passes to the limit in extended norms.
+
+## Derivatives of bundle-valued forms
+
+[Definition 8.7](../Curvature/Sequence/Bundle.lean) treats the output
+bundle using mathlib's covariant derivative and one multilinear map
+on each tangent fibre. [Regularity](../Curvature/Sequence/Bundle/Basic.lean)
+is tested on smooth local fields on all smaller open sets.
+[The component criterion](../Curvature/Sequence/Bundle/Components.lean)
+proves that this agrees with regularity in every smooth chart and
+trivialization.
+
+The [tensoriality calculation](../Curvature/Sequence/Bundle/Tensorial.lean)
+cancels the derivative of a multiplying scalar in each old slot. It
+allows [a linear lift](../Curvature/Sequence/Bundle/AtPoint.lean)
+of a vector to a constant-component field in the preferred chart.
+[The derivative](../Curvature/Sequence/Bundle/Derivative.lean)
+is independent of the lift. The value outside the open set is zero
+by convention. On intersections use `derivative_congr` for the
+equality of representatives. Iterating `jets` differentiates the
+newest slot on the next step too.
+
+[Pairings and traces](../Curvature/Sequence/Bundle/Norm.lean) sum over
+all ordered tuples of an orthonormal basis. The formula is independent
+of the basis. Use [the controlled cover](../Curvature/Sequence/ControlledCover.lean)
+with the continuous derivative of a C¹ section, and
+[the global bounds](../Curvature/Sequence/GlobalSobolev.lean) for the
+completed norms. [Weighted contractions](../Curvature/Tensor/WeightedContractions.lean)
+encode disjoint pairs and the order of the free slots by one permutation.
+The intrinsic interpretation uses [the initial data jets](../Curvature/Introduction/Size.lean).

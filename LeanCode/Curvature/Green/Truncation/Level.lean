@@ -7,6 +7,8 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
 The level estimate for an energy element only needs an almost-everywhere
 lower bound on a set. Use it both on truncated inverse values and on
 the differences of positive parts of squared section lengths.
+
+See `st:green:truncation-bounds`.
 -/
 
 open Filter MeasureTheory Set Manifold IsManifold

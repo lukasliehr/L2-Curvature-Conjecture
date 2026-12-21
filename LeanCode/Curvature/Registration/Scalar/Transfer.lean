@@ -8,6 +8,8 @@ Use the frame inverse to interpret the four transported columns as
 one ambient linear map. The equation for this map holds on all
 subsegments, for every smooth field along the line. The lapse factors
 in the time column cancel when testing on the future unit normal.
+
+See `sc:registration:scalar-existence`.
 -/
 
 open Filter Module Set IsManifold Manifold

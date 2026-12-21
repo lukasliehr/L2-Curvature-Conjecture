@@ -8,6 +8,8 @@ import Curvature.Wave.SupportBound
 Lemma 18.25. One order higher is used to form every differentiated
 equation in the energy space. The resulting constant sees only the
 requested order, the coefficient maximum and the two coercivity bounds.
+
+See `st:a3-linear-wave:support-independent`.
 -/
 
 open Filter MeasureTheory Set

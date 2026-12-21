@@ -6,6 +6,8 @@ import Curvature.Geometry.Temporal.FullLevel
 Definition 137.2. The extension that represents the normal on a
 single level may differ from the clock normal away from that level.
 Only the derivative along the inclusion enters the second form.
+
+See `st:classical-assembly:setting`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

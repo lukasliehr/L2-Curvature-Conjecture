@@ -7,6 +7,8 @@ import Curvature.Einstein.Cap.Normal.Pull
 The pullback agrees with the supplied spacetime metric on the
 given half. At the face its time row is fixed, and the spatial block
 is the Gram matrix of the prescribed spatial label vectors.
+
+See `st:einstein-b:cap-matching:same-side`.
 -/
 
 open Filter Module Set IsManifold Manifold

@@ -7,6 +7,8 @@ import Curvature.Geometry.MaximalSlab.Intrinsic
 At corresponding times the defining predicates for the two fibres
 are equal. Transport their charted spaces along that equality. This
 retains every original spatial chart, at both ends as well as inside.
+
+See `st:global-maximal:slab`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

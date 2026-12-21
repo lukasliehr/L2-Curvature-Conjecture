@@ -7,6 +7,8 @@ import Curvature.Einstein.State.Recurrence.Higher
 Lemma 27.36. The stationary iterate is allowed to have a different
 initial velocity. The first contraction compares two solved iterates
 with identical initial data. All estimates use the same low time.
+
+See `st:fd029-3:iteration-bounds`.
 -/
 
 open Filter MeasureTheory Set Module

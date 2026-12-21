@@ -6,6 +6,8 @@ import Curvature.Wave.Commuted
 In Lemma 18.25 all derivative terms are bounded by the actual maximum
 over the finite mixed jet. The leading time derivative is taken within
 the interval. Spatial derivatives use the whole Euclidean slice.
+
+See `st:a3-linear-wave:support-independent`.
 -/
 
 open Filter MeasureTheory Set

@@ -10,6 +10,8 @@ import Curvature.Geometry.TimeCut.Composition
 Lemma 32.13 with the supplied reference manifold and terminal embedding.
 Compose the geometric isometry with the reference chart. Uniqueness of
 scalar transport then identifies the two maps on a relative open set.
+
+See `st:fm034-2:cap-start`.
 -/
 
 open Filter Module Set IsManifold Manifold

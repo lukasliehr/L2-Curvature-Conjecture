@@ -7,6 +7,8 @@ import Curvature.Wave.EuclideanCone.Regular
 Use bounded point evaluation to pass through time differentiation.
 For a spatial partial use uniqueness of weak derivatives on each slice.
 Neither argument takes an uncountable intersection of full-measure sets.
+
+See `st:a3-linear-wave:euclidean`.
 -/
 
 open Filter MeasureTheory Set

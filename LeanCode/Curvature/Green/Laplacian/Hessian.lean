@@ -7,6 +7,8 @@ Compute the actual first covariant derivative of the scalar tensor
 on the preferred frame. Identifying that covector intrinsically gives
 its entries in a fixed chart near the point. Its covariant derivative
 is then the lowered derivative of the gradient, in every frame.
+
+See `st:green:conventions`.
 -/
 
 open Filter Module Set IsManifold Manifold

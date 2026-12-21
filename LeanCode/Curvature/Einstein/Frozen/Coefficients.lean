@@ -6,6 +6,8 @@ import Curvature.Einstein.Frozen.Basic
 In the scalar state the first slot is u, the second is ∂ₜu and the
 last three are its spatial gradient. The formulas give symmetry,
 positivity, and smoothness on the admissible coefficient region.
+
+See `st:einstein-a:frozen-system`.
 -/
 
 open Filter Matrix Module Set

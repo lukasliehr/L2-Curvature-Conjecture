@@ -6,6 +6,8 @@ import Curvature.Geometry.MaximalSlab.Rescale
 The second form and the clock's logarithmic differential have spatial
 norms. The curvature length uses the ambient observer form and the
 ambient covariant four-tensor restricted only in its base point.
+
+See `st:global-maximal:slab`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

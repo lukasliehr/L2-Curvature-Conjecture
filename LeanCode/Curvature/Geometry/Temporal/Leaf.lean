@@ -7,6 +7,8 @@ import Curvature.Geometry.Temporal.Fields
 Definition 137.2. A smooth defining coordinate for the level gives a
 smooth nonzero conormal. The sign of its pairing with the continuous
 clock normal determines the correct smooth normalization locally.
+
+See `st:classical-assembly:setting`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

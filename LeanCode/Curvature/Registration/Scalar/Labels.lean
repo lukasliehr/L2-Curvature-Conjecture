@@ -7,6 +7,8 @@ Local representatives on every label chart imply ambient smoothness.
 Recover the intrinsic time equation on every closed subsegment with
 the appropriate within derivative, and the full differential on the
 terminal slice.
+
+See `sc:registration:scalar-existence`.
 -/
 
 open Filter Module Set IsManifold Manifold

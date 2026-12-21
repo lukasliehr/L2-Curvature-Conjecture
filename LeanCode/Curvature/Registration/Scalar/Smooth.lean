@@ -9,6 +9,8 @@ ambient chart. The inverse of the forward chart differential changes
 the transported linear map from the product frame to the coordinate
 frame. The forward differential also computes the full derivative of
 the position in product coordinates, including at the two faces.
+
+See `sc:registration:scalar-existence`.
 -/
 
 open Filter Module Set IsManifold Manifold

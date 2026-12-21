@@ -6,6 +6,8 @@ import Curvature.Geometry.RicciCoordinates.Basic
 
 Lemma 10.49. The metric and second form have one time derivative,
 whereas for the lapse we use only continuity of spatial words.
+
+See `st:fd010-1:normal-velocity`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

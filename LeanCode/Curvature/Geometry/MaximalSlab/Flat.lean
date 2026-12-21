@@ -9,6 +9,8 @@ At an interior point use the smooth submersion theorem for the clock.
 At a face retain the first coordinate in the half-space chart and
 restrict its domain to exclude the other cap. The resulting charts
 have smooth open extensions in both directions.
+
+See `st:global-maximal:slab`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

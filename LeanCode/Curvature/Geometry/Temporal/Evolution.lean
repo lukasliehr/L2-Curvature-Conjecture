@@ -10,6 +10,8 @@ Lemmas 10.49 and 10.51 and Proposition 10.52. All times are in the
 original domain and every time derivative is taken within that domain.
 The second and fourth equations use the full ambient curvature.
 Vacuum and maximality are imposed only in the consequences that use them.
+
+See `st:fd010-1:normal-velocity`, `st:fd010-1:normal-consequences`, `st:geometry:normal-parametrization-identities`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

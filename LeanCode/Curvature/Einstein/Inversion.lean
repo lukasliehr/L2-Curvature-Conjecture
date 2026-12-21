@@ -5,6 +5,8 @@ import Curvature.Einstein.Extrema
 
 Definition 27.6. Positive definiteness of the inverse spatial
 block is an open condition in the space of symmetric matrices.
+
+See `st:einstein-a:setting`.
 -/
 
 open Filter Module Set Matrix

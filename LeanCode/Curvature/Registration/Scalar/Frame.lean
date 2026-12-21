@@ -7,6 +7,8 @@ import Curvature.Geometry.NormalLapse.Differential
 Proposition 32.4. Use the actual clock velocity and differential of
 the slice map. In every ambient chart this frame is the differential
 of any of the open product representatives, also at both time faces.
+
+See `sc:registration:scalar-existence`.
 -/
 
 open Filter Module Set IsManifold Manifold

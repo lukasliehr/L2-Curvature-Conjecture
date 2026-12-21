@@ -5,8 +5,8 @@ For an account switch, use the [local session prompt](RESUME.md) and
 The new account uses its own weekly meter. The existing checkout retains
 its local Lake cache. All work through this handoff is committed locally.
 
-The checked root includes 1,863 modules and 28,101 audited declarations. The
-ledger records 472 of 2,533 complete labels (18.63%) and three partial labels.
+The checked root includes 2,098 modules and 31,349 audited declarations. The
+ledger records 526 of 2,533 complete labels (20.77%) and one partial label.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -19,20 +19,35 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and `refs LABEL`. The report lists transitive axioms and edges between
    mapped declarations. Full dependency details are local to the build.
    Use `--incremental` during development to reuse unchanged kernel checks.
-2. Entries 1–466, 470 and 472 are verified. Next start at 467,
-   [the bundle tensor derivative](../part02.tex#L4774-L4884).
-   [Ordered forms and their evaluation](Curvature/Sequence/Bundle/Basic.lean)
-   use mathlib's multilinear maps and bundle covariant derivative.
-   Prove the cancellation of the scalar derivative in each old
-   slot of `rate`, and its independence of the local test fields.
-   Construct the new multilinear map with the covariant direction
-   first. Prove smoothness, the chart formula and invariance of
-   all pairings under orthonormal changes of basis. For 468 combine
-   [distance exhaustion](Curvature/Sequence/DistanceCutoffs/Exhaustion.lean),
-   [normalized patches](Curvature/Sequence/DistanceCutoffs/Charts.lean)
-   and the [smooth envelope](Curvature/Sequence/DistanceCutoffs/Envelope.lean)
-   with a partition while retaining both pointwise error bounds.
-   The remaining partial entry is 566.
+2. Entries 1–524 are verified, along with 554 and 971. Entry 566 remains
+   partial. Next start at 525,
+   [the exterior cutoff estimate](../part20.tex#L102-L167).
+   Reuse [the radial cutoff and dilation](Curvature/Weighted/FilledMetric.lean).
+   The derivative bounds use the ordered Cartesian norms, with both orders
+   of mixed Hessian terms. Handle both orders one and two and the exact
+   factor of the sum of weighted norms. Use [the ordered arrays](Curvature/Weighted/Ordered.lean)
+   and [norm comparison](Curvature/Weighted/Conventions.lean).
+   The cutoff estimates enter the [small fill](../part20.tex#L169-L251).
+
+   [Small graphs](Curvature/Registration/SmallGraph/Theorem.lean) now
+   derives the oriented cap isometry from equality of the two fundamental
+   forms. [The conclusion](Curvature/Registration/SmallGraph/Assembly.lean)
+   includes the exact terminal domain, the graph estimates at both faces
+   and transport of the core. For the half-space atlas, both cutoffs
+   and the sign of the physical normal, see the
+   [proof notes](docs/registration.md#the-small-graph-problem).
+
+   The [bundle connection](Curvature/Sequence/Bundle.lean) includes all
+   ordered derivative slots. See the [tensor notes](docs/tensors.md#derivatives-of-bundle-valued-forms).
+   [Weighted inversion](Curvature/Weighted/Euclidean.lean),
+   [anchored coordinates](Curvature/Weighted/Anchored.lean) and
+   [the exterior order theorem](Curvature/Harmonic/Exterior/Orders.lean)
+   are covered in the [weighted notes](docs/weighted.md#exterior-equations-and-coordinate-changes).
+   [The integrated graph estimate](Curvature/Einstein/FluxEstimate.lean)
+   and [maximal tangency](Curvature/Graph/MaximalTangency.lean) are also complete.
+   For entry 566 the remaining tasks are Borel leaf integrals and
+   the geometric norm identities. Reuse [the initial sizes](Curvature/Introduction/Size.lean)
+   and [isometric pullbacks](Curvature/Geometry/IsometricPullbacks.lean).
 
    The [registration field](Curvature/Registration/Scalar.lean)
    and [continuation through the lower cap](Curvature/Registration/Crossing.lean)

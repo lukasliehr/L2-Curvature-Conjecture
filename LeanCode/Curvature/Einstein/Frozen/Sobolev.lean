@@ -10,6 +10,8 @@ even for merely measurable coefficients. The row identity holds on
 representatives and hence in L². The mixed-derivative hypothesis is
 agreement of the two L² classes. No integrability of the undifferentiated
 u is needed for the action of the lower-order block.
+
+See `st:einstein-a:frozen-system`.
 -/
 
 open Filter Matrix Module Set MeasureTheory

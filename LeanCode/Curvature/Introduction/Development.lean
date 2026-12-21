@@ -7,6 +7,8 @@ import Curvature.Geometry.NormalProduct
 Definition 137.3 and Lemma 137.8. Smoothness is smoothness of the
 clock. The product already in the development is then a smooth normal
 product with a smooth inverse, including on the time faces.
+
+See `st:main:development`, `st:main:normal-product`.
 -/
 
 open Filter MeasureTheory Set IsManifold Manifold

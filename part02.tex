@@ -4952,39 +4952,39 @@ Remark~\ref{st:sequence:background}(B3),(B13),(B14)
 \mathlib{ContDiff.sqrt} (positive square roots).}
 \begin{proof}
 \emph{1. A compact distance cutoff.}
-Apply Proposition~\ref{st:geometry:riemannian-distance} to
-each connected component $C$ with the restriction of the
-smooth Riemannian metric $g$. The components are open and
-$d_g$ induces their restricted topology. Index a countable
-basis of $M$ and assign each component the index $e(C)$ of
-the first nonempty basis element contained in it. Openness gives
-such an element, and disjointness makes $e$ injective.
-Choose $o_C\in C$ for every component $C$. The empty manifold
-has no components, and the empty family of choices is allowed.
+Use the length distance of
+Proposition~\ref{st:geometry:riemannian-distance}, setting
+$d_g(x,y)=+\infty$ between different components.
+Choose an increasing sequence of compact sets $K_n$,
+$n\ge0$, with union $M$.
+Indeed the manifold has a countable basis, and local compactness
+gives each point a basic neighbourhood with compact closure.
+Take the unions of the closures of all such basis elements
+with index at most $n$. Empty unions are allowed.
 
-For $R>0$ and $x\in C$, define
+For $R>0$ put $K_*=K_{\lfloor R\rfloor}$ and define
 \[
- w_R(x)=
- \begin{cases}
- \min\{1,\max\{0,2-d_g(o_C,x)/R\}\},& e(C)<R,\\
- 0,&e(C)\ge R .
- \end{cases}
+ d_R(x)=\min\left\{R,\inf_{y\in K_*}d_g(x,y)\right\},
+ \qquad w_R(x)=1-d_R(x)/R,
 \]
-The distance proposition gives the $1$-Lipschitz bound for
-$d_g(o_C,\cdot)$ on $C$. Truncation to $[0,1]$ is $1$-Lipschitz since
-increasing either input to $\max\{0,\cdot\}$ or
-$\min\{1,\cdot\}$ increases its output by at most the same
-amount. Thus $w_R$ has Lipschitz constant at most $1/R$
-on every component. As components are open and the distance
-induces their topology, $w_R$ is continuous on $M$.
-Only finitely many components have $e(C)<R$. For each of
-them the closed ball of radius $2R$ about $o_C$ is compact by
-Proposition~\ref{st:geometry:riemannian-distance}, using
-completeness of $C$. Each such ball is compact in $M$ by
-continuity of the inclusion of $C$. Their finite union is
-compact, hence closed in the Hausdorff space $M$, and contains
-the nonzero set of $w_R$. It therefore contains its support. For fixed
-$x\in C$, $R>\max\{e(C),d_g(o_C,x)\}$ gives $w_R(x)=1$.
+with $\inf\varnothing=+\infty$.
+On a component meeting $K_*$, the triangle inequality gives
+the $1$-Lipschitz bound for the distance to $K_*$.
+Truncation preserves this bound. On every other component
+$d_R=R$. Thus $0\le w_R\le1$ and $w_R$ is $1/R$-Lipschitz
+on each component. It is continuous on $M$ since components
+are open and their distances induce their topologies.
+
+Cover $K_*$ by finitely many open unit balls. If $w_R(x)>0$,
+some $y\in K_*$ satisfies $d_g(x,y)<R$. The triangle inequality
+puts $x$ within distance $R+1$ of one of the chosen centres.
+Each closed ball with this radius is compact in its component
+by completeness and the distance proposition. Its image under
+inclusion into $M$ is compact as well. Their finite union is
+closed in the Hausdorff manifold and contains the nonzero set
+of $w_R$, hence contains its support. Finally every fixed $x$
+belongs to $K_n$ for some $n$. For every $R\ge n$ with $R>0$,
+$x\in K_*$ and $w_R(x)=1$.
 
 Fix $R>0$. Put $\chi=w_R$, $L=1/R$ and $K=\operatorname{supp}\chi$.
 If $K$ is empty take $\chi_R=0$. Otherwise proceed as follows.
@@ -4997,12 +4997,12 @@ space. Its diagonal weights are all one.
 Compose a chart with the linear isomorphism taking the coordinate
 vectors of this basis to the standard basis. The new tangent
 coordinate basis is orthonormal at $x$.
-Shrink the chart image to a Euclidean ball with closure in the original coordinate range and with all metric
-entries within $1/(10n)$ of their values at $x$ there.
-For a vector $v$ the absolute error in $g(v,v)$ is at most
-$(\sum_a|v^a|)^2/(10n)\le |v|^2/10$ by (B3), so in each chart
+Shrink the chart image to a Euclidean ball with closure in
+the original coordinate range. By continuity we can require
+the operator norm of the difference from the identity to be
+less than $1/2$ throughout the ball. In particular
 \[
- \tfrac9{10}|v|^2\le g(v,v)\le\tfrac{10}9|v|^2 .
+ \tfrac12|v|^2\le g(v,v)\le 2|v|^2 .
 \]
 Take a finite subcover $(\Omega_\alpha,x_\alpha)$ of $K$ with
 ball images $V_\alpha$. A segment between points of $V_\alpha$
@@ -5010,25 +5010,25 @@ stays in the convex ball. Its inverse chart image is a smooth
 path in one component, admissible with one piece for the distance of
 Proposition~\ref{st:geometry:riemannian-distance}.
 For endpoints $u,v$ the speed on $(0,1)$ is at most
-$\sqrt{10/9}\,|v-u|$ by the upper metric bound, so the length and
-hence $d_g$ are at most $\sqrt{10/9}\,|v-u|$. Thus
+$\sqrt{2}\,|v-u|$ by the upper metric bound, so the length and
+hence $d_g$ are at most $\sqrt{2}\,|v-u|$. Thus
 $f_\alpha=\chi\circ x_\alpha^{-1}$
-is $\sqrt{10/9}\,L$-Lipschitz. In particular it is continuous.
+is $\sqrt{2}\,L$-Lipschitz. In particular it is continuous.
 Apply Lemma~\ref{st:fm006-1:finite-partition} to $K$ with
 these chart domains on the given Hausdorff second-countable
 smooth manifold. Index the cutoffs $\psi_\alpha$ by the returned
 finite list and repeat the corresponding charts whenever necessary.
 Their sum is one near $K$ and is at most one everywhere.
-Omit zero weights. Their remaining supports have compact union
+The supports of these weights have compact union
 $K'=\bigcup_\alpha\operatorname{supp}\psi_\alpha$. Put
 $D=\sum_\alpha\sup_M|d\psi_\alpha|_g$, taking real values.
-Each supremum is finite because the differential vanishes
-off the compact support of $\psi_\alpha$ and its continuous
-norm attains a maximum on that nonempty support by (B14).
+Each supremum is finite. For a zero weight it is zero.
+Otherwise the differential vanishes off the compact support
+and its continuous norm attains a maximum there by (B14).
 
 \emph{3. Decreasing smooth upper bounds in each chart.}
-Put $H=\sqrt{10/9}\,L$, $\delta=L/[2(1+D)]$,
-$r=\delta/(1+3H)$. In each retained chart write $f=f_\alpha$,
+Put $H=\sqrt{2}\,L$, $\delta=L/[2(1+D)]$,
+$r=\delta/(3H)$. In each chart write $f=f_\alpha$,
 $V=V_\alpha$, $K_\alpha=x_\alpha(\operatorname{supp}\psi_\alpha)$.
 Restrict the chart to its compact support set and apply (B14)
 to this continuous restriction. Cover the image by open balls
@@ -5069,8 +5069,8 @@ $(1-\lambda)DU_{i-1}+\lambda DT_i$ and $DU_0=0$.
 
 Set $u_\alpha=U_N\circ x_\alpha$, valued in $[0,1]$ on the
 chart. A $g$-unit vector has coordinate length at most
-$\sqrt{10/9}$. Therefore
-$|du_\alpha|_g\le\sqrt{10/9}\,H=10L/9$ by evaluation on
+$\sqrt{2}$. Therefore
+$|du_\alpha|_g\le\sqrt{2}\,H=2L$ by evaluation on
 the unit vector dual to this covector when nonzero, and
 trivially at zero.
 
@@ -5087,7 +5087,7 @@ $\chi\sum_\alpha d\psi_\alpha=0$. Thus
  |d\chi_R|_g\le
  \sum_\alpha\psi_\alpha|du_\alpha|_g+
  \sum_\alpha |u_\alpha-\chi|\,|d\psi_\alpha|_g
- \le 10L/9+2\delta D .
+ \le 2L+2\delta D .
 \]
 Here the local error estimate applies wherever a weight or
 its derivative is nonzero. Since $2\delta(1+D)=L=1/R$,

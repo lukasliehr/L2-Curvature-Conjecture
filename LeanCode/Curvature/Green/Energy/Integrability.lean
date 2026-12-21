@@ -8,6 +8,8 @@ frame as the energy differential. Its length is the metric dual
 length even when the frame has no pointwise continuity. The two
 Hölder bounds hold for every energy element, hence also for the
 errors of any approximating sequence of tests.
+
+See `st:green:conventions`.
 -/
 
 open Filter MeasureTheory Module Set Manifold IsManifold Bundle

@@ -7,6 +7,8 @@ Every positive-order spatial derivative of a coefficient contains a
 state factor. At least one derivative is absorbed by the identity for
 the metric gradient. Two further applications of the Leibniz rule give
 the quadratic source bound with at least two state factors.
+
+See `st:fd029-1:normalized-energy`.
 -/
 
 open Filter MeasureTheory Set Module

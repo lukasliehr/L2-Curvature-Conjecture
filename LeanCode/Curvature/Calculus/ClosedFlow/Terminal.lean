@@ -6,6 +6,8 @@ import Curvature.Calculus.ClosedFlow.Continuation
 Use the augmented system with constant parameter and prescribe data at
 the upper end. A bound on every closed solution segment suffices for
 continuation, with a different compact ball allowed at each parameter.
+
+See `st:fm094-1:closed-flow`.
 -/
 
 open Filter Set Metric

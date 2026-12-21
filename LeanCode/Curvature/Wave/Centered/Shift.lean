@@ -6,6 +6,8 @@ import Curvature.Wave.Centered.Basic
 All bounds include the order-zero term. Local constancy in the
 spatial exterior gives vanishing of every positive-order mixed
 derivative there, even at a time face.
+
+See `st:einstein-b:local-linear`.
 -/
 
 open Filter MeasureTheory Set

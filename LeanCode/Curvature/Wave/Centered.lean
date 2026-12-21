@@ -7,6 +7,8 @@ In Lemma 27.20 first solve backwards to compute the datum at time
 −T. Solve forward from this datum for time 2T. Uniqueness on the
 first half restores the prescribed data at time zero. This uses a
 single smooth solution across zero.
+
+See `st:einstein-b:local-linear`.
 -/
 
 open Filter MeasureTheory Set

@@ -6,6 +6,8 @@ import Curvature.Einstein.State.Time
 Definition 27.33 and Lemma 27.34. Real time derivatives of a spatial jet
 agree with evaluation of the same derivative of its Hilbert lift.
 This includes the two endpoints and the zeroth order.
+
+See `st:fd029-3:state`.
 -/
 
 open Filter MeasureTheory Set Module

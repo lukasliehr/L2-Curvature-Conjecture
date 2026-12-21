@@ -7,6 +7,8 @@ import Curvature.Registration.Gauge.Buffer
 A single inverse is chosen for every harmonic chart on an open set
 containing the compact cap. The inverse first jet is the identity there,
 and its second jet is the negative of that of the corresponding chart.
+
+See `st:registration:gauge-uniqueness`.
 -/
 
 open Filter Module Set Metric

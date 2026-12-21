@@ -8,6 +8,8 @@ For a fixed compact smooth covector the two integrals depend
 continuously on the energy element by the L² inner product and
 the dual L⁶ pairing. The equality on compact smooth functions
 therefore gives the identity on the whole Hilbert space.
+
+See `st:green:conventions`.
 -/
 
 open Filter MeasureTheory Module Set Manifold IsManifold Bundle

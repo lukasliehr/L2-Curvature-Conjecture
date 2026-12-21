@@ -6,6 +6,8 @@ import Curvature.Wave.DerivativeLimit
 The cutoff error has a bound C/N. After differencing fields the
 bound is a sum of two such terms. These estimates are uniform on the
 given set and require no bounds on the chosen extensions off it.
+
+See `st:a3-linear-wave:euclidean`.
 -/
 
 open Filter MeasureTheory Set

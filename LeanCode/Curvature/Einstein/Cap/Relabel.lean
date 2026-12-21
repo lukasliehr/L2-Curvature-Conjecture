@@ -7,6 +7,8 @@ In Proposition 27.26 the two open leaves can have different carriers.
 Pull back the second parametrization along the specified diffeomorphism.
 Both fundamental forms transform tensorially, including the derivative
 of the unit normal computed in the ambient charts.
+
+See `st:einstein-b:cap-matching:same-side`.
 -/
 
 open Filter Module Set IsManifold Manifold TopologicalSpace

@@ -7,6 +7,8 @@ import Curvature.LinearAlgebra.OrderedSpectrum
 Definition 27.6. Distances between coefficients are in the Euclidean
 operator norm. The embedding into the space of all matrix entries will
 be used separately for square-sum estimates.
+
+See `st:einstein-a:setting`.
 -/
 
 open Filter Matrix Module Set

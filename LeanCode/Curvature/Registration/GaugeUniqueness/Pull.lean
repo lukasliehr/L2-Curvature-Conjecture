@@ -8,6 +8,8 @@ Use the pullback by the inverse chart on the open target. At the cap
 the inverse differential is the identity. Differentiating the pullback
 therefore relates the first jet of the new metric to the first jet of
 the original metric and the second jet of the inverse chart.
+
+See `st:registration:gauge-uniqueness`.
 -/
 
 open Filter Module Set Metric

@@ -9,6 +9,8 @@ import Curvature.Wave.Regularized.Coefficients
 The energy at order s is kept with its original data and constant.
 For differences the unprojected equation has zero initial value,
 so only the norm of the difference of the two residuals remains.
+
+See `st:a3-linear-wave:euclidean`.
 -/
 
 open Filter MeasureTheory Set

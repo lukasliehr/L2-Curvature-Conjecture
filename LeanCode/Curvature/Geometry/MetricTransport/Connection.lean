@@ -7,6 +7,8 @@ import Curvature.Geometry.Bochner.Scalar
 
 The open set on which two fields are related may be shrunk independently
 at each point. Only their differentiability at the point is needed.
+
+See `st:fd029-1:transport`.
 -/
 
 open Filter Module Set Manifold Bundle

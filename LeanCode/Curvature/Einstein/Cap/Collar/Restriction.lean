@@ -6,6 +6,8 @@ import Curvature.Einstein.Cap.Collar.Basic
 The relative preimage of an open set under the given collar lifts
 to an open set in the full product. The tube lemma then gives one
 width valid for all labels of the compact set.
+
+See `st:einstein-b:cap-matching:same-side`.
 -/
 
 open Filter Module Set IsManifold Manifold

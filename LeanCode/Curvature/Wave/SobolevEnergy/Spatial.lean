@@ -6,6 +6,8 @@ import Curvature.Wave.CompactPartial
 
 Only the derivative in the chosen coordinate direction is used for
 the coefficient. Use real compact smooth approximants for density.
+
+See `st:wave:sobolev-energy`.
 -/
 
 open Filter MeasureTheory Set

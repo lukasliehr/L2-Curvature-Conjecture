@@ -8,6 +8,8 @@ The coordinate bilinear form agrees with the negative ambient
 covariant derivative paired against a tangent vector. Pulling it
 back by an arbitrary smooth level parametrization gives the
 hypersurface second form with the prescribed normal.
+
+See `st:registration:reference-setting`.
 -/
 
 open Filter Module Set IsManifold Manifold

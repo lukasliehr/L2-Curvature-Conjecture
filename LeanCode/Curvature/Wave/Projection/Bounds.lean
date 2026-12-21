@@ -5,6 +5,8 @@ import Curvature.Wave.Projection.Frequency
 
 The norm and the inner product use the stored weighted Fourier class.
 All order changes in the estimates are the canonical inclusions.
+
+See `st:wave:projection`.
 -/
 
 open Filter MeasureTheory

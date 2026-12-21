@@ -6,6 +6,8 @@ import Curvature.Geometry.HalfSpaceInverse
 
 Both weak inequalities follow from the half-space monotonicity
 lemma. This identifies the open side as well as the closed side.
+
+See `st:einstein-b:cap-matching:same-side`.
 -/
 
 open Filter Module Set

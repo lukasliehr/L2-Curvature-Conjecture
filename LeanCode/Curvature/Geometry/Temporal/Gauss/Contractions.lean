@@ -8,6 +8,8 @@ import Curvature.Hypersurface.SignedTraces
 The mean is the trace of the raised second form. Raising its first slot
 commutes with the spatial chart differential, so the quadratic term is
 the contraction on the tangent space of the label manifold.
+
+See `st:fd010-1:normal-consequences`.
 -/
 
 open Filter Module Set IsManifold Manifold

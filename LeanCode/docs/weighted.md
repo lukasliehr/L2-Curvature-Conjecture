@@ -98,3 +98,41 @@ in `Curvature.Extension.Ball`. `coordinate_le_iteratedFDeriv` uses unit
 coordinate vectors. `iteratedFDeriv_le_coordinate` bounds the operator
 norm by $3^m$ times the square root of the multi-index square sum. The
 constant is independent of the target dimension.
+
+## Exterior equations and coordinate changes
+
+[The ordered norm](../Curvature/Weighted/EllipticNorms.lean) counts
+mixed partials with their multiplicities. [The Euclidean inverse](../Curvature/Weighted/Euclidean.lean)
+is a single real linear isomorphism on equivalence classes. Its
+ordered estimates give the constants √3 and 7. Use the representative
+identities when passing to [weak geometric operators](../Curvature/Weighted/GeometricOps.lean).
+
+[The anchored correction](../Curvature/Weighted/Anchored.lean) solves
+for gradients in the multi-index norm. With the divergence index fixed,
+the three differentiated indices give three distinct multi-indices
+of order two. This yields the sharper operator bound 7√3 while keeping
+the numerical majorant 18. [Local regularity](../Curvature/Weighted/Anchored/Regularity.lean)
+uses the local Hessian estimate on the differentiated flux. After
+recovering a smooth curl-free representative, take its potential
+with value zero at the origin.
+
+[ExteriorChart](../Curvature/Harmonic/Exterior/Basic.lean) records a
+coordinate diffeomorphism onto the full exterior and both the
+harmonic and ellipticity conditions. The
+[order theorem](../Curvature/Harmonic/Exterior/Orders.lean) uses the
+midpoint of the two radii to measure the weighted input. At orders
+zero and one the numerical factor is √2. At order q at least two,
+the extra assumption is finiteness of the single intrinsic size at
+q−1. [The radius](../Curvature/Harmonic/Exterior/Orders/Uniform.lean)
+is chosen before this size is supplied to the bound.
+[Scalar control](../Curvature/Harmonic/Exterior/Induction.lean) on
+the exterior is joined to [classical arrays on the annulus](../Curvature/Harmonic/Exterior/Annulus.lean)
+without changing the original coordinate map.
+
+[The pointwise change of tensor components](../Curvature/Weighted/TensorChange/Image.lean)
+uses the Frobenius norm of the Jacobian of the displacement. Its two
+derivative arrays give the second and third derivatives in Lemma 133.2.
+[The weighted transfer](../Curvature/Weighted/TensorTransfer.lean)
+uses the pullback identities to prove smoothness of both image fields
+and carries the two different weights to the image. The quadratic
+bounds on the resulting metric are 8/25 and 8/3.

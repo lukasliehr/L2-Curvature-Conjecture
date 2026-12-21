@@ -7,6 +7,8 @@ import Curvature.Geometry.TimeCut.Composition
 Use ambient extensions only to compute derivatives. The source of a
 lift is relatively open in the original manifold. Composition of the
 given chart transitions gives the extension property in arbitrary charts.
+
+See `st:einstein-b:cap-matching:same-side`.
 -/
 
 open Filter Module Set Metric IsManifold Manifold

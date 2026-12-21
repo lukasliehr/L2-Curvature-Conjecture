@@ -6,6 +6,8 @@ import Curvature.Geometry.Atlas
 Compact support in the relative topology gives a closed support
 inside the open set. Both the terminal and reference cutoffs in
 Definition 32.5 and Green's tests in Definition 13.1 use this fact.
+
+See `st:registration:reference-setting`, `st:green:conventions`.
 -/
 
 open Filter Set Manifold

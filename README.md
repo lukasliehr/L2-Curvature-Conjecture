@@ -46,6 +46,16 @@ use a single forward evolution from the left endpoint.
 [Proposition 27.26](part05.tex#L8799-L8993) gives a
 [matching isometry](LeanCode/Curvature/Einstein/Cap.lean) on a neighbourhood
 of a compact cap.
+[Proposition 32.10](part06.tex#L9064-L9332) proves
+[continuation of registered graphs](LeanCode/Curvature/Registration/Crossing.lean)
+with the prescribed radius and a neighbourhood of the lifted rim.
+[The proof of maximal tangency](part06.tex#L834-L991) uses a
+[local minimum of the barrier comparison](LeanCode/Curvature/Graph/MaximalTangency.lean).
+[Proposition 17.68](part03.tex#L10577-L10805) gives the
+[exterior order estimates](LeanCode/Curvature/Harmonic/Exterior/Orders.lean)
+in a fixed harmonic chart. The
+[anchored correction](part20.tex#L253-L392) uses local regularity
+of the [differentiated flux](LeanCode/Curvature/Weighted/Anchored/Regularity.lean).
 [Theorem 42.12](part08.tex#L1173-L1409) is formalized in
 [Classical.lean](LeanCode/Curvature/Extension/Classical.lean).
 Its prerequisites now use a [telescoping multiplier estimate](part05.tex#L6211-L6224),

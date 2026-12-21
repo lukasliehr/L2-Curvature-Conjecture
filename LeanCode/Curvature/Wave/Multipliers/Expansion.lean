@@ -8,6 +8,8 @@ import Curvature.Sobolev.LocalTools
 Use `Mixed.product_open` on the real Schwartz core. Every summand is
 continuous from Hᵐ to L², so closure of weak derivatives gives the
 formula for arbitrary classes. All L² terms use physical Lebesgue measure.
+
+See `st:a3-linear-wave:multipliers`.
 -/
 
 open Filter MeasureTheory Set

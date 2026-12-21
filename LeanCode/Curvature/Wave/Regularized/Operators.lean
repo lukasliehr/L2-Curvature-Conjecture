@@ -8,6 +8,8 @@ Use the projection as a bounded map from order m to order m+1.
 An inclusion back down recovers the original projection. The generator
 therefore acts on the entire space and restricts to the same operator
 under every order inclusion.
+
+See `st:a3-linear-wave:euclidean`.
 -/
 
 open Filter MeasureTheory Set

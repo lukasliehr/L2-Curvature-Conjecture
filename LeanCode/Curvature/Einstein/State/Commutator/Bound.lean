@@ -7,6 +7,8 @@ The constants of each estimate are fixed before choosing the slice.
 Bounds compose by addition, finite summation, and application of a
 linear map or of a varying operator. This keeps track of the single
 possible Y factor at the lowest order.
+
+See `st:fd029-1:normalized-energy`.
 -/
 
 open Filter MeasureTheory Set Module

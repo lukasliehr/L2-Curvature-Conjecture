@@ -7,6 +7,8 @@ import Curvature.Registration.Reference
 For Definition 32.5 a function defined on each open domain may first
 be assigned arbitrary values outside it. Extension by zero supplies
 the global cutoffs used for the construction of the field.
+
+See `st:registration:reference-setting`.
 -/
 
 open Filter Set Manifold

@@ -8,6 +8,8 @@ Definition 8.7. Smoothness is tested by evaluation on local vector
 fields, and the empty tuple identifies order zero with the bundle.
 The input connection is mathlib's covariant derivative. A new
 covariant direction is placed before all the old ones.
+
+See `st:sequence:bundle-setting`.
 -/
 
 open Filter Module Set IsManifold Bundle FiberBundle

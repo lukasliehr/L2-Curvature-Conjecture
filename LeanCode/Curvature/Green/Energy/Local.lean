@@ -7,6 +7,8 @@ import Curvature.Green.Energy.Basic
 The manifold energy graph already yields the weak tests in every
 chart. Localizing to an arbitrary open set retains these tests and
 supplies local square integrability of both representatives.
+
+See `st:green:conventions`.
 -/
 
 open Filter MeasureTheory Module Set Manifold IsManifold

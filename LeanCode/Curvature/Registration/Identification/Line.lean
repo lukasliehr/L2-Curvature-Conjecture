@@ -10,6 +10,8 @@ dependence of this image along the normal line gives continuity of the
 normal derivative, since it is the real-time derivative divided by
 the positive lapse. The cutoff identity can thus be passed to either
 end without any endpoint tilt assumption.
+
+See `st:registration:identification`.
 -/
 
 open Filter Module Set IsManifold Manifold

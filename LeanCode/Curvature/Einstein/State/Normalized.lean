@@ -10,6 +10,8 @@ import Curvature.Einstein.State.Recurrence
 Lemma 27.31. The coefficient on the initial norm is the exact square
 root of the ellipticity ratio. At order two the state driving the
 coefficients is the only one with an a priori low-norm bound.
+
+See `st:fd029-1:normalized-energy`.
 -/
 
 open Filter MeasureTheory Set Module

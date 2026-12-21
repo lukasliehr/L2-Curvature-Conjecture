@@ -7,6 +7,8 @@ Their first differential is the identity on the whole open middle
 slice of each solve. Differentiating on that slice handles every
 spatial slot, including over the spatial rim of the compact cap.
 The time-time entry follows from the scalar wave equation.
+
+See `st:registration:gauge-uniqueness`.
 -/
 
 open Filter Module Set Metric

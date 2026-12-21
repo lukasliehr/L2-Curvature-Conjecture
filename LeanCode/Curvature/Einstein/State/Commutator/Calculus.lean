@@ -7,6 +7,8 @@ Peeling off one coordinate of a derivative of a coefficient leaves
 a derivative of the coefficient function evaluated at G, applied to
 a row of V. The multi-index bounds will count the latter as a state
 factor with no derivative.
+
+See `st:fd029-1:normalized-energy`.
 -/
 
 open Filter MeasureTheory Set Module

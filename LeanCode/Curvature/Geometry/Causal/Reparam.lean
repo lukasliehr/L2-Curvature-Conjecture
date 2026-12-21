@@ -5,6 +5,8 @@ import Curvature.Geometry.Causal.Basic
 
 Both derivative formulas hold on the entire closed piece, including the
 endpoints. A reversal changes the sign of the velocity and the normal.
+
+See `st:classical-assembly:setting`.
 -/
 
 open Filter Set Manifold

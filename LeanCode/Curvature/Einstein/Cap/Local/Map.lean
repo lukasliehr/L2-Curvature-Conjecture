@@ -7,6 +7,8 @@ import Curvature.Einstein.Cap.Local.Chart
 The two normal-coordinate maps and the comparison chart are smooth in
 the full model. The geometric metric identity is used only on the part
 where the signed time is nonpositive.
+
+See `st:einstein-b:cap-matching:same-side`.
 -/
 
 open Filter Module Set Metric IsManifold Manifold

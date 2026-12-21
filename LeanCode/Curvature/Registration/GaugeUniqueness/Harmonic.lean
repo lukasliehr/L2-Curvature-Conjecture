@@ -7,6 +7,8 @@ import Curvature.Registration.Gauge.Buffer.Domain
 Only the time input of the linear existence result is translated. If the
 clock is harmonic, replace the time output by the exact translated clock
 before choosing an inverse neighbourhood.
+
+See `st:registration:gauge-uniqueness`.
 -/
 
 open Filter Module Set Metric

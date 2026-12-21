@@ -9,6 +9,8 @@ import Curvature.Wave.SmoothEvolution
 Lemmas 18.25 and 18.26 use the same coefficient tuple and projection at
 all orders. The lowering map preserves the physical function. The outer
 projection acts on the entire spatial expression including the term B.
+
+See `st:a3-linear-wave:support-independent`, `st:a3-linear-wave:euclidean`.
 -/
 
 open Filter MeasureTheory Set

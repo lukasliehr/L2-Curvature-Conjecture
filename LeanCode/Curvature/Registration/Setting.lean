@@ -9,6 +9,8 @@ The cutoff radius and constant of comparison may be chosen after the
 four input conditions. For each such choice there is a unique position
 and linear map. The linear map agrees with the differential at the
 terminal leaf. Elsewhere the identification uses a segment of isometry.
+
+See `st:registration:reference-setting`, `st:registration:identification`.
 -/
 
 open Filter Module Set IsManifold Manifold

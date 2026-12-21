@@ -7,6 +7,8 @@ import Curvature.LinearAlgebra.Inertia
 In a frame adapted to the unit clock normal the time component is the
 lapse times the clock differential. The negative index is computed in
 any basis, including bases of charts at either face.
+
+See `st:registration:slab`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

@@ -9,6 +9,8 @@ Use an isometry at a single tangent space to normalize each chart.
 Continuity in the operator norm gives quadratic bounds on a ball.
 The upper bound controls straight segments, while the lower bound
 controls the derivative of the chart on each tangent vector.
+
+See `st:sequence:distance-cutoffs`.
 -/
 
 open Filter Module Set Metric Manifold IsManifold

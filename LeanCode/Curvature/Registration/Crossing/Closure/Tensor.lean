@@ -6,6 +6,8 @@ import Curvature.Registration.Crossing.Closure.Basic
 At a limit point of the branch the pullback equality forces injectivity,
 hence invertibility since the dimensions agree. The reference metric and
 normal need only be continuous on the compact target set.
+
+See `sc:registration:crossing-cap`.
 -/
 
 open Filter Module Set IsManifold Manifold

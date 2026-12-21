@@ -7,6 +7,8 @@ A countable adapted cover and its disjoint Borel refinement give the
 identity on the interior. Restoring any included endpoints only changes
 the outer integrand at finitely many times. The statements include the
 empty manifold and arbitrary empty levels.
+
+See `st:coarea:temporal-density`.
 -/
 
 open Filter MeasureTheory Set Module Manifold TopologicalSpace

@@ -8,6 +8,8 @@ A continuous section is used only on its displayed domain. Local
 injectivity is required only on its image. The affine parametrization
 of the segment works in both orientations, including a zero-length
 segment.
+
+See `st:fd034-2:ball-flow`, `st:registration:graph-domain`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

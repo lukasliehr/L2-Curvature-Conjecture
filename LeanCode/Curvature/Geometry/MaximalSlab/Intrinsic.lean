@@ -7,6 +7,8 @@ import Curvature.Harmonic.RicciScaling
 The scaled distance is used as an extended distance, also between
 distinct components. Completeness, trace and volume radius therefore
 need no connectedness or finiteness assumption.
+
+See `st:global-maximal:slab`.
 -/
 
 open Filter MeasureTheory Module Set Manifold

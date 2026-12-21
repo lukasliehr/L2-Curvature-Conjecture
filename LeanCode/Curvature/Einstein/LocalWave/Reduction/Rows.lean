@@ -6,6 +6,8 @@ import Curvature.Einstein.LocalWave.Reduction.Correction
 Use the positive spatial block only to cancel the matrix in the three
 gradient rows. The resulting mixed derivative equality combines the
 two time-space terms of the contraction in the velocity row.
+
+See `st:einstein-b:local-linear`.
 -/
 
 open Filter Set Metric

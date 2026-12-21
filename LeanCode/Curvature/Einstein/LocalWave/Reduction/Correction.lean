@@ -8,6 +8,8 @@ import Curvature.Einstein.Frozen.Rows
 The frozen source inserts the negative of its argument in the velocity
 row. Subtracting that source from the lower matrix therefore adds the
 contracted Christoffel term on the left of the velocity equation.
+
+See `st:einstein-b:local-linear`.
 -/
 
 open Filter Set Metric

@@ -6,6 +6,8 @@ import Curvature.Geometry.Temporal.Endpoints.Coefficients
 At a face, only one representative of the ambient metric is needed to
 compare the curvature term on a relative neighbourhood of the point.
 No field equation is used on the other side.
+
+See `st:fd010-1:normal-velocity`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

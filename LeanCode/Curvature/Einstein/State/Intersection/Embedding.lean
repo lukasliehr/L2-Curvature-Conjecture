@@ -9,6 +9,8 @@ The real physical realization is the same at orders one and two.
 Use the homogeneous Sobolev inequality at order one and the continuous
 representative at order two. Matching the two almost-everywhere
 representatives gives a map into the sum-norm intersection.
+
+See `st:a15-wave:iteration`.
 -/
 
 open Filter MeasureTheory Set Module

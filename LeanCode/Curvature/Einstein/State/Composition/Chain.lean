@@ -8,6 +8,8 @@ Peel off one spatial derivative by the chain rule. In the remaining
 multi-index product expansion, the coefficient factor has strictly
 lower spatial order and the metric factor is another spatial jet.
 The induction is uniform over the coefficient target.
+
+See `st:fd029-3:jet-products`.
 -/
 
 open Filter MeasureTheory Module Set

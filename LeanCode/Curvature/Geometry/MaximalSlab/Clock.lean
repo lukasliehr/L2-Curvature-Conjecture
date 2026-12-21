@@ -6,6 +6,8 @@ import Curvature.Geometry.MaximalSlab.Geometry
 Use `(t-c)/r` with arbitrary centre and positive factor. This covers
 translation to a forward time and the rescaling centred on a leaf.
 The adjusted clock gradient is multiplied by `r`; the lapse is unchanged.
+
+See `st:global-maximal:slab`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

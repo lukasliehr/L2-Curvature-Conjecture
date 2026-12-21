@@ -5,6 +5,8 @@ import Curvature.Registration.Crossing.Metrics.Basic
 
 The reference map is only locally invertible. Smoothness and invertibility
 of its differential suffice for the pullback and the Ricci identity.
+
+See `sc:registration:crossing-cap`.
 -/
 
 open Filter Module Set Metric IsManifold Manifold

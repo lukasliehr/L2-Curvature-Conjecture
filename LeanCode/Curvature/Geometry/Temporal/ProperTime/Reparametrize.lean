@@ -7,6 +7,8 @@ import Curvature.Geometry.Temporal.ProperTime.Integral
 The within-derivative of a scalar parameter change multiplies both the
 ordinary derivative and the connection term by the same scalar. This
 applies at either end of the proper-time interval.
+
+See `st:fd010-1:normal-velocity`.
 -/
 
 open Filter Module Set Manifold

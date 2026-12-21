@@ -8,6 +8,8 @@ For Lemma 27.34 only the increment is integrated in a Sobolev space.
 The undifferentiated initial value is bounded by compactness of the
 coefficient region. For every positive spatial order we remove one
 direction and use the corresponding spatial row of the state.
+
+See `st:fd029-3:state`, `st:fd029-3:jet-products`.
 -/
 
 open Filter MeasureTheory Set Module

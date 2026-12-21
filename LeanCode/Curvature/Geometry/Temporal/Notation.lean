@@ -7,6 +7,8 @@ import Curvature.Geometry.NormalEvolution.Basic
 Definition 10.47 and Lemma 10.49. All time derivatives are taken on the
 given interval. Labels and the ambient coordinate map are independent
 choices. The two open chart domains in a representation are explicit.
+
+See `st:fd010-1:normal-data`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

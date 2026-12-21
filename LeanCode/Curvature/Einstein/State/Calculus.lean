@@ -7,6 +7,8 @@ import Curvature.Einstein.State.Product
 Lemma 27.34. The graph description is used with each jet separately
 in L². The first slot of a product supplies the L² factor, while
 the other factors use the bounded representatives.
+
+See `st:fd029-3:jet-products`.
 -/
 
 open Filter MeasureTheory Set Module

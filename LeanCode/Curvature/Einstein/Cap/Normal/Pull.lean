@@ -7,6 +7,8 @@ import Curvature.Registration.GaugeUniqueness.Pull
 The metric representative is given on an open set. Convert it to
 symmetric arrays there and use the smooth inverse to obtain
 nondegeneracy of the pullback on the entire open source.
+
+See `st:einstein-b:cap-matching:same-side`.
 -/
 
 open Filter Module Set

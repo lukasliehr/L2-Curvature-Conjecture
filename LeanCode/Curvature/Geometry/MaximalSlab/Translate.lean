@@ -7,6 +7,8 @@ import Curvature.Geometry.MaximalSlab.Flow
 Use scale one and centre at the lower end to obtain the forward clock.
 The affine clock substitutions have their ordinary real derivatives,
 hence the same within-derivatives at both physical ends.
+
+See `st:global-maximal:slab`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

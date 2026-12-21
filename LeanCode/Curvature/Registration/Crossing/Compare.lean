@@ -7,6 +7,8 @@ import Curvature.Registration.Crossing.Metrics
 Apply the local vacuum comparison at the original radius and clock,
 with the causal speed from the branch. The strict comparison speed
 is the slope of that same family of balls.
+
+See `sc:registration:crossing-cap`.
 -/
 
 open Filter Module Set IsManifold Manifold

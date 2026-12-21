@@ -9,6 +9,8 @@ The transport problem is solved jointly in the label and the clock.
 The line equations use real-time derivatives on the closed interval.
 The constructed solution has open smooth extensions locally, including
 at either face. No compactness or connectedness of the patch is needed.
+
+See `sc:registration:scalar-existence`.
 -/
 
 open Filter MeasureTheory Module Set

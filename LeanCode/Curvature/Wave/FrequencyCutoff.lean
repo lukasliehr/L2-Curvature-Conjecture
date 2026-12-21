@@ -5,6 +5,8 @@ import Curvature.Wave.Projection
 
 Lemma 18.25. A single parameter selects either the identity or the
 same frequency cutoff at every order, including physical L².
+
+See `st:a3-linear-wave:support-independent`.
 -/
 
 open Filter MeasureTheory

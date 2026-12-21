@@ -9,6 +9,8 @@ uniform over the entire input range. Pointwise evaluation of the
 differential therefore gives the Fréchet differential on bounded
 continuous functions. Iteration applies the same argument to the
 successive differentials.
+
+See `st:fd029-3:jet-products`.
 -/
 
 open Filter MeasureTheory Module Set Metric

@@ -8,6 +8,8 @@ import Curvature.Geometry.TimeCut.Transport
 Definition 137.3. The cut carries the original points with the clock
 value in the smaller interval. Use the same charted cut and leaf atlas
 for the metric, vacuum equation, time orientation and Cauchy test.
+
+See `st:main:development`.
 -/
 
 open Filter MeasureTheory Set IsManifold Manifold

@@ -7,6 +7,8 @@ Raise the first coordinate covector and take its negative normalization.
 Spacelikeness of the coordinate hyperplane gives the strict sign needed
 for smoothness. The prescribed time orientation selects this sign and
 makes the unit normal unique.
+
+See `st:registration:reference-setting`.
 -/
 
 open Filter Module Set IsManifold Manifold

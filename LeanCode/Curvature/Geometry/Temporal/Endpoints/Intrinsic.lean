@@ -8,6 +8,8 @@ import Curvature.Geometry.Temporal.ProperTime
 Lemma 10.49. The derivative in real clock time is computed before
 changing to proper time. The comparison with the spatial gradient holds
 at both endpoints of the original interval.
+
+See `st:fd010-1:normal-velocity`, `st:geometry:normal-parametrization-identities`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

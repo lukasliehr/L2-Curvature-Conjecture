@@ -9,6 +9,8 @@ Proposition 32.10. The full rim is included in the limiting
 identities. The local inverse and the open isometry neighbourhood
 are asserted at the strict spatial inequality. The width for a
 positive lower time may depend on the prescribed neighbourhood.
+
+See `sc:registration:crossing-cap`.
 -/
 
 open Filter Module Set IsManifold Manifold

@@ -7,6 +7,8 @@ import Curvature.Geometry.EmbeddedClock
 The spatial coordinate of a flattening chart is used as the leaf
 chart, including on an attained time face. The inclusion differential
 is computed on the full three-dimensional tangent space.
+
+See `st:fd010-1:normal-data`, `st:xt-001:full-leaf`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

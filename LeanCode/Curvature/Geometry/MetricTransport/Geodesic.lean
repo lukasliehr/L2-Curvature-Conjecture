@@ -7,6 +7,8 @@ import Curvature.Hypersurface.Definitions
 Use the ambient connection along the curve with its own velocity. The
 geodesic equation is the vanishing of this tangent vector. The chart
 calculation applies equally to relative diffeomorphisms on the interiors.
+
+See `st:fd029-1:transport`.
 -/
 
 open Filter Module Set Manifold

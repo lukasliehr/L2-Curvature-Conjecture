@@ -8,6 +8,8 @@ Definitions 137.2(3), 10.47 and 137.3. The total map on real parameters
 is constrained only on the indicated interval. It is the homeomorphism
 on the subtype that has the inverse, and only its fixed-time maps are
 assumed spatially smooth.
+
+See `st:classical-assembly:setting`, `st:fd010-1:normal-data`, `st:fd010-1:normal-regularity`, `st:geometry:normal-parametrization-identities`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

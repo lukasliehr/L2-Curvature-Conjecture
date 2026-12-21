@@ -6,6 +6,8 @@ import Curvature.Wave.Centered.Shift
 The solution computed in negative time from the central datum becomes
 a solution on the first half of the translated interval. One-sided
 derivatives at both ends are handled by the interval chain rule.
+
+See `st:einstein-b:local-linear`.
 -/
 
 open Filter MeasureTheory Set

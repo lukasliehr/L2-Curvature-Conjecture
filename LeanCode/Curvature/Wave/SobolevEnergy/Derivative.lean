@@ -6,6 +6,8 @@ import Curvature.Wave.SobolevEnergy.Basic
 Extract each partial in the real square-integrable class and use the exact
 first-order norm identity to prove continuity. On the Schwartz core these
 maps are the classical derivatives.
+
+See `st:wave:sobolev-energy`.
 -/
 
 open Filter MeasureTheory Set

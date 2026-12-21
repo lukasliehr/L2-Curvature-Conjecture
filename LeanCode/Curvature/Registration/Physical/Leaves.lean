@@ -8,6 +8,8 @@ For an affine time change the level predicates, not merely the
 diffeomorphism types of the levels, agree at corresponding times.
 Use this equality to reuse the charts and inclusion. The spatial
 coordinates of the ambient flattening charts are unchanged.
+
+See `st:registration:slab`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

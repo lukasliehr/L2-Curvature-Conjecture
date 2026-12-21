@@ -7,6 +7,8 @@ Definition 27.6(3) and Lemma 27.7(3). All matrix distances and bounds
 use the Euclidean operator norm. A closed bounded set of pairs of a
 matrix and its inverse gives compactness by projection. This also keeps
 the inverse out of the closedness test at singular matrices.
+
+See `st:einstein-a:setting`, `st:einstein-a:regions`.
 -/
 
 open Filter Matrix Module Set Metric

@@ -9,6 +9,8 @@ Lemma 27.37. The contraction is in the multi-index norm at zero.
 After passage to the limit at every spatial order, evaluation of the
 equation at a fixed point and the primitive identity give the time
 bootstrap in each of the same spaces.
+
+See `st:fd029-3:iteration-limit`.
 -/
 
 open Filter MeasureTheory Set Module

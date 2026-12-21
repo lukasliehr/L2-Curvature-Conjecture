@@ -7,6 +7,8 @@ The affine change of the first coordinate in each patch puts the
 retained side in Euclidean half-space. The remaining three coordinates
 are unchanged. Both maps are open partial homeomorphisms on the given
 subspace topologies.
+
+See `st:finite-P1:cauchy-restriction`.
 -/
 
 open Filter Module Set Manifold IsManifold

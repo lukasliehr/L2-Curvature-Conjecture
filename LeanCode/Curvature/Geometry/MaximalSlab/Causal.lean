@@ -6,6 +6,8 @@ import Curvature.Geometry.MaximalSlab.Clock
 A causal curve keeps its own parameter domain and both endpoint filters.
 Normal trajectories, in contrast, are parametrized by the changed clock.
 The affine substitution differentiates on the physical side at the caps.
+
+See `st:global-maximal:slab`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

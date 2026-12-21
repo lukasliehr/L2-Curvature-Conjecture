@@ -7,6 +7,8 @@ import Curvature.Registration.Crossing.Compare
 Proposition 32.10, Step 4. Transport the cap jet along the original
 normal flow. This gives equality of the two maps at every point of
 an open set. Only then identify the derivatives throughout that set.
+
+See `sc:registration:crossing-cap`.
 -/
 
 open Filter Module Set IsManifold Manifold

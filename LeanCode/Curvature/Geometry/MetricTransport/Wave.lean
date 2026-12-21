@@ -7,6 +7,8 @@ For an indefinite metric take the trace of the covariant derivative
 of the raised differential. The coordinate formula identifies this with
 the metric contraction of the Hessian. Neither signature nor global
 invertibility of the coordinate map enters the transformation law.
+
+See `st:fd029-1:transport`.
 -/
 
 open Filter Module Set Manifold Bundle

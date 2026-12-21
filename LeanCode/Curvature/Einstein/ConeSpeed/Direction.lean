@@ -7,6 +7,8 @@ The support of the translated velocity ellipsoid is attained by
 one of two explicit null vectors. The estimate applies on the whole
 closed ellipsoid. Squaring the resulting speed inequality gives the
 scalar coefficient needed by the first-order energy form.
+
+See `st:einstein-b:cone-speed`.
 -/
 
 open Filter Matrix Module Set

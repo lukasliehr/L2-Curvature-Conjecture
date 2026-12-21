@@ -7,6 +7,8 @@ import Curvature.Geometry.NormalProduct
 The normal-product lemma applies after the Cauchy test is written in
 physical time. Its orbit uniqueness identifies every solution supplied
 by the maximal slab with this one flow, including at the two caps.
+
+See `st:global-maximal:slab`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

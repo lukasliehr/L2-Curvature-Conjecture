@@ -9,6 +9,8 @@ the two-sided normal orbit span the ambient tangent space. At a face
 they would all annihilate the nonzero differential of the defining
 coordinate. In the converse direction a submersion takes an interior
 point to an interior clock value.
+
+See `st:global-maximal:slab`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

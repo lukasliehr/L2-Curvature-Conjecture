@@ -8,6 +8,8 @@ import Curvature.Sobolev.SchwartzCoordinates
 Definition 27.9. The derivative index is the first index of a first
 jet. The real time coordinate is zero-indexed. Derivatives on a slab
 are taken within that slab, allowing both included time faces.
+
+See `st:einstein-a:cauchy-problem`.
 -/
 
 open Filter Module Set Matrix

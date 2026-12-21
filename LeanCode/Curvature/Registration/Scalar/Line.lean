@@ -8,6 +8,8 @@ The equation for the linear map is tested on all vector fields with
 smooth coordinates at the point, using the Levi-Civita derivative
 along the actual curve. In particular it applies at either closed
 endpoint with the derivative in increasing time.
+
+See `sc:registration:scalar-existence`.
 -/
 
 open Filter Module Set IsManifold Manifold

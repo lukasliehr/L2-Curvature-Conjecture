@@ -7,6 +7,8 @@ The smooth chart representatives give all mixed derivatives on the
 allowed side. Invertibility gives the spatial immersion and the
 inverse clock and label formulas give the homeomorphism. Uniqueness
 among all normal parametrizations only uses the orbit equation.
+
+See `st:main:normal-product`.
 -/
 
 open Filter Module Set Manifold IsManifold

@@ -8,6 +8,8 @@ The inclusion x ↦ (t,x) is affine. Translate the time coordinate so
 the inclusion is linear, apply the signed hypersurface calculation,
 and return both Ricci tensors and the electric form to the original
 chart. The argument retains the ambient Ricci term off vacuum.
+
+See `sc:geometry:lapse`.
 -/
 
 open Filter Module Set

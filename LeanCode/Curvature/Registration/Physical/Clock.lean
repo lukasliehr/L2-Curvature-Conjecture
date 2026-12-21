@@ -6,6 +6,8 @@ import Curvature.Registration.Physical.Change
 The affine sign is applied to the full differential on tangent spaces
 even at a cap. Past curves use the reversed parameter interval, which
 interchanges the endpoint tests in the definition of inextendibility.
+
+See `st:registration:slab`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

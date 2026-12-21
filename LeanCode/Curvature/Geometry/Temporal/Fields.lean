@@ -8,6 +8,8 @@ import Curvature.Introduction.Maximal
 Definition 10.47. The electric field uses the normal in the first
 and third slots. The metric and second form live on the label space,
 with no choice of frame and no extension of a leaf derivative.
+
+See `st:fd010-1:normal-data`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

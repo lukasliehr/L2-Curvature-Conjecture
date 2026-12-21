@@ -7,6 +7,8 @@ A label chart is fixed along each flow line. Only the terminal value
 and the covector on the terminal leaf are used to compare solutions.
 Line uniqueness identifies their geometric linear maps before there
 is any assertion about differentiability across different labels.
+
+See `sc:registration:scalar-existence`.
 -/
 
 open Filter Module Set IsManifold Manifold

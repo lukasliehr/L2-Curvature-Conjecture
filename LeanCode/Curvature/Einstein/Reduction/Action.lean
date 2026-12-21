@@ -7,6 +7,8 @@ The spatial part of each normalized row remains the derivative of
 the corresponding velocity component, with the sign determined by
 the wave reduction. This is the identity used to propagate the
 spatial-gradient constraint in the linear step.
+
+See `st:fd029-1:reduction-coefficients`.
 -/
 
 open Filter Matrix Module Set

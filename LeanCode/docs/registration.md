@@ -61,3 +61,68 @@ The bound on the normal speed there follows by continuity. Only after
 identifying the maps on that open layer do we infer equality of their
 differentials. [Proposition 32.10](../Curvature/Registration/Crossing.lean)
 preserves the original radius function throughout the extension.
+
+## The small graph problem
+
+[Lemma 1.23](../../part01.tex#L2273-L2530) is
+[formalized here](../Curvature/Registration/SmallGraph/Theorem.lean).
+The physical slab uses the standard four-dimensional half-space
+model. No compactness of the entire terminal leaf is required.
+[The constants](../Curvature/Registration/SmallGraph/Constants.lean)
+are fixed before the input slab. The rate is 3A + 48B.
+The terminal diffeomorphism is written as a maximal-atlas chart
+onto the open ball of radius five. Inserting time zero gives the
+map into the reference. Only the lower spatial block bound is needed.
+
+[The identity chart](../Curvature/Registration/SmallGraph/Reference.lean)
+of the open cylinder preserves the coefficient field and its derivative
+on the cylinder. Values of its total representatives elsewhere are
+irrelevant. [Both cutoffs](../Curvature/Registration/SmallGraph/Cylinders.lean)
+use compact plateaux, with the terminal one constructed directly on
+the leaf. The compact set for matching lies inside this plateau.
+The [physical normal](../Curvature/Registration/SmallGraph/PhysicalFace.lean)
+points outwards at the upper face because the clock has a maximum
+there and its normal derivative is positive.
+
+On the reference side [negate all four coordinates](../Curvature/Registration/SmallGraph/Past.lean)
+to use the standard inward half-space model. This sends the physical
+past side of the zero level to the nonnegative first coordinate.
+[The normal and its covariant derivative](../Curvature/Registration/SmallGraph/PastNormal.lean)
+are transported by the inclusion. [The labels](../Curvature/Registration/SmallGraph/PastLabels.lean)
+are reflected too. This yields a [one-sided face](../Curvature/Registration/SmallGraph/PastFace.lean)
+with the prescribed first and second forms. The
+[cap comparison](../Curvature/Registration/SmallGraph/Comparison.lean)
+therefore applies with common labels. Restrict its isometry to
+the preimage of the inner cylinder before identifying the registration
+field. [The compact cap](../Curvature/Registration/SmallGraph/Start.lean)
+then yields a single starting branch with strict margins.
+
+[The entry estimate](../Curvature/Registration/SmallGraph/LineEstimates.lean)
+bounds the Christoffel contribution using the full ordered array of
+first derivatives. [The acceleration identity](../Curvature/Registration/SmallGraph/Acceleration.lean)
+uses the physical connection on a normal line, with time derivatives
+through the terminal face. [The pointwise estimates](../Curvature/Registration/SmallGraph/Bounds.lean)
+give the speed, tilt, spatial slope and lower bound for its denominator.
+[Control.propagate](../Curvature/Registration/SmallGraph.lean)
+improves the normal and height estimates on every branch. Continuity
+passes both estimates to the entire closed rim. The
+[infimum argument](../Curvature/Registration/SmallGraph/Continuation.lean)
+then returns a lift through time zero.
+
+[Restricting to radius three](../Curvature/Registration/SmallGraph/Strip.lean)
+gives strict vertical monotonicity, spacetime injectivity and the
+transport bound for the inner ball. The
+[slice charts](../Curvature/Registration/SmallGraph/Charts.lean)
+and [height bounds](../Curvature/Registration/SmallGraph/Height.lean)
+include both faces. The [conclusion](../Curvature/Registration/SmallGraph/Assembly.lean)
+uses the entire preimage of the open set in each leaf and records
+the exact terminal domain and map.
+
+[The graph formula](../Curvature/Graph/ExactH.lean) treats weak
+Hessians and the [intrinsic comparison](../Curvature/Graph/ExactH/Intrinsic.lean)
+computes the actual second-form trace. The proof of
+[maximal tangency](../Curvature/Graph/MaximalTangency.lean)
+uses a Lipschitz bound in the lower jets while keeping one Hessian
+fixed. The exponential comparison attains an ambient local minimum
+even if a minimizer lies on the outer sphere. This avoids taking
+a boundary derivative there.

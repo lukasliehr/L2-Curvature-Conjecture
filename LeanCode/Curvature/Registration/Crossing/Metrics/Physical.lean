@@ -6,6 +6,8 @@ import Curvature.Registration.Crossing.Metrics.Pull
 Use a representative of the physical metric near each given point.
 In that representative the derivative of the inverse is the product
 of the ambient chart differential with the actual manifold derivative.
+
+See `sc:registration:crossing-cap`.
 -/
 
 open Filter Module Set Metric IsManifold Manifold

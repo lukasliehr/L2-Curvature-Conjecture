@@ -7,6 +7,8 @@ import Curvature.Geometry.Temporal.Regularity.Frame
 Definitions 137.2 and 10.47. The covariant derivative along a leaf
 commutes with reparametrization. The coordinate formula uses just one
 open representative of the ambient metric and holds on either face.
+
+See `st:classical-assembly:setting`, `st:fd010-1:normal-data`.
 -/
 
 open Filter MeasureTheory Module Set IsManifold Manifold

@@ -7,6 +7,8 @@ A chart of the original labels and one of the product labels give
 mutually inverse smooth coordinates near each cap point. Injectivity
 ensures the local inverse gives the correct label for every point
 of the patch that falls in its open coordinate domain.
+
+See `st:einstein-b:cap-matching:same-side`.
 -/
 
 open Filter Module Set IsManifold Manifold

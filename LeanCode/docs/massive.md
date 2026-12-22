@@ -127,3 +127,14 @@ multiplier bound on the varying difference. The [trace proof](../Curvature/Optic
 inserts both incoming covector components in the first complex
 block. The [bulk calculation](../Curvature/Optical/Bootstrap/GraphSource/Bulk.lean)
 removes the lapse and area weights before reading the frame lengths.
+
+For the torsion source Q use the expansion of the weighted Codazzi
+identity and the signed beta equation on every cut. This keeps both
+caps in the formula. Its quadratic term is a sum of products of
+two continuous L⁴ paths. The Bianchi error uses a different product,
+L⁴ times L² into L^(4/3). The [product estimate](../Curvature/Optical/Bootstrap/GraphSource/Product.lean)
+puts the lapse on the L² input first. The resulting bound is quadratic
+in the data size and requires only the integrated curvature flux.
+In [the explicit remainder](../Curvature/Optical/Bootstrap/GraphSource/Geometry.lean)
+the incoming torsion is minus the barred kappa and the star acts by
+sending (x,y) to (y,−x).

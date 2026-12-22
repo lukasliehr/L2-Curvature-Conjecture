@@ -8,19 +8,22 @@ for the configured checkout. Keep a single coordinator for this repository.
 > Continue the full Lean 4 formalization from LeanCode/HANDOFF.md.
 > Follow AGENTS.md and LeanCode/WORLDSTREAM.md, the READMEs, the mathematical
 > review and review/order.tsv. Use Astra 6.3 Max for the coordinator and up
-> to eight simultaneous Astra 6.3 subagents with disjoint files. Default to
+> to six simultaneous Astra 6.3 subagents with disjoint files. Default to
 > XHigh and use Max for shared definitions, architecture and difficult proofs.
 > Edit and commit on Xeonhetzner. Run all Lean builds, experiments and
 > verification on Worldstream using LeanCode/scripts/worldstream.py.
 > Preserve both main statements, their independent scopes and the pinned
 > dependencies. Prove each obligation rigorously, check the mathematics,
 > update TeX for substantive repairs and maintain the ledger, reports,
-> design notes and handoff. Use targeted builds and one integrated check
-> per checkpoint. Skip axiom audits. Save full replay for the end after
+> design notes and handoff. Start from the handoff's first-build notes.
+> Use named builds, batch ready targets and inspect local wrapper timings
+> to identify slow modules. Run one integrated check per checkpoint.
+> Skip axiom audits. Save full replay for the end after
 > both main theorems build. Report verified coverage periodically. Commit
 > about every 90 minutes and at major milestones. Push verified checkpoints
 > to origin/main without force. Work autonomously until complete or this
-> account has 3% of its weekly allowance remaining. Leave a clean handoff.
+> account has 2% of its weekly allowance remaining. Reserve enough to
+> verify, commit, push and leave a clean handoff.
 
 Use the [remote start checks](WORLDSTREAM.md#start-a-session) on this host.
 

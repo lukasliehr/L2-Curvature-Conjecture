@@ -39,8 +39,8 @@ python3 scripts/worldstream.py lean .lake/scratch/Probe.lean
 ```
 
 Pass several module names to one build for parallel Lake jobs. The
-[wrapper](scripts/worldstream.py) locks the builder, sends the current
-build inputs over SSH and runs the requested command in the builder's
+[wrapper](scripts/worldstream.py) locks the builder, sends the required
+inputs over SSH and runs the requested command in the builder's
 `LeanCode/` directory. Concurrent requests for named Curvature modules
 share a single upload and Lake invocation when already waiting at the
 start of a batch. The local queue lives in `.lake/worldstream-builds/`.
@@ -50,7 +50,56 @@ obtain a separate Lake exit status for the remaining modules. Only a successful 
 Scratch runs, root builds and checkpoints keep the exclusive builder lock.
 New and modified `Curvature/**/*.lean` files travel
 before a Git commit. Put temporary probes under `LeanCode/.lake/scratch/`.
-Use `python3 scripts/worldstream.py sync` for a transfer alone.
+Named builds checksum the complete project source tree, root imports,
+toolchain, manifest and Lake configuration. Scratch files, the ledger,
+report and review data are excluded from this transfer and protected
+from deletion. Scratch runs, root builds, `sync` and checks still use
+the full input set. Use `python3 scripts/worldstream.py sync` for a
+transfer alone.
+
+## Build turnaround
+
+The wrapper automatically reuses an SSH connection for up to 60 seconds
+of idle time. Its socket is private to the editing user in
+`.lake/ws-ssh/`. If that directory is unsuitable the wrapper uses ordinary
+SSH. Set `L2C_SSH_REUSE=0` for one command to disable reuse. The remote
+lock still spans transfer, compilation and verification. A long Lean
+job can still make other batches wait. Every build requires a successful
+Lake exit.
+
+On 22 December 2026 we alternated the wrapper at `9529a58` and the
+updated wrapper twice per workload on the same hosts. These are mean
+wall times in seconds with existing compiled imports and warm SSH reuse
+for the updated wrapper.
+
+| Workload | Previous | Updated | Speedup |
+|---|---:|---:|---:|
+| Cached build of `Curvature.Optical.Bootstrap.GraphSource.Interior` | 5.04 | 2.47 | 2.05× |
+| Elaborate `.lake/scratch/OpenOrientation.lean` | 5.72 | 3.50 | 1.63× |
+
+The first cached request with a fresh connection took 3.43 seconds.
+Six simultaneous cached requests shared one batch and finished in
+2.69 seconds. These small samples measure command turnaround. Long
+proofs spend a larger fraction of their time inside Lean. To assess
+the target of 1.5–2× more verified labels per unit of weekly allowance,
+record the start and end meter and verified count over comparable
+work. Keep partial entries at zero.
+
+Run `python3 scripts/worldstream.py timings` on the editing host without
+contacting the builder. It reads the last 100 named build batches from
+`.lake/worldstream-builds/timings.jsonl`. Wait time covers the batch
+leader's local queue and remote lock. Lake time includes retries.
+The slowest modules come from Lake's build messages. Cached hits may
+have no individual time.
+
+* When waiting dominates, group ready targets and let the existing job
+  finish while developing independent proofs. Avoid concurrent changes
+  to widely imported modules.
+* When one Lean file dominates, isolate the expensive lemma and check
+  its types and coercions. Prefer a reusable projection or comparison
+  lemma over repeating a large simplification.
+* Use `python3 scripts/test_worldstream.py` for local wrapper regression
+  tests. These use disposable fixtures without Lean or SSH.
 
 The mirror is disposable. Removed Lean sources disappear there on the
 next sync. Its package checkouts, build artifacts and local replay cache
@@ -72,7 +121,10 @@ python3 scripts/worldstream.py build Curvature.DivCurl.Recovery.AmbientCutoff
 
 ## Verify and save a checkpoint
 
-Pause edits for project-wide verification. One coordinator runs these
+Pause edits for project-wide verification. A second overlapping
+`check --checkpoint` from this checkout exits with an explicit error
+before contacting the builder. Collect the first command's result.
+One coordinator runs these
 commands, with the working directory still `LeanCode/`.
 
 ```sh

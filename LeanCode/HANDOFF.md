@@ -16,6 +16,42 @@ builds can share a Worldstream upload and Lake process. See the
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
+## First builds on the next account
+
+The [Worldstream wrapper](scripts/worldstream.py) already uses the faster
+path. No setup, cache refresh or root rebuild is needed. From `LeanCode/`
+run the startup checks below, then build each changed module by name.
+Use `python3 scripts/worldstream.py timings` locally to see recent waits,
+sync costs and slow Lean modules. [The measurements](WORLDSTREAM.md#build-turnaround)
+show about 1.6× faster scratch elaboration turnaround and 2.0× faster
+cached builds with a warm connection. Measure progress per allowance
+separately using the verified count and the active account's weekly meter.
+
+Start with `GraphSource.Interior` in [Caps.lean](Curvature/Optical/Bootstrap/GraphSource/Caps.lean).
+The similarly named [Interior.lean](Curvature/Optical/Bootstrap/GraphSource/Interior.lean)
+already proves the ordinary curvature comparisons. On this editing host
+the scratch file `.lake/scratch/OpenOrientation.lean` also passed a
+Worldstream Lean run. It contains `ClosedData.interiorOrientation`,
+`interior_flat` and `interior_screen`. It is local and unintegrated.
+Reuse that work in a named module before counting it.
+
+For parallel work, keep these files separate under
+`Curvature/Optical/Bootstrap/GraphSource/`.
+
+* **Orientation.lean** can extend the scratch comparison to the left dual,
+  sigma and the star in the positive lifted frame.
+* **Transport.lean** can independently relate the time derivative of an
+  incoming component to the projected derivative along the outgoing
+  generator. Start with `Dt_zeta_open` and `oneDerivative_open`.
+* **Rows.lean** can express the contractions in
+  `Negative.bianchi_transport` as the two real entries of
+  [transportEntry](Curvature/Optical/Bootstrap/GraphSource/Expression.lean).
+
+Agree on signatures first. The coordinator can assemble the interior
+equation and apply the existing cap and test lemmas. While a slow file
+builds, work on independent arguments or read the next scheduled caller.
+Collect the running command's result before submitting it again.
+
 ## Resume in schedule order
 
 1. Run `git status --short` and `python3 scripts/check.py --summary`.

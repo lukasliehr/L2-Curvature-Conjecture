@@ -3,14 +3,19 @@
 
 import argparse
 import fcntl
+import json
 import os
 from pathlib import Path
 import re
 import shlex
+import stat
+import statistics
 import subprocess
 import sys
 import tempfile
-from contextlib import contextmanager
+import time
+from collections import deque
+from contextlib import contextmanager, nullcontext
 
 ROOT = Path(__file__).resolve().parents[2]
 LEAN = ROOT / "LeanCode"
@@ -21,14 +26,49 @@ SSH = ["ssh", "-T", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes",
 GUARD = (f"cd {shlex.quote(DEST)} && test ! -e .git && "
          'test "$(cat .l2c-worldstream)" = "L2-Curvature-Conjecture build mirror v1"')
 ENV = 'export PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=12'
-INPUTS = ["review/order.tsv", "LeanCode/Curvature.lean", "LeanCode/lean-toolchain",
-          "LeanCode/lake-manifest.json", "LeanCode/lakefile.toml", "LeanCode/ledger.tsv",
+BUILD_INPUTS = ["LeanCode/Curvature.lean", "LeanCode/lean-toolchain",
+                "LeanCode/lake-manifest.json", "LeanCode/lakefile.toml"]
+INPUTS = [*BUILD_INPUTS, "review/order.tsv", "LeanCode/ledger.tsv",
           "LeanCode/verified.tsv", "LeanCode/scripts/Dependencies.lean", "LeanCode/scripts/check.py"]
 REPORT = LEAN / "verified.tsv"
+QUEUE = LEAN / ".lake/worldstream-builds"
+TIMINGS = QUEUE / "timings.jsonl"
+
+
+def ssh_options():
+    """Share only the transport. Each invocation still acquires its own remote flock."""
+    if os.environ.get("L2C_SSH_REUSE") == "0":
+        return SSH
+    directory = LEAN / ".lake/ws-ssh"
+    # OpenSSH also appends a random suffix while binding the control socket.
+    if len(os.fsencode(directory / HOST)) > 88 or "%" in str(directory):
+        return SSH
+    try:
+        directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        info = directory.lstat()
+    except OSError:
+        return SSH
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+        return SSH
+    return [*SSH, "-o", "ControlMaster=auto", "-o", "ControlPersist=60",
+            "-o", f"ControlPath={directory}/%n"]
+
+
+@contextmanager
+def checkpoint_slot():
+    """Reject a duplicate submission, including while the first is waiting for the builder."""
+    QUEUE.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with (QUEUE / "checkpoint.lock").open("a") as slot:
+        try:
+            fcntl.flock(slot, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise SystemExit("A checkpoint is already in progress. Collect its result. "
+                             "This request did not run.") from None
+        yield
 
 
 def remote(cmd, **kwargs):
-    return subprocess.run([*SSH, HOST, f"{GUARD} && (cd LeanCode && {ENV} && {cmd})"],
+    return subprocess.run([*ssh_options(), HOST, f"{GUARD} && (cd LeanCode && {ENV} && {cmd})"],
                           stdin=subprocess.DEVNULL, check=True, **kwargs)
 
 
@@ -36,7 +76,7 @@ def remote(cmd, **kwargs):
 def locked():
     # Keep one remote lock through upload, compilation, checks and report download.
     cmd = f"{GUARD} && exec flock -x .l2c-build.lock sh -c 'echo ready && cat >/dev/null'"
-    with subprocess.Popen([*SSH, HOST, cmd], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as lock:
+    with subprocess.Popen([*ssh_options(), HOST, cmd], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as lock:
         if lock.stdout.readline() != b"ready\n":
             raise SystemExit("Cannot lock the dedicated Worldstream mirror. Check SSH and its marker.")
         try:
@@ -59,15 +99,19 @@ def snapshot():
     return state
 
 
-def upload():
+def upload(*, modules_only=False):
     # The final exclusion protects everything outside these inputs from deletion.
     # In particular no .git, dependency or build cache is sent in either direction.
-    patterns = ["LeanCode/", "review/", "LeanCode/scripts/", *INPUTS,
-                "LeanCode/Curvature/", "LeanCode/Curvature/**/", "LeanCode/Curvature/**.lean",
-                "LeanCode/.lake/", "LeanCode/.lake/scratch/", "LeanCode/.lake/scratch/**/",
-                "LeanCode/.lake/scratch/**.lean"]
-    subprocess.run(["rsync", "-rtc", "--delete-delay", "--omit-dir-times",
-                    "-e", shlex.join(SSH), *("--include=/" + p for p in patterns),
+    patterns = ["LeanCode/", "LeanCode/Curvature/", "LeanCode/Curvature/**/",
+                "LeanCode/Curvature/**.lean"]
+    if modules_only:
+        patterns.extend(BUILD_INPUTS)
+    else:
+        patterns.extend(["review/", "LeanCode/scripts/", *INPUTS,
+                         "LeanCode/.lake/", "LeanCode/.lake/scratch/", "LeanCode/.lake/scratch/**/",
+                         "LeanCode/.lake/scratch/**.lean"])
+    subprocess.run(["rsync", "-rtc", "--no-inc-recursive", "--delete-delay", "--omit-dir-times",
+                    "-e", shlex.join(ssh_options()), *("--include=/" + p for p in patterns),
                     "--exclude=*", "./", f"{HOST}:{DEST}/"], cwd=ROOT, check=True)
 
 
@@ -155,9 +199,57 @@ def build_group(jobs):
         return results
 
 
+def log_batch(jobs, results, start, acquired, synced, finished):
+    """Keep local timings only. Never use measurements to infer a build result."""
+    outputs = {id(data): data for _, data in results.values()}
+    slow = {}
+    for data in outputs.values():
+        for name, value, unit in re.findall(
+                rb"(?:Built|Building) (Curvature\.\S+) \((\d+(?:\.\d+)?)(ms|s)\)", data):
+            module = name.decode(errors="replace")
+            seconds = float(value) / (1000 if unit == b"ms" else 1)
+            slow[module] = max(slow.get(module, 0), seconds)
+    row = dict(time=int(time.time()), requests=len(jobs), failed=sum(bool(r) for r, _ in results.values()),
+               wait=round(acquired - start, 3), sync=round(synced - acquired, 3),
+               lake=round(finished - synced, 3), modules=slow)
+    try:
+        with TIMINGS.open("a", encoding="utf-8") as log:
+            print(json.dumps(row), file=log)
+    except OSError as exc:
+        print(f"Cannot log Worldstream timings: {exc}", file=sys.stderr)
+
+
+def timings():
+    if not TIMINGS.is_file():
+        print("No named builds recorded yet.")
+        return
+    rows = deque(maxlen=100)
+    with TIMINGS.open(encoding="utf-8") as log:
+        for line in log:
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue  # An interrupted or still-being-written line.
+    if not rows:
+        return
+    print(f"Last {len(rows)} batches, {sum(r['requests'] for r in rows)} requests, "
+          f"{sum(r['failed'] for r in rows)} failed requests")
+    for key, label in [('wait', 'Leader queue and lock'), ('sync', 'Snapshot and sync'),
+                       ('lake', 'Lake including retries')]:
+        values = [r[key] for r in rows]
+        print(f"{label:24} median {statistics.median(values):6.2f}s  max {max(values):6.2f}s")
+    slow = {}
+    for row in rows:
+        for module, seconds in row["modules"].items():
+            slow[module] = max(slow.get(module, 0), float(seconds))
+    for module in sorted(slow, key=slow.get, reverse=True)[:10]:
+        print(f"{slow[module]:7.1f}s  {module}")
+
+
 def queued_build(args):
     """Share one sync and one Lake process among waiting module builds."""
-    queue = LEAN / ".lake/worldstream-builds"
+    start = time.monotonic()
+    queue = QUEUE
     queue.mkdir(mode=0o700, parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=queue, prefix="job-") as directory:
         job = Path(directory)
@@ -169,11 +261,15 @@ def queued_build(args):
             fcntl.flock(gate, fcntl.LOCK_EX)
             if not (job / "result").exists():
                 with locked():
+                    acquired = time.monotonic()
                     jobs = dict(pending_builds(queue))
                     jobs[job] = args
                     snapshot()
-                    upload()
+                    upload(modules_only=True)
+                    synced = time.monotonic()
                     results = build_group(jobs)
+                    finished = time.monotonic()
+                log_batch(jobs, results, start, acquired, synced, finished)
                 for dest, (status, data) in results.items():
                     try:
                         (dest / "output").write_bytes(data)
@@ -188,11 +284,14 @@ def queued_build(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["status", "sync", "build", "lean", "replay", "check"])
+    parser.add_argument("action", choices=["status", "timings", "sync", "build", "lean", "replay", "check"])
     parser.add_argument("args", nargs=argparse.REMAINDER)
     opts = parser.parse_args()
-    if opts.action in {"sync", "status"} and opts.args:
+    if opts.action in {"sync", "status", "timings"} and opts.args:
         parser.error(f"{opts.action} takes no arguments.")
+    if opts.action == "timings":
+        timings()
+        return
     role = subprocess.run(["git", "config", "--local", "--bool", "l2c.worldstream"],
                           cwd=ROOT, stdout=subprocess.PIPE, text=True)
     if role.stdout.strip() != "true":
@@ -209,7 +308,8 @@ def main():
     print("Waiting for the Worldstream build lock...", flush=True)
     if opts.action == "build" and module_targets(opts.args):
         queued_build(opts.args)
-    with locked():
+    checkpoint = opts.action == "check" and opts.args == ["--checkpoint"]
+    with (checkpoint_slot() if checkpoint else nullcontext()), locked():
         before = snapshot()
         upload()
         if opts.action == "sync":

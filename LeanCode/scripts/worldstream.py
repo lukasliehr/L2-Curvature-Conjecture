@@ -102,6 +102,33 @@ def pending_builds(queue):
             pass  # Caller cancelled or already received an earlier batch's result.
 
 
+def blocked_targets(targets, failed):
+    """Classify failed imports without asking Lake to rebuild them for each caller."""
+    blocked = set(failed)
+    if not blocked:
+        return blocked
+    seen = set()
+    pattern = re.compile(r"^(?:public\s+)?import\s+(Curvature(?:\.\w+)+)\b", re.M)
+
+    def depends(module):
+        if module in blocked:
+            return True
+        if module in seen:
+            return False
+        seen.add(module)
+        path = LEAN.joinpath(*module.split(".")).with_suffix(".lean")
+        try:
+            imports = pattern.findall(path.read_text())
+        except (OSError, UnicodeError):
+            return False
+        if any(depends(supplier) for supplier in imports):
+            blocked.add(module)
+            return True
+        return False
+
+    return {target for target in targets if depends(target)}
+
+
 def build_group(jobs):
     """Only a successful Lake exit can establish success for any request."""
     args = list(dict.fromkeys(arg for targets in jobs.values() for arg in targets))
@@ -118,8 +145,9 @@ def build_group(jobs):
         # obtain an independent exit code for the rest using the same upload.
         failed = {line[2:].decode(errors="replace") for line in error.stdout.splitlines()
                   if line.startswith(b"- Curvature.")}
-        results = {job: failure for job, targets in jobs.items() if failed.intersection(targets)}
-        if not results:  # Failure in a shared import, or an unfamiliar diagnostic.
+        blocked = blocked_targets(args, failed)
+        results = {job: failure for job, targets in jobs.items() if blocked.intersection(targets)}
+        if not results:  # Unfamiliar diagnostic. Ask Lake for each status.
             return {job: build_group({job: targets})[job] for job, targets in jobs.items()}
         remaining = {job: targets for job, targets in jobs.items() if job not in results}
         if remaining:

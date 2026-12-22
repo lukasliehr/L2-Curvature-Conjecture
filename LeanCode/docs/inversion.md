@@ -90,3 +90,40 @@ converges in the Cartesian and physical norms. For
 the inverse radius is square integrable on each ball in dimension
 three. This gives absolute integrability of the unweighted coefficients
 without any unweighted L² hypothesis.
+
+## The selected physical inverse
+
+[The parameter choice](../Curvature/Initial/SelectedParameters.lean)
+precedes the input and the choice of horizontal frame. The two
+metrics agree on the core. On the collar a radial extension of the
+angular chart coordinates has zero radial derivative, so the normal
+correction drops out of the round Hessian. [The spherical bounds](../Curvature/Initial/ShellRound.lean)
+count all ordered Cartesian and round entries, including the boundary
+spheres. The mixed first derivatives follow from the global angular
+estimate. This is the revised argument in Part 8.
+
+In Part 9 write A for the covariant derivative of the unit normal N.
+Projecting the argument X of A onto the tangent plane gives the
+extended second form on arbitrary ambient slots. Differentiating
+this identity costs one derivative of A and quadratic terms in A.
+The global L² and L⁴ estimates therefore control the derivative of
+the extended form even when one slot is normal. See the [selected
+graph estimates](../Curvature/Initial/SelectedGraphs.lean).
+
+The [near pairs](../Curvature/Initial/NearSupply.lean) use Hölder in
+the spatial variable before the cap and radial integrations. The
+[far pairs](../Curvature/Initial/FarGeometry.lean) use separated
+directions. The signed rows use the seed reflected in direction and
+negated in value. Applying the negative branch a second time returns
+the original seed. [Branch exchange](../Curvature/Initial/SelectedExchange.lean)
+permutes the coefficients without changing their product norm.
+
+[The physical inverse](../Curvature/Initial/SelectedInverse.lean)
+chooses one positive threshold below the annular threshold, splits off
+zero data, and works for every frame of the same cutoff input. The
+annular integral determines the extension by density. Its realization
+also covers bounded frequency balls meeting the origin. Removing the
+Fourier normalization multiplies the forward map by (2π)^(3/2) and
+the inverse by its reciprocal at both orders. See the [rescaled
+maps](../Curvature/Initial/SelectedUnscaled.lean) and [flat Fourier
+formulas](../Curvature/Initial/SelectedFlatFormula.lean).

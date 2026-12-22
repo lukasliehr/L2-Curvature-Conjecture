@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 6,845 modules and 112,994
-indexed declarations. The ledger records 1,236 of 2,533 complete
-labels (48.80%), zero partial and 1,297 open. This checkpoint used
+The integrated Worldstream build covers 7,220 modules and 119,037
+indexed declarations. The ledger records 1,258 of 2,533 complete
+labels (49.66%), zero partial and 1,275 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,32 +27,23 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,234, 1,301 and 1,320. Continue
-   the two-sided initial inverse through entry 1,256.
-   * Start with [entry 1,235](../part09.tex#L5000-L5062).
-     Apply the normalized-data bounds and [ordered derivative
-     comparison](Curvature/Initial/Selected/Background/Ordered.lean)
-     in physical Cartesian axes for all permitted sizes up to one.
-     The [connection bounds](Curvature/Initial/LowConnection/Global.lean)
-     should be specialized to those hypotheses before using any small
-     thresholds for the graph.
-   * For [entry 1,236](../part09.tex#L5420-L5560) use the
-     [selected phase](Curvature/Initial/SelectedAngular.lean).
-     Its local and global bounds use round operator norms on unit pairs.
-     Retain the same spatial cutoff and the physical metric on the core.
-     Check the distinct threshold and constant choices in entries
-     1,237–1,238 before starting the selected graph estimates.
-   * [The selected strip inputs](Curvature/Initial/StripInputs.lean)
-     supply the complete angular datum on the original smooth graph.
-     [The trial and strip notes](docs/initial.md#trial-estimates-and-the-selected-strip)
-     describe the graph Hessian calculation, completed derivative
-     graph and transfer between orthogonal bases. The [overlap
-     cylinder](Curvature/Initial/OverlapCylinder.lean) is ready for
-     entry 1,240.
-   * The updated proofs in [Part 8](../part08.tex#L10424-L10532)
-     passed `make`, `make check` and `make verify`. The current schedule
-     has 14,853 direct edges, unchanged order and the same part map.
-     The ledger report has 19,733 rows of mapped declarations.
+2. Verified entries are 1–1,256, 1,301 and 1,320.
+   * Start with [entry 1,257](../part10.tex#L3690-L3714).
+     Use the [derivative partitions](Curvature/Optical/Partition.lean)
+     and the bilinear subset expansion to control the maximum of
+     iterated operator norms, including order zero. Keep the exact
+     factor 2^m in the bilinear estimate.
+   * For [entry 1,258](../part10.tex#L3754-L3827), the two input
+     momenta may point in opposite directions. Factor the difference
+     of the positive square roots at the two endpoints, since their
+     connecting segment can pass through zero. Then continue with
+     entry 1,259 in Part 2.
+   * [The selected inverse](Curvature/Initial/SelectedInverse.lean)
+     now includes both orders, the unscaled bounds and the flat
+     formulas. See [the design notes](docs/inversion.md#the-selected-physical-inverse).
+     The revisions in Parts 8 and 9 passed `make`, `make check`
+     and `make verify`. The current schedule has 14,853 direct edges
+     in unchanged order. The ledger report has 20,738 mapped rows.
 
    The [inversion notes](docs/inversion.md) describe the two cap
    measures, the finite [coefficient rows](Curvature/Initial/Rows.lean),
@@ -101,8 +92,8 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    [energy contraction](../part04.tex#L6563-L6678),
    [section integrals](../part07.tex#L3112-L3121) and
    [product trace](../part08.tex#L3909-L3985) passed
-   `make`, `make check` and `make verify`. The manuscript has 1,863
-   pages and 14,852 direct dependency edges. All 2,533 labels retain
+   `make`, `make check` and `make verify`. The manuscript has 1,864
+   pages and 14,853 direct dependency edges. All 2,533 labels retain
    their schedule indices.
 
    The 806–958 milestone ends at [the common development](Curvature/Restart/Assemble.lean).

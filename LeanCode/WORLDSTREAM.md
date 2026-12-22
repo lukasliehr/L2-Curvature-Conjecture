@@ -44,9 +44,9 @@ build inputs over SSH and runs the requested command in the builder's
 `LeanCode/` directory. Concurrent requests for named Curvature modules
 share a single upload and Lake invocation when already waiting at the
 start of a batch. The local queue lives in `.lake/worldstream-builds/`.
-If some targets fail, the wrapper isolates the affected requests and
-uses the same uploaded sources to obtain a separate Lake exit status
-for the remaining modules. Only a successful exit counts as success.
+If some targets fail, the wrapper reads the local import graph to
+identify requests blocked by those failures. It reuses the upload to
+obtain a separate Lake exit status for the remaining modules. Only a successful exit counts as success.
 Scratch runs, root builds and checkpoints keep the exclusive builder lock.
 New and modified `Curvature/**/*.lean` files travel
 before a Git commit. Put temporary probes under `LeanCode/.lake/scratch/`.

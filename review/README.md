@@ -127,7 +127,7 @@ Later citations count distinct pairs of labelled arguments. Prose outside those 
 
 ## Part 9 · Fourier integral operators and the initial inverse
 
-[part09.tex](../part09.tex) · [PDF pp. 815–877](../main.pdf#page=815) · 75 arguments · 19 packets · 7 citations to later parts
+[part09.tex](../part09.tex) · [PDF pp. 815–878](../main.pdf#page=815) · 75 arguments · 19 packets · 7 citations to later parts
 
 | Section | TeX heading | PDF page | Packets |
 |---:|:---|---:|:---|
@@ -142,154 +142,154 @@ Later citations count distinct pairs of labelled arguments. Prose outside those 
 | 64 | [Products and interpolation in Lebesgue spaces](../part09.tex#L4209) | [854](../main.pdf#page=854) | 09.09–09.10 |
 | 65 | [The initial inverse for an asymptotically flat metric](../part09.tex#L4258) | [854](../main.pdf#page=854) | 09.10 |
 | 66 | [Upper and lower bounds for the initial operators](../part09.tex#L4488) | [856](../main.pdf#page=856) | 09.10–09.16 |
-| 67 | [Inversion of the initial data map](../part09.tex#L5724) | [867](../main.pdf#page=867) | 09.16 |
-| 68 | [The form of the initial inverse used in the sequel](../part09.tex#L5908) | [869](../main.pdf#page=869) | 09.16–09.19 |
+| 67 | [Inversion of the initial data map](../part09.tex#L5740) | [867](../main.pdf#page=867) | 09.16 |
+| 68 | [The form of the initial inverse used in the sequel](../part09.tex#L5924) | [869](../main.pdf#page=869) | 09.16–09.19 |
 
 ## Part 10 · Exterior geometry, transported frames and cap traces
 
-[part10.tex](../part10.tex) · [PDF pp. 878–964](../main.pdf#page=878) · 125 arguments · 21 packets · 36 citations to later parts
+[part10.tex](../part10.tex) · [PDF pp. 879–965](../main.pdf#page=879) · 125 arguments · 21 packets · 36 citations to later parts
 
 | Section | TeX heading | PDF page | Packets |
 |---:|:---|---:|:---|
-| 69 | [Normalization and exterior estimates for the optical functions](../part10.tex#L5) | [878](../main.pdf#page=878) | 10.01–10.05 |
-| 70 | [Exterior geometry of the optical functions](../part10.tex#L2209) | [898](../main.pdf#page=898) | 10.05–10.10 |
-| 71 | [Component energies and products on planes](../part10.tex#L4551) | [919](../main.pdf#page=919) | 10.10–10.12 |
-| 72 | [Parallel frames and physical cap traces](../part10.tex#L5517) | [928](../main.pdf#page=928) | 10.12–10.18 |
-| 73 | [Main results on the space-time phase](../part10.tex#L7970) | [950](../main.pdf#page=950) | 10.18–10.21 |
-| 74 | [Induced connections on optical sections](../part10.tex#L9418) | [963](../main.pdf#page=963) | 10.21 |
+| 69 | [Normalization and exterior estimates for the optical functions](../part10.tex#L5) | [879](../main.pdf#page=879) | 10.01–10.05 |
+| 70 | [Exterior geometry of the optical functions](../part10.tex#L2209) | [899](../main.pdf#page=899) | 10.05–10.10 |
+| 71 | [Component energies and products on planes](../part10.tex#L4551) | [920](../main.pdf#page=920) | 10.10–10.12 |
+| 72 | [Parallel frames and physical cap traces](../part10.tex#L5517) | [929](../main.pdf#page=929) | 10.12–10.18 |
+| 73 | [Main results on the space-time phase](../part10.tex#L7970) | [951](../main.pdf#page=951) | 10.18–10.21 |
+| 74 | [Induced connections on optical sections](../part10.tex#L9418) | [964](../main.pdf#page=964) | 10.21 |
 
 ## Part 11 · Optical estimates and curvature potentials
 
-[part11.tex](../part11.tex) · [PDF pp. 965–1061](../main.pdf#page=965) · 131 arguments · 23 packets · 17 citations to later parts
+[part11.tex](../part11.tex) · [PDF pp. 966–1062](../main.pdf#page=966) · 131 arguments · 23 packets · 17 citations to later parts
 
 | Section | TeX heading | PDF page | Packets |
 |---:|:---|---:|:---|
-| 75 | [First-order optical geometry under the bootstrap assumptions](../part11.tex#L5) | [965](../main.pdf#page=965) | 11.01–11.09 |
-| 76 | [The Hodge decomposition on complete planes](../part11.tex#L3808) | [1000](../main.pdf#page=1000) | 11.09–11.14 |
-| 77 | [The sharp bound for the expansion](../part11.tex#L6301) | [1024](../main.pdf#page=1024) | 11.14–11.19 |
-| 78 | [Transported coordinates and curvature potentials](../part11.tex#L8441) | [1043](../main.pdf#page=1043) | 11.19–11.20 |
-| 79 | [First angular derivatives: proofs](../part11.tex#L8914) | [1047](../main.pdf#page=1047) | 11.20–11.23 |
+| 75 | [First-order optical geometry under the bootstrap assumptions](../part11.tex#L5) | [966](../main.pdf#page=966) | 11.01–11.09 |
+| 76 | [The Hodge decomposition on complete planes](../part11.tex#L3808) | [1001](../main.pdf#page=1001) | 11.09–11.14 |
+| 77 | [The sharp bound for the expansion](../part11.tex#L6301) | [1025](../main.pdf#page=1025) | 11.14–11.19 |
+| 78 | [Transported coordinates and curvature potentials](../part11.tex#L8441) | [1044](../main.pdf#page=1044) | 11.19–11.20 |
+| 79 | [First angular derivatives: proofs](../part11.tex#L8914) | [1048](../main.pdf#page=1048) | 11.20–11.23 |
 
 ## Part 12 · Angular alignment and the optical bootstrap
 
-[part12.tex](../part12.tex) · [PDF pp. 1062–1146](../main.pdf#page=1062) · 109 arguments · 23 packets · 33 citations to later parts
+[part12.tex](../part12.tex) · [PDF pp. 1063–1147](../main.pdf#page=1063) · 109 arguments · 23 packets · 33 citations to later parts
 
 | Section | TeX heading | PDF page | Packets |
 |---:|:---|---:|:---|
-| 80 | [Angular alignment and the cap estimates](../part12.tex#L5) | [1062](../main.pdf#page=1062) | 12.01–12.14 |
-| 81 | [Splitting the shear and estimating its square](../part12.tex#L5455) | [1111](../main.pdf#page=1111) | 12.14–12.18 |
-| 82 | [Angular comparison for cutoff torsion](../part12.tex#L7295) | [1128](../main.pdf#page=1128) | 12.18–12.20 |
-| 83 | [Exterior geometry of the normal product](../part12.tex#L8075) | [1135](../main.pdf#page=1135) | 12.20 |
-| 84 | [Order of the optical bootstrap and the first global chart](../part12.tex#L8117) | [1135](../main.pdf#page=1135) | 12.20–12.23 |
+| 80 | [Angular alignment and the cap estimates](../part12.tex#L5) | [1063](../main.pdf#page=1063) | 12.01–12.14 |
+| 81 | [Splitting the shear and estimating its square](../part12.tex#L5455) | [1112](../main.pdf#page=1112) | 12.14–12.18 |
+| 82 | [Angular comparison for cutoff torsion](../part12.tex#L7295) | [1129](../main.pdf#page=1129) | 12.18–12.20 |
+| 83 | [Exterior geometry of the normal product](../part12.tex#L8075) | [1136](../main.pdf#page=1136) | 12.20 |
+| 84 | [Order of the optical bootstrap and the first global chart](../part12.tex#L8117) | [1136](../main.pdf#page=1136) | 12.20–12.23 |
 
 ## Part 13 · Signed angular sums and shear
 
-[part13.tex](../part13.tex) · [PDF pp. 1147–1216](../main.pdf#page=1147) · 93 arguments · 17 packets · 66 citations to later parts
+[part13.tex](../part13.tex) · [PDF pp. 1148–1217](../main.pdf#page=1148) · 93 arguments · 17 packets · 66 citations to later parts
 
 | Section | TeX heading | PDF page | Packets |
 |---:|:---|---:|:---|
-| 85 | [Phase and frame conventions for the error estimates](../part13.tex#L5) | [1147](../main.pdf#page=1147) | 13.01 |
-| 86 | [Radial Plancherel on an angular cap](../part13.tex#L131) | [1148](../main.pdf#page=1148) | 13.01 |
-| 87 | [Distance in a global Euclidean chart](../part13.tex#L252) | [1149](../main.pdf#page=1149) | 13.01 |
-| 88 | [The exterior operator for the lapse powers](../part13.tex#L312) | [1150](../main.pdf#page=1150) | 13.01–13.02 |
-| 89 | [The scalar length of a smooth section](../part13.tex#L931) | [1156](../main.pdf#page=1156) | 13.02–13.03 |
-| 90 | [Summation over angles for the scalar lapse family](../part13.tex#L976) | [1156](../main.pdf#page=1156) | 13.03–13.11 |
-| 91 | [Physical cap pairs and the second null adjoint](../part13.tex#L4697) | [1191](../main.pdf#page=1191) | 13.11–13.13 |
-| 92 | [The shear cross term](../part13.tex#L5333) | [1196](../main.pdf#page=1196) | 13.13–13.16 |
-| 93 | [The transport part of the Gram kernel](../part13.tex#L6840) | [1210](../main.pdf#page=1210) | 13.16–13.17 |
+| 85 | [Phase and frame conventions for the error estimates](../part13.tex#L5) | [1148](../main.pdf#page=1148) | 13.01 |
+| 86 | [Radial Plancherel on an angular cap](../part13.tex#L131) | [1149](../main.pdf#page=1149) | 13.01 |
+| 87 | [Distance in a global Euclidean chart](../part13.tex#L252) | [1150](../main.pdf#page=1150) | 13.01 |
+| 88 | [The exterior operator for the lapse powers](../part13.tex#L312) | [1151](../main.pdf#page=1151) | 13.01–13.02 |
+| 89 | [The scalar length of a smooth section](../part13.tex#L931) | [1157](../main.pdf#page=1157) | 13.02–13.03 |
+| 90 | [Summation over angles for the scalar lapse family](../part13.tex#L976) | [1157](../main.pdf#page=1157) | 13.03–13.11 |
+| 91 | [Physical cap pairs and the second null adjoint](../part13.tex#L4697) | [1192](../main.pdf#page=1192) | 13.11–13.13 |
+| 92 | [The shear cross term](../part13.tex#L5333) | [1197](../main.pdf#page=1197) | 13.13–13.16 |
+| 93 | [The transport part of the Gram kernel](../part13.tex#L6840) | [1211](../main.pdf#page=1211) | 13.16–13.17 |
 
 ## Part 14 · Quadratic contractions and the scalar error
 
-[part14.tex](../part14.tex) · [PDF pp. 1217–1301](../main.pdf#page=1217) · 105 arguments · 23 packets · 55 citations to later parts
+[part14.tex](../part14.tex) · [PDF pp. 1218–1302](../main.pdf#page=1218) · 105 arguments · 23 packets · 55 citations to later parts
 
 | Section | TeX heading | PDF page | Packets |
 |---:|:---|---:|:---|
-| 94 | [Contractions in the $A$ terms](../part14.tex#L5) | [1217](../main.pdf#page=1217) | 14.01–14.03 |
-| 95 | [Contractions in the $B^2$ terms](../part14.tex#L1307) | [1229](../main.pdf#page=1229) | 14.03–14.09 |
-| 96 | [Uniform Sobolev estimates on short null slabs](../part14.tex#L3772) | [1251](../main.pdf#page=1251) | 14.09–14.12 |
-| 97 | [Volumes of Euclidean balls](../part14.tex#L5274) | [1265](../main.pdf#page=1265) | 14.12 |
-| 98 | [The bound for the differentiated scalar error](../part14.tex#L5308) | [1265](../main.pdf#page=1265) | 14.12–14.23 |
+| 94 | [Contractions in the $A$ terms](../part14.tex#L5) | [1218](../main.pdf#page=1218) | 14.01–14.03 |
+| 95 | [Contractions in the $B^2$ terms](../part14.tex#L1307) | [1230](../main.pdf#page=1230) | 14.03–14.09 |
+| 96 | [Uniform Sobolev estimates on short null slabs](../part14.tex#L3772) | [1252](../main.pdf#page=1252) | 14.09–14.12 |
+| 97 | [Volumes of Euclidean balls](../part14.tex#L5274) | [1266](../main.pdf#page=1266) | 14.12 |
+| 98 | [The bound for the differentiated scalar error](../part14.tex#L5308) | [1266](../main.pdf#page=1266) | 14.12–14.23 |
 
 ## Part 15 · Strichartz estimates for the parametrix
 
-[part15.tex](../part15.tex) · [PDF pp. 1302–1380](../main.pdf#page=1302) · 115 arguments · 21 packets · 74 citations to later parts
+[part15.tex](../part15.tex) · [PDF pp. 1303–1381](../main.pdf#page=1303) · 115 arguments · 21 packets · 74 citations to later parts
 
 | Section | TeX heading | PDF page | Packets |
 |---:|:---|---:|:---|
-| 99 | [The Strichartz estimates used in the proof](../part15.tex#L5) | [1302](../main.pdf#page=1302) | 15.01 |
-| 100 | [Energy bounds for the amplitudes in the Strichartz estimate](../part15.tex#L417) | [1305](../main.pdf#page=1305) | 15.01–15.06 |
-| 101 | [Geometry of rays and the dispersive kernel bound](../part15.tex#L2529) | [1326](../main.pdf#page=1326) | 15.06–15.08 |
-| 102 | [Sublevel estimates for the phase](../part15.tex#L3287) | [1333](../main.pdf#page=1333) | 15.08 |
-| 103 | [The sharp $L^4$ Strichartz estimate for the parametrix](../part15.tex#L3558) | [1335](../main.pdf#page=1335) | 15.08–15.21 |
+| 99 | [The Strichartz estimates used in the proof](../part15.tex#L5) | [1303](../main.pdf#page=1303) | 15.01 |
+| 100 | [Energy bounds for the amplitudes in the Strichartz estimate](../part15.tex#L417) | [1306](../main.pdf#page=1306) | 15.01–15.06 |
+| 101 | [Geometry of rays and the dispersive kernel bound](../part15.tex#L2529) | [1327](../main.pdf#page=1327) | 15.06–15.08 |
+| 102 | [Sublevel estimates for the phase](../part15.tex#L3287) | [1334](../main.pdf#page=1334) | 15.08 |
+| 103 | [The sharp $L^4$ Strichartz estimate for the parametrix](../part15.tex#L3558) | [1336](../main.pdf#page=1336) | 15.08–15.21 |
 
 ## Part 16 · Wave representation and bilinear estimates
 
-[part16.tex](../part16.tex) · [PDF pp. 1381–1482](../main.pdf#page=1381) · 137 arguments · 24 packets · 52 citations to later parts
+[part16.tex](../part16.tex) · [PDF pp. 1382–1483](../main.pdf#page=1382) · 137 arguments · 24 packets · 52 citations to later parts
 
 | Section | TeX heading | PDF page | Packets |
 |---:|:---|---:|:---|
-| 104 | [Leaf energy, the lapse and the connection potential](../part16.tex#L5) | [1381](../main.pdf#page=1381) | 16.01–16.06 |
-| 105 | [Energy estimate for the wave equation on a curved background with bounded $L^2$ curvature](../part16.tex#L2421) | [1402](../main.pdf#page=1402) | 16.06–16.10 |
-| 106 | [The temporal connection and curvature on the reference product](../part16.tex#L4274) | [1420](../main.pdf#page=1420) | 16.10–16.13 |
-| 107 | [Parametrix for the wave equation](../part16.tex#L5420) | [1431](../main.pdf#page=1431) | 16.13 |
-| 108 | [The parametrix representation at later times](../part16.tex#L5466) | [1431](../main.pdf#page=1431) | 16.13–16.17 |
-| 109 | [Derivative forcing and the homogeneous inverse at later times](../part16.tex#L7357) | [1449](../main.pdf#page=1449) | 16.17–16.22 |
-| 110 | [Fixed-phase bilinear and trilinear estimates (part 1)](../part16.tex#L9498) | [1469](../main.pdf#page=1469) | 16.22 |
-| 111 | [Strichartz and bilinear estimates](../part16.tex#L9702) | [1471](../main.pdf#page=1471) | 16.22–16.24 |
+| 104 | [Leaf energy, the lapse and the connection potential](../part16.tex#L5) | [1382](../main.pdf#page=1382) | 16.01–16.06 |
+| 105 | [Energy estimate for the wave equation on a curved background with bounded $L^2$ curvature](../part16.tex#L2421) | [1403](../main.pdf#page=1403) | 16.06–16.10 |
+| 106 | [The temporal connection and curvature on the reference product](../part16.tex#L4274) | [1421](../main.pdf#page=1421) | 16.10–16.13 |
+| 107 | [Parametrix for the wave equation](../part16.tex#L5420) | [1432](../main.pdf#page=1432) | 16.13 |
+| 108 | [The parametrix representation at later times](../part16.tex#L5466) | [1432](../main.pdf#page=1432) | 16.13–16.17 |
+| 109 | [Derivative forcing and the homogeneous inverse at later times](../part16.tex#L7357) | [1450](../main.pdf#page=1450) | 16.17–16.22 |
+| 110 | [Fixed-phase bilinear and trilinear estimates (part 1)](../part16.tex#L9498) | [1470](../main.pdf#page=1470) | 16.22 |
+| 111 | [Strichartz and bilinear estimates](../part16.tex#L9702) | [1472](../main.pdf#page=1472) | 16.22–16.24 |
 
 ## Part 17 · Elliptic recovery and higher derivatives
 
-[part17.tex](../part17.tex) · [PDF pp. 1483–1571](../main.pdf#page=1483) · 138 arguments · 21 packets · 31 citations to later parts
+[part17.tex](../part17.tex) · [PDF pp. 1484–1572](../main.pdf#page=1484) · 138 arguments · 21 packets · 31 citations to later parts
 
 | Section | TeX heading | PDF page | Packets |
 |---:|:---|---:|:---|
-| 112 | [Derivative estimates for the connection potential](../part17.tex#L5) | [1483](../main.pdf#page=1483) | 17.01–17.04 |
-| 113 | [Scalar inverses on the reference leaves](../part17.tex#L1763) | [1499](../main.pdf#page=1499) | 17.04–17.06 |
-| 114 | [Spatial recovery and the temporal curl remainder](../part17.tex#L2579) | [1507](../main.pdf#page=1507) | 17.06–17.10 |
-| 115 | [The temporal elliptic hierarchy at a fixed finite order](../part17.tex#L4605) | [1526](../main.pdf#page=1526) | 17.10–17.11 |
-| 116 | [Finite-order elliptic recovery and the initial potential data](../part17.tex#L5239) | [1532](../main.pdf#page=1532) | 17.11–17.13 |
-| 117 | [Induction on the order for the forcing of the potential](../part17.tex#L6193) | [1541](../main.pdf#page=1541) | 17.13–17.16 |
-| 118 | [A common smallness threshold for all orders](../part17.tex#L7864) | [1557](../main.pdf#page=1557) | 17.16–17.21 |
+| 112 | [Derivative estimates for the connection potential](../part17.tex#L5) | [1484](../main.pdf#page=1484) | 17.01–17.04 |
+| 113 | [Scalar inverses on the reference leaves](../part17.tex#L1763) | [1500](../main.pdf#page=1500) | 17.04–17.06 |
+| 114 | [Spatial recovery and the temporal curl remainder](../part17.tex#L2579) | [1508](../main.pdf#page=1508) | 17.06–17.10 |
+| 115 | [The temporal elliptic hierarchy at a fixed finite order](../part17.tex#L4605) | [1527](../main.pdf#page=1527) | 17.10–17.11 |
+| 116 | [Finite-order elliptic recovery and the initial potential data](../part17.tex#L5239) | [1533](../main.pdf#page=1533) | 17.11–17.13 |
+| 117 | [Induction on the order for the forcing of the potential](../part17.tex#L6193) | [1542](../main.pdf#page=1542) | 17.13–17.16 |
+| 118 | [A common smallness threshold for all orders](../part17.tex#L7864) | [1558](../main.pdf#page=1558) | 17.16–17.21 |
 
 ## Part 18 · The bootstrap argument and transfer of the bounds
 
-[part18.tex](../part18.tex) · [PDF pp. 1572–1682](../main.pdf#page=1572) · 138 arguments · 35 packets · 101 citations to later parts
+[part18.tex](../part18.tex) · [PDF pp. 1573–1683](../main.pdf#page=1573) · 138 arguments · 35 packets · 101 citations to later parts
 
 | Section | TeX heading | PDF page | Packets |
 |---:|:---|---:|:---|
-| 119 | [The bootstrap for the reference developments and its continuation](../part18.tex#L6) | [1572](../main.pdf#page=1572) | 18.01–18.21 |
-| 120 | [Transfer of the estimates to the given maximal foliation](../part18.tex#L5992) | [1623](../main.pdf#page=1623) | 18.21–18.26 |
-| 121 | [Initial curvature data and comparison of observers](../part18.tex#L8177) | [1643](../main.pdf#page=1643) | 18.26 |
-| 122 | [The source of the curvature wave equation in Cartan form](../part18.tex#L8293) | [1645](../main.pdf#page=1645) | 18.26–18.29 |
-| 123 | [A weak-$L^3$ bound for the temporal remainder](../part18.tex#L9432) | [1655](../main.pdf#page=1655) | 18.29 |
-| 124 | [Regional scalar energy for curvature components](../part18.tex#L9810) | [1659](../main.pdf#page=1659) | 18.29–18.31 |
-| 125 | [Registered windows and the curvature flux](../part18.tex#L10587) | [1666](../main.pdf#page=1666) | 18.31–18.35 |
+| 119 | [The bootstrap for the reference developments and its continuation](../part18.tex#L6) | [1573](../main.pdf#page=1573) | 18.01–18.21 |
+| 120 | [Transfer of the estimates to the given maximal foliation](../part18.tex#L5992) | [1624](../main.pdf#page=1624) | 18.21–18.26 |
+| 121 | [Initial curvature data and comparison of observers](../part18.tex#L8177) | [1644](../main.pdf#page=1644) | 18.26 |
+| 122 | [The source of the curvature wave equation in Cartan form](../part18.tex#L8293) | [1646](../main.pdf#page=1646) | 18.26–18.29 |
+| 123 | [A weak-$L^3$ bound for the temporal remainder](../part18.tex#L9432) | [1656](../main.pdf#page=1656) | 18.29 |
+| 124 | [Regional scalar energy for curvature components](../part18.tex#L9810) | [1660](../main.pdf#page=1660) | 18.29–18.31 |
+| 125 | [Registered windows and the curvature flux](../part18.tex#L10587) | [1667](../main.pdf#page=1667) | 18.31–18.35 |
 
 ## Part 19 · Higher-order energy and local continuation
 
-[part19.tex](../part19.tex) · [PDF pp. 1683–1773](../main.pdf#page=1683) · 112 arguments · 23 packets · 86 citations to later parts
+[part19.tex](../part19.tex) · [PDF pp. 1684–1774](../main.pdf#page=1684) · 112 arguments · 23 packets · 86 citations to later parts
 
 | Section | TeX heading | PDF page | Packets |
 |---:|:---|---:|:---|
-| 126 | [Space-time jets on the initial slice in terms of intrinsic data](../part19.tex#L5) | [1683](../main.pdf#page=1683) | 19.01–19.02 |
-| 127 | [Tame coordinate estimates at every order](../part19.tex#L862) | [1691](../main.pdf#page=1691) | 19.02–19.06 |
-| 128 | [Data on past caps and traces on moving balls](../part19.tex#L2363) | [1704](../main.pdf#page=1704) | 19.06 |
-| 129 | [Null divergence and the reference bounds](../part19.tex#L2579) | [1707](../main.pdf#page=1707) | 19.06 |
-| 130 | [Regional energy estimates at all orders](../part19.tex#L2743) | [1708](../main.pdf#page=1708) | 19.06–19.11 |
-| 131 | [Uniform local continuation for the reference developments](../part19.tex#L4897) | [1728](../main.pdf#page=1728) | 19.11–19.19 |
-| 132 | [Uniform local developments and a collar of maximal graphs](../part19.tex#L7713) | [1753](../main.pdf#page=1753) | 19.19–19.23 |
+| 126 | [Space-time jets on the initial slice in terms of intrinsic data](../part19.tex#L5) | [1684](../main.pdf#page=1684) | 19.01–19.02 |
+| 127 | [Tame coordinate estimates at every order](../part19.tex#L862) | [1692](../main.pdf#page=1692) | 19.02–19.06 |
+| 128 | [Data on past caps and traces on moving balls](../part19.tex#L2363) | [1705](../main.pdf#page=1705) | 19.06 |
+| 129 | [Null divergence and the reference bounds](../part19.tex#L2579) | [1708](../main.pdf#page=1708) | 19.06 |
+| 130 | [Regional energy estimates at all orders](../part19.tex#L2743) | [1709](../main.pdf#page=1709) | 19.06–19.11 |
+| 131 | [Uniform local continuation for the reference developments](../part19.tex#L4897) | [1729](../main.pdf#page=1729) | 19.11–19.19 |
+| 132 | [Uniform local developments and a collar of maximal graphs](../part19.tex#L7713) | [1754](../main.pdf#page=1754) | 19.19–19.23 |
 
 ## Part 20 · Continuation, proof of the main theorem and uniqueness
 
-[part20.tex](../part20.tex) · [PDF pp. 1774–1861](../main.pdf#page=1774) · 123 arguments · 28 packets · 0 citations to later parts
+[part20.tex](../part20.tex) · [PDF pp. 1775–1862](../main.pdf#page=1775) · 123 arguments · 28 packets · 0 citations to later parts
 
 | Section | TeX heading | PDF page | Packets |
 |---:|:---|---:|:---|
-| 133 | [Coordinates on the initial end and at restart](../part20.tex#L6) | [1774](../main.pdf#page=1774) | 20.01–20.04 |
-| 134 | [Classical continuation with finite higher-order data](../part20.tex#L1464) | [1787](../main.pdf#page=1787) | 20.04–20.06 |
-| 135 | [Div–curl estimates on maximal slices](../part20.tex#L2344) | [1795](../main.pdf#page=1795) | 20.06–20.08 |
-| 136 | [The normalized lapse and normal evolution](../part20.tex#L3388) | [1804](../main.pdf#page=1804) | 20.08–20.11 |
-| 137 | [Proof of the main theorem](../part20.tex#L4420) | [1815](../main.pdf#page=1815) | 20.11–20.27 |
-| 138 | [Uniqueness of normalized maximal foliations](../part20.tex#L8993) | [1855](../main.pdf#page=1855) | 20.27–20.28 |
+| 133 | [Coordinates on the initial end and at restart](../part20.tex#L6) | [1775](../main.pdf#page=1775) | 20.01–20.04 |
+| 134 | [Classical continuation with finite higher-order data](../part20.tex#L1464) | [1788](../main.pdf#page=1788) | 20.04–20.06 |
+| 135 | [Div–curl estimates on maximal slices](../part20.tex#L2344) | [1796](../main.pdf#page=1796) | 20.06–20.08 |
+| 136 | [The normalized lapse and normal evolution](../part20.tex#L3388) | [1805](../main.pdf#page=1805) | 20.08–20.11 |
+| 137 | [Proof of the main theorem](../part20.tex#L4420) | [1816](../main.pdf#page=1816) | 20.11–20.27 |
+| 138 | [Uniqueness of normalized maximal foliations](../part20.tex#L8993) | [1856](../main.pdf#page=1856) | 20.27–20.28 |
 
-[References](../main.pdf#page=1862) are in [main.tex](../main.tex).
+[References](../main.pdf#page=1863) are in [main.tex](../main.tex).

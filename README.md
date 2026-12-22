@@ -2,9 +2,9 @@
 
 [Full PDF](main.pdf) · [Master TeX](main.tex) · [Full mathematical review](review/third-assessment.md) · [Section index](review/README.md) · [Review instructions](AGENTS.md)
 
-This twenty-part mathematical blueprint is based on revision 43. The **1,863 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
+This twenty-part mathematical blueprint is based on revision 43. The **1,864 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
 
-The [Lean formalization](LeanCode/README.md) covers **48.80%** of the blueprint (1,236 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
+The [Lean formalization](LeanCode/README.md) covers **49.66%** of the blueprint (1,258 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
 
 The [coverage table](review/coverage.tsv) gives a row for every section. The [change table](review/changes.tsv) records the 552 arguments revised in the mathematical review after the twenty-part checkout at 933df11 and their callers at that stage. Both theorem statements are unchanged from the starting checkout.
 
@@ -139,7 +139,7 @@ python3 review/review.py plan st:cartan-wave:factor-three
 
 ## Read by topic
 
-The master includes one TeX file per part, in the order below. Each part starts at a section boundary. The original 12 parts ranged from about 6 to 540 pages, with introductory material outside them. The twenty parts range from **63 to 112 pages**. All labelled arguments retain their order and numbers. Forward references remain, especially in the introduction. For a strict order on recorded dependencies, use the [review schedule](review/order.tsv).
+The master includes one TeX file per part, in the order below. Each part starts at a section boundary. The original 12 parts ranged from about 6 to 540 pages, with introductory material outside them. The twenty parts range from **64 to 112 pages**. All labelled arguments retain their order and numbers. Forward references remain, especially in the introduction. For a strict order on recorded dependencies, use the [review schedule](review/order.tsv).
 
 | Part | Subject and source | Sections | PDF pages |
 |---:|:---|---:|---:|
@@ -151,20 +151,20 @@ The master includes one TeX file per part, in the order below. Each part starts 
 | 6 | [Maximal graphs, null measures and registration](part06.tex) | 28–32 | [487–590](main.pdf#page=487) |
 | 7 | [Small data and the Coulomb frame](part07.tex) | 33–40 | [591–702](main.pdf#page=591) |
 | 8 | [Constraint extension and the initial optical function](part08.tex) | 41–55 | [703–814](main.pdf#page=703) |
-| 9 | [Fourier integral operators and the initial inverse](part09.tex) | 56–68 | [815–877](main.pdf#page=815) |
-| 10 | [Exterior geometry, transported frames and cap traces](part10.tex) | 69–74 | [878–964](main.pdf#page=878) |
-| 11 | [Optical estimates and curvature potentials](part11.tex) | 75–79 | [965–1061](main.pdf#page=965) |
-| 12 | [Angular alignment and the optical bootstrap](part12.tex) | 80–84 | [1062–1146](main.pdf#page=1062) |
-| 13 | [Signed angular sums and shear](part13.tex) | 85–93 | [1147–1216](main.pdf#page=1147) |
-| 14 | [Quadratic contractions and the scalar error](part14.tex) | 94–98 | [1217–1301](main.pdf#page=1217) |
-| 15 | [Strichartz estimates for the parametrix](part15.tex) | 99–103 | [1302–1380](main.pdf#page=1302) |
-| 16 | [Wave representation and bilinear estimates](part16.tex) | 104–111 | [1381–1482](main.pdf#page=1381) |
-| 17 | [Elliptic recovery and higher derivatives](part17.tex) | 112–118 | [1483–1571](main.pdf#page=1483) |
-| 18 | [The bootstrap argument and transfer of the bounds](part18.tex) | 119–125 | [1572–1682](main.pdf#page=1572) |
-| 19 | [Higher-order energy and local continuation](part19.tex) | 126–132 | [1683–1773](main.pdf#page=1683) |
-| 20 | [Continuation, proof of the main theorem and uniqueness](part20.tex) | 133–138 | [1774–1861](main.pdf#page=1774) |
+| 9 | [Fourier integral operators and the initial inverse](part09.tex) | 56–68 | [815–878](main.pdf#page=815) |
+| 10 | [Exterior geometry, transported frames and cap traces](part10.tex) | 69–74 | [879–965](main.pdf#page=879) |
+| 11 | [Optical estimates and curvature potentials](part11.tex) | 75–79 | [966–1062](main.pdf#page=966) |
+| 12 | [Angular alignment and the optical bootstrap](part12.tex) | 80–84 | [1063–1147](main.pdf#page=1063) |
+| 13 | [Signed angular sums and shear](part13.tex) | 85–93 | [1148–1217](main.pdf#page=1148) |
+| 14 | [Quadratic contractions and the scalar error](part14.tex) | 94–98 | [1218–1302](main.pdf#page=1218) |
+| 15 | [Strichartz estimates for the parametrix](part15.tex) | 99–103 | [1303–1381](main.pdf#page=1303) |
+| 16 | [Wave representation and bilinear estimates](part16.tex) | 104–111 | [1382–1483](main.pdf#page=1382) |
+| 17 | [Elliptic recovery and higher derivatives](part17.tex) | 112–118 | [1484–1572](main.pdf#page=1484) |
+| 18 | [The bootstrap argument and transfer of the bounds](part18.tex) | 119–125 | [1573–1683](main.pdf#page=1573) |
+| 19 | [Higher-order energy and local continuation](part19.tex) | 126–132 | [1684–1774](main.pdf#page=1684) |
+| 20 | [Continuation, proof of the main theorem and uniqueness](part20.tex) | 133–138 | [1775–1862](main.pdf#page=1775) |
 
-The [references](main.pdf#page=1860) follow Part 20. The title page, preamble, part inputs and bibliography live in [main.tex](main.tex). Compile that file from the repository root. Part files share its notation, numbering and bibliography.
+The [references](main.pdf#page=1861) follow Part 20. The title page, preamble, part inputs and bibliography live in [main.tex](main.tex). Compile that file from the repository root. Part files share its notation, numbering and bibliography.
 
 ## Start a fresh review
 

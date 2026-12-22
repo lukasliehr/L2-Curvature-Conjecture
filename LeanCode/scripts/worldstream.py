@@ -20,7 +20,7 @@ GUARD = (f"cd {shlex.quote(DEST)} && test ! -e .git && "
 ENV = 'export PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=12'
 INPUTS = ["review/order.tsv", "LeanCode/Curvature.lean", "LeanCode/lean-toolchain",
           "LeanCode/lake-manifest.json", "LeanCode/lakefile.toml", "LeanCode/ledger.tsv",
-          "LeanCode/verified.tsv", "LeanCode/scripts/Audit.lean", "LeanCode/scripts/check.py"]
+          "LeanCode/verified.tsv", "LeanCode/scripts/Dependencies.lean", "LeanCode/scripts/check.py"]
 REPORT = LEAN / "verified.tsv"
 
 
@@ -31,7 +31,7 @@ def remote(cmd, **kwargs):
 
 @contextmanager
 def locked():
-    # Keep one remote lock through upload, compilation, audit and report download.
+    # Keep one remote lock through upload, compilation, checks and report download.
     cmd = f"{GUARD} && exec flock -x .l2c-build.lock sh -c 'echo ready && cat >/dev/null'"
     with subprocess.Popen([*SSH, HOST, cmd], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as lock:
         if lock.stdout.readline() != b"ready\n":
@@ -69,7 +69,7 @@ def upload():
 
 
 def record(data):
-    if not data.startswith(b"order\tlabel\tmodule\tdeclaration\ttransitive_axioms\tlinked_declarations\n"):
+    if not data.startswith(b"order\tlabel\tmodule\tdeclaration\tlinked_declarations\n"):
         raise SystemExit("Invalid report header. The local report was left unchanged.")
     if REPORT.read_bytes() != data:
         with tempfile.TemporaryDirectory(dir=LEAN) as temp:
@@ -95,7 +95,7 @@ def main():
     commands = {"build": ["lake", "build"], "lean": ["lake", "env", "lean"],
                 "replay": ["lake", "env", "leanchecker"], "check": ["python3", "-u", "scripts/check.py"]}
     if opts.action == "check":
-        allowed = {"--record", "--incremental", "--summary"}
+        allowed = {"--checkpoint", "--record", "--incremental", "--summary"}
         if not set(opts.args) <= allowed or ("--summary" in opts.args and len(opts.args) != 1):
             parser.error("Use check [--record] [--incremental] or check --summary.")
     print("Waiting for the Worldstream build lock...", flush=True)
@@ -108,12 +108,12 @@ def main():
         print(f"{HOST}:{DEST}/LeanCode$ {cmd}", flush=True)
         if opts.action == "lean":
             # Scratch modules may import each other. Keep this search path out
-            # of every project build, kernel replay and dependency audit.
+            # of every project build, kernel replay and dependency scan.
             cmd = 'LEAN_PATH="$PWD/.lake/scratch" ' + cmd
         remote(cmd)
         if opts.action == "check":
             data = None
-            if "--record" in opts.args:
+            if "--record" in opts.args or "--checkpoint" in opts.args:
                 data = remote("cat verified.tsv", stdout=subprocess.PIPE).stdout
             if before != snapshot():
                 raise SystemExit("Inputs changed during verification. Run the check again.")

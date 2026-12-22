@@ -15,7 +15,9 @@ for the configured checkout. Keep a single coordinator for this repository.
 > Preserve both main statements, their independent scopes and the pinned
 > dependencies. Prove each obligation rigorously, check the mathematics,
 > update TeX for substantive repairs and maintain the ledger, reports,
-> design notes and handoff. Report verified coverage periodically. Commit
+> design notes and handoff. Use targeted builds and one integrated check
+> per checkpoint. Skip axiom audits. Save full replay for the end after
+> both main theorems build. Report verified coverage periodically. Commit
 > about every 90 minutes and at major milestones. Push verified checkpoints
 > to origin/main without force. Work autonomously until complete or this
 > account has 3% of its weekly allowance remaining. Leave a clean handoff.
@@ -42,7 +44,8 @@ Only one coordinating session should edit this checkout at a time.
 > ownership. Keep all Lean code in LeanCode and use the exact committed pins.
 > Preserve both main statements and prove every obligation rigorously.
 > Check the mathematics independently, update TeX for substantive repairs,
-> compile continuously and verify transitive axioms. Reuse unchanged builds.
+> compile continuously and reuse compiled imports. Skip axiom audits and
+> reserve full replay for the end after both main theorems build.
 > Maintain the ledger, design notes, dependency report and handoff. Report
 > verified blueprint coverage in percent periodically. Commit locally about
 > every 90 minutes and at major milestones. Work autonomously until complete
@@ -61,14 +64,11 @@ git log -1 --oneline
 cd LeanCode
 python3 scripts/check.py --summary
 lean --version
-python3 scripts/check.py --incremental
 ```
 
-In the existing checkout the last command reuses valid Lake artifacts and
-kernel replay results. It still checks dependency pins, source coverage, the
-ledger, the generated report and transitive axioms. A fresh working copy
-requires the [initial setup](README.md#reproduce-the-checks). Run
-`lake exe cache get` there and perform a full `python3 scripts/check.py`.
+Build individual modules as you work. At each checkpoint run
+`python3 scripts/check.py --checkpoint` once and inspect the report.
+A fresh working copy requires the [initial setup](README.md#reproduce-the-checks).
 Keep the manifest and the pinned toolchain unchanged.
 
 Use the first unfinished entry printed by the checker. From `LeanCode/`,

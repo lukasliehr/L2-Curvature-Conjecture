@@ -6,61 +6,58 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The checked root includes 5,955 modules and 94,932 audited declarations.
-The ledger records 1,154 of 2,533 complete labels (45.56%), one partial
-and 1,378 open. Worldstream replayed 265 modules at this checkpoint,
-reused the other kernel checks and audited all transitive axioms.
-The incremental comparison passed with the saved report.
+The integrated Worldstream build covers 6,182 modules and 100,406
+indexed declarations. The ledger records 1,175 of 2,533 complete
+labels (46.39%), five partial and 1,353 open. The checkpoint used
+one root build and dependency report. There was no separate replay,
+comparison or axiom audit. The report now contains the module,
+declaration and linked declarations for each mapped label.
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
 ## Resume in schedule order
 
 1. Run `git status --short` and `python3 scripts/check.py --summary`.
-   On Xeonhetzner run `python3 scripts/worldstream.py check --incremental`.
-   For a local build run `python3 scripts/check.py --incremental`.
-   Use the full check for a fresh checkout. Use the first non-verified line of
-   [ledger.tsv](ledger.tsv) together with `python3 ../review/review.py unit LABEL`
-   and `refs LABEL`. The report lists transitive axioms and edges between
-   mapped declarations. Full dependency details are local to the build.
-   Use `--incremental` during development to reuse unchanged kernel checks.
-2. Verified entries are 1–1,142, 1,148–1,150, 1,153, 1,155–1,158,
-   1,162, 1,165, 1,301 and 1,320. The 993–1,080 milestone is
-   complete. Continue with the two-sided initial inverse through entry 1,256.
-   * Start with [entry 1,143](../part08.tex#L5706-L5957). The
-     [first forcing bound](Curvature/Initial/ForcedStrip/Forcing/First.lean)
-     gives the order-zero estimate for 𝓛v. Prove the mixed
-     order −3/2 estimate for 𝓛r at the same first threshold.
-     The [two closed identities](Curvature/Initial/ForcedStrip/Forcing/Cancellation/Caps.lean)
-     give the commutator and the normal derivative of the leaf Laplacian.
-     Use the [weighted products](Curvature/Initial/ForcedStrip/Forcing/Weak/Lapse.lean)
-     and the divergence estimates at orders 0 and −1/2.
-   * Integrate [the derivative of J](Curvature/Initial/ForcedStrip/Forcing/Joint.lean).
-     Keep the fluxes tangent and the two differentiated defects separate,
-     using the given compact support and volume. For [the derivative of P](Curvature/Initial/ForcedStrip/Forcing/Products.lean)
-     use the [velocity remainder](Curvature/Initial/ForcedStrip/Forcing/Velocity/Bulk.lean).
-     Bound the remaining strong terms in the mixed first spatial norm,
-     then apply the negative-order embedding. Handle the three weak
-     products separately. Time endpoints have zero Lebesgue measure.
-   * Continue with the [first angular bounds](../part08.tex#L6573-L6680)
-     and the second variation estimates, entries 1,144–1,147. Use the
-     [thresholds](Curvature/Initial/ForcedStrip/FirstThresholds.lean)
-     throughout. The next open entries are 1,151–1,152 and 1,154 in Part 10.
+   On Xeonhetzner run `python3 scripts/worldstream.py status` and
+   build the modules being edited through the wrapper. Use the first
+   non-verified line of [ledger.tsv](ledger.tsv) together with
+   `python3 ../review/review.py unit LABEL` and `refs LABEL`. Review the
+   mathematics and update TeX for substantive repairs. At checkpoints
+   run `python3 scripts/worldstream.py check --checkpoint` once. The
+   report records edges between mapped declarations. Do not run axiom
+   audits. Defer full replay until both main theorems build.
+2. Verified entries are 1–1,172, 1,177, 1,301 and 1,320. Continue
+   the two-sided initial inverse through entry 1,256.
+   * Start with [entry 1,173](../part09.tex#L1120-L1202).
+     The [cap geometry](Curvature/Initial/DiagonalCaps/Geometry.lean)
+     needs induced area at the stated finite regularity. Glue the
+     [compatible densities](Curvature/Initial/DiagonalCaps/Density.lean)
+     and prove the local formula. Supply the exterior identities,
+     (G2)–(G6), (P5) and the two operator estimates as cap hypotheses.
+     The [spectral inputs](Curvature/Initial/DiagonalCaps/Spectral.lean)
+     already include the zero extension and the sharp first-norm bound.
+   * Complete [entry 1,174](../part09.tex#L1449-L1522) by summing
+     the clipped rectangular differences on the four orthants, then
+     use [the limit estimate](Curvature/Initial/RectangularLimit.lean).
+     In 1,175 combine the [amplitude bounds](Curvature/Initial/NarrowCap/Amplitude.lean)
+     and [band coordinates](Curvature/Initial/NarrowCap/Band.lean)
+     with the Jacobian and Fourier estimates. Complete the three
+     [symbol tests](Curvature/Initial/StructuredSymbol/Basic.lean)
+     for 1,176. In 1,183 integrate the [flux estimate](Curvature/Initial/Transverse/Primitive.lean).
+   * For 1,178–1,180 preserve the two symbol multiplicities and
+     the factors of the cap separation in opposite-side normal terms.
+     Use the [frame](Curvature/Initial/DiagonalFrame.lean),
+     [normal](Curvature/Initial/DiagonalNormal.lean) and
+     [two adjoints](Curvature/Initial/TangentialAdjoints.lean).
 
-   The [initial graph notes](docs/initial.md#angular-variations-on-a-fixed-strip)
-   cover both caps, the [graph estimate](Curvature/Initial/ForcedStrip/VectorTrace.lean)
-   and the first variations of [the normal](Curvature/Initial/ForcedStrip/FirstNormal.lean)
-   and [the second form](Curvature/Initial/ForcedStrip/FirstTheta.lean).
-   The [normal lapse source](Curvature/Initial/Structure/NormalLapse/Estimate.lean)
-   has a uniform estimate with constant 700. For the signed operators
-   see [the spectral notes](docs/initial.md#spectral-spaces-and-the-signed-operators).
-   The [spatial remainder estimates](Curvature/Initial/SpatialRemainders.lean)
-   retain every ordered spatial index and the exact drift.
-   The revised [Part 8 argument](../part08.tex#L6139-L6322) and
-   [cancellation](../part08.tex#L5902-L5926) passed `make`, `make check`
-   and `make verify`. The part map, source lines and dependency schedule
-   positions are unchanged. Some packet numbers and PDF destinations
-   within Part 8 changed.
+   See [the angular estimates](docs/initial.md#joint-angular-forcing),
+   [exterior data and coarea](docs/initial.md#exterior-cap-data-and-spatial-coarea)
+   and [scalar branch notes](docs/initial.md#scalar-branch-and-removal-of-the-cutoff).
+   The [scalar inverse theorem](Curvature/FIO/Removal.lean) retains the
+   original inverse bound and proves strong convergence. Parts 8 and 10
+   now use the weighted acceleration identity and real-scale exterior
+   bound. Both edits passed `make`, `make check` and `make verify`.
+   The part map, source ranges and schedule are unchanged.
 
    [The graph prefix](Curvature/Initial/PrefixLevels.lean) identifies
    the connection and Gaussian curvature in the actual horizontal

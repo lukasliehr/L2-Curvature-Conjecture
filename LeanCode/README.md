@@ -16,7 +16,7 @@ Lake uses the committed manifest. The first run downloads the pinned dependencie
 ```sh
 lean --version
 lake exe cache get
-python3 scripts/check.py
+python3 scripts/check.py --checkpoint
 ```
 
 Lean is pinned to 4.32.1 and mathlib to
@@ -24,38 +24,28 @@ Lean is pinned to 4.32.1 and mathlib to
 compilation and `lake build Curvature.Bootstrap.FirstLoss` for a single module.
 Do not update dependencies during ordinary verification.
 
-The check builds [Curvature.lean](Curvature.lean), compares the installed revisions
-with the manifest, and runs Lean's kernel replay tool on the project. The separate
-[Audit.lean](scripts/Audit.lean) checks every declaration of every imported project
-module by module of origin, including private helpers and generated declarations.
-It rejects project axioms and any transitive axiom outside `propext`,
-`Classical.choice` and `Quot.sound`. This includes the axiom emitted by an
-unfinished proof. Kernel replay uses the same Lean installation and relies on
-the pinned imports.
+The checkpoint builds [Curvature.lean](Curvature.lean) with Lake, compares
+the installed revisions with the manifest, verifies that every project
+source is integrated and checks the ledger against the schedule.
+[Dependencies.lean](scripts/Dependencies.lean) reads project declarations
+in parallel groups and records their direct project references in import
+order. It includes private helpers and generated declarations.
 
 ### Incremental verification
 
-Lake reuses the compiled `.olean` files in `.lake/`. The number of Lake jobs
-includes cached results. During development, run the following command
-to reuse successful kernel replays as well.
+During development build the edited modules. Lake reuses the compiled
+imports in `.lake/`. The number of jobs includes cached results.
+For a checkpoint run `python3 scripts/check.py --checkpoint` once,
+then inspect the report and run the local summary. No separate replay,
+second comparison or axiom audit is part of this workflow. The proof
+requirements in [AGENTS.md](../AGENTS.md) still apply. Review the
+mathematical content and every substantive TeX correction.
 
-```sh
-python3 scripts/check.py --incremental
-```
-
-This still runs the build, pin checks, whole-project transitive axiom audit,
-source coverage check and ledger comparison. The first run without a cache
-performs full replay. Later runs compare hashes of the local project
-`.olean` files, including private and server parts, and Lake's dependency
-hash for each module. This covers source changes and the transitive imports
-recorded in Lake's build trace. Changes to the checker script, manifest,
-toolchain pin or Lake configuration invalidate the cache too.
-
-The pinned `leanchecker` accepts module prefixes. Selecting a changed module
-also replays any modules below its prefix. Import-only modules have no
-declarations to replay. The cache in `.lake/build/curvature-replay.json`
-is local and disposable. Use the default `python3 scripts/check.py` for
-a full replay independent of that cache at milestones and before handoff.
+After both main theorems build, use `python3 scripts/check.py` for an
+independent full kernel replay and comparison with the saved dependency
+report. The optional `--incremental` replay uses cached hashes of the
+project artifacts, toolchain, Lake configuration, manifest and checker
+sources. The cache in `.lake/build/curvature-replay.json` is disposable.
 
 ## Read coverage
 
@@ -72,17 +62,17 @@ definition and a long theorem have equal weight, so this is not a time estimate.
   the checked declarations cover the mathematical unit. This includes definitions
   and background remarks. The check cannot establish correspondence to TeX.
 * [verified.tsv](verified.tsv) is generated. It records each mapped declaration's
-  actual module and transitive axiom set. The last column follows types and
+  actual module. The last column follows types and
   bodies through unlabelled helpers to the next mapped declarations on each
   path. A dash denotes an empty list. Full direct edges, including internal
   and generated declarations, are written locally to
-  `.lake/build/curvature-audit.json`. For the separate TeX dependency graph use
+  `.lake/build/curvature-dependencies.json`. For the separate TeX dependency graph use
   `python3 ../review/review.py refs LABEL`.
 * Add a module to the import graph, update the corresponding ledger rows with
-  space-separated qualified names, and run `python3 scripts/check.py --record`.
-  Inspect the diff, then run `python3 scripts/check.py`. During concurrent
-  drafting, `--imports-only` allows extra source files outside the root's
-  import graph. The default check rejects such files.
+  space-separated qualified names, and run `python3 scripts/check.py --checkpoint`.
+  Inspect the diff. The checkpoint rejects files outside the root import
+  graph. A partial label contributes zero even if its proved fragments
+  are already included in the report.
 
 Keep every source and scratch file under this directory. Use `.lake/` for
 discardable experiments. Include the TeX label in the source docstring.

@@ -348,3 +348,70 @@ keeps the multiplicity two of both weak products from the last slot of k.
 In the [weak estimates](../Curvature/Initial/ForcedStrip/Forcing/Weak/Lapse.lean),
 apply the reciprocal lapse multiplier to the input of order one half
 before forming the product of order minus three halves.
+
+The [joint bound](../Curvature/Initial/ForcedStrip/Forcing.lean)
+combines both forcing terms already at the first threshold. For the
+half-order bound on the varied mean curvature, write H₁ as −v + 2k(N,W)
+and contract k with N and then W. The two derivatives of the compact
+defects in the normal source are included. The [first angular theorem](../Curvature/Initial/ForcedStrip/First.lean)
+uses a finite comparison size before absorption. Its threshold and
+constant are selected before the datum. The proof uses the coarser
+metric factor 2 and closes the comparison size at 4.
+
+For the [second lapse](../Curvature/Initial/ForcedStrip/SecondLapse.lean),
+multiply the negative half-order source Nq by W twice. The
+[acceleration identity](../Curvature/Initial/ForcedStrip/SecondNormal/Acceleration/Identity.lean)
+places a in front of δα. Differentiate that identity once before dividing
+by a, so the lapse derivative pairs with δα in fourth norms.
+The [second normal](../Curvature/Initial/ForcedStrip/SecondNormal.lean)
+uses the same graph estimate with flat value −ω. The [second angular
+theorem](../Curvature/Initial/ForcedStrip/Second.lean) applies the lapse
+bound at a finite size depending on the total second variation. Both
+ordinary endpoint traces survive the absorption.
+
+## Exterior cap data and spatial coarea
+
+For [both normalized metrics](../Curvature/Initial/Cap.lean) the ordered
+derivative estimate holds at every real scale at least one. Its
+dyadic specialization uses one envelope for all derivative orders.
+The [exterior derivative arrays](../Curvature/Initial/Cap/Outer.lean)
+use the scale equal to the spatial radius off the transition shell.
+Every spatial derivative of the metric and even the undifferentiated
+second form gain a factor of the reciprocal radius. This gives
+the square-integrable majorant Cη/(1+|x|²) both in space and after
+pullback to the graph plane in either orientation. The [round norm](../Curvature/Initial/Cap/Outer/Frame.lean)
+is independent of the chosen tangent frame. The [physical transfer](../Curvature/Initial/PhysicalTransfer.lean)
+keeps the physical inverse distinct from the auxiliary metric.
+
+[Regular level sets](../Curvature/Measure/Coarea/Regular.lean)
+carry the induced metric area. The spatial formula uses the positive
+inverse gradient length on the open domain and applies to Borel
+nonnegative functions and integrable complex functions. Empty levels
+give zero. The smooth manifold theorem and the finite regularity
+of the cap hypotheses have different assumptions.
+
+## Scalar branch and removal of the cutoff
+
+[The branch](../Curvature/FIO/Branch.lean) uses one compact set and
+radial cutoff for both signs. The top scale denotes no cutoff.
+The finite scales are positive integers. The mixed derivative bounds
+are uniform in both orders of differentiation. The [oscillation
+estimate](../Curvature/FIO/Oscillation.lean) supplies power-seven
+decay for the Gram kernel and for each compact test.
+
+For [translated cubes](../Curvature/FIO/Cubes.lean) use one measurable
+representative of the global input and identify each restriction
+almost everywhere. The [averaging proof](../Curvature/FIO/CubeAverage.lean)
+integrates over centres first, using their exact overlap volume.
+The loss uses the first moment of the kernel majorant. Choose the side
+length first and the cutoff second, retaining 7/16 as a squared lower
+bound on the dense subspace.
+
+For the [finite inverse](../Curvature/FIO/CutoffInverse.lean) a
+nonsurjective bounded-below operator would yield arbitrarily large
+orthonormal families contradicting the kernel square-sum estimate.
+In the [limit](../Curvature/FIO/Removal.lean), test the cutoff error
+against a fixed compact smooth function uniformly on the spectral
+unit ball. Only after passing to the limit approximate the orthogonal
+vector by these tests. The inverse norm 2/√3 uses the original
+uncut lower bound. The inverses converge strongly on each fixed input.

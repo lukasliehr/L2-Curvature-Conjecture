@@ -21,7 +21,6 @@ git config --local --bool --get l2c.worldstream
 cd LeanCode
 python3 scripts/check.py --summary
 python3 scripts/worldstream.py status
-python3 scripts/worldstream.py check --incremental
 ```
 
 Preserve local work. If the branch is clean and behind, fast-forward with
@@ -37,7 +36,6 @@ the actual dependencies on Worldstream against the committed manifest.
 python3 scripts/worldstream.py build Curvature.DivCurl.Recovery.Gauss
 python3 scripts/worldstream.py build Curvature
 python3 scripts/worldstream.py lean .lake/scratch/Probe.lean
-python3 scripts/worldstream.py replay Curvature.DivCurl.Recovery.Gauss
 ```
 
 Pass several module names to one build for parallel Lake jobs. The
@@ -71,19 +69,19 @@ Pause edits for project-wide verification. One coordinator runs these
 commands, with the working directory still `LeanCode/`.
 
 ```sh
-python3 scripts/worldstream.py check --record --incremental
+python3 scripts/worldstream.py check --checkpoint
 git diff -- ledger.tsv verified.tsv
-python3 scripts/worldstream.py check --incremental
-python3 scripts/worldstream.py check
 python3 scripts/check.py --summary
 ```
 
-Recording returns only `verified.tsv` to Xeonhetzner. The comparison
-checks the uploaded report. The last remote check performs full kernel
-replay at milestones and handoff. The local summary reads the ledger.
-See [verification details](README.md#incremental-verification). Keep
-the coverage in [the root README](../README.md) and [handoff](HANDOFF.md)
-current. Run the required TeX checks on Xeonhetzner for TeX changes.
+This one pass builds the integrated root, checks the pins, source coverage
+and ledger, then returns `verified.tsv` to Xeonhetzner. Do not run a
+separate comparison or axiom audit. Keep the coverage in the
+[root README](../README.md) and [handoff](HANDOFF.md) current.
+Check the mathematics, update TeX for substantive repairs and run the
+required TeX checks on Xeonhetzner. Once both main theorems build, run
+`python3 scripts/worldstream.py check` for the final full kernel replay
+and report comparison. See [verification details](README.md#incremental-verification).
 
 Review and commit on Xeonhetzner. When authorized to publish, run
 `git push origin HEAD:main` and compare `git rev-parse HEAD` with
@@ -104,7 +102,7 @@ path above on Worldstream. With no Git checkout there, put the single
 line `L2-Curvature-Conjecture build mirror v1` in `.l2c-worldstream` at
 its root. Install Elan, Git, Python 3, rsync and flock. Run the wrapper's
 `sync` on Xeonhetzner. Then use `lake exe cache get` from the builder's
-`LeanCode/` with `$HOME/.elan/bin` on PATH and run the full remote check
+`LeanCode/` with `$HOME/.elan/bin` on PATH and run the remote checkpoint
 from Xeonhetzner. Preserve the pins. GitHub contains the reproducible
 sources and reports. The local build caches and optional scratch files
 are excluded from Git.

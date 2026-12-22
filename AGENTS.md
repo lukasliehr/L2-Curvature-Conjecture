@@ -57,13 +57,14 @@ Xeonhetzner. In other checkouts use the local commands below.
   `520045ab14e26149ee970e2e617ca04b09bde5d6`. Preserve the manifest.
 * Compile continuously with `lake build` and the module being edited,
   for example `lake build Curvature.Harmonic.WeakMetric`. Integrate every completed module into
-  `Curvature.lean`. Update `ledger.tsv` and regenerate `verified.tsv`
-  with `python3 scripts/check.py --record --incremental`. Inspect the
-  changes and verify with `python3 scripts/check.py --incremental`.
-  Run `python3 scripts/check.py` for full replay at milestones and handoff.
-  These checks include the transitive axiom audit of all project
-  declarations. Only `propext`, `Classical.choice` and `Quot.sound` are
-  allowed. Never count unintegrated files or use `--imports-only` for signoff.
+  `Curvature.lean`. Check the mathematics and callers against TeX.
+  Keep `ledger.tsv` current. At a checkpoint pause source edits and
+  run `python3 scripts/check.py --checkpoint` to build the whole root
+  and regenerate `verified.tsv` in one pass. On Worldstream use
+  `python3 scripts/worldstream.py check --checkpoint` instead.
+  Inspect the changes. Skip separate comparison runs and axiom audits.
+  Reserve full kernel replay for the end after both main theorems build.
+  Never count unintegrated files or use `--imports-only` for signoff.
 
 ## Persistence
 

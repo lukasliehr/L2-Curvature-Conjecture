@@ -176,3 +176,61 @@ source and target carrier universes.
   through derivatives within the extended chart target, and
   `Current.curvatureMap_eq` identifies the commutator with the curvature of
   the given connection.
+
+## Spatial jets and positive normalization
+
+The [finite jet](../Curvature/Optical/JetProducts.lean) is the
+maximum of the operator norms through the specified order. At zero
+it uses the norm of the value. The composition bound takes the
+maximum of the partition counts and one. For a bilinear map the local
+binomial expansion gives the exact factor 2^m. Both estimates hold at
+a point of an open domain.
+
+The [normalization map](../Curvature/Optical/PositiveMaps.lean) uses
+the Frobenius norm on symmetric matrices and square sums on products.
+The lower bound on the quadratic form places the compact comparison
+set inside the positive domain. Its two momenta can be antipodal, so
+the segment between them can leave the domain. The [difference estimate](../Curvature/Optical/JetDifference.lean)
+uses local Lipschitz bounds on this compact set at order zero. At each
+higher order it differentiates the two compositions separately and
+splits the difference into two products, each containing one difference
+factor. The bounds on the fixed smooth map are chosen before the source
+space. Only the prescribed jet order is needed on the two input maps.
+
+## Normal waves and optical screens
+
+For a scalar on any open subset of the foliation,
+[the wave formula](../Curvature/Geometry/NormalWave.lean)
+uses the same product chart in the divergence and Hessian calculations.
+The model carries the product norm, so [the density argument](../Curvature/Geometry/NormalWave/Weight.lean)
+uses the Gram determinant in an arbitrary basis. The time coefficient
+is negative. Projecting the spatial Hessian contributes the mean curvature
+times the normal derivative, with a positive sign.
+
+[The optical identities](../Curvature/Geometry/OpticalBasic.lean)
+use the positive time derivative to orient both null directions. The
+[sections](../Curvature/Geometry/OpticalBasic/Section.lean) are the
+joint levels of time and phase. Their tangent spaces are the common
+kernels of the two covectors. The [local frame](../Curvature/Geometry/OpticalBasic/Frame.lean)
+extends an orthonormal basis at one point and shrinks the neighbourhood
+at each normalization. The [tensor product rule](../Curvature/Geometry/OpticalBasic/Tensor.lean)
+uses self-adjointness of the screen projection in every covariant slot.
+This leaves the derivative direction unprojected and includes scalar
+fields. Reversing the spatial normal negates the spatial second form.
+
+[Generator normalization](../Curvature/Geometry/OpticalNormalization.lean)
+starts with the geodesic null gradient and determines the scale from
+its time pairing. The projection of a vector orthogonal to the generator
+changes it by a multiple of that generator. In the [evolution proof](../Curvature/Geometry/OpticalEvolution.lean)
+this removes the complementary components of the two test derivatives.
+Interchanging the last curvature slots gives the negative tidal term.
+The signed trace uses a decomposition into rank-one maps and applies
+also to the nonsymmetric derivative in the [divergence formula](../Curvature/Geometry/OpticalWave.lean).
+
+The [null Riccati identities](../Curvature/Geometry/NullRiccati.lean)
+include the full Ricci contribution in general dimension. The two
+Raychaudhuri identities in dimension four use only the vanishing
+of the Ricci contraction in the generator direction, a consequence
+of the stated vacuum hypothesis. The [two-dimensional calculation](../Curvature/Geometry/TwoScreen.lean)
+holds for any bilinear form. Symmetry is used separately when
+identifying the trace of the square with the squared norm.

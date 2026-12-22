@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 7,220 modules and 119,037
-indexed declarations. The ledger records 1,258 of 2,533 complete
-labels (49.66%), zero partial and 1,275 open. This checkpoint used
+The integrated Worldstream build covers 7,258 modules and 119,488
+indexed declarations. The ledger records 1,270 of 2,533 complete
+labels (50.14%), zero partial and 1,263 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,23 +27,29 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,256, 1,301 and 1,320.
-   * Start with [entry 1,257](../part10.tex#L3690-L3714).
-     Use the [derivative partitions](Curvature/Optical/Partition.lean)
-     and the bilinear subset expansion to control the maximum of
-     iterated operator norms, including order zero. Keep the exact
-     factor 2^m in the bilinear estimate.
-   * For [entry 1,258](../part10.tex#L3754-L3827), the two input
-     momenta may point in opposite directions. Factor the difference
-     of the positive square roots at the two endpoints, since their
-     connecting segment can pass through zero. Then continue with
-     entry 1,259 in Part 2.
+2. Verified entries are 1–1,268, 1,301 and 1,320.
+   * Start with [entry 1,269](../part05.tex#L11109-L11276), the
+     small canonical development on a fixed cylinder. Localize the
+     data by the fixed cutoff equal to one on the closed ball of
+     radius 7/4 and supported in the ball of radius 2. Transfer the
+     constraints on the smaller open ball by equality of germs.
+     Use [the canonical state](Curvature/Einstein/CanonicalSlab/State.lean)
+     with the order-two cap for [the canonical slab](Curvature/Einstein/CanonicalSlab.lean).
+     Keep the existence time dependent only on the ellipticity
+     constant and orders zero through three. Separate the mixed
+     derivative estimates, whose constants can use orders through
+     max(3,m+2). Include zero amplitude and both closed time caps.
+   * [The jet rules](docs/geometry.md#spatial-jets-and-positive-normalization)
+     handle entry 1,257 and the positive maps of 1,258, including
+     antipodal momenta. [Normal waves and optical screens](docs/geometry.md#normal-waves-and-optical-screens)
+     cover 1,259–1,267 through the two Raychaudhuri identities.
+     Entry 1,268 reuses the [finite-dimensional compactness theorem](Curvature/Introduction/AtlasBackground.lean).
    * [The selected inverse](Curvature/Initial/SelectedInverse.lean)
      now includes both orders, the unscaled bounds and the flat
      formulas. See [the design notes](docs/inversion.md#the-selected-physical-inverse).
      The revisions in Parts 8 and 9 passed `make`, `make check`
      and `make verify`. The current schedule has 14,853 direct edges
-     in unchanged order. The ledger report has 20,738 mapped rows.
+     in unchanged order. The ledger report has 20,948 mapped rows.
 
    The [inversion notes](docs/inversion.md) describe the two cap
    measures, the finite [coefficient rows](Curvature/Initial/Rows.lean),

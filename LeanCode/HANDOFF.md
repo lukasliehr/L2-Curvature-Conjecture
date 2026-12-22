@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 6,474 modules and 105,641
-indexed declarations. The ledger records 1,216 of 2,533 complete
-labels (48.01%), three partial and 1,314 open. This checkpoint used
+The integrated Worldstream build covers 6,845 modules and 112,994
+indexed declarations. The ledger records 1,236 of 2,533 complete
+labels (48.80%), zero partial and 1,297 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,25 +27,32 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,213, 1,216, 1,301 and 1,320. Continue
+2. Verified entries are 1–1,234, 1,301 and 1,320. Continue
    the two-sided initial inverse through entry 1,256.
-   * Start with [entry 1,214](../part08.tex#L11681-L11810).
-     The [endpoint trace](Curvature/Initial/BranchEnergy/Trace.lean)
-     and [heat reduction](Curvature/Initial/BranchEnergy/Heat.lean)
-     are proved. Combine them with the [product bounds](Curvature/Initial/BranchProducts.lean)
-     for K∂p and its time derivative. Absorb the small coefficient,
-     sum the Cartesian squares and link the paths to the actual jets.
-   * In [entry 1,215](../part08.tex#L9993-L10112) the finite size,
-     trace identities and [connection bounds](Curvature/Initial/PrefixTilt/Connection.lean)
-     are proved. Use the [open extension](Curvature/Initial/PrefixTilt/Model.lean)
-     to control normal derivatives and the tilt of the metric, frame,
-     slope and normal.
-   * The [trial prefix](Curvature/Initial/TrialPrefix.lean) is in place.
-     For entry 1,217 apply [the Morrey bound](Curvature/Initial/LapseRecovery/Morrey.lean)
-     to the actual tangential gradient before integration. Entry 1,218
-     combines the incoming spatial estimates with the tilt and
-     [planar multipliers](Curvature/Initial/PlanarMultipliers.lean).
-     Preserve the stronger multiplier bound for both A and B.
+   * Start with [entry 1,235](../part09.tex#L5000-L5062).
+     Apply the normalized-data bounds and [ordered derivative
+     comparison](Curvature/Initial/Selected/Background/Ordered.lean)
+     in physical Cartesian axes for all permitted sizes up to one.
+     The [connection bounds](Curvature/Initial/LowConnection/Global.lean)
+     should be specialized to those hypotheses before using any small
+     thresholds for the graph.
+   * For [entry 1,236](../part09.tex#L5420-L5560) use the
+     [selected phase](Curvature/Initial/SelectedAngular.lean).
+     Its local and global bounds use round operator norms on unit pairs.
+     Retain the same spatial cutoff and the physical metric on the core.
+     Check the distinct threshold and constant choices in entries
+     1,237–1,238 before starting the selected graph estimates.
+   * [The selected strip inputs](Curvature/Initial/StripInputs.lean)
+     supply the complete angular datum on the original smooth graph.
+     [The trial and strip notes](docs/initial.md#trial-estimates-and-the-selected-strip)
+     describe the graph Hessian calculation, completed derivative
+     graph and transfer between orthogonal bases. The [overlap
+     cylinder](Curvature/Initial/OverlapCylinder.lean) is ready for
+     entry 1,240.
+   * The updated proofs in [Part 8](../part08.tex#L10424-L10532)
+     passed `make`, `make check` and `make verify`. The current schedule
+     has 14,853 direct edges, unchanged order and the same part map.
+     The ledger report has 19,733 rows of mapped declarations.
 
    The [inversion notes](docs/inversion.md) describe the two cap
    measures, the finite [coefficient rows](Curvature/Initial/Rows.lean),
@@ -72,10 +79,9 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    and [the prefix notes](docs/initial.md#closed-prefix-geometry).
 
    [The uniform strip theorem](Curvature/Initial/Strip.lean) uses
-   the supplied improvement witness and covers zero data separately.
-   [The angular setting](Curvature/Initial/ForcedStrip.lean) includes
-   the stated calculus inputs as hypotheses. Later instantiations
-   must supply them. [The initial graph notes](docs/initial.md)
+   the [improvement witness](Curvature/Initial/SpatialImprovement.lean)
+   and covers zero data separately. [The angular setting](Curvature/Initial/ForcedStrip.lean)
+   records the calculus assumptions used by the two angular theorems. [The initial graph notes](docs/initial.md)
    describe both constructions, the regular level identities and
    the two distinct norm conventions for the initial data map.
    See [the common heat profile](docs/heat.md#common-heat-profiles)

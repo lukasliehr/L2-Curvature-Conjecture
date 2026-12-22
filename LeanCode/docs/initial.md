@@ -415,3 +415,69 @@ against a fixed compact smooth function uniformly on the spectral
 unit ball. Only after passing to the limit approximate the orthogonal
 vector by these tests. The inverse norm 2/√3 uses the original
 uncut lower bound. The inverses converge strongly on each fixed input.
+
+## Trial estimates and the selected strip
+
+The [branch energy estimate](../Curvature/Initial/BranchEnergy.lean)
+starts with a common graph-coordinate path for each member of the
+source array. The source formula, product rule and endpoint trace
+use the same path. The [parabolic estimate](../Curvature/Initial/StripParabolic.lean)
+retains the ordinary time supremum at all three orders. The
+[incoming estimates](../Curvature/Initial/IncomingAll.lean) bound
+the coefficient derivatives and give the small multiplier bounds
+for both the inverse metric perturbation and the horizontal drift.
+
+The [normal lapse estimate](../Curvature/Initial/NormalLapseEstimate.lean)
+uses the actual scalar and momentum constraint defects of the
+auxiliary pair. [Differentiating the flux](../Curvature/Initial/FluxDerivative.lean)
+uses that a graph-coordinate vector has fixed horizontal projection.
+Its ordinary derivative is vertical and the coefficient follows from
+differentiating orthogonality to the unit normal. The phase equation
+extends into the flat collar and above the final leaf, so an open
+lapse interval contains both caps. The [heat estimate](../Curvature/Initial/HeatRecovery.lean)
+and [spatial improvement](../Curvature/Initial/SpatialImprovement.lean)
+use the same rotated pair and the fixed annular defect bound.
+
+For [trial curvature](../Curvature/Initial/TrialCurvature.lean), take
+the plane trace of the resolved graph second form. One derivative
+leaves only the inverse metric perturbation times the third derivatives
+of the height at top order. Hodge on the two curl-free Hessian
+columns gives the exact second-norm identity. Weighted jets first
+ensure finiteness. The threshold 1/(16 A₀) absorbs this term before
+recovering the all-tangent components of the derivative of the second
+form. The normal differentiating slot uses the Riccati formula in
+terms of Gauss and Ricci curvature. [Part 8](../../part08.tex#L10424-L10532)
+contains this calculation. The [geometry bound](../Curvature/Initial/PrefixGeometry.lean)
+uses the vertical component of the unit conormal to control W and
+then integrates the speed error.
+
+[Horizontal calculus](../Curvature/Initial/HorizontalCalculus.lean)
+uses only one direction at a time. The [completed first-order
+graph](../Curvature/Initial/HorizontalCompletion.lean) uses common
+compact smooth approximants for every slot and both derivative
+columns. The smooth estimates make the two norms control each other.
+At the limit the order-zero inclusion identifies each physical
+component with the given measurable field. This retains the same
+two comparison constants in the completed graph.
+
+[Selection](../Curvature/Initial/StripSelection.lean) identifies
+the physical inverse in any horizontal frame. Smooth local frames
+are needed for angular differentiation. A global system of chosen
+bases need not depend continuously on the direction. The [angular
+jets](../Curvature/Initial/AngularDecay.lean) and [finiteness proof](../Curvature/Initial/AngularFiniteness.lean)
+use local bounds for membership. The quantitative constants in
+[the input theorem](../Curvature/Initial/StripInputs.lean) are
+chosen before the input. [Tensor traces](../Curvature/Initial/StripTraces.lean)
+use exact rotation of the covariant derivative and its length, and
+a finite change of Cartesian components in the horizontal norm.
+The [normal packet](../Curvature/Initial/NormalPacket.lean) also
+treats zero size, with the original cap derivatives.
+
+For [two angular derivatives](../Curvature/Initial/SelectedAngular.lean)
+differentiate in angle at a fixed physical point. Integrate the
+spatial differentials along each fixed horizontal coordinate from
+time −3/2, in either time direction. The second lapse variation
+enters through an integrable vertical bound from the area supremum
+and the half-integer trace. The round Hessian bound follows by
+polarization. The separate spatial cutoff costs only its first
+derivative supremum, after fixing the strip constants.

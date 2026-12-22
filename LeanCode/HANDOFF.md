@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 8,106 modules and 133,553
-indexed declarations. The ledger records 1,397 of 2,533 complete
-labels (55.15%), three partial and 1,133 open. This checkpoint used
+The integrated Worldstream build covers 8,257 modules and 136,225
+indexed declarations. The ledger records 1,407 of 2,533 complete
+labels (55.55%), four partial and 1,122 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,21 +27,30 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,395 and 1,407–1,408. The report has 23,887 mapped rows.
-   * Resume [entry 1,396](../part11.tex#L4919-L5088). The
-     [flat shifts](Curvature/Optical/Massive/Flat.lean), [perturbation
-     interface](Curvature/Optical/Massive/Graph/Inputs.lean), [change of
-     measure](Curvature/Optical/Massive/Graph/Pivot.lean), [Neumann
-     bound](Curvature/Optical/Massive/Graph/Neumann.lean) and [abstract
-     graph argument](Curvature/Optical/Massive/Graph/Abstract.lean)
-     are integrated. Prove the perturbation estimates and use the two
-     shifts to identify the closed graph and maximal distributional
-     domain. Compare the three Sobolev norms, including order one half.
-   * Complete the singleton cap and common prefix in
-     [1,406](../part11.tex#L6447-L6592). The [positive branch](Curvature/Optical/Bootstrap/Prefix/Positive.lean)
-     and [frame bounds](Curvature/Optical/ParallelFrame/Bounds.lean)
-     are available. In [1,409](../part11.tex#L6594-L6738), finish
-     energy agreement, frame control and the curvature traces.
+2. Verified entries are 1–1,401, 1,404 and 1,406–1,410. The report has
+   24,148 mapped rows.
+   * Resume [entry 1,402](../part11.tex#L5577-L5771).
+     [The component contract](Curvature/Optical/Massive/EnergySpace/Contract.lean)
+     and [leaf identification](Curvature/Optical/Massive/EnergySpace/Identification.lean)
+     apply to real lists with constant parallel projections, including
+     split complex lists. Finish equivalence of the weighted Hodge test
+     and Cartesian derivative for rough classes. The [smooth tests](Curvature/Optical/Massive/FaceTraces/Inputs/Smooth.lean)
+     apply directly on a face. Combine with the [gradient comparison](Curvature/Optical/Massive/EnergySpace/Face/Rows.lean).
+   * For [1,403](../part11.tex#L5773-L5962) use the
+     [path estimates](Curvature/Optical/Massive/FaceTraces/Core.lean)
+     and [trace inputs](Curvature/Optical/Massive/FaceTraces/Inputs/Block.lean).
+     Supply the actual covectors and uniform threshold. Entry 1,405
+     has the [rotation correction](Curvature/Optical/Massive/Correction/Lambda.lean).
+     In 1,411 continue the [low norms](Curvature/Optical/Bootstrap/Low/Products.lean)
+     with [the linear maps](Curvature/Optical/Bootstrap/Low/Linear.lean).
+   * The [closed graph](Curvature/Optical/Massive/Graph.lean) and
+     [slice and bulk bounds](Curvature/Optical/Massive/Slice.lean)
+     complete 1,396–1,400. See [the operator notes](docs/massive.md#closed-and-maximal-domains).
+     The [curvature pairing](../part11.tex#L5159-L5182) now uses the
+     bilinear transpose. All eleven callers keep the same estimates.
+     The revision passed `make`, `make check` and `make verify`.
+     The [bootstrap face](Curvature/Optical/Bootstrap/Face.lean)
+     includes a separate [singleton branch](Curvature/Optical/Bootstrap/Prefix/Zero.lean).
    * [Weak curvature traces](Curvature/Optical/CutTrace.lean) cover
      both caps in 1,380. The [operator notes](docs/massive.md) cover
      1,383–1,396. The revised [array estimate](../part11.tex#L4608-L4625)

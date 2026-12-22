@@ -33,3 +33,49 @@ keeps the same representatives for local testing.
 requires surjectivity of both shifts of the closure. The separate
 identification of the adjoint with the weak equation is essential for
 the assertion about all distributional solutions.
+
+## Closed and maximal domains
+
+[The shifted models](../Curvature/Optical/Massive/Graph/Model.lean)
+give inverse estimates in each chart space. Compact approximation
+places their order-one outputs in the graph closure. Both shifts of
+the closure are onto, which identifies the adjoint. For an arbitrary
+weak solution the [compact area pairing](../Curvature/Optical/Massive/Graph/Pairing.lean)
+uses the density times the conjugate components of the test. This
+functional is continuous on chart distributions. The formal adjoint
+identity therefore extends by density in the input L² norm. This is
+the step that puts every weak L² pair into the adjoint graph.
+[Uniqueness](../Curvature/Optical/Massive/Graph/Uniqueness.lean) also
+applies at negative order by subtracting the Fourier solution.
+
+## Curvature and the differentiated inverse
+
+[The Hessian identity](../Curvature/Optical/Massive/Hessian.lean)
+holds for locally integrable inputs by density and the continuity
+of the differential expressions on vector distributions. For the
+[scalar product](../Curvature/Optical/Massive/Slice/Scalar.lean),
+transpose multiplication on the positive half space. To identify
+the result on a test, transpose multiplication by the test first.
+The resulting compactly supported curvature is square integrable.
+This proves agreement with the ordinary product, even when the
+unlocalized curvature is only controlled in negative order.
+
+[Localization](../Curvature/Optical/Massive/Slice/Localized.lean)
+first gives membership for the localized covariant derivative.
+The [Morrey estimates](../Curvature/Optical/Massive/Slice/Morrey.lean)
+then give a finite local supremum. The second application of
+the inverse uses the uniform curvature bound. Only after absorption
+does the [global estimate](../Curvature/Optical/Massive/Slice/Uniform.lean)
+take a countable cover. In particular there is no division by the
+size of the input. [The bulk estimate](../Curvature/Optical/Massive/Besov.lean)
+uses opposite half orders on the two sides of the frequency diagonal.
+
+## Energy on faces
+
+In a massive family the fourth norm of the connection is bounded at
+each time. The planar geometry used for some earlier estimates asks
+for a bound on the fourth norm of its time supremum. For this reason
+the [smooth spatial tests](../Curvature/Optical/Massive/FaceTraces/Inputs/Smooth.lean)
+are proved using just the Hodge metric and frame. The component
+energy record keeps a continuous trace on the closed interval
+separate from its almost everywhere defined order-one representative.

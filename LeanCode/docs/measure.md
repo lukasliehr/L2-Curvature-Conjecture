@@ -350,3 +350,23 @@ Sum them inside the integral before estimating the norm so that
 the face test acts on the entire null covector. The
 [revised proof](../../part18.tex#L7030-L7114) keeps the factor
 2√2π and covers zero coefficient cost and zero face bound.
+
+## Densities in global coordinates
+
+[Coordinate density](../Curvature/Measure/CoordinateDensity.lean) treats a
+diffeomorphism from Euclidean space whose pulled-back metric lies
+between two multiples of the Euclidean one. The same constants bound
+the density, the inverse form and all scalar norms in both directions.
+Covectors may be real or complex. `differentialLength` is the metric
+length of a scalar differential and equals the square sum in every
+orthonormal frame.
+
+[Product divergence](../Curvature/Measure/ProductDivergence.lean) allows
+an arbitrary smooth positive metric up to the faces of a product. The
+face terms use the outward unit normals and the induced areas. The
+identity $\sqrt{\det h}=nJ$ comes from the cofactor formula, so the
+normal need not be the coordinate direction.
+
+[The normal product of a maximal slab](../Curvature/Geometry/MaximalSlab/NormalProduct.lean)
+is based at any leaf. Maximality is equivalent on the leaf and in the
+labels, so the flow maps preserve the leaf volumes.

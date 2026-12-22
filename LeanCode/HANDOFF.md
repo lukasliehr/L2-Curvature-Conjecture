@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 8,647 modules and 143,491
-indexed declarations. The ledger records 1,478 of 2,533 complete
-labels (58.35%), one partial and 1,054 open. This checkpoint used
+The integrated Worldstream build covers 8,765 modules and 147,104
+indexed declarations. The ledger records 1,518 of 2,533 complete
+labels (59.93%), none partial and 1,015 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,34 +27,24 @@ show about 1.6× faster scratch elaboration turnaround and 2.0× faster
 cached builds with a warm connection. Measure progress per allowance
 separately using the verified count and the active account's weekly meter.
 
-Start with [entry 1,474](../part11.tex#L997-L1077), the cylinder and
-the first spatial energy. All the named modules under
-[Cylinder](Curvature/Optical/Cylinder) build. The open obligation is
-injectivity of the first projection on `capGraph`. In particular
-`cap_injective_of_parts` is a conditional reduction. Do not mark the
-entry complete before supplying its compact test identity.
+Start with [entry 1,500](../part14.tex#L3780-L3981), the setting for short
+null estimates. The [half norm on a plane](Curvature/Optical/ShortNull/Half/Form.lean)
+is a closed form on L² of the area. Its range norm is infinite off the
+range. Chart independence, the ambient, surface and slab data and the
+leaf spaces remain. Three other groups have checked modules that are
+not yet recorded in the ledger.
 
-1. Prove continuity on the initial section of
-   `fun x => A.omega (0,x) (0,A.axes (0,x) a) i j` for all three
-   spatial indices and each of the two section directions.
-   [Regular](Curvature/Optical/Cylinder/Regular.lean) gives `columns_ext`,
-   `axes_section`, `J_section` and `J_pos`. Work in a fixed chart near
-   each point. The definition of `nablaE` centers a chart at its evaluation
-   point, so justify changing that chart. See the [cap notes](docs/geometry.md#the-cap-gradient-graph)
-   for a second route through the intrinsic section connection.
-2. In parallel one can prove the adjoint formula assuming just this
-   continuity, then apply it to the geometric coefficients. The principal
-   term is [axis_parts](Curvature/Optical/Cylinder/Parts.lean). Sum the
-   tests with the transpose actions of the two slot matrices. Check
-   compact support and use `area_finite` to obtain the L² test. Apply
-   [cap_injective_of_parts](Curvature/Optical/Cylinder/Graph.lean).
-   The cap uses all nine spatial components. No uniform comparison of
-   the metric with the Euclidean metric is available.
-3. The next open label is [1,475](../part11.tex#L1079-L1175).
-   Reuse [metricity](Curvature/Optical/Cylinder/Metric.lean),
-   [the connection laws](Curvature/Optical/Cylinder/Laws.lean),
-   [the section projection](Curvature/Optical/Cylinder/Section.lean)
-   and [the extension formula](Curvature/Optical/Cylinder/Extension.lean).
+1. Entries 1,529–1,542 on [angular geometry](Curvature/Optical/AngularGeometry/Local.lean)
+   are proved in one chart, with the caps included, for 1,534–1,536,
+   1,538 and 1,539. The slab structure for the manifold statements is
+   being split into a base without a phase and the phase itself. Reuse
+   that base for 1,552, 1,556–1,558 and 1,585.
+2. Entry 1,548 needs the gradient, divergence and divergence theorem on
+   the sphere. The [chord segments](Curvature/AngularCutoff/Arcs/Segment.lean)
+   are done. Entries 1,543–1,547, 1,555, 1,582, 1,583, 1,586, 1,591–1,595
+   and 1,598–1,600 belong to the same group.
+3. Entries 1,525 and 1,513 continue the [normalized phases](Curvature/Optical/NormalizedPhase/Basic.lean).
+   Entry 1,523 also needs 1,500.
 
 ## Resume in schedule order
 
@@ -67,17 +57,29 @@ entry complete before supplying its compact test identity.
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Entries 1–1,473, 1,478–1,479 and 1,483–1,485 are verified.
-   The report has 25,892 mapped rows. Entry 1,474 is partial.
-   * For independent work, use the [plane energies](Curvature/Optical/PlaneEnergy.lean)
-     and [ray and bulk norms](Curvature/Optical/PlaneEnergy/Face.lean)
-     for 1,486. [The six products](Curvature/Optical/PlaneEnergy/Products.lean)
-     share the constant √(2K). The fourth power estimate keeps √K
-     after taking the square root. The [slot proof](Curvature/Optical/PlaneEnergy/Slots.lean)
-     works for all covariant ranks. For 1,481 the lapse may be merely
-     Borel and the bundle is arbitrary. Keep these hypotheses when
-     specializing to 1,482. The other open entries of the batch are
-     1,475–1,477 and 1,480.
+2. Entries 1–1,499, 1,510–1,512, 1,514–1,522, 1,524, 1,526, 1,528,
+   1,531, 1,559, 1,565 and 1,566 are verified. The report has 26,425
+   mapped rows.
+   * [The cylinder](Curvature/Optical/Cylinder/Comparison.lean), its
+     [closed cap graph](Curvature/Optical/Cylinder/Injective.lean) and
+     [the twisted curl](Curvature/Optical/Cylinder/Twisted.lean) complete
+     1,474–1,477. See [the geometry notes](docs/geometry.md#comparing-the-two-connections-on-the-cylinder).
+     The [plane energies](Curvature/Optical/PlaneEnergy/Hodge.lean) cover
+     1,480–1,482, 1,486 and 1,487.
+   * [The Coulomb setting](Curvature/Coulomb/Setting.lean) and
+     [its exhaustions](Curvature/Coulomb/Exhaustion.lean) cover 1,488
+     and 1,491. See [the notes](docs/coulomb.md). For the window lemmas
+     from 2,344 on use the coordinate spaces `Elliptic.X` and `Elliptic.H1`.
+   * [Chart coefficients](Curvature/Elliptic/ScalarChart/Coefficients.lean)
+     and [coordinate densities](Curvature/Measure/CoordinateDensity.lean)
+     complete 1,489, 1,490 and 1,492–1,497.
+   * [Time slabs with a phase family](Curvature/Dispersive/Phase/Basic.lean)
+     and [normalized phases](Curvature/Optical/NormalizedPhase/Basic.lean)
+     cover 1,510–1,524 except 1,513 and 1,523. See
+     [the three structures](docs/geometry.md#phases-on-time-slabs).
+   * [Normal products of maximal slabs](Curvature/Geometry/MaximalSlab/NormalProduct.lean)
+     cover 1,526. Entry 1,527 collects the small-data notation. Its
+     callers start at 1,701, so it can wait.
    * [Boundary optics](Curvature/Optical/BoundaryOptics/Mass.lean)
      proves the four initial identities using interior vacuum. See
      [the geometry notes](docs/geometry.md#rays-and-sections-at-the-time-caps).

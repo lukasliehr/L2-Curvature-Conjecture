@@ -389,17 +389,50 @@ The candidate adjoint in the two spatial slots is
  -\sum_\ell \omega_{a\ell i} W_{a\ell j}
  -\sum_\ell \omega_{a\ell j} W_{ai\ell}\right).
 \]
-Both connection matrices here are transposed. This formula and the
-coefficient regularity needed to apply it remain to be proved. The
-density and both frame directions are smooth on the cap. Continuity
-of the connection coefficients suffices because the test is compact.
+Both connection matrices here are transposed. The density, the frame
+and the [normal derivative](../Curvature/Optical/Cylinder/Normal.lean)
+are smooth on the cap, so the connection coefficients are smooth and
+$U$ is a compact smooth array. [The adjoint](../Curvature/Optical/Cylinder/Injective.lean)
+therefore lies in L² and the first projection of the closed graph is
+injective. No comparison with the Euclidean metric is used.
 
-One way to check that continuity is to split off the index for $N$.
-For two lifted axes use the section connection. For the derivative
-of $N$ paired with an axis, use the actual ambient smooth field $N$
-and `SmoothMetric.vectorDerivative_eval`. The transposed pair follows
-from metricity and the derivative of the constant orthonormality
-relations. The normal-normal entry vanishes. In this approach first
-identify the within-slab derivative in a spatial direction with the
-derivative of its fixed-time restriction, and verify differentiability
-of the three lifted frame fields in the chart of evaluation.
+## Comparing the two connections on the cylinder
+
+[Lemma 75.20](../../part11.tex#L1079-L1175) is proved with total
+derivatives within the closed slab. The [full derivative](../Curvature/Optical/Cylinder/Full.lean)
+keeps the ambient covariant derivative before projecting it to the
+slice. The [Koszul rows](../Curvature/Optical/Cylinder/Koszul.lean) only
+involve the section block of the null metric. [Acceleration](../Curvature/Optical/Cylinder/Acceleration.lean)
+uses the symmetric Hessian of the clock, so no normal flow is needed
+at a cap. The [comparison](../Curvature/Optical/Cylinder/Comparison.lean)
+has one theorem for each displayed identity. [The twisted curl](../Curvature/Optical/Cylinder/Twisted.lean)
+and [the transfer of a slice form](../Curvature/Optical/Cylinder/Transfer.lean)
+state their square sums in the orthonormal cylinder frame.
+
+The Hodge estimate on a transported plane separates four steps. The
+[identity on one section](../Curvature/Optical/PlaneEnergy/Hodge/Identity.lean)
+holds for smooth compact tensors of any rank. The curvature term uses
+the exponents 2, 4 and 4. A cutoff in the plane then removes the
+compact support for a [single section](../Curvature/Optical/PlaneEnergy/Hodge/Leaf.lean).
+Only the last step [integrates in time](../Curvature/Optical/PlaneEnergy/Hodge/Slab.lean),
+so no derivative of the lapse appears. All norms are extended.
+
+## Phases on time slabs
+
+There are three phase structures with two signs.
+
+* `Dispersive.PhaseFamily` follows [Definition 101.3](../../part15.tex#L2726-L2821)
+  on a time slab with arbitrary leaves. Here $Tu<0$ and $b=-(Tu)^{-1}$.
+  The conditions (D1) to (D5) are predicates of a set of times.
+* `Optical.NormalizedPhase.Phase` from [Definition 84.3](../../part12.tex#L8294-L8339)
+  is the case of a product with leaves ℝ³ and a metric lower bound, again with $Tu=-|\nabla u|<0$. The [flow
+  on a prefix](../Curvature/Optical/NormalizedPhase/PrefixFlow.lean) and
+  the [slice diffeomorphisms](../Curvature/Optical/NormalizedPhase/SliceTransport.lean)
+  include the closed and the half-open time interval.
+* `Optical.AngularGeometry.LocalOptics` has $Tu=|\nabla u|>0$ in one
+  chart of a slab. Its derivatives are taken within the slab.
+
+A fixed point carries one tangent space for all angles. Hence angular
+derivatives of $N$ need no connection, and `angularD` is an ordinary
+derivative on the tangent plane of the sphere. Only the sign of the
+phase changes between the first two structures and the third.

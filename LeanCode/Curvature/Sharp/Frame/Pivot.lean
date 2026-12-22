@@ -65,7 +65,7 @@ end Pivot
 
 namespace Leaf
 
-variable {K : ℝ} (L : Leaf K)
+variable {K : ℝ} {M : ℝ≥0∞} (L : Leaf K M)
 
 variable (r : ℕ)
 

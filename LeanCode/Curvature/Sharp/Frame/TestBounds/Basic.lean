@@ -32,7 +32,7 @@ def orderOne (K : ℝ) (r : ℕ) := |K| * (4 + correctionCost K r ^ 2)
 theorem orderOne_nonneg (K : ℝ) (r : ℕ) : 0 ≤ orderOne K r := by unfold orderOne; positivity
 
 namespace Leaf
-variable (L : Leaf K)
+variable {M : ℝ≥0∞} (L : Leaf K M)
 
 def gradLength (f : X → ListSpace r) (x : X) :=
   ‖L.P.orthogonal x (Complexified (ListSpace r))
@@ -82,7 +82,7 @@ theorem change_bound (f : X → ListSpace r) (x : X) :
   push_cast
   ring
 
-theorem test_realizes (_L : Leaf K) {f : X → ListSpace r} (hf : ContDiff ℝ ∞ f) (hk : HasCompactSupport f) :
+theorem test_realizes (_L : Leaf K M) {f : X → ListSpace r} (hf : ContDiff ℝ ∞ f) (hk : HasCompactSupport f) :
     ∃ u : Hs.realSpace 1 2 (ListSpace r), ⇑(Hs.realPhysical zero_le_one u) =ᵐ[volume] f := by
   let v := hk.toSchwartzMap hf
   refine ⟨Hs.ofRealSchwartz 1 v,?_⟩

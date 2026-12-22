@@ -18,7 +18,7 @@ open Sobolev (L2Class axis)
 open Heat.Plane (Comparable)
 
 namespace Leaf
-variable {K : ℝ} (L : Leaf K)
+variable {K : ℝ} {M : ℝ≥0∞} (L : Leaf K M)
 
 
 def omega (x v : X) (i j : Fin 2) := L.P.g x (frameGradient L.P L.e x v j) (L.e x i)

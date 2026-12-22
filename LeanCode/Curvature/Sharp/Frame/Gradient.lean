@@ -100,7 +100,7 @@ private theorem pass_read (f : ℕ → Test r) (v : Hs.realSpace 1 2 (ListSpace 
     hc hv hd hw (fun n => L.gradient_test (f n))
   exact h
 
-set_option maxHeartbeats 1200000 in
+set_option maxHeartbeats 1800000 in
 theorem gradient_limit (u : L.Space r) :
     ∀ᵐ x ∂volume, ∀ i, L.weakGradient u x i = L.coord (L.gradient₁ r u) x i +
       L.correction x (axis i) (L.read r (L.include₁ r u) x) := by

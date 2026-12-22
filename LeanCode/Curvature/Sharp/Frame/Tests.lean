@@ -22,7 +22,7 @@ set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 1024
 set_option maxHeartbeats 750000
 namespace Leaf
-variable {K : ℝ} (L : Leaf K)
+variable {K : ℝ} {M : ℝ≥0∞} (L : Leaf K M)
 variable {r : ℕ}
 open Sobolev (Complexified)
 open Sobolev.Complexified (embed ofPair)

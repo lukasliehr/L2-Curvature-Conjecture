@@ -42,6 +42,7 @@ theorem weak_domain {u : L.Pivot r} {w : L.Covectors r} (h : L.Weak u w) :
   have ha : L.gradient₁ r v = w := Subtype.ext hw
   exact ⟨v,he,ha,hn.trans (congrArg (fun a : ℝ => a^2 + ‖w.val‖^2) ((L.realIso r).norm_map u))⟩
 
+set_option maxHeartbeats 1300000 in
 theorem weak_iff {u : L.Pivot r} {w : L.Covectors r} :
     L.Weak u w ↔ ∃ v : L.Space r, L.include₁ r v = u ∧ L.gradient₁ r v = w := by
   constructor

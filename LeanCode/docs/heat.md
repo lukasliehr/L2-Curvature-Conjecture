@@ -123,3 +123,24 @@ integrability assumption on its derivative. The
 the same profile in every rank. Their restriction to real
 sections commutes with the integral, and each block is the
 difference of the two adjacent low operators.
+
+## Frame hypotheses and varying planes
+
+The [framed plane](../Curvature/Sharp/Frame/Basic.lean) accepts an
+extended bound on the fourth norm of the frame derivative. Its default
+is the original sharp trace bound. Only the purely geometric maps,
+the real Hilbert spaces and the compact test formulas use the extra
+generality. The sharp trace comparison still uses its finite bound.
+Taking the extended bound to be infinity permits a smooth orthonormal
+frame in the measurable calculus without assuming global integrability
+of its derivative.
+
+[Profile operators](../Curvature/Heat/ProfileOperators.lean) are
+Bochner integrals on each bundle, including the fixed real subspace.
+The [inhomogeneous resolution](../Curvature/Heat/Resolutions.lean)
+uses the low operator at index −1 for the zero block. Strong summation
+holds over arbitrary finite subsets even for profiles changing sign.
+The [comparison matrices](../Curvature/Heat/Matrices.lean) use the
+least admissible window and the same cutoff for every leaf. The
+reverse comparison factors the spectral band through the finite
+sum of heat operators on that window.

@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 7,516 modules and 122,830
-indexed declarations. The ledger records 1,303 of 2,533 complete
-labels (51.44%), three partial and 1,227 open. This checkpoint used
+The integrated Worldstream build covers 7,593 modules and 123,920
+indexed declarations. The ledger records 1,320 of 2,533 complete
+labels (52.11%), three partial and 1,210 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,23 +27,31 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,299 and 1,301–1,303 and 1,320.
-   The report has 22,111 mapped rows.
-   * Resume [entry 1,300](../part10.tex#L2497-L2685). The
-     [canonical model](Curvature/Exterior/ModelData.lean) has both
-     forms and the bounds. For the columns complete the physical
-     time cut from the [ambient metric](Curvature/Exterior/Column/Ambient/Space.lean),
-     finish the reflected model and apply the [reversed matching theorem](Curvature/Exterior/Column/Reversed.lean).
-     Transfer the immersion to the physical coordinates, undo both
-     dilations and prove agreement on overlaps along vertical segments.
-     Glue the columns using their ambient germs at the two caps.
-   * For 1,304 combine the pointwise graph estimate, lapse bound and
-     [return to physical labels](Curvature/Exterior/Pullback/Estimate.lean)
-     over all the centres given by 1,300. For 1,305 the [physical
-     input](Curvature/Exterior/PhaseInput.lean), [scale choices](Curvature/Exterior/PhaseScales.lean)
-     and [symbol derivatives](Curvature/Exterior/PhaseSymbols.lean)
-     are ready. Combine the coefficient estimates with the scaled
-     phase results and return to the physical angular norms.
+2. Verified entries are 1–1,317 and 1,319–1,321.
+   The report has 22,459 mapped rows.
+   * Resume [entry 1,318](../part05.tex#L2007-L2130). The
+     [selection proof](Curvature/Heat/Parameter/Selection.lean),
+     [continuous test energy](Curvature/Heat/Parameter/Energy.lean)
+     and [resolvent calculus](Curvature/Heat/Parameter/Algebra.lean)
+     are integrated. Identify the concrete resolvent on the real frame,
+     then prove strong measurability on the completed time interval
+     and measurability of the varying metric norm. See
+     [the frame notes](docs/heat.md#frame-hypotheses-and-varying-planes).
+     The extended frame bound can be infinite in this lemma.
+   * [The section curl](Curvature/Optical/SectionCurl/Algebra.lean)
+     still needs the actual time and spatial connections for 1,322.
+     [The negative phase](Curvature/Optical/Negative/Phase.lean)
+     and [screen covectors](Curvature/Optical/Negative/Forms.lean)
+     need the remaining scalar fields, torsion, incoming second form
+     and traces for 1,323. Work on the closed slab and transported
+     charts with the same orientations. The projected evolution of k
+     in 1,321 is available on an arbitrary level.
+   * The [comparison maps](Curvature/Exterior/Column.lean) now yield
+     the two exterior theorems through 1,305. The [closed-column
+     agreement proof](../part10.tex#L2665-L2685) uses the first-jet
+     system in the proof of the segment lemma. It passed `make`,
+     `make check` and `make verify`. Four labelled units moved one
+     page each, with the part map and label order unchanged.
    * [The exterior notes](docs/exterior.md) cover the round derivatives,
      ray flow, Green estimate, higher graph bounds and physical pullback.
      The changes to [the Poisson estimate](../part10.tex#L3205-L3308)

@@ -4,7 +4,7 @@
 
 This twenty-part mathematical blueprint is based on revision 43. The **1,864 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
 
-The [Lean formalization](LeanCode/README.md) covers **51.44%** of the blueprint (1,303 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
+The [Lean formalization](LeanCode/README.md) covers **52.11%** of the blueprint (1,320 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
 
 The [coverage table](review/coverage.tsv) gives a row for every section. The [change table](review/changes.tsv) records the 552 arguments revised in the mathematical review after the twenty-part checkout at 933df11 and their callers at that stage. Both theorem statements are unchanged from the starting checkout.
 
@@ -136,6 +136,12 @@ combines the two localized energy identities by completing squares in
 [Lemma 70.15](part10.tex#L3205-L3308). The
 [graph estimates](LeanCode/docs/exterior.md#higher-derivatives-on-the-graph)
 give the spatial bounds on a comparison chart once the chart is supplied.
+
+[The comparison charts](LeanCode/Curvature/Exterior/Column.lean)
+supply the [coefficient estimates](LeanCode/Curvature/Exterior/Coefficients.lean)
+and the [exterior phase bounds](LeanCode/Curvature/Exterior/Phase.lean)
+of [Proposition 70.35](part10.tex#L4360-L4549). Both use the same
+metric, lapse and dyadic envelope throughout a normal prefix.
 
 Use Lean `v4.32.1` with [mathlib at the fixed revision](https://github.com/leanprover-community/mathlib4/tree/520045ab14e26149ee970e2e617ca04b09bde5d6). The [follow-up check](review/third-assessment.md#follow-up-check-before-formalization) records the last corrections and [Lemma 1.18](part01.tex#L1452-L1584) gives a sufficient decay condition for the smooth data. Keep the two theorem statements and their hypothesis lists separate.
 

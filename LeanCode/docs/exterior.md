@@ -157,3 +157,44 @@ keeps the increment proportional to elapsed time. The
 uses one extra derivative of the trajectory in the two form pullbacks.
 The metric and second form use model bounds through m+5, the scalar
 lapse only through m+4.
+
+## Comparison on the full cylinder
+
+The [column construction](../Curvature/Exterior/Column.lean) starts
+with one canonical development. A [smooth positive extension](../Curvature/Exterior/Column/Ambient/Extension.lean)
+of the physical metric and lapse supplies the ambient temporal
+product. On the closed slab prescribe the given pair. Off it the
+permitted values form a convex cone. This selection requires no
+uniform collar at infinity. Vacuum is used on the actual slab only.
+
+The [time cut](../Curvature/Exterior/Column/Physical.lean) has
+complete Euclidean labels and a uniform speed bound. After reversal
+the physical normal and second form acquire a minus sign. The
+[reflected metric](../Curvature/Exterior/Column/Reflected.lean)
+has exactly that second form at the matching cap. The
+[immersion on the whole core](../Curvature/Exterior/Column/Reversed.lean)
+includes every vertical segment with label in the unit ball.
+[Returning to the physical chart](../Curvature/Exterior/Column/Unscale.lean)
+undoes the time reflection and both dilations. Agreement of
+[first jets](../Curvature/Exterior/Column/Agreement.lean) propagates
+in both directions along short vertical segments, including at the
+two time faces. The [glued map](../Curvature/Exterior/Column/Glue.lean)
+has the differential of each local representative in its domain.
+
+## Uniform estimates and physical angular slots
+
+The [comparison tail](../Curvature/Exterior/Coefficients/Tail.lean)
+keeps the graph and comparison thresholds fixed over every sequence
+agreeing through the third order. The [coefficient theorem](../Curvature/Exterior/Coefficients.lean)
+uses a common dyadic cutoff and a single bound per order, including
+the two curvature estimates. The cap for the model constants through
+m+5 needs spatial input only through m+7.
+
+In [the phase theorem](../Curvature/Exterior/Phase.lean), the threshold
+uses the coefficient at order two. Its value is fixed by spatial
+input through order twelve. At order m at least one, the estimates
+use that coefficient and the one at m+1. The sixth constant is
+enlarged to include the wave through order four and the difference
+of the normals through angular order one. All five physical fields
+are independent of the radius. The [change of variables](../Curvature/Exterior/Phase/Scaling.lean)
+scales each spatial derivative without affecting the angular frame.

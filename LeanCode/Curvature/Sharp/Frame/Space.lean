@@ -23,15 +23,15 @@ set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 1024
 set_option maxHeartbeats 750000
 namespace Leaf
-variable {K : ℝ} (L : Leaf K)
+variable {K : ℝ} {M : ℝ≥0∞} (L : Leaf K M)
 variable {r : ℕ}
 open Sobolev (Complexified)
 open Sobolev.Complexified (embed ofPair)
 
 open Curvature.Interpolation (Pair inclusion)
 
-abbrev Space (L : Leaf K) (r : ℕ) := (L.bundle r).realV L.P
-abbrev Covectors (L : Leaf K) (r : ℕ) := (L.bundle r).realG L.P
+abbrev Space (L : Leaf K M) (r : ℕ) := (L.bundle r).realV L.P
+abbrev Covectors (L : Leaf K M) (r : ℕ) := (L.bundle r).realG L.P
 
 @[reducible] scoped instance spaceGroup (r : ℕ) : NormedAddCommGroup (L.Space r) :=
   Submodule.normedAddCommGroup ((L.bundle r).realForm L.P).form.fixed

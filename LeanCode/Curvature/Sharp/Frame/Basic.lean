@@ -37,16 +37,19 @@ def densityBound (P : Comparable K) : Prop :=
   eLpNorm (fun x => WithLp.toLp 2 (fun i => fderiv ℝ P.ρ x (axis i)) : X → X) 2 volume ≤
     ENNReal.ofReal K
 
-structure Leaf (K : ℝ) where
+/-- The default is the sharp trace hypothesis. The heat calculus can also
+use a smooth orthonormal frame without any global derivative bound by
+taking the extended bound to be infinity. -/
+structure Leaf (K : ℝ) (M : ℝ≥0∞ := ENNReal.ofReal K) where
   P : Comparable K
   e : X → Basis₂
   smooth : ∀ i, ContDiff ℝ ∞ (fun x => e x i)
   ortho : ∀ x i j, P.g x (e x i) (e x j) = if i = j then 1 else 0
-  bound : eLpNorm (frameLength P e) 4 volume ≤ ENNReal.ofReal K
+  bound : eLpNorm (frameLength P e) 4 volume ≤ M
 
 namespace Leaf
 
-variable (L : Leaf K)
+variable {M : ℝ≥0∞} (L : Leaf K M)
 
 def density : Prop := densityBound L.P
 
@@ -68,7 +71,7 @@ theorem length_continuous : Continuous L.length := by
   exact (continuous_finsetSum _ fun a _ => continuous_finsetSum _ fun i _ =>
     (L.P.smooth.continuous.clm_apply (hh a i)).clm_apply (hh a i)).sqrt
 
-theorem mem_four : MemLp L.length 4 volume :=
+theorem mem_four (L : Leaf K) : MemLp L.length 4 volume :=
   ⟨L.length_continuous.aestronglyMeasurable,L.bound.trans_lt ENNReal.ofReal_lt_top⟩
 
 end Leaf

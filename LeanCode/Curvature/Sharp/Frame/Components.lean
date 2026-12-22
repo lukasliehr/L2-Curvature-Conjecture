@@ -58,7 +58,7 @@ def Borel (F : X → Tensor X p q) : Prop :=
   ∀ I J, Measurable (fun x => Tensor.components basis p q (F x) (I,J))
 
 namespace Leaf
-variable {K : ℝ} (L : Leaf K)
+variable {K : ℝ} {M : ℝ≥0∞} (L : Leaf K M)
 
 
 theorem orthogonal (x : X) : Observer.OrthoFrame (L.P.g x).toBilinForm (L.e x) :=

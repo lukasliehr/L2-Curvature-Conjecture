@@ -745,6 +745,7 @@ import Curvature.Optical.Bootstrap.GraphSource.Bounds
 import Curvature.Optical.Bootstrap.GraphSource.Bulk
 import Curvature.Optical.Bootstrap.GraphSource.Four
 import Curvature.Optical.Bootstrap.GraphSource.Geometry
+import Curvature.Optical.Bootstrap.GraphSource.Interior
 import Curvature.Optical.Bootstrap.Integrated
 import Curvature.Optical.Bootstrap.Low
 import Curvature.Optical.Bootstrap.Low.Linear

@@ -6,7 +6,7 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 8,367 modules and 137,773
+The integrated Worldstream build covers 8,368 modules and 137,794
 indexed declarations. The ledger records 1,416 of 2,533 complete
 labels (55.90%), one partial and 1,116 open. This checkpoint used
 the integrated build and dependency report, with no independent
@@ -27,7 +27,7 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,416. The report has 24,349 mapped rows.
+2. Verified entries are 1–1,416. The report has 24,356 mapped rows.
    * Resume [entry 1,417](../part11.tex#L8570-L8670). The [incoming
      trace](Curvature/Optical/Bootstrap/GraphSource/Trace.lean), [continuous
      paths](Curvature/Optical/Bootstrap/GraphSource/Continuous.lean),
@@ -45,8 +45,11 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
      proves the two lapse cancellations.
    * Prove `GraphSource.Interior A` as defined in [Caps.lean](Curvature/Optical/Bootstrap/GraphSource/Caps.lean).
      Transfer [the signed Bianchi identity](Curvature/Optical/Negative/Bianchi/Identity.lean)
-     along the transported chart. Use the positive orientation and
-     differentiate the two incoming components before spatial testing.
+     along the transported chart. [The interior comparison](Curvature/Optical/Bootstrap/GraphSource/Interior.lean)
+     identifies rho, beta and the incoming beta on the lifted slots
+     via `ClosedData.curvature_box`. Match the oriented dual curvature
+     scalar and the star on the positive frame. Differentiate the two
+     incoming components along the transported chart before testing.
      Compare [the analogous torsion calculation](Curvature/Optical/Hodge/Codazzi/Bridge.lean)
      and [the cut projection](Curvature/Optical/CutTrace/Transfer/Curvature.lean).
      With that interior equation, `extend`, `classical` and `distribution`

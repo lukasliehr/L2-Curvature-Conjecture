@@ -20,7 +20,7 @@ the part of a larger argument proved in the file.
 | [Observer](../Curvature/Geometry/Observer.lean) | [`st:fm010-1:observer-frame`](../../part02.tex#L7688-L7710), [`st:geometry:observer-def` (1)](../../part02.tex#L7712) | `LorentzFrame.adapt` gives a frame with the prescribed timelike unit vector. `spatial_span`, `ortho` and `observer_pos` identify the orthogonal complement and prove positivity. |
 | [Contraction](../Curvature/Geometry/Contraction.lean) | [`st:geometry:observer-def` (2)](../../part02.tex#L7712), [`st:zp-s208:observer-norms`](../../part20.tex#L7751) | `OrthoFrame.contract_eq_sum`, `contract_nonneg` and `contract_eq` give the inverse-matrix contraction, positivity and basis independence for every covariant rank. `LorentzFrame.observer_contract_map` transports squared lengths with the observer. |
 | [MetricExtension](../Curvature/Geometry/MetricExtension.lean), [ComponentExtension](../Curvature/Geometry/ComponentExtension.lean) | [`st:zp-s208:cap-jets`](../../part20.tex#L4923-L4996) | `exists_metric_extension_of_entries` gives an open smooth metric extension of the same signature from individual component extensions. `Form.eventually_congruent` proves local constancy of signature directly. |
-| [ManifoldMetric](../Curvature/Geometry/ManifoldMetric.lean) | [`st:coarea:conventions` (C1)](../../part06.tex#L5108), [`st:zp-s208:cap-jets`](../../part20.tex#L4923) | `chartD`, `chartMetric` and `chartMetric_map` connect a bilinear field on mathlib tangent spaces to the chart model. `exists_metricRepresentative` supplies the metric extension from the coordinate hypotheses. |
+| [ManifoldMetric](../Curvature/Geometry/ManifoldMetric.lean) | [`st:coarea:conventions` (C1)](../../part06.tex#L5100), [`st:zp-s208:cap-jets`](../../part20.tex#L4923) | `chartD`, `chartMetric` and `chartMetric_map` connect a bilinear field on mathlib tangent spaces to the chart model. `exists_metricRepresentative` supplies the metric extension from the coordinate hypotheses. |
 | [ManifoldJets](../Curvature/Geometry/ManifoldJets.lean), [Ambient](../Curvature/Geometry/Ambient.lean) | [`st:zp-s208:cap-jets`](../../part20.tex#L4923), [`st:fm203-1:isometry`](../../part19.tex#L7957-L8051), [`st:ff001-1:observer`](../../part01.tex#L1335) | `SmoothMetric.jet` computes a tensor on the full manifold tangent space. `jet_eq`, `jet_on`, `jet_map` and `differential_invertible` give the compatible chart formulas and isometry identities. `observerSq_nonneg` and `observerSq_map` give positivity and transport with the observer. |
 | [HalfSpaceInverse](../Curvature/Geometry/HalfSpaceInverse.lean) | [`st:fm029-2:half-space` (2)](../../part05.tex#L8609-L8657) | `halfSpace_sign`, `halfSpaceInverse` and `euclideanHalfSpaceInverse` prove the inverse preserves the face and the allowed side, using strict monotonicity on transverse lines. |
 | [Ricci](../Curvature/Geometry/Ricci.lean), [Intrinsic](../Curvature/Geometry/Intrinsic.lean) | [`st:geometry:ricci-def`](../../part02.tex#L8293), [`st:fm203-1:isometry`](../../part19.tex#L7957-L8051) | `ricci` traces the endomorphism $u \mapsto R(u,v)w$. `scalarCurvature` traces the raised-index operator. `SmoothMetric.ricciJet`, `scalar`, `VacuumOn` and `Vacuum` give the geometric definitions, with chart and transport formulas. |
@@ -81,7 +81,7 @@ differentiation directions. The chart curvature evaluates on `(u,v,z,w)` as
 
 For the [time charts](../../part20.tex#L4445-L4501) the clock is a real coordinate on
 the subtype. The upper endpoint chart reverses its direction. In [the boundary
-convention](../../part06.tex#L5108-L5146), chart components have actual smooth
+convention](../../part06.tex#L5100-L5138), chart components have actual smooth
 extensions to ambient open neighbourhoods. The half-space has
 `ModelWithCorners.uniqueDiffOn`. For product coordinates,
 `(uniqueDiffOn_Icc hab).prod hΩ.uniqueDiffOn` works for `a < b` and open spatial
@@ -320,3 +320,42 @@ appears in the [spatial product rule](../Curvature/Optical/Potential/Entries.lea
 The [distributional equality](../Curvature/Optical/Potential.lean)
 uses compact tests in the open slab. A potential specified only up to
 a product null set needs no values on either cap.
+
+## Rays and sections at the time caps
+
+For [the signed Hamilton equations](../../part06.tex#L4202-L4280),
+[Growth](../Curvature/Optical/NormalRays/Growth.lean) estimates the
+squared momentum times each of two exponential weights. This avoids
+division by the momentum. [Existence](../Curvature/Optical/NormalRays/Existence.lean)
+uses a compact cutoff away from zero and a bounded flow. The resulting
+trajectory stays in the annulus on which the cutoff is one. In the
+[phase comparison](../Curvature/Optical/NormalRays.lean), local uniqueness
+applies near a coincidence because the ray momentum is nonzero there.
+This argument works on a half-open interval without a uniform positive
+lower bound on the phase gradient.
+
+For [the initial optical identities](../../part10.tex#L7659-L7737),
+[Contractions](../Curvature/Optical/BoundaryOptics/Contractions.lean)
+raises one index of the spatial extension of the projected second form.
+The trace of that endomorphism gives the screen trace. The trace of its
+adjoint composed with itself gives the squared norm. A resolution of the
+projection by an orthonormal basis proves both identities pointwise.
+Only the metric inverse and the projected form need smooth extensions.
+[Mass](../Curvature/Optical/BoundaryOptics/Mass.lean) takes the interior
+vacuum equation to the cap, where the normal spatial derivative is
+computed from the slice restriction. This proof uses neither maximality
+nor vacuum outside the time slab.
+
+The [cylinder frame](../Curvature/Optical/Cylinder/Frame.lean) and
+[transported plane](../Curvature/Optical/PlaneEnergy.lean) have different
+hypotheses. The first uses the inverse of the null parametrization and
+the spacetime metric to establish positivity and the screen isomorphism
+on the entire closed slab. Its spatial frame has three vectors. The
+second uses two section coordinates, comparable metrics and a time
+connection. [The slot formula](../Curvature/Optical/PlaneEnergy/Slots.lean)
+differentiates moving vectors in the multilinear operator norm.
+In a transported optical chart, projecting the ambient derivative of
+each moving vector gives exactly the time connection in coordinates.
+The [face norms](../Curvature/Optical/PlaneEnergy/Face.lean) use the
+literal supremum on each ray, and the lapse weight applies only to
+the bulk.

@@ -4216,75 +4216,67 @@ Lemma~\ref{st:fd031-1:symbol-derivatives}.
 \ref{st:fd031-1:normal-rays} (equations, smoothness and seed),
 Lemmas~\ref{st:fd031-1:quadratic-symbol},
 \ref{st:fd031-1:symbol-derivatives} (symbol bounds),
-\ref{st:optical:maximal-flow} (flows on open domains),
-\ref{st:fd031-1:compact-endpoint} (compact continuation) and
+\ref{st:fm010-1:euclidean-cutoff} (momentum cutoff),
+\ref{st:fm119-1:bounded-flow} (smooth flow up to both caps) and
 \ref{st:xb-031:curve-integrals} (integration on a segment),
 Remark~\ref{st:optical-a:background}
 (\ref{st:optical-b:normal-window:finite-dimensional}) (compact sets).
-\par\mathlib{Real.hasDerivAt_log}, \mathlib{Real.exp_log},
-\mathlib{Real.exp_le_exp} and \mathlib{abs_real_inner_le_norm}
-(logarithmic bound).}
+\par\mathlib{Real.hasDerivAt_exp}, \mathlib{Real.exp_le_exp}
+and \mathlib{abs_real_inner_le_norm} (momentum bounds).}
 \begin{proof}
-On $O=\mathbb R^3\times(\mathbb R^3\setminus\{0\})$ let
-$V(t,x,p)=(-H_p,H_x)(t,x,p)$. By the symbol lemma this field
-has smooth local extensions on $[0,L]\times O$. Define
+First consider any differentiable momentum curve on $[0,L]$
+with continuous derivative up to the ends, satisfying
 \[
- V^c(t,z)=V(\min\{L,\max\{0,t\}\},z)
-       \quad ((t,z)\in\mathbb R\times O).
+ c_0\le|P(0)|\le C_0,\qquad |\dot P|\le\kappa|P|.
 \]
-Its state derivatives at every finite order are the corresponding
-state derivatives evaluated at that same clamped time. All are
-continuous. Apply Lemma~\ref{st:optical:maximal-flow} with $N=6$,
-$k=\infty$, at time zero with initial value
-$z_0=(y,(D_xa_\sigma(y,\omega))^{\mathsf T})$.
-This is smooth in $(y,\omega)$ with values in $O$ since the
-minus gradient is the negative of the plus gradient at $-\omega$,
-and $c_0\le |D_xa_\sigma|\le C_0$ for both signs.
+For $k=2\kappa$ and $k=-2\kappa$ differentiate
+\[
+ \frac{d}{dt}\left(e^{kt}|P|^2\right)
+   =e^{kt}\left(k|P|^2+2P\cdot\dot P\right).
+\]
+Since $|P\cdot\dot P|\le\kappa|P|^2$, the derivative is
+nonnegative in the first case and nonpositive in the second.
+Integrating on $[0,t]$ and taking square roots gives
+\[
+ c_0e^{-\kappa L}\le |P(0)|e^{-\kappa t}
+ \le |P(t)|\le |P(0)|e^{\kappa t}\le C_0 e^{\kappa L}.
+\]
+In particular this argument needs no preliminary lower bound
+on the momentum. It gives the assertion for every ray family
+by the symbol bound on $H_x$ and the signed seed bounds.
+For the minus sign the spatial gradient is the negative of
+the plus gradient at $-\omega$.
 
-For any solution from $z_0$ with values in $O$ on a segment
-$[0,t]\subset[0,L]$, write the state as $(F,P)$. For $t>0$
-the symbol bounds give
+For existence choose a smooth $\chi:\mathbb R^3\to[0,1]$
+equal to one on a neighbourhood of
+$\{p:r_-\le |p|\le r_+\}$ and compactly supported in
+$\{p:0<|p|<2r_+\}$. This is possible by the cutoff lemma
+because $r_->0$ and the closed annulus is compact. Consider
+the full state $(x,p)\in\mathbb R^6$ with field
 \[
- |\dot F|=|QP|/\rho\le \Lambda/\sqrt{\lambda},\qquad
- \left|\frac{d}{dt}\log|P|\right|
-   =\frac{|P^{\mathsf T}H_x(t,F,P)|}{|P|^2}\le\kappa .
+ V(t,x,p)=\chi(p)(-H_p,H_x)(t,x,p)
 \]
-Indeed $\|Q\|\le\Lambda$ by the symmetric form bounds,
-$\rho\ge\sqrt\lambda|P|$, and differentiation of
-$\tfrac12\log(P^{\mathsf T}P)$ followed by Cauchy--Schwarz
-uses $|H_x|\le\kappa|P|$. Integrate the continuous derivatives
-to get $|F_t-y|\le\Lambda L/\sqrt\lambda$ and
-$|\log|P_t|-\log|P_0||\le\kappa L$. Exponentiation gives
-$r_-\le|P_t|\le r_+$, also true at zero.
-If the right maximal endpoint were $b\le L$, it would be
-positive and the graph up to but excluding $b$ would lie in
+for $p\ne0$, extended by zero at $p=0$. At each point of the
+support, the symbol lemma gives smooth local extensions through
+both time caps. Off the support the field is locally zero.
+The bound $|H_p|\le\Lambda/\sqrt{\lambda}$ follows from the
+formula for $H_p$, the bound on $Q$ and
+$\rho\ge\sqrt\lambda|p|$. Thus
 \[
- [0,L]\times\overline B(y,\Lambda L/\sqrt{\lambda})\times
- \{p:r_-\le |p|\le r_+\}.
+ |V|\le\Lambda/\sqrt{\lambda}+2\kappa r_+,\qquad
+ |V^{(2)}|\le\kappa|p|,
 \]
-This closed bounded set is compact and contained in
-$\mathbb R\times O$ since $r_->0$. The clamped field and its
-first state derivative are continuous there and throughout the
-open domain. Lemma~\ref{st:fd031-1:compact-endpoint} extends
-the solution beyond $b$, contradicting the restriction clause
-of the maximal-flow lemma. Hence every such initial value gives
-a trajectory throughout the required interval.
+where $V^{(2)}$ denotes the last three entries of $V$.
 
-For any fixed $s\in[0,L]$ the state at $s$ is smooth in
-$(y,\omega)$ by the fixed-initial-time derivatives of the flow
-and smoothness of $z_0$. Fix one label and angle. At its state
-at $s$, take a smooth local extension of $V$ on an open subset
-of $\mathbb R\times O$. Apply the maximal-flow lemma to this
-extension with $k=\ell=\infty$ starting at $s$. Its open
-domain and continuity of the initial state at $s$ give a time
-interval about $s$ and neighbourhood of the label and angle on
-which this restarted family is smooth. For each of these labels,
-between $s$ and any nearby slab time the new field agrees along
-the new trajectory with $V^c$. Uniqueness for $V^c$ therefore
-identifies this local smooth family with the desired solution
-on the slab side, in either time direction. This supplies smooth
-germs also at $0,L$. The momentum bounds above apply to every
-ray family by restriction to the segments.
+Apply the bounded flow lemma with $m=6$, $r=0$, $s=L$,
+starting at time zero with
+$(y,(D_xa_\sigma(y,\omega))^{\mathsf T})$. The initial state
+is smooth in both labels. Composition with the smooth flow
+gives a joint smooth family $(F,P)$ in the slab convention.
+The last three equations satisfy the momentum inequality just
+proved, so $\chi(P)=1$ and $P\ne0$ throughout the slab.
+The family therefore solves the original Hamilton equations,
+including the one-sided derivatives at both ends.
 \end{proof}
 
 \begin{lemma}[Variation of the projected ray and its momentum]

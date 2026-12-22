@@ -78,15 +78,15 @@ Later citations count distinct pairs of labelled arguments. Prose outside those 
 
 ## Part 6 · Maximal graphs, null measures and registration
 
-[part06.tex](../part06.tex) · [PDF pp. 487–590](../main.pdf#page=487) · 143 arguments · 25 packets · 47 citations to later parts
+[part06.tex](../part06.tex) · [PDF pp. 487–590](../main.pdf#page=487) · 143 arguments · 25 packets · 48 citations to later parts
 
 | Section | TeX heading | PDF page | Packets |
 |---:|:---|---:|:---|
 | 28 | [Maximal graphs](../part06.tex#L5) | [487](../main.pdf#page=487) | 06.01–06.07 |
-| 29 | [Characteristics of the eikonal equation and a global chart criterion](../part06.tex#L2795) | [513](../main.pdf#page=513) | 06.07–06.12 |
-| 30 | [Volume densities, the coarea formula and measures on null hypersurfaces](../part06.tex#L4774) | [531](../main.pdf#page=531) | 06.12–06.17 |
-| 31 | [Fractional integration, interpolation and an abstract Strichartz estimate](../part06.tex#L7033) | [554](../main.pdf#page=554) | 06.17–06.20 |
-| 32 | [A registration map and compact comparison domains](../part06.tex#L8362) | [568](../main.pdf#page=568) | 06.20–06.25 |
+| 29 | [Characteristics of the eikonal equation and a global chart criterion](../part06.tex#L2795) | [513](../main.pdf#page=513) | 06.07–06.11 |
+| 30 | [Volume densities, the coarea formula and measures on null hypersurfaces](../part06.tex#L4766) | [531](../main.pdf#page=531) | 06.11–06.17 |
+| 31 | [Fractional integration, interpolation and an abstract Strichartz estimate](../part06.tex#L7025) | [554](../main.pdf#page=554) | 06.17–06.19 |
+| 32 | [A registration map and compact comparison domains](../part06.tex#L8354) | [568](../main.pdf#page=568) | 06.19–06.25 |
 
 ## Part 7 · Small data and the Coulomb frame
 

@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 8,569 modules and 141,650
-indexed declarations. The ledger records 1,451 of 2,533 complete
-labels (57.28%), one partial and 1,081 open. This checkpoint used
+The integrated Worldstream build covers 8,639 modules and 143,373
+indexed declarations. The ledger records 1,477 of 2,533 complete
+labels (58.31%), one partial and 1,055 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,13 +27,24 @@ show about 1.6× faster scratch elaboration turnaround and 2.0× faster
 cached builds with a warm connection. Measure progress per allowance
 separately using the verified count and the active account's weekly meter.
 
-Start with [entry 1,436](../part06.tex#L4147-L4200). The [symbol
-germs](Curvature/Optical/NormalRays/Symbol/Smooth.lean) and [coefficient
-derivative bounds](Curvature/Optical/NormalRays/Bounds.lean) build.
-Prove all four second derivative estimates at the precise shell
-constants. Then construct the [ray family](Curvature/Optical/NormalRays/Basic.lean)
-and identify the phase momentum. The [bounded flow](Curvature/Optical/Flow/Bounded.lean)
-applies to a smooth bounded field on the closed slab.
+Start with [entry 1,474](../part11.tex#L997-L1077). The [definitions](Curvature/Optical/Cylinder/Basic.lean),
+[isometry](Curvature/Optical/Cylinder/Isometry.lean) and [frame](Curvature/Optical/Cylinder/Frame.lean)
+build. The remaining work is as follows.
+
+* Prove metricity for `Cylinder.Data.nablaE` in the chart at the evaluation
+  point. Differentiate the representative metric on the image of the
+  parametrization and use the Christoffel pairing. The projection
+  terms pair to zero against spatial vectors. Keep both caps.
+* Identify the section connection via [induced connections](Curvature/Optical/InducedConnection.lean).
+  Show that differentiating an alternative extension gives the missing
+  normal-slot terms. Use `liftEquiv` and `screen_valid` to identify the
+  range of each section differential with the full screen.
+* Prove that the first projection on `capGraph` is injective. Locally
+  test the difference of two limiting gradients against compact smooth
+  functions. The density is positive and the frame matrix is invertible.
+  Integrate by parts in the planar components. The two lower-order sums
+  involve all three spatial directions, including the normal.
+  No global comparability of the section metric is available here.
 
 ## Resume in schedule order
 
@@ -46,15 +57,29 @@ applies to a smooth bounded field on the closed slab.
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Entries 1–1,435, 1,439–1,446, 1,451–1,454, 1,460, 1,462,
-   1,466 and 1,467 are verified. The report has 25,270 mapped rows.
-   * For 1,447 use [continuous averages](Curvature/Strichartz/Maximal/Averages.lean)
-     and [finite selection](Curvature/Strichartz/Maximal/Selection.lean)
-     to prove the weak and strong maximal estimates. For 1,455
-     compare tensors with the Cartesian metric in an orthogonal
-     eigenbasis. The other open entries of this batch remain in the
-     ledger. Count future labels only after checking their complete
-     mathematical contents.
+2. Entries 1–1,473, 1,478–1,479 and 1,483–1,484 are verified.
+   The report has 25,827 mapped rows. Entry 1,474 is partial.
+   * For independent work, use the [plane energies](Curvature/Optical/PlaneEnergy.lean)
+     and [ray and bulk norms](Curvature/Optical/PlaneEnergy/Face.lean)
+     for 1,485–1,486. The [slot proof](Curvature/Optical/PlaneEnergy/Slots.lean)
+     works for all covariant ranks. For 1,481 the lapse may be merely
+     Borel and the bundle is arbitrary. Keep these hypotheses when
+     specializing to 1,482. The other open entries of the batch are
+     1,475–1,477 and 1,480.
+   * [Boundary optics](Curvature/Optical/BoundaryOptics/Mass.lean)
+     proves the four initial identities using interior vacuum. See
+     [the geometry notes](docs/geometry.md#rays-and-sections-at-the-time-caps).
+     The [ray proof in Part 6](../part06.tex#L4202-L4280) now applies a
+     bounded flow to a cutoff field, then removes the cutoff using
+     the two exponential bounds. The variation, phase and quantitative
+     callers keep the same constants. The revision passed `make`,
+     `make check` and `make verify`. The page map and schedule order
+     are unchanged. The updated index includes the new citations.
+   * [Maximal averages](Curvature/Strichartz/Maximal.lean) and
+     [fractional integration](Curvature/Strichartz/Potential.lean)
+     include the weak and strong bounds. [Metric weights](Curvature/Measure/MetricWeights.lean)
+     and [tensor sizes](Curvature/Reduction/Size.lean) use the actual
+     geometric measures and equivalence classes.
    * [The sharp optical theorem](Curvature/Optical/Bootstrap/Sharp.lean)
      covers all durations, signs, angles and levels. The [joint bound](Curvature/Optical/Bootstrap/Joint.lean)
      first iterates on product classes. [The scalar lemma](Curvature/Optical/Bootstrap/Scalar.lean)

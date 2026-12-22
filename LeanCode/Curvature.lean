@@ -1,6 +1,7 @@
 import Curvature.Algebra.Estimate
 import Curvature.Algebra.FactorThree
 import Curvature.Alignment.Background
+import Curvature.Alignment.GraphTrace
 import Curvature.Alignment.MatrixRoots
 import Curvature.Analysis.AbsoluteSums
 import Curvature.Analysis.CalderonZygmund
@@ -122,6 +123,7 @@ import Curvature.ClassicalLapse.SmoothArrays
 import Curvature.Connection.Buffer
 import Curvature.Connection.Identities
 import Curvature.Connection.KEvolution
+import Curvature.Dispersive.Background
 import Curvature.DivCurl.LeafRecovery
 import Curvature.DivCurl.Notation
 import Curvature.DivCurl.Recovery
@@ -150,6 +152,7 @@ import Curvature.Elliptic.CZBackground
 import Curvature.Elliptic.DifferenceQuotient.LocalHessian
 import Curvature.Elliptic.GradientEstimates
 import Curvature.Elliptic.LocalBackground
+import Curvature.Elliptic.ReferenceChart.Products
 import Curvature.Elliptic.ScalarChart
 import Curvature.Elliptic.ScalarChart.Compact
 import Curvature.Elliptic.ScalarChart.Expression
@@ -352,6 +355,7 @@ import Curvature.Heat.Parameter.Energy
 import Curvature.Heat.Parameter.Selection
 import Curvature.Heat.Parameter.Slab
 import Curvature.Heat.Plane
+import Curvature.Heat.Plane.ScalarDomain
 import Curvature.Heat.PlaneScalar
 import Curvature.Heat.ProfileOperators
 import Curvature.Heat.Resolutions
@@ -725,6 +729,7 @@ import Curvature.Measure.Coarea.LevelDensity
 import Curvature.Measure.Coarea.NullFrame
 import Curvature.Measure.Coarea.NullMeasures
 import Curvature.Measure.Coarea.NullSetting
+import Curvature.Measure.Coarea.Parts
 import Curvature.Measure.Coarea.Polar
 import Curvature.Measure.Coarea.Regular
 import Curvature.Measure.Coarea.Temporal
@@ -733,10 +738,12 @@ import Curvature.Measure.CountableSubcover
 import Curvature.Measure.DilationNorm
 import Curvature.Measure.FiniteNorms
 import Curvature.Measure.MaskBackground
+import Curvature.Measure.MetricWeights
 import Curvature.Measure.Mollifier.Ordered
 import Curvature.Measure.NormSubsequence
 import Curvature.Measure.NormalizedData
 import Curvature.Measure.RadialTail
+import Curvature.Measure.SliceBounds
 import Curvature.Measure.SliceMeasurable
 import Curvature.Measure.Transport
 import Curvature.Optical.Acceleration
@@ -781,6 +788,8 @@ import Curvature.Optical.Bootstrap.Sharp.Threshold
 import Curvature.Optical.Bootstrap.Shear
 import Curvature.Optical.Bootstrap.Torsion
 import Curvature.Optical.Bootstrap.WeakRay
+import Curvature.Optical.BoundaryOptics.Forms
+import Curvature.Optical.BoundaryOptics.Mass
 import Curvature.Optical.ClosedData
 import Curvature.Optical.ClosedData.Curvature
 import Curvature.Optical.ClosedData.Metric
@@ -801,6 +810,9 @@ import Curvature.Optical.CutTrace.Positive.Controlled
 import Curvature.Optical.CutTrace.Products
 import Curvature.Optical.CutTrace.Setting
 import Curvature.Optical.CutTrace.Weak
+import Curvature.Optical.Cylinder.Basic
+import Curvature.Optical.Cylinder.Frame
+import Curvature.Optical.Cylinder.Isometry
 import Curvature.Optical.Endpoint
 import Curvature.Optical.Estimates.Abelian
 import Curvature.Optical.Estimates.Cutoff
@@ -814,6 +826,7 @@ import Curvature.Optical.Estimates.RayRepresentatives
 import Curvature.Optical.Estimates.Screen
 import Curvature.Optical.Flow
 import Curvature.Optical.Flow.Bounded
+import Curvature.Optical.GoodRows
 import Curvature.Optical.Hodge.Analysis
 import Curvature.Optical.Hodge.Codazzi
 import Curvature.Optical.Hodge.Operators
@@ -821,9 +834,11 @@ import Curvature.Optical.Hodge.Sections
 import Curvature.Optical.Hodge.Setting
 import Curvature.Optical.Hodge.TraceGradient
 import Curvature.Optical.Hodge.TraceGradient.Riccati
+import Curvature.Optical.InducedConnection
 import Curvature.Optical.JetDifference
 import Curvature.Optical.JetProducts
 import Curvature.Optical.Lapse
+import Curvature.Optical.Lapse.Data
 import Curvature.Optical.Massive.Arrays
 import Curvature.Optical.Massive.Arrays.Embedding
 import Curvature.Optical.Massive.Arrays.Multiplier
@@ -887,9 +902,13 @@ import Curvature.Optical.Negative.ScreenFrame
 import Curvature.Optical.Negative.Torsion
 import Curvature.Optical.Negative.Torsion.Bracket
 import Curvature.Optical.NormalData
+import Curvature.Optical.NormalRays
 import Curvature.Optical.NormalRays.Antipodal
 import Curvature.Optical.NormalRays.Basic
+import Curvature.Optical.NormalRays.Existence
+import Curvature.Optical.NormalRays.Symbol
 import Curvature.Optical.NormalRays.Symbol.Smooth
+import Curvature.Optical.NormalRays.Uniqueness
 import Curvature.Optical.ODE
 import Curvature.Optical.ParallelFrame
 import Curvature.Optical.ParallelFrame.Bounds
@@ -912,6 +931,9 @@ import Curvature.Optical.Planar.Multiplier
 import Curvature.Optical.Planar.Norms
 import Curvature.Optical.Planar.Scalarization
 import Curvature.Optical.Planar.Weak
+import Curvature.Optical.PlaneEnergy
+import Curvature.Optical.PlaneEnergy.Face
+import Curvature.Optical.PlaneEnergy.Slots
 import Curvature.Optical.PositiveMaps
 import Curvature.Optical.Potential
 import Curvature.Optical.Potential.Frame
@@ -922,6 +944,7 @@ import Curvature.Optical.PreparedInitial.Seed
 import Curvature.Optical.PreparedInitial.Seed.Basic
 import Curvature.Optical.PreparedInitial.Seed.Variation
 import Curvature.Optical.RegularizedLength
+import Curvature.Optical.ScreenNorm
 import Curvature.Optical.SectionCurl
 import Curvature.Optical.SectionCurl.Algebra
 import Curvature.Optical.SectionCurl.Commutator
@@ -991,6 +1014,8 @@ import Curvature.Parabolic.Translation
 import Curvature.Parabolic.Translation.Regular
 import Curvature.Parabolic.Translation.Smooth
 import Curvature.Reduction.LocalBackground
+import Curvature.Reduction.Size
+import Curvature.Reduction.SmallData
 import Curvature.Regional.Background
 import Curvature.Regional.Balance
 import Curvature.Regional.Contraction
@@ -1159,6 +1184,7 @@ import Curvature.Strichartz.Background
 import Curvature.Strichartz.Maximal.Averages
 import Curvature.Strichartz.Maximal.Radial
 import Curvature.Strichartz.Maximal.Selection
+import Curvature.Strichartz.Potential
 import Curvature.Tensor.Derivative
 import Curvature.Tensor.WeightedContractions
 import Curvature.Terminal.Cap

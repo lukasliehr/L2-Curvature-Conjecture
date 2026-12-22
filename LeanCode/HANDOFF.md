@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 7,943 modules and 130,541
-indexed declarations. The ledger records 1,380 of 2,533 complete
-labels (54.48%), three partial and 1,150 open. This checkpoint used
+The integrated Worldstream build covers 8,106 modules and 133,553
+indexed declarations. The ledger records 1,397 of 2,533 complete
+labels (55.15%), three partial and 1,133 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,23 +27,26 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,379 and 1,381. The report has 23,554 mapped rows.
-   * Resume [entry 1,380](../part10.tex#L9171-L9416). The
-     [trace assumptions](Curvature/Optical/CutTrace/Setting.lean),
-     [weak test estimates](Curvature/Optical/CutTrace/Weak.lean),
-     [increments](Curvature/Optical/CutTrace/Increment.lean) and
-     [almost every leaf estimate](Curvature/Optical/CutTrace/Positive/Bulk.lean)
-     are integrated. Use the planar energy and the Euclidean energy
-     envelope for the uniform half-order bounds. Control the frame
-     coefficients, integrate the rotation, transfer the signed cut
-     equations and prove the full negative half-order estimates and
-     area bound for the Gauss curvature.
-   * In [entry 1,382](../part11.tex#L4073-L4102) use the
-     [scalar Riccati law](Curvature/Optical/Hodge/TraceGradient/Riccati.lean)
-     and the spatial derivative of the shear norm. Start the massive
-     operator setting at 1,383. For 1,407 continue with the
-     [coordinate majorant](Curvature/Optical/ParallelFrame/Coordinate/Majorant.lean)
-     and [parallel frame bounds](Curvature/Optical/ParallelFrame/Covariant.lean).
+2. Verified entries are 1–1,395 and 1,407–1,408. The report has 23,887 mapped rows.
+   * Resume [entry 1,396](../part11.tex#L4919-L5088). The
+     [flat shifts](Curvature/Optical/Massive/Flat.lean), [perturbation
+     interface](Curvature/Optical/Massive/Graph/Inputs.lean), [change of
+     measure](Curvature/Optical/Massive/Graph/Pivot.lean), [Neumann
+     bound](Curvature/Optical/Massive/Graph/Neumann.lean) and [abstract
+     graph argument](Curvature/Optical/Massive/Graph/Abstract.lean)
+     are integrated. Prove the perturbation estimates and use the two
+     shifts to identify the closed graph and maximal distributional
+     domain. Compare the three Sobolev norms, including order one half.
+   * Complete the singleton cap and common prefix in
+     [1,406](../part11.tex#L6447-L6592). The [positive branch](Curvature/Optical/Bootstrap/Prefix/Positive.lean)
+     and [frame bounds](Curvature/Optical/ParallelFrame/Bounds.lean)
+     are available. In [1,409](../part11.tex#L6594-L6738), finish
+     energy agreement, frame control and the curvature traces.
+   * [Weak curvature traces](Curvature/Optical/CutTrace.lean) cover
+     both caps in 1,380. The [operator notes](docs/massive.md) cover
+     1,383–1,396. The revised [array estimate](../part11.tex#L4608-L4625)
+     passed `make`, `make check` and `make verify`. All nine callers
+     use the existence of the bound. The schedule and part map are unchanged.
    * [The planar norms](Curvature/Optical/Planar/Norms.lean)
      cover weak derivatives, classical traces and both orders of
      integration. See [the frame notes](docs/heat.md#parallel-frames-on-the-plane).

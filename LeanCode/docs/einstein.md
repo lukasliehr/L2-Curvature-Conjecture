@@ -220,3 +220,10 @@ amplitude. [The mixed estimate](../Curvature/Einstein/FixedCylinder/Mixed.lean)
 reads the last coordinate derivative as a state row. With j remaining
 time derivatives and spatial degree i−1−j, point evaluation uses
 two extra spatial orders. The initial bound index is exactly i+1.
+
+For [order zero](../Curvature/Einstein/FixedCylinder/Value.lean),
+the derivative of the path of metric entries is the velocity row.
+The segment from zero to any time in the closed interval stays in it.
+The mean-value bound uses the state estimate at orders (0,2) and
+the input deviation at the point. A bound for the latter still has
+to come from the cutoff data.

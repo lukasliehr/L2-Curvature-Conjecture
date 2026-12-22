@@ -6,7 +6,7 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 7,261 modules and 119,524
+The integrated Worldstream build covers 7,262 modules and 119,526
 indexed declarations. The ledger records 1,270 of 2,533 complete
 labels (50.14%), one partial and 1,262 open. This checkpoint used
 the integrated build and dependency report, with no independent
@@ -38,8 +38,9 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
      [the state bound](Curvature/Einstein/CanonicalSlab/State.lean)
      with the same Frobenius norms as `FixedCylinder.Localized`.
    * Transfer the canonical jets and prove the signature, time
-     orientation and initial normal. Bound the order-zero increment
-     by integrating the velocity. Combine this with
+     orientation and initial normal. Supply the initial deviation
+     to [the order-zero estimate](Curvature/Einstein/FixedCylinder/Value.lean)
+     and combine it with
      [the positive orders](Curvature/Einstein/FixedCylinder/Mixed.lean)
      to get the claimed supremum bounds. Keep the existence time
      dependent only on ellipticity and orders zero through three,
@@ -54,7 +55,7 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
      formulas. See [the design notes](docs/inversion.md#the-selected-physical-inverse).
      The revisions in Parts 8 and 9 passed `make`, `make check`
      and `make verify`. The current schedule has 14,853 direct edges
-     in unchanged order. The ledger report has 20,962 mapped rows.
+     in unchanged order. The ledger report has 20,964 mapped rows.
 
    The [inversion notes](docs/inversion.md) describe the two cap
    measures, the finite [coefficient rows](Curvature/Initial/Rows.lean),

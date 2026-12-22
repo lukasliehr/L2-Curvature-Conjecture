@@ -133,6 +133,7 @@ import Curvature.Einstein.EndWaves.Transfer
 import Curvature.Einstein.ExteriorCutoffs
 import Curvature.Einstein.Filled
 import Curvature.Einstein.FixedCylinder.Mixed
+import Curvature.Einstein.FixedCylinder.Value
 import Curvature.Einstein.FluxEstimate
 import Curvature.Einstein.Frozen
 import Curvature.Einstein.Gap

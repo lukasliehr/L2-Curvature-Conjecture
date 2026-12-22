@@ -2,10 +2,13 @@
 """Run the pinned Lean project on the private Worldstream build mirror."""
 
 import argparse
+import fcntl
 import os
 from pathlib import Path
+import re
 import shlex
 import subprocess
+import sys
 import tempfile
 from contextlib import contextmanager
 
@@ -78,6 +81,83 @@ def record(data):
             os.replace(path, REPORT)
 
 
+def module_targets(args):
+    return bool(args) and all(re.fullmatch(r"Curvature(?:\.\w+)+", arg) for arg in args)
+
+
+def pending_builds(queue):
+    """Include only active callers which published their targets before this upload."""
+    for path in sorted(queue.glob("job-*/targets")):
+        if (path.parent / "result").exists():
+            continue
+        try:
+            with path.open() as request:
+                try:
+                    fcntl.flock(request, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    args = request.read().splitlines()
+                    if module_targets(args):
+                        yield path.parent, args
+        except FileNotFoundError:
+            pass  # Caller cancelled or already received an earlier batch's result.
+
+
+def build_group(jobs):
+    """Only a successful Lake exit can establish success for any request."""
+    args = list(dict.fromkeys(arg for targets in jobs.values() for arg in targets))
+    cmd = shlex.join(["lake", "build", *args])
+    heading = f"{HOST}:{DEST}/LeanCode$ {cmd}\n".encode()
+    try:
+        response = remote(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        return dict.fromkeys(jobs, (0, heading + response.stdout))
+    except subprocess.CalledProcessError as error:
+        failure = (error.returncode, heading + error.stdout)
+        if len(jobs) == 1 or error.returncode != 1:
+            return dict.fromkeys(jobs, failure)
+        # Lake lists failed targets at the end. Isolate those requests and
+        # obtain an independent exit code for the rest using the same upload.
+        failed = {line[2:].decode(errors="replace") for line in error.stdout.splitlines()
+                  if line.startswith(b"- Curvature.")}
+        results = {job: failure for job, targets in jobs.items() if failed.intersection(targets)}
+        if not results:  # Failure in a shared import, or an unfamiliar diagnostic.
+            return {job: build_group({job: targets})[job] for job, targets in jobs.items()}
+        remaining = {job: targets for job, targets in jobs.items() if job not in results}
+        if remaining:
+            results.update(build_group(remaining))
+        return results
+
+
+def queued_build(args):
+    """Share one sync and one Lake process among waiting module builds."""
+    queue = LEAN / ".lake/worldstream-builds"
+    queue.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=queue, prefix="job-") as directory:
+        job = Path(directory)
+        with (job / "new").open("w") as request, (queue / "lock").open("a") as gate:
+            fcntl.flock(request, fcntl.LOCK_EX)
+            request.write("\n".join(args))
+            request.flush()
+            os.replace(job / "new", job / "targets")
+            fcntl.flock(gate, fcntl.LOCK_EX)
+            if not (job / "result").exists():
+                with locked():
+                    jobs = dict(pending_builds(queue))
+                    jobs[job] = args
+                    snapshot()
+                    upload()
+                    results = build_group(jobs)
+                for dest, (status, data) in results.items():
+                    try:
+                        (dest / "output").write_bytes(data)
+                        (dest / "result").write_text(str(status))
+                    except FileNotFoundError:
+                        if dest == job:
+                            raise
+            fcntl.flock(gate, fcntl.LOCK_UN)
+            sys.stdout.buffer.write((job / "output").read_bytes())
+            raise SystemExit(int((job / "result").read_text()))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["status", "sync", "build", "lean", "replay", "check"])
@@ -99,6 +179,8 @@ def main():
         if not set(opts.args) <= allowed or ("--summary" in opts.args and len(opts.args) != 1):
             parser.error("Use check [--record] [--incremental] or check --summary.")
     print("Waiting for the Worldstream build lock...", flush=True)
+    if opts.action == "build" and module_targets(opts.args):
+        queued_build(opts.args)
     with locked():
         before = snapshot()
         upload()

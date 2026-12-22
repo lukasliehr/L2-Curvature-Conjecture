@@ -6,12 +6,13 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 6,182 modules and 100,406
-indexed declarations. The ledger records 1,175 of 2,533 complete
-labels (46.39%), five partial and 1,353 open. The checkpoint used
-one root build and dependency report. There was no separate replay,
-comparison or axiom audit. The report now contains the module,
-declaration and linked declarations for each mapped label.
+The integrated Worldstream build covers 6,474 modules and 105,641
+indexed declarations. The ledger records 1,216 of 2,533 complete
+labels (48.01%), three partial and 1,314 open. This checkpoint used
+the integrated build and dependency report, with no independent
+replay, report comparison or axiom audit. Concurrent named module
+builds can share a Worldstream upload and Lake process. See the
+[batching notes](WORLDSTREAM.md#work-from-leancode-on-xeonhetzner).
 Neither main theorem has been formalized. See [the build instructions](README.md)
 for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
@@ -26,38 +27,42 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,172, 1,177, 1,301 and 1,320. Continue
+2. Verified entries are 1–1,213, 1,216, 1,301 and 1,320. Continue
    the two-sided initial inverse through entry 1,256.
-   * Start with [entry 1,173](../part09.tex#L1120-L1202).
-     The [cap geometry](Curvature/Initial/DiagonalCaps/Geometry.lean)
-     needs induced area at the stated finite regularity. Glue the
-     [compatible densities](Curvature/Initial/DiagonalCaps/Density.lean)
-     and prove the local formula. Supply the exterior identities,
-     (G2)–(G6), (P5) and the two operator estimates as cap hypotheses.
-     The [spectral inputs](Curvature/Initial/DiagonalCaps/Spectral.lean)
-     already include the zero extension and the sharp first-norm bound.
-   * Complete [entry 1,174](../part09.tex#L1449-L1522) by summing
-     the clipped rectangular differences on the four orthants, then
-     use [the limit estimate](Curvature/Initial/RectangularLimit.lean).
-     In 1,175 combine the [amplitude bounds](Curvature/Initial/NarrowCap/Amplitude.lean)
-     and [band coordinates](Curvature/Initial/NarrowCap/Band.lean)
-     with the Jacobian and Fourier estimates. Complete the three
-     [symbol tests](Curvature/Initial/StructuredSymbol/Basic.lean)
-     for 1,176. In 1,183 integrate the [flux estimate](Curvature/Initial/Transverse/Primitive.lean).
-   * For 1,178–1,180 preserve the two symbol multiplicities and
-     the factors of the cap separation in opposite-side normal terms.
-     Use the [frame](Curvature/Initial/DiagonalFrame.lean),
-     [normal](Curvature/Initial/DiagonalNormal.lean) and
-     [two adjoints](Curvature/Initial/TangentialAdjoints.lean).
+   * Start with [entry 1,214](../part08.tex#L11681-L11810).
+     The [endpoint trace](Curvature/Initial/BranchEnergy/Trace.lean)
+     and [heat reduction](Curvature/Initial/BranchEnergy/Heat.lean)
+     are proved. Combine them with the [product bounds](Curvature/Initial/BranchProducts.lean)
+     for K∂p and its time derivative. Absorb the small coefficient,
+     sum the Cartesian squares and link the paths to the actual jets.
+   * In [entry 1,215](../part08.tex#L9993-L10112) the finite size,
+     trace identities and [connection bounds](Curvature/Initial/PrefixTilt/Connection.lean)
+     are proved. Use the [open extension](Curvature/Initial/PrefixTilt/Model.lean)
+     to control normal derivatives and the tilt of the metric, frame,
+     slope and normal.
+   * The [trial prefix](Curvature/Initial/TrialPrefix.lean) is in place.
+     For entry 1,217 apply [the Morrey bound](Curvature/Initial/LapseRecovery/Morrey.lean)
+     to the actual tangential gradient before integration. Entry 1,218
+     combines the incoming spatial estimates with the tilt and
+     [planar multipliers](Curvature/Initial/PlanarMultipliers.lean).
+     Preserve the stronger multiplier bound for both A and B.
+
+   The [inversion notes](docs/inversion.md) describe the two cap
+   measures, the finite [coefficient rows](Curvature/Initial/Rows.lean),
+   [profile estimates](Curvature/Initial/SmoothProfile.lean),
+   [two-sided Cauchy estimates](Curvature/FIO/Coercivity.lean)
+   and the [energy map](Curvature/Initial/EnergyMap.lean).
+   The [revised domain calculation](../part05.tex#L7277-L7294)
+   and [dyadic sum](../part09.tex#L3163-L3179) passed
+   `make`, `make check` and `make verify`. The part map, source ranges
+   and dependency schedule are unchanged. The two main statements and
+   the pinned Lean and mathlib versions have not changed.
 
    See [the angular estimates](docs/initial.md#joint-angular-forcing),
    [exterior data and coarea](docs/initial.md#exterior-cap-data-and-spatial-coarea)
    and [scalar branch notes](docs/initial.md#scalar-branch-and-removal-of-the-cutoff).
    The [scalar inverse theorem](Curvature/FIO/Removal.lean) retains the
-   original inverse bound and proves strong convergence. Parts 8 and 10
-   now use the weighted acceleration identity and real-scale exterior
-   bound. Both edits passed `make`, `make check` and `make verify`.
-   The part map, source ranges and schedule are unchanged.
+   original inverse bound and proves strong convergence.
 
    [The graph prefix](Curvature/Initial/PrefixLevels.lean) identifies
    the connection and Gaussian curvature in the actual horizontal

@@ -1,3 +1,4 @@
+import Curvature.Optical.Massive.EnergySpace.Face.Leaves
 import Curvature.Optical.Bootstrap.Energy.Cap
 import Curvature.Optical.Massive.Setting
 import Curvature.Optical.Massive.EnergySpace.Leaf
@@ -25,7 +26,7 @@ open Bootstrap.Energy (lift lift_ae lift_dense lift_norm planar_dense size_dense
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ,E) ∞ M]
-    {s C₀ h η : ℝ} (D : Massive.Face C₀ h η s E M) (hc : h+η ≤ (2*C₀)⁻¹)
+    {s C₀ h η : ℝ} (D : Leaves C₀ h η s E M) (hc : h+η ≤ (2*C₀)⁻¹)
     {r : ℕ}
 
 open scoped Sharp.Frame.Leaf

@@ -1,3 +1,4 @@
+import Curvature.Optical.Massive.Commutator.Continuity
 import Curvature.Optical.Massive.Commutator.Lists
 import Curvature.Optical.Massive.Commutator.Parallel
 import Curvature.Optical.Massive.Commutator.Realization

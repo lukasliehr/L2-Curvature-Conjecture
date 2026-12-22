@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 8,257 modules and 136,225
-indexed declarations. The ledger records 1,407 of 2,533 complete
-labels (55.55%), four partial and 1,122 open. This checkpoint used
+The integrated Worldstream build covers 8,343 modules and 137,434
+indexed declarations. The ledger records 1,414 of 2,533 complete
+labels (55.82%), no partial and 1,119 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,22 +27,27 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,401, 1,404 and 1,406–1,410. The report has
-   24,148 mapped rows.
-   * Resume [entry 1,402](../part11.tex#L5577-L5771).
-     [The component contract](Curvature/Optical/Massive/EnergySpace/Contract.lean)
-     and [leaf identification](Curvature/Optical/Massive/EnergySpace/Identification.lean)
-     apply to real lists with constant parallel projections, including
-     split complex lists. Finish equivalence of the weighted Hodge test
-     and Cartesian derivative for rough classes. The [smooth tests](Curvature/Optical/Massive/FaceTraces/Inputs/Smooth.lean)
-     apply directly on a face. Combine with the [gradient comparison](Curvature/Optical/Massive/EnergySpace/Face/Rows.lean).
-   * For [1,403](../part11.tex#L5773-L5962) use the
-     [path estimates](Curvature/Optical/Massive/FaceTraces/Core.lean)
-     and [trace inputs](Curvature/Optical/Massive/FaceTraces/Inputs/Block.lean).
-     Supply the actual covectors and uniform threshold. Entry 1,405
-     has the [rotation correction](Curvature/Optical/Massive/Correction/Lambda.lean).
-     In 1,411 continue the [low norms](Curvature/Optical/Bootstrap/Low/Products.lean)
-     with [the linear maps](Curvature/Optical/Bootstrap/Low/Linear.lean).
+2. Verified entries are 1–1,412 and 1,414–1,415. The report has
+   24,265 mapped rows.
+   * Resume [entry 1,413](../part12.tex#L3935-L3988). Use the
+     [planar Fourier norms](Curvature/Optical/Planar/Bands/Fourier.lean),
+     real projection reconstruction and the countable triangle
+     inequality. Treat the specified singleton slice separately from
+     the essential time supremum. Next is [1,416](../part11.tex#L8186-L8232).
+   * [The component energy space](Curvature/Optical/Massive/EnergySpace.lean)
+     gives the weak-gradient equivalence under just the slice
+     bounds. The [fixed-space inverse](Curvature/Optical/Massive/FaceTraces.lean)
+     and [corrected time term](Curvature/Optical/Massive/Correction.lean)
+     cover 1,403 and 1,405. See [the correction notes](docs/massive.md#the-corrected-time-derivative).
+     The [product proof](../part11.tex#L5911-L5923), [fixed-input
+     increments](../part11.tex#L6143-L6153) and [time differentiation](../part11.tex#L6204-L6234)
+     passed `make`, `make check` and `make verify`. The two callers
+     keep the same bounds. The schedule and part map are unchanged.
+   * [Low norms](Curvature/Optical/Bootstrap/Low.lean) and [integrated
+     estimates](Curvature/Optical/Bootstrap/Integrated.lean) complete
+     1,411–1,412. The [gradient defect](Curvature/Optical/Bootstrap/Defect.lean)
+     and [mass row](Curvature/Optical/Bootstrap/Mass.lean) give the
+     equations for 1,414–1,415, including both weak replacements.
    * The [closed graph](Curvature/Optical/Massive/Graph.lean) and
      [slice and bulk bounds](Curvature/Optical/Massive/Slice.lean)
      complete 1,396–1,400. See [the operator notes](docs/massive.md#closed-and-maximal-domains).

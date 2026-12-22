@@ -79,3 +79,33 @@ the [smooth spatial tests](../Curvature/Optical/Massive/FaceTraces/Inputs/Smooth
 are proved using just the Hodge metric and frame. The component
 energy record keeps a continuous trace on the closed interval
 separate from its almost everywhere defined order-one representative.
+
+The [weighted energy space](../Curvature/Optical/Massive/EnergySpace.lean)
+uses just the slice hypotheses. The test transformation identifies
+the weak gradient with the coordinate derivatives plus the connection
+on each old slot. The norm on the constrained L² classes uses the
+three unweighted bulk norms and the restricted initial area graph.
+This construction accepts finite real sums, including doubled
+indices for complex lists.
+
+## The corrected time derivative
+
+Use [the face theorem](../Curvature/Optical/Massive/FaceTraces.lean)
+with the constant map [Λ](../Curvature/Optical/Massive/Correction/Lambda.lean).
+The ordinary component product rule estimates the two tensor products
+using the fourth norm of the spatial derivatives of the solution.
+For time increments, apply the scalar interval formula to fixed
+values and spatial derivatives of the input. Integrating the squares
+gives the [fixed-input estimate](../Curvature/Optical/Massive/Correction/Increment.lean).
+The same increment argument gives weak derivatives for the solution
+and the corrected gradient. Their primitives are strongly differentiable
+almost everywhere. Subtract the term containing the difference
+quotient of the solution and identify the remaining derivative on
+each compact set. This yields the [mixed error](../Curvature/Optical/Massive/Correction/Mixed.lean).
+
+[The final identity](../Curvature/Optical/Massive/Correction.lean)
+uses the same energy records for the two derivatives. The ordinary
+bulk operator and the corrected inverse may use different comparison
+constants. [Agreement on the fixed domain](../Curvature/Optical/Massive/Correction/Resolution.lean)
+permits these two choices. Only the mixed error needs an input
+Fourier sum bound.

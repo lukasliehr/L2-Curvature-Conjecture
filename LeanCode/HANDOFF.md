@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 8,953 modules and 151,843
-indexed declarations. The ledger records 1,600 of 2,533 complete
-labels (63.17%), none partial and 933 open. This checkpoint used
+The integrated Worldstream build covers 9,128 modules and 156,915
+indexed declarations. The ledger records 1,660 of 2,533 complete
+labels (65.53%), none partial and 873 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -31,24 +31,27 @@ Work on several groups at once. Files of unfinished entries in the
 directories below are part of the root build and contain no placeholders.
 The order inside a group matters more than the schedule number.
 
-1. The lapse chain 1,623–1,630, then 1,632–1,641, is the longest open
-   chain to both main theorems. The [energy and gradient bounds](Curvature/ReferenceLapse/Low/Gradient.lean)
-   for 1,508 and [the tested identity](Curvature/ReferenceLapse/Low/Testing.lean)
-   for 1,623 are done. Entries 1,506 and 1,509 on the leaves of a slab
-   feed 1,627 and 1,629.
-2. [Buffer slabs](Curvature/Optical/Buffer/Basic.lean) have all bounds of
-   1,556. The face measure in transported charts and the slice connection
-   along curves remain. Then 1,553, 1,554, 1,557, 1,558 and 1,560–1,579.
-3. [Transport caps](Curvature/TransportCap/Estimates.lean) have the four
-   estimates of 1,667 for an abstract family of faces. The frame components
-   and the slab structure of 1,658 remain. Then 1,659 and 1,668–1,671.
-4. Entry 1,680 continues the [ray charts](Curvature/Optical/RayVariation/Charts.lean).
-   Then the initial cap 1,612 and 1,614–1,621.
-5. The [frame algebra](Curvature/Connection/Equations/Frame.lean) for the
-   connection equations covers any adapted frame. Entries 1,764–1,770
-   and 2,135–2,156 are proved there and evaluated at points.
-6. Entry 1,530, the shear bounds 1,549 and 1,550, and the massive shear
-   chain 1,644–1,653 use the [slabs with a positive phase](Curvature/Optical/AngularGeometry/Phase.lean).
+1. The [lapse chain](Curvature/Optical/Lapse/Bounds/Traces.lean) is done
+   through 1,630. The energies on a fixed face, 1,631–1,641 in
+   `Curvature/Optical/FixedFace/`, are now the longest open chain to both
+   main theorems. Entries 1,681, 1,683, 1,684, 1,692 and 1,693 follow.
+2. [The small slab setting](Curvature/Strategy/Small.lean) of 1,527 is
+   done with its restrictions and extensions. The bootstrap quantities
+   1,747 use it and have more open dependents than any other free entry.
+   Then 1,748 and 1,773. See [the notes](docs/strategy.md).
+3. [Buffer slabs](Curvature/Optical/Buffer/Rays.lean) are done through
+   1,564, and 1,573 defines [the face](Curvature/Optical/Buffer/Face.lean).
+   Entries 1,567–1,572 and 1,575–1,579 remain.
+4. [Transport caps](Curvature/TransportCap/Coarea.lean) cover 1,658, 1,667
+   and 1,669. Entries 1,659, 1,668, 1,670 and 1,671 remain.
+5. The massive shear chain 1,644–1,653 continues [the shear bounds](Curvature/Optical/AngularGeometry/ShearBound.lean)
+   in `Curvature/Optical/MassiveShear/`.
+6. [The weak calculus](Curvature/Restart/Completed/WeakCalculus.lean) of
+   Part 16 is followed by 1,730–1,732. The leaf inverse of Part 17 starts
+   with 1,894 in `Curvature/LeafInverse/`.
+7. Untouched groups with verified inputs are the initial cap 1,612 and
+   1,614–1,621, the normal graphs 1,713–1,720 and 1,734–1,740, the fixed
+   inputs 1,581–1,596 of Part 13 and the product slab entries 1,810–1,828.
 
 ## Resume in schedule order
 
@@ -61,11 +64,16 @@ The order inside a group matters more than the schedule number.
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Entries 1–1,505, 1,507, 1,508, 1,510–1,526, 1,528, 1,529, 1,531–1,548,
-   1,552, 1,555, 1,559, 1,562, 1,565, 1,566, 1,574, 1,582, 1,583, 1,586,
-   1,591–1,595, 1,598–1,601, 1,605–1,611, 1,613, 1,622, 1,642, 1,656,
-   1,657 and 1,674–1,679 are verified, together with 19 later ones. The
-   report has 27,390 mapped rows.
+2. Entries 1–1,550, 1,552–1,566, 1,573, 1,574, 1,582, 1,583, 1,586,
+   1,591–1,595, 1,598–1,601, 1,605–1,611, 1,613, 1,622–1,630, 1,642,
+   1,656–1,658, 1,667, 1,669, 1,674–1,680, 1,721, 1,728, 1,764–1,772
+   and 2,135–2,156 are verified, together with 18 other later ones. The
+   report has 28,364 mapped rows.
+   * [The connection equations](Curvature/Connection/Classes/Uniform.lean)
+     fix their source lists in a universal vacuum frame before the
+     setting is given. See [the notes](docs/strategy.md#source-lists-for-the-connection-equations).
+   * [Quantitative ray charts](Curvature/Optical/RayChart/Result.lean)
+     need the ray test on one branch and on shorter prefixes only.
    * [Short null slabs](Curvature/Optical/ShortNull.lean) keep the embedded
      leaves as data. The half norm on a leaf does not depend on the chart.
      See [the notes](docs/geometry.md#short-null-slabs-and-their-leaves).
@@ -99,8 +107,7 @@ The order inside a group matters more than the schedule number.
      cover 1,510–1,524 except 1,513 and 1,523. See
      [the three structures](docs/geometry.md#phases-on-time-slabs).
    * [Normal products of maximal slabs](Curvature/Geometry/MaximalSlab/NormalProduct.lean)
-     cover 1,526. Entry 1,527 collects the small-data notation. Its
-     callers start at 1,701, so it can wait.
+     cover 1,526.
    * [Boundary optics](Curvature/Optical/BoundaryOptics/Mass.lean)
      proves the four initial identities using interior vacuum. See
      [the geometry notes](docs/geometry.md#rays-and-sections-at-the-time-caps).

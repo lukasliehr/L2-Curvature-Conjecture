@@ -155,7 +155,8 @@ private theorem product_le (F : V [×r]→L[ℝ] ℝ) (G : V [×s]→L[ℝ] ℝ)
     _ = _ := by ring
 
 /-- The product `F ⊗ G` as a continuous bilinear operation. -/
-def tprodL (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] (r s : ℕ) : (V [×r]→L[ℝ] ℝ) →L[ℝ] (V [×s]→L[ℝ] ℝ) →L[ℝ] V [×(r+s)]→L[ℝ] ℝ :=
+def tprodL (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] (r s : ℕ) :
+    (V [×r]→L[ℝ] ℝ) →L[ℝ] (V [×s]→L[ℝ] ℝ) →L[ℝ] V [×(r+s)]→L[ℝ] ℝ :=
   LinearMap.mkContinuous₂ (LinearMap.mk₂ ℝ
     (fun F G => (product F G).mkContinuous (‖F‖*‖G‖) (product_le F G))
     (fun _ _ _ => ContinuousMultilinearMap.ext fun _ => add_mul _ _ _)
@@ -175,7 +176,8 @@ theorem tprod_apply (F : V [×r]→L[ℝ] ℝ) (G : V [×s]→L[ℝ] ℝ) (m : F
 /-! ### Contractions -/
 
 /-- Read slot `i` as a linear variable. -/
-def curry (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] {r : ℕ} (i : Fin (r+1)) : (V [×(r+1)]→L[ℝ] ℝ) →L[ℝ] V →L[ℝ] V [×r]→L[ℝ] ℝ :=
+def curry (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] {r : ℕ} (i : Fin (r+1)) :
+    (V [×(r+1)]→L[ℝ] ℝ) →L[ℝ] V →L[ℝ] V [×r]→L[ℝ] ℝ :=
   (ContinuousMultilinearMap.curryMidEquiv ℝ (fun _ : Fin (r+1) => V) ℝ
     i).toContinuousLinearEquiv.toContinuousLinearMap
 

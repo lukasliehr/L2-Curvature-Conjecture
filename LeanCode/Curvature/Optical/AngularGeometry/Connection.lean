@@ -152,7 +152,8 @@ theorem dot_cov [CompleteSpace V] (hY : P.Smooth Y) {X : V × Θ → V} (hX : P.
   have hG : P.Smooth (fun q => P.Γ q.1) := .lift P.smooth_Γ
   have h := Patch.dot_add ϑ (hY.D.apply hX) (hG.apply₂ hX hY) hq
   change dot ϑ (fun q => P.D Y q (X q) + P.Γ q.1 (X q) (Y q)) q = _
-  rw [h,Patch.dot_along ϑ hY hX hq,Patch.dot_apply₂ ϑ hG hX hY hq,Patch.dot_lift,cov_apply,cov_apply]
+  rw [h,Patch.dot_along ϑ hY hX hq,Patch.dot_apply₂ ϑ hG hX hY hq,Patch.dot_lift,cov_apply,
+    cov_apply]
   simp only [zero_apply,zero_add]
   abel
 

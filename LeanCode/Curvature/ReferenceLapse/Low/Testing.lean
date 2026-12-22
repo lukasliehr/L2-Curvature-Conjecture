@@ -82,8 +82,8 @@ theorem delta_cut (hχ : ContMDiff I ℝ₀ ∞ χ) (hu : ContMDiff I ℝ₀ ∞
     let V : TangentField X M := fun _ => (v : X)
     exact hg.toSmoothMetric.cov_leibniz V ((hG x).mdifferentiableAt (by simp))
       (hχ.mdifferentiable (by simp) x)
-  rw [Green.delta,he,SmoothMetric.divergence,h,map_add,map_smul,LinearMap.trace_smulRight,smul_eq_mul,
-    add_comm]
+  rw [Green.delta,he,SmoothMetric.divergence,h,map_add,map_smul,LinearMap.trace_smulRight,
+    smul_eq_mul,add_comm]
   rfl
 
 variable [MeasurableSpace M] [BorelSpace M] [SecondCountableTopology M] [T2Space M]
@@ -169,7 +169,8 @@ theorem cutoff_error (hg : IsRiemannian I g) (c : Diffeomorph I I M X ∞) {Λ :
     Tendsto (fun m : ℕ => ∫ x, |F x| * hg.differentialNorm (cutoff c (m+1)) x * |G x| ∂ν)
       atTop (𝓝 0) := by
   let A (m : ℕ) : Set M := {x | (m+1:ℝ) ≤ ‖c x‖}
-  have mA (m) : MeasurableSet (A m) := (isClosed_le continuous_const c.continuous.norm).measurableSet
+  have mA (m) : MeasurableSet (A m) :=
+    (isClosed_le continuous_const c.continuous.norm).measurableSet
   have hA : ∀ᵐ x ∂ν, ∀ᶠ m in atTop, x ∉ A m := .of_forall fun x => by
     filter_upwards [eventually_ge_atTop ⌈‖c x‖⌉₊] with m hm hx
     have h₁ : ‖c x‖ ≤ m := (Nat.le_ceil _).trans (Nat.cast_le.mpr hm)
@@ -193,7 +194,8 @@ theorem cutoff_error (hg : IsRiemannian I g) (c : Diffeomorph I I M X ∞) {Λ :
       by_contra hn
       have hn' : 3 * (m+1:ℝ) ≤ ‖c x‖ := not_lt.mp hn
       have he : cutoff c (m+1:ℝ) =ᶠ[𝓝 x] fun _ => 0 := by
-        have ho : IsOpen {q : M | 2 * (m+1:ℝ) < ‖c q‖} := isOpen_lt continuous_const c.continuous.norm
+        have ho : IsOpen {q : M | 2 * (m+1:ℝ) < ‖c q‖} :=
+          isOpen_lt continuous_const c.continuous.norm
         filter_upwards [ho.mem_nhds (show 2 * (m+1:ℝ) < ‖c x‖ by linarith)] with q hq
         exact cutoff_zero c hρ (le_of_lt hq)
       refine hx ?_
@@ -222,7 +224,8 @@ theorem cutoff_error (hg : IsRiemannian I g) (c : Diffeomorph I I M X ∞) {Λ :
       norm_num only at h₃ ⊢
       rw [h₃]
       field_simp
-  have mD (m) : MemLp (D m) 3 ν := ⟨(cD m).aestronglyMeasurable,(bD m).trans_lt ENNReal.ofReal_lt_top⟩
+  have mD (m) : MemLp (D m) 3 ν :=
+    ⟨(cD m).aestronglyMeasurable,(bD m).trans_lt ENNReal.ofReal_lt_top⟩
   have t₃ : (6:ℝ≥0∞)⁻¹ + 3⁻¹ = 2⁻¹ := by
     refine (ENNReal.toReal_eq_toReal_iff' (by finiteness) (by finiteness)).mp ?_
     rw [ENNReal.toReal_add (by finiteness) (by finiteness)]

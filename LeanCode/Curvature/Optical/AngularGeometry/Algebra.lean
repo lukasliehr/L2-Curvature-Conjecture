@@ -241,7 +241,8 @@ theorem dang_tprod (hF : P.ScreenField F) (hH : P.ScreenField H) :
   have h : P.Fibre p θ (fun θ => tprod (F p θ) (H p θ)) (fun q => tprod
       (tensorIn (preferred p) (chartAt G θ) F q) (tensorIn (preferred p) (chartAt G θ) H q)) :=
     ⟨((hF.chart (preferred_atlas p) (chart_mem_maximalAtlas θ)).tprod
-      (hH.chart (preferred_atlas p) (chart_mem_maximalAtlas θ))).smooth,fun θ' hθ' => by rw [h₁.value θ' hθ',h₂.value θ' hθ']⟩
+      (hH.chart (preferred_atlas p) (chart_mem_maximalAtlas θ))).smooth,
+        fun θ' hθ' => by rw [h₁.value θ' hθ',h₂.value θ' hθ']⟩
   rw [h.dang ϑ hp hθ,h₁.dang ϑ hp hθ,h₂.dang ϑ hp hθ,h₁.value θ (preferred_angle hθ),
     h₂.value θ (preferred_angle hθ)]
   exact LocalOptics.dang_tprod (Θ := G) ϑ (hF.chart (preferred_atlas p) (chart_mem_maximalAtlas θ))
@@ -324,11 +325,13 @@ theorem dang_chi_sq : P.dang₂ p (fun θ => D.mul p (P.jet p θ).chi (P.jet p �
       (fun q => (P.optical p θ).mul q ((P.optical p θ).jet q).chi
         ((P.optical p θ).jet q).chi) := by
     have h₁ : P.Fibre p θ (fun θ => (P.jet p θ).chi) _ := Fibre.of_jet hp LocalOptics.smooth_chi
-    refine ⟨(LocalOptics.screen_mul LocalOptics.screen_chi LocalOptics.screen_chi).smooth_two,fun θ' hθ' => ?_⟩
+    refine ⟨(LocalOptics.screen_mul LocalOptics.screen_chi LocalOptics.screen_chi).smooth_two,
+      fun θ' hθ' => ?_⟩
     rw [h₁.value θ' hθ',NormalSlab.mul,metric_at (P := P) hp hθ]
     rfl
   rw [h.dang₂ ϑ hp hθ,dchi_at ϑ hp hθ,mul_at (P := P) hp hθ,mul_at (P := P) hp hθ,jet_at hp hθ]
-  exact LocalOptics.dang_mul (Θ := G) ϑ LocalOptics.screen_chi LocalOptics.screen_chi (mem_point hp hθ)
+  exact LocalOptics.dang_mul (Θ := G) ϑ LocalOptics.screen_chi LocalOptics.screen_chi
+    (mem_point hp hθ)
 
 end Products
 

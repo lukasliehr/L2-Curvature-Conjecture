@@ -77,7 +77,8 @@ theorem covT_slot (hF : P.Screen F) (hq : q ∈ P.R) {Z : V × Θ → V} (hZ : P
     · simpa [Y,hj] using Patch.Smooth.const (P := P.toPatch) (m j)
   have h := LocalMetric.eval_rule (P := P.toLocalMetric) hF.smooth hY hq X
   have he : P.toLocalMetric.D (fun q => F q (fun j => Y j q)) q = 0 := by
-    rw [LocalMetric.D,Patch.D_congr (f' := fun _ => (0:ℝ)) (fun w hw => hF.zero hw m i (h0 w hw)) hq,
+    rw [LocalMetric.D,
+      Patch.D_congr (f' := fun _ => (0:ℝ)) (fun w hw => hF.zero hw m i (h0 w hw)) hq,
       Patch.D_const]
   rw [he,zero_apply,Finset.sum_eq_single i] at h
   · have hu : update (fun j => Y j q) i (P.cov (Y i) q X) = update m i (P.cov Z q X) := by
@@ -133,7 +134,8 @@ private theorem covT_dot (hF : P.Screen F) (hq : q ∈ P.R) (X : V) {m : Fin r �
   have hsub : P.toLocalMetric.covT G q X m =
       P.toLocalMetric.covT (P.dang ϑ F) q X m - P.toLocalMetric.covT (dot ϑ F) q X m := by
     simp only [LocalMetric.covT_apply]
-    rw [show P.toLocalMetric.D G q = P.toLocalMetric.D (P.dang ϑ F) q - P.toLocalMetric.D (dot ϑ F) q
+    rw [show P.toLocalMetric.D G q =
+        P.toLocalMetric.D (P.dang ϑ F) q - P.toLocalMetric.D (dot ϑ F) q
       from Patch.D_sub hd (hF.smooth.dot ϑ) hq]
     change _ - ∑ i, (P.dang ϑ F q _ - dot ϑ F q _) = _
     rw [Finset.sum_sub_distrib]
@@ -220,7 +222,8 @@ theorem commutator_vector {Y : V × Θ → V} (hY : P.Smooth Y) (hs : ∀ q ∈ 
     have h0 : P.toLocalMetric.D (fun q => P.g q.1 (Y q) (P.N q)) q = 0 := by
       rw [LocalMetric.D,Patch.D_congr (f' := fun _ => (0:ℝ)) hYN hq,Patch.D_const]
     have hT : P.g q.1 (Y q) (P.T q.1) = 0 := by rw [← hs q hq]; exact hL.pair_T (Y q)
-    rw [h0,zero_apply,show P.toLocalMetric.cov P.N q (P.L q) = _ from row_normal hq,map_sub,map_smul,
+    rw [h0,zero_apply,show P.toLocalMetric.cov P.N q (P.L q) = _ from row_normal hq,map_sub,
+      map_smul,
       hT,smul_zero,sub_zero,P.symm _ hq.1 (Y q),
       show P.g q.1 (P.sharp q (P.jet q).U) (Y q) = _ from hL.sharp_pair _ _] at h
     change P.g q.1 (P.toLocalMetric.cov Y q (P.L q)) (P.N q) = _

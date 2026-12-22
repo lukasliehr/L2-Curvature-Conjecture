@@ -58,7 +58,8 @@ include ht
 /-- The derivative of the ray in the angle is orthogonal to the momentum, in a chart. -/
 theorem angular_integral (v : ChartPlane) :
     ⟪R.P (t,y,w),spatialDeriv (fun z : ℝ × Model =>
-      R.F (z.1,z.2.1,(chartAt ChartPlane w).symm z.2.2)) (t,y,chartAt ChartPlane w w) (0,v)⟫ = 0 := by
+      R.F (z.1,z.2.1,(chartAt ChartPlane w).symm z.2.2))
+        (t,y,chartAt ChartPlane w w) (0,v)⟫ = 0 := by
   let ξ := chartAt ChartPlane w
   have hs : ξ.symm (ξ w) = w := ξ.left_inv (mem_chart_source _ _)
   have h := D.label_integral σ (X := fun z : ℝ × Model => R.F (z.1,z.2.1,ξ.symm z.2.2))
@@ -146,7 +147,8 @@ theorem angular_transport :
   rw [angularD_family hu.smooth w ht,NormalizedPhase.angularD_chart (chart_mem_maximalAtlas w)
     (mem_chart_source _ _) (f := fun ν => signed D.a σ (y,ν)) hc.differentiableAt v]
   let q := NormalizedPhase.chartVelocity ξ w v.val
-  have hq : (spatialDeriv X (t,y,ξ w) (0,q),q) = (spatialDeriv X (t,y,ξ w) (0,q),0) + ((0:Space),q) := by
+  have hq : (spatialDeriv X (t,y,ξ w) (0,q),q) =
+      (spatialDeriv X (t,y,ξ w) (0,q),0) + ((0:Space),q) := by
     simp
   refine Eq.trans ?_ (DFunLike.congr_fun hc.fderiv q).symm
   change spatialDeriv a (t,R.F (t,y,w),ξ w) (0,q) =

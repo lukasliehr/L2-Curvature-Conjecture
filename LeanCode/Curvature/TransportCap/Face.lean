@@ -104,6 +104,7 @@ omit [MeasurableSpace E] [BorelSpace E] in
 theorem rise_measurable (h : Regular D v) : Measurable (Function.uncurry (rise D v)) :=
   (((lapse_measurable h).comp (measurable_fst.fst.prodMk measurable_snd)).inv).ennreal_ofReal
 
+omit [MeasurableSpace E] [BorelSpace E] in
 theorem area_density (h : Regular D v) (t s : ℝ) :
     area D v t s = (weightedArea D v t s).withDensity (rise D v (t,s)) := by
   by_cases ht : t ∈ J.carrier

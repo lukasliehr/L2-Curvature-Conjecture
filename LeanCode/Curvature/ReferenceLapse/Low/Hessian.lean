@@ -118,7 +118,8 @@ theorem cut_energy [T2Space M] (hk : Tensor.RegularOn b₀ ∞ k univ) (hn : Con
   have hc : Continuous χ := hχ.continuous
   have cz : Continuous zz := continuous_z hg hn
   have cP := continuous_P hg hn
-  have cχ : Continuous (hg.differentialNorm χ) := hg.continuous_differentialNorm (hχ.of_le (by simp))
+  have cχ : Continuous (hg.differentialNorm χ) :=
+    hg.continuous_differentialNorm (hχ.of_le (by simp))
   obtain ⟨i₁,i₂,e₁⟩ := test_square hg H.smooth hχ hs fun x => (hr x).1
   have j₁ : Integrable (fun x => (χ x * P hg n x) ^ 2) ν :=
     ((hc.mul cP).pow 2).integrable_of_hasCompactSupport
@@ -127,8 +128,9 @@ theorem cut_energy [T2Space M] (hk : Tensor.RegularOn b₀ ∞ k univ) (hn : Con
     ((continuous_R hg).mul ((hc.mul cz).pow 2)).integrable_of_hasCompactSupport
       (compact_of_zero hs fun x hx => by simp [hx])
   have j₃ : Integrable (fun x => (χ x * zz x * K hg k x) * dK hg k x) ν :=
-    (((hc.mul cz).mul (continuous_K hg hk)).mul (continuous_dK hg hk)).integrable_of_hasCompactSupport
-      (compact_of_zero hs fun x hx => by simp [hx])
+    (((hc.mul cz).mul (continuous_K hg hk)).mul
+      (continuous_dK hg hk)).integrable_of_hasCompactSupport
+        (compact_of_zero hs fun x hx => by simp [hx])
   have j₄ : Integrable (fun x => (hg.differentialNorm χ x * zz x) * (χ x * P hg n x)) ν :=
     ((cχ.mul cz).mul (hc.mul cP)).integrable_of_hasCompactSupport
       (compact_of_zero hs fun x hx => by simp [hx])
@@ -188,7 +190,8 @@ theorem cut_hessian (hk : Tensor.RegularOn b₀ ∞ k univ) (hn : ContMDiff I �
   have cP := continuous_P hg hn
   have cK := continuous_K hg hk
   have cD := continuous_dK hg hk
-  have cχ : Continuous (hg.differentialNorm χ) := hg.continuous_differentialNorm (hχ.of_le (by simp))
+  have cχ : Continuous (hg.differentialNorm χ) :=
+    hg.continuous_differentialNorm (hχ.of_le (by simp))
   have nz (x : M) : 0 ≤ zz x := hg.differentialNorm_nonneg n x
   have nP (x : M) : 0 ≤ P hg n x := Real.sqrt_nonneg _
   have nK (x : M) : 0 ≤ K hg k x := Real.sqrt_nonneg _

@@ -149,7 +149,8 @@ theorem reference_cut {r s M : ℝ} (hrs : r < s) (hJ : Icc r s ⊆ I) (hM : m �
         (label (leafDiffeo a) a) ∧
       ∀ t (ht : t ∈ Icc r s) x, label (leafDiffeo a) a (t,⟨(a,x),rfl⟩) = (⟨t,ht⟩,x) := by
   intro K a
-  refine ⟨⟨rfl,?_,P.cut_product (K := K) hJ (leafDiffeo a) a,fun p => ?_,P.cut_vacuum (K := K) hJ hR,
+  refine ⟨⟨rfl,?_,P.cut_product (K := K) hJ (leafDiffeo a) a,fun p => ?_,
+    P.cut_vacuum (K := K) hJ hR,
     fun t => (P.cut_level (K := K) hJ t).1,fun t => (P.cut_level (K := K) hJ t).2 _
       (P.slice_complete (hJ t.property) hM (hg t.val t.property)),
     fun p => (P.cut_lapse (K := K) hJ p).trans_le (hn _ p.1.property _),

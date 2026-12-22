@@ -60,7 +60,8 @@ def partialDeriv (i : Fin m) (F : X → ℝ) (x : X) : ℝ := fderiv ℝ F x (Eu
 
 theorem component_regular [IsManifold 𝓘(ℝ,X) ∞ M] {χ : OpenPartialHomeomorph M X}
     (hχ : χ ∈ maximalAtlas 𝓘(ℝ,X) ∞ M) {f : M → ℝ}
-    (hf : ContMDiffOn 𝓘(ℝ,X) 𝓘(ℝ,ℝ) 2 f χ.source) {x : X} (hx : x ∈ χ.target) : ContDiffAt ℝ 2 (component χ f) x := by
+    (hf : ContMDiffOn 𝓘(ℝ,X) 𝓘(ℝ,ℝ) 2 f χ.source) {x : X} (hx : x ∈ χ.target) :
+    ContDiffAt ℝ 2 (component χ f) x := by
   refine extension_regular χ.open_target (contMDiffOn_iff_contDiffOn.mp ?_) hx
   exact hf.comp ((contMDiffOn_symm_of_mem_maximalAtlas hχ).of_le (by norm_cast))
     χ.mapsTo_symm

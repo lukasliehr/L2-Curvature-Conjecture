@@ -107,7 +107,8 @@ theorem orientation : b.orientation = o := ScreenAlgebra.orientation h.frame h.p
 theorem outgoing_eq : outgoing b = P.L q := by rw [outgoing,h.time,h.normal,N]; abel
 theorem incoming_eq : incoming b = P.B q := by rw [incoming,h.time,h.normal]; rfl
 
-theorem pair (i j : Slot) : P.g q.1 (b i) (b j) = if i = j then (if i = 0 then -1 else 1) else 0 := by
+theorem pair (i j : Slot) :
+    P.g q.1 (b i) (b j) = if i = j then (if i = 0 then -1 else 1) else 0 := by
   have hf := h.frame i j
   rwa [h.flat] at hf
 

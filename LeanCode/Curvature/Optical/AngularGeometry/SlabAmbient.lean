@@ -117,11 +117,13 @@ omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ,E) ∞ M
 /-- The box chart at a point of the open product, with its neighborhood in the slab. -/
 private theorem box_point (q : times J × M) :
     q ∈ (box q.1 (preferred (E := E) (slabPoint q))).source ∧
-      region J (preferred (E := E) (slabPoint q)) ∈ 𝓝 (coords (preferred (E := E) (slabPoint q)) (slabPoint q)) := by
+      region J (preferred (E := E) (slabPoint q)) ∈
+        𝓝 (coords (preferred (E := E) (slabPoint q)) (slabPoint q)) := by
   refine ⟨?_,?_⟩
   · rw [box_source]
     exact ⟨mem_univ _,preferred_source (slabPoint q)⟩
-  · refine Filter.inter_mem ?_ ((isOpen_univ.prod (preferred (E := E) (slabPoint q)).open_target).mem_nhds
+  · refine Filter.inter_mem ?_
+      ((isOpen_univ.prod (preferred (E := E) (slabPoint q)).open_target).mem_nhds
       ⟨mem_univ _,(preferred (E := E) (slabPoint q)).map_source (preferred_source (slabPoint q))⟩)
     rw [mem_nhds_prod_iff]
     exact ⟨J.carrier,mem_interior_iff_mem_nhds.mp (slabPoint_interior q),univ,univ_mem,
@@ -133,7 +135,8 @@ omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ,E) ∞ M
   [NormedSpace ℝ F] in
 private theorem box_function (f : ℝ × M → F) (q : times J × M) :
     (fun q : times J × M => f (slabPoint q)) =ᶠ[𝓝 q]
-      coord (preferred (E := E) (slabPoint q)) f ∘ (box q.1 (preferred (E := E) (slabPoint q))) := by
+      coord (preferred (E := E) (slabPoint q)) f ∘
+        (box q.1 (preferred (E := E) (slabPoint q))) := by
   filter_upwards [(box q.1 (preferred (E := E) (slabPoint q))).open_source.eventually_mem
     (box_point q).1] with r hr
   rw [box_source] at hr
@@ -163,7 +166,8 @@ theorem open_diff {f : ℝ × M → ℝ} (hf : SmoothFunction J E f) (q : times 
     (box_deriv q.1 hχ hq X).trans (frame_preferred (slabPoint q) X)
   have he : fderivWithin ℝ (coord (preferred (slabPoint q)) f) (side J.carrier E)
       (coords (preferred (slabPoint q)) (slabPoint q)) =
-        fderiv ℝ (coord (preferred (slabPoint q)) f) (coords (preferred (slabPoint q)) (slabPoint q)) :=
+        fderiv ℝ (coord (preferred (slabPoint q)) f)
+          (coords (preferred (slabPoint q)) (slabPoint q)) :=
     fderivWithin_of_mem_nhds (mem_of_superset hr inter_subset_left)
   exact h.trans ((congrArg (fderiv ℝ (coord (preferred (slabPoint q)) f)
     (coords (preferred (slabPoint q)) (slabPoint q))) hd).trans (DFunLike.congr_fun he.symm X))

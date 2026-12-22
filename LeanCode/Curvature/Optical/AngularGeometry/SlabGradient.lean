@@ -94,7 +94,8 @@ theorem grad_chart (hχ : χ ∈ maximalAtlas 𝓢 ∞ M) (hp : p.1 ∈ J.carrie
       (coords χ p)).comp (.inr ℝ ℝ E)) (χ p.2) := slice_deriv (z := coords χ p) hp hf
   have hd : MDifferentiableAt 𝓢 𝓘(ℝ,ℝ) u p.2 := by
     refine (hs.differentiableAt.mdifferentiableAt.comp p.2
-      ((contMDiffAt_of_mem_maximalAtlas hχ hx).mdifferentiableAt (by simp))).congr_of_eventuallyEq ?_
+      ((contMDiffAt_of_mem_maximalAtlas hχ hx).mdifferentiableAt
+        (by simp))).congr_of_eventuallyEq ?_
     filter_upwards [χ.open_source.mem_nhds hx] with y hy
     simp only [Function.comp_apply,χ.left_inv hy]
   have H := (D.riemannian p.1 hp).toSmoothMetric.scalarGradient_coords hχ hx hd

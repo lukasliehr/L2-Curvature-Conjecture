@@ -126,7 +126,8 @@ variable [IsManifold 𝓘(ℝ,E) ∞ M] (D : NormalSlab J E M) {χ : OpenPartial
     {p : ℝ × M} {Ξ : Set Θ}
 
 omit [IsManifold 𝓘(ℝ,E) ∞ M] in
-theorem chart_Rop [IsManifold 𝓘(ℝ,E) ∞ M] (hχ : χ ∈ maximalAtlas 𝓘(ℝ,E) ∞ M) (hΞ : IsOpen Ξ) (z : ℝ × E) :
+theorem chart_Rop [IsManifold 𝓘(ℝ,E) ∞ M] (hχ : χ ∈ maximalAtlas 𝓘(ℝ,E) ∞ M) (hΞ : IsOpen Ξ)
+    (z : ℝ × E) :
     (D.chart hχ hΞ).Rop z = D.RopIn χ z := rfl
 
 /-- The curvature operator in any product chart. -/

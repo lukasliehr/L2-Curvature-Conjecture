@@ -107,7 +107,8 @@ theorem Γ_eq [CompleteSpace V] (hz : z ∈ P.S ∩ W) (hs : s ∈ P.Ξ) (X Y : 
   have hr := LocalMetric.lower_eq (P := Q) hqt (A z X) (A z Y) (A z Z)
   have hm := h.metric z hz (P.Γ z X Y) Z
   have hs' := Q.symm _ (h.maps hz)
-  change Q.g (φ z) (A z (P.Γ z X Y)) (A z Z) = Q.g (φ z) (Q.Γ (φ z) (A z X) (A z Y) + A₂ X Y) (A z Z)
+  change Q.g (φ z) (A z (P.Γ z X Y)) (A z Z) =
+    Q.g (φ z) (Q.Γ (φ z) (A z X) (A z Y) + A₂ X Y) (A z Z)
   rw [map_add,add_apply]
   change P.g z (P.Γ z X Y) Z = Q.g (φ z) (A z (P.Γ z X Y)) (A z Z) at hm
   change P.g z (P.Γ z X Y) Z = _ at hl

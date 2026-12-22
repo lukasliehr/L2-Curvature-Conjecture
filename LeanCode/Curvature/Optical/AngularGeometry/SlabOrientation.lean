@@ -49,7 +49,8 @@ def Oriented.ofAtlas (D : NormalSlab J E M) (b : Basis (Fin 3) ℝ E) (a : Posit
   local_positive p _ := by
     obtain ⟨χ,hχ,hx⟩ := a.cover p.2
     refine ⟨χ,a.smooth _ hχ,hx,?_⟩
-    filter_upwards [mem_nhdsWithin_of_mem_nhds ((χ.open_source.preimage continuous_snd).mem_nhds hx)]
+    filter_upwards [mem_nhdsWithin_of_mem_nhds
+      ((χ.open_source.preimage continuous_snd).mem_nhds hx)]
       with q hq
     exact ⟨hq,timeFirst_orientation _ _ (spatial_orientation b a hχ hq)⟩
 

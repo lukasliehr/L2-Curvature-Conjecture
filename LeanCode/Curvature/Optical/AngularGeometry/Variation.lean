@@ -242,7 +242,8 @@ theorem dang_mul (hA : P.Screen (fun q => two (A q))) (hC : P.Screen (fun q => t
   ext X Y
   have hX := hA.smooth_two.at (P.proj q X)
   have hY : P.proj q (P.proj q Y) = P.proj q Y := proj_proj hq Y
-  have hr : dot ϑ (fun q' => P.sharp q' (A q' (P.proj q X))) q = P.sharp q (dot ϑ A q (P.proj q X)) := by
+  have hr : dot ϑ (fun q' => P.sharp q' (A q' (P.proj q X))) q =
+      P.sharp q (dot ϑ A q (P.proj q X)) := by
     rw [← Patch.dot_at ϑ hA.smooth_two hq]
     exact Patch.dot_fiber ϑ (fun z => (P.g z).inverse) hX hq
   have h := Patch.dot_apply₂ ϑ hC.smooth_two

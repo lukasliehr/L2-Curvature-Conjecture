@@ -735,10 +735,14 @@ import Curvature.Optical.Acceleration
 import Curvature.Optical.Acceleration.Comparison
 import Curvature.Optical.Acceleration.Raw
 import Curvature.Optical.Bootstrap.Defect
+import Curvature.Optical.Bootstrap.Degenerate
 import Curvature.Optical.Bootstrap.Energy
 import Curvature.Optical.Bootstrap.Face
+import Curvature.Optical.Bootstrap.Fourier
 import Curvature.Optical.Bootstrap.Frame
 import Curvature.Optical.Bootstrap.Frame.Constant
+import Curvature.Optical.Bootstrap.GraphSource.Bulk
+import Curvature.Optical.Bootstrap.GraphSource.Four
 import Curvature.Optical.Bootstrap.Integrated
 import Curvature.Optical.Bootstrap.Low
 import Curvature.Optical.Bootstrap.Low.Linear

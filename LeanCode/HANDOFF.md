@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 8,343 modules and 137,434
-indexed declarations. The ledger records 1,414 of 2,533 complete
-labels (55.82%), no partial and 1,119 open. This checkpoint used
+The integrated Worldstream build covers 8,354 modules and 137,559
+indexed declarations. The ledger records 1,416 of 2,533 complete
+labels (55.90%), one partial and 1,116 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,13 +27,26 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,412 and 1,414–1,415. The report has
-   24,265 mapped rows.
-   * Resume [entry 1,413](../part12.tex#L3935-L3988). Use the
-     [planar Fourier norms](Curvature/Optical/Planar/Bands/Fourier.lean),
-     real projection reconstruction and the countable triangle
-     inequality. Treat the specified singleton slice separately from
-     the essential time supremum. Next is [1,416](../part11.tex#L8186-L8232).
+2. Verified entries are 1–1,416. The report has 24,310 mapped rows.
+   * Resume [entry 1,417](../part11.tex#L8570-L8670). The [incoming
+     trace](Curvature/Optical/Bootstrap/GraphSource/Trace.lean), [continuous
+     paths](Curvature/Optical/Bootstrap/GraphSource/Continuous.lean),
+     [bulk bounds](Curvature/Optical/Bootstrap/GraphSource/Bulk.lean)
+     and [fourth norms](Curvature/Optical/Bootstrap/GraphSource/Four.lean)
+     cover the two L² inputs, the negative half order bound at every
+     time and the K bound. Use the [weighted Codazzi identity](Curvature/Optical/Hodge/Codazzi/Weighted.lean)
+     and the beta row of [the cut formulas](Curvature/Optical/CutTrace/Rows.lean)
+     to identify the torsion source. Prove its continuity and bulk
+     estimate. Transfer the signed Bianchi formula to the positive
+     frame, including both caps, and prove the L^(4/3) remainder
+     estimates. Keep the pointwise-in-time input suprema out of the
+     constants. Entry 1,418 needs the full result.
+   * [Slab and singleton Fourier bounds](Curvature/Optical/Bootstrap/Fourier.lean)
+     complete 1,413. [Degenerate prefixes](Curvature/Optical/Bootstrap/Degenerate.lean)
+     use all levels of one branch for the incoming derivative in
+     1,416. The [updated proof](../part11.tex#L8214-L8232) passed
+     `make`, `make check` and `make verify`. Its caller at line 8346
+     uses the same constant. The schedule and part map are unchanged.
    * [The component energy space](Curvature/Optical/Massive/EnergySpace.lean)
      gives the weak-gradient equivalence under just the slice
      bounds. The [fixed-space inverse](Curvature/Optical/Massive/FaceTraces.lean)

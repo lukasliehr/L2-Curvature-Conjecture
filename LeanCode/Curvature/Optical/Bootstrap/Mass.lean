@@ -60,7 +60,6 @@ theorem weighted_pair (hz : z ∈ U) :
   rw [shearPair,weightedGradient,dif_pos hz,(f).screen.pair_sum (A.setting.point_domain hz.1) he]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   refine congrArg₂ (· * ·) ?_ rfl
-  simp only [Basis.map_apply]
   exact (A.setting.h_open hz.1 (A.setting.e z.1 z.2 i) (A.setting.e z.1 z.2 j)).symm
 
 /-- All remaining contractions are intrinsic screen pairings at the

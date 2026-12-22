@@ -109,3 +109,21 @@ bulk operator and the corrected inverse may use different comparison
 constants. [Agreement on the fixed domain](../Curvature/Optical/Massive/Correction/Resolution.lean)
 permits these two choices. Only the mixed error needs an input
 Fourier sum bound.
+
+## Degenerate prefixes and the incoming list
+
+At zero duration the cap heat norms are literal spatial norms and
+the ray norms vanish. On a positive interval at size zero, promote
+the allowed energy bound to one for frame selection. This retains
+the branch, direction, level and initial frame. Vanishing of the
+expansion holds on every level, so slice surjectivity makes the
+ambient expansion identically zero. Its derivative within the
+closed cylinder vanishes, including in the incoming direction used
+to define the mass.
+
+For the incoming list, the [path argument](../Curvature/Optical/Bootstrap/GraphSource/Paths.lean)
+uses dominated convergence on a fixed L² vector and the uniform
+multiplier bound on the varying difference. The [trace proof](../Curvature/Optical/Bootstrap/GraphSource/Trace.lean)
+inserts both incoming covector components in the first complex
+block. The [bulk calculation](../Curvature/Optical/Bootstrap/GraphSource/Bulk.lean)
+removes the lapse and area weights before reading the frame lengths.

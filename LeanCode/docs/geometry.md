@@ -419,7 +419,8 @@ so no derivative of the lapse appears. All norms are extended.
 
 ## Phases on time slabs
 
-There are three phase structures with two signs.
+There are three phase structures with two signs, and the positive one
+has a local and a global version.
 
 * `Dispersive.PhaseFamily` follows [Definition 101.3](../../part15.tex#L2726-L2821)
   on a time slab with arbitrary leaves. Here $Tu<0$ and $b=-(Tu)^{-1}$.
@@ -429,10 +430,43 @@ There are three phase structures with two signs.
   on a prefix](../Curvature/Optical/NormalizedPhase/PrefixFlow.lean) and
   the [slice diffeomorphisms](../Curvature/Optical/NormalizedPhase/SliceTransport.lean)
   include the closed and the half-open time interval.
-* `Optical.AngularGeometry.LocalOptics` has $Tu=|\nabla u|>0$ in one
-  chart of a slab. Its derivatives are taken within the slab.
+* `Optical.AngularGeometry.PositivePhase` has $Tu=|\nabla u|>0$ and
+  angles in an open set of a manifold. Its [base](../Curvature/Optical/AngularGeometry/Slab.lean)
+  `NormalSlab` carries only the lapse and the slice metrics on $J\times\Sigma$.
+  Vacuum and maximality are separate predicates, since few identities
+  need them. `LocalOptics` is the same object in one chart.
+
+Smoothness on the slab is the existence of a local extension at each
+included endpoint. All derivatives are taken within the slab, so every
+identity also holds on the two caps. `PhaseSlab.OpticalSlab` is the case
+$J=[0,S]$ with angles on the sphere. Its section areas and faces are
+measures on the whole slab that vanish off the section, which makes
+Tonelli and the [coarea formulas](../Curvature/Optical/PhaseSlab/Faces.lean)
+available without a choice of charts.
 
 A fixed point carries one tangent space for all angles. Hence angular
 derivatives of $N$ need no connection, and `angularD` is an ordinary
 derivative on the tangent plane of the sphere. Only the sign of the
 phase changes between the first two structures and the third.
+
+## Short null slabs and their leaves
+
+[Definition 96.1](../../part14.tex#L3780-L3981) speaks of the leaves of
+a null slab. `ShortNull.Leaf` keeps the embedded realization of a leaf
+as data, together with its induced metric. Two realizations of the same
+leaf are related by an isometry, and `ShortNull.Leaf.exists_isometry`
+proves this. The [half norm on a surface](../Curvature/Optical/ShortNull/Surface/Space.lean)
+is the range norm of the closed form for the fourth root of the
+Laplacian in a global chart. It is infinite off the range, and
+`SurfaceChart.half_eq` shows that it does not depend on the chart.
+
+## The lapse equation and its time derivative
+
+[Lemma 104.11](../../part16.tex#L537-L610) is stated for a vacuum maximal `NormalSlab`,
+with the closed time faces. The identities in [`NormalFoliation`](../Curvature/ReferenceLapse/NormalEquation/Block.lean)
+hold on open sets of ℝ × X. A slab only has local smooth extensions, so
+[`extension_at`](../Curvature/ReferenceLapse/NormalEquation/Extension.lean)
+gives an open block with a subset on which the slab data agree, vacuum
+and maximality hold, and derivatives within the subset are unique. The
+equations are first differentiated on this subset. The result is a
+statement about the slices and no longer mentions the extension.

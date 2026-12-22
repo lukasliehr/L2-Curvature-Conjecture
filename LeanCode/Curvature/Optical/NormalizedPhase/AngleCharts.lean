@@ -56,7 +56,8 @@ theorem angularD_chart {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f
       congrArg f (ξ.left_inv hν).symm
   have hm : MDifferentiableAt (𝓡 2) 𝓘(ℝ,F) f θ :=
     (hf.mdifferentiableAt.comp θ
-      ((contMDiffAt_of_mem_maximalAtlas hξ hθ).mdifferentiableAt (by simp))).congr_of_eventuallyEq he
+      ((contMDiffAt_of_mem_maximalAtlas hξ hθ).mdifferentiableAt
+        (by simp))).congr_of_eventuallyEq he
   refine angularD_of_line hm ?_
   have hc : HasDerivAt (fun s : ℝ => θ.val + s • v.val) v.val 0 := by
     simpa using ((hasDerivAt_id' (0:ℝ)).smul_const v.val).const_add θ.val
@@ -129,7 +130,8 @@ theorem substitute {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     ⟨univ,_,isOpen_univ,mem_univ _,(contDiff_snd.comp contDiff_snd).contDiffOn,.rfl⟩
   have h3 := germ_pair h1 hv
   have h4 : Germ I (fun z : ℝ × Z × ChartPlane => k (z.1,z.2.1,ξ.symm z.2.2))
-      ((t,x,ξ θ).1,(fun z : ℝ × X × ChartPlane => (g (z.1,z.2.1,ξ.symm z.2.2),z.2.2)) (t,x,ξ θ)) := by
+      ((t,x,ξ θ).1,(fun z : ℝ × X × ChartPlane =>
+        (g (z.1,z.2.1,ξ.symm z.2.2),z.2.2)) (t,x,ξ θ)) := by
     dsimp only
     rwa [ξ.left_inv hs]
   exact Slab.Germ.substitute (f := fun z : ℝ × Z × ChartPlane => k (z.1,z.2.1,ξ.symm z.2.2))

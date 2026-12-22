@@ -49,7 +49,8 @@ theorem decode_aestronglyMeasurable {f : X → scalar.ModelC} (hf : AEStronglyMe
   exact encode_measurable.aestronglyMeasurable.inner hf
 
 theorem encode_memLp {f : X → ℂ} (hf : MemLp f 2 μ) : MemLp (fun x => encode x (f x)) 2 μ :=
-  hf.congr_norm (encode_aestronglyMeasurable hf.1) (.of_forall fun x => ((encode x).norm_map _).symm)
+  hf.congr_norm (encode_aestronglyMeasurable hf.1)
+    (.of_forall fun x => ((encode x).norm_map _).symm)
 
 theorem decode_memLp {f : X → scalar.ModelC} (hf : MemLp f 2 μ) :
     MemLp (fun x => (encode x).symm (f x)) 2 μ :=
@@ -86,7 +87,8 @@ def encodeL2 (μ : Measure X) : Lp ℂ 2 μ ≃ₗᵢ[ℂ] Lp scalar.ModelC 2 μ
   norm_map' f := by
     change ‖(encode_memLp (Lp.memLp f)).toLp‖ = ‖f‖
     rw [Lp.norm_toLp,Lp.norm_def]
-    exact congrArg ENNReal.toReal (eLpNorm_congr_norm_ae (.of_forall fun x => (encode x).norm_map _))
+    exact congrArg ENNReal.toReal
+      (eLpNorm_congr_norm_ae (.of_forall fun x => (encode x).norm_map _))
 
 theorem encodeL2_ae (f : Lp ℂ 2 μ) : ⇑(encodeL2 μ f) =ᵐ[μ] fun x => encode x (f x) :=
   (encode_memLp (Lp.memLp f)).coeFn_toLp

@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 8,765 modules and 147,104
-indexed declarations. The ledger records 1,518 of 2,533 complete
-labels (59.93%), none partial and 1,015 open. This checkpoint used
+The integrated Worldstream build covers 8,953 modules and 151,843
+indexed declarations. The ledger records 1,600 of 2,533 complete
+labels (63.17%), none partial and 933 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,24 +27,28 @@ show about 1.6× faster scratch elaboration turnaround and 2.0× faster
 cached builds with a warm connection. Measure progress per allowance
 separately using the verified count and the active account's weekly meter.
 
-Start with [entry 1,500](../part14.tex#L3780-L3981), the setting for short
-null estimates. The [half norm on a plane](Curvature/Optical/ShortNull/Half/Form.lean)
-is a closed form on L² of the area. Its range norm is infinite off the
-range. Chart independence, the ambient, surface and slab data and the
-leaf spaces remain. Three other groups have checked modules that are
-not yet recorded in the ledger.
+Work on several groups at once. Files of unfinished entries in the
+directories below are part of the root build and contain no placeholders.
+The order inside a group matters more than the schedule number.
 
-1. Entries 1,529–1,542 on [angular geometry](Curvature/Optical/AngularGeometry/Local.lean)
-   are proved in one chart, with the caps included, for 1,534–1,536,
-   1,538 and 1,539. The slab structure for the manifold statements is
-   being split into a base without a phase and the phase itself. Reuse
-   that base for 1,552, 1,556–1,558 and 1,585.
-2. Entry 1,548 needs the gradient, divergence and divergence theorem on
-   the sphere. The [chord segments](Curvature/AngularCutoff/Arcs/Segment.lean)
-   are done. Entries 1,543–1,547, 1,555, 1,582, 1,583, 1,586, 1,591–1,595
-   and 1,598–1,600 belong to the same group.
-3. Entries 1,525 and 1,513 continue the [normalized phases](Curvature/Optical/NormalizedPhase/Basic.lean).
-   Entry 1,523 also needs 1,500.
+1. The lapse chain 1,623–1,630, then 1,632–1,641, is the longest open
+   chain to both main theorems. The [energy and gradient bounds](Curvature/ReferenceLapse/Low/Gradient.lean)
+   for 1,508 and [the tested identity](Curvature/ReferenceLapse/Low/Testing.lean)
+   for 1,623 are done. Entries 1,506 and 1,509 on the leaves of a slab
+   feed 1,627 and 1,629.
+2. [Buffer slabs](Curvature/Optical/Buffer/Basic.lean) have all bounds of
+   1,556. The face measure in transported charts and the slice connection
+   along curves remain. Then 1,553, 1,554, 1,557, 1,558 and 1,560–1,579.
+3. [Transport caps](Curvature/TransportCap/Estimates.lean) have the four
+   estimates of 1,667 for an abstract family of faces. The frame components
+   and the slab structure of 1,658 remain. Then 1,659 and 1,668–1,671.
+4. Entry 1,680 continues the [ray charts](Curvature/Optical/RayVariation/Charts.lean).
+   Then the initial cap 1,612 and 1,614–1,621.
+5. The [frame algebra](Curvature/Connection/Equations/Frame.lean) for the
+   connection equations covers any adapted frame. Entries 1,764–1,770
+   and 2,135–2,156 are proved there and evaluated at points.
+6. Entry 1,530, the shear bounds 1,549 and 1,550, and the massive shear
+   chain 1,644–1,653 use the [slabs with a positive phase](Curvature/Optical/AngularGeometry/Phase.lean).
 
 ## Resume in schedule order
 
@@ -57,9 +61,26 @@ not yet recorded in the ledger.
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Entries 1–1,499, 1,510–1,512, 1,514–1,522, 1,524, 1,526, 1,528,
-   1,531, 1,559, 1,565 and 1,566 are verified. The report has 26,425
-   mapped rows.
+2. Entries 1–1,505, 1,507, 1,508, 1,510–1,526, 1,528, 1,529, 1,531–1,548,
+   1,552, 1,555, 1,559, 1,562, 1,565, 1,566, 1,574, 1,582, 1,583, 1,586,
+   1,591–1,595, 1,598–1,601, 1,605–1,611, 1,613, 1,622, 1,642, 1,656,
+   1,657 and 1,674–1,679 are verified, together with 19 later ones. The
+   report has 27,390 mapped rows.
+   * [Short null slabs](Curvature/Optical/ShortNull.lean) keep the embedded
+     leaves as data. The half norm on a leaf does not depend on the chart.
+     See [the notes](docs/geometry.md#short-null-slabs-and-their-leaves).
+   * [Slabs with a positive phase](Curvature/Optical/AngularGeometry/Phase.lean)
+     separate the base from the phase, for angles on any manifold. The
+     [transport equations](Curvature/Optical/AngularGeometry/ShearTransport.lean)
+     hold up to both caps. The sign is N = −b∇u.
+   * [The differentiated lapse equation](Curvature/ReferenceLapse/NormalEquation.lean)
+     uses a local extension of the slab. See [the notes](docs/geometry.md#the-lapse-equation-and-its-time-derivative).
+   * [The chart estimate](Curvature/Elliptic/ScalarChart/Inverse.lean) and
+     [the flat sources](Curvature/Elliptic/Flat/Source.lean) fix their
+     constants before the data. See [the notes](docs/sobolev.md#flat-sources-and-fixed-chart-constants).
+   * [The normalized phase on a cut](Curvature/Optical/ReferenceCut/Result.lean)
+     satisfies items (1) and (2) of a reference slab. No lemma relates its
+     coordinate density to `Coarea.TemporalSlab.dV` yet.
    * [The cylinder](Curvature/Optical/Cylinder/Comparison.lean), its
      [closed cap graph](Curvature/Optical/Cylinder/Injective.lean) and
      [the twisted curl](Curvature/Optical/Cylinder/Twisted.lean) complete

@@ -110,7 +110,8 @@ theorem chart_reflect {p : ℝ × ℝ} (hp : p.1 ∈ Ioo 0 2) :
   have hn := reflect_norm (p := p) hp.1.le
   apply Subtype.ext
   rw [chart_apply E (disk_iff.mpr (hn.trans_lt hp.2)),
-    chordal_coe E (p := (p.1, p.2 + π)) ⟨hp.1.le, hp.2.le⟩, Initial.CapArea.image, scale, hn, lift_eq, Fin.sum_univ_two, reflect_apply]
+    chordal_coe E (p := (p.1, p.2 + π)) ⟨hp.1.le, hp.2.le⟩, Initial.CapArea.image, scale, hn,
+    lift_eq, Fin.sum_univ_two, reflect_apply]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, ray, Real.cos_add_pi, Real.sin_add_pi]
   module
 

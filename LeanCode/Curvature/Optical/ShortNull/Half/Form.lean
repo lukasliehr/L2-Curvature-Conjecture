@@ -184,6 +184,20 @@ theorem pair_size (x : H) : F'.pair.size (1/2) (U.pivot x) = F.pair.size (1/2) x
   refine (ENNReal.pow_right_strictMono two_ne_zero).injective ?_
   rw [ShortNull.pair_size,ShortNull.pair_size,U.rangeSize]
 
+def symm : FormIso F' F where
+  pivot := U.pivot.symm
+  domain := U.domain.symm
+  commutes v := U.pivot.injective <| by
+    rw [U.pivot.apply_symm_apply,U.commutes,U.domain.apply_symm_apply]
+
+def trans {H'' V'' : Type*} [NormedAddCommGroup H''] [InnerProductSpace ℂ H'']
+    [CompleteSpace H''] [NormedAddCommGroup V''] [InnerProductSpace ℂ V''] [CompleteSpace V'']
+    {F'' : ClosedForm H'' V''} (W : FormIso F' F'') : FormIso F F'' where
+  pivot := U.pivot.trans W.pivot
+  domain := U.domain.trans W.domain
+  commutes v := by
+    rw [LinearIsometryEquiv.trans_apply,U.commutes,W.commutes,LinearIsometryEquiv.trans_apply]
+
 end FormIso
 
 variable (F : ClosedForm H V) (U : H ≃ₗᵢ[ℂ] H')

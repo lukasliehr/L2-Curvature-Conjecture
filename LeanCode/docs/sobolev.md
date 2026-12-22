@@ -305,3 +305,20 @@ controls the full ordered weak Hessian for real and complex scalar
 inputs. The [iteration](../Curvature/Analysis/CalderonZygmund/Iteration.lean)
 contracts in L² and gives a uniform Lᵖ bound before passage to the
 limit. The input Hessian is only required to be locally in L².
+
+## Flat sources and fixed chart constants
+
+[The flat operators](../Curvature/Elliptic/Flat/Source.lean) for a curl
+free field with a prescribed divergence are defined on test functions
+by the gradient of the Newton potential and extended by density. The
+extension from L² to L² and the one from $L^{6/5}$ to L² are separate
+declarations. Their irreducible definitions avoid unfolding `extendOfNorm`
+and the exponents. [The inverse](../Curvature/Elliptic/Flat/Inverse.lean)
+iterates the coefficient error simultaneously in two exponents.
+
+[The chart estimate](../Curvature/Elliptic/ScalarChart/Inverse.lean)
+of [Lemma 35.10](../../part07.tex#L1312-L1393) fixes `κ₀` and `C₀` once, before any metric or function.
+The proof by contradiction uses a sequence of metrics with coefficient
+errors that tend to zero. Compactness on balls and the decay of the
+gradient outside give the limit. Callers use `Inverse.Small` and
+`Inverse.estimate` and never see the sequence.

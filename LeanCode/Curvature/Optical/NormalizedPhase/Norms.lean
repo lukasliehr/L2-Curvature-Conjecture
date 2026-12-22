@@ -30,7 +30,8 @@ def formNorm [FiniteDimensional ℝ X] (h F : Form X) : ℝ :=
 
 theorem covectorNorm_nonneg (h : Form X) (α : Lin X ℝ) : 0 ≤ covectorNorm h α := Real.sqrt_nonneg _
 
-theorem formNorm_nonneg [FiniteDimensional ℝ X] (h F : Form X) : 0 ≤ formNorm h F := Real.sqrt_nonneg _
+theorem formNorm_nonneg [FiniteDimensional ℝ X] (h F : Form X) : 0 ≤ formNorm h F :=
+  Real.sqrt_nonneg _
 
 section Frame
 

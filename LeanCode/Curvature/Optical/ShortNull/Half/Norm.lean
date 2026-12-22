@@ -173,7 +173,8 @@ theorem ofRealL2_quarter (h : Lp ℝ 2 P.μ) :
   exact congrArg Subtype.val ((realEquiv P).apply_symm_apply _)
 
 theorem realQuarter_injective : Function.Injective (realQuarter P) :=
-  (realEquiv P).symm.injective.comp ((realForm P).fixedQuarter_injective.comp (realEquiv P).injective)
+  (realEquiv P).symm.injective.comp
+    ((realForm P).fixedQuarter_injective.comp (realEquiv P).injective)
 
 theorem half_ofReal (u : Lp ℝ 2 P.μ) : half P ⇑u = rangeSize (form P) (ofRealL2 P.μ u) := by
   rw [← half_class,← half_complexify P ⇑u,complexify_real]

@@ -8,8 +8,8 @@ import Curvature.Measure.Coarea.NullSetting.Basic
 Definition `st:dispersive:setting` (S1) and Lemma `st:fm150-1:maximal-slab`.
 A time slab is a temporal slab with a smooth clock onto its interval,
 past-directed clock gradient and chart transitions with local open extensions,
-the boundary convention of `st:coarea:conventions` (C1). The slices, their metrics and measures are those
-of `Coarea.TemporalSlab`. A slice gradient is represented by the ambient vector
+the boundary convention of `st:coarea:conventions` (C1). The slices, their metrics and
+measures are those of `Coarea.TemporalSlab`. A slice gradient is represented by the ambient vector
 `Coarea.sliceGradient`, and `slice_gradient` identifies it with the gradient of
 the restriction for the induced metric. A maximal slab is a time slab with its
 full leaves, metrics and volumes unchanged.

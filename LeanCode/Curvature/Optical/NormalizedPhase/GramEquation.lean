@@ -32,8 +32,9 @@ theorem Product.continuous_of_charts {F : Type*} [TopologicalSpace F] {f : Event
     ContinuousOn (fun z : Event × Sphere => f z.1 z.2) (P.slab ×ˢ univ) := by
   rintro ⟨p,θ⟩ ⟨hp,_⟩
   let S := (extChartAt (𝓡 2) θ).source
-  have hs : univ ×ˢ S ∈ 𝓝 (p,θ) := (isOpen_univ.prod (isOpen_extChartAt_source (I := 𝓡 2) θ)).mem_nhds
-    ⟨mem_univ _,mem_extChartAt_source θ⟩
+  have hs : univ ×ˢ S ∈ 𝓝 (p,θ) :=
+    (isOpen_univ.prod (isOpen_extChartAt_source (I := 𝓡 2) θ)).mem_nhds
+      ⟨mem_univ _,mem_extChartAt_source θ⟩
   refine ContinuousWithinAt.mono_of_mem_nhdsWithin (t := P.slab ×ˢ S) ?_ ?_
   · have hc : ContinuousOn (fun z : Event × Sphere => (z.1,extChartAt (𝓡 2) θ z.2)) (P.slab ×ˢ S) :=
       continuousOn_fst.prodMk ((continuousOn_extChartAt θ).comp continuousOn_snd fun _ hz => hz.2)

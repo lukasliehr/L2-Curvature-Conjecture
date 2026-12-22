@@ -119,7 +119,8 @@ theorem k_apply (p : Event) (X Y : Space) :
 theorem unique : UniqueDiffOn ℝ P.slab :=
   Slab.unique P.window.interval P.window.nontrivial
 
-theorem h_form (p : Event) (v w : Space) : P.h p v w = NormalData.bilinear (P.g p) v w := form_apply _ _ _
+theorem h_form (p : Event) (v w : Space) : P.h p v w = NormalData.bilinear (P.g p) v w :=
+  form_apply _ _ _
 
 variable {p : Event} (hp : p ∈ P.slab)
 include hp

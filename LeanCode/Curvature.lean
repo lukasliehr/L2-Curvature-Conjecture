@@ -65,6 +65,7 @@ import Curvature.Bel.Vacuum
 import Curvature.Bel.VacuumDivergence
 import Curvature.Bootstrap.FirstLoss
 import Curvature.Calculus.BallVolumes
+import Curvature.Calculus.BilinearCurves
 import Curvature.Calculus.CartesianBall
 import Curvature.Calculus.ClosedFlow
 import Curvature.Calculus.CompactDivergence
@@ -149,6 +150,10 @@ import Curvature.Elliptic.CZBackground
 import Curvature.Elliptic.DifferenceQuotient.LocalHessian
 import Curvature.Elliptic.GradientEstimates
 import Curvature.Elliptic.LocalBackground
+import Curvature.Elliptic.ScalarChart
+import Curvature.Elliptic.ScalarChart.Compact
+import Curvature.Elliptic.ScalarChart.Expression
+import Curvature.Elliptic.ScalarChart.Parts
 import Curvature.Elliptic.Space
 import Curvature.Extension.Classical
 import Curvature.Extension.Classical.Residual
@@ -724,6 +729,9 @@ import Curvature.Measure.Coarea.Polar
 import Curvature.Measure.Coarea.Regular
 import Curvature.Measure.Coarea.Temporal
 import Curvature.Measure.Coarea.Transported
+import Curvature.Measure.CountableSubcover
+import Curvature.Measure.DilationNorm
+import Curvature.Measure.FiniteNorms
 import Curvature.Measure.MaskBackground
 import Curvature.Measure.Mollifier.Ordered
 import Curvature.Measure.NormSubsequence
@@ -751,6 +759,7 @@ import Curvature.Optical.Bootstrap.GraphSource.Four
 import Curvature.Optical.Bootstrap.GraphSource.Geometry
 import Curvature.Optical.Bootstrap.GraphSource.Interior
 import Curvature.Optical.Bootstrap.Integrated
+import Curvature.Optical.Bootstrap.Joint
 import Curvature.Optical.Bootstrap.Joint.Cap.Initial
 import Curvature.Optical.Bootstrap.Joint.Mass.Tensors
 import Curvature.Optical.Bootstrap.Joint.Trace
@@ -764,8 +773,11 @@ import Curvature.Optical.Bootstrap.Prefix
 import Curvature.Optical.Bootstrap.Prefix.Positive
 import Curvature.Optical.Bootstrap.Resolvent
 import Curvature.Optical.Bootstrap.Resolvent.Bulk.Joint
+import Curvature.Optical.Bootstrap.Scalar
 import Curvature.Optical.Bootstrap.Scalar.Estimates
 import Curvature.Optical.Bootstrap.Scalar.Pair.Curvature
+import Curvature.Optical.Bootstrap.Sharp
+import Curvature.Optical.Bootstrap.Sharp.Threshold
 import Curvature.Optical.Bootstrap.Shear
 import Curvature.Optical.Bootstrap.Torsion
 import Curvature.Optical.Bootstrap.WeakRay
@@ -801,6 +813,7 @@ import Curvature.Optical.Estimates.Products
 import Curvature.Optical.Estimates.RayRepresentatives
 import Curvature.Optical.Estimates.Screen
 import Curvature.Optical.Flow
+import Curvature.Optical.Flow.Bounded
 import Curvature.Optical.Hodge.Analysis
 import Curvature.Optical.Hodge.Codazzi
 import Curvature.Optical.Hodge.Operators
@@ -859,6 +872,7 @@ import Curvature.Optical.Massive.Slice
 import Curvature.Optical.Massive.Slice.Equation
 import Curvature.Optical.Massive.Slice.Localization
 import Curvature.Optical.Massive.Slice.Transfer
+import Curvature.Optical.MetricGronwall
 import Curvature.Optical.Negative.Bianchi
 import Curvature.Optical.Negative.Bianchi.Bounds
 import Curvature.Optical.Negative.Evolution
@@ -873,6 +887,9 @@ import Curvature.Optical.Negative.ScreenFrame
 import Curvature.Optical.Negative.Torsion
 import Curvature.Optical.Negative.Torsion.Bracket
 import Curvature.Optical.NormalData
+import Curvature.Optical.NormalRays.Antipodal
+import Curvature.Optical.NormalRays.Basic
+import Curvature.Optical.NormalRays.Symbol.Smooth
 import Curvature.Optical.ODE
 import Curvature.Optical.ParallelFrame
 import Curvature.Optical.ParallelFrame.Bounds
@@ -973,6 +990,7 @@ import Curvature.Parabolic.Sobolev
 import Curvature.Parabolic.Translation
 import Curvature.Parabolic.Translation.Regular
 import Curvature.Parabolic.Translation.Smooth
+import Curvature.Reduction.LocalBackground
 import Curvature.Regional.Background
 import Curvature.Regional.Balance
 import Curvature.Regional.Contraction
@@ -1129,12 +1147,18 @@ import Curvature.Sharp.SobolevFour
 import Curvature.Sharp.SquareSum
 import Curvature.Sharp.Subspace
 import Curvature.Sobolev.LocalSmoothness
+import Curvature.Sobolev.Orthogonal
 import Curvature.Sobolev.PlanarProducts
 import Curvature.Sobolev.Product
+import Curvature.Sobolev.ScalarEnergy
 import Curvature.Sobolev.SmoothWeak
 import Curvature.SpatialCap.Cut
 import Curvature.SpatialCap.MeasurableCuts
 import Curvature.SpatialCap.Setting
+import Curvature.Strichartz.Background
+import Curvature.Strichartz.Maximal.Averages
+import Curvature.Strichartz.Maximal.Radial
+import Curvature.Strichartz.Maximal.Selection
 import Curvature.Tensor.Derivative
 import Curvature.Tensor.WeightedContractions
 import Curvature.Terminal.Cap

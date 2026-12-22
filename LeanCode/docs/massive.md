@@ -220,3 +220,30 @@ the half-order cap. After the fixed-plane estimate the mixed ray
 norm is finite for the localized field, so cancellation in the
 positive case is legitimate. Continuity of the ray norms gives the
 bound at the chosen label.
+
+## The joint estimate
+
+The [two transport equations](../Curvature/Optical/Bootstrap/Joint/Substitution.lean)
+use the weak derivatives of the same primitives as the real gradient
+decompositions. Keep the coefficients of the trace gradient and mass
+separate from the known sources. The linear map on the two bulk
+classes has a bound for all inputs in the product L² norm. Its mixed
+bound is needed only for finite Fourier sums. At the chosen threshold
+the two bounds are at most one half, accounting for the difference
+between the product maximum norm and the sum of the two Fourier sizes.
+
+[Iteration](../Curvature/Optical/Bootstrap/Joint/Iteration.lean)
+starts at zero and converges to the given solution in bulk. Lower
+semicontinuity of the mixed sum follows from continuity of each
+Fourier block on the product classes. Apply the integral equation
+once more to obtain the stronger bounds with time suprema.
+[The path comparison](../Curvature/Optical/Bootstrap/Joint/Fixed.lean)
+uses one set of good rays for all upper times.
+
+For [the final comparison](../Curvature/Optical/Bootstrap/Sharp/Comparison.lean),
+invert the parallel frame within the closed strip and extend the
+resulting coordinates by zero. The weak product rule with each
+smooth inverse-frame coefficient recovers the planar derivatives
+directly from the component equations. The initial value comes from
+the continuous time trace. The area blocks in [the window sums](../Curvature/Optical/Bootstrap/Sharp/Windows.lean)
+are those of the original face, also on the diagonal.

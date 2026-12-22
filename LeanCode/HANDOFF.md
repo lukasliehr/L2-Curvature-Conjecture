@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 8,368 modules and 137,794
-indexed declarations. The ledger records 1,416 of 2,533 complete
-labels (55.90%), one partial and 1,116 open. This checkpoint used
+The integrated Worldstream build covers 8,410 modules and 138,760
+indexed declarations. The ledger records 1,419 of 2,533 complete
+labels (56.02%), two partial and 1,112 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,30 +27,15 @@ show about 1.6× faster scratch elaboration turnaround and 2.0× faster
 cached builds with a warm connection. Measure progress per allowance
 separately using the verified count and the active account's weekly meter.
 
-Start with `GraphSource.Interior` in [Caps.lean](Curvature/Optical/Bootstrap/GraphSource/Caps.lean).
-The similarly named [Interior.lean](Curvature/Optical/Bootstrap/GraphSource/Interior.lean)
-already proves the ordinary curvature comparisons. On this editing host
-the scratch file `.lake/scratch/OpenOrientation.lean` also passed a
-Worldstream Lean run. It contains `ClosedData.interiorOrientation`,
-`interior_flat` and `interior_screen`. It is local and unintegrated.
-Reuse that work in a named module before counting it.
-
-For parallel work, keep these files separate under
-`Curvature/Optical/Bootstrap/GraphSource/`.
-
-* **Orientation.lean** can extend the scratch comparison to the left dual,
-  sigma and the star in the positive lifted frame.
-* **Transport.lean** can independently relate the time derivative of an
-  incoming component to the projected derivative along the outgoing
-  generator. Start with `Dt_zeta_open` and `oneDerivative_open`.
-* **Rows.lean** can express the contractions in
-  `Negative.bianchi_transport` as the two real entries of
-  [transportEntry](Curvature/Optical/Bootstrap/GraphSource/Expression.lean).
-
-Agree on signatures first. The coordinator can assemble the interior
-equation and apply the existing cap and test lemmas. While a slow file
-builds, work on independent arguments or read the next scheduled caller.
-Collect the running command's result before submitting it again.
+Start with [entry 1,420](../part11.tex#L7481-L7606). The [bulk
+isometry](Curvature/Optical/Bootstrap/Resolvent/Bulk/Joint.lean)
+identifies the real-time slab and interval-subtype classes. Use it
+with [the correction](Curvature/Optical/Massive/Correction.lean)
+and the actual [graph inverses](Curvature/Optical/Massive/Graph.lean).
+The operator on the last term must be chosen before the input fields.
+Use real ListSpace entries, keeping the trace-free subspace for the
+two-tensor. The scalar output of the first block is Sharp.X.
+The [operator notes](docs/massive.md) describe the preceding results.
 
 ## Resume in schedule order
 
@@ -63,35 +48,30 @@ Collect the running command's result before submitting it again.
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,416. The report has 24,356 mapped rows.
-   * Resume [entry 1,417](../part11.tex#L8570-L8670). The [incoming
-     trace](Curvature/Optical/Bootstrap/GraphSource/Trace.lean), [continuous
-     paths](Curvature/Optical/Bootstrap/GraphSource/Continuous.lean),
-     [bulk bounds](Curvature/Optical/Bootstrap/GraphSource/Bulk.lean)
-     and [fourth norms](Curvature/Optical/Bootstrap/GraphSource/Four.lean)
-     cover the two L² inputs, the negative half order bound at every
-     time and the K bound. The [torsion identity](Curvature/Optical/Bootstrap/GraphSource/Torsion.lean),
-     [path](Curvature/Optical/Bootstrap/GraphSource/QPath.lean) and
-     [bulk estimate](Curvature/Optical/Bootstrap/GraphSource/QBulk.lean)
-     now cover Q. The [explicit remainder](Curvature/Optical/Bootstrap/GraphSource/Remainder.lean)
-     has a continuous L^(4/3) path and the required quadratic bulk
-     bound. See [the smooth fields](Curvature/Optical/Bootstrap/GraphSource/Geometry.lean).
-     [The complete estimates](Curvature/Optical/Bootstrap/GraphSource/Bounds.lean)
-     use one constant. [The first-block expression](Curvature/Optical/Bootstrap/GraphSource/Expression.lean)
-     proves the two lapse cancellations.
-   * Prove `GraphSource.Interior A` as defined in [Caps.lean](Curvature/Optical/Bootstrap/GraphSource/Caps.lean).
-     Transfer [the signed Bianchi identity](Curvature/Optical/Negative/Bianchi/Identity.lean)
-     along the transported chart. [The interior comparison](Curvature/Optical/Bootstrap/GraphSource/Interior.lean)
-     identifies rho, beta and the incoming beta on the lifted slots
-     via `ClosedData.curvature_box`. Match the oriented dual curvature
-     scalar and the star on the positive frame. Differentiate the two
-     incoming components along the transported chart before testing.
-     Compare [the analogous torsion calculation](Curvature/Optical/Hodge/Codazzi/Bridge.lean)
-     and [the cut projection](Curvature/Optical/CutTrace/Transfer/Curvature.lean).
-     With that interior equation, `extend`, `classical` and `distribution`
-     supply both caps and the test identity. Keep 1,417 partial until
-     the interior proof is complete.
-     Entry 1,418 needs this same equation. The [torsion proof](../part11.tex#L8629-L8633)
+2. Verified entries are 1–1,419. The report has 24,528 mapped rows.
+   * For 1,420 construct the inclusions and projections of both real
+     summands. Identify the classical derivative of the positive
+     inverse with the full gradient on admissible slices. Apply the
+     correction to the time term and bound the Fourier sums for the
+     other terms. Entries 1,421–1,422 use the two cases separately.
+   * The independent [cap seed](Curvature/Optical/PreparedInitial/Seed/Basic.lean)
+     in 1,423 includes the zero case and the [moving-chart
+     differentiation rule](Curvature/Optical/PreparedInitial/Seed/Variation.lean).
+     Finish the round variations and all mixed jets at the two cutoff
+     radii. Keep the same auxiliary input, strip and witnesses.
+   * [The incoming equation](Curvature/Optical/Bootstrap/GraphSource.lean)
+     now holds through both caps, using the restricted orientation
+     from the earlier scratch calculation. [The real scalar potentials](Curvature/Optical/Bootstrap/GraphPair.lean)
+     retain this choice and the graph threshold. The [simplified
+     increment proof](../part11.tex#L8818-L8873) keeps both endpoint
+     pairings through approximation. Both callers use the same five
+     bounds. The change passed `make`, `make check` and `make verify`.
+     Section 79 starts one source line earlier. The part map, schedule
+     order and citations are unchanged.
+   * [Heat block continuity](Curvature/Optical/Bootstrap/Blocks/Continuity.lean)
+     and [mixed norms](Curvature/Optical/Bootstrap/Blocks/Norms.lean)
+     cover 1,419, including the weighted sequence at every time.
+   * The [torsion proof](../part11.tex#L8629-L8633)
      now cites the weighted Codazzi calculation. The change passed
      `make`, `make check` and `make verify`. Only the caller counts
      at 1,347 and 1,379 changed in the schedule.

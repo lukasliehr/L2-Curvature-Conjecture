@@ -4,7 +4,7 @@
 
 This twenty-part mathematical blueprint is based on revision 43. The **1,864 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
 
-The [Lean formalization](LeanCode/README.md) covers **55.90%** of the blueprint (1,416 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
+The [Lean formalization](LeanCode/README.md) covers **56.02%** of the blueprint (1,419 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
 
 The [coverage table](review/coverage.tsv) gives a row for every section. The [change table](review/changes.tsv) records the 552 arguments revised in the mathematical review after the twenty-part checkout at 933df11 and their callers at that stage. Both theorem statements are unchanged from the starting checkout.
 

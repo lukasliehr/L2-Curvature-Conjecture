@@ -144,6 +144,46 @@ has zero scalar pair on the datum. In the covector pair, the
 two derivatives hitting the lapse cancel the two extra terms
 in the remainder. [The cap proof](../Curvature/Optical/Bootstrap/GraphSource/Caps.lean)
 uses equality of continuous derivatives on the open strip and density
-in the closed strip. Its explicit premise is the outstanding
-geometric identity on the interior. [The estimates](../Curvature/Optical/Bootstrap/GraphSource/Bounds.lean)
-are independent of this premise.
+in the closed strip. [The interior proof](../Curvature/Optical/Bootstrap/GraphSource.lean)
+uses the restriction of the original orientation and the chart
+derivative on all four curvature slots. For the scalar differentials,
+compose the spatial chart with the fixed-time leaf embedding. A
+parallel column supplies the connection correction in the time
+derivative. The derivative then agrees with the signed Bianchi
+equation and extends by continuity to the two caps.
+
+## Scalar potentials and moving tests
+
+[The scalar pair](../Curvature/Optical/Bootstrap/GraphPair.lean)
+uses the inverse at order zero on the incoming list and at negative
+half order on the velocity correction. Agreement of the two inverses
+keeps one continuous path for both the flux and all-time bounds.
+[The variation](../Curvature/Optical/Bootstrap/GraphPair/Variation.lean)
+uses the uniform fourth norm of K and the integrated second norm of Q.
+Only continuity of the operator on a fixed face needs a qualitative
+bound on Q at every time.
+
+For a fixed base time t the residual at s is λ(s) minus the shift
+at s applied to the potential at t. Its pairing with an order-one
+test has a derivative with two terms. The first is the transposed
+positive shift applied to the velocity. The second comes from the
+area density derivative and tends to zero because the residual does.
+[The increment estimate](../Curvature/Optical/Bootstrap/GraphPair/Increment.lean)
+subtracts the linear function of time given by the endpoint pairing.
+The mean value inequality first applies to compact smooth inputs
+and tests. The estimate then passes by density to the actual input
+and all tests, keeping both values of the pairing. Testing with the
+opposite inverse gives the strong derivative right up to each cap.
+[Joint representatives](../Curvature/Optical/Bootstrap/GraphPair/Borel.lean)
+realize the real paths at each time and give the weak equation in
+the form used by the acceleration potential.
+
+## Continuous heat blocks
+
+[The moving form](../Curvature/Optical/Bootstrap/Blocks/Continuity/Form.lean)
+has a fixed order-one domain. Its residual controls the distance to
+the resolvent solution, giving strong continuity. Polynomial
+approximation passes this to each heat block. Multiplication by the
+square root of the density realizes the area norm in a fixed space.
+[The series proof](../Curvature/Optical/Bootstrap/Blocks/Continuity/Series.lean)
+uses the summable uniform majorant to obtain continuity in ℓ¹ of L².

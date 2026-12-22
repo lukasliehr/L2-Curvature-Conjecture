@@ -6,7 +6,7 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 8,364 modules and 137,716
+The integrated Worldstream build covers 8,367 modules and 137,773
 indexed declarations. The ledger records 1,416 of 2,533 complete
 labels (55.90%), one partial and 1,116 open. This checkpoint used
 the integrated build and dependency report, with no independent
@@ -27,7 +27,7 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,416. The report has 24,334 mapped rows.
+2. Verified entries are 1–1,416. The report has 24,349 mapped rows.
    * Resume [entry 1,417](../part11.tex#L8570-L8670). The [incoming
      trace](Curvature/Optical/Bootstrap/GraphSource/Trace.lean), [continuous
      paths](Curvature/Optical/Bootstrap/GraphSource/Continuous.lean),
@@ -40,10 +40,18 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
      now cover Q. The [explicit remainder](Curvature/Optical/Bootstrap/GraphSource/Remainder.lean)
      has a continuous L^(4/3) path and the required quadratic bulk
      bound. See [the smooth fields](Curvature/Optical/Bootstrap/GraphSource/Geometry.lean).
+     [The complete estimates](Curvature/Optical/Bootstrap/GraphSource/Bounds.lean)
+     use one constant. [The first-block expression](Curvature/Optical/Bootstrap/GraphSource/Expression.lean)
+     proves the two lapse cancellations.
+   * Prove `GraphSource.Interior A` as defined in [Caps.lean](Curvature/Optical/Bootstrap/GraphSource/Caps.lean).
      Transfer [the signed Bianchi identity](Curvature/Optical/Negative/Bianchi/Identity.lean)
-     with the positive orientation, including the lapse terms and the
-     two caps. Match the first block's adjoint and the formula for
-     b₀, test on each cut and assemble the estimates with one constant.
+     along the transported chart. Use the positive orientation and
+     differentiate the two incoming components before spatial testing.
+     Compare [the analogous torsion calculation](Curvature/Optical/Hodge/Codazzi/Bridge.lean)
+     and [the cut projection](Curvature/Optical/CutTrace/Transfer/Curvature.lean).
+     With that interior equation, `extend`, `classical` and `distribution`
+     supply both caps and the test identity. Keep 1,417 partial until
+     the interior proof is complete.
      Entry 1,418 needs this same equation. The [torsion proof](../part11.tex#L8629-L8633)
      now cites the weighted Codazzi calculation. The change passed
      `make`, `make check` and `make verify`. Only the caller counts

@@ -138,3 +138,12 @@ in the data size and requires only the integrated curvature flux.
 In [the explicit remainder](../Curvature/Optical/Bootstrap/GraphSource/Geometry.lean)
 the incoming torsion is minus the barred kappa and the star acts by
 sending (x,y) to (y,−x).
+
+[The first-block expression](../Curvature/Optical/Bootstrap/GraphSource/Expression.lean)
+has zero scalar pair on the datum. In the covector pair, the
+two derivatives hitting the lapse cancel the two extra terms
+in the remainder. [The cap proof](../Curvature/Optical/Bootstrap/GraphSource/Caps.lean)
+uses equality of continuous derivatives on the open strip and density
+in the closed strip. Its explicit premise is the outstanding
+geometric identity on the interior. [The estimates](../Curvature/Optical/Bootstrap/GraphSource/Bounds.lean)
+are independent of this premise.

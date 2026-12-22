@@ -201,3 +201,22 @@ image of a shorter chart. All end translations use one end solution.
 The [jet bounds](../Curvature/WaveAtlas/JetBounds.lean) use only higher
 caps with indices 3 through p+1. For the first derivative this set
 is empty. Repeated original charts count only once in the selection.
+
+## Canonical development on the fixed cylinder
+
+Entry 1,269 is partial. [The region](../Curvature/Einstein/FixedCylinder/Region.lean)
+uses the open cone of radius 7/4 and the minimum of half the slab time
+and the reciprocal of eight times the propagation speed. A lower bound
+for the distance to the complement gives inclusion in the strict region
+even at the origin. Both time caps are inside the open cone over the
+ball of radius 5/4.
+
+[Localized](../Curvature/Einstein/FixedCylinder/Evolution.lean) describes
+the estimates still to be obtained from the spatial cutoff. Its two
+Sobolev inputs use the Frobenius norm. The order-two bound fixes a
+common slab before the amplitude or higher bounds are chosen. On it
+the scaled state estimate holds for every order without division by the
+amplitude. [The mixed estimate](../Curvature/Einstein/FixedCylinder/Mixed.lean)
+reads the last coordinate derivative as a state row. With j remaining
+time derivatives and spatial degree i−1−j, point evaluation uses
+two extra spatial orders. The initial bound index is exactly i+1.

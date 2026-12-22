@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 7,792 modules and 127,659
-indexed declarations. The ledger records 1,357 of 2,533 complete
-labels (53.57%), six partial and 1,170 open. This checkpoint used
+The integrated Worldstream build covers 7,943 modules and 130,541
+indexed declarations. The ledger records 1,380 of 2,533 complete
+labels (54.48%), three partial and 1,150 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,34 +27,41 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,331, 1,333–1,338, 1,342–1,350,
-   1,352–1,353, 1,357–1,364 and 1,366. The report has 23,125 mapped rows.
-   * Resume [entry 1,332](../part10.tex#L6328-L6391).
-     [The distribution rule](Curvature/Optical/Potential/Distribution.lean)
-     needs the geometric entries in [the parallel pair](Curvature/Optical/Potential/Frame.lean).
-     Use the [list derivatives](Curvature/Optical/Potential/Geometry/Derivative.lean),
-     [signed Riccati formula](Curvature/Optical/Potential/Geometry/Riccati.lean)
-     and [mixed acceleration](Curvature/Optical/Acceleration.lean).
-     Verify the spatial product rule, local integrability and the
-     component equation on the open slab. The revised
-     [acceleration proof](../part10.tex#L6280-L6326) passed `make`,
-     `make check` and `make verify` without changes to the schedule.
-   * [The geometry notes](docs/geometry.md#transport-curvature-and-mixed-acceleration-on-the-face)
-     cover the closed screen, transported chart, frame and Bianchi
-     equation. For 1,339 assemble the [tensor restriction](Curvature/Optical/CutRestriction/Tensor.lean)
-     and closed cap comparison. Prove the cut identities and their
-     cap versions in 1,340–1,341. The open [Gauss](Curvature/Optical/Negative/Rows/Gauss.lean)
-     and [Codazzi](Curvature/Optical/Negative/Rows/Codazzi.lean)
-     calculations still need contraction and assembly for 1,351.
-   * The [time variation](Curvature/Optical/SectionCurl/Commutator/Variation.lean)
-     needs the remaining vector and covector commutators for 1,354.
-     [Rotation](Curvature/Optical/SectionCurl/Commutator/Rotation/Basic.lean)
-     is defined for 1,379. The next analysis tasks include
-     1,355–1,356 and 1,365. The [sequence estimates](docs/heat.md#time-representatives-and-the-trace-estimates)
-     cover the product and derivative bounds on the open slab.
+2. Verified entries are 1–1,379 and 1,381. The report has 23,554 mapped rows.
+   * Resume [entry 1,380](../part10.tex#L9171-L9416). The
+     [trace assumptions](Curvature/Optical/CutTrace/Setting.lean),
+     [weak test estimates](Curvature/Optical/CutTrace/Weak.lean),
+     [increments](Curvature/Optical/CutTrace/Increment.lean) and
+     [almost every leaf estimate](Curvature/Optical/CutTrace/Positive/Bulk.lean)
+     are integrated. Use the planar energy and the Euclidean energy
+     envelope for the uniform half-order bounds. Control the frame
+     coefficients, integrate the rotation, transfer the signed cut
+     equations and prove the full negative half-order estimates and
+     area bound for the Gauss curvature.
+   * In [entry 1,382](../part11.tex#L4073-L4102) use the
+     [scalar Riccati law](Curvature/Optical/Hodge/TraceGradient/Riccati.lean)
+     and the spatial derivative of the shear norm. Start the massive
+     operator setting at 1,383. For 1,407 continue with the
+     [coordinate majorant](Curvature/Optical/ParallelFrame/Coordinate/Majorant.lean)
+     and [parallel frame bounds](Curvature/Optical/ParallelFrame/Covariant.lean).
+   * [The planar norms](Curvature/Optical/Planar/Norms.lean)
+     cover weak derivatives, classical traces and both orders of
+     integration. See [the frame notes](docs/heat.md#parallel-frames-on-the-plane).
+     [The Hodge setting](Curvature/Optical/Hodge/Setting.lean)
+     and its [analytic definitions](Curvature/Optical/Hodge/Analysis.lean)
+     distinguish the general leaf graph from the comparable leaves
+     needed for heat blocks. The [weighted Codazzi identity](Curvature/Optical/Hodge/Codazzi.lean)
+     applies to either orientation of the chart.
+   * [The curvature potential](Curvature/Optical/Potential.lean) uses
+     actual product tests in any parallel pair. See [the geometry
+     notes](docs/geometry.md#the-curvature-potential-in-a-parallel-pair).
+     The revised [acceleration proof](../part10.tex#L6280-L6326)
+     passed `make`, `make check` and `make verify` without changes to the
+     schedule. The [cut identities](Curvature/Optical/CutIdentities.lean)
+     include both caps.
    * [The varying heat calculus](Curvature/Heat/Parameter.lean) completes
-     1,318. The [slab version](Curvature/Heat/Parameter/Slab.lean) still
-     needs the explicit Fourier actions and calculus assembly for 1,367.
+     1,318. [The measurable blocks](Curvature/Sharp/Bands.lean) and
+     [heat comparison](Curvature/Sharp/HeatComparison.lean) cover 1,367–1,369.
      [The product sum](Curvature/Sharp/ProductEnvelope.lean) includes
      real scalar transfer and the fourth norm bound. See [the heat notes](docs/heat.md#frame-hypotheses-and-varying-planes).
      The revised [test selection](../part05.tex#L2007-L2130) and

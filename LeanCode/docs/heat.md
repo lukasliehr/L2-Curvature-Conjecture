@@ -186,3 +186,30 @@ finite area norm is measurable, and on it the input is set to zero.
 Two such choices yield the same list at almost every time by
 Tonelli. A prescribed list used for an ordinary supremum retains
 all its time values.
+
+## Parallel frames on the plane
+
+[The planar geometry](../Curvature/Optical/Planar/Basic.lean)
+requires the uniform metric and mixed frame bounds. A bound on the
+spatial derivative of the volume density enters separately in
+[the sharp setting](../Curvature/Optical/Planar/Setting.lean).
+The [transition formulas](../Curvature/Optical/Planar/Transition.lean)
+give the derivatives of the basis and its dual within the time
+interval. The first variation of the tensor action on arbitrary
+powers follows by applying the [matrix derivative formula](../Curvature/Optical/Planar/Matrix.lean)
+to affine paths with the given first jets. Thus products and
+contractions of mixed tensors can be differentiated in the
+[parallel basis](../Curvature/Optical/Planar/Parallel.lean) right
+up to the endpoints.
+
+[Weak derivatives](../Curvature/Optical/Planar/Weak.lean) use compact
+tests in the open slab. The [continuous time trace](../Curvature/Optical/Planar/Trace.lean)
+has values in the fixed real list space. At zero its inverse image
+under the frame map is the input to the initial area interpolation
+norm. The [extended energy](../Curvature/Optical/Planar/Energy.lean)
+is infinite if the three finite slab terms cannot be realized.
+For smooth fields it agrees, including infinite values, with
+[the sharp trace energy](../Curvature/Sharp/Planar/Basic.lean).
+The [scalarization estimates](../Curvature/Optical/Planar/Scalarization.lean)
+use unweighted Lebesgue measure on the orthonormal components of
+the gradient, keeping its extra covariant index first.

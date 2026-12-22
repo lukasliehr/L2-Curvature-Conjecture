@@ -73,7 +73,7 @@ theorem length_smul (F : Tensor X 0 2) (c : ℝ) :
   have he (i j) : P.riemannian.flat x (e i) (e j) = if i = j then 1 else 0 := ho i j
   exact (Tensor.metricNorm_properties he F F c).2.2
 
-private theorem slot_sq (F : Tensor X 0 2) (u v : X) :
+theorem slot_sq (F : Tensor X 0 2) (u v : X) :
     bilinear F u v ^ 2 ≤ length P x F ^ 2 * (P.g x u u * P.g x v v) := by
   have hb : bilinear F u v = ∑ ij : Fin 2 × Fin 2,
       bilinear F (e ij.1) (e ij.2) * (e.repr u ij.1 * e.repr v ij.2) := by
@@ -90,7 +90,7 @@ private theorem slot_sq (F : Tensor X 0 2) (u v : X) :
   rw [Finset.sum_mul]
   exact Finset.sum_congr rfl fun i _ => (Finset.mul_sum _ _ _).symm
 
-private theorem axis_length (i : Fin 2) : 0 ≤ P.g x (axis i) (axis i) ∧
+theorem axis_length (i : Fin 2) : 0 ≤ P.g x (axis i) (axis i) ∧
     P.g x (axis i) (axis i) ≤ Λ := by
   have he : P.g x (axis i) (axis i) = ∑ j, (e.repr (axis i) j)^2 := ho.squared _
   exact ⟨he.symm ▸ Finset.sum_nonneg fun _ _ => sq_nonneg _,

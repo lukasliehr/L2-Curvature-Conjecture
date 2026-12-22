@@ -301,3 +301,22 @@ at the point. The spatial and spacetime directions both enter
 the normal frame condition. The [error estimate](../Curvature/Optical/Negative/Bianchi/Bounds.lean)
 uses the two mixed entries of k and the oriented screen star,
 with a common coefficient 4.
+
+## The curvature potential in a parallel pair
+
+[The component calculation](../Curvature/Optical/Potential/Pointwise.lean)
+uses a positive product chart at the given point. The two columns of
+the transported frame retain their spacetime orientation even if the
+transported coordinates have the opposite sign. Thus the matrix of
+the oriented area form is fixed. The weak derivative acts on
+[constant real linear maps](../Curvature/Optical/Potential/Distribution.lean)
+of the potential and of its error.
+
+[Parallelism in coordinates](../Curvature/Optical/Potential/Geometry/Parallel.lean)
+identifies the time derivatives of both tensor lists. The square of χ
+and its product with the restricted second form use ordered sums on
+the actual orthonormal basis. The derivative of the lapse factor
+appears in the [spatial product rule](../Curvature/Optical/Potential/Entries.lean).
+The [distributional equality](../Curvature/Optical/Potential.lean)
+uses compact tests in the open slab. A potential specified only up to
+a product null set needs no values on either cap.

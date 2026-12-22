@@ -1,5 +1,5 @@
 import Curvature.Optical.ScreenAlgebra.Table
-import Curvature.Sharp.Setting.Basic
+import Curvature.Sharp.Setting.Slices.Basic
 import Curvature.Sobolev.ComplexTests
 import Curvature.Weighted.WeakCalculus.Partial
 
@@ -24,7 +24,7 @@ open Bel.Null (Index J)
 
 abbrev Base := ℝ × X
 
-def region (s : ℝ) : Opens Base := ⟨Ioo 0 s ×ˢ univ,isOpen_Ioo.prod isOpen_univ⟩
+abbrev region := Sharp.openSlab
 
 def component (i j : Index) : X →L[ℝ] ℝ :=
   (-ScreenAlgebra.delta i j) • EuclideanSpace.proj 0 - (J i j) • EuclideanSpace.proj 1

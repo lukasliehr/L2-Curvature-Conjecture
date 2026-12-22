@@ -234,3 +234,37 @@ of the Ricci contraction in the generator direction, a consequence
 of the stated vacuum hypothesis. The [two-dimensional calculation](../Curvature/Geometry/TwoScreen.lean)
 holds for any bilinear form. Symmetry is used separately when
 identifying the trace of the square with the squared norm.
+
+## Negative phases and the two time boundaries
+
+The [negative phase](../Curvature/Optical/Negative/Phase.lean) uses
+the existing optical phase with argument −U. This identifies the
+normal V, the incoming ray B and the generator L pointwise, including
+the scale b. The [screen forms](../Curvature/Optical/Negative.lean)
+use projected tensor extensions. In the [frame identities](../Curvature/Optical/Negative/Frame.lean)
+the screen vector can be any smooth field on a smaller open set.
+The [normal derivative](../Curvature/Optical/Negative/Evolution/Curvature.lean)
+is computed by differentiating δ = −g(DᵥT,V) and commuting the two
+derivatives of T. This is the (V,V) component of the evolution of k.
+The [second derivative of the lapse](../Curvature/Optical/Negative/Evolution/Hessian.lean)
+uses the Levi-Civita connection on the slice.
+
+The [curvature table](../Curvature/Optical/ScreenAlgebra/Table.lean)
+uses the observer order T, e₁, e₂, V. Moving V to the second slot
+preserves the orientation. The [fibre proof](../Curvature/Optical/ScreenAlgebra/Fibre.lean)
+evaluates the left dual with both volume indices raised. Exchanging
+pairs and reversing the screen indices in the mixed term gives
+−ργ − σε in the [contraction](../Curvature/Optical/Contraction/Fibre.lean).
+Both signs use the convention g(R(X,Y)W,Z) on X,Y,Z,W.
+
+On the [closed slab](../Curvature/Optical/ClosedData/Basic.lean)
+the phase domain is relatively open. Derivatives in the
+[Christoffel symbols](../Curvature/Optical/ClosedData/Metric.lean)
+and [curvature](../Curvature/Optical/ClosedData/Curvature/Value.lean)
+are taken within the entire cylinder. Positive time width ensures
+uniqueness in all ambient directions even at the caps.
+[Local metric representatives](../Curvature/Optical/ClosedData/Curvature.lean)
+are obtained by symmetrizing and shrinking a smooth extension.
+[Vacuum in the chart](../Curvature/Optical/CutAmbient/Vacuum.lean)
+follows on the closed side by continuity from the open normal product.
+The extension may violate the field equations beyond the cap.

@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 7,593 modules and 123,920
-indexed declarations. The ledger records 1,320 of 2,533 complete
-labels (52.11%), three partial and 1,210 open. This checkpoint used
+The integrated Worldstream build covers 7,648 modules and 125,007
+indexed declarations. The ledger records 1,333 of 2,533 complete
+labels (52.63%), nine partial and 1,191 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,25 +27,35 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,317 and 1,319–1,321.
-   The report has 22,459 mapped rows.
-   * Resume [entry 1,318](../part05.tex#L2007-L2130). The
-     [selection proof](Curvature/Heat/Parameter/Selection.lean),
-     [continuous test energy](Curvature/Heat/Parameter/Energy.lean)
-     and [resolvent calculus](Curvature/Heat/Parameter/Algebra.lean)
-     are integrated. Identify the concrete resolvent on the real frame,
-     then prove strong measurability on the completed time interval
-     and measurability of the varying metric norm. See
-     [the frame notes](docs/heat.md#frame-hypotheses-and-varying-planes).
-     The extended frame bound can be infinite in this lemma.
-   * [The section curl](Curvature/Optical/SectionCurl/Algebra.lean)
-     still needs the actual time and spatial connections for 1,322.
-     [The negative phase](Curvature/Optical/Negative/Phase.lean)
-     and [screen covectors](Curvature/Optical/Negative/Forms.lean)
-     need the remaining scalar fields, torsion, incoming second form
-     and traces for 1,323. Work on the closed slab and transported
-     charts with the same orientations. The projected evolution of k
-     in 1,321 is available on an arbitrary level.
+2. Verified entries are 1–1,323, 1,325, 1,329, 1,333–1,334,
+   1,342–1,344, 1,353, 1,357 and 1,361. The report has 22,715 mapped rows.
+   * Resume [entry 1,324](../part10.tex#L5866-L5928) by specializing
+     [transported charts](Curvature/Optical/Transported/Basic.lean)
+     to the full plane. Include the inverse chart, level, orientation,
+     lapse, metric and all initial and bulk estimates. Extend the
+     [chart calculation](Curvature/Optical/Transported/Chart.lean)
+     to both connections for 1,326. The [parallel frame](Curvature/Optical/ParallelFrame/Connection.lean)
+     needs the application to these data and the uniform bounds for 1,327.
+   * [Closed normal products](Curvature/Optical/ClosedData/Regular.lean)
+     have smooth local representatives. Complete 1,328 with the eikonal
+     equality, screen, projections and remaining coefficient formulas.
+     The [curvature proof](Curvature/Optical/ClosedData/Curvature.lean)
+     gives the Weyl identity at each cap. Apply the [contraction](Curvature/Optical/Contraction/Fibre.lean)
+     there for 1,330, then differentiate the mixed acceleration for 1,331.
+     See [the geometry notes](docs/geometry.md#negative-phases-and-the-two-time-boundaries).
+     Open ambient boxes are in [CutAmbient/Open](Curvature/Optical/CutAmbient/Open.lean).
+     Supply the closed boxes for 1,335. The [screen brackets](Curvature/Optical/Negative/Torsion/Bracket.lean)
+     are the starting point for 1,347–1,348.
+   * [The varying heat calculus](Curvature/Heat/Parameter.lean) completes
+     1,318. The [slab version](Curvature/Heat/Parameter/Slab.lean) still
+     needs Fourier actions and measurable field representatives for 1,367.
+     [The product sum](Curvature/Sharp/ProductEnvelope/Sum.lean) needs
+     the Sobolev realization, real scalar transfer and fourth norm bound
+     for 1,358. See [the heat notes](docs/heat.md#frame-hypotheses-and-varying-planes).
+     The revised [test selection](../part05.tex#L2007-L2130) and
+     [localized product](../part05.tex#L3338-L3369) passed `make`,
+     `make check` and `make verify`. The latter now uses the stationary
+     multiplier lemma. The order and part map are unchanged.
    * The [comparison maps](Curvature/Exterior/Column.lean) now yield
      the two exterior theorems through 1,305. The [closed-column
      agreement proof](../part10.tex#L2665-L2685) uses the first-jet

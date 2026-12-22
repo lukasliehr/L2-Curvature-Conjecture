@@ -144,3 +144,24 @@ The [comparison matrices](../Curvature/Heat/Matrices.lean) use the
 least admissible window and the same cutoff for every leaf. The
 reverse comparison factors the spectral band through the finite
 sum of heat operators on that window.
+
+For [measurability in time](../Curvature/Heat/Parameter.lean) fix one
+compact smooth input list. The [trial energy](../Curvature/Heat/Parameter/Energy.lean)
+uses only the pivot error and the squared gradient norm of the trial.
+Its difference from the minimum equals the squared form distance
+to the [variational solution](../Curvature/Heat/Parameter/Frame.lean).
+The union of the open strict epigraphs of the continuous energies
+has a [countable subcover](../Curvature/Heat/Parameter/Selection.lean)
+in time × ℝ. Choosing the first test within 2⁻ⁿ of the minimum
+gives measurable lists converging at every time. The countable set
+may depend on the input. Density in the fixed real space and
+simple approximation then give the [family theorem](../Curvature/Heat/Parameter/Family.lean).
+All comparison constants can depend on time.
+
+The [three-frequency product](../Curvature/Sharp/ProductEnvelope/Localized.lean)
+uses the stationary multiplier estimate twice. Each smooth localized
+factor can serve as multiplier, with its size bounded by twice the
+band constant times its frequency and second norm. The geometric
+mean gives both decay factors without dividing by the input norms.
+The [sequence bound](../Curvature/Sharp/EnvelopeSum.lean) uses the
+exact mass 3 + 2√2 of the half-exponential weight on the integers.

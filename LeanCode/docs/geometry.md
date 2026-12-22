@@ -268,3 +268,36 @@ are obtained by symmetrizing and shrinking a smooth extension.
 [Vacuum in the chart](../Curvature/Optical/CutAmbient/Vacuum.lean)
 follows on the closed side by continuity from the open normal product.
 The extension may violate the field equations beyond the cap.
+
+## Transport, curvature and mixed acceleration on the face
+
+The [transported chart](../Curvature/Optical/Transported.lean)
+has time velocity nL. The open case uses the connection along
+the map. In the closed case the [projected derivative](../Curvature/Optical/Transported/Projection.lean)
+in a local product chart has the same coordinate formula with
+derivatives within the cylinder. The [parallel frame](../Curvature/Optical/ParallelFrame.lean)
+therefore solves a linear system with the raised K acting on
+the columns. Its metric Gram matrix stays fixed. The sign of
+the [volume](../Curvature/Optical/ClosedData/Volume.lean) is
+continuous locally in positive product charts and takes values
+in {−1,1}. This fixes the orientation at every point of each ray.
+
+The [mixed derivative calculation](../Curvature/Optical/Acceleration/Connection.lean)
+uses arbitrary local screen test fields. Both the iterated time
+derivative and the bracket contain the same k term applied to the
+projected time derivative of the first test field. Subtraction
+removes this term. The [ambient chart formulas](../Curvature/Optical/Acceleration/Chart.lean)
+differentiate the full projected extensions in each slot. Apply
+the [identity on the open phase](../Curvature/Optical/Acceleration/Interior.lean)
+to projections of constant coordinate vectors. The
+[error before curvature decomposition](../Curvature/Optical/Acceleration/Continuity.lean)
+is continuous through both caps, even without choosing a continuous
+family of frame vectors. After passing to the limit one can
+[split the curvature into the two null contractions](../Curvature/Optical/Acceleration/Decomposition.lean).
+
+To evaluate the [outgoing Bianchi equation](../Curvature/Optical/Negative/Bianchi.lean),
+choose a positive [normal frame](../Curvature/Optical/Negative/ScreenFrame.lean)
+at the point. The spatial and spacetime directions both enter
+the normal frame condition. The [error estimate](../Curvature/Optical/Negative/Bianchi/Bounds.lean)
+uses the two mixed entries of k and the oriented screen star,
+with a common coefficient 4.

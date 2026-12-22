@@ -165,3 +165,24 @@ band constant times its frequency and second norm. The geometric
 mean gives both decay factors without dividing by the input norms.
 The [sequence bound](../Curvature/Sharp/EnvelopeSum.lean) uses the
 exact mass 3 + 2√2 of the half-exponential weight on the integers.
+
+## Time representatives and the trace estimates
+
+The [energy envelope](../Curvature/Sharp/EnergyEnvelope.lean)
+controls the sequence of trace sizes by 35 times the energy norm.
+For continuity in the half-order space, the squared weighted
+block increments are dominated by four times the squared
+trace sizes. This works at the initial and terminal times.
+The [differentiated product](../Curvature/Sharp/DerivativeEnvelope.lean)
+uses the time product rule on a pair of Hilbert-space paths.
+Each projection of the [primitive](../Curvature/Sharp/IntegratedDerivative.lean)
+is identified in the common distribution space before summing
+in the continuous path norm. This preserves the ray integral at
+every time.
+
+In the [field interface](../Curvature/Sharp/Interface.lean) the
+joint input has a Borel representative. The exceptional set for
+finite area norm is measurable, and on it the input is set to zero.
+Two such choices yield the same list at almost every time by
+Tonelli. A prescribed list used for an ordinary supremum retains
+all its time values.

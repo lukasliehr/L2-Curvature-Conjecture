@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 7,648 modules and 125,007
-indexed declarations. The ledger records 1,333 of 2,533 complete
-labels (52.63%), nine partial and 1,191 open. This checkpoint used
+The integrated Worldstream build covers 7,792 modules and 127,659
+indexed declarations. The ledger records 1,357 of 2,533 complete
+labels (53.57%), six partial and 1,170 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,31 +27,36 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,323, 1,325, 1,329, 1,333–1,334,
-   1,342–1,344, 1,353, 1,357 and 1,361. The report has 22,715 mapped rows.
-   * Resume [entry 1,324](../part10.tex#L5866-L5928) by specializing
-     [transported charts](Curvature/Optical/Transported/Basic.lean)
-     to the full plane. Include the inverse chart, level, orientation,
-     lapse, metric and all initial and bulk estimates. Extend the
-     [chart calculation](Curvature/Optical/Transported/Chart.lean)
-     to both connections for 1,326. The [parallel frame](Curvature/Optical/ParallelFrame/Connection.lean)
-     needs the application to these data and the uniform bounds for 1,327.
-   * [Closed normal products](Curvature/Optical/ClosedData/Regular.lean)
-     have smooth local representatives. Complete 1,328 with the eikonal
-     equality, screen, projections and remaining coefficient formulas.
-     The [curvature proof](Curvature/Optical/ClosedData/Curvature.lean)
-     gives the Weyl identity at each cap. Apply the [contraction](Curvature/Optical/Contraction/Fibre.lean)
-     there for 1,330, then differentiate the mixed acceleration for 1,331.
-     See [the geometry notes](docs/geometry.md#negative-phases-and-the-two-time-boundaries).
-     Open ambient boxes are in [CutAmbient/Open](Curvature/Optical/CutAmbient/Open.lean).
-     Supply the closed boxes for 1,335. The [screen brackets](Curvature/Optical/Negative/Torsion/Bracket.lean)
-     are the starting point for 1,347–1,348.
+2. Verified entries are 1–1,331, 1,333–1,338, 1,342–1,350,
+   1,352–1,353, 1,357–1,364 and 1,366. The report has 23,125 mapped rows.
+   * Resume [entry 1,332](../part10.tex#L6328-L6391).
+     [The distribution rule](Curvature/Optical/Potential/Distribution.lean)
+     needs the geometric entries in [the parallel pair](Curvature/Optical/Potential/Frame.lean).
+     Use the [list derivatives](Curvature/Optical/Potential/Geometry/Derivative.lean),
+     [signed Riccati formula](Curvature/Optical/Potential/Geometry/Riccati.lean)
+     and [mixed acceleration](Curvature/Optical/Acceleration.lean).
+     Verify the spatial product rule, local integrability and the
+     component equation on the open slab. The revised
+     [acceleration proof](../part10.tex#L6280-L6326) passed `make`,
+     `make check` and `make verify` without changes to the schedule.
+   * [The geometry notes](docs/geometry.md#transport-curvature-and-mixed-acceleration-on-the-face)
+     cover the closed screen, transported chart, frame and Bianchi
+     equation. For 1,339 assemble the [tensor restriction](Curvature/Optical/CutRestriction/Tensor.lean)
+     and closed cap comparison. Prove the cut identities and their
+     cap versions in 1,340–1,341. The open [Gauss](Curvature/Optical/Negative/Rows/Gauss.lean)
+     and [Codazzi](Curvature/Optical/Negative/Rows/Codazzi.lean)
+     calculations still need contraction and assembly for 1,351.
+   * The [time variation](Curvature/Optical/SectionCurl/Commutator/Variation.lean)
+     needs the remaining vector and covector commutators for 1,354.
+     [Rotation](Curvature/Optical/SectionCurl/Commutator/Rotation/Basic.lean)
+     is defined for 1,379. The next analysis tasks include
+     1,355–1,356 and 1,365. The [sequence estimates](docs/heat.md#time-representatives-and-the-trace-estimates)
+     cover the product and derivative bounds on the open slab.
    * [The varying heat calculus](Curvature/Heat/Parameter.lean) completes
      1,318. The [slab version](Curvature/Heat/Parameter/Slab.lean) still
-     needs Fourier actions and measurable field representatives for 1,367.
-     [The product sum](Curvature/Sharp/ProductEnvelope/Sum.lean) needs
-     the Sobolev realization, real scalar transfer and fourth norm bound
-     for 1,358. See [the heat notes](docs/heat.md#frame-hypotheses-and-varying-planes).
+     needs the explicit Fourier actions and calculus assembly for 1,367.
+     [The product sum](Curvature/Sharp/ProductEnvelope.lean) includes
+     real scalar transfer and the fourth norm bound. See [the heat notes](docs/heat.md#frame-hypotheses-and-varying-planes).
      The revised [test selection](../part05.tex#L2007-L2130) and
      [localized product](../part05.tex#L3338-L3369) passed `make`,
      `make check` and `make verify`. The latter now uses the stationary

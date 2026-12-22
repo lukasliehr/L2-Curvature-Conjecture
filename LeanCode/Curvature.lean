@@ -811,8 +811,12 @@ import Curvature.Optical.CutTrace.Products
 import Curvature.Optical.CutTrace.Setting
 import Curvature.Optical.CutTrace.Weak
 import Curvature.Optical.Cylinder.Basic
+import Curvature.Optical.Cylinder.Extension
 import Curvature.Optical.Cylinder.Frame
 import Curvature.Optical.Cylinder.Isometry
+import Curvature.Optical.Cylinder.Laws
+import Curvature.Optical.Cylinder.Parts
+import Curvature.Optical.Cylinder.Regular
 import Curvature.Optical.Endpoint
 import Curvature.Optical.Estimates.Abelian
 import Curvature.Optical.Estimates.Cutoff
@@ -933,6 +937,7 @@ import Curvature.Optical.Planar.Scalarization
 import Curvature.Optical.Planar.Weak
 import Curvature.Optical.PlaneEnergy
 import Curvature.Optical.PlaneEnergy.Face
+import Curvature.Optical.PlaneEnergy.Products
 import Curvature.Optical.PlaneEnergy.Slots
 import Curvature.Optical.PositiveMaps
 import Curvature.Optical.Potential

@@ -104,4 +104,3 @@ theorem maximal_Lp (hp : 1 < p) (hf : MemLp f (ENNReal.ofReal p) volume) :
   exact ⟨h₁,h₂,h₃,hb⟩
 
 end Curvature.Strichartz
-

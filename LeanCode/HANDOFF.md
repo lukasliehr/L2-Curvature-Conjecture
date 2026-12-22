@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 8,639 modules and 143,373
-indexed declarations. The ledger records 1,477 of 2,533 complete
-labels (58.31%), one partial and 1,055 open. This checkpoint used
+The integrated Worldstream build covers 8,647 modules and 143,491
+indexed declarations. The ledger records 1,478 of 2,533 complete
+labels (58.35%), one partial and 1,054 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,24 +27,34 @@ show about 1.6× faster scratch elaboration turnaround and 2.0× faster
 cached builds with a warm connection. Measure progress per allowance
 separately using the verified count and the active account's weekly meter.
 
-Start with [entry 1,474](../part11.tex#L997-L1077). The [definitions](Curvature/Optical/Cylinder/Basic.lean),
-[isometry](Curvature/Optical/Cylinder/Isometry.lean) and [frame](Curvature/Optical/Cylinder/Frame.lean)
-build. The remaining work is as follows.
+Start with [entry 1,474](../part11.tex#L997-L1077), the cylinder and
+the first spatial energy. All the named modules under
+[Cylinder](Curvature/Optical/Cylinder) build. The open obligation is
+injectivity of the first projection on `capGraph`. In particular
+`cap_injective_of_parts` is a conditional reduction. Do not mark the
+entry complete before supplying its compact test identity.
 
-* Prove metricity for `Cylinder.Data.nablaE` in the chart at the evaluation
-  point. Differentiate the representative metric on the image of the
-  parametrization and use the Christoffel pairing. The projection
-  terms pair to zero against spatial vectors. Keep both caps.
-* Identify the section connection via [induced connections](Curvature/Optical/InducedConnection.lean).
-  Show that differentiating an alternative extension gives the missing
-  normal-slot terms. Use `liftEquiv` and `screen_valid` to identify the
-  range of each section differential with the full screen.
-* Prove that the first projection on `capGraph` is injective. Locally
-  test the difference of two limiting gradients against compact smooth
-  functions. The density is positive and the frame matrix is invertible.
-  Integrate by parts in the planar components. The two lower-order sums
-  involve all three spatial directions, including the normal.
-  No global comparability of the section metric is available here.
+1. Prove continuity on the initial section of
+   `fun x => A.omega (0,x) (0,A.axes (0,x) a) i j` for all three
+   spatial indices and each of the two section directions.
+   [Regular](Curvature/Optical/Cylinder/Regular.lean) gives `columns_ext`,
+   `axes_section`, `J_section` and `J_pos`. Work in a fixed chart near
+   each point. The definition of `nablaE` centers a chart at its evaluation
+   point, so justify changing that chart. See the [cap notes](docs/geometry.md#the-cap-gradient-graph)
+   for a second route through the intrinsic section connection.
+2. In parallel one can prove the adjoint formula assuming just this
+   continuity, then apply it to the geometric coefficients. The principal
+   term is [axis_parts](Curvature/Optical/Cylinder/Parts.lean). Sum the
+   tests with the transpose actions of the two slot matrices. Check
+   compact support and use `area_finite` to obtain the L² test. Apply
+   [cap_injective_of_parts](Curvature/Optical/Cylinder/Graph.lean).
+   The cap uses all nine spatial components. No uniform comparison of
+   the metric with the Euclidean metric is available.
+3. The next open label is [1,475](../part11.tex#L1079-L1175).
+   Reuse [metricity](Curvature/Optical/Cylinder/Metric.lean),
+   [the connection laws](Curvature/Optical/Cylinder/Laws.lean),
+   [the section projection](Curvature/Optical/Cylinder/Section.lean)
+   and [the extension formula](Curvature/Optical/Cylinder/Extension.lean).
 
 ## Resume in schedule order
 
@@ -57,11 +67,13 @@ build. The remaining work is as follows.
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Entries 1–1,473, 1,478–1,479 and 1,483–1,484 are verified.
-   The report has 25,827 mapped rows. Entry 1,474 is partial.
+2. Entries 1–1,473, 1,478–1,479 and 1,483–1,485 are verified.
+   The report has 25,892 mapped rows. Entry 1,474 is partial.
    * For independent work, use the [plane energies](Curvature/Optical/PlaneEnergy.lean)
      and [ray and bulk norms](Curvature/Optical/PlaneEnergy/Face.lean)
-     for 1,485–1,486. The [slot proof](Curvature/Optical/PlaneEnergy/Slots.lean)
+     for 1,486. [The six products](Curvature/Optical/PlaneEnergy/Products.lean)
+     share the constant √(2K). The fourth power estimate keeps √K
+     after taking the square root. The [slot proof](Curvature/Optical/PlaneEnergy/Slots.lean)
      works for all covariant ranks. For 1,481 the lapse may be merely
      Borel and the bundle is arbitrary. Keep these hypotheses when
      specializing to 1,482. The other open entries of the batch are

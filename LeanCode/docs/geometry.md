@@ -359,3 +359,47 @@ each moving vector gives exactly the time connection in coordinates.
 The [face norms](../Curvature/Optical/PlaneEnergy/Face.lean) use the
 literal supremum on each ray, and the lapse weight applies only to
 the bulk.
+
+## The cap gradient graph
+
+For [Definition 75.19](../../part11.tex#L997-L1077), the cylinder has
+the positive metric $h=n^2dt^2+\gamma_t$. The
+[isometry](../Curvature/Optical/Cylinder/Isometry.lean) carries its time
+unit vector to $N$. The [metricity proof](../Curvature/Optical/Cylinder/Metric.lean)
+uses the local metric representative on an open set. All derivatives of
+the parametrization are taken within the closed time slab.
+[Section](../Curvature/Optical/Cylinder/Section.lean) identifies orthogonal
+projection of the ambient derivative with the intrinsic Levi-Civita
+derivative on each section. [Extension](../Curvature/Optical/Cylinder/Extension.lean)
+computes the correction from changing the extension of a screen tensor
+at every rank. Its slot induction uses the ambient cap derivative.
+
+The [graph](../Curvature/Optical/Cylinder/Graph.lean) is the closure in
+the sum of two real L² norms for area measure. A compact scalar test
+times any constant list of derivative components separates limits.
+The closed pairing argument reduces injectivity to an integration by
+parts identity on compact smooth arrays. [Parts](../Curvature/Optical/Cylinder/Parts.lean)
+proves that identity for a single principal derivative. Write $a$ for a
+section direction and $i,j$ for spatial indices. For a test $\phi v$
+put $W_{aij}=\phi v_{aij}$ and $\omega_{ai\ell}=g(\nabla^E_{e_a}e_i,e_\ell)$.
+The candidate adjoint in the two spatial slots is
+\[
+ U_{ij}=\sum_a\left(
+ v_{aij}\,\mathrm{adjointTest}(\phi,a)
+ -\sum_\ell \omega_{a\ell i} W_{a\ell j}
+ -\sum_\ell \omega_{a\ell j} W_{ai\ell}\right).
+\]
+Both connection matrices here are transposed. This formula and the
+coefficient regularity needed to apply it remain to be proved. The
+density and both frame directions are smooth on the cap. Continuity
+of the connection coefficients suffices because the test is compact.
+
+One way to check that continuity is to split off the index for $N$.
+For two lifted axes use the section connection. For the derivative
+of $N$ paired with an axis, use the actual ambient smooth field $N$
+and `SmoothMetric.vectorDerivative_eval`. The transposed pair follows
+from metricity and the derivative of the constant orthonormality
+relations. The normal-normal entry vanishes. In this approach first
+identify the within-slab derivative in a spatial direction with the
+derivative of its fixed-time restriction, and verify differentiability
+of the three lifted frame fields in the chart of evaluation.

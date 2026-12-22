@@ -99,4 +99,3 @@ theorem potential_congr (he : f =ᵐ[volume] g) : potential α f = potential α 
   exact integral_congr_ae (he.mono fun y hy => by rw [sectionValue,sectionValue,hy])
 
 end Curvature.Strichartz
-

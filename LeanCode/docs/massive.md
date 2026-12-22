@@ -187,3 +187,36 @@ approximation passes this to each heat block. Multiplication by the
 square root of the density realizes the area norm in a fixed space.
 [The series proof](../Curvature/Optical/Bootstrap/Blocks/Continuity/Series.lean)
 uses the summable uniform majorant to obtain continuity in ℓ¹ of L².
+
+## The two real summands
+
+[The resolvent](../Curvature/Optical/Bootstrap/Resolvent.lean) first
+works on the real Euclidean component energies. The [norm comparisons](../Curvature/Optical/Bootstrap/Resolvent/Comparison.lean)
+identify these with the area graph energies of full lists, scalar
+pairs and constrained lists. On the trace-free subspace the tensor
+entries keep their original square sum. The output inclusion in the
+second complex block contains the factor √2. The projection preserves
+the first derivative slot.
+
+On a fixed face the [real operator](../Curvature/Optical/Bootstrap/Resolvent/Bulk/Operator.lean)
+is chosen before the fields. Use the same restriction isometry on the
+input and output of the bulk inverse. The product identity gives a
+square-integrable shifted expression, so the [slice recovery](../Curvature/Optical/Bootstrap/Resolvent/Recovery.lean)
+does not need a separate gradient assumption. The corrected inverse
+acts on the derivative of the potential. Its error and the response
+to the known input have a mixed bound independent of the last datum.
+
+## Every ray
+
+[The weak ray argument](../Curvature/Optical/Bootstrap/WeakRay.lean)
+uses a compact bump translated to a chosen label. The terminal
+integral is the lapse times the squared length of the localized
+field, integrated over time. Differentiating gives a test column
+with the square of the bump. The remaining two terms involve the
+lapse differential and one derivative of the bump. This avoids
+multiplying the weak equation by a cutoff. Multiplication by the
+bump or its first derivative has a uniform energy bound, including
+the half-order cap. After the fixed-plane estimate the mixed ray
+norm is finite for the localized field, so cancellation in the
+positive case is legitimate. Continuity of the ray norms gives the
+bound at the chosen label.

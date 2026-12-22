@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 8,410 modules and 138,760
-indexed declarations. The ledger records 1,419 of 2,533 complete
-labels (56.02%), two partial and 1,112 open. This checkpoint used
+The integrated Worldstream build covers 8,485 modules and 140,247
+indexed declarations. The ledger records 1,424 of 2,533 complete
+labels (56.22%), two partial and 1,107 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,15 +27,16 @@ show about 1.6× faster scratch elaboration turnaround and 2.0× faster
 cached builds with a warm connection. Measure progress per allowance
 separately using the verified count and the active account's weekly meter.
 
-Start with [entry 1,420](../part11.tex#L7481-L7606). The [bulk
-isometry](Curvature/Optical/Bootstrap/Resolvent/Bulk/Joint.lean)
-identifies the real-time slab and interval-subtype classes. Use it
-with [the correction](Curvature/Optical/Massive/Correction.lean)
-and the actual [graph inverses](Curvature/Optical/Massive/Graph.lean).
-The operator on the last term must be chosen before the input fields.
-Use real ListSpace entries, keeping the trace-free subspace for the
-two-tensor. The scalar output of the first block is Sharp.X.
-The [operator notes](docs/massive.md) describe the preceding results.
+Start with [entry 1,425](../part11.tex#L7866-L8176). Use the
+[trace equation](Curvature/Optical/Bootstrap/Joint/Trace.lean),
+[contractions of the mass equation](Curvature/Optical/Bootstrap/Joint/Mass/Tensors.lean)
+and [cap estimate](Curvature/Optical/Bootstrap/Joint/Cap/Initial.lean).
+The known terms and the operator on the two unknowns need separate
+estimates. A useful simplification is to iterate on the product L²
+classes. Lower semicontinuity of the Fourier sum gives finiteness
+of the mixed sum at the fixed point. Then the original equation gives
+the bound on the time supremum of each block. Keep the two original
+continuous paths for the cap values.
 
 ## Resume in schedule order
 
@@ -48,22 +49,29 @@ The [operator notes](docs/massive.md) describe the preceding results.
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,419. The report has 24,528 mapped rows.
-   * For 1,420 construct the inclusions and projections of both real
-     summands. Identify the classical derivative of the positive
-     inverse with the full gradient on admissible slices. Apply the
-     correction to the time term and bound the Fourier sums for the
-     other terms. Entries 1,421–1,422 use the two cases separately.
-   * The independent [cap seed](Curvature/Optical/PreparedInitial/Seed/Basic.lean)
-     in 1,423 includes the zero case and the [moving-chart
-     differentiation rule](Curvature/Optical/PreparedInitial/Seed/Variation.lean).
-     Finish the round variations and all mixed jets at the two cutoff
-     radii. Keep the same auxiliary input, strip and witnesses.
+2. Verified entries are 1–1,424. The report has 24,832 mapped rows.
+   * For 1,425 finish the mass identity in real lists, then estimate
+     the two rows using the same real operators on the whole slab.
+     For 1,426 the [defect](Curvature/Optical/Bootstrap/Scalar/Defect.lean),
+     [pair](Curvature/Optical/Bootstrap/Scalar/Pair.lean) and
+     [acceleration bounds](Curvature/Optical/Bootstrap/Scalar/Estimates.lean)
+     are integrated. Finish the weak acceleration equation and the
+     two ray estimates. The five norms must use that very pair.
+   * [The two real summands](Curvature/Optical/Bootstrap/Resolvent.lean)
+     share one threshold. [Torsion](Curvature/Optical/Bootstrap/Torsion.lean)
+     and [shear](Curvature/Optical/Bootstrap/Shear.lean) give decompositions
+     with fixed bulk operators. [The cap seed](Curvature/Optical/PreparedInitial/Seed.lean)
+     includes zero size, both angular variations and the cutoff jets.
+   * [The weighted ray estimate](Curvature/Optical/Bootstrap/WeakRay.lean)
+     uses one translated cutoff. The [updated proof](../part11.tex#L7053-L7197)
+     passed `make`, `make check` and `make verify`. Both callers keep the
+     same hypotheses and bounds. Later lines in Part 11 moved up by eight.
+     The part map, schedule order and citations are unchanged.
    * [The incoming equation](Curvature/Optical/Bootstrap/GraphSource.lean)
      now holds through both caps, using the restricted orientation
      from the earlier scratch calculation. [The real scalar potentials](Curvature/Optical/Bootstrap/GraphPair.lean)
      retain this choice and the graph threshold. The [simplified
-     increment proof](../part11.tex#L8818-L8873) keeps both endpoint
+     increment proof](../part11.tex#L8810-L8865) keeps both endpoint
      pairings through approximation. Both callers use the same five
      bounds. The change passed `make`, `make check` and `make verify`.
      Section 79 starts one source line earlier. The part map, schedule
@@ -71,15 +79,15 @@ The [operator notes](docs/massive.md) describe the preceding results.
    * [Heat block continuity](Curvature/Optical/Bootstrap/Blocks/Continuity.lean)
      and [mixed norms](Curvature/Optical/Bootstrap/Blocks/Norms.lean)
      cover 1,419, including the weighted sequence at every time.
-   * The [torsion proof](../part11.tex#L8629-L8633)
+   * The [torsion proof](../part11.tex#L8621-L8625)
      now cites the weighted Codazzi calculation. The change passed
      `make`, `make check` and `make verify`. Only the caller counts
      at 1,347 and 1,379 changed in the schedule.
    * [Slab and singleton Fourier bounds](Curvature/Optical/Bootstrap/Fourier.lean)
      complete 1,413. [Degenerate prefixes](Curvature/Optical/Bootstrap/Degenerate.lean)
      use all levels of one branch for the incoming derivative in
-     1,416. The [updated proof](../part11.tex#L8214-L8232) passed
-     `make`, `make check` and `make verify`. Its caller at line 8346
+     1,416. The [updated proof](../part11.tex#L8206-L8224) passed
+     `make`, `make check` and `make verify`. Its caller at line 8338
      uses the same constant. The schedule and part map are unchanged.
    * [The component energy space](Curvature/Optical/Massive/EnergySpace.lean)
      gives the weak-gradient equivalence under just the slice

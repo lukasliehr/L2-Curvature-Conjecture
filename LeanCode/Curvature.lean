@@ -751,6 +751,9 @@ import Curvature.Optical.Bootstrap.GraphSource.Four
 import Curvature.Optical.Bootstrap.GraphSource.Geometry
 import Curvature.Optical.Bootstrap.GraphSource.Interior
 import Curvature.Optical.Bootstrap.Integrated
+import Curvature.Optical.Bootstrap.Joint.Cap.Initial
+import Curvature.Optical.Bootstrap.Joint.Mass.Tensors
+import Curvature.Optical.Bootstrap.Joint.Trace
 import Curvature.Optical.Bootstrap.Low
 import Curvature.Optical.Bootstrap.Low.Linear
 import Curvature.Optical.Bootstrap.Low.Multiplier
@@ -759,7 +762,13 @@ import Curvature.Optical.Bootstrap.Mass
 import Curvature.Optical.Bootstrap.Mass.Time
 import Curvature.Optical.Bootstrap.Prefix
 import Curvature.Optical.Bootstrap.Prefix.Positive
+import Curvature.Optical.Bootstrap.Resolvent
 import Curvature.Optical.Bootstrap.Resolvent.Bulk.Joint
+import Curvature.Optical.Bootstrap.Scalar.Estimates
+import Curvature.Optical.Bootstrap.Scalar.Pair.Curvature
+import Curvature.Optical.Bootstrap.Shear
+import Curvature.Optical.Bootstrap.Torsion
+import Curvature.Optical.Bootstrap.WeakRay
 import Curvature.Optical.ClosedData
 import Curvature.Optical.ClosedData.Curvature
 import Curvature.Optical.ClosedData.Metric
@@ -892,6 +901,7 @@ import Curvature.Optical.Potential.Frame
 import Curvature.Optical.Potential.Geometry.Derivative
 import Curvature.Optical.Potential.Geometry.Riccati
 import Curvature.Optical.PreparedInitial
+import Curvature.Optical.PreparedInitial.Seed
 import Curvature.Optical.PreparedInitial.Seed.Basic
 import Curvature.Optical.PreparedInitial.Seed.Variation
 import Curvature.Optical.RegularizedLength

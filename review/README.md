@@ -167,8 +167,8 @@ Later citations count distinct pairs of labelled arguments. Prose outside those 
 | 75 | [First-order optical geometry under the bootstrap assumptions](../part11.tex#L5) | [966](../main.pdf#page=966) | 11.01–11.09 |
 | 76 | [The Hodge decomposition on complete planes](../part11.tex#L3808) | [1001](../main.pdf#page=1001) | 11.09–11.14 |
 | 77 | [The sharp bound for the expansion](../part11.tex#L6301) | [1025](../main.pdf#page=1025) | 11.14–11.19 |
-| 78 | [Transported coordinates and curvature potentials](../part11.tex#L8441) | [1044](../main.pdf#page=1044) | 11.19–11.20 |
-| 79 | [First angular derivatives: proofs](../part11.tex#L8913) | [1048](../main.pdf#page=1048) | 11.20–11.23 |
+| 78 | [Transported coordinates and curvature potentials](../part11.tex#L8433) | [1044](../main.pdf#page=1044) | 11.19–11.20 |
+| 79 | [First angular derivatives: proofs](../part11.tex#L8905) | [1048](../main.pdf#page=1048) | 11.20–11.23 |
 
 ## Part 12 · Angular alignment and the optical bootstrap
 

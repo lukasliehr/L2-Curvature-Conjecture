@@ -34,6 +34,7 @@ set_option maxHeartbeats 450000
 
 local notation "μ" => Measure.prod (intervalMeasure s) (volume : Measure X)
 
+omit [NormedAddCommGroup V] in
 theorem restrict_ae_iff {f g : ℝ × X → V} :
     restrict s f =ᵐ[μ] restrict s g ↔ f =ᵐ[slab s] g := by
   have he : MeasurableEmbedding (fun z : Time s × X => (z.1.val,z.2)) :=

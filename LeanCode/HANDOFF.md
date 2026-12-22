@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 7,262 modules and 119,526
-indexed declarations. The ledger records 1,270 of 2,533 complete
-labels (50.14%), one partial and 1,262 open. This checkpoint used
+The integrated Worldstream build covers 7,297 modules and 120,220
+indexed declarations. The ledger records 1,281 of 2,533 complete
+labels (50.57%), seven partial and 1,245 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,24 +27,26 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,268, 1,301 and 1,320.
-   * Resume [entry 1,269](../part05.tex#L11109-L11276), the
-     small canonical development on a fixed cylinder. The [region,
-     evolution and mixed estimates](docs/einstein.md#canonical-development-on-the-fixed-cylinder)
-     are integrated. The evolution theorem takes localized inputs.
-     Prove these from the stated data using the fixed cutoff equal to
-     one on the closed ball of radius 7/4 and supported in the ball of
-     radius 2. Transfer the constraints by equality of germs. Use
-     [the state bound](Curvature/Einstein/CanonicalSlab/State.lean)
-     with the same Frobenius norms as `FixedCylinder.Localized`.
-   * Transfer the canonical jets and prove the signature, time
-     orientation and initial normal. Supply the initial deviation
-     to [the order-zero estimate](Curvature/Einstein/FixedCylinder/Value.lean)
-     and combine it with
-     [the positive orders](Curvature/Einstein/FixedCylinder/Mixed.lean)
-     to get the claimed supremum bounds. Keep the existence time
-     dependent only on ellipticity and orders zero through three,
-     with the constants using orders through max(3,m+2).
+2. Verified entries are 1–1,270, 1,272–1,277, 1,285, 1,287,
+   1,289, 1,301 and 1,320. The report has 21,232 mapped rows.
+   * Resume [entry 1,271](../part10.tex#L3987-L4053). The six charts,
+     their metric and Christoffel bounds, and the extension estimate
+     are in [RoundJets](Curvature/Exterior/RoundJets.lean).
+     Prove the joint spatial and angular derivative estimate with
+     the round square-sum norm. See [the exterior notes](docs/exterior.md).
+   * For 1,278 the global speed bound is available. Bound the jets of
+     the symbol and its defect using the inverse metric estimate and
+     the positive maps. Then prove the physical ray equation and flow.
+   * For 1,286 construct the local hypersurface slice in the smooth
+     extensions and apply the signed Gauss and Codazzi identities.
+     Complete maximality, observer and acceleration under rescaling
+     at 1,290. The inverse of the projected chart at 1,293 still
+     needs regularity and displacement for the actual projection.
+     The scale choice and the Cartesian norm conversion for 1,300
+     do not yet provide the comparison isometry.
+   * [The fixed-cylinder model](Curvature/Einstein/FixedCylinder.lean)
+     and [moving fibre](Curvature/Einstein/SpatialFibre.lean) complete
+     1,269 and 1,270. See [the canonical development notes](docs/einstein.md#canonical-development-on-the-fixed-cylinder).
    * [The jet rules](docs/geometry.md#spatial-jets-and-positive-normalization)
      handle entry 1,257 and the positive maps of 1,258, including
      antipodal momenta. [Normal waves and optical screens](docs/geometry.md#normal-waves-and-optical-screens)
@@ -55,7 +57,7 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
      formulas. See [the design notes](docs/inversion.md#the-selected-physical-inverse).
      The revisions in Parts 8 and 9 passed `make`, `make check`
      and `make verify`. The current schedule has 14,853 direct edges
-     in unchanged order. The ledger report has 20,964 mapped rows.
+     in unchanged order.
 
    The [inversion notes](docs/inversion.md) describe the two cap
    measures, the finite [coefficient rows](Curvature/Initial/Rows.lean),

@@ -204,7 +204,7 @@ is empty. Repeated original charts count only once in the selection.
 
 ## Canonical development on the fixed cylinder
 
-Entry 1,269 is partial. [The region](../Curvature/Einstein/FixedCylinder/Region.lean)
+[The region](../Curvature/Einstein/FixedCylinder/Region.lean)
 uses the open cone of radius 7/4 and the minimum of half the slab time
 and the reciprocal of eight times the propagation speed. A lower bound
 for the distance to the complement gives inclusion in the strict region
@@ -212,7 +212,7 @@ even at the origin. Both time caps are inside the open cone over the
 ball of radius 5/4.
 
 [Localized](../Curvature/Einstein/FixedCylinder/Evolution.lean) describes
-the estimates still to be obtained from the spatial cutoff. Its two
+the inputs obtained from the spatial cutoff. Its two
 Sobolev inputs use the Frobenius norm. The order-two bound fixes a
 common slab before the amplitude or higher bounds are chosen. On it
 the scaled state estimate holds for every order without division by the
@@ -225,5 +225,30 @@ For [order zero](../Curvature/Einstein/FixedCylinder/Value.lean),
 the derivative of the path of metric entries is the velocity row.
 The segment from zero to any time in the closed interval stays in it.
 The mean-value bound uses the state estimate at orders (0,2) and
-the input deviation at the point. A bound for the latter still has
-to come from the cutoff data.
+the input deviation at the point. The initial metric differs from the
+flat matrix only in its spatial block. Its entry norm is exactly the
+Frobenius length of the initial spatial deviation.
+
+[The cutoff estimate](../Curvature/Einstein/FixedCylinder/Cutoff.lean)
+takes the L² norm of the finite sum of absolute derivatives of the
+fixed cutoff with their binomial coefficients. In each Leibniz term
+the other factor is controlled by one Cartesian supremum. The gradient
+requires order p+1 and the second form needs only p. The
+[constraint transfer](../Curvature/Einstein/FixedCylinder/Germs.lean)
+uses equality of germs on the open ball of radius 7/4. It does not impose
+any constraint on the transition annulus. The
+[canonical development](../Curvature/Einstein/FixedCylinder.lean)
+chooses the positive time before all bounds except the order-three
+one. The cost function agrees on any two input sequences equal
+through max(3,m+2). The bound holds without dividing by the amplitude.
+The [geometry](../Curvature/Einstein/FixedCylinder/Geometry.lean)
+uses the signature of the filled region and the unit and orthogonality
+identities of the actual initial slice.
+
+[The moving preimage](../Curvature/Einstein/SpatialFibre.lean)
+uses the augmented map preserving time. The image of the compact
+cylinder outside an inverse chart is closed. This excludes additional
+preimages near a singleton fibre, even at either endpoint. At a time
+with two distinct preimages the two inverse branches remain distinct
+nearby. Connectedness then propagates uniqueness from the initial
+identity.

@@ -124,6 +124,8 @@ import Curvature.DivCurl.LeafRecovery
 import Curvature.DivCurl.Notation
 import Curvature.DivCurl.Recovery
 import Curvature.Einstein.ArrayBounds
+import Curvature.Einstein.BottomConstraints.Block
+import Curvature.Einstein.BottomConstraints.Gauss
 import Curvature.Einstein.CanonicalSlab
 import Curvature.Einstein.CanonicalSlab.State
 import Curvature.Einstein.Cap
@@ -132,8 +134,7 @@ import Curvature.Einstein.EndWaves.Background
 import Curvature.Einstein.EndWaves.Transfer
 import Curvature.Einstein.ExteriorCutoffs
 import Curvature.Einstein.Filled
-import Curvature.Einstein.FixedCylinder.Mixed
-import Curvature.Einstein.FixedCylinder.Value
+import Curvature.Einstein.FixedCylinder
 import Curvature.Einstein.FluxEstimate
 import Curvature.Einstein.Frozen
 import Curvature.Einstein.Gap
@@ -141,6 +142,7 @@ import Curvature.Einstein.HarmonicData
 import Curvature.Einstein.IntegralOrder
 import Curvature.Einstein.MultilinearTime
 import Curvature.Einstein.NormalFlow
+import Curvature.Einstein.SpatialFibre
 import Curvature.Einstein.StateEquation
 import Curvature.Einstein.WeightedSobolev
 import Curvature.Elliptic.CZBackground
@@ -152,6 +154,16 @@ import Curvature.Extension.Classical
 import Curvature.Extension.Classical.Residual
 import Curvature.Extension.Radial.ArrayConvolution
 import Curvature.Extension.Reference
+import Curvature.Exterior.Comparison
+import Curvature.Exterior.Envelope
+import Curvature.Exterior.GraphInverse
+import Curvature.Exterior.InverseJets
+import Curvature.Exterior.ModelScales
+import Curvature.Exterior.PhaseInverse
+import Curvature.Exterior.Polar
+import Curvature.Exterior.Rescale
+import Curvature.Exterior.RoundJets
+import Curvature.Exterior.ScaledPhase.Germs
 import Curvature.FIO.Branch
 import Curvature.FIO.Coercivity
 import Curvature.FIO.Coupled

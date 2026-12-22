@@ -107,3 +107,53 @@ segment. The [graph theorem](../Curvature/Exterior/GraphDomain.lean)
 uses the inverse of the projected comparison map. Both the metric and
 the second form are evaluated along that inverse. Their pullback
 identities give maximality on each spatial graph, including both caps.
+
+## The local Poisson estimate
+
+The [global Cartesian chart](../Curvature/Exterior/GreenLapse/Metric.lean)
+identifies the exact metric measure and the differential length. The
+[Sobolev comparison](../Curvature/Exterior/GreenLapse/Sobolev.lean)
+uses Λ to the powers 1/4 and 5/4 for the scalar and covector terms.
+[One sequence of compact tests](../Curvature/Exterior/GreenLapse/Identify.lean)
+approximates both the value and the differential. The energy equation
+then identifies the smooth representative with the inverse.
+
+In [the separated-source estimate](../Curvature/Exterior/GreenLapse/Abstract/Separated.lean),
+normalize the far source when its mass is positive. Two cross tests
+and two tests with the square cutoff give a single expression. The
+[two squares](../Curvature/Exterior/GreenLapse/Abstract/Squares.lean)
+give an upper bound involving only the local second moments. Restore
+the mass by linearity and treat mass zero separately. The
+[pointwise conclusion](../Curvature/Exterior/GreenLapse.lean) uses
+normalized indicators of small finite-volume neighbourhoods. It
+requires no bound on the total volume. The [lapse estimate](../Curvature/Exterior/LapseSize.lean)
+uses the resulting inequality at radius R/64. A bound on the compact
+core is needed only for qualitative integrability of the source.
+
+## Higher derivatives on the graph
+
+The [interior estimate](../Curvature/Exterior/Interior.lean) uses the
+exact Calderón–Zygmund thresholds at six and twelve. The cutoff is
+squared on the Hessian and appears once on the gradient. Integration
+by parts and Hölder absorb the first derivative before the Morrey
+estimate is applied on the inner ball. In the [graph induction](../Curvature/Exterior/GraphJets.lean)
+the first differentiated source contains a quadratic Hessian term.
+The twelfth norm controls its sixth norm. At every higher order only
+one factor needs the highest derivative in L⁶. The operator jets are
+converted back to the full sum of Cartesian Hölder norms.
+
+The [induced fields](../Curvature/Exterior/GraphFields.lean) have
+order m bounds from the model through m+2. The physical second form at
+the centre uses a separate order-zero choice. For [curvature](../Curvature/Exterior/Curvature.lean)
+the frame is orthonormal in the physical observer form. Each slot is
+transported by the comparison differential, including the derivative
+slots at the caps. The scale of the order m curvature length is the
+inverse length scale to the power m+2.
+
+The [lapse induction](../Curvature/Exterior/GraphLapse.lean) uses
+the scale η²/R throughout. [The trajectory](../Curvature/Exterior/Trajectory.lean)
+keeps the increment proportional to elapsed time. The
+[return to the labels](../Curvature/Exterior/Pullback/Estimate.lean)
+uses one extra derivative of the trajectory in the two form pullbacks.
+The metric and second form use model bounds through m+5, the scalar
+lapse only through m+4.

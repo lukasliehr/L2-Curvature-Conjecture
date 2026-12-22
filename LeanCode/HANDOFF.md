@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 7,392 modules and 121,370
-indexed declarations. The ledger records 1,294 of 2,533 complete
-labels (51.09%), four partial and 1,235 open. This checkpoint used
+The integrated Worldstream build covers 7,516 modules and 122,830
+indexed declarations. The ledger records 1,303 of 2,533 complete
+labels (51.44%), three partial and 1,227 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,26 +27,30 @@ for reproduction. All paths below are relative to `LeanCode/` unless stated othe
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. Verified entries are 1–1,287, 1,289–1,293, 1,301 and 1,320.
-   The report has 21,624 mapped rows.
-   * Resume [entry 1,288](../part10.tex#L3205-L3308). The
-     [cutoff hypotheses](Curvature/Exterior/GreenLapse/Abstract/Basic.lean)
-     specify the two compact tests. Prove the Green inverse estimates
-     with those tests, instantiate the global chart, identify the
-     smooth solution with the inverse and pass to a pointwise estimate.
-   * For 1,294 integrate the cutoff estimate, combine it with gradient
-     interpolation, absorb the lower-order term and use the ball Morrey
-     estimate. For 1,300 the [canonical model](Curvature/Exterior/ModelData.lean)
-     has both forms and the bounds. Prove the column matching, gluing
-     and velocity and displacement estimates to get the comparison chart.
-     For 1,305 the [physical input](Curvature/Exterior/PhaseInput.lean)
-     and [scale choices](Curvature/Exterior/PhaseScales.lean) are ready.
-     The coefficient theorem, jet assembly and physical estimates remain.
-   * The [exterior notes](docs/exterior.md) cover the round derivatives,
-     ray flow and wave estimates as well as rescaling and buffered graphs.
-     The [Part 10 ray argument](../part10.tex#L3866-L3985) passed
-     `make`, `make check` and `make verify`. The start of Lemma 70.31 moved
-     to page 917. All source ranges, the part map and label order persisted.
+2. Verified entries are 1–1,299 and 1,301–1,303 and 1,320.
+   The report has 22,111 mapped rows.
+   * Resume [entry 1,300](../part10.tex#L2497-L2685). The
+     [canonical model](Curvature/Exterior/ModelData.lean) has both
+     forms and the bounds. For the columns complete the physical
+     time cut from the [ambient metric](Curvature/Exterior/Column/Ambient/Space.lean),
+     finish the reflected model and apply the [reversed matching theorem](Curvature/Exterior/Column/Reversed.lean).
+     Transfer the immersion to the physical coordinates, undo both
+     dilations and prove agreement on overlaps along vertical segments.
+     Glue the columns using their ambient germs at the two caps.
+   * For 1,304 combine the pointwise graph estimate, lapse bound and
+     [return to physical labels](Curvature/Exterior/Pullback/Estimate.lean)
+     over all the centres given by 1,300. For 1,305 the [physical
+     input](Curvature/Exterior/PhaseInput.lean), [scale choices](Curvature/Exterior/PhaseScales.lean)
+     and [symbol derivatives](Curvature/Exterior/PhaseSymbols.lean)
+     are ready. Combine the coefficient estimates with the scaled
+     phase results and return to the physical angular norms.
+   * [The exterior notes](docs/exterior.md) cover the round derivatives,
+     ray flow, Green estimate, higher graph bounds and physical pullback.
+     The changes to [the Poisson estimate](../part10.tex#L3205-L3308)
+     and [the signed wave formula](../part10.tex#L4262-L4312) passed
+     `make`, `make check` and `make verify`. The two batch boundaries
+     at 501 and 1,285 changed. Schedule order, source ranges, the part
+     map and the 14,853 direct edges are unchanged.
    * [The fixed-cylinder model](Curvature/Einstein/FixedCylinder.lean)
      and [moving fibre](Curvature/Einstein/SpatialFibre.lean) complete
      1,269 and 1,270. See [the canonical development notes](docs/einstein.md#canonical-development-on-the-fixed-cylinder).

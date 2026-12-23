@@ -39,3 +39,13 @@ Missing signed data have infinite size. [The model](../Curvature/Recovery/Datum/
 [The bounds of the forcing data on a leaf](../Curvature/Recovery/Datum/Slices.lean) concern whole arrays of lowered jets, with a constant that depends
 only on the type of the model. [A letter moved to the front of a word](../Curvature/Recovery/Datum/FrontLetter.lean) leaves a list of products whose
 length and coefficients are explicit.
+
+[The commutator of the wave operator with the Laplacian](../Curvature/Connection/Equations/BoxLaplacianSetting.lean) and
+[the potential of the electric field](../Curvature/Connection/Equations/ElectricPotential.lean) have coefficient lists that are chosen before the
+setting. The proof evaluates one identity in the product of all vacuum Coulomb frames.
+
+[The temporal remainder](../Curvature/Recovery/Remainder/Defect.lean) is estimated by a recursion on the order. The difference between the time
+derivative of a jet and the jet of the time derivative is a fixed linear map of products with two small factors, so no list of words is needed.
+
+[The higher temporal estimates](../Curvature/Recovery/Order/TemporalUpgrade.lean) bound each leaf by one Borel function of time and integrate only this
+function. Leaves where it is infinite need no argument.

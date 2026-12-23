@@ -274,3 +274,7 @@ estimates use it on every cut, not for almost every time. [The endpoint bound](.
 the supremum of U. [The normal derivative](../Curvature/Optical/MassiveShear/Transverse.lean) is tested with the resolvent, and the
 supremum of U replaces the plane product estimate in the curvature term. The real field Z = iV
 carries the component V. [The angular equations](../Curvature/Optical/MassiveShear/Residual/Statement.lean) are real tensor identities.
+
+[The localized shear estimates](../Curvature/Optical/MassiveShear/Prefix/Massive.lean) have one constant, chosen before the slab, the sizes and the
+prefix. [The angular assembly](../Curvature/Optical/Buffer/Assembly/Main.lean) forms the records of the increasing phases u₋(t,x,ω) and −u₊(t,x,−ω)
+with the same constants.

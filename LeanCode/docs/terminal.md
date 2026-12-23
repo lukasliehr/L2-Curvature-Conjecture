@@ -28,3 +28,6 @@ lowered array and needs neither maximality nor the vacuum equation.
 keeps its labels apart from the development, and [the comparison](../Curvature/Introduction/Assembly/Comparison.lean) of two of them is an
 isometry that respects the clocks. [The core cover](../Curvature/Final/CoreCover.lean) and
 [the registration](../Curvature/Final/Registration.lean) are independent of the existence proof.
+
+[The low bounds of a reference slab](../Curvature/LowReference/LowBounds.lean) come in three groups for the products, the waves and the leaves. Callers
+need only some of the groups, so each group is a separate structure.

@@ -125,3 +125,7 @@ and [the signed curl](../Curvature/Connection/Curl/SignedCurl.lean) hold in ever
 a = b. The radius and the thresholds are explicit functions of the window constants.
 [The initial connection](../Curvature/Coulomb/Initial/TemporalBound/Estimate.lean) takes the metric of the chart and its smallness as two
 hypotheses. [The Fermi transport](../Curvature/Coulomb/Buffer/Transport.lean) of a buffer includes the case of equal times.
+
+[The continuity of the temporal connection](../Curvature/Connection/Temporal/Continuity/Statement.lean) is stated with one structure for each group of
+norms. [The spatial records](../Curvature/Coulomb/TimeRecord/Spatial.lean) of a framed window give paths in every Sobolev space for the entries of the
+connection, the acceleration and the curvature.

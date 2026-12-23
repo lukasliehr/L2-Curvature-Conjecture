@@ -217,3 +217,9 @@ identity of the cap. The threshold depends on the constants of the record and no
 [The choice of the improved records](../Curvature/Strategy/FaceRecords/Inputs.lean) is one theorem with all constants before the prefix. For the broad
 estimates [the slab part](../Curvature/Strategy/FaceRecords/Broad/Slab.lean) of the inputs is taken from the record, with the size of the face in place
 of the angle. [The ordinary face data](../Curvature/Strategy/Provisional/Ordinary/FaceData.lean) need 16m ≤ a only.
+
+[The sharp prefix](../Curvature/Strategy/Provisional/Sharp.lean) is a definition, because the prefix carries its charts and frames. Every planar setting
+in the graph labels has the same [parallel frame](../Curvature/Strategy/Provisional/Frame.lean), whatever its constant is.
+
+[The broad records](../Curvature/Strategy/FaceRecords/Broad.lean) and [the first angular estimates](../Curvature/Strategy/FaceRecords/FirstAngular.lean)
+have one threshold each, which depends on the constants of the records only.

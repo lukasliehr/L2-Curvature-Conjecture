@@ -776,3 +776,9 @@ one-sided at the caps. It is the divergence of the product at all inner times.
 
 [The levels of a phase](../Curvature/Optical/PhaseLevels.lean) are null hypersurfaces in every slab chart. The radical of the metric on the tangent
 space is the span of the ray direction.
+
+[The traces on the caps](../Curvature/ProductSlab/Completed/CapTrace/Trace.lean) are stated for one leaf and one level. [A bridge](../Curvature/ProductSlab/Completed/CapTrace/Selected.lean)
+transfers them to the records of the selection.
+
+[Two slabs that agree on a common prefix](../Curvature/Strategy/RowAgreement/Slab.lean) have the same connection, curvature and second form there. The
+derivatives at the last time are one-sided in one slab and may be two-sided in the other. For smooth functions both are equal.

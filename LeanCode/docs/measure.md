@@ -380,3 +380,20 @@ an increasing sequence of tests for the indicator of an open set.
 line and both half-lines together through `HalfLine`. The normal component is
 integrated by the fundamental theorem of calculus, the others by translation
 invariance. Compact support is only needed on the half-space.
+
+## Divergence with caps and null transport
+
+[Flat charts](../Curvature/Measure/Coarea/SlabDivergence/Flat.lean) of a clock turn the slices
+into level sets of the first coordinate, also at the two caps. Fields need only a local C¹
+extension across a cap, see `IsC1Field`. [The slab theorem](../Curvature/Measure/Coarea/SlabDivergence/Slab.lean)
+has the cap densities with the inverse lapse and holds for real and complex sections on both
+measures. The complex versions integrate the two real parts separately, so no
+integrability is assumed for the product of a section with a divergence.
+
+[Null adjoints](../Curvature/Measure/Coarea/NullTransport/Adjoint.lean) come from the same theorem.
+The divergence of the generator is the trace of the null second form, and
+[area densities](../Curvature/Measure/Coarea/NullTransport/Charts.lean) are transported along section flows
+that only have to be immersions. [Spatial adjoints](../Curvature/Measure/Coarea/SlabDivergence/Spatial.lean)
+hold on the whole slab for pairs whose supports meet in a compact set. The slice divergence is the
+intrinsic one, because [the induced connection](../Curvature/Measure/Coarea/SlabDivergence/Immersion.lean)
+pairs with tangent vectors as the ambient connection does.

@@ -77,3 +77,17 @@ paths of the metric and the frame, without a separate compactness argument.
 [The Bochner bound](../Curvature/Coulomb/Restart/Bochner.lean) holds on every
 Riemannian 3-manifold with the Sobolev and curvature hypotheses, first for
 tests and then on the completion.
+
+## Windows in fixed coordinates
+
+[The gauge algebra](../Curvature/Elliptic/Gauge/Algebra.lean) uses mathlib's exponential in a normed algebra. The
+derivative of the conjugation is an integral over the segment, which gives
+[the rotation formulas](../Curvature/Elliptic/Gauge/Rotation.lean) without power series.
+[Integer Sobolev multipliers](../Curvature/Sobolev/Multipliers/Product.lean) act on lists of weak derivatives, and
+`W^{m,∞}` is a closed space of such lists.
+
+[The window coefficients](../Curvature/Coulomb/Window/Coefficients.lean) are smooth paths in these spaces.
+[The leaf spaces](../Curvature/Coulomb/Window/Spaces.lean) are the fixed coordinate spaces with an
+equivalent norm that depends continuously on the time. [The scalar inverse](../Curvature/Coulomb/Restart/InverseOperator.lean)
+is unique among all functions in `L⁶` with a square integrable weak differential.
+The [supremum bound](../Curvature/Coulomb/Restart/Supremum.lean) holds for the continuous representative.

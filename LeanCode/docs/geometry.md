@@ -561,6 +561,12 @@ with one constant for the chart and the coefficients. The balance is assumed on 
 strip between two times of a face, which is stronger than the balance on
 the window. The restriction to a smaller window keeps all constants.
 
+[Compact data](../Curvature/ProductSlab/Completed/CompactEstimates.lean) are estimated on the full
+window. [Cone waves](../Curvature/Wave/Normal/ConeWave.lean) for the normal metric are solved back to the
+first time and then forward, so the support condition holds on both sides of the given time.
+[Uniqueness of paths](../Curvature/ProductSlab/Completed/PathUnique.lean) compares two solutions in possibly
+different completions of the same energy space.
+
 ## Half-order norms on a cap section
 
 [The bundles](../Curvature/Optical/FixedFace/Cap/Bundle.lean) over the initial section
@@ -587,6 +593,14 @@ bounds on every face of both phases in every round orthonormal
 identification. Its essential suprema agree with suprema because the
 norms along the rays are continuous.
 
+[`FaceDirection`](../Curvature/Optical/FixedFace/Broad/Direction.lean) fixes one angle and level of a broad face
+and one tangent direction. The [ordinary estimates](../Curvature/Optical/FixedFace/Broad/Ordinary.lean) have
+one constant for all directions and prefixes. The transfer to another face covers every subset of the face.
+
+[The first energy traces](../Curvature/Optical/FixedFace/Traces/First.lean) and the bounds on
+[the normalized face](../Curvature/Optical/FixedFace/Traces/Norms.lean) have constants that depend only on the
+metric comparison, not on the rank of the tensor. All sizes are in `ℝ≥0∞`, so finiteness is not assumed.
+
 ## Prepared buffers and angular caps
 
 [`PreparedBuffer`](../Curvature/Optical/Buffer/Prepared.lean) contains the five groups of
@@ -598,6 +612,12 @@ with constants common to all centres, radii, times and levels.
 [Target caps](../Curvature/Optical/Buffer/TargetCap.lean) use the coordinates of one
 fixed direction for the faces of all angles in the cap.
 
+[`AngularPrefix`](../Curvature/Optical/Buffer/Angular/Prefix.lean) joins the buffer to a slab with broad inputs.
+The two slabs are identified by equality of the fields on the closed slab. The angular
+[ray coefficients](../Curvature/Optical/Buffer/Angular/RayCoefficients.lean) use this identification.
+[Shifts](../Curvature/Optical/Buffer/ShiftIntegral.lean) of a level have one integral bound for all levels, and
+[half-order norms](../Curvature/Optical/Buffer/HalfComparison.lean) on neighbouring sections are compared through it.
+
 ## The initial optical cap
 
 [`InitialCap.Slice`](../Curvature/Optical/InitialCap/Fields.lean) consists of the physical
@@ -607,3 +627,8 @@ nonzero gradient. A `Section` parametrizes a level by a plane.
 At size zero [every field is explicit](../Curvature/Optical/InitialCap/Affine.lean).
 [The norm comparison](../Curvature/Optical/InitialCap/Norms.lean) between intrinsic and
 Fourier norms allows infinite values.
+
+[The Cauchy data](../Curvature/Optical/InitialCap/Cauchy.lean) of the prepared scalar satisfy the signed formula.
+[The preparation](../Curvature/Optical/InitialCap/Preparation.lean) makes its choices before the input.
+[Cap defects](../Curvature/Optical/InitialCap/CapDefects.lean) hold for every lapse and frame on the cap,
+with the balls and the whole plane treated by the same area comparison.

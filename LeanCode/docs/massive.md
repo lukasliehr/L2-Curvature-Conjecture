@@ -247,3 +247,11 @@ smooth inverse-frame coefficient recovers the planar derivatives
 directly from the component equations. The initial value comes from
 the continuous time trace. The area blocks in [the window sums](../Curvature/Optical/Bootstrap/Sharp/Windows.lean)
 are those of the original face, also on the diagonal.
+
+## The split of the shear and its incoming trace
+
+[The split](../Curvature/Optical/MassiveShear/Split.lean) applies the inverse of the shifted second block to the
+source on every cut. The two summands are real tensors whose components form the unique solution in
+the domain of the closed block. The inverse is bounded from area `L²` to `H¹`, uniformly over the cuts. [The incoming trace](../Curvature/Optical/MassiveShear/Incoming.lean) is bounded on every section by
+the energy of the components. The constant depends on the comparison constant alone, and
+the smallness needed for the area density is part of the face bounds.

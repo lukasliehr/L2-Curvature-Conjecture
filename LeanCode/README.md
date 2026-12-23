@@ -63,7 +63,9 @@ mathematical content and every substantive TeX correction.
 
 Use `python3 scripts/check.py` for the full kernel replay of the library
 and both showcase files. It also checks the axioms of both theorems and
-compares the saved dependency report. The optional `--incremental` replay uses cached hashes of the
+compares the saved dependency report. The replay runs one checker on each of
+three quarters of the cores, or as many as `CURVATURE_REPLAY_JOBS` says, and requires
+that they check every module exactly once. The optional `--incremental` replay uses cached hashes of the
 project artifacts, toolchain, Lake configuration, manifest and checker
 sources. The cache in `.lake/build/curvature-replay.json` is disposable.
 

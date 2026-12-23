@@ -15,6 +15,10 @@ the end of the file.
 * `bounds_on_given_development`: every given solution satisfies the same estimates, up to such a
   time and as long as it exists. The main theorem of the paper has this form.
 
+Data and solutions are smooth, with one asymptotically flat end. The paper reads the conjecture in
+the same way: the `L²` bounds decide how long a smooth solution can be continued (Remark 1.2). The
+theorems do not assert existence for rough data that only satisfy the `L²` bounds.
+
 The file only imports mathlib and uses its manifolds, Riemannian metrics and integrals. Curvature
 and covariant derivatives are defined below by the usual coordinate formulas.
 
@@ -265,8 +269,8 @@ def spacetimeMetric (T : ℝ) (φ : OpenPartialHomeomorph S E3) :
   e := Sum.elim (fun _ => (1, 0)) fun i => (0, EuclideanSpace.single i 1)
   g z := .fromBlocks (.of fun _ _ => -n z.1 (φ.symm z.2) ^ 2) 0 0 (comp φ (g z.1).inner z.2)
 
-/-- The curve `t ↦ (t, x t)` on the open interval `I` is causal: it is continuous and piecewise
-`C¹`, with `|dx/dt| ≤ n`. -/
+/-- For a positive lapse `n`, the curve `t ↦ (t, x t)` on the open interval `I` is causal: it is
+continuous and piecewise `C¹`, with `|dx/dt| ≤ n`. -/
 def CausalOn (x : ℝ → S) (I : Set ℝ) : Prop :=
   ∀ t ∈ I, (∃ ε > 0, ContMDiffOn 𝓘(ℝ) 𝓘₃ 1 x (Icc (t - ε) t) ∧
       ContMDiffOn 𝓘(ℝ) 𝓘₃ 1 x (Icc t (t + ε))) ∧
@@ -339,7 +343,8 @@ size of these norms.
 
 * There is a development of `D` on the time interval `[0,T]`.
 * On every slice `‖𝐑‖ + ‖∇k‖ ≤ C` in `L²`, and the volume radius is at least `1/C`.
-* All higher derivatives are controlled: `∑_{j ≤ m} ‖𝐃ʲ𝐑‖ ≤ A m · ∑_{j ≤ m} (‖∇ʲ Ric‖ + ‖∇ʲ⁺¹ k‖)`.
+* All higher derivatives are controlled: for every `m ≥ 1`,
+  `∑_{j ≤ m} ‖𝐃ʲ𝐑‖ ≤ A m · ∑_{j ≤ m} (‖∇ʲ Ric‖ + ‖∇ʲ⁺¹ k‖)`.
 * The slices are asymptotically flat, continuously in time on all of `[0,T]`.
 * The development is unique: every other one has the same `n` and `g` at all common times. -/
 theorem bounded_L2_curvature (M ν : ℝ≥0) (hν : 0 < ν) :

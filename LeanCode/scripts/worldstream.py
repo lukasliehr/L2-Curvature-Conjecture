@@ -25,7 +25,7 @@ SSH = ["ssh", "-T", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes",
        "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=30", "-o", "ServerAliveCountMax=5"]
 GUARD = (f"cd {shlex.quote(DEST)} && test ! -e .git && "
          'test "$(cat .l2c-worldstream)" = "L2-Curvature-Conjecture build mirror v1"')
-ENV = 'export PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=12'
+ENV = 'export PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=12 CURVATURE_REPLAY_JOBS="$(nproc)"'
 BUILD_INPUTS = ["LeanCode/Curvature.lean", "LeanCode/lean-toolchain",
                 "LeanCode/lake-manifest.json", "LeanCode/lakefile.toml"]
 INPUTS = [*BUILD_INPUTS, "review/order.tsv", "LeanCode/ledger.tsv",

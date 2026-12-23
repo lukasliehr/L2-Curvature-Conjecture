@@ -6,10 +6,11 @@ file only. [Showcase_WithProofs.lean](../Showcase_WithProofs.lean) has the same 
 statements and the proofs from the library.
 
 [Statement.lean](../Curvature/Showcase/Statement.lean) is the copy of the definitions inside the library, in the namespace
-`Curvature.Showcase`. Change both files together. The file with proofs identifies
-the two copies of a structure field by field, all other definitions agree by unfolding.
-[Compare.lean](../scripts/Compare.lean) then checks that every constant of the statement file occurs in the
-file with proofs with the same type and value.
+`Curvature.Showcase`. Change both files together. The file with proofs relates the two copies. Plain
+definitions agree by unfolding, and lemmas transfer the fields of the structures.
+[Compare.lean](../scripts/Compare.lean) checks that every public constant of the statement file occurs in the file
+with proofs with the same type. Apart from the proofs of the two theorems, it also compares the values.
+With `CURVATURE_AXIOMS` set, it collects the axioms behind both proofs.
 
 ## Choices
 
@@ -20,7 +21,10 @@ file with proofs with the same type and value.
   estimate on every closed interval `[0,T']` therefore covers half-open intervals too.
 * **Cauchy property.** A causal curve is a piecewise `C¹` map `x` with `|dx/dt| ≤ n`. The
   slices are Cauchy hypersurfaces if and only if every such curve on `(a,b)` has limits at
-  both ends. Mathlib has no causal curves, and this form needs no spacetime manifold.
+  both ends. An end of a curve is a point of the spacetime, its velocity need not converge
+  there. Mathlib has no causal curves, and this form needs no spacetime manifold.
+* **Lapse.** The condition `n → 1` at infinity fixes the time function. Without it `-dt² + e` and
+  `-4 dt² + e` would be two developments of the same data.
 * **Ends.** The charts at infinity depend on the time and only need to exist near every
   time. The text requires the same of a given development. The development that the first
   theorem constructs has one family of charts over the whole interval.
@@ -39,23 +43,31 @@ asymptotically flat vacuum solution and a maximal foliation. Up to a time that d
 slices, the volume radius and the higher derivatives of `𝐑`.
 
 * `bounds_on_given_development` has this form. The constants depend on an upper bound `M` for
-  the two norms and a lower bound `ν` for the volume radius.
+  the two norms and a lower bound `ν` for the volume radius. The theorem bounds sums at every
+  time, the paper bounds the supremum over the time of every norm. Up to constants this is the same.
 * `bounded_L2_curvature` adds that the solution exists on `[0,T]` and is unique. It assumes
   that the initial norms of all orders are finite. The constants do not depend on their size.
-* The paper leaves the decay at infinity open. `IsEnd` fixes one end with weighted square
-  integrals. The decay `g - e = O(1/r)`, `k = O(1/r²)` of Schwarzschild and Kerr is allowed.
-* Data and solutions are smooth, as in the paper. Neither theorem asserts existence for rough
+* The paper also has one end and leaves the precise decay open (Remark 2.3). `IsEnd` uses weighted
+  square integrals. They allow the decay `g - e = O(1/r)`, `k = O(1/r²)` of Schwarzschild and Kerr,
+  where every derivative gains a factor `1/r`.
+* Data and solutions are smooth. The paper reads the conjecture in the same way, as a statement on
+  the continuation of smooth solutions (Remark 1.2). Neither theorem asserts existence for rough
   data with finite `L²` norms only.
+* `volumeRadius` divides the volume of a ball by the cube of its own radius. Definition 2.1 of the paper
+  prints the largest radius there. The infimum over all smaller balls would then be zero.
 
 ## Checks
 
 * [formulas.py](../scripts/formulas.py) repeats the coordinate formulas outside Lean. It tests them on the round
   sphere, Schwarzschild, Kasner, Kerr and random metrics, mostly in exact arithmetic. This covers the
-  signs, the Bianchi and Ricci identities, the constraint equations and the independence of the chart.
+  signs, the Bianchi and Ricci identities, the equations of Gauss and Codazzi, the constraint equations
+  and the independence of the chart.
 * [Example.lean](../Curvature/Showcase/Example.lean) computes the definitions for Euclidean data and Minkowski space. In particular
   the hypotheses of both theorems can be satisfied.
 * `python3 scripts/check.py --checkpoint` compares the two files as described above. The full replay
   also collects the axioms of both theorems.
+* An independent reviewer (Astra 6.3, Max) compared every definition with the sources of mathlib and
+  both statements with the paper, twice. The second review of the final text found no error in them.
 
 ## Correspondence
 

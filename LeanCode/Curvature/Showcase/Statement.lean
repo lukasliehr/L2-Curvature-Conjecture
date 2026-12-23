@@ -246,8 +246,8 @@ def spacetimeMetric (T : ℝ) (φ : OpenPartialHomeomorph S E3) :
   e := Sum.elim (fun _ => (1, 0)) fun i => (0, EuclideanSpace.single i 1)
   g z := .fromBlocks (.of fun _ _ => -n z.1 (φ.symm z.2) ^ 2) 0 0 (comp φ (g z.1).inner z.2)
 
-/-- The curve `t ↦ (t, x t)` on the open interval `I` is causal: it is continuous and piecewise
-`C¹`, with `|dx/dt| ≤ n`. -/
+/-- For a positive lapse `n`, the curve `t ↦ (t, x t)` on the open interval `I` is causal: it is
+continuous and piecewise `C¹`, with `|dx/dt| ≤ n`. -/
 def CausalOn (x : ℝ → S) (I : Set ℝ) : Prop :=
   ∀ t ∈ I, (∃ ε > 0, ContMDiffOn 𝓘(ℝ) 𝓘₃ 1 x (Icc (t - ε) t) ∧
       ContMDiffOn 𝓘(ℝ) 𝓘₃ 1 x (Icc t (t + ε))) ∧

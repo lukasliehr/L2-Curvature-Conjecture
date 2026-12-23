@@ -2,12 +2,14 @@
 """Build the formalization, replay the project modules and verify the TeX ledger."""
 import argparse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import csv
 import hashlib
 import io
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 
@@ -94,8 +96,13 @@ def replay_inputs(modules):
     return keys
 
 
-def replay_targets(keys, decls):
+def covered(targets, modules):
     """Every prefix passed to leanchecker also checks its submodules."""
+    return {m for m in modules if any(m == t or m.startswith(t + ".") for t in targets)}
+
+
+def replay_targets(keys, decls):
+    """The prefixes of all modules that changed since the last successful replay."""
     try:
         old = json.loads(REPLAY_CACHE.read_text())
     except (FileNotFoundError, json.JSONDecodeError):
@@ -109,6 +116,40 @@ def replay_targets(keys, decls):
                   if not any(m.startswith(parent + ".") for parent in changed))
 
 
+def run_checkers(targets, modules):
+    """Check the targets in parallel processes and return the modules that the kernel accepted.
+
+    Each process has a single thread. Threads of one process need private copies of all
+    imports, since a compiled file can be mapped only once at its fixed address.
+    """
+    jobs = int(os.environ.get("CURVATURE_REPLAY_JOBS") or max(1, (os.cpu_count() or 1) * 3 // 4))
+    size = Counter(".".join(parts[:i]) for parts in (m.split(".") for m in modules)
+                   for i in range(1, len(parts) + 1))
+    limit = sum(size[t] for t in targets) // (4 * jobs) + 1
+    parts, pending = [], list(targets)
+    while pending:  # Divide the large directories.
+        target = pending.pop()
+        if target in modules or size[target] <= limit:
+            parts.append(target)
+        else:
+            depth = target.count(".") + 2
+            pending += {".".join(m.split(".")[:depth]) for m in modules if m.startswith(target + ".")}
+    groups = [[0, []] for _ in range(jobs)]
+    for target in sorted(parts, key=lambda t: (-size[t], t)):
+        smallest = min(groups)
+        smallest[0] += size[target]
+        smallest[1].append(target)
+    env = dict(line.split("=", 1) for line in output("lake", "env", "env", "-0").split("\0") if line)
+
+    def run(group):
+        return subprocess.run(["leanchecker", "--verbose", *group], cwd=ROOT, check=True, text=True,
+                              env={**env, "LEAN_NUM_THREADS": "1"}, stdout=subprocess.PIPE).stdout
+
+    with ThreadPoolExecutor(jobs) as pool:
+        logs = pool.map(run, [group for _, group in groups if group])
+        return [m for log in logs for m in re.findall(r"^replaying (\S+)$", log, re.M)]
+
+
 def compare(axioms):
     """Compare both showcase files constant by constant. A replay also collects the axioms."""
     env = {k: v for k, v in os.environ.items() if k != "CURVATURE_AXIOMS"}
@@ -118,16 +159,21 @@ def compare(axioms):
 
 def replay(modules, decls, incremental):
     modules = modules | set(SHOWCASE)
+    base = ROOT / ".lake/build/lib/lean"
+    stale = {".".join(p.relative_to(base).with_suffix("").parts) for p in base.rglob("*.olean")} - modules
+    require(not stale, f"Remove the compiled files of modules without sources: {sorted(stale)}")
     before = replay_inputs(modules)
     targets = replay_targets(before, decls) if incremental else ["Curvature", *SHOWCASE]
-    if targets:
-        subprocess.run(["lake", "env", "leanchecker", *targets], cwd=ROOT, check=True,
-                       env={**os.environ, "LEAN_NUM_THREADS": os.environ.get("LEAN_NUM_THREADS", "5")})
+    # The root only imports the other modules.
+    require(all(d["module"] != "Curvature" for d in decls.values()), "Unexpected declaration in Curvature.lean")
+    expected = covered(targets, modules) - {"Curvature"}
+    accepted = run_checkers(targets, modules - {"Curvature"})
+    require(sorted(accepted) == sorted(expected), "The replay did not check every module once")
     require(before == replay_inputs(modules), "Project artifacts changed during replay. Run again.")
     tmp = REPLAY_CACHE.with_suffix(f".{os.getpid()}.tmp")
     tmp.write_text(json.dumps(before, sort_keys=True))
     tmp.replace(REPLAY_CACHE)
-    return sum(any(m == t or m.startswith(t + ".") for t in targets) for m in modules), len(modules)
+    return len(expected), len(modules - {"Curvature"})
 
 
 def links(name, decls, anchors):

@@ -271,8 +271,7 @@ def slicing():
          2 * r[0, 0] / n.at() ** 2 + scalar == s.tr(s.ric())[()].at()
          - norm_sq(matrix(g), at(k)) + trace.at() ** 2)
     test("random slicing: the equation of Codazzi",
-         all(r[0, i + 1] / n.at() == s.d(i, trace).at() - div[i,].at() for i in i3)
-         or all(r[0, i + 1] / n.at() == div[i,].at() - s.d(i, trace).at() for i in i3))
+         all(r[0, i + 1] / n.at() == s.d(i, trace).at() - div[i,].at() for i in i3))
 
 
 def compose(f, x):

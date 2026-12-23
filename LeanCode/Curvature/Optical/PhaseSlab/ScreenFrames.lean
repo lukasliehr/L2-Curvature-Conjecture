@@ -126,7 +126,8 @@ theorem exists_smooth_frame (hp : p.1 ∈ J.carrier) (hθ : θ ∈ O) {e₀ : Fi
     rw [proj_of_mem P (he₀.mem B)] at h
     exact h.symm
   have hz : coords χ p ∈ region J χ := mem_region.mpr ⟨hp,χ.map_source hx⟩
-  have hm (B C) : g (coords χ p) (X B (coords χ p)) (X C (coords χ p)) = if B = C then 1 else 0 := by
+  have hm (B C) : g (coords χ p) (X B (coords χ p)) (X C (coords χ p)) =
+      if B = C then 1 else 0 := by
     rw [hX₀,hX₀]
     exact (D.metricIn_frame hχ hx _ _).trans (he₀.ortho B C)
   obtain ⟨W,α,β,γ,hW,hpW,hα,hβ,hγ,hα₀,hβ₀,hγ₀,ho⟩ := orthonormalize (g := g)

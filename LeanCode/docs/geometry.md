@@ -470,3 +470,31 @@ gives an open block with a subset on which the slab data agree, vacuum
 and maximality hold, and derivatives within the subset are unique. The
 equations are first differentiated on this subset. The result is a
 statement about the slices and no longer mentions the extension.
+
+## Levels of a phase as null faces
+
+A level of an optical function is a [null face](../Curvature/Atoms/Sheet/Face.lean) in the
+sense of Part 5. The level gets an atlas of slice charts, and
+`exists_isometry` shows that two realizations with the same image differ
+by a measure preserving diffeomorphism, so the choice of charts does not
+matter. [The face measure](../Curvature/Atoms/Sheet/Measure.lean) of Part 5 is
+the measure `n dt dA_t` of the coarea formula, and the gradients along
+the sections agree.
+
+[Signed phases](../Curvature/Measure/Coarea/Signed.lean) satisfy
+`Tu = -σ|du|` with σ = ±1. The function `-σu` is optical with the usual
+sign, so all statements about levels are proved once for this function.
+The passage to a shorter time interval keeps the level sets, the null
+generator and the measures ([Cut](../Curvature/Atoms/Sheet/Cut.lean)).
+
+## Transported caps
+
+The cap operators of [TransportCap](../Curvature/TransportCap/Cap.lean) act on arrays of
+components in a Borel orthonormal frame of the slices. The absolute cap
+does not depend on the frame, and two frames give signed caps related
+by a pointwise isometry of the arrays. The derivative of the symbol
+`χ₀ τ (b-1)^p` is computed [once](../Curvature/TransportCap/Symbols.lean) for a factor
+`b^v` that is either differentiated or not. The common second norm
+compares each symbol with its value [at the centre](../Curvature/TransportCap/Frozen.lean)
+of the cap, which leaves the integral as a scalar factor. All constants
+depend only on `K`, `K_sh` and the finite set of powers.

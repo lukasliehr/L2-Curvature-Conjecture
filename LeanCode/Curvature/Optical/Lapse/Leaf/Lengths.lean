@@ -44,7 +44,7 @@ theorem arrayNorm_three (P Q R : I → ℝ) :
 
 end Arrays
 
-namespace Data
+namespace Framed
 
 open Bel (ChartPoint)
 open Green.LogLapse (K dK R)
@@ -52,7 +52,7 @@ open Harmonic (X)
 
 local notation "S" => 𝓘(ℝ,X)
 
-variable {s Λ η : ℝ} (B : Data s Λ η) {z : ChartPoint} {t : ℝ}
+variable {s : ℝ} (B : Framed s) {z : ChartPoint} {t : ℝ}
 
 /-- The Euclidean length of a finite array. -/
 def len {ι : Type*} [Fintype ι] (U : ι → ChartPoint → ℝ) (z : ChartPoint) : ℝ :=
@@ -165,11 +165,11 @@ theorem product_time (i : Fin 3) : ((0:ℝ),(B.frameAt ht x).val i) = B.e i.succ
   exact (B.e_succ ⟨ht,mem_univ _⟩ i).symm
 
 /-- The contracted Gauss equation in the frame. -/
-theorem ricci_entry (i j : Fin 3) :
+theorem ricci_entry (hv : B.Vacuum) (hm : B.Maximal) (i j : Fin 3) :
     (B.leaf_riemannian ht).toSmoothMetric.ricciValue x ((B.frameAt ht x).val i)
       ((B.frameAt ht x).val j) =
         B.R (0,i.succ,0,j.succ) (t,x) + ∑ m, B.kk i m (t,x) * B.kk j m (t,x) := by
-  have h := ReferenceLapse.NormalEquation.ricci_leaf B.product_vacuum B.product_maximal ht x
+  have h := ReferenceLapse.NormalEquation.ricci_leaf (B.product_vacuum hv) (B.product_maximal hm) ht x
     ((B.frameAt ht x).val i) ((B.frameAt ht x).val j) (b := (B.frameAt ht x).val)
     (B.frameAt ht x).property
   refine h.trans (congrArg₂ (· + ·) ?_ (Finset.sum_congr rfl fun m _ => ?_))
@@ -181,7 +181,7 @@ theorem ricci_entry (i j : Fin 3) :
     rfl
   · exact congrArg₂ (· * ·) (B.second_entry ht x i m) (B.second_entry ht x j m)
 
-theorem R_le : R (B.leaf_riemannian ht) x ≤ len B.R (t,x) + len B.spatial (t,x) ^ 2 := by
+theorem R_le (hv : B.Vacuum) (hm : B.Maximal) : R (B.leaf_riemannian ht) x ≤ len B.R (t,x) + len B.spatial (t,x) ^ 2 := by
   letI := tangent_finite S x
   have h := DivCurl.tensorNorm_block (L := (B.leaf_riemannian ht).flat x)
     (fun i j => (B.frameAt ht x).property i j) ((B.leaf_riemannian ht).ricciJetTensor 0 x)
@@ -205,7 +205,7 @@ theorem R_le : R (B.leaf_riemannian ht) x ≤ len B.R (t,x) + len B.spatial (t,x
         ((fun a => B.R a z) ∘ φ) + Q := by
     funext p
     rw [Pi.add_apply]
-    refine Eq.trans ?_ (B.ricci_entry ht x p.1 p.2)
+    refine Eq.trans ?_ (B.ricci_entry ht x hv hm p.1 p.2)
     rw [DivCurl.tensorBlock,Matrix.of_apply,Tensor.components_eq_evaluate,
       ← Tensor.covariant_apply,SmoothMetric.ricciJetTensor,LinearEquiv.apply_symm_apply]
     rfl
@@ -284,5 +284,5 @@ theorem riemann_le : (B.leaf_riemannian ht).tensorNorm ((B.leaf_riemannian ht).j
 
 end Leaf
 
-end Data
+end Framed
 end Curvature.Optical.Lapse

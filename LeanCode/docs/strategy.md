@@ -53,3 +53,40 @@ vanish on the normal. The connection of the screen is the projection of
 the ambient one, and [the projection lemma](../Curvature/Optical/AngularGeometry/OpticalCutConnection.lean)
 identifies it with the Levi-Civita connection of each cut, including the
 cuts in the time caps.
+
+## The bootstrap quantities
+
+[Entry 1,747](../Curvature/Strategy/Bootstrap/Assumptions.lean) lists the labels
+(B1)–(B13) together with (B8′) and (B13′). `Slab.quantity` assigns to each label an extended
+nonnegative number, so an infinite norm needs no convention. The flux,
+the angular derivative and the energies enter through a record `Tests`
+of suprema over faces and leaf test functions. The two conventions of
+the TeX are the two instances: `broadTests` runs over all weakly regular
+null faces, `fixedTests` over the levels of a fixed family of signed
+phases. A `Convention` gives such a record for each prefix, and the
+assumptions compare the quantity of the restricted slab with the bound.
+`Φ_b1` to `Φ_b11` express these values by norms on the full slab over
+the open interval `(0,s)`, which is the form used by the continuity
+argument. Dual norms are suprema over a countable dense set of tests,
+hence lower semicontinuous in time.
+
+## Framed normal products
+
+[`Lapse.Framed`](../Curvature/Optical/Lapse/Framed.lean) is a smooth metric
+`-n²dt² + g` on `[0,s] × ℝ³` with an adapted orthonormal frame and no
+bounds. The leaf formulas of [Lapse/Leaf](../Curvature/Optical/Lapse/Leaf/Entries.lean)
+hold for each such product. The provisional data of 1,473 add their
+bounds to it. `Framed.LeafBound` contains exactly the input of the leaf
+estimates, namely comparability and three norms on one leaf.
+
+[Lapse/Labels](../Curvature/Optical/Lapse/Labels/Frame.lean) pulls the metric,
+frame and connection of a slab with a global normal product back to
+these coordinates. The differential `push` of the product map carries
+the coordinate connection to the connection of the slab at all points,
+including the caps. It is stated with the derivative within the closed
+slab, so no extension of the slab is needed.
+
+[`ProductSlab.Framed`](../Curvature/ProductSlab/Basic.lean) is the version for Part 16
+with a phase for each sign and direction. It has no completeness
+hypothesis and is therefore not a `MaximalSlab`. Windows are restricted
+by pullback, so all arrays are the original functions.

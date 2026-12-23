@@ -34,7 +34,8 @@ local notation "b₃" => EuclideanSpace.basisFun (Fin 3) ℝ
 
 /-- The coordinates `(v,y₀,y₁)` preserve the Lebesgue measures. -/
 theorem join_preserving :
-    MeasurePreserving NormalizedPhase.join ((volume : Measure ℝ).prod (volume : Measure R₂)) volume := by
+    MeasurePreserving NormalizedPhase.join ((volume : Measure ℝ).prod (volume : Measure R₂))
+      volume := by
   have h₁ := (MeasurePreserving.id (volume : Measure ℝ)).prod (PiLp.volume_preserving_ofLp (Fin 2))
   have h₂ := (volume_preserving_piFinSuccAbove (fun _ : Fin 3 => ℝ) 0).symm
   have h := (PiLp.volume_preserving_toLp (Fin 3)).comp (h₂.comp h₁)

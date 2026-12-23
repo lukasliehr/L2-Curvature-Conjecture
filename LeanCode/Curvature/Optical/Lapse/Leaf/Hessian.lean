@@ -12,7 +12,7 @@ open Filter Module Set IsManifold Manifold
 open scoped ContDiff Manifold Topology
 noncomputable section
 
-namespace Curvature.Optical.Lapse.Data
+namespace Curvature.Optical.Lapse.Framed
 
 open AngularGeometry (NormalSlab)
 open AngularGeometry.NormalSlab (slice_deriv)
@@ -24,10 +24,10 @@ open Slab (side)
 
 local notation "S" => 𝓘(ℝ,X)
 
-variable {s Λ η : ℝ} (B : Data s Λ η) {z : ChartPoint} {f : ChartPoint → ℝ}
+variable {s : ℝ} (B : Framed s) {z : ChartPoint} {f : ChartPoint → ℝ}
 
 /-- The differential along the leaves. -/
-def dx (_B : Data s Λ η) (f : ChartPoint → ℝ) (z : ChartPoint) : X →L[ℝ] ℝ :=
+def dx (_B : Framed s) (f : ChartPoint → ℝ) (z : ChartPoint) : X →L[ℝ] ℝ :=
   (fderivWithin ℝ f (slab s) z).comp (.inr ℝ ℝ X)
 
 /-- The Hessian on the leaves. -/
@@ -140,4 +140,4 @@ theorem hessian_derivative (hf : ContDiffOn ℝ ∞ f (slab s)) {t : ℝ} (ht : 
   rw [B.hessian_form hf ht]
   exact B.form_entries (B.hess_smooth hf) ht x l i j
 
-end Curvature.Optical.Lapse.Data
+end Curvature.Optical.Lapse.Framed

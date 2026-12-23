@@ -8,8 +8,8 @@ import Curvature.Optical.PhaseSlab.Calculus.Trace
 
 The metrics of `st:fm064-1:slab-calculus`. At every point of `J × Σ`, also at the caps, the metric
 is a form of signature `(-,+,+,+)` on `V_p = ℝ × T_pΣ`. In a product chart its components are smooth
-within `K = J × O`. The transition between two product charts carries one expression of the metric to
-the other, which gives the transformation law of the Christoffel coefficients within the slab.
+within `K = J × O`. The transition between two product charts carries one expression of the metric
+to the other, which gives the transformation law of the Christoffel coefficients within the slab.
 -/
 
 open Filter Set Module Manifold IsManifold

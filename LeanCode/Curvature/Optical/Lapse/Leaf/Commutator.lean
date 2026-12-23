@@ -12,7 +12,7 @@ open Filter Module Set IsManifold Manifold
 open scoped ContDiff Manifold Topology
 noncomputable section
 
-namespace Curvature.Optical.Lapse.Data
+namespace Curvature.Optical.Lapse.Framed
 
 open Bel (ChartPoint ChartSpace)
 open Connection (sign)
@@ -20,7 +20,7 @@ open Harmonic (X)
 
 local notation "S" => 𝓘(ℝ,X)
 
-variable {s Λ η : ℝ} (B : Data s Λ η) {z : ChartPoint} {f : ChartPoint → ℝ}
+variable {s : ℝ} (B : Framed s) {z : ChartPoint} {f : ChartPoint → ℝ}
 
 /-- The derivative along the unit normal. -/
 def dT (f : ChartPoint → ℝ) (z : ChartPoint) : ℝ := fderivWithin ℝ f (slab s) z (B.T z)
@@ -213,4 +213,4 @@ theorem lapse_mixed_hessian {t : ℝ} (ht : t ∈ Icc 0 s) (x : X) (l i : Fin 3)
   rw [B.lapse_mixed hz i,Finset.sum_congr rfl fun j _ => mul_comm (B.aa j z) (B.ds (B.CC i j) l z)]
   ring
 
-end Curvature.Optical.Lapse.Data
+end Curvature.Optical.Lapse.Framed

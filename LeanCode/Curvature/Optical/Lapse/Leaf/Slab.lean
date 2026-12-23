@@ -2,10 +2,10 @@ import Curvature.Introduction.Development.Slabs.Basic
 import Curvature.Optical.AngularGeometry.SlabAmbient
 import Curvature.Optical.AngularGeometry.SlabCurvature
 import Curvature.Optical.AngularGeometry.SlabSpace
-import Curvature.Optical.Lapse.Data
+import Curvature.Optical.Lapse.Framed
 
 /-!
-# The normal product of the provisional data
+# The normal product in Cartesian coordinates
 
 For `st:fd109-1:lapse-leaf`. The provisional lapse and metric form a vacuum maximal normal product
 on `[0,s] × ℝ³`. In Cartesian coordinates its metric, connection, second form and curvature are
@@ -16,7 +16,7 @@ open Filter Module Set IsManifold Manifold
 open scoped ContDiff Manifold Topology
 noncomputable section
 
-namespace Curvature.Optical.Lapse.Data
+namespace Curvature.Optical.Lapse.Framed
 
 open AngularGeometry (NormalSlab)
 open AngularGeometry.NormalSlab
@@ -30,18 +30,19 @@ open scoped NormalFoliation
 
 local notation "S" => 𝓘(ℝ,X)
 
-variable {s Λ η : ℝ} (B : Data s Λ η) {z : ChartPoint}
+variable {s : ℝ} (B : Framed s) {z : ChartPoint}
 
 /-- The closed time interval of the data. -/
-def times : Time.Domain := Time.Domain.closedInterval B.time.1
+def times : Time.Domain := Time.Domain.closedInterval B.length
 
 theorem mem_times {t : ℝ} : t ∈ B.times.carrier ↔ t ∈ Icc 0 s := Iff.rfl
 
 theorem side_eq : side B.times.carrier X = slab s := rfl
 
-theorem nonneg (hz : z ∈ slab s) (v : ChartSpace) : 0 ≤ B.g z v v :=
-  (mul_nonneg (inv_nonneg.mpr (zero_le_one.trans B.one)) (sq_nonneg _)).trans
-    (B.comparison z hz v).1
+theorem nonneg (hz : z ∈ slab s) (v : ChartSpace) : 0 ≤ B.g z v v := by
+  by_cases h : v = 0
+  · rw [h,map_zero]
+  · exact (B.positive hz v h).le
 
 private theorem smooth_of {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : ChartPoint → F}
     (hf : Bel.ChartSmooth (slab s) f) : Slab.Smooth (Icc 0 s) f := fun z hz => by
@@ -137,18 +138,18 @@ theorem leafFrame_ortho (hz : z ∈ slab s) :
   exact B.spatial_ortho hz i j
 
 /-- The leaves of the product are maximal, at the caps too. -/
-theorem product_maximal : B.product.Maximal := fun p hp => by
+theorem product_maximal (hm : B.Maximal) : B.product.Maximal := fun p hp => by
   have hz : p ∈ slab s := ⟨hp,mem_univ _⟩
   have hi : (B.g p).IsInvertible := (B.product.riemannian p.1 hp).toSmoothMetric.invertible p.2
   rw [NormalSlab.mean,traceL_eq_sum _ (B.leafFrame hz)]
-  refine Eq.trans (Finset.sum_congr rfl fun i _ => ?_) (B.maximal p hz)
+  refine Eq.trans (Finset.sum_congr rfl fun i _ => ?_) (hm p hz)
   refine ((B.leafFrame_ortho hz).coord _ i).symm.trans ?_
   refine (DFunLike.congr_fun (hi.self_apply_inverse (B.product.k p (B.leafFrame hz i)))
     (B.leafFrame hz i)).trans ?_
   rw [product_k,leafFrame_apply]
 
 /-- The product is a vacuum. -/
-theorem product_vacuum : B.product.Vacuum := by
+theorem product_vacuum (hV : B.Vacuum) : B.product.Vacuum := by
   rintro ⟨t,x⟩
   have ht : (t:ℝ) ∈ interior B.times.carrier := t.property
   have hz : ((t:ℝ),x) ∈ slab s := ⟨interior_subset ht,mem_univ _⟩
@@ -162,9 +163,9 @@ theorem product_vacuum : B.product.Vacuum := by
     fin_cases i <;> rfl
   rw [hv]
   refine (h (v 0) (v 1)).trans (Eq.trans (Finset.sum_congr rfl fun i _ => ?_)
-    (B.vacuum _ hz (v 0) (v 1)))
+    (hV _ hz (v 0) (v 1)))
   refine congrArg (Connection.sign i * ·) ?_
   exact (B.product.four_ambient (p := ((t:ℝ),x)) ht _ _ _ _).trans (B.product_four _ _ _ _ _)
 
 end Frame
-end Curvature.Optical.Lapse.Data
+end Curvature.Optical.Lapse.Framed

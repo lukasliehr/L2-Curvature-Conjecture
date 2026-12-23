@@ -16,6 +16,7 @@ noncomputable section
 
 namespace Curvature.Optical.Lapse
 
+open Framed (dT len)
 open Bel (ChartPoint)
 open GlobalChart (sobolevFactor)
 open Green.LogLapse (P R)

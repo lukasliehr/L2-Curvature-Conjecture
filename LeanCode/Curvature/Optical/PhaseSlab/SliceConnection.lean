@@ -160,7 +160,8 @@ theorem covE_slice {p : ℝ × M} (hp : p.1 ∈ J.carrier) {Y : ℝ × M → E}
     exact contDiffAt_snd.comp _ (contDiffWithinAt_univ.mp h)
   have hD : HasFDerivAt (fun y : E => (rep χ Z (p.1,y)).2)
       ((ContinuousLinearMap.snd ℝ ℝ E).comp
-        ((fderivWithin ℝ (rep χ Z) (side J.carrier E) (coords χ p)).comp (.inr ℝ ℝ E))) (χ p.2) := by
+        ((fderivWithin ℝ (rep χ Z) (side J.carrier E) (coords χ p)).comp (.inr ℝ ℝ E)))
+      (χ p.2) := by
     have h := (hr.differentiableWithinAt (by simp)).hasFDerivWithinAt.comp
       (f := fun y : E => (p.1,y)) (s := univ) (χ p.2)
       (hasFDerivAt_prodMk_right (𝕜 := ℝ) p.1 (χ p.2)).hasFDerivWithinAt
@@ -223,8 +224,8 @@ theorem nablaAlong_eq {γ Y : ℝ → V} {A : Set ℝ} {s : ℝ} (hs : s ∈ A)
       have hi : (ContinuousLinearMap.id ℝ V).inverse = .id ℝ V := ContinuousLinearMap.inverse_id
       exact (congrArg₂ (fun a b : V => D.slice (t,x) a b) (DFunLike.congr_fun hi u)
         (DFunLike.congr_fun hi v)).symm
-  have h := Temporal.alongD_chart hg.toSmoothMetric (chartExtensions_of_smooth contMDiff_id) hR hs hu
-    hγ.continuousWithinAt (Y := Y) (by
+  have h := Temporal.alongD_chart hg.toSmoothMetric (chartExtensions_of_smooth contMDiff_id) hR hs
+    hu hγ.continuousWithinAt (Y := Y) (by
       rw [extChartAt_model_space_eq_id]
       exact hγ.hasDerivWithinAt) (by
       have he : Temporal.alongCoords 𝓘(ℝ,V) (γ s) γ Y = Y := by

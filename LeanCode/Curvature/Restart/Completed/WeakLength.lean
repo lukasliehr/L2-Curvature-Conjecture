@@ -157,8 +157,9 @@ theorem pair_measurable (hU : AEStronglyMeasurable U (volume.restrict K))
   refine Finset.aestronglyMeasurable_fun_sum _ fun i _ =>
     Finset.aestronglyMeasurable_fun_sum _ fun j _ => ?_
   exact (((smooth_inv hg.toIsMetricOn i j).continuousOn.mono hK).aestronglyMeasurable
-    hk.measurableSet).mul (((ContinuousLinearMap.apply ℝ F (axis i)).continuous.comp_aestronglyMeasurable
-      hU).inner ((ContinuousLinearMap.apply ℝ F (axis j)).continuous.comp_aestronglyMeasurable hW))
+    hk.measurableSet).mul
+      (((ContinuousLinearMap.apply ℝ F (axis i)).continuous.comp_aestronglyMeasurable hU).inner
+        ((ContinuousLinearMap.apply ℝ F (axis j)).continuous.comp_aestronglyMeasurable hW))
 
 theorem slope_measurable (hP : AEStronglyMeasurable P (volume.restrict K))
     (hU : AEStronglyMeasurable U (volume.restrict K)) (v : Domain d) (δ : ℝ) :

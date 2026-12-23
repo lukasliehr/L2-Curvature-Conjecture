@@ -15,6 +15,7 @@ noncomputable section
 
 namespace Curvature.Optical.Lapse
 
+open Framed (ds len len_nonneg)
 open DivCurl (arrayNorm arrayNorm_nonneg arrayNorm_sq arrayNorm_add arrayNorm_reindex
   arrayNorm_product arrayNorm_contract threeNorm)
 

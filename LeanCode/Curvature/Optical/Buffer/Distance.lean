@@ -102,8 +102,8 @@ theorem lipschitz (x x' : Space) :
   have hf : ⇑e = Ψ B.u t θ := funext he
   have hd : Differentiable ℝ (Ψ B.u t θ) :=
     hf ▸ e.contMDiff.contDiff.differentiable (by simp)
-  refine norm_sub_le (W := PhaseSpace θ) (f := Ψ B.u t θ) hd (mul_nonneg (zero_le_one.trans h.one_le) (Real.sqrt_nonneg _))
-    (fun y v => ?_) x x'
+  refine norm_sub_le (W := PhaseSpace θ) (f := Ψ B.u t θ) hd
+    (mul_nonneg (zero_le_one.trans h.one_le) (Real.sqrt_nonneg _)) (fun y v => ?_) x x'
   refine (h.forward t ht θ y v).trans ?_
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left (B.length_le ht y v) (zero_le_one.trans h.one_le)
@@ -115,8 +115,8 @@ theorem inverse_lipschitz (y y' : PhaseSpace θ) :
   have hf : ⇑e = Ψ B.u t θ := funext he
   have hi : Differentiable ℝ e.symm := e.symm.contMDiff.contDiff.differentiable (by simp)
   rw [← hX,← hX]
-  refine norm_sub_le (V := PhaseSpace θ) (W := Space) (f := e.symm) hi (mul_nonneg (zero_le_one.trans h.one_le) (Real.sqrt_nonneg _))
-    (fun z v => ?_) y y'
+  refine norm_sub_le (V := PhaseSpace θ) (W := Space) (f := e.symm) hi
+    (mul_nonneg (zero_le_one.trans h.one_le) (Real.sqrt_nonneg _)) (fun z v => ?_) y y'
   have h1 := h.inverse t ht θ (e.symm z) (fderiv ℝ e.symm z v)
   rw [← hf,fderiv_symm e z v] at h1
   calc _ ≤ √Λ * B.slab.length (t,e.symm z) (fderiv ℝ e.symm z v) := B.norm_le_length ht _ _

@@ -175,7 +175,8 @@ theorem regular_iff [IsManifold 𝓘(ℝ,E) ∞ M] : Regular E J m v ↔ ∀ t �
     have hzU := hU.mem_nhds (show z ∈ univ ×ˢ (χ.target ∩ χ.symm ⁻¹' ξ.source) from
       ⟨mem_univ _,hz.2,hx⟩)
     have hc : ContDiffWithinAt ℝ m (change χ ξ) (side J.carrier E) z :=
-      (((Slab.change_smooth hχ hξ).contDiffAt hzU).of_le (by exact_mod_cast le_top)).contDiffWithinAt
+      (((Slab.change_smooth hχ hξ).contDiffAt hzU).of_le
+        (by exact_mod_cast le_top)).contDiffWithinAt
     have h' := ContDiffWithinAt.comp (g := coord ξ v) z hd hc (Slab.change_maps J.carrier χ ξ)
     refine (h'.congr_of_eventuallyEq_of_mem ?_ ⟨hz.1,mem_univ _⟩).mono fun w hw =>
       ⟨hw.1,mem_univ _⟩

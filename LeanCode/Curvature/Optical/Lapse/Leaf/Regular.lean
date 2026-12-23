@@ -12,7 +12,7 @@ open Filter Module Set
 open scoped ContDiff Topology
 noncomputable section
 
-namespace Curvature.Optical.Lapse.Data
+namespace Curvature.Optical.Lapse.Framed
 
 open AngularGeometry (LocalMetric Patch)
 open AngularGeometry.NormalSlab (side_dense)
@@ -21,7 +21,7 @@ open Chart (Form Lin)
 open Connection (sign)
 open Harmonic (X)
 
-variable {s Λ η : ℝ} (B : Data s Λ η) {z : ChartPoint} {Y Z : ChartPoint → ChartPoint}
+variable {s : ℝ} (B : Framed s) {z : ChartPoint} {Y Z : ChartPoint → ChartPoint}
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : ChartPoint → F}
 
 section Regular
@@ -147,4 +147,4 @@ theorem d_smooth (hU : ∀ i, ContDiffOn ℝ ∞ (U i) (slab s)) (i : Fin 3 × �
   ((hU i.2).fderivWithin B.unique (by simp)).clm_apply (B.e_smooth _)
 
 end Entries
-end Curvature.Optical.Lapse.Data
+end Curvature.Optical.Lapse.Framed

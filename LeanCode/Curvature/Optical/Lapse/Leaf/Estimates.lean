@@ -97,11 +97,11 @@ theorem eLpNorm_four {Y : Type*} [MeasurableSpace Y] {μ : Measure Y} {f : Y →
   rw [h₁,mul_pow,← Real.rpow_natCast (D ^ (3/4:ℝ)),← Real.rpow_mul hD]
   norm_num
 
-namespace Data
+namespace Framed
 
 local notation "S" => 𝓘(ℝ,X)
 
-variable {s Λ η : ℝ} (B : Data s Λ η) {t : ℝ} {ι : Type*} [Fintype ι]
+variable {s : ℝ} (B : Framed s) {t : ℝ} {ι : Type*} [Fintype ι]
     {U : ι → ChartPoint → ℝ} {p : ℝ≥0∞}
 
 theorem leafNorm_eq (ht : t ∈ Icc 0 s) (U : ι → ChartPoint → ℝ) :
@@ -165,135 +165,158 @@ theorem arrayAt_deriv (hU : ∀ i, ContDiffOn ℝ ∞ (U i) (slab s)) (ht : t �
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [Real.norm_eq_abs,sq_abs,h]
 
-section Bounds
-variable (ht : t ∈ Icc 0 s)
-include ht
+namespace LeafBound
+variable {Λ η : ℝ} {B : Framed s} (H : B.LeafBound Λ η t)
+include H
 
 theorem connection_two : eLpNorm (fun x => len B.spatial (t,x)) 2
-    (volumeMeasure (B.leaf_riemannian ht)) ≤ ENNReal.ofReal η :=
-  (B.leafNorm_eq ht B.spatial).symm.trans_le (B.leaf_inputs ht).spatial
+    (volumeMeasure (B.leaf_riemannian H.time)) ≤ ENNReal.ofReal η :=
+  (B.leafNorm_eq H.time B.spatial).symm.trans_le H.spatial
 
 /-- The Sobolev bound of the connection array on a leaf. -/
 theorem connection_six : eLpNorm (fun x => len B.spatial (t,x)) 6
-    (volumeMeasure (B.leaf_riemannian ht)) ≤ ENNReal.ofReal (sobolevFactor Λ * η) := by
-  have h₂ : eLpNorm (arrayAt B.spatial t) 2 (volumeMeasure (B.leaf_riemannian ht)) < ⊤ := by
+    (volumeMeasure (B.leaf_riemannian H.time)) ≤ ENNReal.ofReal (sobolevFactor Λ * η) := by
+  have h₂ : eLpNorm (arrayAt B.spatial t) 2 (volumeMeasure (B.leaf_riemannian H.time)) < ⊤ := by
     rw [← eLpNorm_norm]
     simp only [arrayAt_norm]
-    exact (B.connection_two ht).trans_lt ENNReal.ofReal_lt_top
-  have h := Elliptic.ReferenceLapse.array_six (B.leaf_riemannian ht) cartesian
-    (EuclideanSpace.basisFun (Fin 3) ℝ) B.one (B.chart_comparable ht)
-    (contMDiff_iff_contDiff.mpr (arrayAt_smooth B.spatial_smooth ht)) (.inl h₂)
-  simp only [B.arrayAt_deriv B.spatial_smooth ht] at h
+    exact (H.connection_two).trans_lt ENNReal.ofReal_lt_top
+  have h := Elliptic.ReferenceLapse.array_six (B.leaf_riemannian H.time) cartesian
+    (EuclideanSpace.basisFun (Fin 3) ℝ) H.one (H.chart)
+    (contMDiff_iff_contDiff.mpr (arrayAt_smooth B.spatial_smooth H.time)) (.inl h₂)
+  simp only [B.arrayAt_deriv B.spatial_smooth H.time] at h
   rw [← eLpNorm_norm] at h
   simp only [arrayAt_norm] at h
   refine h.trans ?_
-  rw [sobolevFactor,ENNReal.ofReal_mul (zero_le_one.trans (one_le_sobolev B.one))]
-  exact mul_le_mul_right ((B.leafNorm_eq ht (B.d B.spatial)).symm.trans_le
-    (B.leaf_inputs ht).d_spatial) _
+  rw [sobolevFactor,ENNReal.ofReal_mul (zero_le_one.trans (one_le_sobolev H.one))]
+  exact mul_le_mul_right ((B.leafNorm_eq H.time (B.d B.spatial)).symm.trans_le
+    H.d_spatial) _
 
-/-- **Lemma** `st:fd109-1:lapse-leaf`, the connection array in `2 ≤ p ≤ 6`. -/
+/-- The connection array in `2 ≤ p ≤ 6`. -/
 theorem connection_bound (hp : 2 ≤ p) (hp' : p ≤ 6) :
     B.leafNorm t p B.spatial ≤ ENNReal.ofReal (max 1 (sobolevFactor Λ) * η) := by
-  have h₀ := B.range.1
-  rw [B.leafNorm_eq ht]
-  refine eLpNorm_between_six (len_continuous B.spatial_smooth ht).measurable hp hp'
-    ((B.connection_two ht).trans (ENNReal.ofReal_le_ofReal ?_))
-    ((B.connection_six ht).trans (ENNReal.ofReal_le_ofReal ?_))
+  have h₀ := H.nonneg
+  rw [B.leafNorm_eq H.time]
+  refine eLpNorm_between_six (len_continuous B.spatial_smooth H.time).measurable hp hp'
+    ((H.connection_two).trans (ENNReal.ofReal_le_ofReal ?_))
+    ((H.connection_six).trans (ENNReal.ofReal_le_ofReal ?_))
   · exact le_mul_of_one_le_left h₀ (le_max_left _ _)
   · exact mul_le_mul_of_nonneg_right (le_max_right _ _) h₀
 
 theorem connection_square : eLpNorm (fun x => len B.spatial (t,x) ^ 2) 2
-    (volumeMeasure (B.leaf_riemannian ht)) ≤
+    (volumeMeasure (B.leaf_riemannian H.time)) ≤
       ENNReal.ofReal (sobolevFactor Λ ^ (3/2:ℝ) * η ^ 2) := by
   rw [eLpNorm_square]
-  exact eLpNorm_four (len_continuous B.spatial_smooth ht).measurable B.range.1
-    (zero_le_one.trans (one_le_sobolev B.one)) (B.connection_two ht) (B.connection_six ht)
+  exact eLpNorm_four (len_continuous B.spatial_smooth H.time).measurable H.nonneg
+    (zero_le_one.trans (one_le_sobolev H.one)) (H.connection_two) (H.connection_six)
 
-include B in
-omit ht in
-private theorem square_le : sobolevFactor Λ ^ (3/2:ℝ) * η ^ 2 ≤ sobolevFactor Λ ^ (3/2:ℝ) * η :=
-  mul_le_mul_of_nonneg_left (pow_le_of_le_one B.range.1 B.range.2 two_ne_zero)
-    (Real.rpow_nonneg (zero_le_one.trans (one_le_sobolev B.one)) _)
+private theorem square_le (h₁ : η ≤ 1) : sobolevFactor Λ ^ (3/2:ℝ) * η ^ 2 ≤ sobolevFactor Λ ^ (3/2:ℝ) * η :=
+  mul_le_mul_of_nonneg_left (pow_le_of_le_one H.nonneg h₁ two_ne_zero)
+    (Real.rpow_nonneg (zero_le_one.trans (one_le_sobolev H.one)) _)
 
-include B in
-omit ht in
 private theorem square_nonneg : 0 ≤ sobolevFactor Λ ^ (3/2:ℝ) * η ^ 2 :=
-  mul_nonneg (Real.rpow_nonneg (zero_le_one.trans (one_le_sobolev B.one)) _) (sq_nonneg _)
+  mul_nonneg (Real.rpow_nonneg (zero_le_one.trans (one_le_sobolev H.one)) _) (sq_nonneg _)
 
 private theorem curvature_two : eLpNorm (fun x => len B.R (t,x)) 2
-    (volumeMeasure (B.leaf_riemannian ht)) ≤ ENNReal.ofReal η :=
-  (B.leafNorm_eq ht B.R).symm.trans_le (B.leaf_inputs ht).curvature
+    (volumeMeasure (B.leaf_riemannian H.time)) ≤ ENNReal.ofReal η :=
+  (B.leafNorm_eq H.time B.R).symm.trans_le H.curvature
 
 private theorem double_square : eLpNorm (fun x => 2 * len B.spatial (t,x) ^ 2) 2
-    (volumeMeasure (B.leaf_riemannian ht)) ≤
+    (volumeMeasure (B.leaf_riemannian H.time)) ≤
       ENNReal.ofReal (2 * (sobolevFactor Λ ^ (3/2:ℝ) * η ^ 2)) :=
   eLpNorm_scale zero_le_two (fun _ => (abs_mul _ _).trans_le (by rw [abs_two]))
-    (B.connection_square ht)
+    (H.connection_square)
 
-theorem ricci_two : eLpNorm (R (B.leaf_riemannian ht)) 2 (volumeMeasure (B.leaf_riemannian ht)) ≤
+theorem ricci_two (hv : B.Vacuum) (hm : B.Maximal) : eLpNorm (R (B.leaf_riemannian H.time)) 2 (volumeMeasure (B.leaf_riemannian H.time)) ≤
     ENNReal.ofReal (η + sobolevFactor Λ ^ (3/2:ℝ) * η ^ 2) :=
-  ReferenceLapse.eLpNorm_sum_le (len_continuous B.R_smooth ht).aestronglyMeasurable
-    ((len_continuous B.spatial_smooth ht).pow 2).aestronglyMeasurable one_le_two
-    (fun x => (abs_of_nonneg (Real.sqrt_nonneg _)).trans_le (B.R_le ht x)) (B.curvature_two ht)
-    (B.connection_square ht) B.range.1 B.square_nonneg
+  ReferenceLapse.eLpNorm_sum_le (len_continuous B.R_smooth H.time).aestronglyMeasurable
+    ((len_continuous B.spatial_smooth H.time).pow 2).aestronglyMeasurable one_le_two
+    (fun x => (abs_of_nonneg (Real.sqrt_nonneg _)).trans_le (B.R_le H.time x hv hm)) (H.curvature_two)
+    (H.connection_square) H.nonneg H.square_nonneg
 
-theorem second_two : eLpNorm (K (B.leaf_riemannian ht) (B.leafK t)) 2
-    (volumeMeasure (B.leaf_riemannian ht)) ≤ ENNReal.ofReal η :=
+theorem second_two : eLpNorm (K (B.leaf_riemannian H.time) (B.leafK t)) 2
+    (volumeMeasure (B.leaf_riemannian H.time)) ≤ ENNReal.ofReal η :=
   (eLpNorm_mono fun x => (Real.norm_of_nonneg (Real.sqrt_nonneg _)).trans_le
-    ((B.K_le ht x).trans (le_abs_self _))).trans (B.connection_two ht)
+    ((B.K_le H.time x).trans (le_abs_self _))).trans (H.connection_two)
 
-theorem second_derivative_two : eLpNorm (dK (B.leaf_riemannian ht) (B.leafK t)) 2
-    (volumeMeasure (B.leaf_riemannian ht)) ≤
+theorem second_derivative_two : eLpNorm (dK (B.leaf_riemannian H.time) (B.leafK t)) 2
+    (volumeMeasure (B.leaf_riemannian H.time)) ≤
       ENNReal.ofReal (η + 2 * (sobolevFactor Λ ^ (3/2:ℝ) * η ^ 2)) :=
-  ReferenceLapse.eLpNorm_sum_le (len_continuous (B.d_smooth B.spatial_smooth) ht).aestronglyMeasurable
-    (((len_continuous B.spatial_smooth ht).pow 2).const_mul 2).aestronglyMeasurable one_le_two
-    (fun x => (abs_of_nonneg (Real.sqrt_nonneg _)).trans_le (B.dK_le ht x))
-    ((B.leafNorm_eq ht (B.d B.spatial)).symm.trans_le (B.leaf_inputs ht).d_spatial)
-    (B.double_square ht) B.range.1 (mul_nonneg zero_le_two B.square_nonneg)
+  ReferenceLapse.eLpNorm_sum_le (len_continuous (B.d_smooth B.spatial_smooth) H.time).aestronglyMeasurable
+    (((len_continuous B.spatial_smooth H.time).pow 2).const_mul 2).aestronglyMeasurable one_le_two
+    (fun x => (abs_of_nonneg (Real.sqrt_nonneg _)).trans_le (B.dK_le H.time x))
+    ((B.leafNorm_eq H.time (B.d B.spatial)).symm.trans_le H.d_spatial)
+    (H.double_square) H.nonneg (mul_nonneg zero_le_two H.square_nonneg)
 
-theorem second_h1 : tensorH1 (B.leaf_riemannian ht) (B.leafK t) ≤
+theorem second_h1 : tensorH1 (B.leaf_riemannian H.time) (B.leafK t) ≤
     ENNReal.ofReal (2 * η + 2 * (sobolevFactor Λ ^ (3/2:ℝ) * η ^ 2)) := by
   have hq (a : ℝ≥0∞) : (a ^ 2) ^ (1/2:ℝ) = a := by
     rw [← ENNReal.rpow_natCast,← ENNReal.rpow_mul]
     norm_num
   have h := ENNReal.rpow_add_le_add_rpow
-    (eLpNorm (K (B.leaf_riemannian ht) (B.leafK t)) 2 (volumeMeasure (B.leaf_riemannian ht)) ^ 2)
-    (eLpNorm (dK (B.leaf_riemannian ht) (B.leafK t)) 2 (volumeMeasure (B.leaf_riemannian ht)) ^ 2)
+    (eLpNorm (K (B.leaf_riemannian H.time) (B.leafK t)) 2 (volumeMeasure (B.leaf_riemannian H.time)) ^ 2)
+    (eLpNorm (dK (B.leaf_riemannian H.time) (B.leafK t)) 2 (volumeMeasure (B.leaf_riemannian H.time)) ^ 2)
     (p := 1/2) (by norm_num) (by norm_num)
   rw [hq,hq] at h
-  refine h.trans ((add_le_add (B.second_two ht) (B.second_derivative_two ht)).trans_eq ?_)
-  rw [← ENNReal.ofReal_add B.range.1 (add_nonneg B.range.1 (mul_nonneg zero_le_two B.square_nonneg))]
+  refine h.trans ((add_le_add (H.second_two) (H.second_derivative_two)).trans_eq ?_)
+  rw [← ENNReal.ofReal_add H.nonneg (add_nonneg H.nonneg (mul_nonneg zero_le_two H.square_nonneg))]
   congr 1
   ring
+
+/-- The curvature of the leaf and the second form. -/
+theorem leaf_sum (hv : B.Vacuum) (hm : B.Maximal) (h₁ : η ≤ 1) : B.leafNorm t 2 B.R +
+    eLpNorm (R (B.leaf_riemannian H.time)) 2 (volumeMeasure (B.leaf_riemannian H.time)) +
+      tensorH1 (B.leaf_riemannian H.time) (B.leafK t) ≤ ENNReal.ofReal (leafFactor Λ * η) := by
+  have h₀ := H.nonneg
+  have hq := H.square_nonneg
+  refine (add_le_add (add_le_add H.curvature (H.ricci_two hv hm))
+    (H.second_h1)).trans ?_
+  rw [← ENNReal.ofReal_add h₀ (add_nonneg h₀ hq),← ENNReal.ofReal_add (by positivity) (by positivity)]
+  refine ENNReal.ofReal_le_ofReal ?_
+  rw [leafFactor]
+  linarith only [H.square_le h₁]
+
+/-- The ordered four-slot norm of the leaf curvature. -/
+theorem leaf_riemann (h₁ : η ≤ 1) : eLpNorm (fun x => (B.leaf_riemannian H.time).tensorNorm
+    ((B.leaf_riemannian H.time).jetTensor 0 x)) 2 (volumeMeasure (B.leaf_riemannian H.time)) ≤
+      ENNReal.ofReal (leafFactor Λ * η) := by
+  have h₀ := H.nonneg
+  have hq := H.square_nonneg
+  refine (ReferenceLapse.eLpNorm_sum_le (len_continuous B.R_smooth H.time).aestronglyMeasurable
+    (((len_continuous B.spatial_smooth H.time).pow 2).const_mul 2).aestronglyMeasurable one_le_two
+    (fun x => (abs_of_nonneg (Real.sqrt_nonneg _)).trans_le (B.riemann_le H.time x))
+    (H.curvature_two) (H.double_square) h₀ (mul_nonneg zero_le_two hq)).trans
+      (ENNReal.ofReal_le_ofReal ?_)
+  rw [leafFactor]
+  linarith only [H.square_le h₁,h₀,hq]
+
+end LeafBound
+end Framed
+
+namespace Data
+
+local notation "S" => 𝓘(ℝ,X)
+
+variable {s Λ η : ℝ} (B : Data s Λ η) {t : ℝ} {p : ℝ≥0∞} (ht : t ∈ Icc 0 s)
+include ht
+
+theorem connection_two : eLpNorm (fun x => Framed.len B.spatial (t,x)) 2
+    (volumeMeasure (B.leaf_riemannian ht)) ≤ ENNReal.ofReal η := (B.leaf_bounds ht).connection_two
+
+/-- **Lemma** `st:fd109-1:lapse-leaf`, the connection array in `2 ≤ p ≤ 6`. -/
+theorem connection_bound (hp : 2 ≤ p) (hp' : p ≤ 6) :
+    B.leafNorm t p B.spatial ≤ ENNReal.ofReal (max 1 (sobolevFactor Λ) * η) :=
+  (B.leaf_bounds ht).connection_bound hp hp'
 
 /-- **Lemma** `st:fd109-1:lapse-leaf`, the curvature of the leaf and the second form. -/
 theorem leaf_sum : B.leafNorm t 2 B.R +
     eLpNorm (R (B.leaf_riemannian ht)) 2 (volumeMeasure (B.leaf_riemannian ht)) +
-      tensorH1 (B.leaf_riemannian ht) (B.leafK t) ≤ ENNReal.ofReal (leafFactor Λ * η) := by
-  have h₀ := B.range.1
-  have hq := B.square_nonneg
-  refine (add_le_add (add_le_add (B.leaf_inputs ht).curvature (B.ricci_two ht))
-    (B.second_h1 ht)).trans ?_
-  rw [← ENNReal.ofReal_add h₀ (add_nonneg h₀ hq),← ENNReal.ofReal_add (by positivity) (by positivity)]
-  refine ENNReal.ofReal_le_ofReal ?_
-  rw [leafFactor]
-  linarith only [B.square_le]
+      tensorH1 (B.leaf_riemannian ht) (B.leafK t) ≤ ENNReal.ofReal (leafFactor Λ * η) :=
+  (B.leaf_bounds ht).leaf_sum B.vacuum B.maximal B.range.2
 
 /-- **Lemma** `st:fd109-1:lapse-leaf`, the ordered four-slot norm of the leaf curvature. -/
 theorem leaf_riemann : eLpNorm (fun x => (B.leaf_riemannian ht).tensorNorm
     ((B.leaf_riemannian ht).jetTensor 0 x)) 2 (volumeMeasure (B.leaf_riemannian ht)) ≤
-      ENNReal.ofReal (leafFactor Λ * η) := by
-  have h₀ := B.range.1
-  have hq := B.square_nonneg
-  refine (ReferenceLapse.eLpNorm_sum_le (len_continuous B.R_smooth ht).aestronglyMeasurable
-    (((len_continuous B.spatial_smooth ht).pow 2).const_mul 2).aestronglyMeasurable one_le_two
-    (fun x => (abs_of_nonneg (Real.sqrt_nonneg _)).trans_le (B.riemann_le ht x))
-    (B.curvature_two ht) (B.double_square ht) h₀ (mul_nonneg zero_le_two hq)).trans
-      (ENNReal.ofReal_le_ofReal ?_)
-  rw [leafFactor]
-  linarith only [B.square_le,h₀,hq]
-
-end Bounds
+      ENNReal.ofReal (leafFactor Λ * η) := (B.leaf_bounds ht).leaf_riemann B.range.2
 
 end Data
 end Curvature.Optical.Lapse

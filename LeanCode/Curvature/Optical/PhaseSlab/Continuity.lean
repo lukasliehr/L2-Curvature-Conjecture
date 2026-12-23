@@ -63,7 +63,8 @@ theorem adapted_continuous (X : h.Folio) (hφ : Bump (χ.target ∩ χ.symm ⁻�
     by_cases hw : z ∈ W
     · have h1 : ContinuousAt G z :=
         (hφ.continuous.continuousAt.comp ((χ.continuousAt hw.2).comp
-          (X.chart.continuousAt_symm hw.1))).mul (hρ.continuousAt (X.chart.open_target.mem_nhds hw.1))
+          (X.chart.continuousAt_symm hw.1))).mul
+            (hρ.continuousAt (X.chart.open_target.mem_nhds hw.1))
       refine h1.congr ?_
       filter_upwards [hW.mem_nhds hw] with y hy
       exact (hin hy).symm

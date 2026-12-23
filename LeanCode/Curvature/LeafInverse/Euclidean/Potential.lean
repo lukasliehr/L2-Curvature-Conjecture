@@ -77,6 +77,24 @@ theorem weak_equation (h : HasWeakGradient ⊤ U G) (a : Fin 3) {φ : X → ℝ}
     mul_comm] at he
   exact he
 
+theorem weak_integrable (h : HasWeakGradient ⊤ U G) : LocallyIntegrable G volume := by
+  have hc (a : Fin 3) : LocallyIntegrable (fun x => G x a) volume :=
+    locallyIntegrableOn_univ.mp (h.2 a).target
+  have hm : AEStronglyMeasurable (fun x => (G x).ofLp) volume :=
+    (aemeasurable_pi_lambda _ fun a =>
+      (hc a).aestronglyMeasurable.aemeasurable).aestronglyMeasurable
+  have hs : LocallyIntegrable (fun x => ∑ a, |G x a|) volume :=
+    locallyIntegrable_finsetSum _ fun a _ => (hc a).mono (hc a).aestronglyMeasurable.norm
+      (.of_forall fun x => (abs_abs (G x a)).le)
+  refine hs.mono ((PiLp.continuous_toLp 2 (fun _ : Fin 3 => ℝ)).comp_aestronglyMeasurable hm)
+    (.of_forall fun x => ?_)
+  rw [Real.norm_of_nonneg (Finset.sum_nonneg fun _ _ => abs_nonneg _),EuclideanSpace.norm_eq]
+  exact Real.sqrt_le_iff.mpr ⟨Finset.sum_nonneg fun _ _ => abs_nonneg _,by
+    simp only [Fin.sum_univ_three,Real.norm_eq_abs]
+    nlinarith [mul_nonneg (abs_nonneg (G x 0)) (abs_nonneg (G x 1)),
+      mul_nonneg (abs_nonneg (G x 0)) (abs_nonneg (G x 2)),
+      mul_nonneg (abs_nonneg (G x 1)) (abs_nonneg (G x 2))]⟩
+
 /-- Weak gradients are curl-free. -/
 theorem weak_curlFree (h : HasWeakGradient ⊤ U G) : CurlFree G := by
   intro a c φ hφ hk

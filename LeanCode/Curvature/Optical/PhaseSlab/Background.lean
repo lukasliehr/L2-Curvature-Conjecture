@@ -78,7 +78,8 @@ theorem product_rule {𝕜 : Type*} [RCLike 𝕜] {f g : E → 𝕜} {L M : E �
       ∀ v, (f x • M + g x • L) v = f x * M v + g x * L v := ⟨hf.mul hg,fun _ => rfl⟩
 
 /-- Item 4: phases have modulus one. -/
-theorem norm_phase (t : ℝ) : ‖Complex.exp ((t:ℂ) * Complex.I)‖ = 1 := Complex.norm_exp_ofReal_mul_I t
+theorem norm_phase (t : ℝ) : ‖Complex.exp ((t:ℂ) * Complex.I)‖ = 1 :=
+  Complex.norm_exp_ofReal_mul_I t
 
 /-- Item 7: the sets on which within derivatives are unique. -/
 theorem unique_sets : (∀ a b : ℝ, a < b → UniqueDiffOn ℝ (Icc a b)) ∧

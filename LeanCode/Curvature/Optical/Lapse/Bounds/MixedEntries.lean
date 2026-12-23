@@ -14,6 +14,7 @@ noncomputable section
 
 namespace Curvature.Optical.Lapse.Data
 
+open Framed (len)
 open Bel (ChartPoint)
 open DivCurl (arrayNorm arrayNorm_nonneg arrayNorm_product arrayNorm_contract)
 open Green.LogLapse (P)

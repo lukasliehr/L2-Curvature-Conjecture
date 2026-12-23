@@ -102,12 +102,36 @@ theorem separable_slices (d : ℕ) : SeparableSpace (Lp ℝ 2 (vol d)) :=
 /-- Joint square integrable classes over a time interval are square integrable maps into the
 slice space, with the same norm. The class of a function goes to its slices. -/
 theorem interval_slices (I : Set ℝ) (d : ℕ) :
-    ∃ Φ : Lp E 2 ((volume.restrict I).prod (vol d)) ≃ₗᵢ[𝕜] Lp (Lp E 2 (vol d)) 2 (volume.restrict I),
+    ∃ Φ : Lp E 2 ((volume.restrict I).prod (vol d)) ≃ₗᵢ[𝕜]
+        Lp (Lp E 2 (vol d)) 2 (volume.restrict I),
       ∀ f, ∀ hf : MemLp f 2 ((volume.restrict I).prod (vol d)),
         ⇑(Φ (hf.toLp f)) =ᵐ[volume.restrict I] Fourier.ProductL2.slice (vol d) f := by
   letI := separable_slices d
   letI := FiniteDimensional.proper_rclike 𝕜 E
   exact ⟨Fourier.ProductL2.equiv 𝕜 _ _,fun f hf => Fourier.ProductL2.equiv_toLp 𝕜 hf⟩
+
+omit [RCLike 𝕜] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E] in
+theorem class_norm_sq {X : Type*} [MeasurableSpace X] {μ : Measure X} (F : Lp E 2 μ) :
+    ‖F‖ ^ 2 = ∫ x, ‖F x‖ ^ 2 ∂μ := by
+  rw [Lp.norm_def,(Lp.memLp F).eLpNorm_eq_integral_rpow_norm two_ne_zero ENNReal.ofNat_ne_top,
+    ENNReal.toReal_ofNat]
+  simp_rw [Real.rpow_two]
+  rw [ENNReal.toReal_ofReal (by positivity)]
+  simpa only [Nat.cast_ofNat] using Real.rpow_inv_natCast_pow
+    (x := ∫ x, ‖F x‖ ^ 2 ∂μ) (n := 2) (by positivity) (by decide)
+
+include 𝕜 in
+/-- The square norms of the slices integrate to the square norm on the product. -/
+theorem slice_norm {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X}
+    {ν : Measure Y} [SFinite ν] [SeparableSpace (Lp ℝ 2 ν)] {f : X × Y → E}
+    (hf : MemLp f 2 (μ.prod ν)) :
+    ∫ x, ‖Fourier.ProductL2.slice ν f x‖ ^ 2 ∂μ = ∫ z, ‖f z‖ ^ 2 ∂μ.prod ν := by
+  letI := FiniteDimensional.proper_rclike 𝕜 E
+  rw [← Fourier.ProductL2.norm_sq 𝕜 hf]
+  rw [class_norm_sq]
+  refine integral_congr_ae ?_
+  filter_upwards [Fourier.ProductL2.equiv_toLp 𝕜 hf] with x hx
+  rw [hx]
 
 omit [RCLike 𝕜] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E] in
 /-- Both spaces are zero for an empty interval or a point. -/

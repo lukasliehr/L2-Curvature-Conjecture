@@ -158,7 +158,8 @@ theorem lintegral_section (h : Regular D v) (ht : t ∈ J.carrier) (s : ℝ) {f 
       ∫⁻ y, ENNReal.ofReal (c.areaDensity t (s,y)) * f (c.x t (s,y)) := by
   rw [c.area_eq h ht s]
   have hs : Continuous fun y : Plane => (s,y) := by fun_prop
-  exact lintegral_push ((c.areaDensity_continuous ht).comp hs).measurable.ennreal_ofReal.aemeasurable
+  exact lintegral_push
+    ((c.areaDensity_continuous ht).comp hs).measurable.ennreal_ofReal.aemeasurable
     ((c.smooth_x t ht).continuous.comp hs).measurable.aemeasurable hf
 
 end SliceChart

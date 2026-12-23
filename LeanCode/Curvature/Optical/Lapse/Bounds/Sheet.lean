@@ -15,6 +15,7 @@ noncomputable section
 
 namespace Curvature.Optical.Lapse.Data
 
+open Framed (regular)
 open AngularGeometry.NormalSlab (slice_deriv)
 open Bel (ChartPoint)
 open Bel.Phase (Plane split)

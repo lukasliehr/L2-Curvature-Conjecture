@@ -15,6 +15,7 @@ noncomputable section
 
 namespace Curvature.Optical.Lapse
 
+open Framed (len len_continuous len_nonneg)
 open Bel (ChartPoint)
 open Green.LogLapse (P)
 open Harmonic (X volumeMeasure)

@@ -28,7 +28,8 @@ open Initial.SelectedAngular (roundSize)
 section MapNorm
 
 variable {J : Time.Domain} {E M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M] [NormedAddCommGroup F]
+    [NormedSpace ℝ F]
 
 /-- The operator norm of a linear map into a tangent space `(T_xΣ, h(t))`. -/
 def mapNorm (D : NormalSlab J E M) (p : ℝ × M) (B : F →L[ℝ] E) : ℝ :=

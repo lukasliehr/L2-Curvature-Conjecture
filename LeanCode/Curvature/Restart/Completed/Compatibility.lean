@@ -75,8 +75,9 @@ theorem inv_deriv (v : Domain d) (i j : Fin d) :
     exact h
   have hm (a c : Fin d) : fderiv ℝ (fun y => g y (axes d a) (axes d c)) x v =
       g x (christoffel g x v (axis a)) (axis c) + g x (christoffel g x v (axis c)) (axis a) := by
-    rw [axes_apply,axes_apply,(Chart.hasFDerivAt_eval (Chart.hasFDerivAt_eval hd.hasFDerivAt (axis a))
-      (axis c)).fderiv,ContinuousLinearMap.flip_apply,ContinuousLinearMap.flip_apply,
+    rw [axes_apply,axes_apply,
+      (Chart.hasFDerivAt_eval (Chart.hasFDerivAt_eval hd.hasFDerivAt (axis a)) (axis c)).fderiv,
+      ContinuousLinearMap.flip_apply,ContinuousLinearMap.flip_apply,
       hg.compatible hx,hg.symm x hx (axis a)]
   refine (hg.inverse_entry_deriv hx (axes d) v i j).trans (congrArg Neg.neg ?_)
   simp_rw [hm,mul_add,Finset.sum_add_distrib]

@@ -79,7 +79,8 @@ theorem weakDeriv_of_interior {vs : List (Domain d)}
 
 theorem LocalH1.restrict (h : LocalH1 O f A) {V : Opens (Domain d)} (hV : V ≤ O) :
     LocalH1 V f A :=
-  ⟨localSquare_mono h.value hV,localSquare_mono h.first hV,fun i => HasWeakDeriv.restrict (h.weak i) hV⟩
+  ⟨localSquare_mono h.value hV,localSquare_mono h.first hV,
+    fun i => HasWeakDeriv.restrict (h.weak i) hV⟩
 
 theorem LocalH1.congr (h : LocalH1 O f A) {A' : Domain d → Domain d →L[ℝ] E}
     (hf : f =ᵐ[volume.restrict O] g) (hA : A =ᵐ[volume.restrict O] A') : LocalH1 O g A' := by
@@ -163,7 +164,8 @@ theorem LocalH1.approximation [CompleteSpace E] (h : LocalH1 O f A) (hk : IsComp
       (show IsCompact (tsupport η) from hc).of_isClosed_subset (isClosed_tsupport _) hs'
     have hw := (h.weak i).compact_product h.value (ha i) hη hc hs
     let w := fun x => η x • A x (axis i) + dη x • f x
-    have hg : MemLp w 2 volume := ((ha i).cutoff hη hc hs).add (h.value.cutoff hc' hk' (hs'.trans hs))
+    have hg : MemLp w 2 volume :=
+      ((ha i).cutoff hη hc hs).add (h.value.cutoff hc' hk' (hs'.trans hs))
     have hg' : EqOn w (fun x => A x (axis i)) K := by
       intro x hx
       have H : η =ᶠ[𝓝 x] fun _ => 1 := (ho.eventually_mem (hsub hx)).mono he

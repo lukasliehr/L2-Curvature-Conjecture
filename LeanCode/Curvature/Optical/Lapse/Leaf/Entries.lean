@@ -15,7 +15,7 @@ open Filter Module Set IsManifold Manifold
 open scoped ContDiff Manifold Topology
 noncomputable section
 
-namespace Curvature.Optical.Lapse.Data
+namespace Curvature.Optical.Lapse.Framed
 
 open AngularGeometry (NormalSlab)
 open AngularGeometry.NormalSlab (slice_deriv)
@@ -31,7 +31,7 @@ open Slab (side)
 
 local notation "S" => 𝓘(ℝ,X)
 
-variable {s Λ η : ℝ} (B : Data s Λ η) {z : ChartPoint}
+variable {s : ℝ} (B : Framed s) {z : ChartPoint}
 
 /-- The second form entry `k_ij = k(e_i,e_j)`. -/
 def kk (i j : Fin 3) (z : ChartPoint) : ℝ := B.k z (B.e i.succ z).2 (B.e j.succ z).2
@@ -227,4 +227,4 @@ theorem covariant_entries {t : ℝ} (ht : t ∈ Icc 0 s) (x : X) (l i j : Fin 3)
 
 end Second
 
-end Curvature.Optical.Lapse.Data
+end Curvature.Optical.Lapse.Framed

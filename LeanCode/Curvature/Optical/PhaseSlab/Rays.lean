@@ -133,7 +133,8 @@ theorem metric_eq : letI := ((regular P ht₀ hθ).embedded s).charted
   funext x
   refine ContinuousLinearMap.ext fun v => ContinuousLinearMap.ext fun w => ?_
   have hc := mfderiv_comp x
-    (((regular P ht hθ).embedded s).inclusion_smooth.mdifferentiable (by simp) (R.slice ht₀ ht hθ x))
+    (((regular P ht hθ).embedded s).inclusion_smooth.mdifferentiable (by simp)
+      (R.slice ht₀ ht hθ x))
     ((R.slice ht₀ ht hθ).mdifferentiable (by simp) x)
   have he : (Subtype.val : Cut P t s θ → M) ∘ R.slice ht₀ ht hθ =
       fun x : Cut P t₀ s θ => R.flow (t,x.val) := rfl

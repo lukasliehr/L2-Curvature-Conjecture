@@ -36,7 +36,8 @@ theorem regularized_length (hg : IsPositiveOn g O) (hU : LocalH1 O U P) (hδ : 0
       (∀ x ∈ O, ∀ v, D x v = (herm (g x) (covariant g U P x v) (U x)).re /
         √(length (g x) (U x) ^ 2 + δ ^ 2)) ∧
       ∀ x ∈ O, length (g x) (D x) ≤ length₂ (g x) (covariant g U P x) := by
-  have he {x : Domain d} (hx : x ∈ O) : √(length (g x) (U x) ^ 2 + δ ^ 2) - δ = regular g δ U x := by
+  have he {x : Domain d} (hx : x ∈ O) :
+      √(length (g x) (U x) ^ 2 + δ ^ 2) - δ = regular g δ U x := by
     rw [(hg.form hx).length_sq,regular]
   refine ⟨fun x hx => ?_,_,(regular_weak hg hU hδ).congr ?_ .rfl,fun x hx v => ?_,
     fun x hx => (hg.form hx).slope_le _ _ _⟩

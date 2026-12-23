@@ -129,3 +129,6 @@ hypotheses. [The Fermi transport](../Curvature/Coulomb/Buffer/Transport.lean) of
 [The continuity of the temporal connection](../Curvature/Connection/Temporal/Continuity/Statement.lean) is stated with one structure for each group of
 norms. [The spatial records](../Curvature/Coulomb/TimeRecord/Spatial.lean) of a framed window give paths in every Sobolev space for the entries of the
 connection, the acceleration and the curvature.
+
+[The initial Coulomb frame](../Curvature/Coulomb/InitialFrame/Result.lean) depends on the metric only. [The initial chart](../Curvature/Coulomb/InitialFrame/ReferenceInitial.lean)
+has its constants chosen before the chart, and the eleven leaf norms are defined there.

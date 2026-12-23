@@ -31,3 +31,12 @@ isometry that respects the clocks. [The core cover](../Curvature/Final/CoreCover
 
 [The low bounds of a reference slab](../Curvature/LowReference/LowBounds.lean) come in three groups for the products, the waves and the leaves. Callers
 need only some of the groups, so each group is a separate structure.
+
+[The prepared input](../Curvature/Terminal/PreparedInput.lean) separates the choices made before the data from the data. Its choices can be taken from the
+fixed preparation of Part 15, so both parts use the same seed.
+
+[The Ricci norm of a leaf](../Curvature/Terminal/WindowBounds/Ricci.lean) is computed in the global chart. The integrand is a finite sum of products of
+paths in the window, so it is a continuous path in L¹.
+
+[The records on the improvement prefix](../Curvature/LowReference/Prefix/WaveRecord.lean) store the trace bounds on the closed product only. The
+bounds on every restriction are theorems.

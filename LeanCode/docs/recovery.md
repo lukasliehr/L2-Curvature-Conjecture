@@ -49,3 +49,9 @@ derivative of a jet and the jet of the time derivative is a fixed linear map of 
 
 [The higher temporal estimates](../Curvature/Recovery/Order/TemporalUpgrade.lean) bound each leaf by one Borel function of time and integrate only this
 function. Leaves where it is infinite need no argument.
+
+[The products of short words on the caps](../Curvature/Recovery/CapProducts/ComponentProducts.lean) and
+[the restart on a cap](../Curvature/Recovery/CapWords/Restart.lean) have constants that are explicit functions of the order and of the earlier bounds.
+
+[The norms of the recovery](../Curvature/Recovery/Budgets/HilbertProduct.lean) need an inner product on the model space. The product ℝ × ℝ³ has none
+in mathlib, so the slab is transferred to a Euclidean model.

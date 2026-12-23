@@ -32,11 +32,12 @@ variable {c : Extension.Classical.Choices} {A : Extension.Classical.Setup c} {p 
 
 /-- **Lemma** `st:fd147-3:magnitudes`. The constant is chosen after the fields (1)–(3) and the
 constant `C_o` of the ordinary bounds, and before the multipliers, the product and its labels. The
-comparison D of the remaining label charts does not enter. The norms are the ones over the actual
+labels may be taken at any uniform bounds Λ of the same datum. Neither Λ nor the comparison D of the
+remaining label charts enters the constant. The norms are the ones over the actual
 faces and sections of `u_-`, with the derivatives of the projected connection. -/
 theorem exists_magnitudes (C : BaseChoices p) (Co : ℝ) : ∃ K : ℝ, 1 ≤ K ∧
-    ∀ {μ : Multipliers C.low} {ε : ℝ} (X : Base.{u} C μ ε) {D : ℝ}
-      {L : PrefixLabels X.uniform X.orientation}, L.Comparison D →
+    ∀ {μ : Multipliers C.low} {ε : ℝ} (X : Base.{u} C μ ε) {Λ D : ℝ} {h : UniformDatum X.T Λ}
+      {L : PrefixLabels h X.orientation}, L.Comparison D →
         (∀ θ, (L.graphChart minus θ).Comparison 2) → OrdinaryBounds L Co X.record.q.η →
       (∀ (i : Fin 9) (q : ℝ≥0∞), 2 ≤ q → q ≤ 6 →
         ownNorm X.T univ q (fun p θ => coefficientLength X.phase θ i p) ≤
@@ -55,7 +56,7 @@ theorem exists_magnitudes (C : BaseChoices p) (Co : ℝ) : ∃ K : ℝ, 1 ≤ K 
   set a : ℝ := K₁ * |Co| with ha
   have ha₀ : 0 ≤ a := by positivity
   refine ⟨3 * a + budgetFactor + 2 * C.low.exterior.C,by linarith,?_⟩
-  intro μ ε X D L H hG B
+  intro μ ε X Λ D h L H hG B
   obtain ⟨f₁,f₂,f₃⟩ := hF H hG B
   obtain ⟨s₁,s₂⟩ := X.slice_bounds
   have hs := X.record.sizes

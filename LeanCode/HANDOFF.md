@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 10,992 modules and 211,054
-indexed declarations. The ledger records 2,286 of 2,533 complete
-labels (90.25%), none partial and 247 open. This checkpoint used
+The integrated Worldstream build covers 11,208 modules and 216,574
+indexed declarations. The ledger records 2,356 of 2,533 complete
+labels (93.01%), none partial and 177 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -31,10 +31,11 @@ Work on several groups at once. Files of unfinished entries in the
 directories below are part of the root build and contain no placeholders.
 The order inside a group matters more than the schedule number.
 
-1. The chain to the first main theorem runs through 2,041, 2,047, 2,050, 2,052 and 2,055. Entry 2,052 needs 2,022, 2,023, 2,030, 2,035,
-   2,041–2,043, 2,045 and 2,047–2,051. The [prefix data](Curvature/Aggregation/PrefixData/Magnitudes.lean) have 2,037–2,040, 2,044 and 2,046,
-   the [signed caps](Curvature/Aggregation/CapInputs/ScalarData.lean) 2,007, 2,019–2,021 and 2,059. The input 2,041 uses the
-   [sharp prefix](Curvature/Strategy/Provisional/Sharp.lean) 1,893. See [the notes](docs/geometry.md#fixed-cap-products).
+1. The chain to the first main theorem runs through 2,047, 2,050, 2,052 and 2,055. Entry 2,052 needs 2,035, 2,042, 2,043 and
+   2,047–2,051. The [prefix data](Curvature/Aggregation/PrefixData/Magnitudes.lean) have 2,037–2,040, 2,044 and 2,046, the
+   [optical charts](Curvature/Aggregation/PrefixOptics/Charts.lean) 2,041, the [exterior synthesis](Curvature/Aggregation/PrefixHeat/Exterior.lean) 2,045 with
+   parts of 2,047, the [signed caps](Curvature/Aggregation/CapInputs/ScalarData.lean) 2,007, 2,019–2,023 and 2,059 and the
+   [angular products](Curvature/Aggregation/AngularProducts/Field.lean) 2,030. See [the notes](docs/geometry.md#fixed-cap-products).
 2. The [path limits](Curvature/ProductSlab/Completed/Completion.lean) of Part 16 have the
    [traces on the levels](Curvature/ProductSlab/Completed/FaceLimit.lean) 1,838. The
    [fixed-face data](Curvature/Strichartz/FixedFace/Data.lean) 1,820, 1,822 and 1,823 give the common chart 1,839. The
@@ -42,30 +43,33 @@ The order inside a group matters more than the schedule number.
    The [cap traces](Curvature/ProductSlab/Completed/CapTrace/Selected.lean) 1,790 and the bounds 1,982 and 1,983 are complete. Then follows 2,322.
    The [atoms](Curvature/ProductSlab/Atoms/Represented.lean) and [radial caps](Curvature/ProductSlab/RadialCap/Result.lean) complete 2,217–2,242
    and 2,267, with the [fixed regions](Curvature/ProductSlab/Regions/Currents.lean) 1,948 and the
-   [cap series](Curvature/ProductSlab/CapSeries/Result.lean) 2,268 and 2,269. Next are 2,270, 2,283–2,285, 2,288, 2,289 and 2,291.
+   [cap series](Curvature/ProductSlab/CapSeries/Result.lean) 2,268 and 2,269, and the [transfer of short waves](Curvature/ProductSlab/WaveTransfer/Result.lean)
+   2,270 and 2,283–2,286. The [low potential](Curvature/Optical/Lapse/Potential/Remainder.lean) has 2,288, 2,289 and 2,291.
    See [the notes](docs/geometry.md#limits-of-smooth-waves).
-3. The [provisional prefixes](Curvature/Strategy/Provisional/Frame.lean) have 1,857–1,891 and 1,893, and
-   the [angular charts](Curvature/Strategy/Provisional/AngularCharts/Ordinary.lean) 1,958 and 1,959. The
-   [face records](Curvature/Strategy/FaceRecords/FirstAngular.lean) complete 1,912, 1,913, 1,956 and 1,961–1,963. Next are 1,892, 1,943, 1,949,
-   1,957 with [the agreement on common prefixes](Curvature/Strategy/RowAgreement/Phase.lean), 1,960 and 1,986. See [the notes](docs/strategy.md#ordinary-and-sharp-bounds).
+3. The [provisional prefixes](Curvature/Strategy/Provisional/Frame.lean) have 1,857–1,891 and 1,893, the
+   [angular charts](Curvature/Strategy/Provisional/AngularCharts/Ordinary.lean) 1,958 and 1,959, the
+   [face records](Curvature/Strategy/FaceRecords/FirstAngular.lean) 1,912, 1,913, 1,956 and 1,961–1,963, the
+   [inputs of a prefix](Curvature/Strategy/PrefixInputs/Result.lean) 1,943 and the [agreement of the rows](Curvature/Strategy/RowAgreement/Result.lean) 1,957.
+   Next are 1,892, 1,925, 1,949, 1,960, 1,984 and 1,986. See [the notes](docs/strategy.md#ordinary-and-sharp-bounds).
 4. The [massive shear](Curvature/Optical/MassiveShear/Comparison/Inner.lean) chain 1,644–1,655 with 1,666, 1,673, 1,702, 1,703 and
    [the angular assembly](Curvature/Optical/Buffer/Assembly/Main.lean) 1,711 is complete. See [the notes](docs/massive.md#the-split-on-every-cut).
 5. The [signed prefix](Curvature/Aggregation/SignedPrefix/Geometry.lean) 2,026 and the [optical faces](Curvature/FIO/Face/SourceDerivative.lean) 1,995–2,002
    and 2,029 open Parts 13 and 14, with 2,028, 2,031, the [prepared prefix](Curvature/Aggregation/Prepared/Faces.lean) 2,032 and 2,034 and the
-   [single caps](Curvature/Aggregation/Single/Field.lean) 2,027. Next are 2,022, 2,023, 2,030, 2,033, 2,035, 2,041–2,043, 2,045, 2,054, 2,121 and 2,122.
-   The [alignment faces](Curvature/Optical/Alignment/ShearBound.lean) have 1,899–1,908 with the slices 1,895–1,897. Next are 1,909 and 1,918.
+   [single caps](Curvature/Aggregation/Single/Field.lean) 2,027. Next are 2,033, 2,035, 2,042, 2,043, 2,056, 2,060–2,064, 2,069, 2,071, 2,076–2,088, 2,097, 2,121 and 2,122.
+   The [alignment faces](Curvature/Optical/Alignment/ShearBound.lean) have 1,899–1,909 with the slices 1,895–1,897. Next are 1,918–1,923.
 6. [The Coulomb windows and restarts](Curvature/Coulomb/Restart/Gauge.lean) of
-   Part 7 are complete through 2,376, with 2,184–2,215, 2,386 and 2,407.
-   Then follow 2,377–2,379 and 2,401. See [the notes](docs/coulomb.md#initial-coulomb-geometry).
+   Part 7 are complete through 2,379, with 2,184–2,215, 2,386, 2,402 and 2,407. The
+   [initial chart](Curvature/Coulomb/InitialFrame/ReferenceInitial.lean) has 2,377–2,379 and 2,402.
+   Then follow 2,391, 2,401 and 2,408. See [the notes](docs/coulomb.md#initial-coulomb-geometry).
 7. The [signed faces](Curvature/Optical/SignedFaces/OpticalTraces.lean) of Part 15 have 1,755, 1,794–1,797, 1,870, 1,911 and 1,954–1,956.
    The [Hessian remainder](Curvature/Strichartz/Parametrix/Remainder/Hessian.lean) has 1,944 and 1,945 and the
    [annular derivatives](Curvature/Strichartz/Parametrix/Annular/Result.lean) 1,950. Then follows 1,986.
    See [the notes](docs/geometry.md#null-faces-inside-short-null-slabs).
-8. The [recovery of the connection](Curvature/Recovery/Order/TemporalInverse.lean) of Part 17 has 2,157–2,184,
-   2,215, 2,216, 2,243–2,257, 2,277–2,280, 2,295, 2,296, 2,298–2,301, 2,414, 2,415, 2,417–2,419 and with the
-   [forcing data](Curvature/Recovery/Datum/ConnectionPair.lean) 2,271, 2,272, 2,424, 2,440–2,444 and 2,446–2,449, the
-   [spatial recovery](Curvature/Recovery/Datum/PotentialWord.lean) 2,455–2,458 and the [remainder](Curvature/Recovery/Remainder/Defect.lean) 2,460 and 2,461.
-   Next are 2,302–2,305, 2,416, 2,420–2,423, 2,425–2,438, 2,445, 2,450, 2,451, 2,459 and 2,465.
+8. The [recovery of the connection](Curvature/Recovery/Order/TemporalInverse.lean) of Part 17 is complete through 2,461 except
+   2,405–2,413, which belong to Part 18 and the reference prefix, with 2,465–2,468. The
+   [products on the caps](Curvature/Recovery/CapProducts/ComponentProducts.lean) and the [words on the caps](Curvature/Recovery/CapWords/Restart.lean) have
+   2,421–2,423 and 2,430–2,438, the [forcing data](Curvature/Recovery/Datum/ConnectionPair.lean) 2,271, 2,272 and 2,440–2,454, the
+   [remainder](Curvature/Recovery/Remainder/Partition.lean) 2,460, 2,461, 2,467 and 2,468. Next are 2,405, 2,462–2,464 and 2,469.
    See [the notes](docs/recovery.md).
 9. The [divergence theorems](Curvature/Measure/Coarea/SlabDivergence/Spatial.lean) 2,005,
    2,024, 2,025 and 2,057 open 2,056, 2,058, 2,060, 2,061, 2,072 and 2,104.
@@ -73,9 +77,11 @@ The order inside a group matters more than the schedule number.
 10. Parts 18 to 20 have the [low-reference paths](Curvature/LowReference/CrossingCoefficients.lean) 2,259–2,264, 2,397, 2,404, 2,439 and 2,479,
     the [terminal estimates](Curvature/Terminal/FrameCover.lean) 2,330, 2,371–2,375, 2,380, 2,387, 2,388, 2,390, 2,392, 2,471, 2,472, 2,485, 2,486,
     2,489 and 2,495–2,498, the [low bounds](Curvature/LowReference/LowBounds.lean) 2,266 and 2,273–2,275, the
-    [time records](Curvature/Coulomb/TimeRecord/Spatial.lean) 2,383 and 2,384, the [lapse step](Curvature/Recovery/LapseStep/Result.lean) 2,382, and the [final assembly](Curvature/Final/Registration.lean) 2,394, 2,516, 2,518, 2,524, 2,526 and 2,529–2,532.
-    See [the notes](docs/terminal.md). Next are 2,281, 2,292, 2,333, 2,381, 2,385, 2,391, 2,395, 2,398, 2,399, 2,491 and 2,499.
-    Short entries with all inputs are 1,786, 2,056, 2,114, 2,120, 2,123, 2,125, 2,129, 2,258, 2,317, 2,329, 2,470, 2,474, 2,503 and 2,513.
+    [prepared input](Curvature/Terminal/PreparedDatum.lean) 2,333, 2,334 and 2,393, the [windows of the terminal data](Curvature/Terminal/WindowBounds/Ricci.lean) 2,381 and 2,398, the
+    [improvement prefix](Curvature/LowReference/Prefix/WaveRecord.lean) 2,281 and 2,292, the [time window](Curvature/LowReference/TimeWindow/BulkTerms.lean) 2,470, 2,474 and 2,475, the
+    [time records](Curvature/Coulomb/TimeRecord/Spatial.lean) 2,383 and 2,384, the [lapse step](Curvature/Recovery/LapseStep/Jets.lean) 2,382 and 2,399, and the [final assembly](Curvature/Final/Registration.lean) 2,394, 2,516, 2,518, 2,524, 2,526 and 2,529–2,532.
+    See [the notes](docs/terminal.md). Next are 2,282, 2,293, 2,389, 2,391, 2,395, 2,400, 2,473, 2,476, 2,491 and 2,499.
+    Short entries with all inputs are 1,786, 2,056, 2,076, 2,114, 2,120, 2,123, 2,125, 2,129, 2,329, 2,503 and 2,513.
 
 ## Resume in schedule order
 
@@ -89,16 +95,14 @@ The order inside a group matters more than the schedule number.
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
 2. All entries up to 1,891 are verified except 1,786. Later verified
-   entries are 1,893–1,908, 1,910–1,917, 1,926–1,942, 1,944–1,948,
-   1,950–1,952, 1,954–1,956, 1,958, 1,959, 1,961–1,983, 1,987–2,021,
-   2,024–2,029, 2,031, 2,032, 2,034, 2,036–2,040, 2,044, 2,046, 2,057,
-   2,059, 2,065, 2,099, 2,135–2,257, 2,259–2,269, 2,271–2,280, 2,287,
-   2,290, 2,295, 2,296, 2,298–2,301, 2,309–2,316, 2,318, 2,321, 2,323,
-   2,328, 2,330–2,332, 2,335–2,376, 2,380, 2,382–2,384, 2,386–2,388,
-   2,390, 2,392, 2,394, 2,397, 2,404, 2,407, 2,414, 2,415, 2,417–2,419,
-   2,424, 2,439–2,444, 2,446–2,449, 2,455–2,458, 2,460, 2,461, 2,471,
-   2,472, 2,479, 2,484–2,486, 2,489, 2,495–2,498, 2,504, 2,516, 2,518,
-   2,524, 2,526 and 2,529–2,532. The report has 36,560 mapped rows.
+   entries are 1,893–1,917, 1,926–1,948, 1,950–1,952, 1,954–1,959,
+   1,961–1,983, 1,987–2,032, 2,034, 2,036–2,041, 2,044–2,046, 2,057,
+   2,059, 2,065, 2,075, 2,099, 2,135–2,281, 2,283–2,292, 2,295, 2,296,
+   2,298–2,305, 2,309–2,319, 2,321, 2,323, 2,328, 2,330–2,388, 2,390,
+   2,392–2,394, 2,397–2,399, 2,402, 2,404, 2,407, 2,414–2,461,
+   2,465–2,468, 2,470–2,472, 2,474, 2,475, 2,479, 2,484–2,486, 2,489,
+   2,495–2,498, 2,504, 2,516, 2,518, 2,524, 2,526 and 2,529–2,532. The
+   report has 37,191 mapped rows.
    * [Levels of a phase](Curvature/Atoms/Sheet/Face.lean) are null faces with
      the same measure and gradients. See [the notes](docs/geometry.md#levels-of-a-phase-as-null-faces).
    * [The connection equations](Curvature/Connection/Classes/Uniform.lean)

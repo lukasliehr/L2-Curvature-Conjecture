@@ -149,6 +149,17 @@ theorem fieldY_length (u : ChartPoint → ℝ) (hz : z ∈ slab s) :
     B.tangentLength (B.fieldY u) z = len (B.contractionY u) z :=
   B.tangentLength_frame (B.contractionY u) hz
 
+/-- The leaf length of `Y` has the norm of its components. -/
+theorem bulk_fieldY (u : ChartPoint → ℝ) :
+    B.bulk (fun _ : Unit => B.tangentLength (B.fieldY u)) = B.bulk (B.contractionY u) := by
+  refine eLpNorm_congr_ae ?_
+  have hs : ∀ᵐ z ∂B.dV, z ∈ slab s := by
+    refine (withDensity_absolutelyContinuous _ _).ae_le ?_
+    exact Measure.quasiMeasurePreserving_fst.ae (ae_restrict_mem measurableSet_Icc) |>.mono
+      fun z hz => ⟨hz,mem_univ _⟩
+  filter_upwards [hs] with z hz
+  rw [Fields.len_unit,B.fieldY_length u hz,abs_of_nonneg (len_nonneg _ _)]
+
 theorem contractionX_smooth (hu : ContDiffOn ℝ ∞ u (slab s)) (a : Fin 4 × Pair) :
     ContDiffOn ℝ ∞ (B.contractionX u a) (slab s) :=
   .sum fun j _ => (B.pairs_smooth (j,a.2)).mul (B.ds_smooth (B.along_smooth hu a.1) j)
@@ -200,15 +211,8 @@ theorem bounds : Bounds D U u := by
   exact ⟨h₁,h₃,h₄,h₂,h₇,h₆,h₅⟩
 
 /-- The square sum of the components of `Y` has the bound of the leaf length. -/
-theorem electric_components : D.bulk (D.contractionY u) ≤ ENNReal.ofReal b := by
-  refine le_of_eq_of_le ?_ H.electric
-  refine eLpNorm_congr_ae ?_
-  have hs : ∀ᵐ z ∂D.dV, z ∈ slab S := by
-    refine (withDensity_absolutelyContinuous _ _).ae_le ?_
-    exact Measure.quasiMeasurePreserving_fst.ae (ae_restrict_mem measurableSet_Icc) |>.mono
-      fun z hz => ⟨hz,mem_univ _⟩
-  filter_upwards [hs] with z hz
-  rw [Fields.len_unit,Framed.fieldY_length D.toFramed u hz,abs_of_nonneg (Framed.len_nonneg _ _)]
+theorem electric_components : D.bulk (D.contractionY u) ≤ ENNReal.ofReal b :=
+  (D.bulk_fieldY u).symm.trans_le H.electric
 
 theorem size_nonneg : 0 ≤ b := (sq_nonneg m).trans H.size_le
 

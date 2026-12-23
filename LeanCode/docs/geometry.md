@@ -782,3 +782,10 @@ transfers them to the records of the selection.
 
 [Two slabs that agree on a common prefix](../Curvature/Strategy/RowAgreement/Slab.lean) have the same connection, curvature and second form there. The
 derivatives at the last time are one-sided in one slab and may be two-sided in the other. For smooth functions both are equal.
+
+[The angle functions of two normals](../Curvature/Optical/HessianProjection/AngleFunctions.lean) are stated on a general normal product with two
+phases. [The null currents](../Curvature/Optical/HessianProjection/NullCurrents.lean) are stated there too, for complex fields. A complexified vector
+field is the pair of its real and imaginary part.
+
+[The angular products](../Curvature/Aggregation/AngularProducts/Field.lean) of a signed prefix are one structure for all centres. The choices of a
+cap and of an ordered pair of caps are separate types, so every statement about pairs is symmetric by construction.

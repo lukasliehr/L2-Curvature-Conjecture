@@ -53,21 +53,15 @@ theorem box_label {v : S.M → ℝ} (hv : SmoothScalar A₄ v) {u : ChartPoint �
   have d₂ (μ : Fin 4) : fderivWithin ℝ (fun y => fderivWithin ℝ u (slab S.τ) y (B.e μ y))
       (slab S.τ) z (B.e μ z) = D A₄ (C.e μ) (D A₄ (C.e μ) v) (F z) :=
     D_push (hv.directional (C.smooth μ)) (d₁ μ) hz μ
-  have hT (f : ChartPoint → ℝ) {y : ChartPoint} (hy : y ∈ slab S.τ) :
-      fderivWithin ℝ f (slab S.τ) y (B.e 0 y) = (B.n y)⁻¹ * (labelSlab ha).dt f y := by
-    have he : B.e 0 y = (B.n y)⁻¹ • ((1:ℝ),(0:X)) :=
-      (B.e_zero hy).trans (Prod.ext (mul_one _).symm (smul_zero _).symm)
-    rw [he,map_smul,smul_eq_mul]
-    rfl
   have hw : ChartSmooth (labelSlab ha).Ω fun y => (B.n y)⁻¹ :=
     (LowReference.smooth_iff ha).mpr (B.smooth_n.smoothOn.inv fun _ hz => (B.n_pos hz).ne')
   have ht : D A₄ (C.e 0) (D A₄ (C.e 0) v) (F z) = (B.n z)⁻¹ *
       ((labelSlab ha).dt (fun y => (B.n y)⁻¹) z * (labelSlab ha).dt u z +
         (B.n z)⁻¹ * (labelSlab ha).dt ((labelSlab ha).dt u) z) := by
-    rw [← d₂ 0,hT _ hz]
+    rw [← d₂ 0,normal_label B _ hz]
     refine congrArg ((B.n z)⁻¹ * ·) ?_
     refine (Connection.Temporal.Continuity.Slab.der_congr (S := labelSlab ha)
-      (fun y hy => hT u hy) hz).trans ?_
+      (fun y hy => normal_label B u hy) hz).trans ?_
     exact Connection.Temporal.Continuity.Slab.der_mul (S := labelSlab ha) hw
       (Connection.Temporal.Continuity.Slab.der_smooth (S := labelSlab ha) hs) hz
   have hβ (l : Fin 3) : C.beta l (F z) = ∑ i : Fin 3, B.conn i.succ l.succ i.succ z := by

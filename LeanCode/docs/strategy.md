@@ -223,3 +223,10 @@ in the graph labels has the same [parallel frame](../Curvature/Strategy/Provisio
 
 [The broad records](../Curvature/Strategy/FaceRecords/Broad.lean) and [the first angular estimates](../Curvature/Strategy/FaceRecords/FirstAngular.lean)
 have one threshold each, which depends on the constants of the records only.
+
+[The inputs of a prefix](../Curvature/Strategy/PrefixInputs/Result.lean) are constructed from the selected datum and the exterior data. The proof first
+bounds the flux and the second fundamental form, then restricts all records to a common prefix. [The reflected
+records](../Curvature/Strategy/PrefixInputs/Reflection.lean) turn a decreasing phase at θ into an increasing phase at −θ.
+
+[The rows of two data agree](../Curvature/Strategy/RowAgreement/Result.lean) on a common prefix. On the initial cap this needs the metric, the second
+fundamental form and the phases, but not the lapse.

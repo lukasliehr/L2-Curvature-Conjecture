@@ -27,7 +27,7 @@ open LowReference (ClassB ClassH ClassN arrayField slice_smooth smooth_iff smoot
   spaceGradient spacePartial spacePartial_eq timeDerivative timeDerivative_eq window
   window_closure window_unique)
 open Optical.Lapse (Framed slab)
-open Sobolev (axis)
+open Sobolev (axis classicalGradient)
 open Strategy.NormalGraph (metricArray)
 
 attribute [local instance] Time.Domain.charts Time.Domain.manifold
@@ -111,7 +111,26 @@ theorem tame_gradient {κ : Type} [Fintype κ] {U : κ → ChartPoint → ℝ} (
   exact (spacePartial_eq (hs k) hz q).symm.trans (LowReference.partial_linear hU
     (EuclideanSpace.proj k : EuclideanSpace ℝ κ →L[ℝ] ℝ) hz q)
 
+/-- The spatial gradient of a tame field is square integrable on each leaf. -/
+theorem tame_energy (h : Tame ha f) {t : ℝ} (ht : t ∈ Icc 0 a) :
+    MemLp (classicalGradient fun x : X => f (t,x)) 2 volume := by
+  refine MemLp.of_eval_piLp fun q => ?_
+  have h₁ := (h.part q).memLp (d := ()) ht
+  have h₂ : (fun x : X => (labelSlab ha).dx q f (t,x)) =
+      fun x => classicalGradient (fun x : X => f (t,x)) x q :=
+    funext fun x => (spacePartial_eq (h.smooth ()) ⟨ht,mem_univ _⟩ q).symm
+  rwa [h₂] at h₁
+
 end Fields
+
+/-- The derivative along the unit normal in the labels. -/
+theorem normal_label {a : ℝ} (B : Framed a) (f : ChartPoint → ℝ) {z : ChartPoint}
+    (hz : z ∈ slab a) : fderivWithin ℝ f (slab a) z (B.e 0 z) =
+      (B.n z)⁻¹ * (labelSlab B.length).dt f z := by
+  have he : B.e 0 z = (B.n z)⁻¹ • ((1:ℝ),(0:X)) :=
+    (B.e_zero hz).trans (Prod.ext (mul_one _).symm (smul_zero _).symm)
+  rw [he,map_smul,smul_eq_mul]
+  rfl
 
 /-! ### The coefficients -/
 
@@ -247,6 +266,29 @@ theorem wave_tame {u : ChartPoint → ℝ} (hu : ClassN 0 a u) : Tame B.length (
         (tame_sum ha _ fun i _ => classH_tame ha (h.conn_class i l.succ i.succ)))
           (classH_tame ha (hZ l))))) (tame_sum ha _ fun i _ =>
             tame_mul ha (slope_field h i).2 (classH_tame ha (hZ i)))
+
+/-- A field of the class `𝒩` and its derivative along the unit normal belong to `L⁶(dx)` with
+spatial gradient in `L²(dx)`, on each leaf. -/
+theorem normal_energy {u : ChartPoint → ℝ} (hu : ClassN 0 a u) {t : ℝ} (ht : t ∈ Icc 0 a) :
+    (MemLp (fun x : X => u (t,x)) 6 volume ∧
+      MemLp (classicalGradient fun x : X => u (t,x)) 2 volume) ∧
+    MemLp (fun x : X => fderivWithin ℝ u (slab a) (t,x) (B.e 0 (t,x))) 6 volume ∧
+      MemLp (classicalGradient fun x : X => fderivWithin ℝ u (slab a) (t,x) (B.e 0 (t,x)))
+        2 volume := by
+  have ha := B.length
+  have e₁ := time_label ha hu.bounded.smooth
+  have t₁ : Tame ha ((labelSlab ha).dt u) :=
+    tame_congr ha (classB_tame ha (hu.time ha).toClassB) e₁.symm
+  have h₁ : MemLp (fun x : X => (labelSlab ha).dt u (t,x)) 6 volume :=
+    (hu.time ha).six t ht |>.congr_norm
+      (((t₁.value.path ()).borel t ht).aestronglyMeasurable)
+        (Eventually.of_forall fun x => congrArg norm (e₁ ⟨ht,mem_univ _⟩))
+  refine ⟨⟨hu.six t ht,tame_energy ha (classB_tame ha hu.toClassB) ht⟩,?_,
+    tame_energy ha (tame_congr ha (tame_mul ha (reciprocal_tame h hm hv hc).1 t₁)
+      fun z hz => normal_label B u hz) ht⟩
+  rw [show (fun x : X => fderivWithin ℝ u (slab a) (t,x) (B.e 0 (t,x))) = fun x : X =>
+    (B.n (t,x))⁻¹ * (labelSlab ha).dt u (t,x) from funext fun x => normal_label B u ⟨ht,mem_univ _⟩]
+  exact h₁.mul' ((reciprocal_moving h).value.memLp (d := ()) ht)
 
 end Coefficients
 

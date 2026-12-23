@@ -33,7 +33,8 @@ theorem FrameAlgebra.div_k_mem {B : Type*} [CommRing B] [Algebra ℝ B] {E : Fra
 
 /-- The coefficients of the divergence of the second form, chosen before the frame. -/
 theorem momentum_lists : ∃ c : Fin 3 → (space * space).Index → ℝ,
-    ∀ (m : VacuumFrame.{u}) (j : Fin 3), ∑ i, m.frame.d i (m.frame.k i j) = ∑ h, c j h • m.frame.value (space * space) h := by
+    ∀ (m : VacuumFrame.{u}) (j : Fin 3), ∑ i, m.frame.d i (m.frame.k i j) =
+      ∑ h, c j h • m.frame.value (space * space) h := by
   choose c hc using fun j => FrameAlgebra.exists_values (fun m : VacuumFrame.{u} => m.frame)
     (FrameAlgebra.div_k_mem allVacuum_vacuum.{u} j)
   refine ⟨c,fun m j => Eq.trans ?_ (hc j m)⟩

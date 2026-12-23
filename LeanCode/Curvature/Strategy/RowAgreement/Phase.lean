@@ -153,12 +153,18 @@ private theorem area_congr {g g' : BilinearField 𝓘(ℝ,E) M} {f f' : M → �
   subst hg hf
   rfl
 
+/-- The section area at a time t depends only on the slice metric and the phase at this time. -/
+theorem sectionArea_congr {t : ℝ} (ht : t ∈ J.carrier) (ht' : t ∈ J'.carrier) (hθ : θ ∈ O)
+    (hg : D.h t = D'.h t) (hu : ∀ x, P.u (t,x,θ) = P'.u (t,x,θ)) (s : ℝ) :
+    PhaseSlab.sectionArea P t s θ = PhaseSlab.sectionArea P' t s θ := by
+  rw [PhaseSlab.sectionArea_eq P ht hθ,PhaseSlab.sectionArea_eq P' ht' hθ]
+  exact area_congr _ _ hg (funext hu) s
+
 /-- The section areas agree at the times of `I`. -/
 theorem PhaseAgree.sectionArea_eq (h : PhaseAgree I P P') {t : ℝ} (ht : t ∈ I.carrier)
     (hθ : θ ∈ O) (s : ℝ) :
-    PhaseSlab.sectionArea P t s θ = PhaseSlab.sectionArea P' t s θ := by
-  rw [PhaseSlab.sectionArea_eq P (h.left ht) hθ,PhaseSlab.sectionArea_eq P' (h.right ht) hθ]
-  exact area_congr _ _ (h.metric t ht) (funext fun x => h.phase t ht x θ hθ) s
+    PhaseSlab.sectionArea P t s θ = PhaseSlab.sectionArea P' t s θ :=
+  sectionArea_congr (h.left ht) (h.right ht) hθ (h.metric t ht) (fun x => h.phase t ht x θ hθ) s
 
 variable [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology A] [MeasurableSpace A]
     [BorelSpace A]

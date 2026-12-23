@@ -53,7 +53,7 @@ at every time from the increments. [Truncated quadratic forms](../Curvature/Init
 give the half-order bound on every leaf. The
 [continuity argument](../Curvature/Initial/ProductTrace/Continuity.lean)
 uses the parallelogram identity. This also covers both endpoints
-of the interval in [Part 8](../../part08.tex#L3909-L3985).
+of the interval in [Part 8](../../Blueprint/part08.tex#L3909-L3985).
 
 For [propagation](../Curvature/Initial/Propagation.lean) it would be
 circular to use the improved lapse bounds to prove continuity of
@@ -71,7 +71,7 @@ improvement witness as a hypothesis.
 
 ## Angular definitions and chart compatibility
 
-[The setting](../../part08.tex#L4386-L4842) separates the
+[The setting](../../Blueprint/part08.tex#L4386-L4842) separates the
 [ambient data](../Curvature/Initial/ForcedStrip/Data.lean),
 [inverse charts](../Curvature/Initial/ForcedStrip/Phase.lean),
 [geometric operators](../Curvature/Initial/ForcedStrip/Geometry.lean)
@@ -153,7 +153,7 @@ an arbitrary smooth ambient test field.
 
 ## Scalar commutators
 
-The [calculation in Part 8](../../part08.tex#L9164-L9237) uses
+The [calculation in Part 8](../../Blueprint/part08.tex#L9164-L9237) uses
 the density in a moving chart. In Lean the same cancellation
 follows from [the ambient divergence bracket](../Curvature/Initial/Structure/Commutator.lean).
 For a tangent field X, the normal contribution to the ambient
@@ -446,7 +446,7 @@ columns gives the exact second-norm identity. Weighted jets first
 ensure finiteness. The threshold 1/(16 A₀) absorbs this term before
 recovering the all-tangent components of the derivative of the second
 form. The normal differentiating slot uses the Riccati formula in
-terms of Gauss and Ricci curvature. [Part 8](../../part08.tex#L10424-L10532)
+terms of Gauss and Ricci curvature. [Part 8](../../Blueprint/part08.tex#L10424-L10532)
 contains this calculation. The [geometry bound](../Curvature/Initial/PrefixGeometry.lean)
 uses the vertical component of the unit conormal to control W and
 then integrates the speed error.

@@ -66,7 +66,7 @@ momentum. The speed bound applies throughout the full interval.
 [The momentum estimate](../Curvature/Exterior/RayBounds.lean) starts
 from the unit covector. Whenever the desired closed bound holds the
 momentum lies strictly inside the open shell, so one further short
-increment is available. The [revised proof](../../part10.tex#L3966-L3985)
+increment is available. [The proof](../../Blueprint/part10.tex#L3966-L3985)
 uses continuous induction, including zero forcing.
 
 In [the differentiated equations](../Curvature/Exterior/Momentum/Equation.lean)

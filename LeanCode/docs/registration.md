@@ -64,7 +64,7 @@ preserves the original radius function throughout the extension.
 
 ## The small graph problem
 
-[Lemma 1.23](../../part01.tex#L2273-L2530) is
+[Lemma 1.23](../../Blueprint/part01.tex#L2273-L2530) is
 [formalized here](../Curvature/Registration/SmallGraph/Theorem.lean).
 The physical slab uses the standard four-dimensional half-space
 model. No compactness of the entire terminal leaf is required.

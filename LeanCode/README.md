@@ -1,101 +1,93 @@
-# Lean formalization of the bounded curvature theorems
+# The proof in Lean
 
-Both main theorems are proved, [thm:main](Curvature/Final/Continuation/MainResult.lean) as `Curvature.Final.main_theorem` and
-[thm:given-development](Curvature/Final/Continuation/GivenResult.lean) as `Curvature.Final.given_development`. The statement for
-readers is [Showcase.lean](Showcase.lean), see [below](#the-statement-for-readers). The full kernel replay
-of all 11,990 modules and of both showcase files has passed. The statements in
-[Part 1](../part01.tex) and the [formalization order](../review/third-assessment.md#formalization-order)
-govern the translation. Start with the [handoff](HANDOFF.md) and [ledger](ledger.tsv).
-For a new Codex session, see the [restart instructions and prompt](RESUME.md).
-The configured Xeonhetzner checkout uses [Worldstream](WORLDSTREAM.md)
-for all Lean commands, including verification. The local instructions below
-also describe the checks performed on the builder.
+This folder contains the formal proof of the two theorems in [Showcase.lean](Showcase.lean). The library has 11,990 modules and about 1.5 million lines. It uses Lean 4.32.1 and a fixed version of mathlib.
 
-## The statement for readers
+| File | Content |
+|:---|:---|
+| [Showcase.lean](Showcase.lean) | The statement: both theorems with all definitions that mathlib does not have. The proofs are `sorry`. The top folder has a copy of this file. |
+| [Showcase_WithProofs.lean](Showcase_WithProofs.lean) | The same file with the proofs from the library |
+| [Curvature](Curvature) | The library, with the main results in [MainResult.lean](Curvature/Final/Continuation/MainResult.lean) and [GivenResult.lean](Curvature/Final/Continuation/GivenResult.lean) |
+| [ledger.tsv](ledger.tsv) | The Lean names for all 2,533 numbered statements of the blueprint |
+| [docs](docs) | Notes on the definitions and the design of the library |
+| [scripts](scripts) | The check described below |
 
-[Showcase.lean](Showcase.lean) imports only mathlib and defines everything else that the two
-theorems need. The proofs are `sorry` in this file. [Showcase_WithProofs.lean](Showcase_WithProofs.lean)
-has the same definitions and statements, the proofs from the library and a
-section that identifies the definitions with their copy in the library.
+## Check the proof
+
+You need [elan](https://github.com/leanprover/elan), Git and Python 3.10 or later. Run these commands in this folder:
 
 ```sh
-lake build Showcase Showcase_WithProofs
-CURVATURE_AXIOMS=1 lake env lean scripts/Compare.lean
-```
-
-[Compare.lean](scripts/Compare.lean) requires that every definition and both statements agree in
-the two files. With the variable it also collects the axioms of both proofs from
-their terms and accepts only `propext`, `Classical.choice` and `Quot.sound`.
-[The notes](docs/showcase.md) list the theorems behind the correspondence.
-
-## Reproduce the checks
-
-Run these commands from this directory with Elan, Git and Python 3.10 or later.
-Lake uses the committed manifest. The first run downloads the pinned dependencies.
-
-```sh
-lean --version
 lake exe cache get
-python3 scripts/check.py --checkpoint
+python3 scripts/check.py
 ```
 
-Lean is pinned to 4.32.1 and mathlib to
-`520045ab14e26149ee970e2e617ca04b09bde5d6`. Use `lake build` for incremental
-compilation and `lake build Curvature.Bootstrap.FirstLoss` for a single module.
-Do not update dependencies during ordinary verification.
+The first command downloads the compiled mathlib. The second one
 
-The checkpoint builds [Curvature.lean](Curvature.lean) with Lake, compares
-the installed revisions with the manifest, verifies that every project
-source is integrated and checks the ledger against the schedule.
-[Dependencies.lean](scripts/Dependencies.lean) reads project declarations
-in parallel groups and records their direct project references in import
-order. It includes private helpers and generated declarations. The checkpoint
-also builds and compares the two showcase files.
+1. builds the library and both showcase files,
+2. compares both showcase files, which must have the same definitions and the same statements,
+3. collects the axioms behind both theorems and accepts only `propext`, `Classical.choice` and `Quot.sound`,
+4. checks that every numbered statement of the blueprint has existing Lean declarations,
+5. lets the kernel of Lean check every module once more with `leanchecker`.
 
-### Incremental verification
+The first build compiles the whole library and takes a long time. So does the last step. The option `--no-replay` skips it, and the variable `CURVATURE_REPLAY_JOBS` sets the number of parallel processes.
 
-During development build the edited modules. Lake reuses the compiled
-imports in `.lake/`. The number of jobs includes cached results.
-For a checkpoint run `python3 scripts/check.py --checkpoint` once,
-then inspect the report and run the local summary. No separate replay,
-second comparison or axiom audit is part of this workflow. The proof
-requirements in [AGENTS.md](../AGENTS.md) still apply. Review the
-mathematical content and every substantive TeX correction.
+To compile only the statement, run `lake build +Showcase`. This needs mathlib but not the library. The script [formulas.py](scripts/formulas.py) tests the coordinate formulas of the statement outside Lean on known metrics such as Schwarzschild and Kerr.
 
-Use `python3 scripts/check.py` for the full kernel replay of the library
-and both showcase files. It also checks the axioms of both theorems and
-compares the saved dependency report. The replay runs one checker on each of
-three quarters of the cores, or as many as `CURVATURE_REPLAY_JOBS` says, and requires
-that they check every module exactly once. The optional `--incremental` replay uses cached hashes of the
-project artifacts, toolchain, Lake configuration, manifest and checker
-sources. The cache in `.lake/build/curvature-replay.json` is disposable.
+## From the blueprint to Lean
 
-## Read coverage
+Each row of [ledger.tsv](ledger.tsv) belongs to one numbered statement. It gives the number, the page in [Blueprint.pdf](../Blueprint.pdf), the label and the lines in the [TeX files](../Blueprint), and the Lean names. Every statement comes after the results that its proof uses. Comments in the Lean files cite the statements by their labels. The check confirms that the Lean names exist. It cannot confirm that they express the text.
 
-`python3 scripts/check.py --summary` prints the last recorded label counts and
-the first unfinished entry without building. The percentage counts verified
-labels divided by all scheduled labels. Partial labels contribute zero. A short
-definition and a long theorem have equal weight, so this is not a time estimate.
+These directories of the library contain most of each part.
 
-## Maintain the correspondence
+| Part | Subject | Directories |
+|---:|:---|:---|
+| 1 | The main theorems and Fourier analysis | [Sobolev](Curvature/Sobolev), [Introduction](Curvature/Introduction), [Weighted](Curvature/Weighted), [Registration](Curvature/Registration), [Fourier](Curvature/Fourier) |
+| 2 | Energy spaces, operators and geometric identities | [Geometry](Curvature/Geometry), [Hilbert](Curvature/Hilbert), [Elliptic](Curvature/Elliptic) |
+| 3 | Elliptic regularity and the harmonic radius | [Harmonic](Curvature/Harmonic), [Weighted](Curvature/Weighted), [Analysis](Curvature/Analysis), [Green](Curvature/Green) |
+| 4 | Wave energy and the parabolic graph equation | [Parabolic](Curvature/Parabolic), [Bel](Curvature/Bel), [Wave](Curvature/Wave) |
+| 5 | Heat flow, trace estimates and local existence | [Einstein](Curvature/Einstein), [Sharp](Curvature/Sharp), [Heat](Curvature/Heat), [FIO](Curvature/FIO) |
+| 6 | Maximal graphs, null measures and registration | [Graph](Curvature/Graph), [Registration](Curvature/Registration), [Measure](Curvature/Measure), [Optical](Curvature/Optical) |
+| 7 | Small data and the Coulomb frame | [Coulomb](Curvature/Coulomb), [Connection](Curvature/Connection), [Strategy](Curvature/Strategy) |
+| 8 | Constraint extension and the initial optical function | [Initial](Curvature/Initial), [Extension](Curvature/Extension) |
+| 9 | Fourier integral operators and the initial inverse | [Initial](Curvature/Initial) |
+| 10 | Exterior geometry, transported frames and cap traces | [Optical](Curvature/Optical), [Exterior](Curvature/Exterior) |
+| 11 | Optical estimates and curvature potentials | [Optical](Curvature/Optical) |
+| 12 | Angular alignment and the optical bootstrap | [Optical](Curvature/Optical), [AngularCutoff](Curvature/AngularCutoff) |
+| 13 | Signed angular sums and shear | [Aggregation](Curvature/Aggregation), [Optical](Curvature/Optical), [TransportCap](Curvature/TransportCap) |
+| 14 | Quadratic contractions and the scalar error | [Aggregation](Curvature/Aggregation), [Optical](Curvature/Optical) |
+| 15 | Strichartz estimates for the parametrix | [Strategy](Curvature/Strategy), [Strichartz](Curvature/Strichartz), [Dispersive](Curvature/Dispersive), [Optical](Curvature/Optical) |
+| 16 | Wave representation and bilinear estimates | [ProductSlab](Curvature/ProductSlab), [Restart](Curvature/Restart) |
+| 17 | Elliptic recovery and higher derivatives | [Recovery](Curvature/Recovery) |
+| 18 | The bootstrap argument and transfer of the bounds | [LowReference](Curvature/LowReference), [Registration](Curvature/Registration), [Cartan](Curvature/Cartan) |
+| 19 | Higher-order energy and local continuation | [Terminal](Curvature/Terminal), [Registration](Curvature/Registration), [WaveAtlas](Curvature/WaveAtlas) |
+| 20 | Continuation, proof of the main theorem and uniqueness | [DivCurl](Curvature/DivCurl), [Introduction](Curvature/Introduction), [Geometry](Curvature/Geometry), [Restart](Curvature/Restart), [Registration](Curvature/Registration) |
 
-* [ledger.tsv](ledger.tsv) follows [order.tsv](../review/order.tsv) exactly. An
-  `open` row has no formal result claimed. A `partial` row names proved fragments
-  and records the remaining work. A `verified` row is a human assessment that
-  the checked declarations cover the mathematical unit. This includes definitions
-  and background remarks. The check cannot establish correspondence to TeX.
-* [verified.tsv](verified.tsv) is generated. It records each mapped declaration's
-  actual module. The last column follows types and
-  bodies through unlabelled helpers to the next mapped declarations on each
-  path. A dash denotes an empty list. Full direct edges, including internal
-  and generated declarations, are written locally to
-  `.lake/build/curvature-dependencies.json`. For the separate TeX dependency graph use
-  `python3 ../review/review.py refs LABEL`.
-* Add a module to the import graph, update the corresponding ledger rows with
-  space-separated qualified names, and run `python3 scripts/check.py --checkpoint`.
-  Inspect the diff. The checkpoint rejects files outside the root import
-  graph. A partial label contributes zero even if its proved fragments
-  are already included in the report.
+## Notes
 
-Keep every source and scratch file under this directory. Use `.lake/` for
-discardable experiments. Include the TeX label in the source docstring.
+* [The statement for readers](docs/showcase.md)
+* [Finite curvature arrays](docs/arrays.md)
+* [Bel–Robinson tensor and closed cuts](docs/bel.md)
+* [Leaf spaces for the Coulomb problem](docs/coulomb.md)
+* [The Riemannian distance](docs/distance.md)
+* [Euclidean evolution and the Einstein system](docs/einstein.md)
+* [The extension on the ball and the constraint problem](docs/extension.md)
+* [Exterior geometry](docs/exterior.md)
+* [Fourier background](docs/fourier-background.md)
+* [Geometry and the two boundary caps](docs/geometry.md)
+* [Ordered graphs and intrinsic recovery](docs/graphs.md)
+* [Harmonic charts and their limits](docs/harmonic.md)
+* [Closed forms and connection energy](docs/heat.md)
+* [Initial graphs on the auxiliary strip](docs/initial.md)
+* [Scalar estimates and the Cauchy data map](docs/inversion.md)
+* [The massive operators](docs/massive.md)
+* [Measures and representatives](docs/measure.md)
+* [Estimates in normal coordinates](docs/normal.md)
+* [Parabolic estimates on the plane](docs/parabolic.md)
+* [Recovery of the connection from the potential](docs/recovery.md)
+* [Registration on a physical slab](docs/registration.md)
+* [Fourier analysis and weak derivatives](docs/sobolev.md)
+* [The small slab and its connection arrays](docs/strategy.md)
+* [The two-point kernel and the parametrix](docs/strichartz.md)
+* [Time domains, initial data and smooth leaves](docs/temporal.md)
+* [Mixed tensors and coordinate changes](docs/tensors.md)
+* [Terminal estimates](docs/terminal.md)
+* [Weighted Sobolev spaces](docs/weighted.md)

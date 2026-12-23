@@ -6,7 +6,7 @@ are in the `Curvature` namespace. The ledger records the correspondence to TeX.
 
 ## Representatives
 
-[Part 1, Section 3](../../part01.tex#L3268) distinguishes an a.e. class from
+[Part 1, Section 3](../../Blueprint/part01.tex#L3268) distinguishes an a.e. class from
 a value at a point. Use `MemLp f p μ` to record a.e. strong measurability and
 finiteness of `eLpNorm f p μ`. Use `hf.toLp f` to form the class and
 `Lp.norm_toLp` to compute its real norm. The representative of a class
@@ -297,12 +297,11 @@ enters the norm identity. For completed measures, the source of the
 isometry uses the completion of the full product.
 
 [Rearrangement](../Curvature/Analysis/Lorentz.lean) uses extended
-nonnegative values. In [the slab convention](../../part18.tex#L8819-L8833)
+nonnegative values. In [the slab convention](../../Blueprint/part18.tex#L8819-L8833)
 test strict distribution inequalities at nonnegative rational levels
 to obtain a jointly measurable rearrangement. Integrating in the
 rearrangement variable then gives measurability of the time-dependent
-Lorentz norm, including infinite values. The proof in the blueprint
-no longer needs an extra assertion in Lemma 31.17.
+Lorentz norm, including infinite values.
 
 [Mixed slab sizes](../Curvature/Cartan/MixedNorms.lean) use the Borel
 family of slice measures pushed to spacetime. The integrated measure
@@ -312,7 +311,7 @@ almost everywhere on almost every slice. One exceptional time set
 works for every exponent. For the essential supremum, an upper ray
 is detected by positive measure of the corresponding strict superlevel.
 For the Lorentz norms, [rational levels](../Curvature/Analysis/Lorentz/Slices.lean)
-give the Borel rearrangement used in the revised slab proof.
+give the Borel rearrangement used in the slab proof.
 
 ## Null hypersurfaces
 
@@ -328,7 +327,7 @@ actual endpoint sections and zero hypersurface mass for each single
 time. For differentiation along a null face use the positive form
 pulled back by spatial projection along T. The lifted generator and
 an orthonormal section basis are orthonormal for that form. See the
-[proof in Part 7](../../part07.tex#L2752-L2777).
+[proof in Part 7](../../Blueprint/part07.tex#L2752-L2777).
 
 ## Fixed phases and their cuts
 
@@ -348,7 +347,7 @@ real part of each complex scalar class and its bounded real column
 map. All four columns use the same radial profile and the same mask.
 Sum them inside the integral before estimating the norm so that
 the face test acts on the entire null covector. The
-[revised proof](../../part18.tex#L7030-L7114) keeps the factor
+[proof](../../Blueprint/part18.tex#L7030-L7114) keeps the factor
 2√2π and covers zero coefficient cost and zero face bound.
 
 ## Densities in global coordinates

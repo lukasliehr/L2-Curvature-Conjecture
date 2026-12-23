@@ -10,7 +10,7 @@ The identity letter differentiates neither factor and occurs
 once. The coarse recurrence gives a factor of two at each
 step. Keeping the undifferentiated first factor in the supremum
 norm gives the successive coefficients 1, 3, 7 and 15 on the
-remaining terms. This is the proof in [Part 1](../../part01.tex#L6122-L6158).
+remaining terms. This is the proof in [Part 1](../../Blueprint/part01.tex#L6122-L6158).
 
 [The mixed seminorm](../Curvature/Parabolic/Composition/Gamma.lean)
 counts multi-indices once and bounds every ordered derivative
@@ -44,7 +44,7 @@ Its two norm identities separate the trace estimate from the
 lift estimate. The bounded projected equation can use a continuous
 primitive of the forcing even when the latter has no continuous
 representative. The required inverse bound is 9 on the duration
-range of [Corollary 20.6](../../part04.tex#L5364-L5491).
+range of [Corollary 20.6](../../Blueprint/part04.tex#L5364-L5491).
 
 ## The zero-trace inverse
 
@@ -92,7 +92,7 @@ and compactness in parameters and time.
 
 The [smooth fixed point](../Curvature/Parabolic/Graph/Solve.lean)
 is selected directly in the closed energy unit ball as in
-[Part 4](../../part04.tex#L6563-L6681). The bound 1/2 puts the
+[Part 4](../../Blueprint/part04.tex#L6563-L6681). The bound 1/2 puts the
 point in the open ball. The Lipschitz bound 1/4 there gives
 the inverse of the unknown derivative by a Neumann series.
 Continuity keeps each local implicit solution in the ball, so
@@ -139,7 +139,7 @@ comes from uniqueness, including beyond the original last time.
 ## Interior estimates
 
 The [next derivative bound](../Curvature/Parabolic/Interior.lean)
-and [its manuscript proof](../../part04.tex#L7988-L8076) use a
+and [its manuscript proof](../../Blueprint/part04.tex#L7988-L8076) use a
 maximum of the cutoff times the squared gradient divided by the
 positive auxiliary function. If the maximum is M, subtract M
 times that auxiliary function from the numerator. The difference
@@ -154,6 +154,6 @@ the bottom and sides, leaving the upper face to a one-sided test.
 [Mixed derivatives](../Curvature/Parabolic/Interior/Mixed.lean)
 use the zero flag at every order. A spatial derivative costs
 one input order and a time derivative costs two.
-[The overlapping cylinders](../../part10.tex#L6830-L6919) use
+[The overlapping cylinders](../../Blueprint/part10.tex#L6830-L6919) use
 the nonzero flag at orders two and three. Their common smallness
 threshold can still be chosen before the requested higher order.

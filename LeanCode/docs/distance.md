@@ -1,6 +1,6 @@
 # The Riemannian distance
 
-[Proposition 10.14](../../part02.tex#L7486-L7638), `st:geometry:riemannian-distance`,
+[Proposition 10.14](../../Blueprint/part02.tex#L7486-L7638), `st:geometry:riemannian-distance`,
 is implemented in [Curvature.Geometry.Distance](../Curvature/Geometry/Distance.lean)
 and its imports. The declarations use the namespace `Curvature.IsRiemannian`
 unless otherwise indicated.
@@ -20,7 +20,7 @@ can be used on one manifold.
   `hg.edist_lt_top_iff` and `hg.edist_eq_top_iff` identify the finite
   and infinite branches by connected component. `hg.isOpen_edist_lt`
   proves openness of the extended balls used at
-  [Definition 121.1](../../part18.tex#L8182-L8248).
+  [Definition 121.1](../../Blueprint/part18.tex#L8182-L8248).
 * When the metric is given on one component only, use
   `Curvature.componentDomain E p` and its restricted atlas. Openness
   follows independently of the metric from local connectedness of charts.
@@ -50,7 +50,7 @@ The one-sided continuities are proved by `Admissible.continuous_velocity`.
 proves integrability on the full closed interval. `length_congr` makes the
 result independent of the subdivision and all values outside the interval.
 
-The pinned [path-length library](../.lake/packages/mathlib/Mathlib/Geometry/Manifold/Riemannian/PathELength.lean)
+The pinned [path-length library](https://github.com/leanprover-community/mathlib4/blob/520045ab14e26149ee970e2e617ca04b09bde5d6/Mathlib/Geometry/Manifold/Riemannian/PathELength.lean)
 uses a single continuously differentiable path. Each closed piece of an
 admissible curve bounds the distance between its endpoints. Adding these
 bounds gives `hg.edist_le_length`. In the other direction, a single smooth

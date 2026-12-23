@@ -1,6 +1,6 @@
 # Leaf spaces for the Coulomb problem
 
-The setting of [Definition 40.1](../../part07.tex#L10360-L10461) works on a connected complete
+The setting of [Definition 40.1](../../Blueprint/part07.tex#L10360-L10461) works on a connected complete
 Riemannian three-manifold with a finite Sobolev constant. The Lean
 version is in [Coulomb/Setting](../Curvature/Coulomb/Setting.lean).
 

@@ -1,8 +1,8 @@
 # Mixed tensors and coordinate changes
 
 The files under [Tensor](../Curvature/Tensor/) implement
-[10.11–10.12](../../part02.tex#L7258-L7414) and the slot operations of
-[10.15](../../part02.tex#L7640-L7686). Fibre algebra works over a real module
+[10.11–10.12](../../Blueprint/part02.tex#L7258-L7414) and the slot operations of
+[10.15](../../Blueprint/part02.tex#L7640-L7686). Fibre algebra works over a real module
 with no chosen norm. Geometric applications use the actual tangent space at
 the base point. All slot indices start at zero.
 
@@ -124,7 +124,7 @@ extended nonnegative values throughout.
 
 ## Intrinsic recovery
 
-[Theorem 135.13](../../part20.tex#L3059-L3248) is proved as
+[Theorem 135.13](../../Blueprint/part20.tex#L3059-L3248) is proved as
 [`MaximalVacuum.intrinsic_bounds`](../Curvature/DivCurl/Recovery.lean).
 [The zeroth-order bound](../Curvature/DivCurl/Recovery/Gauss.lean)
 uses the spatial projection of the observer array. Its norm is

@@ -8,41 +8,41 @@ the part of a larger argument proved in the file.
 
 | Module | Blueprint | Checked scope |
 |---|---|---|
-| [LocalInverse](../Curvature/Geometry/LocalInverse.lean) | [10.5, `st:xb-010:smooth-local-inverse`](../../part02.tex#L7035-L7084), schedule 26 | `smoothLocalInverse` gives one open partial homeomorphism with a smooth inverse on its entire target. The injective, linear equivalence and determinant variants cover the finite-dimensional criteria, including dimension zero. |
-| [CapJets](../Curvature/Geometry/CapJets.lean) | [`st:xb-001:smooth-local-composition`](../../part01.tex#L279-L319), [`st:fm029-2:half-space` (1)](../../part05.tex#L8609-L8657) | `smoothLocalComposition` composes subtype extensions. `ambientJet_eq`, `halfSpaceJets_eqOn` and `closedSlabJets_eqOn` prove ordinary jet uniqueness, with unrestricted ambient inputs at both caps. `singleton_jet_nonunique` verifies the obstruction to using singleton values alone. |
-| [Covariant](../Curvature/Geometry/Covariant.lean) | [`st:geometry:tensor-derivative`](../../part02.tex#L8014-L8051), `sc:geometry:covariant-tensor` | `slotAction_apply` and `covDeriv_apply` prove the input-slot formula for all covariant ranks. `covJet_succ` prepends one direction. `contDiffOn_covJet` and `covJet_eqOn` give smoothness and extension independence for a smooth field and smooth connection coefficients in a chart. |
-| [Christoffel](../Curvature/Geometry/Christoffel.lean) | [`sc:geometry:levi-civita`](../../part02.tex#L7873-L7896), `sc:geometry:christoffel` | `IsMetricOn.smooth_inverse` and `smooth_christoffel` give smoothness in an open chart. `christoffel_lower`, `christoffel_symm`, `compatible`, and `christoffel_unique` prove the formula, symmetry, compatibility and uniqueness of the coefficients. `IsMetricOn.covJet_eqOn` uses each metric extension's own connection. |
-| [Curvature](../Curvature/Geometry/Curvature.lean) | [`st:geometry:curvature-def`](../../part02.tex#L8160), [`sc:geometry:curvature-components`](../../part02.tex#L8212-L8222), [`st:zp-s208:cap-jets`](../../part20.tex#L4923) | `curvatureOp_apply` and `curvature_apply` implement the chart formula with the manuscript's slot order. `IsMetricOn.smooth_curvatureJet` and `IsMetricOn.curvatureJet_eqOn` prove smoothness and extension independence at every order, including the original face. |
-| [ChartChange](../Curvature/Geometry/ChartChange.lean) | [`sc:geometry:connection-transition`](../../part02.tex#L7893), [`st:fm203-1:isometry`](../../part19.tex#L7957-L8051) | `MetricPullbackOn.invertible` and `christoffel_map` prove invertibility of the differential and the inhomogeneous connection rule under a smooth equal-dimensional pullback on the allowed side. |
-| [TensorTransport](../Curvature/Geometry/TensorTransport.lean) | [`st:geometry:tensor-derivative`](../../part02.tex#L8014-L8051), [`st:zp-s208:cap-jets`](../../part20.tex#L4923) | `MetricPullbackOn.covJet_map` transports all covariant derivatives of a covariant tensor through every slot. |
-| [CurvatureTransport](../Curvature/Geometry/CurvatureTransport.lean) | [`st:fm203-1:isometry`](../../part19.tex#L7957-L8051) | `MetricPullbackOn.curvatureOp_map`, `curvature_map` and `curvatureJet_map` give the curvature identities in open representatives, including a face mapped into the target interior. |
-| [VectorFields](../Curvature/Geometry/VectorFields.lean) | [`st:geometry:connection-def`](../../part02.tex#L7850), [`st:geometry:curvature-tensor`](../../part02.tex#L8212) | The chart vector derivative satisfies the connection laws, torsion and metric identities. `MetricPullbackOn.vectorDeriv_map` gives the transition rule. `curvatureOp_eq_commutator` identifies the component formula with the commutator using mathlib's bracket. |
-| [Observer](../Curvature/Geometry/Observer.lean) | [`st:fm010-1:observer-frame`](../../part02.tex#L7688-L7710), [`st:geometry:observer-def` (1)](../../part02.tex#L7712) | `LorentzFrame.adapt` gives a frame with the prescribed timelike unit vector. `spatial_span`, `ortho` and `observer_pos` identify the orthogonal complement and prove positivity. |
-| [Contraction](../Curvature/Geometry/Contraction.lean) | [`st:geometry:observer-def` (2)](../../part02.tex#L7712), [`st:zp-s208:observer-norms`](../../part20.tex#L7751) | `OrthoFrame.contract_eq_sum`, `contract_nonneg` and `contract_eq` give the inverse-matrix contraction, positivity and basis independence for every covariant rank. `LorentzFrame.observer_contract_map` transports squared lengths with the observer. |
-| [MetricExtension](../Curvature/Geometry/MetricExtension.lean), [ComponentExtension](../Curvature/Geometry/ComponentExtension.lean) | [`st:zp-s208:cap-jets`](../../part20.tex#L4923-L4996) | `exists_metric_extension_of_entries` gives an open smooth metric extension of the same signature from individual component extensions. `Form.eventually_congruent` proves local constancy of signature directly. |
-| [ManifoldMetric](../Curvature/Geometry/ManifoldMetric.lean) | [`st:coarea:conventions` (C1)](../../part06.tex#L5100), [`st:zp-s208:cap-jets`](../../part20.tex#L4923) | `chartD`, `chartMetric` and `chartMetric_map` connect a bilinear field on mathlib tangent spaces to the chart model. `exists_metricRepresentative` supplies the metric extension from the coordinate hypotheses. |
-| [ManifoldJets](../Curvature/Geometry/ManifoldJets.lean), [Ambient](../Curvature/Geometry/Ambient.lean) | [`st:zp-s208:cap-jets`](../../part20.tex#L4923), [`st:fm203-1:isometry`](../../part19.tex#L7957-L8051), [`st:ff001-1:observer`](../../part01.tex#L1335) | `SmoothMetric.jet` computes a tensor on the full manifold tangent space. `jet_eq`, `jet_on`, `jet_map` and `differential_invertible` give the compatible chart formulas and isometry identities. `observerSq_nonneg` and `observerSq_map` give positivity and transport with the observer. |
-| [HalfSpaceInverse](../Curvature/Geometry/HalfSpaceInverse.lean) | [`st:fm029-2:half-space` (2)](../../part05.tex#L8609-L8657) | `halfSpace_sign`, `halfSpaceInverse` and `euclideanHalfSpaceInverse` prove the inverse preserves the face and the allowed side, using strict monotonicity on transverse lines. |
-| [Ricci](../Curvature/Geometry/Ricci.lean), [Intrinsic](../Curvature/Geometry/Intrinsic.lean) | [`st:geometry:ricci-def`](../../part02.tex#L8293), [`st:fm203-1:isometry`](../../part19.tex#L7957-L8051) | `ricci` traces the endomorphism $u \mapsto R(u,v)w$. `scalarCurvature` traces the raised-index operator. `SmoothMetric.ricciJet`, `scalar`, `VacuumOn` and `Vacuum` give the geometric definitions, with chart and transport formulas. |
-| [Bianchi](../Curvature/Geometry/Bianchi.lean) | [`sc:geometry:algebraic-bianchi`](../../part02.tex#L8246-L8291) | `SmoothMetric.mixed_eq` and `lower_mixed` identify the vector curvature with the lowered tensor. `four_swap_first`, `four_swap_last`, `pair_symmetry` and `first_bianchi` prove the identities on actual tangent spaces. |
-| [RicciFrames](../Curvature/Geometry/RicciFrames.lean) | [`st:geometry:ricci-frames`](../../part02.tex#L8311-L8349) | `IsMetricOn.ricci_eq_sum`, `scalar_eq_sum` and `SmoothMetric.signed_traces` give the component and frame identities. `SmoothMetric.ricciValue_symm` and `ricciValue_on` supply symmetry and smooth chart representatives, using `IsMetricOn.smooth_ricci`. |
-| [Atlas](../Curvature/Geometry/Atlas.lean), [MetricAtlas](../Curvature/Geometry/MetricAtlas.lean), [Riemannian](../Curvature/Geometry/Riemannian.lean) | [`st:xb-010:chart-differential`](../../part02.tex#L6756-L6916), schedule 50 | `Atlas.differential`, `coordinateBasis`, `coordinate_deriv` and `transition_apply` cover maximal-atlas coordinates. `smoothEntries_iff_riemannianMetric` proves equivalence to the mathlib structure, using `bounded_unit` and the preferred trivialization. |
-| [Bracket](../Curvature/Geometry/Bracket.lean) | [`st:xb-010:chart-bracket`](../../part02.tex#L6918-L6990), schedule 51 | `Atlas.chart_bracket`, `chart_bracket_sum` and `bracket_action` give the coordinate difference, the sum on a finite basis and the scalar commutator on an open domain. |
-| [InverseMetric](../Curvature/Geometry/InverseMetric.lean) | [`st:geometry:inverse-metric`](../../part02.tex#L7640-L7686), schedule 55 | `IsMetricOn.smooth_inverse_entry`, `inverse_deriv`, `cometric_deriv` and `inverse_entry_deriv` prove smoothness and differentiation, including the double sum. `SmoothMetric.invertible`, `inverse_map` and `inverse_entry` handle coordinate independence. |
-| [Connection](../Curvature/Geometry/Connection.lean), [AtlasConnection](../Curvature/Geometry/AtlasConnection.lean) | [`sc:geometry:levi-civita`](../../part02.tex#L7873), [`st:fm203-1:isometry`](../../part19.tex#L7957-L8051) | `SmoothMetric.vectorDerivative` uses the full tangent spaces. `vectorDerivative_map` handles pullbacks and `vectorDerivative_inChart` works in every maximal-atlas chart in a boundaryless model. |
-| [RegularSections](../Curvature/Geometry/RegularSections.lean) | [`st:geometry:bracket`](../../part02.tex#L7824) | `Atlas.regularOn_iff_coords`, `bracket_transition`, `bracket_continuous` and `bracket_smooth` prove regularity and coordinate independence on arbitrary open domains. |
-| [OpenConnection](../Curvature/Geometry/OpenConnection.lean), [LeviCivita](../Curvature/Geometry/LeviCivita.lean), [ConnectionCoordinates](../Curvature/Geometry/ConnectionCoordinates.lean) | [`st:geometry:connection-def` and `sc:geometry:levi-civita`](../../part02.tex#L7850-L8012) | `SmoothMetric.isLeviCivitaOn`, `IsLeviCivitaOn.koszul`, `SmoothMetric.cov_unique` and `leviCivita` give existence and uniqueness on every open set. `vectorDerivative_curve` permits either endpoint on any nontrivial interval. `christoffel_components`, `christoffel_transition`, `cov_components` and `cov_constant` recover the chart identities. |
-| [GeometricCurvature](../Curvature/Geometry/GeometricCurvature.lean), [CurvatureTensor](../Curvature/Geometry/CurvatureTensor.lean) | [`st:geometry:curvature-def` and `st:geometry:curvature-tensor`](../../part02.tex#L8160-L8244) | `SmoothMetric.mixed_eq_commutator` proves the intrinsic commutator on open sets. `curvatureTensor`, `mixedTensor`, their evaluation and component formulas and the two smoothness proofs give actual tensor-product fields. |
-| [AlongMap](../Curvature/Geometry/AlongMap.lean) and [supporting modules](../Curvature/Geometry/AlongMap) | [`st:geometry:along-map`](../../part02.tex#L8463-L8584), schedule 234 | `AlongMap.along_map` proves continuity, metric compatibility, zero torsion and the curvature commutator along a C¹ map. `coords_D`, `components` and `D_pullback` give the coordinate formula and its agreement with the ambient derivative. |
-| [ConnectionScaling](../Curvature/Geometry/ConnectionScaling.lean), [CurvatureScaling](../Curvature/Geometry/CurvatureScaling.lean) | [`st:fd008-1:connection`](../../part02.tex#L5102-L5166), schedule 244 | `SmoothMetric.connection_scaling` proves equality of the connections and mixed curvature and the precise factors for Ricci and lowered curvature. `jet_scale` and `ricciJet_scale` give the corresponding identities of the full ambient hierarchies. |
-| [JetScaling](../Curvature/Geometry/JetScaling.lean) | [`st:fd008-1:jets`](../../part02.tex#L5378-L5417), schedule 248 | Given equal connection coefficients, `Cap.jets_smul` commutes every real multiple with all ordered derivatives of an ambient tensor field. The first lower slot is the new derivative direction. |
-| [HarmonicBackground](../Curvature/Geometry/HarmonicBackground.lean) and [supporting modules](../Curvature/Geometry/HarmonicBackground) | [`st:harmonic-a:background`](../../part03.tex#L6201-L6422), schedule 256 | `glue_closed` works with maps defined on the pieces, `interval_parameter` permits infinite-dimensional parameters, `inverse_frobenius` treats the second matrix norm, and `radial_halfline` keeps infinite integral values. The module lists the imported results used for the other clauses. |
-| [Laplacian](../Curvature/Harmonic/Laplacian.lean), [TensorNorm](../Curvature/Harmonic/TensorNorm.lean) | [`st:harmonic-a:conventions` (1) and (3)](../../part03.tex#L6572-L6673), schedule 257 | `divergence_gradient` gives the coordinate identity for a C² function on an open set. `IsRiemannian.tensorNorm_finite` gives finite geometric Lᵖ sizes for continuous mixed tensors on compact closures. `Harmonic.ricciSize_finite` applies this result to Ricci. |
-| [Clock](../Curvature/Geometry/Clock.lean), [ClockTransport](../Curvature/Geometry/ClockTransport.lean), [Levels](../Curvature/Geometry/Levels.lean) | [`st:wave-atlas:normal-field`](../../part19.tex#L7824), [`st:fm203-1:isometry`](../../part19.tex#L7957-L8051) | `normal_unit`, `normal_future`, `SmoothMetric.smooth_normal`, `level_tangent`, `velocity_coord`, `normal_at_unit_time_row` and `secondForm_map` use the actual clock gradient and preserve the clock kernels. |
-| [Current/Lengths](../Curvature/Geometry/Current/Lengths.lean), [Current/Algebra](../Curvature/Geometry/Current/Algebra.lean) | [`st:ordinary:current`](../../part11.tex#L1246) | `Current.divergence_identity` and `divergence_estimate` prove the ordered sums and estimates in a normal frame. |
-| [EmbeddedClock](../Curvature/Geometry/EmbeddedClock.lean) | [`st:wave-atlas:normal-field`](../../part19.tex#L7824-L7861), [`st:fm203-1:isometry`](../../part19.tex#L7957-L8051) | `normal_future_oriented`, `IsLorentzian.level_normal`, `SmoothMetric.derivativeAlong_restrict`, `level_secondForm`, `normal_future_map` and `embedded_level_transport` use the shared orientation and the geometric induced tensors. |
-| [ObserverTensor](../Curvature/Geometry/ObserverTensor.lean), [ObserverMeasure](../Curvature/Geometry/ObserverMeasure.lean), [ObserverSize](../Curvature/Geometry/ObserverSize.lean) | [`st:geometry:observer-def`](../../part02.tex#L7712-L7749) | `IsLorentzian.observerSquared_ortho`, `observerSquared_components`, `observerSquared_covariant`, `Observer.measurable_observerSquared` and `IsLorentzian.observerL2` cover mixed tensors, chart gluing, extended sizes and a.e. equality. |
-| [Current](../Curvature/Geometry/Current.lean) and [its supporting modules](../Curvature/Geometry/Current) | [`st:ordinary:current`](../../part11.tex#L1246-L1310) | `Current.ordinary_current_any_basis` proves the estimate with constant $4m^2$ and the exact curvature identity for $Q=0$. The frame computations start with `Current.ordinary_current`, then `Current.Bound.change` removes the choice of normal frame. |
+| [LocalInverse](../Curvature/Geometry/LocalInverse.lean) | [10.5, `st:xb-010:smooth-local-inverse`](../../Blueprint/part02.tex#L7035-L7084) | `smoothLocalInverse` gives one open partial homeomorphism with a smooth inverse on its entire target. The injective, linear equivalence and determinant variants cover the finite-dimensional criteria, including dimension zero. |
+| [CapJets](../Curvature/Geometry/CapJets.lean) | [`st:xb-001:smooth-local-composition`](../../Blueprint/part01.tex#L279-L319), [`st:fm029-2:half-space` (1)](../../Blueprint/part05.tex#L8609-L8657) | `smoothLocalComposition` composes subtype extensions. `ambientJet_eq`, `halfSpaceJets_eqOn` and `closedSlabJets_eqOn` prove ordinary jet uniqueness, with unrestricted ambient inputs at both caps. `singleton_jet_nonunique` verifies the obstruction to using singleton values alone. |
+| [Covariant](../Curvature/Geometry/Covariant.lean) | [`st:geometry:tensor-derivative`](../../Blueprint/part02.tex#L8014-L8051), `sc:geometry:covariant-tensor` | `slotAction_apply` and `covDeriv_apply` prove the input-slot formula for all covariant ranks. `covJet_succ` prepends one direction. `contDiffOn_covJet` and `covJet_eqOn` give smoothness and extension independence for a smooth field and smooth connection coefficients in a chart. |
+| [Christoffel](../Curvature/Geometry/Christoffel.lean) | [`sc:geometry:levi-civita`](../../Blueprint/part02.tex#L7873-L7896), `sc:geometry:christoffel` | `IsMetricOn.smooth_inverse` and `smooth_christoffel` give smoothness in an open chart. `christoffel_lower`, `christoffel_symm`, `compatible`, and `christoffel_unique` prove the formula, symmetry, compatibility and uniqueness of the coefficients. `IsMetricOn.covJet_eqOn` uses each metric extension's own connection. |
+| [Curvature](../Curvature/Geometry/Curvature.lean) | [`st:geometry:curvature-def`](../../Blueprint/part02.tex#L8160), [`sc:geometry:curvature-components`](../../Blueprint/part02.tex#L8212-L8222), [`st:zp-s208:cap-jets`](../../Blueprint/part20.tex#L4923) | `curvatureOp_apply` and `curvature_apply` implement the chart formula with the manuscript's slot order. `IsMetricOn.smooth_curvatureJet` and `IsMetricOn.curvatureJet_eqOn` prove smoothness and extension independence at every order, including the original face. |
+| [ChartChange](../Curvature/Geometry/ChartChange.lean) | [`sc:geometry:connection-transition`](../../Blueprint/part02.tex#L7893), [`st:fm203-1:isometry`](../../Blueprint/part19.tex#L7957-L8051) | `MetricPullbackOn.invertible` and `christoffel_map` prove invertibility of the differential and the inhomogeneous connection rule under a smooth equal-dimensional pullback on the allowed side. |
+| [TensorTransport](../Curvature/Geometry/TensorTransport.lean) | [`st:geometry:tensor-derivative`](../../Blueprint/part02.tex#L8014-L8051), [`st:zp-s208:cap-jets`](../../Blueprint/part20.tex#L4923) | `MetricPullbackOn.covJet_map` transports all covariant derivatives of a covariant tensor through every slot. |
+| [CurvatureTransport](../Curvature/Geometry/CurvatureTransport.lean) | [`st:fm203-1:isometry`](../../Blueprint/part19.tex#L7957-L8051) | `MetricPullbackOn.curvatureOp_map`, `curvature_map` and `curvatureJet_map` give the curvature identities in open representatives, including a face mapped into the target interior. |
+| [VectorFields](../Curvature/Geometry/VectorFields.lean) | [`st:geometry:connection-def`](../../Blueprint/part02.tex#L7850), [`st:geometry:curvature-tensor`](../../Blueprint/part02.tex#L8212) | The chart vector derivative satisfies the connection laws, torsion and metric identities. `MetricPullbackOn.vectorDeriv_map` gives the transition rule. `curvatureOp_eq_commutator` identifies the component formula with the commutator using mathlib's bracket. |
+| [Observer](../Curvature/Geometry/Observer.lean) | [`st:fm010-1:observer-frame`](../../Blueprint/part02.tex#L7688-L7710), [`st:geometry:observer-def` (1)](../../Blueprint/part02.tex#L7712) | `LorentzFrame.adapt` gives a frame with the prescribed timelike unit vector. `spatial_span`, `ortho` and `observer_pos` identify the orthogonal complement and prove positivity. |
+| [Contraction](../Curvature/Geometry/Contraction.lean) | [`st:geometry:observer-def` (2)](../../Blueprint/part02.tex#L7712), [`st:zp-s208:observer-norms`](../../Blueprint/part20.tex#L7751) | `OrthoFrame.contract_eq_sum`, `contract_nonneg` and `contract_eq` give the inverse-matrix contraction, positivity and basis independence for every covariant rank. `LorentzFrame.observer_contract_map` transports squared lengths with the observer. |
+| [MetricExtension](../Curvature/Geometry/MetricExtension.lean), [ComponentExtension](../Curvature/Geometry/ComponentExtension.lean) | [`st:zp-s208:cap-jets`](../../Blueprint/part20.tex#L4923-L4996) | `exists_metric_extension_of_entries` gives an open smooth metric extension of the same signature from individual component extensions. `Form.eventually_congruent` proves local constancy of signature directly. |
+| [ManifoldMetric](../Curvature/Geometry/ManifoldMetric.lean) | [`st:coarea:conventions` (C1)](../../Blueprint/part06.tex#L5100), [`st:zp-s208:cap-jets`](../../Blueprint/part20.tex#L4923) | `chartD`, `chartMetric` and `chartMetric_map` connect a bilinear field on mathlib tangent spaces to the chart model. `exists_metricRepresentative` supplies the metric extension from the coordinate hypotheses. |
+| [ManifoldJets](../Curvature/Geometry/ManifoldJets.lean), [Ambient](../Curvature/Geometry/Ambient.lean) | [`st:zp-s208:cap-jets`](../../Blueprint/part20.tex#L4923), [`st:fm203-1:isometry`](../../Blueprint/part19.tex#L7957-L8051), [`st:ff001-1:observer`](../../Blueprint/part01.tex#L1335) | `SmoothMetric.jet` computes a tensor on the full manifold tangent space. `jet_eq`, `jet_on`, `jet_map` and `differential_invertible` give the compatible chart formulas and isometry identities. `observerSq_nonneg` and `observerSq_map` give positivity and transport with the observer. |
+| [HalfSpaceInverse](../Curvature/Geometry/HalfSpaceInverse.lean) | [`st:fm029-2:half-space` (2)](../../Blueprint/part05.tex#L8609-L8657) | `halfSpace_sign`, `halfSpaceInverse` and `euclideanHalfSpaceInverse` prove the inverse preserves the face and the allowed side, using strict monotonicity on transverse lines. |
+| [Ricci](../Curvature/Geometry/Ricci.lean), [Intrinsic](../Curvature/Geometry/Intrinsic.lean) | [`st:geometry:ricci-def`](../../Blueprint/part02.tex#L8293), [`st:fm203-1:isometry`](../../Blueprint/part19.tex#L7957-L8051) | `ricci` traces the endomorphism $u \mapsto R(u,v)w$. `scalarCurvature` traces the raised-index operator. `SmoothMetric.ricciJet`, `scalar`, `VacuumOn` and `Vacuum` give the geometric definitions, with chart and transport formulas. |
+| [Bianchi](../Curvature/Geometry/Bianchi.lean) | [`sc:geometry:algebraic-bianchi`](../../Blueprint/part02.tex#L8246-L8291) | `SmoothMetric.mixed_eq` and `lower_mixed` identify the vector curvature with the lowered tensor. `four_swap_first`, `four_swap_last`, `pair_symmetry` and `first_bianchi` prove the identities on actual tangent spaces. |
+| [RicciFrames](../Curvature/Geometry/RicciFrames.lean) | [`st:geometry:ricci-frames`](../../Blueprint/part02.tex#L8311-L8349) | `IsMetricOn.ricci_eq_sum`, `scalar_eq_sum` and `SmoothMetric.signed_traces` give the component and frame identities. `SmoothMetric.ricciValue_symm` and `ricciValue_on` supply symmetry and smooth chart representatives, using `IsMetricOn.smooth_ricci`. |
+| [Atlas](../Curvature/Geometry/Atlas.lean), [MetricAtlas](../Curvature/Geometry/MetricAtlas.lean), [Riemannian](../Curvature/Geometry/Riemannian.lean) | [`st:xb-010:chart-differential`](../../Blueprint/part02.tex#L6756-L6916) | `Atlas.differential`, `coordinateBasis`, `coordinate_deriv` and `transition_apply` cover maximal-atlas coordinates. `smoothEntries_iff_riemannianMetric` proves equivalence to the mathlib structure, using `bounded_unit` and the preferred trivialization. |
+| [Bracket](../Curvature/Geometry/Bracket.lean) | [`st:xb-010:chart-bracket`](../../Blueprint/part02.tex#L6918-L6990) | `Atlas.chart_bracket`, `chart_bracket_sum` and `bracket_action` give the coordinate difference, the sum on a finite basis and the scalar commutator on an open domain. |
+| [InverseMetric](../Curvature/Geometry/InverseMetric.lean) | [`st:geometry:inverse-metric`](../../Blueprint/part02.tex#L7640-L7686) | `IsMetricOn.smooth_inverse_entry`, `inverse_deriv`, `cometric_deriv` and `inverse_entry_deriv` prove smoothness and differentiation, including the double sum. `SmoothMetric.invertible`, `inverse_map` and `inverse_entry` handle coordinate independence. |
+| [Connection](../Curvature/Geometry/Connection.lean), [AtlasConnection](../Curvature/Geometry/AtlasConnection.lean) | [`sc:geometry:levi-civita`](../../Blueprint/part02.tex#L7873), [`st:fm203-1:isometry`](../../Blueprint/part19.tex#L7957-L8051) | `SmoothMetric.vectorDerivative` uses the full tangent spaces. `vectorDerivative_map` handles pullbacks and `vectorDerivative_inChart` works in every maximal-atlas chart in a boundaryless model. |
+| [RegularSections](../Curvature/Geometry/RegularSections.lean) | [`st:geometry:bracket`](../../Blueprint/part02.tex#L7824) | `Atlas.regularOn_iff_coords`, `bracket_transition`, `bracket_continuous` and `bracket_smooth` prove regularity and coordinate independence on arbitrary open domains. |
+| [OpenConnection](../Curvature/Geometry/OpenConnection.lean), [LeviCivita](../Curvature/Geometry/LeviCivita.lean), [ConnectionCoordinates](../Curvature/Geometry/ConnectionCoordinates.lean) | [`st:geometry:connection-def` and `sc:geometry:levi-civita`](../../Blueprint/part02.tex#L7850-L8012) | `SmoothMetric.isLeviCivitaOn`, `IsLeviCivitaOn.koszul`, `SmoothMetric.cov_unique` and `leviCivita` give existence and uniqueness on every open set. `vectorDerivative_curve` permits either endpoint on any nontrivial interval. `christoffel_components`, `christoffel_transition`, `cov_components` and `cov_constant` recover the chart identities. |
+| [GeometricCurvature](../Curvature/Geometry/GeometricCurvature.lean), [CurvatureTensor](../Curvature/Geometry/CurvatureTensor.lean) | [`st:geometry:curvature-def` and `st:geometry:curvature-tensor`](../../Blueprint/part02.tex#L8160-L8244) | `SmoothMetric.mixed_eq_commutator` proves the intrinsic commutator on open sets. `curvatureTensor`, `mixedTensor`, their evaluation and component formulas and the two smoothness proofs give actual tensor-product fields. |
+| [AlongMap](../Curvature/Geometry/AlongMap.lean) and [supporting modules](../Curvature/Geometry/AlongMap) | [`st:geometry:along-map`](../../Blueprint/part02.tex#L8463-L8584) | `AlongMap.along_map` proves continuity, metric compatibility, zero torsion and the curvature commutator along a C¹ map. `coords_D`, `components` and `D_pullback` give the coordinate formula and its agreement with the ambient derivative. |
+| [ConnectionScaling](../Curvature/Geometry/ConnectionScaling.lean), [CurvatureScaling](../Curvature/Geometry/CurvatureScaling.lean) | [`st:fd008-1:connection`](../../Blueprint/part02.tex#L5102-L5166) | `SmoothMetric.connection_scaling` proves equality of the connections and mixed curvature and the precise factors for Ricci and lowered curvature. `jet_scale` and `ricciJet_scale` give the corresponding identities of the full ambient hierarchies. |
+| [JetScaling](../Curvature/Geometry/JetScaling.lean) | [`st:fd008-1:jets`](../../Blueprint/part02.tex#L5378-L5417) | Given equal connection coefficients, `Cap.jets_smul` commutes every real multiple with all ordered derivatives of an ambient tensor field. The first lower slot is the new derivative direction. |
+| [HarmonicBackground](../Curvature/Geometry/HarmonicBackground.lean) and [supporting modules](../Curvature/Geometry/HarmonicBackground) | [`st:harmonic-a:background`](../../Blueprint/part03.tex#L6201-L6422) | `glue_closed` works with maps defined on the pieces, `interval_parameter` permits infinite-dimensional parameters, `inverse_frobenius` treats the second matrix norm, and `radial_halfline` keeps infinite integral values. The module lists the imported results used for the other clauses. |
+| [Laplacian](../Curvature/Harmonic/Laplacian.lean), [TensorNorm](../Curvature/Harmonic/TensorNorm.lean) | [`st:harmonic-a:conventions` (1) and (3)](../../Blueprint/part03.tex#L6572-L6673) | `divergence_gradient` gives the coordinate identity for a C² function on an open set. `IsRiemannian.tensorNorm_finite` gives finite geometric Lᵖ sizes for continuous mixed tensors on compact closures. `Harmonic.ricciSize_finite` applies this result to Ricci. |
+| [Clock](../Curvature/Geometry/Clock.lean), [ClockTransport](../Curvature/Geometry/ClockTransport.lean), [Levels](../Curvature/Geometry/Levels.lean) | [`st:wave-atlas:normal-field`](../../Blueprint/part19.tex#L7824), [`st:fm203-1:isometry`](../../Blueprint/part19.tex#L7957-L8051) | `normal_unit`, `normal_future`, `SmoothMetric.smooth_normal`, `level_tangent`, `velocity_coord`, `normal_at_unit_time_row` and `secondForm_map` use the actual clock gradient and preserve the clock kernels. |
+| [Current/Lengths](../Curvature/Geometry/Current/Lengths.lean), [Current/Algebra](../Curvature/Geometry/Current/Algebra.lean) | [`st:ordinary:current`](../../Blueprint/part11.tex#L1246) | `Current.divergence_identity` and `divergence_estimate` prove the ordered sums and estimates in a normal frame. |
+| [EmbeddedClock](../Curvature/Geometry/EmbeddedClock.lean) | [`st:wave-atlas:normal-field`](../../Blueprint/part19.tex#L7824-L7861), [`st:fm203-1:isometry`](../../Blueprint/part19.tex#L7957-L8051) | `normal_future_oriented`, `IsLorentzian.level_normal`, `SmoothMetric.derivativeAlong_restrict`, `level_secondForm`, `normal_future_map` and `embedded_level_transport` use the shared orientation and the geometric induced tensors. |
+| [ObserverTensor](../Curvature/Geometry/ObserverTensor.lean), [ObserverMeasure](../Curvature/Geometry/ObserverMeasure.lean), [ObserverSize](../Curvature/Geometry/ObserverSize.lean) | [`st:geometry:observer-def`](../../Blueprint/part02.tex#L7712-L7749) | `IsLorentzian.observerSquared_ortho`, `observerSquared_components`, `observerSquared_covariant`, `Observer.measurable_observerSquared` and `IsLorentzian.observerL2` cover mixed tensors, chart gluing, extended sizes and a.e. equality. |
+| [Current](../Curvature/Geometry/Current.lean) and [its supporting modules](../Curvature/Geometry/Current) | [`st:ordinary:current`](../../Blueprint/part11.tex#L1246-L1310) | `Current.ordinary_current_any_basis` proves the estimate with constant $4m^2$ and the exact curvature identity for $Q=0$. The frame computations start with `Current.ordinary_current`, then `Current.Bound.change` removes the choice of normal frame. |
 
 A map on an open chart domain is represented by a total function with hypotheses
 restricted to the domain. The local inverse is restricted to the open set where the
@@ -56,9 +56,9 @@ when $X$ is arbitrary. The local inverse therefore takes nearby symmetric forms
 to symmetric $X$. For such $X$, $F(X)$ is congruent to $B$ via
 $I+B^{-1}X/2$. This gives the extension directly from the inverse theorem.
 It does not prove the eigenvalue perturbation bound of
-[the separate spectrum lemma](../../part05.tex#L8657).
+[the separate spectrum lemma](../../Blueprint/part05.tex#L8657).
 
-For [derivatives along a map](../../part02.tex#L8463-L8584), the hypotheses
+For [derivatives along a map](../../Blueprint/part02.tex#L8463-L8584), the hypotheses
 in `AlongMap.Regular` and `AlongMap.Mixed` specify only the derivatives
 of the components in the indicated parameter directions.
 `regularAt_iff_components` and `mixedAt_iff_components` show that testing
@@ -79,9 +79,9 @@ and a tensor. The next derivative acts on every input, including earlier
 differentiation directions. The chart curvature evaluates on `(u,v,z,w)` as
 `g (R(u,v)w) z`, so `curvatureJet g j` has rank `4 + j`.
 
-For the [time charts](../../part20.tex#L4445-L4501) the clock is a real coordinate on
+For the [time charts](../../Blueprint/part20.tex#L4445-L4501) the clock is a real coordinate on
 the subtype. The upper endpoint chart reverses its direction. In [the boundary
-convention](../../part06.tex#L5100-L5138), chart components have actual smooth
+convention](../../Blueprint/part06.tex#L5100-L5138), chart components have actual smooth
 extensions to ambient open neighbourhoods. The half-space has
 `ModelWithCorners.uniqueDiffOn`. For product coordinates,
 `(uniqueDiffOn_Icc hab).prod hΩ.uniqueDiffOn` works for `a < b` and open spatial
@@ -91,13 +91,13 @@ covariant jets. No equation off the original side enters this argument.
 
 For a singleton cut, restrict the already computed jets of the containing
 development, or supply the local extensions and their agreement data as in
-[79.10](../../part11.tex#L9564). A singleton value cannot determine a time derivative.
+[79.10](../../Blueprint/part11.tex#L9564). A singleton value cannot determine a time derivative.
 Likewise, restricting a curvature jet to a leaf changes its base point to
 `j_s p` and retains every slot on `TangentSpace I (j_s p)`. A pullback by
 `dj_s` in the input slots would lose the normal components required by
-[the prescribed estimate](../../part01.tex#L1890-L1932).
+[the prescribed estimate](../../Blueprint/part01.tex#L1890-L1932).
 
-## Manifold integration and remaining obligations
+## Manifold integration
 
 `SmoothMetric I g` records symmetry, injectivity of index lowering and smooth scalar
 entry extensions. `SmoothMetric.jet` chooses an extension at each point.
@@ -115,28 +115,26 @@ source and target carrier universes.
   model is `EuclideanHalfSpace 4`, with extended charts in
   `EuclideanSpace ℝ (Fin 4)`. Keep the open-extension condition on transitions
   and components explicit. In mathlib's pinned
-  [chart API](../.lake/packages/mathlib/Mathlib/Geometry/Manifold/IsManifold/ExtChartAt.lean#L481)
+  [chart API](https://github.com/leanprover-community/mathlib4/blob/520045ab14e26149ee970e2e617ca04b09bde5d6/Mathlib/Geometry/Manifold/IsManifold/ExtChartAt.lean#L481)
   the extended chart target already has unique differentiability.
 * The smooth metric condition `IsMetricOn` uses an invertible continuous map to the
   dual. This treats either signature. Mathlib's
-  [metric compatibility predicate](../.lake/packages/mathlib/Mathlib/Geometry/Manifold/VectorBundle/CovariantDerivative/Metric.lean#L155)
+  [metric compatibility predicate](https://github.com/leanprover-community/mathlib4/blob/520045ab14e26149ee970e2e617ca04b09bde5d6/Mathlib/Geometry/Manifold/VectorBundle/CovariantDerivative/Metric.lean#L155)
   starts with fibre inner products. It cannot itself impose the Lorentzian
   Levi-Civita condition. Use the Lorentzian form for the connection and the
-  positive observer form of [Part 20](../../part20.tex#L7751-L7809) for the size.
+  positive observer form of [Part 20](../../Blueprint/part20.tex#L7751-L7809) for the size.
   Spatial sizes instead use the induced positive metric.
 * The mixed algebra lives in [Tensor](../Curvature/Tensor). The ambient curvature
-  hierarchy above covers fully covariant slots. Work on arbitrary mixed tensor
-  iterates at a face, metric volume and distance is tracked separately in
-  [the ledger](../ledger.tsv).
+  hierarchy above covers fully covariant slots.
 * The geometric constructions used in the theorem statements must come from the
-  data and the actual metric. The [construction](../../part01.tex#L1586-L1625)
-  assumes finiteness at every initial order. The [given-development estimate](../../part01.tex#L1890-L1932)
+  data and the actual metric. The [construction](../../Blueprint/part01.tex#L1586-L1625)
+  assumes finiteness at every initial order. The [given-development estimate](../../Blueprint/part01.tex#L1890-L1932)
   starts from a prescribed admissible development and uses order-specific
   finiteness. Neither theorem follows from the chart lemmas alone.
 
 ## Scope of the geometric interfaces
 
-* **Entry 232, `st:geometry:observer-def`.** The input is a unit timelike observer
+* **`st:geometry:observer-def`.** The input is a unit timelike observer
   and a tensor with arbitrary upper and lower ranks. The metric equivalence is
   constructed from the positive observer form. In a Lorentz frame adapted to the
   observer, `Tensor.metricPair_ortho` gives the sum of squares. In arbitrary
@@ -149,27 +147,27 @@ source and target carrier universes.
   respects a.e. equality and scalar multiplication, has the triangle inequality,
   and vanishes exactly for a.e. zero sections. `Observer.zeroExtend_conull`
   treats data given only on a measurable conull subset.
-* **Entry 513, `st:wave-atlas:normal-field`.** With a timelike clock gradient the
+* **`st:wave-atlas:normal-field`.** With a timelike clock gradient the
   chosen lapse is positive and the velocity has clock differential one. The
   orientation hypothesis says that the negative gradient is future in
   `DivCurl.TimeOrientation`. It implies the normalized field is future.
   `IsLorentzian.level_normal` proves smoothness, unit length, orthogonality and
   positivity for restrictions to immersed clock levels. The component formula
   uses the actual inverse metric, with the time index supplied explicitly.
-* **Entry 514, `st:fm203-1:isometry`.** A smooth equal-dimensional pullback
+* **`st:fm203-1:isometry`.** A smooth equal-dimensional pullback
   transports all ambient curvature slots. Equality of clock differentials then
   transports the gradients, lapse, oriented normals and clock kernels.
   `SmoothMetric.embedded_level_transport` assumes the level maps commute with the
   given ambient map and gives the pullback identities for `inducedField` and
   `Hypersurface.secondForm`. The proof works with boundary models on either side.
   It requires neither an ambient field equation nor equality of clock values.
-* **Entry 566, `st:zp-s208:observer-norms`.** [The full-leaf norms](../Curvature/Introduction/Development/Observer.lean)
+* **`st:zp-s208:observer-norms`.** [The full-leaf norms](../Curvature/Introduction/Development/Observer.lean)
   use the Borel measure of the induced leaf metric. Every derivative
   slot of the ambient jet stays ambient. The squared length is smooth
   on the leaf, including at an attained face. The [isometry result](../Curvature/Introduction/Development/ObserverTransfer.lean)
   identifies the actual full leaves on the two capped developments
   and preserves both forms, all volume radii and all observer sums.
-* **Entry 106, `st:ordinary:current`.** `Current.SmoothConnection` requires
+* **`st:ordinary:current`.** `Current.SmoothConnection` requires
   `ContMDiffCovariantDerivativeOn` on every open set. The estimate uses the
   metric compatibility of the target connection. The source needs no additional
   metricity hypothesis. The normal-frame proof keeps all boundary directions
@@ -323,7 +321,7 @@ a product null set needs no values on either cap.
 
 ## Rays and sections at the time caps
 
-For [the signed Hamilton equations](../../part06.tex#L4202-L4280),
+For [the signed Hamilton equations](../../Blueprint/part06.tex#L4202-L4280),
 [Growth](../Curvature/Optical/NormalRays/Growth.lean) estimates the
 squared momentum times each of two exponential weights. This avoids
 division by the momentum. [Existence](../Curvature/Optical/NormalRays/Existence.lean)
@@ -334,7 +332,7 @@ applies near a coincidence because the ray momentum is nonzero there.
 This argument works on a half-open interval without a uniform positive
 lower bound on the phase gradient.
 
-For [the initial optical identities](../../part10.tex#L7659-L7737),
+For [the initial optical identities](../../Blueprint/part10.tex#L7659-L7737),
 [Contractions](../Curvature/Optical/BoundaryOptics/Contractions.lean)
 raises one index of the spatial extension of the projected second form.
 The trace of that endomorphism gives the screen trace. The trace of its
@@ -362,7 +360,7 @@ the bulk.
 
 ## The cap gradient graph
 
-For [Definition 75.19](../../part11.tex#L997-L1077), the cylinder has
+For [Definition 75.19](../../Blueprint/part11.tex#L997-L1077), the cylinder has
 the positive metric $h=n^2dt^2+\gamma_t$. The
 [isometry](../Curvature/Optical/Cylinder/Isometry.lean) carries its time
 unit vector to $N$. The [metricity proof](../Curvature/Optical/Cylinder/Metric.lean)
@@ -398,7 +396,7 @@ injective. No comparison with the Euclidean metric is used.
 
 ## Comparing the two connections on the cylinder
 
-[Lemma 75.20](../../part11.tex#L1079-L1175) is proved with total
+[Lemma 75.20](../../Blueprint/part11.tex#L1079-L1175) is proved with total
 derivatives within the closed slab. The [full derivative](../Curvature/Optical/Cylinder/Full.lean)
 keeps the ambient covariant derivative before projecting it to the
 slice. The [Koszul rows](../Curvature/Optical/Cylinder/Koszul.lean) only
@@ -422,10 +420,10 @@ so no derivative of the lapse appears. All norms are extended.
 There are three phase structures with two signs, and the positive one
 has a local and a global version.
 
-* `Dispersive.PhaseFamily` follows [Definition 101.3](../../part15.tex#L2726-L2821)
+* `Dispersive.PhaseFamily` follows [Definition 101.3](../../Blueprint/part15.tex#L2726-L2821)
   on a time slab with arbitrary leaves. Here $Tu<0$ and $b=-(Tu)^{-1}$.
   The conditions (D1) to (D5) are predicates of a set of times.
-* `Optical.NormalizedPhase.Phase` from [Definition 84.3](../../part12.tex#L8294-L8339)
+* `Optical.NormalizedPhase.Phase` from [Definition 84.3](../../Blueprint/part12.tex#L8294-L8339)
   is the case of a product with leaves ℝ³ and a metric lower bound, again with $Tu=-|\nabla u|<0$. The [flow
   on a prefix](../Curvature/Optical/NormalizedPhase/PrefixFlow.lean) and
   the [slice diffeomorphisms](../Curvature/Optical/NormalizedPhase/SliceTransport.lean)
@@ -451,7 +449,7 @@ phase changes between the first two structures and the third.
 
 ## Short null slabs and their leaves
 
-[Definition 96.1](../../part14.tex#L3780-L3981) speaks of the leaves of
+[Definition 96.1](../../Blueprint/part14.tex#L3780-L3981) speaks of the leaves of
 a null slab. `ShortNull.Leaf` keeps the embedded realization of a leaf
 as data, together with its induced metric. Two realizations of the same
 leaf are related by an isometry, and `ShortNull.Leaf.exists_isometry`
@@ -462,7 +460,7 @@ Laplacian in a global chart. It is infinite off the range, and
 
 ## The lapse equation and its time derivative
 
-[Lemma 104.11](../../part16.tex#L537-L610) is stated for a vacuum maximal `NormalSlab`,
+[Lemma 104.11](../../Blueprint/part16.tex#L537-L610) is stated for a vacuum maximal `NormalSlab`,
 with the closed time faces. The identities in [`NormalFoliation`](../Curvature/ReferenceLapse/NormalEquation/Block.lean)
 hold on open sets of ℝ × X. A slab only has local smooth extensions, so
 [`extension_at`](../Curvature/ReferenceLapse/NormalEquation/Extension.lean)

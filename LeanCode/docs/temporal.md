@@ -90,7 +90,7 @@ arbitrary time domains with a prescribed starting leaf.
 At a possible endpoint limit a common local time window works for all
 nearby states. [Maximality](../Curvature/Geometry/NormalProduct/Global/Endpoints.lean)
 then puts the limit time in the interval. This is the argument in
-[Part 20](../../part20.tex#L5101-L5142). On a smooth development,
+[Part 20](../../Blueprint/part20.tex#L5101-L5142). On a smooth development,
 uniqueness identifies this product with the given one.
 [Maximal slabs](../Curvature/Geometry/MaximalSlab.lean) also verify
 the boundary equality before using the temporal spacetime API.

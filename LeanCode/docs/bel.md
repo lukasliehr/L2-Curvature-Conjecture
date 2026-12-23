@@ -36,7 +36,7 @@ On the prescribed graph, the restriction of the defining function
 has zero differential almost everywhere on the common set. The spatial
 Jacobian formula then converts its induced volume to the same spatial
 integral. This identifies the flux even for a common set of empty
-interior. See the [revised proof](../../part04.tex#L4376-L4441).
+interior. See [the proof](../../Blueprint/part04.tex#L4376-L4441).
 The [other faces](../Curvature/Bel/OtherTraces.lean) use both clock
 signs and an optional optical restriction. [The balance](../Curvature/Bel/Balance.lean)
 is stated before any specialization to a vacuum curvature current.
@@ -93,12 +93,12 @@ the smooth transition by one unit preserves the function and its
 spatial derivative on an open neighbourhood of the closed inequality.
 Only volume-null conclusions use the zero volume of a sphere. The
 section estimate includes its whole intersection with that sphere.
-See [Part 19](../../part19.tex#L2502-L2577).
+See [Part 19](../../Blueprint/part19.tex#L2502-L2577).
 
 The [higher flux](../Curvature/Registration/Prefix/JetFlux.lean)
 inserts L in the first curvature slot after all derivative slots. The [row identity](../Curvature/Registration/Prefix/JetFlux/Rows.lean)
 recovers the missing direction from the Lorentz trace and the three
-orthogonal projections of the spatial frame. [The proof](../../part19.tex#L4403-L4441)
+orthogonal projections of the spatial frame. [The proof](../../Blueprint/part19.tex#L4403-L4441)
 therefore involves no derivatives of an auxiliary screen basis.
 [The chart-to-face identity](../Curvature/Registration/Prefix/JetMeasure.lean)
 relates the area on each fixed section to the intrinsic section

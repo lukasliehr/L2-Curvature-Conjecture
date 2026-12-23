@@ -2,15 +2,15 @@
 
 [Showcase.lean](../Showcase.lean) states both main theorems. It imports only mathlib and defines
 what mathlib does not have. Anyone who wants to know what has been verified needs this
-file only. [Showcase_WithProofs.lean](../Showcase_WithProofs.lean) has the same definitions and
-statements and the proofs from the library.
+file only. The top folder has a copy of it. [Showcase_WithProofs.lean](../Showcase_WithProofs.lean) has
+the same definitions and statements and the proofs from the library.
 
 [Statement.lean](../Curvature/Showcase/Statement.lean) is the copy of the definitions inside the library, in the namespace
 `Curvature.Showcase`. Change both files together. The file with proofs relates the two copies. Plain
 definitions agree by unfolding, and lemmas transfer the fields of the structures.
 [Compare.lean](../scripts/Compare.lean) checks that every public constant of the statement file occurs in the file
 with proofs with the same type. Apart from the proofs of the two theorems, it also compares the values.
-With `CURVATURE_AXIOMS` set, it collects the axioms behind both proofs.
+Then it collects the axioms behind both proofs.
 
 ## Choices
 
@@ -64,10 +64,10 @@ slices, the volume radius and the higher derivatives of `𝐑`.
   and the independence of the chart.
 * [Example.lean](../Curvature/Showcase/Example.lean) computes the definitions for Euclidean data and Minkowski space. In particular
   the hypotheses of both theorems can be satisfied.
-* `python3 scripts/check.py --checkpoint` compares the two files as described above. The full replay
-  also collects the axioms of both theorems.
-* An independent reviewer (Astra 6.3, Max) compared every definition with the sources of mathlib and
-  both statements with the paper, twice. The second review of the final text found no error in them.
+* `python3 scripts/check.py` compares the two files as described above and collects the axioms of both
+  theorems.
+* A separate AI model reviewed every definition against the sources of mathlib and both statements
+  against the paper, twice. The second review found no error in them.
 
 ## Correspondence
 

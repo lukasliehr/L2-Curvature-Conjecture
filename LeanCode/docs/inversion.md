@@ -100,7 +100,7 @@ angular chart coordinates has zero radial derivative, so the normal
 correction drops out of the round Hessian. [The spherical bounds](../Curvature/Initial/ShellRound.lean)
 count all ordered Cartesian and round entries, including the boundary
 spheres. The mixed first derivatives follow from the global angular
-estimate. This is the revised argument in Part 8.
+estimate. This is the argument in Part 8.
 
 In Part 9 write A for the covariant derivative of the unit normal N.
 Projecting the argument X of A onto the tangent plane gives the

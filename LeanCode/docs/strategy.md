@@ -1,6 +1,6 @@
 # The small slab and its connection arrays
 
-[Definition 36.2](../../part07.tex#L2359-L2657) fixes the slab, the frame and
+[Definition 36.2](../../Blueprint/part07.tex#L2359-L2657) fixes the slab, the frame and
 all norms for Parts 7 and 15 to 19. The Lean version starts in
 [Strategy/Slab](../Curvature/Strategy/Slab.lean).
 
@@ -15,7 +15,7 @@ Arrays are indexed by frame slots. Lengths are Euclidean square sums and
 mixed norms are suprema or integrals in time of `eLpNorm` on the leaves,
 with values in the extended nonnegative reals. A schematic product is
 any combination with coefficients bounded by one fixed constant, and
-`schematic_le` is the only estimate that later entries need for it.
+`schematic_le` is the only estimate that later statements need for it.
 
 ## The smallness hypothesis
 
@@ -34,7 +34,7 @@ the hypothesis.
 
 ## Source lists for the connection equations
 
-The differentiated equations of [Section 37](../../part07.tex#L5001) need
+The differentiated equations of [Section 37](../../Blueprint/part07.tex#L5001) need
 finite lists of source terms chosen before the setting. [The frame algebra](../Curvature/Connection/Equations/Frame.lean)
 contains the commutation rules of an adapted frame over any commutative
 algebra. The identities are proved there once. The lists are read off in
@@ -56,7 +56,7 @@ cuts in the time caps.
 
 ## The bootstrap quantities
 
-[Entry 1,747](../Curvature/Strategy/Bootstrap/Assumptions.lean) lists the labels
+[Definition 36.4](../Curvature/Strategy/Bootstrap/Assumptions.lean) lists the labels
 (B1)–(B13) together with (B8′) and (B13′). `Slab.quantity` assigns to each label an extended
 nonnegative number, so an infinite norm needs no convention. The flux,
 the angular derivative and the energies enter through a record `Tests`
@@ -203,7 +203,7 @@ number. It gives the signed faces of the uniform product.
 before the inputs. [The ordinary bounds](../Curvature/Strategy/Provisional/Ordinary/OrdinaryBounds.lean) are a predicate of the labels and a real size.
 [The sharp bounds](../Curvature/Strategy/Provisional/Ordinary/SharpBounds.lean) use a planar setting on every full graph face. Its time
 derivative is fixed by `γ(D_tZ_i,Z_j) = nχ(Z_i,Z_j)` on the coordinate fields. The identity on all screen fields is
-to be proved with entry 1,887.
+[`time_connection`](../Curvature/Strategy/Provisional/Frame.lean).
 
 [The qualitative tails](../Curvature/Strategy/Provisional/Tails.lean) have one constant for each datum, uniform in time, sign, angle and
 level. [The angular charts](../Curvature/Strategy/Provisional/AngularCharts.lean) come from the closed interval theorem for normalized

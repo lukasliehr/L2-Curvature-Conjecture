@@ -5,9 +5,9 @@ Check `Showcase_WithProofs.lean` against `Showcase.lean`. Every constant of the 
 occur in the file with proofs, with the same type and the same value. The two theorems are the only
 exception. Their types must agree, and only they may use `sorry` in the statement file. Private
 constants, here the syntax of the notations, have the name of the file in their names. They are
-skipped, and a statement that used one of them would differ. If the variable `CURVATURE_AXIOMS` is
-set, the axioms of the two proofs are collected from the terms of all constants on which they
-depend. Only the three standard axioms are allowed.
+skipped, and a statement that used one of them would differ. The axioms of the two proofs are
+collected from the terms of all constants on which they depend. Only the three standard axioms are
+allowed.
 -/
 
 open Lean
@@ -79,8 +79,7 @@ run_cmd do
     if b.isAxiom then throwError "{b.name} is an axiom"
   logInfo m!"{compared.size} constants of the statement agree with the file with proofs \
     ({stated.size - compared.size} private ones skipped)"
-  if (← IO.getEnv "CURVATURE_AXIOMS").isSome then
-    for t in theorems do
-      let (found,count) ← axioms env #[t]
-      unless found.all allowed.contains do throwError "{t} depends on {found}"
-      logInfo m!"{t} depends on {count} constants and on the axioms {found}"
+  for t in theorems do
+    let (found,count) ← axioms env #[t]
+    unless found.all allowed.contains do throwError "{t} depends on {found}"
+    logInfo m!"{t} depends on {count} constants and on the axioms {found}"

@@ -1,23 +1,30 @@
 #!/usr/bin/env python3
-"""Build the formalization, replay the project modules and verify the TeX ledger."""
+"""Check the formal proof of the bounded L² curvature theorem.
+
+The script builds the library and both showcase files, compares the two showcase files,
+collects the axioms of both theorems, checks that every statement of the blueprint has
+Lean declarations, and finally lets the kernel check every module again.
+"""
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import csv
 import hashlib
-import io
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PIN = "520045ab14e26149ee970e2e617ca04b09bde5d6"
 TOOLCHAIN = "leanprover/lean4:v4.32.1"
 LEDGER = ROOT / "ledger.tsv"
-REPORT = ROOT / "verified.tsv"
+BLUEPRINT = ROOT.parent / "Blueprint"
+STATEMENT = re.compile(r"^[^%\n]*?\\begin\{(?P<kind>theorem|proposition|lemma|corollary|definition|remark|claim)\}"
+                       r".*?\\label\{(?P<label>[^}]+)\}", re.M | re.S)
 REPLAY_CACHE = ROOT / ".lake/build/curvature-replay.json"
 # The statement for readers and the same file with proofs from the library.
 SHOWCASE = ["Showcase", "Showcase_WithProofs"]
@@ -35,7 +42,7 @@ def output(*args):
 
 def rows(path):
     with path.open(encoding="utf-8") as f:
-        return list(csv.DictReader(f, delimiter="\t"))
+        return list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
 
 
 def check_pins():
@@ -52,26 +59,23 @@ def check_pins():
                 f"Modified tracked dependency in {path}")
 
 
-def dependencies():
-    modules = set()
-    declarations = {}
+def declarations():
+    """All modules of the library, and for each declaration its module and whether it is a theorem."""
+    modules, decls = set(), {}
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake/build") as temp:
-        path = Path(temp) / "dependencies.tsv"
-        subprocess.run(["lake", "env", "lean", "scripts/Dependencies.lean"], check=True,
-                       cwd=ROOT, env={**os.environ, "CURVATURE_DEPENDENCIES": str(path)})
+        path = Path(temp) / "declarations.tsv"
+        subprocess.run(["lake", "env", "lean", "scripts/Declarations.lean"], check=True, cwd=ROOT,
+                       env={**os.environ, "CURVATURE_DECLARATIONS": str(path)})
         with path.open(encoding="utf-8") as lines:
             for line in lines:
-                tag, body = line.rstrip("\n").split("\t", 1)
+                tag, module, *name = line.rstrip("\n").split("\t")
                 if tag == "module":
-                    modules.add(body)
+                    modules.add(module)
                 else:
-                    require(tag == "decl", f"Unexpected dependency row: {tag}")
-                    # Generated equation lemmas can recur in several modules.
-                    # Keep the last occurrence in the deterministic import order.
-                    decl = json.loads(body)
-                    declarations[decl["name"]] = decl
-    require("Curvature" in modules and declarations, "No project declarations found")
-    return modules, declarations
+                    # Generated lemmas can occur in several modules. The last one counts.
+                    decls[name[0]] = {"module": module, "theorem": tag == "theorem"}
+    require("Curvature" in modules and decls, "No project declarations found")
+    return modules, decls
 
 
 def replay_inputs(modules):
@@ -79,7 +83,7 @@ def replay_inputs(modules):
     base = ROOT / ".lake/build/lib/lean"
     seed = hashlib.sha256()
     for path in ("lean-toolchain", "lakefile.toml", "lake-manifest.json",
-                 "scripts/check.py", "scripts/Dependencies.lean", "scripts/Compare.lean"):
+                 "scripts/check.py", "scripts/Declarations.lean", "scripts/Compare.lean"):
         seed.update((ROOT / path).read_bytes())
     keys = {}
     for mod in modules:
@@ -139,7 +143,8 @@ def run_checkers(targets, modules):
         smallest = min(groups)
         smallest[0] += size[target]
         smallest[1].append(target)
-    env = dict(line.split("=", 1) for line in output("lake", "env", "env", "-0").split("\0") if line)
+    env = json.loads(output("lake", "env", sys.executable, "-c",
+                            "import json, os; print(json.dumps(dict(os.environ)))"))
 
     def run(group):
         return subprocess.run(["leanchecker", "--verbose", *group], cwd=ROOT, check=True, text=True,
@@ -150,11 +155,11 @@ def run_checkers(targets, modules):
         return [m for log in logs for m in re.findall(r"^replaying (\S+)$", log, re.M)]
 
 
-def compare(axioms):
-    """Compare both showcase files constant by constant. A replay also collects the axioms."""
-    env = {k: v for k, v in os.environ.items() if k != "CURVATURE_AXIOMS"}
-    subprocess.run(["lake", "env", "lean", "scripts/Compare.lean"], cwd=ROOT, check=True,
-                   env={**env, "CURVATURE_AXIOMS": "1"} if axioms else env)
+def compare():
+    """Compare both showcase files constant by constant and collect the axioms of both theorems."""
+    require((ROOT.parent / "Showcase.lean").read_bytes() == (ROOT / "Showcase.lean").read_bytes(),
+            "The two copies of Showcase.lean differ")
+    subprocess.run(["lake", "env", "lean", "scripts/Compare.lean"], cwd=ROOT, check=True)
 
 
 def replay(modules, decls, incremental):
@@ -176,99 +181,46 @@ def replay(modules, decls, incremental):
     return len(expected), len(modules - {"Curvature"})
 
 
-def links(name, decls, anchors):
-    """Stop at the next ledger entry on each path through unlabelled helpers."""
-    pending, seen, found = [name], set(), set()
-    while pending:
-        n = pending.pop()
-        if n in seen:
-            continue
-        seen.add(n)
-        require(n in decls, f"Missing project dependency {n}")
-        if n != name and n in anchors:
-            found.add(n)
-        else:
-            pending.extend(decls[n]["dependencies"])
-    return sorted(found)
-
-
-def summary(ledger):
-    counts = Counter(r["status"] for r in ledger)
-    complete = counts["verified"]
-    print(f"Blueprint coverage {complete}/{len(ledger)} ({complete / len(ledger):.2%}), "
-          f"{counts['partial']} partial, {counts['open']} open")
-    pending = next((r for r in ledger if r["status"] != "verified"), None)
-    if pending:
-        print(f"First unfinished entry {pending['order']} {pending['label']} — {pending['remaining']}")
-
-
-def check_ledger(decls, record):
-    schedule = rows(ROOT.parent / "review/order.tsv")
+def check_ledger(decls):
+    """Every statement of the blueprint has a row, and every row names declarations of the library."""
     ledger = rows(LEDGER)
-    require([(r["order"], r["label"]) for r in ledger] ==
-            [(r["order"], r["label"]) for r in schedule],
-            "Ledger must contain each scheduled label exactly once in order")
-    anchors = {name for row in ledger for name in row["declarations"].split()}
-    missing = [f'{row["label"]}: {name}' for row in ledger
-               for name in row["declarations"].split() if name not in decls]
-    require(not missing, "Missing from the built project:\n" + "\n".join(missing))
-    report = io.StringIO()
-    write = csv.writer(report, delimiter="\t", lineterminator="\n").writerow
-    write(["order", "label", "module", "declaration", "linked_declarations"])
-    for entry, tex in zip(ledger, schedule):
-        label = entry["label"]
-        status = entry["status"]
-        names = entry["declarations"].split()
-        require(status in ("open", "partial", "verified"), f"{label}: bad status")
-        require(bool(names) == (status != "open"), f"{label}: missing or spurious declarations")
-        require(bool(entry["remaining"].strip("-")) == (status != "verified"), f"{label}: check obligations")
-        for name in names:
-            decl = decls[name]
-            write([entry["order"], label, decl["module"], name,
-                   " ".join(links(name, decls, anchors)) or "-"])
-        if status == "verified" and tex["kind"] not in ("definition", "remark"):
-            require(any(decls[n]["theorem"] for n in names), f"{label}: missing theorem")
-    if record:
-        REPORT.write_text(report.getvalue(), encoding="utf-8")
-    else:
-        require(REPORT.read_text(encoding="utf-8") == report.getvalue(),
-                "Dependency report changed. Review the ledger and rerun with --record")
-    summary(ledger)
+    stated = {}
+    for path in sorted(BLUEPRINT.glob("part*.tex")):
+        text = path.read_text(encoding="utf-8")
+        for m in STATEMENT.finditer(text):
+            require(m["label"] not in stated, f"Duplicate label {m['label']}")
+            stated[m["label"]] = (m["kind"], path.name, str(text.count("\n", 0, m.start("kind")) + 1))
+    require([r["order"] for r in ledger] == [str(i) for i in range(1, len(ledger) + 1)], "Bad row numbers")
+    require(len(ledger) == len(stated) and stated ==
+            {r["label"]: (r["kind"], r["file"], r["first"]) for r in ledger},
+            "The ledger does not match the statements of the blueprint")
+    for r in ledger:
+        names = r["declarations"].split()
+        missing = [n for n in names if n not in decls]
+        require(names and not missing, f"{r['label']}: missing declarations {missing}")
+        if r["kind"] not in ("definition", "remark"):
+            require(any(decls[n]["theorem"] for n in names), f"{r['label']}: missing theorem")
+    print(f"All {len(ledger):,} statements of the blueprint have Lean declarations")
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checkpoint", action="store_true",
-                        help="build the entire root and record dependencies without a second kernel replay")
-    parser.add_argument("--record", action="store_true", help="regenerate verified.tsv during replay")
-    parser.add_argument("--imports-only", action="store_true",
-                        help="while drafting, allow extra sources outside the import graph")
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--no-replay", action="store_true", help="skip the last step, the kernel replay")
     parser.add_argument("--incremental", action="store_true",
-                        help="reuse successful kernel replays for unchanged local build artifacts")
-    parser.add_argument("--summary", action="store_true", help="show ledger counts without checking")
+                        help="replay only the modules that changed since the last successful replay")
     args = parser.parse_args()
-    if args.checkpoint and (args.record or args.imports_only or args.incremental or args.summary):
-        parser.error("--checkpoint is a standalone integrated build and report")
-    if args.summary:
-        summary(rows(LEDGER))
-        return
     subprocess.run(["lake", "build", "Curvature", *SHOWCASE], check=True, cwd=ROOT)
     check_pins()
-    modules, decls = dependencies()
+    modules, decls = declarations()
     sources = {"Curvature"} | {".".join(p.relative_to(ROOT).with_suffix("").parts)
                               for p in (ROOT / "Curvature").rglob("*.lean")}
-    require(not (modules - sources), f"Missing sources for {modules - sources}")
-    if not args.imports_only:
-        require(modules == sources, f"Outside Curvature.lean imports: {sources - modules}")
-    compare(axioms=not args.checkpoint)
-    if args.checkpoint:
-        print(f"Built {len(modules)} modules and indexed {len(decls)} declarations (no replay)")
-    else:
+    require(modules == sources, f"Modules and source files differ: {modules ^ sources}")
+    print(f"Built {len(modules):,} modules with {len(decls):,} declarations")
+    compare()
+    check_ledger(decls)
+    if not args.no_replay:
         count, total = replay(modules, decls, args.incremental)
-        print(f"Replayed {count}/{total} modules and indexed {len(decls)} declarations")
-    check_ledger(decls, args.record or args.checkpoint)
-    details = ROOT / ".lake/build/curvature-dependencies.json"
-    details.write_text(json.dumps(decls, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+        print(f"The kernel accepted {count:,} of {total:,} modules")
 
 
 if __name__ == "__main__":

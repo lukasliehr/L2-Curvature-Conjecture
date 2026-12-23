@@ -1,6 +1,6 @@
 # The massive operators
 
-[Part 11](../../part11.tex#L4103) uses components in a moving
+[Part 11](../../Blueprint/part11.tex#L4103) uses components in a moving
 orthonormal frame. The [slice](../Curvature/Optical/Massive/Setting.lean)
 carries the geometric bounds. A small slice also supplies the density
 comparison with Lebesgue measure. Use the [positive frame and block

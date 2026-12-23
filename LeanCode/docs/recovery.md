@@ -1,0 +1,21 @@
+# Recovery of the connection from the potential
+
+[The setting](../Curvature/Recovery/Setting/Bounds.lean) of Part 17 is a vacuum slab with a Coulomb frame over an interval of
+length at most one. An interval of positive length has product charts through its caps. For a single time the
+leaf lies in a larger manifold. The leaves are parametrizations `j s : P s → M`, so the same statements apply to
+levels and to coordinate leaves.
+
+* [Arrays and words](../Curvature/Recovery/Setting/Arrays.lean) are functions with a finite index type. Their length is the
+  Euclidean one, and matrices are indexed by row and column.
+* [The norms](../Curvature/Recovery/Setting/Norms.lean) take values in `[0,∞]`. The supremum over the leaves is ordinary, the
+  outer norm of a mixed norm is essential. The slice norms are Borel functions of time.
+* [The inputs](../Curvature/Recovery/Setting/Inputs.lean) (S), (E1), (E2) and (E3) are separate properties of a leaf.
+* [The product rules](../Curvature/Recovery/Balance.lean) allow values in a normed group and empty sums.
+* [The temporal vector](../Curvature/Recovery/TemporalVector.lean) and [the words of the connection](../Curvature/Recovery/WordLinear.lean) are
+  finite sums with real coefficients, given as finitely supported functions on the terms.
+* [The reduced equation](../Curvature/Recovery/ReducedEquation.lean) has one Laurent polynomial in the lapse for each product of its
+  table. They are chosen before the slab.
+
+[A framed product](../Curvature/Recovery/FramedProduct.lean) is such a slab with a global normal chart and a comparable metric.
+[Signed radial data](../Curvature/Recovery/SignedData.lean) use a countable union of points and intervals as labels and an arbitrary
+measure on the slab.

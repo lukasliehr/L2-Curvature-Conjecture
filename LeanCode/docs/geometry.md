@@ -669,3 +669,54 @@ completed graph space. Position, velocity and residual are distributions on the 
 representatives given by continuous paths, and the operators at every time are inverted by the
 comparison at the caps. [Cut paths](../Curvature/ProductSlab/Impulse/CutPath.lean) integrate over the birth
 time, and the classes of their restrictions to a cylinder are Bochner integrals of the cut classes.
+
+[The test identities](../Curvature/ProductSlab/Impulse/Integrated.lean) of an impulse hold on the open cylinder, and
+[the frame maps](../Curvature/ProductSlab/Impulse/FrameMaps.lean) are one continuous linear map for each label.
+[Short data](../Curvature/ProductSlab/Impulse/ShortData.lean) join the impulse data and the atom data on one chart.
+
+## Bands, atoms and null forms
+
+[`Product`](../Curvature/ProductSlab/Atoms/Product.lean) is a framed normal product with two signed phases on an interval that may
+have length zero. [The band bounds](../Curvature/ProductSlab/Atoms/Bands.lean) hold for every partition and every Borel amplitude.
+[The atom data](../Curvature/ProductSlab/Atoms/Data.lean) use a real Banach space with a dense core of smooth annular
+pairs. The local derivative maps are defined on boxes and
+[agree with the weak derivatives](../Curvature/ProductSlab/Atoms/Weak.lean) by density.
+[The null form](../Curvature/ProductSlab/Atoms/NullForm/Slab.lean) is defined on every smooth framed slab for functions with a
+weak spatial gradient. [Its pairings](../Curvature/ProductSlab/Atoms/NullForm/Divergence.lean) with compact tests have one majorant
+in time. [Birth representations](../Curvature/ProductSlab/Atoms/Births.lean) are integrals over one initial point and an
+interval of birth times.
+
+## Signed faces of a uniform product
+
+[`SignedFaces`](../Curvature/Optical/SignedFaces/Basic.lean) are the two signed phases on a uniform normal product with their
+fixed signed data. [The face chart](../Curvature/Optical/SignedFaces/Chart.lean) is any chart of a face with comparable metric, and
+[its trace record](../Curvature/Optical/SignedFaces/Traces.lean) is the general record of the fixed face estimates. The optical fields are
+[closed fields](../Curvature/Optical/SignedFaces/Fields.lean) on the slab, given by the frame formulas also at the caps.
+[Their lengths](../Curvature/Optical/SignedFaces/Readers.lean) agree with the ones of the record, first inside and then at
+the caps by continuity. [Section area and face measure](../Curvature/Optical/SignedFaces/Comparison.lean) are intrinsic.
+[The curvature quintuple](../Curvature/Optical/SignedFaces/Quintuple.lean) uses an oriented frame with first vector T and last vector
+V. [A change of labels](../Curvature/Optical/PlaneEnergy/Relabel.lean) which preserves the metric, the lapse and the time connection
+preserves all plane energies.
+
+## Sections, short null slabs and traces
+
+[The critical embeddings](../Curvature/Optical/Section/Critical/Embeddings.lean) on sections of slices are inequalities of
+extended norms, for arrays and for [mixed tensors](../Curvature/Optical/Section/Critical/MixedTensor.lean) with their metric length.
+[The embedding on a short null slab](../Curvature/Optical/ShortNull/Sobolev/SlabSix.lean) uses a cutoff in the section and
+compares the charts. [The traces for a fixed phase](../Curvature/Optical/ShortNull/Traces/Fixed.lean) hold for both signs and all
+angles with constants from the two planar inequalities.
+
+## Shear on prepared faces
+
+[The normal derivatives](../Curvature/Optical/Buffer/Angular/NormalGradient.lean), [the shear derivatives](../Curvature/Optical/Buffer/Angular/ShearDerivatives.lean) and
+[the exterior shear](../Curvature/Optical/Buffer/Angular/ExteriorShear.lean) have constants chosen before the prefix. The
+exterior statement holds for every prepared buffer.
+[The common record](../Curvature/Optical/Buffer/Assembly/Record.lean) of the graphs, the broad charts and the buffer contains the
+orientation of the graphs as a field. It gives an angular prefix from the cap rows and the bound for the ray.
+[The assembly](../Curvature/Optical/Buffer/Assembly/Input.lean) adds the actual cap size and the thresholds of the sharp theorem.
+
+## Fixed cap products
+
+[Tensor powers](../Curvature/Optical/CapProducts/TensorPowers.lean) of the normal differences are treated as scalar caps with a
+polynomial loss in the order. [The fixed cap products](../Curvature/Optical/CapProducts/Fixed.lean) are sums over these powers,
+and [the ray data](../Curvature/Optical/CapProducts/RayData.lean) extend them to Borel amplitudes.

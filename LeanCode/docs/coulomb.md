@@ -100,3 +100,17 @@ are stated for functions with Borel slices and agree with the continuous paths o
 exponents hold for every measure. [A normal product](../Curvature/Connection/Temporal/NormalProduct.lean) covers a time interval of
 positive length and the germ along one slice by one structure. Its fields are functions on a set of
 the coordinate space with unique derivatives. [A vacuum normal chart](../Curvature/Connection/Temporal/VacuumChart.lean) with a frame is an example.
+
+[The potential](../Curvature/Connection/Temporal/PotentialArray.lean) of the temporal connection satisfies its equation on each leaf, and
+[the energies in the chart](../Curvature/Connection/Temporal/ChartEnergy.lean) are the sums over its entries.
+
+## Initial Coulomb geometry
+
+[The initial geometry](../Curvature/Coulomb/Initial/ChartGeometry.lean) of a restart uses the pointwise comparison of the metric with
+the identity only. [The curvature bound](../Curvature/Coulomb/Initial/CurvatureBound.lean) at the initial leaf follows from the leaf
+identities. [The norms of a datum](../Curvature/Extension/DatumNorms/Sizes.lean) are the ones of the extension and buffer parts
+in one notation.
+
+[The inclusions between windows](../Curvature/Coulomb/Window/Inclusions/Second.lean) take local second derivatives into fixed
+powers. [The inverse with a parameter](../Curvature/Hilbert/ParameterInverse/Basic.lean) is differentiated in the parameter
+as a map of operators, for every order.

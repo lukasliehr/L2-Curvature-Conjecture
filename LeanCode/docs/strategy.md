@@ -171,3 +171,23 @@ ones of the preparation. The distortion bound is a parameter of the structure an
 transported pair. [A comparison](../Curvature/Strategy/Provisional/Normal.lean) of the metric with the identity makes the product
 a uniform normal product. Then [its restriction](../Curvature/Strategy/Framed/Maximal/Restriction.lean) to every closed time
 interval is a framed maximal slab, with complete leaves and the initial slice as a Cauchy surface.
+
+[The broad bounds](../Curvature/Strategy/Provisional/Broad.lean) use the intrinsic norms of a face over an
+initial interval. [The labels](../Curvature/Strategy/Provisional/Labels.lean) are the full graph and angular charts of
+every sign and angle. Diffeomorphisms at time zero determine them at all times, and
+[the transition](../Curvature/Strategy/Provisional/Transition.lean) between the two does not depend on time.
+[The cap bounds](../Curvature/Strategy/Provisional/CapBounds.lean) concern an initial section with its graph metric and
+its heat norms. [The transfer](../Curvature/Strategy/Provisional/CapTransfer.lean) from the prepared cap identifies the
+sections of the slab with the ones of the auxiliary pair, and the constants are chosen after the
+preparation and the profiles only. [The angular cap](../Curvature/Strategy/Provisional/CapAngular.lean) and
+[the projections of the level sets](../Curvature/Strategy/Provisional/CapProjections.lean) have the same witnesses for every
+transported datum. [The flux row](../Curvature/Strategy/Provisional/Ordinary/Flux.lean) needs no labels.
+
+## Selected data
+
+[`Datum`](../Curvature/Strategy/Selected/Data.lean) joins the signed cap input, the development of the normalized pair, the
+reference slab with its bootstrap and the collars. The seeds of both phases are the reflected prepared seed.
+[The restriction](../Curvature/Strategy/Selected/Restriction.lean) to a shorter interval is again a datum, and
+[the normal graph](../Curvature/Strategy/Selected/Normal.lean) gives the uniform normal product.
+[The exterior bounds](../Curvature/Strategy/Selected/Exterior.lean) come from the reference exterior with thresholds
+that depend on the fixed choices only.

@@ -397,3 +397,14 @@ that only have to be immersions. [Spatial adjoints](../Curvature/Measure/Coarea/
 hold on the whole slab for pairs whose supports meet in a compact set. The slice divergence is the
 intrinsic one, because [the induced connection](../Curvature/Measure/Coarea/SlabDivergence/Immersion.lean)
 pairs with tangent vectors as the ambient connection does.
+
+## Coarea with values in tensors
+
+[The tensor coarea bounds](../Curvature/Aggregation/TensorCoarea/Main.lean) hold for any Borel set of directions and times on
+[a slab with a level function](../Curvature/Aggregation/TensorCoarea/Slab.lean). The kernel of the levels is tested with
+Schur's lemma, and the bundle of tensors enters only through its fibre norms. The version for a phase and the one with
+the observer norm are special cases.
+
+[Product sections](../Curvature/Measure/Kernels/ProductSections.lean) have a measurable norm and a Borel version of the integral which is
+zero where the norm is infinite. [The Hessian of a function](../Curvature/Optical/HessianProjection/Projection.lean) on a submanifold is the
+projected ambient derivative, also for a submanifold with boundary with local extensions of the inclusion.

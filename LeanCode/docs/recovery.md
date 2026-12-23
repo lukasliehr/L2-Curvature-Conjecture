@@ -28,3 +28,7 @@ A bound for one list is uniform over all entries, because the lists are fixed be
 [The setting of order m](../Curvature/Recovery/Order/Slab.lean) is a closed cut of a framed slab with finite sizes.
 [A spatial datum](../Curvature/Recovery/Order/SpatialData.lean) fixes its constants first, and
 [the spatial norms](../Curvature/Recovery/Order/SpatialNorms.lean) hold on every leaf of the cut, both caps included.
+
+[The temporal source](../Curvature/Recovery/Order/TimeSource.lean) and [its remainder](../Curvature/Recovery/Order/TemporalRemainder.lean) are lists as well. The
+lowest gradient of the temporal part is quadratic in the size. [The endpoints](../Curvature/Recovery/Order/SpatialEndpoints.lean) take the
+projections onto low and high frequencies on every leaf.

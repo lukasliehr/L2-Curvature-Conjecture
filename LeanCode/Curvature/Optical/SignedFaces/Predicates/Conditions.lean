@@ -153,23 +153,17 @@ variable {N : Type*} [TopologicalSpace N] [ChartedSpace X N] {Φ : ℝ × N → 
 
 include h θ e hr
 
-/-- The condition (H4) with the constant of the fixed traces. -/
-theorem half_condition : H.H4 F (traceConstant S₁ S₂ K) := by
-  intro f hf hc
-  haveI : ∀ s : J, SecondCountableTopology (Leaf J t s) := fun s =>
-    Topology.IsEmbedding.subtypeVal.secondCountableTopology
-  have hg := h.slab.slice_metric H.birth
-  haveI : IsLocallyFiniteMeasure (F.slab.volume H.birth) :=
-    (hg.toSmoothMetric.volumeMeasure_properties r3).1
+omit [SecondCountableTopology M] in
+/-- The trace at birth of a smooth function with finite slice norms. -/
+theorem half_finite [∀ s : J, SecondCountableTopology (Leaf J t s)] {f : Leaf J t H.birth → ℝ}
+    (hf : ContMDiff S 𝓘(ℝ,ℝ) ∞ f)
+    (h₂ : eLpNorm f 2 (h.sliceVolume r3 H.birth) < ⊤)
+    (h₃ : eLpNorm (gradientLength (g := g) H.birth f) 2 (h.sliceVolume r3 H.birth) < ⊤) :
+    ∃ r : ℝ, H.trace f r ∧ ENNReal.ofReal r ≤ ENNReal.ofReal (traceConstant S₁ S₂ K) *
+      (eLpNorm f 2 (h.sliceVolume r3 H.birth) +
+        eLpNorm (gradientLength (g := g) H.birth f) 2 (h.sliceVolume r3 H.birth)) := by
   have key := h.half_trace θ e r3 H.birth v hf (S₁ := S₁) (S₂ := S₂)
   rw [← gradientLength_eq h H.birth f] at key
-  have h₂ : eLpNorm f 2 (F.slab.volume H.birth) < ⊤ :=
-    (hf.continuous.memLp_of_hasCompactSupport hc).2
-  have h₃ : eLpNorm (gradientLength (g := g) H.birth f) 2 (F.slab.volume H.birth) < ⊤ := by
-    rw [gradientLength_eq h H.birth f,show CoordinateDensity.differentialLength _ f =
-      hg.differentialNorm f from funext (GlobalChart.differentialLength_eq hg f)]
-    exact ((hg.continuous_differentialNorm (hf.of_le (by simp))).memLp_of_hasCompactSupport
-      (hg.differentialNorm_compactSupport hc)).2
   have hfin : ((h.leafChart H.birth θ e).chart v).half f < ⊤ :=
     key.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (ENNReal.add_lt_top.mpr ⟨h₂,h₃⟩))
   refine ⟨(((h.leafChart H.birth θ e).chart v).half f).toReal,
@@ -177,6 +171,20 @@ theorem half_condition : H.H4 F (traceConstant S₁ S₂ K) := by
       (ENNReal.ofReal_toReal hfin.ne).symm⟩,?_⟩
   rw [ENNReal.ofReal_toReal hfin.ne]
   exact key
+
+/-- The condition (H4) with the constant of the fixed traces. -/
+theorem half_condition : H.H4 F (traceConstant S₁ S₂ K) := by
+  intro f hf hc
+  have hg := h.slab.slice_metric H.birth
+  haveI : ∀ s : J, SecondCountableTopology (Leaf J t s) := fun s =>
+    Topology.IsEmbedding.subtypeVal.secondCountableTopology
+  haveI : IsLocallyFiniteMeasure (h.sliceVolume r3 H.birth) :=
+    (hg.toSmoothMetric.volumeMeasure_properties r3).1
+  refine H.half_finite h θ e hr S₁ S₂ hf (hf.continuous.memLp_of_hasCompactSupport hc).2 ?_
+  rw [gradientLength_eq h H.birth f,show CoordinateDensity.differentialLength _ f =
+    hg.differentialNorm f from funext (GlobalChart.differentialLength_eq hg f)]
+  exact ((hg.continuous_differentialNorm (hf.of_le (by simp))).memLp_of_hasCompactSupport
+    (hg.differentialNorm_compactSupport hc)).2
 
 /-- The condition (H5) with the constant of the fixed traces. -/
 theorem four_condition : H.H5 F (traceConstant S₁ S₂ K) := by

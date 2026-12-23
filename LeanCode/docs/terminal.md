@@ -15,3 +15,16 @@ initial interval in Cartesian labels, also for every shorter interval.
 [The jet data](../Curvature/LowReference/JetData.lean) extend a framed slab by the collar cover and the size bounds.
 The [path classes](../Curvature/LowReference/Paths.lean) C, H, B and N take values in fixed Sobolev spaces on `[s,b] × ℝ³`, and
 [their calculus](../Curvature/LowReference/Calculus.lean) covers time derivatives, partial derivatives and products.
+
+[The coefficients at a crossing](../Curvature/LowReference/CrossingCoefficients.lean) are bounded path classes on the window.
+[Covers restrict and join](../Curvature/Terminal/FrameCover.lean) at a common time. The old frame is given in the labels, and the new
+interval carries a frame over its own time range only. [The temporal input](../Curvature/Terminal/TemporalInput.lean) holds for the full
+lowered array and needs neither maximality nor the vacuum equation.
+[Conversions](../Curvature/Terminal/Conversion.lean) between coordinate and frame components are lists of products.
+
+## Final assembly
+
+[The choices](../Curvature/Introduction/Assembly/Choices.lean) are made before the datum. [A labelled spacetime](../Curvature/Introduction/Assembly/LabelledSpacetime.lean)
+keeps its labels apart from the development, and [the comparison](../Curvature/Introduction/Assembly/Comparison.lean) of two of them is an
+isometry that respects the clocks. [The core cover](../Curvature/Final/CoreCover.lean) and
+[the registration](../Curvature/Final/Registration.lean) are independent of the existence proof.

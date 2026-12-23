@@ -52,6 +52,28 @@ end Regular
 
 end Regular
 
+/-! ### Exponents -/
+
+/-- The sum of two reciprocals, from the real reciprocals. -/
+theorem exponent_two {p q r : ℝ≥0∞} (hp : p ≠ 0) (hq : q ≠ 0) (hr : r ≠ 0)
+    (h : p.toReal⁻¹ + q.toReal⁻¹ = r.toReal⁻¹) : p⁻¹ + q⁻¹ = r⁻¹ := by
+  have hp' := ENNReal.inv_ne_top.mpr hp
+  have hq' := ENNReal.inv_ne_top.mpr hq
+  rw [← ENNReal.toReal_eq_toReal_iff' (ENNReal.add_ne_top.mpr ⟨hp',hq'⟩)
+    (ENNReal.inv_ne_top.mpr hr),ENNReal.toReal_add hp' hq',ENNReal.toReal_inv,ENNReal.toReal_inv,
+    ENNReal.toReal_inv,h]
+
+/-- The sum of three reciprocals, from the real reciprocals. -/
+theorem exponent_three {p q u r : ℝ≥0∞} (hp : p ≠ 0) (hq : q ≠ 0) (hu : u ≠ 0) (hr : r ≠ 0)
+    (h : p.toReal⁻¹ + q.toReal⁻¹ + u.toReal⁻¹ = r.toReal⁻¹) : p⁻¹ + q⁻¹ + u⁻¹ = r⁻¹ := by
+  have hp' := ENNReal.inv_ne_top.mpr hp
+  have hq' := ENNReal.inv_ne_top.mpr hq
+  have hu' := ENNReal.inv_ne_top.mpr hu
+  rw [← ENNReal.toReal_eq_toReal_iff' (ENNReal.add_ne_top.mpr ⟨ENNReal.add_ne_top.mpr ⟨hp',hq'⟩,
+    hu'⟩) (ENNReal.inv_ne_top.mpr hr),ENNReal.toReal_add (ENNReal.add_ne_top.mpr ⟨hp',hq'⟩) hu',
+    ENNReal.toReal_add hp' hq',ENNReal.toReal_inv,ENNReal.toReal_inv,ENNReal.toReal_inv,
+    ENNReal.toReal_inv,h]
+
 /-! ### Norms -/
 
 section Size

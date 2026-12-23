@@ -120,3 +120,8 @@ On a single time the statement is membership. [The restart norms](../Curvature/C
 intrinsic norms of a leaf and need no chart. [The Fermi paths](../Curvature/Connection/Fermi/Paths.lean) are solutions of the
 frame equation with values in the window spaces. [The wave equation of the spatial part](../Curvature/Connection/Curl/SpatialWave.lean)
 and [the signed curl](../Curvature/Connection/Curl/SignedCurl.lean) hold in every Coulomb setting.
+
+[The gauge of a restart](../Curvature/Coulomb/Restart/Gauge.lean) is one fixed point on each leaf of a window. A single time is the case
+a = b. The radius and the thresholds are explicit functions of the window constants.
+[The initial connection](../Curvature/Coulomb/Initial/TemporalBound/Estimate.lean) takes the metric of the chart and its smallness as two
+hypotheses. [The Fermi transport](../Curvature/Coulomb/Buffer/Transport.lean) of a buffer includes the case of equal times.

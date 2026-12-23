@@ -89,43 +89,78 @@ theorem norm_meet (x : SpatialLeaf Λ m) {κ : Type*} [Fintype κ] {U : x.M → 
     {ps : List ℝ≥0∞} {p : ℝ≥0∞} (hp : p ∈ ps) : x.norm p U ≤ x.h.leaves.meet U ps x.time :=
   x.h.leaves.slice_le_meet hp x.time
 
-theorem A_low {p : ℝ≥0∞} (hp : p ∈ [(2:ℝ≥0∞),6]) :
-    (fun x : SpatialLeaf Λ m => x.norm p x.A) ≲ fun x => ENNReal.ofReal x.η :=
-  low_row fun x => (x.norm_meet hp).trans ((le_add_right (le_add_right le_self_add)).trans
+section Leaf
+
+variable (x : SpatialLeaf Λ m) {p : ℝ≥0∞}
+
+theorem A_le (hp : p ∈ [(2:ℝ≥0∞),6]) : x.norm p x.A ≤ ENNReal.ofReal (Λ.low * x.η) :=
+  (x.norm_meet hp).trans ((le_add_right (le_add_right le_self_add)).trans
     (x.datum.leaf.connection x.time))
 
-theorem connection_low {p : ℝ≥0∞} (hp : p ∈ [(4:ℝ≥0∞),6]) :
-    (fun x : SpatialLeaf Λ m => x.norm p (connectionField x.C)) ≲ fun x => ENNReal.ofReal x.η :=
-  low_row fun x => (x.norm_meet hp).trans ((le_add_right (le_add_right le_add_self)).trans
+theorem connection_le (hp : p ∈ [(4:ℝ≥0∞),6]) :
+    x.norm p (connectionField x.C) ≤ ENNReal.ofReal (Λ.low * x.η) :=
+  (x.norm_meet hp).trans ((le_add_right (le_add_right le_add_self)).trans
     (x.datum.leaf.connection x.time))
 
-theorem A₀_low {p : ℝ≥0∞} (hp : p ∈ [(4:ℝ≥0∞),6]) :
-    (fun x : SpatialLeaf Λ m => x.norm p x.A₀) ≲ fun x => ENNReal.ofReal x.η := by
-  refine .le_of (fun x => x.norm_mono p fun q => ?_) (connection_low hp)
+theorem A₀_le (hp : p ∈ [(4:ℝ≥0∞),6]) : x.norm p x.A₀ ≤ ENNReal.ofReal (Λ.low * x.η) := by
+  refine (x.norm_mono p fun q => ?_).trans (x.connection_le hp)
   refine le_of_sq_le_sq ?_ (arrayNorm_nonneg _)
   rw [arrayNorm_sq,arrayNorm_sq,Fintype.sum_prod_type,Fintype.sum_prod_type,Fintype.sum_unique]
   exact Finset.single_le_sum (f := fun μ : Fin 4 => ∑ b, connectionField x.C q (μ,b) ^ 2)
     (fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) (Finset.mem_univ 0)
 
+theorem a_le (hp : p ∈ [(3:ℝ≥0∞),6]) : x.norm p x.a ≤ ENNReal.ofReal (Λ.low * x.η) :=
+  (x.norm_meet hp).trans ((le_add_right le_add_self).trans (x.datum.leaf.connection x.time))
+
+theorem k_le (hp : p ∈ [(3:ℝ≥0∞),6]) : x.norm p x.k ≤ ENNReal.ofReal (Λ.low * x.η) :=
+  (x.norm_meet hp).trans (le_add_self.trans (x.datum.leaf.connection x.time))
+
+theorem dB_le (hp : p ∈ [(2:ℝ≥0∞),6]) : x.jets p 1 x.B' ≤ ENNReal.ofReal (Λ.low * x.η) :=
+  (x.jets_one p x.B').trans_le ((x.norm_meet hp).trans
+    ((le_add_right le_add_self).trans (x.datum.leaf.energy x.time)))
+
+theorem TB_le : x.norm 6 x.TB ≤ ENNReal.ofReal (Λ.low * x.η) :=
+  le_add_self.trans (x.datum.leaf.energy x.time)
+
+/-- The gradient of `A₀` on every leaf, from its essential bounds in time. -/
+theorem gradient_le (hp : p ∈ [(2:ℝ≥0∞),3]) : x.jets p 1 x.A₀ ≤ ENNReal.ofReal (Λ.low * x.η) := by
+  have hp₁ : 1 ≤ p := by
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at hp
+    rcases hp with rfl | rfl <;> norm_num
+  exact (x.jets_one p x.A₀).trans_le ((x.h.slice_le_top x.chart x.K x.datum.long
+    x.smooth_A₀.grad.continuous hp₁ hp x.s).trans x.datum.temporal)
+
+end Leaf
+
+theorem A_low {p : ℝ≥0∞} (hp : p ∈ [(2:ℝ≥0∞),6]) :
+    (fun x : SpatialLeaf Λ m => x.norm p x.A) ≲ fun x => ENNReal.ofReal x.η :=
+  low_row fun x => x.A_le hp
+
+theorem connection_low {p : ℝ≥0∞} (hp : p ∈ [(4:ℝ≥0∞),6]) :
+    (fun x : SpatialLeaf Λ m => x.norm p (connectionField x.C)) ≲ fun x => ENNReal.ofReal x.η :=
+  low_row fun x => x.connection_le hp
+
+theorem A₀_low {p : ℝ≥0∞} (hp : p ∈ [(4:ℝ≥0∞),6]) :
+    (fun x : SpatialLeaf Λ m => x.norm p x.A₀) ≲ fun x => ENNReal.ofReal x.η :=
+  low_row fun x => x.A₀_le hp
+
 theorem a_low {p : ℝ≥0∞} (hp : p ∈ [(3:ℝ≥0∞),6]) :
     (fun x : SpatialLeaf Λ m => x.norm p x.a) ≲ fun x => ENNReal.ofReal x.η :=
-  low_row fun x => (x.norm_meet hp).trans ((le_add_right le_add_self).trans
-    (x.datum.leaf.connection x.time))
+  low_row fun x => x.a_le hp
 
 theorem a_top : (fun x : SpatialLeaf Λ m => x.norm ⊤ x.a) ≲ fun x => ENNReal.ofReal x.η :=
   low_row fun x => x.datum.leaf.acceleration x.time
 
 theorem k_low {p : ℝ≥0∞} (hp : p ∈ [(3:ℝ≥0∞),6]) :
     (fun x : SpatialLeaf Λ m => x.norm p x.k) ≲ fun x => ENNReal.ofReal x.η :=
-  low_row fun x => (x.norm_meet hp).trans (le_add_self.trans (x.datum.leaf.connection x.time))
+  low_row fun x => x.k_le hp
 
 theorem dB_low {p : ℝ≥0∞} (hp : p ∈ [(2:ℝ≥0∞),6]) :
     (fun x : SpatialLeaf Λ m => x.jets p 1 x.B') ≲ fun x => ENNReal.ofReal x.η :=
-  low_row fun x => (x.jets_one p x.B').trans_le ((x.norm_meet hp).trans
-    ((le_add_right le_add_self).trans (x.datum.leaf.energy x.time)))
+  low_row fun x => x.dB_le hp
 
 theorem TB_low : (fun x : SpatialLeaf Λ m => x.norm 6 x.TB) ≲ fun x => ENNReal.ofReal x.η :=
-  low_row fun x => le_add_self.trans (x.datum.leaf.energy x.time)
+  low_row fun x => x.TB_le
 
 /-- The gradient of `E₀` is quadratic in the size. -/
 theorem E₀_low (x : SpatialLeaf Λ m) {p : ℝ≥0∞} (hp : p ∈ [(2:ℝ≥0∞),3]) :
@@ -143,11 +178,7 @@ theorem A₀_base {j : ℕ} (hj : j < m) {p : ℝ≥0∞} (hp : p ∈ [(2:ℝ≥
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hp
     rcases hp with rfl | rfl <;> norm_num
   rcases Nat.eq_zero_or_pos j with rfl | h₀
-  · refine .of_real Λ.low fun x => (x.jets_one p x.A₀).trans_le ?_
-    refine ((x.h.slice_le_top x.chart x.K x.datum.long x.smooth_A₀.grad.continuous hp₁ hp
-      x.s).trans x.datum.temporal).trans ?_
-    rw [ENNReal.ofReal_mul (zero_le_one.trans Λ.one_le_low)]
-    exact mul_le_mul_right (x.eta_le_Q 0) _
+  · exact (low_row fun x => x.gradient_le hp).trans (eta_row 0)
   · refine .of_real (Λ.step j) fun x => ((x.h.slice_le_top x.chart x.K x.datum.long
       (x.smooth_A₀.jet (j + 1)).continuous hp₁ hp x.s).trans
         (le_add_self.trans (x.datum.lower j h₀ hj))).trans_eq ?_

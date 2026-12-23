@@ -747,3 +747,13 @@ still missing for the traces of the limit.
 [The source arrays](../Curvature/ProductSlab/Sources/Arrays.lean) and [the reference data](../Curvature/ProductSlab/Sources/Reference.lean) of a product slab use
 the lists of the connection equations. [The spectral impulses](../Curvature/ProductSlab/Impulse/SpectralImpulses.lean) have
 extended norms, and [the corrected wave](../Curvature/ProductSlab/Impulse/Correction.lean) is characterised by existence and uniqueness.
+
+## Optical faces and signed prefixes
+
+[One optical face](../Curvature/FIO/Face/Basic.lean) is a chart over a buffer slab at a fixed angle. A single phase is the constant family.
+[Its null slab](../Curvature/FIO/Face/NullSlab.lean) has the product density of the chart, and
+[the mixed products](../Curvature/FIO/Face/Mixed.lean) hold for functions with values in `[0,∞]`.
+[The signed prefix](../Curvature/Aggregation/SignedPrefix/Basic.lean) keeps the cap unsigned and stores the sign in the phase.
+Its charts are smooth in the angle, stated through vectors in the plane orthogonal to ω.
+[The canonical fields](../Curvature/Optical/HessianProjection/Setting.lean) of Part 14 are defined on a normal product and agree with the
+null setting. [The transported faces](../Curvature/Optical/Alignment/Face.lean) treat S = 0 as a separate record of the first jet.

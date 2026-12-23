@@ -111,18 +111,22 @@ theorem nablaL_zeta_value {v : Space} (hv : ‖v‖ ≤ 1) :
   rw [abs_neg]
   exact h₁
 
-theorem nablaP_chi_value {v y z : Space} (hv : ‖v‖ ≤ 1) (hy : ‖y‖ ≤ 1) (hz : ‖z‖ ≤ 1) :
-    |nablaP (T.phase σ) θ (fun q => T.chi σ q θ) (t,x) (Fin.cons (0,v) ![(0,y),(0,z)])| ≤
-      6*N^5*(1+A)*a := by
+/-- The entries of the section derivative of `χ`. -/
+theorem nablaP_chi_value (I : Fin 3 → Fin 3) :
+    |entry axis (nablaP (T.phase σ) θ (fun q => T.chi σ q θ) (t,x)) I| ≤ 6*N^5*(1+A)*a := by
   have hc := h.c_nonneg
   have hN : 0 ≤ N := zero_le_one.trans h.one_le
-  have hv' := h.screen_value hv
-  have hy' := h.screen_value hy
-  have hz' := h.screen_value hz
-  rw [nablaP_apply,phase_proj T σ θ ht x v,DP_chi T σ θ ht x]
-  set v' := screen (coefficients T σ θ t x) v
-  set y' := screen (coefficients T σ θ t x) y
-  set z' := screen (coefficients T σ θ t x) z
+  let v (i : Fin 3) : Space := (axis i).2
+  have hv' := h.screen_value (v := v (I 0)) (axis_norm _)
+  have hy' := h.screen_value (v := v (I 1)) (axis_norm _)
+  have hz' := h.screen_value (v := v (I 2)) (axis_norm _)
+  have e₀ : axis (I 0) = (0,v (I 0)) := rfl
+  have e₁ : axis ∘ Fin.tail I = (![(0,v (I 1)),(0,v (I 2))] : Fin 2 → ℝ × Space) :=
+    funext fun i => by fin_cases i <;> rfl
+  rw [entry_cons,nablaP_apply,e₀,e₁,phase_proj T σ θ ht x,DP_chi T σ θ ht x]
+  set v' := screen (coefficients T σ θ t x) (v (I 0))
+  set y' := screen (coefficients T σ θ t x) (v (I 1))
+  set z' := screen (coefficients T σ θ t x) (v (I 2))
   have hΓ {u : Space} (hu : ‖u‖ ≤ N) : ‖connection (state T σ θ t x) v' u‖ ≤ N^3*a :=
     ((connection (state T σ θ t x)).le_opNorm₂ v' u).trans (by
       calc
@@ -159,16 +163,20 @@ theorem nablaP_chi_value {v y z : Space} (hv : ‖v‖ ≤ 1) (hy : ‖y‖ ≤ 
   refine (abs_sub _ _).trans ((add_le_add ((abs_sub _ _).trans (add_le_add h₁ h₂)) h₃).trans_eq ?_)
   ring
 
-theorem nablaP_zeta_value {v y : Space} (hv : ‖v‖ ≤ 1) (hy : ‖y‖ ≤ 1) :
-    |nablaP (T.phase σ) θ (fun q => T.zeta σ q θ) (t,x) (Fin.cons (0,v) ![(0,y)])| ≤
-      6*N^5*(1+A)*a := by
+/-- The entries of the section derivative of `ζ`. -/
+theorem nablaP_zeta_value (I : Fin 2 → Fin 3) :
+    |entry axis (nablaP (T.phase σ) θ (fun q => T.zeta σ q θ) (t,x)) I| ≤ 6*N^5*(1+A)*a := by
   have hc := h.c_nonneg
   have hN : 0 ≤ N := zero_le_one.trans h.one_le
-  have hv' := h.screen_value hv
-  have hy' := h.screen_value hy
-  rw [nablaP_apply,phase_proj T σ θ ht x v,DP_zeta T σ θ ht x]
-  set v' := screen (coefficients T σ θ t x) v
-  set y' := screen (coefficients T σ θ t x) y
+  let v (i : Fin 3) : Space := (axis i).2
+  have hv' := h.screen_value (v := v (I 0)) (axis_norm _)
+  have hy' := h.screen_value (v := v (I 1)) (axis_norm _)
+  have e₀ : axis (I 0) = (0,v (I 0)) := rfl
+  have e₁ : axis ∘ Fin.tail I = (![(0,v (I 1))] : Fin 1 → ℝ × Space) :=
+    funext fun i => by rw [Subsingleton.elim i 0]; rfl
+  rw [entry_cons,nablaP_apply,e₀,e₁,phase_proj T σ θ ht x,DP_zeta T σ θ ht x]
+  set v' := screen (coefficients T σ θ t x) (v (I 0))
+  set y' := screen (coefficients T σ θ t x) (v (I 1))
   have h₁ : |fderiv ℝ (fun y => zeta (state T σ θ t y)) x v' y'| ≤ N^3*a := by
     refine ((fderiv ℝ (fun y => zeta (state T σ θ t y)) x).le_opNorm₂ v' y').trans ?_
     calc

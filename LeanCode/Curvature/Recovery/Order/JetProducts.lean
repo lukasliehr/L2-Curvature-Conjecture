@@ -1,3 +1,4 @@
+import Curvature.Recovery.Order.ProductLists
 import Curvature.Recovery.CapSetting
 import Curvature.Recovery.CurvatureEvolution
 import Curvature.Recovery.ReducedArrays
@@ -88,10 +89,6 @@ theorem words_linear_le {β : Type*} [Fintype β] (W : β → List (Fin 4))
 
 /-! ### Products -/
 
-omit [Fintype κ] [Fintype κ'] in
-/-- The array of all products of the entries of two arrays. -/
-def tensorField (U : M → κ → ℝ) (V : M → κ' → ℝ) (p : M) (a : κ × κ') : ℝ := U p a.1 * V p a.2
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [Fintype κ] [Fintype κ'] in
 theorem SmoothArray.tensor (hU : SmoothArray I U) (hV : SmoothArray I V) :
     SmoothArray I (tensorField U V) := fun a => (hU a.1).mul (hV a.2)
@@ -156,10 +153,6 @@ theorem jet_tensor (hU : SmoothArray I U) (hV : SmoothArray I V) (r : ℕ) (p : 
 
 /-! ### Joined arrays -/
 
-omit [Fintype κ] [Fintype κ'] in
-/-- Two arrays as one array. -/
-def joined (U : M → κ → ℝ) (V : M → κ' → ℝ) (p : M) : κ ⊕ κ' → ℝ := Sum.elim (U p) (V p)
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [Fintype κ] [Fintype κ'] in
 theorem SmoothArray.joined (hU : SmoothArray I U) (hV : SmoothArray I V) :
     SmoothArray I (joined U V) := by
@@ -177,5 +170,26 @@ theorem words_joined {β : Type*} [Fintype β] (W : β → List (Fin 4)) (U : M 
   have h₂ := arrayNorm_nonneg (words C W V p)
   have h₃ := arrayNorm_nonneg (words C W (joined U V) p)
   refine ⟨?_,?_,?_⟩ <;> nlinarith [mul_nonneg h₁ h₂]
+
+/-! ### Lengths -/
+
+omit [TopologicalSpace M] in
+theorem tensor_length (U : M → κ → ℝ) (V : M → κ' → ℝ) (p : M) :
+    arrayNorm (tensorField U V p) = arrayNorm (U p) * arrayNorm (V p) := by
+  refine (sq_eq_sq₀ (arrayNorm_nonneg _)
+    (mul_nonneg (arrayNorm_nonneg _) (arrayNorm_nonneg _))).mp ?_
+  rw [mul_pow,arrayNorm_sq,arrayNorm_sq,arrayNorm_sq,Fintype.sum_prod_type,Finset.sum_mul_sum]
+  exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => mul_pow _ _ _
+
+omit [TopologicalSpace M] in
+theorem joined_length (U : M → κ → ℝ) (V : M → κ' → ℝ) (p : M) :
+    arrayNorm (joined U V p) ≤ arrayNorm (U p) + arrayNorm (V p) := by
+  have h : arrayNorm (joined U V p) ^ 2 = arrayNorm (U p) ^ 2 + arrayNorm (V p) ^ 2 := by
+    rw [arrayNorm_sq,arrayNorm_sq,arrayNorm_sq,Fintype.sum_sum_type]
+    rfl
+  have h₁ := arrayNorm_nonneg (U p)
+  have h₂ := arrayNorm_nonneg (V p)
+  have h₃ := arrayNorm_nonneg (joined U V p)
+  nlinarith [mul_nonneg h₁ h₂]
 
 end Curvature.Recovery

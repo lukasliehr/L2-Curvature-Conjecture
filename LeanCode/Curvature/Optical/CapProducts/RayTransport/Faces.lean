@@ -37,8 +37,9 @@ include hp
 
 /-- The logarithmic differential of a positive smooth function on the slab. -/
 theorem diff_log {f : ℝ × Space → ℝ}
-    (hf : SmoothFunction (Time.Domain.closedInterval B.pos) Space f) (h0 : f p ≠ 0) (X : ℝ × Space) : diff (Time.Domain.closedInterval B.pos)
-      (fun q => Real.log (f q)) p X = (f p)⁻¹ * diff (Time.Domain.closedInterval B.pos) f p X := by
+    (hf : SmoothFunction (Time.Domain.closedInterval B.pos) Space f) (h0 : f p ≠ 0)
+    (X : ℝ × Space) : diff (Time.Domain.closedInterval B.pos) (fun q => Real.log (f q)) p X =
+      (f p)⁻¹ * diff (Time.Domain.closedInterval B.pos) f p X := by
   have h1 := differentiable_preferred (p := p) hf hp
   have h2 : Slab.coord (preferred (E := Space) p) f (coords (preferred (E := Space) p) p) = f p :=
     coord_apply (preferred_source p) f

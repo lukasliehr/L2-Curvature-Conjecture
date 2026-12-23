@@ -8,9 +8,9 @@ import Curvature.Optical.InitialCap.Expansion.Operators
 For Lemma `st:fd152-3:screen-jets`. At one point of a slice let `q = (g,n,p)` and collect the small
 variables `ξ = (D_x(g,n,p),k)`. The null lapse, the normal and the projection are smooth functions
 of `q` on the open set where `g` is invertible, `n ≠ 0` and `p(g⁻¹p) > 0`. The fields `χ`, `ζ`,
-`κ̄`, `d`, `ν` and `τ` are smooth functions of `(q,ξ)` which vanish for `ξ = 0`. A smooth function of this
-kind and its derivative obey `|Φ(q,ξ)| ≤ C|ξ|` and `|DΦ(q,ξ)| ≤ C` for `q` in a compact set and
-bounded `ξ`, by the mean value inequality. The set `Λ⁻¹I ≤ g ≤ ΛI`, `1/2 ≤ n ≤ 1`,
+`κ̄`, `d`, `ν` and `τ` are smooth functions of `(q,ξ)` which vanish for `ξ = 0`. A smooth function
+of this kind and its derivative obey `|Φ(q,ξ)| ≤ C|ξ|` and `|DΦ(q,ξ)| ≤ C` for `q` in a compact set
+and bounded `ξ`, by the mean value inequality. The set `Λ⁻¹I ≤ g ≤ ΛI`, `1/2 ≤ n ≤ 1`,
 `1/2 ≤ |p| ≤ 3/2` is compact.
 -/
 

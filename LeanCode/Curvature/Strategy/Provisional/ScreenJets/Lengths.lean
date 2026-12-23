@@ -133,6 +133,11 @@ variable {E κ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (e : κ → �
 theorem entry_eq (F : (ℝ × E) [×r]→L[ℝ] ℝ) (I : Fin r → κ) {m : Fin r → ℝ × E} (h : e ∘ I = m) :
     entry e F I = F m := h ▸ rfl
 
+/-- The first slot of an entry split off. -/
+theorem entry_cons (F : (ℝ × E) [×(r+1)]→L[ℝ] ℝ) (I : Fin (r+1) → κ) :
+    entry e F I = F (Fin.cons (e (I 0)) (e ∘ Fin.tail I)) :=
+  congrArg F (Fin.cons_self_tail (e ∘ I)).symm
+
 theorem entry_two (F : Chart.Form (ℝ × E)) (I : Fin 2 → κ) :
     entry e (two F) I = F (e (I 0)) (e (I 1)) := rfl
 
@@ -142,6 +147,10 @@ theorem entry_scalar (c : ℝ) (I : Fin 0 → κ) :
     entry e (Dispersive.Rays.scalar (ℝ × E) c) I = c := rfl
 
 end Entries
+
+theorem axis_norm (i : Fin 3) : ‖(axis i).2‖ ≤ 1 := by
+  change ‖(EuclideanSpace.single i 1 : Space)‖ ≤ 1
+  simp
 
 /-! ### The screen lengths of a transported datum -/
 

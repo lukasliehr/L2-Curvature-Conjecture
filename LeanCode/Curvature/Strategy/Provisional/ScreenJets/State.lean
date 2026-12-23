@@ -8,9 +8,9 @@ import Curvature.Strategy.Provisional.ScreenJets.Model
 # The coefficients of a transported datum on a slice
 
 For Lemma `st:fd152-3:screen-jets`. At a fixed time, sign and angle the coefficients `(g,n,p)`,
-their spatial differential and `k` are smooth functions on the slice. At every point they are bounded by
-the Cartesian arrays: `|D_x(g,n,p)| + |k|` and the differential of these variables are at most a
-numerical multiple of `Σ_{l=1}^2|D_x^l(g,n,p)| + Σ_{l=0}^1|D_x^lk|`.
+their spatial differential and `k` are smooth functions on the slice. At every point they are
+bounded by the Cartesian arrays: `|D_x(g,n,p)| + |k|` and the differential of these variables are at
+most a numerical multiple of `Σ_{l=1}^2|D_x^l(g,n,p)| + Σ_{l=0}^1|D_x^lk|`.
 -/
 
 open Filter Set

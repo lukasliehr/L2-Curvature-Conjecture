@@ -266,3 +266,11 @@ is no bound on time derivatives.
 
 [The localized fields](../Curvature/Optical/MassiveShear/LocalizedFields.lean) are the split fields of the full family on the
 slab of the buffer. The buffer has the same phase and size, so its estimates apply without a transfer.
+
+## The split on every cut
+
+The representative of [the differentiated split](../Curvature/Optical/MassiveShear/Differentiation/Statement.lean) is smooth, and all later
+estimates use it on every cut, not for almost every time. [The endpoint bound](../Curvature/Optical/MassiveShear/Endpoint.lean) gives
+the supremum of U. [The normal derivative](../Curvature/Optical/MassiveShear/Transverse.lean) is tested with the resolvent, and the
+supremum of U replaces the plane product estimate in the curvature term. The real field Z = iV
+carries the component V. [The angular equations](../Curvature/Optical/MassiveShear/Residual/Statement.lean) are real tensor identities.

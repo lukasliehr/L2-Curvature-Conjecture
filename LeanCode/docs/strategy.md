@@ -204,3 +204,9 @@ before the inputs. [The ordinary bounds](../Curvature/Strategy/Provisional/Ordin
 [The sharp bounds](../Curvature/Strategy/Provisional/Ordinary/SharpBounds.lean) use a planar setting on every full graph face. Its time
 derivative is fixed by `γ(D_tZ_i,Z_j) = nχ(Z_i,Z_j)` on the coordinate fields. The identity on all screen fields is
 to be proved with entry 1,887.
+
+[The qualitative tails](../Curvature/Strategy/Provisional/Tails.lean) have one constant for each datum, uniform in time, sign, angle and
+level. [The angular charts](../Curvature/Strategy/Provisional/AngularCharts.lean) come from the closed interval theorem for normalized
+phases, so no continuation is needed. [The face records](../Curvature/Strategy/FaceRecords/Basic.lean) collect all constants of one prefix
+in a structure that is fixed before the input. [The traces of a record](../Curvature/Strategy/FaceRecords/Traces.lean) follow by comparing its
+face data with [the signed faces](../Curvature/Optical/SignedFaces/OpticalTraces.lean) of the uniform product.

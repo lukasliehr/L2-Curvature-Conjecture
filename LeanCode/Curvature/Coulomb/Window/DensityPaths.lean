@@ -118,7 +118,8 @@ theorem density_norm_top (hl₀ : 0 < l) (hl : ∀ x, l ≤ ρ x) (V : Sobolev.D
     eLpNorm V ⊤ (densityMeasure ρ) = eLpNorm V ⊤ volume := by
   have he := densityMeasure_ae hl₀ hl
   simp only [eLpNorm_exponent_top]
-  refine le_antisymm (eLpNormEssSup_mono_measure V (Measure.ae_le_iff_absolutelyContinuous.mp he.le))
+  refine le_antisymm
+    (eLpNormEssSup_mono_measure V (Measure.ae_le_iff_absolutelyContinuous.mp he.le))
     (eLpNormEssSup_mono_measure V (Measure.ae_le_iff_absolutelyContinuous.mp he.ge))
 
 variable [MeasurableSpace E] {I : Set ℝ} {V : ℝ → Sobolev.Domain 3 → E}

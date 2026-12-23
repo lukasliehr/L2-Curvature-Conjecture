@@ -545,3 +545,65 @@ $(u,\partial_tu,D_xu)$. Its bounds only use the lapse and comparison bounds.
 global on $\mathbb R^4$. [Cone fields](../Curvature/Wave/Normal/ConeFields.lean)
 assign a class to each time slice of a relative cone and represent a
 distribution through the time integral of the slice pairings.
+
+## Common charts and the massless energy
+
+[The massless energy](../Curvature/ProductSlab/MasslessEnergy.lean) holds for real and
+complex tests on a window. All sizes are sums of real and imaginary
+parts in `ℝ≥0∞`, so finiteness is a conclusion. The bracket of the wave
+operator with a frame vector is a sum of terms in divergence form and of
+products with the connection. They are estimated by the face bound and by
+the screen part of the Hessian. The equation for the acceleration removes
+the second time derivative from the estimate.
+
+[`CommonChart`](../Curvature/ProductSlab/Completed/Chart.lean) collects the hypotheses
+with one constant for the chart and the coefficients. The balance is assumed on each
+strip between two times of a face, which is stronger than the balance on
+the window. The restriction to a smaller window keeps all constants.
+
+## Half-order norms on a cap section
+
+[The bundles](../Curvature/Optical/FixedFace/Cap/Bundle.lean) over the initial section
+of a fixed face are described by smooth orthonormal frames of a trivial
+bundle and the components of a section. This gives the norms of order one
+half for the second form, the cylinder form and the screen fields, with
+constants independent of the frame. Multiplication by the coframe is bounded by
+[one multiplier estimate](../Curvature/Optical/FixedFace/Cap/Multiplier.lean) for
+the components.
+
+[The first energy of the second form](../Curvature/Optical/FixedFace/Cap/Energy.lean)
+has one constant for both bulk measures. The incoming derivatives of the
+screen part use the generator equation on the closed slab. They need no
+limit at the caps.
+
+## Ordinary energy and broad inputs
+
+[`Charts.ordinaryEnergy`](../Curvature/Optical/FixedFace/Ordinary/Energy.lean) contains
+the fourteen terms of the estimate for one face and one bulk measure. The
+prefix of a face has the same fields, so one theorem covers all shorter
+times. The curvature sizes do not depend on the orthonormal screen frame.
+[`BroadInputs`](../Curvature/Optical/FixedFace/Broad/Inputs.lean) imposes the ordinary
+bounds on every face of both phases in every round orthonormal
+identification. Its essential suprema agree with suprema because the
+norms along the rays are continuous.
+
+## Prepared buffers and angular caps
+
+[`PreparedBuffer`](../Curvature/Optical/Buffer/Prepared.lean) contains the five groups of
+fields of the preparation. The affine identity of the seed outside a ball and
+the exterior record are theorems. [`AngularCap`](../Curvature/Optical/Buffer/AngularCap.lean)
+adds the cutoffs and the family of powers for the angular estimates.
+[The symbol estimates](../Curvature/Optical/Buffer/SymbolEstimates.lean) are a structure
+with constants common to all centres, radii, times and levels.
+[Target caps](../Curvature/Optical/Buffer/TargetCap.lean) use the coordinates of one
+fixed direction for the faces of all angles in the cap.
+
+## The initial optical cap
+
+[`InitialCap.Slice`](../Curvature/Optical/InitialCap/Fields.lean) consists of the physical
+and the auxiliary pair, the seed and the lapse. The optical fields are
+functions of the direction and the point on the open set where the seed has
+nonzero gradient. A `Section` parametrizes a level by a plane.
+At size zero [every field is explicit](../Curvature/Optical/InitialCap/Affine.lean).
+[The norm comparison](../Curvature/Optical/InitialCap/Norms.lean) between intrinsic and
+Fourier norms allows infinite values.

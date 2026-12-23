@@ -157,7 +157,8 @@ theorem signed_gradU : C.signed.gradU q = grad B C.U (slabPoint q) := by
   have h := (B.product.ambient.riemannian q.1 q.1.property).toSmoothMetric.gradient_pairing
     (fun x => C.U (q.1,x)) q.2 Y
   refine h.trans ?_
-  rw [grad,(metric_invertible (B := B) (slabPoint_mem q)).self_apply_inverse,mvfderiv,mfderiv_eq_fderiv]
+  rw [grad,(metric_invertible (B := B) (slabPoint_mem q)).self_apply_inverse,mvfderiv,
+    mfderiv_eq_fderiv]
   rfl
 
 theorem signed_V : C.signed.V q = (0,V B C.U (slabPoint q)) := by

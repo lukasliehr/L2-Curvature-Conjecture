@@ -370,3 +370,13 @@ normal need not be the coordinate direction.
 [The normal product of a maximal slab](../Curvature/Geometry/MaximalSlab/NormalProduct.lean)
 is based at any leaf. Maximality is equivalent on the leaf and in the
 labels, so the flow maps preserve the leaf volumes.
+
+## Localization and half-spaces
+
+[Finite localization](../Curvature/Measure/Coarea/Localization.lean) gives a partition of
+unity near a compact set with supports in charts, also with boundary, and
+an increasing sequence of tests for the indicator of an open set.
+[The coordinate flux](../Curvature/Measure/Coarea/HalfSpaceFlux.lean) treats the full
+line and both half-lines together through `HalfLine`. The normal component is
+integrated by the fundamental theorem of calculus, the others by translation
+invariance. Compact support is only needed on the half-space.

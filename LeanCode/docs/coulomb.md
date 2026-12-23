@@ -58,3 +58,22 @@ one of `SlabMetric`, hence the same as for the framed products of the
 small slab. A window on a singleton consists of the slice alone. A buffer
 on a singleton is one leaf of a normal product on a longer interval, because
 its lapse, second form and $D\mathbf R$ must be defined.
+
+## Fermi frames and the restart
+
+A frame with `D_T e_i = a_i T` has no rotational connection in the normal
+direction. [The transport equation](../Curvature/Coulomb/Window/TransportChart.lean)
+gives the time derivative of the leaf connection by the curvature and the
+acceleration, in any chart with normal time direction.
+[The Fermi frame](../Curvature/Coulomb/Data/FermiFrame.lean) of a buffer solves a
+matrix equation in the spaces of bounded functions. Its derivative is a
+path in the Sobolev spaces, since the coefficient has this property.
+
+Norms with a moving metric become norms in a fixed `L²` space through the
+components in a Fermi frame. [The estimate](../Curvature/Coulomb/Data/FixedEnergy.lean)
+then differentiates a path in a fixed Hilbert space.
+[The connection bounds](../Curvature/Coulomb/Data/ConnectionBounds.lean) are derived from
+paths of the metric and the frame, without a separate compactness argument.
+[The Bochner bound](../Curvature/Coulomb/Restart/Bochner.lean) holds on every
+Riemannian 3-manifold with the Sobolev and curvature hypotheses, first for
+tests and then on the completion.

@@ -71,7 +71,8 @@ theorem jointSmooth_iff [CompleteSpace F] (hab : a ≤ b) :
     exact hp α
   · intro h
     have hc := h.smooth
-    have hs : Ioo a b ×ˢ (univ : Set X) ⊆ Icc a b ×ˢ univ := prod_mono Ioo_subset_Icc_self Subset.rfl
+    have hs : Ioo a b ×ˢ (univ : Set X) ⊆ Icc a b ×ˢ univ :=
+      prod_mono Ioo_subset_Icc_self Subset.rfl
     have ho : IsOpen (Ioo a b ×ˢ (univ : Set X)) := isOpen_Ioo.prod isOpen_univ
     have hu : UniqueDiffOn ℝ (Icc a b ×ˢ (univ : Set X)) :=
       (uniqueDiffOn_Icc hab).prod uniqueDiffOn_univ

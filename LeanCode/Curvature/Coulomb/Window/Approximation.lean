@@ -337,7 +337,8 @@ theorem approximation_function (hs : IsSlice hg) {q : ℝ≥0∞} (hq : Admissib
   have hf' : eLpNorm (length hg (function v)) q (volumeMeasure hg) < ⊤ := (hn v).trans_lt hf
   have he := differential_eq hg.toSmoothMetric hv
   obtain ⟨χ,h⟩ := exists_cutoffs hs hq hF hf'
-  let φ : ℕ → Tests M V := fun n => ⟨fun x => χ n x • v x,(h.test n).1.smul hv,(h.test n).2.smul_right⟩
+  let φ : ℕ → Tests M V :=
+    fun n => ⟨fun x => χ n x • v x,(h.test n).1.smul hv,(h.test n).2.smul_right⟩
   refine ⟨φ,(h.approximates hq hF hf' (by rwa [he])).congr fun n => ?_⟩
   rw [show (fun p => χ n p • function v p) = function (φ n).val from rfl,
     differential_eq hg.toSmoothMetric (φ n).property.1,he,← hn]

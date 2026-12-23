@@ -261,7 +261,8 @@ theorem acceleration_source (ha : SmoothOn a univ) (hk : Smooth k) (p : M) :
     length hg (cov hg.toSmoothMetric (accelerationSource g E a k)) p ≤
       2 * derivativeLength hg a p * length hg k p +
         2 * vectorLength g a p * length hg (cov hg.toSmoothMetric k) p +
-          4 * vectorLength g a p * length hg k p * length hg (rotational hg.toSmoothMetric E) p := by
+          4 * vectorLength g a p * length hg k p *
+            length hg (rotational hg.toSmoothMetric E) p := by
   have hb := h.ortho p
   have hE (j : Fin 3) : h.basis p j = E j p := h.basis_apply p j
   let D := fun (Y : TangentField X M) (v : TangentSpace I p) =>

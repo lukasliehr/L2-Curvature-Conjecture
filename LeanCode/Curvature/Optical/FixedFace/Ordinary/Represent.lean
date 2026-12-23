@@ -100,7 +100,8 @@ theorem derivative_represents {ι : Type*} [Fintype ι] [DecidableEq ι]
     C.Represents (C.signed.screen.derivative b Z F) fun p => C.nablaP R p (Z' p) := fun q w => by
   have hp := slabPoint_mem q
   -- the projections of constant slice vectors as test fields
-  let Y : Fin r → ChartPoint → ChartSpace := fun i y => orth (B.g y) (V B C.U y) (w i : ChartPoint).2
+  let Y : Fin r → ChartPoint → ChartSpace := fun i y =>
+    orth (B.g y) (V B C.U y) (w i : ChartPoint).2
   have hY (i) : ContDiffOn ℝ ∞ (Y i) (Lapse.slab S) := C.orth_smooth.clm_apply contDiffOn_const
   let Y' : Fin r → TangentField (ℝ × ChartSpace) (Interior B) := fun i =>
     openField fun y => (0,Y i y)

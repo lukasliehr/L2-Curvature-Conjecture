@@ -58,8 +58,8 @@ theorem norm_ordered_two (F : X → V) (x : X) : ‖ordered 2 F x‖ =
 theorem ordered_continuous {F : X → V} (hF : ContDiff ℝ ∞ F) (j : ℕ) :
     Continuous (ordered j F) := by
   refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun J => ?_)
-  exact (ContinuousMultilinearMap.apply ℝ (fun _ : Fin j => X) V fun a => axis (J a)).continuous.comp
-    (hF.continuous_iteratedFDeriv (mod_cast le_top))
+  exact (ContinuousMultilinearMap.apply ℝ (fun _ : Fin j => X) V
+    fun a => axis (J a)).continuous.comp (hF.continuous_iteratedFDeriv (mod_cast le_top))
 
 /-- The classical arrays are the weak ones. -/
 theorem hasOrdered {F : X → V} (hF : ContDiff ℝ ∞ F) (j : ℕ) :

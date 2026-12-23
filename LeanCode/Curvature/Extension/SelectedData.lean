@@ -22,7 +22,8 @@ set_option synthInstance.maxHeartbeats 150000
 set_option maxHeartbeats 600000
 
 /-- One set of choices realizing both the low selection theorem and
-the single all-orders extension theorem. -/
+the single all-orders extension theorem. The seed lies strictly inside
+the ball of the selection for data strictly below the threshold. -/
 structure Setup (c : Choices) where
   K : ℝ
   M : ℕ → ℝ
@@ -36,6 +37,8 @@ structure Setup (c : Choices) where
   CP_pos : 0 < CP
   low : ∀ d : Data, d.δ ≤ ENNReal.ofReal (smallness ε CP (threshold τ K M)) →
     Properties c d s (threshold τ K M) (lowConstant K CP M) supConstant
+  seed : ∀ d : Data, d.δ < ENNReal.ofReal (smallness ε CP (threshold τ K M)) →
+    ‖d.seedClass c‖ < threshold τ K M
   σ : ℝ
   Ctame : ℕ → ℝ
   Cann : ℕ → ℝ
@@ -53,8 +56,14 @@ theorem setup_exists (c : Choices) : Nonempty (Setup c) := by
   obtain ⟨s,b⟩ := branch_exists h
   obtain ⟨ε,CP,L,he,he',hp,_,hf⟩ := free c
   obtain ⟨σ,Ct,Ca,hσ,hσ',ht,ha,_,_,hc⟩ := extension h b he he' hp hf
-  exact ⟨⟨K,M,s,ε,CP,h,b,he,he',hp,(low_properties h b he hp hf).2.2.2,
+  have ht₀ := h.sizes.threshold_pos
+  refine ⟨⟨K,M,s,ε,CP,h,b,he,he',hp,(low_properties h b he hp hf).2.2.2,fun d hd => ?_,
     σ,Ct,Ca,⟨hσ,hσ'⟩,ht,ha,hc⟩⟩
+  have hr := (ENNReal.toReal_lt_toReal d.δ_finite.ne ENNReal.ofReal_ne_top).mpr hd
+  rw [ENNReal.toReal_ofReal (smallness_pos he hp ht₀).le] at hr
+  refine (seed_small he hp ht₀ hf hd.le).2.1.trans_lt ?_
+  rw [mul_comm]
+  exact (lt_div_iff₀ hp).mp (hr.trans_le (min_le_right _ _))
 
 namespace Setup
 

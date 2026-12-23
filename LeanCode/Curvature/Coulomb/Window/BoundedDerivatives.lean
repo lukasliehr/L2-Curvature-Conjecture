@@ -180,8 +180,9 @@ theorem bounded_derivatives_iff [CompleteSpace V] (hab : a < b)
       change ((if ht : t ∈ Icc a b then _ else _ : Cb r V) : Buffer.Tuple r (X →ᵇ V)) = _
       rw [dif_pos ht]
     haveI : CompleteSpace (Cb r V) := Cb.complete
-    refine ⟨F,lift_path (Cb r V).subtypeₗᵢ hab.le ((path_iff hab).mpr ⟨u,⟨fun t ht => (hF t ht).symm,
-      fun q _ t ht => (hu q t ht).continuousWithinAt,fun q _ t ht => hu q t ht⟩⟩),fun t ht => ?_⟩
+    refine ⟨F,lift_path (Cb r V).subtypeₗᵢ hab.le ((path_iff hab).mpr ⟨u,
+      ⟨fun t ht => (hF t ht).symm,fun q _ t ht => (hu q t ht).continuousWithinAt,
+        fun q _ t ht => hu q t ht⟩⟩),fun t ht => ?_⟩
     funext x
     change (F t : Buffer.Tuple r (X →ᵇ V)) (Buffer.zero r) x = _
     rw [hF t ht]

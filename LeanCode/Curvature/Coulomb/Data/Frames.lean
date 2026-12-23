@@ -4,10 +4,11 @@ import Curvature.DivCurl.Notation.Components
 /-!
 # Orthonormal frames, one-forms and the rotational connection
 
-Common notation for the Coulomb frame. The rotational connection of a smooth orthonormal
-frame is the external one-form `Γ_{ab}(Y) = g(∇_Y E_b,E_a)` with values in the matrices. The
-covariant derivative of a field is computed on the frame by the product rule. The length of
-a vector field and of its derivative are the lengths of the metric one-form.
+Common notation for the Coulomb frame, first used in `st:fd042-1:acceleration-source`. The
+rotational connection of a smooth orthonormal frame is the external one-form
+`Γ_{ab}(Y) = g(∇_Y E_b,E_a)` with values in the matrices. The covariant derivative of a field is
+computed on the frame by the product rule. The length of a vector field and of its derivative are
+the lengths of the metric one-form.
 -/
 
 open Filter MeasureTheory Set Module Manifold IsManifold Function Bundle

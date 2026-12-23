@@ -119,6 +119,45 @@ leaves of a maximal slab as images of the labels. `label_level` says that
 the label map at a fixed time is a level of the connection setting.
 [The distortion](../Curvature/Strategy/NormalGraph/Distortion.lean) of the metric in
 the labels is the integral of the second form over time, and
-`metric_comparison` gives the bounds for the metric. The derivatives of
-the second form in the labels are those of the leaf up to the difference
-of the connections, which has the same distortion bound.
+`metric_comparison` gives the bounds for the metric. The second form and
+its Levi-Civita derivative in the labels are exact pullbacks of the leaf
+fields. `derivative_le` bounds the derivative by the connection array and
+its square, and `low_norms` gives the `L²` and `L⁶` bounds. The metric
+comparison enters only through the Sobolev factor.
+
+[The graph on a prefix](../Curvature/Strategy/NormalGraph/Prefix.lean) starts
+with an admissible pair below the extension threshold. The structure
+`Setup` of [the extension choices](../Curvature/Extension/SelectedData.lean)
+contains the strict bound for the seed, so the seed lies in the open ball
+of the selection. A [collar cover](../Curvature/Strategy/NormalGraph/Collars.lean)
+only gives the finiteness of the supremum of the metric derivatives. No
+quantitative bound depends on it.
+
+## Signed families and reference slabs
+
+[`SignedFamily`](../Curvature/Strategy/SignedFamily/Basic.lean) is a family of phases
+of either sign over a slab, each with a time of birth. A phase born at
+r is only defined on the closed strip from r to the end. Faces, sections
+and flux norms are those of the restricted strip. They are pushed forward
+to the full slab. If the strip is a single leaf, the bulk measure of the
+face is zero and only the section remains.
+
+[The fixed family](../Curvature/Strategy/SignedFamily/Fixed.lean) consists of the
+two phases of a small slab with births in `{0} ∪ (0,τ)`. `restrict_face`
+identifies the faces of a prefix with the restriction of the face measure,
+so the quantities `𝔉_s` and `𝔈_s` do not depend on whether the prefix or the
+full slab is used.
+
+[`ReferenceSlab`](../Curvature/Strategy/Reference/Setting.lean) adds an initial pair,
+either the joined reference pair or the physical and auxiliary pairs of a
+small cap. [The reference bootstrap](../Curvature/Strategy/Reference/Bootstrap.lean)
+replaces one label by the least constant of the scalar premise and adds the
+source quantity. The latter is the norm of `∂(□B)` for the smooth potential
+`B` and is infinite if there is no such potential.
+
+[The exterior of a reference slab](../Curvature/Strategy/Framed/ReferenceExterior.lean)
+uses the dilated annuli of [the joined data](../Curvature/Extension/Reference/Dilated.lean).
+The square sum over the annuli is stated for all finite partial sums.
+[The lapse path](../Curvature/Geometry/NormalLapse/EnergyPath.lean) is lifted
+from the path of its gradient in `L²`, since the gradient is a closed
+embedding of the energy space.

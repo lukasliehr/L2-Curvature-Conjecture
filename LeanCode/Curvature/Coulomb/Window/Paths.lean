@@ -118,7 +118,8 @@ theorem path_const {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] (y : Y
     exact contDiffOn_const
 
 theorem path_congr {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {y z : ℝ → Y}
-    (hab : a ≤ b) (h : Buffer.Path a b k y) (he : ∀ t ∈ Icc a b, z t = y t) : Buffer.Path a b k z := by
+    (hab : a ≤ b) (h : Buffer.Path a b k y) (he : ∀ t ∈ Icc a b, z t = y t) :
+    Buffer.Path a b k z := by
   rcases hab.eq_or_lt with rfl | hab
   · exact path_singleton _ _ _
   · rw [Buffer.Path,if_neg hab.ne] at h ⊢

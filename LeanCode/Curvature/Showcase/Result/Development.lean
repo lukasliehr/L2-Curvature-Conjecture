@@ -1,8 +1,10 @@
+import Curvature.Showcase.Coordinates.Slice
+import Curvature.Showcase.Ends.Flat
+import Curvature.Showcase.Global.Limits
 import Curvature.Showcase.Leaves.Regular
 import Curvature.Showcase.Leaves.Size
 import Curvature.Showcase.Result.Fields
-import Curvature.Showcase.Result.Inputs
-import Curvature.Introduction.Assembly.RealTime
+import Curvature.Showcase.Spacetime.Vacuum
 
 /-!
 # From a smooth development to a development of the showcase
@@ -23,12 +25,8 @@ universe u v w z
 
 namespace Curvature.Showcase
 
-local notation "𝓘₃" => 𝓘(ℝ, E3)
-
-/-- Fields that represent a smooth development of the datum satisfy all conditions of the showcase.
--/
-theorem exists_development_of (hQ₁ : Result.TraceEq.{u}) (hQ₃ : Result.SpacetimeInputs.{u,v,w,z})
-    {D : InitialData.{u}} {h : D.Good} {T : ℝ} (hT : 0 < T)
+/-- A smooth development of the library over `[0,T]` matches a development of the showcase. -/
+theorem exists_development {D : InitialData.{u}} {h : D.Good} {T : ℝ} (hT : 0 < T)
     (𝒟 : SmoothDevelopment.{u,v,w,z} (D.toMaximal h)) (hJ : 𝒟.J.carrier = Icc 0 T) :
     ∃ E : Development D T, Matches E 𝒟 := by
   have R := Result.represents 𝒟 hT hJ
@@ -45,13 +43,13 @@ theorem exists_development_of (hQ₁ : Result.TraceEq.{u}) (hQ₃ : Result.Space
       (IsManifold.chart_mem_maximalAtlas (M := (D.toMaximal h).M) x)
     positive := fun s hs => R.positive hs
     second_form := fun s hs => R.evolution 𝒟.clock hs
-    vacuum := (hQ₃.vacuum_iff R 𝒟.clock hT).mp 𝒟.dev.vacuum
-    maximal := fun s hs x => (hQ₁ (γ s) (isRiemannian (γ s)) (κ s) x).trans
+    vacuum := (R.vacuum_iff 𝒟.clock hT).mp 𝒟.dev.vacuum
+    maximal := fun s hs x => (trace_eq (γ s) (isRiemannian (γ s)) (κ s) x).trans
       (Result.trace_zero R hs (isRiemannian (γ s)) x)
     initial := ⟨metric_ext (Result.initial_metric R hT),Result.initial_second R hT⟩
     complete := fun s hs => (R.complete_iff ⟨s,hJ.ge hs⟩).mpr (𝒟.dev.complete _)
-    cauchy := (hQ₃.cauchy_iff R hT (𝒟.dev.space.boundary_caps hT hJ)).mp 𝒟.dev.cauchy
+    cauchy := R.limits_of_cauchy 𝒟.dev.cauchy
     lapse := fun s hs => Result.lapse_tendsto R hs
-    flat := (hQ₃.flat_iff R hT).mpr 𝒟.admissible },R⟩
+    flat := (R.flat_iff hT).mpr 𝒟.admissible },R⟩
 
 end Curvature.Showcase

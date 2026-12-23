@@ -1,7 +1,10 @@
 import Curvature.Final.Continuation.MainTheorem
+import Curvature.Preparation.Common.Result
+import Curvature.Showcase.Product.Assembly
 import Curvature.Showcase.Result.Development
 import Curvature.Showcase.Result.Sizes
 import Curvature.Showcase.Result.Uniqueness
+import Curvature.Showcase.Spacetime.Matches
 
 /-!
 # The bounded `L²` curvature theorem of the showcase
@@ -24,23 +27,23 @@ universe u a b
 
 namespace Curvature.Showcase
 
-theorem bounded_curvature_of (hQ₁ : Result.TraceEq.{u}) (hQ₂ : Result.DataInputs.{u})
-    (hQ₃ : Result.SpacetimeInputs.{u,0,0,u}) (hQ₄ : Result.ExistsMatching.{u})
-    (hW : Nonempty Main.Preparation.{u,0,0,u,a,b}) : BoundedCurvature.{u} := by
+/-- The bounded curvature theorem of the showcase, from the existence of the common preparation. -/
+theorem bounded_curvature_from (hW : Nonempty Main.Preparation.{u,0,0,u,a,b}) :
+    BoundedCurvature.{u} := by
   intro M ν hν
   obtain ⟨T,C,A,hT,hC,-,H⟩ :=
     Final.main_theorem_from.{u,u,a,b,0,0,0} hW (le_max_right M 0) hν
   refine ⟨T,C,fun m => A m.toPNat',hT,hC,fun D hD hs h₀ hv => ?_⟩
-  have h := hQ₂.good D
-  have hP := hQ₂.size_eq D h
+  have h := D.good
+  have hP := D.size_eq h
   have hs' (m : ℕ) : (D.toMaximal h).P m < ⊤ := (hP m).symm.trans_lt (hs m)
-  obtain ⟨𝒟,hG,-,h₁,h₂,h₃,-⟩ := H (D.toMaximal h) ((hQ₂.flat_iff D h).mp hD)
+  obtain ⟨𝒟,hG,-,h₁,h₂,h₃,-⟩ := H (D.toMaximal h) ((D.flat_iff h).mp hD)
     ((hP 0).symm.trans_le (h₀.trans (ENNReal.ofReal_le_ofReal (le_max_left M 0))))
-    (hv.trans_eq (Result.initial_radius D h)) hs'
-  obtain ⟨E,R⟩ := exists_development_of hQ₁ hQ₃ hT 𝒟 hG.interval
+    (hv.trans_eq (D.radius_eq h)) hs'
+  obtain ⟨E,R⟩ := exists_development hT 𝒟 hG.interval
   refine ⟨E,fun t ht => ?_,fun m hm t ht => ?_,fun T' hT' E' t ht => ?_⟩
   · let s : 𝒟.J := ⟨t,hG.interval.ge ht⟩
-    rw [Result.curvature_eq hQ₃ R hT s 0,Result.secondForm_eq hQ₃ R s,Result.radius_eq R s]
+    rw [R.curvature_eq hT 0 s,R.secondForm_eq s,R.radius_eq s]
     exact ⟨(le_iSup (fun s => 𝒟.N 0 s + 𝒟.derivativeSize s) s).trans h₁,
       h₂.trans (iInf_le (fun s => 𝒟.radius s) s)⟩
   · let s : 𝒟.J := ⟨t,hG.interval.ge ht⟩
@@ -48,12 +51,16 @@ theorem bounded_curvature_of (hQ₁ : Result.TraceEq.{u}) (hQ₂ : Result.DataIn
     have H₃ := (le_iSup (fun s => ∑ j ∈ Finset.range ((m.toPNat' : ℕ+) + 1), 𝒟.N j s) s).trans
       (h₃ m.toPNat')
     rw [hm',← hP m] at H₃
-    exact (Finset.sum_congr rfl fun j _ => Result.curvature_eq hQ₃ R hT s j).trans_le H₃
-  · obtain ⟨𝒟',R'⟩ := hQ₄ h hT' E'
+    exact (Finset.sum_congr rfl fun j _ => R.curvature_eq hT j s).trans_le H₃
+  · obtain ⟨𝒟',R'⟩ := exists_matching h hT' E'
     have hf : 𝒟.dev.CommonFiniteness 𝒟'.dev := fun r hr _ => .inl (.inr
       (((le_iSup (fun s => ∑ j ∈ Finset.range ((1 : ℕ+) + 1), 𝒟.N j s) ⟨r,hr.1⟩).trans
         (h₃ 1)).trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (hs' 1))))
     obtain ⟨hn,hg,-⟩ := Result.fields_unique 𝒟 𝒟' R R' hf ht
     exact ⟨hn,hg⟩
+
+/-- **The bounded `L²` curvature theorem** in the form of the showcase. -/
+theorem bounded_curvature : BoundedCurvature.{u} :=
+  bounded_curvature_from.{u,0,0} Preparation.exists_preparation
 
 end Curvature.Showcase

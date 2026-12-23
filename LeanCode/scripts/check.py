@@ -17,6 +17,8 @@ TOOLCHAIN = "leanprover/lean4:v4.32.1"
 LEDGER = ROOT / "ledger.tsv"
 REPORT = ROOT / "verified.tsv"
 REPLAY_CACHE = ROOT / ".lake/build/curvature-replay.json"
+# The statement for readers and the same file with proofs from the library.
+SHOWCASE = ["Showcase", "Showcase_WithProofs"]
 
 
 def require(condition, message):
@@ -75,7 +77,7 @@ def replay_inputs(modules):
     base = ROOT / ".lake/build/lib/lean"
     seed = hashlib.sha256()
     for path in ("lean-toolchain", "lakefile.toml", "lake-manifest.json",
-                 "scripts/check.py", "scripts/Dependencies.lean"):
+                 "scripts/check.py", "scripts/Dependencies.lean", "scripts/Compare.lean"):
         seed.update((ROOT / path).read_bytes())
     keys = {}
     for mod in modules:
@@ -97,19 +99,27 @@ def replay_targets(keys, decls):
     try:
         old = json.loads(REPLAY_CACHE.read_text())
     except (FileNotFoundError, json.JSONDecodeError):
-        return ["Curvature"]
+        return ["Curvature", *SHOWCASE]
     if not isinstance(old, dict):
-        return ["Curvature"]
+        return ["Curvature", *SHOWCASE]
     # An import-only umbrella contains no kernel declarations to replay.
-    nonempty = {d["module"] for d in decls.values()}
+    nonempty = {d["module"] for d in decls.values()} | set(SHOWCASE)
     changed = {m for m in nonempty if old.get(m) != keys[m]}
     return sorted(m for m in changed
                   if not any(m.startswith(parent + ".") for parent in changed))
 
 
+def compare(axioms):
+    """Compare both showcase files constant by constant. A replay also collects the axioms."""
+    env = {k: v for k, v in os.environ.items() if k != "CURVATURE_AXIOMS"}
+    subprocess.run(["lake", "env", "lean", "scripts/Compare.lean"], cwd=ROOT, check=True,
+                   env={**env, "CURVATURE_AXIOMS": "1"} if axioms else env)
+
+
 def replay(modules, decls, incremental):
+    modules = modules | set(SHOWCASE)
     before = replay_inputs(modules)
-    targets = replay_targets(before, decls) if incremental else ["Curvature"]
+    targets = replay_targets(before, decls) if incremental else ["Curvature", *SHOWCASE]
     if targets:
         subprocess.run(["lake", "env", "leanchecker", *targets], cwd=ROOT, check=True,
                        env={**os.environ, "LEAN_NUM_THREADS": os.environ.get("LEAN_NUM_THREADS", "5")})
@@ -117,7 +127,7 @@ def replay(modules, decls, incremental):
     tmp = REPLAY_CACHE.with_suffix(f".{os.getpid()}.tmp")
     tmp.write_text(json.dumps(before, sort_keys=True))
     tmp.replace(REPLAY_CACHE)
-    return sum(any(m == t or m.startswith(t + ".") for t in targets) for m in modules)
+    return sum(any(m == t or m.startswith(t + ".") for t in targets) for m in modules), len(modules)
 
 
 def links(name, decls, anchors):
@@ -196,7 +206,7 @@ def main():
     if args.summary:
         summary(rows(LEDGER))
         return
-    subprocess.run(["lake", "build", "Curvature"], check=True, cwd=ROOT)
+    subprocess.run(["lake", "build", "Curvature", *SHOWCASE], check=True, cwd=ROOT)
     check_pins()
     modules, decls = dependencies()
     sources = {"Curvature"} | {".".join(p.relative_to(ROOT).with_suffix("").parts)
@@ -204,11 +214,12 @@ def main():
     require(not (modules - sources), f"Missing sources for {modules - sources}")
     if not args.imports_only:
         require(modules == sources, f"Outside Curvature.lean imports: {sources - modules}")
+    compare(axioms=not args.checkpoint)
     if args.checkpoint:
         print(f"Built {len(modules)} modules and indexed {len(decls)} declarations (no replay)")
     else:
-        count = replay(modules, decls, args.incremental)
-        print(f"Replayed {count}/{len(modules)} modules and indexed {len(decls)} declarations")
+        count, total = replay(modules, decls, args.incremental)
+        print(f"Replayed {count}/{total} modules and indexed {len(decls)} declarations")
     check_ledger(decls, args.record or args.checkpoint)
     details = ROOT / ".lake/build/curvature-dependencies.json"
     details.write_text(json.dumps(decls, ensure_ascii=False, sort_keys=True), encoding="utf-8")

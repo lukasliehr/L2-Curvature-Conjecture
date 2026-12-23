@@ -32,6 +32,7 @@ variable {E H M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 include P
 
+omit [IsManifold I ∞ M] in
 /-- The graph of a `C¹` curve of labels is `C¹` at interior times. -/
 theorem graph_contMDiffOn {K : Set ℝ} (hK : K ⊆ interior J.carrier) {x : ℝ → N}
     (hx : ContMDiffOn R₁ S₃ 1 x K) : ContMDiffOn R₁ I 1 (fun s => F (s,x s)) K := fun s hs =>
@@ -107,7 +108,6 @@ theorem graph_piece_iff (h : Space I g J t) {a b : ℝ} (hab : a < b)
     have hx : ContMDiffOn R₁ S₃ 1 x (Icc a b) := by
       have hl : ContMDiffOn R₁ S₃ 1 (P.label ∘ fun s => F (s,x s)) (Icc a b) := fun s hs =>
         (label_contMDiffAt P h (by
-          change t (F (s,x s)) ∈ _
           rw [P.level s (interior_subset (hK hs))]
           exact hK hs)).comp_contMDiffWithinAt s (hp.smooth s hs)
       exact hl.congr fun s hs => (P.label_map ⟨s,interior_subset (hK hs)⟩ (x s)).symm

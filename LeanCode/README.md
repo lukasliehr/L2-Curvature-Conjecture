@@ -2,13 +2,30 @@
 
 Both main theorems are proved, [thm:main](Curvature/Final/Continuation/MainResult.lean) as `Curvature.Final.main_theorem` and
 [thm:given-development](Curvature/Final/Continuation/GivenResult.lean) as `Curvature.Final.given_development`. The statement for
-readers is [Showcase.lean](Showcase.lean). The statements in
+readers is [Showcase.lean](Showcase.lean), see [below](#the-statement-for-readers). The statements in
 [Part 1](../part01.tex) and the [formalization order](../review/third-assessment.md#formalization-order)
 govern the translation. Start with the [handoff](HANDOFF.md) and [ledger](ledger.tsv).
 For a new Codex session, see the [restart instructions and prompt](RESUME.md).
 The configured Xeonhetzner checkout uses [Worldstream](WORLDSTREAM.md)
 for all Lean commands, including verification. The local instructions below
 also describe the checks performed on the builder.
+
+## The statement for readers
+
+[Showcase.lean](Showcase.lean) imports only mathlib and defines everything else that the two
+theorems need. The proofs are `sorry` in this file. [Showcase_WithProofs.lean](Showcase_WithProofs.lean)
+has the same definitions and statements, the proofs from the library and a
+section that identifies the definitions with their copy in the library.
+
+```sh
+lake build Showcase Showcase_WithProofs
+CURVATURE_AXIOMS=1 lake env lean scripts/Compare.lean
+```
+
+[Compare.lean](scripts/Compare.lean) requires that every definition and both statements agree in
+the two files. With the variable it also collects the axioms of both proofs from
+their terms and accepts only `propext`, `Classical.choice` and `Quot.sound`.
+[The notes](docs/showcase.md) list the theorems behind the correspondence.
 
 ## Reproduce the checks
 
@@ -31,7 +48,8 @@ the installed revisions with the manifest, verifies that every project
 source is integrated and checks the ledger against the schedule.
 [Dependencies.lean](scripts/Dependencies.lean) reads project declarations
 in parallel groups and records their direct project references in import
-order. It includes private helpers and generated declarations.
+order. It includes private helpers and generated declarations. The checkpoint
+also builds and compares the two showcase files.
 
 ### Incremental verification
 
@@ -43,9 +61,9 @@ second comparison or axiom audit is part of this workflow. The proof
 requirements in [AGENTS.md](../AGENTS.md) still apply. Review the
 mathematical content and every substantive TeX correction.
 
-After both main theorems build, use `python3 scripts/check.py` for an
-independent full kernel replay and comparison with the saved dependency
-report. The optional `--incremental` replay uses cached hashes of the
+Use `python3 scripts/check.py` for the full kernel replay of the library
+and both showcase files. It also checks the axioms of both theorems and
+compares the saved dependency report. The optional `--incremental` replay uses cached hashes of the
 project artifacts, toolchain, Lake configuration, manifest and checker
 sources. The cache in `.lake/build/curvature-replay.json` is disposable.
 

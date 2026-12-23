@@ -138,9 +138,10 @@ and ledger, then returns `verified.tsv` to Xeonhetzner. Do not run a
 separate comparison or axiom audit. Keep the coverage in the
 [root README](../README.md) and [handoff](HANDOFF.md) current.
 Check the mathematics, update TeX for substantive repairs and run the
-required TeX checks on Xeonhetzner. Once both main theorems build, run
+required TeX checks on Xeonhetzner. Run
 `python3 scripts/worldstream.py check` for the final full kernel replay
-and report comparison. See [verification details](README.md#incremental-verification).
+and report comparison. Both commands also build and compare
+[the two showcase files](README.md#the-statement-for-readers), the replay checks their axioms. See [verification details](README.md#incremental-verification).
 
 Review and commit on Xeonhetzner. When authorized to publish, run
 `git push origin HEAD:main` and compare `git rev-parse HEAD` with

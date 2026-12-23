@@ -29,7 +29,8 @@ ENV = 'export PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=12'
 BUILD_INPUTS = ["LeanCode/Curvature.lean", "LeanCode/lean-toolchain",
                 "LeanCode/lake-manifest.json", "LeanCode/lakefile.toml"]
 INPUTS = [*BUILD_INPUTS, "review/order.tsv", "LeanCode/ledger.tsv",
-          "LeanCode/verified.tsv", "LeanCode/scripts/Dependencies.lean", "LeanCode/scripts/check.py"]
+          "LeanCode/verified.tsv", "LeanCode/scripts/Dependencies.lean", "LeanCode/scripts/check.py",
+          "LeanCode/scripts/Compare.lean", "LeanCode/Showcase.lean", "LeanCode/Showcase_WithProofs.lean"]
 REPORT = LEAN / "verified.tsv"
 QUEUE = LEAN / ".lake/worldstream-builds"
 TIMINGS = QUEUE / "timings.jsonl"

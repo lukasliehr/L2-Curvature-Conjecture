@@ -1,46 +1,40 @@
-import Curvature.Showcase.Leaves.Size
-import Curvature.Showcase.Result.Inputs
+import Curvature.Showcase.Data.Initial
+import Curvature.Showcase.Leaves.SecondForm
 
 /-!
-# The slice quantities of matching developments
+# The second form and the volume radius of matching developments
 
-For a development of the showcase and a smooth development of the library that match, the curvature
-norms, the norm of `∇k` and the volume radius of the slices agree at every time of `[0,T]`. The
+If a development of the showcase and a smooth development of the library match, then the norm of
+`∇k` and the volume radius of the slices agree at every time of `[0,T]`, also at both caps. The
 initial data have the same volume radius as well.
 -/
 
-open Set Filter MeasureTheory Manifold
-open scoped ContDiff ENNReal Topology
+open Set
 
 noncomputable section
 set_option synthInstance.maxSize 1024
 
 universe u v w z
 
-namespace Curvature.Showcase.Result
+namespace Curvature.Showcase
 
-theorem initial_radius (D : InitialData.{u}) (h : D.Good) :
+theorem InitialData.radius_eq (D : InitialData.{u}) (h : D.Good) :
     volumeRadius D.g = Curvature.volumeRadius (D.toMaximal h).metric 1 :=
-  haveI : BorelSpace D.S := ⟨rfl⟩
   volumeRadius_eq D.g h.metric
 
-variable (hQ₃ : SpacetimeInputs.{u,v,w,z}) {D : InitialData.{u}} {h : D.Good} {T : ℝ}
-    {E : Development D T} {𝒟 : SmoothDevelopment.{u,v,w,z} (D.toMaximal h)} (R : Matches E 𝒟)
+namespace Matches
+
+variable {D : InitialData.{u}} {h : D.Good} {T : ℝ} {E : Development D T}
+    {𝒟 : SmoothDevelopment.{u,v,w,z} (D.toMaximal h)} (R : Matches E 𝒟) (s : 𝒟.J)
 
 include R
 
-theorem radius_eq (s : 𝒟.J) : volumeRadius (E.g s.val) = 𝒟.radius s :=
-  haveI : BorelSpace D.S := ⟨rfl⟩
-  R.radius_eq s
+theorem secondForm_eq : E.secondForm s = 𝒟.derivativeSize s :=
+  Represents.secondForm_eq R s
 
-include hQ₃
+theorem radius_eq : volumeRadius (E.g s) = 𝒟.radius s :=
+  Represents.radius_eq R s
 
-theorem secondForm_eq (s : 𝒟.J) : E.secondForm s.val = 𝒟.derivativeSize s :=
-  haveI : BorelSpace D.S := ⟨rfl⟩
-  hQ₃.secondForm_eq R s
+end Matches
 
-theorem curvature_eq (hT : 0 < T) (s : 𝒟.J) (j : ℕ) : E.curvature j s.val = 𝒟.N j s :=
-  haveI : BorelSpace D.S := ⟨rfl⟩
-  hQ₃.curvature_eq R 𝒟.clock hT s j
-
-end Curvature.Showcase.Result
+end Curvature.Showcase

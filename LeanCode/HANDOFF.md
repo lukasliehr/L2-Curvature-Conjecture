@@ -6,7 +6,7 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 11,972 modules and 232,336
+The integrated Worldstream build covers 11,987 modules and 232,444
 indexed declarations. The ledger records all 2,533 labels as
 complete (100%), none partial and none open. This checkpoint used
 the integrated build and dependency report, with no independent
@@ -30,11 +30,12 @@ show about 1.6× faster scratch elaboration turnaround and 2.0× faster
 cached builds with a warm connection. Measure progress per allowance
 separately using the verified count and the active account's weekly meter.
 
-All scheduled entries are complete. The remaining work is a short statement
-for readers, two checks of it and the full kernel replay, in this order.
+All scheduled entries are complete, and both statements for readers are proved
+from the library. What remains are the checks of this statement and the full
+kernel replay, in this order.
 
 * **Statement.** [Showcase.lean](Showcase.lean) imports only mathlib and states both theorems with all
-  definitions that mathlib does not have. The proofs are `sorry` there.
+  definitions that mathlib does not have. The proofs are `sorry` there. See [the notes](docs/showcase.md).
   [Statement.lean](Curvature/Showcase/Statement.lean) has the same definitions in the namespace
   `Curvature.Showcase` and must agree with it literally.
 * **Bridge.** [Interface.lean](Curvature/Showcase/Interface.lean) says when a development of the showcase and a development
@@ -42,8 +43,8 @@ for readers, two checks of it and the full kernel replay, in this order.
   the coordinate formulas, the initial data, the curvature of the spacetime,
   the leaves, the causal curves and the ends, construct a development of the
   library from the fields and derive the two statements.
-* **Proofs.** `Showcase_WithProofs.lean` has the same text as `Showcase.lean` with the proofs
-  from the library. It may depend only on the three standard axioms.
+* **Proofs.** [Showcase_WithProofs.lean](Showcase_WithProofs.lean) has the same text as `Showcase.lean` with the proofs
+  from the library. [Compare.lean](scripts/Compare.lean) compares the two files and collects the axioms.
 * **Checks.** Compare the statement with the published theorem and with the text
   twice, the second time by an independent reader.
 * **Replay.** The full kernel replay comes last and includes `Showcase_WithProofs.lean`.

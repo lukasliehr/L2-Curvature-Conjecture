@@ -80,3 +80,21 @@ The blueprint is the proof that was formalized. It spells out every step down to
 | 18 | [The bootstrap argument and transfer of the bounds](Blueprint/part18.tex) | 119–125 | [1689–1808](Blueprint.pdf#page=1689) |
 | 19 | [Higher-order energy and local continuation](Blueprint/part19.tex) | 126–132 | [1809–1906](Blueprint.pdf#page=1809) |
 | 20 | [Continuation, proof of the main theorem and uniqueness](Blueprint/part20.tex) | 133–138 | [1907–2001](Blueprint.pdf#page=1907) |
+
+## Compile the proof yourself
+
+You need Git, [elan](https://github.com/leanprover/elan) and about 40 GB of free disk space. Elan installs the right version of Lean automatically. Then run
+
+```sh
+git clone https://github.com/lukasliehr/L2-Curvature-Conjecture.git
+cd L2-Curvature-Conjecture/LeanCode
+lake exe cache get
+lake build Showcase
+lake env lean scripts/Compare.lean
+```
+
+* `lake exe cache get` downloads the compiled mathlib.
+* `lake build Showcase` compiles the whole proof, about 12,000 files. This takes roughly ten hours of computing time, divided among the cores of your processor. At the end you should see `Build completed successfully`. The two warnings about `sorry` belong to `Showcase.lean`, which only states the theorems.
+* The last command confirms that `Showcase_WithProofs.lean` proves exactly the statements of `Showcase.lean` and prints the axioms that the proofs use.
+
+The [Lean folder](LeanCode/README.md#check-the-proof) describes a longer check, in which the kernel of Lean verifies every file a second time.

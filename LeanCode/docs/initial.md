@@ -481,3 +481,12 @@ enters through an integrable vertical bound from the area supremum
 and the half-integer trace. The round Hessian bound follows by
 polarization. The separate spatial cutoff costs only its first
 derivative supremum, after fixing the strip constants.
+
+## Synthesis over spectral caps
+
+[The synthesis](../Curvature/Aggregation/Synthesis.lean) of an amplitude on the spectral annulus is stated for
+covariant tensors of any rank and for [sections of the tensor bundles](../Curvature/Aggregation/SynthesisBundles.lean).
+The spectral density is a Borel function which vanishes off the annulus. [Cap families](../Curvature/Aggregation/CapOperators.lean)
+are finite families of pieces of the sphere with a bound N for the number of pieces over each direction,
+and the square sum over the pieces costs the factor N. [The transport](../Curvature/Aggregation/NormalTransport.lean) along the normal
+lines uses the same families.

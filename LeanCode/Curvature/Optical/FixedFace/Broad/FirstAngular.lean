@@ -87,7 +87,7 @@ theorem S_row {m : TurnLength} (hm : ∀ (c : TransferCase K Λ), ∀ y ∈ doma
         (c.I.leaf.length_continuous c.I.faceC_smooth)).add
           (c.I.leaf.length_continuous c.I.faceZ_smooth)
 
-/-- A single length of the sum is a row with constant one. -/
+/-- A length which is at most twice the sum of the sizes is a row. -/
 theorem S_part {m : TurnLength} (hm : ∀ (c : TransferCase K Λ), ∀ y ∈ domain c.s,
     c.I.length m (c.I.point y) ≤ 2*c.I.sizes y) :
     (fun c : TransferCase K Λ => c.I.norm univ .S m) ≲ size :=

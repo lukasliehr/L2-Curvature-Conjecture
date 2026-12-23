@@ -31,89 +31,88 @@ def rayFields : Fin 4 → ℝ × Space → ℝ≥0∞ :=
 
 end Face
 
-namespace AngularPrefix
+namespace SignedFace
 
-variable {c : Extension.Classical.Choices} {A : Extension.Classical.Setup c}
-    {p : Initial.Annulus.Parameters A} {P : AngularChoices p} {S h η : ℝ}
-    (D : AngularPrefix P S h η) (f : Face)
-
-section Fields
-
-variable (e : planeAt f.θ) (he : ‖e‖ = 1)
+variable {K Λ : ℝ} (F : SignedFace K Λ) (e : planeAt F.face.θ) (he : ‖e‖ = 1)
 
 /-- The sizes of screen tensors formed from the first order data of the phase. -/
-theorem screenSize_eq {r : ℕ} {q : ℝ × Space} (hq : q.1 ∈ Icc 0 S)
+theorem screenSize_eq {r : ℕ} {q : ℝ × Space} (hq : q.1 ∈ Icc 0 F.S)
     (T : Jet (ℝ × Space) → (ℝ × Space) [×r]→L[ℝ] ℝ) :
-    f.screenSize D.buffer.toBufferSlab (fun q => T (D.buffer.phase.jet q f.θ)) q =
-      ENNReal.ofReal ((D.direction f e he).wave.size q f.θ
-        (T ((D.direction f e he).wave.jet q f.θ))) := by
-  rw [Face.screenSize,(D.same f e he).size hq,(D.same f e he).jet hq]
+    F.face.screenSize F.B (fun q => T (F.B.phase.jet q F.face.θ)) q =
+      ENNReal.ofReal ((F.direction e he).wave.size q F.face.θ
+        (T ((F.direction e he).wave.jet q F.face.θ))) := by
+  rw [Face.screenSize,(F.same e he).size hq,(F.same e he).jet hq]
   rfl
 
 /-- The absolute values of functions of the first order data of the phase. -/
-theorem absSize_eq {q : ℝ × Space} (hq : q.1 ∈ Icc 0 S) (T : Jet (ℝ × Space) → ℝ) :
-    Face.absSize (fun q => T (D.buffer.phase.jet q f.θ)) q =
-      ENNReal.ofReal |T ((D.direction f e he).wave.jet q f.θ)| := by
-  rw [Face.absSize,(D.same f e he).jet hq]
+theorem absSize_eq {q : ℝ × Space} (hq : q.1 ∈ Icc 0 F.S) (T : Jet (ℝ × Space) → ℝ) :
+    Face.absSize (fun q => T (F.B.phase.jet q F.face.θ)) q =
+      ENNReal.ofReal |T ((F.direction e he).wave.jet q F.face.θ)| := by
+  rw [Face.absSize,(F.same e he).jet hq]
   rfl
 
-variable {t : ℝ} (ht : t ∈ Icc 0 S) (y : X)
-include ht
-
 /-- The places of `χ`, `d`, `κ̄` and `ζ` in the list of the signed face. -/
-theorem rayFields_eq (i : Fin 4) :
-    f.rayFields D.buffer.toBufferSlab i ((D.direction f e he).point (t,y)) =
-      ENNReal.ofReal ((D.direction f e he).leaf.length
-        ((D.direction f e he).first (![0,4,3,1] i)) (t,y)) := by
-  have hl := (D.direction f e he).first_length (y := (t,y)) ⟨ht,mem_univ _⟩
+theorem rayFields_eq {t : ℝ} (ht : t ∈ Icc 0 F.S) (y : X) (i : Fin 4) :
+    F.face.rayFields F.B i ((F.direction e he).point (t,y)) =
+      ENNReal.ofReal ((F.direction e he).leaf.length
+        ((F.direction e he).first (![0,4,3,1] i)) (t,y)) := by
+  have hl := (F.direction e he).first_length (y := (t,y)) ⟨ht,mem_univ _⟩
   fin_cases i
-  · exact (D.screenSize_eq f e he ht fun j => two j.chi).trans
+  · exact (F.screenSize_eq e he ht fun j => two j.chi).trans
       (congrArg ENNReal.ofReal (hl 0).symm)
-  · exact (D.absSize_eq f e he ht fun j => j.d).trans (congrArg ENNReal.ofReal (hl 4).symm)
-  · exact (D.screenSize_eq f e he ht fun j => one j.U).trans
+  · exact (F.absSize_eq e he ht fun j => j.d).trans (congrArg ENNReal.ofReal (hl 4).symm)
+  · exact (F.screenSize_eq e he ht fun j => one j.U).trans
       (congrArg ENNReal.ofReal (hl 3).symm)
-  · exact (D.screenSize_eq f e he ht fun j => one j.zeta).trans
+  · exact (F.screenSize_eq e he ht fun j => one j.zeta).trans
       (congrArg ENNReal.ofReal (hl 1).symm)
 
-end Fields
+/-- The ray norms of the four fields on a face of the buffer. -/
+theorem ray_coefficients :
+    (Face.listNorm (F.face.normQ F.B) (F.face.rayFields F.B) ≤ ENNReal.ofReal F.h ∧
+        F.h ≤ K*F.η) ∧
+      (∀ i, F.face.normQ F.B (F.face.rayFields F.B i) =
+        ⨆ y, timeSquare F.S (F.face.rayFields F.B i ∘ F.face.chart F.B) y) ∧
+      ∀ i y, timeSquare F.S (F.face.rayFields F.B i ∘ F.face.chart F.B) y ≤
+        ENNReal.ofReal (K*F.η) := by
+  let e : planeAt F.face.θ := F.face.a 0
+  have he : ‖e‖ = 1 := F.face.a.orthonormal.1 0
+  have hn (i : Fin 4) := (F.norm_field e he ((F.direction e he).first_smooth _)
+    (fun t ht y => F.rayFields_eq e he ht y i)).2
+  have hs : Face.listNorm (F.face.normQ F.B) (F.face.rayFields F.B) =
+      (F.direction e he).raySum := by
+    rw [Face.listNorm,Fin.sum_univ_four,hn 0,hn 1,hn 2,hn 3]
+    rfl
+  have h₁ : Face.listNorm (F.face.normQ F.B) (F.face.rayFields F.B) ≤
+      ENNReal.ofReal F.h := hs.trans_le (F.direction e he).raySum_le
+  have h₂ (i : Fin 4) : F.face.normQ F.B (F.face.rayFields F.B i) =
+      ⨆ y, timeSquare F.S (F.face.rayFields F.B i ∘ F.face.chart F.B) y := by
+    rw [hn i,PlaneEnergy.Q]
+    refine (Equiv.neg X).iSup_congr fun y => ?_
+    rw [timeSquare_eq]
+    refine (eLpNorm_congr_ae (ae_restrict_of_forall_mem measurableSet_Icc fun t ht => ?_)).trans
+      (PlaneEnergy.extended_norm (fun t => (F.direction e he).leaf.length_nonneg _ (t,y)) 2)
+    change F.face.rayFields F.B i (F.face.chart F.B (t,-y)) = _
+    rw [F.chart_eq e he ht,neg_neg]
+    exact F.rayFields_eq e he ht y i
+  refine ⟨⟨h₁,F.ray⟩,h₂,fun i y => ?_⟩
+  refine (le_iSup _ y).trans ((h₂ i).symm.le.trans (le_trans ?_ (h₁.trans
+    (ENNReal.ofReal_le_ofReal F.ray))))
+  exact Finset.single_le_sum
+    (f := fun i => F.face.normQ F.B (F.face.rayFields F.B i))
+    (fun _ _ => zero_le) (Finset.mem_univ i)
+
+end SignedFace
 
 /-- **Lemma** `st:fd093-1:sharp`, with `M_s = K_b`. -/
-theorem ray_coefficients :
+theorem AngularPrefix.ray_coefficients {c : Extension.Classical.Choices}
+    {A : Extension.Classical.Setup c} {p : Initial.Annulus.Parameters A} {P : AngularChoices p}
+    {S h η : ℝ} (D : AngularPrefix P S h η) (f : Face) :
     (Face.listNorm (f.normQ D.buffer.toBufferSlab) (f.rayFields D.buffer.toBufferSlab) ≤
         ENNReal.ofReal h ∧ h ≤ P.Kb*η) ∧
       (∀ i, f.normQ D.buffer.toBufferSlab (f.rayFields D.buffer.toBufferSlab i) =
         ⨆ y, timeSquare S (f.rayFields D.buffer.toBufferSlab i ∘ f.chart D.buffer.toBufferSlab) y) ∧
       ∀ i y, timeSquare S (f.rayFields D.buffer.toBufferSlab i ∘ f.chart D.buffer.toBufferSlab) y ≤
-        ENNReal.ofReal (P.Kb*η) := by
-  let e : planeAt f.θ := f.a 0
-  have he : ‖e‖ = 1 := f.a.orthonormal.1 0
-  have hh : h ≤ P.Kb*η := D.chart.2.trans (min_le_left _ _)
-  have hn (i : Fin 4) := (D.norm_first f e he
-    (fun t ht y => D.rayFields_eq f e he ht y i)).2
-  have hs : Face.listNorm (f.normQ D.buffer.toBufferSlab) (f.rayFields D.buffer.toBufferSlab) =
-      (D.direction f e he).raySum := by
-    rw [Face.listNorm,Fin.sum_univ_four,hn 0,hn 1,hn 2,hn 3]
-    rfl
-  have h₁ : Face.listNorm (f.normQ D.buffer.toBufferSlab) (f.rayFields D.buffer.toBufferSlab) ≤
-      ENNReal.ofReal h := hs.trans_le (D.direction f e he).raySum_le
-  have h₂ (i : Fin 4) : f.normQ D.buffer.toBufferSlab (f.rayFields D.buffer.toBufferSlab i) =
-      ⨆ y, timeSquare S (f.rayFields D.buffer.toBufferSlab i ∘
-        f.chart D.buffer.toBufferSlab) y := by
-    rw [hn i,PlaneEnergy.Q]
-    refine (Equiv.neg X).iSup_congr fun y => ?_
-    rw [timeSquare_eq]
-    refine (eLpNorm_congr_ae (ae_restrict_of_forall_mem measurableSet_Icc fun t ht => ?_)).trans
-      (PlaneEnergy.extended_norm (fun t => (D.direction f e he).leaf.length_nonneg _ (t,y)) 2)
-    change f.rayFields D.buffer.toBufferSlab i (f.chart D.buffer.toBufferSlab (t,-y)) = _
-    rw [D.chart_eq f e he ht,neg_neg]
-    exact D.rayFields_eq f e he ht y i
-  refine ⟨⟨h₁,hh⟩,h₂,fun i y => ?_⟩
-  refine (le_iSup _ y).trans ((h₂ i).symm.le.trans (le_trans ?_ (h₁.trans
-    (ENNReal.ofReal_le_ofReal hh))))
-  exact Finset.single_le_sum
-    (f := fun i => f.normQ D.buffer.toBufferSlab (f.rayFields D.buffer.toBufferSlab i))
-    (fun _ _ => zero_le) (Finset.mem_univ i)
-
-end AngularPrefix
+        ENNReal.ofReal (P.Kb*η) :=
+  (D.signed f).ray_coefficients
 
 end Curvature.Optical.Buffer

@@ -56,3 +56,18 @@ metric. The second form `θ`, the null form `χ` and the screen forms use
 the connection of the slab, so the statements hold at the caps without
 an extension. The equation for `ℓ(b)` follows from the symmetry of the
 spacetime Hessian of the phase, which annihilates the generator.
+
+## The abstract estimate and the slab energy
+
+[The abstract setting](../Curvature/Strichartz/Abstract/Setting.lean) takes time in an order-connected
+set of reals with a slice measure for every time and one product measure. The operators
+have values in the class space of their own slice, and a jointly measurable function represents
+the values at all times. [A positive density](../Curvature/Strichartz/Abstract/FixedDensity.lean) over
+a fixed measure gives such data. [The adjoint bound](../Curvature/Strichartz/Abstract/Bound.lean) is
+proved for finite-range tests, and [the estimate](../Curvature/Strichartz/Abstract/Estimate.lean) follows by duality
+with simple approximants, so no interchange of a supremum with an integral is used.
+[The interpolation](../Curvature/Strichartz/Abstract/Interpolation.lean) between `L¹ → L^∞` and `L² → L²` at the
+midpoint needs no σ-finiteness.
+
+[The fourth-power bound](../Curvature/Strichartz/Parametrix/Energy/Fourth.lean) of the parametrix uses the slab
+as the common space, with the images of the leaf measures.

@@ -5,7 +5,7 @@ import Curvature.Optical.FixedFace.Broad.TurnFields
 # The first angular derivatives in terms of face lengths
 
 Steps 2 and 3 of `st:first-angular:broad-transfer:main` on the face. With `|W| ≤ √K`, `1/2 ≤ b ≤ 2`
-and `|p| ≤ 8K` every magnitude is at most `20K` times the sum of the lengths of the seven ordinary
+and `|p| ≤ 8K` every magnitude is at most `40K` times the sum of the lengths of the seven ordinary
 fields, `Bb`, C and Z. The derivatives `Lp` and `D_LW` are at most `10K(|χ|+|d|+|κ̄|+|ζ|)`.
 -/
 

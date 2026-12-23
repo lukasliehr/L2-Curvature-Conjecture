@@ -161,3 +161,13 @@ The square sum over the annuli is stated for all finite partial sums.
 [The lapse path](../Curvature/Geometry/NormalLapse/EnergyPath.lean) is lifted
 from the path of its gradient in `L²`, since the gradient is a closed
 embedding of the energy space.
+
+## Provisional prefixes
+
+[The provisional data](../Curvature/Strategy/Provisional/Data.lean) of a cap preparation use the normal product
+of the development and the phases of both signs. The size of the input and the graph threshold are the
+ones of the preparation. The distortion bound is a parameter of the structure and can be enlarged.
+[The inputs](../Curvature/Strategy/Provisional/Inputs.lean) add the joint exterior data, which may come from any
+transported pair. [A comparison](../Curvature/Strategy/Provisional/Normal.lean) of the metric with the identity makes the product
+a uniform normal product. Then [its restriction](../Curvature/Strategy/Framed/Maximal/Restriction.lean) to every closed time
+interval is a framed maximal slab, with complete leaves and the initial slice as a Cauchy surface.

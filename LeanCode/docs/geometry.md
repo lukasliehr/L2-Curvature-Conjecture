@@ -618,6 +618,15 @@ The two slabs are identified by equality of the fields on the closed slab. The a
 [Shifts](../Curvature/Optical/Buffer/ShiftIntegral.lean) of a level have one integral bound for all levels, and
 [half-order norms](../Curvature/Optical/Buffer/HalfComparison.lean) on neighbouring sections are compared through it.
 
+## Signed phases on a normal product
+
+[`FixedPhase`](../Curvature/Optical/SignedPhase/Basic.lean) is a phase of either sign on a temporal slab with a
+normal product. The optical map of every slice is a diffeomorphism onto the target of the angle, and
+the bounds concern the null lapse, its angular derivative and the angular Gram form. The adapted
+null slabs and their charts are [theorems](../Curvature/Optical/SignedPhase/Leaf.lean).
+[The restriction](../Curvature/Optical/SignedPhase/Restrict.lean) to a shorter closed interval uses the time cut,
+whose charts have a boundary.
+
 ## The initial optical cap
 
 [`InitialCap.Slice`](../Curvature/Optical/InitialCap/Fields.lean) consists of the physical
@@ -632,3 +641,31 @@ Fourier norms allows infinite values.
 [The preparation](../Curvature/Optical/InitialCap/Preparation.lean) makes its choices before the input.
 [Cap defects](../Curvature/Optical/InitialCap/CapDefects.lean) hold for every lapse and frame on the cap,
 with the balls and the whole plane treated by the same area comparison.
+
+[The cap estimates](../Curvature/Optical/InitialCap/Expansion.lean) of the defects and
+[of the evolution fields](../Curvature/Optical/InitialCap/Evolution.lean) hold on every plane section. [`CommonCap`](../Curvature/Optical/InitialCap/Slab/CommonCap.lean) joins
+a prepared buffer with the [transported graphs](../Curvature/Optical/InitialCap/Slab/GraphRecord.lean) of both signs on the same product.
+The graphs have one orientation, which is not related to the frame of the buffer.
+[First angular derivatives](../Curvature/Optical/Buffer/Angular/First.lean) on a prepared face follow from the broad estimate in
+the reflected labels, with a constant depending only on the constants of the prefix.
+
+## Cap inputs and centre rays
+
+[`FixedInput`](../Curvature/Optical/Buffer/FixedInput.lean) adds the cut weights, the amplitude `c = -□u` and the
+linearized chords to a buffer input. [Finite families of caps](../Curvature/Optical/Buffer/CapFamilies.lean) are integrals with a
+bound for the multiplicity. The ray input is split into the fields used by most callers and the last
+scalar estimate, which is proved later from the same fields.
+
+## Oscillatory integrals on exterior slices
+
+[The slice estimate](../Curvature/Optical/Lapse/FixedExterior/Spatial.lean) bounds a phase operator on an open set of the
+slice by four integrations by parts in one coordinate and Schur's test for the Gram kernel. It needs
+no lower bound for the frequencies in the annulus and no regularity in time.
+
+## Impulses on the homogeneous graph
+
+[The impulse data](../Curvature/ProductSlab/Impulse/Operators.lean) act between a separable space of spectral pairs and the
+completed graph space. Position, velocity and residual are distributions on the open slab with
+representatives given by continuous paths, and the operators at every time are inverted by the
+comparison at the caps. [Cut paths](../Curvature/ProductSlab/Impulse/CutPath.lean) integrate over the birth
+time, and the classes of their restrictions to a cylinder are Bochner integrals of the cut classes.

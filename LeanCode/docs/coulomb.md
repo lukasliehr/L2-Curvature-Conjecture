@@ -91,3 +91,12 @@ derivative of the conjugation is an integral over the segment, which gives
 equivalent norm that depends continuously on the time. [The scalar inverse](../Curvature/Coulomb/Restart/InverseOperator.lean)
 is unique among all functions in `L⁶` with a square integrable weak differential.
 The [supremum bound](../Curvature/Coulomb/Restart/Supremum.lean) holds for the continuous representative.
+
+## Temporal norms and normal products
+
+[The path spaces](../Curvature/Connection/Temporal/Background.lean) with values in `L^p`, in intersections and in `H^m`
+are stated for functions with Borel slices and agree with the continuous paths of classes.
+[Products](../Curvature/Connection/Temporal/Products.lean) of finitely many paths and the interpolation between two
+exponents hold for every measure. [A normal product](../Curvature/Connection/Temporal/NormalProduct.lean) covers a time interval of
+positive length and the germ along one slice by one structure. Its fields are functions on a set of
+the coordinate space with unique derivatives. [A vacuum normal chart](../Curvature/Connection/Temporal/VacuumChart.lean) with a frame is an example.

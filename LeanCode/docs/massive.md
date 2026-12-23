@@ -255,3 +255,11 @@ source on every cut. The two summands are real tensors whose components form the
 the domain of the closed block. The inverse is bounded from area `L²` to `H¹`, uniformly over the cuts. [The incoming trace](../Curvature/Optical/MassiveShear/Incoming.lean) is bounded on every section by
 the energy of the components. The constant depends on the comparison constant alone, and
 the smallness needed for the area density is part of the face bounds.
+
+## Coefficients in the optical chart
+
+[The coefficients](../Curvature/Optical/MassiveShear/Coefficients/Statement.lean) of the block in the chart
+`(u,d_ωu)` are formed before the pullback, where each spatial derivative gains one power of the
+radius. A symbol of order s keeps its order under all mixed derivatives in the labels. The
+rectangle of angles is the compact set of a patch, and a patch exists around every angle. The bounds are uniform in time, but there
+is no bound on time derivatives.

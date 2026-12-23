@@ -22,7 +22,7 @@ namespace Curvature.Optical.Buffer
 open Angular (Space Sphere planeAt)
 open AngularGeometry
 open Cylinder (Base domain)
-open FixedFace (FaceDirection TurnLength)
+open FixedFace (BroadInputs FaceDirection TurnLength)
 open NormalData (Ψ minus)
 open NormalizedPhase (label)
 open Sharp (X time)
@@ -86,78 +86,102 @@ theorem normQ_iSup (H : B.Charts A) {ℓ : ℝ × Space → ℝ} (h0 : ∀ q, 0 
 
 end Face
 
-namespace AngularPrefix
+/-- A face of a buffer slab together with the broad record whose level `-v` of `U₋` it is. The slab
+of the record has the same fields, and its phase `u₋` has the same values on the slab. -/
+structure SignedFace (K Λ : ℝ) where
+  {S h η : ℝ}
+  B : BufferSlab S Λ
+  charts : B.Charts 2
+  broad : BroadInputs K Λ S h η
+  face : Face
+  product : SameSlab broad.slab.product B.slab
+  phase : ∀ t ∈ Icc 0 S, ∀ x θ, broad.u minus (t,x,θ) = B.u (t,x,θ)
+  size : η ∈ Ioc 0 1
+  ray : h ≤ K*η
 
-variable {c : Extension.Classical.Choices} {A : Extension.Classical.Setup c}
+/-- The faces of the buffer of an angular prefix. -/
+def AngularPrefix.signed {c : Extension.Classical.Choices} {A : Extension.Classical.Setup c}
     {p : Initial.Annulus.Parameters A} {P : AngularChoices p} {S h η : ℝ}
-    (D : AngularPrefix P S h η) (f : Face) (e : planeAt f.θ) (he : ‖e‖ = 1)
+    (D : AngularPrefix P S h η) (f : Face) : SignedFace P.Kb P.par.Λ where
+  B := D.buffer.toBufferSlab
+  charts := D.buffer.charts
+  broad := D.broad
+  face := f
+  product := D.product
+  phase t ht x θ := (D.phases t ht x θ).1
+  size := D.size
+  ray := D.chart.2.trans (min_le_left _ _)
+
+namespace SignedFace
+
+variable {K Λ : ℝ} (F : SignedFace K Λ) (e : planeAt F.face.θ) (he : ‖e‖ = 1)
 
 /-- The broad record on the level `-v` of `U₋` at the angle of the face, with the same round basis
 and the direction e. -/
-def direction : FaceDirection P.Kb P.par.Λ S h η :=
-  { D.broad with σ := minus, θ := f.θ, level := -f.v, a := f.a, v := e, unit := he }
+def direction : FaceDirection K Λ F.S F.h F.η :=
+  { F.broad with
+    σ := minus, θ := F.face.θ, level := -F.face.v, a := F.face.a, v := e, unit := he }
 
 /-- The increasing phase of the signed face is the buffer phase `u₋` on the slab. -/
-theorem same : SamePhase (D.direction f e he).wave D.buffer.phase where
-  slab := D.product
+theorem same : SamePhase (F.direction e he).wave F.B.phase where
+  slab := F.product
   phase := fun t ht x θ => by
-    have h₁ := (D.phases t ht x θ).1
-    change -(minus.val * D.broad.u minus (t,x,θ)) = D.buffer.u (t,x,θ)
+    have h₁ := F.phase t ht x θ
+    change -(minus.val * F.broad.u minus (t,x,θ)) = F.B.u (t,x,θ)
     rw [← h₁]
     exact (congrArg Neg.neg (neg_one_mul _)).trans (neg_neg _)
 
 /-- The optical chart is the signed chart after the reflection of the labels, `v ↦ -v` included. -/
-theorem chart_eq {t : ℝ} (ht : t ∈ Icc 0 S) (y : X) :
-    f.chart D.buffer.toBufferSlab (t,y) = (D.direction f e he).point (t,-y) := by
-  obtain ⟨φ,hφ⟩ := D.buffer.charts.diffeo t ht f.θ
-  have hi : Function.Injective (Ψ D.buffer.neg t f.θ) := fun x x' hx => by
-    rw [D.buffer.optical_neg,D.buffer.optical_neg,neg_inj,← hφ,← hφ] at hx
+theorem chart_eq {t : ℝ} (ht : t ∈ Icc 0 F.S) (y : X) :
+    F.face.chart F.B (t,y) = (F.direction e he).point (t,-y) := by
+  obtain ⟨φ,hφ⟩ := F.charts.diffeo t ht F.face.θ
+  have hi : Function.Injective (Ψ F.B.neg t F.face.θ) := fun x x' hx => by
+    rw [F.B.optical_neg,F.B.optical_neg,neg_inj,← hφ,← hφ] at hx
     exact φ.injective hx
-  have hs : NormalData.slice (D.broad.U minus) t = NormalData.slice D.buffer.neg t :=
-    funext fun z => (neg_one_mul _).trans (congrArg Neg.neg (D.phases t ht z.1 z.2).1)
-  have h₁ : Ψ D.buffer.neg t f.θ (f.point D.buffer.toBufferSlab (t,y)) = label f.a (-f.v,-y) := by
-    rw [D.buffer.optical_neg]
-    change -Ψ D.buffer.u t f.θ (D.buffer.X f.θ (t,label f.a (f.v,y))) = _
-    rw [D.buffer.charts.right f.θ ht,← map_neg]
+  have hs : NormalData.slice (F.broad.U minus) t = NormalData.slice F.B.neg t :=
+    funext fun z => (neg_one_mul _).trans (congrArg Neg.neg (F.phase t ht z.1 z.2))
+  have h₁ : Ψ F.B.neg t F.face.θ (F.face.point F.B (t,y)) =
+      label F.face.a (-F.face.v,-y) := by
+    rw [F.B.optical_neg]
+    change -Ψ F.B.u t F.face.θ (F.B.X F.face.θ (t,label F.face.a (F.face.v,y))) = _
+    rw [F.charts.right F.face.θ ht,← map_neg]
     rfl
-  have h₂ : Ψ D.buffer.neg t f.θ ((D.broad.chart minus f.a).Φ t (-f.v,-y)) =
-      label f.a (-f.v,-y) := by
-    have h₃ := (D.broad.inverse_slices minus f.a).right t ht (label f.a (-f.v,-y))
-    have h₄ : Ψ (D.broad.U minus) t f.θ = Ψ D.buffer.neg t f.θ := by unfold Ψ; rw [hs]
-    rw [D.broad.chart_apply minus f.a ht,← h₄]
+  have h₂ : Ψ F.B.neg t F.face.θ ((F.broad.chart minus F.face.a).Φ t (-F.face.v,-y)) =
+      label F.face.a (-F.face.v,-y) := by
+    have h₃ := (F.broad.inverse_slices minus F.face.a).right t ht (label F.face.a (-F.face.v,-y))
+    have h₄ : Ψ (F.broad.U minus) t F.face.θ = Ψ F.B.neg t F.face.θ := by unfold Ψ; rw [hs]
+    rw [F.broad.chart_apply minus F.face.a ht,← h₄]
     exact h₃
   exact Prod.ext rfl (hi (h₁.trans h₂.symm))
 
 /-- A field with the size of a magnitude of the signed face has the same mixed norms. -/
-theorem norm_direction {F : ℝ × Space → ℝ≥0∞} {m : TurnLength}
-    (hF : ∀ q ∈ Icc 0 S ×ˢ (univ : Set Space),
-      F q = ENNReal.ofReal ((D.direction f e he).length m q)) :
-    f.normT D.buffer.toBufferSlab F = (D.direction f e he).norm univ .S m ∧
-      f.normQ D.buffer.toBufferSlab F = (D.direction f e he).norm univ .Q m := by
-  have h₀ : ∀ t ∈ Icc 0 S, ∀ y, F (f.chart D.buffer.toBufferSlab (t,y)) =
-      univ.indicator ((D.direction f e he).magnitude m) (t,-y) := fun t ht y => by
-    have hz : (t,-y) ∈ domain S := ⟨ht,mem_univ _⟩
-    rw [indicator_univ,FaceDirection.magnitude,indicator_of_mem hz,← D.chart_eq f e he ht]
-    exact hF _ ⟨ht,mem_univ _⟩
+theorem norm_direction {G : ℝ × Space → ℝ≥0∞} {m : TurnLength}
+    (hG : ∀ q ∈ Icc 0 F.S ×ˢ (univ : Set Space),
+      G q = ENNReal.ofReal ((F.direction e he).length m q)) :
+    F.face.normT F.B G = (F.direction e he).norm univ .S m ∧
+      F.face.normQ F.B G = (F.direction e he).norm univ .Q m := by
+  have h₀ : ∀ t ∈ Icc 0 F.S, ∀ y, G (F.face.chart F.B (t,y)) =
+      univ.indicator ((F.direction e he).magnitude m) (t,-y) := fun t ht y => by
+    have hz : (t,-y) ∈ domain F.S := ⟨ht,mem_univ _⟩
+    rw [indicator_univ,FaceDirection.magnitude,indicator_of_mem hz,← F.chart_eq e he ht]
+    exact hG _ ⟨ht,mem_univ _⟩
   exact ⟨Face.normT_reflect h₀ _,Face.normQ_reflect h₀ _⟩
 
-/-- A field with the length of a field of the first order on the signed face has the same mixed
-norms, and Q is the supremum over all labels. -/
-theorem norm_first {F : ℝ × Space → ℝ≥0∞} {i : Fin 7}
-    (hF : ∀ t ∈ Icc 0 S, ∀ y, F ((D.direction f e he).point (t,y)) =
-      ENNReal.ofReal ((D.direction f e he).leaf.length ((D.direction f e he).first i) (t,y))) :
-    f.normT D.buffer.toBufferSlab F =
-        (D.direction f e he).leaf.S ((D.direction f e he).first i) ∧
-      f.normQ D.buffer.toBufferSlab F =
-        (D.direction f e he).leaf.Q ((D.direction f e he).first i) := by
-  have h₀ : ∀ t ∈ Icc 0 S, ∀ y, F (f.chart D.buffer.toBufferSlab (t,y)) =
-      (D.direction f e he).leaf.extended ((D.direction f e he).first i) (t,-y) := fun t ht y => by
-    rw [D.chart_eq f e he ht]
-    exact hF t ht (-y)
-  rw [← PlaneEnergy.eval_S _ ((D.direction f e he).first_smooth i),
-    ← PlaneEnergy.eval_Q _ ((D.direction f e he).first_smooth i)]
+/-- A field with the length of a smooth field on the signed face has the same mixed norms, and Q is
+the supremum over all labels. -/
+theorem norm_field {G : ℝ × Space → ℝ≥0∞} {r : ℕ} {H : Sharp.Frame.SlabField 0 r}
+    (hH : Sharp.Frame.Smooth F.S H) (hG : ∀ t ∈ Icc 0 F.S, ∀ y,
+      G ((F.direction e he).point (t,y)) =
+        ENNReal.ofReal ((F.direction e he).leaf.length H (t,y))) :
+    F.face.normT F.B G = (F.direction e he).leaf.S H ∧
+      F.face.normQ F.B G = (F.direction e he).leaf.Q H := by
+  have h₀ : ∀ t ∈ Icc 0 F.S, ∀ y, G (F.face.chart F.B (t,y)) =
+      (F.direction e he).leaf.extended H (t,-y) := fun t ht y => by
+    rw [F.chart_eq e he ht]
+    exact hG t ht (-y)
+  rw [← PlaneEnergy.eval_S _ hH,← PlaneEnergy.eval_Q _ hH]
   exact ⟨Face.normT_reflect h₀ _,Face.normQ_reflect h₀ _⟩
 
-end AngularPrefix
+end SignedFace
 
 end Curvature.Optical.Buffer

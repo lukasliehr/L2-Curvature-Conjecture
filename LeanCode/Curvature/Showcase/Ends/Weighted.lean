@@ -9,7 +9,7 @@ An end atlas of a spacetime has one chart of every leaf over its window. The lab
 are an isometry of `(S, γ s)` with this leaf, and they carry `κ s` to the second form. So the
 charts of the atlas give charts of `S` in which the components of `γ s` and `κ s` are the Cartesian
 arrays of the atlas. The weighted continuity of the atlas is therefore the finiteness and the
-continuity in time of the weighted norms of the showcase in these charts.
+continuity in time of the weightedSq norms of the showcase in these charts.
 -/
 
 open Set Filter MeasureTheory Manifold IsManifold
@@ -99,20 +99,20 @@ theorem secondArray_label (r : U) {y : E3} (hy : 1 < ‖y‖) (i j : Fin 3) :
   exact congrArg (fun a : EndChart.Array => a (i,j))
     ((A.slice r).pull_array (P.diffeo h r.val) (R.leaf_second r.val) hy).symm
 
-/-- Weighted continuity of an end atlas is finiteness and continuity in time of the weighted norms
+/-- Weighted continuity of an end atlas is finiteness and continuity in time of the weightedSq norms
 of the components of `γ` and `κ` in the charts of the labels. -/
 theorem weighted_labels_iff {φ : ℝ → OpenPartialHomeomorph S E3}
     (hφ : ∀ r : U, φ r.val.val = labelChart P A r) :
     A.WeightedContinuous ↔
-      (∀ (r : U) (i j : Fin 3), weighted 2 1 (fun y =>
+      (∀ (r : U) (i j : Fin 3), weightedSq 2 1 (fun y =>
         comp (φ r.val.val) (γ r.val.val).inner y i j -
           (1 : Matrix (Fin 3) (Fin 3) ℝ) i j) < ⊤) ∧
-      (∀ (r : U) (i j : Fin 3), weighted 1 0 (fun y =>
+      (∀ (r : U) (i j : Fin 3), weightedSq 1 0 (fun y =>
         comp (φ r.val.val) (κ r.val.val) y i j) < ⊤) ∧
-      (∀ (s : U) (i j : Fin 3), Tendsto (fun r : U => weighted 2 1 fun y =>
+      (∀ (s : U) (i j : Fin 3), Tendsto (fun r : U => weightedSq 2 1 fun y =>
         comp (φ r.val.val) (γ r.val.val).inner y i j -
           comp (φ s.val.val) (γ s.val.val).inner y i j) (𝓝 s) (𝓝 0)) ∧
-      ∀ (s : U) (i j : Fin 3), Tendsto (fun r : U => weighted 1 0 fun y =>
+      ∀ (s : U) (i j : Fin 3), Tendsto (fun r : U => weightedSq 1 0 fun y =>
         comp (φ r.val.val) (κ r.val.val) y i j - comp (φ s.val.val) (κ s.val.val) y i j)
           (𝓝 s) (𝓝 0) := by
   simp only [hφ]

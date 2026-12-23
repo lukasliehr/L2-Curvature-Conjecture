@@ -187,4 +187,14 @@ theorem flat_of_endAtlas (R : Represents h P T n γ κ)
     rw [Subtype.image_preimage_coe, R.carrier]
   exact he ▸ Ends.flatFamily R A hw hB hi hc
 
+/-- One weighted continuous end atlas over the whole interval gives one continuous family of ends
+over `[0,T]`. -/
+theorem flatFamily_of_endAtlas (R : Represents h P T n γ κ) {A : h.EndAtlas univ}
+    (hA : A.WeightedContinuous) : FlatFamily (Icc 0 T) (fun s => (γ s).inner) κ := by
+  have hJ : IsCompact J.carrier := R.carrier ▸ isCompact_Icc
+  have he : Subtype.val '' (univ : Set J) = Icc 0 T := by
+    rw [image_univ, Subtype.range_val, R.carrier]
+  exact he ▸ Ends.flatFamily R A hA subset_rfl ordConnected_univ
+    (isCompact_iff_isCompact_univ.mp hJ)
+
 end Curvature.Showcase.Represents

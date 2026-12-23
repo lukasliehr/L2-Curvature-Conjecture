@@ -7,7 +7,7 @@ import Curvature.Showcase.Data.EndSquare
 An end `φ` of the showcase is a chart of the maximal atlas that maps the complement of a compact
 set onto `{|y| > 1}`, which is an `EndChart` of the library with the core `φ.sourceᶜ`. The entries
 of the two Cartesian arrays are the components of the showcase, so the two weighted conditions
-agree by the comparison of the weighted norms.
+agree by the comparison of the weightedSq norms.
 -/
 
 open Set Filter MeasureTheory Manifold

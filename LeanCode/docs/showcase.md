@@ -22,12 +22,40 @@ file with proofs with the same type and value.
   slices are Cauchy hypersurfaces if and only if every such curve on `(a,b)` has limits at
   both ends. Mathlib has no causal curves, and this form needs no spacetime manifold.
 * **Ends.** The charts at infinity depend on the time and only need to exist near every
-  time. The text requires the same of a given development. The development that the main
+  time. The text requires the same of a given development. The development that the first
   theorem constructs has one family of charts over the whole interval.
+* **Second fundamental form.** No field of a development says that `k` is smooth and symmetric.
+  Both follow from `∂ₜ g = -2 n k`.
 * **Charts.** Lengths and derivatives at a point are computed in the chart `chartAt` at this
   point. The bridge proves that every chart of the maximal atlas gives the same value.
 * **Volume.** The measure is chosen by its property in the charts. The bridge proves that
   it exists and is unique.
+
+## Comparison with the paper
+
+The main theorem of [Klainerman, Rodnianski and Szeftel](https://arxiv.org/abs/1204.1767) (Theorem 2.2) starts with an
+asymptotically flat vacuum solution and a maximal foliation. Up to a time that depends on
+`‖Ric‖`, `‖∇k‖` and the volume radius of the initial slice, it bounds `‖𝐑‖` and `‖∇k‖` on the
+slices, the volume radius and the higher derivatives of `𝐑`.
+
+* `bounds_on_given_development` has this form. The constants depend on an upper bound `M` for
+  the two norms and a lower bound `ν` for the volume radius.
+* `bounded_L2_curvature` adds that the solution exists on `[0,T]` and is unique. It assumes
+  that the initial norms of all orders are finite. The constants do not depend on their size.
+* The paper leaves the decay at infinity open. `IsEnd` fixes one end with weighted square
+  integrals. The decay `g - e = O(1/r)`, `k = O(1/r²)` of Schwarzschild and Kerr is allowed.
+* Data and solutions are smooth, as in the paper. Neither theorem asserts existence for rough
+  data with finite `L²` norms only.
+
+## Checks
+
+* [formulas.py](../scripts/formulas.py) repeats the coordinate formulas outside Lean. It tests them on the round
+  sphere, Schwarzschild, Kasner, Kerr and random metrics, mostly in exact arithmetic. This covers the
+  signs, the Bianchi and Ricci identities, the constraint equations and the independence of the chart.
+* [Example.lean](../Curvature/Showcase/Example.lean) computes the definitions for Euclidean data and Minkowski space. In particular
+  the hypotheses of both theorems can be satisfied.
+* `python3 scripts/check.py --checkpoint` compares the two files as described above. The full replay
+  also collects the axioms of both theorems.
 
 ## Correspondence
 
@@ -42,7 +70,7 @@ file with proofs with the same type and value.
 | `InitialData`, `size`, `AsymptoticallyFlat` | `MaximalData`, `P`, its asymptotic flatness | [good, size_eq, flat_iff](../Curvature/Showcase/Data/Initial.lean) |
 | `Development.vacuum` | vacuum equations of the spacetime | [vacuum_iff](../Curvature/Showcase/Spacetime/Vacuum.lean) |
 | `Development.curvature` | observer norm of `𝐃ʲ𝐑` on a leaf | [curvature_eq](../Curvature/Showcase/Spacetime/Curvature.lean) |
-| `Development.secondForm` | norm of `∇k` on a leaf | [secondForm_eq](../Curvature/Showcase/Leaves/SecondForm.lean) |
+| `Development.secondForm` | norm of `∇ʲk` on a leaf, compared for `j = 1` | [secondForm_eq](../Curvature/Showcase/Leaves/SecondForm.lean) |
 | `Development.cauchy` | `Causal.Cauchy` for every slice | [cauchy_iff](../Curvature/Showcase/Global/Cauchy.lean) |
 | `Development.flat` | end atlases of `Development.Admissible` | [flat_iff](../Curvature/Showcase/Ends/Flat.lean) |
 

@@ -10,7 +10,7 @@ so that the library can prove them. The definitions must agree literally with th
 -/
 
 open Set Filter MeasureTheory Manifold Bundle
-open scoped ContDiff ENNReal Topology
+open scoped ContDiff ENNReal NNReal Topology
 
 noncomputable section
 
@@ -19,7 +19,7 @@ namespace Curvature.Showcase
 /-! ## Tensor calculus in coordinates -/
 
 /-- A Riemannian or Lorentzian metric in coordinates: the domain `U` of the coordinates, the
-coordinate directions `e i`, and the components `g x i j`. -/
+coordinate directions `e i`, and the matrix `g x` of the components `gᵢⱼ` at the point `x`. -/
 structure LocalMetric (ι V : Type*) where
   U : Set V
   e : ι → V
@@ -30,7 +30,7 @@ namespace LocalMetric
 variable {ι V : Type*} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup V] [NormedSpace ℝ V] {r : ℕ}
   (P : LocalMetric ι V)
 
-/-- The partial derivative `∂ᵢ f`. It is one-sided at the boundary of `U`. -/
+/-- The partial derivative `∂ᵢ f`, taken from inside `U` at the boundary of `U`. -/
 def d (i : ι) (f : V → ℝ) (x : V) : ℝ := fderivWithin ℝ f P.U x (P.e i)
 
 /-- The Christoffel symbols `Γᵐᵢⱼ = ½ ∑ₗ gᵐˡ (∂ᵢ gⱼₗ + ∂ⱼ gᵢₗ - ∂ₗ gᵢⱼ)`. -/
@@ -92,8 +92,8 @@ variable (S) in
 /-- Two-tensors on `S`: a bilinear form on every tangent space. -/
 abbrev Tensor2 := ∀ x : S, TangentSpace 𝓘₃ x →L[ℝ] TangentSpace 𝓘₃ x →L[ℝ] ℝ
 
-/-- The components `h(∂ᵢ, ∂ⱼ)` of a two-tensor in the chart `φ`, as functions of the coordinates
-`y`. -/
+/-- The components `h(∂ᵢ, ∂ⱼ)` of a two-tensor in a smooth chart `φ`, as functions of the
+coordinates `y`. -/
 def comp (φ : OpenPartialHomeomorph S E3) (h : Tensor2 S) (y : E3) : Matrix (Fin 3) (Fin 3) ℝ :=
   .of fun i j => h (φ.symm y) (mfderiv 𝓘₃ 𝓘₃ φ.symm y (EuclideanSpace.single i (1 : ℝ)))
     (mfderiv 𝓘₃ 𝓘₃ φ.symm y (EuclideanSpace.single j (1 : ℝ)))
@@ -108,7 +108,7 @@ section Tensors
 
 variable (g : Metric S) (k : Tensor2 S) (x : S)
 
-/-- The components `kᵢⱼ` in the chart at `x`, as a tensor with two lower indices. -/
+/-- The components `kᵢⱼ` in the chart at `x`, as functions of the coordinates `y`. -/
 def compAt (y : E3) (a : Fin 2 → Fin 3) : ℝ := comp (chartAt E3 x) k y (a 0) (a 1)
 
 /-- `tr k` at the point `x` -/
@@ -145,7 +145,9 @@ def dist (g : Metric S) (x y : S) : ℝ≥0∞ :=
 def Complete (g : Metric S) : Prop :=
   ∀ u : ℕ → S, (∀ ε > 0, ∃ N, ∀ i ≥ N, ∀ j ≥ N, dist g (u i) (u j) < ε) → ∃ x, Tendsto u atTop (𝓝 x)
 
-/-- The Riemannian volume: the unique measure that is `√det(gᵢⱼ) dy` in every chart of the atlas. -/
+/-- The Riemannian volume: the measure that is `√det(gᵢⱼ) dy` in every chart of the atlas. There is
+exactly one such measure on the Borel sets of a manifold with a countable atlas, and `epsilon`
+selects it. -/
 def vol [MeasurableSpace S] (g : Metric S) : Measure S :=
   Classical.epsilon fun μ => ∀ x, ∀ B ⊆ (chartAt E3 x).source, MeasurableSet B →
     μ B = ∫⁻ y in chartAt E3 x '' B, .ofReal √(comp (chartAt E3 x) g.inner y).det
@@ -157,10 +159,10 @@ def L2 [MeasurableSpace S] (g : Metric S) (F : S → ℝ) : ℝ≥0∞ :=
 /-- The volume radius at scales at most one: the infimum of `vol(B(x,r)) / r³` over all `x ∈ S` and
 `0 < r ≤ 1`. -/
 def volumeRadius [MeasurableSpace S] (g : Metric S) : ℝ≥0∞ :=
-  ⨅ (x : S) (r ∈ Ioc (0 : ℝ) 1), vol g {y | dist g x y < .ofReal r} / .ofReal (r ^ 3)
+  ⨅ (x : S) (r ∈ Ioc (0 : ℝ≥0) 1), vol g {y | dist g x y < r} / r ^ 3
 
-/-- The weighted Sobolev norm `∑_{j ≤ m} ∫_{|y| > 1} (1 + |y|²)^{j - w} |∂ʲ f|² dy`. -/
-def weighted (m : ℕ) (w : ℤ) (f : E3 → ℝ) : ℝ≥0∞ :=
+/-- The square of a weighted Sobolev norm, `∑_{j ≤ m} ∫_{|y| > 1} (1 + |y|²)^{j - w} |∂ʲ f|² dy`. -/
+def weightedSq (m : ℕ) (w : ℤ) (f : E3 → ℝ) : ℝ≥0∞ :=
   ∑ j ∈ Finset.range (m + 1), ∫⁻ y in {y | 1 < ‖y‖},
     .ofReal ((1 + ‖y‖ ^ 2) ^ (j - w) * ‖iteratedFDeriv ℝ j f y‖ ^ 2)
 
@@ -172,21 +174,22 @@ structure IsEnd (φ : OpenPartialHomeomorph S E3) (g k : Tensor2 S) : Prop where
   smooth : φ ∈ IsManifold.maximalAtlas 𝓘₃ ∞ S
   compact : IsCompact φ.sourceᶜ
   target : φ.target = {y | 1 < ‖y‖}
-  metric : ∀ i j, weighted 2 1 (fun y => comp φ g y i j - (1 : Matrix _ _ ℝ) i j) < ⊤
-  second : ∀ i j, weighted 1 0 (fun y => comp φ k y i j) < ⊤
+  metric : ∀ i j, weightedSq 2 1 (fun y => comp φ g y i j - (1 : Matrix _ _ ℝ) i j) < ⊤
+  second : ∀ i j, weightedSq 1 0 (fun y => comp φ k y i j) < ⊤
 
-/-- The slices `(S, g t, k t)`, `t ∈ J`, are asymptotically flat, continuously in time: they have
-ends `φ t` with a common compact core which depend continuously on `t`, and the components of `g t`
-and `k t` in the charts `φ t` are continuous in `t` in the weighted norms of `IsEnd`. -/
+/-- The slices `(S, g t, k t)`, `t ∈ J`, are asymptotically flat, continuously in time. They have
+ends `φ t` which depend continuously on `t`, the points outside of the ends form a compact subset of
+`J × S`, and the components of `g t` and `k t` in the charts `φ t` depend continuously on `t` in the
+weighted norms of `IsEnd`. -/
 def FlatFamily (J : Set ℝ) (g k : ℝ → Tensor2 S) : Prop :=
   ∃ φ : ℝ → OpenPartialHomeomorph S E3, (∀ t ∈ J, IsEnd (φ t) (g t) (k t)) ∧
     IsCompact {p : ℝ × S | p.1 ∈ J ∧ p.2 ∉ (φ p.1).source} ∧
     ContinuousOn (fun p : ℝ × S => φ p.1 p.2) {p | p.1 ∈ J ∧ p.2 ∈ (φ p.1).source} ∧
     ContinuousOn (fun p : ℝ × E3 => (φ p.1).symm p.2) (J ×ˢ {y | 1 < ‖y‖}) ∧
     ∀ t ∈ J, ∀ i j,
-      Tendsto (fun s => weighted 2 1 fun y => comp (φ s) (g s) y i j - comp (φ t) (g t) y i j)
+      Tendsto (fun s => weightedSq 2 1 fun y => comp (φ s) (g s) y i j - comp (φ t) (g t) y i j)
         (𝓝[J] t) (𝓝 0) ∧
-      Tendsto (fun s => weighted 1 0 fun y => comp (φ s) (k s) y i j - comp (φ t) (k t) y i j)
+      Tendsto (fun s => weightedSq 1 0 fun y => comp (φ s) (k s) y i j - comp (φ t) (k t) y i j)
         (𝓝[J] t) (𝓝 0)
 
 end Riemannian
@@ -243,8 +246,8 @@ def spacetimeMetric (T : ℝ) (φ : OpenPartialHomeomorph S E3) :
   e := Sum.elim (fun _ => (1, 0)) fun i => (0, EuclideanSpace.single i 1)
   g z := .fromBlocks (.of fun _ _ => -n z.1 (φ.symm z.2) ^ 2) 0 0 (comp φ (g z.1).inner z.2)
 
-/-- The curve `t ↦ (t, x t)`, `t ∈ I`, is causal: it is continuous and piecewise `C¹`, with
-`|dx/dt| ≤ n`. -/
+/-- The curve `t ↦ (t, x t)` on the open interval `I` is causal: it is continuous and piecewise
+`C¹`, with `|dx/dt| ≤ n`. -/
 def CausalOn (x : ℝ → S) (I : Set ℝ) : Prop :=
   ∀ t ∈ I, (∃ ε > 0, ContMDiffOn 𝓘(ℝ) 𝓘₃ 1 x (Icc (t - ε) t) ∧
       ContMDiffOn 𝓘(ℝ) 𝓘₃ 1 x (Icc t (t + ε))) ∧
@@ -254,9 +257,9 @@ def CausalOn (x : ℝ → S) (I : Set ℝ) : Prop :=
 end Spacetime
 
 /-- A development of the initial data `D` on the time interval `[0,T]`: a smooth solution
-`𝐠 = -n² dt² + g t` of the Einstein vacuum equations on `[0,T] × S` whose slices `{t} × S` are
-complete maximal Cauchy hypersurfaces, with `n → 1` at infinity and asymptotically flat `(S, g t, k
-t)`. -/
+`𝐠 = -n² dt² + g t` of the Einstein vacuum equations on `[0,T] × S`. The slices `{t} × S` are
+complete, asymptotically flat, maximal Cauchy hypersurfaces, and `n → 1` at infinity. Only the
+values of `n`, `g` and `k` at times in `[0,T]` matter. -/
 structure Development (D : InitialData) (T : ℝ) where
   /-- the lapse -/
   n : ℝ → D.S → ℝ
@@ -264,6 +267,7 @@ structure Development (D : InitialData) (T : ℝ) where
   g : ℝ → Metric D.S
   /-- the second fundamental form of `{t} × S` -/
   k : ℝ → Tensor2 D.S
+  pos : 0 < T
   smooth_n : ∀ x, ContDiffOn ℝ ∞ (fun z : ℝ × E3 => n z.1 ((chartAt E3 x).symm z.2))
     (Icc 0 T ×ˢ (chartAt E3 x).target)
   smooth_g : ∀ x i j, ContDiffOn ℝ ∞ (fun z : ℝ × E3 => comp (chartAt E3 x) (g z.1).inner z.2 i j)
@@ -279,8 +283,8 @@ structure Development (D : InitialData) (T : ℝ) where
   maximal : ∀ t ∈ Icc 0 T, ∀ x, trace (g t) (k t) x = 0
   initial : g 0 = D.g ∧ k 0 = D.k
   complete : ∀ t ∈ Icc 0 T, Complete (g t)
-  /-- The slices are Cauchy hypersurfaces: a causal curve converges at both ends of its time
-  interval. -/
+  /-- The slices are Cauchy hypersurfaces: every causal curve on a time interval `(a,b)` has limits
+  at both ends, so it can only end at the times `0` and `T`. -/
   cauchy : ∀ a ∈ Icc 0 T, ∀ b ∈ Icc 0 T, a < b → ∀ x, CausalOn n g x (Ioo a b) →
     (∃ p, Tendsto x (𝓝[>] a) (𝓝 p)) ∧ ∃ p, Tendsto x (𝓝[<] b) (𝓝 p)
   lapse : ∀ t ∈ Icc 0 T, Tendsto (n t) (cocompact D.S) (𝓝 1)
@@ -301,8 +305,8 @@ def curvature (j : ℕ) (t : ℝ) : ℝ≥0∞ :=
     normSq (.fromBlocks (.of fun _ _ => E.n t x ^ 2) 0 0 (comp (chartAt E3 x) (E.g t).inner y))
       (P.nablas P.Riem j (t, y))
 
-/-- `‖∇k‖` in `L²` of the slice `{t} × S`. -/
-def secondForm (t : ℝ) : ℝ≥0∞ := L2 (E.g t) (tensorSq (E.g t) (E.k t) · 1)
+/-- `‖∇ʲk‖` in `L²` of the slice `{t} × S`. -/
+def secondForm (j : ℕ) (t : ℝ) : ℝ≥0∞ := L2 (E.g t) (tensorSq (E.g t) (E.k t) · j)
 
 end Development
 
@@ -312,24 +316,25 @@ universe u
 
 /-- The statement of `bounded_L2_curvature`, for data in the universe `u`. -/
 def BoundedCurvature : Prop :=
-  ∀ M ν : ℝ, 0 < ν → ∃ (T C : ℝ) (A : ℕ → ℝ), 0 < T ∧ 0 < C ∧ ∀ D : InitialData.{u},
-    D.AsymptoticallyFlat → (∀ m, D.size m < ⊤) →
-    D.size 0 ≤ .ofReal M → .ofReal ν ≤ volumeRadius D.g →
-    ∃ E : Development D T,
-      (∀ t ∈ Icc 0 T, E.curvature 0 t + E.secondForm t ≤ .ofReal C ∧
-        .ofReal C⁻¹ ≤ volumeRadius (E.g t)) ∧
-      (∀ m ≥ 1, ∀ t ∈ Icc 0 T,
-        ∑ j ∈ Finset.range (m + 1), E.curvature j t ≤ .ofReal (A m) * D.size m) ∧
-      ∀ T' > 0, ∀ E' : Development D T', ∀ t ∈ Icc 0 (min T T'),
-        E'.n t = E.n t ∧ E'.g t = E.g t
+  ∀ M ν : ℝ≥0, 0 < ν →
+    ∃ (T : ℝ) (C : ℝ≥0) (A : ℕ → ℝ≥0), 0 < T ∧ 0 < C ∧ ∀ D : InitialData.{u},
+      D.AsymptoticallyFlat → (∀ m, D.size m < ⊤) → D.size 0 ≤ M → ν ≤ volumeRadius D.g →
+      ∃ E : Development D T,
+        (∀ t ∈ Icc 0 T, E.curvature 0 t + E.secondForm 1 t ≤ C ∧ 1 / C ≤ volumeRadius (E.g t)) ∧
+        (∀ m ≥ 1, ∀ t ∈ Icc 0 T,
+          ∑ j ∈ Finset.range (m + 1), E.curvature j t ≤ A m * D.size m) ∧
+        FlatFamily (Icc 0 T) (fun t => (E.g t).inner) E.k ∧
+        ∀ T' : ℝ, ∀ E' : Development D T', ∀ t ∈ Icc 0 (min T T'),
+          E'.n t = E.n t ∧ E'.g t = E.g t
 
 /-- The statement of `bounds_on_given_development`, for data in the universe `u`. -/
 def GivenDevelopment : Prop :=
-  ∀ M ν : ℝ, 0 < ν → ∃ (T C : ℝ) (A : ℕ → ℝ), 0 < T ∧ 0 < C ∧ ∀ D : InitialData.{u},
-    D.AsymptoticallyFlat → D.size 0 ≤ .ofReal M → .ofReal ν ≤ volumeRadius D.g →
-    ∀ T' > 0, ∀ E : Development D T', ∀ t ∈ Icc 0 (min T T'),
-      E.curvature 0 t + E.secondForm t ≤ .ofReal C ∧ .ofReal C⁻¹ ≤ volumeRadius (E.g t) ∧
-      ∀ m ≥ 1, D.size m < ⊤ →
-        ∑ j ∈ Finset.range (m + 1), E.curvature j t ≤ .ofReal (A m) * D.size m
+  ∀ M ν : ℝ≥0, 0 < ν →
+    ∃ (T : ℝ) (C : ℝ≥0) (A : ℕ → ℝ≥0), 0 < T ∧ 0 < C ∧ ∀ D : InitialData.{u},
+      D.AsymptoticallyFlat → D.size 0 ≤ M → ν ≤ volumeRadius D.g →
+      ∀ T' : ℝ, ∀ E : Development D T', ∀ t ∈ Icc 0 (min T T'),
+        E.curvature 0 t + E.secondForm 1 t ≤ C ∧ 1 / C ≤ volumeRadius (E.g t) ∧
+        ∀ m ≥ 1, D.size m < ⊤ →
+          ∑ j ∈ Finset.range (m + 1), E.curvature j t ≤ A m * D.size m
 
 end Curvature.Showcase

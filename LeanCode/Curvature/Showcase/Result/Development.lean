@@ -37,6 +37,7 @@ theorem exists_development {D : InitialData.{u}} {h : D.Good} {T : ℝ} (hT : 0 
     n := n
     g := γ
     k := κ
+    pos := hT
     smooth_n := fun x => R.smooth_lapse 𝒟.clock
       (IsManifold.chart_mem_maximalAtlas (M := (D.toMaximal h).M) x)
     smooth_g := fun x => R.smooth_metric 𝒟.clock

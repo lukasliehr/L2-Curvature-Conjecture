@@ -6,7 +6,7 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 11,987 modules and 232,444
+The integrated Worldstream build covers 11,990 modules and 232,555
 indexed declarations. The ledger records all 2,533 labels as
 complete (100%), none partial and none open. This checkpoint used
 the integrated build and dependency report, with no independent
@@ -46,7 +46,8 @@ kernel replay, in this order.
 * **Proofs.** [Showcase_WithProofs.lean](Showcase_WithProofs.lean) has the same text as `Showcase.lean` with the proofs
   from the library. [Compare.lean](scripts/Compare.lean) compares the two files and collects the axioms.
 * **Checks.** Compare the statement with the published theorem and with the text
-  twice, the second time by an independent reader.
+  twice, the second time by an independent reader. [The example](Curvature/Showcase/Example.lean) computes the definitions
+  in flat space. `python3 scripts/formulas.py` tests the coordinate formulas outside Lean.
 * **Replay.** The full kernel replay comes last and includes `Showcase_WithProofs.lean`.
 
 The completed parts and their entry points are the following. The last ones come first.
@@ -368,7 +369,7 @@ The completed parts and their entry points are the following. The last ones come
    [energy contraction](../part04.tex#L6563-L6678),
    [section integrals](../part07.tex#L3112-L3121) and
    [product trace](../part08.tex#L3909-L3985) passed
-   `make`, `make check` and `make verify`. The manuscript has 1,864
+   `make`, `make check` and `make verify`. The manuscript has 2,003
    pages and 14,853 direct dependency edges. All 2,533 labels retain
    their schedule indices.
 

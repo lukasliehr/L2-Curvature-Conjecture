@@ -2,18 +2,39 @@
 
 [Full PDF](main.pdf) · [Master TeX](main.tex) · [Full mathematical review](review/third-assessment.md) · [Section index](review/README.md) · [Review instructions](AGENTS.md)
 
-This twenty-part mathematical blueprint is based on revision 43. The **1,864 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
+This twenty-part mathematical blueprint is based on revision 43. The **2,003 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
 
-The [Lean formalization](LeanCode/README.md) covers **100%** of the blueprint (2,533 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems are proved, [Theorem 1.19](part01.tex#L1586) as [`Curvature.Final.main_theorem`](LeanCode/Curvature/Final/Continuation/MainResult.lean) and [Theorem 1.20](part01.tex#L1890) as [`Curvature.Final.given_development`](LeanCode/Curvature/Final/Continuation/GivenResult.lean). [Showcase.lean](LeanCode/Showcase.lean) states them for readers with definitions that only use mathlib. Its connection with the library and the final full kernel replay are in progress.
+The [Lean formalization](LeanCode/README.md) covers **100%** of the blueprint (2,533 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems are proved, [Theorem 1.19](part01.tex#L1586) as [`Curvature.Final.main_theorem`](LeanCode/Curvature/Final/Continuation/MainResult.lean) and [Theorem 1.20](part01.tex#L1890) as [`Curvature.Final.given_development`](LeanCode/Curvature/Final/Continuation/GivenResult.lean). [Showcase.lean](LeanCode/Showcase.lean) states them for readers with definitions that only use mathlib. The final full kernel replay is in progress.
 
 The [coverage table](review/coverage.tsv) gives a row for every section. The [change table](review/changes.tsv) records the 552 arguments revised in the mathematical review after the twenty-part checkout at 933df11 and their callers at that stage. Both theorem statements are unchanged from the starting checkout.
+
+## What has been verified
+
+[Showcase.lean](LeanCode/Showcase.lean) states the theorem in Lean. It imports only [mathlib](https://github.com/leanprover-community/mathlib4) and contains all further definitions, so it can be read without the rest of the repository. The first of its two theorems is the bounded $L^2$ curvature theorem.
+
+> For all $M$ and $\nu>0$ there are a time $T>0$ and constants $C$, $A_m$ with the following property. Let $(S,g,k)$ be smooth, complete, asymptotically flat, maximal vacuum initial data with $\|\mathrm{Ric}\|_{L^2}+\|\nabla k\|_{L^2}\le M$, volume radius at least $\nu$ and finite norms of all derivatives of $\mathrm{Ric}$ and $\nabla k$. Then the Einstein vacuum equations have a unique smooth solution $\mathbf g=-n^2\,dt^2+g_t$ on $[0,T]\times S$ with these data whose slices are complete, asymptotically flat, maximal Cauchy hypersurfaces. On every slice $\|\mathbf R\|_{L^2}+\|\nabla k\|_{L^2}\le C$, the volume radius is at least $1/C$, and $\sum_{j\le m}\|\mathbf D^j\mathbf R\|_{L^2}\le A_m\sum_{j\le m}(\|\nabla^j\mathrm{Ric}\|_{L^2}+\|\nabla^{j+1}k\|_{L^2})$ with the norms of the initial data on the right.
+
+```lean
+theorem bounded_L2_curvature (M ν : ℝ≥0) (hν : 0 < ν) :
+    ∃ (T : ℝ) (C : ℝ≥0) (A : ℕ → ℝ≥0), 0 < T ∧ 0 < C ∧ ∀ D : InitialData,
+      D.AsymptoticallyFlat → (∀ m, D.size m < ⊤) → D.size 0 ≤ M → ν ≤ volumeRadius D.g →
+      ∃ E : Development D T,
+        (∀ t ∈ Icc 0 T, E.curvature 0 t + E.secondForm 1 t ≤ C ∧ 1 / C ≤ volumeRadius (E.g t)) ∧
+        (∀ m ≥ 1, ∀ t ∈ Icc 0 T,
+          ∑ j ∈ Finset.range (m + 1), E.curvature j t ≤ A m * D.size m) ∧
+        FlatFamily (Icc 0 T) (fun t => (E.g t).inner) E.k ∧
+        ∀ T' : ℝ, ∀ E' : Development D T', ∀ t ∈ Icc 0 (min T T'),
+          E'.n t = E.n t ∧ E'.g t = E.g t
+```
+
+The second theorem gives the same estimates on every given solution, which is the form of the [published theorem](https://arxiv.org/abs/1204.1767). [Showcase_WithProofs.lean](LeanCode/Showcase_WithProofs.lean) is the same file with the proofs from the library. They depend only on the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. [The notes](LeanCode/docs/showcase.md) explain the choices, compare the statement with the paper and list the theorems that connect the definitions with the library.
 
 ## The two results
 
 | Result | Scope |
 |---|---|
-| [Theorem 1.19](part01.tex#L1586) · [page 20](main.pdf#page=20) | Construct a development on a closed interval with uniform bounds. All intrinsic initial orders must be finite. The time and low bound depend on the low size and the lower bound for the unit volume radius. |
-| [Theorem 1.20](part01.tex#L1890) · [page 24](main.pdf#page=24) | Estimate a prescribed smooth admissible development on the available interval. A higher estimate requires initial finiteness through the order in question. The proof is independent of Theorem 1.19. |
+| [Theorem 1.19](part01.tex#L1586) · [page 21](main.pdf#page=21) | Construct a development on a closed interval with uniform bounds. All intrinsic initial orders must be finite. The time and low bound depend on the low size and the lower bound for the unit volume radius. |
+| [Theorem 1.20](part01.tex#L1890) · [page 25](main.pdf#page=25) | Estimate a prescribed smooth admissible development on the available interval. A higher estimate requires initial finiteness through the order in question. The proof is independent of Theorem 1.19. |
 
 [Section 2](part01.tex#L3116) explains the argument. [Section 3](part01.tex#L3258) states the conventions and the status of the draft. The construction is assembled in [Section 137](part20.tex#L4420), followed by [uniqueness in Section 138](part20.tex#L8993).
 
@@ -165,32 +186,32 @@ python3 review/review.py plan st:cartan-wave:factor-three
 
 ## Read by topic
 
-The master includes one TeX file per part, in the order below. Each part starts at a section boundary. The original 12 parts ranged from about 6 to 540 pages, with introductory material outside them. The twenty parts range from **64 to 112 pages**. All labelled arguments retain their order and numbers. Forward references remain, especially in the introduction. For a strict order on recorded dependencies, use the [review schedule](review/order.tsv).
+The master includes one TeX file per part, in the order below. Each part starts at a section boundary. The original 12 parts ranged from about 6 to 540 pages, with introductory material outside them. The twenty parts range from **69 to 120 pages**. All labelled arguments retain their order and numbers. Forward references remain, especially in the introduction. For a strict order on recorded dependencies, use the [review schedule](review/order.tsv).
 
 | Part | Subject and source | Sections | PDF pages |
 |---:|:---|---:|---:|
-| 1 | [The main theorems and Fourier analysis](part01.tex) | 1–5 | [6–86](main.pdf#page=6) |
-| 2 | [Energy spaces, operators and geometric identities](part02.tex) | 6–10 | [87–193](main.pdf#page=87) |
-| 3 | [Elliptic regularity and the harmonic radius](part03.tex) | 11–17 | [194–297](main.pdf#page=194) |
-| 4 | [Wave energy and the parabolic graph equation](part04.tex) | 18–21 | [298–375](main.pdf#page=298) |
-| 5 | [Heat flow, trace estimates and local existence](part05.tex) | 22–27 | [376–486](main.pdf#page=376) |
-| 6 | [Maximal graphs, null measures and registration](part06.tex) | 28–32 | [487–590](main.pdf#page=487) |
-| 7 | [Small data and the Coulomb frame](part07.tex) | 33–40 | [591–702](main.pdf#page=591) |
-| 8 | [Constraint extension and the initial optical function](part08.tex) | 41–55 | [703–814](main.pdf#page=703) |
-| 9 | [Fourier integral operators and the initial inverse](part09.tex) | 56–68 | [815–878](main.pdf#page=815) |
-| 10 | [Exterior geometry, transported frames and cap traces](part10.tex) | 69–74 | [879–965](main.pdf#page=879) |
-| 11 | [Optical estimates and curvature potentials](part11.tex) | 75–79 | [966–1062](main.pdf#page=966) |
-| 12 | [Angular alignment and the optical bootstrap](part12.tex) | 80–84 | [1063–1147](main.pdf#page=1063) |
-| 13 | [Signed angular sums and shear](part13.tex) | 85–93 | [1148–1217](main.pdf#page=1148) |
-| 14 | [Quadratic contractions and the scalar error](part14.tex) | 94–98 | [1218–1302](main.pdf#page=1218) |
-| 15 | [Strichartz estimates for the parametrix](part15.tex) | 99–103 | [1303–1381](main.pdf#page=1303) |
-| 16 | [Wave representation and bilinear estimates](part16.tex) | 104–111 | [1382–1483](main.pdf#page=1382) |
-| 17 | [Elliptic recovery and higher derivatives](part17.tex) | 112–118 | [1484–1572](main.pdf#page=1484) |
-| 18 | [The bootstrap argument and transfer of the bounds](part18.tex) | 119–125 | [1573–1683](main.pdf#page=1573) |
-| 19 | [Higher-order energy and local continuation](part19.tex) | 126–132 | [1684–1774](main.pdf#page=1684) |
-| 20 | [Continuation, proof of the main theorem and uniqueness](part20.tex) | 133–138 | [1775–1862](main.pdf#page=1775) |
+| 1 | [The main theorems and Fourier analysis](part01.tex) | 1–5 | [6–92](main.pdf#page=6) |
+| 2 | [Energy spaces, operators and geometric identities](part02.tex) | 6–10 | [93–207](main.pdf#page=93) |
+| 3 | [Elliptic regularity and the harmonic radius](part03.tex) | 11–17 | [208–319](main.pdf#page=208) |
+| 4 | [Wave energy and the parabolic graph equation](part04.tex) | 18–21 | [320–403](main.pdf#page=320) |
+| 5 | [Heat flow, trace estimates and local existence](part05.tex) | 22–27 | [404–523](main.pdf#page=404) |
+| 6 | [Maximal graphs, null measures and registration](part06.tex) | 28–32 | [524–635](main.pdf#page=524) |
+| 7 | [Small data and the Coulomb frame](part07.tex) | 33–40 | [636–755](main.pdf#page=636) |
+| 8 | [Constraint extension and the initial optical function](part08.tex) | 41–55 | [756–875](main.pdf#page=756) |
+| 9 | [Fourier integral operators and the initial inverse](part09.tex) | 56–68 | [876–944](main.pdf#page=876) |
+| 10 | [Exterior geometry, transported frames and cap traces](part10.tex) | 69–74 | [945–1037](main.pdf#page=945) |
+| 11 | [Optical estimates and curvature potentials](part11.tex) | 75–79 | [1038–1140](main.pdf#page=1038) |
+| 12 | [Angular alignment and the optical bootstrap](part12.tex) | 80–84 | [1141–1231](main.pdf#page=1141) |
+| 13 | [Signed angular sums and shear](part13.tex) | 85–93 | [1232–1306](main.pdf#page=1232) |
+| 14 | [Quadratic contractions and the scalar error](part14.tex) | 94–98 | [1307–1398](main.pdf#page=1307) |
+| 15 | [Strichartz estimates for the parametrix](part15.tex) | 99–103 | [1399–1484](main.pdf#page=1399) |
+| 16 | [Wave representation and bilinear estimates](part16.tex) | 104–111 | [1485–1593](main.pdf#page=1485) |
+| 17 | [Elliptic recovery and higher derivatives](part17.tex) | 112–118 | [1594–1688](main.pdf#page=1594) |
+| 18 | [The bootstrap argument and transfer of the bounds](part18.tex) | 119–125 | [1689–1808](main.pdf#page=1689) |
+| 19 | [Higher-order energy and local continuation](part19.tex) | 126–132 | [1809–1906](main.pdf#page=1809) |
+| 20 | [Continuation, proof of the main theorem and uniqueness](part20.tex) | 133–138 | [1907–2001](main.pdf#page=1907) |
 
-The [references](main.pdf#page=1861) follow Part 20. The title page, preamble, part inputs and bibliography live in [main.tex](main.tex). Compile that file from the repository root. Part files share its notation, numbering and bibliography.
+The [references](main.pdf#page=2002) follow Part 20. The title page, preamble, part inputs and bibliography live in [main.tex](main.tex). Compile that file from the repository root. Part files share its notation, numbering and bibliography.
 
 ## Start a fresh review
 

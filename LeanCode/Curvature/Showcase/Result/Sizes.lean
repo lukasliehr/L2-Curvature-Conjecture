@@ -10,6 +10,7 @@ initial data have the same volume radius as well.
 -/
 
 open Set
+open scoped ENNReal
 
 noncomputable section
 set_option synthInstance.maxSize 1024
@@ -17,6 +18,11 @@ set_option synthInstance.maxSize 1024
 universe u v w z
 
 namespace Curvature.Showcase
+
+/-- The inverse of a positive real bound in `[0,∞]`. -/
+theorem one_div_toNNReal {C : ℝ} (hC : 0 < C) :
+    1 / (C.toNNReal : ℝ≥0∞) = ENNReal.ofReal C⁻¹ := by
+  rw [one_div, ENNReal.ofReal_inv_of_pos hC, ENNReal.ofReal]
 
 theorem InitialData.radius_eq (D : InitialData.{u}) (h : D.Good) :
     volumeRadius D.g = Curvature.volumeRadius (D.toMaximal h).metric 1 :=
@@ -29,7 +35,7 @@ variable {D : InitialData.{u}} {h : D.Good} {T : ℝ} {E : Development D T}
 
 include R
 
-theorem secondForm_eq : E.secondForm s = 𝒟.derivativeSize s :=
+theorem secondForm_eq : E.secondForm 1 s = 𝒟.derivativeSize s :=
   Represents.secondForm_eq R s
 
 theorem radius_eq : volumeRadius (E.g s) = 𝒟.radius s :=

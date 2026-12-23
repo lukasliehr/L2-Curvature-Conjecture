@@ -3,7 +3,7 @@ import Curvature.Introduction.Development.Atlas.Weights
 import Mathlib.Algebra.Order.Chebyshev
 
 /-!
-# The weighted norms of the showcase and of the library
+# The weightedSq norms of the showcase and of the library
 
 The showcase takes the operator norms of the iterated derivatives `∂ʲ f`, the library the sum over
 all multi-indices of the classical partials. For a function that is smooth on `{|y| > 1}` each of
@@ -76,7 +76,7 @@ def partialPart (w : ℤ) (α : Index) (f : E3 → ℝ) : ℝ≥0∞ :=
   ∫⁻ y in {y : E3 | 1 < ‖y‖},
     .ofReal ((1 + ‖y‖ ^ 2) ^ ((degree α : ℤ) - w) * |Mixed.derivs axis α f y| ^ 2)
 
-/-- The summand of order `j` in the weighted norm of the showcase. -/
+/-- The summand of order `j` in the weightedSq norm of the showcase. -/
 def orderPart (w : ℤ) (j : ℕ) (f : E3 → ℝ) : ℝ≥0∞ :=
   ∫⁻ y in {y : E3 | 1 < ‖y‖},
     .ofReal ((1 + ‖y‖ ^ 2) ^ ((j : ℤ) - w) * ‖iteratedFDeriv ℝ j f y‖ ^ 2)
@@ -85,7 +85,7 @@ def orderPart (w : ℤ) (j : ℕ) (f : E3 → ℝ) : ℝ≥0∞ :=
 def partialSquare (m : ℕ) (w : ℤ) (f : E3 → ℝ) : ℝ≥0∞ := ∑ α : JetIndex m, partialPart w α.val f
 
 theorem weighted_eq_sum (m : ℕ) (w : ℤ) (f : E3 → ℝ) :
-    weighted m w f = ∑ j ∈ Finset.range (m + 1), orderPart w j f := rfl
+    weightedSq m w f = ∑ j ∈ Finset.range (m + 1), orderPart w j f := rfl
 
 section Integrals
 
@@ -132,7 +132,7 @@ theorem orderPart_le (j : ℕ) : orderPart w j f ≤
 include hf in
 /-- The square over the partials is at most a numerical constant times the norm of the showcase. -/
 theorem partialSquare_le :
-    partialSquare m w f ≤ Fintype.card (JetIndex m) * weighted m w f := by
+    partialSquare m w f ≤ Fintype.card (JetIndex m) * weightedSq m w f := by
   rw [partialSquare, ← nsmul_eq_mul, ← Finset.card_univ]
   refine Finset.sum_le_card_nsmul _ _ _ fun α _ => (partialPart_le hf w α.val).trans ?_
   exact Finset.single_le_sum_of_canonicallyOrdered (f := fun j => orderPart w j f)
@@ -140,7 +140,7 @@ theorem partialSquare_le :
 
 include hf in
 /-- The norm of the showcase is at most a numerical constant times the square over the partials. -/
-theorem weighted_le : weighted m w f ≤ ((m + 1) * 9 ^ m : ℕ) * partialSquare m w f := by
+theorem weighted_le : weightedSq m w f ≤ ((m + 1) * 9 ^ m : ℕ) * partialSquare m w f := by
   rw [weighted_eq_sum, ← nsmul_eq_mul, mul_smul]
   refine (Finset.sum_le_card_nsmul _ _ (9 ^ m • partialSquare m w f) fun j hj => ?_).trans_eq
     (by rw [Finset.card_range])

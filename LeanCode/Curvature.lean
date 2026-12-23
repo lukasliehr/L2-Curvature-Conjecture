@@ -3929,6 +3929,9 @@ import Curvature.Showcase.Ends.Family
 import Curvature.Showcase.Ends.Flat
 import Curvature.Showcase.Ends.Region
 import Curvature.Showcase.Ends.Weighted
+import Curvature.Showcase.Example
+import Curvature.Showcase.Example.Causal
+import Curvature.Showcase.Example.Flat
 import Curvature.Showcase.Global.Cauchy
 import Curvature.Showcase.Global.Graph
 import Curvature.Showcase.Global.Joint

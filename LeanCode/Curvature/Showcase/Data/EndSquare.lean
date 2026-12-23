@@ -1,13 +1,13 @@
 import Curvature.Showcase.Data.Weights
 
 /-!
-# The weighted norms of the showcase and the exterior squares of the library
+# The weightedSq norms of the showcase and the exterior squares of the library
 
 For an array of functions that are smooth on `{|y| > 1}`, the square `Initial.endSquare` of the
 library with the exponent `δ = w - 3/2` is the sum over the entries of the scalar squares. Each of
 the two sizes is at most a constant times the other one, where the constant only depends on the
 order `m`. So the square of the library is finite, or tends to zero along a filter, if and only if
-this holds for the weighted norms of all entries in the showcase.
+this holds for the weightedSq norms of all entries in the showcase.
 -/
 
 open Set Filter MeasureTheory
@@ -27,9 +27,9 @@ theorem entry_smooth {F : E3 → A} (hF : ContDiffOn ℝ ∞ F (exterior 1)) (i 
     ContDiffOn ℝ ∞ (fun y => F y (i,j)) {y | 1 < ‖y‖} :=
   (EuclideanSpace.proj (i,j) : A →L[ℝ] ℝ).contDiff.comp_contDiffOn hF
 
-/-- The weighted norm only depends on the values in the end. -/
+/-- The weightedSq norm only depends on the values in the end. -/
 theorem weighted_congr {f g : E3 → ℝ} (h : EqOn f g {y | 1 < ‖y‖}) (m : ℕ) (w : ℤ) :
-    weighted m w f = weighted m w g := by
+    weightedSq m w f = weightedSq m w g := by
   refine Finset.sum_congr rfl fun j _ => setLIntegral_congr_fun isOpen_end.measurableSet
     fun y hy => ?_
   have he : f =ᶠ[𝓝 y] g := h.eventuallyEq_of_mem (isOpen_end.mem_nhds hy)
@@ -82,9 +82,9 @@ theorem endSquare_eq_sum :
   exact Finset.sum_congr rfl fun i _ => Finset.sum_comm
 
 include hF hδ in
-/-- The weighted norm of an entry is at most a constant times the square of the library. -/
+/-- The weightedSq norm of an entry is at most a constant times the square of the library. -/
 theorem weighted_entry_le (i j : Fin 3) :
-    weighted m w (fun y => F y (i,j)) ≤ endConstant m * Initial.endSquare m δ F := by
+    weightedSq m w (fun y => F y (i,j)) ≤ endConstant m * Initial.endSquare m δ F := by
   refine (weighted_le (entry_smooth hF i j) m w).trans (mul_le_mul' (le_max_right _ _) ?_)
   rw [endSquare_eq_sum hF m hδ]
   exact (Finset.single_le_sum_of_canonicallyOrdered
@@ -95,7 +95,7 @@ theorem weighted_entry_le (i j : Fin 3) :
 include hF hδ in
 /-- The square of the library is at most a constant times the sum of the norms of the entries. -/
 theorem endSquare_le_weighted :
-    Initial.endSquare m δ F ≤ endConstant m * ∑ i, ∑ j, weighted m w fun y => F y (i,j) := by
+    Initial.endSquare m δ F ≤ endConstant m * ∑ i, ∑ j, weightedSq m w fun y => F y (i,j) := by
   rw [endSquare_eq_sum hF m hδ]
   simp only [Finset.mul_sum]
   exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
@@ -103,7 +103,7 @@ theorem endSquare_le_weighted :
 
 include hF hδ in
 theorem endSquare_lt_top_iff :
-    Initial.endSquare m δ F < ⊤ ↔ ∀ i j, weighted m w (fun y => F y (i,j)) < ⊤ := by
+    Initial.endSquare m δ F < ⊤ ↔ ∀ i j, weightedSq m w (fun y => F y (i,j)) < ⊤ := by
   constructor
   · exact fun h i j => (weighted_entry_le hF m hδ i j).trans_lt
       (ENNReal.mul_lt_top (endConstant_ne_top m).lt_top h)
@@ -121,7 +121,7 @@ variable {ι : Type*} {l : Filter ι} {F : ι → E3 → A} {G : E3 → A} (m : 
 theorem tendsto_endSquare_iff (hF : ∀ᶠ s in l, ContDiffOn ℝ ∞ (F s) (exterior 1))
     (hδ : δ = w - 3 / 2) :
     Tendsto (fun s => Initial.endSquare m δ (F s)) l (𝓝 0) ↔
-      ∀ i j, Tendsto (fun s => weighted m w fun y => F s y (i,j)) l (𝓝 0) := by
+      ∀ i j, Tendsto (fun s => weightedSq m w fun y => F s y (i,j)) l (𝓝 0) := by
   have hC := endConstant_ne_top m
   constructor
   · intro h i j
@@ -140,7 +140,7 @@ theorem tendsto_endSquare_iff (hF : ∀ᶠ s in l, ContDiffOn ℝ ∞ (F s) (ext
 theorem tendsto_endSquare_sub_iff (hF : ∀ᶠ s in l, ContDiffOn ℝ ∞ (F s) (exterior 1))
     (hG : ContDiffOn ℝ ∞ G (exterior 1)) (hδ : δ = w - 3 / 2) :
     Tendsto (fun s => Initial.endSquare m δ (F s - G)) l (𝓝 0) ↔
-      ∀ i j, Tendsto (fun s => weighted m w fun y => F s y (i,j) - G y (i,j)) l (𝓝 0) :=
+      ∀ i j, Tendsto (fun s => weightedSq m w fun y => F s y (i,j) - G y (i,j)) l (𝓝 0) :=
   tendsto_endSquare_iff m (F := fun s => F s - G) (hF.mono fun _ hs => hs.sub hG) hδ
 
 end Limits

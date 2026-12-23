@@ -52,7 +52,6 @@ theorem bounded_L2_curvature (M ν : ℝ≥0) (hν : 0 < ν) :
 * Lean has checked the whole proof. It depends only on the three standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 * [Showcase.lean](Showcase.lean) only states the theorems, with the placeholder `sorry` instead of the proofs. [Showcase_WithProofs.lean](LeanCode/Showcase_WithProofs.lean) is the same file with the proofs.
 * All data and solutions are smooth. The theorems do not claim existence for rough data.
-* Lean cannot judge whether the definitions express the intended mathematics. They are short and meant to be read. [These notes](LeanCode/docs/showcase.md) explain the choices and compare the statement with the paper.
 * All 2,533 numbered statements of the blueprint, including definitions and remarks, are formalized. [This table](LeanCode/ledger.tsv) lists the Lean names for each of them.
 
 ## The blueprint

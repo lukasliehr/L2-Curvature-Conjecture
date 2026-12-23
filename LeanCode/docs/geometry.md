@@ -498,3 +498,50 @@ by a pointwise isometry of the arrays. The derivative of the symbol
 compares each symbol with its value [at the centre](../Curvature/TransportCap/Frozen.lean)
 of the cap, which leaves the integral as a scalar factor. All constants
 depend only on `K`, `K_sh` and the finite set of powers.
+
+## Projections and energies on a fixed face
+
+[Optical/FixedFace](../Curvature/Optical/FixedFace/Projections/Slab.lean) works in the
+coordinates `(t,y)` of a face over a plane. `mismatch` is the difference
+between the connection on `ℝ ⊕ P` and the projected connection of the
+slice. Its length is at most the number of slots times the length of
+`∇V`, for all directions of the slab. The flux of the current through
+the face uses [the cylinder frame](../Curvature/Optical/FixedFace/Current/CylinderFrame.lean).
+The metric on the face is the metric of the sections, transported by the
+generator, so the derivative of a section gradient along `nL` has the
+error `-nχ·d_P f` ([Gradient](../Curvature/Optical/FixedFace/Ordinary/Gradient.lean)).
+
+## Short arcs and frozen angles
+
+[`ShortPair α ν`](../Curvature/Optical/Buffer/ShortArc.lean) contains two distinct
+directions with chord at most 1/64. The great circle `arc` through them is
+defined for all real parameters, with its parallel frames. A
+[`SlabArray`](../Curvature/Optical/Buffer/SlabArray.lean) is an array on
+`[0,S] × ℝ³ × S²`, Borel at each fixed angle and continuously differentiable
+in the point and the angle at each time. Its spatial and angular
+derivatives bound the change of the array along the arc with the
+constant `freezeConst`, on faces and on sections.
+
+## Cuts of the product slab
+
+[A window](../Curvature/ProductSlab/Basic.lean) of the product slab is a closed
+subinterval of positive length. All norms, faces and tests of Part 16 take the
+window as an argument, so a restriction does not change the ambient product.
+
+* `Framed.Cut`, `Framed.Coefficients`, `Data.Balance`, `Data.Sections` and
+  `Data.Multiplier` in [Cut](../Curvature/ProductSlab/Cut.lean) are the separate
+  hypotheses. The coefficient norm is a sum of slice norms for an intersection.
+* `Data.Balance` is an identity of extended reals. It is only assumed on
+  sublevels of a phase. [The full strip](../Curvature/ProductSlab/CapBalance.lean)
+  follows since the support of a test lies below one level.
+* `Data.cap_balance` gives finite energies and fluxes, continuity in time and
+  the face bound. The norms in [Norms](../Curvature/ProductSlab/Norms.lean) are finite for each test.
+* `Multiplier.restrict` moves the multiplier bound from the full product to a
+  window. It subtracts the constant value at infinity and cuts off in time.
+
+[The normal wave system](../Curvature/Wave/Normal/System.lean) has the blocks for
+$(u,\partial_tu,D_xu)$. Its bounds only use the lapse and comparison bounds.
+[The coercive extension](../Curvature/Wave/Normal/Extension.lean) makes them
+global on $\mathbb R^4$. [Cone fields](../Curvature/Wave/Normal/ConeFields.lean)
+assign a class to each time slice of a relative cone and represent a
+distribution through the time integral of the slice pairings.

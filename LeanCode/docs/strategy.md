@@ -90,3 +90,35 @@ slab, so no extension of the slab is needed.
 with a phase for each sign and direction. It has no completeness
 hypothesis and is therefore not a `MaximalSlab`. Windows are restricted
 by pullback, so all arrays are the original functions.
+
+## Framed data of the small slab
+
+[`NormalData s m`](../Curvature/Strategy/Framed/Basic.lean) is a framed product on
+`[0,s] × ℝ³`, `s ≤ 1`, with a maximal vacuum metric, a Coulomb frame and
+the bounds of the curvature and the connection arrays by `m`. [`Slab.framed`](../Curvature/Strategy/Framed/Slab.lean)
+gives it for a slab with a global normal product. Every estimate after
+1,773 is stated for `NormalData`, so it applies to the slab of the
+bootstrap and to its restrictions without a change of coordinates in the
+proof. `Bootstrap.normalData` and `Corrected.normalData` are the two uses.
+
+[`SlabMetric`](../Curvature/Geometry/SlabMetric/Basic.lean) contains the calculus of
+the metrics `-n²dt² + h` on `J × ℝ³` for a general time domain, in
+particular the connection setting and the curvature.
+
+[The lapse estimates](../Curvature/Strategy/Framed/Estimates/Critical.lean) of
+1,811–1,933 fix their constants before the data. `NormBound` collects the
+rules for sums and products of functions with real norm bounds, and
+`vacuum_budget` gives the bounds of the Ricci tensor, the second form
+and the connection on every leaf. The final estimate also contains the
+mixed norms on all shorter intervals `[0,r]`.
+
+## Normal graphs
+
+[Strategy/NormalGraph](../Curvature/Strategy/NormalGraph/Geometry.lean) treats the
+leaves of a maximal slab as images of the labels. `label_level` says that
+the label map at a fixed time is a level of the connection setting.
+[The distortion](../Curvature/Strategy/NormalGraph/Distortion.lean) of the metric in
+the labels is the integral of the second form over time, and
+`metric_comparison` gives the bounds for the metric. The derivatives of
+the second form in the labels are those of the leaf up to the difference
+of the connections, which has the same distortion bound.

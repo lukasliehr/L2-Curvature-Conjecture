@@ -29,3 +29,32 @@ comparable to the Euclidean one, dilations of a fixed cutoff give every
 constant above an explicit threshold. The same comparison gives the
 Sobolev inequality. The gradient norm in $L^3$ is invariant under
 dilation, so the bound does not depend on the radius.
+
+## Coordinate paths
+
+[Window/Paths](../Curvature/Coulomb/Window/Paths.lean) fixes what a smooth
+time family is. `BoundedPath a b k r f` and `SobolevPath a b k r f` say that
+the functions f(t) are represented by a path of class $C^k$ on the closed
+interval into $C_b^r$ or $H^r$. Statements use functions on
+$\mathbb R^3$, and the classes only occur in the representing path. For a
+singleton both conditions are membership of the single function.
+
+* `bounded_slices` gives paths into all $C_b^r$ from f in $C_b^0$ and
+  $D_xf$ in all $H^q$.
+* `Window.W` is the square-sum version of $H^r$. The identity on classes is
+  a continuous linear equivalence, so both spaces have the same smooth curves.
+* `smooth_cap` replaces a joint smoothness hypothesis on
+  $[a,b]\times U$ by interior smoothness and continuous extensions of the mixed partials.
+* On an interval of positive length bounded mixed partials of all orders are
+  the same as smooth paths into every $C_b^r$. See
+  [Window/BoundedDerivatives](../Curvature/Coulomb/Window/BoundedDerivatives.lean).
+
+## Windows and buffers
+
+[A window](../Curvature/Coulomb/Data/Window.lean) and [a classical
+buffer](../Curvature/Coulomb/Data/Buffer.lean) are two records over the same
+[family of slice data](../Curvature/Coulomb/Data/Family.lean). The metric is the
+one of `SlabMetric`, hence the same as for the framed products of the
+small slab. A window on a singleton consists of the slice alone. A buffer
+on a singleton is one leaf of a normal product on a longer interval, because
+its lapse, second form and $D\mathbf R$ must be defined.

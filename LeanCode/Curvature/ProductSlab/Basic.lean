@@ -96,6 +96,11 @@ abbrev metric : BilinearField A (W.J × Space) := inducedField A A (D.into W) D.
 def setting : Connection.Setting A (D.metric W) (cutClock W.J) :=
   (D.etale W).setting D.frame transitions (product_levels W.J)
 
+/-- The frame of a window is the frame of the product. -/
+theorem setting_frame (q : W.J × Space) (μ : Fin 4) :
+    mfderiv A A (D.into W) q ((D.setting W).e μ q) = D.frame.e μ (D.into W q) :=
+  (D.etale W).frame_map D.frame transitions (product_levels W.J) q μ
+
 /-- The lapse on `J × ℝ³`. -/
 abbrev n (q : W.J × Space) : ℝ := lapse A (D.metric W) (cutClock W.J) q
 
@@ -130,10 +135,10 @@ def mixed [ENorm V] (q p : ℝ≥0∞) (f : W.J × Space → V) : ℝ≥0∞ := 
 def total [ENorm V] (p : ℝ≥0∞) (f : W.J × Space → V) : ℝ≥0∞ := eLpNorm f p (D.vol W)
 
 theorem setting_vacuum : (D.setting W).metric.Vacuum :=
-  (D.etale W).vacuum_map D.frame transitions (product_levels W.J) D.vacuum
+  (D.etale W).vacuum_map D.frame (D.setting W) D.vacuum
 
 theorem setting_coulomb : (D.setting W).Coulomb :=
-  (D.etale W).coulomb_map D.frame transitions (product_levels W.J) D.coulomb
+  (D.etale W).coulomb_map D.frame (D.setting W) (D.setting_frame W) D.coulomb
 
 end Framed
 

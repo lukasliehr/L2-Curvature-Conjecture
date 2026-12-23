@@ -20,7 +20,7 @@ open Chart (Form Lin)
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- A smooth orthonormal frame of a positive metric on a domain with faces. -/
-structure Framed (h : E → Form E) (D : Set E) (e : Fin 3 → E → E) : Prop where
+structure FaceFrame (h : E → Form E) (D : Set E) (e : Fin 3 → E → E) : Prop where
   unique : UniqueDiffOn ℝ D
   dense : D ⊆ closure (interior D)
   metric : Chart.IsPositiveOn h D
@@ -40,9 +40,9 @@ def conn (i l j : Fin 3) (z : E) : ℝ := h z (Chart.covWithin h D (e j) z (e i 
 
 end Definitions
 
-namespace Framed
+namespace FaceFrame
 
-variable {h : E → Form E} {D : Set E} {e : Fin 3 → E → E} (F : Framed h D e) {z : E}
+variable {h : E → Form E} {D : Set E} {e : Fin 3 → E → E} (F : FaceFrame h D e) {z : E}
 
 section Metric
 
@@ -223,6 +223,6 @@ theorem divergence {c : Fin 3 → E → ℝ} (hc : ∀ i, DifferentiableWithinAt
 
 end Frame
 
-end Framed
+end FaceFrame
 
 end Curvature.Optical.FixedFace

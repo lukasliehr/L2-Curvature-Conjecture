@@ -42,9 +42,9 @@ theorem smooth_deriv {u : E → ℝ} (hu : ContDiffOn ℝ ∞ u D) (hz : z ∈ D
     HasFDerivWithinAt u (fderivWithin ℝ u D z) D z :=
   ((hu z hz).differentiableWithinAt (by simp)).hasFDerivWithinAt
 
-namespace Framed
+namespace FaceFrame
 
-variable (F : Framed h D e)
+variable (F : FaceFrame h D e)
 
 include F
 
@@ -158,7 +158,7 @@ theorem current_mul {m : E → ℝ} (hm : ContDiffOn ℝ ∞ m D) (hf : ∀ j a,
   refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun a _ => ?_
   ring
 
-end Framed
+end FaceFrame
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E]
 

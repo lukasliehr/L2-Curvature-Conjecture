@@ -1,4 +1,5 @@
 import Curvature.Geometry.Covariant
+import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
 
 /-!
@@ -72,6 +73,23 @@ theorem ten_rule (hD : UniqueDiffWithinAt ℝ D x) (hT : DifferentiableWithinAt 
 theorem pull_diff (hT : DifferentiableWithinAt ℝ T D x) (hQ : DifferentiableWithinAt ℝ Q D x) :
     DifferentiableWithinAt ℝ (pull Q T) D x :=
   hT.continuousMultilinearMapCompContinuousLinearMap fun _ => hQ
+
+theorem eval_smooth (hT : ContDiffOn ℝ ∞ T D) {Y : Fin r → N → E}
+    (hY : ∀ i, ContDiffOn ℝ ∞ (Y i) D) : ContDiffOn ℝ ∞ (fun y => T y fun i => Y i y) D := by
+  let C := (ContinuousLinearMap.id ℝ (E [×r]→L[ℝ] ℝ)).continuousMultilinearMapOption
+  have h : ContDiff ℝ ∞ (fun w : (E [×r]→L[ℝ] ℝ) × (Fin r → E) => C fun _ => w) :=
+    C.contDiff.comp (contDiff_pi.mpr fun _ => contDiff_id)
+  exact h.comp_contDiffOn (hT.prodMk (contDiffOn_pi.mpr hY))
+
+theorem pull_smooth (hT : ContDiffOn ℝ ∞ T D) (hQ : ContDiffOn ℝ ∞ Q D) :
+    ContDiffOn ℝ ∞ (pull Q T) D := by
+  let C := ContinuousMultilinearMap.compContinuousLinearMapContinuousMultilinear
+    ℝ (fun _ : Fin r => F) (fun _ : Fin r => E) ℝ
+  have hC := ContinuousMultilinearMap.contDiff (𝕜 := ℝ) (n := ∞) (E := fun _ : Fin r => F →L[ℝ] E)
+    (F := (E [×r]→L[ℝ] ℝ) →L[ℝ] F [×r]→L[ℝ] ℝ) C
+  have h : ContDiff ℝ ∞ (fun B : F →L[ℝ] E => C (fun _ => B)) :=
+    hC.comp (contDiff_pi.mpr fun _ => contDiff_id)
+  exact (h.comp_contDiffOn hQ).clm_apply hT
 
 /-- The derivative of a moving vector which is the image of a fixed one. -/
 theorem vec_map (hD : UniqueDiffWithinAt ℝ D x) (hQ : DifferentiableWithinAt ℝ Q D x) (X : N)

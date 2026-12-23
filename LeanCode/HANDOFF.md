@@ -6,15 +6,18 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 11,769 modules and 228,951
-indexed declarations. The ledger records 2,492 of 2,533 complete
-labels (98.38%), none partial and 41 open. This checkpoint used
+The integrated Worldstream build covers 11,972 modules and 232,336
+indexed declarations. The ledger records all 2,533 labels as
+complete (100%), none partial and none open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
 [batching notes](WORLDSTREAM.md#work-from-leancode-on-xeonhetzner).
-Neither main theorem has been formalized. See [the build instructions](README.md)
-for reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
+Both main theorems are proved. [main_theorem](Curvature/Final/Continuation/MainResult.lean) in the namespace
+`Curvature.Final` is `thm:main`, [given_development](Curvature/Final/Continuation/GivenResult.lean) is
+`thm:given-development`. The second module imports neither the assembly
+nor the first theorem. See [the build instructions](README.md) for
+reproduction. All paths below are relative to `LeanCode/` unless stated otherwise.
 
 ## First builds on the next account
 
@@ -27,31 +30,40 @@ show about 1.6× faster scratch elaboration turnaround and 2.0× faster
 cached builds with a warm connection. Measure progress per allowance
 separately using the verified count and the active account's weekly meter.
 
-Six groups of entries are open. Work on all of them at once. Files of
-unfinished entries are part of the root build and contain no placeholders.
+All scheduled entries are complete. The remaining work is a short statement
+for readers, two checks of it and the full kernel replay, in this order.
 
-* **Compact estimates.** The [endpoint half](Curvature/Aggregation/CompactEndpoints/EndBound.lean) of 2,105 is complete. The bulk half needs
-  seven [products of caps](Curvature/Aggregation/CompactEstimates/BulkCaps.lean). Then 2,106 follows from the
-  [first adjoint](Curvature/Aggregation/CompactNormal/FirstAdjoint.lean) and 2,117 from the [ordered comparison](Curvature/Aggregation/OrientedComparison/Comparison.lean).
-  With the [signed angular form](Curvature/Aggregation/OrientedGram/CrossForm.lean) this gives 2,118.
-* **Prepared prefixes.** 2,048, 2,051 and 2,052 use the [individual caps](Curvature/Aggregation/PrefixData/Angular/Main.lean). The
-  [choices of a prepared prefix](Curvature/Aggregation/PreparedPrefix/Choices.lean) open 2,054 and 2,053. All of them lead to 2,055.
-* **Scalar error.** The [annular sums](Curvature/Aggregation/SpectralSum/ScalarAnnulus.lean) lead to 2,119 and 2,126–2,128, the
-  [assembled error](Curvature/Aggregation/AssembledError/HalfWaves.lean) then gives 2,133 and 2,134.
-* **Normal record.** The [numerical record](Curvature/LowReference/Choices/Existence.lean), the [normal geometry](Curvature/LowReference/Normal/Result.lean), the
-  [restart family](Curvature/Terminal/RestartFamily/Result.lean) and the [crossing fields](Curvature/Terminal/CrossingFields/Result.lean) lead to 2,482, 2,483, 2,490,
-  2,493, 2,494 and 2,511.
-* **Cartan remainder and unit system.** The [source rows](Curvature/Cartan/Remainder/SourceRows.lean) open 2,507, the
-  [export](Curvature/LowReference/Export/Result.lean) then gives 2,509 and 2,510. The [interior bound](Curvature/Terminal/UnitSystem/Bound.lean) gives 2,501 and 2,502.
-  2,512 joins this group with the preceding one.
-* **Final assembly.** 2,513, 2,514, 2,517, 2,520 and 2,522 have all inputs. Then follow 2,515, 2,519, 2,521 and 2,523. The entry 2,525 is
-  the estimate on a given development. 2,527 and 2,528 lead to 2,533, the main theorem.
+* **Statement.** [Showcase.lean](Showcase.lean) imports only mathlib and states both theorems with all
+  definitions that mathlib does not have. The proofs are `sorry` there.
+  [Statement.lean](Curvature/Showcase/Statement.lean) has the same definitions in the namespace
+  `Curvature.Showcase` and must agree with it literally.
+* **Bridge.** [Interface.lean](Curvature/Showcase/Interface.lean) says when a development of the showcase and a development
+  of the library have the same fields. The directories in `Curvature/Showcase/` compare
+  the coordinate formulas, the initial data, the curvature of the spacetime,
+  the leaves, the causal curves and the ends, construct a development of the
+  library from the fields and derive the two statements.
+* **Proofs.** `Showcase_WithProofs.lean` has the same text as `Showcase.lean` with the proofs
+  from the library. It may depend only on the three standard axioms.
+* **Checks.** Compare the statement with the published theorem and with the text
+  twice, the second time by an independent reader.
+* **Replay.** The full kernel replay comes last and includes `Showcase_WithProofs.lean`.
 
-After both main theorems build, run the full kernel replay. Then write `Showcase.lean`, which imports only mathlib and states both theorems with
-all definitions, and `Showcase_WithProofs.lean`, which is the same file with the proofs from this library. Compare the statement with the
-theorem in the text twice, the second time by an independent reader.
+The completed parts and their entry points are the following. The last ones come first.
 
-The completed parts and their entry points are the following.
+* The [common preparation](Curvature/Preparation/Common/Result.lean) is 2,523. Its choices are 2,513–2,515 and 2,517–2,521 in
+  `Curvature/Preparation/`. The [recovery up to the closed time](Curvature/Final/Continuation/Result.lean) is 2,527, the
+  [assembly](Curvature/Final/Continuation/MainResult.lean) 2,528.
+* The [terminal theorem](Curvature/Terminal/UnitBounds/Result.lean) is 2,512. It uses the [Cartan bounds of an export](Curvature/LowReference/ExportTransfer/Result.lean)
+  2,509, the [labels](Curvature/LowReference/LabelTransport/Result.lean) 2,510 and the [geometry](Curvature/LowReference/ExportGeometry/Result.lean) 2,511, the
+  [remainder on a window](Curvature/Cartan/Remainder/Window.lean) 2,507 and the [unit system](Curvature/Terminal/UnitSystem/InitialSizes.lean) 2,501 and 2,502.
+* The [crossing lemma](Curvature/Terminal/ReferenceCrossing/Result.lean) is 2,493, the [unit interval](Curvature/Terminal/ReferenceCrossing/Unit.lean) 2,494. The
+  [normal labels](Curvature/LowReference/NormalLabels/Result.lean) 2,482, the [signed input](Curvature/LowReference/SignedInput/Result.lean) 2,483 and the
+  [budgets](Curvature/LowReference/UnitBudgets/Result.lean) 2,490 supply them.
+* The [physical error](Curvature/Aggregation/AssembledError/PhysicalError.lean) is 2,133, its [form on a normalized prefix](Curvature/LowReference/Errors/Theorem.lean) 2,134.
+  The [signed estimate](Curvature/Aggregation/SignedEstimate/Theorem.lean) 2,118, the [level estimate](Curvature/Aggregation/LevelEstimate/Theorem.lean) 2,119, the
+  [annuli](Curvature/Aggregation/SpectralSum/TensorAnnuli.lean) 2,126, the [smoothing](Curvature/Aggregation/ScalarSmoothing/Result.lean) 2,127 and the
+  [localized sum](Curvature/Aggregation/SpectralSum/LocalizedPairing.lean) 2,128 lead to it.
+* The [prepared prefix](Curvature/Aggregation/PrefixVerification/Verification.lean) is 2,055, with 2,048 and 2,051–2,054 in `Curvature/Aggregation/`.
 
 1. The [prefix data](Curvature/Aggregation/PrefixData/Magnitudes.lean) have 2,037–2,040, 2,044, 2,046 and 2,050, the
    [optical charts](Curvature/Aggregation/PrefixOptics/Charts.lean) 2,041, the [angular input](Curvature/Aggregation/PrefixAngular/Main.lean) 2,042, 2,043 and 2,049, the
@@ -126,18 +138,14 @@ The completed parts and their entry points are the following.
 
 1. Run `git status --short` and `python3 scripts/check.py --summary`.
    On Xeonhetzner run `python3 scripts/worldstream.py status` and
-   build the modules being edited through the wrapper. Use the first
-   non-verified line of [ledger.tsv](ledger.tsv) together with
+   build the modules being edited through the wrapper. The [ledger](ledger.tsv) maps every label to its declarations. Print its text with
    `python3 ../review/review.py unit LABEL` and `refs LABEL`. Review the
    mathematics and update TeX for substantive repairs. At checkpoints
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
-   audits. Defer full replay until both main theorems build.
-2. All entries up to 2,047 are verified. The open entries are 2,048,
-   2,051–2,055, 2,105, 2,106, 2,117–2,119, 2,126–2,128, 2,133, 2,134,
-   2,482, 2,483, 2,490, 2,493, 2,494, 2,501, 2,502, 2,507, 2,509–2,515,
-   2,517, 2,519–2,523, 2,525, 2,527, 2,528 and 2,533. The report has
-   38,735 mapped rows.
+   audits. Defer full replay until the showcase is checked.
+2. All 2,533 entries are verified. The report has 39,166 mapped rows.
+   The notes below belong to the completed parts.
    * [Levels of a phase](Curvature/Atoms/Sheet/Face.lean) are null faces with
      the same measure and gradients. See [the notes](docs/geometry.md#levels-of-a-phase-as-null-faces).
    * [The connection equations](Curvature/Connection/Classes/Uniform.lean)

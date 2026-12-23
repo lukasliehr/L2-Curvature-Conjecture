@@ -236,3 +236,10 @@ comparison gives the residual on the improvement prefix.
 
 [The optical prefix theorem](../Curvature/Strategy/PrefixWaves/Main.lean) fixes its constants after the preparation and K₀ only. They serve every selected
 datum and all later numbers. The [optical numbers](../Curvature/Strategy/PrefixWaves/Implication.lean) of the low choices are these same constants.
+
+[The signed estimate](../Curvature/Aggregation/SignedEstimate/Theorem.lean) has one constant for both signs, both branches, all powers and every Borel
+representative. [The passage to the physical input](../Curvature/Aggregation/PreparedPrefix/Buffer.lean) separates the data of a prefix from the
+[angular tests](../Curvature/Aggregation/PreparedPrefix/Angular.lean), so one complete object serves every physical statement.
+
+[The level estimate](../Curvature/Aggregation/LevelEstimate/Theorem.lean) assumes nothing about the tests outside the time interval. The
+[smoothing lemma](../Curvature/Aggregation/ScalarSmoothing/Result.lean) works on one time slice and integrates afterwards.

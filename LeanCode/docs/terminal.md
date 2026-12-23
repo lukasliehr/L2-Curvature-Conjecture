@@ -64,3 +64,15 @@ of the endpoints need not be attained, and no value at an endpoint is used.
 
 [The export of a product](../Curvature/LowReference/Export/Result.lean) keeps the spacetime and the fibres and reflects the clock. Its bulk measure is the one of
 the forward clock, since both are the metric volume.
+
+[The crossing lemma](../Curvature/Terminal/ReferenceCrossing/Result.lean) fixes the width of the extension before the endpoint and before the old product. The
+[step past the unit interval](../Curvature/Terminal/ReferenceCrossing/Attain.lean) applies it once at the supremum of all lengths.
+
+[The terminal theorem](../Curvature/Terminal/UnitBounds/Result.lean) uses one pair of provisional products for every order. The multiplier and the
+threshold are chosen from the numerical record alone, before the size of the datum.
+
+[The common preparation](../Curvature/Preparation/Common/Existence.lean) makes its choices in the order of the text. No bound of a datum, a label
+manifold or a development occurs in them. [The last step](../Curvature/Preparation/Common/Result.lean) inserts the terminal theorem.
+
+[The main theorem](../Curvature/Final/Continuation/MainResult.lean) and [the estimate on a given development](../Curvature/Final/Continuation/GivenResult.lean) are two applications of the
+common preparation. The module of the second one imports neither the assembly nor the first theorem.

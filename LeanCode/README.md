@@ -1,6 +1,8 @@
 # Lean formalization of the bounded curvature theorems
 
-This is a work in progress. Both main theorems are open. The statements in
+Both main theorems are proved, [thm:main](Curvature/Final/Continuation/MainResult.lean) as `Curvature.Final.main_theorem` and
+[thm:given-development](Curvature/Final/Continuation/GivenResult.lean) as `Curvature.Final.given_development`. The statement for
+readers is [Showcase.lean](Showcase.lean). The statements in
 [Part 1](../part01.tex) and the [formalization order](../review/third-assessment.md#formalization-order)
 govern the translation. Start with the [handoff](HANDOFF.md) and [ledger](ledger.tsv).
 For a new Codex session, see the [restart instructions and prompt](RESUME.md).

@@ -4,7 +4,7 @@
 
 This twenty-part mathematical blueprint is based on revision 43. The **1,864 pages and 138 numbered sections** cover smooth, one-ended, asymptotically flat maximal vacuum data. The [full review](review/third-assessment.md) reports the repairs and the limits of the evidence.
 
-The [Lean formalization](LeanCode/README.md) covers **98.38%** of the blueprint (2,492 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems remain open.
+The [Lean formalization](LeanCode/README.md) covers **100%** of the blueprint (2,533 of 2,533 [scheduled labels](LeanCode/ledger.tsv) fully verified). Both main theorems are proved, [Theorem 1.19](part01.tex#L1586) as [`Curvature.Final.main_theorem`](LeanCode/Curvature/Final/Continuation/MainResult.lean) and [Theorem 1.20](part01.tex#L1890) as [`Curvature.Final.given_development`](LeanCode/Curvature/Final/Continuation/GivenResult.lean). [Showcase.lean](LeanCode/Showcase.lean) states them for readers with definitions that only use mathlib. Its connection with the library and the final full kernel replay are in progress.
 
 The [coverage table](review/coverage.tsv) gives a row for every section. The [change table](review/changes.tsv) records the 552 arguments revised in the mathematical review after the twenty-part checkout at 933df11 and their callers at that stage. Both theorem statements are unchanged from the starting checkout.
 
@@ -26,8 +26,8 @@ Codex session. For builds on Worldstream, follow the
 the [dependency report](LeanCode/verified.tsv) records verified dependencies.
 Run `python3 LeanCode/scripts/check.py --summary` for label coverage and
 `python3 LeanCode/scripts/check.py --checkpoint` for the integrated build
-and dependency report. Reserve the full replay for the end after both
-main theorems build.
+and dependency report. The full replay follows after the checks of the
+showcase.
 The formalization identifies the fixed point with a local smooth branch in
 [Theorem 6.16](part02.tex#L952-L1097). It simplifies [Lemma 18.7](part04.tex#L440-L490) by continuous
 induction on a regularized energy bound. It also gives a direct contraction

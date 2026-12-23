@@ -19,6 +19,7 @@ namespace Curvature.Aggregation
 
 open Initial.Annulus (Parameters)
 open Optical.Buffer (AssemblyChoices aperture)
+open Optical.Lapse.FixedExterior (ExteriorCutoff)
 open PrefixData (Choices)
 
 variable {c : Extension.Classical.Choices} {A : Extension.Classical.Setup c} {p : Parameters A}
@@ -199,18 +200,22 @@ def IsBound (B : ℝ) : Prop := E.prepared.IsBound B
 theorem exists_bound : ∃ B, E.IsBound B := E.prepared.exists_bound
 
 /-- The parameters exist for the assembly choices with the exterior constants and the seed of `C`,
-every `K_e ≥ 1`, all angular tests at the powers `-3,…,3` which admit the caps of `C`, and all
-constants of the products with `K_ch = K`, the base `A` and the threshold `r_*` of `C`. The
-witnesses of the exterior lemma are chosen last. -/
+every `K_e ≥ 1`, every bound `B_q ≥ 1` of the exterior cutoff `1 - χ₀`, all angular tests at the
+powers `-3,…,3` which allow the caps of `C`, and all constants of the products with `K_ch = K`, the
+base `A` and the threshold `r_*` of `C`. If the aperture `c_*` of the caps is at most `c_F`, then
+the threshold of the tests for the aperture is replaced by its minimum with `c_F`, and the other
+numbers of the tests are kept. The witnesses of the exterior lemma are chosen last. -/
 theorem exists_choices (C : Choices p b) (P : AssemblyChoices p) (hP : P.toExteriorChoices = C.ext)
-    (hs : P.seed = C.low.choices.seed) {Ke ηc ηb : ℝ} (he : 1 ≤ Ke) (hηc : 0 < ηc) (hηb : 0 < ηb)
-    (T : AngularTests) (hT : T.powers = lapseList) (ha : T.c ≤ aperture P.toPreparation P.I₀)
-    (hd : C.cap.caps.d₀ ≤ T.dIn) (hc : C.cap.caps.c ≤ T.c) (m : ProductConstants)
+    (hs : P.seed = C.low.choices.seed) {Ke Bq ηc ηb : ℝ} (he : 1 ≤ Ke) (hq : 1 ≤ Bq)
+    (hcut : ExteriorCutoff (normalEnd C.R₀) Bq C.R₁ fun x => ((1 - C.χ₀ x : ℝ) : ℂ))
+    (hηc : 0 < ηc) (hηb : 0 < ηb) (T : AngularTests) (hT : T.powers = lapseList)
+    (hd : C.cap.caps.d₀ ≤ T.dIn) (hc : C.cap.caps.c ≤ T.c)
+    (ha : C.cap.caps.c ≤ aperture P.toPreparation P.I₀) (m : ProductConstants)
     (hK : m.K = C.cap.K) (hA : m.A = C.cap.A) (hr : m.r₀ = C.cap.caps.r) (hℓ : 0 < m.ℓ)
     (hf : m.Kf ≤ m.K₁) : ∃ E : FieldChoices C, E.optical.assembly = P ∧ E.optical.Ke = Ke ∧
-      E.optical.ηcap = ηc ∧ E.optical.ηbroad = ηb ∧ E.optical.tests = T ∧
+      E.optical.Bq = Bq ∧ E.optical.ηcap = ηc ∧ E.optical.ηbroad = ηb ∧
+      E.optical.tests = T.withAperture (lt_min T.c_pos (C.cap.caps.c_mem.1.trans_le ha)) ∧
         E.optical.products = m := by
-  obtain ⟨Bq,hq,hcut⟩ := C.signed.exists_outer_bound
   obtain ⟨ηe,CE,hw⟩ := exists_exteriorWitness he C.signed.one_le_R₀ C.signed.lt_R₁ hq
   exact ⟨⟨{ C.signed with
     assembly := P
@@ -229,9 +234,9 @@ theorem exists_choices (C : Choices p b) (P : AssemblyChoices p) (hP : P.toExter
     exterior := hw
     labelLength := m.ℓ
     labelLength_pos := hℓ
-    tests := T
+    tests := T.withAperture (lt_min T.c_pos (C.cap.caps.c_mem.1.trans_le ha))
     powers_eq := hT
-    tests_le := ha
+    tests_le := min_le_right _ _
     ηcap := ηc
     ηcap_pos := hηc
     ηbroad := ηb
@@ -242,7 +247,7 @@ theorem exists_choices (C : Choices p b) (P : AssemblyChoices p) (hP : P.toExter
     K₁ := m.K₁
     face_le := hf
     diameter := hd
-    aperture_le := hc
+    aperture_le := le_min hc ha
     margins :=
       { one_le := m.one_le_Kf
         chord := m.Kf_le
@@ -258,7 +263,7 @@ theorem exists_choices (C : Choices p b) (P : AssemblyChoices p) (hP : P.toExter
     base_eq := rfl
     bound_eq := rfl
     length_eq := rfl
-    separation_eq := hr },rfl,hP,hK,hA⟩,rfl,rfl,rfl,rfl,rfl,rfl⟩
+    separation_eq := hr },rfl,hP,hK,hA⟩,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 end FieldChoices
 end Curvature.Aggregation

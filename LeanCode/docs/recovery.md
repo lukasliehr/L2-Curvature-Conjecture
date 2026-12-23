@@ -35,3 +35,7 @@ projections onto low and high frequencies on every leaf.
 
 [The forcing data](../Curvature/Recovery/Datum/Definition.lean) store matrix entries, and the lowered jet of the curvature is computed from them.
 Missing signed data have infinite size. [The model](../Curvature/Recovery/Datum/Model.lean) fixes the constants before the data.
+
+[The bounds of the forcing data on a leaf](../Curvature/Recovery/Datum/Slices.lean) concern whole arrays of lowered jets, with a constant that depends
+only on the type of the model. [A letter moved to the front of a word](../Curvature/Recovery/Datum/FrontLetter.lean) leaves a list of products whose
+length and coefficients are explicit.

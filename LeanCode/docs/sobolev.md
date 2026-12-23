@@ -322,3 +322,6 @@ The proof by contradiction uses a sequence of metrics with coefficient
 errors that tend to zero. Compactness on balls and the decay of the
 gradient outside give the limit. Callers use `Inverse.Small` and
 `Inverse.estimate` and never see the sequence.
+
+[Slices of functions with values in a Sobolev space](../Curvature/Bochner/Slices.lean) are measurable because the space is a measurable subset of L².
+This replaces the truncations of the Fourier transform.

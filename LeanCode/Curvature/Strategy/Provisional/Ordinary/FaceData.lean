@@ -148,7 +148,7 @@ theorem maxima_le : (𝓗).E (F.shear v) + (𝓗).E (F.torsion v) + C.fiveMaxima
 
 /-- The rows of the prefix on a full face give the ordinary face data of size a. -/
 theorem ordinary {K₀ h : ℝ} (W : BroadBounds I.transported K₀ h z.η) (hh : h ≤ 1/1000)
-    (hK : K₀ ≤ K) (hz : 32 * z.m ≤ a) (hη : z.η ≤ a)
+    (hK : K₀ ≤ K) (hz : 16 * z.m ≤ a) (hη : z.η ≤ a)
     (hC : capRows I.transported σ θ v ≤ ENNReal.ofReal (K*a))
     (hG : eLpNorm (F.initialGradient v) 2 volume ≤ ENNReal.ofReal K) :
     FixedFace.OrdinaryFace F v S h := by
@@ -188,8 +188,7 @@ theorem ordinary {K₀ h : ℝ} (W : BroadBounds I.transported K₀ h z.η) (hh 
     rays := hr
     energies := he.trans (ENNReal.ofReal_le_ofReal (add_le_add le_rfl
       (mul_le_mul hK hη z.η_mem.1.le (hK₀.trans hK))))
-    curvature := H.curvature.le.trans ((I.flux _ σ θ v).trans (ENNReal.ofReal_le_ofReal
-      ((mul_le_mul_of_nonneg_right (by norm_num) z.m_mem.1.le).trans hz)))
+    curvature := H.curvature.le.trans ((I.flux _ σ θ v).trans (ENNReal.ofReal_le_ofReal hz))
     caps := hc' }
 
 end Inputs.FaceLink

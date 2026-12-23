@@ -764,3 +764,15 @@ normal product. The Sobolev inequality is required for tensors of every type, an
 
 [The nonaffinity](../Curvature/FIO/Face/NormalD.lean) of an optical face has a pointwise normal derivative on the closed slab. The slice gradient of
 [the extended shear](../Curvature/FIO/Face/Shear.lean) is proved for smooth fields of one slice, caps included.
+
+[The waves on a common chart](../Curvature/ProductSlab/Completed/WaveBounds.lean) have norms on the faces defined as the infimum over
+[weak pairs](../Curvature/ProductSlab/Completed/FacePairs.lean) of the local trace, which are unique. The second time derivative is a function
+[proved to be the weak derivative](../Curvature/ProductSlab/Completed/WaveSecond.lean) of the velocity.
+[The evolution operators](../Curvature/ProductSlab/Evolution/Operators.lean) are bounded in the coordinate norms with a constant that contains
+the metric slope. The geometric bounds do not contain it.
+
+[The regions between two times](../Curvature/ProductSlab/Regions/Currents.lean) use the divergence of the slab restricted to the closed interval,
+one-sided at the caps. It is the divergence of the product at all inner times.
+
+[The levels of a phase](../Curvature/Optical/PhaseLevels.lean) are null hypersurfaces in every slab chart. The radical of the metric on the tangent
+space is the span of the ray direction.

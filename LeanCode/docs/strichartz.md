@@ -76,3 +76,7 @@ as the common space, with the images of the leaf measures.
 [over the levels of the phase](../Curvature/Strichartz/Parametrix/Remainder/Levels.lean) at a fixed angle. The same argument on one leaf gives
 the bound at a fixed time. [Slices of weak derivatives](../Curvature/Optical/Planar/LeafSlices.lean) are found by approximation in the graph
 norm, simultaneously for every frame of the leaf.
+
+[The annular derivatives](../Curvature/Strichartz/Parametrix/Annular/Result.lean) take the energy inputs at one time and on one annulus. The general
+inputs are converted by two lemmas. [The sources of a fixed-face wave](../Curvature/Strichartz/FixedFace/Sources.lean) are paths in the two forcing
+spaces of the common chart, and the density of the chart is a function in every norm.

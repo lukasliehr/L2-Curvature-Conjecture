@@ -213,3 +213,7 @@ face data with [the signed faces](../Curvature/Optical/SignedFaces/OpticalTraces
 
 [The comparison of the labels](../Curvature/Strategy/FaceRecords/Comparison.lean) needs only the metric at the initial time and the near
 identity of the cap. The threshold depends on the constants of the record and not on the input.
+
+[The choice of the improved records](../Curvature/Strategy/FaceRecords/Inputs.lean) is one theorem with all constants before the prefix. For the broad
+estimates [the slab part](../Curvature/Strategy/FaceRecords/Broad/Slab.lean) of the inputs is taken from the record, with the size of the face in place
+of the angle. [The ordinary face data](../Curvature/Strategy/Provisional/Ordinary/FaceData.lean) need 16m ≤ a only.

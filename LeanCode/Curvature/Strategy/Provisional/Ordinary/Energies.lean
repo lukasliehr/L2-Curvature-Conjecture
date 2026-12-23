@@ -178,6 +178,8 @@ theorem ordinary_energies {Λ K₀ D₀ C : ℝ} (hΛ : 1 ≤ Λ) (_hK₀ : 1 �
   have ha : max (32 * z.m) z.η ∈ Icc (0:ℝ) 1 := ⟨hη₀.trans (le_max_right _ _),ht.trans hτ.2⟩
   have hm : (1 + 2 * √2) * z.m ≤ max (32 * z.m) z.η :=
     (mul_le_mul_of_nonneg_right array_factor hm₀).trans (le_max_left _ _)
+  have hm₁₆ : 16 * z.m ≤ max (32 * z.m) z.η :=
+    (mul_le_mul_of_nonneg_right (by norm_num) hm₀).trans (le_max_left _ _)
   have hεη : D.d.η.toReal ≤ max (32 * z.m) z.η := I.input.trans (le_max_right _ _)
   have hε₁ : D.d.η.toReal ≤ 1 := hεη.trans ha.2
   have hε₀ : 0 ≤ D.d.η.toReal := B.nonneg
@@ -197,7 +199,7 @@ theorem ordinary_energies {Λ K₀ D₀ C : ℝ} (hΛ : 1 ≤ Λ) (_hK₀ : 1 �
     exact (mul_le_mul_of_nonneg_left h₁ (by linarith)).trans hMK
   have hang (σ : Sign) (θ : Sphere) (v : ℝ) :
       FixedFace.OrdinaryFace (I.angularCharts hc ha hm ht H hDK σ θ) v S h := by
-    refine (I.angular_link hc ha hm ht H hDK σ θ v).ordinary W hh₁ hK₀K (le_max_left _ _)
+    refine (I.angular_link hc ha hm ht H hDK σ θ v).ordinary W hh₁ hK₀K hm₁₆
       (le_max_right _ _) (hrows σ θ v) ?_
     refine (initialGradient_norm hA₀ (fun P y => (hA P y).1) _ v I.full_interval ?_).trans
       (ENNReal.ofReal_le_ofReal (hmetric (b := C₂) (by linarith)))
@@ -205,7 +207,7 @@ theorem ordinary_energies {Λ K₀ D₀ C : ℝ} (hΛ : 1 ≤ Λ) (_hK₀ : 1 �
     exact (le_add_left le_rfl).trans (hM L H B σ θ v)
   have hgra (σ : Sign) (θ : Sphere) (v : ℝ) :
       FixedFace.OrdinaryFace (I.graphCharts hc ha hm ht H hDK σ θ) v S h := by
-    refine (I.graph_link hc ha hm ht H hDK σ θ v).ordinary W hh₁ hK₀K (le_max_left _ _)
+    refine (I.graph_link hc ha hm ht H hDK σ θ v).ordinary W hh₁ hK₀K hm₁₆
       (le_max_right _ _) (hrows σ θ v) ?_
     refine (initialGradient_norm hA₀ (fun P y => (hA P y).1) _ v I.full_interval ?_).trans
       (ENNReal.ofReal_le_ofReal (hmetric (b := C) (by linarith)))

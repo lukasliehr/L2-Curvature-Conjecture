@@ -191,3 +191,16 @@ reference slab with its bootstrap and the collars. The seeds of both phases are 
 [the normal graph](../Curvature/Strategy/Selected/Normal.lean) gives the uniform normal product.
 [The exterior bounds](../Curvature/Strategy/Selected/Exterior.lean) come from the reference exterior with thresholds
 that depend on the fixed choices only.
+
+[The scalar inequality](../Curvature/Strategy/Selected/Scalar.lean) of the selected data follows from the bootstrap of the reference
+slab, because the prefix faces are parts of its faces.
+
+## Ordinary and sharp bounds
+
+[The angular record](../Curvature/Strategy/Provisional/AngularData.lean) contains the optical charts of both signs with one comparison
+number. It gives the signed faces of the uniform product.
+[The graph labels](../Curvature/Strategy/Provisional/GraphLabels.lean) exist for every record, with a comparison constant that is chosen
+before the inputs. [The ordinary bounds](../Curvature/Strategy/Provisional/Ordinary/OrdinaryBounds.lean) are a predicate of the labels and a real size.
+[The sharp bounds](../Curvature/Strategy/Provisional/Ordinary/SharpBounds.lean) use a planar setting on every full graph face. Its time
+derivative is fixed by `γ(D_tZ_i,Z_j) = nχ(Z_i,Z_j)` on the coordinate fields. The identity on all screen fields is
+to be proved with entry 1,887.

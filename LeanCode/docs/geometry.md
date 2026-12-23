@@ -720,3 +720,30 @@ orientation of the graphs as a field. It gives an angular prefix from the cap ro
 [Tensor powers](../Curvature/Optical/CapProducts/TensorPowers.lean) of the normal differences are treated as scalar caps with a
 polynomial loss in the order. [The fixed cap products](../Curvature/Optical/CapProducts/Fixed.lean) are sums over these powers,
 and [the ray data](../Curvature/Optical/CapProducts/RayData.lean) extend them to Borel amplitudes.
+
+[The weighted sources](../Curvature/Optical/CapProducts/WeightedSources/Estimate.lean) use one ray constant for all data below a fixed size.
+[The phase transport](../Curvature/Aggregation/PhaseTransport/Statement.lean) lowers tensors with the spacetime metric and takes the
+weight as a part of the datum. [The global symbols](../Curvature/Optical/Buffer/Angular/GlobalSymbols.lean) of an angular prefix have constants for
+every order, chosen before the prefix and before the constant of the ray excess.
+[The torsion one-forms](../Curvature/Optical/Buffer/Heat/OneForms.lean) are bounded by the size of the prefix for all angles in a cap.
+
+## Null faces inside short null slabs
+
+[A null face](../Curvature/Optical/ShortNull/Faces/Chart.lean) over the full time interval of a short null slab has the
+generator, the sections and [the measure](../Curvature/Optical/ShortNull/Faces/Measure.lean) of the slab. The scalar trace of the face is the
+half norm of the section. [The leaf traces](../Curvature/Optical/SignedFaces/Predicates/Conditions.lean) for a fixed phase then give the
+conditions (H2)–(H5) of a face family with the constant of the fixed traces.
+[The first energies](../Curvature/Optical/SignedFaces/Energies.lean), [the normal traces](../Curvature/Optical/SignedFaces/NormalTrace.lean) and
+[the frame Hessian](../Curvature/Optical/SignedFaces/Hessian.lean) of the signed faces hold on every closed restriction.
+
+## Limits of smooth waves
+
+[The path limits](../Curvature/ProductSlab/Completed/Completion.lean) of smooth waves on a common chart are stated for the energy space
+and for the graph space. The limit fields satisfy the equation in distributions, and the
+face pairs are uniformly Cauchy. The continuity of level integrals and the divergence theorem on a sublevel set are
+still missing for the traces of the limit.
+
+[The region data](../Curvature/ProductSlab/Regions/Data.lean) take the whole slab as a region with generator zero.
+[The source arrays](../Curvature/ProductSlab/Sources/Arrays.lean) and [the reference data](../Curvature/ProductSlab/Sources/Reference.lean) of a product slab use
+the lists of the connection equations. [The spectral impulses](../Curvature/ProductSlab/Impulse/SpectralImpulses.lean) have
+extended norms, and [the corrected wave](../Curvature/ProductSlab/Impulse/Correction.lean) is characterised by existence and uniqueness.

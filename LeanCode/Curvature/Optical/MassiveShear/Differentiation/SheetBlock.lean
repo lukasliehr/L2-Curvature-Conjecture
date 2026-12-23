@@ -72,8 +72,14 @@ theorem pair_tensor (hs : AngularGeometry.pull (G.phase.proj (C.Φ y) θ) U = U)
   simp only [he]
   split_ifs <;> push_cast <;> rfl
 
-variable {X₂ : ℝ × Space → Sphere → (ℝ × Space) [×2]→L[ℝ] ℝ}
+variable {T₂ : ℝ × Space → (ℝ × Space) [×2]→L[ℝ] ℝ} {T₁ : ℝ × Space → (ℝ × Space) [×1]→L[ℝ] ℝ}
+    {X₂ : ℝ × Space → Sphere → (ℝ × Space) [×2]→L[ℝ] ℝ}
     {X₁ : ℝ × Space → Sphere → (ℝ × Space) [×1]→L[ℝ] ℝ}
+
+/-- The components along the chart of a pair of tensor fields at one angle. -/
+def tensors (T₂ : ℝ × Space → (ℝ × Space) [×2]→L[ℝ] ℝ)
+    (T₁ : ℝ × Space → (ℝ × Space) [×1]→L[ℝ] ℝ) (y : X) : W₂ :=
+  C.pair (T₂ (C.Φ y)) (T₁ (C.Φ y)) y
 
 /-- The components of a pair of screen fields along the chart. -/
 def along₂ (X₂ : ℝ × Space → Sphere → (ℝ × Space) [×2]→L[ℝ] ℝ)
@@ -94,26 +100,26 @@ def _root_.Curvature.Optical.MassiveShear.fibreOf :
       (stfProject_mem ℂ)).prodMap (.id ℂ Covector))
 
 /-- The components of the pair before the projection to the trace-free arrays. -/
-private theorem along₂_eq : C.along₂ X₂ X₁ = fun y => fibreOf
-    (WithLp.toLp 2 fun w => (C.entry (fun p => X₂ p θ) w y : ℂ),
-      WithLp.toLp 2 fun i => (C.entry (fun p => X₁ p θ) ![i] y : ℂ)) := by
+theorem tensors_eq : C.tensors T₂ T₁ = fun y => fibreOf
+    (WithLp.toLp 2 fun w => (C.entry T₂ w y : ℂ),
+      WithLp.toLp 2 fun i => (C.entry T₁ ![i] y : ℂ)) := by
   funext y
   refine congrArg (WithLp.toLp 2) (Prod.ext rfl (PiLp.ext fun i => ?_))
-  change ((X₁ (C.Φ y) θ ![C.E y i] : ℝ) : ℂ) = ((X₁ (C.Φ y) θ fun j => C.E y (![i] j) : ℝ) : ℂ)
+  change ((T₁ (C.Φ y) ![C.E y i] : ℝ) : ℂ) = ((T₁ (C.Φ y) fun j => C.E y (![i] j) : ℝ) : ℂ)
   rw [word_eta (C.E y) ![i]]
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
-theorem along₂_smooth (h₂ : G.phase.ScreenField X₂) (h₁ : G.phase.ScreenField X₁) :
-    ContDiff ℝ ∞ (C.along₂ X₂ X₁) := by
-  have h₃ (w : Word 2) : ContDiff ℝ ∞ fun y => (C.entry (fun p => X₂ p θ) w y : ℂ) :=
-    Complex.ofRealCLM.contDiff.comp (C.entry_smooth (screen_tensor h₂ (mem_univ θ)) w)
-  have h₄ (i : Fin 2) : ContDiff ℝ ∞ fun y => (C.entry (fun p => X₁ p θ) ![i] y : ℂ) :=
-    Complex.ofRealCLM.contDiff.comp (C.entry_smooth (screen_tensor h₁ (mem_univ θ)) ![i])
-  rw [along₂_eq]
-  have h₅ : ContDiff ℝ ∞ fun y => (WithLp.toLp 2 fun w => (C.entry (fun p => X₂ p θ) w y : ℂ) :
+theorem tensors_smooth (h₂ : G.phase.ScreenTensor θ T₂) (h₁ : G.phase.ScreenTensor θ T₁) :
+    ContDiff ℝ ∞ (C.tensors T₂ T₁) := by
+  have h₃ (w : Word 2) : ContDiff ℝ ∞ fun y => (C.entry T₂ w y : ℂ) :=
+    Complex.ofRealCLM.contDiff.comp (C.entry_smooth h₂ w)
+  have h₄ (i : Fin 2) : ContDiff ℝ ∞ fun y => (C.entry T₁ ![i] y : ℂ) :=
+    Complex.ofRealCLM.contDiff.comp (C.entry_smooth h₁ ![i])
+  rw [tensors_eq]
+  have h₅ : ContDiff ℝ ∞ fun y => (WithLp.toLp 2 fun w => (C.entry T₂ w y : ℂ) :
       Hodge.Components ℂ 2) := (PiLp.contDiff_toLp).comp (contDiff_pi.mpr h₃)
-  have h₆ : ContDiff ℝ ∞ fun y => (WithLp.toLp 2 fun i => (C.entry (fun p => X₁ p θ) ![i] y : ℂ) :
+  have h₆ : ContDiff ℝ ∞ fun y => (WithLp.toLp 2 fun i => (C.entry T₁ ![i] y : ℂ) :
       Covector) := (PiLp.contDiff_toLp).comp (contDiff_pi.mpr h₄)
   let A₁ : Hodge.Components ℂ 2 →L[ℝ] W₂ := (fibreOf.comp (.inl ℂ _ _)).restrictScalars ℝ
   let A₂ : Covector →L[ℝ] W₂ := (fibreOf.comp (.inr ℂ _ _)).restrictScalars ℝ
@@ -125,20 +131,18 @@ theorem along₂_smooth (h₂ : G.phase.ScreenField X₂) (h₁ : G.phase.Screen
   rfl
 
 /-- The gradient of the block in the chart has the components of the screen derivatives. -/
-theorem grad_along₂ (h₂ : G.phase.ScreenField X₂) (h₁ : G.phase.ScreenField X₁)
-    (hs : ∀ p : ℝ × Space, p.1 ∈ Icc 0 S → (G.phase.jet p θ).stf (X₂ p θ) = X₂ p θ) (i : Fin 2) :
-    (∀ a c, (block₂.grad C.L (C.along₂ X₂ X₁) y i).ofLp.1.val ![a,c] =
-      (G.phase.DP θ (fun p => X₂ p θ) (C.Φ y) (C.E y i) ![C.E y a,C.E y c] : ℂ)) ∧
-    ∀ a, (block₂.grad C.L (C.along₂ X₂ X₁) y i).ofLp.2 a =
-      (G.phase.DP θ (fun p => X₁ p θ) (C.Φ y) (C.E y i) ![C.E y a] : ℂ) := by
-  have hd := ((C.along₂_smooth h₂ h₁).differentiable (by simp)) y
-  have hT₂ := screen_tensor h₂ (mem_univ θ)
-  have hT₁ := screen_tensor h₁ (mem_univ θ)
-  have hv (w : Word 2) (z : X) : (C.along₂ X₂ X₁ z).ofLp.1.val w =
-      (C.entry (fun p => X₂ p θ) w z : ℂ) := by
+theorem grad_tensors (hT₂ : G.phase.ScreenTensor θ T₂) (hT₁ : G.phase.ScreenTensor θ T₁)
+    (hs : ∀ y, (G.phase.jet (C.Φ y) θ).stf (T₂ (C.Φ y)) = T₂ (C.Φ y)) (i : Fin 2) :
+    (∀ a c, (block₂.grad C.L (C.tensors T₂ T₁) y i).ofLp.1.val ![a,c] =
+      (G.phase.DP θ T₂ (C.Φ y) (C.E y i) ![C.E y a,C.E y c] : ℂ)) ∧
+    ∀ a, (block₂.grad C.L (C.tensors T₂ T₁) y i).ofLp.2 a =
+      (G.phase.DP θ T₁ (C.Φ y) (C.E y i) ![C.E y a] : ℂ) := by
+  have hd := ((C.tensors_smooth hT₂ hT₁).differentiable (by simp)) y
+  have hv (w : Word 2) (z : X) : (C.tensors T₂ T₁ z).ofLp.1.val w =
+      (C.entry T₂ w z : ℂ) := by
     have hw : w = ![w 0,w 1] := by funext a; fin_cases a <;> rfl
     rw [hw]
-    refine (C.pair_tensor z (h₂.screen (C.Φ z) C.time θ (mem_univ θ)) (hs _ C.time) _ _).trans ?_
+    refine (C.pair_tensor z (hT₂.screen (C.Φ z) C.time) (hs z) _ _).trans ?_
     rw [entry]
     congr 2
     funext k
@@ -149,13 +153,13 @@ theorem grad_along₂ (h₂ : G.phase.ScreenField X₂) (h₁ : G.phase.ScreenFi
       ((stf ℂ).subtypeL.comp (WithLp.fstL 2 ℂ _ _)).restrictScalars ℝ
     let e : Hodge.Components ℂ 2 →L[ℝ] ℂ := (EuclideanSpace.proj ![a,c] :
       Hodge.Components ℂ 2 →L[ℂ] ℂ).restrictScalars ℝ
-    have hL : DifferentiableAt ℝ L₂ (C.along₂ X₂ X₁ y) := L₂.differentiableAt
-    have hd₂ : DifferentiableAt ℝ (fun z => L₂ (C.along₂ X₂ X₁ z)) y := hL.comp y hd
-    have h₃ : fderiv ℝ (fun z => (C.along₂ X₂ X₁ z).ofLp.1.val) y (C.L.e y i) ![a,c] =
-        (fderiv ℝ (C.entry (fun p => X₂ p θ) ![a,c]) y (C.L.e y i) : ℂ) := by
+    have hL : DifferentiableAt ℝ L₂ (C.tensors T₂ T₁ y) := L₂.differentiableAt
+    have hd₂ : DifferentiableAt ℝ (fun z => L₂ (C.tensors T₂ T₁ z)) y := hL.comp y hd
+    have h₃ : fderiv ℝ (fun z => (C.tensors T₂ T₁ z).ofLp.1.val) y (C.L.e y i) ![a,c] =
+        (fderiv ℝ (C.entry T₂ ![a,c]) y (C.L.e y i) : ℂ) := by
       have h₄ := ((e.hasFDerivAt.comp y hd₂.hasFDerivAt)).fderiv
-      have h₅ : e ∘ (fun z => L₂ (C.along₂ X₂ X₁ z)) =
-          fun z => (C.entry (fun p => X₂ p θ) ![a,c] z : ℂ) := funext fun z => hv ![a,c] z
+      have h₅ : e ∘ (fun z => L₂ (C.tensors T₂ T₁ z)) =
+          fun z => (C.entry T₂ ![a,c] z : ℂ) := funext fun z => hv ![a,c] z
       rw [h₅] at h₄
       have h₆ := (Complex.ofRealCLM.hasFDerivAt.comp y (((C.entry_smooth hT₂ ![a,c]).differentiable
         (by simp)) y).hasFDerivAt).fderiv
@@ -174,18 +178,18 @@ theorem grad_along₂ (h₂ : G.phase.ScreenField X₂) (h₁ : G.phase.ScreenFi
   · intro a
     let L₁ : W₂ →L[ℝ] Covector := (WithLp.sndL 2 ℂ _ _).restrictScalars ℝ
     let e : Covector →L[ℝ] ℂ := (EuclideanSpace.proj a : Covector →L[ℂ] ℂ).restrictScalars ℝ
-    have hL : DifferentiableAt ℝ L₁ (C.along₂ X₂ X₁ y) := L₁.differentiableAt
-    have hd₁ : DifferentiableAt ℝ (fun z => L₁ (C.along₂ X₂ X₁ z)) y := hL.comp y hd
-    have hc (z : X) (a : Fin 2) : (C.along₂ X₂ X₁ z).ofLp.2 a =
-        (C.entry (fun p => X₁ p θ) ![a] z : ℂ) := by
-      change ((X₁ (C.Φ z) θ ![C.E z a] : ℝ) : ℂ) = ((X₁ (C.Φ z) θ fun j => C.E z (![a] j) : ℝ) : ℂ)
+    have hL : DifferentiableAt ℝ L₁ (C.tensors T₂ T₁ y) := L₁.differentiableAt
+    have hd₁ : DifferentiableAt ℝ (fun z => L₁ (C.tensors T₂ T₁ z)) y := hL.comp y hd
+    have hc (z : X) (a : Fin 2) : (C.tensors T₂ T₁ z).ofLp.2 a =
+        (C.entry T₁ ![a] z : ℂ) := by
+      change ((T₁ (C.Φ z) ![C.E z a] : ℝ) : ℂ) = ((T₁ (C.Φ z) fun j => C.E z (![a] j) : ℝ) : ℂ)
       rw [word_eta (C.E z) ![a]]
       rfl
-    have h₃ : fderiv ℝ (fun z => (C.along₂ X₂ X₁ z).ofLp.2) y (C.L.e y i) a =
-        (fderiv ℝ (C.entry (fun p => X₁ p θ) ![a]) y (C.L.e y i) : ℂ) := by
+    have h₃ : fderiv ℝ (fun z => (C.tensors T₂ T₁ z).ofLp.2) y (C.L.e y i) a =
+        (fderiv ℝ (C.entry T₁ ![a]) y (C.L.e y i) : ℂ) := by
       have h₄ := ((e.hasFDerivAt.comp y hd₁.hasFDerivAt)).fderiv
-      have h₅ : e ∘ (fun z => L₁ (C.along₂ X₂ X₁ z)) =
-          fun z => (C.entry (fun p => X₁ p θ) ![a] z : ℂ) := funext fun z => hc z a
+      have h₅ : e ∘ (fun z => L₁ (C.tensors T₂ T₁ z)) =
+          fun z => (C.entry T₁ ![a] z : ℂ) := funext fun z => hc z a
       rw [h₅] at h₄
       have h₆ := (Complex.ofRealCLM.hasFDerivAt.comp y (((C.entry_smooth hT₁ ![a]).differentiable
         (by simp)) y).hasFDerivAt).fderiv
@@ -206,22 +210,55 @@ theorem grad_along₂ (h₂ : G.phase.ScreenField X₂) (h₁ : G.phase.ScreenFi
     rfl
 
 /-- The block of the chart computes the tensor expression `D(X,V)` of the cut. -/
+theorem expr_tensors (hT₂ : G.phase.ScreenTensor θ T₂) (hT₁ : G.phase.ScreenTensor θ T₁)
+    (hs : ∀ y, (G.phase.jet (C.Φ y) θ).stf (T₂ (C.Φ y)) = T₂ (C.Φ y)) :
+    block₂.expr C.L (C.tensors T₂ T₁) y = C.pair (blockExpr G.phase θ T₂ T₁ (C.Φ y)).1
+      (blockExpr G.phase θ T₂ T₁ (C.Φ y)).2 y := by
+  have h := C.screenPair y
+  have hS {r : ℕ} (T : ℝ × Space → (ℝ × Space) [×r]→L[ℝ] ℝ) :
+      AngularGeometry.pull (G.phase.proj (C.Φ y) θ) (G.phase.nabla θ T (C.Φ y)) =
+        G.phase.nabla θ T (C.Φ y) :=
+    ContinuousMultilinearMap.ext fun m => nabla_proj (p := C.Φ y) C.time (mem_univ θ) T m
+  have hg (i : Fin 2) := C.grad_tensors y hT₂ hT₁ hs i
+  obtain ⟨hA₂,hA₁⟩ := block_symbol (P := G.phase) (p := C.Φ y) C.time (mem_univ θ) h
+    (hS T₂) (hS T₁) (g := block₂.grad C.L (C.tensors T₂ T₁) y)
+    (fun i a c => ((hg i).1 a c).trans (by
+      rw [PositivePhase.nabla_apply]
+      change _ = ((G.phase.DP θ T₂ (C.Φ y) (G.phase.proj (C.Φ y) θ (C.E y i))
+        ![C.E y a,C.E y c] : ℝ) : ℂ)
+      rw [h.fix C.time (mem_univ θ)]))
+    (fun i a => ((hg i).2 a).trans (by
+      rw [PositivePhase.nabla_apply]
+      change _ = ((G.phase.DP θ T₁ (C.Φ y) (G.phase.proj (C.Φ y) θ (C.E y i))
+        ![C.E y a] : ℝ) : ℂ)
+      rw [h.fix C.time (mem_univ θ)]))
+  exact C.pair_ext y hA₂ hA₁
+
+theorem along₂_eq : C.along₂ X₂ X₁ = C.tensors (fun p => X₂ p θ) (fun p => X₁ p θ) := rfl
+
+theorem along₂_smooth (h₂ : G.phase.ScreenField X₂) (h₁ : G.phase.ScreenField X₁) :
+    ContDiff ℝ ∞ (C.along₂ X₂ X₁) := by
+  rw [along₂_eq]
+  exact C.tensors_smooth (screen_tensor h₂ (mem_univ θ)) (screen_tensor h₁ (mem_univ θ))
+
+theorem grad_along₂ (h₂ : G.phase.ScreenField X₂) (h₁ : G.phase.ScreenField X₁)
+    (hs : ∀ p : ℝ × Space, p.1 ∈ Icc 0 S → (G.phase.jet p θ).stf (X₂ p θ) = X₂ p θ) (i : Fin 2) :
+    (∀ a c, (block₂.grad C.L (C.along₂ X₂ X₁) y i).ofLp.1.val ![a,c] =
+      (G.phase.DP θ (fun p => X₂ p θ) (C.Φ y) (C.E y i) ![C.E y a,C.E y c] : ℂ)) ∧
+    ∀ a, (block₂.grad C.L (C.along₂ X₂ X₁) y i).ofLp.2 a =
+      (G.phase.DP θ (fun p => X₁ p θ) (C.Φ y) (C.E y i) ![C.E y a] : ℂ) := by
+  rw [along₂_eq]
+  exact C.grad_tensors y (screen_tensor h₂ (mem_univ θ)) (screen_tensor h₁ (mem_univ θ))
+    (fun z => hs (C.Φ z) C.time) i
+
 theorem expr_along₂ (h₂ : G.phase.ScreenField X₂) (h₁ : G.phase.ScreenField X₁)
     (hs : ∀ p : ℝ × Space, p.1 ∈ Icc 0 S → (G.phase.jet p θ).stf (X₂ p θ) = X₂ p θ) :
     block₂.expr C.L (C.along₂ X₂ X₁) y =
       C.pair (blockExpr G.phase θ (fun p => X₂ p θ) (fun p => X₁ p θ) (C.Φ y)).1
         (blockExpr G.phase θ (fun p => X₂ p θ) (fun p => X₁ p θ) (C.Φ y)).2 y := by
-  obtain ⟨g,hg₂,hg₁,hA₂,hA₁⟩ := block_gradient (P := G.phase) (p := C.Φ y) C.time (mem_univ θ)
-    (C.screenPair y) h₂ h₁ hs
-  have hg : block₂.grad C.L (C.along₂ X₂ X₁) y = g := by
-    refine PiLp.ext fun i => (WithLp.ofLp_injective 2) (Prod.ext
-      (Subtype.ext (PiLp.ext fun w => ?_)) (PiLp.ext fun a => ?_))
-    · have hw : w = ![w 0,w 1] := by funext a; fin_cases a <;> rfl
-      rw [hw]
-      exact ((C.grad_along₂ y h₂ h₁ hs i).1 _ _).trans (hg₂ i _ _).symm
-    · exact ((C.grad_along₂ y h₂ h₁ hs i).2 a).trans (hg₁ i a).symm
-  rw [Massive.Block.expr,hg]
-  exact C.pair_ext y hA₂ hA₁
+  rw [along₂_eq]
+  exact C.expr_tensors y (screen_tensor h₂ (mem_univ θ)) (screen_tensor h₁ (mem_univ θ))
+    fun z => hs (C.Φ z) C.time
 
 end Sheet
 

@@ -263,3 +263,6 @@ the smallness needed for the area density is part of the face bounds.
 radius. A symbol of order s keeps its order under all mixed derivatives in the labels. The
 rectangle of angles is the compact set of a patch, and a patch exists around every angle. The bounds are uniform in time, but there
 is no bound on time derivatives.
+
+[The localized fields](../Curvature/Optical/MassiveShear/LocalizedFields.lean) are the split fields of the full family on the
+slab of the buffer. The buffer has the same phase and size, so its estimates apply without a transfer.

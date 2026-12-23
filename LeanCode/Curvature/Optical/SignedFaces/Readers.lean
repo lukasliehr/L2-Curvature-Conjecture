@@ -70,7 +70,8 @@ theorem frame (hz : z ∈ strip S) {b : Fin 2 → X}
   time _ := C.E_time hz _
   level _ := C.tangent hz _
 
-private theorem transport {R : Type*}
+/-- A function of a point and two tangent vectors depends on the coordinates of the vectors only. -/
+theorem field_transport {R : Type*}
     (F : ∀ p : D.times × Space, TangentSpace A p → TangentSpace A p → R) {p q : D.times × Space}
     (h : p = q) {x x' : TangentSpace A p} {y y' : TangentSpace A q}
     (hx : (dι p x : Event) = dι q y) (hx' : (dι p x' : Event) = dι q y') : F p x x' = F q y y' := by
@@ -84,7 +85,7 @@ theorem inner_value {R : Type*}
       (D.push _ (mfderiv 𝓒 A₀ (C.open_ D.length) z ((0,w) : ℝ × X)))
       (D.push _ (mfderiv 𝓒 A₀ (C.open_ D.length) z ((0,w') : ℝ × X))) =
         F (C.Φ z) (C.E z w) (C.E z w') :=
-  transport F (C.open_inner D.length hz)
+  field_transport F (C.open_inner D.length hz)
     ((D.push_deriv _ _).trans (C.open_deriv D.length hz (0,w)))
     ((D.push_deriv _ _).trans (C.open_deriv D.length hz (0,w')))
 

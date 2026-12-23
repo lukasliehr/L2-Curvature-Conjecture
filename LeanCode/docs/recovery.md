@@ -19,3 +19,12 @@ levels and to coordinate leaves.
 [A framed product](../Curvature/Recovery/FramedProduct.lean) is such a slab with a global normal chart and a comparable metric.
 [Signed radial data](../Curvature/Recovery/SignedData.lean) use a countable union of points and intervals as labels and an arbitrary
 measure on the slab.
+
+[Lists](../Curvature/Recovery/Lists/Operations.lean) of products carry a length and a coefficient bound. Sums, products and
+derivatives of listed fields have lists again, computed with integer coefficients.
+[The curl](../Curvature/Recovery/Lists/Expansion.lean) and the frame derivatives have the lengths and bounds of the blueprint.
+A bound for one list is uniform over all entries, because the lists are fixed before the slab.
+
+[The setting of order m](../Curvature/Recovery/Order/Slab.lean) is a closed cut of a framed slab with finite sizes.
+[A spatial datum](../Curvature/Recovery/Order/SpatialData.lean) fixes its constants first, and
+[the spatial norms](../Curvature/Recovery/Order/SpatialNorms.lean) hold on every leaf of the cut, both caps included.

@@ -114,3 +114,9 @@ in one notation.
 [The inclusions between windows](../Curvature/Coulomb/Window/Inclusions/Second.lean) take local second derivatives into fixed
 powers. [The inverse with a parameter](../Curvature/Hilbert/ParameterInverse/Basic.lean) is differentiated in the parameter
 as a map of operators, for every order.
+
+[Paths in a window](../Curvature/Coulomb/Window/Inclusions/Paths.lean) are continuous into the fixed Sobolev spaces of the window.
+On a single time the statement is membership. [The restart norms](../Curvature/Coulomb/Restart/Intrinsic/Norms.lean) are
+intrinsic norms of a leaf and need no chart. [The Fermi paths](../Curvature/Connection/Fermi/Paths.lean) are solutions of the
+frame equation with values in the window spaces. [The wave equation of the spatial part](../Curvature/Connection/Curl/SpatialWave.lean)
+and [the signed curl](../Curvature/Connection/Curl/SignedCurl.lean) hold in every Coulomb setting.

@@ -740,8 +740,8 @@ conditions (H2)–(H5) of a face family with the constant of the fixed traces.
 
 [The path limits](../Curvature/ProductSlab/Completed/Completion.lean) of smooth waves on a common chart are stated for the energy space
 and for the graph space. The limit fields satisfy the equation in distributions, and the
-face pairs are uniformly Cauchy. The continuity of level integrals and the divergence theorem on a sublevel set are
-still missing for the traces of the limit.
+face pairs are uniformly Cauchy. [The traces of the limit](../Curvature/ProductSlab/Completed/FaceLimit.lean) on the faces depend only on the class
+of the limit, and their derivatives are the uniform limits of the smooth ones.
 
 [The region data](../Curvature/ProductSlab/Regions/Data.lean) take the whole slab as a region with generator zero.
 [The source arrays](../Curvature/ProductSlab/Sources/Arrays.lean) and [the reference data](../Curvature/ProductSlab/Sources/Reference.lean) of a product slab use

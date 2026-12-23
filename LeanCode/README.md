@@ -2,7 +2,8 @@
 
 Both main theorems are proved, [thm:main](Curvature/Final/Continuation/MainResult.lean) as `Curvature.Final.main_theorem` and
 [thm:given-development](Curvature/Final/Continuation/GivenResult.lean) as `Curvature.Final.given_development`. The statement for
-readers is [Showcase.lean](Showcase.lean), see [below](#the-statement-for-readers). The statements in
+readers is [Showcase.lean](Showcase.lean), see [below](#the-statement-for-readers). The full kernel replay
+of all 11,990 modules and of both showcase files has passed. The statements in
 [Part 1](../part01.tex) and the [formalization order](../review/third-assessment.md#formalization-order)
 govern the translation. Start with the [handoff](HANDOFF.md) and [ledger](ledger.tsv).
 For a new Codex session, see the [restart instructions and prompt](RESUME.md).

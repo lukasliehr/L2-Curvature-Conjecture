@@ -8,11 +8,11 @@ Worldstream retains the compiled imports and kernel replay cache.
 
 The integrated Worldstream build covers 11,990 modules and 232,555
 indexed declarations. The ledger records all 2,533 labels as
-complete (100%), none partial and none open. This checkpoint used
-the integrated build and dependency report, with no independent
-replay, report comparison or axiom audit. Concurrent named module
-builds can share a Worldstream upload and Lake process. See the
-[batching notes](WORLDSTREAM.md#work-from-leancode-on-xeonhetzner).
+complete (100%), none partial and none open. The full kernel replay
+of all modules and both showcase files passed on 23 December 2026.
+Both theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+Concurrent named module builds can share a Worldstream upload and Lake
+process. See the [batching notes](WORLDSTREAM.md#work-from-leancode-on-xeonhetzner).
 Both main theorems are proved. [main_theorem](Curvature/Final/Continuation/MainResult.lean) in the namespace
 `Curvature.Final` is `thm:main`, [given_development](Curvature/Final/Continuation/GivenResult.lean) is
 `thm:given-development`. The second module imports neither the assembly
@@ -30,9 +30,8 @@ show about 1.6× faster scratch elaboration turnaround and 2.0× faster
 cached builds with a warm connection. Measure progress per allowance
 separately using the verified count and the active account's weekly meter.
 
-All scheduled entries are complete, and both statements for readers are proved
-from the library. What remains are the checks of this statement and the full
-kernel replay, in this order.
+The formalization is complete. All scheduled entries are verified, both statements
+for readers are proved from the library and checked, and the full kernel replay has passed.
 
 * **Statement.** [Showcase.lean](Showcase.lean) imports only mathlib and states both theorems with all
   definitions that mathlib does not have. The proofs are `sorry` there. See [the notes](docs/showcase.md).
@@ -45,10 +44,11 @@ kernel replay, in this order.
   library from the fields and derive the two statements.
 * **Proofs.** [Showcase_WithProofs.lean](Showcase_WithProofs.lean) has the same text as `Showcase.lean` with the proofs
   from the library. [Compare.lean](scripts/Compare.lean) compares the two files and collects the axioms.
-* **Checks.** Compare the statement with the published theorem and with the text
-  twice, the second time by an independent reader. [The example](Curvature/Showcase/Example.lean) computes the definitions
+* **Checks.** The statement was compared with the published theorem and with the text
+  several times, twice by an independent reviewer (Astra 6.3, Max). [The example](Curvature/Showcase/Example.lean) computes the definitions
   in flat space. `python3 scripts/formulas.py` tests the coordinate formulas outside Lean.
-* **Replay.** The full kernel replay comes last and includes `Showcase_WithProofs.lean`.
+* **Replay.** `python3 scripts/worldstream.py check` repeats the full kernel replay, which includes
+  both showcase files. Run it again after every change of a Lean file.
 
 The completed parts and their entry points are the following. The last ones come first.
 
@@ -144,8 +144,8 @@ The completed parts and their entry points are the following. The last ones come
    `python3 ../review/review.py unit LABEL` and `refs LABEL`. Review the
    mathematics and update TeX for substantive repairs. At checkpoints
    run `python3 scripts/worldstream.py check --checkpoint` once. The
-   report records edges between mapped declarations. Do not run axiom
-   audits. Defer full replay until the showcase is checked.
+   report records edges between mapped declarations. Finish
+   with the full replay.
 2. All 2,533 entries are verified. The report has 39,166 mapped rows.
    The notes below belong to the completed parts.
    * [Levels of a phase](Curvature/Atoms/Sheet/Face.lean) are null faces with
@@ -376,8 +376,8 @@ The completed parts and their entry points are the following. The last ones come
    The 806–958 milestone ends at [the common development](Curvature/Restart/Assemble.lean).
    The [fixed atlas](docs/graphs.md#common-development-on-the-fixed-atlas)
    and the [weighted end path](docs/normal.md#weighted-continuity-and-the-terminal-face)
-   apply to a family with uniform atlas hypotheses. This does not yet
-   give the construction from intrinsic data in the first main theorem.
+   apply to a family with uniform atlas hypotheses. The construction from
+   intrinsic data is in the [last assembly](Curvature/Final/Continuation/MainResult.lean).
    The 959–966 and 967–992 milestones establish [spectral bands](Curvature/Heat/Bands.lean)
    and [plane frame comparison](Curvature/Sharp/Frame.lean). See the
    [interpolation notes](docs/heat.md#fractional-orders-and-spectral-bands).
@@ -396,8 +396,8 @@ The completed parts and their entry points are the following. The last ones come
 
    The 585–758 milestone ends at [the smooth a priori estimate](Curvature/Main/Apriori.lean).
    [The low record](Curvature/Main/LowRecord.lean) assumes a
-   [preparation](Curvature/Main/Preparation.lean). The existence of such
-   a preparation remains open. See [the family construction](docs/registration.md#registered-families)
+   [preparation](Curvature/Main/Preparation.lean), which exists by the
+   [common preparation](Curvature/Preparation/Common/Result.lean). See [the family construction](docs/registration.md#registered-families)
    and [the regional argument](docs/bel.md#regional-balance-and-cap-energies)
    for the roles of the two scales, the complete phase faces and
    the actual graph measure. The revised proofs of [contraction](../part18.tex#L7062-L7114)
@@ -640,5 +640,4 @@ time window. Assume only the single requested initial order for each higher
 estimate. No extension of the interval is available. For `thm:main` require
 all intrinsic initial orders and construct one solution through the closed
 cap, with one compact end core and the labelled comparison. Keep the two
-proof routes independent. Both statements and all their outstanding
-geometric and analytic inputs remain in the blueprint.
+proof routes independent.

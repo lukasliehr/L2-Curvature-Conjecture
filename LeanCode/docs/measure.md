@@ -93,8 +93,8 @@ Definition 30.6. For a complex section integral,
 `Coarea.finiteSections` is the measurable set of parameters with finite
 absolute integral. `Coarea.sectionIntegral` assigns zero on its complement.
 The complement is null once the nonnegative disintegration is proved and
-the original complex function is integrable. The general coarea identities
-and face trace theorems are still open.
+the original complex function is integrable. The coarea identities follow in
+[Coarea and temporal slabs](#coarea-and-temporal-slabs).
 
 ## Spherical surface measure
 
@@ -250,10 +250,10 @@ completed ball volumes at every real radius in dimensions two and three.
 `st:fm011-1:radial-tail`. The indicator of the closed ray reduces the
 radial density to the inverse square, retaining its exact integral.
 
-## Interior Hessian estimates in progress
+## Interior Hessian estimates
 
 [DifferenceQuotient](../Curvature/Elliptic/DifferenceQuotient.lean)
-contains partial results for `st:cz-b:difference-quotient` (Lemma 11.30).
+starts the proof of `st:cz-b:difference-quotient` (Lemma 11.30).
 In `Curvature.Elliptic.DifferenceQuotient`, `smooth_estimate` gives the
 ordered Hessian estimate with the stated constant. The proof completes
 the square pointwise and cancels the integrated residual using two
@@ -265,9 +265,9 @@ equation assuming L² convergence of the specified flux commutator to zero.
 coefficients. `constant_interior` gives both ordered and multi-index H²
 membership on the chosen plateau in this case.
 
-The variable-coefficient commutator convergence and the assembly of
-local estimates by exhaustion remain open. No result here asserts the
-full variable-coefficient regularity lemma.
+The [commutator](../Curvature/Elliptic/DifferenceQuotient/Commutator.lean) converges for variable coefficients as well. The local
+estimates are glued to weak second derivatives on the whole domain in
+[local_hessian](../Curvature/Elliptic/DifferenceQuotient/LocalHessian.lean), which is the full lemma.
 
 ## Coarea and temporal slabs
 

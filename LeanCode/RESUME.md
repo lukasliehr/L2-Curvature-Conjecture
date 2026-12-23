@@ -1,5 +1,8 @@
 # Resume a formalization session
 
+The formalization is complete. Both main theorems and all 2,533 labels are proved, and the
+full kernel replay has passed. Use the prompts below to extend or maintain the project.
+
 ## Xeonhetzner with Worldstream builds
 
 Open `/home/lukas/L2C-Lean-Astra-V2` on Xeonhetzner. Use this prompt

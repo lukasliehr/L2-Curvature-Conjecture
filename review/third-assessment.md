@@ -2,6 +2,8 @@
 
 20 December 2026 · [Rebuilt manuscript](../main.pdf) · [Coverage by section](coverage.tsv) · [Revisions and callers](changes.tsv) · [Formalization order](#formalization-order)
 
+*Added on 23 December 2026: all labelled arguments and both theorems have since been [verified in Lean](../LeanCode/README.md). The text below describes the state before the formalization.*
+
 **I recommend starting formalization of the two stated smooth theorems.** The full review and the [follow-up check](#follow-up-check-before-formalization) found and repaired gaps in hypotheses and arguments. I have no identified mathematical obstruction left in either proof route. This is a judgment about the written blueprint. Neither the arguments nor their instantiations of mathlib have been checked by the Lean kernel.
 
 Start with [Lemma 1.28](../part01.tex#L2993-L3038) on continuous induction. The first ten entries in the [schedule](order.tsv) include a general product estimate and a complete calculation with four-dimensional Weyl arrays. The latter now takes six labelled arguments including the target, down from 54. It can be developed on finite index types before introducing manifolds. The [six-item calculation](../part18.tex#L8370-L8656) uses the [three-dimensional array lemma](../part04.tex#L2142-L2183).

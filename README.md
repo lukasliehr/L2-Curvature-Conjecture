@@ -1,6 +1,6 @@
 # The L² curvature conjecture
 
-This repository contains a complete formal proof, in [Lean 4](https://lean-lang.org), of the bounded $L^2$ curvature conjecture for the Einstein vacuum equations. The proof has about 1.5 million lines of Lean code. The conjecture is due to Sergiu Klainerman. It was originally proved by Sergiu Klainerman, Igor Rodnianski and Jérémie Szeftel, a landmark result in mathematical general relativity:
+This repository contains a complete formal proof in Lean 4 of the bounded $L^2$ curvature conjecture for the Einstein vacuum equations. The proof has about 1.5 million lines of Lean code. The conjecture is due to Sergiu Klainerman. It was originally proved by Sergiu Klainerman, Igor Rodnianski and Jérémie Szeftel, a landmark result in mathematical general relativity:
 
 > S. Klainerman, I. Rodnianski, J. Szeftel, [The bounded $L^2$ curvature conjecture](https://doi.org/10.1007/s00222-014-0567-3), *Inventiones mathematicae* 202 (2015), 91–216. [arXiv:1204.1767](https://arxiv.org/abs/1204.1767)
 

@@ -803,3 +803,23 @@ the raised vector have the same entries. Two coefficients on one cap are estimat
 
 [A pair of caps on a signed prefix](../Curvature/Aggregation/PreparedPair/Datum.lean) is one structure, and the opposite order is a datum with the
 same prefix. Every estimate for one order therefore gives the other one.
+
+[Sums of separated terms](../Curvature/Aggregation/GeometricRows/Expansion.lean) are a small calculus for rows in two normals. An expansion of
+degree d is a finite sum that is fixed before the point, and expansions are closed under sums and products. The
+[table of degrees](../Curvature/Aggregation/GeometricRows/Degrees.lean) and the [bounds of its rows](../Curvature/Aggregation/CoefficientBounds/GeometryRows.lean) follow from
+this calculus without a case for every monomial.
+
+[Rows for the slab and its slices](../Curvature/Aggregation/CompactEstimates/MeasurePairing.lean) are proved once for every measure with the two cap
+bounds. The volume of the slab and the volume of a slice are instances, so the bulk rows and the endpoint rows share their terms.
+
+[One spatial current](../Curvature/Aggregation/CompactSpatial/Adjoint.lean) treats the sum of both orders on the slab and on every slice. It contains no
+derivative in time, so the two time faces need no separate argument.
+
+[The signed angular form](../Curvature/Aggregation/OrientedGram/CrossForm.lean) applies the coarea row to λ⁻¹h, which is zero at the origin. Its radial
+transform with multiplier one is the transform H of the angular lemma at every level and every angle, including the exceptional ones.
+
+[One angular input](../Curvature/Aggregation/PrefixAngular/Main.lean) serves every frequency. The shear representatives of two records on one buffer agree
+at every point, since the split has a uniqueness theorem.
+
+[The assembled error](../Curvature/Aggregation/AssembledError/Theorem.lean) is stated for a second countable three-manifold and the constant of the text. The
+[lapse in the coarea formula](../Curvature/Aggregation/AssembledError/CoareaCore.lean) is a separate statement for Borel sets of times.

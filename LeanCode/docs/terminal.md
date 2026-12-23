@@ -49,3 +49,18 @@ bound of the initial sum are fields of its structure.
 
 [A short Fermi interval](../Curvature/Terminal/ShortOverlap/Result.lean) continues an old Coulomb frame when the old connection norms are below a
 threshold that depends on the Sobolev constant and the Ricci bound only.
+
+[The numbers for the normalized prefix](../Curvature/LowReference/Choices/Scales.lean) are structures in the order of the text, with a predicate
+`Admissible` for the conditions. A [numerical record](../Curvature/LowReference/Choices/Numbers.lean) adds the successive choices over a fixed preparation. All
+of them precede the datum, its sign and the endpoint.
+
+[The reference buffer](../Curvature/Terminal/ReferenceBuffer/Result.lean) restricts one common product of the datum to a shorter interval. Its two numbers
+precede the choices of the prepared input.
+
+[The restart family](../Curvature/Terminal/RestartFamily/Result.lean) selects one development at each endpoint before the order of the bounds. The supremum
+of the endpoints need not be attained, and no value at an endpoint is used.
+
+[The crossing fields](../Curvature/Terminal/CrossingFields/Result.lean) extend an old frame and its phases by widths which are fixed before the old interval.
+
+[The export of a product](../Curvature/LowReference/Export/Result.lean) keeps the spacetime and the fibres and reflects the clock. Its bulk measure is the one of
+the forward clock, since both are the metric volume.

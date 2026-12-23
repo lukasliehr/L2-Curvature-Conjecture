@@ -6,9 +6,9 @@ The new account uses its own weekly meter. On Xeonhetzner open
 `/home/lukas/L2C-Lean-Astra-V2` and use the [Worldstream build commands](WORLDSTREAM.md).
 Worldstream retains the compiled imports and kernel replay cache.
 
-The integrated Worldstream build covers 11,484 modules and 222,286
-indexed declarations. The ledger records 2,428 of 2,533 complete
-labels (95.85%), none partial and 105 open. This checkpoint used
+The integrated Worldstream build covers 11,769 modules and 228,951
+indexed declarations. The ledger records 2,492 of 2,533 complete
+labels (98.38%), none partial and 41 open. This checkpoint used
 the integrated build and dependency report, with no independent
 replay, report comparison or axiom audit. Concurrent named module
 builds can share a Worldstream upload and Lake process. See the
@@ -27,45 +27,70 @@ show about 1.6× faster scratch elaboration turnaround and 2.0× faster
 cached builds with a warm connection. Measure progress per allowance
 separately using the verified count and the active account's weekly meter.
 
-Work on several groups at once. Files of unfinished entries in the
-directories below are part of the root build and contain no placeholders.
-The order inside a group matters more than the schedule number.
+Six groups of entries are open. Work on all of them at once. Files of
+unfinished entries are part of the root build and contain no placeholders.
 
-1. The chain to the first main theorem runs through 2,043, 2,050, 2,052 and 2,055. Entry 2,052 needs 2,035, 2,042, 2,043 and
-   2,048–2,051. The [prefix data](Curvature/Aggregation/PrefixData/Magnitudes.lean) have 2,037–2,040, 2,044 and 2,046, the
-   [optical charts](Curvature/Aggregation/PrefixOptics/Charts.lean) 2,041, the [heat construction on the cut](Curvature/Aggregation/PrefixHeat/CutHeat.lean)
-   2,045 and 2,047, the [signed caps](Curvature/Aggregation/CapInputs/ScalarData.lean) 2,007, 2,019–2,023 and 2,059 and the
+* **Compact estimates.** The [endpoint half](Curvature/Aggregation/CompactEndpoints/EndBound.lean) of 2,105 is complete. The bulk half needs
+  seven [products of caps](Curvature/Aggregation/CompactEstimates/BulkCaps.lean). Then 2,106 follows from the
+  [first adjoint](Curvature/Aggregation/CompactNormal/FirstAdjoint.lean) and 2,117 from the [ordered comparison](Curvature/Aggregation/OrientedComparison/Comparison.lean).
+  With the [signed angular form](Curvature/Aggregation/OrientedGram/CrossForm.lean) this gives 2,118.
+* **Prepared prefixes.** 2,048, 2,051 and 2,052 use the [individual caps](Curvature/Aggregation/PrefixData/Angular/Main.lean). The
+  [choices of a prepared prefix](Curvature/Aggregation/PreparedPrefix/Choices.lean) open 2,054 and 2,053. All of them lead to 2,055.
+* **Scalar error.** The [annular sums](Curvature/Aggregation/SpectralSum/ScalarAnnulus.lean) lead to 2,119 and 2,126–2,128, the
+  [assembled error](Curvature/Aggregation/AssembledError/HalfWaves.lean) then gives 2,133 and 2,134.
+* **Normal record.** The [numerical record](Curvature/LowReference/Choices/Existence.lean), the [normal geometry](Curvature/LowReference/Normal/Result.lean), the
+  [restart family](Curvature/Terminal/RestartFamily/Result.lean) and the [crossing fields](Curvature/Terminal/CrossingFields/Result.lean) lead to 2,482, 2,483, 2,490,
+  2,493, 2,494 and 2,511.
+* **Cartan remainder and unit system.** The [source rows](Curvature/Cartan/Remainder/SourceRows.lean) open 2,507, the
+  [export](Curvature/LowReference/Export/Result.lean) then gives 2,509 and 2,510. The [interior bound](Curvature/Terminal/UnitSystem/Bound.lean) gives 2,501 and 2,502.
+  2,512 joins this group with the preceding one.
+* **Final assembly.** 2,513, 2,514, 2,517, 2,520 and 2,522 have all inputs. Then follow 2,515, 2,519, 2,521 and 2,523. The entry 2,525 is
+  the estimate on a given development. 2,527 and 2,528 lead to 2,533, the main theorem.
+
+After both main theorems build, run the full kernel replay. Then write `Showcase.lean`, which imports only mathlib and states both theorems with
+all definitions, and `Showcase_WithProofs.lean`, which is the same file with the proofs from this library. Compare the statement with the
+theorem in the text twice, the second time by an independent reader.
+
+The completed parts and their entry points are the following.
+
+1. The [prefix data](Curvature/Aggregation/PrefixData/Magnitudes.lean) have 2,037–2,040, 2,044, 2,046 and 2,050, the
+   [optical charts](Curvature/Aggregation/PrefixOptics/Charts.lean) 2,041, the [angular input](Curvature/Aggregation/PrefixAngular/Main.lean) 2,042, 2,043 and 2,049, the
+   [heat construction on the cut](Curvature/Aggregation/PrefixHeat/CutHeat.lean) 2,045 and 2,047, the
+   [signed caps](Curvature/Aggregation/CapInputs/ScalarData.lean) 2,007, 2,019–2,023 and 2,059 and the
    [angular products](Curvature/Aggregation/AngularProducts/Field.lean) 2,030. See [the notes](docs/geometry.md#fixed-cap-products).
 2. The [path limits](Curvature/ProductSlab/Completed/Completion.lean) of Part 16 have the
    [traces on the levels](Curvature/ProductSlab/Completed/FaceLimit.lean) 1,838. The
    [fixed-face data](Curvature/Strichartz/FixedFace/Data.lean) 1,820, 1,822 and 1,823 give the common chart 1,839. The
    [scalar waves](Curvature/ProductSlab/Evolution/Operators.lean) 1,981 are complete with traces, cones and evolution operators.
    The [cap traces](Curvature/ProductSlab/Completed/CapTrace/Selected.lean) 1,790 and the bounds 1,982 and 1,983 are complete. The
-   [cap graph on the prefix](Curvature/LowReference/CoreData/Core.lean) is the first half of 2,322, its bands are open.
+   [cap graph on the prefix](Curvature/LowReference/CoreData/Core.lean) with its bands is 2,322.
    The [atoms](Curvature/ProductSlab/Atoms/Represented.lean) and [radial caps](Curvature/ProductSlab/RadialCap/Result.lean) complete 2,217–2,242
    and 2,267, with the [fixed regions](Curvature/ProductSlab/Regions/Currents.lean) 1,948 and the
    [cap series](Curvature/ProductSlab/CapSeries/Result.lean) 2,268 and 2,269, and the [transfer of short waves](Curvature/ProductSlab/WaveTransfer/Result.lean)
    2,270 and 2,283–2,286. The [low potential](Curvature/Optical/Lapse/Potential/Remainder.lean) has 2,288, 2,289 and 2,291.
    See [the notes](docs/geometry.md#limits-of-smooth-waves).
-3. The [provisional prefixes](Curvature/Strategy/Provisional/Frame.lean) have 1,857–1,891 and 1,893, the
+3. The [provisional prefixes](Curvature/Strategy/Provisional/Frame.lean) have 1,857–1,893, the
    [angular charts](Curvature/Strategy/Provisional/AngularCharts/Ordinary.lean) 1,958 and 1,959, the
    [face records](Curvature/Strategy/FaceRecords/FirstAngular.lean) 1,912, 1,913, 1,956 and 1,961–1,963, the
    [inputs of a prefix](Curvature/Strategy/PrefixInputs/Result.lean) 1,943 and the [agreement of the rows](Curvature/Strategy/RowAgreement/Result.lean) 1,957.
    The [wave flux](Curvature/Strategy/Provisional/WaveFlux.lean) 1,949, the [wave source](Curvature/Strategy/WaveSource/Source.lean) 1,924 and the
-   [scalar waves of the prefix](Curvature/Strategy/PrefixWaves/Data.lean) 1,925, 1,953 and 1,984 follow. Next are 1,892, 1,960, 1,985 and 1,986.
+   [scalar waves of the prefix](Curvature/Strategy/PrefixWaves/Data.lean) 1,925, 1,953, 1,984 and 1,985 follow, and
+   [the optical prefix theorem](Curvature/Strategy/PrefixWaves/Main.lean) 1,986 joins them with the [bootstrap](Curvature/Strategy/Provisional/Bootstrap.lean) 1,960.
    See [the notes](docs/strategy.md#ordinary-and-sharp-bounds).
 4. The [massive shear](Curvature/Optical/MassiveShear/Comparison/Inner.lean) chain 1,644–1,655 with 1,666, 1,673, 1,702, 1,703 and
    [the angular assembly](Curvature/Optical/Buffer/Assembly/Main.lean) 1,711 is complete. See [the notes](docs/massive.md#the-split-on-every-cut).
 5. The [signed prefix](Curvature/Aggregation/SignedPrefix/Geometry.lean) 2,026 and the [optical faces](Curvature/FIO/Face/SourceDerivative.lean) 1,995–2,002
-   and 2,029 open Parts 13 and 14, with 2,028, 2,031, the [prepared prefix](Curvature/Aggregation/Prepared/Faces.lean) 2,032 and 2,034 and the
-   [single caps](Curvature/Aggregation/Single/Field.lean) 2,027. The [oriented adjoints](Curvature/Aggregation/OrientedGram/AdjointIdentity.lean) 2,056 and 2,060–2,064, the
-   [phase calculus of two caps](Curvature/Optical/HessianProjection/PhaseAdjoint.lean) 2,071 and 2,076–2,082, the
-   [compact adjoint](Curvature/Aggregation/GeometricRows/Compact.lean) 2,086, the [angular slots](Curvature/Aggregation/AngularSlots/SharpPair.lean) 2,083–2,095
-   except 2,089, 2,090, 2,093 and 2,094, the [transfer to two caps](Curvature/Aggregation/CapTransfer/Transfer.lean) 2,069 and 2,084 and the
-   [ordered pairs](Curvature/Aggregation/OrientedGram/CompactRemainder.lean) 2,097, 2,098, 2,102, 2,103, 2,107, 2,111 and 2,113 are complete.
-   Next are 2,033, 2,042, 2,043, 2,073, 2,074, 2,089, 2,090, 2,093–2,096, 2,100, 2,121 and 2,122.
-   The [alignment faces](Curvature/Optical/Alignment/ShearBound.lean) have 1,899–1,909 with the slices 1,895–1,897 and the
-   [dispersive conditions](Curvature/Optical/Alignment/Dispersive.lean) 1,918–1,921. Next are 1,922 and 1,923.
+   and 2,029 open Parts 13 and 14, with 2,028, 2,031, the [prepared prefix](Curvature/Aggregation/Prepared/Domain.lean) 2,032–2,035 and the
+   [single caps](Curvature/Aggregation/Single/Field.lean) 2,027. The [oriented adjoints](Curvature/Aggregation/OrientedGram/AdjointIdentity.lean) 2,056 and 2,060–2,068, the
+   [phase calculus of two caps](Curvature/Optical/HessianProjection/PhaseAdjoint.lean) 2,058, 2,071–2,073 and 2,076–2,082, the
+   [compact normal current](Curvature/Aggregation/CompactNormal/Result.lean) 2,086, 2,089 and 2,101, the [angular slots](Curvature/Aggregation/AngularSlots/SharpPair.lean) 2,083–2,096, the
+   [transfer to two caps](Curvature/Aggregation/CapTransfer/Transfer.lean) 2,069, 2,070, 2,074 and 2,084, the
+   [coefficient rows](Curvature/Aggregation/CoefficientBounds/GeometryRows.lean) 2,093 and 2,100, the
+   [spatial current](Curvature/Aggregation/CompactSpatial/Adjoint.lean) 2,104, the [basic rows](Curvature/Aggregation/CapRows/SourceTests.lean) 2,108 and 2,110 and the
+   [ordered pairs](Curvature/Aggregation/OrientedGram/CompactRemainder.lean) 2,097–2,099, 2,102, 2,103, 2,107, 2,109 and 2,111–2,116 are complete.
+   The [assembled error](Curvature/Aggregation/AssembledError/Theorem.lean) has 2,125 and 2,129–2,132, the
+   [physical sums](Curvature/Aggregation/SpectralSum/PhysicalOperators.lean) 2,120–2,124.
+   The [alignment](Curvature/Optical/Alignment/Dispersive.lean) 1,899–1,909 and 1,918–1,923 with the slices 1,895–1,897 is complete.
 6. [The Coulomb windows and restarts](Curvature/Coulomb/Restart/Gauge.lean) of
    Part 7 are complete through 2,379, with 2,184–2,215, 2,386, 2,402 and 2,407. The
    [initial chart](Curvature/Coulomb/InitialFrame/ReferenceInitial.lean) has 2,377–2,379 and 2,402.
@@ -74,16 +99,15 @@ The order inside a group matters more than the schedule number.
    See [the notes](docs/coulomb.md#initial-coulomb-geometry).
 7. The [signed faces](Curvature/Optical/SignedFaces/OpticalTraces.lean) of Part 15 have 1,755, 1,794–1,797, 1,870, 1,911 and 1,954–1,956.
    The [Hessian remainder](Curvature/Strichartz/Parametrix/Remainder/Hessian.lean) has 1,944 and 1,945 and the
-   [annular derivatives](Curvature/Strichartz/Parametrix/Annular/Result.lean) 1,950. Then follows 1,986.
+   [annular derivatives](Curvature/Strichartz/Parametrix/Annular/Result.lean) 1,950.
    See [the notes](docs/geometry.md#null-faces-inside-short-null-slabs).
-8. The [recovery of the connection](Curvature/Recovery/Order/TemporalInverse.lean) of Part 17 is complete through 2,469 except
-   2,406 and 2,410–2,413, which belong to Part 18. The
+8. The [recovery of the connection](Curvature/Recovery/Order/TemporalInverse.lean) of Part 17 is complete through 2,469. The
    [products on the caps](Curvature/Recovery/CapProducts/ComponentProducts.lean) and the [words on the caps](Curvature/Recovery/CapWords/Restart.lean) have
    2,421–2,423 and 2,430–2,438, the [forcing data](Curvature/Recovery/Datum/ConnectionPair.lean) 2,271, 2,272 and 2,440–2,454, the
    [remainder](Curvature/Recovery/Remainder/Partition.lean) 2,460, 2,461, 2,467 and 2,468 and the
    [budgets](Curvature/Recovery/Budgets/ReferenceBudgets.lean) 2,405, 2,462–2,464 and 2,469. See [the notes](docs/recovery.md).
 9. The [divergence theorems](Curvature/Measure/Coarea/SlabDivergence/Spatial.lean) 2,005,
-   2,024, 2,025 and 2,057 are used in 2,056, 2,060, 2,061 and 2,072. Next is 2,058.
+   2,024, 2,025 and 2,057 are used in 2,056, 2,058, 2,060, 2,061 and 2,072.
    See [the notes](docs/measure.md#divergence-with-caps-and-null-transport).
 10. Parts 18 to 20 have the [low-reference paths](Curvature/LowReference/CrossingCoefficients.lean) 2,259–2,264, 2,397, 2,404, 2,439 and 2,479,
     the [terminal estimates](Curvature/Terminal/FrameCover.lean) 2,330, 2,371–2,375, 2,380, 2,387, 2,388, 2,390, 2,392, 2,471, 2,472, 2,485, 2,486,
@@ -91,11 +115,12 @@ The order inside a group matters more than the schedule number.
     [prepared input](Curvature/Terminal/PreparedDatum.lean) 2,333, 2,334 and 2,393, the [windows of the terminal data](Curvature/Terminal/WindowBounds/Ricci.lean) 2,381 and 2,398, the
     [improvement prefix](Curvature/LowReference/Prefix/WaveRecord.lean) 2,281, 2,282, 2,292–2,294, 2,297 and 2,306–2,308, the
     [connection at fixed phases](Curvature/ProductSlab/FixedConnection/Result.lean) 2,326, the [time window](Curvature/LowReference/TimeWindow/BulkTerms.lean) 2,470 and 2,474–2,476, the
-    [selected products](Curvature/LowReference/Development/Basic.lean) 2,473, the [entry coefficients](Curvature/Terminal/Entry/Result.lean) 2,395, 2,396 and 2,400, the
-    [short overlap](Curvature/Terminal/ShortOverlap/Result.lean) 2,487, the [Cartan remainder norms](Curvature/Cartan/Remainder/Norms.lean) 2,503, the
+    [selected products](Curvature/LowReference/Development/Basic.lean) 2,473, 2,477, 2,478, 2,480 and 2,481, the
+    [choices of the numbers](Curvature/LowReference/Choices/Scales.lean) 2,406 and 2,410–2,413, the [reference buffer](Curvature/Terminal/ReferenceBuffer/Result.lean) 2,403, the
+    [connection improvement](Curvature/LowReference/Improvement/Uniform.lean) 2,320 and 2,324–2,327, the [entry coefficients](Curvature/Terminal/Entry/Result.lean) 2,395, 2,396 and 2,400, the
+    [short overlap](Curvature/Terminal/ShortOverlap/Result.lean) 2,487, the [Cartan remainder norms](Curvature/Cartan/Remainder/Norms.lean) 2,503–2,506, the [collar at the restart](Curvature/Terminal/Collar/Result.lean) 2,491, the
     [time records](Curvature/Coulomb/TimeRecord/Spatial.lean) 2,383 and 2,384, the [lapse step](Curvature/Recovery/LapseStep/Jets.lean) 2,382 and 2,399, and the [final assembly](Curvature/Final/Registration.lean) 2,394, 2,516, 2,518, 2,524, 2,526 and 2,529–2,532.
-    See [the notes](docs/terminal.md). Next are 2,320, 2,322, 2,324, 2,325, 2,403, 2,406, 2,477, 2,478, 2,488, 2,491, 2,499, 2,505 and 2,506.
-    Short entries with all inputs are 2,066, 2,114, 2,125, 2,480, 2,513, 2,517 and 2,522.
+    See [the notes](docs/terminal.md).
 
 ## Resume in schedule order
 
@@ -108,14 +133,11 @@ The order inside a group matters more than the schedule number.
    run `python3 scripts/worldstream.py check --checkpoint` once. The
    report records edges between mapped declarations. Do not run axiom
    audits. Defer full replay until both main theorems build.
-2. All entries up to 1,891 are verified. Later verified entries are
-   1,893–1,921, 1,924–1,959, 1,961–1,984, 1,987–2,032, 2,034, 2,036–2,041,
-   2,044–2,047, 2,056, 2,057, 2,059–2,065, 2,069, 2,071, 2,072,
-   2,075–2,088, 2,091, 2,092, 2,095, 2,097–2,099, 2,102, 2,103, 2,107,
-   2,111, 2,113, 2,120, 2,123, 2,129, 2,135–2,319, 2,321, 2,323, 2,326,
-   2,328–2,402, 2,404, 2,405, 2,407–2,409, 2,414–2,476, 2,479,
-   2,484–2,487, 2,489, 2,495–2,498, 2,503, 2,504, 2,516, 2,518, 2,524,
-   2,526 and 2,529–2,532. The report has 37,942 mapped rows.
+2. All entries up to 2,047 are verified. The open entries are 2,048,
+   2,051–2,055, 2,105, 2,106, 2,117–2,119, 2,126–2,128, 2,133, 2,134,
+   2,482, 2,483, 2,490, 2,493, 2,494, 2,501, 2,502, 2,507, 2,509–2,515,
+   2,517, 2,519–2,523, 2,525, 2,527, 2,528 and 2,533. The report has
+   38,735 mapped rows.
    * [Levels of a phase](Curvature/Atoms/Sheet/Face.lean) are null faces with
      the same measure and gradients. See [the notes](docs/geometry.md#levels-of-a-phase-as-null-faces).
    * [The connection equations](Curvature/Connection/Classes/Uniform.lean)

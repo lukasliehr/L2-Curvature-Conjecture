@@ -233,3 +233,6 @@ fundamental form and the phases, but not the lapse.
 
 [The wave source](../Curvature/Strategy/WaveSource/Source.lean) compares the wave operator in the labels with the one of the slab once. The same
 comparison gives the residual on the improvement prefix.
+
+[The optical prefix theorem](../Curvature/Strategy/PrefixWaves/Main.lean) fixes its constants after the preparation and K₀ only. They serve every selected
+datum and all later numbers. The [optical numbers](../Curvature/Strategy/PrefixWaves/Implication.lean) of the low choices are these same constants.

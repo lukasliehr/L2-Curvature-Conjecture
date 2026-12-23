@@ -40,3 +40,12 @@ paths in the window, so it is a continuous path in L¹.
 
 [The records on the improvement prefix](../Curvature/LowReference/Prefix/WaveRecord.lean) store the trace bounds on the closed product only. The
 bounds on every restriction are theorems.
+
+[The curvature improvement](../Curvature/LowReference/Prefix/Curvature.lean) bounds leaves and faces by one balance on a region. It uses
+[cutoffs in space](../Curvature/LowReference/Prefix/CurvatureBalance.lean) and Fatou's lemma where the text exhausts by compact comparison regions.
+
+[A selected product](../Curvature/LowReference/Development/Basic.lean) belongs to numbers chosen before every prepared input. The starting frame and the
+bound of the initial sum are fields of its structure.
+
+[A short Fermi interval](../Curvature/Terminal/ShortOverlap/Result.lean) continues an old Coulomb frame when the old connection norms are below a
+threshold that depends on the Sobolev constant and the Ricci bound only.

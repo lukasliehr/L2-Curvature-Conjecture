@@ -55,3 +55,7 @@ function. Leaves where it is infinite need no argument.
 
 [The norms of the recovery](../Curvature/Recovery/Budgets/HilbertProduct.lean) need an inner product on the model space. The product ℝ × ℝ³ has none
 in mathlib, so the slab is transferred to a Euclidean model.
+
+[A prefix datum](../Curvature/Recovery/Budgets/Prefix.lean) is a structure over constants which are fixed before every datum. In
+[the budgets](../Curvature/Recovery/Budgets/ReferenceBudgets.lean) the constant of the order m is fixed after those of the lower orders and before the
+datum. The estimates hold on every closed cut of positive length.

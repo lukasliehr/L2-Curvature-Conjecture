@@ -132,3 +132,6 @@ connection, the acceleration and the curvature.
 
 [The initial Coulomb frame](../Curvature/Coulomb/InitialFrame/Result.lean) depends on the metric only. [The initial chart](../Curvature/Coulomb/InitialFrame/ReferenceInitial.lean)
 has its constants chosen before the chart, and the eleven leaf norms are defined there.
+
+[The overlap of two frames](../Curvature/Coulomb/Restart/Overlap/Result.lean) uses the agreement on the common interval and the smoothness of the
+normalized frame on the larger one. All derivatives within the two slabs then agree at the initial time.

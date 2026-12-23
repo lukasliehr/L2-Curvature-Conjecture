@@ -230,3 +230,6 @@ records](../Curvature/Strategy/PrefixInputs/Reflection.lean) turn a decreasing p
 
 [The rows of two data agree](../Curvature/Strategy/RowAgreement/Result.lean) on a common prefix. On the initial cap this needs the metric, the second
 fundamental form and the phases, but not the lapse.
+
+[The wave source](../Curvature/Strategy/WaveSource/Source.lean) compares the wave operator in the labels with the one of the slab once. The same
+comparison gives the residual on the improvement prefix.

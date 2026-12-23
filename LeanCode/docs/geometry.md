@@ -789,3 +789,17 @@ field is the pair of its real and imaginary part.
 
 [The angular products](../Curvature/Aggregation/AngularProducts/Field.lean) of a signed prefix are one structure for all centres. The choices of a
 cap and of an ordered pair of caps are separate types, so every statement about pairs is symmetric by construction.
+
+[The compact adjoint](../Curvature/Aggregation/GeometricRows/Adjoint.lean) of the first Gram identity is proved for general annular weights. The
+symbols are smooth on the product of the closed caps only, since the inverse factors need the separation of the caps. The identity holds
+on the slab for each pair of frequencies, and Fubini gives the pairing. [For a cap pair](../Curvature/Aggregation/GeometricRows/Compact.lean) the
+gap of the closed caps is bounded below by a multiple of the square of the separation.
+
+[The transfer to two caps](../Curvature/Aggregation/CapTransfer/Transfer.lean) is one lemma for every s-finite measure on the closed slab. The
+volume of the slab and the volume of a slice are its instances, and on a slice the arrays only have to be Borel there.
+
+[The coefficient slots](../Curvature/Aggregation/AngularSlots/Products.lean) take all arrays in one Borel orthonormal frame, where a covector and
+the raised vector have the same entries. Two coefficients on one cap are estimated together, also those that stand outside both caps.
+
+[A pair of caps on a signed prefix](../Curvature/Aggregation/PreparedPair/Datum.lean) is one structure, and the opposite order is a datum with the
+same prefix. Every estimate for one order therefore gives the other one.

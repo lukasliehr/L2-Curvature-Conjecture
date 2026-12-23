@@ -1,4 +1,5 @@
 import Curvature.Optical.MassiveShear.FaceConnection
+import Curvature.Optical.MassiveShear.Residual.Quadratic
 
 /-!
 # Closed optical data with a given phase
@@ -95,6 +96,158 @@ theorem L_eq : d.L p = G.phase.L p θ := by
 
 theorem B_eq : d.B p = G.phase.B p θ := by
   rw [ClosedData.B,H.T_eq hp,H.V_eq hp]
+  rfl
+
+/-! ### The fields in the identity chart -/
+
+omit H hp in
+theorem linear_space (x : Space) (v : ℝ × Space) :
+    ClosedData.linear (chart_mem_maximalAtlas (I := 𝓘(ℝ,Space)) (n := ∞) (0 : Space))
+      (mem_univ x) v = v :=
+  Prod.ext rfl (DFunLike.congr_fun (mfderiv_id (I := 𝓘(ℝ,Space)) (x := x)) v.2)
+
+theorem TIn_eq : d.TIn ρ₀ p = G.slab.T p := by
+  have h := d.linear_T (p := p) (chart_mem_maximalAtlas (0 : Space)) (mem_univ _)
+  rw [linear_space,H.T_eq hp] at h
+  exact h.symm
+
+theorem VIn_eq : ((0:ℝ),d.VIn ρ₀ p) = G.phase.N p θ := by
+  have h := d.linear_V (chart_mem_maximalAtlas (0 : Space)) (H.domain hp) (mem_univ _)
+  rw [linear_space,H.V_eq hp] at h
+  exact h.symm
+
+theorem LIn_eq : d.LIn ρ₀ p = G.phase.L p θ := by
+  have h := d.linear_L (chart_mem_maximalAtlas (0 : Space)) (H.domain hp) (mem_univ _)
+  rw [linear_space,H.L_eq hp] at h
+  exact h.symm
+
+theorem BIn_eq : d.BIn ρ₀ p = G.phase.B p θ := by
+  have h := d.linear_B (chart_mem_maximalAtlas (0 : Space)) (H.domain hp) (mem_univ _)
+  rw [linear_space,H.B_eq hp] at h
+  exact h.symm
+
+theorem bIn_eq : d.bIn ρ₀ p = G.phase.b p θ :=
+  (d.bIn_eq (chart_mem_maximalAtlas (0 : Space)) (H.domain hp) (mem_univ _)).trans (H.b_eq hp)
+
+theorem projIn_eq : d.projIn ρ₀ p = G.phase.proj p θ := by
+  refine ContinuousLinearMap.ext fun X => ?_
+  change X + d.metricIn ρ₀ p (d.TIn ρ₀ p) X • d.TIn ρ₀ p -
+    d.metricIn ρ₀ p ((0:ℝ),d.VIn ρ₀ p) X • ((0:ℝ),d.VIn ρ₀ p) = _
+  have hs := (G.phase.laws (θ := θ) hp (mem_univ θ)).symm
+  rw [H.metric_eq hp,H.TIn_eq hp,H.VIn_eq hp]
+  change _ = X + G.slab.metric p X (G.slab.T p) • G.slab.T p -
+    G.slab.metric p X (G.phase.N p θ) • G.phase.N p θ
+  rw [show G.slab.metric p X (G.slab.T p) = G.slab.metric p (G.slab.T p) X from hs _ _,
+    show G.slab.metric p X (G.phase.N p θ) = G.slab.metric p (G.phase.N p θ) X from hs _ _]
+
+/-- Fields which agree on the closed slab have the same covariant derivative. -/
+theorem cov_eq {Y Y' : ℝ × Space → ℝ × Space} (h : ∀ q : ℝ × Space, q.1 ∈ Icc 0 S → Y q = Y' q) :
+    d.covIn ρ₀ Y p = G.slab.cov p Y' := by
+  have hq : p ∈ 𝓒 := ⟨hp,mem_univ _⟩
+  have h₁ : EqOn Y Y' 𝓒 := fun q hq => h q hq.1
+  have h₂ : rep (chartAt Space p.2) Y' = Y' := by
+    funext z
+    change frame (chartAt Space p.2) (z.1,z.2) (Y' (z.1,z.2)) = Y' z
+    rw [frame_space]
+    rfl
+  rw [ClosedData.covIn,H.connection_eq hp,fderivWithin_congr h₁ (h₁ hq),h₁ hq,
+    NormalSlab.cov,NormalSlab.covIn,h₂]
+  rfl
+
+omit H in
+theorem diff_eq {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f f' : ℝ × Space → F}
+    (h : ∀ q : ℝ × Space, q.1 ∈ Icc 0 S → f q = f' q) :
+    fderivWithin ℝ f 𝓒 p = diff (Time.Domain.closedInterval G.pos) f' p :=
+  fderivWithin_congr (fun q hq => h q hq.1) (h p hp)
+
+theorem second_eq {Y Y' : ℝ × Space → ℝ × Space}
+    (h : ∀ q : ℝ × Space, q.1 ∈ Icc 0 S → Y q = Y' q) :
+    d.secondIn ρ₀ Y p = (G.slab.metric p).bilinearComp ((G.slab.cov p Y').comp (G.phase.proj p θ))
+      (G.phase.proj p θ) := by
+  rw [ClosedData.secondIn,H.metric_eq hp,H.cov_eq hp h,H.projIn_eq hp]
+
+theorem chi_eq : d.chiIn ρ₀ p = (G.phase.jet p θ).chi :=
+  H.second_eq hp fun _ hq => H.LIn_eq hq
+
+theorem kappa_eq : d.kappaIn ρ₀ p = (G.phase.jet p θ).kappa := by
+  rw [ClosedData.kappaIn,H.metric_eq hp,H.cov_eq hp fun _ hq => H.TIn_eq hq,H.VIn_eq hp,
+    H.projIn_eq hp]
+  rfl
+
+theorem dP_eq {f f' : ℝ × Space → ℝ} (h : ∀ q : ℝ × Space, q.1 ∈ Icc 0 S → f q = f' q) :
+    d.dPIn ρ₀ f p = G.phase.gradP θ f' p := by
+  rw [ClosedData.dPIn,H.projIn_eq hp,diff_eq (G := G) hp h]
+  rfl
+
+theorem v_eq : d.vIn ρ₀ p = (G.phase.jet p θ).v :=
+  H.dP_eq hp (f' := G.phase.logn) fun q hq => congrArg Real.log (H.lapse q hq)
+
+theorem kappaBar_eq : d.kappaBarIn ρ₀ p = (G.phase.jet p θ).U := by
+  rw [ClosedData.kappaBarIn,Pi.sub_apply,H.kappa_eq hp,H.v_eq hp]
+  rfl
+
+theorem zeta_eq : d.zetaIn ρ₀ p = (G.phase.jet p θ).zeta := by
+  rw [ClosedData.zetaIn,Pi.add_apply,H.kappa_eq hp,
+    H.dP_eq hp (f := Real.log ∘ d.bIn ρ₀) (f' := G.phase.logb θ)
+      fun q hq => congrArg Real.log (H.bIn_eq hq)]
+  rfl
+
+theorem tau_eq : d.tauIn ρ₀ p = PhaseSlab.tau G.phase p θ := by
+  have h := G.phase.laws (θ := θ) hp (mem_univ θ)
+  rw [ClosedData.tauIn,H.metric_eq hp,H.chi_eq hp]
+  exact traceL_inverse h.invertible h.symm _
+
+theorem dtau_eq : d.dPIn ρ₀ (d.tauIn ρ₀) p =
+    G.phase.gradP θ (fun q => PhaseSlab.tau G.phase q θ) p :=
+  H.dP_eq hp fun _ hq => H.tau_eq hq
+
+/-- The curvature tensors agree. -/
+theorem curvature_eq (u v x y : ℝ × Space) :
+    Bel.value (d.tensorIn ρ₀ p) u v x y = G.slab.four p u v x y := by
+  have hq : p ∈ 𝓒 := ⟨hp,mem_univ _⟩
+  have h₁ : EqOn (d.Γ ρ₀) G.conn 𝓒 := fun q hq => H.connection_eq hq.1
+  rw [ClosedData.tensorIn_apply,ClosedData.curvatureOpIn,H.metric_eq hp,
+    fderivWithin_congr h₁ (h₁ hq),h₁ hq]
+  rfl
+
+omit H hp in
+private theorem value_ext {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [FiniteDimensional ℝ V] {T T' : Tensor V 0 4}
+    (he : ∀ x y u w, Bel.value T x y u w = Bel.value T' x y u w) : T = T' := by
+  refine (Tensor.covariantEquiv V 4).injective (MultilinearMap.ext fun m => ?_)
+  have hm : m = ![m 0,m 1,m 2,m 3] := by funext a; fin_cases a <;> rfl
+  rw [hm]
+  exact he _ _ _ _
+
+theorem cutCurvature_eq : d.cutCurvature p = G.slab.curv p := by
+  refine value_ext (V := ℝ × Space) fun x y u w => ?_
+  refine (d.cutCurvature_in_chart (chart_mem_maximalAtlas (0 : Space)) ⟨hp,mem_univ _⟩
+    (mem_univ _) x y u w).trans ?_
+  refine Eq.trans ?_ (G.slab.value_curv _ x y u w).symm
+  refine Eq.trans ?_ (H.curvature_eq hp x y u w)
+  exact congr (congr (congr (congrArg (Bel.value (d.tensorIn ρ₀ p))
+    (linear_space _ x)) (linear_space _ y)) (linear_space _ u)) (linear_space _ w)
+
+theorem flat_eq (hd : p ∈ d.domain) : d.flat p hd = G.slab.flat p := by
+  refine LinearEquiv.ext fun u => LinearMap.ext fun w => ?_
+  refine (d.flat_apply p hd u w).trans ?_
+  rw [H.lapse p hp,H.slices _ hp]
+  exact ((flat_apply (D := G.slab) hp u w).trans (PhaseSlab.metric_slice G.slab u w)).symm
+
+/-- The dual curvature `σ` for the same orientation. -/
+theorem sigma_eq (hd : p ∈ d.domain) {o : Orientation ℝ (ℝ × Space) Slot}
+    (ho : o = G.o.fibre p) :
+    letI := tangent_finite 𝓘(ℝ,Space) p.2
+    Contraction.scalar (d.screen p hd)
+      (Bel.leftDual (d.screen p hd).flat o (d.cutCurvature p)) = G.phase.sigma G.o p θ := by
+  have hB : d.T p - d.V p = G.phase.B p θ := H.B_eq hp
+  have hL : d.T p + d.V p = G.phase.L p θ := H.L_eq hp
+  have hF : (d.flat p hd : (ℝ × Space) ≃ₗ[ℝ] Dual ℝ (ℝ × Space)) = G.slab.flat p :=
+    H.flat_eq hp hd
+  have hR : (d.cutCurvature p : Tensor (ℝ × Space) 0 4) = G.slab.curv p := H.cutCurvature_eq hp
+  change (1/4) * Bel.value (V := ℝ × Space) (Bel.leftDual (V := ℝ × Space) (d.flat p hd) o
+    (d.cutCurvature p)) (d.T p - d.V p) (d.T p + d.V p) (d.T p - d.V p) (d.T p + d.V p) = _
+  rw [hB,hL,hR,hF,ho]
   rfl
 
 end Realizes

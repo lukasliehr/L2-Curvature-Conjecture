@@ -757,3 +757,10 @@ extended norms, and [the corrected wave](../Curvature/ProductSlab/Impulse/Correc
 Its charts are smooth in the angle, stated through vectors in the plane orthogonal to ω.
 [The canonical fields](../Curvature/Optical/HessianProjection/Setting.lean) of Part 14 are defined on a normal product and agree with the
 null setting. [The transported faces](../Curvature/Optical/Alignment/Face.lean) treat S = 0 as a separate record of the first jet.
+
+[The traces of a limit](../Curvature/ProductSlab/Completed/FaceLimit.lean) on a level are defined by one pairing with tangent fields. Uniqueness
+follows from the density of these fields. [The fixed-face data](../Curvature/Strichartz/FixedFace/Data.lean) are a proposition about an existing
+normal product. The Sobolev inequality is required for tensors of every type, and the scalar completion follows with the same constant.
+
+[The nonaffinity](../Curvature/FIO/Face/NormalD.lean) of an optical face has a pointwise normal derivative on the closed slab. The slice gradient of
+[the extended shear](../Curvature/FIO/Face/Shear.lean) is proved for smooth fields of one slice, caps included.

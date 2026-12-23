@@ -88,6 +88,13 @@ theorem map_point {s : ℝ} (hs : s ∈ Icc a b) (x : X) : P.chart.map (P.point 
 theorem point_map (p : M) : P.point (P.chart.map p) = p :=
   P.chart.embedding.injective (P.map_point (P.chart.mem p).1 _)
 
+/-- Every point lies on the leaf of its time. -/
+theorem leaf_map (p : M) (hp : t p ∈ P.J.carrier) : P.leaf ⟨t p,hp⟩ (P.chart.map p).2 = p := by
+  have h := P.point_map p
+  have ht : (P.chart.map p).1 = t p := P.chart.clock p
+  rwa [show P.chart.map p = (t p,(P.chart.map p).2) from Prod.ext ht rfl,
+    P.point_leaf ⟨t p,hp⟩] at h
+
 /-- The velocity `n T` of the clock is the coordinate field `∂_t`. -/
 theorem velocity_coordinates (p : M) :
     P.chart.dι p (normalVelocity I g t p) = ((1:ℝ),(0:X)) := by

@@ -32,3 +32,6 @@ A bound for one list is uniform over all entries, because the lists are fixed be
 [The temporal source](../Curvature/Recovery/Order/TimeSource.lean) and [its remainder](../Curvature/Recovery/Order/TemporalRemainder.lean) are lists as well. The
 lowest gradient of the temporal part is quadratic in the size. [The endpoints](../Curvature/Recovery/Order/SpatialEndpoints.lean) take the
 projections onto low and high frequencies on every leaf.
+
+[The forcing data](../Curvature/Recovery/Datum/Definition.lean) store matrix entries, and the lowered jet of the curvature is computed from them.
+Missing signed data have infinite size. [The model](../Curvature/Recovery/Datum/Model.lean) fixes the constants before the data.

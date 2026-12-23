@@ -71,3 +71,8 @@ midpoint needs no σ-finiteness.
 
 [The fourth-power bound](../Curvature/Strichartz/Parametrix/Energy/Fourth.lean) of the parametrix uses the slab
 as the common space, with the images of the leaf measures.
+
+[The remainder of the parametrix](../Curvature/Strichartz/Parametrix/Remainder/Hessian.lean) uses the disintegration of the slab
+[over the levels of the phase](../Curvature/Strichartz/Parametrix/Remainder/Levels.lean) at a fixed angle. The same argument on one leaf gives
+the bound at a fixed time. [Slices of weak derivatives](../Curvature/Optical/Planar/LeafSlices.lean) are found by approximation in the graph
+norm, simultaneously for every frame of the leaf.

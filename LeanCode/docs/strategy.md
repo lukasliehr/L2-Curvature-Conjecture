@@ -210,3 +210,6 @@ level. [The angular charts](../Curvature/Strategy/Provisional/AngularCharts.lean
 phases, so no continuation is needed. [The face records](../Curvature/Strategy/FaceRecords/Basic.lean) collect all constants of one prefix
 in a structure that is fixed before the input. [The traces of a record](../Curvature/Strategy/FaceRecords/Traces.lean) follow by comparing its
 face data with [the signed faces](../Curvature/Optical/SignedFaces/OpticalTraces.lean) of the uniform product.
+
+[The comparison of the labels](../Curvature/Strategy/FaceRecords/Comparison.lean) needs only the metric at the initial time and the near
+identity of the cap. The threshold depends on the constants of the record and not on the input.
